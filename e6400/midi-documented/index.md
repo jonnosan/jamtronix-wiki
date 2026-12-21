@@ -32,8 +32,8 @@ otherwise; the "4.62" column says whether a receive handler for it exists in EOS
 |---|---|---|---|---|
 | U1 | `F0 7E dd 06 01 F7` | Identity Request. Reply `F0 7E dd 06 02 18 01 04 06 05 "4.62" F7` (model byte `06` = E6400; the version characters come from the OS header) | ✓ | measured 11 Dec 2026 |
 | U2 | `F0 7E dd 01 ss ss bb pp pp pp ll ll ll aa aa aa cc cc cc tt F7` | Sample Dump header: sample number (0–999), bits, period (rate = 10⁹ ÷ period), length, loop start, loop end, loop type (`7F` = off). Replies WAIT then ACK | ✓ | measured 11 Dec 2026 |
-| U3 | `F0 7E dd 02 kk <120 bytes> cs F7` | Sample Dump data packet, checksum = XOR of `7E dd 02 kk` and the data, masked to 7 bits; each packet ACKed | ✓ | measured |
-| U4 | `F0 7E dd 03 ss ss F7` | Sample Dump request: the unit sends that sample | ✓ | measured |
+| U3 | `F0 7E dd 02 kk <120 bytes> cs F7` | Sample Dump data packet, checksum = XOR of `7E dd 02 kk` and the data, masked to 7 bits; each packet ACKed | ✓ | measured 11 and 14 Dec 2026 |
+| U4 | `F0 7E dd 03 ss ss F7` | Sample Dump request: the unit sends that sample | ✓ | measured 11 and 14 Dec 2026 |
 | U5 | `F0 7E dd 7C/7D/7E/7F pp F7` | WAIT / CANCEL / NAK / ACK | ✓ | code |
 
 ### Universal real-time: MMC (`F0 7F dd 06 cc …`)
@@ -56,8 +56,8 @@ The manual says MMC is always received.
 | E1 | `01` | Parameter Value Edit: `55 01 nn idL idH vL vH … cs` (nn = number of id/value pairs; about 280 IDs: preset, voice, zone, link, master, MIDI globals, multimode, selection) | ✓ | measured 11–14 Dec 2026 |
 | E2 | `02` | Parameter Value Request `55 02 01 idL idH` (reply is an `01`) | ✓ | measured 14 Dec 2026 |
 | E3 | `03` / `04` | parameter min/max/default request / reply | ✓ / reply | code |
-| E4 | `05`–`08` | preset name (ASCII) / request / one character / character request | ✓ | measured |
-| E5 | `09`–`0C` | sample name / request / one character / character request | ✓ | measured |
+| E4 | `05`–`08` | preset name (ASCII) / request / one character / character request | ✓ | measured 11 and 14 Dec 2026 |
+| E5 | `09`–`0C` | sample name / request / one character / character request | ✓ | measured 11 and 14 Dec 2026 |
 | E6 | `0D 01`/`02` | Preset Dump, old format: header (LSB first) then 256-byte packets, checksum = one's complement | ✓ | code |
 | E7 | `0D 03`/`04` | Preset Dump, new format: header with parameter counts, then 244-byte packets, ACK/NAK `7A`/`79` | ✓ | code |
 | E8 | `0E pL pH` | Preset Dump Request | ✓ | code |
@@ -68,7 +68,7 @@ The manual says MMC is always received.
 | E13 | `30`–`34` | new sample zone, get multisample, delete zone, combine, expand | ✓ | code |
 | E14 | `40`, `41`, `42` | new / delete / copy link | ✓ | code |
 | E15 | `50`, `52` | sample erase, sample memory defragment | ✓ | code |
-| E16 | `70`, `71` | preset copy, preset delete | ✓ | measured (`70`) |
+| E16 | `70`, `71` | preset copy, preset delete | ✓ | measured 11 Dec 2026 (`70`) |
 | E17 | `72` / `73` | Multimode Map Dump / Request: per channel preset, volume, pan, submix as 14-bit pairs; 16 or 32 channels | ✓ | code |
 | E18 | `74`, `75`, `76` | erase the RAM bank / all RAM presets / all RAM samples | ✓ | `74` measured 11 and 14 Dec 2026 |
 | E19 | `79`, `7A` | NAK / ACK (new dump format) | ✓ | code |

@@ -29,11 +29,11 @@ No button or switch can be worked over MIDI. Where a setting has a message of it
 | C9 | ACCENT, FLAM, ROLL | writing: edit that property of the steps. Playing: add it while held | none | documented |
 | C10 | PAGE | next page of 16 patterns, steps or bars (12 steps with a triplet time scale). Its colour is the page: red 1, yellow 2, green 3, blue 4. In the Track modes PAGE+(1–16) jumps to a page | none | documented |
 | C11 | FILL | writing: edit the fill. Playing: play the fill next. Track Write: the selected bars play their fill | none | documented |
-| C12 | TAP | writing: enter a step. Playing: play the instrument. Track Write: swap the two views. Held: allows a restore | none | documented; measured Nov 2026 (the restore) |
+| C12 | TAP | writing: enter a step. Playing: play the instrument. Track Write: swap the two views. Held: allows a restore | none | documented; measured 22 Nov 2026 (the restore) |
 | C13 | TONE | the tone of the instrument on C2 (FUNC+TONE: the cymbal's tuning; its CC had no audible effect on a unit). In a menu it sets that menu's value instead | CC, one per voice; see N5 | documented; measured 12 Dec 2026 (the cymbal CC) |
 | C14 | TEMPO | tempo; does nothing while the unit follows an incoming MIDI clock | MIDI clock replaces it | documented |
 | C15 | ACCENT, level and VOLUME knobs | accent strength, levels, output volume; no effect on the state | none | documented |
-| C16 | Rear OUT/THRU switch | must be at OUT for the unit's own messages to leave it | none | documented; measured Nov 2026 |
+| C16 | Rear OUT/THRU switch | must be at OUT for the unit's own messages to leave it | none | documented; measured 22 Nov 2026 |
 
 ## Overview
 
@@ -98,7 +98,7 @@ them apart [inferred: the manual describes one pattern display for both].
 | S28 | `time.held` | 1–4 the time scale, the current one bright; 9–16 the shuffle, the current one bright. Only while TIME is held | hold TIME | time scale (1/16, 1/32, 1/8 triplet, 1/16 triplet), per pattern; shuffle for everything, finer with TONE | documented |
 | S29 | `time.flam-time` | the step buttons as a scale, 10–160 ms | TIME+FLAM | the gap between the two hits of a flam, for everything; finer with TONE | documented |
 | S30 | `time.auto-fill` | the choices dim; FILL flashes while auto-fill is on | TIME+FILL | a fill every 1, 2, 4, 8 or 16 bars; CLEAR = off. Described for the Pattern modes only | documented |
-| S31 | `restore` | TAP and PAGE lit red in the app's picture | remote: restore while TAP is held | a computer overwrites the patterns | measured Nov 2026 (the restore); code (app) (the LEDs) |
+| S31 | `restore` | TAP and PAGE lit red in the app's picture | remote: restore while TAP is held | a computer overwrites the patterns | measured 22 Nov 2026 (the restore); code (app) (the LEDs) |
 | S32 | `bootloader` | in the app's pictures of an update, PAGE blue, then a step button blue as well | power-on: TAP | a computer installs the firmware | code (app) |
 
 ## Moves
@@ -176,7 +176,7 @@ them apart [inferred: the manual describes one pattern display for both].
 | M66 | `stopped.*`, `running.*`, `edit.*` | TIME+FLAM | `time.flam-time` | | CC 17 sets the value | documented; inferred (from `edit.*`) |
 | M67 | `stopped.*`, `running.*`, `edit.*` | TIME+FILL | `time.auto-fill` | stays open when TIME is released | CC 16 sets the value | documented; inferred (from `edit.*`; that it stays open, since FUNC is what leaves it) |
 | M68 | `time.auto-fill` | FUNC | back | | none | documented |
-| M69 | `stopped.*` | remote: restore while TAP is held | `restore` | hold TAP **before** the computer starts, until it has seen it | a sequence; see [midi-undocumented.md](midi-undocumented.md) | measured Nov 2026 |
+| M69 | `stopped.*` | remote: restore while TAP is held | `restore` | hold TAP **before** the computer starts, until it has seen it | a sequence; see [midi-undocumented.md](midi-undocumented.md) | measured 22 Nov 2026 |
 | M70 | `off` | power-on: TAP | `bootloader` | the app asks for TAP with the unit on, then says to switch off and on with TAP **held throughout the installation**, until it says to let go; if it fails, it says to keep holding | none | code (app) |
 | M71 | `bootloader` | power-off | `off` | not during an update | none | inferred |
 
@@ -189,7 +189,7 @@ them apart [inferred: the manual describes one pattern display for both].
 | T3 | Write a fill | `edit.fill` | wait for FILL to blink, press steps; FUNC+FILL 2 s beforehand starts it as a copy of the pattern | documented |
 | T4 | Double a pattern's length with its content | `menu.pattern-length` | PAGE if needed, hold the new last step for 2 s, FUNC | documented |
 | T5 | Join patterns into one | `stopped.pattern-play` | select the range, FUNC+COPY, select **one** pattern, FUNC+PASTE. At most 64 steps (48 for triplets); colour and time scale come from the first | documented |
-| T6 | Write a track | `stopped.track-write` | pick the track with C2, select bars (bars past the end make the track longer), TAP, PAGE to the colour, press the pattern, TAP; then the next bars. FILL on the bars that need it | documented; measured Nov 2026 (bars entered by hand came out in a backup) |
+| T6 | Write a track | `stopped.track-write` | pick the track with C2, select bars (bars past the end make the track longer), TAP, PAGE to the colour, press the pattern, TAP; then the next bars. FILL on the bars that need it | documented; measured 22–23 Nov 2026 (bars entered by hand came out in a backup) |
 | T7 | Clear a track | `menu.track-length` | PAGE to page 1, press 1, FUNC. Bar 1 stays | documented |
 | T8 | Play another track | `stopped.track-play` | stop first: while a track plays, C2 doesn't change it. Turn C2, START/STOP | documented |
 | T9 | Loop part of a track | `running.track-play` | hold the first bar, press the last | documented |
@@ -197,7 +197,7 @@ them apart [inferred: the manual describes one pattern display for both].
 | T11 | Set the MIDI channel | `menu.midi-in` | press 1–16, FUNC. The default is 1, in and out | documented |
 | T12 | See which OS it has | `off` | switch on and watch the LEDs (M1). Cyclone Studio also shows the version | documented; code (app) |
 | T13 | Copy patterns to a second unit | `stopped.pattern-play` | cables both ways, FUNC+COPY on one, FUNC+PASTE on the other. The manual names only patterns 1–16 as the source | documented |
-| T14 | Back up the unit | `stopped.pattern-play` | nothing to press: the request comes from the computer. Rear switch at OUT | measured Nov 2026 |
+| T14 | Back up the unit | `stopped.pattern-play` | nothing to press: the request comes from the computer. Rear switch at OUT | measured 22 Nov 2026 |
 
 ## Take care
 
@@ -209,10 +209,10 @@ don't need it.
 | H1 | M26 | erases a pattern with no question. It works in **PATTERN PLAY too**, though the manual calls that mode safe from editing. CLEAR is also the live mute there, so pressing a pattern while muting looks like the same key press | documented; inferred (the mix-up) |
 | H2 | M23 | in `running.pattern-write` the same CLEAR erases instead of muting. Check the MODE switch before muting live | documented |
 | H3 | M25, M37, M38, M73 | overwrite what is stored: the fill, the paste target with its fill, the pattern, the instrument's steps | documented |
-| H4 | M32, M33, M35, M62 | overwrite, silence or delete bars of the track. A restore can't bring them back (H7), so they must be entered again by hand | documented; measured Nov 2026 (the restore) |
+| H4 | M32, M33, M35, M62 | overwrite, silence or delete bars of the track. A restore can't bring them back (H7), so they must be entered again by hand | documented; measured 22 Nov 2026 (the restore) |
 | H5 | M55, M57, M58 | FUNC, which just leaves every other menu, here applies the kit or clip last tried; holding a slot saves over it | documented |
-| H6 | `restore` | overwrites the patterns in memory. The manual says everything is replaced | documented; measured Nov 2026 (patterns) |
-| H7 | Restoring tracks | the unit takes the patterns and **ignores the tracks**, in any mode, even from its own backup | measured Nov 2026 |
+| H6 | `restore` | overwrites the patterns in memory. The manual says everything is replaced | documented; measured 22 Nov 2026 (patterns) |
+| H7 | Restoring tracks | the unit takes the patterns and **ignores the tracks**, in any mode, even from its own backup | measured 22 Nov 2026 |
 | H8 | `bootloader` | for firmware updates only. What an interrupted update leaves behind isn't known | code (app); inferred |
 | H9 | A muted voice | mutes hold in all modes, so a silent voice may only be muted: FUNC+MIX shows it. A plug in its own output socket silences it in the main mix too | documented |
 | H10 | No MIDI channel set (M60) | the unit ignores notes and CCs but still follows clock, so it looks alive | documented |
@@ -221,7 +221,7 @@ don't need it.
 ## Remote navigation
 
 **No.** Nothing is known that presses a button, turns the MODE switch or reads the LEDs. The unit can be asked about one
-button: a query from the computer reports whether TAP is held [measured Nov 2026;
+button: a query from the computer reports whether TAP is held [measured 22 Nov 2026;
 [midi-undocumented.md](midi-undocumented.md), K4]. So a script must ask a person what MODE is at. Much of what the menus
 set can be done without them, though:
 
@@ -233,7 +233,7 @@ set can be done without them, though:
 | N4 | `time.flam-time`, shuffle in `time.held` | CC 17; CC 18 | documented |
 | N5 | TONE; `menu.nuance`; `menu.inst` | each voice's CCs for tone, nuance shape and amount, and timbre: [midi-documented.md](midi-documented.md), C2 and C3 | documented; measured 12 Dec 2026 (CC 53, the cymbal's tuning, did nothing audible) |
 | N6 | `menu.mix` | a gate/mute CC for each voice, BD to CP: 25, 33, 41, 49, 57, 65, 73, 81, 89. Whether it moves the same mutes as the menu isn't stated | documented |
-| N7 | Copying patterns out, writing patterns | backup (no hands needed) and restore (TAP held by a person) | measured Nov 2026 |
+| N7 | Copying patterns out, writing patterns | backup (no hands needed) and restore (TAP held by a person) | measured 22 Nov 2026 |
 | N8 | Picking a pattern, track, mode or kit; the MIDI channels | **nothing**: program change and song select are ignored | documented |
 
 **For a script or a guide**, to know the state from what a person can see:
@@ -245,7 +245,7 @@ set can be done without them, though:
 | N11 | ACCENT lit = one instrument's accents; ACCENT flashing = the global ones | documented |
 | N12 | PAGE's colour is a page of patterns in stopped Pattern modes, of bars in the Track modes, and of steps in `running.pattern-write` | documented |
 | N13 | **When lost**: press START/STOP until it stops, and set MODE to PATTERN PLAY. In a menu, press FUNC first, but CLEAR in `menu.kits` and `menu.clips` | inferred |
-| N14 | Without an incoming clock the unit sends its own, even when stopped, so clock at its MIDI OUT doesn't mean it is running | measured Nov 2026 |
+| N14 | Without an incoming clock the unit sends its own, even when stopped, so clock at its MIDI OUT doesn't mean it is running | measured 22 Nov 2026 |
 
 ## Open questions
 

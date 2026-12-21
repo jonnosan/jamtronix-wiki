@@ -7,26 +7,26 @@ was read: a service manual exists (listed in [sources.md](sources.md)), but we c
 
 | ID | Item | Value | Tag |
 |---|---|---|---|
-| H1 | CPU | Hitachi H8S/2357 F-ZTAT (HD64F2357F20): H8S/2600 core, on-chip flash, 20 MHz grade, clocked from crystal X1 (marked `D200K0`, read as 20.000 MHz) | measured (markings, 20 Dec 2026); inferred (crystal frequency from its marking) |
+| H1 | CPU | Hitachi H8S/2357 F-ZTAT (HD64F2357F20): H8S/2600 core, on-chip flash, 20 MHz grade, clocked from crystal X1 (marked `D200K0`, read as 20.000 MHz) | measured 20 Dec 2026 (markings); inferred (crystal frequency from its marking) |
 | H2 | Program memory | the CPU's on-chip flash (128 KB on the H8S/2357 F-ZTAT parts) | inferred (no separate program ROM on the board; the size from Hitachi's part range, the hardware manual not read here) |
-| H3 | Sample and setting storage | 1 MB flash, Intel 28F800B5 | measured (marking); inferred (its use) |
-| H4 | Working memory | 2 MB DRAM, OKI MSM5118160D (1M × 16, fast page mode, 60 ns) | measured (marking); documented (OKI datasheet) |
+| H3 | Sample and setting storage | 1 MB flash, Intel 28F800B5 | measured 20 Dec 2026 (marking); inferred (its use) |
+| H4 | Working memory | 2 MB DRAM, OKI MSM5118160D (1M × 16, fast page mode, 60 ns) | measured 20 Dec 2026 (marking); documented (OKI datasheet) |
 | H5 | User wave memory | 896 KB, 24 samples; sampling grades 44.1, 22.05, 11.025 and 5.5125 kHz | documented (owner's manual) |
 | H6 | Polyphony | 6 mono voices at STD grade or lower, 2 at HI; a stereo sample counts as two | documented |
-| H7 | Sound engine | under a soldered shield can on the main board, with its own crystal X2; not seen | measured (the can, 20 Dec 2026) |
-| H8 | Storage | SmartMedia slot, 3.3 V cards only | documented; measured (the socket) |
+| H7 | Sound engine | under a soldered shield can on the main board, with its own crystal X2; not seen | measured 20 Dec 2026 (the can) |
+| H8 | Storage | SmartMedia slot, 3.3 V cards only | documented; measured 20 Dec 2026 (the socket) |
 | H9 | MIDI | MIDI IN only; no OUT or THRU | documented |
 | H10 | Audio | stereo line out, stereo line in, mono mic in (a plug there disables the line input), phones | documented |
 | H11 | Power | Yamaha PA-3B adaptor or 6 × AA; on batteries the backlight stays off | documented |
-| H12 | Backup battery | none fitted. Two empty pads marked BT1 and BT2 sit near the top edge of the main board | measured (20 Dec 2026); inferred (what the pads are for) |
+| H12 | Backup battery | none fitted. Two empty pads marked BT1 and BT2 sit near the top edge of the main board | measured 20 Dec 2026; inferred (what the pads are for) |
 
 ## Boards
 
 | ID | Board | What is on it | Tag |
 |---|---|---|---|
-| B1 | **DM** `XW365` (marked `#A0528`) | the main board: CPU, flash, DRAM, glue logic, the sound engine under its can, SmartMedia socket, power and audio jacks, MIDI IN | measured (20 Dec 2026) |
-| B2 | **PN** `XW366` | the panel board: pad and button contacts with about 16 diodes (DA1–DA16, the key matrix); no ICs on the side seen | measured |
-| B3 | `XW570` | a small board beside the panel board with a row of pins; most likely the display connection | measured (the board); inferred (its role) |
+| B1 | **DM** `XW365` (marked `#A0528`) | the main board: CPU, flash, DRAM, glue logic, the sound engine under its can, SmartMedia socket, power and audio jacks, MIDI IN | measured 20 Dec 2026 |
+| B2 | **PN** `XW366` | the panel board: pad and button contacts with about 16 diodes (DA1–DA16, the key matrix); no ICs on the side seen | measured 20 Dec 2026 |
+| B3 | `XW570` | a small board beside the panel board with a row of pins; most likely the display connection | measured 20 Dec 2026 (the board); inferred (its role) |
 | B4 | ribbon controller | its own part, named in the service manual's disassembly list | reported (the service manual's description) |
 
 The DM board connects to the PN board by three ribbon cables and a bundle of single wires. A copper foil shield,
@@ -38,18 +38,18 @@ All on the DM board. The component side is the one facing the panel.
 
 | ID | Ref | Marking | Role | Tag |
 |---|---|---|---|---|
-| C1 | IC7 | Yamaha label `©2000 YAMAHA XY095E`; under it **HD64F2357F20**, `H8S/2357`, `0A3`, Japan (Hitachi logo) | CPU, with the firmware in its on-chip flash | measured (markings); inferred (firmware location) |
-| C2 | IC16 | Yamaha label `©2000 YAMAHA XY321C0`; under it **E28F800B5B70** (Intel logo, Intel Flash mark) | 8 Mbit (1 MB) Smart 5 boot-block flash: TSOP-48, bottom boot block, 70 ns | measured (markings); documented (Intel datasheet) |
-| C3 | IC13 | **OKI M5118160D-60J**, made in Thailand | 1M × 16 DRAM, 60 ns | measured; documented (OKI datasheet) |
-| C4 | IC17 | Toshiba **VHCT245A** | 8-bit bus transceiver | measured |
-| C5 | IC15 | Toshiba **VHC273** | octal D flip-flop (a latch) | measured |
-| C6 | IC8 | Toshiba **VHC04** | hex inverter | measured |
-| C7 | IC12 | Toshiba **74VHC139** | dual 2-to-4 decoder (address decoding) | measured |
-| C8 | IC21 | Toshiba **VHCT08A** | quad AND gate | measured |
-| C9 | IC20 | **29M33** | most likely a 3.3 V regulator | measured (marking); inferred (role) |
-| C10 | under the can | not seen | the sound engine | measured (the can) |
-| C11 | IC2, IC14 (back of the DM board) | not read | two 20-pin-class SOICs beside the analogue section; converters or analogue parts | measured (the packages); inferred (roles) |
-| C12 | IC18 and one more 8-pin SOIC (back) | not read | small analogue or support parts | measured (the packages) |
+| C1 | IC7 | Yamaha label `©2000 YAMAHA XY095E`; under it **HD64F2357F20**, `H8S/2357`, `0A3`, Japan (Hitachi logo) | CPU, with the firmware in its on-chip flash | measured 20 Dec 2026 (markings); inferred (firmware location) |
+| C2 | IC16 | Yamaha label `©2000 YAMAHA XY321C0`; under it **E28F800B5B70** (Intel logo, Intel Flash mark) | 8 Mbit (1 MB) Smart 5 boot-block flash: TSOP-48, bottom boot block, 70 ns | measured 20 Dec 2026 (markings); documented (Intel datasheet) |
+| C3 | IC13 | **OKI M5118160D-60J**, made in Thailand | 1M × 16 DRAM, 60 ns | measured 20 Dec 2026; documented (OKI datasheet) |
+| C4 | IC17 | Toshiba **VHCT245A** | 8-bit bus transceiver | measured 20 Dec 2026 |
+| C5 | IC15 | Toshiba **VHC273** | octal D flip-flop (a latch) | measured 20 Dec 2026 |
+| C6 | IC8 | Toshiba **VHC04** | hex inverter | measured 20 Dec 2026 |
+| C7 | IC12 | Toshiba **74VHC139** | dual 2-to-4 decoder (address decoding) | measured 20 Dec 2026 |
+| C8 | IC21 | Toshiba **VHCT08A** | quad AND gate | measured 20 Dec 2026 |
+| C9 | IC20 | **29M33** | most likely a 3.3 V regulator | measured 20 Dec 2026 (marking); inferred (role) |
+| C10 | under the can | not seen | the sound engine | measured 20 Dec 2026 (the can) |
+| C11 | IC2, IC14 (back of the DM board) | not read | two 20-pin-class SOICs beside the analogue section; converters or analogue parts | measured 20 Dec 2026 (the packages); inferred (roles) |
+| C12 | IC18 and one more 8-pin SOIC (back) | not read | small analogue or support parts | measured 20 Dec 2026 (the packages) |
 
 Toshiba date codes on the logic run from `0032H` to `0036H`, which reads as weeks 32 to 36 of 2000 (inferred).
 

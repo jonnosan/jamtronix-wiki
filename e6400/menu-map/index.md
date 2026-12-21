@@ -51,8 +51,8 @@ The bottom line holds six labels, F1 to F6. In the labels below, `–` is a blan
 
 In 4.62's menu table (0x46032, 219 records of 18 bytes) the items of a row stand in the order of the screen, F1 first.
 But a row can start anywhere in the table's counting by sixes: in Master, Preset Manage, Sample Manage, Sample Edit
-and the two sequencer screens Utils▲ falls on the fourth to sixth place, yet it is F1 on the screen [code; measured 17
-Dec 2026, but for Sequence Manage]. So count from the module's first item, not in sixes. The main screen's rows,
+and the two sequencer screens Utils▲ falls on the fourth to sixth place, yet it is F1 on the screen [code;
+measured 17 Dec 2026 (but for Sequence Manage)]. So count from the module's first item, not in sixes. The main screen's rows,
 SZone▲ and the Disk rows aren't in the table at all [code].
 
 ## Overview

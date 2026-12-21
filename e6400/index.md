@@ -32,8 +32,8 @@
    protocol are reported by [lentferj/eosed](https://github.com/lentferj/eosed) [reported]. **What this folder adds**
    is the receive side read from the 4.62 firmware: every command the handler accepts, including those no published
    client uses (set LEDs, lock out the local panel, pop up message boxes, draw soft-key labels, draw on the LCD,
-   play notes), the session rules, and timing and lockout notes from driving a Classic unit [code; measured 11–14
-   Dec 2026]. It is very probably also what E-mu's "EOS Link" software sent over SCSI [inferred].
+   play notes), the session rules, and timing and lockout notes from driving a Classic unit
+   [code; measured 11–14 Dec 2026]. It is very probably also what E-mu's "EOS Link" software sent over SCSI [inferred].
 2. **Remote disk commands** on E-mu command bytes `05`–`07` (`F0 18 21 dd 05|06|07 …`): list drives, folders, banks
    and their contents; load a bank, preset, sample or sequence; **save the RAM bank** to disk; audition from disk
    [code; also present in 4.10a].

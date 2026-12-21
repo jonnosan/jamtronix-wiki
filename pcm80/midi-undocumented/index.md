@@ -13,7 +13,7 @@ read from the code of OS 1.10. **None of the commands has been tried on a unit.*
 - **A small text monitor** answers over SysEx: help, build date, memory dump; it can't write [code].
 - **The host ROM is 16-bit x86, not 68000.** The reset vector decodes as `JMP C000:0000` and the whole image decompiles as
   8086-family (NEC V40) code. This is the key to reading any of the rest [code].
-- **The ROM 8-bit checksum is 0**: a hand-built EPROM must carry a corrected final byte to pass the power-on test [measured].
+- **The ROM 8-bit checksum is 0**: a hand-built EPROM must carry a corrected final byte to pass the power-on test [code].
 
 ## Messages
 

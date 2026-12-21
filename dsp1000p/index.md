@@ -25,11 +25,11 @@
 1. **An undocumented SysEx command set** the manual's chart denies (it marks SysEx ✕ both ways): frame
    `F0 00 20 32 dd 07 cc F7`, model byte `07`, and four commands — `40` identify, `44` read the two level
    meters live, `45` read the state flags, `4F` **dump the whole unit on request** [code]. `dd` low nibble is
-   the channel − 1, bit 5 = any channel, bit 6 = any model, so `7F` addresses any unit [code; the four replies measured].
-   With the unit's MIDI channel set to `-`, it answers no SysEx at all [measured].
+   the channel − 1, bit 5 = any channel, bit 6 = any model, so `7F` addresses any unit [code; measured 19 Dec 2026 (the four replies)].
+   With the unit's MIDI channel set to `-`, it answers no SysEx at all [measured 19 Dec 2026].
 2. **`4F` is a whole-unit backup with no panel action**: it sends the 1 KB EEPROM (all 100 presets and the
    settings) as 147 blocks of 7 bytes packed into 8 (a continuous MSB-first bitstream), ending in the ASCII
-   marker `AllOK` [code; measured: 1,184 bytes ending `AllOK`].
+   marker `AllOK` [code; measured 19 Dec 2026 (1,184 bytes ending `AllOK`)].
 3. **`44` reads the two level meters** — the DSP words at 0xFA and 0xFB, the same two values that drive
    the front-panel L/R LED ladders [code]. Every DSP program meters its **inputs**, not
    its outputs [code].
@@ -50,11 +50,11 @@
    RAM: the full panel state (the 2½-digit number, both L/R ladders and the button LEDs) is a 16-byte buffer,
    and the key state is a 2-byte latch (every key code is in [hardware.md](hardware.md#keys)). Reaching them
    needs custom firmware [code; inferred]: on [firmware 2.0](firmware-2.0.md#a-remote-panel-through-the-monitor) the
-   monitor reads the display and presses keys through them [measured].
+   monitor reads the display and presses keys through them [measured 19 Dec 2026].
 8. **Every panel parameter's DSP address is in the firmware's tables**, for all 32 effects: one routine per
    effect and parameter writes known DSP parameter words. The delay time is decoded in full: a length in
    **samples at 46.875 kHz** (12 MHz / 256) at DSP addresses `0x4B` (left) / `0x4C` (right), with a short gain
-   dip around each change [code; the sample rate measured: delays set from it time to within 0.5 ms on the unit].
+   dip around each change [code; measured 19 Dec 2026 (the sample rate: delays set from it time to within 0.5 ms on the unit)].
    That is what [firmware 2.0](firmware-2.0.md)'s tempo sync writes.
 9. **What the six DSP programs do, and every parameter's value** [code; reverb times also checked on an emulator]: 14-comb
    reverbs with a gate in every one; a delay family whose Delay/Echo difference is a straight vs crossed feedback
@@ -67,7 +67,7 @@
 11. **Custom firmware works**: [firmware 2.0](firmware-2.0.md) adds MIDI-clock sync of every delay time and LFO
    rate, freeze on CC 64, tempo by CC 31 and by tapping, half / double time, a SysEx monitor and a meter stream,
    in that free space and in zero words the DSP-program loaders can make instead of read. Burned and tested on a
-   unit [measured].
+   unit [measured 19 Dec 2026].
 
 ## Sources
 

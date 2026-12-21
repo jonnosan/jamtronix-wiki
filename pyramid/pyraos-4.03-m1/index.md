@@ -32,17 +32,17 @@ Built off line, then flashed and exercised on one MK1. The unit runs 4.03-M1 wit
 
 | ID | Item | Result | Tag |
 |---|---|---|---|
-| T1 | Flashed by Squarp's own SD update path | stock 4.03 on the card was replaced by the 4.03-M1 image (power on holding the menu encoder); the unit booted | measured, 17 Dec 2026 |
-| T2 | The boot loader does not validate the app | it booted an image whose app was spliced and extended, so there is no CRC or signature rejection (a `VERSION` check exists, our image passed it) | measured, 17 Dec 2026 |
-| T3 | PEEK | reading 16 bytes at the blob's base returned the added code byte for byte; reads across RAM, flash and the display framebuffer all answered | measured, 17 Dec 2026 |
-| T4 | POKE | wrote a byte to the patch's own flags cell and read it back, then cleared it | measured, 17 Dec 2026 |
-| T5 | CALL | calling the hardware-version routine returned its result (`0x84`), matching that routine's own pointer chain read by PEEK | measured, 17 Dec 2026 |
-| T6 | SET_FLAGS and the tees | the flags byte wrote and read back; with both tees on and the unit idle, nothing spurious was emitted (the tees are dormant until a key or an SD write happens) | measured, 17 Dec 2026 |
-| T7 | Remote panel | with KEY_DUP on, every panel control was pressed and its code captured; driving those codes back by CALL into the dispatcher switched modes, selected a sequence by a held chord, and ran the transport, each confirmed by reading the screen | measured, 17 Dec 2026 |
-| T8 | Inject reach | buttons, pads, the transport cluster and held chords inject fully; **encoder turns do not** — the UI reads the encoder's position from a counter the injected dispatch event doesn't touch, so menus and values that need the DATA encoder can't be driven yet | measured, 17 Dec 2026 |
-| T9 | Screen read | the 1 KB framebuffer read by PEEK renders the live display; a diff of two reads catches any change | measured, 17 Dec 2026 |
-| T10 | In-firmware flash read | `0x08000000` returned a real Cortex-M vector table, so read-out protection does not block reads from running code; the 64 KB boot loader (Boot7 V1.32, holding the SD updater) was read this way | measured, 17 Dec 2026 |
-| T11 | SD_DUP | **not usable as built** (T14): it emits a truncated SysEx on a multi-KB save, which can stall a MIDI host. KEY_DUP, PEEK, POKE and CALL are bounded and safe | measured, 17 Dec 2026 |
+| T1 | Flashed by Squarp's own SD update path | stock 4.03 on the card was replaced by the 4.03-M1 image (power on holding the menu encoder); the unit booted | measured 17 Dec 2026 |
+| T2 | The boot loader does not validate the app | it booted an image whose app was spliced and extended, so there is no CRC or signature rejection (a `VERSION` check exists, our image passed it) | measured 17 Dec 2026 |
+| T3 | PEEK | reading 16 bytes at the blob's base returned the added code byte for byte; reads across RAM, flash and the display framebuffer all answered | measured 17 Dec 2026 |
+| T4 | POKE | wrote a byte to the patch's own flags cell and read it back, then cleared it | measured 17 Dec 2026 |
+| T5 | CALL | calling the hardware-version routine returned its result (`0x84`), matching that routine's own pointer chain read by PEEK | measured 17 Dec 2026 |
+| T6 | SET_FLAGS and the tees | the flags byte wrote and read back; with both tees on and the unit idle, nothing spurious was emitted (the tees are dormant until a key or an SD write happens) | measured 17 Dec 2026 |
+| T7 | Remote panel | with KEY_DUP on, every panel control was pressed and its code captured; driving those codes back by CALL into the dispatcher switched modes, selected a sequence by a held chord, and ran the transport, each confirmed by reading the screen | measured 17 Dec 2026 |
+| T8 | Inject reach | buttons, pads, the transport cluster and held chords inject fully; **encoder turns do not** — the UI reads the encoder's position from a counter the injected dispatch event doesn't touch, so menus and values that need the DATA encoder can't be driven yet | measured 17 Dec 2026 |
+| T9 | Screen read | the 1 KB framebuffer read by PEEK renders the live display; a diff of two reads catches any change | measured 17 Dec 2026 |
+| T10 | In-firmware flash read | `0x08000000` returned a real Cortex-M vector table, so read-out protection does not block reads from running code; the 64 KB boot loader (Boot7 V1.32, holding the SD updater) was read this way | measured 17 Dec 2026 |
+| T11 | SD_DUP | **not usable as built** (T14): it emits a truncated SysEx on a multi-KB save, which can stall a MIDI host. KEY_DUP, PEEK, POKE and CALL are bounded and safe | measured 17 Dec 2026 |
 | T12 | Off line | the image was built, disassembled instruction by instruction, and run in an emulator before it was flashed: the splice feeds the monitor and passes ordinary MIDI through unchanged; a byte diff against stock is exactly the four 4-byte splices plus the appended block (no existing code moved) | code (emulated) |
 
 **Flash at your own risk**, and keep your stock `PyraOs.bin`: it is your way back (T1, [Installing](#installing)).
@@ -54,7 +54,7 @@ dormant until used. The monitor does not write flash.
 4.03-M1 does not change any version text, so INFO > PYRAOS VERSION and the start-up splash still read **4.03**
 (deliberately — it isn't a Squarp build). Confirm the patch over MIDI instead: PEEK 16 bytes at the blob base
 **`0x0809B000`** and the first bytes are the added code's entry (`c0 b2 01 b5 …`). Stock 4.03 has only erased
-flash (`0xFF`) there and answers nothing. [code; measured, 17 Dec 2026]
+flash (`0xFF`) there and answers nothing. [code; measured 17 Dec 2026]
 
 ## Installing
 
@@ -81,23 +81,23 @@ results, tee payloads) travel as **two 7-bit bytes each, high nibble first**, so
 
 | Dir | Op | Message | Payload | Tag |
 |---|---|---|---|---|
-| H→P | `0x10` | **SET_FLAGS** | one byte: bit0 KEY_DUP, bit1 SD_DUP (writes the flags cell) | measured |
-| H→P | `0x50` | **PEEK** | address (5 septets) + length (2 septets), length **capped at 16**; device replies `0x51` | measured |
-| P→H | `0x51` | **PEEK_DATA** | the requested bytes, two nibbles each | measured |
-| H→P | `0x52` | **POKE** | address (5 septets) + length (2 septets) + the bytes, two nibbles each. **Writes any address** (RAM or memory-mapped); no floor | measured |
-| H→P | `0x54` | **CALL** | target (5) + arg0 (5) + arg1 (5 septets); the routine is run as `r0 = f(arg0, arg1)` and the device replies `0x55` | measured |
-| P→H | `0x55` | **CALL_RESULT** | `r0`, as eight nibbles most-significant first | measured |
-| P→H | `0x21` | **KEY_EVENT** (while KEY_DUP) | the panel event's `type` and `code`, two nibbles each | measured |
-| P→H | `0x41` | **FILE_DATA** (while SD_DUP) | up to 30 bytes of one SD write, two nibbles each | measured |
+| H→P | `0x10` | **SET_FLAGS** | one byte: bit0 KEY_DUP, bit1 SD_DUP (writes the flags cell) | measured 17 Dec 2026 |
+| H→P | `0x50` | **PEEK** | address (5 septets) + length (2 septets), length **capped at 16**; device replies `0x51` | measured 17 Dec 2026 |
+| P→H | `0x51` | **PEEK_DATA** | the requested bytes, two nibbles each | measured 17 Dec 2026 |
+| H→P | `0x52` | **POKE** | address (5 septets) + length (2 septets) + the bytes, two nibbles each. **Writes any address** (RAM or memory-mapped); no floor | measured 17 Dec 2026 |
+| H→P | `0x54` | **CALL** | target (5) + arg0 (5) + arg1 (5 septets); the routine is run as `r0 = f(arg0, arg1)` and the device replies `0x55` | measured 17 Dec 2026 |
+| P→H | `0x55` | **CALL_RESULT** | `r0`, as eight nibbles most-significant first | measured 17 Dec 2026 |
+| P→H | `0x21` | **KEY_EVENT** (while KEY_DUP) | the panel event's `type` and `code`, two nibbles each | measured 17 Dec 2026 |
+| P→H | `0x41` | **FILE_DATA** (while SD_DUP) | up to 30 bytes of one SD write, two nibbles each | measured 17 Dec 2026 |
 
 Notes:
 
 - **KEY_INJECT is CALL.** There is no separate inject op: inject a panel key by CALL-ing the panel-key dispatcher
   `0x0802C7E8` with `arg0 = type`, `arg1 = code` (the codes are in [midi-undocumented.md](midi-undocumented.md),
   "Panel key codes"). A press then a release is a tap; hold a modifier (press with no release), tap a pad, then
-  release the modifier for a chord. [measured]
+  release the modifier for a chord. [measured 17 Dec 2026]
 - **Screen-read is PEEK.** PEEK the 1 KB framebuffer at **`0x1000C7DC`** (128×64, one bit per pixel, column-major:
-  byte `x*8 + (y>>3)`, bit `y&7`). PEEK caps a reply at 16 bytes, so a full screen is 64 requests. [measured]
+  byte `x*8 + (y>>3)`, bit `y&7`). PEEK caps a reply at 16 bytes, so a full screen is 64 requests. [measured 17 Dec 2026]
 - The two P→H families are emitted **only while their flag is set** — they are tees, not replies to a request.
 - Keep each request small and the transport stopped: the MIDI-A emit ring is 128 bytes and clears on overflow
   (T14), so a reply that shares the port with clock or notes can be lost.
@@ -166,7 +166,7 @@ MIDI. **It is not usable as built** (T11): a multi-KB save overflows the 128-byt
 mid-frame and emits an `F0 …` with no `F7`**. A MIDI host or interface waiting for a complete SysEx can stall on
 that truncated frame until it is reset. The veneer caps each burst at 30 bytes but does not frame it as a complete,
 ring-bounded SysEx, and does not throttle to the drain rate; a v2 must do both. Until then, leave SD_DUP off.
-[measured, 17 Dec 2026]
+[measured 17 Dec 2026]
 
 ## What changes against stock 4.03
 

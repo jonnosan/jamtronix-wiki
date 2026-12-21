@@ -49,7 +49,7 @@ or formats a floppy [code].
 
 | ID | Step | What happens | Tag |
 |---|---|---|---|
-| B1 | Power on | latches, MFP and LCD set up; "E-mu boot v2.0a" | code; measured (seen on the unit's power-on screen, by 15 Dec 2026) |
+| B1 | Power on | latches, MFP and LCD set up; "E-mu boot v2.0a" | code; measured 15 Dec 2026 (seen on the unit's power-on screen) |
 | B2 | Keys held at power-on | read once from the scanner. Only the debug-monitor combinations below count; **anything else, ENTER included, is ignored** | code |
 | B3 | Self-tests | Scanner (a K-chip register reads back), Serial (the MIDI SCC answers: reset, write and read back 0xAA), Jack Detect and Floppy (both always pass). Each pass lights another LED. A failure asks to continue: **ENTER continues, EXIT hangs**. In every boot prompt only ENTER and EXIT count | code |
 | B4 | Floppy check | reads sector 0. Only magic `0x12345678` counts; no disk, or a DOS or bank floppy, is ignored. If found: shows the image's name and asks to update the flash (see [Firmware update](#firmware-update)) | code |

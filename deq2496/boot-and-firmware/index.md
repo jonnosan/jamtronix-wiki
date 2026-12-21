@@ -35,7 +35,7 @@ full (2.5 `0xBA1C`). Every edit-buffer request saves too; COMPARE and auto-EQ pa
 stamped slot is read back (2.5 `0xB848`). So settings changed over MIDI survive power-off without a preset
 [code; measured 15 Dec 2026: settings intact after a power cycle].
 
-**Power cycling in a signal chain** [measured, a steady 1 kHz tone through the unit]: switching off leaves a **3 ms
+**Power cycling in a signal chain** [measured 15 Dec 2026 (a steady 1 kHz tone through the unit)]: switching off leaves a **3 ms
 gap** (the signal falls by about 50 dB) while the relays change over to the hard bypass, which then passes the
 signal 0.2 dB louder than the processed path; switching on leaves a **2.5 ms gap** as processing takes over again.
 No click either way.

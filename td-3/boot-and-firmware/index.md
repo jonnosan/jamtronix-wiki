@@ -5,8 +5,8 @@
 | ID | Item | Value | Tag |
 |---|---|---|---|
 | W1 | Releases | 1.1.1 (Apr 2019), 1.2.1, 1.2.3, 1.2.4, 1.2.5, 1.2.6 (Mar 2020), 1.3.7 (Mar 2021) | reported (the maker's cloud listing, via [utajum/SynthHUB](https://github.com/utajum/SynthHUB)) |
-| W2 | Distribution | `.syx` files in Music Tribe's public download bucket; Behringer's SynthTribe app fetches and sends them | measured (the files download without a login); reported |
-| W3 | Model code | `P0DTD`, in the update header and in the `04` reply | code; measured |
+| W2 | Distribution | `.syx` files in Music Tribe's public download bucket; Behringer's SynthTribe app fetches and sends them | code (the files download without a login); reported |
+| W3 | Model code | `P0DTD`, in the update header and in the `04` reply | code; measured 15 Dec 2026 |
 
 ### The update file
 

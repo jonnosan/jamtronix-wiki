@@ -55,8 +55,8 @@ per-model differences in tables. Models read so far: **volca bass** and **volca 
   motion lanes. The bass layout decodes the eight factory patterns in its image; the beats layout was exercised
   by running the firmware's own routines in a CPU emulator. (code)
 - Firmware is delivered as **audio played into SYNC IN**: one square-wave cycle per bit, `KORG SYSTEM FILE`
-  packets with data, fill and CRC-footer packet types. The receiver is part of the application. (measured from the
-  maker's files; code)
+  packets with data, fill and CRC-footer packet types. The receiver is part of the application. (code, from the
+  maker's files)
 - The SYNC input has exactly three uses (step clock, update receiver, factory self-test), and there is **no remote
   front panel**: no screen read (the display is LEDs) and no key injection, except inside the bass's factory test,
   which takes four step messages ([menu-map.md](menu-map.md), N4). (code)

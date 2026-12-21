@@ -50,7 +50,7 @@ stateDiagram-v2
 
 | ID | State | You see | Path | Set here | Tag |
 |---|---|---|---|---|---|
-| S1 | `play.bank` | the bank number (`BANKnn` when the Globals preset-name display is off), with the active preset's LED lit: green active, amber edited, off bypassed | (home) | every knob; the machine (TYPE turn); the preset (VALUE turn, footswitches) | documented; measured (`BANKnn`, 30 Nov 2026) |
+| S1 | `play.bank` | the bank number (`BANKnn` when the Globals preset-name display is off), with the active preset's LED lit: green active, amber edited, off bypassed | (home) | every knob; the machine (TYPE turn); the preset (VALUE turn, footswitches) | documented; measured 30 Nov 2026 (`BANKnn`) |
 | S2 | `play.name` | the preset's name (6 characters, or scrolled, per the Globals setting) | TYPE push | as `play.bank` | documented |
 | S3 | `play.time` | the decay time | TYPE push x2 | as `play.bank`; VALUE turn fine-tunes the decay | documented |
 
@@ -68,7 +68,7 @@ stateDiagram-v2
 
 | ID | State | You see | Path | Set here | Tag |
 |---|---|---|---|---|---|
-| S9 | `globals.list` | the name of a global | VALUE hold | which global (VALUE turn): bypass mode, MIDI channel, MIDI CCs (`MIDICT`), MIDI patch change (`MIDIPA`), MIDI through, bank scroll limit, EXP mode, dry signal, spillover, preset names (`NAMES`), preset dump, and last `MIDIST` (not in the manual) | documented; measured (the quoted labels, 30 Nov 2026) |
+| S9 | `globals.list` | the name of a global | VALUE hold | which global (VALUE turn): bypass mode, MIDI channel, MIDI CCs (`MIDICT`), MIDI patch change (`MIDIPA`), MIDI through, bank scroll limit, EXP mode, dry signal, spillover, preset names (`NAMES`), preset dump, and last `MIDIST` (not in the manual) | documented; measured 30 Nov 2026 (the quoted labels) |
 | S10 | `globals.edit` | the value | VALUE hold, VALUE push | the value (VALUE turn): TRUE or BUFFERED bypass; CH 1–16; ON/OFF; THRU/MERGE/OFF; BNK 1–99; PEDAL/TAP/BANK/PRESET; NORMAL/KILL; OFF/ON; OFF/ON/SCROLL; preset dump EXIT, ALL or one preset 0A–99C (sends at once) | documented; inferred (that a push opens the value, as in PARAMS) |
 
 ### Saving, power-on and service

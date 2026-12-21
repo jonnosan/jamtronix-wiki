@@ -9,7 +9,7 @@ Everything the firmware accepts or sends that no maker's document for this devic
 
 | ID | Point | Tag |
 |---|---|---|
-| X1 | The unit has no MIDI OUT socket and no unpopulated one on the main board, so no reply, dump or screen read can come back over MIDI | documented (ports); measured (board, 20 Dec 2026) |
+| X1 | The unit has no MIDI OUT socket and no unpopulated one on the main board, so no reply, dump or screen read can come back over MIDI | documented (ports); measured 20 Dec 2026 (board) |
 | X2 | SysEx is marked ✕ received. Without the firmware we can't say whether some message is accepted anyway; the chart's other columns don't hint at one | documented; inferred |
 | X3 | No firmware update arrives over MIDI (see [boot-and-firmware.md](boot-and-firmware.md#firmware-update)) | inferred |
 

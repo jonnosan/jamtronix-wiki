@@ -48,7 +48,7 @@ messages are in [midi-documented.md](midi-documented.md), "Where the unit differ
 
 | ID | Note | Tag |
 |---|---|---|
-| T1 | **One Cursor button is enough.** The Orbit has two cursor buttons, the protocol one (s = 4); either moves the cursor to the next field. Pages are chosen by putting the cursor on the page title and turning the wheel; values by putting it on the value and turning the wheel. So R2 with s = 4, 3 and 5 reaches every field of the Master and Edit menus | documented (the manual's cursor controls); measured (wrap) |
+| T1 | **One Cursor button is enough.** The Orbit has two cursor buttons, the protocol one (s = 4); either moves the cursor to the next field. Pages are chosen by putting the cursor on the page title and turning the wheel; values by putting it on the value and turning the wheel. So R2 with s = 4, 3 and 5 reaches every field of the Master and Edit menus | documented (the manual's cursor controls); measured 10 Dec 2026 (wrap) |
 | T2 | "Cursor back" can be faked by pressing forward until R1's cursor byte shows the previous field | inferred |
 | T3 | Lost over SysEx: holding a cursor while turning the wheel (a remote press is press-and-release), the Beats button, and two-button chords | code |
 | T4 | **The Beats screen can't be reached remotely.** Only the physical Master + Edit chord opens or closes it (the button-scan routine detects it, 0x6B60 → 0x6C7E sets panel mode 5); R2 calls single-button handlers and bypasses that check, and nothing else sets mode 5. On the Beats screen, Master and Edit alone do nothing (their handlers are a bare `rts`) | code |

@@ -24,22 +24,22 @@
 1. **The full SysEx command set**, read from the firmware's dispatch: the commands [others had already published](https://303patterns.com/td3-midi.html)
    (identity, version, settings, pattern read and write) and **ten undocumented ones**, including a **pitch-CV
    calibration mode** (`03 10` + `0D`), an **operation-mode query** (`02`), test-mode LED patterns, a DIN loop-back
-   test and a factory-jig command [code; the calibration mode and the mode query measured].
+   test and a factory-jig command [code; measured 15 Dec 2026 (the calibration mode and the mode query)].
 2. **`58` overwrites all 64 patterns with random ones**, with no confirmation [code]. Don't send it.
 3. **`03 30` reboots the unit into its firmware loader, and is accepted with any Behringer model bytes** in the
    header, not only the TD-3's. Every Behringer update file starts with `03 30`, so sending *another* Behringer
    product's update file to a TD-3 would put it into update mode [code].
-4. **The TD-3 is a two-way USB–DIN MIDI bridge**: everything arriving at DIN IN is copied to USB [measured] and to
+4. **The TD-3 is a two-way USB–DIN MIDI bridge**: everything arriving at DIN IN is copied to USB [measured 15 Dec 2026] and to
    DIN OUT as a soft THRU [code], and USB messages it doesn't consume are passed out of DIN [code].
 5. **Song Position Pointer is ignored** [code]; Start, Continue, Stop and clock are acted on only from the
-   selected clock source [code], and it follows DIN Start and clock in time [measured].
+   selected clock source [code], and it follows DIN Start and clock in time [measured 15 Dec 2026].
 6. **Accent over MIDI is velocity above a threshold** (strictly greater; factory threshold 96) [code; heard on a
    unit]. Its own sequencer sends velocity 80, or 112 for accented steps, and a slide as overlapping notes
-   [measured].
+   [measured 15 Dec 2026].
 7. **The firmware read-protects its own flash at every start-up** (protection level 1), so the loader can't be
    read out with a debugger [code].
 8. **A probe session can leave the sequencer dead until power-off**: after test mode and calibration mode the
-   unit would not start from MIDI or from its own START key until power-cycled [measured].
+   unit would not start from MIDI or from its own START key until power-cycled [measured 15 Dec 2026].
 9. **Choosing A or B doesn't load that pattern for editing.** Stopped, with 1A chosen, pressing B and then editing works on
    1A's notes and stores them over 1B; pressing 1–8 again first avoids it ([menu-map.md](menu-map.md), H10) [code].
 

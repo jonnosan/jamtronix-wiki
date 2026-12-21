@@ -17,12 +17,12 @@ Facts read from code and then confirmed on a unit are tagged `measured`; the res
 |---|---|---|
 | X1 | The SysEx parser accepts two headers: Alesis SR18 **and Akai XR20** | code |
 | X2 | Six command bytes are accepted; **two (`02`, `07`) are an undocumented parameter interface** | code |
-| X3 | **`07` `SYX_CMD_CONTROL_BATCH`**: set properties by ID, in batches; **not gated** on anything | **measured** 15 Dec 2026 |
+| X3 | **`07` `SYX_CMD_CONTROL_BATCH`**: set properties by ID, in batches; **not gated** on anything | **measured 15 Dec 2026** |
 | X4 | **`02`**: the same, streaming (applied every 4 bytes, before `F7`); not gated | code |
-| X5 | `04`, `05`, `06`: the backup's header, data packets and end; **gated on RESTORE mode** | **measured** 15 Dec 2026 |
+| X5 | `04`, `05`, `06`: the backup's header, data packets and end; **gated on RESTORE mode** | **measured 15 Dec 2026** |
 | X6 | **No read command of any kind**: nothing replies with memory or parameters | code |
 | X7 | `03`, the firmware-update command, is **not** accepted by the running application | code |
-| X8 | **63 property IDs are known**, so the effects, the per-pad mix and the setup menus can all be set remotely — none of which the manual offers | **measured** 15 Dec 2026 |
+| X8 | **63 property IDs are known**, so the effects, the per-pad mix and the setup menus can all be set remotely — none of which the manual offers | **measured 15 Dec 2026** |
 | X9 | **No remote front panel**: no message injects a key, and nothing transmits the display | code |
 | X10 | **The backup dump has no MIDI trigger**: only the System Setup page starts it | code |
 | X11 | **Hidden effect-edit pages** (reverb, compressor, EQ) send a `07` batch of their effect's properties; unreachable in this build | code |
@@ -74,7 +74,7 @@ F0 00 00 0E 2D 07   [ 02 <id> <v0> <v1> <v2> ] [ 02 … ] …   F7
 | B3 | `<id>` is bounds-checked (image 0x0D08C); an out-of-range id is **skipped and the batch carries on** | code |
 | B4 | Value = `v0 \| (v1 << 7) \| (v2 << 14)`, 21 bits, least significant first, **sign-extended** (so negative values work for pan, tuning and dB) | code |
 | B5 | Each record goes to the setter (image 0x0D12C), which calls the property's handler and raises a change notification. **No reply, ever** | code |
-| B6 | **Nothing set this way is saved.** A power cycle reverts it; only the panel's own save makes a setting persist | **measured** 15 Dec 2026 |
+| B6 | **Nothing set this way is saved.** A power cycle reverts it; only the panel's own save makes a setting persist | **measured 15 Dec 2026** |
 
 **How it was proven.** `SETUP_MIDI_THRU` (`0x3B`) was chosen because its effect is observable over MIDI alone:
 with MIDITHRU on, a note sent to MIDI IN is echoed from MIDI OUT. `02 3B 00 00 00` stopped the echo and
@@ -109,8 +109,8 @@ told apart by the handler field, a real function address for a property and a sm
 
 | ID | Finding | Tag |
 |---|---|---|
-| S1 | **`PROGRAM_MIXDEST` (`0x30`) is the Main/Aux output routing**, and the stored values are **0-based: 0 = Main, 1 = Aux**, where the panel uses the number buttons 1 and 2 (the page shows `MAIN` or `AUX`) | **measured** 15 Dec 2026 |
-| S2 | `PROGRAM_PAD` (`0x26`) selects which pad the other `PROGRAM_*` writes apply to | **measured** 15 Dec 2026 |
+| S1 | **`PROGRAM_MIXDEST` (`0x30`) is the Main/Aux output routing**, and the stored values are **0-based: 0 = Main, 1 = Aux**, where the panel uses the number buttons 1 and 2 (the page shows `MAIN` or `AUX`) | **measured 15 Dec 2026** |
+| S2 | `PROGRAM_PAD` (`0x26`) selects which pad the other `PROGRAM_*` writes apply to | **measured 15 Dec 2026** |
 | S3 | **Each `PROGRAM_*` handler writes one byte of the current pad's voice record**: MIXLVL `+0x9`, MIXPAN `+0xA`, AMPLATK `+0xB`, AMPLDCY `+0xC`, AMPLREL `+0xD`, TUNE `+0xE`, FILTFREQ `+0xF`, ASNMODE `+0x10`, MIXDEST `+0x11`, MIXEQ `+0x12`, MIXFXLVL `+0x13`. These are the fields the drum-kit file stores, so its value ranges apply ([boot-and-firmware.md](boot-and-firmware.md)) | code |
 | S4 | `PROGRAM_TUNE`'s handler clamps to −12…+12 semitones; `PROGRAM_MIXDEST`'s (runtime 0xC0DE) stores the value as a raw byte with **no range check** | code |
 | S5 | **There is no MIDI-channel property.** `SETUP_MIDI_*` is exactly CLOCKIN, CLOCKOUT, THRU and PGMCHANGE, and no channel property exists anywhere in the image, so the per-layer channels **cannot be set this way** — only from the panel, or through a restore of a built setup ([boot-and-firmware.md](boot-and-firmware.md)) | code |

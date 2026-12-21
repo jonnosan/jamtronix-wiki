@@ -9,7 +9,7 @@ function writes its payload to the on-chip flash.
 |---|---|---|---|
 | B1 | Container | 256-byte ASCII header, then the payload | code |
 | B2 | Header | the magic `KORG SYSTEM FILE`, a product name, `SYSTEM`, a version field (`00 00 01 04` for 1.04) and the three-byte model ID `00 01 1A` (the same bytes as the SysEx header) | code |
-| B3 | Payload | 256 KB — the H8S on-chip flash, vectors at offset 0, code from `0x210`; **not encrypted or compressed** | measured (entropy ≈ 6.9 bits/byte); code |
+| B3 | Payload | 256 KB — the H8S on-chip flash, vectors at offset 0, code from `0x210`; **not encrypted or compressed** | code (entropy ≈ 6.9 bits/byte) |
 
 ## Boot sequence
 

@@ -42,15 +42,15 @@ reflashes at any time (see [Installing](#installing)).
 
 | ID | Item | Result | Tag |
 |---|---|---|---|
-| T1 | Flashed by the stock update path | the V2.07 `.syx` was accepted on the boot loader's hold-REC download path exactly like a stock update, and the unit booted it | measured |
-| T2 | ping | a stock unit never answers; V2.07 replies with a monitor id (revision `0x01`, signature `'M'` = `0x4D`) | measured |
-| T3 | peek | reads of SDRAM, L1 and the memory-mapped flash all returned the expected bytes (the app region of flash read back byte-for-byte against the decoded image) | measured |
-| T4 | poke | wrote and read back SDRAM bytes; a poked layer-channel byte changed MIDI reception at once (below) | measured |
-| T5 | call | calling firmware routines returned their result in D0; used to drive the setup-save and the reflash/reboot helpers below | measured |
-| T6 | Channel set | a guest layer's receive channel set over MIDI, with nobody at the panel, and made to survive a power-cycle | measured |
-| T7 | Reflash over MIDI | one app flash sector reprogrammed over MIDI from normal running mode (no keys held), read back and verified, and the unit rebooted onto the new build by the watchdog — fully hands-free | measured |
+| T1 | Flashed by the stock update path | the V2.07 `.syx` was accepted on the boot loader's hold-REC download path exactly like a stock update, and the unit booted it | measured 18 Dec 2026 |
+| T2 | ping | a stock unit never answers; V2.07 replies with a monitor id (revision `0x01`, signature `'M'` = `0x4D`) | measured 18 Dec 2026 |
+| T3 | peek | reads of SDRAM, L1 and the memory-mapped flash all returned the expected bytes (the app region of flash read back byte-for-byte against the decoded image) | measured 18 Dec 2026 |
+| T4 | poke | wrote and read back SDRAM bytes; a poked layer-channel byte changed MIDI reception at once (below) | measured 18 Dec 2026 |
+| T5 | call | calling firmware routines returned their result in D0; used to drive the setup-save and the reflash/reboot helpers below | measured 18 Dec 2026 |
+| T6 | Channel set | a guest layer's receive channel set over MIDI, with nobody at the panel, and made to survive a power-cycle | measured 18 Dec 2026 |
+| T7 | Reflash over MIDI | one app flash sector reprogrammed over MIDI from normal running mode (no keys held), read back and verified, and the unit rebooted onto the new build by the watchdog — fully hands-free | measured 18 Dec 2026 |
 | T8 | Off line | the monitor was assembled, disassembled, and run in a Blackfin simulator before it was flashed; the flash writer was proven against a simulated AMD/Spansion NOR before any hardware | code (simulated) |
-| T9 | Sound-ROM write on the unit | 128 KB sectors rewritten by an on-unit read-modify-write and checked by hash: 57 sectors (a 106-sample bank and 88 keymaps) in 81 minutes over DIN, and the whole 32 MB sound ROM compared with a dump in 27 s ([below](#operating-a-unit-remotely)) | measured 19-20 Dec 2026 |
+| T9 | Sound-ROM write on the unit | 128 KB sectors rewritten by an on-unit read-modify-write and checked by hash: 57 sectors (a 106-sample bank and 88 keymaps) in 81 minutes over DIN, and the whole 32 MB sound ROM compared with a dump in 27 s ([below](#operating-a-unit-remotely)) | measured 19–20 Dec 2026 |
 | T10 | User memory written directly | a restore image (patterns, songs, Drum Sets, setup) written into the serial flash with no RESTORE mode at the panel; it mounted at the next boot with every block kept | measured 19 Dec 2026 |
 | T11 | Remote panel | screen text read, keys pressed, and a song played from the top on the unit's own tempo, with nobody at the unit | measured 19 Dec 2026 |
 
@@ -59,7 +59,7 @@ reflashes at any time (see [Installing](#installing)).
 V2.07 shows **`V2.07`** on the hidden version page (hold **SYSTEM SETUP** at power-on; stock reads `V1.02`). Over
 MIDI, **ping**: a V2.07 unit replies `F0 00 00 0E 2D 08 40 01 4D F7` (monitor revision `0x01`, signature `'M'`); a
 stock unit ignores command `0x08` and says nothing. The ping's revision byte is the monitor protocol's own id and
-is unrelated to the `V2.07` version string. [measured]
+is unrelated to the `V2.07` version string. [measured 18 Dec 2026]
 
 ## Installing
 
@@ -95,15 +95,15 @@ never look like `F7`.
 
 | Dir | Message | Meaning | Tag |
 |---|---|---|---|
-| H→D | `08 00` | **ping** | measured |
-| D→H | `08 40 <ver> <sig>` | ping reply: monitor revision + signature `'M'` | measured |
-| H→D | `08 01 a0..a4 n0 n1` | **peek** `n` bytes from `addr` | measured |
-| D→H | `08 41 a0..a4 n0 n1 <2n nibbles>` | peek reply: the bytes | measured |
-| H→D | `08 02 a0..a4 n0 n1 <2n nibbles>` | **poke** `n` bytes to `addr` (any address; no floor) | measured |
-| D→H | `08 42 a0..a4 <sum7>` | poke reply: 7-bit sum of the bytes written, read back | measured |
-| H→D | `08 03 a0..a4` | **call** the routine at `addr` (entered with its two argument registers zeroed) | measured |
-| D→H | `08 43 d0..d4` | call reply: the routine's 32-bit result (D0) | measured |
-| D→H | `08 7F <op>` | error: the op was malformed or unknown | measured |
+| H→D | `08 00` | **ping** | measured 18 Dec 2026 |
+| D→H | `08 40 <ver> <sig>` | ping reply: monitor revision + signature `'M'` | measured 18 Dec 2026 |
+| H→D | `08 01 a0..a4 n0 n1` | **peek** `n` bytes from `addr` | measured 18 Dec 2026 |
+| D→H | `08 41 a0..a4 n0 n1 <2n nibbles>` | peek reply: the bytes | measured 18 Dec 2026 |
+| H→D | `08 02 a0..a4 n0 n1 <2n nibbles>` | **poke** `n` bytes to `addr` (any address; no floor) | measured 18 Dec 2026 |
+| D→H | `08 42 a0..a4 <sum7>` | poke reply: 7-bit sum of the bytes written, read back | measured 18 Dec 2026 |
+| H→D | `08 03 a0..a4` | **call** the routine at `addr` (entered with its two argument registers zeroed) | measured 18 Dec 2026 |
+| D→H | `08 43 d0..d4` | call reply: the routine's 32-bit result (D0) | measured 18 Dec 2026 |
+| D→H | `08 7F <op>` | error: the op was malformed or unknown | measured 18 Dec 2026 |
 
 The monitor builds each reply in a small buffer and feeds it to the firmware's own one-byte UART-send routine
 (runtime `0x1569c`) — the same routine the stock backup uses, called from the same main-loop context, so it is
@@ -166,12 +166,12 @@ host-side over poke, with nobody at the panel:
    16 bytes each from `Setup + 0x14` as `[channel, IN, OUT, NOTEMAP]`, so the channel bytes are **`0x42EEA4`**
    (drums), **`0x42EEB4`** (perc), **`0x42EEC4`** (bass), 1-based (0 = OMNI). [code]
 2. **poke** the layer's channel byte. The reception path computes `Setup + layer*16` and reads `+0x14` directly,
-   so the change takes effect at once — no re-cache. [code; measured]
+   so the change takes effect at once — no re-cache. [code; measured 18 Dec 2026]
 3. To make it **survive a power-cycle**, **call** the firmware's own **no-argument** setup-save handler (runtime
    `0xF67A`): it serialises the setup (via `SetupToStored`) and writes the setup file to the serial flash — the
    same path the panel SAVE uses, so it is safe by construction. The no-argument form matters because the monitor's
    call enters a routine with its argument registers zeroed. Without this a poked channel reverts on the next boot.
-   [code; measured]
+   [code; measured 18 Dec 2026]
 
 This writes only the setup file on the serial filesystem flash; it does not touch patterns, songs or the sample
 ROM. The same peek/poke/call trio reaches the rest of the device the same way.
@@ -191,7 +191,7 @@ into the Blackfin async bank at `0x20000000` (flash offset *N* reads at `0x20000
 at `0x20100000`; the boot loader (`0x0`–`0x1FFFF`) and the app (`0x20000`–`0x6FFD0`) are in bank 0. Command cycles
 go to **word** offsets `0x555` / `0x2AA` (byte addresses `0x20000AAA` / `0x20000554`). This protocol was read off
 the unit's own boot loader through the monitor and disassembled — our own reverse engineering, not a service
-manual. [code; app region proven by peek, measured]
+manual. [code; measured 18 Dec 2026 (app region proven by peek)]
 
 - **Sector erase:** `AA→0x555, 55→0x2AA, 80→0x555, AA→0x555, 55→0x2AA, 30→sector`, then poll to completion.
 - **Page program** (32-byte / 16-word page): `AA→0x555, 55→0x2AA, 25→page, (nwords−1)→page, <16 words>, 29→page`,
@@ -213,7 +213,7 @@ self-reboot uses the **watchdog** ([`wdreset.S`](#the-watchdog-reboot-wdresets))
 (`0xFFC00204`), then `WDOG_CTL` (`0xFFC00200`) `= 0x0000` (reset event, enabled), and the chip resets a few ms
 later and re-runs the boot ROM — independent of the reset vector. It is **not fully reliable**: in about one in
 three or four uses the unit came back to a frozen page with every button dead and needed a power-cycle
-[measured 19-20 Dec 2026, about 7 uses]. A power-cycle is the dependable way to reboot after a write. The watchdog registers are ordinary system
+[measured 19–20 Dec 2026 (about 7 uses)]. A power-cycle is the dependable way to reboot after a write. The watchdog registers are ordinary system
 registers (`0xFFC002xx`), safe to touch; the Blackfin **core** registers (`0xFFE00000`+) are not — a byte access
 there faults and halts the firmware, so the monitor's host library refuses that region.
 
@@ -231,7 +231,7 @@ fact here is from the firmware and was checked on one unit on 19-20 Dec 2026 unl
 **RAM to use, and to avoid.** The SDRAM is 2 MB in each 4 MB bank, and the upper half of each bank repeats the
 lower ([hardware.md](hardware.md)) [code; measured 21 Dec 2026]. So `0x200000` is the app's own code: 11 pokes in
 a row from `0x200000` were stored and confirmed, and the 12th, at `0x200210`, never replied and left the monitor
-dead until a power-cycle [measured] — it had overwritten the battery-message handler at `0x212`, which the main
+dead until a power-cycle [measured 19 Dec 2026] — it had overwritten the battery-message handler at `0x212`, which the main
 loop runs every 10 ticks, while the first eleven had only overwritten backup code that doesn't run while idle
 [code]. Likewise `0x300000` is `0x100000`, inside the sequencer's event pool (`0x1E9B8`-`0x1F35B8`) [code]. The only
 SDRAM nothing uses is `0x1F35B8`-`0x1FFFFF`, about 48 KB [code]: stage there, 32 KB at a time
@@ -247,19 +247,19 @@ measurements below were made staging whole sectors at `0x300000`, which works bu
 the event pool until the next reboot. Hashing 128 KB on the unit takes about 0.3 s
 against about 110 s to read it back over MIDI, so the whole 32 MB can be compared with a dump in 27 s. A sector
 with 1,598 changed chunks took 73 s; writing page by page from the host took about 8.5 minutes. Playing samples
-re-latches the flash bank, so keep the sequencer stopped and send no notes during a write. [measured]
+re-latches the flash bank, so keep the sequencer stopped and send no notes during a write. [measured 19–20 Dec 2026]
 
 **User memory without RESTORE mode.** The patterns, songs, Drum Sets and setup live in a separate serial flash of
 16,384 blocks of 64 bytes (1 MB; the filesystem pointer is at `0x42EBE0`, its block count at +4). What the stock
 SysEx restore does is write packet *n*'s 64 bytes at offset *n* × 64 through the firmware's page writer
 (`0x100EE`: it reads each 256-byte page, skips it if equal, else programs or erase-writes it), then fill every
 later block with `0xFF`. Op 6 calls the same writer from a RAM image, op 7 reads the result back for hashing, and
-at the next boot the unit mounts it as if restored. [code; measured]
+at the next boot the unit mounts it as if restored. [code; measured 19 Dec 2026]
 
 **Keys.** The main loop posts a key as the message broadcast `0xFFA09A8C(0x200000, code)` for down and
 `(0x200001, code)` for up; op 8 makes the same call. The code is the key matrix row × 8 + column + 1 (the scan
 interrupt keeps one byte per row at `0x42EF34`). Pressed one at a time from the Pattern Play page of a freshly
-booted unit, reading the screen after each: [measured; names inferred from the screen]
+booted unit, reading the screen after each: [measured 19 Dec 2026; names inferred from the screen]
 
 | ID | Code | What it did |
 |---|---|---|
@@ -279,13 +279,13 @@ Other codes named by their page handlers [code]: `0x11` EFFECTS, `0x12` ERASE, `
 SETUP, `0x29` REC. Some handlers also test the debounced key bitmap (`0x42EF44`) to see whether a key is still
 held; with an injected press it isn't.
 
-**Screen.** The display's text is kept at `0x42EB30` (a copy at `0x42EB60`). [measured]
+**Screen.** The display's text is kept at `0x42EB30` (a copy at `0x42EB60`). [measured 19 Dec 2026]
 
 **Transport by direct call.** Locate `0x153A0(0, ticks)` (only while stopped), start `0x15276(0)`, stop
 `0x1530E(0)`, continue `0x1534E(0)`, each through op 8. Argument 0 is the panel's own path, so it skips the CLOCK IN
 check and the song runs on the unit's own tempo; locate 0 then start plays the current song or pattern from the top.
 (A MIDI Start instead needs CLOCK IN on and then waits for clock: [midi-documented.md](midi-documented.md), R8.)
-[measured]
+[measured 19 Dec 2026]
 
 ## Source of the added code
 

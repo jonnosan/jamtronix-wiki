@@ -6,7 +6,7 @@ The firmware update is **not** a MIDI file. Each System Updater ships a 16-bit 4
 into the SYNC IN jack**. The SYNC IN comparator (see [hardware.md](hardware.md)) turns the audio into digital
 edges, so the receiver reads edge *timing*, not audio samples. Sizes and hashes are in [sources.md](sources.md).
 
-### Audio modulation (measured from the maker's WAVs, 16 Dec 2026)
+### Audio modulation (code, from the maker's WAVs, 16 Dec 2026)
 
 A near-square full-scale carrier where **one cycle = one bit**:
 
@@ -25,10 +25,10 @@ Each packet is an idle gap of ones, a single 0 start bit, then payload bytes LSB
 
 | ID | Packet | Layout | Tag |
 |---|---|---|---|
-| B3 | header | `A9` + `KORG SYSTEM FILE` + fields + checksum (sum of the preceding payload bytes, low 8 bits) | measured from the files |
-| B4 | data | `A9` + 256 data bytes + `55 55 55` + checksum (sum of the 256 data bytes, low 8 bits) | measured from the files |
-| B5 | fill | `4E v ~v`: stands for one 256-byte packet filled with byte v | measured from the files; format from [Emil's decoder source](https://uglyduck.vajn.icu/ep/archive/2018/01/MIDI_Note_Velocity_for_Korg_Volca_FM.html) |
-| B6 | footer | the last `A9` packet: one CRC-16 per 1,024-byte block of the image (reflected polynomial `0x8408`, initial value `0xFFFF`), then one byte = the sum of those CRC bytes. The packet closes with `FF FF FF` and has no checksum byte | measured from the files (every CRC matches); format from the same source |
+| B3 | header | `A9` + `KORG SYSTEM FILE` + fields + checksum (sum of the preceding payload bytes, low 8 bits) | code (from the files) |
+| B4 | data | `A9` + 256 data bytes + `55 55 55` + checksum (sum of the 256 data bytes, low 8 bits) | code (from the files) |
+| B5 | fill | `4E v ~v`: stands for one 256-byte packet filled with byte v | code (from the files); format from [Emil's decoder source](https://uglyduck.vajn.icu/ep/archive/2018/01/MIDI_Note_Velocity_for_Korg_Volca_FM.html) |
+| B6 | footer | the last `A9` packet: one CRC-16 per 1,024-byte block of the image (reflected polynomial `0x8408`, initial value `0xFFFF`), then one byte = the sum of those CRC bytes. The packet closes with `FF FF FF` and has no checksum byte | code (from the files; every CRC matches); format from the same source |
 
 Header fields after the magic, by the struct in that decoder source: a 4-byte device id (`B2 2F 00 FF` bass,
 `A8 2F 00 FF` beats: its first two bytes are the product word found in every pattern), a block code, a count,

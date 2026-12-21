@@ -69,12 +69,12 @@ one by CALL-ing `0x0802C7E8`), which is how the whole map below was captured and
 
 | ID | Control | Press `type` | `code` | Tag |
 |---|---|---|---|---|
-| P1 | mode/function buttons | `0xF0 + N` | 0 | code; measured, 17 Dec 2026 |
-| P2 | the five green shortcut buttons | `0x70 + n` | 0 | code; measured, 17 Dec 2026 |
-| P3 | pads 1–16 | `0x90` | pad − 1 (`0x00`–`0x0F`) | code; measured, 17 Dec 2026 |
-| P4 | transport/nav cluster | `0xB0 + n` | 0 | code; measured, 17 Dec 2026 |
-| P5 | encoder turn | `0x20 + n` one way, `0x10 + n` the other | 0 | code; measured, 17 Dec 2026 |
-| P6 | encoder click | `0xD0 + n` press, `0xC0 + n` release | 0 | code; measured, 17 Dec 2026 |
+| P1 | mode/function buttons | `0xF0 + N` | 0 | code; measured 17 Dec 2026 |
+| P2 | the five green shortcut buttons | `0x70 + n` | 0 | code; measured 17 Dec 2026 |
+| P3 | pads 1–16 | `0x90` | pad − 1 (`0x00`–`0x0F`) | code; measured 17 Dec 2026 |
+| P4 | transport/nav cluster | `0xB0 + n` | 0 | code; measured 17 Dec 2026 |
+| P5 | encoder turn | `0x20 + n` one way, `0x10 + n` the other | 0 | code; measured 17 Dec 2026 |
+| P6 | encoder click | `0xD0 + n` press, `0xC0 + n` release | 0 | code; measured 17 Dec 2026 |
 
 - **P1** `N`: LIVE 0, STEP 1, TRACK 2, SEQ 3, FX 4, ASSIGN 5, DISP 6, BPM 7 (press `0xF0`–`0xF7`).
 - **P2** `n`: SOLO 0, CHANNEL 1, ZOOM 2, LENGTH 3, TIME 4 (named by their TRACK-mode legends).
@@ -82,7 +82,7 @@ one by CALL-ing `0x0802C7E8`), which is how the whole map below was captured and
 - **P5/P6** `n`: main encoder 0, encoders 1–5 are 1–5. Encoder 5's **click** is `n = 6` (`0xD6`/`0xC6`); `0xD5`/`0xC5`
   is skipped. Its turn is still `0x25`/`0x15`.
 
-**Inject reach** (CALL `0x0802C7E8`, [measured, 17 Dec 2026]): buttons, pads, the transport cluster and held chords
+**Inject reach** (CALL `0x0802C7E8`, [measured 17 Dec 2026]): buttons, pads, the transport cluster and held chords
 (hold a modifier with no release, tap a pad, release the modifier) all drive the UI — a mode button switches the
 view, SEQ-held + a pad selects a sequence, PLAY and STOP run the transport, each confirmed by reading the screen.
 **Encoder turns do not**: injecting `0x2n`/`0x1n` is a no-op for values and menu cursors, because the UI reads the

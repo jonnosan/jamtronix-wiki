@@ -63,5 +63,5 @@ family bytes `1A 01` (matching the `00 01 1A` model ID) and a revision field; `d
 | ID | Finding | Tag |
 |---|---|---|
 | W1 | The incoming function code is looked up in a validation table that holds **exactly the eight documented receive codes**, high-bit-terminated; nothing else is accepted on the documented header. So the documented receive path is complete, not merely all we happened to try. (`0x41DA` dispatch, table at `0x41FA`.) | code |
-| W2 | The dump sizes match the document's predictions, confirmed on a unit: the Global dump returns 301 wire bytes (7 header + 293 packed + `F7`; the 293 unpack to 256), each Program Memory dump 812 bytes, and a Sample Header dump 19 wire bytes (16 unpacked). | measured (15 December 2026) |
-| W3 | With no samples loaded, a Sample Header dump reports no sample and the `27` handshake then yields no `4F` — the documented empty-bank behaviour. | measured (15 December 2026) |
+| W2 | The dump sizes match the document's predictions, confirmed on a unit: the Global dump returns 301 wire bytes (7 header + 293 packed + `F7`; the 293 unpack to 256), each Program Memory dump 812 bytes, and a Sample Header dump 19 wire bytes (16 unpacked). | measured 15 Dec 2026 |
+| W3 | With no samples loaded, a Sample Header dump reports no sample and the `27` handshake then yields no `4F` — the documented empty-bank behaviour. | measured 15 Dec 2026 |

@@ -18,9 +18,9 @@ backup/restore protocol. The homage is in the sound, not the firmware.
 | C2 | Analogue voices | **7**: BD, SD, Low/High Tom, Cymbal, Open/Closed HH, + a shared Accent | **9**: the same seven plus **Rim Shot (RS) and Clap (CP)** | documented |
 | C3 | Pattern memory | **32 patterns**, 16 steps, and **8 tracks** of 64 bars (up to 256 by using the next tracks' memory), in two battery-backed SRAMs | **64 patterns** (4 pages × 16), **1–64 steps each with a fill**, **9 tracks** of up to 240 bars | documented |
 | C4 | Inter-device link | **DIN sync in/out** + trigger outputs; **no MIDI** | **DIN MIDI** IN and OUT/THRU; per-voice outputs | code / documented |
-| C5 | External access to patterns | **none** — the only non-panel path is a write-only factory loader needing a bench fixture (C7) | a **full MIDI SysEx backup/restore** protocol: connect, TAP-held unlock, stream patterns; 597/597 packets, confirmed on a unit | code / measured |
-| C6 | Note numbering over MIDI | **not applicable** (no MIDI) | triggered over MIDI; the manual has **RS and CP swapped** (note 37 = clap, 39 = rimshot) | code / measured |
-| C7 | Hidden / factory access | a **write-only loader**, entered by a line held high at reset, fills pattern RAM from the input port under an external strobe (shared design with the TR-808/TB-303) | the backup/restore protocol is serial-number-locked and refuses a restore unless TAP is held; the packet after the unlock is dropped | code / measured |
+| C5 | External access to patterns | **none** — the only non-panel path is a write-only factory loader needing a bench fixture (C7) | a **full MIDI SysEx backup/restore** protocol: connect, TAP-held unlock, stream patterns; 597/597 packets, confirmed on a unit | code / measured 22 Nov 2026 |
+| C6 | Note numbering over MIDI | **not applicable** (no MIDI) | triggered over MIDI; the manual has **RS and CP swapped** (note 37 = clap, 39 = rimshot) | code / measured 22 Nov 2026 |
+| C7 | Hidden / factory access | a **write-only loader**, entered by a line held high at reset, fills pattern RAM from the input port under an external strobe (shared design with the TR-808/TB-303) | the backup/restore protocol is serial-number-locked and refuses a restore unless TAP is held; the packet after the unlock is dropped | code / measured 22 Nov 2026 |
 | C8 | Updatability | **mask ROM — not updatable** | RezOSDrum is field-updatable (not studied here) | code / — |
 
 ## What the clone kept
@@ -33,13 +33,13 @@ backup/restore protocol. The homage is in the sound, not the firmware.
 - **MIDI, where there was none.** The TR-606's firmware has no MIDI code at all; the CPU only counts a sync/tempo
   clock edge on one input line and raises trigger pulses — DIN sync and triggers are its whole external world.
   The TT-606 is a MIDI instrument: it is played, clocked, backed up and restored over MIDI, with a decoded SysEx
-  protocol that runs without Cyclone's own editor. **[code / measured]**
+  protocol that runs without Cyclone's own editor. **[code / measured 22 Nov 2026]**
 - **Two more voices and far more memory.** RS and CP are added (C2), patterns double to 64 with variable length
   and fills, and tracks grow to 240 bars (C3) — none of which the original's 2 KB program and two small SRAMs
   could hold. **[documented]**
 - **Patterns you can get at.** On the TR-606 the pattern RAM is battery-backed and reachable only from the front
   panel or a write-only bench loader; there is no way to read a pattern out. The TT-606 streams patterns both ways
-  over MIDI (serial-locked), which is how its backups work. **[code / measured]**
+  over MIDI (serial-locked), which is how its backups work. **[code / measured 22 Nov 2026]**
 
 ## What survives of the original firmware
 

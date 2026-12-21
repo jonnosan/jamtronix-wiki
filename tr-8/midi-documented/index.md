@@ -53,7 +53,7 @@ A0, B0, C1 mute them. The update notes give note names only, not numbers [docume
 
 | ID | Message | Behaviour | Tag |
 |---|---|---|---|
-| P1 | Program Change | received (not sent); values 0–15 select kits 1–16. The kit being left is stored first | documented; code; measured (12 Dec 2026, one unit) |
+| P1 | Program Change | received (not sent); values 0–15 select kits 1–16. The kit being left is stored first | documented; code; measured 12 Dec 2026 (one unit) |
 | P2 | Clock `F8` | sent; received for tempo (clock source AUTO follows DIN or USB) | documented |
 | P3 | Start `FA` / Stop `FC` | sent and received; from v1.10 a setup option can ignore received Start/Stop | documented |
 | P4 | Continue `FB` | received, handled like Start (playback restarts, not resumes) | documented |
@@ -66,4 +66,4 @@ A0, B0, C1 mute them. The update notes give note names only, not numbers [docume
 |---|---|---|---|
 | X1 | SysEx | the chart marks SysEx **not sent, not received**. The firmware has a full SysEx receive path, answers an Identity Request, and accepts undocumented control SysEx — see [midi-undocumented.md](midi-undocumented.md) | code |
 | X2 | MIDI echo | Roland documents MIDI IN being passed on to MIDI OUT (a setup option, on from the factory). Not stated: it passes every channel, and SysEx | documented; reported ([yo1frenchtoast/tr8-re](https://github.com/yo1frenchtoast/tr8-re)) |
-| X3 | Program Change → kit | the chart prints the range as 1–15; 0–15 works, and 0 is kit 1 | measured (12 Dec 2026, one unit) |
+| X3 | Program Change → kit | the chart prints the range as 1–15; 0–15 works, and 0 is kit 1 | measured 12 Dec 2026 (one unit) |

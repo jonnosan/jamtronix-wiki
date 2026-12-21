@@ -13,7 +13,7 @@ read from one opened unit and its program ROM.
 | P2 | DSP | Analog Devices ADSP-2181, run at 32 MHz (twice a 16 MHz clock input, unverified) | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/novation/drumsta.cpp)); the ADSP-2181 also reported by [polynominal.com](https://www.polynominal.com/novation-drum-station/index.html) |
 | P3 | Program memory | 32 KB ROM at CPU program addresses `0x0000`–`0x7FFF` | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/novation/drumsta.cpp)) |
 | P4 | Sample memory | 512 KB ROM, read by the DSP over its byte-memory DMA | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/novation/drumsta.cpp)) |
-| P5 | User memory | Atmel AT28C64 parallel EEPROM (8 KB) in MAME; a **Microchip 28C17AF parallel EEPROM (2 KB)** on the 1.3 unit we opened, which matches the 2 KB MAME maps | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/novation/drumsta.cpp)); measured (20 Dec 2026, chip marking) |
+| P5 | User memory | Atmel AT28C64 parallel EEPROM (8 KB) in MAME; a **Microchip 28C17AF parallel EEPROM (2 KB)** on the 1.3 unit we opened, which matches the 2 KB MAME maps | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/novation/drumsta.cpp)); measured 20 Dec 2026 (chip marking) |
 | P6 | Sound | analogue drums modelled in the DSP ("Analogue Sound Modelling"); rim shot, clap, cowbell, 909 cymbals, maracas and claves are samples; 8 voices | documented |
 | P7 | Outputs | stereo pair, six individual mono outs, headphones; DIN Sync out | documented |
 | P8 | MIDI | IN, OUT, THRU, on the CPU's own serial port | documented (ports); reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/novation/drumsta.cpp)) (the CPU's UART) |
@@ -25,9 +25,9 @@ read from one opened unit and its program ROM.
 |---|---|---|---|---|
 | C1 | MN1880-family CPU | main controller: panel, MIDI, loading the DSP | — | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/novation/drumsta.cpp)) |
 | C2 | ADSP-2181 | sound engine. Its program and data memory are its own internal RAM (16 K words each); the CPU loads them over the DSP's IDMA port | CPU data `0x8000`/`0x8800` | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/novation/drumsta.cpp)) |
-| C3 | Program ROM `u15` | 32 KB; on our unit a socketed 28-pin EPROM labelled "DRUM V1.3" | CPU program `0x0000`–`0x7FFF` | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/novation/drumsta.cpp)); measured (20 Dec 2026, label and read) |
-| C4 | Sample ROM `u28` | 512 KB; on our unit a socketed 32-pin AMD 27C040-class EPROM labelled "DRUM V1.3" | DSP byte memory | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/novation/drumsta.cpp)); measured (20 Dec 2026, label and read) |
-| C5 | AT28C64 (MAME); 28C17AF, 2 KB (our unit) | user programs and settings | CPU data `0xB000`–`0xB7FF` (2 KB) | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/novation/drumsta.cpp)); measured (20 Dec 2026, chip marking) |
+| C3 | Program ROM `u15` | 32 KB; on our unit a socketed 28-pin EPROM labelled "DRUM V1.3" | CPU program `0x0000`–`0x7FFF` | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/novation/drumsta.cpp)); measured 20 Dec 2026 (label and read) |
+| C4 | Sample ROM `u28` | 512 KB; on our unit a socketed 32-pin AMD 27C040-class EPROM labelled "DRUM V1.3" | DSP byte memory | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/novation/drumsta.cpp)); measured 20 Dec 2026 (label and read) |
+| C5 | AT28C64 (MAME); 28C17AF, 2 KB (our unit) | user programs and settings | CPU data `0xB000`–`0xB7FF` (2 KB) | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/novation/drumsta.cpp)); measured 20 Dec 2026 (chip marking) |
 | C6 | AD1859 × 4 | stereo DACs: one for the stereo mix, three for the six individual outputs; fed from the DSP's two serial ports, with DSP flag pins choosing the DAC | — | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/novation/drumsta.cpp)) |
 | C7 | three 8-way analogue multiplexers | the 24 knobs into the CPU's ADC, chosen by the control latch | — | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/novation/drumsta.cpp)) |
 

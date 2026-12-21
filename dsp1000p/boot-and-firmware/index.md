@@ -19,7 +19,7 @@ DSP over the host port, then reads the front-panel keys **once** and acts on the
 | ID | Held at power-on | Does | Tag |
 |---|---|---|---|
 | K1 | EFFECT + STORE (~2 s) | **factory reset**: rewrites all 100 presets from a default table in the EPROM, counting the numbers up on the display. Documented | documented; code |
-| K2 | EFFECT alone | **shows "1.0"** on the display and holds it until the key is released — an **undocumented version display**; the manual describes no such thing. On our [firmware 2.0](firmware-2.0.md) it shows "2.0" | code; measured (2.0) |
+| K2 | EFFECT alone | **shows "1.0"** on the display and holds it until the key is released — an **undocumented version display**; the manual describes no such thing. On our [firmware 2.0](firmware-2.0.md) it shows "2.0" | code; measured 19 Dec 2026 (2.0) |
 
 The last step of the reset sequence is a **delay-memory test** [code]: the CPU loads the DSP's boot program, has
 it write a test pattern into its delay RAM and read it back, and checks the result. If it doesn't match, the unit
@@ -33,7 +33,7 @@ Mix-mode two-dash display. Normal running shows the current preset number [code]
 |---|---|---|---|
 | U1 | In-field update | none; the code cannot rewrite its own program (no flash, no writable program memory) | code; inferred |
 | U2 | Settings vs program | the 1 KB I²C EEPROM holds presets and settings and is written in normal use; the **program** EPROM is read-only to the CPU | code |
-| U3 | Custom firmware | by **replacing the EPROM**: no checksum gates the image, and a patched image need only be re-scrambled (D3/D4 exchanged) before burning; a 27C512 with the image in both 32 KB halves stands in for the 27C256. **Done**: [firmware 2.0](firmware-2.0.md), built in the 1,957 unused bytes (F5) and in zero words at the ends of the DSP programs, burned and running on a unit. **Native downloaded code is not possible** without added hardware — the CPU fetches code only from the EPROM, the serial EEPROM is not in the code space, the 256-byte RAM is not executable and there is no external RAM; a download-and-run scheme would have to be a bytecode interpreter built into a replacement image | code; measured (2.0, 19 Dec 2026) |
+| U3 | Custom firmware | by **replacing the EPROM**: no checksum gates the image, and a patched image need only be re-scrambled (D3/D4 exchanged) before burning; a 27C512 with the image in both 32 KB halves stands in for the 27C256. **Done**: [firmware 2.0](firmware-2.0.md), built in the 1,957 unused bytes (F5) and in zero words at the ends of the DSP programs, burned and running on a unit. **Native downloaded code is not possible** without added hardware — the CPU fetches code only from the EPROM, the serial EEPROM is not in the code space, the 256-byte RAM is not executable and there is no external RAM; a download-and-run scheme would have to be a bytecode interpreter built into a replacement image | code; measured 19 Dec 2026 (2.0) |
 
 ## Open questions
 

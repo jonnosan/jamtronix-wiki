@@ -22,7 +22,7 @@
 
 Not possible in the field: the firmware is in ROM, not flash, and the manual says so (documented). Replacing the
 program ROM is the only route (1.2 → 1.3 needs the program only; the sample ROMs are identical). Both ROMs are
-socketed EPROMs on the 1.3 unit we opened (measured). A custom firmware would be a new 32 KB program image: the
+socketed EPROMs on the 1.3 unit we opened (measured 20 Dec 2026). A custom firmware would be a new 32 KB program image: the
 boot path shows no image checksum or signature, so a rebuilt image is feasible (code; inferred).
 
 ## Difference 1.2 → 1.3 (six bytes, code)

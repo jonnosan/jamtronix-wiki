@@ -1,7 +1,7 @@
 # E6400: file and filesystem formats
 
 Where the E6400 keeps user data, and the byte layout of each stored item. Everything is read from EOS 4.62 (Classic)
-unless the tag says otherwise; firmware addresses are 4.62 CPU addresses. **measured** here means our own reading
+unless the tag says otherwise; firmware addresses are 4.62 CPU addresses. **code** here also covers our own reading
 of real bank files: E-mu's downloadable banks `GRUNGEFX`, `RFX` and `Vocoder&` (saved by Ultras) and two banks shared
 by owners, read on 9 and 16 Dec 2026. **reported** means another project's finding, linked
 where it is cited (all are listed in [sources.md](sources.md)). No file written to these layouts has been loaded on a unit for this page yet.
@@ -41,9 +41,9 @@ probably SMDI's, which is big-endian [inferred].
 
 | ID | Item | Layout | Tag |
 |---|---|---|---|
-| B1 | File | `FORM`, u32 size, form type[4], then chunks; no padding between chunks | code; measured |
-| B2 | Chunk | tag[4], u32 size, **u16 index**, body. The size counts the index, so the next chunk is at +8+size. `TOC1` has no index | code (0xDF974); measured |
-| B3 | FORM size | file length − 12 in EOS-saved banks; length − 10 in the `RPIW` files; two of E-mu's downloads declare more than their length (their tables of contents still check out) | measured |
+| B1 | File | `FORM`, u32 size, form type[4], then chunks; no padding between chunks | code |
+| B2 | Chunk | tag[4], u32 size, **u16 index**, body. The size counts the index, so the next chunk is at +8+size. `TOC1` has no index | code (0xDF974) |
+| B3 | FORM size | file length − 12 in EOS-saved banks; length − 10 in the `RPIW` files; two of E-mu's downloads declare more than their length (their tables of contents still check out) | code |
 | B4 | Chunk order on save (0xE07F0) | `TOC1` (when it fits), `E4Ma`, presets (`E4P1`, or `E3P1` kept as it came), samples (`E3S1`), sequences 0–49 (`E4s1`) | code |
 | B5 | Load | if a `TOC1` is read, **the loader trusts it** and stops walking the chunks: only listed chunks load (0xDFBB8). Otherwise it walks every chunk (0xDF974) | code |
 
@@ -60,15 +60,15 @@ probably SMDI's, which is big-endian [inferred].
 
 | ID | Tag | What it is | 4.62 | Tag |
 |---|---|---|---|---|
-| C1 | `TOC1` | table of contents (below) | reads, writes | code; measured |
+| C1 | `TOC1` | table of contents (below) | reads, writes | code |
 | C2 | `E4Ma` | the multimap: MIDI channel → preset, volume, pan, submix (below) | reads, writes | code |
 | C3 | `E4P1` | an EOS 4 preset; index = preset number 0–999 (below) | reads, writes | code |
 | C4 | `E3S1` | a sample; index = sample number (below) | reads, writes | code |
 | C5 | `E4s1` | a sequence; index = sequence number (below) | reads, writes | code |
 | C6 | `E3P1` | an EIII/EIIIX preset kept as it is; bank save writes it back after converting (0xD80AC) | reads, writes | code |
 | C7 | `EiP0` | an ESi preset | reads, doesn't write | code |
-| C8 | `EMSt`, `EMS0` | master setup / multisetup (below) | **neither reads nor writes** | code; measured |
-| C9 | `RFs0`, `RFp0`, `RPIW` | RFX-32 effects card (an Ultra option): setup; effect preset (wraps a `RIFX`/`FXPR` form); whole-file program (wraps `RIFX`/`FXPG`) | names only; bank load skips them | code; measured |
+| C8 | `EMSt`, `EMS0` | master setup / multisetup (below) | **neither reads nor writes** | code |
+| C9 | `RFs0`, `RFp0`, `RPIW` | RFX-32 effects card (an Ultra option): setup; effect preset (wraps a `RIFX`/`FXPR` form); whole-file program (wraps `RIFX`/`FXPG`) | names only; bank load skips them | code |
 
 ### `TOC1`: table of contents
 
@@ -77,10 +77,10 @@ first, then presets, samples, sequences. The master setup is never listed.
 
 | ID | Entry offset | Field | Tag |
 |---|---|---|---|
-| T1 | +0x00 | tag[4] | code; measured |
-| T2 | +0x04 | u32 body length, **not** counting the chunk's u16 index (= chunk size − 2) | code; measured (498 entries in 5 banks, all right) |
-| T3 | +0x08 | u32 file offset of the chunk header (its data is at offset + 10) | code; measured |
-| T4 | +0x0C | u16 index | code; measured |
+| T1 | +0x00 | tag[4] | code |
+| T2 | +0x04 | u32 body length, **not** counting the chunk's u16 index (= chunk size − 2) | code (498 entries in 5 banks, all right) |
+| T3 | +0x08 | u32 file offset of the chunk header (its data is at offset + 10) | code |
+| T4 | +0x0C | u16 index | code |
 | T5 | +0x0E | name, 16 characters, then a NUL at +0x1E. `E4Ma`'s entry holds "Multimap" | code |
 | T6 | +0x1F | **never written**: whatever was left in the buffer (some readers take it for a MIDI program number) | code |
 
@@ -118,9 +118,9 @@ getter, setter), which is how most fields here were named [code].
 | P2 | +0x10 | u16 offset of the first element (0x52) | code |
 | P3 | +0x12 | u16 element count | code |
 | P4 | +0x18 / +0x19 | transpose / volume (dB, signed) | code |
-| P5 | +0x1A–0x31 | **never read by 4.62**, only carried through load and save (no reader among the functions that take a preset pointer). New presets get +0x1A = 0x78, +0x27 = 4, +0x29 = 1, the rest 0; the EIII import zeroes +0x1A..+0x2D. Seen: +0x27/+0x29 = 5/0 on a two-voice preset, +0x31 = 0/1/2, +0x1E = 0x0B once | code; measured |
-| P6 | +0x32 / +0x34 | **validity stamp for the 4.x fields** (P7, P8): valid when +0x32 holds 0x5223 and the u16 at +0x34 is under 1000 (126 in every preset seen); the value is not otherwise used (compared only at 0xFAA76, 0xFAB4A, 0x114654, 0x114804). On preset select a bad stamp is reset to 126, the FX to 0 and the controllers to 0xFF | code; measured |
-| P7 | +0x36–0x39 | initial values of controllers A–D (0xFF = off) | code; measured |
+| P5 | +0x1A–0x31 | **never read by 4.62**, only carried through load and save (no reader among the functions that take a preset pointer). New presets get +0x1A = 0x78, +0x27 = 4, +0x29 = 1, the rest 0; the EIII import zeroes +0x1A..+0x2D. Seen: +0x27/+0x29 = 5/0 on a two-voice preset, +0x31 = 0/1/2, +0x1E = 0x0B once | code |
+| P6 | +0x32 / +0x34 | **validity stamp for the 4.x fields** (P7, P8): valid when +0x32 holds 0x5223 and the u16 at +0x34 is under 1000 (126 in every preset seen); the value is not otherwise used (compared only at 0xFAA76, 0xFAB4A, 0x114654, 0x114804). On preset select a bad stamp is reset to 126, the FX to 0 and the controllers to 0xFF | code |
+| P7 | +0x36–0x39 | initial values of controllers A–D (0xFF = off) | code |
 | P8 | +0x3A–0x49 | FX A and B | code |
 | P9 | after the last element | 2 zero bytes | reported ([ConvertWithMoss](https://github.com/git-moss/ConvertWithMoss)) |
 
@@ -184,7 +184,7 @@ reach only slots 0–17.**
 
 Written by 0xD8990: a 0x5C-byte header (0xD8A8C), then the left data, then the right. Offsets are from the body,
 after the chunk's u16 index. **The header is little-endian** (every 32-bit field and the rate), unlike the rest of
-the bank [code; measured].
+the bank [code].
 
 | ID | Offset | Field | Tag |
 |---|---|---|---|
@@ -195,11 +195,11 @@ the bank [code; measured].
 | S5 | 0x2C / 0x30 | loop end, left / right | code |
 | S6 | 0x34 | sample rate in Hz (informational) | code; reported ([ConvertWithMoss](https://github.com/git-moss/ConvertWithMoss)) |
 | S7 | 0x38 | s16 pitch offset in 1/64 semitones (= 768 × log2(rate / 44,100)); this is what sets the pitch | code; reported ([mpc2emu](https://github.com/lentferj/mpc2emu), [ConvertWithMoss](https://github.com/git-moss/ConvertWithMoss)) |
-| S8 | 0x3A | flags: bits 5–6 = channels (01 mono/left, 11 stereo); bit 0 + bit 4 = loop on; bit 3 = loop in release | code (channels, loop); reported ([ConvertWithMoss](https://github.com/git-moss/ConvertWithMoss), [emu3bm](https://github.com/dagargo/emu3bm): bit 3); measured (bit 3 set in E-mu's own samples) |
+| S8 | 0x3A | flags: bits 5–6 = channels (01 mono/left, 11 stereo); bit 0 + bit 4 = loop on; bit 3 = loop in release | code (channels, loop); reported ([ConvertWithMoss](https://github.com/git-moss/ConvertWithMoss), [emu3bm](https://github.com/dagargo/emu3bm): bit 3); code (bit 3 set in E-mu's own samples) |
 | S9 | 0x5C | sample data, 16-bit PCM: little-endian on disk, **big-endian on floppy** (see Storage) | code |
 
-Start, end and loop positions are **byte offsets from the start of the header**, so mono data starts at 0x5C [code;
-measured]. Load checks (0x1217D6): the name has no NULs; loop start ≥ start + 4 bytes; loop end ≤ end − 4 bytes; the
+Start, end and loop positions are **byte offsets from the start of the header**, so mono data starts at 0x5C [code].
+Load checks (0x1217D6): the name has no NULs; loop start ≥ start + 4 bytes; loop end ≤ end − 4 bytes; the
 two stereo halves are the same length [code]. For an unlooped sample, loop end = length − 1; 0 freezes the panel
 [reported, [EMU3-Editor](https://github.com/Mistahbrock/EMU3-Editor)].
 
@@ -217,7 +217,7 @@ two stereo halves are the same length [code]. For an unlooped sample, loop end =
 **EOS 4.62 neither reads nor writes it.** Bank load skips it and bank save never writes it; `EMSt` appears nowhere
 in the image, and `EMS0` only as "MultiSetup" in a table of object types used for names and checks [code]. The
 Multisetup is an Ultra feature (EOS 4.6 and later) [documented, W11]. Layout as seen in four Ultra-saved banks, all
-with 1,364-byte bodies [measured]:
+with 1,364-byte bodies [code]:
 
 | ID | Body offset | Field |
 |---|---|---|

@@ -98,10 +98,10 @@ velocity-layered drum and a key-split, detuned bass sound) and the voice code:
 | Z7 | 17 | **velocity to tune**, 0–100 (nonzero, 2–20, on 98 of the 1,191 zones in use) |
 
 Byte 8 is not read (the sample-ID's terminator; always 0). The loader (`tables/tbl.c`) builds a 16-byte runtime
-record per zone from these and finds the sample by a binary search on its ID [code; the zone values measured from
-the dump]. Fine tune is limited to ±3600, cents by its use [inferred].
+record per zone from these and finds the sample by a binary search on its ID [code (the zone values from
+the dump)]. Fine tune is limited to ±3600, cents by its use [inferred].
 
-After the 16 zones (288 bytes) come four bytes for the whole sound [code; values measured from the dump]:
+After the 16 zones (288 bytes) come four bytes for the whole sound [code (values from the dump)]:
 
 | ID | Byte | Field |
 |---|---|---|
@@ -162,5 +162,5 @@ one of those sounds plays the earlier bank's sample unless that sector is first 
 **A written sample does not play until the sample cache reloads.** The firmware caches the active kit's samples in
 RAM (`tables/cache.c`), so a sound-ROM write is invisible to playback until the cache is refilled — by
 **reselecting the kit or power-cycling**. Verified: a full-scale tone written to a current-kit sample, confirmed on
-the NOR by readback, was silent on every pad until a reload; the cached original kept playing [measured 19 Dec
-2026]. So a custom-sample install is: write the sample(s), then reload (kit/pattern reselect, or a power cycle).
+the NOR by readback, was silent on every pad until a reload; the cached original kept playing [measured 19 Dec 2026].
+So a custom-sample install is: write the sample(s), then reload (kit/pattern reselect, or a power cycle).

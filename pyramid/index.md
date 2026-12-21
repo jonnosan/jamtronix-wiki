@@ -25,7 +25,7 @@
 
 - **The project file `core.pyr` is plain text**, one `KEY:VALUE` per line, and the notes are standard MIDI files beside
   it, so a whole project (tracks, sequences, chain, routing) can be written on a computer. A project built that way
-  loaded on the unit with its lengths, outputs and tempo right. [measured, 5 December 2026; key list from code]
+  loaded on the unit with its lengths, outputs and tempo right. [measured 5 Dec 2026; key list from code]
 - **Loading a project brings the SETTINGS menu's values with it**: `core.pyr` holds a copy of the MIDI, CV, pedal and
   touchpad settings. [code; not every key traced]
 - **A factory self-test at power-on**: hold encoder 1 for the whole test, or encoder 2, 3 or 4 to start at a later part.
@@ -44,7 +44,7 @@
   a SysEx monitor (PEEK/POKE/CALL), CALL-based injection of any button, pad, transport key or chord, and a screen
   read by PEEK-ing the display framebuffer. Flashing it also showed the boot loader accepts a modified app (no
   signature check) and let it be dumped. Encoder *turns* can't be injected yet; the SD-write tee isn't safe as
-  built. [measured, 17 December 2026]
+  built. [measured 17 Dec 2026]
 
 Provenance tags are explained in the [top-level README](../README.md#provenance).
 

@@ -43,10 +43,10 @@ so what each command *does* is now known, not just that it exists.
 
 A message is a list of entries `[id][type][payload]` ended by `00 00`. Types: 0 end, 1 flag (no payload), 2 u8,
 3 u16 LE, 4 u32 LE, 5 blob (`[len][bytes]`). Replies carry entry `A1` = 1 when the unit is ready (TASCAM's app waits
-for it before each command) and `12` for debug text [code; measured].
+for it before each command) and `12` for debug text [code; measured 14 Dec 2026].
 
 **The reply queue is a stream, not one answer per question.** A long answer takes many `1E` reads; a sweep that asks
-the next question before draining the last answer credits the leftovers to the wrong id. Drain first [measured].
+the next question before draining the last answer credits the leftovers to the wrong id. Drain first [measured 14 Dec 2026].
 
 ### What the firmware does with each command
 

@@ -7,7 +7,7 @@ unit.** Addresses are for OS 2.1.02.
 
 | ID | Item | Detail | Tag |
 |---|---|---|---|
-| F1 | Releases | the manual covers OS 1.1; **2.1.02** (2005) is the last. The unit examined was on 1.0.06 | documented; measured |
+| F1 | Releases | the manual covers OS 1.1; **2.1.02** (2005) is the last. The unit examined was on 1.0.06 | documented; measured 5 Dec 2026 |
 | F2 | Distribution | Novation's legacy download `a-station-os2.zip`: the OS as `astat2102.syx`, upgrade notes, an updater app | documented |
 | F3 | Where the OS lives | **two images in flash**: the **factory OS** at `0x200000` and the **updated OS** at `0x210000` (see [hardware.md](hardware.md), memory map). The OS **runs from RAM**: the boot copies one of the two there | code |
 | F4 | Image | 96 × 448 = **43,008 bytes (0xA800)** of H8/300H code, linked to run at address 0, big-endian. An image may be at most 0xFD00 bytes (the loader refuses more) | code |
@@ -65,7 +65,7 @@ overwritten (F7 below), and B3 falls back to it by itself when an update fails i
 |---|---|---|---|
 | U4 | Procedure | K1, then send the `.syx` over MIDI IN | documented |
 | U5 | In practice | 1.0.06 → 2.1.02 worked sent as 98 messages with **250 ms gaps** from a computer through a MIDI interface; the display ended on "Tn oF"; the stored settings (channels, clock source) survived | measured 5 Dec 2026 |
-| U6 | What changes | 2.1.02 answers dump requests (1.0.06 didn't), adds clock sources `A`, `IS`, `ES` and changes how the clock source is coded | measured; documented |
+| U6 | What changes | 2.1.02 answers dump requests (1.0.06 didn't), adds clock sources `A`, `IS`, `ES` and changes how the clock source is coded | measured 5 and 10 Dec 2026; documented |
 | U7 | Where the loader is | **in the OS image itself**: the boot code (0x142–0x3DE), the receiver (0x12F8–0x143E) and the flash writer (0xFDC, 0x1440) | code |
 | U8 | What it writes | the received image, page by page, to `0x210000`; pages that already hold the same bytes are skipped. A bad block or sum stops on an error screen without writing | code |
 | F7 | **Factory image protected** | the flash writer skips every page in `0x200000`–`0x20FFFF`, so neither an update nor anything else in the OS can overwrite the factory image | code |

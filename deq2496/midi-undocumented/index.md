@@ -11,7 +11,7 @@ position in the whole edit-buffer message, counting the opening `F0` as 0.
   mapped below [measured 15 Dec 2026].
 - **`62` sends every parameter as NRPNs** [code; measured 15 Dec 2026].
 - **The write rules in stereo link** are not what the parameter table suggests (left writes set both sides; right
-  writes mostly ignored) [measured].
+  writes mostly ignored) [measured 15 Dec 2026].
 
 ## Messages
 
@@ -26,11 +26,11 @@ meanings below were measured with test tones through a unit on 15 Dec 2026 unles
 
 | ID | Message | Switched by | Payload after the command byte | Rate | Tag |
 |---|---|---|---|---|---|
-| S1 | `26` meter | module 12 | `06`, then three 14-bit values: **left, right**, and a third that stayed 0 with no measurement mic (presumably the SPL reading). Display units, about 2.4 per dB, clamped at 239 | about 9/s | code; measured |
-| S2 | `27` DYN | module 4 | `08`, then eight values, left/right pairs: **compressor input level** (about 1 unit per dB, counted down from the top of the bar), **compressor gain reduction** (about 2.7 units per dB), **limiter level**, **limiter gain reduction**; each clamped 0–61 (61 at rest for the level pairs) | about 9/s | measured (the first two pairs); code (the limiter pairs, from the second DSP) |
-| S3 | `28` DEQ | module 2 | `04`, then **the band selected on the DEQ page** (module 2 offset 2: left #1–#3, right #1–#3): its level left and right (about 1 unit per dB, counted down), then its gain change left and right (a cut reads positive, about 1.7 units per dB; signed, ±29, sent as 7 bits) | about 10/s | code; measured (a band-pass band cutting 5.7 dB read 10) |
-| S4 | `29` RTA | module 9 | `40`, then **61 band values** and three bytes (the first is the RTA page's level bar). **The bands only update while the RTA page is shown**; otherwise they read 0. Band k is centred on **20 Hz × 2^(k/6)**; values are **2 units per dB** of the RTA's window (with MAX −20 dB and RANGE 30 dB: value = 2 × (level + 50), clamped 0–60). The RTA watches the input | about 8/s | code; measured |
-| S5 | `2A` sample rate | module 5 | `02`, then a 14-bit value: the **measured input sample rate ÷ 10** (read 9,472–9,727, i.e. about 96 kHz, on an internal 96 kHz clock) | about 5/s | code; measured |
+| S1 | `26` meter | module 12 | `06`, then three 14-bit values: **left, right**, and a third that stayed 0 with no measurement mic (presumably the SPL reading). Display units, about 2.4 per dB, clamped at 239 | about 9/s | code; measured 15 Dec 2026 |
+| S2 | `27` DYN | module 4 | `08`, then eight values, left/right pairs: **compressor input level** (about 1 unit per dB, counted down from the top of the bar), **compressor gain reduction** (about 2.7 units per dB), **limiter level**, **limiter gain reduction**; each clamped 0–61 (61 at rest for the level pairs) | about 9/s | measured 15 Dec 2026 (the first two pairs); code (the limiter pairs, from the second DSP) |
+| S3 | `28` DEQ | module 2 | `04`, then **the band selected on the DEQ page** (module 2 offset 2: left #1–#3, right #1–#3): its level left and right (about 1 unit per dB, counted down), then its gain change left and right (a cut reads positive, about 1.7 units per dB; signed, ±29, sent as 7 bits) | about 10/s | code; measured 15 Dec 2026 (a band-pass band cutting 5.7 dB read 10) |
+| S4 | `29` RTA | module 9 | `40`, then **61 band values** and three bytes (the first is the RTA page's level bar). **The bands only update while the RTA page is shown**; otherwise they read 0. Band k is centred on **20 Hz × 2^(k/6)**; values are **2 units per dB** of the RTA's window (with MAX −20 dB and RANGE 30 dB: value = 2 × (level + 50), clamped 0–60). The RTA watches the input | about 8/s | code; measured 15 Dec 2026 |
+| S5 | `2A` sample rate | module 5 | `02`, then a 14-bit value: the **measured input sample rate ÷ 10** (read 9,472–9,727, i.e. about 96 kHz, on an internal 96 kHz clock) | about 5/s | code; measured 15 Dec 2026 |
 
 ### Other commands
 
@@ -39,8 +39,8 @@ meanings below were measured with test tones through a unit on 15 Dec 2026 unles
 | X1 | `62` | send every parameter as NRPNs (CC 99 module, CC 98 offset, CC 6/38 value) through the same path as a panel edit, so it needs SEND CC on and CC mode NRPN: about 300 values covering **all thirteen modules 0–12**, UTIL, RTA, MEM and METER included. In this dump **PEQ frequency is numbered one offset per filter** (23–32 left, 33–42 right), not two apart as `22` writes take it. Firmware 2.5 `0x2D2F0` | code; measured 15 Dec 2026 |
 | X2 | `20` with preset 0 | replace the edit buffer; every module is re-applied and the screen shows "MIDI: EDIT BUFFER RECEIVED!" | code |
 | X3 | `22` module 127, sent twice | a second select of the same menu steps to its next page, as a second key press does | measured 15 Dec 2026 |
-| X5 | `22` to module 8 (UTIL) | only offsets 0 (page), 1 (contrast) and 2 (message boxes on/off) are acted on; **MIDI on/off, channel, the send/receive switches and CC mode cannot be changed over MIDI**, whatever the document's table suggests | code; measured (CC mode stayed DIRECT) |
-| X6 | Program change n | recalls preset n into the live settings (all modules, the title too) | documented; measured |
+| X5 | `22` to module 8 (UTIL) | only offsets 0 (page), 1 (contrast) and 2 (message boxes on/off) are acted on; **MIDI on/off, channel, the send/receive switches and CC mode cannot be changed over MIDI**, whatever the document's table suggests | code; measured 15 Dec 2026 (CC mode stayed DIRECT) |
+| X6 | Program change n | recalls preset n into the live settings (all modules, the title too) | documented; measured 15 Dec 2026 |
 | X4 | menu numbers 10 and 13 via module 127 | 10 is the COMPARE action (it swaps edited and stored settings); 13 is the auto-EQ page | code |
 
 The command dispatcher (2.5 `0x2EC56`) handles exactly `01 20 21 22 24 34 60 61 62 76`; every other command byte
@@ -66,7 +66,7 @@ firmware's unpacking code (2.5 `0x2DA8C`) [code].
 | E9 | — | 376 | 2 when the buffer came from read-only preset 0, and a preset stored with 2 there came back locked: presumably the protection state [inferred] |
 
 Values are stored in the units of the document's parameter table; DEQ band gain 30 is 0 dB and higher values cut,
-about 0.5 dB a step (measured: 42 cut a tone in band by 5.7 dB) (for example DYN threshold 0–60 = 0 to −60 dB,
+about 0.5 dB a step (42 cut a tone in band by 5.7 dB) [measured 15 Dec 2026] (for example DYN threshold 0–60 = 0 to −60 dB,
 WIDTH 0–30 = 0.0 to 3.0). The DYN ratio steps, from the firmware's own label table: 1:1.1, 1.2, 1.4, 1.6, 1.8, 2.0,
 2.5, 3.0, 3.5, 4.0, 5.0, 6.0, 8.0, 10, 20, 100 (indexes 0–15) [code].
 
@@ -74,14 +74,14 @@ WIDTH 0–30 = 0.0 to 3.0). The DYN ratio steps, from the firmware's own label t
 
 | ID | Write | Effect | Tag |
 |---|---|---|---|
-| W1 | a left-side offset (GEQ, PEQ, DEQ, DYN, limiter values) | sets **both** sides | measured |
-| W2 | a right-side offset | ignored | measured |
-| W3 | DEQ's two-byte right offsets (attack, release, frequency) | set **the right side alone** | measured |
-| W4 | FBD's left on/off switch | sets the left side only; the right needs its own write | measured |
-| W5 | PEQ frequency of a filter whose mode is OFF; DEQ band 3's attack, release and frequency; I/O noise gain | **never take** (two values tried each) | measured |
-| W6 | BYPASS module flags (offsets 1–6 left, 7–12 right) | set both sides of the pair | measured |
-| W7 | "channel (dual mono)" selectors | ignored | measured |
-| W8 | DYN mode (left) | reaches the right side **about a second later**; a right-side write can't undo it in stereo link, a preset recall can | measured |
+| W1 | a left-side offset (GEQ, PEQ, DEQ, DYN, limiter values) | sets **both** sides | measured 15 Dec 2026 |
+| W2 | a right-side offset | ignored | measured 15 Dec 2026 |
+| W3 | DEQ's two-byte right offsets (attack, release, frequency) | set **the right side alone** | measured 15 Dec 2026 |
+| W4 | FBD's left on/off switch | sets the left side only; the right needs its own write | measured 15 Dec 2026 |
+| W5 | PEQ frequency of a filter whose mode is OFF; DEQ band 3's attack, release and frequency; I/O noise gain | **never take** (two values tried each) | measured 15 Dec 2026 |
+| W6 | BYPASS module flags (offsets 1–6 left, 7–12 right) | set both sides of the pair | measured 15 Dec 2026 |
+| W7 | "channel (dual mono)" selectors | ignored | measured 15 Dec 2026 |
+| W8 | DYN mode (left) | reaches the right side **about a second later**; a right-side write can't undo it in stereo link, a preset recall can | measured 15 Dec 2026 |
 
 ## How it was found
 

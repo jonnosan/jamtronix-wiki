@@ -45,8 +45,8 @@ commands those clients don't use.
 
 | ID | Rule | Tag |
 |---|---|---|
-| R1 | Accepted only when `dd` is the unit's own device ID (**not** `7F`) | code; measured |
-| R2 | `ss` is any byte; the unit echoes it in its replies, which have the form `F0 18 7F ss dd …` | code (0xF1DD5E); measured |
+| R1 | Accepted only when `dd` is the unit's own device ID (**not** `7F`) | code |
+| R2 | `ss` is any byte; the unit echoes it in its replies, which have the form `F0 18 7F ss dd …` | code (0xF1DD5E); measured 11 and 14 Dec 2026 |
 | R3 | Until a session is open, only `10` and `14` are accepted (a screen request before `10` or after `11` gets no reply) | code; measured 14 Dec 2026 |
 | R4 | Handler 0xAEC6A queues the message; 0xAEE88 runs it; registered at boot from 0xAEC40 | code |
 
@@ -55,7 +55,7 @@ commands those clients don't use.
 | P1 | `00 ch note` | note off, straight to the voice allocator | code |
 | P2 | `01 ch note vel` | note on, straight to the voice allocator | code |
 | P3 | `10` | **open a session**: turns on the panel mirror (below) and sets a flow-control window of 0x400 bytes. Replies at once `F0 18 7F ss dd 7F 11 00 08 F7`, in 8–40 ms | measured 11 and 14 Dec 2026 |
-| P4 | `11` | close the session | code; measured |
+| P4 | `11` | close the session | code; measured 14 Dec 2026 |
 | P5 | `30 …` | **draw on the LCD** (E-mu's "Graphics Command"): a stream of canvas drawing operations — a 14-bit sub-command then 14-bit arguments, most starting with a canvas ID — run by EOS's own canvas code. The sub-command set is detailed [below](#graphics-commands-30). **Confirmed on our unit**: a filled or outlined rectangle drawn on canvas 1 appears on the live 240×64 screen and reads back through the `51` dump | code; decode [Ray Bellis, W14](sources.md); measured 19 Dec 2026 |
 | P6 | **`40 kL kH p`** | **press (p = 1) or release (p = 0) front-panel key k** (14-bit, codes in the table below). Press then release is a real button press; there is no auto-repeat. Nothing is sent back for remote presses | measured 11 Dec 2026 (Master, soft keys, EXIT, cursors, Inc/Dec, and many more since) |
 | P7 | `41 00 00 dL dH` | turn the **data wheel** by d (only the low 8 bits, signed, are used) | code |
@@ -234,7 +234,7 @@ stubs, 0xB37DC/E4/EC) looks like the sending half of P5, removed from release bu
 | T2 | **A reader that gives up early goes one screen behind**: the late reply is taken for the next request's. Wait 8 s, drain the port, and read until two dumps agree | measured 14 Dec 2026 |
 | T3 | A request sent while the unit is busy (a screen change, a drive scan, a take being processed) can go unanswered: retry | measured 11 Dec 2026 |
 | T4 | Pause 0.25–0.4 s between key presses that change pages; 0.12 s is enough for Inc/Dec on one field | measured 11 Dec 2026 |
-| T5 | Values stop at their ends, so "Decrement many times, then Increment n times" sets a list field to its n-th value from anywhere | measured |
+| T5 | Values stop at their ends, so "Decrement many times, then Increment n times" sets a list field to its n-th value from anywhere | measured 11 Dec 2026 |
 | T6 | **While sampling is armed or recording, no remote command runs**: the arm loop polls only the local panel (and a PC keyboard), and the queue waits. A take armed on a threshold that never triggers locks remote control out until a sound arrives or EXIT is pressed on the unit; keys sent meanwhile run afterwards | measured 11 Dec 2026; code (0x11FF10, 0x11FF68) |
 | T7 | How a take ends: armed → recording when either input passes the threshold (Force starts at once); F1, F6, ENTER or EXIT cancel an armed take; F1, F5, F6, ENTER or EXIT stop a recording and keep it; otherwise it stops when Length runs out. Nothing ends a take on silence, and MIDI can't stop it, so **Length decides when an automated take ends** | code (state 0xF06C6E, loop 0x1202EA) |
 | T8 | **Don't ask an armed unit for its screen**: a screen request while armed made takes start about 165 ms early or not end on time | measured 12 Dec 2026 |

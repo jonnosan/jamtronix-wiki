@@ -30,20 +30,20 @@
    [code; measured 15 Dec 2026]. [Malvineous/behringerctl](https://github.com/Malvineous/behringerctl) had listed these as replies of unknown purpose.
 3. **`62` makes the unit send every parameter as NRPN messages**, all thirteen modules including those the edit
    buffer lacks, about 300 values [code; measured 15 Dec 2026]. It needs CC mode NRPN, which (like every MIDI switch
-   on the UTILITY page) can only be set at the panel [code; measured].
+   on the UTILITY page) can only be set at the panel [code; measured 15 Dec 2026].
 4. **Replies carry the unit's own channel as the device byte**, not `00`; a channel above 15 silences every reply
-   [code; the first measured].
+   [code; measured 15 Dec 2026 (the first)].
 5. **A value write (`22`) is ignored unless its channel-mode byte matches the unit's current mode** (dual mono or
-   stereo link) [code; measured]. In stereo link, left offsets set both sides and right offsets are ignored, with
-   exceptions (DEQ timing and frequency, the right-side GEQ CCs) that set the right side alone [measured].
+   stereo link) [code; measured 15 Dec 2026]. In stereo link, left offsets set both sides and right offsets are ignored, with
+   exceptions (DEQ timing and frequency, the right-side GEQ CCs) that set the right side alone [measured 15 Dec 2026].
 6. **The NRPN layout differs from the document's chart**: CC 99 is the module, CC 98 the offset, CC 6/38 the value,
    and CC 38 commits the write [code].
 7. **The flash-write command (`34`) is accepted by the running application**, not only by the boot loader [code].
 8. **Power-on keys**: GEQ+PEQ+DEQ runs a factory hardware test, WIDTH+FBD+DYN the audio tests, PAGE opens a
    **boot-logo editor** that sends the logo out as a ready-to-flash SysEx file (a logo backup from the unit itself),
-   METER turns off the front LED meter [code; the logo editor and its dump measured].
+   METER turns off the front LED meter [code; measured 15 Dec 2026 (the logo editor and its dump)].
 9. **Settings save themselves to flash** a few seconds after a change, so MIDI edits survive power-off [code;
-   measured]. Power-cycling the unit in a signal chain costs a 2–3 ms gap and no click [measured].
+   measured 15 Dec 2026]. Power-cycling the unit in a signal chain costs a 2–3 ms gap and no click [measured 15 Dec 2026].
 10. **V1 and V2 hardware are different machines**: V2 is a Blackfin, V1 an ARM; they share the MIDI protocol but
    not firmware [code].
 

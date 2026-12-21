@@ -205,7 +205,7 @@ on a unit):
 | C1 | Bank select | the updater reads the bank from the load address and writes the bank latch at `0x20100000`, then addresses within the 1 MB window — so a sound-ROM address is written to its own bank, not bank 0 | code |
 | C2 | Sector erase | the per-page writer is called with a **word** address, so its `address & 0xFFFF == 0` erase test is a **128 KB** byte boundary: the 128 KB sector is erased once, by the block at the sector base, and later blocks only program | code; measured 19 Dec 2026 |
 | C3 | Page program | 32-byte pages, `0xFF`-padding a short final page; the write length is the block's own | code |
-| C4 | Checksum | each block's XOR (F5) is re-checked, and on a mismatch the loader prints `download csum!` and **stops** — it never writes a bad block | code; measured |
+| C4 | Checksum | each block's XOR (F5) is re-checked, and on a mismatch the loader prints `download csum!` and **stops** — it never writes a bad block | code; measured 19 Dec 2026 |
 
 Three constraints on the `.syx` follow, each of which shows on the unit if broken:
 

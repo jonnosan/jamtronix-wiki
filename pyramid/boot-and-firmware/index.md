@@ -9,7 +9,7 @@ Squarp publishes every PyraOS as one file, `PyraOs.bin`, on its
 |---|---|---|
 | F1 | The 4.03 file is the bare program for flash address `0x08010000`: neither packed nor encrypted, with the processor's vector table first | code |
 | F2 | It has no header, and no checksum or signature was found in it | code |
-| F3 | It doesn't hold the boot loader; that is a separate 64 KB at `0x08000000`, **Boot7 V1.32** (a debug build), which holds the SD updater below (its strings `PyraOs.bin`, `PYRAOS FOUND`, `ERASE ERROR`, `FLASH ERROR`, `VERSION ERROR`, `ERROR NO SDCARD`…). It is not in any update file; it was read from the running unit over the [PyraOS 4.03-M1](pyraos-4.03-m1.md) monitor | inferred (that it's separate); measured, 17 Dec 2026 (the dump) |
+| F3 | It doesn't hold the boot loader; that is a separate 64 KB at `0x08000000`, **Boot7 V1.32** (a debug build), which holds the SD updater below (its strings `PyraOs.bin`, `PYRAOS FOUND`, `ERASE ERROR`, `FLASH ERROR`, `VERSION ERROR`, `ERROR NO SDCARD`…). It is not in any update file; it was read from the running unit over the [PyraOS 4.03-M1](pyraos-4.03-m1.md) monitor | inferred (that it's separate); measured 17 Dec 2026 (the dump) |
 | F4 | It is a debug build: checks that fail name their source file, so the program's structure is easy to follow | code |
 
 ## Boot sequence
@@ -58,8 +58,8 @@ All from code. The test ends on "PYRAMID FULLY OPERATIONAL" and stays there unti
 |---|---|---|
 | P1 | Put `PyraOs.bin`, with that name, on a FAT32 SD card | documented |
 | P2 | Switch on while holding the menu encoder and wait a few seconds; the version shows on the start-up screen | documented |
-| P3 | PyraOS never opens `PyraOs.bin` itself; the boot loader does, before the app runs (F3). So a unit whose PyraOS doesn't start still takes an update — recovery is a boot-loader job | inferred (from the app); measured, 17 Dec 2026 (the updater is in the dumped boot loader) |
-| P4 | The boot loader does **not** integrity- or signature-check the app before writing it: a modified app (four spliced branches and an appended block, [PyraOS 4.03-M1](pyraos-4.03-m1.md)) flashed and booted. It does check a version field (`VERSION ERROR`), which our image passed | measured, 17 Dec 2026 |
+| P3 | PyraOS never opens `PyraOs.bin` itself; the boot loader does, before the app runs (F3). So a unit whose PyraOS doesn't start still takes an update — recovery is a boot-loader job | inferred (from the app); measured 17 Dec 2026 (the updater is in the dumped boot loader) |
+| P4 | The boot loader does **not** integrity- or signature-check the app before writing it: a modified app (four spliced branches and an appended block, [PyraOS 4.03-M1](pyraos-4.03-m1.md)) flashed and booted. It does check a version field (`VERSION ERROR`), which our image passed | measured 17 Dec 2026 |
 
 ## Open questions
 

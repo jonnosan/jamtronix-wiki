@@ -543,7 +543,7 @@ needs them is out of reach [code].
 - **This channel can freeze the unit.** On 14 Dec 2026, after about 250 context probes and 150 sweep messages, the unit
   hung completely: no USB answer, frozen display. A power cycle restored it, and nothing was damaged. A MIDI Start left
   its MIDI OUT a few seconds before, so **it can start everything clocked from it**. An immediate reply proves nothing:
-  the freeze came a minute or two after the last good answer [measured].
+  the freeze came a minute or two after the last good answer [measured 14 and 15 Dec 2026].
 - Use it only with someone at the unit who can power it off, and with everything it could start switched off. The reads
   `18`, `31`, `3B` and `71` are the known-safe set [measured 14 Dec 2026].
 - **Never send ids `21` to `28` or `A2`.** `21`, `25` and `26` are firmware-update steps and `22` and `27` belong to the
@@ -592,7 +592,7 @@ FOOTSW, NEW, RENAME, the name editors, SD PLAY and the import pages [code].
 MENU opens the list on the item last used, so first send the dial left 11 times: that is `SONG` whatever it was before.
 Then the dial right to the item, and ENTER. SYSTEM is the other end: right 11 times. The same holds for each sublist,
 with the counts in the paths above. Whether one dial message moves one step is the weak point: **V1.01 says `0C` is one
-step right and `0B` one step left; on a V1.00 unit only the pair `0C`, `0D` was seen to move it** [code; measured
+step right and `0B` one step left; on a V1.00 unit only the pair `0C`, `0D` was seen to move it** [code; measured 15 Dec 2026
 15 Dec 2026]. Settle that first, on Home, where each step shows as a MIDI song position.
 
 ### Knowing where you are

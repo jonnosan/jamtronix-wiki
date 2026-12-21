@@ -65,7 +65,7 @@ tried on a unit.
 |---|---|---|---|
 | U1 | Host code | the V40 **boots straight from the socketed EPROM**; there is no in-field update path for the host program. Card/host updates reload the DSP side and data, not the V40 ROM | documented: service manual; code |
 | U2 | Custom host firmware | would mean **burning a replacement EPROM** (U39) | inferred |
-| U3 | The one POST gate | a hand-built image must still make the ROM's 8-bit sum come out to 0; both images read here already sum to `0x00`, so a replacement would need a corrected final byte (trivial) | measured, 16 Dec 2026 |
+| U3 | The one POST gate | a hand-built image must still make the ROM's 8-bit sum come out to 0; both images read here already sum to `0x00`, so a replacement would need a corrected final byte (trivial) | code |
 
 ## Open questions
 

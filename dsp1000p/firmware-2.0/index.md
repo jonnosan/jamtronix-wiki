@@ -38,29 +38,29 @@ test clicks and tones played through it and MIDI clock sent from a computer.
 
 | ID | Item | Result | Tag |
 |---|---|---|---|
-| T1 | Boots | the 2.0 chip boots and runs; EFFECT held at power-on shows `2.0` | measured |
-| T2 | Monitor | ping answers `version 2.0`; peek of all four spaces, poke of IRAM and call answered as specified; the CPU's Timer2 counts (ping flag bit 0), so the part is an 8032-class 8051 | measured |
-| T3 | Stock SysEx | identify, state, meters and the whole-unit dump answer exactly as the code says ([midi-undocumented.md](midi-undocumented.md)); 2.0 passes stock frames on unchanged | measured |
-| T4 | Clock measurement | 120 BPM clock measured as a beat of 15,627 units of 32 µs (120.0 BPM) | measured |
-| T5 | Delay sync | effect 10 quarter at 120 / 90 BPM: 0.5000 / 0.6668 s; effects 11, 20, 31: 0.500 s; 28, 29 eighth: 0.2500 s. All within 0.5 ms of the measured beat | measured |
-| T6 | Variation as right-side ratio | effect 10, Variation 2: right 0.3751 s against left 0.5002 s (× 0.750) | measured |
-| T7 | Half / double time | 0.9997 / 0.2503 s for a quarter at 120 BPM | measured |
-| T8 | Synced LFOs | effect 20, one bar / a quarter: 2.017 / 0.501 s; effect 28, one bar: 2.009 s (tremolo cycle from the recorded envelope, within 1 %) | measured |
-| T9 | Tempo by CC | CC 31 = 40 → 100 BPM → a quarter of 0.6000 s | measured |
-| T10 | Freeze | effects 10, 11, 21, 29: the held repeats stay within 0–1.4 dB for 4 s, and fall 20–26 dB in the 2 s after release | measured |
-| T11 | Tap tempo | taps at 120 BPM give a tempo 0.4 % slow | measured |
-| T12 | Beat light | the decimal point flashes once a beat at 120 BPM | measured |
-| T13 | Remote panel through the monitor | display read from RAM and key presses by the virtual key (the tap test above pressed EQ LO that way) | measured |
+| T1 | Boots | the 2.0 chip boots and runs; EFFECT held at power-on shows `2.0` | measured 19 Dec 2026 |
+| T2 | Monitor | ping answers `version 2.0`; peek of all four spaces, poke of IRAM and call answered as specified; the CPU's Timer2 counts (ping flag bit 0), so the part is an 8032-class 8051 | measured 19 Dec 2026 |
+| T3 | Stock SysEx | identify, state, meters and the whole-unit dump answer exactly as the code says ([midi-undocumented.md](midi-undocumented.md)); 2.0 passes stock frames on unchanged | measured 19 Dec 2026 |
+| T4 | Clock measurement | 120 BPM clock measured as a beat of 15,627 units of 32 µs (120.0 BPM) | measured 19 Dec 2026 |
+| T5 | Delay sync | effect 10 quarter at 120 / 90 BPM: 0.5000 / 0.6668 s; effects 11, 20, 31: 0.500 s; 28, 29 eighth: 0.2500 s. All within 0.5 ms of the measured beat | measured 19 Dec 2026 |
+| T6 | Variation as right-side ratio | effect 10, Variation 2: right 0.3751 s against left 0.5002 s (× 0.750) | measured 19 Dec 2026 |
+| T7 | Half / double time | 0.9997 / 0.2503 s for a quarter at 120 BPM | measured 19 Dec 2026 |
+| T8 | Synced LFOs | effect 20, one bar / a quarter: 2.017 / 0.501 s; effect 28, one bar: 2.009 s (tremolo cycle from the recorded envelope, within 1 %) | measured 19 Dec 2026 |
+| T9 | Tempo by CC | CC 31 = 40 → 100 BPM → a quarter of 0.6000 s | measured 19 Dec 2026 |
+| T10 | Freeze | effects 10, 11, 21, 29: the held repeats stay within 0–1.4 dB for 4 s, and fall 20–26 dB in the 2 s after release | measured 19 Dec 2026 |
+| T11 | Tap tempo | taps at 120 BPM give a tempo 0.4 % slow | measured 19 Dec 2026 |
+| T12 | Beat light | the decimal point flashes once a beat at 120 BPM | measured 19 Dec 2026 |
+| T13 | Remote panel through the monitor | display read from RAM and key presses by the virtual key (the tap test above pressed EQ LO that way) | measured 19 Dec 2026 |
 | T14 | DSP programs | every program the unit loads (boot, between effects, dump receive, all six effect programs) is word for word stock's, though 2.0's loaders make the trailing zero words instead of reading them | code (emulator) |
 | T15 | Release blip on 21, 28, 29 | releasing freeze reloads the effect, which may click | untested |
 
 ## Checking which version is running
 
-Hold **EFFECT** at power-on: 2.0 shows `2.0`, stock `1.0` [measured]. Over MIDI, send ping,
+Hold **EFFECT** at power-on: 2.0 shows `2.0`, stock `1.0` [measured 19 Dec 2026 (2.0); code (stock)]. Over MIDI, send ping,
 `F0 00 20 32 7F 07 48 00 F7`: 2.0 replies `F0 00 20 32 ch 07 08 40 02 00 00 ff F7` (`ch` = the unit's MIDI
-channel − 1, `ff` the flags below); stock ignores command `48` and says nothing [measured]. The unit's MIDI channel
+channel − 1, `ff` the flags below); stock ignores command `48` and says nothing [measured 19 Dec 2026]. The unit's MIDI channel
 (MIDI menu page `c`) must be a number: **with channel `-` the unit answers no SysEx at all**, stock replies
-included [measured].
+included [measured 19 Dec 2026].
 
 ## Installing
 
@@ -88,9 +88,9 @@ as burned, 32 KB `72092c412d0f3baffbb4bd97eb8f52d016fdb8949e5b44658932554ad8a95e
 
 The MIDI menu (hold IN/OUT, then STORE) gets a new page **t** between `S` and `d`, shown `0t` to `3t`: **0** off
 (stock behaviour exactly), **1** sync, **2** half time, **3** double time. It is saved with the other MIDI pages
-[measured].
+[measured 19 Dec 2026].
 
-With t ≠ 0, **Edit A** on the delay effects is a note value, and the delay follows MIDI clock [measured]. The
+With t ≠ 0, **Edit A** on the delay effects is a note value, and the delay follows MIDI clock [measured 19 Dec 2026]. The
 display shows the note in place of the milliseconds [code]:
 
 | ID | Edit A | Display | Length |
@@ -112,9 +112,9 @@ display shows the note in place of the milliseconds [code]:
 
 | ID | Effects | Which Edit A sets the delay | Tag |
 |---|---|---|---|
-| E1 | 10 Delay, 11 Echo | Edit A L sets the left side; the right side is the left × a ratio picked by **Variation**: 1 ×1, 2 ×3/4, 3 ×2/3, 4 ×1/2, 5 ×4/3, 6 ×3/2, 7 ×2; 8–28 repeat those seven, 29–32 are ×1. Edit A R shows `--` | measured (V 1, 2), code |
-| E2 | 20 Tremolo & Delay; 30–32 the echo combinations | Edit A R, both sides | measured |
-| E3 | 21 Delay & Reverb, 28 Tremolo / Reverb, 29 Delay / Reverb | Edit A L. On 28 and 29 the delay is on the left side only (the right side is the reverb); on 21 the delay feeds the reverb | measured |
+| E1 | 10 Delay, 11 Echo | Edit A L sets the left side; the right side is the left × a ratio picked by **Variation**: 1 ×1, 2 ×3/4, 3 ×2/3, 4 ×1/2, 5 ×4/3, 6 ×3/2, 7 ×2; 8–28 repeat those seven, 29–32 are ×1. Edit A R shows `--` | measured 19 Dec 2026 (V 1, 2), code |
+| E2 | 20 Tremolo & Delay; 30–32 the echo combinations | Edit A R, both sides | measured 19 Dec 2026 |
+| E3 | 21 Delay & Reverb, 28 Tremolo / Reverb, 29 Delay / Reverb | Edit A L. On 28 and 29 the delay is on the left side only (the right side is the reverb); on 21 the delay feeds the reverb | measured 19 Dec 2026 |
 
 A delay too long for its line is halved until it fits: under 5.59 s on effects 10–20 and 30–32, under 0.70 s on
 21, 28 and 29, so at 60 BPM a quarter on 28 plays as an eighth [code]. The time is written where stock writes
@@ -123,22 +123,22 @@ the milliseconds value, so stock's short gain dip around a change still applies 
 **The clock.** Each beat is the sum of 24 clock intervals timed by the CPU's Timer2 (1 µs). Slower than about
 40 BPM is ignored; Start, Continue and Stop restart the measurement; no clock for 0.5–0.75 s counts as stopped. The
 tempo in use changes only when a new beat differs by more than 0.2 % [code]. Each beat is measured on its own, so
-one late clock byte (tens of ms) moves the delay for that beat and the next beat puts it back [measured]: a steady
+one late clock byte (tens of ms) moves the delay for that beat and the next beat puts it back [measured 19 Dec 2026]: a steady
 clock source doesn't show it.
 
 **No clock.** The last tempo is kept, and saved to the EEPROM 5 s after the clock stops if it changed, so it
 survives power-off [code]. At power-on a saved value outside about 40–250 BPM means 120 BPM. A unit whose EEPROM
 bytes there were never written reads `0x66` (not `0xFF`) on the unit we have, which passes that check: such a unit
-starts at 71.5 BPM until a tempo is first set by clock, CC 31 or tapping [measured].
+starts at 71.5 BPM until a tempo is first set by clock, CC 31 or tapping [measured 19 Dec 2026].
 
-**Tempo view.** Hold **EDIT A + EDIT B**: the display shows the tempo in BPM, rounded, until you let go [measured].
+**Tempo view.** Hold **EDIT A + EDIT B**: the display shows the tempo in BPM, rounded, until you let go [measured 19 Dec 2026].
 That key pair has no stock function [code].
 
 ### Synced LFOs (O1)
 
 With t ≠ 0, **Variation** ("Mod. Frequency" in the manual) on the ten modulation effects (18 Flanger, 19 Chorus,
 20 Tremolo & Delay, 23 and 26 Flanger & / / Reverb, 24 and 27 Chorus & / / Reverb, 28 Tremolo / Reverb, 31
-Flanger / Echo, 32 Chorus / Echo) picks a cycle length, shown in place of the number [measured on 20 and 28, code
+Flanger / Echo, 32 Chorus / Echo) picks a cycle length, shown in place of the number [measured 19 Dec 2026 (on 20 and 28), code
 for the rest; the displays code]:
 
 | ID | Variation | Display | Cycle | At 120 BPM |
@@ -156,25 +156,25 @@ the clock [code].
 ### Beat light (O2)
 
 While a clock runs, the right digit's decimal point lights for the first 3 clock ticks of each beat (62 ms at 120
-BPM), on every screen [measured].
+BPM), on every screen [measured 19 Dec 2026].
 
 ### Freeze (O3, P2)
 
 **CC 64** on the unit's channel (a sustain pedal): 64 and up holds, below 64 releases. It works on 10, 11, 20,
-21, 28, 29 and 30–32 and is ignored elsewhere; a preset load releases it [code; measured on 10, 11, 21, 29].
+21, 28, 29 and 30–32 and is ignored elsewhere; a preset load releases it [code; measured 19 Dec 2026 (on 10, 11, 21, 29)].
 Holding closes the delay line's input and sets its feedback to unity, so the dry signal still passes and the
 repeats circulate. Delay (10) and the delays inside 21, 28, 29 hold (no measurable loss over 4 s); Echo, 20 and 30–32 keep stock's
 1 kHz low-pass in the loop, so their frozen repeats darken and fade (a 250 Hz tone holds within 1.4 dB for 4 s, a
-2 kHz click dies away) [measured]. Releasing restores every word stock would have set [code].
+2 kHz click dies away) [measured 19 Dec 2026]. Releasing restores every word stock would have set [code].
 
 ### Tempo by CC (O6) and tap tempo (P3)
 
-**CC 31** on the unit's channel sets the tempo to 60 + value BPM (60–187) while no clock runs [measured].
+**CC 31** on the unit's channel sets the tempo to 60 + value BPM (60–187) while no clock runs [measured 19 Dec 2026].
 **Tap tempo**: hold EDIT A + EDIT B and tap **EQ LO**. From the second tap the tempo is the taps' average spacing,
 shown as you tap; a pause of 1.5 s or more starts a new run; a run ends after 32 taps; a running clock wins
-[code; measured at 120 BPM]. Both are saved like a clock tempo.
+[code; measured 19 Dec 2026 (at 120 BPM)]. Both are saved like a clock tempo.
 
-CC 31 and CC 64 need controller receive on (MIDI menu page `C` = 1 or 3), as the stock CCs do [measured].
+CC 31 and CC 64 need controller receive on (MIDI menu page `C` = 1 or 3), as the stock CCs do [measured 19 Dec 2026].
 
 ## The SysEx monitor protocol (F1, F3)
 
@@ -190,32 +190,32 @@ reply    F0 00 20 32 ch 07 08 op|40 ...  F7      (ch = MIDI channel - 1; op 7F =
 04 stream rate                    -> 44 rate               (0 off, 1 / 2 / 3 = a meter frame every 32 / 64 / 128 ms)
 ```
 
-Addresses are 16 bits, three 7-bit bytes least significant first [measured].
+Addresses are 16 bits, three 7-bit bytes least significant first [measured 19 Dec 2026].
 
 | ID | Space `sp` | Range | Notes | Tag |
 |---|---|---|---|---|
-| A0 | 0 IRAM | `00`–`FF` | the 8051's internal RAM, registers and bit space | measured |
-| A1 | 1 code | `0000`–`7FFF` | the program as the CPU sees it (D3/D4 already straight); read only, a poke is refused | measured |
-| A2 | 2 EEPROM | `000`–`3FF` | presets and settings ([file-formats.md](file-formats.md)); a poke writes it (3 ms a byte) | measured (peek); code (poke) |
-| A3 | 3 DSP | `000`–`3FF` | the DSP's coefficient words: byte address = 4 × word + byte, most significant first; a poke must be one whole word (address a multiple of 4, four bytes) | measured (peek); code (poke) |
+| A0 | 0 IRAM | `00`–`FF` | the 8051's internal RAM, registers and bit space | measured 19 Dec 2026 |
+| A1 | 1 code | `0000`–`7FFF` | the program as the CPU sees it (D3/D4 already straight); read only, a poke is refused | measured 19 Dec 2026 |
+| A2 | 2 EEPROM | `000`–`3FF` | presets and settings ([file-formats.md](file-formats.md)); a poke writes it (3 ms a byte) | measured 19 Dec 2026 (peek); code (poke) |
+| A3 | 3 DSP | `000`–`3FF` | the DSP's coefficient words: byte address = 4 × word + byte, most significant first; a poke must be one whole word (address a multiple of 4, four bytes) | measured 19 Dec 2026 (peek); code (poke) |
 
 Why the frame is so small: the stock receive ring is 16 bytes, and the UART interrupt shows a SysEx frame to the
 main loop only once its `F7` is in it, so a request carries at most 11 bytes after the command byte. Hence 7-bit
 packing for poke data (one whole DSP word fits) and nibble pairs only in replies [code].
 
 The **meter stream** sends stock's own meter reply, `F0 00 20 32 ch 07 04` + 8 bytes `F7`, once a period (5.1 ms
-on the wire); it is off at every power-on [measured]. The 8 bytes are 7 bytes as one most-significant-first bit
+on the wire); it is off at every power-on [measured 19 Dec 2026]. The 8 bytes are 7 bytes as one most-significant-first bit
 string, 7 bits a byte: the top 16 bits of DSP words `0xFA` and `0xFB` (the input meters), then zeros [code].
 
 ### A remote panel through the monitor
 
 The stock firmware keeps everything the panel shows in IRAM and reads its keys into a latch, so the monitor is
-enough for a remote panel [measured]:
+enough for a remote panel [measured 19 Dec 2026]:
 
 | ID | To | Do | Tag |
 |---|---|---|---|
-| R1 | read the display | peek IRAM `44`–`53`: the three digits' segments, both level ladders and the button LEDs ([hardware.md](hardware.md)) | measured |
-| R2 | press a key | poke a key code into IRAM `29`, wait at least 100 ms, poke `00`. Holds and two keys of one row work the same way (codes in [hardware.md](hardware.md#keys)) | measured |
+| R1 | read the display | peek IRAM `44`–`53`: the three digits' segments, both level ladders and the button LEDs ([hardware.md](hardware.md)) | measured 19 Dec 2026 |
+| R2 | press a key | poke a key code into IRAM `29`, wait at least 100 ms, poke `00`. Holds and two keys of one row work the same way (codes in [hardware.md](hardware.md#keys)) | measured 19 Dec 2026 |
 | R3 | turn the wheel | poke a signed step count into IRAM `54`, which the wheel interrupt adds to | code (emulator) |
 
 ## How it is spliced in

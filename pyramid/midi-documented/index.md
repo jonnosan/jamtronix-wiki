@@ -63,9 +63,9 @@ Squarp's MIDI implementation chart V4.0, the online manual and the v3.2 user gui
 | D2 | CC 66 and CC 70 first switch the unit to LIVE mode if it is in another mode | code (`0x0806FA2C`); emulated ([what that means](README.md)) |
 | D3 | On the PYRAMiDi channel, CC 71–119 and notes outside 36–99 are swallowed: not played, recorded or passed to the track | code (`0x0806FA2C`, `0x0806F3AC`) |
 | D4 | Song Position Pointer isn't in the chart. On DIN, position 0 returns to the start if CLOCK SYNC is on; any other position is ignored. USB input has no handling for it | code |
-| D5 | Stop sends All Notes Off (CC 123) on all 16 channels, and Start sends again each track's tick-0 bank select, program change and CCs from its MIDI file | measured, 5 December 2026 |
-| D6 | With START STOP on, Start and Stop received on MIDI IN are passed on to the outputs set to send them | measured, 29 November 2026 |
-| D7 | Loading a project sends the tracks' default bank and program | measured, 7 December 2026 |
+| D5 | Stop sends All Notes Off (CC 123) on all 16 channels, and Start sends again each track's tick-0 bank select, program change and CCs from its MIDI file | measured 5 Dec 2026 |
+| D6 | With START STOP on, Start and Stop received on MIDI IN are passed on to the outputs set to send them | measured 29 Nov 2026 |
+| D7 | Loading a project sends the tracks' default bank and program | measured 7 Dec 2026 |
 | D8 | Switching CLOCK SYNC off for USB also drops Start, Stop and Continue from USB | code (`0x0806F2B0`) |
 | D9 | The third press of STOP also sends Song Position 0, and Active Sensing is sent in the TURBO modes ([midi-undocumented.md](midi-undocumented.md#also-sent)) | code |
 | D10 | CC 0 does more than select a track. Any track number closes the pages that assign a control; **another** track's number ends recording, closes the track name editor, and takes an effect's page back to the effect list. The [menu map](menu-map.md#remote-navigation) has the details | code; emulated |

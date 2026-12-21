@@ -4,7 +4,7 @@
 
 | ID | Item | Detail | Tag |
 |---|---|---|---|
-| W1 | Where the firmware lives | the on-chip flash of the CPU, a Hitachi HD64F2357F20 (H8S/2357 F-ZTAT). The board has no other program memory: its two other memories are a 1 MB data flash and a 2 MB DRAM ([hardware.md](hardware.md)) | measured (the chips, 20 Dec 2026); inferred (that the code is in the CPU) |
+| W1 | Where the firmware lives | the on-chip flash of the CPU, a Hitachi HD64F2357F20 (H8S/2357 F-ZTAT). The board has no other program memory: its two other memories are a 1 MB data flash and a 2 MB DRAM ([hardware.md](hardware.md)) | measured 20 Dec 2026 (the chips); inferred (that the code is in the CPU) |
 | W2 | Builds | no version is shown anywhere in the owner's manual, and we found no update, release note or image published by Yamaha or by owners | inferred (searched 20 Dec 2026) |
 | W3 | Image format | not known: no image read | — |
 
@@ -31,7 +31,7 @@ No other power-on key combination, test mode or version display is documented, a
 | U2 | SmartMedia | the card functions are volume save and load, WAV export and import, delete and format; no system or update file is listed | documented |
 | U3 | The CPU's own updater | an H8S F-ZTAT chip rewrites its flash either from code already in its firmware (user program mode) or from its built-in serial **boot mode**, selected by mode pins at reset. Nothing in the documents suggests the firmware carries an updater | inferred |
 | U4 | Boot mode | needs the mode pins set and a two-way serial link to one of the CPU's serial ports. On Hitachi's F-ZTAT parts the boot program **erases the whole flash before it accepts a new program**, so it can rewrite the firmware but never read it out. Yamaha could have used it at the factory or in service | inferred (documented for Hitachi's other F-ZTAT parts, e.g. the [H8/3039 series hardware manual](https://manualslib.com/manual/3371033/Hitachi-F-Ztat-H8-3039-Series.html?page=464); the H8S/2357 manual was not read) |
-| U5 | Reading the firmware | only through Hitachi's programmer (writer) mode, which needs the chip off the board in an adaptor. The board has no unpopulated header that looks like a programming port on either side | inferred; measured (no header seen, 20 Dec 2026) |
+| U5 | Reading the firmware | only through Hitachi's programmer (writer) mode, which needs the chip off the board in an adaptor. The board has no unpopulated header that looks like a programming port on either side | inferred; measured 20 Dec 2026 (no header seen) |
 
 ## Open questions
 

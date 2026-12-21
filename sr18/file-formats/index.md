@@ -159,16 +159,16 @@ A preset pattern is a 48-byte (0x30) header, then the tracks:
 
 | ID | Bytes | Field | Tag |
 |---|---|---|---|
-| R1 | 0–0x0F | format string `LD32 PATT V0.04` | measured (ROM read 19 Dec 2026) |
+| R1 | 0–0x0F | format string `LD32 PATT V0.04` | code (ROM read 19 Dec 2026) |
 | R2 | 0x10–0x17 | time signature / length in bars (same meaning as A2) | code; inferred |
-| R3 | 0x18–0x1B | u32 total length: this header + the 12 track headers + every event | measured (ROM read 19 Dec 2026) |
-| R4 | 0x1C–0x23 | name, 8 characters (`Rock 1`, `Blues 1`, `Funk 1`, …) | measured (ROM read 19 Dec 2026) |
+| R3 | 0x18–0x1B | u32 total length: this header + the 12 track headers + every event | code (ROM read 19 Dec 2026) |
+| R4 | 0x1C–0x23 | name, 8 characters (`Rock 1`, `Blues 1`, `Funk 1`, …) | code (ROM read 19 Dec 2026) |
 
 Then **12 tracks** — drums, perc, bass, each as A, A fill, B, B fill — each a 4-byte header whose bytes 2–3 are a
 u16 event count, then that many **6-byte events in the same encoding as a backup pattern's notes** (E1): a u16
 time/tag word (bits 2–15 the time in ticks, 96 per quarter note), then the pad (0–11 on drums and perc, a MIDI note
 on the bass), the velocity and a u16 length. All 182 preset patterns decode with R3's length accounting for every
-byte [measured, ROM read 19 Dec 2026].
+byte [code, ROM read 19 Dec 2026].
 
 `SONG TBL` holds a single preset song, `SR18DEMO`: a flag byte, the 8-character name, then a list of
 pattern-reference steps with tempo, in the spirit of the backup song (type 3) above [code]. The exact step-record
@@ -180,7 +180,7 @@ A 16-byte header [code]: byte 0 format, 3 (1 and 2 are also read; in format 1 th
 doubled); 1, zero; 2, the pad count (bits 0–5: 24 for a kit, 1 for a bass program); 3, bytes per pad (14 for a kit,
 16 for a bass program); 4, the **EQ/compressor preset** (0 off, *n* = the *n*-th); 5, the **reverb type** (0 off);
 6 and 7, the **layer volumes** of the Drum Set's VOLUME page, 0–99: in a kit, 6 is the drums and 7 the perc; in a
-bass program, 6 is the bass and 7 is unused [code; the factory presets' values measured]. The voice applies it as a
+bass program, 6 is the bass and 7 is unused [code, from the factory presets' values]. The voice applies it as a
 gain ahead of the pad's pan and reverb send: 99 is 0 dB, 93 −3.8 dB, 78 −9.2 dB, 50 −19.8 dB, 10 −41.5 dB, and
 0 is silent [code: the curve read from its table]. Format 1 and 2 files take 99 for both. 8–15, the name. Then the pad records (drums are pads 1–12, perc 13–24) and the file
 checksum. Each field is the byte its `PROGRAM_*` property writes in the pad's voice record

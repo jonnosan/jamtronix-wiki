@@ -14,7 +14,7 @@ was tried on a real TR-707, TR-808 or TR-909.**
 - **Columns** run oldest first: 808, 909, 707.
 - **Where to find the evidence.** Each section names the file in each folder that holds the detail behind its rows.
 - **Provenance tags** follow the [top-level README](../README.md#provenance) and are taken over from each machine's
-  folder: [documented], [code], [inferred], [reported]. Nothing here is [measured]. The TR-808 read also ran the
+  folder: [documented], [code], [inferred], [reported]. Nothing here was tried on a unit. The TR-808 read also ran the
   stock 808 program on an emulator of the 808's main board built for this read; its results are tagged
   **[inferred: run on an emulator of the board]**, since an emulator is only as good as its model of the board.
 - **Comparisons are inferences.** Where this page says two machines share a design or a habit, that is

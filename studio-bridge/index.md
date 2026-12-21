@@ -28,8 +28,8 @@ was de-substituted and disassembled, so its USB control channel, power-on servic
    one [the Linux kernel's US-16x08 mixer driver](https://github.com/torvalds/linux/blob/master/sound/usb/mixer_us16x08.c) uses. Its command dispatch is **fully mapped from the de-substituted
    firmware**: each id has a handler or is logged-and-ignored [code].
 2. **A virtual front-panel key press** (command `1C`, a key code → one panel key): transport, MENU, ENTER, F1–F4
-   and the dial — **proven on a unit**. So a computer can drive the transport and the menus [code; measured 15 Dec
-   2026]. But **no key code reaches a track-REC, SHIFT or CLICK key**, and there is **no record-arm setter**, so
+   and the dial — **proven on a unit**. So a computer can drive the transport and the menus [code; measured 15 Dec 2026].
+   But **no key code reaches a track-REC, SHIFT or CLICK key**, and there is **no record-arm setter**, so
    per-track arming over USB is impossible [code].
 3. **The channel can freeze the unit.** Probing beyond the safe reads hung it completely, and a MIDI Start left its
    MIDI OUT shortly before; a power cycle restored it unharmed [measured 14 Dec 2026]. Read the hazard note in
@@ -41,7 +41,7 @@ was de-substituted and disassembled, so its USB control channel, power-on servic
    production-test menu, entered on a unit); **STOP + REW → firmware update**; **STOP + REC + REW → downgrade**
    [code; test mode measured 15 Dec 2026].
 6. **It is a MIDI master only** — it sends clock/SPP/MTC/transport and acts on no received MIDI (the chart's one
-   error is that it *does* send Start/Stop) [code; documented; measured].
+   error is that it *does* send Start/Stop) [code; documented; measured 26 Nov 2026].
 7. Command `3A` **sets the serial number**, gated by a `TEAC` magic, and writes flash [code].
 
 ## Sources

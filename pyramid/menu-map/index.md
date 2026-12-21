@@ -8,7 +8,7 @@ for this page (buttons, screen, flash, an SD card and the MIDI message handlers;
 seen to do it. **The top level was then confirmed on a unit**: over our [PyraOS 4.03-M1](pyraos-4.03-m1.md) patch,
 which injects a panel key and reads the screen back over MIDI, the four modes, EFFECT MANAGER (FX), GENERAL
 SETTINGS (2ND+FX) and SAVE/LOAD (2ND+TIME) were each reached and read on the hardware (17 Dec 2026); the states so
-confirmed are tagged **measured, 17 Dec 2026**, and the deeper pages are still from the code and the emulator.
+confirmed are tagged **measured 17 Dec 2026**, and the deeper pages are still from the code and the emulator.
 With stock firmware a MIDI message can't press a button, but two kinds do change the mode or close a page (N3, N4).
 
 The format is explained in [the template](../TEMPLATE/menu-map.md); `python3 menumap.py route pyramid STATE` prints a
@@ -119,19 +119,19 @@ options are drawn in two rows, but DATA goes round them **clockwise**: the lower
 
 | ID | State | You see | Path | Set here | Tag |
 |---|---|---|---|---|---|
-| S1 | `live` | LIVE top left; the mode zone shows the smartpads | (home) | pads and keypad play the current track. DATA: the smartpads' own value. `<` `>`: octave | documented; code; measured, 17 Dec 2026 |
+| S1 | `live` | LIVE top left; the mode zone shows the smartpads | (home) | pads and keypad play the current track. DATA: the smartpads' own value. `<` `>`: octave | documented; code; measured 17 Dec 2026 |
 | S2 | `live-armed` | as `live`, with REC lit | REC | stopped: PLAY starts the countdown and then records; playing: records at once, notes as overdub, automation over what was there | documented; code |
 | S3 | `live-view` | the chords, repeat speeds or custom pads behind the eight smartpads | DISP | nothing new | documented |
-| S4 | `step.note` | STEP; a note name, with velocity, width and offset | STEP+DATA left x4 | DATA: the note. pad: add or remove it. Hold a pad and turn ENC 1–5: that step's values | documented; code; measured, 17 Dec 2026 |
+| S4 | `step.note` | STEP; a note name, with velocity, width and offset | STEP+DATA left x4 | DATA: the note. pad: add or remove it. Hold a pad and turn ENC 1–5: that step's values | documented; code; measured 17 Dec 2026 |
 | S5 | `step.chord` | STEP; a chord degree and key | STEP+DATA left x4, STEP+DATA right | DATA: the degree. pad: add or remove the chord | documented; code (the order) |
 | S6 | `step.euclid` | STEP; steps and fills | STEP+DATA left x4, STEP+DATA right x2 | fills and steps with the shortcut buttons; 2ND+`<` or `>` rotates. **Replaces the NOTE and CHORD player of this track while it is chosen**, from the moment STEP is let go | documented; code (the order) |
 | S7 | `step.effects` | STEP; an effect and its parameter | STEP+DATA left x4, STEP+DATA right x3 | DATA: the parameter. pad: an automation point | documented; code (the order) |
 | S8 | `step.cc` | STEP; a CC number and name, also pitch bend, pressure, program change | STEP+DATA left x4, STEP+DATA right x4 | DATA: which message. pad: an automation point | documented; code (the order) |
 | S9 | `step-view` | piano roll (NOTE, CHORD), circle (EUCLID) or the automation curve | STEP+DATA left x4, DISP | the same as without it | documented |
-| S10 | `track.mutes` | TRACK; lit pads are unmuted tracks of the bank | TRACK | pad: mute or unmute, at the delay set by TRACKMUTE DELAY; 2ND+pad: at once. `<` `>`: bank A to D. An empty track can't be muted | documented; code; measured, 17 Dec 2026 |
+| S10 | `track.mutes` | TRACK; lit pads are unmuted tracks of the bank | TRACK | pad: mute or unmute, at the delay set by TRACKMUTE DELAY; 2ND+pad: at once. `<` `>`: bank A to D. An empty track can't be muted | documented; code; measured 17 Dec 2026 |
 | S11 | `track.patterns` | TRACK; a 2 × 8 grid, PATTERN and 1-16 or 17-32. With PTRN off: `PRESS 2ND+TRACK TO ENABLE PATTERNS` | TRACK+DATA right | pad: the pattern. `<` `>`: 1–16, 17–32 | documented; measured 5 Dec 2026 (the message) |
 | S12 | `track-view` | the progress of the bank's tracks | TRACK, DISP | DATA: scrolls the banks. Pads flash when a track sends something | documented |
-| S13 | `seq.perform` | SEQ; boxes PERFORM, PLAY and LOOP, the chosen one ticked; the chain along the bottom; cursor on PERFORM | SEQ, DATA left x4 | CLICK: the pads launch sequences (the start-up choice) | documented; code; measured, 17 Dec 2026 |
+| S13 | `seq.perform` | SEQ; boxes PERFORM, PLAY and LOOP, the chosen one ticked; the chain along the bottom; cursor on PERFORM | SEQ, DATA left x4 | CLICK: the pads launch sequences (the start-up choice) | documented; code; measured 17 Dec 2026 |
 | S14 | `seq.delay` | SEQ; boxes PERFORM, PLAY and LOOP, the chosen one ticked; the chain along the bottom; cursor on the value under PERFORM | SEQ, DATA left x4, DATA right | when a launched sequence takes over | documented; code |
 | S15 | `seq.play` | SEQ; boxes PERFORM, PLAY and LOOP, the chosen one ticked; the chain along the bottom; cursor on PLAY | SEQ, DATA left x4, DATA right x2 | CLICK: play the chain once | documented; code |
 | S16 | `seq.loop` | SEQ; boxes PERFORM, PLAY and LOOP, the chosen one ticked; the chain along the bottom; cursor on LOOP | SEQ, DATA left x4, DATA right x3 | CLICK: play the chain round and round | documented; code |
@@ -154,7 +154,7 @@ options are drawn in two rows, but DATA goes round them **clockwise**: the lower
 | S33 | `quick.zoom` | ZOOM and the number of steps; only while held | TRACK+ZOOM | DATA, or pads 1–7: /4, /2, x1, x2, x4, x8, x16 | documented; code |
 | S34 | `quick.length` | BARS and the number of steps; only while held | TRACK+LENGTH | DATA, or pads 1–16: bars; CLICK held + DATA: by steps. In STEP mode `>` doubles the track and its notes, `<` halves it | documented; code |
 | S35 | `quick.time` | TIME SIG; only while held | TRACK+TIME | DATA: the upper number; CLICK held + DATA: the lower | documented; code |
-| S36 | `fx.slot-1` | EFFECT MANAGER: five boxes, the first highlighted | FX, DATA left x4 | always the quantizer | documented; code; measured, 17 Dec 2026 |
+| S36 | `fx.slot-1` | EFFECT MANAGER: five boxes, the first highlighted | FX, DATA left x4 | always the quantizer | documented; code; measured 17 Dec 2026 |
 | S37 | `fx.slot-2` | EFFECT MANAGER: five boxes, number 2 highlighted | FX, DATA left x4, DATA right | empty, or one effect | documented; code |
 | S38 | `fx.slot-3` | EFFECT MANAGER: five boxes, number 3 highlighted | FX, DATA left x4, DATA right x2 | empty, or one effect | documented; code |
 | S39 | `fx.slot-4` | EFFECT MANAGER: five boxes, number 4 highlighted | FX, DATA left x4, DATA right x3 | empty, or one effect | documented; code |
@@ -182,7 +182,7 @@ options are drawn in two rows, but DATA goes round them **clockwise**: the lower
 | S62 | `assign-master` | SELECT AN EFFECT... | ASSIGN+ENC 1, DATA to page, CLICK | quantizer, scale, scale key, chance, mute probability, swing, for all tracks at once. No BACK... line | documented; code |
 | S63 | `assign-octave` | TOUCHPAD OCTAVE RANGE... | ASSIGN+touchpad, DATA to page, CLICK | 1 to 4 octaves | documented; code |
 | S64 | `assign-y-axis` | Y AXIS ASSIGNATION... | ASSIGN+touchpad, DATA to page, CLICK, CLICK | velocity, pressure, pitch, modulation | documented; code |
-| S65 | `settings.midi-in` | GENERAL SETTINGS: six boxes, MIDI IN highlighted | 2ND+FX, DATA left x5 |  | documented; code (the order); measured, 17 Dec 2026 (GENERAL SETTINGS reached) |
+| S65 | `settings.midi-in` | GENERAL SETTINGS: six boxes, MIDI IN highlighted | 2ND+FX, DATA left x5 |  | documented; code (the order); measured 17 Dec 2026 (GENERAL SETTINGS reached) |
 | S66 | `settings.midi-out` | GENERAL SETTINGS: six boxes, MIDI OUT highlighted | 2ND+FX, DATA left x5, DATA right |  | documented; code (the order) |
 | S67 | `settings.cv-pedal` | GENERAL SETTINGS: six boxes, CV/PEDAL highlighted | 2ND+FX, DATA left x5, DATA right x2 |  | documented; code (the order) |
 | S68 | `settings.misc` | GENERAL SETTINGS: six boxes, MISC highlighted | 2ND+FX, DATA left x5, DATA right x3 |  | documented; code (the order) |
@@ -279,7 +279,7 @@ options are drawn in two rows, but DATA goes round them **clockwise**: the lower
 | S159 | `track-name` | TRACK NAME..., NAME: and an alphabet; SPACE CANCEL SAVE on the last row | 2ND+TRACK, DATA left x5, CLICK | DATA: along; 2ND+DATA: up and down; CLICK: types | documented; measured 5 Dec 2026 (the way in) |
 | S160 | `track-call` | a list of up to 16 instruments, `...` for a free place | 2ND+TRACK, DATA left x5, DATA right, CLICK |  | documented |
 | S161 | `track-cons` | CHOOSE A DESTINATION TRACK: a grid of tracks, the cursor on the current one | 2ND+TRACK, DATA left x5, DATA right x2, CLICK | the destination: an empty track or the current one; CLICK on any other does nothing | documented; code; emulated |
-| S162 | `project.save` | SAVE/LOAD: the project's name, four boxes, SAVE highlighted | 2ND+SAVE/LOAD | the page always opens here. Saves under the name shown, after copying the old version to BACKUP; `:::` means no name yet | documented; code (the order, the `:::`); measured, 17 Dec 2026 (SAVE/LOAD reached) |
+| S162 | `project.save` | SAVE/LOAD: the project's name, four boxes, SAVE highlighted | 2ND+SAVE/LOAD | the page always opens here. Saves under the name shown, after copying the old version to BACKUP; `:::` means no name yet | documented; code (the order, the `:::`); measured 17 Dec 2026 (SAVE/LOAD reached) |
 | S163 | `project.save-as` | SAVE/LOAD: the project's name, four boxes, SAVE AS highlighted | 2ND+SAVE/LOAD, DATA right |  | documented; code (the order, the `:::`) |
 | S164 | `project.new` | SAVE/LOAD: the project's name, four boxes, NEW highlighted | 2ND+SAVE/LOAD, DATA right x2 |  | documented; code (the order, the `:::`) |
 | S165 | `project.load` | SAVE/LOAD: the project's name, four boxes, LOAD highlighted | 2ND+SAVE/LOAD, DATA right x3 |  | documented; code (the order, the `:::`) |
@@ -612,7 +612,7 @@ rows below are stock PyraOS 4.03.)
 
 | ID | Question |
 |---|---|
-| Q1 | The top-level states (tagged `measured, 17 Dec 2026`) were reached on a unit over the [PyraOS 4.03-M1](pyraos-4.03-m1.md) patch; the deeper pages are not yet. Rows tagged `code` or `emulated` come from PyraOS 4.03, the rows tagged only `documented` from a guide written for 3.2. Most wanted next: the leaving table, BPM+`<` `>`, how long a short press may be, the four-button picture, and CC 66 and CC 0 from another page |
+| Q1 | The top-level states (tagged `measured 17 Dec 2026`) were reached on a unit over the [PyraOS 4.03-M1](pyraos-4.03-m1.md) patch; the deeper pages are not yet. Rows tagged `code` or `emulated` come from PyraOS 4.03, the rows tagged only `documented` from a guide written for 3.2. Most wanted next: the leaving table, BPM+`<` `>`, how long a short press may be, the four-button picture, and CC 66 and CC 0 from another page |
 | Q2 | The touchpad's pages (`assign-pad.*`) and `track-call`, which the emulator couldn't reach |
 | Q3 | When does UNDO DISABLED show instead of NOTHING TO UNDO? |
 | Q4 | Does the BACKUP copy of a project survive 2ND+DELETE in the list, as the guide says? |

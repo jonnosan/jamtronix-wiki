@@ -24,7 +24,7 @@ Every fact carries one of these tags, in a table column or in brackets after the
 |---|---|---|
 | P1 | **documented** | stated by the maker in a named document (see the device's `sources.md`) |
 | P2 | **code** | read from the firmware; an address is given where it helps (addresses are for the build named in the device's README) |
-| P3 | **measured** | tried on a real unit, with the date |
+| P3 | **measured** | tried on a real unit, always with the date, written right after the tag: `measured 15 Dec 2026`, `measured 11–17 Dec 2026` or `measured 11 and 17 Dec 2026`; any detail follows in brackets. Analysis of files or images is **code**, not measured |
 | P4 | **inferred** | our conclusion from the above, not checked directly |
 | P5 | **reported** | someone else's finding (a forum, another project), cited with a direct link to it |
 

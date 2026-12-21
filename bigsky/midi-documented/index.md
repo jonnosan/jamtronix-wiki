@@ -28,7 +28,7 @@ it: CCs, program change and bank select. No SysEx is documented beyond the Prese
 | ID | Message | Function | Source | Tag |
 |---|---|---|---|---|
 | M1 | `Bn 00 0–2` | MIDI bank: 0 = 00A–42B, 1 = 42C–85A, 2 = 85B–99C | R1 | documented |
-| M2 | `Cn pp` | load a preset in the current MIDI bank | R1 | documented; measured (a sequencer's program changes select presets, 30 Nov 2026) |
+| M2 | `Cn pp` | load a preset in the current MIDI bank | R1 | documented; measured 30 Nov 2026 (a sequencer's program changes select presets) |
 
 ### Controls (CC, value range)
 
@@ -77,6 +77,6 @@ it: CCs, program change and bank select. No SysEx is documented beyond the Prese
 
 | ID | Item | What | Tag |
 |---|---|---|---|
-| X1 | Globals | a unit on 1.44 or later shows a last Globals item, `MIDIST`, that the manual does not list. Strymon describes the same item for the TimeLine and Mobius as sending the preset's parameter CCs out of MIDI OUT ([Strymon: using MIDI](https://www.strymon.net/using-midi-control-pedals-2/)); not tried on a BigSky | measured (seen, 30 Nov 2026); reported |
+| X1 | Globals | a unit on 1.44 or later shows a last Globals item, `MIDIST`, that the manual does not list. Strymon describes the same item for the TimeLine and Mobius as sending the preset's parameter CCs out of MIDI OUT ([Strymon: using MIDI](https://www.strymon.net/using-midi-control-pedals-2/)); not tried on a BigSky | measured 30 Nov 2026 (seen); reported |
 | X2 | Start, Stop, Continue, Song Position | not mentioned anywhere; not tried | — |
 | X3 | Default channel | not given in the manual; 1 according to Strymon's MIDI articles | reported ([Strymon: using MIDI](https://www.strymon.net/using-midi-control-pedals-2/)) |

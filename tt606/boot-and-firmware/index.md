@@ -6,7 +6,7 @@
 
 | ID | Item | Detail | Tag |
 |---|---|---|---|
-| F1 | OS | RezOSDrum (v1.0 on the unit examined) | documented; measured |
+| F1 | OS | RezOSDrum (v1.0 on the unit examined) | documented; measured 22–23 Nov 2026 |
 | F2 | Distribution | updates travel as SysEx (the manual's MIDI chart) | documented |
 
 ## Boot sequence
@@ -18,7 +18,7 @@ Not studied.
 | ID | Topic | Detail | Tag |
 |---|---|---|---|
 | U1 | Route | SysEx over MIDI | documented |
-| U2 | Protection | the restore path is guarded by TAP held (see [midi-undocumented.md](midi-undocumented.md)). For an update the maker's program asks for TAP held while the unit is switched on, checks for it, then sends a message its code calls a reboot request; never tried | measured (restore); code (Cyclone Studio 2.0) |
+| U2 | Protection | the restore path is guarded by TAP held (see [midi-undocumented.md](midi-undocumented.md)). For an update the maker's program asks for TAP held while the unit is switched on, checks for it, then sends a message its code calls a reboot request; never tried | measured 22 Nov 2026 (restore); code (Cyclone Studio 2.0) |
 
 ## Open questions
 

@@ -22,16 +22,16 @@ The approach of distributing a patch for owners to apply to their own image foll
 
 | ID | Item | Result | Tag |
 |---|---|---|---|
-| T1 | Installed from floppy by the boot ROM's own update path | the unit showed "Software found on floppy: EOS v4.63", erased and programmed the flash, started with "Software: EOS v4.63" on the splash, then "Saving System" once (see T9) | measured, 17 Dec 2026 |
-| T2 | Installed exactly as built | the flash written back to a floppy with the stock **CpySys** soft key is byte-identical to the installer image over the whole OS span | measured, 17 Dec 2026 |
-| T3 | Identity | Device Inquiry answers version `4.63`; the About screen shows `SW version: EOS v4.63` | measured, 17 Dec 2026 |
-| T4 | Monitor | ping, peek, poke and call answer as specified; a routine uploaded into the reserved RAM by poke ran by call and returned its d0. The whole boot ROM (0x0–0xFFFF) was read by peek at about 1.35 KB/s | measured, 17 Dec 2026 |
-| T5 | Hooks | each of the five gates (`55 61`, clock ×96, SPP `F2 05 02`, `00 6D`, `02 03 01`) ran an uploaded counting routine exactly once per message with the expected arguments, under real interrupts, and stopped when cleared. 952 MIDI clocks went through the clock hook during 186 pokes and peeks with none lost | measured, 17 Dec 2026 |
-| T6 | Stock behaviour | loading a whole bank over MIDI with E-mu's documented SysEx (sample dumps, presets), the remote front panel and the sequencer all behaved as on 4.62 | measured, 17 Dec 2026 |
+| T1 | Installed from floppy by the boot ROM's own update path | the unit showed "Software found on floppy: EOS v4.63", erased and programmed the flash, started with "Software: EOS v4.63" on the splash, then "Saving System" once (see T9) | measured 17 Dec 2026 |
+| T2 | Installed exactly as built | the flash written back to a floppy with the stock **CpySys** soft key is byte-identical to the installer image over the whole OS span | measured 17 Dec 2026 |
+| T3 | Identity | Device Inquiry answers version `4.63`; the About screen shows `SW version: EOS v4.63` | measured 17 Dec 2026 |
+| T4 | Monitor | ping, peek, poke and call answer as specified; a routine uploaded into the reserved RAM by poke ran by call and returned its d0. The whole boot ROM (0x0–0xFFFF) was read by peek at about 1.35 KB/s | measured 17 Dec 2026 |
+| T5 | Hooks | each of the five gates (`55 61`, clock ×96, SPP `F2 05 02`, `00 6D`, `02 03 01`) ran an uploaded counting routine exactly once per message with the expected arguments, under real interrupts, and stopped when cleared. 952 MIDI clocks went through the clock hook during 186 pokes and peeks with none lost | measured 17 Dec 2026 |
+| T6 | Stock behaviour | loading a whole bank over MIDI with E-mu's documented SysEx (sample dumps, presets), the remote front panel and the sequencer all behaved as on 4.62 | measured 17 Dec 2026 |
 | T7 | Off line | the image was run in a 68020 emulator before it was flashed: the boot ROM's own checks accept it (and refuse it with one bit flipped); it boots like stock up to the setup save; the monitor and hooks answered 2,000 random and malformed messages without a fault or a write outside the poke area; stock 4.62 answers none of these messages | code (emulated) |
-| T8 | Going back to 4.62 | booting the stock 4.62 OS floppy reflashes the OS in the same way (the boot block is never rewritten: [boot-and-firmware.md](boot-and-firmware.md#firmware-update) U4). On a unit whose 4.63 had been half erased by an update from a bad disk ([U10](boot-and-firmware.md#firmware-update)), a 4.62 disk made with CpySys put stock 4.62 back, and the 4.63 installer then put 4.63 back. Not done over a working 4.63, where the boot block does the same thing | code; measured, 17 Dec 2026 (after the failed update) |
-| T9 | First boot | the saved preset/sequence memory split no longer adds up (the reservation takes 32 KB), so EOS saves its default split, **310 + 64 KB**, to the setup EEPROM. Master → Memory then shows **Preset 309k** (341k on 4.62). A split set by hand is lost; set it again under Master → Setup → Memory. The same happens once on going back to 4.62 | measured, 17 Dec 2026 (309k); code (0x108592, 0x106302) |
-| T10 | Units | one E6400 Classic with 1 MB of CPU RAM. Units with 3 or 4 MB put the heap in expansion RAM, so the reservation in C7 has no effect there and the reserved block is not guaranteed free | measured (1 MB); inferred (3/4 MB) |
+| T8 | Going back to 4.62 | booting the stock 4.62 OS floppy reflashes the OS in the same way (the boot block is never rewritten: [boot-and-firmware.md](boot-and-firmware.md#firmware-update) U4). On a unit whose 4.63 had been half erased by an update from a bad disk ([U10](boot-and-firmware.md#firmware-update)), a 4.62 disk made with CpySys put stock 4.62 back, and the 4.63 installer then put 4.63 back. Not done over a working 4.63, where the boot block does the same thing | code; measured 17 Dec 2026 (after the failed update) |
+| T9 | First boot | the saved preset/sequence memory split no longer adds up (the reservation takes 32 KB), so EOS saves its default split, **310 + 64 KB**, to the setup EEPROM. Master → Memory then shows **Preset 309k** (341k on 4.62). A split set by hand is lost; set it again under Master → Setup → Memory. The same happens once on going back to 4.62 | measured 17 Dec 2026 (309k); code (0x108592, 0x106302) |
+| T10 | Units | one E6400 Classic with 1 MB of CPU RAM. Units with 3 or 4 MB put the heap in expansion RAM, so the reservation in C7 has no effect there and the reserved block is not guaranteed free | measured 11 Dec 2026 (1 MB); inferred (3/4 MB) |
 
 **Flash at your own risk**, and keep your stock 4.62 floppy: it is your way back (T8). Nothing in 4.63 writes the
 flash, and the monitor refuses to poke below 0x200000 (flash and boot ROM), but a routine you upload and call can do
@@ -57,11 +57,11 @@ changes from `EOS v4.62` to `EOS v4.63` [code].
 
 | ID | Where | Stock 4.62 | 4.63 | Tag |
 |---|---|---|---|---|
-| V1 | About screen (0x6890E) | `SW version: EOS v4.62` | `SW version: EOS v4.63` | code; measured |
-| V2 | power-on splash (0x4BAE8) | `Software: EOS v4.62` | `Software: EOS v4.63` | code; measured |
-| V3 | Device Inquiry reply (0x111DD2): `F0 7E dd 06 02 18 01 04 06 05 v v v v F7` | `4.62` | `4.63` | code; measured |
+| V1 | About screen (0x6890E) | `SW version: EOS v4.62` | `SW version: EOS v4.63` | code; measured 17 Dec 2026 |
+| V2 | power-on splash (0x4BAE8) | `Software: EOS v4.62` | `Software: EOS v4.63` | code; measured 17 Dec 2026 |
+| V3 | Device Inquiry reply (0x111DD2): `F0 7E dd 06 02 18 01 04 06 05 v v v v F7` | `4.62` | `4.63` | code; measured 17 Dec 2026 |
 | V4 | SCSI-target INQUIRY revision (0x9E28A) | `4.62` | `4.63` | code |
-| V5 | monitor ping `F0 18 21 dd 55 60 00 F7` | no reply | `55 60 40 01 …` | code; measured |
+| V5 | monitor ping `F0 18 21 dd 55 60 00 F7` | no reply | `55 60 40 01 …` | code; measured 17 Dec 2026 |
 
 The Device Inquiry reads the four characters after the `v` (0x10008), so a later build must keep the form
 `EOS v` + four characters [code].
@@ -75,13 +75,13 @@ five bytes (a0…a4), a count two (n0 n1). Data bytes travel as two 7-bit bytes 
 
 | ID | Send | Reply | Tag |
 |---|---|---|---|
-| M1 | `55 60 00` ping | `55 60 40 01 g0…g4`: monitor version 1, the gate table's address (0xFFC3E0) | code; measured |
-| M2 | `55 60 01 a0…a4 n0 n1`: peek n ≤ 120 bytes at a | `55 60 41 a0…a4 n0 n1` then n nibble pairs | code; measured |
-| M3 | `55 60 02 a0…a4 n0 n1` + n nibble pairs: poke n ≤ 249 bytes at a (a ≥ 0x200000) | `55 60 42 a0…a4 n0 n1 s`, s = the 7-bit sum of the bytes read back | code; measured |
-| M4 | `55 60 03 a0…a4 [args…]`: call a as `int f(u8 *msg, int len)` | `55 60 43 r0…r4`, r = the routine's d0 | code; measured |
+| M1 | `55 60 00` ping | `55 60 40 01 g0…g4`: monitor version 1, the gate table's address (0xFFC3E0) | code; measured 17 Dec 2026 |
+| M2 | `55 60 01 a0…a4 n0 n1`: peek n ≤ 120 bytes at a | `55 60 41 a0…a4 n0 n1` then n nibble pairs | code; measured 17 Dec 2026 |
+| M3 | `55 60 02 a0…a4 n0 n1` + n nibble pairs: poke n ≤ 249 bytes at a (a ≥ 0x200000) | `55 60 42 a0…a4 n0 n1 s`, s = the 7-bit sum of the bytes read back | code; measured 17 Dec 2026 |
+| M4 | `55 60 03 a0…a4 [args…]`: call a as `int f(u8 *msg, int len)` | `55 60 43 r0…r4`, r = the routine's d0 | code; measured 17 Dec 2026 |
 | M5 | anything malformed or refused (short, peek over 120, poke below 0x200000, a block running past 0xFFFFFF, an unknown op below 0x40) | `55 60 7F op` | code |
 | M6 | ops 0x40–0x7F | nothing | code |
-| M7 | `55 61` … `55 6F` | passed to the routine in gate G1 as `f(msg, len)` if one is set; otherwise to the stock handler, which ignores them | code; measured |
+| M7 | `55 61` … `55 6F` | passed to the routine in gate G1 as `f(msg, len)` if one is set; otherwise to the stock handler, which ignores them | code; measured 17 Dec 2026 |
 
 - **Replies are not requests.** A reply's op is the request's op | 0x40, and ops from 0x40 up are ignored, so a reply
   looped back into MIDI IN (an echoing host or interface route) dies at once [code].
@@ -100,7 +100,7 @@ five bytes (a0…a4), a count two (n0 n1). Data bytes travel as two 7-bit bytes 
   cycle. Peek I/O knowingly [code].
 - **While the sequencer plays**, about a quarter of SysEx replies are lost, from the stock editor commands as much
   as from the monitor (22 of 30 monitor pings, 23 of 30 stock parameter requests answered; 30 of 30 each when
-  stopped). Talk to the unit while it is stopped, or retry [measured, 17 Dec 2026].
+  stopped). Talk to the unit while it is stopped, or retry [measured 17 Dec 2026].
 
 A minimal host side, as bytes:
 
@@ -129,13 +129,13 @@ its address into the gate (one 4-byte poke, written with interrupts masked).
 
 | ID | Offset | Called when | C arguments | Tag |
 |---|---|---|---|---|
-| G1 | +0x00 | `55 61` … `55 6F` (M7) | `(u8 *msg, int len)` | code; measured |
-| G2 | +0x04 | every MIDI clock (F8), at hook site 0x111B4E (called from 0x1110C8). Also fires for the sequencer's own internal clock parser | none | code; measured |
-| G3 | +0x08 | Song Position Pointer, site 0x111B14 (called from 0x110F52) | `(lsb, msb)`: two arguments | code; measured |
-| G4 | +0x0C | `F0 18 21 dd 00 kk F7` / `01 kk F7`, site 0x10FCA4 (an empty function in 4.62; [midi-undocumented.md](midi-undocumented.md) H1) | `(0xC3 or 0xC0, kk)`; with 0xC3 only kk's low byte is valid | code; measured |
-| G5 | +0x10 | `F0 18 21 dd 02 lo hi F7`, site 0x10A16E (empty in 4.62; H2) | `(the 14-bit value)` | code; measured |
+| G1 | +0x00 | `55 61` … `55 6F` (M7) | `(u8 *msg, int len)` | code; measured 17 Dec 2026 |
+| G2 | +0x04 | every MIDI clock (F8), at hook site 0x111B4E (called from 0x1110C8). Also fires for the sequencer's own internal clock parser | none | code; measured 17 Dec 2026 |
+| G3 | +0x08 | Song Position Pointer, site 0x111B14 (called from 0x110F52) | `(lsb, msb)`: two arguments | code; measured 17 Dec 2026 |
+| G4 | +0x0C | `F0 18 21 dd 00 kk F7` / `01 kk F7`, site 0x10FCA4 (an empty function in 4.62; [midi-undocumented.md](midi-undocumented.md) H1) | `(0xC3 or 0xC0, kk)`; with 0xC3 only kk's low byte is valid | code; measured 17 Dec 2026 |
+| G5 | +0x10 | `F0 18 21 dd 02 lo hi F7`, site 0x10A16E (empty in 4.62; H2) | `(the 14-bit value)` | code; measured 17 Dec 2026 |
 | G6 | +0x14 | spare: a long for your own use | — | code |
-| G7 | +0x18, +0x1C | the reserved block's base (0xF7B510) and size (0x8000), set in the image so a host can find it by peeking | — | code; measured |
+| G7 | +0x18, +0x1C | the reserved block's base (0xF7B510) and size (0x8000), set in the image so a host can find it by peeking | — | code; measured 17 Dec 2026 |
 
 **How a hook calls you.** Each patched site jumps to a stub that loads its gate; if it is zero the stub returns as
 the empty stock function did, otherwise it jumps to the routine (a tail call). So the routine runs with the hook's
@@ -153,7 +153,7 @@ routines short and never wait in them. G1 and the monitor run at main-loop level
 **32 KB at 0xF7B510–0xF8350F**, the same address every boot, for uploaded routines. On a 1 MB unit EOS starts its
 preset heap at the end of its static data, 0xF7B510, taken from an initialised variable (0xF06664, image address
 0x13E264); 4.63 raises that value by 32 KB, so no allocator ever touches the block. The cost is 32 KB less preset
-memory (T9). The block is not cleared at boot [code; measured: base and size read back, code poked there ran].
+memory (T9). The block is not cleared at boot [code; measured 17 Dec 2026 (base and size read back, code poked there ran)].
 
 ## What changes against 4.62
 

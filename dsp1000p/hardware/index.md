@@ -7,7 +7,7 @@ firmware drives them.
 
 | ID | Item | Value | Tag |
 |---|---|---|---|
-| H1 | Host processor | an 8051-family MCU, **8032-class** (256 bytes on-chip RAM, runs from the external program EPROM; it has the 8032's Timer2, which stock leaves unused) | code (the SFR use, the 256-byte RAM use, external code fetch); measured (Timer2 counts, 19 Dec 2026) |
+| H1 | Host processor | an 8051-family MCU, **8032-class** (256 bytes on-chip RAM, runs from the external program EPROM; it has the 8032's Timer2, which stock leaves unused) | code (the SFR use, the 256-byte RAM use, external code fetch); measured 19 Dec 2026 (Timer2 counts) |
 | H2 | Clock | 12 MHz (Timer 1 reload `0xFF` gives the 31250-baud MIDI rate; Timer 0 ≈ a 1 ms tick) | code |
 | H3 | Program memory | a 32 KB EPROM, socketed, 28-pin DIP, labelled "DSP1000P REV 1.0a" | code (the image); the socket observed |
 | H4 | CPU RAM | 256 bytes on-chip; **no external RAM** (every `MOVX` is memory-mapped I/O, never a RAM) | code |

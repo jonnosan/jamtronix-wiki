@@ -9,8 +9,8 @@ address decoding is inside programmed PLDs, so the schematic names each chip sel
 | ID | Item | Value | Tag |
 |---|---|---|---|
 | H1 | CPU | Motorola 68020 (68C020), 25 MHz, no FPU (EOS uses GCC's soft-float) | documented (parts list); code |
-| H2 | Program memory | flash ROM SIMM in socket CN14 ("1M × 32 ROM module", room for 4 MB); **2 MB fitted**, AMD-style 29F parts. Boot block and OS run in place from it | documented (schematic, technical notes); code; measured (Config page: CPU flash 2 MB) |
-| H3 | CPU RAM | two DRAMs at U58/U59: 256K×16 (40-pin) = **1 MB** on the E6400, or 1M×16 (42-pin) = 4 MB (as on the E4X), chosen by jumpers W1/W2 | documented (schematic sheet 7); measured (Config page: CPU RAM 1 MB) |
+| H2 | Program memory | flash ROM SIMM in socket CN14 ("1M × 32 ROM module", room for 4 MB); **2 MB fitted**, AMD-style 29F parts. Boot block and OS run in place from it | documented (schematic, technical notes); code; measured 11 Dec 2026 (Config page: CPU flash 2 MB) |
+| H3 | CPU RAM | two DRAMs at U58/U59: 256K×16 (40-pin) = **1 MB** on the E6400, or 1M×16 (42-pin) = 4 MB (as on the E4X), chosen by jumpers W1/W2 | documented (schematic sheet 7); measured 11 Dec 2026 (Config page: CPU RAM 1 MB) |
 | H4 | Sample RAM | four 72-pin SIMMs, 4–128 MB, on the sound chip's own bus; plus Sound ROM / Sound Flash SIMM sockets | documented |
 | H5 | Voices | 64 per G-chip; a second chip on the polyphony connector gives 128 | documented; code |
 | H6 | Settings memory | 93C46 serial EEPROM, 128 bytes (master settings) | documented (schematic); code |
@@ -184,8 +184,8 @@ Master → Utils → Tests (code 1358): Panel, RAM, Jacks, Auto and Serial tests
 Sound SIMM and Initialize EEPROM [measured 17 Dec 2026 (the menus); documented]. **Several destroy data**: the RAM test clears the
 RAM bank, and asks first only if the bank holds something; the floppy write test overwrites the floppy after `Insert Test Floppy`;
 HDwrite erases the hard disk after two questions [code; documented]. While a test runs the unit reads no SysEx, so a remote can start
-one but not stop it [code; measured 12 Dec 2026 for the RAM test]. One full RAM cycle over 72 MB took over 10 minutes [measured 12 Dec
-2026]. The Serial Test checks a MIDI OUT to MIDI IN loop [measured 17 Dec 2026]; E-mu's service notes say its RS-232 part tests an
+one but not stop it [code; measured 12 Dec 2026 for the RAM test]. One full RAM cycle over 72 MB took over 10 minutes [measured 12 Dec 2026].
+The Serial Test checks a MIDI OUT to MIDI IN loop [measured 17 Dec 2026]; E-mu's service notes say its RS-232 part tests an
 interface used only in development [documented]: very probably the debug port the boot block's monitor expects
 ([boot-and-firmware.md](boot-and-firmware.md)) [inferred]. Every key is in [menu-map.md](menu-map.md).
 

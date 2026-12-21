@@ -9,6 +9,19 @@
   "undocumented": "the remote front panel (\"PEPtalk\", product 7F) read from the firmware: every command, including lockout, message boxes and soft-key labels; remote disk catalogue / load / save, screen read, open-loop preset dump",
   "memory_map": "yes (code-derived, most regions high confidence)",
   "boot": "complete boot block; floppy update path and image format; EOS 4.63, our patch adding a SysEx monitor (peek, poke, call) and RAM hooks, with source and a patcher for your own 4.62 image",
+  "study": [
+   "unit",
+   "2026-12-11",
+   "2026-12-19"
+  ],
+  "aliases": [
+   "E-6400",
+   "E6400 Classic",
+   "Emulator IV",
+   "EIV",
+   "E4XT",
+   "E-Synth"
+  ],
   "cpu_family": "Motorola 68k",
   "capabilities": [
    "remote-panel",
@@ -16,8 +29,8 @@
    "recoverable",
    "alternative-firmware"
   ],
-  "last_changed": "2026-12-19",
-  "commit": "cb6e773",
+  "last_changed": "2026-12-22",
+  "commit": "6f8cfa6",
   "url": "https://wiki.jamtronix.com/e6400/",
   "pages": [
    {
@@ -78,14 +91,26 @@
   "undocumented": "remote front panel (screen dump, switch press: the Proteus SoundEngine protocol, undocumented for the Orbit), master volume; whole image read, nothing else hidden; Beats MIDI Out on ch 16 (pan as CC 16); Song format and 28 factory Songs",
   "memory_map": "I/O, both sound chips and the RAM layout from the code; no schematic",
   "boot": "boot checks, factory values, ROM checksum (diagnostics only), hidden diagnostics menu; updates are EPROM swaps",
+  "study": [
+   "unit",
+   "2026-12-05",
+   "2026-12-17"
+  ],
+  "aliases": [
+   "Orbit",
+   "Orbit V2",
+   "Orbit 9095",
+   "Dance Planet",
+   "Orbit9090"
+  ],
   "cpu_family": "Motorola 68k",
   "capabilities": [
    "remote-panel",
    "service-mode",
    "rom-only"
   ],
-  "last_changed": "2026-12-17",
-  "commit": "f04e4b0",
+  "last_changed": "2026-12-22",
+  "commit": "6f8cfa6",
   "url": "https://wiki.jamtronix.com/orbit-9090/",
   "pages": [
    {
@@ -141,14 +166,24 @@
   "undocumented": "USB vendor control channel, dispatch mapped from the firmware: reads (identity, sample rate, levels, record-arm state) and a virtual key press (transport/MENU/F-keys/dial, verified); no arm setter; 3A sets the serial; can freeze the unit",
   "memory_map": "yes (from the image)",
   "boot": "Blackfin LDR image (byte-substituted), power-on service combos (REC1+REC2 = test mode, STOP+REW = update), factory test mode",
+  "study": [
+   "unit",
+   "2026-11-26",
+   "2026-12-15"
+  ],
+  "aliases": [
+   "Studio Bridge",
+   "StudioBridge",
+   "Model 24"
+  ],
   "cpu_family": "Analog Devices Blackfin",
   "capabilities": [
    "remote-panel",
    "service-mode",
    "field-update"
   ],
-  "last_changed": "2026-12-17",
-  "commit": "6c283e5",
+  "last_changed": "2026-12-22",
+  "commit": "6f8cfa6",
   "url": "https://wiki.jamtronix.com/studio-bridge/",
   "pages": [
    {
@@ -204,6 +239,18 @@
   "undocumented": "set-any-parameter SysEx (07 CONTROL_BATCH, 02 streaming) with all 63 property IDs, Akai header; no read path on stock. Verified on a unit. Every received message traced: on stock, no remote front panel, no MIDI pattern/song select, SPP received while stopped, an MTC-as-program-change bug",
   "memory_map": "complete runtime map from the image's boot-stream headers; the two flash chips and the boot loader read off the unit (banked 32 MB parallel NOR at 0x20000000 + a serial SPI flash)",
   "boot": "power-on key combos incl. a factory diagnostics self-test menu ([1]+[2]+[3], 12 tests, read from the boot loader and matching an owner report) and a hidden SOUNDROM version page; the backup filesystem and all five file types decoded (setup, pattern, song, drum kit, bass program) — a config can be built off line and written to the unit. The factory sound ROM is mapped out (sound-rom.md): a directory at flash 0x80000, 634 named sounds / 498 samples / 182 patterns, inline 16-bit PCM, downloadable bank-by-bank with jtx-remote, whose catalogue/get-sample/get-sound list the sounds and export a sample as WAV; the write path is proven (a 128 KB sector erased, reprogrammed over MIDI and verified; 128 KB sectors confirmed by a live CFI query). An unofficial build (V2.07) adds a SysEx monitor — first custom firmware for this platform — and reflashes the app over MIDI (watchdog self-reboot, app region only); with it a unit is loaded and played with nobody at it: sound-ROM sectors rewritten on the unit and checked by hash, user memory written without RESTORE mode, keys pressed, the screen read and songs started on the unit's own tempo (firmware-v2.07.md). Drum and perc pads are one-shot unless DECAY is 0, with the DECAY curve measured (file-formats.md)",
+  "study": [
+   "unit",
+   "2026-11-25",
+   "2026-12-21"
+  ],
+  "aliases": [
+   "SR-18",
+   "SR 18",
+   "XR20",
+   "XR-20",
+   "LD32"
+  ],
   "cpu_family": "Analog Devices Blackfin",
   "capabilities": [
    "remote-panel",
@@ -212,8 +259,8 @@
    "field-update",
    "alternative-firmware"
   ],
-  "last_changed": "2026-12-21",
-  "commit": "f685a97",
+  "last_changed": "2026-12-22",
+  "commit": "6f8cfa6",
   "url": "https://wiki.jamtronix.com/sr18/",
   "pages": [
    {
@@ -279,13 +326,23 @@
   "undocumented": "NRPN 104–107 packed-field edits, CC 90 = distortion level, a second product ID; Start the only transport used; a hidden factory-OS send (Tx mode, 4 + 6); the globals dump reads stored, not live, values; the transmit side: every panel edit sent as the CC/NRPN it is received on, Local off = sent but not applied, clock out only on IS/ES, never bend/pressure/Start/Stop. From the code",
   "memory_map": "image layout, running memory map (factory and updated OS, banks, globals), MIDI input path",
   "boot": "OS runs from RAM; loader inside the image; factory-OS restore at power-on (DEMO); update file with its checksums",
+  "study": [
+   "unit",
+   "2026-12-05",
+   "2026-12-14"
+  ],
+  "aliases": [
+   "A Station",
+   "AStation",
+   "K-Station"
+  ],
   "cpu_family": "Hitachi H8",
   "capabilities": [
    "field-update",
    "recoverable"
   ],
-  "last_changed": "2026-12-17",
-  "commit": "4b19adc",
+  "last_changed": "2026-12-22",
+  "commit": "6f8cfa6",
   "url": "https://wiki.jamtronix.com/a-station/",
   "pages": [
    {
@@ -341,10 +398,21 @@
   "undocumented": "the backup and restore protocol run without Cyclone's app: connect, TAP unlock, pattern and track formats; vs the original TR-606",
   "memory_map": "not studied",
   "boot": "not studied",
+  "study": [
+   "unit",
+   "2026-11-22",
+   "2026-12-12"
+  ],
+  "aliases": [
+   "TT-606",
+   "TT 606",
+   "Drum Drone",
+   "TT-78"
+  ],
   "cpu_family": "Not identified",
   "capabilities": [],
-  "last_changed": "2026-12-17",
-  "commit": "8a9ff71",
+  "last_changed": "2026-12-22",
+  "commit": "6f8cfa6",
   "url": "https://wiki.jamtronix.com/tt606/",
   "pages": [
    {
@@ -405,13 +473,22 @@
   "undocumented": "the whole SysEx dispatch: a command that overwrites every pattern with random ones, a pitch-CV calibration mode, a mode query, a loader command accepted under any Behringer model ID, test-mode LED tests; omni CCs, a CC 74 in 1.3.7 on one board variant, USB–DIN bridging. Mostly tried on a unit; vs the original TB-303",
   "memory_map": "yes (flash, RAM, peripherals, settings EEPROM)",
   "boot": "update file format (nibble packing); the app read-protects its own flash",
+  "study": [
+   "unit",
+   "2026-12-15",
+   "2026-12-15"
+  ],
+  "aliases": [
+   "TD3",
+   "TD 3"
+  ],
   "cpu_family": "Arm Cortex-M",
   "capabilities": [
    "field-update",
    "recoverable"
   ],
-  "last_changed": "2026-12-17",
-  "commit": "8a9ff71",
+  "last_changed": "2026-12-22",
+  "commit": "6f8cfa6",
   "url": "https://wiki.jamtronix.com/td-3/",
   "pages": [
    {
@@ -472,6 +549,17 @@
   "undocumented": "five self-sent streams (meters, both gain reductions, the 61-band RTA, the measured sample rate), 62 send-everything as NRPN, and the edit buffer mapped so every setting reads back. Tried on a unit",
   "memory_map": "external bus (flash, both SHARCs), the LCD drive, peripherals",
   "boot": "update format for both hardware versions; power-on keys including a factory test and a hidden boot-logo editor",
+  "study": [
+   "unit",
+   "2026-12-15",
+   "2026-12-17"
+  ],
+  "aliases": [
+   "DEQ 2496",
+   "DEQ-2496",
+   "Ultracurve Pro",
+   "Ultracurve"
+  ],
   "cpu_family": "Analog Devices Blackfin",
   "capabilities": [
    "remote-panel",
@@ -479,8 +567,8 @@
    "field-update",
    "recoverable"
   ],
-  "last_changed": "2026-12-17",
-  "commit": "6c283e5",
+  "last_changed": "2026-12-22",
+  "commit": "6f8cfa6",
   "url": "https://wiki.jamtronix.com/deq2496/",
   "pages": [
    {
@@ -536,9 +624,19 @@
   "undocumented": "a network API over the USB port (TCP 50000, protobuf RPC over ZeroMQ): any parameter by path, notes, files, sound library; schema rebuilt from the program; a factory-test SysEx. From the code, untried",
   "memory_map": "program and panel-MCU addresses; eMMC partitions; no schematic",
   "boot": "update file (md5s, no signature), power-on keys by button (USB Boot Mode, service tests), sound-file container",
+  "study": [
+   "firmware",
+   null,
+   null
+  ],
+  "aliases": [
+   "op6",
+   "opsix SE",
+   "opsix mk II",
+   "opsix module"
+  ],
   "cpu_family": "Arm (application class)",
   "capabilities": [
-   "any-page-by-message",
    "service-mode",
    "field-update",
    "recoverable"
@@ -600,6 +698,15 @@
   "undocumented": "the display can be read over MIDI, but only after a start with three keys held (and that mode can overwrite stored songs); a factory test-mode entry over MIDI (F0 43 10 18 5A 00 F7); a command that clears everything; no key press by message. All from the code, untested",
   "memory_map": "host map from the code: sub-CPU port, T6963C LCD, key matrix, two SRAM banks; sub-CPU ROM not dumped",
   "boot": "mask ROM, no in-field loader; test mode; custom firmware = replace the chip",
+  "study": [
+   "firmware",
+   null,
+   null
+  ],
+  "aliases": [
+   "QY-70",
+   "QY 70"
+  ],
   "cpu_family": "Hitachi H8",
   "capabilities": [
    "remote-panel",
@@ -663,13 +770,22 @@
   "undocumented": "the code has a full remote panel over SysEx: press buttons, turn the knobs, read the display as text, follow display and LEDs; 23 commands, received dumps ignore memory protect. From the code, untried. The host ROM reads as x86, not 68000 (the key to reading it)",
   "memory_map": "full host V40 map from the service manual (ROM $C0000, DRAM, PCMCIA, DSP host port, Z80 bus, battery SRAM)",
   "boot": "boots from a socketed 27C020; POST, a 20-record error log, power-on button combos; custom firmware = burn a new EPROM",
+  "study": [
+   "unit",
+   "2026-11-29",
+   "2026-12-16"
+  ],
+  "aliases": [
+   "PCM 80",
+   "PCM-80"
+  ],
   "cpu_family": "x86",
   "capabilities": [
    "remote-panel",
    "rom-only"
   ],
-  "last_changed": "2026-12-17",
-  "commit": "6c283e5",
+  "last_changed": "2026-12-22",
+  "commit": "6f8cfa6",
   "url": "https://wiki.jamtronix.com/pcm80/",
   "pages": [
    {
@@ -725,13 +841,23 @@
   "undocumented": "any page can be opened by SysEx, but the display can't be read and no button pressed; undocumented power-on buttons, one of which erases all programs; Resonator notes use a 61-step table, now decoded",
   "memory_map": "8051 code EPROM; effects chip at external 0x0000, 32 KB battery RAM with the programs; no schematic",
   "boot": "socketed EPROM (the Plus is itself an EPROM swap); no loader; custom firmware = burn a new 27C512",
+  "study": [
+   "unit",
+   "2026-11-30",
+   "2026-11-30"
+  ],
+  "aliases": [
+   "QuadraVerb Plus",
+   "Quadraverb+",
+   "Quadra Verb"
+  ],
   "cpu_family": "Intel 8051 family",
   "capabilities": [
    "any-page-by-message",
    "rom-only"
   ],
-  "last_changed": "2026-12-17",
-  "commit": "f04e4b0",
+  "last_changed": "2026-12-22",
+  "commit": "6f8cfa6",
   "url": "https://wiki.jamtronix.com/quadraverb/",
   "pages": [
    {
@@ -787,14 +913,23 @@
   "undocumented": "the SysEx surface the chart denies, now fully enumerated: on the main app an Identity Reply, an undocumented F0 00 20 7F cc host-sync/transport handler, and a stubbed Roland DT1/RQ1 with one live 70 xx range (unit identification and activation); on the second processor a bidirectional Roland model-3C channel that reads and writes the audio-DSP memory. Plus a factory test mode and every power-on entry. From the v1.61 image, untested here; otherwise reverse-engineered in depth by yo1frenchtoast/tr8-re",
   "memory_map": "summary (two ESC2, SDRAM, SPI flash) + the app/DSP work-split and the model-3C DSP memory map; full application map in prior art",
   "boot": "four-module update container (LZSS, byte-sum, no signature), USB-mass-storage update, power-on updater/service entries, a test mode",
+  "study": [
+   "unit",
+   "2026-12-12",
+   "2026-12-12"
+  ],
+  "aliases": [
+   "TR8",
+   "TR 8",
+   "AIRA TR-8"
+  ],
   "cpu_family": "Arm Cortex-M",
   "capabilities": [
-   "any-page-by-message",
    "service-mode",
    "field-update"
   ],
-  "last_changed": "2026-12-17",
-  "commit": "6c283e5",
+  "last_changed": "2026-12-22",
+  "commit": "6f8cfa6",
   "url": "https://wiki.jamtronix.com/tr-8/",
   "pages": [
    {
@@ -850,6 +985,16 @@
   "undocumented": "the \"MCC v2\" SysEx control protocol, F0 00 20 6B <dev> 42 <cmd> <pr> <p> <c> …, with what each command does; some commands erase or write flash; two power-on combinations that erase without asking; a hidden demo list; five more settings than soyersoyer/sysex-controls has, and a panel lock; LEDs and display segments can be set, no panel read and no key press. From the code, untested on a unit",
   "memory_map": "from the code: STM32F1 peripheral map, the SysEx, USB, panel and CV blocks, serial flash; no schematic",
   "boot": ".led: ASCII hex of 80 checked records, application at 0x08004000; installed via MCC by a resident updater that isn't in the file",
+  "study": [
+   "firmware",
+   null,
+   null
+  ],
+  "aliases": [
+   "MiniBrute 2S",
+   "MiniBrute 2",
+   "Minibrute2S"
+  ],
   "cpu_family": "Arm Cortex-M",
   "capabilities": [
    "any-page-by-message",
@@ -912,14 +1057,25 @@
   "undocumented": "against those charts: a MIDI transmitter (clock, Start, Stop, Song Position, Active Sensing; on the bass also notes and knob CCs) feeding an unpopulated MIDI OUT, and a Korg SysEx pattern librarian (F0 42 3g 00 01 1F bass / 1E beats: request or load the current pattern or one of eight memories, Identity and Search replies). The loads need no MIDI OUT, so a host should be able to write patterns into a stock unit, and both pattern formats are decoded byte for byte (bass 256 bytes, beats 512). No remote panel. All from the images, untested on a unit",
   "memory_map": "from the images + the bass service manual: flash, SRAM, the MIDI UART, the flash journals, the bass touch-controller image",
   "boot": "firmware ships as audio played into SYNC IN (one cycle per bit; data, fill and CRC-footer packets); the receiver is in the application; three SYNC modes (step / update / self-test); a factory test mode on the bass (Play+Rec+VCO2)",
+  "study": [
+   "firmware",
+   null,
+   null
+  ],
+  "aliases": [
+   "volca bass",
+   "volca beats",
+   "volca keys",
+   "volca fm"
+  ],
   "cpu_family": "Arm Cortex-M",
   "capabilities": [
    "service-mode",
    "field-update",
    "alternative-firmware"
   ],
-  "last_changed": "2026-12-20",
-  "commit": "38b5dc3",
+  "last_changed": "2026-12-22",
+  "commit": "6f8cfa6",
   "url": "https://wiki.jamtronix.com/volca/",
   "pages": [
    {
@@ -980,6 +1136,17 @@
   "undocumented": "every SysEx is F0 00 20 29 00 <class>, where byte[5] is a message-CLASS selector the maker never shows: 0x33 the documented set, 0x71 reboots into the update bootloader (…71 00 33), 0x70 version query, 0x74 analogue calibration, 0x75 writes it to flash (neither is for tuning; don't send them). Undocumented class-0x33 commands (04/44 globals and wheel calibration (don't send 04), 45 panel reports, 46 lamp test, 50 bank-select, and a v4.15 editor block 51–58 with read-back); a Universal Identity Reply (family 0x0033); the AFX overlay body byte-mapped (81-byte slot, 106-byte frame, 8×25 banks). No remote panel. All from the images, untested",
   "memory_map": "from the code: flash 0x08000000, 48 KB SRAM, backup domain, the AFX overlay bank flash; no schematic",
   "boot": "SysEx-streamed update (71/72/73/76) into a separate bootloader that holds the btl/cAL service menu (wheel calibration); reboot-to-loader is one SysEx; end-message checksum not solved",
+  "study": [
+   "firmware",
+   null,
+   null
+  ],
+  "aliases": [
+   "Bass Station 2",
+   "BS2",
+   "AFX Station",
+   "Bass Station II Swifty Edition"
+  ],
   "cpu_family": "Arm Cortex-M",
   "capabilities": [
    "any-page-by-message",
@@ -987,8 +1154,8 @@
    "field-update",
    "recoverable"
   ],
-  "last_changed": "2026-12-17",
-  "commit": "83f2517",
+  "last_changed": "2026-12-22",
+  "commit": "6f8cfa6",
   "url": "https://wiki.jamtronix.com/bass-station-2/",
   "pages": [
    {
@@ -1044,14 +1211,24 @@
   "undocumented": "the power-on test-mode keys with a cartridge inserted jump into the cartridge RAM; the demo restore keeps the MIDI channel and note map; received notes press the pad keys in Track Play; the F0 41 5x bulk dump has no ID byte and loads any subset of its 15 pages; the 727's code is identical (no separate SysEx ID). No screen read. All from the code, untested on a unit. Compared with the TR-808 and TR-909",
   "memory_map": "yes, from the code and MAME",
   "boot": "reset and power-on keys, test mode, factory init; ROM-only (no loader); Ver.0 vs later",
+  "study": [
+   "firmware",
+   null,
+   null
+  ],
+  "aliases": [
+   "TR707",
+   "TR 707",
+   "TR-727"
+  ],
   "cpu_family": "Hitachi 6800 family",
   "capabilities": [
    "service-mode",
    "reset-loader",
    "rom-only"
   ],
-  "last_changed": "2026-12-17",
-  "commit": "6c283e5",
+  "last_changed": "2026-12-22",
+  "commit": "6f8cfa6",
   "url": "https://wiki.jamtronix.com/tr-707/",
   "pages": [
    {
@@ -1112,6 +1289,15 @@
   "undocumented": "a hidden factory RAM loader at reset that fills all pattern memory from the sync/status lines; the full battery-RAM map; no user test mode. No MIDI surface to find; µPD650C family comparison",
   "memory_map": "yes: CPU ports, the four 1K×4 RAMs (no address bus)",
   "boot": "mask ROM; reset loader",
+  "study": [
+   "firmware",
+   null,
+   null
+  ],
+  "aliases": [
+   "TR808",
+   "TR 808"
+  ],
   "cpu_family": "NEC 4-bit (µCOM-43)",
   "capabilities": [
    "reset-loader",
@@ -1174,6 +1360,15 @@
   "undocumented": "a signed-ROM-cartridge boot hook at reset; non-Roland SysEx passed to MIDI OUT, which the service notes deny; the same F0 41 5x handshake dump as the TR-707 (format byte and block count differ). All from the code, untested",
   "memory_map": "yes, from the code and MAME",
   "boot": "power-on keys (version display, factory reload in v1), the v1→v4 differences",
+  "study": [
+   "firmware",
+   null,
+   null
+  ],
+  "aliases": [
+   "TR909",
+   "TR 909"
+  ],
   "cpu_family": "NEC 8-bit (µPD78xx)",
   "capabilities": [
    "reset-loader",
@@ -1236,6 +1431,16 @@
   "undocumented": "a hidden factory RAM loader at reset (write-only, like the TR-808's); drum triggers quantised to the ~1.8 ms interrupt (a real 606/808 difference); the battery-RAM map (two nibbles a step, 32 patterns, 12 blocks of 64 track bars); no user test mode. Compared with the TR-808 & TB-303; vs the Cyclone TT-606",
   "memory_map": "yes: port map, switch codes and voice lines from the service notes, confirmed in the code",
   "boot": "mask ROM; reset loader",
+  "study": [
+   "firmware",
+   null,
+   null
+  ],
+  "aliases": [
+   "TR606",
+   "TR 606",
+   "Drumatix"
+  ],
   "cpu_family": "NEC 4-bit (µCOM-43)",
   "capabilities": [
    "reset-loader",
@@ -1298,6 +1503,16 @@
   "undocumented": "a hidden key-gated service loader at reset (write-only; ends by itself after 4096 strobes); the full pattern and track memory map; two-plane step encoding (value 15 = rest) with the DOWN, UP, ACCENT and SLIDE bits; 6-bit pitch-CV DAC + GATE; the tempo clock arrives on a status line. Compared with the TR-808 & TR-606; vs the Behringer TD-3",
   "memory_map": "yes (ports, 3× µPD444C + 4556, matrix) from the Service Notes, MAME and code",
   "boot": "mask ROM; reset loader",
+  "study": [
+   "firmware",
+   null,
+   null
+  ],
+  "aliases": [
+   "TB303",
+   "TB 303",
+   "Bass Line"
+  ],
   "cpu_family": "NEC 4-bit (µCOM-43)",
   "capabilities": [
    "reset-loader",
@@ -1360,6 +1575,15 @@
   "undocumented": "the message behind TURBO MIDI (Elektron's ID, no handshake, plus an x8 speed the manual doesn't list); Song Position acted on for position 0 only. Input path followed whole: no SysEx command, no file transfer, no remote panel in stock — but our patched build PyraOS 4.03-M1 adds a SysEx monitor and a full remote panel (inject + screen-read)",
   "memory_map": "from the code: ports, flash and RAM areas; no schematic",
   "boot": "power-on keys, with a factory self-test on encoders 1 to 4; unsigned update file; the boot loader (Boot7 V1.32) read from the running unit via the patch — no signature check. core.pyr decoded: plain text plus MIDI files, so projects can be built on a computer (tried on a unit)",
+  "study": [
+   "unit",
+   "2026-11-29",
+   "2026-12-17"
+  ],
+  "aliases": [
+   "Pyramid MK1",
+   "PyraOS"
+  ],
   "cpu_family": "Arm Cortex-M",
   "capabilities": [
    "service-mode",
@@ -1367,8 +1591,8 @@
    "recoverable",
    "alternative-firmware"
   ],
-  "last_changed": "2026-12-17",
-  "commit": "ca8c8a6",
+  "last_changed": "2026-12-22",
+  "commit": "6f8cfa6",
   "url": "https://wiki.jamtronix.com/pyramid/",
   "pages": [
    {
@@ -1429,12 +1653,23 @@
   "undocumented": "a channel-independent F0 42 21 … 7F service protocol the maker never documents: five sub-commands that load and reset the second-processor DSP over its host port (set-address-then-stream) and a two-stage effect-parameter editor (0x72: group/item/value → a DSP mailbox write); write-only over MIDI (no handler reaches a MIDI-out path), though the firmware reads the DSP back internally. A factory test program behind buttons held at power-on, which reports on MIDI OUT under a third header (F0 42 22 …). No remote panel. From the code, nothing sent to a unit",
   "memory_map": "from the code: on-chip flash/RAM/I-O and the external bus (DSP host port, the LED/button matrix, a USB controller); no schematic",
   "boot": "KORG SYSTEM FILE VSB container (plain, not encrypted); plain public updater; the DSP program lives in the H8S flash and is streamed to the DSP at boot",
+  "study": [
+   "unit",
+   "2026-12-15",
+   "2026-12-15"
+  ],
+  "aliases": [
+   "KP3+",
+   "KP3 Plus",
+   "Kaoss Pad KP3+",
+   "KAOSS PAD 3+"
+  ],
   "cpu_family": "Hitachi H8",
   "capabilities": [
    "field-update"
   ],
-  "last_changed": "2026-12-17",
-  "commit": "a4df262",
+  "last_changed": "2026-12-22",
+  "commit": "6f8cfa6",
   "url": "https://wiki.jamtronix.com/kp3plus/",
   "pages": [
    {
@@ -1490,6 +1725,17 @@
   "undocumented": "not yet studied",
   "memory_map": "the flash map (Behringer's); chips from Behringer's schematics",
   "boot": "the DEQ2496 V1's update format with its own key (TZ'03REV2496), decoded and checked against a unit's flash; the boot loader is never written; STORE and SETUP at power-on. Emulated whole by joelanders/reflecticon",
+  "study": [
+   "firmware",
+   null,
+   null
+  ],
+  "aliases": [
+   "REV 2496",
+   "REV-2496",
+   "V-Verb Pro",
+   "Ultraverb Pro"
+  ],
   "cpu_family": "Arm (application class)",
   "capabilities": [
    "remote-panel",
@@ -1553,6 +1799,16 @@
   "undocumented": "the same undocumented SysEx set as the DSP1000P (40/44/45/4F, 4F = whole-unit dump), model byte 10, confirmed present in this image; send-only, no remote panel. From the code, untested",
   "memory_map": "from the code: the 8051, the DSP host port, the 4-char display at XDATA 0x3f0; the DSP/RAM/EPROM parts from the dump's board photos; the board crosses EPROM data lines D3/D4",
   "boot": "socketed EPROM, no in-field update; a DSP-ready gate stops boot if the DSP fails; power-on keys not yet traced; custom firmware = burn a new chip (re-scramble D3/D4)",
+  "study": [
+   "firmware",
+   null,
+   null
+  ],
+  "aliases": [
+   "DSP 2024P",
+   "DSP-2024P",
+   "Virtualizer Pro"
+  ],
   "cpu_family": "Intel 8051 family",
   "capabilities": [
    "rom-only"
@@ -1614,12 +1870,22 @@
   "undocumented": "an undocumented SysEx set F0 00 20 32 dd 07 cc F7 (model 07): 40 identify, 44 read the two level meters (the L/R ladder values; they meter the inputs), 45 read the state flags, 4F dump the whole unit on request (the 1 KB EEPROM, 147 packed blocks, ends AllOK). The dump loads back through the panel's receive mode (page d = 1; any unit's dump, no checksum); presets also go back in as CCs, one at a time (a received program change makes the unit send that preset as CCs ending in CC 28 = its slot; replayed with store enable on, each lands back in place; the manual's wheel-based recipe sends nothing). No remote panel in stock. From the code; the four replies confirmed on a unit (19 Dec 2026), and channel - silences all SysEx",
   "memory_map": "from the code: the 8051 part, the DSP host port and what its six effect programs do, every key code, the DSP address and value encoding behind each panel parameter (delay time = samples at 46.875 kHz; reverb times, EQ, mix), a power-on delay-RAM test with an undocumented \"rr\" fault display, the 1 KB I²C EEPROM, ~1.9 KB of unused EPROM; the board crosses EPROM data lines D3/D4",
   "boot": "socketed EPROM, no in-field update; two power-on keys (EFFECT+STORE = factory reset; EFFECT alone = an undocumented version display); no test mode; firmware 2.0, our EPROM swap, adds MIDI-clock sync of every delay and LFO, freeze on CC 64, tempo by CC 31 and tapping, half / double time, a SysEx monitor (memory, EEPROM and DSP read/write, so a remote panel) and a meter stream; source and a patcher for your own chip, burned and tested on a unit",
+  "study": [
+   "unit",
+   "2026-12-19",
+   "2026-12-19"
+  ],
+  "aliases": [
+   "DSP 1000P",
+   "DSP-1000P",
+   "Virtualizer Pro"
+  ],
   "cpu_family": "Intel 8051 family",
   "capabilities": [
    "rom-only"
   ],
-  "last_changed": "2026-12-19",
-  "commit": "5262b58",
+  "last_changed": "2026-12-22",
+  "commit": "6f8cfa6",
   "url": "https://wiki.jamtronix.com/dsp1000p/",
   "pages": [
    {
@@ -1680,6 +1946,15 @@
   "undocumented": "not yet studied (no firmware read). From the update files: the update is itself SysEx under the VF-1's model ID 00 23, with a four-byte address into one 64 KiB window per file and a closing message with the piece number and a 16-bit sum check; from owners: the dump format changed in 1.12 (common area sent twice)",
   "memory_map": "no",
   "boot": "power-on keys from Roland's readmes (WRITE + PARAMETER ◄ = flash update, EFFECTS/ENTER = version); the update file format; no file 15 exists in any set; reported failures and their causes",
+  "study": [
+   "firmware",
+   null,
+   null
+  ],
+  "aliases": [
+   "VF1",
+   "VF 1"
+  ],
   "cpu_family": "Not identified",
   "capabilities": [
    "field-update",
@@ -1742,12 +2017,21 @@
   "undocumented": "none found; no update path for owners (no MIDI OUT, no SysEx, and the CPU's boot mode wipes the flash first)",
   "memory_map": "no; the boards and every large chip identified on a unit (1 MB Intel boot-block flash, 2 MB OKI DRAM, the sound engine under a can)",
   "boot": "power-on memory initialise (BANK A+B+C); firmware readable only with the CPU off the board",
+  "study": [
+   "unit",
+   "2026-12-20",
+   "2026-12-20"
+  ],
+  "aliases": [
+   "SU-200",
+   "SU 200"
+  ],
   "cpu_family": "Hitachi H8",
   "capabilities": [
    "rom-only"
   ],
-  "last_changed": "2026-12-20",
-  "commit": "66a5e32",
+  "last_changed": "2026-12-22",
+  "commit": "6f8cfa6",
   "url": "https://wiki.jamtronix.com/su200/",
   "pages": [
    {
@@ -1803,6 +2087,15 @@
   "undocumented": "preset read and write over SysEx, private commands (reset, re-initialise, serial number), a boot loader with two firmware banks; a test mode exists (release notes), entry unknown",
   "memory_map": "no",
   "boot": "the update file is a recording of the boot-loader protocol; power-on A+C (factory presets), TYPE (Globals)",
+  "study": [
+   "unit",
+   "2026-11-30",
+   "2026-11-30"
+  ],
+  "aliases": [
+   "Big Sky",
+   "Strymon BigSky"
+  ],
   "cpu_family": "Analog Devices SHARC",
   "capabilities": [
    "any-page-by-message",
@@ -1810,8 +2103,8 @@
    "field-update",
    "recoverable"
   ],
-  "last_changed": "2026-12-20",
-  "commit": "1522da5",
+  "last_changed": "2026-12-22",
+  "commit": "6f8cfa6",
   "url": "https://wiki.jamtronix.com/bigsky/",
   "pages": [
    {
@@ -1867,12 +2160,22 @@
   "undocumented": "from the code: the interrupt-driven MIDI-in path (ring buffer + running-status parser), and a SysEx handler under Novation's ID 00 20 29 with a fixed 02 01 header and a nibble-split payload — commands 0x22 (single-program dump, 140 B) and 0x11 (bulk dump, 2048 B), both received and sent; transmission is panel-triggered only, so no dump-request and no reply. No screen-read/key-inject/test-mode in the paths examined",
   "memory_map": "from MAME's driver: data-space I/O, EEPROM, DSP loading over IDMA; from the code: flat 16-bit big-endian program space (no MMU), all code in 0x0000–0x7FFF",
   "boot": "program and sample ROMs (EPROM, no in-field update); OS 1.3; the 1.2→1.3 change is six bytes (version digits + a per-voice parameter and state byte = the V2 polyphony fix)",
+  "study": [
+   "unit",
+   "2026-12-20",
+   "2026-12-20"
+  ],
+  "aliases": [
+   "DrumStation",
+   "D-Station",
+   "Drumstation"
+  ],
   "cpu_family": "Other",
   "capabilities": [
    "rom-only"
   ],
-  "last_changed": "2026-12-20",
-  "commit": "cf2b434",
+  "last_changed": "2026-12-22",
+  "commit": "6f8cfa6",
   "url": "https://wiki.jamtronix.com/drum-station/",
   "pages": [
    {
@@ -1928,6 +2231,15 @@
   "undocumented": "not yet studied",
   "memory_map": "from jspyve/FCB1010-lib: peripheral latches, I²C EEPROM, pedal ADC",
   "boot": "firmware on a one-time PROM (stock 1.4 and later); power-on keys incl. a documented factory self-test (1+3: LEDs, switches, relays, MIDI loop), pedal calibration and three preset resets; four replacement firmwares exist (UnO family, EurekaPROM)",
+  "study": [
+   "documents",
+   null,
+   null
+  ],
+  "aliases": [
+   "FCB 1010",
+   "FCB-1010"
+  ],
   "cpu_family": "Intel 8051 family",
   "capabilities": [
    "rom-only",
@@ -1991,9 +2303,20 @@
   "undocumented": "the update is one command (0x3FF) the protocol document doesn't list; each update file carries an MD5 of its own SysEx; a test mode (boot mode 3) named in the protocol and the app, never described",
   "memory_map": "no",
   "boot": "boot loader entered by a Reset command; SysEx-in-SMF update",
+  "study": [
+   "firmware",
+   null,
+   null
+  ],
+  "aliases": [
+   "mio4",
+   "iConnectMIDI4+",
+   "iConnectMIDI4 plus",
+   "mio 4"
+  ],
   "cpu_family": "Not identified",
   "capabilities": [
-   "remote-panel",
+   "any-page-by-message",
    "service-mode",
    "field-update"
   ],
@@ -2054,6 +2377,16 @@
   "undocumented": "not yet studied",
   "memory_map": "chips only",
   "boot": "MOTU's updater over FireWire",
+  "study": [
+   "documents",
+   null,
+   null
+  ],
+  "aliases": [
+   "828 mk3",
+   "828mkIII",
+   "828mk3 Hybrid"
+  ],
   "cpu_family": "Arm (application class)",
   "capabilities": [
    "field-update",
@@ -2116,6 +2449,15 @@
   "undocumented": "not yet studied",
   "memory_map": "flash layout from the updater: 32 KB boot loader, app at 0x08008000 (inferred)",
   "boot": "plain image written over the STM32's own USB DFU from a web page, so a bad flash is recoverable (inferred)",
+  "study": [
+   "firmware",
+   null,
+   null
+  ],
+  "aliases": [
+   "KordBot+",
+   "Kord Bot"
+  ],
   "cpu_family": "Arm Cortex-M",
   "capabilities": [
    "field-update",
@@ -2179,6 +2521,14 @@
   "undocumented": "not yet studied",
   "memory_map": "no",
   "boot": "chip swap only; power-on − = hard reset",
+  "study": [
+   "documents",
+   null,
+   null
+  ],
+  "aliases": [
+   "Future Retro Zillion"
+  ],
   "cpu_family": "Not identified",
   "capabilities": [
    "rom-only",
@@ -2241,6 +2591,16 @@
   "undocumented": "not yet studied (MidiSizer's own apps and boot loader are closed)",
   "memory_map": "from the published schematic",
   "boot": "SysEx update with the encoder held at power-on; two boot loaders (MIDIpal and MidiSizer)",
+  "study": [
+   "documents",
+   null,
+   null
+  ],
+  "aliases": [
+   "MidiGAL",
+   "MIDIpal",
+   "Midi GAL"
+  ],
   "cpu_family": "Atmel AVR",
   "capabilities": [
    "field-update",
@@ -2305,6 +2665,17 @@
   "undocumented": "others': extended MIDI and a remote panel in patched firmware",
   "memory_map": "reported",
   "boot": "SYSTEM.VSB from SD, not encrypted; JTAG recovery (reported); 8 alternative firmwares and tools",
+  "study": [
+   "documents",
+   null,
+   null
+  ],
+  "aliases": [
+   "electribe 2",
+   "electribe2",
+   "electribe sampler",
+   "e2"
+  ],
   "cpu_family": "Arm (application class)",
   "capabilities": [
    "field-update",
@@ -2367,9 +2738,19 @@
   "undocumented": "others': many firmware mods on OS 1.40C",
   "memory_map": "reported (MKII)",
   "boot": "OS file obfuscated, not signed (reported); FUNC at power-on: TEST MODE and others; 34 alternative firmwares and tools",
+  "study": [
+   "documents",
+   null,
+   null
+  ],
+  "aliases": [
+   "Octatrack MKII",
+   "Octatrack MKI",
+   "DPS-1",
+   "OT"
+  ],
   "cpu_family": "Motorola 68k",
   "capabilities": [
-   "service-mode",
    "field-update",
    "alternative-firmware"
   ],
@@ -2430,6 +2811,15 @@
   "undocumented": "no remote channel at all (USB audio only, no HID, no vendor requests); a hidden power-on test mode (C+B) that rewrites the pads' calibration; seven scales in the firmware that the panel can't select; the correction limited to about ±1.15 semitones; where AUX and USB playback go in the mix. Read from the code, partly run in an emulator; no unit tried",
   "memory_map": "yes (from the image: memory, audio path, pitch-correction chain)",
   "boot": "Mooer .mr update format and HID update protocol, no checksum or signature found; boot loader unread",
+  "study": [
+   "firmware",
+   null,
+   null
+  ],
+  "aliases": [
+   "AVE100",
+   "AVE 100"
+  ],
   "cpu_family": "Arm Cortex-M",
   "capabilities": [
    "service-mode",
@@ -2492,6 +2882,15 @@
   "undocumented": "none found; no firmware read",
   "memory_map": "no",
   "boot": "the manual names USB as the update path, but no updater exists; SWD or the FM3 boot ROM with the case open (inferred)",
+  "study": [
+   "documents",
+   null,
+   null
+  ],
+  "aliases": [
+   "SQ1",
+   "SQ 1"
+  ],
   "cpu_family": "Arm Cortex-M",
   "capabilities": [
    "not-yet-studied"

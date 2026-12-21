@@ -17,9 +17,9 @@ musical behaviour was reproduced.
 | C1 | Processor | NEC **µPD650C-133**, 4-bit µCOM-43, 2 KB internal **mask ROM** (unchangeable) | GigaDevice **GD32F350C8T6**, 32-bit Arm Cortex-M4, 64 KB flash (45 KB app + a loader) | code / reported+code |
 | C2 | Pattern/track memory | three **µPD444C** SRAMs, 3072 nibbles, **battery-backed** | an **I2C serial EEPROM** | code |
 | C3 | Pitch generation | a 6-bit **CV DAC** (on ports D/F, latched by a strobe) + a GATE line; slide is a capacitor switched into the CV path | a **timer PWM** output filtered to a voltage; slides made in software | code / reported+code |
-| C4 | Note/transport interface | **CV/GATE out, DIN sync in** (run/stop, clock, tap); no MIDI, no USB | **USB class-compliant MIDI + DIN MIDI**, and a two-way USB↔DIN bridge | code / code+measured |
-| C5 | Programmability from outside | **none** — patterns live in battery RAM reachable only by a bench fixture (see C8) | the whole pattern set is **readable and writable over SysEx**; all 64 patterns dump | code / code+measured |
-| C6 | Step encoding | two parallel nibble **planes** per step (a pitch value + a per-step flag nibble); value **15 = rest** | 16 pitches, accents and slides **per note**, plus a new-note mask and a rest mask **per step**; over MIDI, accent = velocity above a threshold and slide = overlapping notes | code / code+measured |
+| C4 | Note/transport interface | **CV/GATE out, DIN sync in** (run/stop, clock, tap); no MIDI, no USB | **USB class-compliant MIDI + DIN MIDI**, and a two-way USB↔DIN bridge | code / code+measured 15 Dec 2026 |
+| C5 | Programmability from outside | **none** — patterns live in battery RAM reachable only by a bench fixture (see C8) | the whole pattern set is **readable and writable over SysEx**; all 64 patterns dump | code / code+measured 15 Dec 2026 |
+| C6 | Step encoding | two parallel nibble **planes** per step (a pitch value + a per-step flag nibble); value **15 = rest** | 16 pitches, accents and slides **per note**, plus a new-note mask and a rest mask **per step**; over MIDI, accent = velocity above a threshold and slide = overlapping notes | code / code+measured 15 Dec 2026 |
 | C7 | Firmware updates | **mask ROM — not updatable** | flash, updated by a SysEx file; `03 30` reboots to the loader; the flash is **read-protected** | code |
 | C8 | Hidden / factory access | a **write-only key-gated loader** at reset fills pattern RAM from the sync input under an external strobe, then goes on to normal operation | a rich undocumented SysEx surface: a **pitch-CV calibration mode**, an operation-mode query, test-mode LED patterns, a DIN loop-back test, and `58` which **overwrites all 64 patterns with random ones** | code |
 
@@ -28,7 +28,7 @@ musical behaviour was reproduced.
 - **The sound and the controls.** One analogue VCO (saw/square) → low-pass VCF → envelope → accent → distortion,
   and the same step / pitch / time programming model with accent and slide. The TD-3's panel read (TEMPO, the
   TRACK/PATTERN-GROUP and MODE switches, 24 keys) maps onto the same logical controls the TB-303 scans in its
-  interrupt. **[documented / measured]**
+  interrupt. **[documented / measured 15 Dec 2026]**
 - **The pattern idea**: 16-step patterns with per-step pitch, octave, accent, slide/tie and rest, chained into
   tracks. Both store a rest explicitly (the TB-303 as the reserved nibble value 15; the TD-3 in its EEPROM
   pattern records). **[code]**

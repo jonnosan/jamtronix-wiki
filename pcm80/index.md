@@ -32,7 +32,7 @@
    protect** [code].
 4. **The ROM 8-bit checksum is 0.** The power-on "ROM Checksum Test" adds the whole ROM and expects an 8-bit sum
    of 0; both images sum to `0x00` exactly, so a hand-built EPROM would need a corrected final byte to pass POST
-   [measured, 16 Dec 2026].
+   [measured 16 Dec 2026].
 5. **The SysEx frame is `F0 06 07 <device> <command> … F7`**: `06` Lexicon, `07` the PCM 80, device 0–126 or `7F` for any
    [code]. The PCM 90 has `08` in place of `07` [reported: [an editor for it](https://cycling74.com/tools/lexicon-pcm90-editor)].
 6. **The code has a full remote panel over SysEx**: press any button, turn either knob, read the display as text, and have

@@ -21,7 +21,7 @@ An [issue](https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new)
 |---|---|---|
 | N1 | **The template's shape** | a new device folder has the template's files, with the template's headings in its order, a `menu-map.md` included. A row for it in the top-level README's device table and menu-map table |
 | N2 | **A provenance tag on every fact** | documented / code / measured / reported / inferred, as defined in the [README](README.md#provenance). A folder of documented facts only is a fine start; tag what you have and leave the rest as open questions |
-| N3 | **Measured means tried on a real unit** | give the date on the fact (`measured 3 Jan 2027`), and say in the device's README which firmware version the unit reported and what was tried on it (rows I3 and I4). Put the exact bytes sent and the reply seen in the page's message tables |
+| N3 | **Measured means tried on a real unit** | give the date right after the tag (`measured 3 Jan 2027`, or a range `measured 3–5 Jan 2027`; `check.py` refuses an undated one), and say in the device's README which firmware version the unit reported and what was tried on it (rows I3 and I4). Put the exact bytes sent and the reply seen in the page's message tables |
 | N4 | **Code means read from an image you can name** | the device README's I3 row names the build, and `sources.md` gives its size and SHA-256 so others can check their copy. Addresses are for that build |
 | N5 | **Reported means linked** | every mention of someone else's work links straight to it (repo, article, forum post), on every page where it comes up, not only in `sources.md` |
 | N6 | **Sources** | each document you used, with its version and where to get it; each firmware build you read, by version, size and SHA-256 |

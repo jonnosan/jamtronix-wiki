@@ -23,12 +23,12 @@
 
 1. **The whole backup and restore protocol**, run from a script with no Cyclone Studio: connect, request a backup,
    unlock, stream a restore; 597 of 597 packets acknowledged and the patterns confirmed on the machine
-   [measured Nov 2026].
+   [measured 22 Nov 2026].
 2. **The machine's own write protection is TAP held**: a restore is refused unless a button query sees the TAP bit
-   [measured].
+   [measured 22 Nov 2026].
 3. **The packet straight after the unlock is dropped** (Cyclone's own app loses pattern 1's fill this way), so a
-   restore should start again from the first packet [measured].
-4. **Track data in a restore is ignored**, even the unit's own unmodified backup; only patterns load [measured].
+   restore should start again from the first packet [measured 22 Nov 2026].
+4. **Track data in a restore is ignored**, even the unit's own unmodified backup; only patterns load [measured 22 Nov 2026].
 5. **The manual has RS and CP swapped**: note 37 plays the clap, 39 the rimshot [measured 22 Nov 2026].
 6. **Backups carry the unit's serial number** in every packet, and a restore checks it; never share a backup file.
 

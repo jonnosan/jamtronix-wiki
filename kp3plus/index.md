@@ -36,7 +36,7 @@
 - **The documented receive path is complete**: the firmware looks up incoming function codes in a validation table
   that holds exactly the eight documented codes and nothing else. [code]
 - The pad, level, FX depth, HOLD and the eight program buttons are reachable by plain **Control Change**, so basic
-  remote control needs no SysEx. [documented; dumps validated on a unit, measured (15 December 2026)]
+  remote control needs no SysEx. [documented; dumps validated on a unit, measured 15 Dec 2026]
 - **No remote front panel over MIDI**: the pad-LED display is not exposed to the host, and no message injects a key
   press; the only host-readable text is *stored* data returned by the documented dumps. [code]
 

@@ -23,9 +23,9 @@
 
 | ID | Finding | Tag |
 |---|---|---|
-| F1 | The CPU is a **Hitachi HD64F2357F20** (H8S/2357 F-ZTAT: H8S/2600 core with on-chip flash, 20 MHz), under a Yamaha label reading `XY095E` | measured (marking read on a unit, 20 Dec 2026) |
+| F1 | The CPU is a **Hitachi HD64F2357F20** (H8S/2357 F-ZTAT: H8S/2600 core with on-chip flash, 20 MHz), under a Yamaha label reading `XY095E` | measured 20 Dec 2026 (marking read on a unit) |
 | F2 | The firmware is **inside that CPU's flash**: there is no separate program ROM on the board | inferred (the board's other memories are a 1 MB data flash and a DRAM; see [hardware.md](hardware.md)) |
-| F3 | The other memories are an **Intel 28F800B5 (1 MB flash)**, under a Yamaha label reading `XY321C0`, and an **OKI MSM5118160D (2 MB DRAM)** | measured (markings, 20 Dec 2026) |
+| F3 | The other memories are an **Intel 28F800B5 (1 MB flash)**, under a Yamaha label reading `XY321C0`, and an **OKI MSM5118160D (2 MB DRAM)** | measured 20 Dec 2026 (markings) |
 | F4 | The 1 MB flash most likely keeps the samples over power-off: the user wave memory is 896 KB, and 896 KB + 128 KB = 1 MB | inferred |
 | F5 | **No firmware update over MIDI, or any other owner route.** The unit has no MIDI OUT and accepts no SysEx; the CPU's flash can only be rewritten by code already in the firmware or by the chip's serial boot mode, which wipes the flash first and needs a two-way serial link | documented (chart); inferred (the rest) |
 | F6 | No firmware image, update or service note on updating has been published that we could find | inferred (searched 20 Dec 2026) |

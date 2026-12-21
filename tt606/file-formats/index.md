@@ -12,7 +12,7 @@ framing were first decoded by [rezosdrum-tools](https://github.com/baskooiker/re
 
 | ID | Medium | Holds | Reached by | Tag |
 |---|---|---|---|---|
-| M1 | internal memory (type not yet mapped; [hardware.md](hardware.md)) | 64 patterns (4 pages × 16), each 1–64 steps with a fill; 9 tracks of up to 240 bars; kits and settings | the backup/restore SysEx protocol ([midi-undocumented.md](midi-undocumented.md)) | documented (what it holds); measured (the backup format) |
+| M1 | internal memory (type not yet mapped; [hardware.md](hardware.md)) | 64 patterns (4 pages × 16), each 1–64 steps with a fill; 9 tracks of up to 240 bars; kits and settings | the backup/restore SysEx protocol ([midi-undocumented.md](midi-undocumented.md)) | documented (what it holds); measured 22 Nov 2026 (the backup format) |
 
 There is no removable media and no filesystem exposed to the user: user data leaves the unit only as a
 serial-numbered SysEx backup, whose decoded structure is below.
@@ -23,12 +23,12 @@ The backup's sections, and the layout of a pattern and a track within it:
 
 | ID | Sections | Contents | Tag |
 |---|---|---|---|
-| S1 | 0–3 | patterns 1–64, sixteen per section (one per coloured page). A pattern is 2 × pages packets: its 16-step pages, then its fill's pages | measured |
-| S2 | 100–108 | the nine tracks | measured |
-| S3 | 127 | the end of the backup | measured |
+| S1 | 0–3 | patterns 1–64, sixteen per section (one per coloured page). A pattern is 2 × pages packets: its 16-step pages, then its fill's pages | measured 22 Nov 2026 |
+| S2 | 100–108 | the nine tracks | measured 22 Nov 2026 |
+| S3 | 127 | the end of the backup | measured 22 Nov 2026 |
 | S4 | others | settings, kits and so on: not decoded, passed through | — |
 
-**A pattern packet's data** [measured]:
+**A pattern packet's data** [measured 22 Nov 2026]:
 
 | ID | Bytes | Contents |
 |---|---|---|
@@ -38,7 +38,7 @@ The backup's sections, and the layout of a pattern and a track within it:
 | P4 | 69 | checksum |
 
 **A step** is a 32-bit little-endian word. Each voice has two state bits (00 off, 01 hit, 10 flam, 11 roll) and an
-accent bit; the cymbal's accent sits apart because byte 3 is full [measured; reported (map: [rezosdrum-tools](https://github.com/baskooiker/rezosdrum-tools))]:
+accent bit; the cymbal's accent sits apart because byte 3 is full [measured 22 Nov 2026; reported (map: [rezosdrum-tools](https://github.com/baskooiker/rezosdrum-tools))]:
 
 | ID | Byte | Bits |
 |---|---|---|
@@ -51,6 +51,6 @@ accent bit; the cymbal's accent sits apart because byte 3 is full [measured; rep
 fill> FF 01` (`FF FF 01` = an empty bar); up to 240 bars. A page whose content has odd length ends with the usual
 checksum, an even one with `00 00`; pages past the end of the track are `00` plus (section + index − 1). For an
 empty track's first page the unit has written both the checksum and checksum − 1 for identical content, so that
-byte isn't strictly checked [measured: generated records match the unit's own]. **But the unit ignores track
+byte isn't strictly checked [code (generated records match the unit's own)]. **But the unit ignores track
 sections on restore** (X5): tracks have to be entered on the panel.
 

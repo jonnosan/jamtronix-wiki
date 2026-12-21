@@ -32,8 +32,8 @@
    and **all five file types are decoded**: the setup byte by byte, patterns (12 tracks of note and bass-bend
    events at 96 ticks per quarter), songs (steps and tempo changes), and drum kits and bass programs (per-pad sound,
    level, output, pan, sends, tune, envelope). The layouts rebuild every file of a unit's dump byte for byte [code;
-   checked against a dump 15 Dec 2026]. A setup built this way was **restored into a unit and kept** [measured 15
-   Dec 2026]; a built pattern, song or kit has not yet been restored.
+   checked against a dump 15 Dec 2026]. A setup built this way was **restored into a unit and kept**
+   [measured 15 Dec 2026]; a built pattern, song or kit has not yet been restored.
 3. **No remote front panel, and no MIDI path to pattern or song selection.** Keys reach the firmware only from the
    key-matrix scanner, and nothing transmits the display. Received MIDI can play notes, select kits (Program
    Change), run the transport and SPP (with CLOCK IN on), bend the bass, and set properties; Song Select is

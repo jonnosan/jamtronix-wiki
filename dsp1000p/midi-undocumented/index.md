@@ -25,10 +25,10 @@ model**, so `7F` reaches any unit. Replies carry the unit's own channel − 1 as
 
 | ID | Send | Reply | Function | Tag |
 |---|---|---|---|---|
-| X1 | `F0 00 20 32 7F 07 40 F7` | `F0 00 20 32 dd 07 00 01 01 F7` | **identify**: subcommand `00`, then `01 01` — likely a version/revision (the power-on display shows "1.0", the label says REV 1.0a) | code; measured (reply `00 01 01`); the meaning inferred |
-| X2 | `F0 00 20 32 7F 07 45 F7` | `F0 00 20 32 dd 07 05 aa bb F7` | **read the state** (fields below) | code; measured |
-| X3 | `F0 00 20 32 7F 07 44 F7` | `F0 00 20 32 dd 07 04` + 8 bytes `F7` | **read the two level meters** (input level, see above): the DSP words at 0xFA and 0xFB, packed, then three zero pad bytes. These are the same two values that drive the front-panel L/R LED ladders (the panel meter update reads the same two addresses) | code; measured |
-| X4 | `F0 00 20 32 7F 07 4F F7` | `F0 00 20 32 dd 07 0F` + 1,176 bytes `F7` (1,184 in all) | **dump the whole unit**: the 1 KB serial EEPROM (all 100 presets and the settings) as **147 blocks of 7 bytes packed into 8**, the last block ending with the ASCII marker `AllOK`. The panel's MIDI page `d` = 2 sends the same thing, and page `d` = 1 loads it back | code; measured (1,184 bytes, unpacking to 1,029 bytes ending `AllOK`) |
+| X1 | `F0 00 20 32 7F 07 40 F7` | `F0 00 20 32 dd 07 00 01 01 F7` | **identify**: subcommand `00`, then `01 01` — likely a version/revision (the power-on display shows "1.0", the label says REV 1.0a) | code; measured 19 Dec 2026 (reply `00 01 01`); the meaning inferred |
+| X2 | `F0 00 20 32 7F 07 45 F7` | `F0 00 20 32 dd 07 05 aa bb F7` | **read the state** (fields below) | code; measured 19 Dec 2026 |
+| X3 | `F0 00 20 32 7F 07 44 F7` | `F0 00 20 32 dd 07 04` + 8 bytes `F7` | **read the two level meters** (input level, see above): the DSP words at 0xFA and 0xFB, packed, then three zero pad bytes. These are the same two values that drive the front-panel L/R LED ladders (the panel meter update reads the same two addresses) | code; measured 19 Dec 2026 |
+| X4 | `F0 00 20 32 7F 07 4F F7` | `F0 00 20 32 dd 07 0F` + 1,176 bytes `F7` (1,184 in all) | **dump the whole unit**: the 1 KB serial EEPROM (all 100 presets and the settings) as **147 blocks of 7 bytes packed into 8**, the last block ending with the ASCII marker `AllOK`. The panel's MIDI page `d` = 2 sends the same thing, and page `d` = 1 loads it back | code; measured 19 Dec 2026 (1,184 bytes, unpacking to 1,029 bytes ending `AllOK`) |
 
 ### The `45` state reply fields
 
@@ -74,7 +74,7 @@ The four requests were then sent to a unit (19 Dec 2026): each reply came back a
 our [firmware 2.0](firmware-2.0.md), whose parser hook passes these five-byte frames to the stock code unchanged.
 
 **Practical**: the unit answers SysEx only while its MIDI channel (menu page `c`) is a number. With channel `-`
-(MIDI off) it answers nothing, not even `7F` [measured].
+(MIDI off) it answers nothing, not even `7F` [measured 19 Dec 2026].
 
 ## Open questions
 
