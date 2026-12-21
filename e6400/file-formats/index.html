@@ -1,0 +1,1132 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-mu Systems E6400 (EIV Classic family): File formats · jamtronix wiki</title><meta name="description" content="E-mu Systems E6400 (EIV Classic family): files and data the device stores or exchanges">
+<link rel="canonical" href="https://wiki.jamtronix.com/e6400/file-formats/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "E-mu Systems E6400 (EIV Classic family): File formats", "url": "https://wiki.jamtronix.com/e6400/file-formats/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-16", "description": "E-mu Systems E6400 (EIV Classic family): files and data the device stores or exchanges"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/e-mu-systems/">E-mu Systems</a> › <a href="/e6400/">E6400 (EIV Classic family)</a> › File formats · last changed 16 Dec 2026 (d17cdce) · <a id="report" data-title="E6400 (EIV Classic family) File formats" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/e6400/file-formats.md">GitHub</a> · <a href="/e6400/file-formats/index.md">Markdown</a> · <a href="#pages">all E6400 (EIV Classic family) pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="e6400-file-and-filesystem-formats">E6400: file and filesystem formats</h1>
+<p>Where the E6400 keeps user data, and the byte layout of each stored item. Everything is read from EOS 4.62 (Classic)
+unless the tag says otherwise; firmware addresses are 4.62 CPU addresses. <strong>measured</strong> here means our own reading
+of real bank files: E-mu's downloadable banks <code>GRUNGEFX</code>, <code>RFX</code> and <code>Vocoder&amp;</code> (saved by Ultras) and two banks shared
+by owners, read on 9 and 16 Dec 2026. <strong>reported</strong> means another project's finding, linked
+where it is cited (all are listed in <a href="/e6400/sources/">Sources</a>). No file written to these layouts has been loaded on a unit for this page yet.</p>
+<p>The OS-update floppy image is in <a href="/e6400/boot-and-firmware/">Boot and firmware</a> (M1–M5, U8); the remote-disk and
+preset-dump commands that move data over MIDI or SCSI are in <a href="/e6400/midi-undocumented/">Undocumented MIDI</a>.</p>
+<h2 id="storage">Storage</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Medium</th>
+<th>Holds</th>
+<th>Format</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="M1" href="#M1">M1</a></td>
+<td>2 MB flash SIMM</td>
+<td>boot block (0x000000), the OS (0x010000), and <strong>Resident Flash</strong> (0x140000–0x1FFFFF): user presets and sequences, untouched by OS updates</td>
+<td>Resident Flash's record layout is not decoded</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M2" href="#M2">M2</a></td>
+<td>SCSI hard disks, removable disks, CD-ROMs, SD-card images in SCSI emulators</td>
+<td>banks in folders</td>
+<td>the <strong>EMU3</strong> filesystem (below); no FAT on the Classic</td>
+<td><span class="t t-code">code</span>; <span class="t t-reported">reported</span> (<a href="https://github.com/lentferj/mpc2emu">mpc2emu</a>, <a href="https://github.com/dagargo/emu3fs">emu3fs</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M3" href="#M3">M3</a></td>
+<td>1.44 MB floppy, EOS format</td>
+<td><strong>one bank</strong>, spread over as many disks as it needs</td>
+<td>no filesystem: a 76-byte header on block 0, then the bank file as a raw stream</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M4" href="#M4">M4</a></td>
+<td>1.44 MB floppy, DOS (FAT12)</td>
+<td>banks, EIIIX exports, MIDI files, WAV/AIFF</td>
+<td>a PC filesystem, 8.3 names</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M5" href="#M5">M5</a></td>
+<td>MIDI and SCSI</td>
+<td>the same objects, moved by SysEx, Sample Dump or SMDI. The remote-disk listing shows the hierarchy drive → folder → bank → items, each item with a type letter (D/F/B/P/S), a three-digit number and a 16-character name</td>
+<td><a href="/e6400/midi-documented/">Documented MIDI</a>, <a href="/e6400/midi-undocumented/">Undocumented MIDI</a> (L1–L14)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Byte order.</strong> A bank file is big-endian throughout except the sample chunk (<code>E3S1</code>), whose header is always
+little-endian and whose <strong>PCM data is little-endian on SCSI disks and big-endian on floppies</strong>, EOS or DOS [code;
+untested on a unit]. The bank code writes samples straight from sound memory (0xD8990 reads the window at
+<code>0x40000000 + address</code>), so the drive's transfer loop sets the byte order:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Path</th>
+<th>Read</th>
+<th>Write</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="W1" href="#W1">W1</a></td>
+<td>SCSI disk block transfer (0xA0BF8)</td>
+<td>0x9FA90 builds each word as <code>b1&lt;&lt;8 \ | b0</code></td>
+<td>0x9FD34 sends the low byte first</td>
+<td><strong>little-endian</strong> on disk</td>
+</tr>
+<tr>
+<td><a class="rid" id="W2" href="#W2">W2</a></td>
+<td>Floppy sector transfer (0xBEFE2, which picks the sound-memory loops when address bit 30 is set)</td>
+<td>0xBE954 builds <code>b0&lt;&lt;8 \ | b1</code></td>
+<td>0xBEA56 sends the high byte first; part-sectors use a plain copy (0x10E17C)</td>
+<td><strong>big-endian</strong> on floppy</td>
+</tr>
+</tbody>
+</table>
+<p>So a bank file copied unchanged between a disk and a floppy loads and plays noise. To convert, swap the bytes of each
+<code>E3S1</code>'s data, from the start offset of its first channel to the chunk end [code]. A floppy tool (<a href="https://github.com/covert-skunkworks/E-mu-systems-Floppy-Image-Tool">E-mu-systems-Floppy-Image-Tool</a>) and E-mu's own
+advice (W10: some banks on DOS floppies are byte-swapped and load when renamed <code>.b4e</code>) agree [reported; documented].
+The other SCSI loops, which don't swap (0x9F75E, 0x9F932, 0xA02C4, 0xA06C2; called from 0xB0914 and 0xB0AAC), are
+probably SMDI's, which is big-endian [inferred].</p>
+<h2 id="formats">Formats</h2>
+<h3 id="bank-file-e4b-the-container">Bank file (<code>.E4B</code>): the container</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Layout</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="B1" href="#B1">B1</a></td>
+<td>File</td>
+<td><code>FORM</code>, u32 size, form type[4], then chunks; no padding between chunks</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B2" href="#B2">B2</a></td>
+<td>Chunk</td>
+<td>tag[4], u32 size, <strong>u16 index</strong>, body. The size counts the index, so the next chunk is at +8+size. <code>TOC1</code> has no index</td>
+<td><span class="t t-code">code</span> (0xDF974); <span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B3" href="#B3">B3</a></td>
+<td>FORM size</td>
+<td>file length − 12 in EOS-saved banks; length − 10 in the <code>RPIW</code> files; two of E-mu's downloads declare more than their length (their tables of contents still check out)</td>
+<td><span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B4" href="#B4">B4</a></td>
+<td>Chunk order on save (0xE07F0)</td>
+<td><code>TOC1</code> (when it fits), <code>E4Ma</code>, presets (<code>E4P1</code>, or <code>E3P1</code> kept as it came), samples (<code>E3S1</code>), sequences 0–49 (<code>E4s1</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B5" href="#B5">B5</a></td>
+<td>Load</td>
+<td>if a <code>TOC1</code> is read, <strong>the loader trusts it</strong> and stops walking the chunks: only listed chunks load (0xDFBB8). Otherwise it walks every chunk (0xDF974)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Form types</strong></p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Form</th>
+<th>Meaning</th>
+<th>4.62</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="G1" href="#G1">G1</a></td>
+<td><code>E4B0</code></td>
+<td>an EOS 4 bank</td>
+<td>reads, writes</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G2" href="#G2">G2</a></td>
+<td><code>E4Br</code></td>
+<td>a bank that refers to ROM or SIMM content: written when any preset uses a sample or linked preset numbered 1000 or more, or a channel uses such a preset (0x11E43C, 0x11E38C). DOS extension <code>E4R</code></td>
+<td>reads, writes</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G3" href="#G3">G3</a></td>
+<td><code>ExB0</code></td>
+<td>an EIIIX bank (<code>E3P1</code> presets + <code>E3S1</code> samples), written by "save as EIIIx" (0xD5DB4)</td>
+<td>reads, writes</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G4" href="#G4">G4</a></td>
+<td><code>E3B0</code>, <code>EiB0</code>, <code>E2B0</code></td>
+<td>EIII, ESi and EII banks</td>
+<td>reads only (converted on load)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Chunk tags</strong></p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Tag</th>
+<th>What it is</th>
+<th>4.62</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="C1" href="#C1">C1</a></td>
+<td><code>TOC1</code></td>
+<td>table of contents (below)</td>
+<td>reads, writes</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C2" href="#C2">C2</a></td>
+<td><code>E4Ma</code></td>
+<td>the multimap: MIDI channel → preset, volume, pan, submix (below)</td>
+<td>reads, writes</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C3" href="#C3">C3</a></td>
+<td><code>E4P1</code></td>
+<td>an EOS 4 preset; index = preset number 0–999 (below)</td>
+<td>reads, writes</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C4" href="#C4">C4</a></td>
+<td><code>E3S1</code></td>
+<td>a sample; index = sample number (below)</td>
+<td>reads, writes</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C5" href="#C5">C5</a></td>
+<td><code>E4s1</code></td>
+<td>a sequence; index = sequence number (below)</td>
+<td>reads, writes</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C6" href="#C6">C6</a></td>
+<td><code>E3P1</code></td>
+<td>an EIII/EIIIX preset kept as it is; bank save writes it back after converting (0xD80AC)</td>
+<td>reads, writes</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C7" href="#C7">C7</a></td>
+<td><code>EiP0</code></td>
+<td>an ESi preset</td>
+<td>reads, doesn't write</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C8" href="#C8">C8</a></td>
+<td><code>EMSt</code>, <code>EMS0</code></td>
+<td>master setup / multisetup (below)</td>
+<td><strong>neither reads nor writes</strong></td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C9" href="#C9">C9</a></td>
+<td><code>RFs0</code>, <code>RFp0</code>, <code>RPIW</code></td>
+<td>RFX-32 effects card (an Ultra option): setup; effect preset (wraps a <code>RIFX</code>/<code>FXPR</code> form); whole-file program (wraps <code>RIFX</code>/<code>FXPG</code>)</td>
+<td>names only; bank load skips them</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="toc1-table-of-contents"><code>TOC1</code>: table of contents</h3>
+<p>No u16 index after the chunk size; then 32-byte entries, one per chunk, in file order. Written by 0xE15A2: <code>E4Ma</code>
+first, then presets, samples, sequences. The master setup is never listed.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Entry offset</th>
+<th>Field</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="T1" href="#T1">T1</a></td>
+<td>+0x00</td>
+<td>tag[4]</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T2" href="#T2">T2</a></td>
+<td>+0x04</td>
+<td>u32 body length, <strong>not</strong> counting the chunk's u16 index (= chunk size − 2)</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> (498 entries in 5 banks, all right)</td>
+</tr>
+<tr>
+<td><a class="rid" id="T3" href="#T3">T3</a></td>
+<td>+0x08</td>
+<td>u32 file offset of the chunk header (its data is at offset + 10)</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T4" href="#T4">T4</a></td>
+<td>+0x0C</td>
+<td>u16 index</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T5" href="#T5">T5</a></td>
+<td>+0x0E</td>
+<td>name, 16 characters, then a NUL at +0x1E. <code>E4Ma</code>'s entry holds "Multimap"</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T6" href="#T6">T6</a></td>
+<td>+0x1F</td>
+<td><strong>never written</strong>: whatever was left in the buffer (some readers take it for a MIDI program number)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>4.62 rejects a table whose length + 8 is more than 0x9D08 bytes, or which has 1,257 or more entries, and then walks
+the chunks instead; the writer leaves the table out when it would be that big [code]. <strong>A bank written by another
+tool must either list every chunk in its <code>TOC1</code> or have no <code>TOC1</code>.</strong></p>
+<h3 id="e4ma-the-multimap"><code>E4Ma</code>: the multimap</h3>
+<p>Reader 0xE1FF4, writer 0xE2074. 0x100 bytes: 32 channels (A1–16, B1–16) × 8 bytes [code].</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Offset</th>
+<th>Field</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="A1" href="#A1">A1</a></td>
+<td>+0</td>
+<td>s16 preset (−1 = none)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A2" href="#A2">A2</a></td>
+<td>+2</td>
+<td>volume, signed (EOS keeps it × 32 internally)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A3" href="#A3">A3</a></td>
+<td>+3</td>
+<td>pan, signed (× 32 internally)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A4" href="#A4">A4</a></td>
+<td>+4</td>
+<td>submix (below)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A5" href="#A5">A5</a></td>
+<td>+5–7</td>
+<td>always 0; ignored</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Submix</strong> in Multi mode (0xFC2FE): any negative value = the voice's own routing, so −2 (seen in an Ultra-saved
+bank) acts as −1 on 4.62; 0 = Main; 1–3 = Sub 1–3 when that output is enabled, otherwise Main; 4–7 are kept only
+with an output-expansion flag set, otherwise Main [code].</p>
+<h3 id="e4p1-preset"><code>E4P1</code>: preset</h3>
+<p>Offsets are from the start of the body, after the chunk's u16 index (projects that count from the index give these
++ 2). The table at 0xECE38 maps every SysEx parameter ID to a descriptor (class, min, max, offset, bit offset, width,
+getter, setter), which is how most fields here were named [code].</p>
+<p><strong>Preset header</strong> (0x52 bytes; new-preset init 0xE5886):</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Offset</th>
+<th>Field</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="P1" href="#P1">P1</a></td>
+<td>+0x00</td>
+<td>name, 16 bytes</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P2" href="#P2">P2</a></td>
+<td>+0x10</td>
+<td>u16 offset of the first element (0x52)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P3" href="#P3">P3</a></td>
+<td>+0x12</td>
+<td>u16 element count</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P4" href="#P4">P4</a></td>
+<td>+0x18 / +0x19</td>
+<td>transpose / volume (dB, signed)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P5" href="#P5">P5</a></td>
+<td>+0x1A–0x31</td>
+<td><strong>never read by 4.62</strong>, only carried through load and save (no reader among the functions that take a preset pointer). New presets get +0x1A = 0x78, +0x27 = 4, +0x29 = 1, the rest 0; the EIII import zeroes +0x1A..+0x2D. Seen: +0x27/+0x29 = 5/0 on a two-voice preset, +0x31 = 0/1/2, +0x1E = 0x0B once</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P6" href="#P6">P6</a></td>
+<td>+0x32 / +0x34</td>
+<td><strong>validity stamp for the 4.x fields</strong> (P7, P8): valid when +0x32 holds 0x5223 and the u16 at +0x34 is under 1000 (126 in every preset seen); the value is not otherwise used (compared only at 0xFAA76, 0xFAB4A, 0x114654, 0x114804). On preset select a bad stamp is reset to 126, the FX to 0 and the controllers to 0xFF</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P7" href="#P7">P7</a></td>
+<td>+0x36–0x39</td>
+<td>initial values of controllers A–D (0xFF = off)</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P8" href="#P8">P8</a></td>
+<td>+0x3A–0x49</td>
+<td>FX A and B</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P9" href="#P9">P9</a></td>
+<td>after the last element</td>
+<td>2 zero bytes</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/git-moss/ConvertWithMoss">ConvertWithMoss</a>)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Elements</strong> (voices and links) follow, chained: each starts with a u16 size, the distance to the next. A new voice
+or link is 0x132 bytes; a voice is <strong>0x11C + 22 × zones</strong> bytes, with at least one zone slot. At most 255 elements
+per preset (0xE5B40); new link 0xE73E8, copy 0xE7498. A new preset is 0x184 bytes: the header plus one voice [code].</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Element offset</th>
+<th>Field</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="L1" href="#L1">L1</a></td>
+<td>+0x00</td>
+<td>u16 size</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L2" href="#L2">L2</a></td>
+<td>+0x02</td>
+<td>number of zones (voices)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L3" href="#L3">L3</a></td>
+<td>+0x0C–0x0F</td>
+<td>key low, low fade, high fade, high</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L4" href="#L4">L4</a></td>
+<td>+0x10–0x13</td>
+<td>velocity low, low fade, high fade, high</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L5" href="#L5">L5</a></td>
+<td>+0x14–0x17</td>
+<td>real-time range</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L6" href="#L6">L6</a></td>
+<td>+0x18</td>
+<td>kind: 0 = voice, 1 = link</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L7" href="#L7">L7</a></td>
+<td>+0x19</td>
+<td>a link's MIDI channel; non-zero = an external link</td>
+<td><span class="t t-code">code</span>; <span class="t t-reported">reported</span> (<a href="https://github.com/FireNX70/sampler_doc">sampler_doc</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="L8" href="#L8">L8</a></td>
+<td>+0x1C</td>
+<td>u16 linked preset; for an external link, 7-bit program + 4-bit bank</td>
+<td><span class="t t-code">code</span>; <span class="t t-reported">reported</span> (<a href="https://github.com/FireNX70/sampler_doc">sampler_doc</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="L9" href="#L9">L9</a></td>
+<td>+0x20 / +0x21 / +0x22</td>
+<td>transpose / coarse tune / fine tune</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L10" href="#L10">L10</a></td>
+<td>+0x34 / +0x35</td>
+<td>volume / pan</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L11" href="#L11">L11</a></td>
+<td>+0xBC–0x11B</td>
+<td><strong>24 patch cords</strong> × 4 bytes: source, destination, amount, unused (below)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L12" href="#L12">L12</a></td>
+<td>+0x11C</td>
+<td>zones, 22 bytes each (voices)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>Selecting a preset sends MIDI for its external links: <a href="/e6400/midi-undocumented/">Undocumented MIDI</a>, X8.</p>
+<p><strong>Voice parameters</strong> between +0x19 and +0xBB (filter, envelopes, LFOs) are reached through the SysEx parameter
+descriptors [code]. Another project's map of them [reported, <a href="https://github.com/FireNX70/sampler_doc">sampler_doc</a>; tested on an E4 with EOS 4.10a]:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Offset</th>
+<th>Field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="V1" href="#V1">V1</a></td>
+<td>+0x1A</td>
+<td>u16 delay</td>
+</tr>
+<tr>
+<td><a class="rid" id="V2" href="#V2">V2</a></td>
+<td>+0x2D</td>
+<td>a link's MIDI filter bits</td>
+</tr>
+<tr>
+<td><a class="rid" id="V3" href="#V3">V3</a></td>
+<td>+0x38</td>
+<td>filter type</td>
+</tr>
+<tr>
+<td><a class="rid" id="V4" href="#V4">V4</a></td>
+<td>+0x6C / +0x7A / +0x88</td>
+<td>the three envelopes</td>
+</tr>
+<tr>
+<td><a class="rid" id="V5" href="#V5">V5</a></td>
+<td>+0x96 / +0x9E</td>
+<td>LFO 1 / 2</td>
+</tr>
+<tr>
+<td><a class="rid" id="V6" href="#V6">V6</a></td>
+<td>+0xA5 / +0xA7</td>
+<td>lag 1 / 2</td>
+</tr>
+</tbody>
+</table>
+<p>A single-zone voice keeps fine tune, volume and pan in the voice; a multi-zone voice keeps them in each zone
+[reported, <a href="https://github.com/git-moss/ConvertWithMoss">ConvertWithMoss</a>; on an E4XT]. Each zone-capable parameter has both a voice and a zone descriptor (0xF455C) [code].</p>
+<p><strong>Cords:</strong> all 24 slots are live [code]. New-voice init (0xE559C) clears the 0x60 bytes and fills slots 0–7 with the
+default routing (<code>0c401e00 10300800 60300000 11aa1000 0c380000 50380000 08380000 16087f00</code>, also seen in E-mu's own
+banks); the engine's cord setup (0xFC87C) loops over all 24; the EIII import fills up to slot 23. The voice pages
+include "Cords 18 to 23" (0x45F63), so all 24 should be editable on the panel [inferred]. <strong>The SysEx parameters
+reach only slots 0–17.</strong></p>
+<p><strong>Zones</strong> (22 bytes; new-zone init 0xE51D2, 0xE52CA):</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Zone offset</th>
+<th>Field</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Z1" href="#Z1">Z1</a></td>
+<td>+0–3</td>
+<td>key low, low fade, high fade, high</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Z2" href="#Z2">Z2</a></td>
+<td>+4–7</td>
+<td>velocity low, low fade, high fade, high</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Z3" href="#Z3">Z3</a></td>
+<td>+8</td>
+<td>s16 sample number</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Z4" href="#Z4">Z4</a></td>
+<td>+10</td>
+<td>s16 fine tune</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Z5" href="#Z5">Z5</a></td>
+<td>+12</td>
+<td>original key</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Z6" href="#Z6">Z6</a></td>
+<td>+13</td>
+<td>volume</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Z7" href="#Z7">Z7</a></td>
+<td>+14</td>
+<td>pan</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Z8" href="#Z8">Z8</a></td>
+<td>+15</td>
+<td><strong>stereo side</strong>, read at note-on (0xFC1B8): for a stereo sample 0 plays both sides, 1 the left only, 2 the right only. Only the EIII import sets it (from EIII zone byte 0x2F bits 0–1); Expand Voice copies +15..+17</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (which value is which side, from the sample's channel bits)</td>
+</tr>
+<tr>
+<td><a class="rid" id="Z9" href="#Z9">Z9</a></td>
+<td>+16–21</td>
+<td>bytes +16, +17, s16 +18, s16 +20, all 0 on init. The EIII import sets +16 from bit 2 of the same EIII byte. 4.62 never reads them</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="e3s1-sample"><code>E3S1</code>: sample</h3>
+<p>Written by 0xD8990: a 0x5C-byte header (0xD8A8C), then the left data, then the right. Offsets are from the body,
+after the chunk's u16 index. <strong>The header is little-endian</strong> (every 32-bit field and the rate), unlike the rest of
+the bank [code; measured].</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Offset</th>
+<th>Field</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="S1" href="#S1">S1</a></td>
+<td>0x00</td>
+<td>name, 16 characters, space-padded, no NULs</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S2" href="#S2">S2</a></td>
+<td>0x14 / 0x18</td>
+<td>start, left / right</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S3" href="#S3">S3</a></td>
+<td>0x1C / 0x20</td>
+<td>end, left / right</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S4" href="#S4">S4</a></td>
+<td>0x24 / 0x28</td>
+<td>loop start, left / right</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S5" href="#S5">S5</a></td>
+<td>0x2C / 0x30</td>
+<td>loop end, left / right</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S6" href="#S6">S6</a></td>
+<td>0x34</td>
+<td>sample rate in Hz (informational)</td>
+<td><span class="t t-code">code</span>; <span class="t t-reported">reported</span> (<a href="https://github.com/git-moss/ConvertWithMoss">ConvertWithMoss</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S7" href="#S7">S7</a></td>
+<td>0x38</td>
+<td>s16 pitch offset in 1/64 semitones (= 768 × log2(rate / 44,100)); this is what sets the pitch</td>
+<td><span class="t t-code">code</span>; <span class="t t-reported">reported</span> (<a href="https://github.com/lentferj/mpc2emu">mpc2emu</a>, <a href="https://github.com/git-moss/ConvertWithMoss">ConvertWithMoss</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S8" href="#S8">S8</a></td>
+<td>0x3A</td>
+<td>flags: bits 5–6 = channels (01 mono/left, 11 stereo); bit 0 + bit 4 = loop on; bit 3 = loop in release</td>
+<td><span class="t t-code">code</span> (channels, loop); <span class="t t-reported">reported</span> (<a href="https://github.com/git-moss/ConvertWithMoss">ConvertWithMoss</a>, <a href="https://github.com/dagargo/emu3bm">emu3bm</a>: bit 3); <span class="t t-measured">measured</span> (bit 3 set in E-mu's own samples)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S9" href="#S9">S9</a></td>
+<td>0x5C</td>
+<td>sample data, 16-bit PCM: little-endian on disk, <strong>big-endian on floppy</strong> (see Storage)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>Start, end and loop positions are <strong>byte offsets from the start of the header</strong>, so mono data starts at 0x5C [code;
+measured]. Load checks (0x1217D6): the name has no NULs; loop start ≥ start + 4 bytes; loop end ≤ end − 4 bytes; the
+two stereo halves are the same length [code]. For an unlooped sample, loop end = length − 1; 0 freezes the panel
+[reported, <a href="https://github.com/Mistahbrock/EMU3-Editor">EMU3-Editor</a>].</p>
+<h3 id="e4s1-sequence"><code>E4s1</code>: sequence</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Layout</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="N1" href="#N1">N1</a></td>
+<td>Chunk</td>
+<td><code>E4s1</code>, u32 size = 2 + 16 + SMF length, u16 sequence number, name[16], then a Standard MIDI File</td>
+<td><span class="t t-code">code</span> (save 0xE07F0; load takes SMF length = size − 18)</td>
+</tr>
+<tr>
+<td><a class="rid" id="N2" href="#N2">N2</a></td>
+<td>Numbers</td>
+<td>bank load reads sequences 0–49</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N3" href="#N3">N3</a></td>
+<td>The SMF</td>
+<td>written by 0x87476; read by 0x871FA (format 0 or 1, at most 49 tracks, the file's PPQ kept, SMPTE timing refused)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N4" href="#N4">N4</a></td>
+<td>Not stored</td>
+<td>the sequencer's loop region</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="emst--ems0-master-setup"><code>EMSt</code> / <code>EMS0</code>: master setup</h3>
+<p><strong>EOS 4.62 neither reads nor writes it.</strong> Bank load skips it and bank save never writes it; <code>EMSt</code> appears nowhere
+in the image, and <code>EMS0</code> only as "MultiSetup" in a table of object types used for names and checks [code]. The
+Multisetup is an Ultra feature (EOS 4.6 and later) [documented, W11]. Layout as seen in four Ultra-saved banks, all
+with 1,364-byte bodies [measured]:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Body offset</th>
+<th>Field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="E1" href="#E1">E1</a></td>
+<td>0</td>
+<td>name[16]</td>
+</tr>
+<tr>
+<td><a class="rid" id="E2" href="#E2">E2</a></td>
+<td>16</td>
+<td>4 bytes, <code>00 00 02 00</code> in all seen</td>
+</tr>
+<tr>
+<td><a class="rid" id="E3" href="#E3">E3</a></td>
+<td>20</td>
+<td><strong>32 records of 32 bytes</strong>, one per MIDI channel: +0..+3 equal that channel's <code>E4Ma</code> preset, volume and pan, +7 its submix (32 of 32 channels in all four banks); +0x1C = 0x7F everywhere; the rest unknown</td>
+</tr>
+<tr>
+<td><a class="rid" id="E4" href="#E4">E4</a></td>
+<td>1044</td>
+<td>320 bytes, unknown</td>
+</tr>
+</tbody>
+</table>
+<p>Another project's structure puts the records 2 bytes later [reported, <a href="https://github.com/Strikelesss/OpenSoundbankConverter">OpenSoundbankConverter</a>].</p>
+<h3 id="exports">Exports</h3>
+<p>None of the exports has a <code>TOC1</code> or an <code>E4Ma</code> [code].</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Export</th>
+<th>File</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="X1" href="#X1">X1</a></td>
+<td>Preset (0xE0E56)</td>
+<td><code>FORM E4B0</code>, one <code>E4P1</code> (or <code>E3P1</code>; index = preset number, 0 if 1000+), then one <code>E3S1</code> per distinct sample used. A preset that uses ROM content gets directory type <code>E4Br</code> and <strong>no samples</strong> (its FORM still says <code>E4B0</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X2" href="#X2">X2</a></td>
+<td>Sequence (0xE13DA)</td>
+<td><code>FORM E4B0</code> + one <code>E4s1</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X3" href="#X3">X3</a></td>
+<td>Sample (0xE1230)</td>
+<td><code>FORM E4B0</code> + one <code>E3S1</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X4" href="#X4">X4</a></td>
+<td>WAV / AIFF</td>
+<td>DOS floppies only (below)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X5" href="#X5">X5</a></td>
+<td>Multisetup</td>
+<td><strong>no such export in 4.62</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="emu3-disk-filesystem-scsi-disks-cd-roms">EMU3 disk filesystem (SCSI disks, CD-ROMs)</h3>
+<p>E-mu's own filesystem, of the same family as the EIII/ESi one. 512-byte blocks; every multi-byte field
+little-endian [code (format, 0x26F4E); reported (<a href="https://github.com/lentferj/mpc2emu">mpc2emu</a>, <a href="https://github.com/dagargo/emu3fs">emu3fs</a>)].</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Where</th>
+<th>Layout</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="D1" href="#D1">D1</a></td>
+<td>Block 0 (superblock)</td>
+<td><code>EMU3</code>, then u32 fields: total blocks; root directory start and size; directory-content start and size; cluster table start and size; data start; cluster count. 0x28: cluster size = 2^(15 + n) bytes; 0x29 = 1; 0x2A–0x49: 32 bytes from a drive-parameter table chosen by the SCSI vendor name (0x9EAA6: generic, MINSCRIB, RODIME, CONNER, SEAGATE, CDC, SyQuest, QUME), its first word replaced by 8; 0x1FE: checksum = sum of the 255 little-endian words before it</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D2" href="#D2">D2</a></td>
+<td>Block 1</td>
+<td>u32 next free directory-content block</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D3" href="#D3">D3</a></td>
+<td>Cluster table</td>
+<td>u16 per cluster, chaining each file's clusters; 0x7FFF = last, 0 = free. Entry 0 and entries past the last cluster = 0x8000</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D4" href="#D4">D4</a></td>
+<td>Root directory</td>
+<td>the folders: 32-byte entries of name[16], a byte, an id byte (0x40 or 0x80), 7 block numbers of directory content. A new disk has one folder, "Default Folder"</td>
+<td><span class="t t-code">code</span>; <span class="t t-reported">reported</span> (<a href="https://github.com/FireNX70/sampler_doc">sampler_doc</a>: 0x40 = last folder, 0x80 = normal; EOS doesn't keep "last" up to date)</td>
+</tr>
+<tr>
+<td><a class="rid" id="D5" href="#D5">D5</a></td>
+<td>Directory content</td>
+<td>the files: 32-byte entries of name[16], a byte, <strong>the bank number</strong>, start cluster, cluster count, block count, u16 bytes in the last block, type (0x81 normal, 0x80 system, 0x83 after a deleted file, 0 deleted), then 5 property bytes: <code>00 'E' '4' 'B' '0'</code> for an EOS 4 bank, <code>00 'E' 'x' 'B' '0'</code> for an EIIIX export. Unused bytes are 0x42</td>
+<td><span class="t t-code">code</span>; <span class="t t-reported">reported</span> (<a href="https://github.com/FireNX70/sampler_doc">sampler_doc</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="D6" href="#D6">D6</a></td>
+<td>Limits and special entries</td>
+<td>100 files per folder, 100 folders; bank numbers 0x6B/0x6D = EIIIX/EIII "Main Code" (type 0x80), 0x6E/0x6F "Backup Bank"</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/Mistahbrock/EMU3-Editor">EMU3-Editor</a>, <a href="https://github.com/FireNX70/sampler_doc">sampler_doc</a>, <a href="https://github.com/bmxcode/samplerdisc">samplerdisc</a>)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>How 4.62 sizes a new hard disk</strong> (0x26F4E), with C = the last block number [code]:
+- folders = C/2048/10 + 15, rounded down to a multiple of 16 and kept within 16–112; root blocks = folders/16;
+- cluster size code n starts at 1 and grows while (64 KB × 2^(n−1) / 512) × 1792 &lt; C, so there are at most about
+  1,800 clusters;
+- clusters = C / blocks per cluster, one fewer if the remainder can't hold the root + 9 blocks;
+- directory-content blocks = folders + (clusters − folders)/16 + 1; cluster-table blocks = clusters/256 + 1, from
+  block 2; then the root, the directory content and the data, in that order.</p>
+<p>For 1, 2 and 4 GB disks this gives exactly the geometry of disks EOS 4.7 formats (root 6+7, directory content
+13+169, data from 182, 1023 clusters of 1/2/4 MB), so the two versions format alike [code; reported (<a href="https://github.com/lentferj/mpc2emu">mpc2emu</a>)].</p>
+<p>A CD image is a raw EMU3 image; EOS reads no ISO 9660. CD images with 1 MB clusters failed part-way through a load
+where 512 KB clusters worked, and the last-block counts must round up and never be 0 [reported, <a href="https://github.com/lentferj/mpc2emu">mpc2emu</a>, on an E4XT].
+No authoritative maximum disk size is known for 4.62.</p>
+<h3 id="eos-bank-floppies">EOS bank floppies</h3>
+<p>Not a filesystem: a bank goes onto floppies as a raw stream (writer 0xBFBE6; 0xC0042, 0xC01FE). <strong>Block 0 of each
+disk is a 76-byte header</strong>; blocks 1–2879 carry the next 1,474,048 bytes of the bank file, so one bank spans as many
+disks as it needs ("Insert Disk n of m") [code]. The sample data is big-endian (see Storage).</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Offset</th>
+<th>Field (big-endian)</th>
+<th>Read on load</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="H1" href="#H1">H1</a></td>
+<td>0x00</td>
+<td>"Emulator 4 Fdisk"</td>
+<td><strong>checked</strong> (first disk only)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H2" href="#H2">H2</a></td>
+<td>0x10</td>
+<td>bank name[16]</td>
+<td>shown, not checked</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H3" href="#H3">H3</a></td>
+<td>0x20</td>
+<td>destination bank number, from the drive context (0x126A32)</td>
+<td>never</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H4" href="#H4">H4</a></td>
+<td>0x24</td>
+<td>version = 1</td>
+<td><strong>checked</strong> (first disk only)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H5" href="#H5">H5</a></td>
+<td>0x28</td>
+<td>disk number, from 1</td>
+<td><strong>checked</strong>: 1 on the first disk, the expected number on later ones</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H6" href="#H6">H6</a></td>
+<td>0x2C</td>
+<td>disk count = (2880 + blocks − 2) / 2879</td>
+<td>only for the "Insert Disk n of m" prompt</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H7" href="#H7">H7</a></td>
+<td>0x30</td>
+<td>size of the bank file in bytes</td>
+<td>bounds the read</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H8" href="#H8">H8</a></td>
+<td>0x34</td>
+<td>type: <code>E4B0</code> (or <code>E4Br</code>)</td>
+<td>returned to bank queries</td>
+<td><span class="t t-code">code</span>; <span class="t t-reported">reported</span> (<a href="https://github.com/covert-skunkworks/E-mu-systems-Floppy-Image-Tool">E-mu-systems-Floppy-Image-Tool</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H9" href="#H9">H9</a></td>
+<td>0x38–0x4B</td>
+<td>0, blocks (= size/512 rounded up), 0, 0, blocks again</td>
+<td>never</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>The rest of the header sector holds stale buffer bytes; the reader copies only the 76 bytes. A wrong first disk
+prompts once, then fails; a wrong later disk re-prompts until it is right or EXIT is pressed [code].</p>
+<p><strong>Track format</strong> (FORMAT at 0xBF4D0; transfers at 0xBEFE2) [code]:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="K1" href="#K1">K1</a></td>
+<td>Geometry</td>
+<td>80 cylinders × 2 heads × 18 sectors of 512 bytes (N = 2), sectors numbered 1–18, no interleave or skew; 500 kbit/s MFM</td>
+</tr>
+<tr>
+<td><a class="rid" id="K2" href="#K2">K2</a></td>
+<td>Format gap</td>
+<td><strong>0x54</strong> (a PC's 1.44 MB format uses 0x6C; 0x54 is the PC's 1.2 MB 5.25" value)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K3" href="#K3">K3</a></td>
+<td>Fill byte</td>
+<td><strong>0x55</strong></td>
+</tr>
+<tr>
+<td><a class="rid" id="K4" href="#K4">K4</a></td>
+<td>Read/write</td>
+<td>gap 0x1B (as a PC), DTL 0xFF, up to 3 tries; a transfer counts as good only when every byte moved</td>
+</tr>
+<tr>
+<td><a class="rid" id="K5" href="#K5">K5</a></td>
+<td>Media table (0xBE77A)</td>
+<td>type 2 = 18 sectors (the default); types 0/1/3 = 9/10/20 sectors, 1 and 3 tried only by the Ensoniq importer (0x1D4BE)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K6" href="#K6">K6</a></td>
+<td>Controller setup</td>
+<td>SPECIFY <code>03 88 11</code> (no DMA); CONFIGURE <code>13 00 58 00</code></td>
+</tr>
+</tbody>
+</table>
+<p>A newly formatted EOS floppy holds nothing but 0x55, with no header, and browses as "Empty Bank". A bank save offers
+to format only when writing the header fails with a CRC or missing-mark error (0xBE84A → 0xC04EA). EOS never formats
+a DOS floppy [code]. The non-PC format gap is why a Gotek with stock firmware reads EOS floppy images slowly; the HxC
+firmware has an "E-mu ESI/EOS" interface mode for them [reported, <a href="https://hxc2001.com/">HxC</a>]. PC-formatted floppies work for OS updates and
+DOS imports.</p>
+<h3 id="dos-floppies">DOS floppies</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="O1" href="#O1">O1</a></td>
+<td>Recognised by</td>
+<td>byte 0 of sector 0 = 0xE9 or 0xEB (0xBD592); an ERTFS-based FAT driver on the same sector routine</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="O2" href="#O2">O2</a></td>
+<td>Extensions (0xBDB7C)</td>
+<td><code>MID</code>, <code>E4B</code>, <code>E4R</code>, <code>E3X</code>, <code>WAV</code>, <code>AIF</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="O3" href="#O3">O3</a></td>
+<td>Banks, EIIIX exports</td>
+<td>save to any drive, a DOS floppy included. <strong>Sample data big-endian</strong>, as on EOS floppies, so a disk-saved <code>.E4B</code> copied onto a DOS floppy loads byte-swapped</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="O4" href="#O4">O4</a></td>
+<td>WAV, AIFF export</td>
+<td><strong>to a DOS floppy only</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="O5" href="#O5">O5</a></td>
+<td>Names</td>
+<td>8.3, upper case; a clash becomes <code>~!</code>…<code>~~</code>; one disk only (no spanning)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="O6" href="#O6">O6</a></td>
+<td><code>.MID</code></td>
+<td>a Standard MIDI File, merged into the first empty sequence</td>
+<td><span class="t t-documented">documented</span> (W2)</td>
+</tr>
+</tbody>
+</table>
+<p>FAT hard disks (<code>T.BBB-NAME.EXT</code> names, folders F000–F999) are EOS 4.7, Ultra only [documented, W13].</p>
+<h2 id="open-questions">Open questions</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
+<td>What preset header bytes +0x1A..+0x31 mean (4.62 carries them but never reads them; the 0x78 at +0x1A may be a tempo)</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
+<td>What zone bytes +16..+21 are for (no reader in 4.62)</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
+<td>The master-setup record bytes other than preset, volume, pan, submix and +0x1C, and its 320-byte tail</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q4" href="#Q4">Q4</a></td>
+<td>Resident Flash's record layout</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q5" href="#Q5">Q5</a></td>
+<td>The floppy byte order, the track format and the bank-floppy header are read from the code only; no floppy written to this layout has been loaded on a unit</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q6" href="#Q6">Q6</a></td>
+<td>The largest SCSI disk 4.62 accepts</td>
+</tr>
+</tbody>
+</table><h2 id="pages">E6400 (EIV Classic family) pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/e6400/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/e6400/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/e6400/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>19 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/e6400/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/e6400/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><b>File formats</b></td><td>files and data the device stores or exchanges</td><td>16 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/e6400/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/e6400/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>19 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/e6400/eos-4.63/">EOS 4.63: a patched Classic EOS with a SysEx monitor</a></td><td>a page of its own</td><td>17 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

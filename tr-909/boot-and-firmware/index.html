@@ -1,0 +1,377 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roland TR-909: Boot and firmware · jamtronix wiki</title><meta name="description" content="Roland TR-909: flash layout, boot, power-on keys, update and recovery">
+<link rel="canonical" href="https://wiki.jamtronix.com/tr-909/boot-and-firmware/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Roland TR-909: Boot and firmware", "url": "https://wiki.jamtronix.com/tr-909/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "Roland TR-909: flash layout, boot, power-on keys, update and recovery"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/roland/">Roland</a> › <a href="/tr-909/">TR-909</a> › Boot and firmware · last changed 17 Dec 2026 (6c283e5) · <a id="report" data-title="TR-909 Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tr-909/boot-and-firmware.md">GitHub</a> · <a href="/tr-909/boot-and-firmware/index.md">Markdown</a> · <a href="#pages">all TR-909 pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="roland-tr-909-boot-and-firmware">Roland TR-909: boot and firmware</h1>
+<p>Addresses are hexadecimal, for v4.0 unless marked v1. No unit was examined.</p>
+<h2 id="firmware-images">Firmware images</h2>
+<p>The program is one 8 KB ROM at IC609: an M5M2764 EPROM or an M5M2364 mask ROM, mapped at <code>0000</code>–<code>1FFF</code>
+[documented, SN p.2, p.7, p.8]. A new version is a new chip (see <a href="#firmware-update">Firmware update</a>).</p>
+<h3 id="versions">Versions</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Version</th>
+<th>Fact</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="E1" href="#E1">E1</a></td>
+<td>group A, "Revision 0"</td>
+<td>a 2764 EPROM with no version on the label, early serial numbers. Has a bug in track 4 that needs a key sequence to clear (K3)</td>
+<td><span class="t t-documented">documented</span> (SN p.7)</td>
+</tr>
+<tr>
+<td><a class="rid" id="E2" href="#E2">E2</a></td>
+<td>group B, "Ver. 1"</td>
+<td>a 2764 labelled Ver. 1, or the 2364 mask ROM, in later units; the same program in both</td>
+<td><span class="t t-documented">documented</span> (SN p.7)</td>
+</tr>
+<tr>
+<td><a class="rid" id="E3" href="#E3">E3</a></td>
+<td>"Ver. 2"</td>
+<td>SN p.7 describes a software revision 2 that cures falling behind after STOP then CONTINUE on MIDI clock, available from the factory. <strong>No Ver. 2 image is known.</strong> The SN's table calls group B "Ver. 1" while its text calls the fix Ver. 2</td>
+<td><span class="t t-documented">documented</span> (SN p.7)</td>
+</tr>
+<tr>
+<td><a class="rid" id="E4" href="#E4">E4</a></td>
+<td><strong>v1.0</strong></td>
+<td>the image read here (8,192 bytes; hashes in <a href="/tr-909/sources/">Sources</a>). Holds the factory-pattern loader and its data</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E5" href="#E5">E5</a></td>
+<td><strong>v4.0</strong></td>
+<td>Roland Service Information <strong>No. 100236</strong> (6 Feb 1985): PROM Ver 1.0 → Ver 4.0, because the 909 occasionally misread an F8 arriving about 1 ms after Start (as an MPU-401 sends it). The image read here; two independent dumps are byte-identical</td>
+<td><span class="t t-documented">documented</span> (bulletin 100236); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E6" href="#E6">E6</a></td>
+<td>"v5" (aftermarket)</td>
+<td>the Revolution 909 replacement board (2024) carries new firmware and keeps v1/v4 selectable</td>
+<td><span class="t t-reported">reported</span> (<a href="https://addictiveinstruments.fr/en/kits/1-revolution909.html">Addictive Instruments</a>)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="boot-sequence">Boot sequence</h2>
+<h3 id="reset-sequence-v40-02cd-v1-02cb">Reset sequence (v4.0 <code>02CD</code>; v1 <code>02CB</code>)</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Step</th>
+<th>Where</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="B1" href="#B1">B1</a></td>
+<td>V = FF in both register banks, SP = FFFF, MM = 08; PA, PB, PF, MA, MB and ANM cleared; port C = FF; on-chip RAM <code>FF00</code>–<code>FFFF</code> cleared; <strong><code>2FFE</code>/<code>2FFF</code> and <code>3FFE</code>/<code>3FFF</code> zeroed</strong> (nothing reads them)</td>
+<td><code>02CD</code>–<code>02FB</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B2" href="#B2">B2</a></td>
+<td>about 0.6 s delay, then receive channel = 10, transmit channel = 11, mono count = 1; omni is on because the RAM clear left its bit at 0. These are the documented power-up defaults (SN p.15 notes 1 and 6)</td>
+<td><code>1509</code>, <code>02FF</code>–<code>0307</code></td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B3" href="#B3">B3</a></td>
+<td>ring pointers, LED phase and other variables set up. <strong><code>0308</code> is also a warm-restart entry</strong>, reached when a SysEx transfer is aborted by a key (K6)</td>
+<td><code>0308</code>–<code>031E</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B4" href="#B4">B4</a></td>
+<td>timers, serial, A/D and interrupt masks set; the three display digits blanked</td>
+<td><code>0321</code>–<code>0345</code>, <code>0348</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B5" href="#B5">B5</a></td>
+<td><strong>test-cartridge hook</strong> (K4)</td>
+<td><code>034A</code>–<code>0369</code> (v1 <code>0348</code>–<code>0367</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B6" href="#B6">B6</a></td>
+<td>power-on keys (K1, K2)</td>
+<td><code>037F</code>–<code>038E</code> (v1 <code>037D</code>–<code>038C</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B7" href="#B7">B7</a></td>
+<td><strong>interrupted track edit</strong>: one flag byte, <code>2FEF</code>, holds 5A (a Bank I edit was cut off) or A5 (Bank II). If set, the two edit pointers (<code>2FE6</code>, <code>2FF6</code>) are range-checked against the bank and the edit is finished (<code>108C</code>). <code>3FEF</code> is never read</td>
+<td><code>0395</code>–<code>03B8</code>; flag written <code>05DC</code>–<code>05E2</code>, cleared <code>10A1</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B8" href="#B8">B8</a></td>
+<td>every track end of both banks is checked and clamped (<code>102F</code>), then the unit enters track play in <strong>Bank I (<code>20</code>)</strong>, the documented default (see the note below)</td>
+<td><code>03BB</code>–<code>03D9</code>, <code>0A10</code></td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>No checksum or signature of battery RAM</strong> in the boot path <code>02CD</code>–<code>03D0</code> [code]. The rest of the image was not
+  searched for one.</li>
+<li><strong>Reading the bank choice in the listing.</strong> The cold path sets Bank II to clamp it, then does <code>CALF 0A10</code>. <code>0A10</code> holds two
+  loads in a row, <code>MVI A,0x20</code> and <code>MVI A,0x30</code>, and the µPD7810 carries out only the first of a run of <code>MVI A</code>. So a call to
+  <code>0A10</code> selects Bank I (<code>20</code>) and a call to <code>0A12</code> selects Bank II (<code>30</code>). Read without that rule, the listing looks as if it
+  ended in Bank II. Both images also come up in Bank I when run in a simple CPU model [code].</li>
+<li>The MIDI channels, omni/mono, the sync mode, the selected bank and the mode are <strong>not</strong> kept in battery RAM;
+  they reset at every power-on [code; agrees with SN p.15].</li>
+</ul>
+<h3 id="power-on-keys-and-other-entries">Power-on keys and other entries</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Entry</th>
+<th>Documented</th>
+<th>What the code does</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="K1" href="#K1">K1</a></td>
+<td>hold <strong>TRACK 1 + PATTERN 1</strong> at power-on</td>
+<td>reload the factory patterns into Bank I (SN p.7; Roland's <a href="https://support.roland.com/hc/en-us/articles/201937699-TR-909-How-to-Restore-the-Factory-Settings">support article</a> says the same, reported)</td>
+<td>fires only when the key row reads exactly those two keys, so any other key on that row (CLEAR, TRACK 2–4, PATTERN 2–3) defeats it. <strong>v1.0 calls the factory loader (<code>1F2E</code>): it clears <code>2000</code>–<code>2FFF</code> and copies the factory bank from ROM. v4.0 calls <code>1DF4</code>, a bare <code>RET</code>, and its factory data area is erased (FF): the documented reload does nothing on v4.0</strong></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K2" href="#K2">K2</a></td>
+<td>hold <strong>TRACK 1</strong> at power-on</td>
+<td>version check: main key 2's LED blinks on a Ver. 2 ROM (SN p.7)</td>
+<td>blinks a step LED, about once a beat, for as long as TRACK 1 is held: <strong>step 1 on v1.0, step 4 on v4.0</strong> (<code>0387</code>–<code>038E</code>, v1 <code>0388</code>). That key N means version N is inferred</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K3" href="#K3">K3</a></td>
+<td>SHIFT + TRACK 4, ENTER, TRACK 4, SHIFT + BANK II, SHIFT + TRACK 4, ENTER</td>
+<td>put a measure into track 4 of both banks: Roland's workaround for the Revision 0 bug, which needs an empty track 4 (SN p.7)</td>
+<td>on v1.0 and v4.0, ENTER in track write stores the chosen pattern as the measure shown (<code>0DCF</code>); nothing else is initialised. The Revision 0 image has not been seen</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K4" href="#K4">K4</a></td>
+<td><strong>test cartridge</strong> (hardware)</td>
+<td><strong>none</strong>: neither document has a test, diagnostic or adjustment procedure</td>
+<td>at reset the code runs <code>CALL 6000</code> before the rest of the init when three things hold: AN1 says a cartridge is present (CR1 &lt; 40h); <code>7FFE</code>/<code>7FFF</code> read <strong><code>96 69</code></strong>; and FF written to <code>6000</code> does not read back, so the cartridge is ROM, not RAM. On return it resumes at <code>037F</code>, skipping the voice-latch init and a delay (<code>034A</code>–<code>0369</code>). An M-64C, being RAM, can never trigger it</td>
+<td><span class="t t-code">code</span>; the M-64C point <span class="t t-inferred">inferred</span> from the write test. <a href="https://github.com/lemus-dev/lemus/blob/808eb8c4a17daa7f8b06089e2448f827dd687f2c/machines/tr909/docs/research.md">lemus-dev/lemus</a> also calls it a test cartridge (<span class="t t-reported">reported</span>). No such cartridge is known</td>
+</tr>
+<tr>
+<td><a class="rid" id="K5" href="#K5">K5</a></td>
+<td><strong>MIDI System Reset <code>FF</code>, v1.0 only</strong></td>
+<td>the chart and SN p.15 list System Reset as received</td>
+<td><strong>v1.0</strong> (<code>1783</code>–<code>178F</code>): passes FF on, finishes any track edit (<code>1079</code>) and jumps to the cold reset <code>02CB</code>: a remote reboot over MIDI. <strong>v4.0: the dispatch entry only echoes FF</strong></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K6" href="#K6">K6</a></td>
+<td><strong>step key 1</strong> during a SysEx block transfer</td>
+<td>—</td>
+<td>the polling loop strobes the keys; during a transfer the key-matrix column is held to the step-1–8 row and <code>19F1</code> tests bit 0 only, so <strong>only step key 1</strong> aborts. It re-initialises from <code>0308</code> without clearing on-chip RAM (a warm restart), discarding the stacked context (<code>19E1</code>–<code>19FA</code>). Polled on every byte in both directions, so it aborts a dump-out as well as a load-in; it sends no abort/error message, so the host sees the transfer die mid-stream</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>No SysEx sets a flag and reboots, and no MIDI path reaches K1, K2 or K4 [code: the whole SysEx dispatch].</p>
+<h3 id="test-cartridge-hook-as-a-boot-path">Test-cartridge hook, as a boot path</h3>
+<p>The hook runs code from outside the program ROM [code]. What it needs from a cartridge, from the code:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Condition</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="W1" href="#W1">W1</a></td>
+<td>the cartridge-sense input AN1 reads below 40h (a cartridge is plugged in)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="W2" href="#W2">W2</a></td>
+<td>the bytes at <code>7FFE</code>, <code>7FFF</code> (the last two of the window) are <code>96</code>, <code>69</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="W3" href="#W3">W3</a></td>
+<td><code>6000</code> is not writable (FF written, read back differs), i.e. ROM</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="W4" href="#W4">W4</a></td>
+<td>code at <code>6000</code> is entered by <code>CALL</code> after the timer, serial and A/D setup (B4), and its return resumes the boot at <code>037F</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>Bytes <code>FFE</code>/<code>FFF</code> of both RAM banks are cleared at every reset and on tape entry, and a cartridge SAVE copies a RAM
+bank into the window. One reading of the clear is that it keeps a cartridge saved from RAM from ever carrying the
+<code>96 69</code> signature at <code>7FFE</code>; but that protection is redundant — the write-back test (W3) already rejects any
+writable (RAM) cartridge whatever is at <code>7FFE</code>, and an M-64C SAVE target is necessarily RAM. So the clear looks
+more like leftover or defensive zeroing than a signature defence [inferred; Q3].</p>
+<h2 id="firmware-update">Firmware update</h2>
+<p>No update path was found in the firmware: Roland's updates (Ver. 2 ROMs from the factory, and bulletin 100236
+for v1.0 → v4.0) replace the IC609 chip [documented]. Recovery is the same, fitting a known-good ROM [inferred].
+The documented factory reload (K1) only works on images that keep the loader, which v4.0 does not [code].</p>
+<h3 id="v10--v40-every-code-difference">v1.0 → v4.0, every code difference</h3>
+<p>The images differ in 7,715 of 8,192 byte positions, mostly from relocation. At instruction level <strong>44 regions
+differ</strong>. The panel scan, step/accent/flam/shuffle, the tempo formula, tape, cartridge, SysEx, track editing and all
+tables are instruction-for-instruction the same, and <strong>no constant changed inside matching code</strong> (an
+instruction-level diff written for this read). The changes are read from code; their effects are inferred unless a
+row says otherwise. Each was given a second, adversarial read for this write-up.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Change (v1.0 → v4.0)</th>
+<th>Effect</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Y1" href="#Y1">Y1</a></td>
+<td><strong>ticks counted, not flagged.</strong> v1.0's tick sets a flag that the main loop consumes once a pass; v4.0 increments a counter (<code>FFD1</code>) that the main loop decrements (v1 <code>12B9</code>, <code>12F2</code>–<code>12F6</code> → v4 <code>12D1</code>, <code>1313</code>–<code>133A</code>)</td>
+<td>v1.0 loses a tick whenever two arrive between passes, so it falls behind. This fits reports of v1.0 drifting when slaved (<a href="https://github.com/lemus-dev/lemus/blob/808eb8c4a17daa7f8b06089e2448f827dd687f2c/machines/tr909/docs/research.md">lemus-dev/lemus research notes</a>, reported)</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Y2" href="#Y2">Y2</a></td>
+<td><strong>FA/FB arm the clock inside the receive interrupt</strong> in MIDI sync: v4.0 adds a new call site <code>17DA</code> (the arm block <code>17D3</code>–<code>17E2</code> restarts the external counter, ETM1 = FFFF, <code>FF5B</code> = FF), guarded by the external-sync flag. v1.0 has <strong>no</strong> arm call in its serial interrupt — it only posts a START request (v1 <code>1771</code>–<code>1778</code>) and arms later in the main loop</td>
+<td>an F8 arriving about 1 ms after FA could reach the clock code before v1.0 had armed it — the bulletin-100236 window</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Y3" href="#Y3">Y3</a></td>
+<td><strong>a second real-time transmit slot</strong> (<code>FFD0</code>). v1.0's single slot <code>FF4B</code> was overwritten by the next byte, and a received F8 in MIDI sync went straight into it (v1 <code>15EE</code>–<code>15F5</code> → v4 <code>0D08</code>, <code>15A7</code>–<code>15C5</code>, <code>1647</code>)</td>
+<td>FA/FB/FC followed closely by F8 are no longer lost from MIDI OUT</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Y4" href="#Y4">Y4</a></td>
+<td><strong>stop rewritten.</strong> v4.0 records the tick phase (<code>FFD2</code>), runs out the remaining ticks, keeps pending START/CONTINUE requests (v1.0 <code>12DF</code> wipes the whole request byte; v4.0 <code>131A</code> keeps bits 3:4), waits for the running flag to drop, returns tape sync to 1202 Hz and sends FC at the stop tick (<code>12BA</code>–<code>12DC</code>, <code>12F7</code>–<code>1334</code>, <code>131A</code>, <code>17E4</code>–<code>17F6</code>)</td>
+<td>STOP then CONTINUE in quick succession is honoured, and the stop lands on the clock phase. This fits SN p.7's Ver. 2 fix (E3)</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Y5" href="#Y5">Y5</a></td>
+<td>the internal tempo tick queues F8 before the step, and sends none while a stop is pending (<code>00F4</code>–<code>00FE</code>)</td>
+<td>F8 goes out ahead of the step it clocks</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Y6" href="#Y6">Y6</a></td>
+<td>a receive-channel change from the panel resets the mono channel count to 1 (<code>0488</code>)</td>
+<td>after a received MONO M, v1.0 kept answering M channels from the new channel</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Y7" href="#Y7">Y7</a></td>
+<td>track write clears <code>FF67</code> bits 1:0 (<code>05AE</code>); track end posts a counted stop instead of STOP + START key flags (<code>13E3</code>, v1 <code>13A8</code>)</td>
+<td>stale edit flags cleared</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Y8" href="#Y8">Y8</a></td>
+<td>version LED: step 1 → step 4 (<code>038A</code>)</td>
+<td>K2</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Y9" href="#Y9">Y9</a></td>
+<td><strong>factory loader and data removed</strong> (<code>1DF4</code> is <code>RET</code>; <code>1DF5</code>–<code>1F7F</code> all FF)</td>
+<td>K1 does nothing on v4.0</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Y10" href="#Y10">Y10</a></td>
+<td><strong>System Reset handler removed</strong> (dispatch entry F: v1 <code>1783</code> → v4 <code>16F1</code>)</td>
+<td>K5</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Bulletin 100236's fix is Y2</strong> (by static read; to confirm on an emulator). The bulletin's fault is receive-side
+— the 909 misreading an F8 that arrives ~1 ms after Start. Y3 is transmit-only (its slots feed only MIDI OUT), so
+it cannot change the 909's own clock locking and is ruled out. Y2 fits: v4.0 adds an arm call <em>inside</em> the FA/FB
+receive interrupt (<code>17DA</code>) that v1.0 lacks entirely, closing the window between the FA interrupt and v1.0's later
+main-loop arm. Tick counting (Y1) co-shipped as a general robustness change. It is a code-to-prose match, not
+proof; running v1.0 and v4.0 on an emulator with FA then F8 at +1 ms would confirm it. The Ver. 2 STOP/CONTINUE
+fix (E3) is Y4; with no Ver. 2 or Ver. 3 image, which change first shipped in which release cannot be told.</p>
+<h2 id="open-questions">Open questions</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+<th>How to settle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
+<td>Confirm the static read that bulletin 100236's fix is Y2 (not Y3) and the Ver. 2 fix is Y4</td>
+<td>run both ROMs on an emulator of the board in external MIDI sync with FA then F8 at +1 ms, and compare first-beat lock</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
+<td>Why are <code>FFE</code>/<code>FFF</code> of both banks cleared at every reset when nothing reads them? The signature-defence reading is weak (W3 already blocks a RAM cartridge), so this leans leftover/defensive; deciding it needs the older "Revision 0" image to see whether it reads those bytes</td>
+<td>read the Revision 0 (group A) image if one surfaces</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q4" href="#Q4">Q4</a></td>
+<td>Confirm the inferred timing effects: lost ticks (Y1), the mono-count reset (Y6)</td>
+<td>emulator, both ROMs</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q5" href="#Q5">Q5</a></td>
+<td>The µPD7811 suffix: the service notes give <code>-033-036</code>, <a href="https://github.com/mamedev/mame/blob/782b0468f98d4a28175ad349afe0afdeeb1ff3d6/src/mame/roland/roland_tr909.cpp">MAME's driver</a> <code>037</code></td>
+<td>board photos</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q6" href="#Q6">Q6</a></td>
+<td>What a test cartridge ran (K4): none is known</td>
+<td>a surviving factory cartridge, or a service contact</td>
+</tr>
+</tbody>
+</table><h2 id="pages">TR-909 pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/tr-909/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/tr-909/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/tr-909/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/tr-909/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/tr-909/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/tr-909/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/tr-909/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>17 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

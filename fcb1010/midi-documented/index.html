@@ -1,0 +1,268 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Behringer FCB1010: Documented MIDI · jamtronix wiki</title><meta name="description" content="Behringer FCB1010: the maker&#x27;s MIDI documents restated, and where the unit differs">
+<link rel="canonical" href="https://wiki.jamtronix.com/fcb1010/midi-documented/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Behringer FCB1010: Documented MIDI", "url": "https://wiki.jamtronix.com/fcb1010/midi-documented/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-20", "description": "Behringer FCB1010: the maker's MIDI documents restated, and where the unit differs"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/behringer/">Behringer</a> › <a href="/fcb1010/">FCB1010</a> › Documented MIDI · last changed 20 Dec 2026 (b571f2d) · <a id="report" data-title="FCB1010 Documented MIDI" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/fcb1010/midi-documented.md">GitHub</a> · <a href="/fcb1010/midi-documented/index.md">Markdown</a> · <a href="#pages">all FCB1010 pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="behringer-fcb1010-documented-midi-implementation">Behringer FCB1010: documented MIDI implementation</h1>
+<p>What the maker documents, restated in our own words. No unit was examined, so nothing here is marked as differing
+from a unit.</p>
+<h2 id="sources">Sources</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Document</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="R1" href="#R1">R1</a></td>
+<td>Behringer, <em>MIDI Foot Controller FCB1010 User Manual</em> (16 pages, PDF dated March 2013)</td>
+<td>functions, implementation chart, global configuration, dump procedure</td>
+</tr>
+<tr>
+<td><a class="rid" id="R2" href="#R2">R2</a></td>
+<td>Behringer, <em>FCB1010 SysEx File Structure</em> (3 pages, 2003)</td>
+<td>the dump header, packing and memory layout</td>
+</tr>
+</tbody>
+</table>
+<p>Details and links in <a href="/fcb1010/sources/">Sources</a>.</p>
+<h2 id="conventions">Conventions</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="C1" href="#C1">C1</a></td>
+<td>SysEx header</td>
+<td><code>F0 00 20 32 gg 0C</code>: Behringer's manufacturer ID, <code>gg</code> = the global channel byte, <code>0C</code> = the FCB1010's device ID</td>
+<td><span class="t t-documented">documented</span> (R2)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C2" href="#C2">C2</a></td>
+<td>Packing</td>
+<td>packets of 8 bytes: bytes 0–6 carry the low seven bits of seven memory bytes, byte 7 carries their top bits (memory byte 0's top bit in bit 0, byte 6's in bit 6)</td>
+<td><span class="t t-documented">documented</span> (R2)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C3" href="#C3">C3</a></td>
+<td>Result</td>
+<td>unpacked, the data is an image of the unit's memory, starting at address <code>0x000</code></td>
+<td><span class="t t-documented">documented</span> (R2)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C4" href="#C4">C4</a></td>
+<td>Channels</td>
+<td>every MIDI function has its own channel (1–16), set globally, not per preset; all default to channel 1</td>
+<td><span class="t t-documented">documented</span> (R1)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C5" href="#C5">C5</a></td>
+<td>Running status</td>
+<td>switchable in global configuration; when on, the pedals' status byte is left out while it repeats</td>
+<td><span class="t t-documented">documented</span> (R1)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="messages">Messages</h2>
+<h3 id="sent-when-a-preset-is-chosen">Sent when a preset is chosen</h3>
+<p>Each of the 100 presets (10 banks × 10 switches) can send any of these; each function is switched on or off per
+preset.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Function</th>
+<th>Message</th>
+<th>Range</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="M1" href="#M1">M1</a></td>
+<td>PRG CHG 1–5</td>
+<td>up to five program changes, each on its own channel</td>
+<td>1–128 as shown (0–127 sent)</td>
+<td><span class="t t-documented">documented</span> (R1)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M2" href="#M2">M2</a></td>
+<td>CNT 1, CNT 2</td>
+<td>two control changes, each a number and a value</td>
+<td>0–127</td>
+<td><span class="t t-documented">documented</span> (R1)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M3" href="#M3">M3</a></td>
+<td>EXP A, EXP B</td>
+<td>each pedal sends one controller between a lower (pedal up) and an upper (pedal down) value, continuously</td>
+<td>0–127; lower must be below upper</td>
+<td><span class="t t-documented">documented</span> (R1)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M4" href="#M4">M4</a></td>
+<td>NOTE</td>
+<td>Note On when the preset's switch is pressed, Note Off when released</td>
+<td>note 0–127</td>
+<td><span class="t t-documented">documented</span> (R1)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M5" href="#M5">M5</a></td>
+<td>Bank select</td>
+<td>CNT 1 = controller 0 (MSB) and CNT 2 = controller 32 (LSB), followed by PRG CHG 5</td>
+<td>128 × 128 banks</td>
+<td><span class="t t-documented">documented</span> (R1)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M6" href="#M6">M6</a></td>
+<td>Controller toggle</td>
+<td>with CNT 1 and CNT 2 on the same channel and controller number, repeated presses of a preset alternate between the two values</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span> (R1)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M7" href="#M7">M7</a></td>
+<td>Tap tempo</td>
+<td>pressing a preset's switch twice sends the interval as a controller value (10 ms per step, halved until it fits the maximum set as the NOTE number); not available with DIRECT SELECT on</td>
+<td>up to 1,270 ms</td>
+<td><span class="t t-documented">documented</span> (R1)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M8" href="#M8">M8</a></td>
+<td>SWITCH 1, 2</td>
+<td>the relay states set per preset (not a MIDI message)</td>
+<td>open/closed</td>
+<td><span class="t t-documented">documented</span> (R1)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="implementation-chart">Implementation chart</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Message</th>
+<th>Sent</th>
+<th>Received</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="H1" href="#H1">H1</a></td>
+<td>Channel</td>
+<td>1–16, per function</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span> (R1)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H2" href="#H2">H2</a></td>
+<td>Note On / Off</td>
+<td>notes 0–127</td>
+<td>no</td>
+<td><span class="t t-documented">documented</span> (R1)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H3" href="#H3">H3</a></td>
+<td>Control change</td>
+<td>0–127</td>
+<td>no</td>
+<td><span class="t t-documented">documented</span> (R1)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H4" href="#H4">H4</a></td>
+<td>Program change</td>
+<td>yes, 1–128 programmable</td>
+<td>no</td>
+<td><span class="t t-documented">documented</span> (R1)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H5" href="#H5">H5</a></td>
+<td>System exclusive</td>
+<td>yes</td>
+<td>yes</td>
+<td><span class="t t-documented">documented</span> (R1)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H6" href="#H6">H6</a></td>
+<td>System common, real time, aux</td>
+<td>no</td>
+<td>no</td>
+<td><span class="t t-documented">documented</span> (R1)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H7" href="#H7">H7</a></td>
+<td>MIDI IN merged to OUT</td>
+<td>with MERGE on (no THRU socket)</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span> (R1)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="system-exclusive">System exclusive</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Message</th>
+<th>Function</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="X1" href="#X1">X1</a></td>
+<td>Dump out</td>
+<td>the whole memory as one dump, started from the panel (CONFIG page, switch 6)</td>
+<td><span class="t t-documented">documented</span> (R1, R2)</td>
+</tr>
+<tr>
+<td><a class="rid" id="X2" href="#X2">X2</a></td>
+<td>Dump in</td>
+<td>the unit waits for a dump after CONFIG page switch 7 is pressed; its LED goes out when the dump has been taken</td>
+<td><span class="t t-documented">documented</span> (R1)</td>
+</tr>
+</tbody>
+</table>
+<p>No dump request message is documented: a dump is only sent from the panel (<span class="t t-documented">documented</span>, by absence in R1 and R2).</p>
+<h2 id="where-the-unit-differs-from-the-documents">Where the unit differs from the documents</h2>
+<p>Not studied: no unit was examined and no firmware read.</p>
+<p>The replacement firmware UnO changes the dump handling, per its
+<a href="https://www.fcb1010.eu/downloads/uno_changelog.txt">changelog</a>: from UnO 1.0.3 a full dump is 2,352 bytes, or 16
+chunks of 160 bytes; it is written to EEPROM only after the last chunk; the unit answers each received dump with
+an acknowledge; and receiving needs no panel action (<span class="t t-reported">reported</span>). Whether that dump keeps Behringer's packing is not
+stated.</p><h2 id="pages">FCB1010 pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/fcb1010/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><b>Documented MIDI</b></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/fcb1010/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/fcb1010/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/fcb1010/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/fcb1010/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/fcb1010/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/fcb1010/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>20 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

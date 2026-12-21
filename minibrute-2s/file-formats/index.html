@@ -1,0 +1,86 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arturia MiniBrute 2S: File formats · jamtronix wiki</title><meta name="description" content="Arturia MiniBrute 2S: files and data the device stores or exchanges">
+<link rel="canonical" href="https://wiki.jamtronix.com/minibrute-2s/file-formats/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Arturia MiniBrute 2S: File formats", "url": "https://wiki.jamtronix.com/minibrute-2s/file-formats/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "Arturia MiniBrute 2S: files and data the device stores or exchanges"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/arturia/">Arturia</a> › <a href="/minibrute-2s/">MiniBrute 2S</a> › File formats · last changed 17 Dec 2026 (f04e4b0) · <a id="report" data-title="MiniBrute 2S File formats" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/minibrute-2s/file-formats.md">GitHub</a> · <a href="/minibrute-2s/file-formats/index.md">Markdown</a> · <a href="#pages">all MiniBrute 2S pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="arturia-minibrute-2s-file-and-filesystem-formats">Arturia MiniBrute 2S: file and filesystem formats</h1>
+<h2 id="storage">Storage</h2>
+<p>There are no removable media. Patterns, chain and settings are in a separate serial flash chip, 512 KB, on SPI2; calibration and the USB
+serial text are in the microcontroller's own flash (<span class="t t-code">code</span>; <span class="t t-inferred">inferred</span>: the chip size, from its ID bytes).</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Where</th>
+<th>What</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="F1" href="#F1">F1</a></td>
+<td>serial flash, (bank × 16 + pattern) × <code>0x1000</code>, counted from 0</td>
+<td>one pattern, <code>0x254</code> bytes; byte <code>0x250</code> is its state: <code>A5</code> saved, <code>AA</code> edited, <code>FF</code> empty</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F2" href="#F2">F2</a></td>
+<td>serial flash <code>0x40000</code></td>
+<td>the chain, <code>0x11</code> bytes</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F3" href="#F3">F3</a></td>
+<td>serial flash <code>0x41000</code></td>
+<td>the settings, <code>0x80</code> bytes; byte offset = control id; <code>AA</code> at <code>02</code> and <code>55</code> at <code>7C</code> mark it valid</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F4" href="#F4">F4</a></td>
+<td>MCU flash <code>0x0803F000</code></td>
+<td><code>+0x00</code> USB serial text (17 bytes), <code>+0x20</code> MiniBrute 2 wheel and strip calibration (12), <code>+0x30</code> pad thresholds (34)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F5" href="#F5">F5</a></td>
+<td>MCU flash <code>0x0803F800</code></td>
+<td>the update marker (8 bytes)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>The MIDI Control Center saves <code>.MiniBrute2</code> (all) and <code>.MiniBrute2_ds</code> (settings only) files; their layout was not decoded. How the data
+moves over the wire (the control ids, the pattern transfer and the five extra settings) is in
+<a href="/minibrute-2s/midi-undocumented/">Undocumented MIDI</a>. The firmware file is in <a href="/minibrute-2s/boot-and-firmware/">Boot and firmware</a>.</p>
+<h2 id="formats">Formats</h2>
+<p>The meaning of each byte inside a pattern is not set out here.</p>
+<h3 id="label-table">Label table</h3>
+<p>A table of four-character labels starts at <code>0x080230A8</code>: <code>Hold</code>, the quantise grid (<code>Qnt8</code> to <code>1/32</code>), the arpeggiator modes, the clock
+types, the bank names, then at <code>0x08023114</code> <code>None Chro Funk Boya Coun Blue Motu Gold</code>. These are texts for the unit's <strong>own
+four-character display</strong>. The last group names the hidden demo patterns (see <a href="/minibrute-2s/menu-map/">Menu map</a>). <code>Gold</code> is only in
+<code>1.0.18.73</code>. (<span class="t t-code">code</span>)</p><h2 id="pages">MiniBrute 2S pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/minibrute-2s/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/minibrute-2s/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/minibrute-2s/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/minibrute-2s/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/minibrute-2s/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><b>File formats</b></td><td>files and data the device stores or exchanges</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/minibrute-2s/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/minibrute-2s/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>17 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

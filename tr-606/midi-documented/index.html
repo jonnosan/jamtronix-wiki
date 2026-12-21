@@ -1,0 +1,210 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roland TR-606: Documented MIDI · jamtronix wiki</title><meta name="description" content="Roland TR-606: the maker&#x27;s MIDI documents restated, and where the unit differs">
+<link rel="canonical" href="https://wiki.jamtronix.com/tr-606/midi-documented/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Roland TR-606: Documented MIDI", "url": "https://wiki.jamtronix.com/tr-606/midi-documented/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "Roland TR-606: the maker's MIDI documents restated, and where the unit differs"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/roland/">Roland</a> › <a href="/tr-606/">TR-606</a> › Documented MIDI · last changed 17 Dec 2026 (8a9ff71) · <a id="report" data-title="TR-606 Documented MIDI" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tr-606/midi-documented.md">GitHub</a> · <a href="/tr-606/midi-documented/index.md">Markdown</a> · <a href="#pages">all TR-606 pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="roland-tr-606-documented-midi-implementation">Roland TR-606: documented MIDI implementation</h1>
+<p><strong>None: the TR-606 has no MIDI.</strong> It predates MIDI (1981); the stock unit has no MIDI circuit and its program has
+no serial routine (documented: no MIDI in the owner's manual's specifications; code). This file restates instead
+what Roland documents for the 606's external control — the <strong>DIN SYNC</strong> socket, the trigger outputs and the pedal
+start — then where the program differs from those documents.</p>
+<p>Facts are paraphrased, not quoted. See <a href="/tr-606/sources/">Sources</a>.</p>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>TR-606 Owner's Manual (Roland; the Basic and Advanced courses): patterns, songs, the voices and accent, and the
+  rear master/slave SYNC switch.</li>
+<li>The TR-606 Service Notes document the rear SYNC jack pinout and the STATUS inputs; the DIN-pin assignments below
+  are taken from them.</li>
+</ul>
+<h2 id="conventions">Conventions</h2>
+<p>None: the TR-606 has no MIDI, so there are no header bytes, IDs or checksums. The conventions of its sync interface
+instead:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="C1" href="#C1">C1</a></td>
+<td>Connector</td>
+<td>one DIN <strong>SYNC</strong> socket (rear switch: master OUTPUT / slave INPUT), documented as <strong>pin 1 RUN/STOP, pin 2 GND, pin 3 TEMPO CLOCK, pin 4 TAP</strong>. The switch turns pins 1 and 3 round; pin 4 is not switched, so TAP works, and the panel's TAP comes out, in both positions. In slave the 606's start/stop and tempo follow the socket</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C2" href="#C2">C2</a></td>
+<td>Clock rate</td>
+<td>24 pulses per quarter note</td>
+<td><span class="t t-code">code</span> (6, 3, 8 or 4 clocks a step for 4, 8, 3 or 6 steps a beat); agrees with the service notes' clock periods at both ends of the TEMPO range</td>
+</tr>
+<tr>
+<td><a class="rid" id="C3" href="#C3">C3</a></td>
+<td>Tempo source</td>
+<td>an analogue oscillator set by the TEMPO knob. The knob is <strong>not read by the CPU</strong>; the ROM only counts clock edges on one port-A line and applies a software prescale</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C4" href="#C4">C4</a></td>
+<td>Pedal</td>
+<td>a start/stop pedal jack</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C5" href="#C5">C5</a></td>
+<td>Trigger outs</td>
+<td>two +15 V trigger outputs and the CSQ/trigger connections, all analogue</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="messages">Messages</h2>
+<p>None: the TR-606 has no MIDI. The signals on the DIN SYNC socket and the trigger jacks take their place.</p>
+<h3 id="din-sync--status-lines">DIN SYNC / status lines</h3>
+<p>The sync/transport signals reach the CPU on port A while no panel column is driven (the status gate open). The
+CPU's use of each bit is read from the code; the physical SYNC pin behind each bit is <strong>documented</strong> by the service
+notes.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>PA bit</th>
+<th>Signal</th>
+<th>606 SYNC pin (documented)</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="D1" href="#D1">D1</a></td>
+<td>0</td>
+<td>START/STOP, read as a level</td>
+<td>pin 1 (RUN/STOP)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D2" href="#D2">D2</a></td>
+<td>3</td>
+<td>TEMPO CLOCK, counted as rising edges (24 to a quarter note)</td>
+<td>pin 3 (TEMPO CLOCK)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D3" href="#D3">D3</a></td>
+<td>2</td>
+<td>wired, but not used by the sequencer: the 606 has no RESET line (unlike the 808's RESET &amp; START)</td>
+<td>pin 5 (not named in the socket's pin list)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D4" href="#D4">D4</a></td>
+<td>1</td>
+<td>an edge sets flag F1 — the <strong>TAP</strong> input (panel SW24; the 606 does have a TAP button)</td>
+<td>pin 4 (TAP), in either position of the SYNC switch</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="trigger-outputs">Trigger outputs</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Output</th>
+<th>Follows</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="T1" href="#T1">T1</a></td>
+<td>the two +15 V trigger outputs</td>
+<td>the programmed rows; the common analog voice trigger is raised on port I bit 2 inside the interrupt</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T2" href="#T2">T2</a></td>
+<td>the CSQ / trigger connections</td>
+<td>analogue, hardware-derived</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-inferred">inferred</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="where-the-unit-differs-from-the-documents">Where the unit differs from the documents</h2>
+<p>What the program does with the documented signals, read from the code; nothing here was checked on a real unit.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>What the program does</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="X1" href="#X1">X1</a></td>
+<td>START/STOP</td>
+<td>read as a <strong>level</strong> (RAM <code>$0B</code> bit 0, tested at <code>$28C</code>, <code>$32C</code>, <code>$751</code>, <code>$7A6</code>); START needs no edge</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X2" href="#X2">X2</a></td>
+<td>RESET &amp; START (the 808's DIN pin 4)</td>
+<td>the 606 has <strong>no RESET line</strong>: port-A bit 2 is wired to pin 5 but the sequencer ignores it, so the 808's reset-and-start has no counterpart</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X3" href="#X3">X3</a></td>
+<td>TEMPO</td>
+<td>the TEMPO knob is not read by the CPU; the ROM only counts edges on port-A bit 3 (→ flag F0) and applies a software prescale. The internal oscillator and DIN-sync-in both arrive on this one line</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X4" href="#X4">X4</a></td>
+<td>DIN-sync OUT</td>
+<td>there is <strong>no CPU-generated DIN-sync-out routine</strong> in the ROM; the sync-out clock/run is inferred to be hardware-derived from the same oscillator and START/STOP latch as the 808</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X5" href="#X5">X5</a></td>
+<td>Cassette / tape</td>
+<td>there is <strong>no cassette-tape save/load routine</strong> in the ROM</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X6" href="#X6">X6</a></td>
+<td>Common trigger timing</td>
+<td>the common analog voice trigger is raised <strong>inside the ~1.8 ms interrupt</strong> (not from the main loop as on the 808), so every hit is aligned to the scan grid</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table><h2 id="pages">TR-606 pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/tr-606/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><b>Documented MIDI</b></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/tr-606/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/tr-606/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/tr-606/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/tr-606/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/tr-606/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/tr-606/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>17 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

@@ -1,0 +1,205 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roland TR-808: File formats · jamtronix wiki</title><meta name="description" content="Roland TR-808: files and data the device stores or exchanges">
+<link rel="canonical" href="https://wiki.jamtronix.com/tr-808/file-formats/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Roland TR-808: File formats", "url": "https://wiki.jamtronix.com/tr-808/file-formats/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "Roland TR-808: files and data the device stores or exchanges"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/roland/">Roland</a> › <a href="/tr-808/">TR-808</a> › File formats · last changed 17 Dec 2026 (545cce2) · <a id="report" data-title="TR-808 File formats" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tr-808/file-formats.md">GitHub</a> · <a href="/tr-808/file-formats/index.md">Markdown</a> · <a href="#pages">all TR-808 pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="roland-tr-808-file-and-filesystem-formats">Roland TR-808: file and filesystem formats</h1>
+<p>The firmware image is in <a href="/tr-808/boot-and-firmware/">Boot and firmware</a>. The TR-808 has no MIDI and no data port,
+so its stored data never travels anywhere: this file is the layout of the battery RAM, as the program reads and
+writes it. "inferred (emulator run)" is explained in the <a href="/tr-808/">README</a>; OM / SN page references are to the
+owner's manual and the service notes (<a href="/tr-808/sources/">Sources</a>).</p>
+<h2 id="storage">Storage</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Medium</th>
+<th>Holds</th>
+<th>Reached by</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="S1" href="#S1">S1</a></td>
+<td>battery RAM: 4 × 1K × 4 static CMOS (4,096 nibbles), kept by three 1.5 V cells</td>
+<td>the 32 patterns (16 rhythms × A/B), their step counts and pre-scale, the 12 rhythm tracks</td>
+<td>the panel only; at the factory, the hidden RAM loader (<a href="/tr-808/midi-undocumented/">Undocumented MIDI</a> L1–L8)</td>
+<td><span class="t t-documented">documented</span> (SN p.4, p.13, p.16); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S2" href="#S2">S2</a></td>
+<td>tape, cartridge, data port</td>
+<td><strong>none</strong></td>
+<td>—</td>
+<td><span class="t t-documented">documented</span> (OM, SN: no such circuit); <span class="t t-code">code</span> (no such routine)</td>
+</tr>
+</tbody>
+</table>
+<p>The RAM chips sit on the CPU's ports, not on a bus: an address is a chip number (PE2–PE3) plus A9–A0 (PE0–PE1,
+PF, PD), and each cell is one nibble (<a href="/tr-808/hardware/">Hardware</a>).</p>
+<h2 id="formats">Formats</h2>
+<p>Read from the code (sub_69B, sub_590, sub_5C8, <code>0x0D5</code>–<code>0x0EC</code>) and checked by running every write path on the
+model (inferred (emulator run)). No filesystem: fixed addresses.</p>
+<h3 id="battery-ram-layout">Battery RAM layout</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Chip (IC)</th>
+<th>Address</th>
+<th>Holds</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="R1" href="#R1">R1</a></td>
+<td>0 (IC8)</td>
+<td>A3–A0 rhythm 0–15, A7–A4 step 0–15, A8 part (0 = 1st, 1 = 2nd), A9 variation (0 = A, 1 = B)</td>
+<td>bit 0 CH, bit 1 OH, bit 2 CY, bit 3 CB</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (emulator run)</td>
+</tr>
+<tr>
+<td><a class="rid" id="R2" href="#R2">R2</a></td>
+<td>1 (IC10)</td>
+<td>as R1</td>
+<td>bit 0 CP, bit 1 RS, bit 2 HT, bit 3 MT</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (emulator run)</td>
+</tr>
+<tr>
+<td><a class="rid" id="R3" href="#R3">R3</a></td>
+<td>2 (IC7)</td>
+<td>as R1</td>
+<td>bit 0 LT, bit 1 SD, bit 2 BD, bit 3 AC</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (emulator run)</td>
+</tr>
+<tr>
+<td><a class="rid" id="R4" href="#R4">R4</a></td>
+<td>3 (IC9)</td>
+<td>A3–A0 = 0, A7–A4 = rhythm, A9–A8 = 0 / 1 / 2</td>
+<td>1st-part step count, 2nd-part step count (1–15, 0 = 16), pre-scale cell (bits 0–2 = clocks per step, 0 = 8; bit 3 = no 2nd part)</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (emulator run)</td>
+</tr>
+<tr>
+<td><a class="rid" id="R5" href="#R5">R5</a></td>
+<td>3</td>
+<td>A3–A0 = 1, A7–A4 = track column, A8 = 0 / 1</td>
+<td>track length: a 6-bit index of the last measure (the low nibble plus 2 bits of the high one); high-nibble bit 3 = the composition continues in the next track</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (emulator run)</td>
+</tr>
+<tr>
+<td><a class="rid" id="R6" href="#R6">R6</a></td>
+<td>3</td>
+<td>A3–A0 = 4–15 (track 1–12), A9–A4 = measure 0–63</td>
+<td>one nibble per measure: the rhythm number only (no variation)</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (emulator run)</td>
+</tr>
+<tr>
+<td><a class="rid" id="R7" href="#R7">R7</a></td>
+<td>3</td>
+<td>A3–A0 = 2, 3, and parts of 0 / 1</td>
+<td>unused with the stock MODE switch (the unreachable MODE code 2 uses A3–A0 = 0, A9–A8 = 3; <a href="/tr-808/midi-undocumented/">Undocumented MIDI</a> M3)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>Which IC is which chip number is inferred from SN p.4, Fig. 4.</p>
+<p>So a step is <strong>12 bits over three chips</strong>, one bit per instrument row plus accent. Rhythms 0–11 are BASIC RHYTHM
+1–12 and 12–15 are INTRO/FILL IN 1–4 (<span class="t t-code">code</span>). SN p.4 Fig. 4 shows the same split by instrument (<span class="t t-documented">documented</span>). A and
+B share the step counts and the pre-scale; the two parts have their own counts (documented OM p.18, p.20; the code
+agrees). Pre-scale cell values 0, 4, 6, 3 (from PRE SCALE 1–4) mean 8, 4, 6, 3 tempo clocks per step
+(<a href="/tr-808/hardware/">Hardware</a> K2). The 48 cells of R4 are copied into the CPU at reset
+(<a href="/tr-808/boot-and-firmware/">Boot and firmware</a>).</p>
+<h3 id="how-each-write-path-changes-it">How each write path changes it</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Write</th>
+<th>Effect on the layout</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="X1" href="#X1">X1</a></td>
+<td>Step write (<code>0x3E4</code>–<code>0x3F7</code>)</td>
+<td>toggles bit (code &amp; 3) of chip (code &gt;&gt; 2), where code is the INSTRUMENT knob's code (<a href="/tr-808/hardware/">Hardware</a> K3), at (playing rhythm <code>$17</code>, step key, part from MODE, variation <code>$0E</code> bit 1): read, exclusive-or, write. One per step (<a href="/tr-808/midi-undocumented/">Undocumented MIDI</a> P1)</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (emulator run); user view <span class="t t-documented">documented</span> (OM p.15)</td>
+</tr>
+<tr>
+<td><a class="rid" id="X2" href="#X2">X2</a></td>
+<td>TAP write (sub_700)</td>
+<td>only <strong>sets</strong> bits, never clears; quantised to clocks 1, 3 and 5 of a step (<a href="/tr-808/midi-undocumented/">Undocumented MIDI</a> W1)</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (emulator run)</td>
+</tr>
+<tr>
+<td><a class="rid" id="X3" href="#X3">X3</a></td>
+<td>Step count and pre-scale (write modes, running, CLEAR held; checked at clocks 3 and 5, <code>0x415</code>–<code>0x41B</code> → <code>0x448</code>)</td>
+<td>CLEAR alone rewrites the pre-scale cell (bit 3 kept); CLEAR + a step writes that count into the 1st or 2nd cell and rewrites the pre-scale; in 2ND PART it clears bit 3, which creates the 2nd part (<code>0x448</code>–<code>0x49B</code>)</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (emulator run); <span class="t t-documented">documented</span> (OM p.17–19)</td>
+</tr>
+<tr>
+<td><a class="rid" id="X4" href="#X4">X4</a></td>
+<td>PATTERN CLEAR (<code>0x374</code>–<code>0x3C4</code>, sub_6DB)</td>
+<td>zeroes both parts × 16 steps × chips 0–2 for A, B or both (AB; I/F VARIATION for keys 13–16); sets the 1st count to 0 (16 steps); <strong>keeps the pre-scale bits and sets bit 3 (no 2nd part)</strong>; leaves the 2nd-count cell; repeats while CLEAR is held (<code>0x3BB</code>–<code>0x3C2</code>, <code>0x3AF</code>). On the model a stored pre-scale cell 0 became 8, 3 → B, 4 → C, 6 → E. So a clear gives pre-scale 1 only for a cell never set</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (emulator run); matches OM p.20 (after a clear, 1st part 16 steps, 2nd part 0)</td>
+</tr>
+<tr>
+<td><a class="rid" id="X5" href="#X5">X5</a></td>
+<td>Track record (COMPOSE + CLEAR; <code>0x280</code>–<code>0x2B7</code>, <code>0x300</code>–<code>0x321</code>, sub_5B0, sub_52E)</td>
+<td>records from measure 1 into column 15 − TRACK code; each measure end writes the playing rhythm number and advances. At 64 measures the high length cell gets 8 (continues) and recording moves to the next column; after track 12 it wraps to track 1 (<code>0x5C2</code>–<code>0x5C4</code>)</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (emulator run at 8 / 64 / 65 / 70 / 130 measures); wrap not run; <span class="t t-documented">documented</span> (OM p.21–22)</td>
+</tr>
+<tr>
+<td><a class="rid" id="X6" href="#X6">X6</a></td>
+<td>Track stop</td>
+<td>STOP writes the length (8 measures → low 7, high 0) and also the rhythm of the partial measure STOP fell in, which is kept (<code>0x303</code>–<code>0x307</code> → <code>0x323</code>, sub_5A0), with or without CLEAR</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X7" href="#X7">X7</a></td>
+<td>Track edit (COMPOSE without CLEAR)</td>
+<td>a one-measure replacement</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (emulator run)</td>
+</tr>
+<tr>
+<td><a class="rid" id="X8" href="#X8">X8</a></td>
+<td>I/F entries in a track</td>
+<td>entries 12–15 make sub_57D set the fill request and play that I/F rhythm with I/F VARIATION; no variation is stored for any entry (<code>0x57A</code>–<code>0x58F</code>)</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span> (OM p.21)</td>
+</tr>
+<tr>
+<td><a class="rid" id="X9" href="#X9">X9</a></td>
+<td>Auto fill while composing</td>
+<td>recorded into the track like a played rhythm (<a href="/tr-808/midi-undocumented/">Undocumented MIDI</a> B7)</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (emulator run)</td>
+</tr>
+</tbody>
+</table><h2 id="pages">TR-808 pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/tr-808/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/tr-808/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/tr-808/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/tr-808/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/tr-808/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><b>File formats</b></td><td>files and data the device stores or exchanges</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/tr-808/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/tr-808/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>17 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

@@ -1,0 +1,456 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alesis SR18: Undocumented MIDI · jamtronix wiki</title><meta name="description" content="Alesis SR18: what the firmware accepts or sends beyond the documents">
+<link rel="canonical" href="https://wiki.jamtronix.com/sr18/midi-undocumented/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Alesis SR18: Undocumented MIDI", "url": "https://wiki.jamtronix.com/sr18/midi-undocumented/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-21", "description": "Alesis SR18: what the firmware accepts or sends beyond the documents"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/alesis/">Alesis</a> › <a href="/sr18/">SR18</a> › Undocumented MIDI · last changed 21 Dec 2026 (828f09e) · <a id="report" data-title="SR18 Undocumented MIDI" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/sr18/midi-undocumented.md">GitHub</a> · <a href="/sr18/midi-undocumented/index.md">Markdown</a> · <a href="#pages">all SR18 pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="sr18-undocumented-midi">SR18: undocumented MIDI</h1>
+<p>Everything firmware V1.02 accepts over MIDI beyond the documented dump and restore, and what it does not. The
+SysEx parser and command addresses are <strong>image offsets</strong> in V1.02; the rest say <strong>runtime</strong>. SDRAM code runs at
+image offset − 0x14 below image 0x10016 and − 0x1E above it (<a href="/sr18/hardware/">Hardware</a>).</p>
+<p>Facts read from code and then confirmed on a unit are tagged <code>measured</code>; the rest say <code>code</code>.</p>
+<blockquote>
+<p><strong>Caution before sending anything.</strong> This firmware is a debug build with its asserts live, so a message a handler
+dislikes may stop the unit with <code>file.c:line expression</code> scrolling on its LCD until it is power cycled. The
+property commands write without replying, so nothing on the wire tells you whether a write worked — you have to
+observe the effect.</p>
+</blockquote>
+<h2 id="summary">Summary</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Find</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="X1" href="#X1">X1</a></td>
+<td>The SysEx parser accepts two headers: Alesis SR18 <strong>and Akai XR20</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X2" href="#X2">X2</a></td>
+<td>Six command bytes are accepted; <strong>two (<code>02</code>, <code>07</code>) are an undocumented parameter interface</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X3" href="#X3">X3</a></td>
+<td><strong><code>07</code> <code>SYX_CMD_CONTROL_BATCH</code></strong>: set properties by ID, in batches; <strong>not gated</strong> on anything</td>
+<td><strong><span class="t t-measured">measured</span></strong> 15 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="X4" href="#X4">X4</a></td>
+<td><strong><code>02</code></strong>: the same, streaming (applied every 4 bytes, before <code>F7</code>); not gated</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X5" href="#X5">X5</a></td>
+<td><code>04</code>, <code>05</code>, <code>06</code>: the backup's header, data packets and end; <strong>gated on RESTORE mode</strong></td>
+<td><strong><span class="t t-measured">measured</span></strong> 15 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="X6" href="#X6">X6</a></td>
+<td><strong>No read command of any kind</strong>: nothing replies with memory or parameters</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X7" href="#X7">X7</a></td>
+<td><code>03</code>, the firmware-update command, is <strong>not</strong> accepted by the running application</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X8" href="#X8">X8</a></td>
+<td><strong>63 property IDs are known</strong>, so the effects, the per-pad mix and the setup menus can all be set remotely — none of which the manual offers</td>
+<td><strong><span class="t t-measured">measured</span></strong> 15 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="X9" href="#X9">X9</a></td>
+<td><strong>No remote front panel</strong>: no message injects a key, and nothing transmits the display</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X10" href="#X10">X10</a></td>
+<td><strong>The backup dump has no MIDI trigger</strong>: only the System Setup page starts it</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X11" href="#X11">X11</a></td>
+<td><strong>Hidden effect-edit pages</strong> (reverb, compressor, EQ) send a <code>07</code> batch of their effect's properties; unreachable in this build</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>Everything above is the <strong>stock</strong> surface. An unofficial build adds a command <code>0x08</code> <strong>monitor</strong> that gives the
+read path X6 lacks (peek/poke/call) and, host-side over it, the remote key injection X9 rules out and a reflash
+X7 rules out — see <a href="/sr18/firmware-v2.07/">SR-18 / XR20 &quot;V2.07&quot;: an unofficial firmware with a SysEx monitor</a>. [measured 18 Dec 2026]</p>
+<h2 id="messages">Messages</h2>
+<h3 id="headers">Headers</h3>
+<p>From the byte-by-byte parser at image 0x139FC, a state machine that resets to idle on any byte out of place [code]:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Header</th>
+<th>For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="H1" href="#H1">H1</a></td>
+<td><code>F0 00 00 0E 2D &lt;cmd&gt; … F7</code></td>
+<td>Alesis (<code>00 00 0E</code>), product <code>2D</code>: the SR18</td>
+</tr>
+<tr>
+<td><a class="rid" id="H2" href="#H2">H2</a></td>
+<td><code>F0 47 6E &lt;cmd&gt; … F7</code></td>
+<td>Akai (<code>47</code>), product <code>6E</code>: the XR20</td>
+</tr>
+</tbody>
+</table>
+<h3 id="commands">Commands</h3>
+<p>The dispatch at image 0x13A70 accepts exactly these; any other value resets the parser [code]:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th><code>cmd</code></th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="C1" href="#C1">C1</a></td>
+<td><code>00</code></td>
+<td>resets the parser</td>
+</tr>
+<tr>
+<td><a class="rid" id="C2" href="#C2">C2</a></td>
+<td><strong><code>02</code></strong></td>
+<td><strong>streaming property set</strong>: <code>02</code> then repeated <code>&lt;id&gt; &lt;v0&gt; &lt;v1&gt; &lt;v2&gt;</code>. Its collector (image 0x13842) acts on every 4 bytes without waiting for <code>F7</code>; same value encoding and setter as C6</td>
+</tr>
+<tr>
+<td><a class="rid" id="C3" href="#C3">C3</a></td>
+<td><code>04</code></td>
+<td><strong>backup header</strong>: two NUL-terminated strings, the <strong>firmware and boot versions</strong> — one unit sent <code>V1.02</code> and <code>V1.06d</code> [measured 15 Dec 2026]. On restore, its handler reads none of the message's bytes [code]</td>
+</tr>
+<tr>
+<td><a class="rid" id="C4" href="#C4">C4</a></td>
+<td><code>05</code></td>
+<td><strong><code>SYX_CMD_BACKUP_PACKET</code></strong>: the backup's data packets (an assert at <code>file\restore.c:322</code> names it)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C5" href="#C5">C5</a></td>
+<td><code>06</code></td>
+<td><strong>end of backup</strong>: a 2-byte block count checked against the packets received (error 5 on mismatch), then the restore closes</td>
+</tr>
+<tr>
+<td><a class="rid" id="C6" href="#C6">C6</a></td>
+<td><strong><code>07</code></strong></td>
+<td><strong><code>SYX_CMD_CONTROL_BATCH</code></strong>: sets properties (below)</td>
+</tr>
+</tbody>
+</table>
+<p>The backup commands go through a dispatcher at image 0x0D8EE, and <code>04</code>'s handler (image 0x0D72A) requires the
+filesystem to be in <strong>RESTORE mode</strong>; the two property commands are gated on nothing [code]. The dispatcher
+branches <code>&lt; 5</code> to 0xD934, <code>== 5</code> to 0x0D864 and <code>== 6</code> to a <code>CALL</code> of 0x0D790, an ordinary function that decodes
+the block count, so <strong>all six commands are consumed, and none of them requests anything</strong> [code]. The backup format
+is in <a href="/sr18/boot-and-firmware/">Boot and firmware</a>.</p>
+<h3 id="syx_cmd_control_batch-07--verified-on-a-unit"><code>SYX_CMD_CONTROL_BATCH</code> (<code>07</code>) — verified on a unit</h3>
+<pre><code>F0 00 00 0E 2D 07   [ 02 &lt;id&gt; &lt;v0&gt; &lt;v1&gt; &lt;v2&gt; ] [ 02 … ] …   F7
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Rule</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="B1" href="#B1">B1</a></td>
+<td>Records are exactly 5 bytes; up to <strong>25</strong> fit in one message (the receive buffer is 128 bytes)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B2" href="#B2">B2</a></td>
+<td>Byte 0 of every record must be <code>02</code>; anything else aborts the whole batch and nothing after it is applied</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B3" href="#B3">B3</a></td>
+<td><code>&lt;id&gt;</code> is bounds-checked (image 0x0D08C); an out-of-range id is <strong>skipped and the batch carries on</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B4" href="#B4">B4</a></td>
+<td>Value = <code>v0 \ | (v1 &lt;&lt; 7) \ | (v2 &lt;&lt; 14)</code>, 21 bits, least significant first, <strong>sign-extended</strong> (so negative values work for pan, tuning and dB)</td>
+<td>code</td>
+</tr>
+<tr>
+<td><a class="rid" id="B5" href="#B5">B5</a></td>
+<td>Each record goes to the setter (image 0x0D12C), which calls the property's handler and raises a change notification. <strong>No reply, ever</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B6" href="#B6">B6</a></td>
+<td><strong>Nothing set this way is saved.</strong> A power cycle reverts it; only the panel's own save makes a setting persist</td>
+<td><strong><span class="t t-measured">measured</span></strong> 15 Dec 2026</td>
+</tr>
+</tbody>
+</table>
+<p><strong>How it was proven.</strong> <code>SETUP_MIDI_THRU</code> (<code>0x3B</code>) was chosen because its effect is observable over MIDI alone:
+with MIDITHRU on, a note sent to MIDI IN is echoed from MIDI OUT. <code>02 3B 00 00 00</code> stopped the echo and
+<code>02 3B 01 00 00</code> restored it [measured 15 Dec 2026].</p>
+<h3 id="the-property-ids">The property IDs</h3>
+<p>Recovered from the <code>Property</code> structs in the image, not guessed. Each 24-byte struct holds its <strong>handler</strong> (a
+runtime code address, called by the message dispatcher at runtime 0xFFA097BE) as its first word, a pointer to its
+name at 0x08, and its <code>Id</code> at 0x0C. <strong>All 63 handler words are function entries</strong> [code]. The structs for ids
+<code>0x01</code>–<code>0x0E</code> and <code>0x25</code>–<code>0x3F</code> are in L1 data SRAM at runtime 0xFF8079BC–0xFF807F8C (e.g. <code>PROGRAM_BNK</code> at
+0xFF807CA4), and those for <code>0x0F</code>–<code>0x24</code> in SDRAM data at runtime 0x401870–0x401A68 [code]. <strong>63 IDs, a dense
+ascending run:</strong></p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Range</th>
+<th>Properties</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="P1" href="#P1">P1</a></td>
+<td><code>0x01</code>–<code>0x13</code></td>
+<td><code>FX_REVERB_</code> ENABLE, INPUTLEVEL, FILTER0_ENABLE, FILTER0_FREQ, FILTER1_ENABLE, FILTER1_FREQ, FEEDBACK, DAMPING, WIDTH, PREDELAY, NEARLY, EARLYLEVEL, NCOMB, NALLPASS, GATE_ENABLE, GATE_THRESHOLD, GATE_ATTACK, GATE_HOLD, GATE_RELEASE</td>
+</tr>
+<tr>
+<td><a class="rid" id="P2" href="#P2">P2</a></td>
+<td><code>0x14</code>–<code>0x19</code></td>
+<td><code>FX_COMPRESSOR_</code> ENABLE, THRESHOLD, ATTACK, RELEASE, RATIO, GAIN</td>
+</tr>
+<tr>
+<td><a class="rid" id="P3" href="#P3">P3</a></td>
+<td><code>0x1A</code>–<code>0x23</code></td>
+<td><code>FX_EQ_</code> ENABLE, BAND0_FREQ, BAND0_GAIN, BAND1_FREQ, BAND1_GAIN, BAND1_Q, BAND2_FREQ, BAND2_GAIN, BAND2_Q, BAND3_FREQ</td>
+</tr>
+<tr>
+<td><a class="rid" id="P4" href="#P4">P4</a></td>
+<td><code>0x24</code></td>
+<td>not matched to a name; <code>FX_EQ_BAND3_GAIN</code> by position [inferred]</td>
+</tr>
+<tr>
+<td><a class="rid" id="P5" href="#P5">P5</a></td>
+<td><code>0x25</code>–<code>0x32</code></td>
+<td><code>PROGRAM_</code> BNK, <strong>PAD (<code>0x26</code>)</strong>, SOUND, MIXLVL, MIXPAN, TUNE, AMPLATK, AMPLDCY, AMPLREL, FILTFREQ, ASNMODE, <strong>MIXDEST (<code>0x30</code>)</strong>, MIXFXLVL, MIXEQ</td>
+</tr>
+<tr>
+<td><a class="rid" id="P6" href="#P6">P6</a></td>
+<td><code>0x33</code>–<code>0x38</code></td>
+<td><code>SETUP_RECORD_</code> QUANTIZE, GATE, SWING, CLICK, CLICKVOL, VELOCITY</td>
+</tr>
+<tr>
+<td><a class="rid" id="P7" href="#P7">P7</a></td>
+<td><code>0x39</code>–<code>0x3F</code></td>
+<td><code>SETUP_MIDI_</code> CLOCKIN, CLOCKOUT, <strong>THRU (<code>0x3B</code>)</strong>, PGMCHANGE; <code>SETUP_PANEL_BACKLIGHT</code>, <code>SETUP_BATTERY_THRESHOLD</code>, <code>SETUP_TEMPO_MODE</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Finding the table without knowing the data base.</strong> The names sit contiguously in read-only data, so the
+<em>differences</em> between their offsets form a signature; a run of pointers sharing those differences locates the
+table, and the base falls out of the match. Two traps: the pointers are <strong>strided</strong> by the struct size rather than
+adjacent, and <strong>value-name tables</strong> (enum labels such as <code>SOFT</code>, <code>LOUD</code>, <code>GROUP1</code>) have the same shape — they are
+told apart by the handler field, a real function address for a property and a small integer for an enum.</p>
+<h3 id="notes-on-specific-properties">Notes on specific properties</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Finding</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="S1" href="#S1">S1</a></td>
+<td><strong><code>PROGRAM_MIXDEST</code> (<code>0x30</code>) is the Main/Aux output routing</strong>, and the stored values are <strong>0-based: 0 = Main, 1 = Aux</strong>, where the panel uses the number buttons 1 and 2 (the page shows <code>MAIN</code> or <code>AUX</code>)</td>
+<td><strong><span class="t t-measured">measured</span></strong> 15 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="S2" href="#S2">S2</a></td>
+<td><code>PROGRAM_PAD</code> (<code>0x26</code>) selects which pad the other <code>PROGRAM_*</code> writes apply to</td>
+<td><strong><span class="t t-measured">measured</span></strong> 15 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="S3" href="#S3">S3</a></td>
+<td><strong>Each <code>PROGRAM_*</code> handler writes one byte of the current pad's voice record</strong>: MIXLVL <code>+0x9</code>, MIXPAN <code>+0xA</code>, AMPLATK <code>+0xB</code>, AMPLDCY <code>+0xC</code>, AMPLREL <code>+0xD</code>, TUNE <code>+0xE</code>, FILTFREQ <code>+0xF</code>, ASNMODE <code>+0x10</code>, MIXDEST <code>+0x11</code>, MIXEQ <code>+0x12</code>, MIXFXLVL <code>+0x13</code>. These are the fields the drum-kit file stores, so its value ranges apply (<a href="/sr18/boot-and-firmware/">Boot and firmware</a>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S4" href="#S4">S4</a></td>
+<td><code>PROGRAM_TUNE</code>'s handler clamps to −12…+12 semitones; <code>PROGRAM_MIXDEST</code>'s (runtime 0xC0DE) stores the value as a raw byte with <strong>no range check</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S5" href="#S5">S5</a></td>
+<td><strong>There is no MIDI-channel property.</strong> <code>SETUP_MIDI_*</code> is exactly CLOCKIN, CLOCKOUT, THRU and PGMCHANGE, and no channel property exists anywhere in the image, so the per-layer channels <strong>cannot be set this way</strong> — only from the panel, or through a restore of a built setup (<a href="/sr18/boot-and-firmware/">Boot and firmware</a>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S6" href="#S6">S6</a></td>
+<td>Each <code>SETUP_*</code> property is a get/set pair on one field of the saved setup (bus message 0x40000F get, 0x400010 set): e.g. THRU is setup byte <code>0x03</code>, BACKLIGHT <code>0x53</code> (0 off … 10 full)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-hidden-effect-edit-pages">The hidden effect-edit pages</h3>
+<p>The EFFECTS key steps through a four-page list — the normal EFFECTS page, then <strong><code>REVERB EDIT</code>, <code>COMPRESSOR EDIT</code>
+and <code>EQ EDIT</code></strong> — only if the byte at runtime 0x42EB2C is set (0x15C30). Nothing in the image writes that byte and
+no pointer to it exists, so those pages cannot be reached in this build. On them, SAVE/COPY sends that effect's
+whole property set out of MIDI OUT as a <code>F0 00 00 0E 2D 07 [02 id v0 v1 v2]… F7</code> batch (runtime 0x165DC →
+0xD1A0) [code]. That looks like the maker's voicing tool for the effect presets, and the reason the <code>07</code> receiver
+exists [inferred].</p>
+<h3 id="what-cant-be-done-over-midi">What can't be done over MIDI</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+<th>Answer</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="N1" href="#N1">N1</a></td>
+<td>Read a parameter or memory</td>
+<td>no: both property commands are writes with no reply and no address</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N2" href="#N2">N2</a></td>
+<td>Get factory patterns, kits or samples out</td>
+<td>no. The only outbound bulk path is the backup, which walks the <strong>serial flash</strong> in 64-byte blocks over SPI and skips free blocks: user patterns, songs, setup and user kits. The factory content is on the <strong>parallel flash</strong>, read only by the audio engine's streaming cache</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N3" href="#N3">N3</a></td>
+<td>Start a firmware update from the running app</td>
+<td>no: <code>03</code> is not in the dispatch, so only the boot loader takes update blocks</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N4" href="#N4">N4</a></td>
+<td><strong>Trigger the backup dump remotely</strong></td>
+<td><strong>no.</strong> <code>BackupStart</code> (runtime 0x04) and <code>BackupSend</code> (0xCE) each have exactly one caller, the System Setup page's message handler (<code>ui\uisysset.c</code>, runtime 0x1A46E). On a key-down message with key code 0x29 — REC by the manual's page 17, inferred — and no backup running, it starts the backup, then sends one packet per periodic message until the end, showing <code>SENDING</code> / <code>MIDI</code>. Key messages come only from the panel (N5)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N5" href="#N5">N5</a></td>
+<td><strong>Press a key remotely</strong> (half of a remote panel)</td>
+<td>no. The panel is a 6-row key matrix scanned by a timer interrupt (runtime 0xFFA0B388) into RAM that nothing else writes; the main loop turns changes into key-down, key-up and dial messages on the message bus, and <strong>that loop is the only place in the image that posts them</strong> (all 79 broadcast call sites checked). No MIDI path writes the key state or posts a key message</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N6" href="#N6">N6</a></td>
+<td><strong>Read the screen remotely</strong> (the other half)</td>
+<td>no: no transmit path carries display text (<a href="/sr18/midi-documented/">Documented MIDI</a>, "What it transmits")</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N7" href="#N7">N7</a></td>
+<td><strong>Select a pattern or a song</strong></td>
+<td>no MIDI path at all: not Song Select (ignored), not a CC, not a note, not a property. Program Change selects kits only</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>What remote control there is: notes, bass bend, Program Change for kits (with PROG CHANGE on),
+Start/Continue/Stop and SPP (with CLOCK IN on), and the <code>02</code>/<code>07</code> property writes. A whole configuration — setup,
+patterns, songs, kits — can also be written by a restore, which needs RESTORE mode entered at the panel and replaces
+all user memory.</p>
+<h2 id="how-it-was-found">How it was found</h2>
+<p>The V1.02 update file was unpacked (see <a href="/sr18/boot-and-firmware/">Boot and firmware</a>); the image turned out to be a
+Blackfin boot stream, so it was loaded into Ghidra (with a Blackfin module) block by block at the runtime address
+each block header gives, and decompiled; GNU binutils built for <code>bfin-elf</code> served for spot disassembly. The strings
+came first: this is a debug build, so asserts carry file, line and the expression itself, and they named
+<code>SYX_CMD_BACKUP_PACKET</code>, <code>SYX_CMD_CONTROL_BATCH</code> and the handler <code>OnPropetySysEx</code> (the maker's spelling). The parser,
+dispatch and handlers were then read from their own entry points, so each command byte is the value the code
+compares against, not a guess.</p>
+<p><strong>The property IDs</strong> came from the <code>Property</code> structs in initialised data, located by the difference-signature
+method described above.</p>
+<p><strong>The receive path and the remote-panel answer</strong> came from following every byte from the UART ring through the
+parser's tables to the message bus, listing every handler registered on the bus and every call site that posts a
+message, and every caller of the one transmit routine.</p>
+<p><strong>The hardware verification</strong> (15 Dec 2026) was done by sending to a unit and observing effects, because nothing
+replies: <code>SETUP_MIDI_THRU</code> was toggled and the MIDITHRU echo watched; <code>PROGRAM_MIXDEST</code> was changed and the result
+heard on the outputs; and the backup format was confirmed by restoring a config and reading the value back from the
+panel. Captures were taken before and after each change and diffed.</p>
+<p><strong>Method notes</strong> that may save time on other devices:</p>
+<ul>
+<li><strong>Prefer a check the data can fail.</strong> The 7-bit packing was settled by asking which scheme makes a checksum come
+  out, not by which output looks plausible.</li>
+<li><strong>Beware a check that cannot fail.</strong> Two different checksum relations on these packets both hold perfectly and
+  are algebraically the same statement, true of any data whatsoever. Which byte is the checksum had to be settled by
+  behaviour instead.</li>
+<li><strong>A checksum cannot see where high bits go.</strong> Moving bit 7 between the bytes of one packed group keeps the sum,
+  and a packer that inverts its unpacker round-trips anyway. Text in the payload, which never carries bit 7, settles
+  the order.</li>
+<li><strong>Look for boot-stream block headers before inferring a memory map.</strong> A Blackfin image that is a boot stream
+  carries every block's runtime address; deltas inferred from call targets or switch tables can be off by a few
+  bytes per block and still look right, because "every switch-table entry lands in code" survives a small shift.</li>
+<li><strong>A uniform array makes a wrong data delta look right</strong>: off by a multiple of the record size, it still lands on
+  "a valid struct". Pin it by the array's ends, or by what the code does with the address.</li>
+</ul>
+<h2 id="open-questions">Open questions</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
+<td>Which pad index is the kick (a test deliberately set all twelve at once, so the index was never isolated)</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
+<td>The value range of each effect property; the pad properties' ranges follow from the kit file and <code>MIXDEST</code> is measured</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
+<td>SPP past the end of a pattern (the wrap modulo its length), and SPP in Song mode, are read from code only (<a href="/sr18/midi-documented/">Documented MIDI</a>, D2)</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q4" href="#Q4">Q4</a></td>
+<td>The remote-panel negative rests on the message bus being the only route from the parser to the UI. The parser's own actions call nothing but the bus, the SysEx parser and the transmit routine, so the gap (a direct call from L1 code the disassembly did not follow) is small</td>
+</tr>
+</tbody>
+</table><h2 id="pages">SR18 pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/sr18/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>21 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/sr18/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>21 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><b>Undocumented MIDI</b></td><td>what the firmware accepts or sends beyond the documents</td><td>21 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/sr18/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>21 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/sr18/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>21 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/sr18/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>21 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/sr18/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>21 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/sr18/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/sr18/firmware-v2.07/">SR-18 / XR20 &quot;V2.07&quot;: an unofficial firmware with a SysEx monitor</a></td><td>a page of its own</td><td>21 Dec 2026</td></tr><tr><td><a class="rid" id="page-P10" href="#page-P10">P10</a></td><td><a href="/sr18/sound-rom/">SR18: the factory sound ROM</a></td><td>a page of its own</td><td>21 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

@@ -1,0 +1,282 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yamaha Yamaha QY70: Boot and firmware · jamtronix wiki</title><meta name="description" content="Yamaha Yamaha QY70: flash layout, boot, power-on keys, update and recovery">
+<link rel="canonical" href="https://wiki.jamtronix.com/qy70/boot-and-firmware/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Yamaha Yamaha QY70: Boot and firmware", "url": "https://wiki.jamtronix.com/qy70/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "Yamaha Yamaha QY70: flash layout, boot, power-on keys, update and recovery"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/yamaha/">Yamaha</a> › <a href="/qy70/">Yamaha QY70</a> › Boot and firmware · last changed 17 Dec 2026 (f04e4b0) · <a id="report" data-title="Yamaha QY70 Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/qy70/boot-and-firmware.md">GitHub</a> · <a href="/qy70/boot-and-firmware/index.md">Markdown</a> · <a href="#pages">all Yamaha QY70 pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="yamaha-qy70-boot-and-firmware">Yamaha QY70: boot and firmware</h1>
+<p>From the Ver 1.10 main-CPU ROM and <a href="http://sandsoftwaresound.net/yamaha-qy-70-anatomy/">reported service-manual facts</a>. The QY70's main program is a <strong>mask ROM</strong>: it
+cannot be reflashed, so there is no in-field firmware path. <strong>Nothing here has been tried on a unit</strong>, including
+the key combination.</p>
+<h2 id="firmware-images">Firmware images</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="F1" href="#F1">F1</a></td>
+<td>Main program</td>
+<td>a single <strong>mask ROM</strong> (<code>XT34410</code> / <code>341MV030</code>), 2 MB / 16 Mbit, a 42-pin <code>27C160</code>-class device. There is <strong>no update loader</strong> in the image: a mask ROM cannot be rewritten</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F2" href="#F2">F2</a></td>
+<td>Sub CPU</td>
+<td>a separate ROM (<code>XT650A0</code>, 8 Mbit) carries the sub-CPU firmware; it was not available to read</td>
+<td><span class="t t-reported">reported</span> (<a href="http://sandsoftwaresound.net/yamaha-qy-70-anatomy/">service manual, via Drongowski</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="F3" href="#F3">F3</a></td>
+<td>Wave ROM</td>
+<td>a separate ROM (<code>XT346A00</code>, 32 Mbit) holds the SWP00's PCM; not part of the main image</td>
+<td><span class="t t-reported">reported</span> (<a href="http://sandsoftwaresound.net/yamaha-qy-70-anatomy/">service manual, via Drongowski</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="F4" href="#F4">F4</a></td>
+<td>Distribution</td>
+<td>there is no owner-installable firmware file: the OS ships only on the mask ROM soldered or socketed in the unit</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F5" href="#F5">F5</a></td>
+<td>Version studied</td>
+<td>the image's version string and test-mode text read <strong>MAIN ROM Ver 1.10, 29 May 1997</strong>, and <strong>SUB CPU Ver 1.00</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="boot-sequence">Boot sequence</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Step</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="B1" href="#B1">B1</a></td>
+<td>The main CPU starts from the mask ROM at <code>0x000000</code> and brings up the HI8-3H kernel</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B2" href="#B2">B2</a></td>
+<td>It checks the battery-backed work RAM for the marker <code>0x51593758</code>. If the marker is wrong, if Factory Set was armed in test mode, or if OCT DOWN, OCT UP and the leftmost black key (F#) are held, user memory is erased without a question</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B3" href="#B3">B3</a></td>
+<td>At power-on it reads the key matrix at <code>0x480000</code> for three combinations: SONG + PATTERN + ▶▶ (test mode, checked first), OCT DOWN + OCT UP + leftmost F# (erase), OCT DOWN + OCT UP + leftmost white key, E (turns on the screen dump)</td>
+<td><span class="t t-code">code</span>; <span class="t t-reported">reported</span> (the matrix read, <a href="https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymqy70.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="B4" href="#B4">B4</a></td>
+<td>If the test-entry condition is met — either the key combination, or the test-entry flag at <code>0x600ee1</code> set by the SysEx message — the firmware starts in <strong>TEST</strong> mode; otherwise it starts normally</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="factory-test-mode">Factory test mode</h3>
+<p>The firmware has a full factory <strong>TEST</strong> mode with its own screens (headed <code>QY70 TEST</code>, with AUTO / MANUAL / MIDI
+sub-modes). Its menu, read from the strings at <code>0x0d358c</code>, offers these items [code]:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>No.</th>
+<th>Item</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="L1" href="#L1">L1</a></td>
+<td>01</td>
+<td>RAM R/W</td>
+</tr>
+<tr>
+<td><a class="rid" id="L2" href="#L2">L2</a></td>
+<td>02</td>
+<td>RAM Battery</td>
+</tr>
+<tr>
+<td><a class="rid" id="L3" href="#L3">L3</a></td>
+<td>03</td>
+<td>Power Battery</td>
+</tr>
+<tr>
+<td><a class="rid" id="L4" href="#L4">L4</a></td>
+<td>04</td>
+<td>LCD Check</td>
+</tr>
+<tr>
+<td><a class="rid" id="L5" href="#L5">L5</a></td>
+<td>05</td>
+<td>LED Check</td>
+</tr>
+<tr>
+<td><a class="rid" id="L6" href="#L6">L6</a></td>
+<td>06</td>
+<td>Panel Switch</td>
+</tr>
+<tr>
+<td><a class="rid" id="L7" href="#L7">L7</a></td>
+<td>07</td>
+<td>MIDI (IN/OUT)</td>
+</tr>
+<tr>
+<td><a class="rid" id="L8" href="#L8">L8</a></td>
+<td>08</td>
+<td>HOST SELECT</td>
+</tr>
+<tr>
+<td><a class="rid" id="L9" href="#L9">L9</a></td>
+<td>09</td>
+<td>TO HOST</td>
+</tr>
+<tr>
+<td><a class="rid" id="L10" href="#L10">L10</a></td>
+<td>10</td>
+<td>WAVE ROM</td>
+</tr>
+<tr>
+<td><a class="rid" id="L11" href="#L11">L11</a></td>
+<td>11</td>
+<td>PCM SIN 1kHz L</td>
+</tr>
+<tr>
+<td><a class="rid" id="L12" href="#L12">L12</a></td>
+<td>12</td>
+<td>PCM SIN 1kHz R</td>
+</tr>
+<tr>
+<td><a class="rid" id="L13" href="#L13">L13</a></td>
+<td>13</td>
+<td>Factory Set</td>
+</tr>
+<tr>
+<td><a class="rid" id="L14" href="#L14">L14</a></td>
+<td>14</td>
+<td>Exit</td>
+</tr>
+</tbody>
+</table>
+<p>Test mode also displays the SUB CPU version and a key-name readout for every panel key. <strong>Factory
+Set</strong> erases user memory: from the main menu with no question, and as test 13 it is armed as soon as it opens, so answering NO
+doesn't stop the next start from erasing. RAM R/W writes to 30 test addresses and puts each value back [code].</p>
+<h3 id="two-ways-into-test-mode">Two ways into test mode</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Entry</th>
+<th>Detail</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="E1" href="#E1">E1</a></td>
+<td>Power-on key combination</td>
+<td>hold <strong>SONG + PATTERN + ▶▶ (forward)</strong> while switching on. From the test screen, the <strong>Factory Set</strong> item is the service factory-reset. (A second combination, OCT DOWN + OCT UP + the leftmost F#, erases user memory at once; it doesn't enter test mode [code; reported: <a href="https://www.emmerling.it/xp-30/downloads/The_Yamaha_QY-70_FAQ.pdf">QY-70 FAQ</a>].)</td>
+<td><span class="t t-reported">reported</span> (<a href="https://faq.yamaha.com/usa/s/article/U0003450">Yamaha's FAQ</a>, <a href="https://github.com/mamedev/mame/pull/16906">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="E2" href="#E2">E2</a></td>
+<td>Over MIDI</td>
+<td>send <code>F0 43 10 18 5A 00 F7</code>. The handler sets the test-entry flag at <code>0x600ee1</code> and reboots; the next boot comes up on the test mode's MIDI screen</td>
+<td><span class="t t-code">code</span>; <strong>untested on hardware</strong></td>
+</tr>
+</tbody>
+</table>
+<p>E2 is an undocumented service path found in no maker document or other project. Because test mode can run RAM-write
+tests and Factory Set, treat it as <strong>destructive until proven otherwise</strong>: if ever tried on a unit, confirm only
+far enough to see the test screen, and run no write or Factory-Set item.</p>
+<h2 id="firmware-update">Firmware update</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="U1" href="#U1">U1</a></td>
+<td>In-field update</td>
+<td><strong>none</strong>. The main program is a mask ROM with no loader; it cannot be reflashed</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U2" href="#U2">U2</a></td>
+<td>Custom firmware</td>
+<td>not feasible without <strong>physically replacing the chip</strong> (the main ROM is a 42-pin <code>27C160</code>-class device). The sub-CPU and wave ROMs would each need their own replacement image, which are not held</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U3" href="#U3">U3</a></td>
+<td>User data</td>
+<td>user songs/patterns/phrases live in battery-backed SRAM and are saved/restored over MIDI or TO HOST as the native <code>5F</code> sequencer bulk format — this is data, not firmware</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="open-questions">Open questions</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
+<td>Confirm the SysEx test-mode entry (E2) on a unit — observe the screen only, run no write/Factory-Set item</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
+<td>Read the MAIN and SUB ROM versions off a unit via the test screen; is it the 1.10 studied?</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
+<td>Map the sub-CPU ROM (<code>XT650A0</code>) and the SWP00 command path</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q4" href="#Q4">Q4</a></td>
+<td>Does the three-key start for the screen dump work on a unit (<a href="/qy70/midi-undocumented/">Undocumented MIDI</a>, U6)?</td>
+</tr>
+</tbody>
+</table><h2 id="pages">Yamaha QY70 pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/qy70/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/qy70/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/qy70/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/qy70/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>16 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/qy70/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>16 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/qy70/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/qy70/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>16 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

@@ -1,0 +1,303 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lexicon PCM 80: Boot and firmware · jamtronix wiki</title><meta name="description" content="Lexicon PCM 80: flash layout, boot, power-on keys, update and recovery">
+<link rel="canonical" href="https://wiki.jamtronix.com/pcm80/boot-and-firmware/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Lexicon PCM 80: Boot and firmware", "url": "https://wiki.jamtronix.com/pcm80/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "Lexicon PCM 80: flash layout, boot, power-on keys, update and recovery"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/lexicon/">Lexicon</a> › <a href="/pcm80/">PCM 80</a> › Boot and firmware · last changed 17 Dec 2026 (6c283e5) · <a id="report" data-title="PCM 80 Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/pcm80/boot-and-firmware.md">GitHub</a> · <a href="/pcm80/boot-and-firmware/index.md">Markdown</a> · <a href="#pages">all PCM 80 pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="lexicon-pcm-80-boot-and-firmware">Lexicon PCM 80: boot and firmware</h1>
+<p>From the host ROM image and the PCM 80 service manual. The V40 host CPU boots straight from a socketed EPROM, so
+host firmware is a chip, not a downloadable file. <strong>The power-on key combinations below are from the service
+manual; they are also in the code, and were not tried on a unit.</strong></p>
+<h2 id="firmware-images">Firmware images</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="F1" href="#F1">F1</a></td>
+<td>Host ROM</td>
+<td>one 256 KB EPROM (U39, a 27C020): the V40 x86 program plus, as embedded blocks, the DSP56002 code and the Z80/LexiChip-2 microcode that the V40 downloads at boot</td>
+<td><span class="t t-documented">documented</span>: service manual; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F2" href="#F2">F2</a></td>
+<td>Image contents</td>
+<td>an x86 region (the V40 program) and high-entropy, non-x86 regions (the downloaded DSP/Z80 microcode and data). A second copyright string, <code>Copyright 1990 Lexicon Inc</code>, tags the embedded <code>V#X2.00</code> microcode blob</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F3" href="#F3">F3</a></td>
+<td>Build marks</td>
+<td>the image is a debug build: assert/debug strings, the date <code>Aug 10 1995</code>, and <code>(C) Lexicon 1994 V1.1</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F4" href="#F4">F4</a></td>
+<td>Distribution</td>
+<td>Lexicon issued no public host-ROM download; the images read here came from a community EPROM-dump source. The image is <strong>never redistributed in this repo</strong> — only its version, size and SHA-256 are given (see <a href="/pcm80/sources/">Sources</a>)</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F5" href="#F5">F5</a></td>
+<td>PCMCIA / SIMM</td>
+<td>the card slot takes PCMCIA Type I SRAM cards (64 KB–1 MB) and optional preset ROM cards; a card is also the route for the DSP-side software updates Lexicon later shipped as algorithm cards. SIMM expansion adds delay memory only</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="boot-sequence">Boot sequence</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Step</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="B1" href="#B1">B1</a></td>
+<td>The V40 resets to the vector at ROM offset <code>0x3FFF0</code>, <code>EA 00 00 00 C0</code> = <code>JMP C000:0000</code>, and begins at the bottom of the ROM window (<code>$C0000</code>)</td>
+<td><span class="t t-documented">documented</span>: service manual; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B2" href="#B2">B2</a></td>
+<td>The init code sets <code>SS=0x200</code>, <code>SP=0x800</code> and far-jumps into the start-up</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B3" href="#B3">B3</a></td>
+<td><strong>Power-On Diagnostics</strong> run, each test's id shown on the headroom LEDs while it runs (table below). The ROM Checksum Test (02) sums the whole ROM and expects an 8-bit total of 0</td>
+<td><span class="t t-documented">documented</span>: service manual</td>
+</tr>
+<tr>
+<td><a class="rid" id="B4" href="#B4">B4</a></td>
+<td>The V40 downloads the DSP56002 code and the Z80/LexiChip-2 microcode from the ROM into the DSP side</td>
+<td><span class="t t-documented">documented</span>: service manual; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B5" href="#B5">B5</a></td>
+<td>Failures are written to a 20-record ring buffer in the NVRAM. After a failed test the unit stops; Load/✱ runs the remaining tests, then it waits at <code>DIAGNOSTIC FAILURE OCCURRED</code></td>
+<td><span class="t t-documented">documented</span>: service manual; <span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="power-on-diagnostics">Power-on diagnostics</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Test</th>
+<th>What it checks</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="T1" href="#T1">T1</a></td>
+<td>01</td>
+<td>V40 CPU</td>
+<td><span class="t t-documented">documented</span>: service manual</td>
+</tr>
+<tr>
+<td><a class="rid" id="T2" href="#T2">T2</a></td>
+<td>02</td>
+<td>ROM checksum (8-bit sum, expected 0)</td>
+<td><span class="t t-documented">documented</span>: service manual</td>
+</tr>
+<tr>
+<td><a class="rid" id="T3" href="#T3">T3</a></td>
+<td>03</td>
+<td>V40 SRAM</td>
+<td><span class="t t-documented">documented</span>: service manual</td>
+</tr>
+<tr>
+<td><a class="rid" id="T4" href="#T4">T4</a></td>
+<td>04</td>
+<td>display</td>
+<td><span class="t t-documented">documented</span>: service manual</td>
+</tr>
+<tr>
+<td><a class="rid" id="T5" href="#T5">T5</a></td>
+<td>05</td>
+<td>timer / counter</td>
+<td><span class="t t-documented">documented</span>: service manual</td>
+</tr>
+<tr>
+<td><a class="rid" id="T6" href="#T6">T6</a></td>
+<td>06</td>
+<td>interrupt mask</td>
+<td><span class="t t-documented">documented</span>: service manual</td>
+</tr>
+<tr>
+<td><a class="rid" id="T7" href="#T7">T7</a></td>
+<td>07</td>
+<td>56k CPU + DRAM</td>
+<td><span class="t t-documented">documented</span>: service manual</td>
+</tr>
+<tr>
+<td><a class="rid" id="T8" href="#T8">T8</a></td>
+<td>08</td>
+<td>LexiChip DRAM</td>
+<td><span class="t t-documented">documented</span>: service manual</td>
+</tr>
+<tr>
+<td><a class="rid" id="T9" href="#T9">T9</a></td>
+<td>09</td>
+<td>host DRAM</td>
+<td><span class="t t-documented">documented</span>: service manual</td>
+</tr>
+<tr>
+<td><a class="rid" id="T10" href="#T10">T10</a></td>
+<td>0AH</td>
+<td>battery</td>
+<td><span class="t t-documented">documented</span>: service manual</td>
+</tr>
+<tr>
+<td><a class="rid" id="T11" href="#T11">T11</a></td>
+<td>0BH</td>
+<td>Tacochip (<code>FFH</code> = host↔Z80 link fault)</td>
+<td><span class="t t-documented">documented</span>: service manual</td>
+</tr>
+</tbody>
+</table>
+<p>The error log holds 20 records in the NVRAM, each with the test number, the tested and failed values, an address
+and a failure type (00 = none, up to 1CH). To see it, hold <strong>Control + Tempo</strong> at power-on and, with no
+diagnostic card in, press them again at <code>Insert Diagnostic Card</code> [documented: service manual; code].</p>
+<h3 id="power-on-key-combinations">Power-on key combinations</h3>
+<p>Held from power-up until the display pixels go out, but for K6. From the service manual, and also found in the code; not
+tried on a unit.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Keys held</th>
+<th>Result</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="K1" href="#K1">K1</a></td>
+<td>Up + Bypass</td>
+<td>bypass some diagnostics / fast boot</td>
+<td><span class="t t-documented">documented</span>: service manual; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K2" href="#K2">K2</a></td>
+<td>Compare</td>
+<td>extended DRAM test</td>
+<td><span class="t t-documented">documented</span>: service manual; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K3" href="#K3">K3</a></td>
+<td>Up + Control</td>
+<td>loop POST forever</td>
+<td><span class="t t-documented">documented</span>: service manual; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K4" href="#K4">K4</a></td>
+<td>Control + Tempo</td>
+<td>card diagnostics / error-log viewer</td>
+<td><span class="t t-documented">documented</span>: service manual; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K5" href="#K5">K5</a></td>
+<td>Down (only after a CPU/ROM/SRAM failure)</td>
+<td>address/data bus walk</td>
+<td><span class="t t-documented">documented</span>: service manual; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K6" href="#K6">K6</a></td>
+<td>Up + Tempo, pressed at <code>DIAGNOSTIC FAILURE OCCURRED</code> (not held at power-on)</td>
+<td>shows a warning; Down + Tap then starts the unit in spite of the fault</td>
+<td><span class="t t-documented">documented</span>: service manual; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K7" href="#K7">K7</a></td>
+<td>Down + Tap</td>
+<td><strong>initialize to factory settings</strong> — erases the NVRAM and the error log (asks "Press STORE to clear the SRAM")</td>
+<td><span class="t t-documented">documented</span>: service manual; <span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="firmware-update">Firmware update</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="U1" href="#U1">U1</a></td>
+<td>Host code</td>
+<td>the V40 <strong>boots straight from the socketed EPROM</strong>; there is no in-field update path for the host program. Card/host updates reload the DSP side and data, not the V40 ROM</td>
+<td><span class="t t-documented">documented</span>: service manual; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U2" href="#U2">U2</a></td>
+<td>Custom host firmware</td>
+<td>would mean <strong>burning a replacement EPROM</strong> (U39)</td>
+<td><span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U3" href="#U3">U3</a></td>
+<td>The one POST gate</td>
+<td>a hand-built image must still make the ROM's 8-bit sum come out to 0; both images read here already sum to <code>0x00</code>, so a replacement would need a corrected final byte (trivial)</td>
+<td><span class="t t-measured">measured</span>, 16 Dec 2026</td>
+</tr>
+</tbody>
+</table>
+<h2 id="open-questions">Open questions</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
+<td>Which exact POST and key-combination behaviours a unit shows (all of the above is from the service manual, untried)</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
+<td>Whether any DSP-side / data update delivered by card is itself checksummed or signed</td>
+</tr>
+</tbody>
+</table><h2 id="pages">PCM 80 pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/pcm80/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/pcm80/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/pcm80/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/pcm80/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>16 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/pcm80/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/pcm80/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/pcm80/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>17 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

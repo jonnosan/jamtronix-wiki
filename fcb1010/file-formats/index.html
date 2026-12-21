@@ -1,0 +1,154 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Behringer FCB1010: File formats · jamtronix wiki</title><meta name="description" content="Behringer FCB1010: files and data the device stores or exchanges">
+<link rel="canonical" href="https://wiki.jamtronix.com/fcb1010/file-formats/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Behringer FCB1010: File formats", "url": "https://wiki.jamtronix.com/fcb1010/file-formats/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-20", "description": "Behringer FCB1010: files and data the device stores or exchanges"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/behringer/">Behringer</a> › <a href="/fcb1010/">FCB1010</a> › File formats · last changed 20 Dec 2026 (b571f2d) · <a id="report" data-title="FCB1010 File formats" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/fcb1010/file-formats.md">GitHub</a> · <a href="/fcb1010/file-formats/index.md">Markdown</a> · <a href="#pages">all FCB1010 pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="behringer-fcb1010-file-and-filesystem-formats">Behringer FCB1010: file and filesystem formats</h1>
+<p>What user data the device stores and how. The firmware's location is in <a href="/fcb1010/boot-and-firmware/">Boot and firmware</a>;
+how the dump travels over MIDI (header and packing) is in <a href="/fcb1010/midi-documented/">Documented MIDI</a>.</p>
+<h2 id="storage">Storage</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Medium</th>
+<th>Holds</th>
+<th>Reached by</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="M1" href="#M1">M1</a></td>
+<td>24C16 I²C EEPROM, 2 KB</td>
+<td>the 100 presets, the per-function MIDI channels, the global settings</td>
+<td>the panel; a SysEx dump out and in (CONFIG page)</td>
+<td><span class="t t-documented">documented</span> (contents, dump); <span class="t t-reported">reported</span> (the chip, <a href="https://github.com/jspyve/FCB1010-lib">jspyve/FCB1010-lib</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>A decoded dump is a byte-for-byte image of this memory (documented: Behringer's SysEx document calls it an exact
+image of the unit's memory; inferred: that the image is the whole EEPROM).</p>
+<h2 id="formats">Formats</h2>
+<h3 id="preset-16-bytes">Preset (16 bytes)</h3>
+<p>Preset <em>n</em> (0–99; bank <em>n</em> div 10, switch <em>n</em> mod 10 + 1) starts at <code>n × 0x10</code>, so presets fill <code>0x000</code>–<code>0x63F</code>
+(<span class="t t-documented">documented</span>).</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Offset</th>
+<th>Contents</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="P1" href="#P1">P1</a></td>
+<td><code>0x0</code>–<code>0x4</code></td>
+<td>program change 1–5</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P2" href="#P2">P2</a></td>
+<td><code>0x5</code></td>
+<td>control change 1: controller number</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P3" href="#P3">P3</a></td>
+<td><code>0x6</code></td>
+<td>control change 1: value; <strong>top bit = SWITCH 1 relay</strong></td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P4" href="#P4">P4</a></td>
+<td><code>0x7</code></td>
+<td>control change 2: controller number</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P5" href="#P5">P5</a></td>
+<td><code>0x8</code></td>
+<td>control change 2: value; <strong>top bit = SWITCH 2 relay</strong></td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P6" href="#P6">P6</a></td>
+<td><code>0x9</code>–<code>0xB</code></td>
+<td>expression pedal A: controller, lower value, upper value</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P7" href="#P7">P7</a></td>
+<td><code>0xC</code>–<code>0xE</code></td>
+<td>expression pedal B: controller, lower value, upper value</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P8" href="#P8">P8</a></td>
+<td><code>0xF</code></td>
+<td>note</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<p>How a preset marks which of its functions are switched on is not in the document (not decoded).</p>
+<h3 id="global-area">Global area</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Address</th>
+<th>Contents</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="G1" href="#G1">G1</a></td>
+<td><code>0x640</code>–<code>0x7DF</code></td>
+<td>not described</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a class="rid" id="G2" href="#G2">G2</a></td>
+<td><code>0x7E0</code>–<code>0x7E9</code></td>
+<td>the MIDI channel of each function, in footswitch order: PRG CHG 1–5, CNT 1, CNT 2, EXP A, EXP B, NOTE</td>
+<td><span class="t t-documented">documented</span> (the range); <span class="t t-inferred">inferred</span> (the order, from the manual's MIDI FUNCTION page)</td>
+</tr>
+<tr>
+<td><a class="rid" id="G3" href="#G3">G3</a></td>
+<td><code>0x7EA</code>–<code>0x7FF</code></td>
+<td>not described (likely the global switches and pedal calibration)</td>
+<td><span class="t t-inferred">inferred</span></td>
+</tr>
+</tbody>
+</table>
+<p>The UnO firmwares use memory the stock firmware leaves unused and keep their own dump format (reported,
+<a href="https://www.fcb1010.eu/downloads/uno_changelog.txt">UnO changelog</a>); not decoded here.</p><h2 id="pages">FCB1010 pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/fcb1010/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/fcb1010/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/fcb1010/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/fcb1010/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/fcb1010/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><b>File formats</b></td><td>files and data the device stores or exchanges</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/fcb1010/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/fcb1010/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>20 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

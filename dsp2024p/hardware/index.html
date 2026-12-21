@@ -1,0 +1,231 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Behringer DSP2024P (Virtualizer Pro): Hardware · jamtronix wiki</title><meta name="description" content="Behringer DSP2024P (Virtualizer Pro): specifications, chips, memory map">
+<link rel="canonical" href="https://wiki.jamtronix.com/dsp2024p/hardware/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Behringer DSP2024P (Virtualizer Pro): Hardware", "url": "https://wiki.jamtronix.com/dsp2024p/hardware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-18", "description": "Behringer DSP2024P (Virtualizer Pro): specifications, chips, memory map"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/behringer/">Behringer</a> › <a href="/dsp2024p/">DSP2024P (Virtualizer Pro)</a> › Hardware · last changed 18 Dec 2026 (67de7c8) · <a id="report" data-title="DSP2024P (Virtualizer Pro) Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/dsp2024p/hardware.md">GitHub</a> · <a href="/dsp2024p/hardware/index.md">Markdown</a> · <a href="#pages">all DSP2024P (Virtualizer Pro) pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="behringer-dsp2024p-hardware">Behringer DSP2024P: hardware</h1>
+<p>From the firmware (the version 1.01 program EPROM) and the board photos in the dump. There is no schematic; chip
+roles come from how the firmware drives them and from the photos. The DSP2024P shares its design with the
+single-engine <a href="/dsp1000p/hardware/">DSP1000P</a>; differences are noted.</p>
+<h2 id="specifications">Specifications</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="H1" href="#H1">H1</a></td>
+<td>Host processor</td>
+<td>an 8051-family MCU, <strong>8032-class</strong>, a Philips part</td>
+<td><span class="t t-code">code</span> (the 8051 <span class="t t-code">code</span> and SFR use); <span class="t t-reported">reported</span> (the Philips PLCC, from the dump's CPU photo)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H2" href="#H2">H2</a></td>
+<td>Audio DSP</td>
+<td>a <strong>Texas Instruments TMS57002</strong> (<code>TMS57002DPHA</code>)</td>
+<td><span class="t t-reported">reported</span> (the dump's DSP photo)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H3" href="#H3">H3</a></td>
+<td>Program memory</td>
+<td>a <strong>128 KB EPROM, Holtek HT27C010</strong>, socketed; two 64 KB 8051 banks</td>
+<td><span class="t t-code">code</span> (the image is two banks); <span class="t t-reported">reported</span> (the part)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H4" href="#H4">H4</a></td>
+<td>Delay / work RAM</td>
+<td>a <strong>Hitachi HM514400</strong> 4 Mbit DRAM</td>
+<td><span class="t t-reported">reported</span> (the dump's photo)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H5" href="#H5">H5</a></td>
+<td>CPU RAM</td>
+<td>256 bytes on-chip (8032-class); every <code>MOVX</code> is memory-mapped I/O, not a RAM</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H6" href="#H6">H6</a></td>
+<td>Non-volatile store</td>
+<td>an I²C serial EEPROM for the presets and settings (as on the DSP1000P)</td>
+<td><span class="t t-inferred">inferred</span> (the DSP1000P uses one; not separately confirmed here)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H7" href="#H7">H7</a></td>
+<td>Display</td>
+<td>a <strong>4-character alphanumeric display</strong>, driven from XDATA <code>0x3f0</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H8" href="#H8">H8</a></td>
+<td>Panel input</td>
+<td>a key matrix and a data wheel (as on the DSP1000P)</td>
+<td><span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H9" href="#H9">H9</a></td>
+<td>MIDI</td>
+<td>DIN in/out/thru on the MCU's UART; MIDI is handled on the serial interrupt</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>Unlike the DSP1000P's 2½-digit numeric readout, the DSP2024P has a <strong>4-character alphanumeric</strong> display: the
+menu labels (<code>CHAN</code>, <code>OMNI</code>, <code>MONO</code>, <code>EXTN</code>, …) are stored as plain 4-byte strings in the ROM.</p>
+<h2 id="the-data-line-scramble">The data-line scramble</h2>
+<p>The EPROM's <strong>data lines D3 and D4 are crossed</strong> between the chip and the CPU, exactly as on the
+<a href="/dsp1000p/hardware/">DSP1000P</a>: every byte read straight off the chip has bits 3 and 4 exchanged, and
+swapping them back gives plain 8051 code. Before the swap was known the image disassembled to only ~19 functions;
+after it, bank 0 gives 258. The address lines are not crossed. This is a board-level wiring choice shared across
+the Virtualizer family [code].</p>
+<h2 id="chips">Chips</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Part</th>
+<th>Role</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="C1" href="#C1">C1</a></td>
+<td>Philips 8051-family MCU (8032-class)</td>
+<td>the host: panel, MIDI, DSP and store control</td>
+<td><span class="t t-code">code</span>; <span class="t t-reported">reported</span> (the maker)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C2" href="#C2">C2</a></td>
+<td>Holtek HT27C010 (128 KB EPROM)</td>
+<td>the program, two 8051 banks</td>
+<td><span class="t t-code">code</span>; <span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C3" href="#C3">C3</a></td>
+<td>TI TMS57002</td>
+<td>the audio DSP</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C4" href="#C4">C4</a></td>
+<td>Hitachi HM514400 (4 Mbit DRAM)</td>
+<td>delay / work memory for the DSP</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="memory-map">Memory map</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Space</th>
+<th>Address</th>
+<th>Contents</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="M1" href="#M1">M1</a></td>
+<td>code</td>
+<td><code>0x0000</code>–<code>0xFFFF</code>, banked</td>
+<td>8051 code; the reset vector at <code>0x0000</code> jumps to the initialiser at <code>0x179d</code>; two 64 KB banks, bank-switched</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M2" href="#M2">M2</a></td>
+<td>internal RAM</td>
+<td><code>0x00</code>–<code>0xFF</code></td>
+<td>the only CPU RAM: stack near <code>0xCE</code>, bit-addressable mode/status flags (e.g. the DSP-ready bit <code>0x19</code>), working buffers</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M3" href="#M3">M3</a></td>
+<td>external (MOVX)</td>
+<td>XDATA <code>0x20</code></td>
+<td>the DSP host-port command register (written <code>0x7f</code> at init)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M4" href="#M4">M4</a></td>
+<td>external (MOVX)</td>
+<td>XDATA <code>0x3f0</code>–<code>0x3f5</code></td>
+<td>the 4-character display controller</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M5" href="#M5">M5</a></td>
+<td>I²C</td>
+<td>a serial EEPROM</td>
+<td>presets and settings</td>
+<td><span class="t t-inferred">inferred</span></td>
+</tr>
+</tbody>
+</table>
+<p>The MCU sets port P2 = <code>0x80</code> at init (A15 high), selecting the external peripherals — the same arrangement as
+the DSP1000P [code].</p>
+<h2 id="interrupts">Interrupts</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Vector</th>
+<th>Handler</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="I1" href="#I1">I1</a></td>
+<td>reset (<code>0x0000</code>)</td>
+<td>jumps to the initialiser at <code>0x179d</code>: stack, ports, DSP boot, then the main loop at <code>0x0400</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="I2" href="#I2">I2</a></td>
+<td>serial / UART (<code>0x0023</code>)</td>
+<td>MIDI receive and transmit</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="I3" href="#I3">I3</a></td>
+<td>timers / PCA</td>
+<td>display multiplex and panel scan (as on the DSP1000P)</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="sources">Sources</h2>
+<p>No schematic or service manual. The MCU facts are from the firmware; the chip identities are from the board
+photos in the community dump (details in <a href="/dsp2024p/sources/">Sources</a>).</p><h2 id="pages">DSP2024P (Virtualizer Pro) pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/dsp2024p/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/dsp2024p/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/dsp2024p/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/dsp2024p/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/dsp2024p/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/dsp2024p/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/dsp2024p/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>18 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

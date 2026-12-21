@@ -1,0 +1,168 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roland TB-303: Documented MIDI · jamtronix wiki</title><meta name="description" content="Roland TB-303: the maker&#x27;s MIDI documents restated, and where the unit differs">
+<link rel="canonical" href="https://wiki.jamtronix.com/tb-303/midi-documented/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Roland TB-303: Documented MIDI", "url": "https://wiki.jamtronix.com/tb-303/midi-documented/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "Roland TB-303: the maker's MIDI documents restated, and where the unit differs"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/roland/">Roland</a> › <a href="/tb-303/">TB-303</a> › Documented MIDI · last changed 17 Dec 2026 (8a9ff71) · <a id="report" data-title="TB-303 Documented MIDI" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tb-303/midi-documented.md">GitHub</a> · <a href="/tb-303/midi-documented/index.md">Markdown</a> · <a href="#pages">all TB-303 pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="roland-tb-303-documented-midi-implementation">Roland TB-303: documented MIDI implementation</h1>
+<p><strong>None: the TB-303 has no MIDI.</strong> It predates MIDI (1982); the stock unit has no MIDI circuit and its program has
+no serial routine. This file restates instead what the 303 does expose to the outside world — its <strong>CV/GATE</strong>
+note output and the transport state its sequencer reads on the rear <strong>SYNC jack</strong> — and where the firmware adds to
+the documented picture. "emulated (MAME 0.289)" is explained in the <a href="/tb-303/">README</a>.</p>
+<h2 id="sources">Sources</h2>
+<p>The TB-303 owner's manual (note entry, the Pattern/Track modes, programming) and the TB-303 Service Notes (the
+CV/GATE levels and the SYNC-jack pinout). The 303's circuit has also been analysed publicly, e.g.
+<a href="http://www.firstpr.com.au/rwi/dfish/">Robin Whittle's Devil Fish pages</a>. Facts are paraphrased, not quoted.
+Details in <a href="/tb-303/sources/">Sources</a>.</p>
+<h2 id="conventions">Conventions</h2>
+<p>None: the TB-303 has no MIDI, so there are no header bytes, IDs or checksums. The conventions of its CV/GATE
+interface instead:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="C1" href="#C1">C1</a></td>
+<td>Interface</td>
+<td><strong>CV/GATE</strong> — a pitch control voltage and a gate, driven from the CPU through a D/A and a gate line. No connector carries note data as a protocol</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C2" href="#C2">C2</a></td>
+<td>Gate</td>
+<td>the <strong>GATE</strong> line (port I bit 2) is held high for the note's duration; <strong>ON = +12 V</strong></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C3" href="#C3">C3</a></td>
+<td>Pitch CV</td>
+<td>a <strong>6-bit</strong> value (0–59, in semitones) latched to an <strong>R-2R ladder D/A</strong> (R74–90): bits 0–3 on port D, bits 4–5 on port F, strobed by port I bit 1</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C4" href="#C4">C4</a></td>
+<td>Accent / slide</td>
+<td><strong>per-step flags with their own CPU lines</strong>. <strong>ACCENT</strong> leaves on port E bit 0, latched together with the pitch. <strong>SLIDE</strong> holds port I bit 1 high, which switches a capacitor (C35, through IC12) into the CV path so that the pitch glides; the gate stays on between the two notes</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C5" href="#C5">C5</a></td>
+<td>Sync</td>
+<td>the rear <strong>SYNC jack</strong>, an input: pin 1 Run/Stop, pin 2 GND, pin 3 Tempo Clock, pin 4 Tap. There is <strong>no tape and no MIDI</strong> port</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-reported">reported</span> (MAME)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="messages">Messages</h2>
+<p>None: the TB-303 has no MIDI. What takes their place is the CV, the gate and the transport state the sequencer
+reads on its STATUS lines (the rear SYNC jack):</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Signal</th>
+<th>What it is</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="M1" href="#M1">M1</a></td>
+<td>Pitch CV</td>
+<td>the step's note plus octave and transpose, 6 bits, latched to the D/A</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M2" href="#M2">M2</a></td>
+<td>GATE</td>
+<td>high while a note sounds (ON = +12 V); raised after the pitch latch and cleared at note-off</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M3" href="#M3">M3</a></td>
+<td>Run/Stop</td>
+<td>port A bit 0, SYNC pin 1: a level, high = run</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; emulated (MAME 0.289)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M4" href="#M4">M4</a></td>
+<td>Tap</td>
+<td>port A bit 1, SYNC pin 4; acts on the rising edge</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M5" href="#M5">M5</a></td>
+<td>Tempo / step clock</td>
+<td>port A bit 3, SYNC pin 3; acts on the rising edge, 24 to a quarter note</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="where-the-unit-differs-from-the-documents">Where the unit differs from the documents</h2>
+<p>The owner's manual describes panel operation only. What the firmware adds, read from the code:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>What the program does</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="X1" href="#X1">X1</a></td>
+<td>Note output</td>
+<td><code>sub_600</code> adds octave, note and transpose, puts bits 0–3 on port D and bits 4–5 on port F (<code>sub_624</code>), pulses the latch (port I bit 1), then raises the GATE (port I bit 2); <code>sub_004</code> clears the gate</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X2" href="#X2">X2</a></td>
+<td>Accent and slide</td>
+<td><strong>per-step flags with their own CPU lines</strong>. <strong>ACCENT</strong> leaves on port E bit 0, latched together with the pitch. <strong>SLIDE</strong> holds port I bit 1 high, which switches a capacitor (C35, through IC12) into the CV path so that the pitch glides; the gate stays on between the two notes</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X3" href="#X3">X3</a></td>
+<td>Mode LEDs</td>
+<td>the mode LEDs are RAM <code>$02</code>, sent out on port C: bit 3 NORMAL MODE, 2 PITCH MODE, 0 TIME MODE</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X4" href="#X4">X4</a></td>
+<td>Tempo / step clock</td>
+<td>enters on a port-A STATUS line (the SYNC jack's Tempo Clock pin) rather than from an internal counter (see <a href="/tb-303/midi-undocumented/">Undocumented MIDI</a>)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table><h2 id="pages">TB-303 pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/tb-303/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><b>Documented MIDI</b></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/tb-303/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/tb-303/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/tb-303/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/tb-303/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/tb-303/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/tb-303/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>17 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

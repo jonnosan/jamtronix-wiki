@@ -1,0 +1,148 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MOTU 828mk3: Hardware · jamtronix wiki</title><meta name="description" content="MOTU 828mk3: specifications, chips, memory map">
+<link rel="canonical" href="https://wiki.jamtronix.com/motu-828mk3/hardware/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "MOTU 828mk3: Hardware", "url": "https://wiki.jamtronix.com/motu-828mk3/hardware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-20", "description": "MOTU 828mk3: specifications, chips, memory map"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/motu/">MOTU</a> › <a href="/motu-828mk3/">828mk3</a> › Hardware · last changed 20 Dec 2026 (38b5dc3) · <a id="report" data-title="828mk3 Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/motu-828mk3/hardware.md">GitHub</a> · <a href="/motu-828mk3/hardware/index.md">Markdown</a> · <a href="#pages">all 828mk3 pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="motu-828mk3-hardware">MOTU 828mk3: hardware</h1>
+<p>From a published teardown and the Linux driver. No schematic or service manual was found.</p>
+<h2 id="specifications">Specifications</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="H1" href="#H1">H1</a></td>
+<td>Versions</td>
+<td>FireWire only (model ID <code>0x000015</code>) and Hybrid, FireWire or USB 2.0 (model ID <code>0x000035</code>); vendor OUI <code>0x0001F2</code></td>
+<td><span class="t t-reported">reported</span> (kernel source)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H2" href="#H2">H2</a></td>
+<td>MIDI</td>
+<td>one IN, one OUT (DIN)</td>
+<td><span class="t t-documented">documented</span> (user guide)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H3" href="#H3">H3</a></td>
+<td>Clock sources the driver knows</td>
+<td>internal, word clock (BNC), S/PDIF (coax), AES/EBU (XLR), the two optical ports, and one more source the driver names SPH</td>
+<td><span class="t t-reported">reported</span> (kernel source)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H4" href="#H4">H4</a></td>
+<td>Audio channels in the stream</td>
+<td>to the computer 18, 18, 14 data chunks at the three rate bands; from the computer 14, 14, 10 (the Hybrid pads the last to 14)</td>
+<td><span class="t t-reported">reported</span> (kernel source)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="chips">Chips</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Part</th>
+<th>Role</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="C1" href="#C1">C1</a></td>
+<td>Xilinx Spartan-3E XC3S500E</td>
+<td>FPGA</td>
+<td><span class="t t-reported">reported</span> (<a href="https://khronscave.blogspot.com/2021/07/72-motu-828-mk3-teardown.html">teardown</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C2" href="#C2">C2</a></td>
+<td>TI TMS320C6722</td>
+<td>floating-point DSP (mixer, effects)</td>
+<td><span class="t t-reported">reported</span> (teardown)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C3" href="#C3">C3</a></td>
+<td>Atmel AT91SAM7S256</td>
+<td>ARM7 microcontroller, 256 KB flash</td>
+<td><span class="t t-reported">reported</span> (teardown)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C4" href="#C4">C4</a></td>
+<td>Atmel AT45DB161</td>
+<td>2 MB serial flash; most of the firmware is held here</td>
+<td><span class="t t-reported">reported</span> (teardown)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C5" href="#C5">C5</a></td>
+<td>TI TSB41AB2</td>
+<td>FireWire PHY</td>
+<td><span class="t t-reported">reported</span> (teardown)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C6" href="#C6">C6</a></td>
+<td>a USB header on the board</td>
+<td>enumerates as a USB 1.1 device; purpose unknown</td>
+<td><span class="t t-reported">reported</span> (teardown)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="memory-map">Memory map</h2>
+<p>The internal memory map is not known. The device's FireWire register space, as far as the Linux driver uses it:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Offset</th>
+<th>Contents</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="A1" href="#A1">A1</a></td>
+<td><code>0x0B14</code></td>
+<td>clock status: bits 8–15 the rate index, bits 0–7 the source</td>
+<td><span class="t t-reported">reported</span> (kernel source)</td>
+</tr>
+<tr>
+<td><a class="rid" id="A2" href="#A2">A2</a></td>
+<td><code>0x0C94</code></td>
+<td>optical ports: input and output enable for ports A and B, and ADAT or not</td>
+<td><span class="t t-reported">reported</span> (kernel source)</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://github.com/alsa-project/snd-firewire-ctl-services">snd-firewire-ctl-services</a> documents many more
+registers and the command-DSP messages; they are not repeated here.</p>
+<h2 id="sources">Sources</h2>
+<p><a href="/motu-828mk3/sources/">Sources</a>.</p><h2 id="pages">828mk3 pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/motu-828mk3/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/motu-828mk3/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/motu-828mk3/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/motu-828mk3/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/motu-828mk3/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/motu-828mk3/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/motu-828mk3/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>20 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

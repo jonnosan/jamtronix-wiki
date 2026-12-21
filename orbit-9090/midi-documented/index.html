@@ -1,0 +1,543 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-mu Systems Orbit 9090 (V1 / V2): Documented MIDI · jamtronix wiki</title><meta name="description" content="E-mu Systems Orbit 9090 (V1 / V2): the maker&#x27;s MIDI documents restated, and where the unit differs">
+<link rel="canonical" href="https://wiki.jamtronix.com/orbit-9090/midi-documented/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "E-mu Systems Orbit 9090 (V1 / V2): Documented MIDI", "url": "https://wiki.jamtronix.com/orbit-9090/midi-documented/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-15", "description": "E-mu Systems Orbit 9090 (V1 / V2): the maker's MIDI documents restated, and where the unit differs"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/e-mu-systems/">E-mu Systems</a> › <a href="/orbit-9090/">Orbit 9090 (V1 / V2)</a> › Documented MIDI · last changed 15 Dec 2026 (a27b6d2) · <a id="report" data-title="Orbit 9090 (V1 / V2) Documented MIDI" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/orbit-9090/midi-documented.md">GitHub</a> · <a href="/orbit-9090/midi-documented/index.md">Markdown</a> · <a href="#pages">all Orbit 9090 (V1 / V2) pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="orbit-9090-documented-midi-implementation">Orbit 9090: documented MIDI implementation</h1>
+<p>What E-mu document in the Orbit V2 manual's MIDI chapter, restated in our own words. The last section lists where
+the unit behaves differently from, or more specifically than, the manual.</p>
+<h2 id="sources">Sources</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Document</th>
+<th>Covers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="A1" href="#A1">A1</a></td>
+<td>E-mu, <em>Orbit V2 Operation Manual</em> (FI560 Rev. A, 1997), Chapter 7 "MIDI Specifications" (printed pp. 109–124)</td>
+<td>the MIDI chart, channel messages, every SysEx command, the preset data format, the preset and global parameter lists</td>
+</tr>
+<tr>
+<td><a class="rid" id="A2" href="#A2">A2</a></td>
+<td>E-mu, <em>Orbit Operation Manual</em> (FI517 Rev. A, 1996)</td>
+<td>the V1 firmware: banks 0–3, 55 beats, note 126/127 start/stop</td>
+</tr>
+<tr>
+<td><a class="rid" id="A3" href="#A3">A3</a></td>
+<td>MMA, MIDI Tuning Standard</td>
+<td>the bulk tuning dump the Orbit accepts</td>
+</tr>
+</tbody>
+</table>
+<p>Full details and links in <a href="/orbit-9090/sources/">Sources</a>.</p>
+<h2 id="conventions">Conventions</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="V1" href="#V1">V1</a></td>
+<td>Header</td>
+<td><code>F0 18 0A dd cc … F7</code>: <code>18</code> = E-mu, <code>0A</code> = Orbit, <code>dd</code> = device ID 0–15 (Master menu, MIDI Mode page), <code>cc</code> = command</td>
+</tr>
+<tr>
+<td><a class="rid" id="V2" href="#V2">V2</a></td>
+<td>Proteus ID</td>
+<td>the Orbit also answers product <code>04</code> (Proteus): it takes Proteus presets, filling the extra parameters with defaults and setting instruments to "None"</td>
+</tr>
+<tr>
+<td><a class="rid" id="V3" href="#V3">V3</a></td>
+<td>Numbers</td>
+<td>parameter numbers and values are 14-bit two's complement, <strong>low 7 bits first</strong></td>
+</tr>
+<tr>
+<td><a class="rid" id="V4" href="#V4">V4</a></td>
+<td>Edit buffer</td>
+<td>one, for the current preset (the one on the main screen); changing preset discards edits</td>
+</tr>
+<tr>
+<td><a class="rid" id="V5" href="#V5">V5</a></td>
+<td>Running status</td>
+<td>supported</td>
+</tr>
+</tbody>
+</table>
+<h2 id="messages">Messages</h2>
+<h3 id="channel-messages-received-nothing-is-transmitted-on-channels-except-v2s-beats-midi-out">Channel messages (received; nothing is transmitted on channels except V2's Beats MIDI Out)</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Message</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="C1" href="#C1">C1</a></td>
+<td><code>8n</code> / <code>9n</code></td>
+<td>note off (release velocity ignored) / on (velocity 0 = off)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C2" href="#C2">C2</a></td>
+<td><code>An</code>, <code>Dn</code>, <code>En</code></td>
+<td>poly aftertouch, channel aftertouch, pitch bend</td>
+</tr>
+<tr>
+<td><a class="rid" id="C3" href="#C3">C3</a></td>
+<td><code>Cn</code></td>
+<td>program change 0–127; through the per-channel Program → Preset map when the channel is on bank 0</td>
+</tr>
+<tr>
+<td><a class="rid" id="C4" href="#C4">C4</a></td>
+<td><code>Bn 00 00 20 bb</code></td>
+<td>bank select: V1 banks 0–3 (512 presets), V2 banks 0–4 (640: 0–1 user RAM, 2–4 ROM)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C5" href="#C5">C5</a></td>
+<td><code>Bn</code> 0–31</td>
+<td>four realtime controllers A–D, each assigned one CC number in the Master menu</td>
+</tr>
+<tr>
+<td><a class="rid" id="C6" href="#C6">C6</a></td>
+<td><code>Bn</code> 64–79</td>
+<td>three footswitches, each assigned one CC number; ≥ 64 = on</td>
+</tr>
+<tr>
+<td><a class="rid" id="C7" href="#C7">C7</a></td>
+<td><code>Bn 07</code>, <code>Bn 0A</code></td>
+<td>channel volume, pan (0 left, 64 centre, 127 right)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C8" href="#C8">C8</a></td>
+<td><code>Bn 78</code> / <code>79</code> / <code>7B</code></td>
+<td>All Sound Off / Reset All Controllers / All Notes Off (the last two ignored in Omni)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C9" href="#C9">C9</a></td>
+<td><code>Bn 7C</code>–<code>7F</code></td>
+<td>Omni/Mono/Poly mode messages, obeyed only if Mode Change is enabled; each forces all notes and controls off</td>
+</tr>
+<tr>
+<td><a class="rid" id="C10" href="#C10">C10</a></td>
+<td>V2: X-Factor and tempo up/down</td>
+<td>each driven by a CC 0–31, channel pressure or the pitch wheel, on channel 16 only (any channel in Omni)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="system-messages">System messages</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Message</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Y1" href="#Y1">Y1</a></td>
+<td>F8 clock</td>
+<td>received, for Beats (Global Tempo = Ext); see D5</td>
+</tr>
+<tr>
+<td><a class="rid" id="Y2" href="#Y2">Y2</a></td>
+<td>FA / FC</td>
+<td>start / stop Beats (and V2 Songs), only while the Beats screen is showing and Song Start/Stop is enabled</td>
+</tr>
+<tr>
+<td><a class="rid" id="Y3" href="#Y3">Y3</a></td>
+<td>F3 Song Select</td>
+<td>while the Beats screen is showing: 0–99 = beat, 100–127 = Song (V2)</td>
+</tr>
+<tr>
+<td><a class="rid" id="Y4" href="#Y4">Y4</a></td>
+<td>Notes on channel 16</td>
+<td>V1: note 126 starts and 127 stops Beats. V2: assignable Start, Stop and Mute keys</td>
+</tr>
+<tr>
+<td><a class="rid" id="Y5" href="#Y5">Y5</a></td>
+<td>F2, F6, FE, FF; Local</td>
+<td>not received</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sysex-received-f0-18-0a-dd-cc-">SysEx received (<code>F0 18 0A dd cc …</code>)</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th><code>cc</code></th>
+<th>Message</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="S1" href="#S1">S1</a></td>
+<td><code>00</code></td>
+<td><code>00 ll mm</code></td>
+<td><strong>preset data request</strong>: one preset (0–639), or a rank of 64 (codes 1024–1033 = ranks 0–9), or a group (−1 bank 0 #64–127, −2 #0–63, −3 presets 0–255, −4 256–639)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S2" href="#S2">S2</a></td>
+<td><code>01</code></td>
+<td><code>01 ll mm &lt;136 words&gt; cs</code></td>
+<td><strong>preset data</strong>: 281 bytes; preset number, then each parameter from 0 upward as a 14-bit word; checksum = sum of the parameter bytes mod 128</td>
+</tr>
+<tr>
+<td><a class="rid" id="S3" href="#S3">S3</a></td>
+<td><code>02</code></td>
+<td><code>02 pl pm</code></td>
+<td>parameter value request (reply T1)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S4" href="#S4">S4</a></td>
+<td><code>03</code></td>
+<td><code>03 pl pm vl vm</code></td>
+<td>parameter value: sets a preset parameter of the current preset, or a global parameter</td>
+</tr>
+<tr>
+<td><a class="rid" id="S5" href="#S5">S5</a></td>
+<td><code>04</code> / <code>05</code></td>
+<td></td>
+<td>user tuning table request / data (128 words in 1/64 semitones from key 0)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S6" href="#S6">S6</a></td>
+<td><code>06</code> / <code>07</code></td>
+<td></td>
+<td>program map request / data</td>
+</tr>
+<tr>
+<td><a class="rid" id="S7" href="#S7">S7</a></td>
+<td><code>08</code></td>
+<td></td>
+<td>master settings request</td>
+</tr>
+<tr>
+<td><a class="rid" id="S8" href="#S8">S8</a></td>
+<td><code>0A</code></td>
+<td></td>
+<td><strong>version request</strong> (reply T2)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S9" href="#S9">S9</a></td>
+<td><code>0C</code></td>
+<td></td>
+<td>configuration request (reply T3)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S10" href="#S10">S10</a></td>
+<td><code>0E</code> / <code>12</code></td>
+<td></td>
+<td>instrument list / preset list request (replies T4, T5)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S11" href="#S11">S11</a></td>
+<td><code>30</code> / <code>31</code></td>
+<td><code>30 ll mm</code> / <code>31 &lt;beat, tempo, X, preset as 14-bit pairs&gt;</code></td>
+<td>V2: user Beat data request / set</td>
+</tr>
+<tr>
+<td><a class="rid" id="S12" href="#S12">S12</a></td>
+<td><code>32</code> / <code>33</code></td>
+<td><code>32 ll mm</code> / <code>33 ll mm &lt;80 bytes&gt;</code></td>
+<td>V2: Song data request / set (Songs 0–27)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S13" href="#S13">S13</a></td>
+<td>universal</td>
+<td><code>F0 7E dd 08 01 tt &lt;name&gt; &lt;128 × 3 bytes&gt; F7</code></td>
+<td>MIDI Tuning Standard bulk dump (program number and name ignored)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sysex-sent">SysEx sent</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Message</th>
+<th>Form</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="T1" href="#T1">T1</a></td>
+<td>parameter value</td>
+<td><code>F0 18 0A dd 03 pl pm vl vm F7</code></td>
+</tr>
+<tr>
+<td><a class="rid" id="T2" href="#T2">T2</a></td>
+<td>version</td>
+<td><code>F0 18 0A dd 0B 02 r1 r2 r3 F7</code>: the revision as three ASCII digits (a decimal point after the first)</td>
+</tr>
+<tr>
+<td><a class="rid" id="T3" href="#T3">T3</a></td>
+<td>configuration</td>
+<td><code>F0 18 0A dd 0D pl pm s1 l1 m1 s2 l2 m2 F7</code>: number of presets, then each sound set's ID (<code>0B</code>, <code>0C</code>) and instrument count</td>
+</tr>
+<tr>
+<td><a class="rid" id="T4" href="#T4">T4</a></td>
+<td>instrument list</td>
+<td><code>F0 18 0A dd 0F</code> + 14 bytes per instrument (its number in lsb/msb, 11 ASCII characters, 0), in panel order</td>
+</tr>
+<tr>
+<td><a class="rid" id="T5" href="#T5">T5</a></td>
+<td>preset list</td>
+<td><code>F0 18 0A dd 13</code> + 13 bytes per preset (12 ASCII characters, 0), from preset 0</td>
+</tr>
+<tr>
+<td><a class="rid" id="T6" href="#T6">T6</a></td>
+<td>preset data, tuning table, program map</td>
+<td>as received. From the front panel: Master → Send MIDI Data</td>
+</tr>
+</tbody>
+</table>
+<h3 id="parameter-numbers">Parameter numbers</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Numbers</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="P1" href="#P1">P1</a></td>
+<td>0–135</td>
+<td>the preset: name (0–11), links 1–3 and their key ranges (12–22), primary and secondary layers (instrument, sound start, tuning, volume, pan, delay, key range, envelopes…), filters (130–135: type 0–17, Fc 0–255, Q 0–15 for each layer). The order of a preset dump (S2)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P2" href="#P2">P2</a></td>
+<td>256 / 257 / 258 / 259</td>
+<td>MIDI basic channel / volume / pan (−8 = "P") / current preset 0–639. Volume, pan and preset act on <strong>the basic channel</strong></td>
+</tr>
+<tr>
+<td><a class="rid" id="P3" href="#P3">P3</a></td>
+<td>260–274</td>
+<td>master tune, transpose, bend range, velocity curve, MIDI mode (0–3), overflow, controllers A–D numbers, footswitch numbers, mode change enable, device ID</td>
+</tr>
+<tr>
+<td><a class="rid" id="P4" href="#P4">P4</a></td>
+<td>336–352</td>
+<td>V2 Beats: Global Tempo (0 = external clock), Song Start/Stop, Beat/Song number, X-Factor, Beats mode, X-Factor and tempo controls, Beats MIDI Out, mute/start/stop keys, retrigger channel and rate, pitch-wheel scratch channel and amount</td>
+</tr>
+<tr>
+<td><a class="rid" id="P5" href="#P5">P5</a></td>
+<td>384–399 / 400–415 / 416–431</td>
+<td>per channel: MIDI enable / program change enable / mix output (0–3: Main, Sub 1, Sub 2, P)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P6" href="#P6">P6</a></td>
+<td>367–382</td>
+<td>per channel: MIDI bank 0–4</td>
+</tr>
+<tr>
+<td><a class="rid" id="P7" href="#P7">P7</a></td>
+<td>512–639</td>
+<td>the program map: MIDI program 0–127 → preset</td>
+</tr>
+</tbody>
+</table>
+<p>Instruments in presets are stored as sound-set codes (instrument number plus a per-set offset; the manual's note 9
+gives the arithmetic).</p>
+<h2 id="where-the-unit-differs-from-the-documents">Where the unit differs from the documents</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Topic</th>
+<th>What OS 2.00 actually does</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="D1" href="#D1">D1</a></td>
+<td>Version reply</td>
+<td><code>F0 18 0A 00 0B 02 "200" F7</code> from a V2 unit at device ID 0</td>
+<td><span class="t t-measured">measured</span> 5 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="D2" href="#D2">D2</a></td>
+<td>Other channels' volume, pan and preset</td>
+<td>there is no parameter for them: set the basic channel (256) to the channel, read or write 257–259, then set it back. Works; the basic channel moves while you do it</td>
+<td><span class="t t-measured">measured</span> 13 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="D3" href="#D3">D3</a></td>
+<td>Settings persistence</td>
+<td>Master settings written over SysEx survive a power cycle</td>
+<td><span class="t t-measured">measured</span> 5 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="D4" href="#D4">D4</a></td>
+<td>Playback of dumps</td>
+<td>leave about 100 ms between presets when sending dumps back in</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D5" href="#D5">D5</a></td>
+<td>Clock</td>
+<td>with Global Tempo at a BPM, <strong>incoming F8 is dropped in the receive interrupt</strong>, and a timer puts the Orbit's own F8s into the receive queue at the set tempo (plus the tempo-controller offset, kept within 1–255); so internal tempo and MIDI clock never mix. With Global Tempo at Ext, the interrupt measures the spacing and queues the F8. Beats and Retrigger count that clock. Whether synced LFOs follow it with Beats off (the chart and the LFO pages disagree) is not settled</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span> (both); LFOs untested</td>
+</tr>
+<tr>
+<td><a class="rid" id="D6" href="#D6">D6</a></td>
+<td>Start/Stop and Song Select</td>
+<td>ignored unless the Beats screen is showing, and that screen can only be opened from the panel (see <a href="/orbit-9090/midi-undocumented/">Undocumented MIDI</a>)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D7" href="#D7">D7</a></td>
+<td>Song Position, Continue</td>
+<td>both ignored: Beats always start from the top, on Start</td>
+<td><span class="t t-documented">documented</span> (SPP); <span class="t t-code">code</span> (both)</td>
+</tr>
+<tr>
+<td><a class="rid" id="D8" href="#D8">D8</a></td>
+<td>SysEx command table</td>
+<td>commands <code>00</code>–<code>33</code>; besides the documented ones, only <code>14</code>, <code>16</code>, <code>17</code> and <code>19</code> do anything (<a href="/orbit-9090/midi-undocumented/">Undocumented MIDI</a>); the other 31 slots are ignored</td>
+<td><span class="t t-code">code</span> (table at 0x7A42)</td>
+</tr>
+<tr>
+<td><a class="rid" id="D9" href="#D9">D9</a></td>
+<td>SysEx framing</td>
+<td>bytes are taken one at a time as they arrive, with no buffer, so a message has no length limit. Real-time bytes are handled in passing; any other status byte ends the message. The device ID must match exactly (<code>7F</code> is not accepted for E-mu messages; the Tuning Standard dump takes <code>7F</code>). Replies go out as soon as the request's bytes are read, without waiting for <code>F7</code>, and with the product byte the request used (<code>0A</code> or <code>04</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D10" href="#D10">D10</a></td>
+<td><code>03</code> parameter value</td>
+<td><strong>takes any number of <code>pl pm vl vm</code> groups in one message</strong>, applied in order until the next status byte. The Orbit's own master-settings reply (D13) uses this</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D11" href="#D11">D11</a></td>
+<td>Value ranges</td>
+<td>a value out of range is <strong>clamped</strong> to the parameter's range, never refused</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D12" href="#D12">D12</a></td>
+<td><code>01</code> preset data</td>
+<td>each parameter is written as it arrives, so a cut-off dump leaves a partly written preset (inferred). <strong>The checksum byte is read but not checked.</strong> Product <code>0A</code> carries 136 parameters, product <code>04</code> 128 (the rest are filled from defaults)</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (cut-off)</td>
+</tr>
+<tr>
+<td><a class="rid" id="D13" href="#D13">D13</a></td>
+<td><code>08</code> master settings</td>
+<td>the reply is five <code>03</code> messages, each carrying many parameters, with a pause between them: (1) for each channel 0–15, parameter 256 set to that channel then 257–259, and finally 256 set back to the real basic channel, so on receipt each channel's volume, pan and preset land by moving the basic channel (the method of D2); (2) 260–273; (3) 384–431; (4) 336–352; (5) 367–382. Device ID (274) and the program map are not included</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D14" href="#D14">D14</a></td>
+<td><code>05</code> tuning table</td>
+<td>a word of 0x2000 or more is skipped, so that key keeps its old value</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D15" href="#D15">D15</a></td>
+<td><code>07</code> program map</td>
+<td>a preset number past the last preset becomes the last preset</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D16" href="#D16">D16</a></td>
+<td><code>0A</code> version</td>
+<td>the byte the manual gives as <code>02</code> is a model byte set at boot by a RAM probe (hardware.md): 2 with the full RAM, 0 without. r1–r3 are copied from the image</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (meaning)</td>
+</tr>
+<tr>
+<td><a class="rid" id="D17" href="#D17">D17</a></td>
+<td>Parameter numbers</td>
+<td>the numbers accepted are exactly the manual's, with three differences: global velocity curve (263) takes <strong>0–8</strong> (the manual says 0–4); the channel bank list ends at <strong>382</strong> (16 channels; 383 is refused); and <strong>432–511 are accepted</strong>, landing on one channel's enable, program-change enable or mix output (the decoder reads only bits 4 and 5). Unlisted numbers are refused: a write is ignored, a request is answered with 0</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D18" href="#D18">D18</a></td>
+<td>Controllers</td>
+<td><strong>no RPN or NRPN handling, and no CC other than those listed does anything</strong>. CC 32 sets the bank to CC 0 × 128 + CC 32, capped at 4. CC 10 maps 0–127 to −7…+8 with 64 exactly centre</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D19" href="#D19">D19</a></td>
+<td>Pitch bend</td>
+<td>MSB <code>3E</code>–<code>42</code> (any LSB) reads as centre: a dead band of about ±3 %</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D20" href="#D20">D20</a></td>
+<td>Program change</td>
+<td>ignored on channels with Preset Change off, and in one panel mode (not identified)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D21" href="#D21">D21</a></td>
+<td>Beats MIDI Out</td>
+<td><strong>everything goes out on channel 16</strong>: notes (the pattern's note plus the X-Factor), pitch bend, channel pressure, controller A–D and footswitch CCs, CC 7 for volume and <strong>CC 16 for pan</strong> (not CC 10). Bank and preset changes inside a beat are not sent. When Beats stops or the X-Factor changes, <code>BF 7B 00</code> (All Notes Off) follows</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D22" href="#D22">D22</a></td>
+<td>Everything transmitted</td>
+<td>SysEx replies, Beats MIDI Out (D21), the MIDI Overflow echo (every received channel message, note-ons only when voices run out) and the diagnostics' loop test. <strong>Never clock, Start, Stop, Continue, Song Position or Active Sensing</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D23" href="#D23">D23</a></td>
+<td><code>31</code> user beat data</td>
+<td>beat 0–99, tempo (capped at 255), X-Factor (clamped ±36), preset (capped at the last). <code>30</code>, <code>31</code>, <code>33</code> are ignored while Beats is playing</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D24" href="#D24">D24</a></td>
+<td><code>33</code> Song data</td>
+<td>Song 0–27, then 10 events of four 14-bit values: <strong>tempo, X-Factor, event, repeats</strong>. Event: <strong>0–99</strong> play that beat; <strong>100–127</strong> go to Song (value − 100); <strong>0x80</strong> stop; <strong>0x81 + k</strong> go back to event k (an earlier one). Repeats 1–64, <strong>65 = forever</strong>; only play and go-back events repeat. The OS forces event 0 to be a beat and turns a go-back to a later event into Stop. The factory Songs (boot-and-firmware.md) follow this exactly</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D25" href="#D25">D25</a></td>
+<td>Beats keys and controls</td>
+<td>Start/Stop keys are note-ons with velocity above 0; the Mute key mutes while held (its note-off unmutes). Tempo and X-Factor controllers: a CC's value ÷ 2 is the offset; for the pitch wheel, below centre counts for "down", above for "up"</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table><h2 id="pages">Orbit 9090 (V1 / V2) pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/orbit-9090/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><b>Documented MIDI</b></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>15 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/orbit-9090/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/orbit-9090/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>16 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/orbit-9090/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/orbit-9090/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>16 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/orbit-9090/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/orbit-9090/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>16 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

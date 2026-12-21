@@ -1,0 +1,234 @@
+# SR18: boot and firmware
+
+## Firmware images
+
+| ID | Item | Detail | Tag |
+|---|---|---|---|
+| F1 | Releases | units shipped with V1.01 or V1.02; **V1.02 (1 Oct 2008) is the only update ever released**: SysEx data exchange between two SR18s, and stability | reported |
+| F2 | Distribution | a 223 KB zip holding one file, `ld32-app-1.02.syx`, offered by Alesis behind a name-and-email form; the file itself was never archived publicly | reported |
+| F3 | The file | **1,707 SysEx messages**, each `F0 00 00 0E 2D 03 <232 bytes> F7`. `2D` and `03` are constant throughout (product and message type, presumably) | code |
+| F4 | **Packing** | each payload byte contributes its **low 7 bits, most significant first, to one continuous big-endian bitstream**, which is cut into 8-bit bytes: 232 × 7 / 8 = 203 bytes per message. Neither common group-of-eight scheme (high bits first or last) decodes: they give plausible-looking noise with no strings | code |
+| F5 | Block | 192 bytes of image, a **little-endian load address**, five zero bytes, a constant `05`, one checksum byte. The checksum is the **XOR of every decoded byte before it** — the 192 image bytes, the 4 address bytes, the 5 zeros and the `05` (the trailing `05` must be included, which is why image-only and image+address spans fail). With it the format is closed: the stock `.syx` rebuilds **byte for byte**, so a patched update can be built ([firmware-v2.07.md](firmware-v2.07.md)) | code |
+| F6 | Image | addresses run 0x00020000 to 0x0006FFD0 in steps of 0xC0, no gaps or overlaps; the last message carries 80 bytes. So **327,632 bytes loaded at 0x20000**, a staging area. The boot loader below 0x20000 is **not** in the file (but has since been read off the unit's flash — see [The flash and the boot loader](#the-flash-and-the-boot-loader-read-off-the-unit)) | code |
+| F7 | **Image format** | a **Blackfin BF53x boot stream** of 260 blocks, each with a 10-byte header giving its runtime address, byte count and flags; the boot loader scatters them into SDRAM and L1 SRAM. The runtime map is in [hardware.md](hardware.md) | code |
+| F8 | Build | a **debug build**: asserts with `__FILE__`, line and expression, `__func__` names, about 70 source files (`midi/`, `sequence/`, `song/`, `pattern/`, `program/`, `property/`, `page/`, `ui/`, `voices/`, `effects/`, `drivers/`, `file/`, `panel/`, `message/`, `tables/`, `utils/`) | code |
+| F9 | Hidden modes | the **application** has no test/factory/diagnostic mode (no such strings in the app image), but the **boot loader has a factory Diagnostics self-test menu** — hold `[1]+[2]+[3]` at power-up (see "Boot-loader diagnostics" below). The app's own hidden things are the power-on version page (B3) and three effect-edit pages no code can reach ([midi-undocumented.md](midi-undocumented.md)) | code; reported ([alesisdrummer.com](https://www.alesisdrummer.com/index.php?topic=9193.0)) |
+
+## Boot sequence
+
+The boot loader isn't in the update file; the application's own start-up was read from the code (runtime
+addresses: main start-up 0x38AC, first page 0x15E2A). Key codes are the scanner's bit index + 1; their names come from
+the manual's key combinations and from the page each code opens elsewhere in the firmware [code; inferred for
+ERASE and REC].
+
+| ID | Held at power-on | What it does | Tag |
+|---|---|---|---|
+| B1 | SAVE/COPY (key 0x18) | mounts the filesystem in **RESTORE** mode and shows `RESTORE MIDI`: the only mode in which `04`/`05`/`06` are accepted | code; documented |
+| B2 | SAVE/COPY + ERASE (0x18 + 0x12) | LCD `SYSTEM` / `REINIT`, then the serial-flash filesystem is wiped (0x105F2) and mounts empty: the **factory reset** | code; documented |
+| B3 | **SYSTEM SETUP** (0x19) | a read-only two-page list, `HIDDEN` in the code (a name it isn't seen to draw): `VERSION`, the application version (`V1.02`), and **`SOUNDROM`**, the version string from the sample flash's table header (`V1.06d` on the unit seen). The `SOUNDROM` page is undocumented. Seen on a unit: holding SYSTEM SETUP at power-on opened it on `VERSION`, and a panel control stepped to `SOUNDROM V1.06d` | code; measured 21 Dec 2026 |
+| B4 | REC | the boot loader's download mode ("Download Ready"); a blank screen instead means a hardware fault. Not in this image | reported |
+| B5 | Footswitch | two inputs are sampled into the key state at boot and on every scan; that they are the footswitch jacks, and how the polarity the manual mentions is learned, is not traced | inferred |
+
+No other key is tested during start-up: every call of the key-held test (0x1305E) outside these two routines is in a
+page handler at run time [code].
+
+**A failed assert halts the unit** (0x37E0): it loops forever, scrolling `Assert` and the failing `file.c:line
+expression` on the LCD. A power cycle is the only way out [code].
+
+## The whole-memory backup and restore
+
+The manual documents only that Setup page 17 "SEND OUT MIDI?" dumps patterns and songs, and that powering on with
+SAVE/COPY held restores them. The format below was worked out from captures and the firmware, and **used to build a
+configuration off line and write it into a unit**. Code addresses in this section are **runtime**.
+
+### On the wire
+
+A dump is one `04` header, then one `05` message per occupied flash block, then one `06` end. **Only the panel starts
+a dump** (System Setup page 17); there is no MIDI trigger ([midi-undocumented.md](midi-undocumented.md), N4) [code].
+
+| ID | Message | Detail | Tag |
+|---|---|---|---|
+| W1 | `F0 00 00 0E 2D 04 … F7` | 21 bytes: two NUL-terminated strings, the **firmware and boot versions** (`V1.02`, `V1.06d` on the unit read) | measured 15 Dec 2026 |
+| W2 | `F0 00 00 0E 2D 05 <80 packed bytes> F7` | 87 bytes: **70 data bytes** 7-bit packed | measured 15 Dec 2026 |
+| W3 | `F0 00 00 0E 2D 06 <3 packed bytes> F7` | 10 bytes: a packed u16, the number of `05` packets, checked against the packets received | measured 15 Dec 2026; code |
+
+### The 7-bit packing: groups of eight, first byte carries
+
+| ID | Fact | Tag |
+|---|---|---|
+| K1 | Each group of 8 bytes on the wire is **one high-bit carrier followed by seven payload bytes**, the carrier holding bit 7 of each of the next seven, **most significant first**: carrier bit 6 belongs to the first payload byte, bit 0 to the seventh. 80 packed bytes → 70 data bytes | measured 15 Dec 2026 |
+| K2 | This is **not** the eighth-byte-carries scheme used by several other makers. The firmware file itself (F4 above) uses a third scheme again — a continuous MSB-first bitstream — so this device uses two different packings in two places | measured 15 Dec 2026 |
+
+**How the packing was settled**: by a test the data could fail. Under the eighth-byte scheme **no** checksum form
+held for a single packet; under the first-byte scheme a complemented sum held for **all twelve** packets across two
+captures.
+
+**A sum cannot settle the carrier's bit order**, because moving high bits between the bytes of one group leaves
+their sum unchanged. Three tests that can, all from captures of a unit holding drum kits, patterns and a setup:
+
+- **Text** never carries bit 7. Of 1,110 letters in runs of letters, MSB-first gives **0** a high bit; LSB-first
+  gives 177.
+- **Packet numbers** run 0 to 80 in order under MSB-first, against 0–11, then 140, 141, 158, 42… under LSB-first.
+- **Block indices** form clean runs (0–5, 228–233, 700–731…).
+
+### Inside a 70-byte packet
+
+| ID | Byte | Field | Tag |
+|---|---|---|---|
+| S1 | 0–1 | **packet number**, u16 little-endian, from 0. The restore refuses a packet whose number isn't its own count of packets so far, so byte 1 is non-zero only from the 257th packet on | code; measured 15 Dec 2026 (byte 1 zero in all 93 packets seen) |
+| S2 | **2** | **checksum**: chosen so all 70 bytes sum to **0xFF** (mod 256) | measured 15 Dec 2026; code |
+| S3 | 3 | zero in all 93 packets seen | measured 15 Dec 2026 |
+| S4 | 4–5 | **flash block index** the dump read the block from, little-endian. **The restore ignores it** and writes packet *n* to flash block *n*, so a restored filesystem is packed into blocks 0 upward wherever the dump found it | measured 15 Dec 2026; code |
+| S5 | 6–69 | the **64 bytes** of that flash block | measured 15 Dec 2026 |
+
+**Which byte is the checksum could not be decided arithmetically.** "Byte 2 is the complement of the sum of the
+rest" and "byte 69 is the complement of the sum of bytes 0–68" are **the same statement** — both reduce to "all 70
+sum to 0xFF" — so the data cannot choose between them. Behaviour does: byte 69 holds steady per packet number across
+every dump, while byte 2 moves to absorb any change; and the restore's check (0xD59C) is on the sum of all 70.
+
+### The restore path
+
+| ID | Step | What the firmware does | Tag |
+|---|---|---|---|
+| P1 | `04` | starts the restore (only in RESTORE mode) and zeroes its two counters (0xD716); reads none of the message's bytes | code |
+| P2 | each `05` | K1-decodes 70 bytes (0xD850); requires all 70 to sum to 0xFF and bytes 0–1 to equal the packets received so far (0xD59C); requires that count to be below the filesystem's block count and writes bytes 6–69 to flash block *count* (0xD7CA) | code |
+| P3 | `06` | K1-decodes a u16 and fails (error 5) unless it equals the packets received (0xD77C) | code |
+| P4 | next power-on | the mount checks every block and file and frees what breaks the rules below (H1–H6, F1–F2) | code |
+
+The **decoded byte layouts** — the filesystem's 64-byte block header, the five file types and each file's fields (setup, pattern, song, drum kit, bass program) — are in [file-formats.md](file-formats.md). The restore writes each packet's 64 data bytes straight into one flash block.
+
+### Restoring, and the trap in it
+
+Power on holding SAVE/COPY; the display reads `RESTORE MIDI`. Send the header, the packets and the end.
+
+| ID | Fact | Tag |
+|---|---|---|
+| R1 | The display **counts each packet** (`restore 1`, `restore 2`, …) and then shows `CLEANUP` with a rising counter before returning to `RESTORE MIDI` | measured 15 Dec 2026 |
+| R2 | Replaying a unit's own dump restores it correctly, verified by reading the value back from the panel after a power cycle | measured 15 Dec 2026 |
+| R3 | **A packet count on the display does not mean the configuration was kept.** A restored file whose checksum (F2) is wrong is counted and cleaned up, and then **silently freed at the next boot** by the mount (F3), leaving the unit with nothing saved | measured 15 Dec 2026; code |
+| R4 | With the file checksum recomputed, an edited setup is accepted **and kept**: a MIDI channel set to a value the unit had never held read back from the panel after a power cycle | measured 15 Dec 2026 |
+| R5 | A restore replaces all user memory: patterns and songs by the manual, and with them the kits and setup, which are files in the same filesystem | documented; inferred (kits, setup) |
+
+**So a configuration can be built off line and written to a unit.** The chain: capture a dump (or start from
+nothing), unpack the packets, reassemble the files, edit or add fields, recompute each file's checksum, put the bytes
+into blocks with valid headers, number the packets from 0, recompute each packet's checksum, repack, and send in
+RESTORE mode with an `06` count that matches. A setup built this way is proven on a unit; a built pattern, song or
+kit has not yet been restored.
+
+**If you try this**: always power cycle and read the result back. Nothing on the wire reports failure — the device
+never replies to any of these three commands — and the display's packet count looks identical either way.
+
+## Firmware update
+
+| ID | Topic | Detail | Tag |
+|---|---|---|---|
+| U1 | Route | hold REC at power-on (B4), then send the `.syx` from a computer (Alesis named MIDI-OX and SysEx Librarian) | reported |
+| U2 | What it writes | the application flash only; patterns and sounds are on other chips | code; inferred |
+| U3 | Safety | the running application ignores command `03`, so only the boot loader can take update blocks | code |
+| U4 | **Risk** | owners on three separate forums (among them [talkbass.com](https://www.talkbass.com/threads/alesis-sr-18-firmware-update-1-02-problem.973524/), [homerecording.com](https://homerecording.com/bbs/threads/sr-18-firmware-update-unit-is-dead.360106/)) report units left stuck or dead after this update, including one who sent it as a rescue to a blank-screen unit, saw every expected message, and stayed bricked | reported |
+| U5 | **Reflash from running mode** | the stock application has no update path, but an **unofficial build with a SysEx monitor can reprogram the application flash over MIDI from normal running mode, and reboot itself** by the watchdog — proven on a unit, writing the app region only ([firmware-v2.07.md](firmware-v2.07.md)) | measured 18 Dec 2026 |
+
+## The flash and the boot loader (read off the unit)
+
+A stock SR-18 has no read command, so this was blank until an unofficial firmware with a SysEx monitor was built
+([firmware-v2.07.md](firmware-v2.07.md)); with its **peek** the flash and the boot loader were read directly off
+the unit. All of the following is our own reverse engineering of the device, not a service manual.
+
+| ID | Item | Detail | Tag |
+|---|---|---|---|
+| D1 | **Two flash devices** | the app and boot loader are on a **banked parallel NOR** mapped into the Blackfin async bank at `0x20000000` (offset *N* reads at `0x20000000 + N`); the user filesystem (setup, patterns, songs, kits) is a **separate serial SPI flash** on chip-select SSEL2 | code; app region proven by peek, measured 18 Dec 2026 |
+| D2 | **The NOR** | AMD/Spansion command set, **32 MB** (`FLASH_BYTES = 0x2000000`) in **32 × 1 MB banks** (`FLASH_NUM_BANKS = 0x20`), active bank selected by a register at `0x20100000`. The boot loader (`0x0`–`0x1FFFF`) and the app (`0x20000`–`0x6FFD0`) are in bank 0; the **factory samples live in the other banks** | code |
+| D3 | **The boot loader** | flash `0x0`–`0x1FFFF` (used to ~`0xADEE`, ~44 KB), the part the update file doesn't carry. Three concatenated Blackfin boot streams: a small loader, the **updater** (code to L1 `0xFFA08000`–`0xFFA0B752`), and a third L1 bank. Holds the RAM test, a **baud menu** (MIDI 31250 up through ~2 Mbaud), the SysEx download and the flash writer | code |
+| D4 | **No firmware-version gate** | the updater asserts a **SysEx update *format* version** (0 or 1) and parses the payload accordingly; there is **no comparison against the installed firmware version**, so the loader does not reject a same-version or modified image | code |
+| D5 | **Flash-write protocol** | **sector erase** `AA→0x555, 55→0x2AA, 80→0x555, AA→0x555, 55→0x2AA, 30→sector` then poll; **page program** (32-byte / 16-word) `AA→0x555, 55→0x2AA, 25→page, (nwords−1)→page, <16 words>, 29→page` then poll. Command cycles go to word offsets `0x555`/`0x2AA` (byte `0x20000AAA`/`0x20000554`). This is the path a reflash drives ([firmware-v2.07.md](firmware-v2.07.md)) | code |
+
+Because the NOR is memory-mapped, the monitor reads any of it — app, boot loader and sample banks — with plain
+peek. **Recovery is unaffected**: an unofficial build writes only the app region, never the boot loader, so the
+hold-REC → `Download Ready` path (U1) always brings a unit back with stock `ld32-app-1.02.syx`.
+
+## Boot-loader diagnostics and power-up modes
+
+The boot loader's three Blackfin boot streams (D3) are three separate DXEs (executables) that load to the same L1
+address, so only one runs: a **first-stage** loader (RAM test, reads the power-up keys), the **updater**
+(`Download`/`Baud`, the firmware download), and a **diagnostics** self-test menu. Which runs is chosen by the key
+combo held at power-up. The first-stage loader reads the panel — the timer-scanned key matrix
+([hardware.md](hardware.md), C4) plus two direct port-F GPIOs (REC = bit `0x200`, footswitch = bits `0xC000`) —
+so these are plain key combos, no case opening.
+
+| ID | Hold at power-up | Mode | Tag |
+|---|---|---|---|
+| M1 | `[1]` + `[2]` + `[3]` | **Diagnostics** self-test menu (`Diags LCD`) | reported ([alesisdrummer.com](https://www.alesisdrummer.com/index.php?topic=9193.0)); matches our firmware read |
+| M2 | `[REC]` | firmware **download** (`DOWNLOAD READY` → `MIDI Baud`; `[INC]` steps the baud rate, a manufacturing option) | reported; code |
+| M3 | `[PLAY]` | **RAM test** (`RAM Test Wait..` → `Passed`/`Failed`) | reported; code (the `RAM Test`/`Wait..`/`Passed`/`Failed` strings) |
+| M4 | `[SYSTEM SETUP]` | application **version** page (`VERSION Vn.nn`, then `SOUNDROM`: `V1.04` reported, `V1.06d` on the unit seen) — the `HIDDEN` page (B3) | reported; code; measured 21 Dec 2026 |
+| M5 | `[SAVE/COPY]` + `[ERASE]` | factory reset (`SYSTEM REINIT`) — (B2) | reported; code |
+| M6 | `[SAVE/COPY]` | MIDI restore (`RESTORE MIDI`) — (B1) | reported; code |
+
+In the Diagnostics menu, `[PLAY]` runs the selected test, `[STOP]` exits it, and `[PAGE UP]`/`[PAGE DOWN]` select
+the next/previous test; exit by power-cycling. The twelve tests — **read independently from the boot-loader image
+(the menu table and each handler) and matching the reported list exactly**:
+
+| ID | Test | What it does |
+|---|---|---|
+| T1 | `LCD` | all LCD segments on |
+| T2 | `LED` | both LEDs on |
+| T3 | `Switch` | press each upper-panel button; names it, `Passed` when all seen |
+| T4 | `Pads` | press each pad; shows pad number + velocity, `Passed` when all seen |
+| T5 | `Footsw` | operate both footswitches (`Count`/`Start`) |
+| T6 | `Jog` | rotate the data dial both ways |
+| T7 | `Audio` | output a tone; `[PAGE]` selects All / MainL / MainR / AuxL / AuxR |
+| T8 | `MIDI` | loop MIDI OUT→IN; `Passed`/`Failed` |
+| T9 | `Flash` | `FLASH Write 100% Passed` (no user data overwritten) |
+| T10 | `EEPROM` | `EEPROM Passed` (no user data overwritten) |
+| T11 | `Board` | `BOARD ID Passed` (checks two internal boards are compatible) |
+| T12 | `Vers.` | `BootVers 1.00` (the boot-loader version) |
+
+Our firmware read gave the same twelve tests, in this order, and the same `BootVers 1.00`; the diagnostics menu
+code is the renderer at runtime `0xFFA0B304`, its table at `0xFF80412C`, and the key-index→name table at
+`0xFFA097C4`. (The exact internal routing that selects a DXE from the key combo is not yet read out; the combos
+above are the observable behaviour.)
+
+## Recovering a sound-ROM sector
+
+The download mode (hold `[REC]` at power-on → `Download Ready`, M2) is **bank-aware**, so it can rewrite any sector
+of the 32 MB flash, not only the application. This is the way back from a **sound-ROM sector write that is
+interrupted**: an unfinished write leaves the sector erased, and the application then asserts at boot on the blank
+sample's header and never reaches its command loop — so an in-application monitor cannot repair it, but the boot
+loader, which runs first, still can.
+
+Send a firmware-update `.syx` (F3–F5) whose blocks carry the sector's correct bytes, each block's **load address
+being that byte's physical NOR offset**. What the updater does with a block (read from the updater code, confirmed
+on a unit):
+
+| ID | Step | Detail | Provenance |
+|---|---|---|---|
+| C1 | Bank select | the updater reads the bank from the load address and writes the bank latch at `0x20100000`, then addresses within the 1 MB window — so a sound-ROM address is written to its own bank, not bank 0 | code |
+| C2 | Sector erase | the per-page writer is called with a **word** address, so its `address & 0xFFFF == 0` erase test is a **128 KB** byte boundary: the 128 KB sector is erased once, by the block at the sector base, and later blocks only program | code; measured 19 Dec 2026 |
+| C3 | Page program | 32-byte pages, `0xFF`-padding a short final page; the write length is the block's own | code |
+| C4 | Checksum | each block's XOR (F5) is re-checked, and on a mismatch the loader prints `download csum!` and **stops** — it never writes a bad block | code; measured |
+
+Three constraints on the `.syx` follow, each of which shows on the unit if broken:
+
+| ID | Rule | Symptom if broken | Provenance |
+|---|---|---|---|
+| C5 | Use the stock **192-image-byte** block size only | a larger block overflows the receive buffer and the counter stays at `Download 0k` | measured 19 Dec 2026 |
+| C6 | No short final block with a zero-padded 7-bit tail | it mis-decodes and fails the checksum (`download csum!`) | measured 19 Dec 2026 |
+| C7 | The checksum is the full **8-bit** XOR (F5), not masked to 7 bits | every block fails the checksum | code |
+
+Because 192 bytes does not divide a 128 KB sector, tile the sector with 192-byte blocks and let the **final block
+overlap** its neighbour so it ends exactly on the sector boundary; the overlap reprograms identical bytes, which is
+idempotent on this NOR. On the unit the write-address counter then climbs to the sector end with no `csum!`;
+power-cycle normally afterwards, and the rebuilt sector reads back byte-identical to its source. **The source must
+be that unit's own bytes** for the sector (from a prior read-back of the same unit) — banks differ between units
+and firmware builds.
+
+## Open questions
+
+| ID | Question |
+|---|---|
+| Q1 | The factory **sample ROM** (the other NOR banks, D2) is read out and its layout decoded, and the **write path is proven** — a 128 KB sound-ROM sector was erased, reprogrammed over MIDI and verified against the unit's own contents ([sound-rom.md](sound-rom.md), "Writing a sample"). Open is installing a **different** sample ≤ its slot and confirming it plays correctly |
+| Q3 | Whether the XR20's release is the same image (no second image is known to exist) |
+| Q4 | Whether a pattern, song or kit built off line restores and plays as built; the layouts are proven only on files the unit wrote |
+| Q5 | The range of bass notes the pattern player accepts: the firmware checks a bass note plus transpose against bounds not yet read |
+| Q6 | Which serial-flash size a unit has (1 MB inferred, [hardware.md](hardware.md)); the MEM FREE page after a restore of known size would tell |
+| Q7 | The effect of a song tempo above 255 BPM, read from code only |

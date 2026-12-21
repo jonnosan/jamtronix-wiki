@@ -1,0 +1,783 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-mu Systems E6400 (EIV Classic family): Documented MIDI · jamtronix wiki</title><meta name="description" content="E-mu Systems E6400 (EIV Classic family): the maker&#x27;s MIDI documents restated, and where the unit differs">
+<link rel="canonical" href="https://wiki.jamtronix.com/e6400/midi-documented/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "E-mu Systems E6400 (EIV Classic family): Documented MIDI", "url": "https://wiki.jamtronix.com/e6400/midi-documented/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "E-mu Systems E6400 (EIV Classic family): the maker's MIDI documents restated, and where the unit differs"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/e-mu-systems/">E-mu Systems</a> › <a href="/e6400/">E6400 (EIV Classic family)</a> › Documented MIDI · last changed 17 Dec 2026 (bbb4e38) · <a id="report" data-title="E6400 (EIV Classic family) Documented MIDI" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/e6400/midi-documented.md">GitHub</a> · <a href="/e6400/midi-documented/index.md">Markdown</a> · <a href="#pages">all E6400 (EIV Classic family) pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="e6400-documented-midi-implementation">E6400: documented MIDI implementation</h1>
+<p>What E-mu document for EOS machines, restated in our own words and checked against the EOS 4.62 receive code. The
+last section lists where the unit behaves differently from, or more specifically than, the documents.</p>
+<h2 id="sources">Sources</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Document</th>
+<th>Covers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="A1" href="#A1">A1</a></td>
+<td>E-mu, <em>Remote Preset Editing via MIDI SysEx</em>, Draft #30 for EOS 4.00 (17 Feb 1999)</td>
+<td>the <code>F0 18 21 dd 55 …</code> editor protocol: device inquiry, parameter edit and request, names, preset dumps, voices, zones, links, multimode map, erase, handshakes, and the parameter ID list. Its device-inquiry table lists the E6400</td>
+</tr>
+<tr>
+<td><a class="rid" id="A2" href="#A2">A2</a></td>
+<td>E-mu, <em>EOS 4.0 operation manual</em></td>
+<td>MIDI modes and channels, MIDI preferences, Magic Load, MIDI Sample Dump, MMC, sequencer sync, SysEx recording</td>
+</tr>
+<tr>
+<td><a class="rid" id="A3" href="#A3">A3</a></td>
+<td>MMA, MIDI 1.0 specification (Sample Dump Standard, MMC, Identity Request)</td>
+<td>the universal messages whose support A2 states</td>
+</tr>
+</tbody>
+</table>
+<p>Full details and links in <a href="/e6400/sources/">Sources</a>. Everything below is documented by these unless a row says
+otherwise; the "4.62" column says whether a receive handler for it exists in EOS 4.62 [code].</p>
+<h2 id="conventions">Conventions</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="V1" href="#V1">V1</a></td>
+<td>E-mu header</td>
+<td><code>F0 18 21 dd</code>: <code>18</code> = E-mu, <code>21</code> = EOS product, <code>dd</code> = the unit's device ID (Master → MIDI, 0–126, default 0) or <code>7F</code> for any unit</td>
+</tr>
+<tr>
+<td><a class="rid" id="V2" href="#V2">V2</a></td>
+<td>14-bit values</td>
+<td>two 7-bit bytes, <strong>LSB first</strong>; negatives are two's complement in 14 bits (−1 = <code>7F 7F</code>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="V3" href="#V3">V3</a></td>
+<td>Editor messages</td>
+<td><code>F0 18 21 dd 55 cc …</code>, <code>cc</code> = command</td>
+</tr>
+<tr>
+<td><a class="rid" id="V4" href="#V4">V4</a></td>
+<td>Device inquiry reply</td>
+<td>family <code>01 04</code>, member <code>06 05</code> = E6400, then the 4-character OS version</td>
+</tr>
+<tr>
+<td><a class="rid" id="V5" href="#V5">V5</a></td>
+<td>SysEx in sequences</td>
+<td>every incoming SysEx is also offered to the sequencer, which can record it</td>
+</tr>
+</tbody>
+</table>
+<h2 id="messages">Messages</h2>
+<h3 id="universal-non-real-time-f0-7e-dd-">Universal non-real-time (<code>F0 7E dd …</code>)</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Message</th>
+<th>Function</th>
+<th>4.62</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="U1" href="#U1">U1</a></td>
+<td><code>F0 7E dd 06 01 F7</code></td>
+<td>Identity Request. Reply <code>F0 7E dd 06 02 18 01 04 06 05 "4.62" F7</code> (model byte <code>06</code> = E6400; the version characters come from the OS header)</td>
+<td>✓</td>
+<td><span class="t t-measured">measured</span> 11 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="U2" href="#U2">U2</a></td>
+<td><code>F0 7E dd 01 ss ss bb pp pp pp ll ll ll aa aa aa cc cc cc tt F7</code></td>
+<td>Sample Dump header: sample number (0–999), bits, period (rate = 10⁹ ÷ period), length, loop start, loop end, loop type (<code>7F</code> = off). Replies WAIT then ACK</td>
+<td>✓</td>
+<td><span class="t t-measured">measured</span> 11 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="U3" href="#U3">U3</a></td>
+<td><code>F0 7E dd 02 kk &lt;120 bytes&gt; cs F7</code></td>
+<td>Sample Dump data packet, checksum = XOR of <code>7E dd 02 kk</code> and the data, masked to 7 bits; each packet ACKed</td>
+<td>✓</td>
+<td><span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U4" href="#U4">U4</a></td>
+<td><code>F0 7E dd 03 ss ss F7</code></td>
+<td>Sample Dump request: the unit sends that sample</td>
+<td>✓</td>
+<td><span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U5" href="#U5">U5</a></td>
+<td><code>F0 7E dd 7C/7D/7E/7F pp F7</code></td>
+<td>WAIT / CANCEL / NAK / ACK</td>
+<td>✓</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="universal-real-time-mmc-f0-7f-dd-06-cc-">Universal real-time: MMC (<code>F0 7F dd 06 cc …</code>)</h3>
+<p>The manual says MMC is always received.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th><code>cc</code></th>
+<th>Function</th>
+<th>4.62</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="M1" href="#M1">M1</a></td>
+<td><code>01</code></td>
+<td>Stop</td>
+<td>✓</td>
+<td><span class="t t-measured">measured</span> 14 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="M2" href="#M2">M2</a></td>
+<td><code>02</code></td>
+<td>Play</td>
+<td>✓</td>
+<td><span class="t t-measured">measured</span> 14 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="M3" href="#M3">M3</a></td>
+<td><code>04</code> / <code>05</code></td>
+<td>Fast Forward / Rewind</td>
+<td>✓</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M4" href="#M4">M4</a></td>
+<td><code>06</code></td>
+<td>Record Strobe: records into the armed track from the start</td>
+<td>✓</td>
+<td><span class="t t-measured">measured</span> 11 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="M5" href="#M5">M5</a></td>
+<td><code>07</code></td>
+<td>Record Exit (acts as Stop)</td>
+<td>✓</td>
+<td><span class="t t-measured">measured</span> 11 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="M6" href="#M6">M6</a></td>
+<td><code>44 06 01 …</code></td>
+<td>Locate: return to zero</td>
+<td>✓ (zero only, see D9)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="editor-protocol-f0-18-21-dd-55-cc-">Editor protocol (<code>F0 18 21 dd 55 cc …</code>)</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th><code>cc</code></th>
+<th>Function</th>
+<th>4.62</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="E1" href="#E1">E1</a></td>
+<td><code>01</code></td>
+<td>Parameter Value Edit: <code>55 01 nn idL idH vL vH … cs</code> (nn = number of id/value pairs; about 280 IDs: preset, voice, zone, link, master, MIDI globals, multimode, selection)</td>
+<td>✓</td>
+<td><span class="t t-measured">measured</span> 11–14 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="E2" href="#E2">E2</a></td>
+<td><code>02</code></td>
+<td>Parameter Value Request <code>55 02 01 idL idH</code> (reply is an <code>01</code>)</td>
+<td>✓</td>
+<td><span class="t t-measured">measured</span> 14 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="E3" href="#E3">E3</a></td>
+<td><code>03</code> / <code>04</code></td>
+<td>parameter min/max/default request / reply</td>
+<td>✓ / reply</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E4" href="#E4">E4</a></td>
+<td><code>05</code>–<code>08</code></td>
+<td>preset name (ASCII) / request / one character / character request</td>
+<td>✓</td>
+<td><span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E5" href="#E5">E5</a></td>
+<td><code>09</code>–<code>0C</code></td>
+<td>sample name / request / one character / character request</td>
+<td>✓</td>
+<td><span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E6" href="#E6">E6</a></td>
+<td><code>0D 01</code>/<code>02</code></td>
+<td>Preset Dump, old format: header (LSB first) then 256-byte packets, checksum = one's complement</td>
+<td>✓</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E7" href="#E7">E7</a></td>
+<td><code>0D 03</code>/<code>04</code></td>
+<td>Preset Dump, new format: header with parameter counts, then 244-byte packets, ACK/NAK <code>7A</code>/<code>79</code></td>
+<td>✓</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E8" href="#E8">E8</a></td>
+<td><code>0E pL pH</code></td>
+<td>Preset Dump Request</td>
+<td>✓</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E9" href="#E9">E9</a></td>
+<td><code>10</code>/<code>11</code>, <code>12</code>/<code>13</code></td>
+<td>preset memory / sample memory request / response</td>
+<td>✓</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E10" href="#E10">E10</a></td>
+<td><code>14</code>/<code>15</code>, <code>1E</code>/<code>1F</code></td>
+<td>configuration request / response</td>
+<td>✓</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E11" href="#E11">E11</a></td>
+<td><code>16</code>–<code>1D</code></td>
+<td>number of voices / links / zones in a preset / zones in a voice: request / response</td>
+<td>✓</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E12" href="#E12">E12</a></td>
+<td><code>20</code>, <code>21</code>, <code>22</code></td>
+<td>new / delete / copy voice</td>
+<td>✓</td>
+<td><code>20</code> <span class="t t-measured">measured</span> 11 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="E13" href="#E13">E13</a></td>
+<td><code>30</code>–<code>34</code></td>
+<td>new sample zone, get multisample, delete zone, combine, expand</td>
+<td>✓</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E14" href="#E14">E14</a></td>
+<td><code>40</code>, <code>41</code>, <code>42</code></td>
+<td>new / delete / copy link</td>
+<td>✓</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E15" href="#E15">E15</a></td>
+<td><code>50</code>, <code>52</code></td>
+<td>sample erase, sample memory defragment</td>
+<td>✓</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E16" href="#E16">E16</a></td>
+<td><code>70</code>, <code>71</code></td>
+<td>preset copy, preset delete</td>
+<td>✓</td>
+<td><span class="t t-measured">measured</span> (<code>70</code>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="E17" href="#E17">E17</a></td>
+<td><code>72</code> / <code>73</code></td>
+<td>Multimode Map Dump / Request: per channel preset, volume, pan, submix as 14-bit pairs; 16 or 32 channels</td>
+<td>✓</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E18" href="#E18">E18</a></td>
+<td><code>74</code>, <code>75</code>, <code>76</code></td>
+<td>erase the RAM bank / all RAM presets / all RAM samples</td>
+<td>✓</td>
+<td><code>74</code> <span class="t t-measured">measured</span> 11 and 14 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="E19" href="#E19">E19</a></td>
+<td><code>79</code>, <code>7A</code></td>
+<td>NAK / ACK (new dump format)</td>
+<td>✓</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E20" href="#E20">E20</a></td>
+<td><code>7B</code></td>
+<td>End Of File</td>
+<td>✓</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E21" href="#E21">E21</a></td>
+<td><code>7C</code></td>
+<td>Wait</td>
+<td><strong>✗</strong> (see D3)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E22" href="#E22">E22</a></td>
+<td><code>7D</code>, <code>7E</code>, <code>7F</code></td>
+<td>Cancel / NAK / ACK</td>
+<td>✓</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="midi-settings-as-sysex-parameters">MIDI settings as SysEx parameters</h3>
+<p>Each Master → MIDI setting is also an editor parameter (E1/E2), stored in the unit's EEPROM.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Setting</th>
+<th>Param ID</th>
+<th>Values</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="G1" href="#G1">G1</a></td>
+<td>Basic Channel</td>
+<td>198</td>
+<td>0–15 (0–31 with the MIDI option card)</td>
+<td><span class="t t-documented">documented</span>, <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G2" href="#G2">G2</a></td>
+<td>MIDI Mode</td>
+<td>199</td>
+<td>0 omni, 1 poly, 2 multi</td>
+<td><span class="t t-documented">documented</span>, <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G3" href="#G3">G3</a></td>
+<td>Pitch / Mod / Pressure / Pedal control</td>
+<td>201–204</td>
+<td>−1 off, 0–31 = CC 0–31, 32 = pitch wheel, 33 = channel pressure</td>
+<td><span class="t t-documented">documented</span>, <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G4" href="#G4">G4</a></td>
+<td>Switch 1 / Switch 2 / Thumb switch control</td>
+<td>205–207</td>
+<td>−1 off, 0–33 = CC 64–97</td>
+<td><span class="t t-documented">documented</span>, <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G5" href="#G5">G5</a></td>
+<td>MIDI A–H control</td>
+<td>208–215</td>
+<td>as G3</td>
+<td><span class="t t-documented">documented</span>, <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G6" href="#G6">G6</a></td>
+<td>Velocity Curve</td>
+<td>216</td>
+<td>0 = linear (see D7)</td>
+<td><span class="t t-documented">documented</span>, <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G7" href="#G7">G7</a></td>
+<td>Volume Sensitivity</td>
+<td>217</td>
+<td>0–31</td>
+<td><span class="t t-documented">documented</span>, <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G8" href="#G8">G8</a></td>
+<td>CC 7 Curve</td>
+<td>218</td>
+<td>0 linear, 1 squared, 2 logarithmic</td>
+<td><span class="t t-documented">documented</span>, <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G9" href="#G9">G9</a></td>
+<td>Global Pedal Override</td>
+<td>219</td>
+<td>0/1</td>
+<td><span class="t t-documented">documented</span>, <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G10" href="#G10">G10</a></td>
+<td>Receive / Send Program Change</td>
+<td>220 / 221</td>
+<td>0/1</td>
+<td><span class="t t-documented">documented</span>, <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G11" href="#G11">G11</a></td>
+<td>Magic Load Preset</td>
+<td>222</td>
+<td>0 off, 1–128 = preset 000–127</td>
+<td><span class="t t-documented">documented</span>, <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G12" href="#G12">G12</a></td>
+<td>Multimode channel select / preset / volume / pan / submix</td>
+<td>246 / 247 / 248 / 249 / 250</td>
+<td>submix −1 = the voice's own routing, 0 Main, 1–3 Sub 1–3</td>
+<td><span class="t t-documented">documented</span>, <span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>The device ID, MIDI Clock Out, Clock Source and the MMC ID have no parameter ID; they are set on the panel [code].</p>
+<h3 id="channel-and-system-messages">Channel and system messages</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Message</th>
+<th>Function</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="C1" href="#C1">C1</a></td>
+<td>Note on/off</td>
+<td>to the voices (and the arpeggiator and the sequencer's recorder)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C2" href="#C2">C2</a></td>
+<td>CC 7, CC 10</td>
+<td>channel volume, pan</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C3" href="#C3">C3</a></td>
+<td>Assignable controllers</td>
+<td>Pitch, Mod, Pressure, Pedal and MIDI A–P slots map CCs (or bend / pressure) to modulation sources</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C4" href="#C4">C4</a></td>
+<td>Program change</td>
+<td>selects a preset (per channel in multi mode); <strong>Magic Load</strong>: a program change equal to the Magic Load number, then a second one, loads that bank number from the current drive and folder</td>
+<td><span class="t t-documented">documented</span>, <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C5" href="#C5">C5</a></td>
+<td>Program change out</td>
+<td>with Send Program Change on: bank select then program change</td>
+<td><span class="t t-documented">documented</span>, <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C6" href="#C6">C6</a></td>
+<td>F8 clock in</td>
+<td>the sequencer follows it when Clock Source is external</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C7" href="#C7">C7</a></td>
+<td>F8 clock out</td>
+<td>when MIDI Clock Out is on</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C8" href="#C8">C8</a></td>
+<td>FA / FB / FC</td>
+<td>start / continue / stop the sequencer</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C9" href="#C9">C9</a></td>
+<td>MMC out</td>
+<td>from Sequencer → Setup → Transport with Destination = MMC</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="messages-the-unit-sends-when-asked-from-the-panel">Messages the unit sends when asked from the panel</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Message</th>
+<th>When</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="O1" href="#O1">O1</a></td>
+<td>Preset Dump (E6) of the current preset</td>
+<td>Preset Manage → Utils → Dump…: sent at once, no dialog. A flash preset is refused</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-measured">measured</span> 17 Dec 2026 (no dialog); <span class="t t-code">code</span> (flash)</td>
+</tr>
+<tr>
+<td><a class="rid" id="O2" href="#O2">O2</a></td>
+<td>MIDI Sample Dump of a sample</td>
+<td>Sample Manage → Utils → Dump…: a dialog first. <strong>Direction may stand on Receive</strong>, where F6 waits for a sample to replace the chosen one; set it to Transmit</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-measured">measured</span> 17 Dec 2026 (the dialog)</td>
+</tr>
+<tr>
+<td><a class="rid" id="O3" href="#O3">O3</a></td>
+<td>SysEx recorded in a sequence</td>
+<td>when the sequence plays</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="where-the-unit-differs-from-the-documents">Where the unit differs from the documents</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Topic</th>
+<th>What EOS 4.62 actually does</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="D1" href="#D1">D1</a></td>
+<td>Parameter reply</td>
+<td>a Parameter Value Request is answered as <code>F0 18 21 dd 55 01 02 idL idH vL vH 7F F7</code>, 13 bytes, in 9–15 ms. IDs above 270 (and 500, 1000, 8191, 16383) get no reply</td>
+<td><span class="t t-measured">measured</span> 14 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="D2" href="#D2">D2</a></td>
+<td>Parameter Value Edit checksum</td>
+<td>not verified: the handler only checks that exactly one byte sits before <code>F7</code> (send <code>7F</code>). One message can carry several id/value pairs</td>
+<td><span class="t t-code">code</span> (handler 0xEDBF8)</td>
+</tr>
+<tr>
+<td><a class="rid" id="D3" href="#D3">D3</a></td>
+<td><code>7C</code> Wait</td>
+<td>documented, but not in 4.62's receive switch</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D4" href="#D4">D4</a></td>
+<td>Out-of-range values</td>
+<td>most numeric parameters clamp to the nearer end of their range; choice parameters (filter type, cord source and destination) ignore a value that isn't one of theirs; ids 22–37 read 0</td>
+<td><span class="t t-measured">measured</span> 14 Dec 2026 (ids 0–182)</td>
+</tr>
+<tr>
+<td><a class="rid" id="D5" href="#D5">D5</a></td>
+<td>Selections</td>
+<td>preset, voice and zone selections (223, 225, 226) are not checked: a preset, voice or zone that doesn't exist is simply selected and reads back as set. Selecting a preset also selects voice 0 and clears the zone, link and group selections</td>
+<td><span class="t t-measured">measured</span> 14 Dec 2026; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D6" href="#D6">D6</a></td>
+<td>Multimode channel select (246)</td>
+<td><strong>1-based</strong>: a set of 0 reads back as 1</td>
+<td><span class="t t-measured">measured</span> 12 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="D7" href="#D7">D7</a></td>
+<td>Velocity curves</td>
+<td>24 curves (0–23), not the 13 the document lists</td>
+<td><span class="t t-code">code</span> (tables at 0x12BDD6)</td>
+</tr>
+<tr>
+<td><a class="rid" id="D8" href="#D8">D8</a></td>
+<td>Parameter 200</td>
+<td>listed as "not used"; it addresses the same variable as 245, the master effects' multimode control channel</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D9" href="#D9">D9</a></td>
+<td>MMC</td>
+<td>Deferred Play (<code>03</code>) and MTC full frames are ignored. Locate acts only on a zero target (return to zero). Record Strobe arms only when stopped or armed; within 200 ms of a Play it stops first. Only the first command in a message is used</td>
+<td><span class="t t-code">code</span> (0x112C3C)</td>
+</tr>
+<tr>
+<td><a class="rid" id="D10" href="#D10">D10</a></td>
+<td>MMC sent</td>
+<td>Stop <code>01</code>, Play <code>02</code>, FF/Rewind <code>04</code>/<code>05</code>, punch in/out <code>06</code>/<code>07</code>, Pause <code>09</code> then Record Pause <code>08</code>, return to zero <code>44 06 01 00 00 00 00 00</code> (then <code>03</code> if playing), and track arm states <code>40 05 4F 03 b0 b1 b2</code> (Write to Record-Ready Tracks)</td>
+<td><span class="t t-code">code</span> (0x112552–0x112A00)</td>
+</tr>
+<tr>
+<td><a class="rid" id="D11" href="#D11">D11</a></td>
+<td>Start / Stop / Continue / SPP out</td>
+<td><strong>never sent</strong>, even with MIDI Clock Out on. FA and FB start the sequencer on internal clock too, so Start/Stop can be used while the unit keeps its own tempo</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 13–14 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="D12" href="#D12">D12</a></td>
+<td>Song Position Pointer in</td>
+<td>parsed, then ignored (empty handler 0x111B14)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D13" href="#D13">D13</a></td>
+<td>MTC</td>
+<td>quarter frames ignored; the full-frame handler is empty</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D14" href="#D14">D14</a></td>
+<td>Song Select (F3)</td>
+<td>selects that sequence</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D15" href="#D15">D15</a></td>
+<td>Poly aftertouch</td>
+<td>ignored</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D16" href="#D16">D16</a></td>
+<td>Pitch bend</td>
+<td>8-bit resolution (MSB plus the top bit of the LSB)</td>
+<td><span class="t t-code">code</span> (0x111516)</td>
+</tr>
+<tr>
+<td><a class="rid" id="D17" href="#D17">D17</a></td>
+<td>CCs</td>
+<td>CC 32 = the channel's bank (preset = bank × 128 + program, if the bank exists); <strong>CC 79 = the channel's submix</strong>; footswitches on CC 64–66 by default; CC 120 All Sound Off; CC 121 and 123 only in poly/multi; <strong>CC 124–127 act as All Notes Off</strong> without changing mode; CC 122 (Local) ignored</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D18" href="#D18">D18</a></td>
+<td>Stop releases</td>
+<td>on MMC Stop or FC the unit sends <code>Bn 40 00</code> and <code>Bn 41 00</code> on all 16 channels within 4 ms, nothing else</td>
+<td><span class="t t-measured">measured</span> 14 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="D19" href="#D19">D19</a></td>
+<td>Interrupted SysEx</td>
+<td>a SysEx interrupted by a channel status byte is dropped</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D20" href="#D20">D20</a></td>
+<td>SysEx queue</td>
+<td>incoming E-mu SysEx goes through a 1 KB queue handled from the main idle loop; a message that doesn't fit is dropped, so a fast stream of edits loses most of them. Read each edit back. While sampling is armed or recording, the queue isn't serviced at all</td>
+<td><span class="t t-measured">measured</span> 11 Dec 2026; <span class="t t-code">code</span> (queue 0xF46206, loop 0x1010A2)</td>
+</tr>
+<tr>
+<td><a class="rid" id="D21" href="#D21">D21</a></td>
+<td>Reply ring</td>
+<td>the MIDI transmit ring is 4 KB per port and overflows rather than waiting: wait for each reply before asking for the next</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D22" href="#D22">D22</a></td>
+<td>Unhandled universal sub-IDs</td>
+<td>anything else under <code>7E</code> (e.g. <code>05</code> loop points, <code>07</code> File Dump) cancels a sample dump in progress</td>
+<td><span class="t t-code">code</span> (0x120C14)</td>
+</tr>
+<tr>
+<td><a class="rid" id="D23" href="#D23">D23</a></td>
+<td>Sample Dump receive</td>
+<td>accepted at any time, no receive screen needed; stored as 16-bit mono; ≤14 bits → 2 bytes per word, 15–21 → 3, more → 4. <strong>Stored one word late</strong>: stored frame i + 1 = sent frame i, so frames 0 and 1 read back as 0 and the last sent frame is lost (send the data one word early, with padding, to land it in place); loop points are stored as sent; the rate is stored from the period in whole nanoseconds (44,100 Hz → 44,099)</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 11 and 17 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="D24" href="#D24">D24</a></td>
+<td>Sample Dump send</td>
+<td>packets carry channel byte <code>00</code>, not the device ID; 16-bit words as offset binary in 3 bytes; <strong>while sending, the unit ignores all incoming MIDI</strong> (ACK, NAK, WAIT, CANCEL, new requests): it sends the header, waits about 3.5 s, then a 40-word packet every 0.2055 s on its own timer, about 195 frames/s, about 4 minutes per second of audio</td>
+<td><span class="t t-measured">measured</span> 11 and 14 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="D25" href="#D25">D25</a></td>
+<td>Dump contents</td>
+<td>a dump is the sample as stored in sound memory, word for word: a 4,410-frame sample received by Sample Dump (so stored as 4,412 frames, D23) came back by dump as 4,412 frames identical to a direct read of sound memory on <a href="/e6400/eos-4.63/">EOS 4.63</a>, with the same rate and loop. A 1.0 s take is dumped as 48,001 frames (its stored length [inferred])</td>
+<td><span class="t t-measured">measured</span> 14 and 17 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="D26" href="#D26">D26</a></td>
+<td>Sampled rate</td>
+<td>takes from the sample inputs are 48 kHz (period 20,833 ns)</td>
+<td><span class="t t-measured">measured</span> 14 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="D27" href="#D27">D27</a></td>
+<td>Dump while sampling screen is up</td>
+<td><strong>don't</strong>: the dump reads sample RAM through the sound chip's host port, which the Create Sample screen's live meters also use, so data comes back as noise or live input under correct headers (the stored sample is unharmed). Dumps from other screens are bit-exact</td>
+<td><span class="t t-measured">measured</span> 11 Dec 2026; <span class="t t-code">code</span> (0x10E17C)</td>
+</tr>
+<tr>
+<td><a class="rid" id="D28" href="#D28">D28</a></td>
+<td>Armed on a MIDI note</td>
+<td>when a take is armed to trigger on a MIDI note (Create Sample → Key), the unit answers nothing (identity, editor, panel, dump) and ignores other notes until that note (default C4 = note 72, channel 1) arrives</td>
+<td><span class="t t-measured">measured</span> 12 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="D29" href="#D29">D29</a></td>
+<td>Names of empty slots</td>
+<td>a preset name request for a missing preset answers "Empty Preset"; for a missing sample "Empty Sample"; preset 0 of an erased bank is "Untitled Preset". There is always a reply</td>
+<td><span class="t t-measured">measured</span> 14 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="D30" href="#D30">D30</a></td>
+<td>Erase timing</td>
+<td>after Erase RAM Bank (<code>74</code>) the unit answers again about 3 s later</td>
+<td><span class="t t-measured">measured</span> 14 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="D31" href="#D31">D31</a></td>
+<td>Identity to another ID</td>
+<td>an Identity Request to a device ID other than the unit's own (or <code>7F</code>) gets no reply</td>
+<td><span class="t t-measured">measured</span> 14 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="D32" href="#D32">D32</a></td>
+<td>Arpeggiator out</td>
+<td>arpeggiated notes go out at a fixed velocity of 110, in the order the notes were played</td>
+<td><span class="t t-code">code</span> (0x12A05C)</td>
+</tr>
+<tr>
+<td><a class="rid" id="D33" href="#D33">D33</a></td>
+<td>Sequencer out</td>
+<td>every channel event a sequence plays also goes to MIDI OUT (running status, resent after 1 s); there is no per-track destination</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table><h2 id="pages">E6400 (EIV Classic family) pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/e6400/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><b>Documented MIDI</b></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/e6400/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>19 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/e6400/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/e6400/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/e6400/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>16 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/e6400/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/e6400/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>19 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/e6400/eos-4.63/">EOS 4.63: a patched Classic EOS with a SysEx monitor</a></td><td>a page of its own</td><td>17 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

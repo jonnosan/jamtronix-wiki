@@ -1,0 +1,334 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elektron Octatrack: Documented MIDI · jamtronix wiki</title><meta name="description" content="Elektron Octatrack: the maker&#x27;s MIDI documents restated, and where the unit differs">
+<link rel="canonical" href="https://wiki.jamtronix.com/octatrack/midi-documented/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Elektron Octatrack: Documented MIDI", "url": "https://wiki.jamtronix.com/octatrack/midi-documented/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-20", "description": "Elektron Octatrack: the maker's MIDI documents restated, and where the unit differs"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/elektron/">Elektron</a> › <a href="/octatrack/">Octatrack</a> › Documented MIDI · last changed 20 Dec 2026 (38b5dc3) · <a id="report" data-title="Octatrack Documented MIDI" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/octatrack/midi-documented.md">GitHub</a> · <a href="/octatrack/midi-documented/index.md">Markdown</a> · <a href="#pages">all Octatrack pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="elektron-octatrack-documented-midi-implementation">Elektron Octatrack: documented MIDI implementation</h1>
+<p>What Elektron's manual documents, restated in our own words. Nothing here was tried on a unit.</p>
+<h2 id="sources">Sources</h2>
+<p>The Octatrack DPS-1 user manual for OS 1.40A, chiefly the MIDI menus, the note mapping and the controller appendix
+(details in <a href="/octatrack/sources/">Sources</a>). The manual has no MKII-specific content.</p>
+<h2 id="conventions">Conventions</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="C1" href="#C1">C1</a></td>
+<td>Ports</td>
+<td>5-pin DIN IN, OUT and THRU. USB is for disk mode only: no USB MIDI, and no OS upgrade over USB</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C2" href="#C2">C2</a></td>
+<td>Audio-track channels</td>
+<td>a trig channel per audio track (or OFF), plus an <strong>auto channel</strong> that always addresses the active track</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C3" href="#C3">C3</a></td>
+<td>MIDI-track channels</td>
+<td>each of the 8 MIDI tracks sends on its own channel (NOTE SETUP &gt; CHAN); where an audio and a MIDI track share a channel, each blocks the other</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C4" href="#C4">C4</a></td>
+<td>Turbo</td>
+<td>Elektron's TurboMIDI, up to 10× speed, only with other Turbo-capable Elektron gear</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="messages">Messages</h2>
+<h3 id="notes-in-audio-tracks-audio-note-in-map">Notes in (audio tracks; AUDIO NOTE IN map)</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Map</th>
+<th>Notes</th>
+<th>Function</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="N1" href="#N1">N1</a></td>
+<td>STANDARD</td>
+<td>24–31</td>
+<td>play audio tracks 1–8</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N2" href="#N2">N2</a></td>
+<td>STANDARD</td>
+<td>33, 34, 35</td>
+<td>sequencer stop, start, restart</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N3" href="#N3">N3</a></td>
+<td>STANDARD</td>
+<td>36–43</td>
+<td>trigger the samples of tracks 1–8</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N4" href="#N4">N4</a></td>
+<td>STANDARD</td>
+<td>48–55</td>
+<td>play MIDI tracks 1–8</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N5" href="#N5">N5</a></td>
+<td>STANDARD</td>
+<td>60–71</td>
+<td>recorder controls: combo, input and source recording, pickup play/stop, multiply, mute/cue the active track, active track up/down, sequencer sync</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N6" href="#N6">N6</a></td>
+<td>STANDARD</td>
+<td>72–96</td>
+<td>active track pitch −12…+12</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N7" href="#N7">N7</a></td>
+<td>CHROMATIC</td>
+<td>72–96</td>
+<td>pitch −12…+12</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N8" href="#N8">N8</a></td>
+<td>SLOTS / SLICES</td>
+<td>0–127 / 12–75</td>
+<td>sample slots 1–128 / slices 1–64</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N9" href="#N9">N9</a></td>
+<td>QUICK MUTE</td>
+<td>12–19 / 20–27</td>
+<td>mute audio / MIDI tracks 1–8</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N10" href="#N10">N10</a></td>
+<td>DELAY CONTROL</td>
+<td>12–27 or 36–51</td>
+<td>echo-freeze delay time and track</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="controllers-audio-tracks">Controllers (audio tracks)</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>CC</th>
+<th>Function</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="K1" href="#K1">K1</a></td>
+<td>7, 8</td>
+<td>track level, balance (received)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K2" href="#K2">K2</a></td>
+<td>16–21</td>
+<td>playback parameters 1–6</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K3" href="#K3">K3</a></td>
+<td>22–26</td>
+<td>amp attack, hold, release, volume, balance</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K4" href="#K4">K4</a></td>
+<td>28–33</td>
+<td>LFO speeds 1–3, depths 1–3</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K5" href="#K5">K5</a></td>
+<td>34–39, 40–45</td>
+<td>FX1 and FX2 parameters 1–6</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K6" href="#K6">K6</a></td>
+<td>46, 47, 48</td>
+<td>track level, cue level, crossfader</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K7" href="#K7">K7</a></td>
+<td>49, 50, 51</td>
+<td>track mute, solo, cue (0 off, 1–127 on)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K8" href="#K8">K8</a></td>
+<td>52, 53, 54</td>
+<td>track arm, recorder arm, all arm</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K9" href="#K9">K9</a></td>
+<td>55, 56</td>
+<td>scene A, scene B select</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K10" href="#K10">K10</a></td>
+<td>57, 58</td>
+<td>pickup source AB / CD level (received)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K11" href="#K11">K11</a></td>
+<td>59, 60</td>
+<td>note on / off, value = note (received)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K12" href="#K12">K12</a></td>
+<td>61</td>
+<td>send request: 0 = dump every audio CC (received)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K13" href="#K13">K13</a></td>
+<td>112–119, 120–127</td>
+<td>MIDI tracks 1–8 mute, solo</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<p>In MIDI mode the auto channel uses a separate receive map (note, velocity, length, arpeggiator, MIDI LFO, pitch bend,
+aftertouch, the track's CC slots), unless CC DIRECT CONNECT passes CCs straight to MIDI OUT (<span class="t t-documented">documented</span>).</p>
+<h3 id="program-change">Program change</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Message</th>
+<th>Function</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="P1" href="#P1">P1</a></td>
+<td>Program change out</td>
+<td>sent when the active pattern changes; channel AUTO or 1–16</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P2" href="#P2">P2</a></td>
+<td>Program change in</td>
+<td>selects the pattern; channel AUTO or 1–16</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P3" href="#P3">P3</a></td>
+<td>Bank MSB, program, sub-bank LSB per MIDI track</td>
+<td>sent when a pattern linked to another part becomes active</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="sync">Sync</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Message</th>
+<th>Function</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="R1" href="#R1">R1</a></td>
+<td>Clock</td>
+<td>send and receive, each switchable</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R2" href="#R2">R2</a></td>
+<td>Start, Stop, Continue, Song Position Pointer</td>
+<td>send and receive, each switchable; the arranger sends and receives SPP</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R3" href="#R3">R3</a></td>
+<td>Clock follow</td>
+<td>with clock and transport receive on, waits up to 16 s for clock after a start (a pre-roll)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="sysex">SysEx</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Message</th>
+<th>Function</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="X1" href="#X1">X1</a></td>
+<td>OS transfer</td>
+<td>received in the startup menu's MIDI UPGRADE; sent by SEND UPGRADE (<a href="/octatrack/boot-and-firmware/">Boot and firmware</a>)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<p>No other SysEx, and no pattern, project or sample dump over MIDI, is documented.</p>
+<h2 id="where-the-unit-differs-from-the-documents">Where the unit differs from the documents</h2>
+<p>Nothing measured by us.</p><h2 id="pages">Octatrack pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/octatrack/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><b>Documented MIDI</b></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/octatrack/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/octatrack/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/octatrack/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/octatrack/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/octatrack/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/octatrack/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>20 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

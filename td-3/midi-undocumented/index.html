@@ -1,0 +1,458 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Behringer TD-3: Undocumented MIDI · jamtronix wiki</title><meta name="description" content="Behringer TD-3: what the firmware accepts or sends beyond the documents">
+<link rel="canonical" href="https://wiki.jamtronix.com/td-3/midi-undocumented/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Behringer TD-3: Undocumented MIDI", "url": "https://wiki.jamtronix.com/td-3/midi-undocumented/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "Behringer TD-3: what the firmware accepts or sends beyond the documents"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/behringer/">Behringer</a> › <a href="/td-3/">TD-3</a> › Undocumented MIDI · last changed 17 Dec 2026 (6c283e5) · <a id="report" data-title="TD-3 Undocumented MIDI" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/td-3/midi-undocumented.md">GitHub</a> · <a href="/td-3/midi-undocumented/index.md">Markdown</a> · <a href="#pages">all TD-3 pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="behringer-td-3-undocumented-midi">Behringer TD-3: undocumented MIDI</h1>
+<p>Everything the firmware accepts or sends that no maker's document for this device describes.</p>
+<h2 id="summary">Summary</h2>
+<p>Behringer documents no SysEx for the TD-3, but its editor app uses one, and the community had already published
+most of the everyday commands (identity, version, settings, pattern read and write), chiefly in
+<a href="https://303patterns.com/td3-midi.html">303patterns.com's "TD-3 MIDI"</a> and <a href="https://github.com/utajum/SynthHUB">utajum/SynthHUB</a>. Reading the firmware's receive dispatch gives <strong>every</strong> command byte it accepts, which adds:</p>
+<ul>
+<li><strong><code>58</code>: overwrite all 64 patterns with random ones</strong>, with no confirmation;</li>
+<li><strong><code>03 10</code> + <code>0D</code>: a pitch-CV calibration mode</strong>, nudging five calibration points live and saving them;</li>
+<li><strong><code>02</code>: an operation-mode query</strong>, and <code>03</code> as the matching mode switch, with <strong><code>03 30</code> (the firmware loader)
+  accepted under any Behringer model ID</strong>;</li>
+<li>test-mode LED patterns and a GPIO check, a DIN loop-back test, and a factory-jig command;</li>
+<li>the exact rules: <strong>replies go to USB only</strong>; a wrong header or value is answered <code>01 00 01</code>, an unknown command not
+  at all.</li>
+</ul>
+<p>On the MIDI side it adds an undocumented <strong>omni switch</strong> (CC 124/125), a <strong>CC 74</strong> (1.3.7 only) that drives a second PWM
+output on one hardware variant, and the USB–DIN bridging. All of the SysEx below is from the 1.3.7 code; 1.2.6 accepts the
+same command bytes.</p>
+<h2 id="messages">Messages</h2>
+<h3 id="frame-and-conventions">Frame and conventions</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="F1" href="#F1">F1</a></td>
+<td>Header</td>
+<td><code>F0 00 20 32 00 01 0A &lt;cmd&gt; … F7</code>: Behringer, model <code>00 01 0A</code>, <strong>no device-ID byte</strong>, no checksum</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F2" href="#F2">F2</a></td>
+<td>Model check</td>
+<td>most commands need all seven header bytes; <strong><code>03</code>, <code>70</code>, <code>79</code>, <code>7A</code>, <code>7B</code> and <code>7C</code> check only <code>F0 00 20 32</code></strong>, so they act whatever model bytes follow (this is how Poly Chain works across models)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F3" href="#F3">F3</a></td>
+<td>Replies</td>
+<td><strong>sent on USB only</strong>. A command arriving on DIN is acted on but answered nowhere (the Poly Chain messages excepted, which go out of DIN). SysEx on DIN is ignored while the sequencer runs, in TIME MODE and in calibration mode; on USB it isn't</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F4" href="#F4">F4</a></td>
+<td>Acknowledge</td>
+<td><code>01 00 &lt;status&gt;</code>: <code>00</code> done, <code>01</code> refused. Sent for a SysEx with another header (a Universal Identity Request, for instance) and for an out-of-range value. An unknown command byte under the right header gets <strong>no reply</strong></td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="F5" href="#F5">F5</a></td>
+<td>8-bit data</td>
+<td>sent as two bytes, high nibble first (pattern data)</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F6" href="#F6">F6</a></td>
+<td>Storage</td>
+<td>settings and patterns live in an I2C serial EEPROM; settings writes go to it at once</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="sysex-commands">SysEx commands</h3>
+<p>"Published before" marks commands already in the community write-ups (<a href="https://303patterns.com/td3-midi.html">303patterns.com</a>, <a href="https://github.com/utajum/SynthHUB">utajum/SynthHUB</a> and the editors listed in <a href="/td-3/sources/">Sources</a>); the rest are first described here.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Send</th>
+<th>What it does</th>
+<th>Kind</th>
+<th>Published before</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="T1" href="#T1">T1</a></td>
+<td><code>04</code></td>
+<td>reply <code>05 "P0DTD" 00</code> (the model code)</td>
+<td>read</td>
+<td>yes</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T2" href="#T2">T2</a></td>
+<td><code>06</code></td>
+<td>reply <code>07 "TD-3" 00</code></td>
+<td>read</td>
+<td>yes</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T3" href="#T3">T3</a></td>
+<td><code>08 xx</code></td>
+<td>reply <code>09 00 &lt;major&gt; &lt;minor&gt; &lt;revision&gt;</code>; the version is a constant and the second byte isn't checked</td>
+<td>read</td>
+<td>yes</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T4" href="#T4">T4</a></td>
+<td><code>75</code></td>
+<td>reply <code>76</code> + ten bytes: out-channel, in-channel, transpose, bend range, key priority, multi-trigger, trigger polarity, trigger rate, clock source (0 INT, 1 DIN, 2 USB, 3 TRIG), accent threshold</td>
+<td>read</td>
+<td>yes (<a href="https://303patterns.com/td3-midi.html">that write-up</a>'s tables disagree with each other on which channel byte is which)</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span>: a unit set to receive on channel 3 <span class="t t-reported">reported</span> <code>02</code> in the second byte</td>
+</tr>
+<tr>
+<td><a class="rid" id="T5" href="#T5">T5</a></td>
+<td><code>02</code></td>
+<td>reply <code>03 &lt;mode&gt;</code>: <code>00</code> normal, <code>10</code> calibration, <code>20</code> Poly Chain master, <code>21</code> member. Reads <code>00</code> while a Poly Chain is still being set up</td>
+<td>read</td>
+<td><strong>no</strong></td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> (<code>00</code>, and <code>10</code> in calibration)</td>
+</tr>
+<tr>
+<td><a class="rid" id="T6" href="#T6">T6</a></td>
+<td><code>0E xx &lt;out 0–15&gt; &lt;in 0–16&gt;</code>, <code>0F &lt;0–24&gt;</code>, <code>11 &lt;0–12&gt;</code>, <code>12 &lt;0–2&gt;</code>, <code>14 &lt;0–2&gt;</code>, <code>19 &lt;0–1&gt;</code>, <code>1A &lt;0–3&gt;</code>, <code>1B &lt;0–3&gt;</code>, <code>1C &lt;v&gt;</code></td>
+<td>set the channels (in-channel 16 = omni), transpose, bend range, key priority, multi-trigger, trigger polarity, trigger rate, clock source, accent threshold. Each is written to the EEPROM at once; out-of-range values get status 1. Command bytes <code>05</code>, <code>07</code>, <code>09</code>–<code>0C</code>, <code>10</code>, <code>13</code>, <code>15</code>–<code>18</code> are ignored</td>
+<td>write, persistent</td>
+<td>yes (<a href="https://303patterns.com/td3-midi.html">one write-up</a> gives 48 PPQ as <code>08</code>, which is out of range)</td>
+<td><span class="t t-code">code</span>; <code>1B</code> <span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T7" href="#T7">T7</a></td>
+<td><code>7D</code></td>
+<td>settings to factory defaults: channels 1/1, no transpose, <strong>bend range 2</strong>, priority 2, multi-trigger off, polarity 1, <strong>accent threshold 0x60</strong>, trigger rate 24 PPQ, clock INT. Patterns are kept</td>
+<td>write, persistent</td>
+<td>yes (SynthTribe's tables, in <a href="https://github.com/utajum/SynthHUB">utajum/SynthHUB</a>, give a bend default of 12, which the code contradicts)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T8" href="#T8">T8</a></td>
+<td><code>77 &lt;group 0–3&gt; &lt;pattern 0–15&gt;</code></td>
+<td><strong>USB only.</strong> Reply <code>78 &lt;group&gt; &lt;pattern&gt;</code> + 56 bytes as 112 nibbles (123 bytes); patterns 0–7 are A, 8–15 B. Read into a separate transfer buffer: the selected pattern and the one being edited aren't touched</td>
+<td>read</td>
+<td>yes</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> (all 64)</td>
+</tr>
+<tr>
+<td><a class="rid" id="T9" href="#T9">T9</a></td>
+<td><code>78 &lt;group&gt; &lt;pattern&gt;</code> + 112 nibbles</td>
+<td><strong>USB only.</strong> Writes the pattern</td>
+<td>write, persistent</td>
+<td>yes</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> (written and read back identical)</td>
+</tr>
+<tr>
+<td><a class="rid" id="T10" href="#T10">T10</a></td>
+<td><strong><code>58</code></strong></td>
+<td><strong>overwrites all 64 patterns</strong> with <strong>random</strong> ones, made by the same generators as the panel's RAND, with a different recipe for each group; no confirmation. The same routine runs at switch-on if the settings memory is blank</td>
+<td><strong>destructive</strong></td>
+<td><strong>no</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T11" href="#T11">T11</a></td>
+<td><code>50 01</code> / <code>50 00</code></td>
+<td>test mode on / off (see "Test mode" below)</td>
+<td>state</td>
+<td>yes</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T12" href="#T12">T12</a></td>
+<td><code>50 02</code> … <code>50 06</code></td>
+<td>test mode only: <code>02</code> and <code>03</code> light <strong>all LEDs</strong> and <strong>none</strong> (entries 24 and 25 of a 26-entry LED table; <code>02</code> also blinks one LED); <code>04</code>, received on DIN, sends <code>A5 01 00</code> back out of DIN; <code>05</code> stops; <code>06</code> reads two inputs and reports <code>A6 &lt;pass 0/1&gt;</code> (a jack or loop-back check, inferred)</td>
+<td>state</td>
+<td><strong>no</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T13" href="#T13">T13</a></td>
+<td><code>5C</code></td>
+<td><strong>DIN only</strong>: answers <code>5C 02</code> on DIN (a factory DIN loop-back test, inferred)</td>
+<td>state</td>
+<td><strong>no</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T14" href="#T14">T14</a></td>
+<td><code>03 10</code></td>
+<td><strong>pitch-CV calibration mode</strong>: loads the five stored calibration points (1–5 V) and drives the pitch PWM with point 0</td>
+<td>state</td>
+<td><strong>no</strong></td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> (entered, mode read <code>10</code>, left with <code>03 00</code>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="T15" href="#T15">T15</a></td>
+<td><code>0D &lt;op&gt; &lt;point 0–4&gt; &lt;v0&gt; &lt;v1&gt; &lt;v2&gt; &lt;x&gt;</code></td>
+<td><strong>calibration mode only.</strong> Any op but <code>20</code> and <code>40</code> moves the point by <code>v0 + v1·128 + v2·16384</code>, <strong>up if <code>&lt;x&gt;</code> is <code>01</code></strong> (ceiling 0x419F), <strong>down if <code>02</code></strong> (floor 0); the CV follows at once. <strong>Op <code>40</code> saves all five points</strong> to the EEPROM (0x3100). Op <code>20</code> loads the <strong>second stored copy</strong> (0x3180), not the set saved by <code>40</code></td>
+<td>state; <code>0D 40</code> persistent</td>
+<td><strong>no</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T16" href="#T16">T16</a></td>
+<td><code>70</code> (any Behringer model)</td>
+<td>stops the sequencer, sets the pitch PWM to full scale, sets a mode flag and sends one raw byte <code>0x61</code> out of DIN (a factory-jig command, inferred). Afterwards notes and transport over MIDI are ignored, and bytes arriving on DIN go to a calibration routine (0x08003144) that can write both calibration copies (inferred)</td>
+<td>state</td>
+<td><strong>no</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T17" href="#T17">T17</a></td>
+<td><code>03 00</code> / <code>03 20</code> / <code>03 21</code> / <strong><code>03 30</code></strong> (any Behringer model)</td>
+<td>operation mode: normal, Poly Chain master, Poly Chain member (answers <code>03 21</code> on DIN; master falls back to normal after about 10 s if the chain isn't completed), <strong>firmware loader</strong> (the unit resets into update mode)</td>
+<td>state; <code>03 30</code> enters update mode</td>
+<td><code>03 30</code> yes; the rest <strong>no</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T18" href="#T18">T18</a></td>
+<td><code>79 &lt;0/1&gt;</code>, <code>7A &lt;n&gt;</code>, <code>7B &lt;n&gt; &lt;index&gt; &lt;x&gt;</code>, <code>7C &lt;mode&gt; …</code> (any model)</td>
+<td><strong>Poly Chain set-up</strong>: count the units, give each an index (<code>7B</code> is passed on down the chain from DIN with the index plus one), choose the voice mode (1–4); <code>7C</code> ends with All Notes Off on DIN</td>
+<td>state</td>
+<td><strong>no</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T19" href="#T19">T19</a></td>
+<td><code>7E</code></td>
+<td>reply <code>7E</code> + five bytes of Poly Chain state (count, index, mode); all zero when not chained. Previously described as a USB loop-back</td>
+<td>read</td>
+<td>as "loop-back" (<a href="https://303patterns.com/td3-midi.html">303patterns.com</a>)</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span></td>
+</tr>
+</tbody>
+</table>
+<p>There is <strong>no command that reads or writes songs (tracks)</strong> [code].</p>
+<h3 id="pattern-data-78-56-bytes">Pattern data (<code>78</code>, 56 bytes)</h3>
+<p>Offsets are into the message (the nibble pairs start at 0x0A).</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Offset</th>
+<th>Contents</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
+<td>0x0A–0x0B</td>
+<td>a flag: 1 after the pattern has been cleared on the panel; nothing was seen to read it. 1 in two of the 64 patterns of the unit examined</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
+<td>0x0C–0x2B</td>
+<td>16 pitches, one per <strong>note</strong> (not per step); 0x0C–0x30, 0x18 = the lower C of the middle octave; bit 7 marks the top C key; MIDI note sent = pitch + 12</td>
+<td><span class="t t-reported">reported</span>; <span class="t t-code">code</span>; <span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
+<td>0x2C–0x4B</td>
+<td>16 accent flags, one per note</td>
+<td><span class="t t-reported">reported</span>; <span class="t t-code">code</span>; <span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Q4" href="#Q4">Q4</a></td>
+<td>0x4C–0x6B</td>
+<td>16 slide flags, one per note</td>
+<td><span class="t t-reported">reported</span>; <span class="t t-code">code</span>; <span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Q5" href="#Q5">Q5</a></td>
+<td>0x6C, 0x6E</td>
+<td>triplet flag, step count</td>
+<td><span class="t t-reported">reported</span>; <span class="t t-code">code</span>; <span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Q6" href="#Q6">Q6</a></td>
+<td>0x72–0x75, 0x76–0x79</td>
+<td>two 16-bit masks, low byte first, bit 0 = step 1: the first has <strong>1 where a new note starts</strong> (0 = tie), the second <strong>1 where the step is a rest</strong>, which wins</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span></td>
+</tr>
+</tbody>
+</table>
+<p>The layout is from the code; all 64 patterns of the unit examined decode with it, every field in range [measured].
+<a href="/td-3/file-formats/">File formats</a> has it by memory offset, and the tracks.</p>
+<h3 id="midi-received">MIDI received</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Message</th>
+<th>Handling</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="R1" href="#R1">R1</a></td>
+<td>Channel</td>
+<td>the in-channel; 16 = omni; in Poly Chain member mode the unit's index is its channel</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R2" href="#R2">R2</a></td>
+<td>Note on</td>
+<td>velocity above the accent threshold → accented (strict <code>&gt;</code>)</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R3" href="#R3">R3</a></td>
+<td>CC 124 / 125</td>
+<td><strong>omni off / on</strong>, until power-off</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R4" href="#R4">R4</a></td>
+<td><strong>CC 74</strong></td>
+<td><strong>1.3.7 only: 1.2.6 has neither this controller, the strap nor the second PWM.</strong> Scales 0–127 into a second PWM output (timer 0, channel 0; full scale 0x1A3F), <strong>only when a hardware strap pin reads low at start-up</strong> (the same strap picks one of two internal tables): one image serving two board variants, inferred. What the PWM drives, and which variant a given unit is, unknown</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R5" href="#R5">R5</a></td>
+<td>CC 120</td>
+<td>All Sound Off: stops the voice; passed down a Poly Chain</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R6" href="#R6">R6</a></td>
+<td>Realtime from DIN</td>
+<td>bridged to USB (Start and clock measured; Stop was not seen on USB)</td>
+<td><span class="t t-measured">measured</span> 15 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="R7" href="#R7">R7</a></td>
+<td>Note range</td>
+<td>24–72 after the transpose setting; others are ignored</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="test-mode-50-01">Test mode (<code>50 01</code>)</h3>
+<p>On entry it writes a short test string to unused EEPROM (0x3FC0), reads it back and reports <code>A3 &lt;1 = passed&gt; 00</code> [code],
+then the three analogue controls; after that panel events go to USB as
+polyphonic-aftertouch messages. Measured on a unit, 15 Dec 2026.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Message</th>
+<th>Control</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="K1" href="#K1">K1</a></td>
+<td><code>A0 &lt;lo&gt; &lt;hi&gt;</code></td>
+<td>TEMPO knob, 12-bit (7–4094 seen)</td>
+<td><span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K2" href="#K2">K2</a></td>
+<td><code>A1 &lt;lo&gt; &lt;hi&gt;</code></td>
+<td>TRACK / PATTERN GROUP switch: seven positions, about 512 apart (515 … 3584)</td>
+<td><span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K3" href="#K3">K3</a></td>
+<td><code>A2 &lt;lo&gt; &lt;hi&gt;</code></td>
+<td>MODE switch: four positions, about 819 apart (820, 1636, 2457, 3275)</td>
+<td><span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K4" href="#K4">K4</a></td>
+<td><code>A4 &lt;id&gt; &lt;1/0&gt;</code></td>
+<td>key down / up. <code>00</code> CLEAR, <code>01</code> START/STOP, <code>02</code> PITCH MODE, <code>03</code> FUNCTION, <code>04</code>–<code>10</code> the 13 note keys C to high C, <code>11</code> TRANSPOSE DOWN, <code>12</code> TRANSPOSE UP, <code>13</code> ACCENT, <code>14</code> TIME MODE, <code>15</code> SLIDE, <code>16</code> BACK, <code>17</code> WRITE/NEXT</td>
+<td><span class="t t-measured">measured</span> (the ids); <span class="t t-code">code</span> (the names of <code>00</code>, <code>01</code>, <code>03</code> and <code>16</code>); <span class="t t-reported">reported</span> (<a href="https://303patterns.com/td3-midi.html">303patterns.com</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K5" href="#K5">K5</a></td>
+<td>—</td>
+<td>the sound and distortion knobs report nothing: they are not read by the processor</td>
+<td><span class="t t-measured">measured</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="how-it-was-found">How it was found</h2>
+<p>The 1.3.7 update file was unpacked (see <a href="/td-3/boot-and-firmware/">Boot and firmware</a>) and loaded into Ghidra as a
+Cortex-M image at 0x08002800. The SysEx dispatch is the function at <strong>0x0800A148</strong> (1.3.7; 0x08009DA4 in 1.2.6),
+called with the message and its port; each comparison of the command byte was read off the code, and each
+handler followed to what it writes and sends. The MIDI receive handler is at 0x080061F0, the DIN byte parser at
+0x08009B00. Then, on a unit running 1.2.6: the read commands and all 64 pattern dumps, a pattern write and
+read-back, calibration and test mode entered and left, notes and accent by ear, and Start and clock over DIN.</p>
+<h2 id="open-questions">Open questions</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="O1" href="#O1">O1</a></td>
+<td>Does it follow a <strong>USB</strong> clock? A test with the clock source on USB did nothing, but it was run while the sequencer was stuck (see <a href="/td-3/">README</a>, finding 8), so it proves nothing. By the code, clock source USB accepts a USB clock</td>
+</tr>
+<tr>
+<td><a class="rid" id="O2" href="#O2">O2</a></td>
+<td>DIN OUT: the THRU, the USB→DIN pass-through and the sequencer's own notes on DIN are read from the code but untested</td>
+</tr>
+<tr>
+<td><a class="rid" id="O3" href="#O3">O3</a></td>
+<td>CC 74 (1.3.7): which units have the strap set, and what the second PWM drives. CC 124/125 untried</td>
+</tr>
+<tr>
+<td><a class="rid" id="O4" href="#O4">O4</a></td>
+<td>Which of test mode and calibration mode left the sequencer stuck, and why. The code shows no cause</td>
+</tr>
+<tr>
+<td><a class="rid" id="O5" href="#O5">O5</a></td>
+<td>The <code>79</code>–<code>7C</code> bytes in full</td>
+</tr>
+</tbody>
+</table><h2 id="pages">TD-3 pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/td-3/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/td-3/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><b>Undocumented MIDI</b></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/td-3/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/td-3/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/td-3/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/td-3/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/td-3/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>15 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/td-3/compare-td-3-tb-303/">TD-3 vs TB-303: the clone and the original</a></td><td>a page of its own</td><td>17 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

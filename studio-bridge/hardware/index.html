@@ -1,0 +1,203 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TASCAM Studio Bridge: Hardware · jamtronix wiki</title><meta name="description" content="TASCAM Studio Bridge: specifications, chips, memory map">
+<link rel="canonical" href="https://wiki.jamtronix.com/studio-bridge/hardware/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "TASCAM Studio Bridge: Hardware", "url": "https://wiki.jamtronix.com/studio-bridge/hardware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-15", "description": "TASCAM Studio Bridge: specifications, chips, memory map"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/tascam/">TASCAM</a> › <a href="/studio-bridge/">Studio Bridge</a> › Hardware · last changed 15 Dec 2026 (7f76d5e) · <a id="report" data-title="Studio Bridge Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/studio-bridge/hardware.md">GitHub</a> · <a href="/studio-bridge/hardware/index.md">Markdown</a> · <a href="#pages">all Studio Bridge pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="studio-bridge-hardware">Studio Bridge: hardware</h1>
+<p>No teardown, board photo or service manual for any Model-series unit was found (searched 14 Dec 2026). What is
+known comes from the manual, the USB descriptors and the firmware image (disassembled).</p>
+<h2 id="specifications">Specifications</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="H1" href="#H1">H1</a></td>
+<td>CPU</td>
+<td>an <strong>Analog Devices Blackfin</strong> (BF5xx/BF60x-class): the de-substituted image is a Blackfin LDR boot stream that disassembles cleanly as Blackfin (function prologues, the Blackfin memory map), and the test mode names a <code>TI ADC</code> separately. The exact part is not pinned</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H2" href="#H2">H2</a></td>
+<td>Recorder</td>
+<td>24 tracks, 44.1 / 48 kHz × 16 / 24-bit, one mono BWF per track on SD/SDHC/SDXC</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H3" href="#H3">H3</a></td>
+<td>Analogue I/O</td>
+<td>24 in, 24 out on DB-25 (TASCAM pinout), +4 dBu nominal, +24 dBu max; inputs ≥ 10 kΩ, outputs 200 Ω</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H4" href="#H4">H4</a></td>
+<td>USB device</td>
+<td><strong>TEAC <code>0644:8081</code></strong>; USB 2.0 High-Speed; UAC 2.0 audio (24 × 24), USB MIDI (16 jacks = 4 cables), mass storage (card mode), plus the vendor control channel</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-measured">measured</span> 14 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="H5" href="#H5">H5</a></td>
+<td>Linux</td>
+<td>not in the kernel's per-device quirk table, only TEAC's vendor-wide entry</td>
+<td><span class="t t-measured">measured</span> 14 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="H6" href="#H6">H6</a></td>
+<td>MIDI</td>
+<td>5-pin DIN IN and OUT</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H7" href="#H7">H7</a></td>
+<td>Other</td>
+<td>click out (TRS), footswitch (TRS: two momentary inputs), headphones</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H8" href="#H8">H8</a></td>
+<td>Family</td>
+<td>the firmware identifies as <code>M24R_A</code>, a Model 24 recorder variant: about half the image's 16-byte blocks occur unchanged in the Model 24 V1.70 image, and the Model 24's documented service combos match the firmware's</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="chips">Chips</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Part</th>
+<th>Role</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="C1" href="#C1">C1</a></td>
+<td>Blackfin (BF5xx/BF60x-class)</td>
+<td>main CPU</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C2" href="#C2">C2</a></td>
+<td>Texas Instruments ADC</td>
+<td>audio A/D (named <code>TI ADC</code> on the test-mode screen)</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="C3" href="#C3">C3</a></td>
+<td>SDRAM</td>
+<td>1 Gbit (the test mode reads the part type from a tag at 0x07FFFFF0, e.g. <code>1G ES</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C4" href="#C4">C4</a></td>
+<td>EEPROM</td>
+<td>settings store (the test mode has an EEPROM read/write test)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="memory-map">Memory map</h2>
+<p>From the firmware image's LDR load addresses and the disassembly [code]. Full table in
+<a href="/studio-bridge/boot-and-firmware/#memory-map-from-the-ldr-block-targets">Boot and firmware</a>:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Region</th>
+<th>Address</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="D1" href="#D1">D1</a></td>
+<td>L1 instruction SRAM (RTOS, drivers)</td>
+<td>0xFFA00000</td>
+</tr>
+<tr>
+<td><a class="rid" id="D2" href="#D2">D2</a></td>
+<td>L1 data SRAM</td>
+<td>0xFF800000</td>
+</tr>
+<tr>
+<td><a class="rid" id="D3" href="#D3">D3</a></td>
+<td>SDRAM application</td>
+<td>0x00001000–0x001D88BC</td>
+</tr>
+<tr>
+<td><a class="rid" id="D4" href="#D4">D4</a></td>
+<td>LCD font/glyph data</td>
+<td>0x0666C004, 0x066A9580</td>
+</tr>
+<tr>
+<td><a class="rid" id="D5" href="#D5">D5</a></td>
+<td>L2 SRAM data</td>
+<td>0xC808xxxx</td>
+</tr>
+<tr>
+<td><a class="rid" id="D6" href="#D6">D6</a></td>
+<td>SDRAM part-type tag</td>
+<td>0x07FFFFF0</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sources">Sources</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Source</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Z1" href="#Z1">Z1</a></td>
+<td>TASCAM, Studio Bridge Owner's Manual, §17 Specifications</td>
+<td>H2–H7</td>
+</tr>
+<tr>
+<td><a class="rid" id="Z2" href="#Z2">Z2</a></td>
+<td>The unit's own USB descriptors</td>
+<td>H4</td>
+</tr>
+<tr>
+<td><a class="rid" id="Z3" href="#Z3">Z3</a></td>
+<td>The V1.01 image (de-substituted and disassembled) and the Model 24 V1.70 image</td>
+<td>H1, H8, the memory map</td>
+</tr>
+</tbody>
+</table>
+<p>Details in <a href="/studio-bridge/sources/">Sources</a>.</p><h2 id="pages">Studio Bridge pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/studio-bridge/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/studio-bridge/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>15 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/studio-bridge/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>15 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/studio-bridge/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/studio-bridge/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/studio-bridge/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/studio-bridge/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>16 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

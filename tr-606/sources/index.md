@@ -1,0 +1,47 @@
+# Roland TR-606: sources
+
+## Documents
+
+| ID | Title | Version, date | Where from | Used for |
+|---|---|---|---|---|
+| D1 | TR-606 Owner's Manual (Basic and Advanced courses) | — | [Roland's own scan](https://static.roland.com/assets/media/pdf/TR-606_OM.pdf) | the panel and its modes, the 7 voices and accent, the capacity, the rear SYNC switch |
+| D2 | [TR-606 Service Notes](https://archive.org/details/synthmanual-roland-tr-606-service-notes) (Roland) | first edition 6 January 1982 | [archive.org](https://archive.org/details/synthmanual-roland-tr-606-service-notes) | the µPD650C port map (functional description + main-board schematic), the STATUS / SYNC inputs (SYNC jack pins, the TAP button, no RESET line), the CPU clock / interrupt / TEMPO-CLOCK timings, and the INSTRUMENT-DATA (voice-slot) layout |
+
+Facts are paraphrased from these documents, not quoted. The DIN-pin, port and switch assignments in this folder are
+**documented** by the TR-606 Service Notes (the µPD650C functional description and the main-board schematic).
+
+## Firmware builds read
+
+| ID | Build | Size (bytes) | SHA-256 | Where from |
+|---|---|---|---|---|
+| B1 | TR-606 program, NEC µPD650C-**128** mask ROM | 2,048 | `4c1041440e19d7dbf60bd42cbb93a66e6c75da5ca2c6b392ae59f6abfe7d29d0` | the **MAME 0.289 ROM set**, which lists it as `d650c-128.ic4` (CRC32 `eee88f80`, SHA-1 `ae605ce2b95adc2e0bacde3cd7ed0f39ac88b981`), described in [MAME's TR-606 driver](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr606.cpp). The copy read here matches that CRC32 and SHA-1 |
+
+Roland never issued this program as a file. **No firmware image, decoded image or dump is included in this
+repository**, and no download of the image is linked; the hashes above are so you can check your own copy.
+
+## Tools
+
+| ID | Tool | Used for |
+|---|---|---|
+| T1 | a small µCOM-43 disassembler ported from [MAME's µCOM-4 disassembler](https://github.com/mamedev/mame/tree/master/src/devices/cpu/ucom4) (BSD-3-Clause) | the listing, cross-references and port uses — the same tool as the TR-808 read |
+| T2 | [MAME's TR-606 driver](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr606.cpp) | confirming CPU/instruction execution and the loader control flow only: it is a port-less skeleton (`MACHINE_NOT_WORKING | NO_SOUND`, no INPUT_PORTS, no I/O map), so it verifies no port assignment |
+| T3 | Ghidra | **not usable**: no µCOM-43 processor module exists |
+
+The program was also run in a µCOM-43 model of the board, wired from the service notes' schematic: panel switches, LEDs, both
+SRAMs, the status lines. What was seen there is tagged **code**.
+
+## Prior art
+
+| ID | Project / write-up | What it covers |
+|---|---|---|
+| R1 | [MAME `roland_tr606.cpp`](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr606.cpp) | a skeleton driver: the ROM name and hashes, the CPU clock, the ~1.8 ms interrupt period. No I/O map |
+| R2 | [MAME µCOM-4 core](https://github.com/mamedev/mame/tree/master/src/devices/cpu/ucom4) (BSD-3-Clause) | the µCOM-4 family CPU core and disassembler that T1 is built from |
+| R3 | [furrtek/GB303](https://github.com/furrtek/GB303) | TB-303 die-level and firmware reverse engineering on the shared µPD650C platform |
+| R4 | [djphazer/OS-303](https://github.com/djphazer/OS-303) | replacement firmware in the µPD650C socket (TB-303); scan-matrix and socket details that apply to the shared platform |
+| R5 | [bjornlustic/SuperOS-808](https://github.com/bjornlustic/SuperOS-808) | replacement firmware in the µPD650C socket (TR-808), with a µCOM-43 emulator and scan-matrix maps for the shared platform |
+| R6 | [lmiori92/ucom43-tools](https://github.com/lmiori92/ucom43-tools) | a µCOM-43 disassembler and a µPD553 ROM dumper through the TEST pin (and the finding that TEST mode outputs ROM bytes and runs no code) — relevant to the unreached tail |
+| R7 | [notebook.zoeblade.com, µPD650](https://notebook.zoeblade.com/UPD650.html) and [TR-606](https://notebook.zoeblade.com/TR-606.html) | the µPD650C mask codes of the TR-606, TR-808 and TB-303; the 606 voices/accent and technical notes |
+
+The row-by-row firmware lineage across the three Roland µPD650C machines is in
+[../compare-upd650c-tr808-tr606-tb303.md](../compare-upd650c-tr808-tr606-tb303.md); the sibling TR-808 analysis is
+at [../tr-808/](../tr-808/), and the modern Cyclone TT-606 clone at [../tt606/](../tt606/).

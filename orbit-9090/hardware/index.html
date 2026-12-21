@@ -1,0 +1,443 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-mu Systems Orbit 9090 (V1 / V2): Hardware · jamtronix wiki</title><meta name="description" content="E-mu Systems Orbit 9090 (V1 / V2): specifications, chips, memory map">
+<link rel="canonical" href="https://wiki.jamtronix.com/orbit-9090/hardware/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "E-mu Systems Orbit 9090 (V1 / V2): Hardware", "url": "https://wiki.jamtronix.com/orbit-9090/hardware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-16", "description": "E-mu Systems Orbit 9090 (V1 / V2): specifications, chips, memory map"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/e-mu-systems/">E-mu Systems</a> › <a href="/orbit-9090/">Orbit 9090 (V1 / V2)</a> › Hardware · last changed 16 Dec 2026 (d17cdce) · <a id="report" data-title="Orbit 9090 (V1 / V2) Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/orbit-9090/hardware.md">GitHub</a> · <a href="/orbit-9090/hardware/index.md">Markdown</a> · <a href="#pages">all Orbit 9090 (V1 / V2) pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="orbit-9090-hardware">Orbit 9090: hardware</h1>
+<p>No schematic or service manual for the Orbit, Planet Phatt or Carnaval has been found. The chips come from a repair
+shop's photo of an Orbit main board and the manuals; the addresses come from the V2.00 code (a static reading,
+nothing run). The family pattern is the original Proteus's, whose schematics are public (1989: 68000, a 68901 doing
+MIDI, buttons and timers, an LCD on the data bus, two program EPROMs) [documented: Proteus 1 schematics], but the
+Orbit's board is a later design.</p>
+<h2 id="specifications">Specifications</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="H1" href="#H1">H1</a></td>
+<td>CPU</td>
+<td>Motorola MC68HC000FN10 (68000, 10 MHz, PLCC)</td>
+<td><span class="t t-reported">reported</span> (board photo); <span class="t t-code">code</span> (68000 instruction set)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H2" href="#H2">H2</a></td>
+<td>Program memory</td>
+<td>two 27C2001-type EPROMs (256 KB each; U23 = even/high bytes, U24 = odd/low bytes), 512 KB at address 0, apparently socketed</td>
+<td><span class="t t-reported">reported</span> (board photo); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H3" href="#H3">H3</a></td>
+<td>RAM</td>
+<td>two 32K × 8 SRAMs (64 KB), battery-backed through a DS1210; at the top of the address space (stack 0xFFFFFE)</td>
+<td><span class="t t-reported">reported</span> (board photo); <span class="t t-code">code</span> (addresses)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H4" href="#H4">H4</a></td>
+<td>Sample ROM</td>
+<td>8 MB on a SIMM-style card in an edge connector (CN2); 384 instruments</td>
+<td><span class="t t-reported">reported</span> (board photo); <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H5" href="#H5">H5</a></td>
+<td>Voices</td>
+<td>32, 16-part multitimbral</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H6" href="#H6">H6</a></td>
+<td>Playback</td>
+<td>16-bit samples at 39 kHz; response 20 Hz–15 kHz</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H7" href="#H7">H7</a></td>
+<td>DACs</td>
+<td>six AD1861 (18-bit)</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H8" href="#H8">H8</a></td>
+<td>Outputs</td>
+<td>Main L/R unbalanced; Sub 1 and Sub 2 L/R on TRS insert jacks (tip send, ring return into Main); front headphones carry Main only; a sub jack with nothing plugged folds back to Main. Output impedance 1 kΩ</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H9" href="#H9">H9</a></td>
+<td>Display</td>
+<td>2 × 16 character LCD, HD44780-type, backlit; 7 custom characters loaded at boot</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H10" href="#H10">H10</a></td>
+<td>Controls</td>
+<td>Master, Edit, Enter, two cursor buttons, Beats (Master + Edit chord), data wheel (quadrature), volume knob (ADC)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H11" href="#H11">H11</a></td>
+<td>MIDI</td>
+<td>IN (Sharp PC900V opto), OUT, THRU</td>
+<td><span class="t t-reported">reported</span> (photo); <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H12" href="#H12">H12</a></td>
+<td>Custom chip</td>
+<td>AMI "E-mu Rev B" (large QFP beside the CPU): very probably the address decoding and I/O that the Proteus 1 did with a 68901 and logic, which would explain the mixed odd/even register addresses at 0x600000</td>
+<td><span class="t t-reported">reported</span> (photo); <span class="t t-inferred">inferred</span> (role)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="chips">Chips</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Part</th>
+<th>Role</th>
+<th>Address</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="C1" href="#C1">C1</a></td>
+<td>MC68HC000FN10</td>
+<td>CPU</td>
+<td></td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C2" href="#C2">C2</a></td>
+<td>27C2001 × 2</td>
+<td>OS, even/odd bytes</td>
+<td>0x000000–0x07FFFF</td>
+<td><span class="t t-reported">reported</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C3" href="#C3">C3</a></td>
+<td>32K × 8 SRAM × 2 + DS1210</td>
+<td>battery-backed RAM</td>
+<td>0xFF0000–0xFFFFFF (layout below)</td>
+<td><span class="t t-reported">reported</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C4" href="#C4">C4</a></td>
+<td>AMI "E-mu Rev B" custom</td>
+<td>I/O, interrupts, LCD and button interface</td>
+<td>registers at 0x600000–0x600116</td>
+<td><span class="t t-reported">reported</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C5" href="#C5">C5</a></td>
+<td>HD44780-type LCD</td>
+<td>display</td>
+<td>0x600081 command/status, 0x600083 data</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C6" href="#C6">C6</a></td>
+<td>"G-chip" (the diagnostics' name)</td>
+<td>32 voices × 0x20 bytes of 24-bit sample addresses (start, loop, end): the sample-playback address generator</td>
+<td>0x800000</td>
+<td><span class="t t-code">code</span> (address, test); <span class="t t-inferred">inferred</span> (role)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C7" href="#C7">C7</a></td>
+<td>"H-chip" (the diagnostics' name)</td>
+<td>32 voices × 0x80 bytes in two halves of 16 (0xA00000 and 0xA01000), each half with its own setup words at +0x40–0x46; a read-back window at +0x8000 that the H-chip test compares against: the per-voice filter and amplifier</td>
+<td>0xA00000</td>
+<td><span class="t t-code">code</span> (address, test); <span class="t t-inferred">inferred</span> (role)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="memory-map">Memory map</h2>
+<p>From the absolute addresses in V2.00 and what the code around them does [code]. RAM addresses are the 24-bit ones the
+code writes as 0xFFFFxxxx.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Address</th>
+<th>Contents</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="A1" href="#A1">A1</a></td>
+<td>0x000000–0x07FFFF</td>
+<td>OS EPROMs; vector table at 0 (reset PC 0x2980)</td>
+<td>the vectors</td>
+</tr>
+<tr>
+<td><a class="rid" id="A2" href="#A2">A2</a></td>
+<td>0x600081 / 0x600083</td>
+<td>LCD command/status (bit 7 busy) / data; line 2 at display address 0x40</td>
+<td>init sends 38, 0C, 06, 02, 01; routines 0x3012 / 0x3022</td>
+</tr>
+<tr>
+<td><a class="rid" id="A3" href="#A3">A3</a></td>
+<td>0x6000C1</td>
+<td>LED latch (shadow 0xFFF31E), bits set from the panel mode at 0xFFF348</td>
+<td>0x6E3A</td>
+</tr>
+<tr>
+<td><a class="rid" id="A4" href="#A4">A4</a></td>
+<td>0x600102</td>
+<td>button matrix row select, bits 0–1 (shadow 0xFFF4E6)</td>
+<td>0x6AB4</td>
+</tr>
+<tr>
+<td><a class="rid" id="A5" href="#A5">A5</a></td>
+<td>0x600107</td>
+<td>MIDI out data, written in interrupt vector 70 (0x703C)</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="rid" id="A6" href="#A6">A6</a></td>
+<td>0x60010D / 0x60010F</td>
+<td>interrupt enables / acknowledge (write the bit's mask, e.g. FE, FD, DF): MFP-like, but not a plain 68901 layout</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="rid" id="A7" href="#A7">A7</a></td>
+<td>0x600110</td>
+<td>volume knob ADC (word, used &gt;&gt; 5), self-calibrating min/max</td>
+<td>0x6E88</td>
+</tr>
+<tr>
+<td><a class="rid" id="A8" href="#A8">A8</a></td>
+<td>0x600112</td>
+<td>button matrix columns (rows 1–3: 3 + 2 + 2 bits); data wheel quadrature on bits 1–2</td>
+<td>0x6AB4, 0x684C</td>
+</tr>
+<tr>
+<td><a class="rid" id="A9" href="#A9">A9</a></td>
+<td>0x600116</td>
+<td>MIDI in data, read in interrupt vector 71 (0x6F28)</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="rid" id="A10" href="#A10">A10</a></td>
+<td>0x600100, 0x600104, 0x600109, 0x600113</td>
+<td>not identified: 0x100 is written by the boot and voice code, 0x109 at 0x3126; 0x104 is written 0x7E when a MIDI byte arrives and 0x3F when the in ring is empty; 0x113 is read at 0x2C2E</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="rid" id="A10a" href="#A10a">A10a</a></td>
+<td>0x800000</td>
+<td>G-chip (C6)</td>
+<td>0x315E (init), 0x66B2 (G-chip test)</td>
+</tr>
+<tr>
+<td><a class="rid" id="A10b" href="#A10b">A10b</a></td>
+<td>0xA00000</td>
+<td>H-chip (C7)</td>
+<td>0xFDD0 (init), 0xDA3C (H-chip test), 0x10000 (voice → address table)</td>
+</tr>
+<tr>
+<td><a class="rid" id="A11" href="#A11">A11</a></td>
+<td>0xFF2000–0xFF20FF</td>
+<td>boot RAM probe: 128 words written and read back twice; the result sets the model byte (boot-and-firmware.md B3b)</td>
+<td>0x34A6</td>
+</tr>
+<tr>
+<td><a class="rid" id="A11a" href="#A11a">A11a</a></td>
+<td>0xFF2100–0xFFA4FF</td>
+<td>user presets 0–255, 132 bytes each (the ROM presets have the same layout at image 0x26AA0)</td>
+<td>0xE030</td>
+</tr>
+<tr>
+<td><a class="rid" id="A11b" href="#A11b">A11b</a></td>
+<td>0xFFA500</td>
+<td>a magic word: 0x1234 makes the diagnostics, when entered, resume their auto cycle</td>
+<td>0x5F08</td>
+</tr>
+<tr>
+<td><a class="rid" id="A11c" href="#A11c">A11c</a></td>
+<td>0xFFC600</td>
+<td>per-channel state, 16 × 0x24 bytes (volume, pan, bank, controllers, pressure)</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="rid" id="A11d" href="#A11d">A11d</a></td>
+<td>0xFFC840–0xFFC84F</td>
+<td>master MIDI settings: basic channel, MIDI mode, mode change, overflow, controller A–D numbers, footswitch numbers, device ID (0xFFC84B), channel-enable and program-change-enable bit masks</td>
+<td>the parameter descriptors</td>
+</tr>
+<tr>
+<td><a class="rid" id="A11e" href="#A11e">A11e</a></td>
+<td>0xFFC8D0–0xFFC8D3</td>
+<td>master tune, transpose, bend range, velocity curve</td>
+<td>the parameter descriptors</td>
+</tr>
+<tr>
+<td><a class="rid" id="A11f" href="#A11f">A11f</a></td>
+<td>0xFFC8D8 / 0xFFC8DA</td>
+<td>the program map's word sum (checked at boot) / the user tuning table, 128 words</td>
+<td>0x328C</td>
+</tr>
+<tr>
+<td><a class="rid" id="A11g" href="#A11g">A11g</a></td>
+<td>0xFFC9E0–0xFFC9FE</td>
+<td>Beats settings (tempo 0xFFC9EC, Beats mode 0xFFC9F0, X-Factor 0xFFC9F3, Beats MIDI Out 0xFFC9EA, keys 0xFFC9F6–0xFFC9F8, beat/Song number 0xFFC9FE …)</td>
+<td>the parameter descriptors</td>
+</tr>
+<tr>
+<td><a class="rid" id="A11h" href="#A11h">A11h</a></td>
+<td>0xFFCA00–0xFFCAFF</td>
+<td>program map, 128 words</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="rid" id="A11i" href="#A11i">A11i</a></td>
+<td>0xFFCB00–0xFFCC8F</td>
+<td>user beat settings, beats 0–99 × 4 bytes: tempo, X-Factor (signed), preset (word)</td>
+<td>0x4FCC0</td>
+</tr>
+<tr>
+<td><a class="rid" id="A11j" href="#A11j">A11j</a></td>
+<td>0xFFCC90–0xFFD0EF</td>
+<td>Songs 0–27 × 40 bytes: 10 events × (tempo, X-Factor, repeats, event)</td>
+<td>0x5062C</td>
+</tr>
+<tr>
+<td><a class="rid" id="A11k" href="#A11k">A11k</a></td>
+<td>0xFFD0F2–0xFFD119</td>
+<td>preset count, last preset number, model byte (0xFFD0FC), sound-set configuration</td>
+<td>0x344E</td>
+</tr>
+<tr>
+<td><a class="rid" id="A11l" href="#A11l">A11l</a></td>
+<td>0xFFEE40</td>
+<td>MIDI in ring, 512 bytes (write index 0xFFF240, read index 0xFFF242)</td>
+<td>0x6F28</td>
+</tr>
+<tr>
+<td><a class="rid" id="A12" href="#A12">A12</a></td>
+<td>0xFFF040</td>
+<td>MIDI out ring, 512 bytes (indices 0xFFF244 / 0xFFF246)</td>
+<td>0x8158</td>
+</tr>
+<tr>
+<td><a class="rid" id="A13" href="#A13">A13</a></td>
+<td>0xFFF27E / 0xFFF280–0xFFF29F / 0xFFF2A0</td>
+<td>cursor position / screen buffer (32 characters, both lines) / copy of what is on the LCD; 0x2EDC sends only changed characters. Panel mode at 0xFFF348 (5 = the Beats screen)</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="rid" id="A14" href="#A14">A14</a></td>
+<td>0xFFF30C, 0xFFF316</td>
+<td>data wheel counts</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="rid" id="A15" href="#A15">A15</a></td>
+<td>0xFFFFFE</td>
+<td>initial stack</td>
+<td>the vectors</td>
+</tr>
+</tbody>
+</table>
+<h3 id="interrupts">Interrupts</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Vector</th>
+<th>Handler</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="I1" href="#I1">I1</a></td>
+<td>65</td>
+<td>0x2D0A</td>
+<td>the slow tick: with Global Tempo at a BPM, puts F8 bytes into the MIDI in ring at that tempo; also runs the demo sequence</td>
+</tr>
+<tr>
+<td><a class="rid" id="I2" href="#I2">I2</a></td>
+<td>66</td>
+<td>0x3688</td>
+<td>the fast tick; runs the data-wheel decoder (0x684C, a state table)</td>
+</tr>
+<tr>
+<td><a class="rid" id="I3" href="#I3">I3</a></td>
+<td>70</td>
+<td>0x703C</td>
+<td>MIDI out: sends from the out ring</td>
+</tr>
+<tr>
+<td><a class="rid" id="I4" href="#I4">I4</a></td>
+<td>71</td>
+<td>0x6F28</td>
+<td>MIDI in: fills the in ring. An incoming F8 is dropped when Global Tempo is a BPM; with Ext its spacing is measured, then it is queued</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sources">Sources</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Source</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Z1" href="#Z1">Z1</a></td>
+<td><a href="http://studiorepair.com/gallery/E-MU/Orbit/slides/E-MU_Orbit_9090_Mainboard__STUDIOREPAIR_06112101_1705179160.html">Repair shop photo of an Orbit 9090 main board</a> ("Digital Circuitry")</td>
+<td>CPU, EPROM labels and positions, RAM, battery backup, custom chip, sample ROM card, MIDI opto</td>
+</tr>
+<tr>
+<td><a class="rid" id="Z2" href="#Z2">Z2</a></td>
+<td>E-mu, Orbit V2 manual, specifications</td>
+<td>voices, playback rate, outputs</td>
+</tr>
+<tr>
+<td><a class="rid" id="Z3" href="#Z3">Z3</a></td>
+<td>E-mu, Proteus 1 schematics (rev D, 1989)</td>
+<td>the family pattern only</td>
+</tr>
+<tr>
+<td><a class="rid" id="Z4" href="#Z4">Z4</a></td>
+<td>OS V2.00, read as 68000 code (a linear disassembly, then Ghidra)</td>
+<td>every address</td>
+</tr>
+</tbody>
+</table>
+<p>Details in <a href="/orbit-9090/sources/">Sources</a>.</p><h2 id="pages">Orbit 9090 (V1 / V2) pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/orbit-9090/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/orbit-9090/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>15 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/orbit-9090/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>16 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/orbit-9090/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/orbit-9090/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>16 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/orbit-9090/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/orbit-9090/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>16 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

@@ -1,0 +1,169 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ISLA KordBot: Documented MIDI · jamtronix wiki</title><meta name="description" content="ISLA KordBot: the maker&#x27;s MIDI documents restated, and where the unit differs">
+<link rel="canonical" href="https://wiki.jamtronix.com/kordbot/midi-documented/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "ISLA KordBot: Documented MIDI", "url": "https://wiki.jamtronix.com/kordbot/midi-documented/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-20", "description": "ISLA KordBot: the maker's MIDI documents restated, and where the unit differs"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/isla/">ISLA</a> › <a href="/kordbot/">KordBot</a> › Documented MIDI · last changed 20 Dec 2026 (38b5dc3) · <a id="report" data-title="KordBot Documented MIDI" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/kordbot/midi-documented.md">GitHub</a> · <a href="/kordbot/midi-documented/index.md">Markdown</a> · <a href="#pages">all KordBot pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="isla-kordbot-documented-midi-implementation">ISLA KordBot: documented MIDI implementation</h1>
+<p>What the maker documents for the KordBot+ firmware, restated. ISLA publishes no MIDI implementation chart and no
+SysEx document; everything here is from the manual's MIDI, sequencer and setup sections.</p>
+<h2 id="sources">Sources</h2>
+<p>The KordBot+ user manual (firmware build of 30 Sep 2026), and the first-generation user guide (2017) where it
+differs. Details in <a href="/kordbot/sources/">Sources</a>.</p>
+<h2 id="conventions">Conventions</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="N1" href="#N1">N1</a></td>
+<td>Ports</td>
+<td>USB (power, MIDI and SD-card mass storage), 5-pin DIN in and out, Bluetooth (BLE) MIDI</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N2" href="#N2">N2</a></td>
+<td>Per-port switches</td>
+<td>MIDI In, MIDI Out and Clock Out are each switched on or off per port (USB, DIN, BLE); a port that is off sends nothing; MIDI Thru copies all input to the other ports</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N3" href="#N3">N3</a></td>
+<td>Channels</td>
+<td>the play modes send on the F1 Play Channel (1–16, default 1); each sequencer track has its own channel (default: the track number) and its own port choice; the metronome has its own channel</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N4" href="#N4">N4</a></td>
+<td>SysEx</td>
+<td>none documented</td>
+<td><span class="t t-documented">documented</span> (absence)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="messages">Messages</h2>
+<h3 id="sent">Sent</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Message</th>
+<th>Function</th>
+<th>Source</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="T1" href="#T1">T1</a></td>
+<td>Note on/off</td>
+<td>keys, chords, arpeggiator, strums, sequencer; velocity from a set value (default 100) plus random spread</td>
+<td>manual</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T2" href="#T2">T2</a></td>
+<td>Control change</td>
+<td>encoders E2–E8 (any CC, assignable); sequencer lanes (defaults CC 7, 74, 73, 72); the touch strip (CC, CC 1); the footswitch (default CC 64)</td>
+<td>manual</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T3" href="#T3">T3</a></td>
+<td>Pitch bend</td>
+<td>the touch strip, in its bend mode</td>
+<td>manual</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T4" href="#T4">T4</a></td>
+<td>Program change</td>
+<td>the "Prog" encoder (0–127); each track can also send a program change, bank and volume every time the sequencer starts</td>
+<td>manual</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T5" href="#T5">T5</a></td>
+<td>Start, Stop</td>
+<td>Start when the sequencer starts; Stop and all notes off when it stops</td>
+<td>manual</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T6" href="#T6">T6</a></td>
+<td>Clock</td>
+<td>when Clock Out is on: free-running, or only while the sequencer plays</td>
+<td>manual</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="received">Received</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Message</th>
+<th>Function</th>
+<th>Source</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="R1" href="#R1">R1</a></td>
+<td>Note on/off</td>
+<td>external control: <strong>Shared</strong> (one channel; notes in the pad octave play mem pads M1–M12, the rest are keyboard notes) or <strong>Split</strong> (a mem-pad channel and a keyboard channel); in Key+Mod a keyboard note plays the selected chord shape on that root</td>
+<td>manual</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R2" href="#R2">R2</a></td>
+<td>Pitch bend, CC, channel aftertouch</td>
+<td>passed on to the play channel</td>
+<td>manual</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R3" href="#R3">R3</a></td>
+<td>Clock</td>
+<td>source Internal, DIN or USB; the arpeggiator and sequencer follow it; if it stops for more than half a second the unit falls back to its own clock</td>
+<td>manual</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<p>The first-generation firmware ran an internal timebase of 240 ppq and synced at 24 ppq (<span class="t t-documented">documented</span>, 2017 guide).</p>
+<h2 id="where-the-unit-differs-from-the-documents">Where the unit differs from the documents</h2>
+<p>Nothing has been checked on a unit. The manual does not say whether a received Start starts the sequencer, or
+whether Continue and Song Position Pointer are used; treat them as unsupported until tried.</p><h2 id="pages">KordBot pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/kordbot/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><b>Documented MIDI</b></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/kordbot/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/kordbot/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/kordbot/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/kordbot/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/kordbot/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/kordbot/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>20 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

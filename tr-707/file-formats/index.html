@@ -1,0 +1,594 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roland TR-707 (and TR-727): File formats · jamtronix wiki</title><meta name="description" content="Roland TR-707 (and TR-727): files and data the device stores or exchanges">
+<link rel="canonical" href="https://wiki.jamtronix.com/tr-707/file-formats/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Roland TR-707 (and TR-727): File formats", "url": "https://wiki.jamtronix.com/tr-707/file-formats/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "Roland TR-707 (and TR-727): files and data the device stores or exchanges"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/roland/">Roland</a> › <a href="/tr-707/">TR-707 (and TR-727)</a> › File formats · last changed 17 Dec 2026 (6c283e5) · <a id="report" data-title="TR-707 (and TR-727) File formats" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tr-707/file-formats.md">GitHub</a> · <a href="/tr-707/file-formats/index.md">Markdown</a> · <a href="#pages">all TR-707 (and TR-727) pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="roland-tr-707-file-and-filesystem-formats">Roland TR-707: file and filesystem formats</h1>
+<p>What user data the TR-707 stores and how. The firmware image is in <a href="/tr-707/boot-and-firmware/">Boot and firmware</a>;
+the handshake that carries a dump over MIDI is in <a href="/tr-707/midi-documented/">Documented MIDI</a> and
+<a href="/tr-707/midi-undocumented/">Undocumented MIDI</a>. Addresses are for MAME's dump (see <a href="/tr-707/">TR-707 (and TR-727)</a>).</p>
+<p>Everything here is read from the code. The decoders written for this read have been run only on the ROM's own
+factory demo data and on their own encoders: <strong>no dump, tape or cartridge from a real unit has been decoded yet.</strong></p>
+<h2 id="storage">Storage</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Medium</th>
+<th>What it holds</th>
+<th>How it is reached</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="F1" href="#F1">F1</a></td>
+<td>Battery RAM, 4 KB at <code>$2000-$2FFF</code></td>
+<td>64 patterns, 4 tracks, the MIDI settings, work RAM</td>
+<td>directly by the CPU</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F2" href="#F2">F2</a></td>
+<td>M-64C RAM cartridge</td>
+<td>two banks, each the same 3,840-byte layout as <code>$2000-$2EFF</code></td>
+<td>one bank at a time through the window <code>$3000-$3EFF</code>; <strong>played and edited in place</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F3" href="#F3">F3</a></td>
+<td>SysEx bulk dump</td>
+<td><code>$2000-$2EFF</code>, 15 blocks of 256 bytes</td>
+<td>MIDI (below)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F4" href="#F4">F4</a></td>
+<td>Tape</td>
+<td><code>$2000-$2EFF</code> with a file number</td>
+<td>tape save / load / verify (below)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F5" href="#F5">F5</a></td>
+<td>Voice ROMs</td>
+<td>the factory sounds; not writable</td>
+<td>the voice board's address counters, not the CPU</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>What travels, by SysEx, tape or cartridge copy, is exactly <code>$2000-$2EFF</code> in address order. The tempo (an analogue
+knob), the sync mode, transmit-notes mode and table A/B are not stored anywhere. (<span class="t t-code">code</span>)</p>
+<h2 id="formats">Formats</h2>
+<h3 id="battery-ram">Battery RAM</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Range</th>
+<th>Contents</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="R1" href="#R1">R1</a></td>
+<td><code>$2000-$27FF</code></td>
+<td>pattern step bytes in two planes. Pattern p = group × 16 + n (group A-D = 0-3); plane 0 at <code>$2000 + $200·group + $10·n + step</code>, plane 1 at plane 0 + <code>$100</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R2" href="#R2">R2</a></td>
+<td><code>$2800-$29FF</code></td>
+<td>step nibbles at <code>$2800 + $10·(p mod 32) + step</code>; groups A and B in the low nibble, C and D in the high nibble</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R3" href="#R3">R3</a></td>
+<td><code>$2A00-$2DE5</code></td>
+<td>998 track bars, one byte each = that bar's pattern (for a chain, its first pattern); the four tracks follow one another</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R4" href="#R4">R4</a></td>
+<td><code>$2DE6-$2DED</code></td>
+<td>four big-endian cumulative bar counts (the ends of tracks I-IV)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R5" href="#R5">R5</a></td>
+<td><code>$2E00-$2E01</code></td>
+<td>validity word <code>$707A</code> (the 727 uses the same word)</td>
+<td><span class="t t-code">code</span> (<code>$C0EC</code>, <code>$D91F</code>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="R6" href="#R6">R6</a></td>
+<td><code>$2E40-$2E7F</code></td>
+<td>attribute A, one byte per pattern: bits 0-3 last step − 1; bits 4-5 scale; bit 6 "the next pattern is chained to this one"; bit 7 is <strong>masked off on read, so it has no field meaning</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R7" href="#R7">R7</a></td>
+<td><code>$2E80-$2EBF</code></td>
+<td>attribute B, one byte per pattern: bits 0-1 flam interval, bit 3 flam on; bits 4-5 shuffle amount, bit 7 shuffle on; bits 2 and 6 never set</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R8" href="#R8">R8</a></td>
+<td><code>$2DEE-$2DFF</code>, <code>$2E02-$2E3F</code>, <code>$2EC0-$2EFF</code></td>
+<td>never referenced by the code, but carried in every dump, tape save and cartridge copy</td>
+<td><span class="t t-code">code</span> (operand census); <span class="t t-inferred">inferred</span> (indexed accesses cannot all be enumerated)</td>
+</tr>
+<tr>
+<td><a class="rid" id="R9" href="#R9">R9</a></td>
+<td><code>$2F00</code> / <code>$2F01</code></td>
+<td>MIDI channel − 1 (factory 9, i.e. channel 10) / OMNI</td>
+<td><span class="t t-code">code</span> (<code>$D243</code>, <code>$EA27</code>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="R10" href="#R10">R10</a></td>
+<td><code>$2F10-$2F4F</code></td>
+<td>receive note map, notes 35-98: main-key index 0-15; <code>$10</code> or above = none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R11" href="#R11">R11</a></td>
+<td><code>$2F50-$2FFF</code></td>
+<td>work RAM, cleared at every reset: MIDI-out velocity and note slots, the receive ring <code>$2F60</code> (read pointer <code>$2F82</code>, write pointer <code>$2F83</code>), the transmit ring <code>$2F90</code>, the priority bytes <code>$2FB0</code> / <code>$2FB1</code>, the stack</td>
+<td><span class="t t-code">code</span> (<code>$C01C</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>R9-R10 lie outside every dump, tape save and cartridge bank. (<span class="t t-code">code</span>)</p>
+<h3 id="step-encoding">Step encoding</h3>
+<p>Bit i of plane 0 OR plane 1 fires trigger line i; plane 1 alone selects the second sound of the pair through the
+voice-select latch. Line names reported (<a href="https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr707.cpp">MAME</a>); the
+rest code.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Bit</th>
+<th>Line</th>
+<th>Plane 0 only</th>
+<th>Plane 1 only</th>
+<th>Both planes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="E1" href="#E1">E1</a></td>
+<td>0</td>
+<td>BD</td>
+<td>BD1</td>
+<td>BD2</td>
+<td>not written by the panel</td>
+</tr>
+<tr>
+<td><a class="rid" id="E2" href="#E2">E2</a></td>
+<td>1</td>
+<td>SD</td>
+<td>SD1</td>
+<td>SD2</td>
+<td>flam (plays SD2, or SD1 after SHIFT + INSTRUMENT, a toggle lost at power-off)</td>
+</tr>
+<tr>
+<td><a class="rid" id="E3" href="#E3">E3</a></td>
+<td>2-4</td>
+<td>LT / MT / HT</td>
+<td>the tom</td>
+<td>never written</td>
+<td>flam</td>
+</tr>
+<tr>
+<td><a class="rid" id="E4" href="#E4">E4</a></td>
+<td>5</td>
+<td>HH</td>
+<td>closed</td>
+<td>open</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a class="rid" id="E5" href="#E5">E5</a></td>
+<td>6</td>
+<td>RS / CB</td>
+<td>rim shot (also the trigger out)</td>
+<td>cowbell</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a class="rid" id="E6" href="#E6">E6</a></td>
+<td>7</td>
+<td>HCP / TAMB</td>
+<td>hand clap</td>
+<td>tambourine</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>The step nibble: bits 0-1 accent (0 none, 1 weak, 2 strong; 3 never occurs), bit 2 crash, bit 3 ride. Main keys
+map to step bits through the table at <code>$FEC9</code>. How a flam is stored (both planes) and the per-pattern flam enable
+(attribute B bit 3, set by every flam write) are undocumented; the flam itself is documented (owner's manual p.20).
+(<span class="t t-code">code</span>)</p>
+<h3 id="pattern-attributes">Pattern attributes</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Field</th>
+<th>Values</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="A1" href="#A1">A1</a></td>
+<td>Scale</td>
+<td>0: 6 clocks per step (16ths), 1: 3 (32nds), 2: 8 (8th triplets), 3: 4 (16th triplets), at 24 clocks per quarter note (table <code>$FE99</code>)</td>
+<td><span class="t t-code">code</span>; note values <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A2" href="#A2">A2</a></td>
+<td>Shuffle</td>
+<td>scales 0-1 only, as documented. Delays the odd steps by 1 / 2 / 3 / 4 clocks on scale 0 (58, 67, 75, 83 %), or 1 / 1 / 2 / 2 on scale 1, so settings 2 and 3, and 4 and 5, are the same there. <strong>Timing only</strong>: the manual describes the bounce as a change in volume, and no accent change was found (<code>$E882-$E8B7</code>, tables <code>$FF46</code> / <code>$FF4A</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A3" href="#A3">A3</a></td>
+<td>Flam</td>
+<td>second hit = the same voices at accent + 3, after 8 / 11 / 15 / 20 trigger-phase passes: <strong>19.6, 28, 39.2, 53.2 ms</strong> ((N − 1) × 2.8 ms), whatever the tempo (<code>$DD82-$DD97</code>, table <code>$FF3E</code>). <a href="https://github.com/Helge666/ostrich-not-emu/tree/main/instruments/ostrich-7765">ostrich-7765</a> gives N × 2.8 ms for the 727 (reported); only a timing on a unit will settle it</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A4" href="#A4">A4</a></td>
+<td>Chains</td>
+<td>attribute A bit 6 links patterns within a group; a track bar stores the chain's first pattern</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A5" href="#A5">A5</a></td>
+<td>Tap-write quantise</td>
+<td>per scale, thresholds 4 / 2 / 5 / 3 clocks: each hit goes to the nearer step (<code>$C995</code>, table <code>$FEFC</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="sysex-bulk-dump">SysEx bulk dump</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Format</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="X1" href="#X1">X1</a></td>
+<td>Message</td>
+<td><code>F0 41 52 02 &lt;40+b&gt; &lt;512 bytes&gt; &lt;cs&gt; F7</code></td>
+<td><span class="t t-code">code</span> (<code>$E639-$E6BD</code>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="X2" href="#X2">X2</a></td>
+<td>Block</td>
+<td>b = 0-14 is RAM <code>$2000 + $100·b</code>; the byte after the opcode is the format byte and must be <code>02</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X3" href="#X3">X3</a></td>
+<td>Data</td>
+<td>each RAM byte as two bytes, <strong>low nibble first</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X4" href="#X4">X4</a></td>
+<td>Checksum</td>
+<td>(− sum of the 512 data bytes) AND <code>$7F</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X5" href="#X5">X5</a></td>
+<td>Whole dump</td>
+<td>15 blocks, 3,840 bytes of RAM, <code>$2000-$2EFF</code>; no MIDI settings</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>How the handshake and the receiver behave (blocks in any order, written before the checksum is tested, no
+timeouts) is in <a href="/tr-707/midi-undocumented/#sysex-how-the-bulk-dump-really-behaves">Undocumented MIDI</a>.</p>
+<h3 id="tape">Tape</h3>
+<p>No Roland document gives the format; all of it is from the code. Frequencies follow from E = 1 MHz.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Format</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="T1" href="#T1">T1</a></td>
+<td>Tones</td>
+<td>FSK on P25 from output compare 2: <strong>1,196 Hz</strong> (half-period 418 µs, "long") and <strong>2,392 Hz</strong> (209 µs, "short")</td>
+<td><span class="t t-code">code</span>; frequencies <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T2" href="#T2">T2</a></td>
+<td>Pilot</td>
+<td>32,768 short half-cycles (6.85 s)</td>
+<td><span class="t t-code">code</span> (<code>$F258-$F2E2</code>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="T3" href="#T3">T3</a></td>
+<td>Byte framing</td>
+<td>start bit 0 (4 long halves), 8 data bits LSB first (0 = 4 long halves, 1 = 8 short halves), stop bit 1; 1,672 µs per bit, about 598 bit/s</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T4" href="#T4">T4</a></td>
+<td>Header</td>
+<td>the two 7-segment codes of the file number</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T5" href="#T5">T5</a></td>
+<td>Body</td>
+<td>15 × (256 bytes from <code>$2000</code> + a checksum byte, (− sum) AND <code>$FF</code>): 3,857 bytes, about 71 s</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T6" href="#T6">T6</a></td>
+<td>Source</td>
+<td>always internal RAM, whatever bank is selected</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T7" href="#T7">T7</a></td>
+<td>Load / verify</td>
+<td>waits for 64 pilot cycles, matches the file number (showing P while passing others), verify compares instead of writing, main key 1 aborts, <code>Err</code> on error. Serial interrupts are off while it runs (the documented "MIDI ignored in tape mode"); it works only from internal sync (<code>$F08B-$F190</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T8" href="#T8">T8</a></td>
+<td>Load decode timing</td>
+<td>the file-load decoder is a polled busy-wait (distinct from the interrupt-driven tape-sync decoder): at E = 1 MHz its edge-poll loop is 11 µs, and a bit is called short-vs-long by whether the sum of two half-periods falls under a 48-loop (~528 µs) threshold — between a short pair (418 µs) and a long pair (836 µs). It resyncs the level every 28 µs. Byte-identical across the three builds</td>
+<td><span class="t t-code">code</span>; cycle counts from the CPU datasheet (<span class="t t-reported">reported</span>)</td>
+</tr>
+</tbody>
+</table>
+<p>The same tones serve tape sync: stopped, a 1,196 Hz pilot; running (internal or DIN), 2,392 Hz for the half-cycle
+after each tick. The decoder counts two short periods as a tick and two long as clock high; an edge serviced more
+than 100 µs late is not classified (<code>$ED2B-$ED47</code>, <code>$E78C-$E799</code>, <code>$E7A2-$E80D</code>). (<span class="t t-code">code</span>)</p>
+<h3 id="m-64c-cartridge">M-64C cartridge</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Behaviour</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="M1" href="#M1">M1</a></td>
+<td>Sensing and protect</td>
+<td>present only by P54 (low = inserted). No verify, no checksum. The write-protect switch is <strong>on the cartridge</strong> (SW1, gating the write-enable line) with <strong>no sense line back to the host</strong>, which is why the firmware reads no protect state</td>
+<td><span class="t t-code">code</span>; protect switch <span class="t t-documented">documented</span> (M-64C owner's manual schematic)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M2" href="#M2">M2</a></td>
+<td>Banks</td>
+<td>bank code <code>$A9</code> = 0 internal (bank 1), 4 = bank 2 (red LED), 8 = bank 3 (green LED); the host drives CPU address line A10 for bank 2 and A11 for bank 3 on a trigger write. Each bank holds the 3,840-byte layout of <code>$2000-$2EFF</code> at <code>$3000-$3EFF</code> and is <strong>played and edited in place</strong> (every accessor subtracts <code>$F000</code>)</td>
+<td><span class="t t-code">code</span>; LED colours <span class="t t-documented">documented</span> (owner's manual p.35)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M6" href="#M6">M6</a></td>
+<td>Cartridge hardware</td>
+<td>the M-64C is <strong>8 KB = four 2K×8 static RAMs selected by a 3-to-8 decoder</strong>: on the cartridge A0–A10 address within a chip and <strong>A11/A12 are the bank/chip selects</strong>, so cartridge A10 is an ordinary address line, not a bank line. The host's two bank bits (A10, A11) therefore map onto the cartridge's single bank line (A12) through the main board — a mapping the M-64C schematic does not show</td>
+<td><span class="t t-documented">documented</span> (M-64C owner's manual schematic); the host→cartridge mapping <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M3" href="#M3">M3</a></td>
+<td>Copy</td>
+<td>SHIFT + COPY + key 1/2/3 + ENTER in Track Play: the destination is the selected bank, the source is the key's bank; <code>$F00</code> bytes; no validity check after loading into internal RAM (<code>$CF6F-$D03E</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M4" href="#M4">M4</a></td>
+<td>Pulling the cartridge</td>
+<td>while a cartridge bank is selected: stops, returns to bank 1 (<code>$EB6A</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M5" href="#M5">M5</a></td>
+<td>Selecting a bad bank</td>
+<td>the memory check runs on a bank change; bad track ends there reset the <strong>internal</strong> MIDI settings (<a href="/tr-707/boot-and-firmware/#the-memory-check">Boot and firmware</a>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>A TR-909 uses the same M-64C, but its bank layout (4,096 bytes) differs, so a cartridge written by one model is not
+usable on the other (<span class="t t-inferred">inferred</span>; see <a href="/tr-707/compare-tr-707-808-909/">the comparison</a>).</p>
+<h3 id="voice-roms">Voice ROMs</h3>
+<p>The format only; no sample data is in this repo. Read from the four TR-707 voice ROMs (32 KB each); the layout
+agrees with the map on the <a href="https://hkadesign.org.uk/tr707expansion.html">HKA Design TR-707 expansion page</a> and
+the voice-ROM tool in <a href="https://github.com/Helge666/ostrich-not-emu/tree/main/instruments/ostrich-7765">ostrich-7765</a>
+(<span class="t t-reported">reported</span>).</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Format</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="V1" href="#V1">V1</a></td>
+<td>Encoding</td>
+<td>8-bit unsigned PCM, centred on <code>$80</code>, mono, no header, no compression</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="V2" href="#V2">V2</a></td>
+<td>Slots</td>
+<td>eight 8 KB slots: slot n at n × <code>$2000</code>, slots 0-3 in IC34, 4-7 in IC35</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="V3" href="#V3">V3</a></td>
+<td>Interleave</td>
+<td>slots 0, 1, 6, 7 hold two sounds each on even and odd bytes (4,096 samples each); slots 2-5 hold one sound (8,192 samples)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="V4" href="#V4">V4</a></td>
+<td>Rates</td>
+<td>the toms at 12.5 kHz, everything else at 25 kHz; the voice board updates each voice every 40 µs</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr707.cpp">MAME</a>); <span class="t t-documented">documented</span> (service notes p.7)</td>
+</tr>
+<tr>
+<td><a class="rid" id="V5" href="#V5">V5</a></td>
+<td>Byte order</td>
+<td>the dumps are already in playing order (no swap of two address lines gives a better-ordered stream)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="V6" href="#V6">V6</a></td>
+<td>Cymbals</td>
+<td>IC19 crash, IC22 ride: one sound each over the whole 32 KB at 25 kHz. The ROMs hold 8-bit data of which the board plays only D7-D2 (a 6-bit DAC); the low bits look like real data, not filler</td>
+<td><span class="t t-code">code</span>; 6-bit DAC <span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr707.cpp">MAME</a>); low bits <span class="t t-inferred">inferred</span></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Slot</th>
+<th>ROM</th>
+<th>Sound(s)</th>
+<th>Rate</th>
+<th>Length played</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="S1" href="#S1">S1</a></td>
+<td>0</td>
+<td>IC34 <code>$0000</code></td>
+<td>BD1 (even bytes) / BD2 (odd)</td>
+<td>25 kHz</td>
+<td>91 ms each</td>
+</tr>
+<tr>
+<td><a class="rid" id="S2" href="#S2">S2</a></td>
+<td>1</td>
+<td>IC34 <code>$2000</code></td>
+<td>SD1 / SD2</td>
+<td>25 kHz</td>
+<td>138 / 143 ms</td>
+</tr>
+<tr>
+<td><a class="rid" id="S3" href="#S3">S3</a></td>
+<td>2</td>
+<td>IC34 <code>$4000</code></td>
+<td>low tom</td>
+<td>12.5 kHz</td>
+<td>about 652 ms</td>
+</tr>
+<tr>
+<td><a class="rid" id="S4" href="#S4">S4</a></td>
+<td>3</td>
+<td>IC34 <code>$6000</code></td>
+<td>mid tom</td>
+<td>12.5 kHz</td>
+<td>about 652 ms</td>
+</tr>
+<tr>
+<td><a class="rid" id="S5" href="#S5">S5</a></td>
+<td>4</td>
+<td>IC35 <code>$0000</code></td>
+<td>high tom</td>
+<td>12.5 kHz</td>
+<td>about 652 ms</td>
+</tr>
+<tr>
+<td><a class="rid" id="S6" href="#S6">S6</a></td>
+<td>5</td>
+<td>IC35 <code>$2000</code></td>
+<td>hi-hat, one sample for closed and open</td>
+<td>25 kHz</td>
+<td>328 ms</td>
+</tr>
+<tr>
+<td><a class="rid" id="S7" href="#S7">S7</a></td>
+<td>6</td>
+<td>IC35 <code>$4000</code></td>
+<td>rim shot / cowbell</td>
+<td>25 kHz</td>
+<td>68 / 159 ms</td>
+</tr>
+<tr>
+<td><a class="rid" id="S8" href="#S8">S8</a></td>
+<td>7</td>
+<td>IC35 <code>$6000</code></td>
+<td>hand clap / tambourine</td>
+<td>25 kHz</td>
+<td>160 / 161 ms</td>
+</tr>
+<tr>
+<td><a class="rid" id="S9" href="#S9">S9</a></td>
+<td>—</td>
+<td>IC19</td>
+<td>crash</td>
+<td>25 kHz</td>
+<td>1,255 ms</td>
+</tr>
+<tr>
+<td><a class="rid" id="S10" href="#S10">S10</a></td>
+<td>—</td>
+<td>IC22</td>
+<td>ride</td>
+<td>25 kHz</td>
+<td>1,281 ms</td>
+</tr>
+</tbody>
+</table>
+<p>Lengths are each sound's length as found in the ROM data (<span class="t t-code">code</span>). <strong>BD1 and BD2 are one recording with a
+different attack</strong> (correlation 0.993; they differ in samples 78-233). The hi-hat is still sounding at the end of
+its 8 KB slot, so an open hat ends with the sample; whether the analogue envelope has closed by then is open. The
+closed/open difference is the hat's envelope, not the data. (<span class="t t-code">code</span>; the envelope point <span class="t t-inferred">inferred</span>)</p>
+<p>The TR-727's four voice ROMs were not available; <a href="https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr707.cpp">MAME</a> marks them as not dumped.</p><h2 id="pages">TR-707 (and TR-727) pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/tr-707/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/tr-707/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/tr-707/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/tr-707/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/tr-707/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><b>File formats</b></td><td>files and data the device stores or exchanges</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/tr-707/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/tr-707/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/tr-707/compare-tr-707-808-909/">Roland TR-707, TR-808 and TR-909 compared</a></td><td>a page of its own</td><td>17 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

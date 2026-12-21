@@ -1,0 +1,171 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cyclone Analogic TT-606: File formats · jamtronix wiki</title><meta name="description" content="Cyclone Analogic TT-606: files and data the device stores or exchanges">
+<link rel="canonical" href="https://wiki.jamtronix.com/tt606/file-formats/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Cyclone Analogic TT-606: File formats", "url": "https://wiki.jamtronix.com/tt606/file-formats/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-16", "description": "Cyclone Analogic TT-606: files and data the device stores or exchanges"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/cyclone-analogic/">Cyclone Analogic</a> › <a href="/tt606/">TT-606</a> › File formats · last changed 16 Dec 2026 (d17cdce) · <a id="report" data-title="TT-606 File formats" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tt606/file-formats.md">GitHub</a> · <a href="/tt606/file-formats/index.md">Markdown</a> · <a href="#pages">all TT-606 pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="tt-606-file-and-filesystem-formats">TT-606: file and filesystem formats</h1>
+<p>What a TT-606 backup contains, decoded from captures and confirmed on a unit. The backup/restore <strong>transport</strong> —
+the SysEx framing, the 6-bit packing, the connect/unlock/restore sequence and the commands — is in
+<a href="/tt606/midi-undocumented/">Undocumented MIDI</a>; below is the data those packets carry. The pattern bit map and the
+framing were first decoded by <a href="https://github.com/baskooiker/rezosdrum-tools">rezosdrum-tools</a> (MIT) [reported].</p>
+<blockquote>
+<p><strong>A backup carries the unit's serial number</strong> in every packet, and a restore is checked against it. Never
+publish or share a backup file. Nothing in this repo contains one.</p>
+</blockquote>
+<h2 id="storage">Storage</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Medium</th>
+<th>Holds</th>
+<th>Reached by</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="M1" href="#M1">M1</a></td>
+<td>internal memory (type not yet mapped; <a href="/tt606/hardware/">Hardware</a>)</td>
+<td>64 patterns (4 pages × 16), each 1–64 steps with a fill; 9 tracks of up to 240 bars; kits and settings</td>
+<td>the backup/restore SysEx protocol (<a href="/tt606/midi-undocumented/">Undocumented MIDI</a>)</td>
+<td><span class="t t-documented">documented</span> (what it holds); <span class="t t-measured">measured</span> (the backup format)</td>
+</tr>
+</tbody>
+</table>
+<p>There is no removable media and no filesystem exposed to the user: user data leaves the unit only as a
+serial-numbered SysEx backup, whose decoded structure is below.</p>
+<h2 id="formats">Formats</h2>
+<p>The backup's sections, and the layout of a pattern and a track within it:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Sections</th>
+<th>Contents</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="S1" href="#S1">S1</a></td>
+<td>0–3</td>
+<td>patterns 1–64, sixteen per section (one per coloured page). A pattern is 2 × pages packets: its 16-step pages, then its fill's pages</td>
+<td><span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S2" href="#S2">S2</a></td>
+<td>100–108</td>
+<td>the nine tracks</td>
+<td><span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S3" href="#S3">S3</a></td>
+<td>127</td>
+<td>the end of the backup</td>
+<td><span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S4" href="#S4">S4</a></td>
+<td>others</td>
+<td>settings, kits and so on: not decoded, passed through</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>A pattern packet's data</strong> [measured]:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Bytes</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="P1" href="#P1">P1</a></td>
+<td>0</td>
+<td>pages &lt;&lt; 5 \</td>
+</tr>
+<tr>
+<td><a class="rid" id="P2" href="#P2">P2</a></td>
+<td>1–4</td>
+<td><code>01 FE &lt;step count&gt; &lt;flags&gt;</code> (<code>01 FF …</code> = never written). The flags byte takes <code>00</code>/<code>20</code>/<code>40</code>/<code>80</code>, meaning unknown</td>
+</tr>
+<tr>
+<td><a class="rid" id="P3" href="#P3">P3</a></td>
+<td>5–68</td>
+<td>16 steps × 4 bytes</td>
+</tr>
+<tr>
+<td><a class="rid" id="P4" href="#P4">P4</a></td>
+<td>69</td>
+<td>checksum</td>
+</tr>
+</tbody>
+</table>
+<p><strong>A step</strong> is a 32-bit little-endian word. Each voice has two state bits (00 off, 01 hit, 10 flam, 11 roll) and an
+accent bit; the cymbal's accent sits apart because byte 3 is full [measured; reported (map: <a href="https://github.com/baskooiker/rezosdrum-tools">rezosdrum-tools</a>)]:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Byte</th>
+<th>Bits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="W1" href="#W1">W1</a></td>
+<td>0</td>
+<td>BD 0–1 state, 2 accent; SD 3–4, 5</td>
+</tr>
+<tr>
+<td><a class="rid" id="W2" href="#W2">W2</a></td>
+<td>1</td>
+<td>LT 8–9, 10; HT 11–12, 13</td>
+</tr>
+<tr>
+<td><a class="rid" id="W3" href="#W3">W3</a></td>
+<td>2</td>
+<td>RS 16–17, 18; CP 19–20, 21; CY accent 22</td>
+</tr>
+<tr>
+<td><a class="rid" id="W4" href="#W4">W4</a></td>
+<td>3</td>
+<td>CH 24–25, 26; OH 27–28, 29; CY state 30–31</td>
+</tr>
+</tbody>
+</table>
+<p><strong>A track section</strong> is one record per 16-bar page: <code>00 FF &lt;total bars&gt;</code>, then per bar <code>&lt;slot − 1, + 0x80 for the
+fill&gt; FF 01</code> (<code>FF FF 01</code> = an empty bar); up to 240 bars. A page whose content has odd length ends with the usual
+checksum, an even one with <code>00 00</code>; pages past the end of the track are <code>00</code> plus (section + index − 1). For an
+empty track's first page the unit has written both the checksum and checksum − 1 for identical content, so that
+byte isn't strictly checked [measured: generated records match the unit's own]. <strong>But the unit ignores track
+sections on restore</strong> (X5): tracks have to be entered on the panel.</p><h2 id="pages">TT-606 pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/tt606/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/tt606/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/tt606/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/tt606/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>15 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/tt606/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><b>File formats</b></td><td>files and data the device stores or exchanges</td><td>16 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/tt606/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/tt606/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/tt606/compare-tt606-tr-606/">TT-606 vs TR-606: the clone and the original</a></td><td>a page of its own</td><td>17 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

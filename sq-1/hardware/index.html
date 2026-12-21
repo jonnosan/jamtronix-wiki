@@ -1,0 +1,151 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Korg SQ-1: Hardware · jamtronix wiki</title><meta name="description" content="Korg SQ-1: specifications, chips, memory map">
+<link rel="canonical" href="https://wiki.jamtronix.com/sq-1/hardware/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Korg SQ-1: Hardware", "url": "https://wiki.jamtronix.com/sq-1/hardware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-22", "description": "Korg SQ-1: specifications, chips, memory map"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/korg/">Korg</a> › <a href="/sq-1/">SQ-1</a> › Hardware · last changed 22 Dec 2026 (2ad16c9) · <a id="report" data-title="SQ-1 Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/sq-1/hardware.md">GitHub</a> · <a href="/sq-1/hardware/index.md">Markdown</a> · <a href="#pages">all SQ-1 pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="korg-sq-1-hardware">Korg SQ-1: hardware</h1>
+<h2 id="specifications">Specifications</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="H1" href="#H1">H1</a></td>
+<td>Sequencer</td>
+<td>2 channels (A, B) × 8 steps, a knob and a lit button per step; 8 sequencer modes on a rotary selector; SPEED and DUTY knobs</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H2" href="#H2">H2</a></td>
+<td>CV OUT A, B</td>
+<td>3.5 mm mono; range 1 V, 2 V, 5 V (V/oct) or 8 V (Hz/V, three octaves), set per channel</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H3" href="#H3">H3</a></td>
+<td>GATE OUT A, B</td>
+<td>3.5 mm mono; about 10 V; polarity + or −, set globally</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H4" href="#H4">H4</a></td>
+<td>SYNC IN, SYNC OUT</td>
+<td>3.5 mm mono. In: up to 20 V, advances the steps on each pulse (clock only, no start/stop). Out: a 5 V pulse, 15 ms, at the start of each step. Polarity (rise or fall) set globally</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H5" href="#H5">H5</a></td>
+<td>littleBits OUT</td>
+<td>3.5 mm mono, for littleBits modules; works with either gate polarity</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H6" href="#H6">H6</a></td>
+<td>MIDI OUT</td>
+<td>3.5 mm stereo (TRS); adapter to DIN included</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H7" href="#H7">H7</a></td>
+<td>USB</td>
+<td>USB-MIDI device (class compliant on macOS; Korg offers a Windows driver), bus power, and the documented OS update path</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H8" href="#H8">H8</a></td>
+<td>Power</td>
+<td>2 × AA (about 5 hours on alkalines) or USB bus power; auto power-off after about 4 hours not running (can be disabled). The FUNCTION button blinks when the batteries are low</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H9" href="#H9">H9</a></td>
+<td>Size, weight</td>
+<td>193 × 84 × 63 mm, 641 g without batteries</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="chips">Chips</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Part</th>
+<th>What it does</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="C1" href="#C1">C1</a></td>
+<td>Cypress/Spansion <strong>FM3</strong>, 32-bit ARM Cortex-M3; part number not published</td>
+<td>the whole sequencer, MIDI and USB; the firmware is in its own flash</td>
+<td><span class="t t-reported">reported</span> (<a href="https://www.auxren.com/2015/08/inside-korg-sq1.html">Auxren</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C2" href="#C2">C2</a></td>
+<td>Main board <strong>KLM-3441</strong>, panel board <strong>KLM-3442A</strong></td>
+<td>silkscreen names</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/ericdahl-dev/betterfirmware/blob/main/research/devices/korg-sq1.md">betterfirmware</a>, read off Auxren's photo)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C3" href="#C3">C3</a></td>
+<td>An <strong>unpopulated 6-pad header</strong> beside the microcontroller's crystal</td>
+<td>possibly the SWD debug port; not traced</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/ericdahl-dev/betterfirmware/blob/main/research/devices/korg-sq1.md">betterfirmware</a>); <span class="t t-inferred">inferred</span> (its purpose)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C4" href="#C4">C4</a></td>
+<td>How the CV is made (the microcontroller's DAC, PWM or an external DAC)</td>
+<td>not known</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a class="rid" id="C5" href="#C5">C5</a></td>
+<td>Supply</td>
+<td>an inductor near the microcontroller suggests a boost converter for the 10 V gate and 8 V CV from two AA cells</td>
+<td><span class="t t-inferred">inferred</span> (<a href="https://github.com/ericdahl-dev/betterfirmware/blob/main/research/devices/korg-sq1.md">betterfirmware</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>The <a href="https://www.auxren.com/2015/08/inside-korg-sq1.html">Auxren</a> write-up notes that nearly all the sequencing is done in
+the microcontroller, so mods that change sequencing need the firmware, not the board (<span class="t t-reported">reported</span>). Board-level mods
+that leave the firmware alone are known, such as an external start/stop input made by pulsing the START/STOP button
+from a one-shot timer (<a href="https://www.audiostry.com/post/korg-sq-1-mod-start-stop-control">Audiostry</a>) (<span class="t t-reported">reported</span>).</p>
+<h2 id="memory-map">Memory map</h2>
+<p>Not known: no firmware has been read, and the part number (which sets the flash and RAM sizes) is not
+published.</p>
+<h2 id="sources">Sources</h2>
+<p><a href="/sq-1/sources/">Sources</a>: Korg's documents D1–D4 for the specifications; <a href="https://www.auxren.com/2015/08/inside-korg-sq1.html">Auxren's teardown</a> and
+<a href="https://github.com/ericdahl-dev/betterfirmware/blob/main/research/devices/korg-sq1.md">betterfirmware's SQ-1 note</a> for the chips; Infineon's FM3 documents D5–D6 for the family.</p><h2 id="pages">SQ-1 pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/sq-1/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/sq-1/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/sq-1/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/sq-1/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/sq-1/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/sq-1/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/sq-1/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>22 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

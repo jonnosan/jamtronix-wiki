@@ -1,0 +1,51 @@
+# Korg opsix: hardware
+
+No schematic or service manual was available. Everything here comes from Korg's update files and manuals.
+
+## Specifications
+
+| ID | Item | Value | Tag |
+|---|---|---|---|
+| H1 | Main processor | Raspberry Pi Compute Module 3 (Broadcom BCM2837, 64-bit ARM); Korg's updater lists the opsix as `cm3`, and the recovery tool installs a "BCM2710 Boot" driver | documented; code |
+| H2 | Operating system | Linux 4.14 (kernel modules 4.14.112), built with Yocto/poky | code |
+| H3 | Synth program | `/Korg/Operator6/Operator6`, C++, AArch64, stripped (19,236,240 bytes in OS 3.1.2). Korg's names: product **Operator6**, framework **Inspiration**, platform **Spark** | code |
+| H4 | Storage | eMMC: `mmcblk0p1` boot (`config.txt`), `p2` root file system, `p3` mounted at `/Korg` (sounds, settings, the update staging folder `/Korg/Updater`, also mounted at `/Updater`) | code (start-up script) |
+| H5 | Panel controllers | three STM32F0 microcontrollers: a key scanner and two panel boards | code; part family inferred (below) |
+| H6 | USB | device port: composite gadget, vendor `0x0944` (KORG Inc.), product `0x0F0A` "opsix", serial number = the CPU's OTP serial; functions USB-MIDI (one in, one out) and a network (NCM by default, RNDIS selectable in GLOBAL → SYS → USB Network) | code (gadget scripts); documented (the setting) |
+| H7 | Network | `usb0` asks for an address by DHCP; host-side MAC `00:<4 bytes of the CPU serial>:01`, so stable across boots; Bonjour via avahi | code |
+| H8 | Panel switches and LEDs | the program creates 63 switch objects and 56 of a second kind (LEDs, inferred) | code (`0x004ecb80`) |
+
+## Chips
+
+| ID | Part | Role | Address / bus | Tag |
+|---|---|---|---|---|
+| C1 | BCM2837 (Compute Module 3) | everything: synth engine, UI, USB, storage | — | documented; code |
+| C2 | STM32F0, 64 KB flash / 8 KB RAM class | **panel 0**: scans a key matrix, decides the start-up mode (see [boot-and-firmware.md](boot-and-firmware.md)); uses TIM1/3/15/16/17, DMA | flash `0x08000000`, RAM `0x20000000`–`0x20002000` | code; part family inferred from the peripheral map (GPIO at `0x48000000`, TIM14–17) |
+| C3 | STM32F0 class | **panel 1** (same peripheral set as panel 0) | as C2 | code; inferred |
+| C4 | STM32F0 class | **key scanner**: USART1, ADC, IWDG, TIM14 | as C2 | code; inferred |
+
+The program reaches the hardware through two UARTs (`/dev/ttyAMA0`, `/dev/ttyS0`), SPI (`/dev/spidev0.*`), GPIO,
+`/dev/mem` and ALSA, with a messaging layer named `korgPiBoard::messaging` for the panels [code]. Which controller
+sits on which bus has not been mapped.
+
+## Memory map
+
+The Pi side is ordinary Linux user space; the useful map is of the program and the panel controllers.
+
+| ID | Range or address | Contents | Tag |
+|---|---|---|---|
+| A1 | `0x004e8b40` | `Operator6` `main`: options `--version`, `--flash-firmware`, `--no-flash-firmware`, `--no-reset-mcus`; arguments MIDI port and API port (default 50000) | code |
+| A2 | `0x00758060` | the API server set-up | code |
+| A3 | `0x0098a050` | Bonjour registration | code |
+| A4 | `0x00807f20` / `0x005ead90` | the two SysEx handlers (main output; factory test page) | code |
+| A5 | `0x004f79e0` | page set-up by start-up mode | code |
+| A6 | `0x08000000`–`0x0800f347` | panel 0 flash image (62,280 bytes), vector table first | code |
+| A7 | `0x0800f314` → `0x20000000`–`0x20000030` | panel 0 initialised data, copied at reset | code |
+| A8 | `0x0800acc4` | panel 0 power-on key sets | code |
+
+Program addresses are as Ghidra shows them for the OS 3.1.2 `Operator6` (its default image base); MCU addresses
+are runtime addresses.
+
+## Sources
+
+No schematic or service manual. The update file and the two Korg manuals in [sources.md](sources.md).

@@ -1,0 +1,392 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Korg opsix: Documented MIDI · jamtronix wiki</title><meta name="description" content="Korg opsix: the maker&#x27;s MIDI documents restated, and where the unit differs">
+<link rel="canonical" href="https://wiki.jamtronix.com/opsix/midi-documented/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Korg opsix: Documented MIDI", "url": "https://wiki.jamtronix.com/opsix/midi-documented/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "Korg opsix: the maker's MIDI documents restated, and where the unit differs"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/korg/">Korg</a> › <a href="/opsix/">opsix</a> › Documented MIDI · last changed 17 Dec 2026 (6c283e5) · <a id="report" data-title="opsix Documented MIDI" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/opsix/midi-documented.md">GitHub</a> · <a href="/opsix/midi-documented/index.md">Markdown</a> · <a href="#pages">all opsix pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="korg-opsix-documented-midi-implementation">Korg opsix: documented MIDI implementation</h1>
+<p>What Korg documents, restated in our own words. The last section says where the OS 3.1.2 code adds to it. No
+unit has been tried.</p>
+<h2 id="sources">Sources</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Document</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="D1" href="#D1">D1</a></td>
+<td>opsix / opsix SE / opsix module Owner's Manual, E6 (2023–24)</td>
+<td>the MIDI chart, CCs, program change, sync settings</td>
+</tr>
+<tr>
+<td><a class="rid" id="D2" href="#D2">D2</a></td>
+<td>opsix Property Exchange MIDI Implementation, v1.0 (9 Sep 2025)</td>
+<td>MIDI-CI messages, identity bytes</td>
+</tr>
+<tr>
+<td><a class="rid" id="D3" href="#D3">D3</a></td>
+<td>opsix Property Exchange Resource List, v1.0 (9 Sep 2025)</td>
+<td>the Property Exchange resources</td>
+</tr>
+</tbody>
+</table>
+<p>Details and links in <a href="/opsix/sources/">Sources</a>.</p>
+<h2 id="conventions">Conventions</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="C1" href="#C1">C1</a></td>
+<td>Channels</td>
+<td>one Global Channel (1–16) for notes, bend, pressure and CCs</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C2" href="#C2">C2</a></td>
+<td>Ports</td>
+<td>5-pin DIN IN and OUT (no THRU); USB-B, class-compliant USB-MIDI</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C3" href="#C3">C3</a></td>
+<td>MIDI-CI identity</td>
+<td>manufacturer <code>42 00 00</code>, family <code>61 01</code> (LSB first), model <code>01 00</code> (opsix and opsix native), <code>1D 00</code> (mk II), <code>09 00</code> (SE), <code>14 00</code> (module)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C4" href="#C4">C4</a></td>
+<td>MIDI-CI version</td>
+<td>message format <code>01</code> (v1.1); MUIDs are 28-bit random numbers, LSB first</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="messages">Messages</h2>
+<h3 id="channel-messages">Channel messages</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Message</th>
+<th>Function</th>
+<th>Source</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="M1" href="#M1">M1</a></td>
+<td>Note on/off</td>
+<td>notes 0–127; on-velocity 1–127; off-velocity sent 1–64, received 0–127 but clipped at 64</td>
+<td>D1</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M2" href="#M2">M2</a></td>
+<td>Channel pressure</td>
+<td>sent and received; poly pressure received (only the SE sends it)</td>
+<td>D1</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M3" href="#M3">M3</a></td>
+<td>Pitch bend</td>
+<td>sent and received, switchable</td>
+<td>D1</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M4" href="#M4">M4</a></td>
+<td>Program change</td>
+<td>0–99 with bank select (CC 0/32): 500 program slots</td>
+<td>D1</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="control-changes">Control changes</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>CC</th>
+<th>Function</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="CC1" href="#CC1">CC1</a></td>
+<td>0 / 32</td>
+<td>bank select MSB / LSB</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="CC2" href="#CC2">CC2</a></td>
+<td>1</td>
+<td>modulation</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="CC3" href="#CC3">CC3</a></td>
+<td>5 / 65</td>
+<td>glide time / glide mode (0 off, 64 legato, 127 on)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="CC4" href="#CC4">CC4</a></td>
+<td>7 / 10 / 11</td>
+<td>volume / pan / expression (received only)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="CC5" href="#CC5">CC5</a></td>
+<td>64 / 66 / 67</td>
+<td>damper / sostenuto (rx) / soft (rx)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="CC6" href="#CC6">CC6</a></td>
+<td>70</td>
+<td>algorithm</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="CC7" href="#CC7">CC7</a></td>
+<td>71 / 74</td>
+<td>filter resonance / cutoff</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="CC8" href="#CC8">CC8</a></td>
+<td>73 / 79</td>
+<td>attack / decay-release macro</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="CC9" href="#CC9">CC9</a></td>
+<td>81 / 82 / 83</td>
+<td>effect 1 / 2 / 3 depth</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="CC10" href="#CC10">CC10</a></td>
+<td>102–107</td>
+<td>operator 1–6 level</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="CC11" href="#CC11">CC11</a></td>
+<td>108–113</td>
+<td>operator 1–6 ratio</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="CC12" href="#CC12">CC12</a></td>
+<td>120 / 121</td>
+<td>all sound off / reset all controllers (rx)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="CC13" href="#CC13">CC13</a></td>
+<td>1–119</td>
+<td>usable as Virtual Patch sources; sendable from the motion sequencer</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="system-messages">System messages</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Message</th>
+<th>Function</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Y1" href="#Y1">Y1</a></td>
+<td>Clock, Start, Stop</td>
+<td>sent and received; Clock setting Off / Intern / Extern / Auto (Auto falls back to internal after 500 ms without clock)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Y2" href="#Y2">Y2</a></td>
+<td>Song Position Pointer</td>
+<td>neither sent nor received</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Y3" href="#Y3">Y3</a></td>
+<td>Universal: Device Inquiry, Master Volume, Master Fine and Coarse Tune</td>
+<td>received</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Y4" href="#Y4">Y4</a></td>
+<td>DX7 32-voice bank dump</td>
+<td>received: <code>F0 43 0n 09 …</code>, exactly 4,104 bytes with a valid checksum. The display asks before 32 programs are overwritten; it can't be confirmed over MIDI. Single-voice dumps are refused</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (header, length)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="midi-ci-and-property-exchange">MIDI-CI and Property Exchange</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Message</th>
+<th>Sub-ID 2</th>
+<th>Direction</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="X1" href="#X1">X1</a></td>
+<td>Discovery / reply</td>
+<td><code>70</code> / <code>71</code></td>
+<td>both</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X2" href="#X2">X2</a></td>
+<td>PE Capabilities inquiry / reply</td>
+<td><code>30</code> / <code>31</code></td>
+<td>rx / tx</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X3" href="#X3">X3</a></td>
+<td>Get Property Data / reply</td>
+<td><code>34</code> / <code>35</code></td>
+<td>rx / tx</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X4" href="#X4">X4</a></td>
+<td>Subscription / reply</td>
+<td><code>38</code> / <code>39</code></td>
+<td>rx / tx</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X5" href="#X5">X5</a></td>
+<td>Invalidate MUID</td>
+<td><code>7E</code></td>
+<td>both</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Resource</th>
+<th>Content</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="R1" href="#R1">R1</a></td>
+<td>DeviceInfo</td>
+<td>maker, family, model and version (as text and as bytes)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R2" href="#R2">R2</a></td>
+<td>ChannelList</td>
+<td>the global channel and current program; subscription sent when channel, program or name changes</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R3" href="#R3">R3</a></td>
+<td>ProgramList</td>
+<td>the 500 program names with bank and number; subscription sent when a program is saved</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R4" href="#R4">R4</a></td>
+<td>X-ParameterList</td>
+<td>the 22 CC-mapped parameters (operator levels and ratios, attack, decay, cutoff, resonance, algorithm, three effect depths, glide mode and time) with their CC and default; read-only</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R5" href="#R5">R5</a></td>
+<td>X-ProgramEdit</td>
+<td>the same 22 parameters' current values, with display text and unit; read-only</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="where-the-unit-differs-from-the-documents">Where the unit differs from the documents</h2>
+<p>Nothing has been measured on a unit. From the OS 3.1.2 code:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Finding</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="W1" href="#W1">W1</a></td>
+<td>Master Volume</td>
+<td>accepted only as exactly 8 bytes, <code>F0 7F &lt;device or 7F&gt; 04 01 ll mm F7</code>; the 14-bit value is squared to give the gain ((v/16383)²)</td>
+<td><span class="t t-code">code</span> (<code>0x00807f20</code>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W2" href="#W2">W2</a></td>
+<td>Other SysEx</td>
+<td>apart from MIDI-CI and the universals, two handlers take SysEx: a DX7 32-voice bank dump (Y4) and the factory-test message (<a href="/opsix/midi-undocumented/">Undocumented MIDI</a>)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (<code>0x004f1300</code>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W3" href="#W3">W3</a></td>
+<td>Editing</td>
+<td>Property Exchange is read-only (<code>canSet: none</code>) and covers 22 parameters; the program editor and librarian use a separate network API instead (<a href="/opsix/midi-undocumented/">Undocumented MIDI</a>)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table><h2 id="pages">opsix pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/opsix/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><b>Documented MIDI</b></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/opsix/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>16 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/opsix/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>16 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/opsix/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/opsix/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>16 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/opsix/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/opsix/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>16 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

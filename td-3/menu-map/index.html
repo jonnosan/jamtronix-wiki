@@ -1,0 +1,1428 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Behringer TD-3: Menu map · jamtronix wiki</title><meta name="description" content="Behringer TD-3: every panel state and the moves between them">
+<link rel="canonical" href="https://wiki.jamtronix.com/td-3/menu-map/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Behringer TD-3: Menu map", "url": "https://wiki.jamtronix.com/td-3/menu-map/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "Behringer TD-3: every panel state and the moves between them"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/behringer/">Behringer</a> › <a href="/td-3/">TD-3</a> › Menu map · last changed 17 Dec 2026 (6c283e5) · <a id="report" data-title="TD-3 Menu map" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/td-3/menu-map.md">GitHub</a> · <a href="/td-3/menu-map/index.md">Markdown</a> · <a href="/data/td-3/menu-map.json">menu map JSON</a> · <a href="#pages">all TD-3 pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="behringer-td-3-menu-map">Behringer TD-3: menu map</h1>
+<p>The TD-3 has no screen. The <strong>MODE switch</strong> picks one of four modes (TRACK WRITE, TRACK PLAY, PATTERN PLAY, PATTERN
+WRITE), START/STOP runs or stops it, and PATTERN WRITE has two entry modes of its own, <strong>PITCH MODE</strong> and <strong>TIME MODE</strong>.
+Small settings pages open with two buttons at once. The traps are in PATTERN WRITE, where a short press can wipe a
+pattern's timing (M33, M40); in ACCENT and SLIDE as the A and B buttons (H10); and in MODE, which isn't read while a pattern plays (M12).</p>
+<p>From Behringer's Quick Start Guide (V5.0) and the panel code of firmware <strong>1.3.7</strong>; the same code in <strong>1.2.6</strong> was
+compared, and differences are named. The guide covers the everyday path; RAND, COPY, PASTE, CH, D.S. and the step
+number are printed on the panel but not explained in it. <code>documented (label)</code> marks those. <strong>Almost nothing here has
+been checked by hand on a unit</strong>; what has is tagged <code>measured</code>. The sound and distortion controls are left out: the
+processor doesn't read them. The format is explained in <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md">the template</a>.</p>
+<h2 id="panel">Panel</h2>
+<p>No button, switch or knob can be worked over MIDI. Where a setting has a message of its own, see Remote navigation.
+Buttons with several printed names are called by the one in the first column.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Control</th>
+<th>What it does</th>
+<th>Remote</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="C1" href="#C1">C1</a></td>
+<td>MODE</td>
+<td>TRACK WRITE, TRACK PLAY, PATTERN PLAY, PATTERN WRITE, clockwise. Not read while a pattern plays in the two PATTERN modes</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C2" href="#C2">C2</a></td>
+<td>TRACK/PATTERN GROUP</td>
+<td>seven positions: track 1–7, or group I (1, 2), II (3, 4), III (5, 6), IV (7)</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C3" href="#C3">C3</a></td>
+<td>START/STOP</td>
+<td>runs and stops. Does nothing in PITCH MODE and TIME MODE</td>
+<td>Start, Stop and Continue, if the clock comes from that port (M17–M19)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C4" href="#C4">C4</a></td>
+<td>FUNCTION</td>
+<td>pressed: back to normal mode. Held: the second function of another button; in the TRACK modes the step number (BAR)</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C5" href="#C5">C5</a></td>
+<td>PITCH MODE</td>
+<td>PATTERN WRITE, stopped: note entry. Elsewhere, held: transpose</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C6" href="#C6">C6</a></td>
+<td>TIME MODE</td>
+<td>PATTERN WRITE, stopped: entry of notes, ties and rests</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C7" href="#C7">C7</a></td>
+<td>1–8</td>
+<td>PATTERN 1–8, SELECTOR 1–8, or the notes C D E F G A B C</td>
+<td>none. No message selects a pattern; <code>77</code> and <code>78</code> read and write them</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C8" href="#C8">C8</a></td>
+<td>DEL, INS, CH, COPY, PASTE</td>
+<td>the black keys C#, D#, F#, G#, A#; the printed functions work with FUNCTION held</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span> (DEL, INS); <span class="t t-documented">documented</span> (label); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C9" href="#C9">C9</a></td>
+<td>DOWN</td>
+<td>TRANSPOSE DOWN in PITCH MODE, NOTE in TIME MODE, STEP with FUNCTION, digit 9</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the digit)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C10" href="#C10">C10</a></td>
+<td>UP</td>
+<td>TRANSPOSE UP in PITCH MODE, TIE in TIME MODE, triplet with FUNCTION, digit 0</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the digit)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C11" href="#C11">C11</a></td>
+<td>ACCENT</td>
+<td>accent in PITCH MODE, REST in TIME MODE, pattern section A, 100 in a number</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the number)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C12" href="#C12">C12</a></td>
+<td>SLIDE</td>
+<td>slide in PITCH MODE, pattern section B, 200 in a number</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the number)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C13" href="#C13">C13</a></td>
+<td>CLEAR</td>
+<td>D.C., BAR RESET: erases, starts tapped timing, returns a track to step 1, or marks its last step</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C14" href="#C14">C14</a></td>
+<td>BACK</td>
+<td>one note back in PITCH MODE; marks a track's repeat point (the segno sign)</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span> (PITCH MODE); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C15" href="#C15">C15</a></td>
+<td>WRITE/NEXT</td>
+<td>TAP, D.S.: next note or step, writes a track step, taps timing, jumps to the repeat point</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (D.S.)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C16" href="#C16">C16</a></td>
+<td>TEMPO</td>
+<td>speed, with the clock source at INT. No effect on the state</td>
+<td>none; a MIDI clock replaces it</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Press times</strong> [code]: CLEAR, START/STOP, BACK and WRITE/NEXT act about 75 ms after the press, and only if still held,
+because each is half of a pair (RAND, SYNC). "Together" means within those 75 ms.</p>
+<h2 id="overview">Overview</h2>
+<pre class="mermaid">stateDiagram-v2
+    off --&gt; stopped_pattern_play: power on
+    off --&gt; service_tuning_tone: FUNCTION and 6 held
+    off --&gt; service_panel_test: FUNCTION and COPY held
+    stopped_pattern_play --&gt; stopped_pattern_write: MODE
+    stopped_pattern_write --&gt; stopped_track_play: MODE
+    stopped_track_play --&gt; stopped_track_write: MODE
+    stopped --&gt; running: START/STOP
+    running --&gt; stopped: START/STOP
+    stopped_pattern_write --&gt; write_pitch: PITCH MODE
+    stopped_pattern_write --&gt; write_time: TIME MODE
+    write_pitch --&gt; write_time: TIME MODE
+    write_time --&gt; stopped_pattern_write: last step, or FUNCTION
+    running_pattern_write --&gt; running_tap_write: CLEAR
+    stopped --&gt; settings_sync: BACK and WRITE/NEXT
+    stopped --&gt; settings_channel_out: FUNCTION and CH
+    settings_channel_out --&gt; settings_channel_in: SLIDE
+</pre>
+<p>Held buttons (<code>held.*</code>) and the <code>service.*</code> states that only a message can open are in the tables.</p>
+<h2 id="states">States</h2>
+<p>The NORMAL MODE LED is lit except in <code>write.*</code>, <code>held.transpose</code>, <code>settings.*</code> and the service tests. "Flashing" follows the beat. With the clock source
+on MIDI or USB and no clock arriving, the LEDs that would flash stay lit instead [code].</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>State</th>
+<th>You see</th>
+<th>Path</th>
+<th>Set here</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="S1" href="#S1">S1</a></td>
+<td><code>stopped.pattern-play</code></td>
+<td>the selected pattern's LED flashes; ACCENT (A) or SLIDE (B) lit; START/STOP dark. After power-on: pattern 1</td>
+<td>(home)</td>
+<td>group, pattern 1–8, A or B, a run of patterns</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (pattern 1)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S2" href="#S2">S2</a></td>
+<td><code>stopped.pattern-write</code></td>
+<td>the same; only MODE tells them apart</td>
+<td>MODE=PATTERN WRITE</td>
+<td>which pattern is written; step count; triplet; copy, paste, clear, random</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S3" href="#S3">S3</a></td>
+<td><code>stopped.track-play</code></td>
+<td>the pattern of the track's current step flashes, with its A or B</td>
+<td>MODE=TRACK PLAY</td>
+<td>track; step to start from</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S4" href="#S4">S4</a></td>
+<td><code>stopped.track-write</code></td>
+<td>the same; but a step typed with FUNCTION shows the old pattern until START or CLEAR</td>
+<td>MODE=TRACK WRITE</td>
+<td>track; step; delete and insert a step. <strong>Patterns can't be chosen while stopped</strong></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S5" href="#S5">S5</a></td>
+<td><code>running.pattern-play</code></td>
+<td>START/STOP lit; the playing pattern's LED flashes, the rest of a run is lit. No step lights</td>
+<td>START/STOP</td>
+<td>the next pattern or run; transpose (held)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S6" href="#S6">S6</a></td>
+<td><code>running.pattern-write</code></td>
+<td>the same</td>
+<td>MODE=PATTERN WRITE, START/STOP</td>
+<td>as <code>running.pattern-play</code>, without the transpose; step count, triplet, paste, random</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S7" href="#S7">S7</a></td>
+<td><code>running.track-play</code></td>
+<td>START/STOP lit; the step's pattern flashes and changes as the track goes on</td>
+<td>MODE=TRACK PLAY, START/STOP</td>
+<td>the next track; jump to the repeat point</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S8" href="#S8">S8</a></td>
+<td><code>running.track-write</code></td>
+<td>the same, but <strong>the track stays on one step</strong> and repeats it</td>
+<td>MODE=TRACK WRITE, START/STOP</td>
+<td>pattern and transpose for this step; the last step; the repeat point</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S9" href="#S9">S9</a></td>
+<td><code>running.tap-write</code></td>
+<td>START/STOP lit and a metronome in place of the pattern, the first beat an octave lower than the others</td>
+<td>MODE=PATTERN WRITE, START/STOP, CLEAR</td>
+<td>the timing, by tapping WRITE/NEXT; held = the note is sustained</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S10" href="#S10">S10</a></td>
+<td><code>write.pitch</code></td>
+<td>PITCH MODE lit, NORMAL MODE dark; the key LED of a note while it sounds; DOWN or UP lit for an octave down or up. Stepping through: ACCENT and SLIDE show that note's</td>
+<td>MODE=PATTERN WRITE, PITCH MODE</td>
+<td>up to 16 notes with octave; accent and slide</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S11" href="#S11">S11</a></td>
+<td><code>write.time</code></td>
+<td>TIME MODE lit, NORMAL MODE dark; no sound. DOWN, UP or ACCENT shows the step as note, tie or rest</td>
+<td>MODE=PATTERN WRITE, TIME MODE</td>
+<td>note, tie or rest for each step</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S12" href="#S12">S12</a></td>
+<td><code>held.transpose</code></td>
+<td>PITCH MODE lit, NORMAL MODE dark, and the key LED of the transpose now set (the lower C = none)</td>
+<td>hold PITCH MODE</td>
+<td>transpose, 0–12 semitones up (1.2.6 doesn't keep 12 in a track, H12); gone again at STOP</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S13" href="#S13">S13</a></td>
+<td><code>held.step-number</code></td>
+<td>the track's step as a number: tens lit, units blinking; 9 = DOWN, 0 = UP, 100 = ACCENT, 200 = SLIDE</td>
+<td>MODE=TRACK PLAY, hold FUNCTION</td>
+<td>the step, 1–250, by digits</td>
+<td><span class="t t-documented">documented</span> (choosing one of 1–8); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S14" href="#S14">S14</a></td>
+<td><code>held.function</code></td>
+<td>PATTERN WRITE with FUNCTION held: PITCH MODE lit; in a triplet pattern TIME MODE and UP too; while a step count is being entered only DOWN, and UP in a triplet pattern</td>
+<td>MODE=PATTERN WRITE, hold FUNCTION</td>
+<td>step count, triplet, copy, paste</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span> (what it sets)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S15" href="#S15">S15</a></td>
+<td><code>settings.sync</code></td>
+<td>1–8 all lit; the clock source (1–4) and clock rate (5–8) flash. Closes after 3 s</td>
+<td>BACK+WRITE/NEXT</td>
+<td>1 INT, 2 MIDI (DIN), 3 USB, 4 TRIG; 5 1PPs, 6 2PPQ, 7 24PPQ, 8 48PPQ</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S16" href="#S16">S16</a></td>
+<td><code>settings.channel-out</code></td>
+<td>CH and ACCENT lit, and the MIDI <strong>out</strong> channel as a number, shown as in <code>held.step-number</code>. Closes after 3 s, or 5 s from the last digit</td>
+<td>FUNCTION+CH</td>
+<td>out-channel 1–16</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span> (label)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S17" href="#S17">S17</a></td>
+<td><code>settings.channel-in</code></td>
+<td>the same with SLIDE lit: the MIDI <strong>in</strong> channel</td>
+<td>FUNCTION+CH, SLIDE</td>
+<td>in-channel 1–16; 17 = omni</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S18" href="#S18">S18</a></td>
+<td><code>service.tuning-tone</code></td>
+<td>no sweep of lights; POWER green, 6 and ACCENT lit; a repeating A</td>
+<td>power-on: FUNCTION+6</td>
+<td>DOWN or UP: an octave lower or higher; 6: back; ACCENT: repeat on or off; SLIDE: a steady note</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S19" href="#S19">S19</a></td>
+<td><code>service.panel-test</code></td>
+<td>no sweep of lights; every LED lit</td>
+<td>power-on: FUNCTION+COPY</td>
+<td>each button's LED goes dark once it has been pressed; POWER blinks off when TEMPO has been to both ends, and when all positions of MODE, or of TRACK/PATTERN GROUP, have been seen</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S20" href="#S20">S20</a></td>
+<td><code>service.remote-test</code></td>
+<td>all dark but POWER, which steps through its three colours; after a button press, only that button's LED. CLEAR, BACK and WRITE/NEXT turn POWER green, red and amber</td>
+<td>remote: test mode on</td>
+<td>nothing; buttons only report over USB</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026 (the reports); <span class="t t-reported">reported</span> (<a href="https://303patterns.com/td3-midi.html">303patterns.com</a>, POWER)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S21" href="#S21">S21</a></td>
+<td><code>service.calibration</code></td>
+<td>nothing changes, but no button works and notes are ignored</td>
+<td>remote: calibration on</td>
+<td>the five CV points, by message only</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026 (entered and left)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S22" href="#S22">S22</a></td>
+<td><code>service.poly-chain</code></td>
+<td>POWER red, green while a note plays (amber = normal)</td>
+<td>remote: Poly Chain master</td>
+<td>nothing on the panel; set up by messages. Back to normal by itself after about 10 s if the set-up isn't finished; a finished chain comes back after power-off</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (kept after power-off)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S23" href="#S23">S23</a></td>
+<td><code>service.firmware-loader</code></td>
+<td>all LEDs lit</td>
+<td>remote: firmware loader</td>
+<td>nothing</td>
+<td><span class="t t-reported">reported</span> (<a href="https://303patterns.com/td3-midi.html">303patterns.com</a>)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="moves">Moves</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>From</th>
+<th>Do</th>
+<th>To</th>
+<th>When</th>
+<th>Remote</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="M1" href="#M1">M1</a></td>
+<td><code>off</code></td>
+<td>power-on</td>
+<td><code>stopped.pattern-play</code></td>
+<td>with MODE there; at another position, that mode stopped. First a sweep of lights, about 4 s, in which buttons are ignored</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M2" href="#M2">M2</a></td>
+<td><code>off</code></td>
+<td>power-on: FUNCTION+6</td>
+<td><code>service.tuning-tone</code></td>
+<td>both held before switching on; leave by switching off</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M3" href="#M3">M3</a></td>
+<td><code>off</code></td>
+<td>power-on: FUNCTION+COPY</td>
+<td><code>service.panel-test</code></td>
+<td>both held before switching on; leave by switching off</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M4" href="#M4">M4</a></td>
+<td><code>stopped.*</code>, <code>write.*</code></td>
+<td>MODE=PATTERN PLAY</td>
+<td><code>stopped.pattern-play</code></td>
+<td>leaves PITCH MODE and TIME MODE and keeps the edits, but see H8</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (from <code>write.*</code>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M5" href="#M5">M5</a></td>
+<td><code>stopped.*</code></td>
+<td>MODE=PATTERN WRITE</td>
+<td><code>stopped.pattern-write</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M6" href="#M6">M6</a></td>
+<td><code>stopped.*</code>, <code>write.*</code></td>
+<td>MODE=TRACK PLAY</td>
+<td><code>stopped.track-play</code></td>
+<td>keeps the track step it was on. From <code>write.*</code>: press FUNCTION first (H8)</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M7" href="#M7">M7</a></td>
+<td><code>stopped.*</code>, <code>write.*</code></td>
+<td>MODE=TRACK WRITE</td>
+<td><code>stopped.track-write</code></td>
+<td>keeps the track step it was on. From <code>write.*</code>: press FUNCTION first (H8)</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M8" href="#M8">M8</a></td>
+<td><code>running.track-play</code></td>
+<td>MODE=TRACK WRITE</td>
+<td><code>running.track-write</code></td>
+<td>at once, without stopping: the track stays on the step it has reached, and WRITE/NEXT now writes. Turning MODE clears the transpose</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M9" href="#M9">M9</a></td>
+<td><code>running.track-write</code></td>
+<td>MODE=TRACK PLAY</td>
+<td><code>running.track-play</code></td>
+<td>at once; the track goes on from that step</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M10" href="#M10">M10</a></td>
+<td><code>running.track-play</code>, <code>running.track-write</code></td>
+<td>MODE=PATTERN PLAY</td>
+<td><code>running.pattern-play</code></td>
+<td>at once; after that MODE isn't read until STOP</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M11" href="#M11">M11</a></td>
+<td><code>running.pattern-play</code>, <code>running.pattern-write</code>, <code>running.tap-write</code></td>
+<td>START/STOP after turning MODE</td>
+<td><code>stopped.*</code></td>
+<td>the mode that MODE points to now</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M12" href="#M12">M12</a></td>
+<td><code>running.pattern-play</code>, <code>running.pattern-write</code>, <code>running.tap-write</code></td>
+<td>MODE=any other</td>
+<td>same</td>
+<td><strong>not read until STOP</strong>, and then it takes effect</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M13" href="#M13">M13</a></td>
+<td><code>stopped.*</code></td>
+<td>START/STOP</td>
+<td><code>running.=</code></td>
+<td>a pattern starts at its first step, a track at the step it was left on. Clock source MIDI, USB or TRIG: the LED lights, but nothing plays until a clock arrives</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M14" href="#M14">M14</a></td>
+<td><code>write.*</code></td>
+<td>START/STOP</td>
+<td>same</td>
+<td>ignored; press FUNCTION first. MIDI Start is ignored too</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span> (the step before); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M15" href="#M15">M15</a></td>
+<td><code>running.pattern-play</code>, <code>running.pattern-write</code>, <code>running.track-play</code>, <code>running.track-write</code></td>
+<td>START/STOP</td>
+<td><code>stopped.=</code></td>
+<td>if MODE hasn't moved. Clears the transpose</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M16" href="#M16">M16</a></td>
+<td><code>running.tap-write</code></td>
+<td>START/STOP</td>
+<td><code>stopped.pattern-write</code></td>
+<td>stores the timing as it is, with rests where nothing was tapped</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M17" href="#M17">M17</a></td>
+<td><code>stopped.*</code></td>
+<td>remote: start</td>
+<td><code>running.=</code></td>
+<td>clock source MIDI: on DIN only; USB: on USB only; INT and TRIG: ignored. It starts on the first <code>F8</code>, and needs them all the time</td>
+<td><code>FA F8</code></td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026 (DIN); <span class="t t-documented">documented</span> (the messages)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M18" href="#M18">M18</a></td>
+<td><code>running.pattern-play</code>, <code>running.pattern-write</code>, <code>running.track-play</code>, <code>running.track-write</code></td>
+<td>remote: stop</td>
+<td><code>stopped.=</code></td>
+<td>the same ports. In <code>running.tap-write</code>, 1.3.7 stores the timing as M16 does</td>
+<td><code>FC</code></td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026 (DIN)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M19" href="#M19">M19</a></td>
+<td><code>stopped.*</code></td>
+<td>remote: continue</td>
+<td><code>running.=</code></td>
+<td>the same ports; goes on from where <code>FC</code> stopped it. After START/STOP it begins at the first step</td>
+<td><code>FB</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M20" href="#M20">M20</a></td>
+<td><code>stopped.pattern-play</code>, <code>stopped.pattern-write</code></td>
+<td>1–8</td>
+<td>same</td>
+<td>selects the pattern. Not in the TRACK modes</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M21" href="#M21">M21</a></td>
+<td><code>stopped.pattern-play</code>, <code>stopped.pattern-write</code></td>
+<td>ACCENT or SLIDE</td>
+<td>same</td>
+<td>section A or B, for a whole run of patterns. <strong>Press 1–8 again before editing (H10)</strong></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M22" href="#M22">M22</a></td>
+<td><code>running.pattern-play</code>, <code>running.pattern-write</code>, <code>running.track-write</code></td>
+<td>1–8, ACCENT or SLIDE</td>
+<td>same</td>
+<td>takes over when the playing pattern or run ends. Ignored in <code>running.track-play</code></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M23" href="#M23">M23</a></td>
+<td><code>stopped.pattern-play</code>, <code>stopped.pattern-write</code>, <code>running.pattern-play</code>, <code>running.pattern-write</code>, <code>running.track-write</code></td>
+<td>hold 1–8, press another</td>
+<td>same</td>
+<td>a run: both patterns and all between, in order, repeating. <code>running.track-write</code>: one WRITE/NEXT then writes a step for each</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (TRACK WRITE)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M24" href="#M24">M24</a></td>
+<td><code>stopped.*</code>, <code>running.*</code></td>
+<td>TRACK/PATTERN GROUP</td>
+<td>same</td>
+<td>playing a pattern: the new group from the next pattern on, and the transpose is cleared; <code>running.track-play</code>: the new track when this one has ended; <code>running.track-write</code>: ignored until STOP; <code>running.tap-write</code>: another group stores the timing and stops. In <code>write.*</code> the pattern being edited is swapped at once and unsaved edits are lost. <strong>The step number stays when the track changes</strong></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span> (stopped); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M25" href="#M25">M25</a></td>
+<td><code>stopped.pattern-write</code>, <code>write.time</code></td>
+<td>PITCH MODE</td>
+<td><code>write.pitch</code></td>
+<td>stopped only. Starts at the first note</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M26" href="#M26">M26</a></td>
+<td><code>write.pitch</code></td>
+<td>PITCH MODE</td>
+<td>same</td>
+<td>back to the first note; drops an octave lock</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M27" href="#M27">M27</a></td>
+<td><code>stopped.pattern-write</code>, <code>write.pitch</code></td>
+<td>TIME MODE</td>
+<td><code>write.time</code></td>
+<td>stopped only. Starts at step 1</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M28" href="#M28">M28</a></td>
+<td><code>write.time</code></td>
+<td>TIME MODE</td>
+<td>same</td>
+<td>back to step 1</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M29" href="#M29">M29</a></td>
+<td><code>write.*</code></td>
+<td>FUNCTION</td>
+<td><code>stopped.pattern-write</code></td>
+<td>on release. <strong>The edits are stored up to half a second later</strong> (H8). Not while a note key is held, nor if it was used for M36</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M30" href="#M30">M30</a></td>
+<td><code>stopped.pattern-play</code>, <code>running.pattern-play</code>, <code>running.track-write</code></td>
+<td>hold PITCH MODE</td>
+<td><code>held.transpose</code></td>
+<td>release to return. <code>running.pattern-write</code>: nothing</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M31" href="#M31">M31</a></td>
+<td><code>stopped.track-play</code>, <code>running.track-play</code></td>
+<td>hold PITCH MODE</td>
+<td><code>held.transpose</code></td>
+<td>only shows the transpose stored in the step; 1.3.7 only</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M32" href="#M32">M32</a></td>
+<td><code>held.transpose</code></td>
+<td>NOTE KEY</td>
+<td>same</td>
+<td>any of the 13 keys; from the next start of the pattern</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M33" href="#M33">M33</a></td>
+<td><code>stopped.pattern-write</code>, <code>running.pattern-write</code></td>
+<td>FUNCTION+DOWN</td>
+<td>same</td>
+<td>the number of steps = the number of presses, up to 16 (15 in triplets), when FUNCTION is let go. <strong>Turns every step into a rest</strong> (H2)</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the rests, the limits, playing)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M34" href="#M34">M34</a></td>
+<td><code>stopped.pattern-write</code>, <code>running.pattern-write</code></td>
+<td>FUNCTION+UP</td>
+<td>same</td>
+<td>triplets, 12 steps. No button turns it off again; clearing the pattern does</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (12 steps, not off)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M35" href="#M35">M35</a></td>
+<td><code>write.pitch</code></td>
+<td>NOTE KEY</td>
+<td>same</td>
+<td>stores the note without accent or slide and moves on; holding DOWN or UP shifts it an octave. After WRITE/NEXT or another note it is <strong>inserted</strong>: the later notes move up one, their accents and slides don't. Straight after BACK it replaces. The first note after PITCH MODE can do either. Past the step count it only sounds</td>
+<td>a note on the in-channel does the same, see N5</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (inserting)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M36" href="#M36">M36</a></td>
+<td><code>write.pitch</code></td>
+<td>FUNCTION+DOWN</td>
+<td>same</td>
+<td>locks the lower octave, FUNCTION+UP the higher one, until DOWN, UP or PITCH MODE is pressed</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M37" href="#M37">M37</a></td>
+<td><code>write.pitch</code></td>
+<td>WRITE/NEXT</td>
+<td>same</td>
+<td>sounds the next note; stops at the step count, so it also passes unused entries. While held: ACCENT and SLIDE switch on or off, DOWN and UP move the note an octave</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span> (accent, slide); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M38" href="#M38">M38</a></td>
+<td><code>write.pitch</code></td>
+<td>BACK</td>
+<td>same</td>
+<td>one note back, <strong>once only</strong> after each WRITE/NEXT or note</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (once)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M39" href="#M39">M39</a></td>
+<td><code>stopped.pattern-write</code></td>
+<td>hold 1–8, press CLEAR</td>
+<td>same</td>
+<td><strong>erases</strong> that pattern at once (H1); also CLEAR held, then 1–8</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M40" href="#M40">M40</a></td>
+<td><code>running.pattern-write</code></td>
+<td>CLEAR</td>
+<td><code>running.tap-write</code></td>
+<td><strong>wipes the timing</strong> (H3). 1.2.6: clock source INT only. 1.3.7: any but TRIG at 1PPs or 2PPQ. Not with FUNCTION or 1–8 held</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M41" href="#M41">M41</a></td>
+<td><code>running.tap-write</code></td>
+<td>WRITE/NEXT</td>
+<td>same</td>
+<td>a note at this step; held: sustained. All other buttons but START/STOP are ignored. When the pattern comes round after the first tap, it stores the timing and goes on as <code>running.pattern-write</code> by itself</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the end)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M42" href="#M42">M42</a></td>
+<td><code>write.time</code></td>
+<td>DOWN, UP or ACCENT</td>
+<td>same</td>
+<td>note, tie or rest, then the next step (UP on step 1 gives a note); after the last step <code>stopped.pattern-write</code>. No effect once WRITE/NEXT has been used: press TIME MODE again</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M43" href="#M43">M43</a></td>
+<td><code>write.time</code></td>
+<td>WRITE/NEXT</td>
+<td>same</td>
+<td>shows the next step, changes nothing; after the last step <code>stopped.pattern-write</code>. No effect once a step has been entered</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M44" href="#M44">M44</a></td>
+<td><code>stopped.pattern-write</code>, <code>running.pattern-write</code></td>
+<td>hold FUNCTION</td>
+<td><code>held.function</code></td>
+<td>release to return</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M45" href="#M45">M45</a></td>
+<td><code>stopped.*</code>, <code>running.pattern-play</code>, <code>running.pattern-write</code>, <code>running.track-play</code>, <code>running.track-write</code></td>
+<td>FUNCTION+COPY</td>
+<td>same</td>
+<td>copies the current pattern to a buffer that is lost at power-off</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span> (label); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M46" href="#M46">M46</a></td>
+<td><code>stopped.pattern-write</code>, <code>running.pattern-write</code></td>
+<td>FUNCTION+PASTE</td>
+<td>same</td>
+<td><strong>overwrites</strong> the selected pattern at once (H4). Nothing happens without a COPY before it</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span> (label); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M47" href="#M47">M47</a></td>
+<td><code>stopped.pattern-write</code>, <code>running.pattern-write</code></td>
+<td>CLEAR+START/STOP</td>
+<td>same</td>
+<td>RAND: <strong>overwrites</strong> the selected pattern with a random one (H4). The four groups use four different recipes</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span> (label); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M48" href="#M48">M48</a></td>
+<td><code>stopped.pattern-write</code>, <code>running.pattern-write</code></td>
+<td>FUNCTION+CLEAR+START/STOP</td>
+<td>same</td>
+<td>shuffles the order of the pattern's notes, stored at once; timing, accents and slides stay (H4)</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M49" href="#M49">M49</a></td>
+<td><code>stopped.pattern-play</code></td>
+<td>WRITE/NEXT</td>
+<td>same</td>
+<td>a tuning note for about 6 s: the transpose key, an octave up. With <code>held.transpose</code> at 6 it is A, 220 Hz</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (6 s)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M50" href="#M50">M50</a></td>
+<td><code>stopped.track-play</code>, <code>stopped.track-write</code></td>
+<td>CLEAR</td>
+<td>same</td>
+<td>back to step 1. 1.2.6 in TRACK WRITE: neither the LEDs nor the selected pattern follow until START</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M51" href="#M51">M51</a></td>
+<td><code>stopped.track-play</code>, <code>stopped.track-write</code>, <code>running.track-play</code>, <code>running.track-write</code></td>
+<td>hold FUNCTION</td>
+<td><code>held.step-number</code></td>
+<td>release to return</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span> (stopped); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M52" href="#M52">M52</a></td>
+<td><code>held.step-number</code></td>
+<td>1–8, DOWN, UP, ACCENT or SLIDE</td>
+<td>same</td>
+<td>types the step, each digit on release with FUNCTION still held. While playing it moves the track there: play goes on at the step after it. DOWN = 9, UP = 0; ACCENT first = 100, SLIDE first = 200. A 0 straight after ACCENT ends at 250; type 105 as ACCENT, 5</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span> (1–8); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M53" href="#M53">M53</a></td>
+<td><code>held.step-number</code></td>
+<td>CLEAR</td>
+<td>same</td>
+<td>stopped, while held: the number of the track's last step</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M54" href="#M54">M54</a></td>
+<td><code>held.step-number</code></td>
+<td>BACK</td>
+<td>same</td>
+<td>stopped, while held: the step marked for D.S.</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M55" href="#M55">M55</a></td>
+<td><code>stopped.track-write</code></td>
+<td>FUNCTION+DEL</td>
+<td>same</td>
+<td><strong>deletes</strong> the current step (H5). Deleting the last one doesn't shorten the track: old data moves in</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M56" href="#M56">M56</a></td>
+<td><code>stopped.track-write</code></td>
+<td>FUNCTION+INS</td>
+<td>same</td>
+<td>inserts a step here: pattern 1A, no transpose. Replace it with M57</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (1A)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M57" href="#M57">M57</a></td>
+<td><code>running.track-write</code></td>
+<td>WRITE/NEXT</td>
+<td>same</td>
+<td>writes the pattern and transpose over the current step (12 is lost on 1.2.6) and moves to the next (H5)</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M58" href="#M58">M58</a></td>
+<td><code>stopped.track-write</code></td>
+<td>WRITE/NEXT</td>
+<td>same</td>
+<td>writes the <strong>selected</strong> pattern and the transpose now set, and moves on. That isn't always what the step holds (H11)</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M59" href="#M59">M59</a></td>
+<td><code>running.track-write</code></td>
+<td>CLEAR</td>
+<td>same</td>
+<td>the next WRITE/NEXT becomes the last step, now or after a stop. Nothing shows it, and it can't be taken back</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M60" href="#M60">M60</a></td>
+<td><code>running.track-write</code></td>
+<td>BACK</td>
+<td>same</td>
+<td>marks the current step as the repeat point (segno), stored at once</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span> (label); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M61" href="#M61">M61</a></td>
+<td><code>running.track-play</code></td>
+<td>WRITE/NEXT</td>
+<td>same</td>
+<td>D.S.: after this pattern the track jumps to the repeat point, if that lies before the last step</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span> (label); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M62" href="#M62">M62</a></td>
+<td><code>stopped.*</code></td>
+<td>BACK+WRITE/NEXT</td>
+<td><code>settings.sync</code></td>
+<td>in any MODE</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M63" href="#M63">M63</a></td>
+<td><code>settings.sync</code></td>
+<td>1–8</td>
+<td>same</td>
+<td>stored at once; restarts the 3 s</td>
+<td><code>1B</code> and <code>1A</code>, see N3</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M64" href="#M64">M64</a></td>
+<td><code>settings.*</code></td>
+<td>wait</td>
+<td>back</td>
+<td>3 s; 5 s after a channel digit. Most other buttons close it too, <strong>and also do their own job</strong></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span> (sync); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M65" href="#M65">M65</a></td>
+<td><code>stopped.*</code></td>
+<td>FUNCTION+CH</td>
+<td><code>settings.channel-out</code></td>
+<td>in any MODE; then let go of FUNCTION, or the digits also go to the track step in the TRACK modes, and in PATTERN WRITE to the step count and triplet (H2)</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span> (label); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M66" href="#M66">M66</a></td>
+<td><code>settings.channel-out</code></td>
+<td>SLIDE</td>
+<td><code>settings.channel-in</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M67" href="#M67">M67</a></td>
+<td><code>settings.channel-in</code></td>
+<td>ACCENT</td>
+<td><code>settings.channel-out</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M68" href="#M68">M68</a></td>
+<td><code>settings.channel-out</code>, <code>settings.channel-in</code></td>
+<td>1–8, DOWN or UP</td>
+<td>same</td>
+<td>channel 1–8, DOWN = 9; 10–16: press 1, then UP (0) or 1–6; omni, in-channel only: 1, then 7. Stored at once</td>
+<td><code>0E</code>, see N3</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M69" href="#M69">M69</a></td>
+<td><code>settings.channel-out</code>, <code>settings.channel-in</code></td>
+<td>FUNCTION+CH</td>
+<td>back</td>
+<td>START/STOP closes it too, and starts</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M70" href="#M70">M70</a></td>
+<td><code>stopped.*</code>, <code>running.*</code>, <code>write.*</code></td>
+<td>remote: test mode on</td>
+<td><code>service.remote-test</code></td>
+<td>stops the sequencer (H7). While running: over USB only</td>
+<td><code>F0 00 20 32 00 01 0A 50 01 F7</code></td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="M71" href="#M71">M71</a></td>
+<td><code>service.remote-test</code></td>
+<td>remote: test mode off</td>
+<td><code>stopped.*</code></td>
+<td></td>
+<td><code>F0 00 20 32 00 01 0A 50 00 F7</code></td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="M72" href="#M72">M72</a></td>
+<td><code>stopped.*</code>, <code>running.*</code></td>
+<td>remote: calibration on</td>
+<td><code>service.calibration</code></td>
+<td>stops the sequencer (H7). While running: over USB only</td>
+<td><code>F0 00 20 32 00 01 0A 03 10 F7</code></td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="M73" href="#M73">M73</a></td>
+<td><code>service.calibration</code></td>
+<td>remote: normal mode</td>
+<td><code>stopped.*</code></td>
+<td>no button leaves it, and only USB works: in calibration DIN is ignored</td>
+<td><code>F0 00 20 32 00 01 0A 03 00 F7</code></td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="M74" href="#M74">M74</a></td>
+<td><code>stopped.*</code></td>
+<td>remote: Poly Chain master</td>
+<td><code>service.poly-chain</code></td>
+<td>only the first step of the set-up, which lapses after about 10 s; see T18 in <a href="/td-3/midi-undocumented/">Undocumented MIDI</a></td>
+<td><code>F0 00 20 32 00 01 0A 03 20 F7</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M75" href="#M75">M75</a></td>
+<td><code>service.poly-chain</code></td>
+<td>remote: normal mode</td>
+<td><code>stopped.*</code></td>
+<td></td>
+<td><code>F0 00 20 32 00 01 0A 03 00 F7</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M76" href="#M76">M76</a></td>
+<td><code>stopped.*</code></td>
+<td>remote: firmware loader</td>
+<td><code>service.firmware-loader</code></td>
+<td>H6</td>
+<td><code>F0 00 20 32 00 01 0A 03 30 F7</code></td>
+<td><span class="t t-code">code</span>; <span class="t t-reported">reported</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="tasks">Tasks</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>To do this</th>
+<th>Go to</th>
+<th>Then</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="T1" href="#T1">T1</a></td>
+<td>Play a pattern</td>
+<td><code>stopped.pattern-play</code></td>
+<td>set the group, press 1–8, then ACCENT (A) or SLIDE (B), START/STOP</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T2" href="#T2">T2</a></td>
+<td>Write a new pattern</td>
+<td><code>stopped.pattern-write</code></td>
+<td>choose A or B, <strong>then 1–8</strong>, hold that button and press CLEAR; <strong>step count first</strong> (FUNCTION+DOWN once per step); PITCH MODE, play the notes; TIME MODE, enter note, tie or rest for every step; it returns by itself</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the order matters)</td>
+</tr>
+<tr>
+<td><a class="rid" id="T3" href="#T3">T3</a></td>
+<td>Change one note</td>
+<td><code>write.pitch</code></td>
+<td>WRITE/NEXT up to and including the wrong note, BACK, press the right one</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T4" href="#T4">T4</a></td>
+<td>Add or remove accent or slide</td>
+<td><code>write.pitch</code></td>
+<td>WRITE/NEXT to the note and keep it held; ACCENT or SLIDE</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T5" href="#T5">T5</a></td>
+<td>Change the timing</td>
+<td><code>write.time</code></td>
+<td>enter every step from the first; there is no skipping over one</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T6" href="#T6">T6</a></td>
+<td>Tap the timing</td>
+<td><code>running.pattern-write</code></td>
+<td>CLEAR, then tap WRITE/NEXT with the metronome</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T7" href="#T7">T7</a></td>
+<td>Turn triplets off</td>
+<td><code>stopped.pattern-write</code></td>
+<td>clear the pattern and write it again, or write it over SysEx with the triplet flag at 0</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T8" href="#T8">T8</a></td>
+<td>Copy a pattern</td>
+<td><code>stopped.pattern-write</code></td>
+<td>choose the source, FUNCTION+COPY; choose the target, FUNCTION+PASTE</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T9" href="#T9">T9</a></td>
+<td>Write a track</td>
+<td><code>stopped.track-write</code></td>
+<td>pick the track, CLEAR, START/STOP; for each step choose a pattern (hold PITCH MODE and a key to transpose) and press WRITE/NEXT; at the last pattern CLEAR, then WRITE/NEXT; START/STOP</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T10" href="#T10">T10</a></td>
+<td>Play a track from its start</td>
+<td><code>stopped.track-play</code></td>
+<td>pick the track, CLEAR, START/STOP</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T11" href="#T11">T11</a></td>
+<td>Delete or insert a track step</td>
+<td><code>stopped.track-write</code></td>
+<td>hold FUNCTION, type the step, press DEL or INS</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T12" href="#T12">T12</a></td>
+<td>Set the clock source</td>
+<td><code>settings.sync</code></td>
+<td>1–4; 5–8 for the rate of SYNC IN pulses</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T13" href="#T13">T13</a></td>
+<td>Set the MIDI channels</td>
+<td><code>settings.channel-out</code></td>
+<td>let go of FUNCTION, type the out-channel; SLIDE, type the in-channel</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T14" href="#T14">T14</a></td>
+<td>Tune</td>
+<td><code>stopped.pattern-play</code></td>
+<td>hold PITCH MODE and press 6, then WRITE/NEXT; turn TUNE to 220 Hz</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="take-care">Take care</h2>
+<p>Patterns and tracks are written to permanent memory, mostly at once; there is no undo. Tracks can't be backed up.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Where</th>
+<th>What happens</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="H1" href="#H1">H1</a></td>
+<td>M39</td>
+<td>erases the pattern with no question: 16 rests, triplets off. <strong>In PITCH MODE and TIME MODE, CLEAR held with any of 1–8 does the same to the pattern being edited</strong></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H2" href="#H2">H2</a></td>
+<td>M33</td>
+<td>setting the step count makes every step a rest, so the pattern is silent until its timing is entered again. The guide sets the count first but doesn't say why. The same happens on the channel page in PATTERN WRITE if FUNCTION is still held: DOWN for digit 9 sets <strong>one step, all rests</strong>; UP for 0 sets triplets</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H3" href="#H3">H3</a></td>
+<td>M40</td>
+<td>one press of CLEAR while playing in PATTERN WRITE empties the timing, and START/STOP stores what has been tapped. Only switching off before the pattern has come round after a tap keeps the old timing. The guide advises playing in PATTERN PLAY for this reason</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span> (the advice)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H4" href="#H4">H4</a></td>
+<td>M46, M47, M48</td>
+<td>the selected pattern is overwritten at once, also while playing. RAND is CLEAR and START/STOP pressed together in PATTERN WRITE</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H5" href="#H5">H5</a></td>
+<td>M55, M57</td>
+<td>the track is changed at once. After M59, the next WRITE/NEXT, even in a later run, cuts the track there</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H6" href="#H6">H6</a></td>
+<td><code>service.firmware-loader</code></td>
+<td>the unit restarts in its update mode. It accepts this under <strong>any</strong> Behringer model number; see <a href="/td-3/boot-and-firmware/">Boot and firmware</a></td>
+<td><span class="t t-code">code</span>; <span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H7" href="#H7">H7</a></td>
+<td><code>service.remote-test</code>, <code>service.calibration</code></td>
+<td>after a session using both, the sequencer wouldn't start from its button or from MIDI until the unit was switched off and on</td>
+<td><span class="t t-measured">measured</span> 15 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="H8" href="#H8">H8</a></td>
+<td>Edits not stored yet</td>
+<td>changes made in PITCH MODE and TIME MODE, and the step count, are stored up to half a second after normal mode is back. Switching off, another group, or another of 1–8 before that loses them. ACCENT or SLIDE before that stores them <strong>over the other section</strong>, and turning MODE to a TRACK mode <strong>over the pattern of the track's step</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H9" href="#H9">H9</a></td>
+<td>SysEx 58, 7D, 0D 40 and 70</td>
+<td>overwrite all 64 patterns with random ones; reset the settings; save the CV calibration; put the pitch CV at full scale and ignore MIDI until power-off (the last is inferred). No question asked; see <a href="/td-3/midi-undocumented/">Undocumented MIDI</a></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H10" href="#H10">H10</a></td>
+<td>ACCENT or SLIDE to choose A or B, then an edit</td>
+<td><strong>edits the wrong pattern.</strong> The button changes where edits are stored but doesn't load that pattern: with 1A chosen, SLIDE and then PITCH MODE, TIME MODE, a step count, triplets or a shuffle works on 1A's data and <strong>stores it over 1B</strong>. The same after a visit to a TRACK mode. Press 1–8 again first. Erasing and PASTE are safe</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H11" href="#H11">H11</a></td>
+<td>M58</td>
+<td>overwrites the step with the selected pattern and transpose. Right after turning MODE or after STOP the transpose is none, and after typing a step, DEL or INS the pattern is the old step's. To step through without changes use FUNCTION and the digits</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H12" href="#H12">H12</a></td>
+<td>Tracks on firmware 1.2.6</td>
+<td>a transpose of 12 (the top C) isn't kept in a track step; on loading, such a step becomes pattern 1A. 1.3.7 keeps it</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>Harmless, but confusing: the two power-on states ignore START/STOP and MIDI, and end only at power-off. A track that is
+started past its last step plays on through old steps up to 250 [code].</p>
+<h2 id="remote-navigation">Remote navigation</h2>
+<p><strong>Not between modes.</strong> No message turns MODE, presses a button, or selects a pattern or a track [code]. A script can
+start and stop whatever is selected, change the settings and rewrite the patterns. In normal use it can't read the
+LEDs, the switches or the selected pattern. The messages are explained in
+<a href="/td-3/midi-undocumented/">Undocumented MIDI</a>.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>What</th>
+<th>How</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="N1" href="#N1">N1</a></td>
+<td>Where is it?</td>
+<td>operation mode (normal, calibration, Poly Chain): <code>F0 00 20 32 00 01 0A 02 F7</code>, answered on USB. Reads normal while a Poly Chain is being set up. Not MODE, the pattern, the track, or PITCH and TIME MODE</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="N2" href="#N2">N2</a></td>
+<td>Is it running?</td>
+<td>clock source INT or TRIG: the unit sends <code>FA</code> and <code>F8</code> while it runs, All Notes Off and <code>FC</code> when it stops. MIDI or USB: neither, only the notes of its pattern</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026 (DIN: notes, no <code>FC</code>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="N3" href="#N3">N3</a></td>
+<td>Settings without the panel</td>
+<td>read all: <code>F0 00 20 32 00 01 0A 75 F7</code>. Write: clock source <code>1B &lt;0–3&gt;</code>, rate <code>1A &lt;0–3&gt;</code>, channels <code>0E 00 &lt;out 0–15&gt; &lt;in 0–16&gt;</code>. On DIN, SysEx is dropped while the sequencer runs, in TIME MODE and in calibration. <strong>A new source or rate stops the sequencer.</strong> The unit also sends the settings on USB, unasked, after each change made in <code>settings.*</code></td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026 (<code>75</code>, <code>1B</code>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="N4" href="#N4">N4</a></td>
+<td>Patterns without the panel</td>
+<td><code>77</code> reads and <code>78</code> writes any of the 64, on USB only. If it is the selected one, the change is heard at once (stopped) or at its next start (playing). Triplets can be turned off this way</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026 (read, write and read back)</td>
+</tr>
+<tr>
+<td><a class="rid" id="N5" href="#N5">N5</a></td>
+<td>Notes in PITCH MODE</td>
+<td>with a person at <code>write.pitch</code>, notes on the in-channel, DIN or USB, are stored like key presses: 24–60; 61–72 become the top C; others are ignored (after the transpose setting). Velocity above the accent threshold stores an accent; overlapping notes store a slide. Keys pressed in PITCH MODE are sent as notes</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N6" href="#N6">N6</a></td>
+<td>Notes otherwise</td>
+<td>played, 24–72, when the sequencer is stopped; ignored while it runs and in TIME MODE, where 1.2.6 ignores controllers too</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026 (played when stopped)</td>
+</tr>
+<tr>
+<td><a class="rid" id="N7" href="#N7">N7</a></td>
+<td>Reading MODE and the track switch</td>
+<td>only in <code>service.remote-test</code>, which stops the sequencer and has the risk in H7. On entry it sends <code>A2</code> with MODE (14 bits, low 7 first): below 1184 PATTERN WRITE, below 1952 PATTERN PLAY, below 2816 TRACK PLAY, else TRACK WRITE; and <code>A1</code> with TRACK/PATTERN GROUP, running backwards from 7 (about 515) to 1 (about 3584)</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026 (the values)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>When lost, by hand:</strong> press START/STOP until its LED is dark, press FUNCTION (the NORMAL MODE LED lights), then turn
+MODE. If START/STOP does nothing, look at the PITCH MODE and TIME MODE LEDs. If no button works, it is in test or
+calibration mode: send M71 and M73, or switch it off and on.</p>
+<h3 id="traps-for-a-script">Traps for a script</h3>
+<p>Never enter one with nobody at the unit.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Trap</th>
+<th>Why</th>
+<th>Can a script get in</th>
+<th>Way out</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="X1" href="#X1">X1</a></td>
+<td><code>service.remote-test</code>, <code>service.calibration</code></td>
+<td>the message out works, but the sequencer can stay dead afterwards (H7); in calibration DIN is ignored</td>
+<td><strong>yes</strong></td>
+<td>M71 or M73 over USB, then power off and on</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="X2" href="#X2">X2</a></td>
+<td><code>service.firmware-loader</code></td>
+<td>the unit waits for an update</td>
+<td><strong>yes</strong></td>
+<td>unknown; power off and on is untried</td>
+<td><span class="t t-reported">reported</span> (<a href="https://303patterns.com/td3-midi.html">303patterns.com</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="X3" href="#X3">X3</a></td>
+<td><code>service.tuning-tone</code>, <code>service.panel-test</code></td>
+<td>endless loops that read no MIDI</td>
+<td>no: buttons held at power-on</td>
+<td>switch off</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="open-questions">Open questions</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
+<td>Most rows tagged <code>code</code> have not been tried on a unit. The ones most worth a try: the A and B buttons (H10, on a pattern that doesn't matter), the channel page (M65–M68), D.S. (M60, M61), the note that is inserted (M35), the step count that silences a pattern (M33)</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
+<td>Whether a power-on combination reaches the firmware loader. The program has only M2 and M3; the loader runs before it and can't be read</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
+<td>No factory reset from the panel was found. At switch-on the program restores the default settings only if its settings memory is blank, and then fills all 64 patterns with <strong>random</strong> ones</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q4" href="#Q4">Q4</a></td>
+<td>Turning MODE from a playing track to PATTERN WRITE passes PATTERN PLAY on the way, and may stop there (M10)</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q5" href="#Q5">Q5</a></td>
+<td>Which of test mode and calibration mode left the sequencer dead (H7)</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q6" href="#Q6">Q6</a></td>
+<td>The code has a second board variant, on which the colours of POWER would differ</td>
+</tr>
+</tbody>
+</table><h2 id="pages">TD-3 pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/td-3/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/td-3/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/td-3/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/td-3/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/td-3/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/td-3/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><b>Menu map</b></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/td-3/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>15 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/td-3/compare-td-3-tb-303/">TD-3 vs TB-303: the clone and the original</a></td><td>a page of its own</td><td>17 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script><script type="module">import m from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";m.initialize({startOnLoad:true,securityLevel:"strict",theme:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"default"});</script></body></html>

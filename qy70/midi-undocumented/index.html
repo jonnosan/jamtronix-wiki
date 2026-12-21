@@ -1,0 +1,193 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yamaha Yamaha QY70: Undocumented MIDI · jamtronix wiki</title><meta name="description" content="Yamaha Yamaha QY70: what the firmware accepts or sends beyond the documents">
+<link rel="canonical" href="https://wiki.jamtronix.com/qy70/midi-undocumented/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Yamaha Yamaha QY70: Undocumented MIDI", "url": "https://wiki.jamtronix.com/qy70/midi-undocumented/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "Yamaha Yamaha QY70: what the firmware accepts or sends beyond the documents"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/yamaha/">Yamaha</a> › <a href="/qy70/">Yamaha QY70</a> › Undocumented MIDI · last changed 17 Dec 2026 (f04e4b0) · <a id="report" data-title="Yamaha QY70 Undocumented MIDI" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/qy70/midi-undocumented.md">GitHub</a> · <a href="/qy70/midi-undocumented/index.md">Markdown</a> · <a href="#pages">all Yamaha QY70 pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="yamaha-qy70-undocumented-midi">Yamaha QY70: undocumented MIDI</h1>
+<p>Everything the Ver 1.10 firmware accepts that no Yamaha document for the QY70 describes. The headline findings are a SysEx
+message that restarts the unit in its factory <strong>test mode</strong>, and one that <strong>sends the contents of the display</strong>, but only after
+a start with three keys held. <strong>Nothing here has been tried on a unit</strong>, and several of these messages destroy data.</p>
+<h2 id="summary">Summary</h2>
+<ul>
+<li><strong>A factory test-mode entry over SysEx</strong>: <code>F0 43 10 18 5A 00 F7</code>. The handler sets a flag in battery-backed RAM
+  (at <code>0x600ee1</code>) and reboots; with the RAM magic present, the unit comes up in test mode [code]. Read from the
+  code, <strong>untested on hardware</strong>, and in no maker document. The same mode is also entered by a <strong>power-on key
+  combination</strong> (SONG + PATTERN + the ▶▶ forward key) [reported: <a href="https://faq.yamaha.com/usa/s/article/U0003450">Yamaha's FAQ</a>].</li>
+<li><strong>A screen dump, gated</strong>: <code>F0 43 10 18 5A 01 F7</code> is answered with the display contents, but only if the unit was switched on with
+  OCT DOWN, OCT UP and the leftmost white key (E) held. <strong>The firmware then uses part of the song memory as its screen
+  buffer, so stored songs and styles can be damaged: back up first.</strong> The leftmost black key (F#) instead of E erases
+  everything [code; the erase also reported: <a href="https://www.emmerling.it/xp-30/downloads/The_Yamaha_QY-70_FAQ.pdf">QY-70 FAQ</a>].</li>
+<li><strong>No message presses a key</strong>: no path leads from a received message to the key handler [code].</li>
+<li><strong>A clear-everything command</strong> in bulk mode, missing from the List Book [code].</li>
+</ul>
+<h2 id="messages">Messages</h2>
+<h3 id="sysex-receive-dispatch">SysEx receive dispatch</h3>
+<p>The receive handler (<code>FUN_03ccbc</code>) keys on the Yamaha manufacturer ID <code>43</code> at message byte 1 and branches by the
+model/form byte:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Incoming</th>
+<th>Handler</th>
+<th>What it is</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="U1" href="#U1">U1</a></td>
+<td><code>F0 43 2n 4C &lt;addr&gt; F7</code></td>
+<td><code>0x48a3a</code></td>
+<td>XG <strong>dump request</strong> (documented XG, model <code>4C</code>); answered only with <code>XG PARM OUT</code> on</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U2" href="#U2">U2</a></td>
+<td><code>F0 43 3n 4C &lt;addr&gt; F7</code></td>
+<td><code>0x48b3e</code></td>
+<td>XG <strong>parameter request</strong>; answered only with <code>XG PARM OUT</code> on</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U3" href="#U3">U3</a></td>
+<td><code>F0 43 &lt;device&gt; 5F …</code></td>
+<td><code>0x5ce14</code></td>
+<td>native sequencer bulk dump / receive (documented, model <code>5F</code>, 147-byte SEQ blocks)</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U5" href="#U5">U5</a></td>
+<td><strong><code>F0 43 10 18 5A 00 F7</code></strong></td>
+<td>sets flag <code>0x600ee1 = 1</code>, then <strong>reboots</strong></td>
+<td><strong>undocumented test-mode entry</strong> (see below)</td>
+<td><span class="t t-code">code</span>; untested on hardware</td>
+</tr>
+<tr>
+<td><a class="rid" id="U6" href="#U6">U6</a></td>
+<td><strong><code>F0 43 10 18 5A 01 F7</code></strong></td>
+<td><code>0x76476</code></td>
+<td><strong>screen dump, gated</strong> by the three-key start. Answer: <code>F0 43 30</code>, 1408 bytes (64 lines of 22 bytes, six pixels a byte, left pixel in bit 5; the last four columns are padding), <code>F7</code>, then two stray bytes <code>00 23</code>; on MIDI OUT or TO HOST, whichever HOST SELECT picks</td>
+<td><span class="t t-code">code</span>; untested on hardware</td>
+</tr>
+<tr>
+<td><a class="rid" id="U7" href="#U7">U7</a></td>
+<td><strong><code>F0 43 10 5F 08 02 00 dd F7</code></strong></td>
+<td><code>0x5debe</code></td>
+<td>in bulk mode: <strong>clears all songs, all styles and the settings</strong>, with no question and no undo</td>
+<td><span class="t t-code">code</span>; untested on hardware</td>
+</tr>
+</tbody>
+</table>
+<p>(The Universal Identity Request <code>F0 7E 0g 06 01 F7</code> is also handled, replying with the device identity — that one
+is documented, and so is Section Control, <code>F0 43 7E 00 ss 7F F7</code>: see <a href="/qy70/midi-documented/">Documented MIDI</a>.)</p>
+<h3 id="the-test-mode-entry-u5">The test-mode entry (U5)</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="T1" href="#T1">T1</a></td>
+<td>Message</td>
+<td><code>F0 43 10 18 5A 00 F7</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T2" href="#T2">T2</a></td>
+<td>Effect</td>
+<td>the handler writes <code>1</code> to the test-entry flag at <code>0x600ee1</code> (in the 32 KB battery-backed work RAM) and reboots</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T3" href="#T3">T3</a></td>
+<td>Result</td>
+<td>the unit restarts on the test mode's <strong>MIDI</strong> screen instead of normally</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T4" href="#T4">T4</a></td>
+<td>Risk</td>
+<td>there, polyphonic aftertouch on MIDI IN channel 1 starts the tests: <strong><code>A0 30 00</code> runs Factory Set without a question</strong>; <code>A0 31 00</code> leaves test mode</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>What the test mode shows and does, and the second (panel) way in, are in
+<a href="/qy70/boot-and-firmware/">Boot and firmware</a>.</p>
+<h2 id="how-it-was-found">How it was found</h2>
+<ul>
+<li>The 2 MB main-CPU mask ROM (Ver 1.10) was read in Ghidra with the H8/300H module. The SysEx receive handler
+  <code>FUN_03ccbc</code> branches on the manufacturer ID <code>43</code> and then on the model/form byte; the branch targets above were
+  read from that dispatch [code].</li>
+<li>The <code>7E</code> handler (<code>0x03cede</code>) maps its data byte to event codes <code>0x0A</code>–<code>0x10</code> and puts them in the UI task's event queue, which
+  the sequencer and MIDI code also feed. The key scanner doesn't use this queue: keys are handled by a direct call [code].</li>
+<li>The <code>18 5A 00</code> branch does not reach any tone-generator or sequencer code: it writes the test-entry flag at
+  <code>0x600ee1</code> (in the battery-backed work RAM <code>0x600000</code>–<code>0x607FFF</code>, so it survives the reboot) and triggers a
+  reboot [code]. The <code>10 18 5A 01</code> branch reaches
+  <code>0x76476</code>, guarded by a flag that is set only when the three keys are held at power-on [code].</li>
+<li>The key names come from the panel test's own name table, and agree with the note numbers the scanner gives the same keys [code].</li>
+<li>The panel entry (SONG + PATTERN + ▶▶ at power-on) is corroborated by prior art: <a href="https://faq.yamaha.com/usa/s/article/U0003450">Yamaha's factory-reset FAQ</a>,
+  and <a href="https://github.com/mamedev/mame/pull/16906">a MAME change</a> that pinned the boot-time key check to a read of <code>0x480000</code> [reported].</li>
+</ul>
+<h2 id="open-questions">Open questions</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
+<td>Confirm on a unit that <code>F0 43 10 18 5A 00 F7</code> enters test mode: send it, observe the screen, and run <strong>no</strong> write or Factory-Set item (read-only)</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
+<td>Does the screen dump (U6) answer on a unit, and is a dark dot a 1 or a 0?</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q4" href="#Q4">Q4</a></td>
+<td>The code answers XG requests only with <code>XG PARM OUT</code> on, which is off after a factory reset. Does that explain the quirk reported by <a href="https://github.com/ryanmgilmore/schwung-qy70-editor">ryanmgilmore/schwung-qy70-editor</a>, that <code>4C</code> requests are ignored?</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q5" href="#Q5">Q5</a></td>
+<td>Read the MAIN and SUB ROM versions off a real unit (the test mode shows them); is it the 1.10 studied here?</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q6" href="#Q6">Q6</a></td>
+<td>The sub-CPU ROM, which would map the tone-generator command path and the SWP00 driver, has not been read</td>
+</tr>
+</tbody>
+</table><h2 id="pages">Yamaha QY70 pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/qy70/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/qy70/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><b>Undocumented MIDI</b></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/qy70/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>16 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/qy70/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/qy70/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>16 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/qy70/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/qy70/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>16 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

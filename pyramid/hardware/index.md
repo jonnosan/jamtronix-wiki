@@ -1,0 +1,49 @@
+# Squarp Pyramid: hardware
+
+## Specifications
+
+| ID | Item | Value | Tag |
+|---|---|---|---|
+| H1 | Processor | STM32F4 series, Arm Cortex-M4, with core-coupled RAM and at least 1 MB of flash (the settings are stored in the last 128 KB of the first 1 MB). The exact part isn't known | code; inferred (flash size) |
+| H2 | Operating system | FreeRTOS 8.2.0, with four tasks: LEDs, player, panel, screen | code |
+| H3 | Storage | SD card, through the FatFs library | code |
+| H4 | Display | 128 × 64 pixels, one bit each | code |
+| H5 | Panel | 8 menu pads, 27 large pads, 6 push encoders (menu and 1 to 5), touchpad, tilt sensor | documented; code (the counts, from the self-test) |
+| H6 | MIDI | one DIN in, two DIN outs (A, B), USB MIDI device named "Pyramid MIDI USB" | documented; code (the USB name) |
+| H7 | Analogue | CV in, gate in, CV out, gate out, ENV out, pedal (one or two switches) | documented |
+| H8 | MK1 and MK2 | the MK1's touchpad is flush with the case, the MK2's is recessed | reported |
+
+## Chips
+
+No schematic, and no board was opened, so only what the code addresses is listed.
+
+| ID | Part | Role | Address | Tag |
+|---|---|---|---|---|
+| C1 | USART6 | MIDI A out | `0x40011400` | code |
+| C2 | USART3 | MIDI B out and MIDI IN | `0x40004800` | code |
+| C3 | USB full speed | the USB MIDI device | `0x50000000` | code; inferred |
+
+The self-test tells the two outputs apart: it sends on C1 while it asks for MIDI IN to be cabled to MIDI A, and on C2 for
+MIDI B, and reads both on C2. [code]
+
+The panel scanner hands every control (the 8 menu pads, 27 large pads, 6 push encoders, touchpad and tilt of H5)
+to one dispatcher at `0x0802C7E8` as a `(type, code)` pair; the code for each control is tabulated in
+[midi-undocumented.md](midi-undocumented.md), "Panel key codes". The display is drawn into the framebuffer at N6. [code]
+
+## Memory map
+
+From the code; the image is linked at `0x08010000`.
+
+| ID | Address range | Contents | Tag |
+|---|---|---|---|
+| N1 | `0x08000000`–`0x0800FFFF` | boot loader (not in the update file) | inferred |
+| N2 | `0x08010000`–`0x0809A8D0` | PyraOS 4.03 | code |
+| N3 | `0x0809A8D0`–`0x080DFFFF` | not used by the image | code |
+| N4 | `0x080E0000`–`0x080FFFFF` | settings, one 32-bit word each, with the CV calibration among them, then the track defaults | code |
+| N5 | `0x10000000` | core-coupled RAM: stack, tracks, the screen buffer | code |
+| N6 | `0x1000C7DC` | the screen buffer: 1,024 bytes, by columns, 8 pixels to a byte | code |
+| N7 | `0x20000000` | main RAM | code |
+
+## Sources
+
+Only the 4.03 image and Squarp's documents ([sources.md](sources.md)).

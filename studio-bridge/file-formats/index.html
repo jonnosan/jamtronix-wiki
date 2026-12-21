@@ -1,0 +1,243 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TASCAM Studio Bridge: File formats · jamtronix wiki</title><meta name="description" content="TASCAM Studio Bridge: files and data the device stores or exchanges">
+<link rel="canonical" href="https://wiki.jamtronix.com/studio-bridge/file-formats/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "TASCAM Studio Bridge: File formats", "url": "https://wiki.jamtronix.com/studio-bridge/file-formats/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "TASCAM Studio Bridge: files and data the device stores or exchanges"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/tascam/">TASCAM</a> › <a href="/studio-bridge/">Studio Bridge</a> › File formats · last changed 17 Dec 2026 (4b19adc) · <a id="report" data-title="Studio Bridge File formats" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/studio-bridge/file-formats.md">GitHub</a> · <a href="/studio-bridge/file-formats/index.md">Markdown</a> · <a href="#pages">all Studio Bridge pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="studio-bridge-file-and-filesystem-formats">Studio Bridge: file and filesystem formats</h1>
+<p>The unit records to an SD card as ordinary WAV files, one per track, next to a small song file of its own. This page
+gives both, as read from songs a V1.00 unit recorded. The firmware image is in
+<a href="/studio-bridge/boot-and-firmware/">Boot and firmware</a>; the USB control channel is in
+<a href="/studio-bridge/midi-undocumented/">Undocumented MIDI</a>.</p>
+<h2 id="storage">Storage</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Medium</th>
+<th>Holds</th>
+<th>Reached by</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="M1" href="#M1">M1</a></td>
+<td>SD card</td>
+<td><code>MTR/</code> (songs), <code>MUSIC/</code> (files for import and SD PLAY, mix exports), <code>UTILITY/</code> (firmware updates), and <code>tascam_m.sys</code> at the root</td>
+<td>the recorder; a computer over USB in storage mode, where the card is an ordinary USB drive</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-measured">measured</span> 3 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="M2" href="#M2">M2</a></td>
+<td>flash in the unit</td>
+<td>a 512-byte parameter block: <code>TASCAM_M</code>, the serial number at 0x28, a byte-sum checksum at 0x1FC</td>
+<td>the control channel reads the serial (<code>38</code>) and can set it (<code>3A</code>, never send); no other setter was found</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 14 Dec 2026 (the read)</td>
+</tr>
+</tbody>
+</table>
+<p>There is no song index: the unit lists the folders it finds in <code>MTR/</code> [measured].</p>
+<h2 id="formats">Formats</h2>
+<h3 id="tascam_msys"><code>tascam_m.sys</code></h3>
+<p>2,360 bytes, starting with <code>TASCAM_M</code>. The name of the song last loaded is at 0x83C [measured 3 Dec 2026]. The rest is
+not decoded.</p>
+<h3 id="a-song-mtr">A song: <code>MTR/&lt;NAME&gt;/</code></h3>
+<p>The folder's name is the song's name; the unit's own are <code>YYMMDD_NNNN</code>.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>File</th>
+<th>Contents</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="S1" href="#S1">S1</a></td>
+<td><code>song.sys</code></td>
+<td>2,048 bytes, below</td>
+<td><span class="t t-measured">measured</span> 3 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="S2" href="#S2">S2</a></td>
+<td><code>01_&lt;NAME&gt;_TR01.wav</code> to <code>…_TR24.wav</code></td>
+<td>one mono file per track, always all 24. An unused track is a header without samples (5,548 bytes). Tracks may differ in length</td>
+<td><span class="t t-measured">measured</span> 3 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="S3" href="#S3">S3</a></td>
+<td><code>tempTr1_A.wav</code> to <code>tempTr24_A.wav</code></td>
+<td>empty</td>
+<td><span class="t t-measured">measured</span> 3 Dec 2026</td>
+</tr>
+</tbody>
+</table>
+<p>The song's length is stored nowhere; it follows from the WAVs. A folder built on a computer to this layout and copied into
+<code>MTR/</code> was loaded and played [measured 3 Dec 2026].</p>
+<h4 id="songsys-little-endian"><code>song.sys</code> (little-endian)</h4>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Offset</th>
+<th>Value</th>
+<th>Meaning</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Y1" href="#Y1">Y1</a></td>
+<td>0x00</td>
+<td><code>TASCAM_M</code>, then <code>04 00 02 00</code></td>
+<td>header</td>
+<td><span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Y2" href="#Y2">Y2</a></td>
+<td>0x20</td>
+<td>0 or 1</td>
+<td>song protect</td>
+<td><span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Y3" href="#Y3">Y3</a></td>
+<td>0x36</td>
+<td><code>03 01</code> in every song seen</td>
+<td>probably 48 kHz, 24-bit</td>
+<td><span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Y4" href="#Y4">Y4</a></td>
+<td>0x5C</td>
+<td>4 bytes</td>
+<td>creation date, then time, in FAT form</td>
+<td><span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Y5" href="#Y5">Y5</a></td>
+<td>0xD0–0x25B</td>
+<td>99 × 32-bit</td>
+<td>marks, as sample positions in order; <code>FFFFFFFF</code> = unused</td>
+<td><span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Y6" href="#Y6">Y6</a></td>
+<td>0x25C</td>
+<td>32-bit</td>
+<td>tempo in BPM</td>
+<td><span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Y7" href="#Y7">Y7</a></td>
+<td>0x260–0x28E</td>
+<td>the same in every song seen</td>
+<td>perhaps the metronome settings</td>
+<td><span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Y8" href="#Y8">Y8</a></td>
+<td>0x2E0</td>
+<td>1 in songs recorded on the unit, 0 where tracks were only imported</td>
+<td>not known; 0 loads</td>
+<td><span class="t t-measured">measured</span></td>
+</tr>
+</tbody>
+</table>
+<h4 id="track-wavs">Track WAVs</h4>
+<p>Plain PCM, mono, with a 5,548-byte header; the songs read were 48 kHz, 24-bit.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Chunk</th>
+<th>Size</th>
+<th>Contents</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="W1" href="#W1">W1</a></td>
+<td><code>bext</code></td>
+<td>1,116</td>
+<td>broadcast-WAV block, version 1: originator <code>TASCAM Studio Bridge</code>, date and time</td>
+<td><span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="W2" href="#W2">W2</a></td>
+<td><code>cue</code></td>
+<td>2,380</td>
+<td>99 cue points. A set mark has its number and position; an unused one has id <code>FF000000</code> + n and zeros</td>
+<td><span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="W3" href="#W3">W3</a></td>
+<td><code>LIST</code></td>
+<td>1,984</td>
+<td><code>adtl</code> with 99 labels: <code>MARK_01</code> and so on for set marks</td>
+<td><span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="W4" href="#W4">W4</a></td>
+<td><code>fmt</code></td>
+<td>16</td>
+<td>PCM, format tag 1</td>
+<td><span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="W5" href="#W5">W5</a></td>
+<td><code>data</code></td>
+<td></td>
+<td>the samples</td>
+<td><span class="t t-measured">measured</span></td>
+</tr>
+</tbody>
+</table>
+<p>Marks are copied into the cue points of tracks recorded after they were set. <strong>TRACK IMPORT wants a plain header too</strong>: a
+24-bit file with the extensible format tag gives a file error [measured 3 Dec 2026].</p>
+<h2 id="open-questions">Open questions</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
+<td>Whether marks are read from <code>song.sys</code>, from the WAVs, or both</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
+<td>Files at 44.1 kHz or 16-bit, and what Y3, Y7 and Y8 hold then</td>
+</tr>
+</tbody>
+</table><h2 id="pages">Studio Bridge pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/studio-bridge/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/studio-bridge/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>15 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/studio-bridge/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/studio-bridge/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>15 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/studio-bridge/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><b>File formats</b></td><td>files and data the device stores or exchanges</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/studio-bridge/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/studio-bridge/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>16 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

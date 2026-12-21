@@ -1,0 +1,69 @@
+# Roland TR-8: hardware
+
+The full memory map of the v1.61 application is covered by [yo1frenchtoast/tr8-re](https://github.com/yo1frenchtoast/tr8-re); this file is a
+summary, since this folder's focus is the MIDI surface.
+
+## Specifications
+
+| ID | Item | Value | Tag |
+|---|---|---|---|
+| H1 | Main processor | Roland **ESC2** custom chip, an ARMv7-M / Cortex-M3 class core; the main application runs from SDRAM at `0x60000000` | reported; code (run address) |
+| H2 | Second processor | a second **ESC2** running the audio DSP (its firmware module carries `BSSESC2` strings) | reported; code (module name) |
+| H3 | SDRAM | `IS42S16160D` (32 MB), the main application's working memory | reported |
+| H4 | Program flash | `MX25L3206E` SPI NOR, 4 MB — holds the four firmware modules and the user kits/patterns | reported |
+| H5 | Sound engine | Roland ACB (Analog Circuit Behavior) modelling of the 808/909 (and 606/707/727 with the 7X7 expansion), run on the second ESC2 | reported |
+| H6 | I/O | MIX OUT L/R, two assignable outs, external in, phones; USB (audio + MIDI); 5-pin DIN MIDI IN/OUT | documented |
+
+## How the two processors split the work
+
+From each module's own debug source-path strings [code]:
+
+| ID | Processor | Does | Tag |
+|---|---|---|---|
+| W1 | Main application | panel / UI (`hmi\…`), sequencer, control | code |
+| W2 | Second processor (`BSSESC2`) | **USB device, the MIDI RX/TX drivers, and the audio DSP engine** (`cmni\cmni_usb_dev_drv.cpp`, `midi\midi_drv.cpp`, `midi\task_midi_rx.cpp`, `driver\esc2_dsp_drv.cpp`) | code |
+
+So MIDI (DIN and USB) arrives on the **second** processor, which frames it and relays most of it to the main
+application; it handles the model-`3C` DSP SysEx itself (see [midi-undocumented.md](midi-undocumented.md)). The two
+processors share a small mailbox region at `0x01000000`.
+
+## Chips
+
+| ID | Part | Role | Address | Tag |
+|---|---|---|---|---|
+| C1 | Roland ESC2 (×2) | main application CPU and audio-DSP CPU | main app at `0x60000000` | reported; code |
+| C2 | IS42S16160D | SDRAM | — | reported |
+| C3 | MX25L3206E | 4 MB SPI NOR flash (firmware + user data) | flash image mapped from `0x03000000` | reported |
+
+## Memory map
+
+The application's scatter layout (code at `0x60000000`, fast code copied to internal RAM, the RTOS pool in SDRAM) is
+mapped in detail by [yo1frenchtoast/tr8-re](https://github.com/yo1frenchtoast/tr8-re). The addresses used in this folder are from the v1.61 image:
+
+| ID | Address | Contents | Tag |
+|---|---|---|---|
+| M1 | `0x60000000` | run base of both the main application and the second-processor firmware (each in its own SDRAM) | code |
+| M2 | `0x60007FE6` / `0x60007F62` | main-app SysEx dispatcher / the `00 20 7F` handler | code |
+| M3 | `0x600556A0` | Roland model id `00 00 7D` and the parameter-table terminator | code |
+| M4 | `0x6007E02C` | the (stubbed) DT1/RQ1 parameter table | code |
+| M5 | `0x0100923A` | the handler for main-app messages to a `70 xx xx xx` address; copied from the application image to on-chip RAM at start | code |
+| M6 | `0x40100000` | second processor: the audio-DSP memory aperture the model-`3C` read channel dumps from | code; inferred (that it is the DSP's own RAM) |
+
+### Second-processor DSP memory, via the model-`3C` channel
+
+The model-`3C` SysEx channel maps its message addresses (a word-index remap, then a region classifier) into the
+audio DSP's own memory, and rejects anything outside these regions [code]:
+
+| ID | Region (word address) | Contents | Tag |
+|---|---|---|---|
+| G1 | `0x4E000` / `0x6E000` | the two DSP cores' **program** areas | code |
+| G2 | `0x50000` / `0x70000` | the two DSP cores' **coefficient / delay** areas | code |
+
+A write stages an image of this memory (an `0x8198`-byte buffer) and commits it to the DSP through a mode byte at a
+command address; a read returns it live from `0x40100000`. The channel reaches **only** this DSP memory — not the
+kit / pattern / sequencer state, which lives in the main application and the USB backup files.
+
+## Sources
+
+Chip identities are from a [reported 2015 teardown](https://synth-diy.org/pipermail/synth-diy/2015-June/149151.html); the run addresses, the handler addresses and the DSP region map
+are read from the v1.61 image. See [sources.md](sources.md). No schematic or service manual was used.

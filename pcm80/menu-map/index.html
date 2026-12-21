@@ -1,0 +1,1768 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lexicon PCM 80: Menu map · jamtronix wiki</title><meta name="description" content="Lexicon PCM 80: every panel state and the moves between them">
+<link rel="canonical" href="https://wiki.jamtronix.com/pcm80/menu-map/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Lexicon PCM 80: Menu map", "url": "https://wiki.jamtronix.com/pcm80/menu-map/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "Lexicon PCM 80: every panel state and the moves between them"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/lexicon/">Lexicon</a> › <a href="/pcm80/">PCM 80</a> › Menu map · last changed 17 Dec 2026 (6c283e5) · <a id="report" data-title="PCM 80 Menu map" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/pcm80/menu-map.md">GitHub</a> · <a href="/pcm80/menu-map/index.md">Markdown</a> · <a href="/data/pcm80/menu-map.json">menu map JSON</a> · <a href="#pages">all PCM 80 pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="lexicon-pcm-80-menu-map">Lexicon PCM 80: menu map</h1>
+<p>Every mode, matrix row, question and power-on mode of the front panel, for <strong>OS 1.10</strong>. The pages and buttons come
+from the User Guide and the power-on modes from the service manual; both were checked against the code, which also holds the
+Edit matrices of all ten algorithms. Very little was seen on a unit. The code also has SysEx commands that press every button,
+turn both knobs and send the display back;
+<strong>none of them has been tried on a unit</strong>.</p>
+<p>The format is explained in <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md">the template</a>; <code>python3 menumap.py route pcm80 STATE</code> prints a
+route.</p>
+<h2 id="panel">Panel</h2>
+<p>A button acts when it is <strong>let go</strong>. Held, it shows a line of help instead, and letting go then does nothing
+[documented; code]. A pair is pressed as hold the first, press the second. The messages are for device ID 0, the
+default; <code>7F</code> in place of the second <code>00</code> reaches any ID [code].</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Control</th>
+<th>What it does</th>
+<th>Remote</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="C1" href="#C1">C1</a></td>
+<td>SELECT</td>
+<td>moves along the row, stopping at both ends; picks the position or character in naming and assigning</td>
+<td><code>F0 06 07 00 14 00 01 00 00 00 F7</code> (one step right)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the ends, remote)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C2" href="#C2">C2</a></td>
+<td>ADJUST</td>
+<td>changes the value shown. In the two bank modes it works the effect's own soft knob</td>
+<td><code>F0 06 07 00 14 01 01 00 00 00 F7</code> (one step up); as soft knob also the controller set at Control 3.5</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (remote)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C3" href="#C3">C3</a></td>
+<td>Up</td>
+<td>one row up (in the bank modes: 10 effects back)</td>
+<td><code>F0 06 07 00 0C 00 F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C4" href="#C4">C4</a></td>
+<td>Down</td>
+<td>one row down (in the bank modes: 10 effects on)</td>
+<td><code>F0 06 07 00 0C 01 F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C5" href="#C5">C5</a></td>
+<td>Up+Down</td>
+<td>to 0.0 of the matrix; in a name: clears from the cursor to the end</td>
+<td><code>F0 06 07 00 0C 00 F7 F0 06 07 00 0C 01 F7</code> (N4)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C6" href="#C6">C6</a></td>
+<td>Program Banks</td>
+<td>the preset banks; again: next bank. LED lit in this mode</td>
+<td><code>F0 06 07 00 0C 02 F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C7" href="#C7">C7</a></td>
+<td>Register Banks</td>
+<td>the user banks, then the card's; again: next bank. LED lit in this mode</td>
+<td><code>F0 06 07 00 0C 04 F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C8" href="#C8">C8</a></td>
+<td>Edit</td>
+<td>the running effect's parameters. LED lit in this mode, flashing while soft-row positions are assigned</td>
+<td><code>F0 06 07 00 0C 06 F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C9" href="#C9">C9</a></td>
+<td>Control</td>
+<td>the system settings. LED lit in this mode</td>
+<td><code>F0 06 07 00 0C 08 F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C10" href="#C10">C10</a></td>
+<td>Tempo</td>
+<td>tempo settings. The LED flashes at the tempo <strong>in every mode</strong> (off at Tempo 1.3), so it doesn't show this mode: there, none of the four mode LEDs is lit</td>
+<td><code>F0 06 07 00 0C 0A F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C11" href="#C11">C11</a></td>
+<td>Load/✱</td>
+<td>loads the effect shown; where the display has a <code>✱</code>, steps through the sub-parameters. LED lit when there is a <code>✱</code></td>
+<td><code>F0 06 07 00 0C 03 F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C12" href="#C12">C12</a></td>
+<td>Store</td>
+<td>stores the running effect; on some Control items it does that item's job instead</td>
+<td><code>F0 06 07 00 0C 05 F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C13" href="#C13">C13</a></td>
+<td>Compare</td>
+<td>swaps between the edited and the stored effect. LED lit: there are edits; flashing: the stored effect is heard</td>
+<td><code>F0 06 07 00 0C 07 F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C14" href="#C14">C14</a></td>
+<td>Bypass</td>
+<td>bypass on or off, from any page. LED lit: bypassed. What it mutes is set at Control 1.3</td>
+<td><code>F0 06 07 00 0C 09 F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C15" href="#C15">C15</a></td>
+<td>Tap</td>
+<td>twice: sets the tempo, from any page; once: restarts the LFO and the effect's switches</td>
+<td><code>F0 06 07 00 0C 0B F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (remote)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C16" href="#C16">C16</a></td>
+<td>INPUT</td>
+<td>analogue input level</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C17" href="#C17">C17</a></td>
+<td>HEADROOM LEDs</td>
+<td>input level, two columns; during the power-on tests, the number of the test in binary</td>
+<td>can be reported, N6</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C18" href="#C18">C18</a></td>
+<td>Memory Card slot</td>
+<td>effects and setups on a card, as extra register banks</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="overview">Overview</h2>
+<pre class="mermaid">stateDiagram-v2
+    off --&gt; bank_program: power on
+    off --&gt; power: buttons held at power on
+    bank_program --&gt; bank_register: Register Banks
+    bank_register --&gt; bank_program: Program Banks
+    bank_program --&gt; edit: Edit
+    bank_program --&gt; control: Control
+    bank_program --&gt; tempo: Tempo
+    bank_program --&gt; compare: Compare
+    edit --&gt; soft_row_assign: hold Edit on the soft row
+    edit --&gt; control: Edit on 0.0, global mix
+    tempo --&gt; control: Tempo on 0.0, global rate
+    bank_program --&gt; store_effect: Store
+    edit --&gt; store_effect: Store
+    store_effect --&gt; confirm: Store
+    control --&gt; bank_copy: Store on 2.0
+    control --&gt; format_card: Store on 2.2
+    control --&gt; store_setup: Store on 4.0
+    control --&gt; confirm: Store on 1.8
+    bank_copy --&gt; confirm: Store
+    format_card --&gt; confirm: Store
+    store_setup --&gt; confirm: Store
+    power --&gt; bank_program: boot goes on
+</pre>
+<h2 id="states">States</h2>
+<p>Edit, Control and Tempo are matrices: the lower left of the display has the place as <code>row.column</code>. Up and Down change
+the row, going round; SELECT changes the column. Each mode reopens at the place you left [documented; code]. Locations
+are the factory ones of OS 1.10. In "Set here", ✱ = more under Load/✱, which steps round; Up+Load or Down+Load steps
+back.</p>
+<p>Any digital input error covers the display with an <code>Error:</code> message until a button is pressed [documented].</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>State</th>
+<th>You see</th>
+<th>Path</th>
+<th>Set here</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="S1" href="#S1">S1</a></td>
+<td><code>bank.program</code></td>
+<td>Program LED; algorithm name above, <code>P0 0.0 Prime Blue</code> below; a <code>✱</code> before the name = shown, <strong>not loaded</strong>; <code>■</code> = the soft knob has a job</td>
+<td>(home)</td>
+<td>which preset (banks P0–P3, 50 each); ADJUST = soft knob</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S2" href="#S2">S2</a></td>
+<td><code>bank.register</code></td>
+<td>Register LED; the same with the register bank, or <code>C0</code>… for a card; <code>available</code> = empty</td>
+<td>Register Banks</td>
+<td>which register or card effect; ADJUST = soft knob</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S3" href="#S3">S3</a></td>
+<td><code>edit.soft-row</code></td>
+<td>Edit LED; in Pro, place <code>S.0</code>–<code>S.9</code>. <code>■</code> top left: the parameter drives a patch; top right: a patch drives it</td>
+<td>Edit, Up to page</td>
+<td>up to 10 chosen parameters. <strong>In Go mode, the factory setting, this is all that Edit has</strong></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S4" href="#S4">S4</a></td>
+<td><code>edit.controls</code></td>
+<td>Edit LED; <code>0.n</code></td>
+<td>Edit, Down to page</td>
+<td>mix, FX adjust, ✱input level and pan, FX mix, FX width, ✱soft knob; see R13</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S5" href="#S5">S5</a></td>
+<td><code>edit.reverb-time</code></td>
+<td><code>1.n</code></td>
+<td>Edit, Down to page</td>
+<td>low and mid decay, crossover, high cut, pre-delay, ✱reflections; see R14</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S6" href="#S6">S6</a></td>
+<td><code>edit.reverb-design</code></td>
+<td><code>2.n</code></td>
+<td>Edit, Down to page</td>
+<td>size, diffusion, shape, spin, link, ✱reverb in and out (Inverse: in only; Chorus+Rvb and M-Band+Rvb: out only); see R15</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S7" href="#S7">S7</a></td>
+<td><code>edit.glide-fx</code></td>
+<td><code>3.n</code>, Glide&gt;Hall only</td>
+<td>Edit, Down to page</td>
+<td>glide level, ✱A and B left and right, ✱feedback, ✱cross-feedback</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S8" href="#S8">S8</a></td>
+<td><code>edit.levels</code></td>
+<td>row number in R4</td>
+<td>Edit, Down to page</td>
+<td>master, then each voice (4 or 6). In Res1&gt;Plate and Res2&gt;Plate each has a ✱: level, then feedback</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S9" href="#S9">S9</a></td>
+<td><code>edit.delay-time</code></td>
+<td>row number in R5</td>
+<td>Edit, Down to page</td>
+<td>✱master (with clear; with glide in the 4-voice algorithms and Chorus+Rvb), then each voice</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S10" href="#S10">S10</a></td>
+<td><code>edit.chorus</code></td>
+<td><code>5.n</code>, Chorus+Rvb only</td>
+<td>Edit, Down to page</td>
+<td>✱master and ✱each voice: depth, rate</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S11" href="#S11">S11</a></td>
+<td><code>edit.filters</code></td>
+<td><code>5.n</code>, M-Band+Rvb only</td>
+<td>Edit, Down to page</td>
+<td>✱master and ✱each voice: high cut, low cut</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S12" href="#S12">S12</a></td>
+<td><code>edit.resonance</code></td>
+<td><code>5.n</code>, Res1&gt;Plate and Res2&gt;Plate only</td>
+<td>Edit, Down to page</td>
+<td>✱master resonance and high cut, then ✱each voice</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S13" href="#S13">S13</a></td>
+<td><code>edit.feedback</code></td>
+<td>row number in R9; in Res1&gt;Plate and Res2&gt;Plate it is under <code>edit.levels</code></td>
+<td>Edit, Down to page</td>
+<td>master and each voice; in Glide&gt;Hall each has a ✱: feedback, cross-feedback</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S14" href="#S14">S14</a></td>
+<td><code>edit.pitch</code></td>
+<td><code>6.n</code>, Res1&gt;Plate and Res2&gt;Plate only</td>
+<td>Edit, Down to page</td>
+<td>Res1: assign, tuning, active, unison. Res2: ✱master (also key, scale, root, rule), then each voice</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S15" href="#S15">S15</a></td>
+<td><code>edit.panning</code></td>
+<td>row number in R11</td>
+<td>Edit, Down to page</td>
+<td>master and each voice</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S16" href="#S16">S16</a></td>
+<td><code>edit.modulation</code></td>
+<td>row number in R12</td>
+<td>Edit, Down to page</td>
+<td>✱LFO, ✱AR envelope, envelopes left and right (release), ✱latch, ✱switches 1 and 2</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S17" href="#S17">S17</a></td>
+<td><code>edit.patches</code></td>
+<td>last row; <code>Patch 0</code> with <code>✱Src</code>, <code>✱Dst</code> or <code>Values</code></td>
+<td>Edit, Down to page</td>
+<td>patches 0–9: Load/✱ goes through source, destination, source values, destination values</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S18" href="#S18">S18</a></td>
+<td><code>soft-row-assign</code></td>
+<td><code>Entering Soft Row assign</code>, then <code>Soft Row param:</code> and the position; Edit LED flashes</td>
+<td>Edit, Up to page, hold Edit</td>
+<td>SELECT: the position 0–9; ADJUST: the parameter that sits there</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S19" href="#S19">S19</a></td>
+<td><code>control.audio</code></td>
+<td>Control LED; <code>0.n</code></td>
+<td>Control, Down to page</td>
+<td>✱word clock (with status and error log), analogue and digital input level, auto lock, SCMS, emphasis, output level</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S20" href="#S20">S20</a></td>
+<td><code>control.system</code></td>
+<td><code>1.n</code></td>
+<td>Control, Down to page</td>
+<td>1.0 <strong>edit mode (Go, Pro)</strong>, 1.1 mix mode (✱ when global), 1.2 tempo mode (✱ when global), 1.3 ✱bypass mode, 1.4 what is muted while an effect loads, 1.5 <strong>memory protect</strong>, 1.6 auto load, 1.7 patch update, 1.8 <code>Initialize</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S21" href="#S21">S21</a></td>
+<td><code>control.card</code></td>
+<td><code>2.n</code></td>
+<td>Control, Down to page</td>
+<td>2.0 <code>Bank Copy</code>, 2.1 <code>Load</code> (an extension from a card), 2.2 <code>Format</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S22" href="#S22">S22</a></td>
+<td><code>control.midi</code></td>
+<td><code>3.n</code></td>
+<td>Control, Down to page</td>
+<td>3.0 <code>Reset</code>, 3.1 receive, 3.2 transmit, 3.3 ✱program change, 3.4 automation (✱ when on), 3.5 ✱pedal, switches and ADJUST, 3.6 clock out, 3.7 <strong>SysEx</strong>, ✱device ID when on, 3.8 <code>Dump</code>, 3.9 dump speed (and sample dump size, with an extension loaded)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S23" href="#S23">S23</a></td>
+<td><code>control.setup</code></td>
+<td><code>4.n</code></td>
+<td>Control, Down to page</td>
+<td>4.0 <code>Store</code>, 4.1 <code>Load</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S24" href="#S24">S24</a></td>
+<td><code>control.maps</code></td>
+<td><code>5.0</code></td>
+<td>Control, Down to page</td>
+<td>which effect each MIDI program number loads; SELECT runs along the numbers</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S25" href="#S25">S25</a></td>
+<td><code>control.chain</code></td>
+<td><code>6.0</code></td>
+<td>Control, Down to page</td>
+<td>chains 0–9 of effects</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S26" href="#S26">S26</a></td>
+<td><code>tempo.tempo</code></td>
+<td><strong>no mode LED lit</strong>; <code>0.n</code></td>
+<td>Tempo, Down to page</td>
+<td>rate (40–400 BPM), beat value, source (internal, MIDI)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S27" href="#S27">S27</a></td>
+<td><code>tempo.tap</code></td>
+<td>no mode LED lit; <code>1.n</code></td>
+<td>Tempo, Down to page</td>
+<td>tap duration, ✱tap source and level, average, tempo LED on or off</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S28" href="#S28">S28</a></td>
+<td><code>compare</code></td>
+<td><code>Compare is on</code>, then the page you were on with the stored effect's values; Compare LED flashes</td>
+<td>Compare</td>
+<td>nothing: look and listen only</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S29" href="#S29">S29</a></td>
+<td><code>info</code></td>
+<td>a line of help, or the state of the thing: the running effect, the tempo, why a button won't work</td>
+<td>hold any button</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S30" href="#S30">S30</a></td>
+<td><code>store-effect</code></td>
+<td><code>Name:</code> above, the target location and what is in it below; <code>✱</code> marks the field</td>
+<td>Store</td>
+<td>Load/✱ steps name, ADJUST name, bank, location. In a name SELECT moves, ADJUST picks the character, Up and Down its kind</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S31" href="#S31">S31</a></td>
+<td><code>bank-copy</code></td>
+<td><code>Card Bank copy</code>, <code>Src:</code> and <code>Dst:</code>; <code>✱</code> marks the field</td>
+<td>Control, Down to page, Store</td>
+<td>source and destination bank; Load/✱ moves between them</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S32" href="#S32">S32</a></td>
+<td><code>format-card</code></td>
+<td><code>Card Name</code></td>
+<td>Control, Down to page, Store</td>
+<td>the name: ADJUST character, SELECT position</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S33" href="#S33">S33</a></td>
+<td><code>store-setup</code></td>
+<td>the setup to store into</td>
+<td>Control, Down to page, Store</td>
+<td>ADJUST: one of 5 in the unit, or on the card</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S34" href="#S34">S34</a></td>
+<td><code>confirm.store-effect</code></td>
+<td><code>Are you sure?</code> <code>(Press STORE)</code></td>
+<td>Store, Store</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S35" href="#S35">S35</a></td>
+<td><code>confirm.initialize</code></td>
+<td><code>Are you sure?</code> <code>(Press STORE)</code></td>
+<td>Control, Down to page, Store</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S36" href="#S36">S36</a></td>
+<td><code>confirm.bank-copy</code></td>
+<td><code>Are you sure?</code></td>
+<td>Control, Down to page, Store, Store</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S37" href="#S37">S37</a></td>
+<td><code>confirm.format-card</code></td>
+<td><code>Are you sure?</code></td>
+<td>Control, Down to page, Store, Store</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S38" href="#S38">S38</a></td>
+<td><code>confirm.store-setup</code></td>
+<td><code>Are you sure?</code> <code>(Press STORE)</code></td>
+<td>Control, Down to page, Store, Store</td>
+<td>nothing</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S39" href="#S39">S39</a></td>
+<td><code>power.diagnostic-card</code></td>
+<td><code>Insert Diagnostic Card</code>, or the card's tests if one is in</td>
+<td>power-on: Control+Tempo</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span>: service manual; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S40" href="#S40">S40</a></td>
+<td><code>power.error-log</code></td>
+<td>entry number and codes in hex, newest first</td>
+<td>power-on: Control+Tempo, Control+Tempo</td>
+<td>nothing; Up and Down scroll</td>
+<td><span class="t t-documented">documented</span>: service manual; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S41" href="#S41">S41</a></td>
+<td><code>power.extended-test</code></td>
+<td><code>Extended DRAM Test</code>, up to two minutes</td>
+<td>power-on: Compare</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span>: service manual; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S42" href="#S42">S42</a></td>
+<td><code>power.test-loop</code></td>
+<td>the power-on tests again and again</td>
+<td>power-on: Up+Control</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span>: service manual; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S43" href="#S43">S43</a></td>
+<td><code>power.failure</code></td>
+<td>top red HEADROOM LEDs lit with the test number in binary; <code>E</code> and a number</td>
+<td>power-on: a test fails</td>
+<td>nothing; only Load/✱ is read</td>
+<td><span class="t t-documented">documented</span>: service manual; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S43a" href="#S43a">S43a</a></td>
+<td><code>power.failure-stop</code></td>
+<td><code>DIAGNOSTIC FAILURE OCCURRED</code></td>
+<td>power-on: a test fails, Load/✱</td>
+<td>nothing; the unit doesn't start by itself</td>
+<td><span class="t t-documented">documented</span>: service manual; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S44" href="#S44">S44</a></td>
+<td><code>power.failure-warning</code></td>
+<td><code>WARNING! DO NOT CONTINUE</code></td>
+<td>power-on: a test fails, Load/✱, Up+Tempo</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span>: service manual; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S45" href="#S45">S45</a></td>
+<td><code>power.clear-memory</code></td>
+<td><code>WARNING!</code> and a request to press Store to clear the SRAM</td>
+<td>power-on: Down+Tap</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span>: service manual; <span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>The Edit matrix by algorithm.</strong> The row numbers, from the manual's drawings and the ROM's own tables. 4-voice = Concert Hall, Plate, Chamber,
+Inverse, Infinite; each voice row is the master, then voices 1–4 (4-voice) or 1–6 (the others).</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Row</th>
+<th>4-voice</th>
+<th>Glide&gt;Hall</th>
+<th>Chorus+Rvb</th>
+<th>M-Band+Rvb</th>
+<th>Res1&gt;Plate, Res2&gt;Plate</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="R1" href="#R1">R1</a></td>
+<td>controls, reverb time, reverb design</td>
+<td>0, 1, 2</td>
+<td>0, 1, 2</td>
+<td>0, 1, 2</td>
+<td>0, 1, 2</td>
+<td>0, 1, 2</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R3" href="#R3">R3</a></td>
+<td>glide FX</td>
+<td>–</td>
+<td>3</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R4" href="#R4">R4</a></td>
+<td>levels</td>
+<td>3</td>
+<td>4</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R5" href="#R5">R5</a></td>
+<td>delay time</td>
+<td>4</td>
+<td>5</td>
+<td>4</td>
+<td>4</td>
+<td>4</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R6" href="#R6">R6</a></td>
+<td>chorus</td>
+<td>–</td>
+<td>–</td>
+<td>5</td>
+<td>–</td>
+<td>–</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R7" href="#R7">R7</a></td>
+<td>filters</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>5</td>
+<td>–</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R8" href="#R8">R8</a></td>
+<td>resonance</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>5</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R9" href="#R9">R9</a></td>
+<td>feedback</td>
+<td>5</td>
+<td>6</td>
+<td>6</td>
+<td>6</td>
+<td>–</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R10" href="#R10">R10</a></td>
+<td>pitch</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>6</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R11" href="#R11">R11</a></td>
+<td>panning</td>
+<td>6</td>
+<td>7</td>
+<td>7</td>
+<td>7</td>
+<td>7</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R12" href="#R12">R12</a></td>
+<td>modulation, then patches</td>
+<td>7, then the last row</td>
+<td>8, then the last row</td>
+<td>8, then the last row</td>
+<td>8, then the last row</td>
+<td>8, then the last row</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>What varies inside the first three rows:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Row</th>
+<th>Always there</th>
+<th>Differs</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="R13" href="#R13">R13</a></td>
+<td>controls</td>
+<td>mix, FX adjust, ✱input level and pan, FX mix, FX width, ✱ADJUST</td>
+<td>high cut: 4-voice and Chorus+Rvb. Voice diffusion: 4-voice and Glide&gt;Hall. So the ✱ADJUST column is 0.7 in the 4-voice ones, 0.6 in Glide&gt;Hall and Chorus+Rvb, 0.5 in the rest</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R14" href="#R14">R14</a></td>
+<td>reverb time</td>
+<td>low, mid, crossover, high cut, pre-delay (1.0–1.4), then ✱reflection level and delay</td>
+<td>Inverse has slopes for the low and mid times. Infinite has the infinite switch at 1.5 and the rest one later. ✱Echo feedback and delay: all but Concert Hall, Inverse and Glide&gt;Hall. ✱Post level and glide, last: 4-voice only</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R15" href="#R15">R15</a></td>
+<td>reverb design</td>
+<td>diffusion, and a way in or out of the reverb in the last column</td>
+<td>Concert Hall, Glide&gt;Hall: size, definition, depth, spin, chorus, link. Plate, Chorus+Rvb, Res1&gt;Plate, Res2&gt;Plate: size, attack, spin, link. Chamber, Infinite, M-Band+Rvb: size, shape, spread, spin, link. Inverse: duration, shape. Reverb width: 4-voice only</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="moves">Moves</h2>
+<p>"Mode buttons" go to the page last used in that mode. In Go mode the moves that need Pro are refused with a message
+that points to Control 1.0.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>From</th>
+<th>Do</th>
+<th>To</th>
+<th>When</th>
+<th>Remote</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="M1" href="#M1">M1</a></td>
+<td><code>off</code></td>
+<td>power-on</td>
+<td><code>bank.program</code></td>
+<td>the last running effect is loaded, and by the code the last mode and place come back too, unless the effect is missing</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the mode)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M2" href="#M2">M2</a></td>
+<td><code>bank.*</code></td>
+<td>SELECT</td>
+<td><code>same</code></td>
+<td>one effect along</td>
+<td><code>F0 06 07 00 14 00 01 00 00 00 F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M3" href="#M3">M3</a></td>
+<td><code>bank.*</code></td>
+<td>Up</td>
+<td><code>same</code></td>
+<td>10 effects back</td>
+<td><code>F0 06 07 00 0C 00 F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M4" href="#M4">M4</a></td>
+<td><code>bank.*</code></td>
+<td>Down</td>
+<td><code>same</code></td>
+<td>10 effects on</td>
+<td><code>F0 06 07 00 0C 01 F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M5" href="#M5">M5</a></td>
+<td><code>bank.*</code></td>
+<td>Up+Down</td>
+<td><code>same</code></td>
+<td>to 0.0 of the bank</td>
+<td><code>F0 06 07 00 0C 00 F7 F0 06 07 00 0C 01 F7</code> (N4)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M5a" href="#M5a">M5a</a></td>
+<td><code>edit.*</code></td>
+<td>Up+Down</td>
+<td><code>edit.controls</code></td>
+<td>to 0.0; Pro only</td>
+<td><code>F0 06 07 00 0C 00 F7 F0 06 07 00 0C 01 F7</code> (N4)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M5b" href="#M5b">M5b</a></td>
+<td><code>control.*</code></td>
+<td>Up+Down</td>
+<td><code>control.audio</code></td>
+<td>to 0.0</td>
+<td><code>F0 06 07 00 0C 00 F7 F0 06 07 00 0C 01 F7</code> (N4)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M5c" href="#M5c">M5c</a></td>
+<td><code>tempo.*</code></td>
+<td>Up+Down</td>
+<td><code>tempo.tempo</code></td>
+<td>to 0.0</td>
+<td><code>F0 06 07 00 0C 00 F7 F0 06 07 00 0C 01 F7</code> (N4)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M6" href="#M6">M6</a></td>
+<td><code>bank.*</code></td>
+<td>Load/✱</td>
+<td><code>same</code></td>
+<td>loads the effect shown; needless if Control 1.6 auto load is on</td>
+<td><code>F0 06 07 00 0C 03 F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M7" href="#M7">M7</a></td>
+<td><code>bank.program</code></td>
+<td>Program Banks</td>
+<td><code>same</code></td>
+<td>next bank, going round</td>
+<td><code>F0 06 07 00 0C 02 F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M8" href="#M8">M8</a></td>
+<td><code>bank.program</code></td>
+<td>Up+Program Banks</td>
+<td><code>same</code></td>
+<td>bank before; Down+Program Banks does the same</td>
+<td><code>F0 06 07 00 0C 00 F7 F0 06 07 00 0C 02 F7</code> (N4)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M9" href="#M9">M9</a></td>
+<td><code>bank.register</code></td>
+<td>Register Banks</td>
+<td><code>same</code></td>
+<td>next register or card bank, going round</td>
+<td><code>F0 06 07 00 0C 04 F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M10" href="#M10">M10</a></td>
+<td><code>bank.register</code></td>
+<td>Up+Register Banks</td>
+<td><code>same</code></td>
+<td>bank before; Down+Register Banks does the same</td>
+<td><code>F0 06 07 00 0C 00 F7 F0 06 07 00 0C 04 F7</code> (N4)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M11" href="#M11">M11</a></td>
+<td><code>bank.register</code>, <code>edit.*</code>, <code>control.*</code>, <code>tempo.*</code>, <code>soft-row-assign</code></td>
+<td>Program Banks</td>
+<td><code>bank.program</code></td>
+<td>–</td>
+<td><code>F0 06 07 00 0C 02 F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M12" href="#M12">M12</a></td>
+<td><code>bank.program</code>, <code>edit.*</code>, <code>control.*</code>, <code>tempo.*</code>, <code>soft-row-assign</code></td>
+<td>Register Banks</td>
+<td><code>bank.register</code></td>
+<td>–</td>
+<td><code>F0 06 07 00 0C 04 F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M13" href="#M13">M13</a></td>
+<td><code>bank.*</code>, <code>control.*</code>, <code>tempo.*</code></td>
+<td>Edit</td>
+<td><code>edit.*</code></td>
+<td>in Go mode always the soft row</td>
+<td><code>F0 06 07 00 0C 06 F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M14" href="#M14">M14</a></td>
+<td><code>bank.*</code>, <code>edit.*</code>, <code>tempo.*</code>, <code>soft-row-assign</code></td>
+<td>Control</td>
+<td><code>control.*</code></td>
+<td>not while comparing</td>
+<td><code>F0 06 07 00 0C 08 F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M15" href="#M15">M15</a></td>
+<td><code>bank.*</code>, <code>edit.*</code>, <code>control.*</code>, <code>soft-row-assign</code></td>
+<td>Tempo</td>
+<td><code>tempo.*</code></td>
+<td>–</td>
+<td><code>F0 06 07 00 0C 0A F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M16" href="#M16">M16</a></td>
+<td><code>edit.*</code></td>
+<td>Down</td>
+<td><code>next, wraps</code></td>
+<td>Pro only. Rows the algorithm hasn't got are skipped</td>
+<td><code>F0 06 07 00 0C 01 F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M17" href="#M17">M17</a></td>
+<td><code>edit.*</code></td>
+<td>Up</td>
+<td><code>prev, wraps</code></td>
+<td>Pro only</td>
+<td><code>F0 06 07 00 0C 00 F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M18" href="#M18">M18</a></td>
+<td><code>control.*</code>, <code>tempo.*</code></td>
+<td>Down</td>
+<td><code>next, wraps</code></td>
+<td>–</td>
+<td><code>F0 06 07 00 0C 01 F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (wraps)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M19" href="#M19">M19</a></td>
+<td><code>control.*</code>, <code>tempo.*</code></td>
+<td>Up</td>
+<td><code>prev, wraps</code></td>
+<td>–</td>
+<td><code>F0 06 07 00 0C 00 F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (wraps)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M20" href="#M20">M20</a></td>
+<td><code>edit.*</code>, <code>control.*</code>, <code>tempo.*</code></td>
+<td>Load/✱</td>
+<td><code>same</code></td>
+<td>next sub-parameter, where there is a <code>✱</code>. At Control 2.1 and 4.1 it loads instead</td>
+<td><code>F0 06 07 00 0C 03 F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M21" href="#M21">M21</a></td>
+<td><code>edit.controls</code></td>
+<td>Edit</td>
+<td><code>control.*</code></td>
+<td>to 1.1, from 0.0 mix, when the mix mode at Control 1.1 is global</td>
+<td><code>F0 06 07 00 0C 06 F7</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M22" href="#M22">M22</a></td>
+<td><code>edit.patches</code></td>
+<td>Edit</td>
+<td><code>edit.*</code></td>
+<td>on a source: to what that source is (the ADJUST or modulation parameter); on a destination: to that parameter; on values: to the next pair</td>
+<td><code>F0 06 07 00 0C 06 F7</code></td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M23" href="#M23">M23</a></td>
+<td><code>edit.*</code></td>
+<td>Edit</td>
+<td><code>back</code></td>
+<td>to the patch, after M22, and nothing else used since</td>
+<td><code>F0 06 07 00 0C 06 F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M24" href="#M24">M24</a></td>
+<td><code>edit.*</code></td>
+<td>Up+Tempo</td>
+<td><code>same</code></td>
+<td>shows a time or rate as a tempo ratio, or back; only where the parameter can. Down+Tempo does the same</td>
+<td><code>F0 06 07 00 0C 00 F7 F0 06 07 00 0C 0A F7</code> (N4)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (Down+Tempo)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M25" href="#M25">M25</a></td>
+<td><code>tempo.tempo</code></td>
+<td>Tempo</td>
+<td><code>control.*</code></td>
+<td>to 1.2, from 0.0 rate, when the tempo mode at Control 1.2 is global; otherwise nothing</td>
+<td><code>F0 06 07 00 0C 0A F7</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M26" href="#M26">M26</a></td>
+<td><code>edit.soft-row</code></td>
+<td>hold Edit</td>
+<td><code>soft-row-assign</code></td>
+<td>Pro only</td>
+<td>repeated, N4</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M27" href="#M27">M27</a></td>
+<td><code>soft-row-assign</code></td>
+<td>Edit</td>
+<td><code>edit.soft-row</code></td>
+<td>Up, Down and Load/✱ also leave. If the position holds the mix and Control 1.1 is global, Edit goes to Control 1.1 instead</td>
+<td><code>F0 06 07 00 0C 06 F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M28" href="#M28">M28</a></td>
+<td><code>bank.*</code>, <code>edit.*</code>, <code>tempo.*</code></td>
+<td>Compare</td>
+<td><code>compare</code></td>
+<td>only after an edit from the panel (LED lit); never in Control</td>
+<td><code>F0 06 07 00 0C 07 F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M29" href="#M29">M29</a></td>
+<td><code>compare</code></td>
+<td>Compare</td>
+<td><code>back</code></td>
+<td>the edits are heard again. Meanwhile Program Banks, Register Banks, Edit and Tempo still open their modes; Up and Down in the banks, Store and Control are refused: <code>Not active when Compare is on</code></td>
+<td><code>F0 06 07 00 0C 07 F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M30" href="#M30">M30</a></td>
+<td><code>any</code></td>
+<td>Bypass</td>
+<td><code>same</code></td>
+<td>on or off</td>
+<td><code>F0 06 07 00 0C 09 F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M31" href="#M31">M31</a></td>
+<td><code>any</code></td>
+<td>Tap</td>
+<td><code>same</code></td>
+<td>–</td>
+<td><code>F0 06 07 00 0C 0B F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (remote)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M32" href="#M32">M32</a></td>
+<td><code>bank.*</code>, <code>edit.*</code>, <code>control.*</code>, <code>tempo.*</code></td>
+<td>hold any button</td>
+<td><code>info</code></td>
+<td>–</td>
+<td>repeated, N4</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M33" href="#M33">M33</a></td>
+<td><code>info</code></td>
+<td>let go</td>
+<td><code>back</code></td>
+<td>–</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M34" href="#M34">M34</a></td>
+<td><code>bank.*</code>, <code>edit.*</code>, <code>control.*</code>, <code>tempo.*</code>, <code>soft-row-assign</code></td>
+<td>Store</td>
+<td><code>store-effect</code></td>
+<td>memory protect off, not comparing, and in Control not on an item of M36–M41</td>
+<td><code>F0 06 07 00 0C 05 F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M35" href="#M35">M35</a></td>
+<td><code>store-effect</code></td>
+<td>Store</td>
+<td><code>confirm.store-effect</code></td>
+<td>–</td>
+<td><code>F0 06 07 00 0C 05 F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M36" href="#M36">M36</a></td>
+<td><code>control.system</code></td>
+<td>Store</td>
+<td><code>confirm.initialize</code></td>
+<td>on 1.8</td>
+<td><code>F0 06 07 00 0C 05 F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M37" href="#M37">M37</a></td>
+<td><code>control.card</code></td>
+<td>Store</td>
+<td><code>bank-copy</code></td>
+<td>on 2.0; memory protect off</td>
+<td><code>F0 06 07 00 0C 05 F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M38" href="#M38">M38</a></td>
+<td><code>control.card</code></td>
+<td>Store</td>
+<td><code>format-card</code></td>
+<td>on 2.2; memory protect off, a card in</td>
+<td><code>F0 06 07 00 0C 05 F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M39" href="#M39">M39</a></td>
+<td><code>control.setup</code></td>
+<td>Store</td>
+<td><code>store-setup</code></td>
+<td>on 4.0</td>
+<td><code>F0 06 07 00 0C 05 F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M40" href="#M40">M40</a></td>
+<td><code>control.midi</code></td>
+<td>Store</td>
+<td><code>same</code></td>
+<td>on 3.0: resets the MIDI controllers, at once</td>
+<td><code>F0 06 07 00 0C 05 F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M41" href="#M41">M41</a></td>
+<td><code>control.midi</code></td>
+<td>Store</td>
+<td><code>same</code></td>
+<td>on 3.8: sends the dump chosen with ADJUST, at once</td>
+<td><code>F0 06 07 00 0C 05 F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M42" href="#M42">M42</a></td>
+<td><code>bank-copy</code></td>
+<td>Store</td>
+<td><code>confirm.bank-copy</code></td>
+<td>refused if source and destination are the same bank</td>
+<td><code>F0 06 07 00 0C 05 F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M43" href="#M43">M43</a></td>
+<td><code>format-card</code></td>
+<td>Store</td>
+<td><code>confirm.format-card</code></td>
+<td>–</td>
+<td><code>F0 06 07 00 0C 05 F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M44" href="#M44">M44</a></td>
+<td><code>store-setup</code></td>
+<td>Store</td>
+<td><code>confirm.store-setup</code></td>
+<td>–</td>
+<td><code>F0 06 07 00 0C 05 F7</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M45" href="#M45">M45</a></td>
+<td><code>confirm.store-effect</code></td>
+<td>Store</td>
+<td><code>back</code></td>
+<td><strong>writes</strong>, and loads the new effect</td>
+<td><code>F0 06 07 00 0C 05 F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M46" href="#M46">M46</a></td>
+<td><code>confirm.initialize</code></td>
+<td>Store</td>
+<td><code>bank.program</code></td>
+<td><strong>wipes</strong> the registers and setups, then starts afresh at P0 0.0</td>
+<td><code>F0 06 07 00 0C 05 F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M47" href="#M47">M47</a></td>
+<td><code>confirm.bank-copy</code></td>
+<td>Store</td>
+<td><code>control.card</code></td>
+<td><strong>overwrites</strong> the destination bank</td>
+<td><code>F0 06 07 00 0C 05 F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M48" href="#M48">M48</a></td>
+<td><code>confirm.format-card</code></td>
+<td>Store</td>
+<td><code>control.card</code></td>
+<td><strong>wipes</strong> the card</td>
+<td><code>F0 06 07 00 0C 05 F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M49" href="#M49">M49</a></td>
+<td><code>confirm.store-setup</code></td>
+<td>Store</td>
+<td><code>control.setup</code></td>
+<td><strong>writes</strong> the setup, <code>Setup Saved</code></td>
+<td><code>F0 06 07 00 0C 05 F7</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M50" href="#M50">M50</a></td>
+<td><code>confirm.*</code></td>
+<td>any button but Store</td>
+<td><code>back</code></td>
+<td>cancels; the button does <strong>not</strong> do its own job as well</td>
+<td><code>F0 06 07 00 0C 01 F7</code> (Down)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M51" href="#M51">M51</a></td>
+<td><code>store-effect</code></td>
+<td>Program Banks</td>
+<td><code>bank.program</code></td>
+<td><code>Store cancelled</code>. Register Banks, Edit, Control and Tempo cancel too, each to its own mode</td>
+<td><code>F0 06 07 00 0C 02 F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M52" href="#M52">M52</a></td>
+<td><code>bank-copy</code>, <code>format-card</code>, <code>store-setup</code></td>
+<td>Control</td>
+<td><code>control.*</code></td>
+<td>nothing written. Program Banks, Register Banks, Edit and Tempo leave too, each to its own mode; from the bank copy also Up and Down</td>
+<td><code>F0 06 07 00 0C 08 F7</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M53" href="#M53">M53</a></td>
+<td><code>off</code></td>
+<td>power-on: Control+Tempo</td>
+<td><code>power.diagnostic-card</code></td>
+<td>hold until the display's dots go out; so for all of M53–M57</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>: service manual; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M53a" href="#M53a">M53a</a></td>
+<td><code>power.failure</code>, <code>power.failure-stop</code></td>
+<td>Control+Tempo</td>
+<td><code>power.diagnostic-card</code></td>
+<td>at <code>power.failure</code> only for the ROM and SRAM tests</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>: service manual; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M54" href="#M54">M54</a></td>
+<td><code>off</code></td>
+<td>power-on: Compare</td>
+<td><code>power.extended-test</code></td>
+<td>–</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>: service manual; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M55" href="#M55">M55</a></td>
+<td><code>off</code></td>
+<td>power-on: Up+Control</td>
+<td><code>power.test-loop</code></td>
+<td>–</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>: service manual; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M56" href="#M56">M56</a></td>
+<td><code>off</code></td>
+<td>power-on: Down+Tap</td>
+<td><code>power.clear-memory</code></td>
+<td>–</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>: service manual; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M57" href="#M57">M57</a></td>
+<td><code>off</code></td>
+<td>power-on: Up+Bypass</td>
+<td><code>bank.program</code></td>
+<td>a quicker start: some tests are skipped</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>: service manual; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M58" href="#M58">M58</a></td>
+<td><code>off</code></td>
+<td>power-on: a test fails</td>
+<td><code>power.failure</code></td>
+<td>–</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>: service manual; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M59" href="#M59">M59</a></td>
+<td><code>power.diagnostic-card</code></td>
+<td>Control+Tempo</td>
+<td><code>power.error-log</code></td>
+<td>–</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>: service manual; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M60" href="#M60">M60</a></td>
+<td><code>power.error-log</code></td>
+<td>Load/✱</td>
+<td><code>power.diagnostic-card</code></td>
+<td>–</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>: service manual; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M60a" href="#M60a">M60a</a></td>
+<td><code>power.diagnostic-card</code></td>
+<td>Load/✱</td>
+<td><code>bank.program</code></td>
+<td>the unit restarts</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M61" href="#M61">M61</a></td>
+<td><code>power.extended-test</code></td>
+<td>wait</td>
+<td><code>bank.program</code></td>
+<td>the test passes</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>: service manual; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M62" href="#M62">M62</a></td>
+<td><code>power.clear-memory</code></td>
+<td>Store</td>
+<td><code>bank.program</code></td>
+<td><strong>wipes</strong> every register and setup and the error log; press any button, and it restarts, with up to two minutes of the extended test</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>: service manual; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M63" href="#M63">M63</a></td>
+<td><code>power.clear-memory</code></td>
+<td>any button but Store</td>
+<td><code>bank.program</code></td>
+<td>cancelled</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>: service manual; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M64" href="#M64">M64</a></td>
+<td><code>power.failure</code></td>
+<td>Load/✱</td>
+<td><code>power.failure-stop</code></td>
+<td>runs the remaining tests first; not after a processor fault</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>: service manual; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M65" href="#M65">M65</a></td>
+<td><code>power.failure-stop</code></td>
+<td>Up+Tempo</td>
+<td><code>power.failure-warning</code></td>
+<td>–</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>: service manual; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M66" href="#M66">M66</a></td>
+<td><code>power.failure-warning</code></td>
+<td>Down+Tap</td>
+<td><code>bank.program</code></td>
+<td>starts in spite of the fault</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>: service manual; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M67" href="#M67">M67</a></td>
+<td><code>power.failure</code></td>
+<td>Down</td>
+<td><code>same</code></td>
+<td>processor, ROM or SRAM faults only: an endless bus test that only the power switch ends</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>: service manual; <span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="tasks">Tasks</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>To do this</th>
+<th>Go to</th>
+<th>Then</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="T1" href="#T1">T1</a></td>
+<td>load an effect</td>
+<td><code>bank.program</code> or <code>bank.register</code></td>
+<td>find it with SELECT, Up and Down, then Load/✱; <strong>the new name on the display alone changes nothing</strong> (<code>✱</code>)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T2" href="#T2">T2</a></td>
+<td>load an effect by MIDI</td>
+<td>nowhere</td>
+<td>a program change, with bank select: <a href="/pcm80/midi-documented/">Documented MIDI</a>. The sound drops out for about a second</td>
+<td><span class="t t-measured">measured</span> 13 Dec 2026 (loads); <span class="t t-measured">measured</span> 30 Nov 2026 (gap)</td>
+</tr>
+<tr>
+<td><a class="rid" id="T3" href="#T3">T3</a></td>
+<td>reach all the parameters</td>
+<td><code>control.system</code></td>
+<td>1.0: ADJUST to Pro; then Edit</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T4" href="#T4">T4</a></td>
+<td>put a parameter on the soft row</td>
+<td><code>soft-row-assign</code></td>
+<td>SELECT the position, ADJUST the parameter, Edit; then store the effect</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T5" href="#T5">T5</a></td>
+<td>turn memory protect off</td>
+<td><code>control.system</code></td>
+<td>1.5: ADJUST to off. It is on from the factory</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T6" href="#T6">T6</a></td>
+<td>store an edited effect</td>
+<td><code>store-effect</code></td>
+<td>T5 first. Name it, Load/✱ to the bank and the location, Store, Store</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T7" href="#T7">T7</a></td>
+<td>set the tempo by hand</td>
+<td>anywhere</td>
+<td>Tap twice. With the source at MIDI, or while comparing, Tap only restarts the LFO</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T8" href="#T8">T8</a></td>
+<td>fix the mix for every effect</td>
+<td><code>control.system</code></td>
+<td>1.1: global, then Load/✱ and set the value</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T9" href="#T9">T9</a></td>
+<td>choose what Bypass does</td>
+<td><code>control.system</code></td>
+<td>1.3: mute all, mute the input (factory), mute the output, or pass through</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T10" href="#T10">T10</a></td>
+<td>send a backup</td>
+<td><code>control.midi</code></td>
+<td>3.8: ADJUST to what, Store</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T11" href="#T11">T11</a></td>
+<td>take SysEx, or change the device ID</td>
+<td><code>control.midi</code></td>
+<td>3.7: on (factory); Load/✱ for the ID, 0 from the factory</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the defaults)</td>
+</tr>
+<tr>
+<td><a class="rid" id="T12" href="#T12">T12</a></td>
+<td>keep and recall a setup</td>
+<td><code>control.setup</code></td>
+<td>4.0 Store, pick one, Store twice; 4.1 pick, Load/✱</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T13" href="#T13">T13</a></td>
+<td>factory settings without losing the registers</td>
+<td><code>control.setup</code></td>
+<td>4.1: ADJUST back past the first setup to <code>Factory Settings</code>, Load/✱</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T14" href="#T14">T14</a></td>
+<td>see what is running</td>
+<td>anywhere but a question</td>
+<td>hold Program Banks</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="take-care">Take care</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Where</th>
+<th>What happens</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="H1" href="#H1">H1</a></td>
+<td><code>confirm.initialize</code>, M36, M46</td>
+<td>all registers and stored setups are lost. <strong>Memory protect doesn't stop it</strong> in the code</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the last)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H2" href="#H2">H2</a></td>
+<td>M62</td>
+<td>the same from power-on, and the error log goes too</td>
+<td><span class="t t-documented">documented</span>: service manual</td>
+</tr>
+<tr>
+<td><a class="rid" id="H3" href="#H3">H3</a></td>
+<td><code>confirm.bank-copy</code>, M47</td>
+<td>the whole destination bank is replaced</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H4" href="#H4">H4</a></td>
+<td><code>confirm.format-card</code>, M48</td>
+<td>the card is emptied</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H5" href="#H5">H5</a></td>
+<td>M45</td>
+<td>a register in use can be overwritten; only its name on the display warns you</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H6" href="#H6">H6</a></td>
+<td>M49</td>
+<td>a stored setup is replaced, whether or not memory protect is on</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H7" href="#H7">H7</a></td>
+<td>M66</td>
+<td>a faulty unit is started: registers, and loudspeakers, are at risk</td>
+<td><span class="t t-documented">documented</span>: service manual</td>
+</tr>
+<tr>
+<td><a class="rid" id="H8" href="#H8">H8</a></td>
+<td>M67, <code>power.test-loop</code></td>
+<td>only the power switch gets you out</td>
+<td><span class="t t-documented">documented</span>: service manual</td>
+</tr>
+<tr>
+<td><a class="rid" id="H9" href="#H9">H9</a></td>
+<td>loading an effect, by panel or MIDI</td>
+<td>the edits to the last one are lost, with no question</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H10" href="#H10">H10</a></td>
+<td>the soft knob in the bank modes</td>
+<td>turning ADJUST there changes the running effect, so it counts as an edit of its value, not a choice of effect</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H11" href="#H11">H11</a></td>
+<td>output level, Control 0.6</td>
+<td>its two settings differ by 14 dB</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H12" href="#H12">H12</a></td>
+<td>Control settings</td>
+<td>they act at once and stay after power-off, without storing a setup</td>
+<td><span class="t t-measured">measured</span> 29 Nov 2026 (1.1 and 3.1)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H13" href="#H13">H13</a></td>
+<td>Anything that receives SysEx</td>
+<td><strong>received dumps overwrite or delete registers, banks, maps, chains and setups even with memory protect on.</strong> Protect guards the panel's Store only. See <a href="/pcm80/midi-undocumented/">Undocumented MIDI</a></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H14" href="#H14">H14</a></td>
+<td>Control 3.7</td>
+<td>switching SysEx off or changing the device ID from a script ends its own control</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="remote-navigation">Remote navigation</h2>
+<p><strong>The code has a full remote panel: press, turn, read the display, read the LEDs. None of it has been sent to a
+unit.</strong> These commands are read from the PCM 80's own 1.10 code. They need Control 3.7 on, as it is from the factory
+[documented].</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>What</th>
+<th>Message</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="N1" href="#N1">N1</a></td>
+<td>Frame</td>
+<td><code>F0 06 07 &lt;device&gt; &lt;command&gt; … F7</code>: <code>06</code> Lexicon, <code>07</code> the PCM 80 (the PCM 90 has <code>08</code> in <a href="https://cycling74.com/tools/lexicon-pcm90-editor">an editor for it</a>); device 0–126, or <code>7F</code> for any</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N2" href="#N2">N2</a></td>
+<td>Press a button</td>
+<td><code>F0 06 07 00 0C &lt;n&gt; F7</code>. n: <code>00</code> Up, <code>01</code> Down, <code>02</code> Program Banks, <code>03</code> Load/✱, <code>04</code> Register Banks, <code>05</code> Store, <code>06</code> Edit, <code>07</code> Compare, <code>08</code> Control, <code>09</code> Bypass, <code>0A</code> Tempo, <code>0B</code> Tap. It sets the same bit as the real button's scan. <strong>Never send n above <code>0B</code></strong>: those bits mean other things, one of which rewrites DSP registers</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N3" href="#N3">N3</a></td>
+<td>Turn a knob</td>
+<td><code>F0 06 07 00 14 &lt;knob&gt; &lt;a&gt; &lt;b&gt; &lt;c&gt; &lt;d&gt; F7</code>. Knob <code>00</code> SELECT, <code>01</code> ADJUST; the steps as a signed 16-bit number in four half-bytes, low first. One step left: <code>F0 06 07 00 14 00 0F 0F 0F 0F F7</code>. Large or fast repeated ADJUST turns can be accelerated; single steps aren't</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N4" href="#N4">N4</a></td>
+<td>Pairs, holding, timing</td>
+<td>a pair: its two presses back to back. A hold: the press repeated faster than every 60 ms for more than 1.2 s. <strong>So leave 200 ms or more between single presses</strong>, or two can merge, and send none while an effect loads</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N5" href="#N5">N5</a></td>
+<td>Read the display</td>
+<td><code>F0 06 07 00 7F 08 00 00 00 00 00 F7</code>. The answer is <code>F0 06 07 &lt;device&gt; 08</code>, 20 characters of the top line, 20 of the bottom one, <code>F7</code>: 46 bytes. Block characters arrive as <code>7E</code>, the <code>✱</code> as <code>*</code>. A refused request gets <code>F0 06 07 &lt;device&gt; 7C F7</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N6" href="#N6">N6</a></td>
+<td>Follow the panel</td>
+<td><code>F0 06 07 00 1E 02 F7</code> on, <code>F0 06 07 00 1E 00 F7</code> off; off after power-on. When on, the unit sends the display (as N5) whenever it changes, <code>1F</code> and four bytes when a button LED changes, and <code>20</code> and two bytes when only the headroom LEDs do, which with sound running is all the time</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N7" href="#N7">N7</a></td>
+<td>LEDs in <code>1F</code></td>
+<td>the first byte is the low 7 bits: 0 Program, 1 Load/✱, 2 Register, 4 Edit, 5 Compare, 6 Control; the second carries on with Bypass, Tempo. The next two are the headroom LEDs</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N8" href="#N8">N8</a></td>
+<td>First tries, the safest first</td>
+<td>identity request; N5; N6 on and off; one SELECT step; then the mode buttons, well spaced</td>
+<td><span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N9" href="#N9">N9</a></td>
+<td>OS 1.00</td>
+<td>has the buttons, the knobs and requests, but not N6</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>Where you are: the LED bits give the mode (none of bits 0, 2, 4, 6 = Tempo), the lower left of the display the row and
+column. A <code>✱</code> before the effect's name means it isn't loaded. Messages cover the display for a moment, so read twice.</p>
+<p>To get to row 0 without a pair: send Up until the display shows row 0, then count Down from there.</p>
+<p>When lost: Down cancels a question, then Program Banks goes home from everywhere else. Never send Store without reading the
+display first.</p>
+<h3 id="traps-for-a-script">Traps for a script</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Trap</th>
+<th>Why</th>
+<th>Can a script get in</th>
+<th>Way out</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="X1" href="#X1">X1</a></td>
+<td>SysEx switched off, or the device ID changed (Control 3.7)</td>
+<td>the unit no longer answers</td>
+<td><strong>yes</strong></td>
+<td>the panel; for a changed ID also messages to device <code>7F</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X2" href="#X2">X2</a></td>
+<td><code>power.*</code></td>
+<td>these run before the SysEx reader</td>
+<td>no: buttons held at power-on</td>
+<td>the panel, or the power switch</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span></td>
+</tr>
+</tbody>
+</table>
+<p>Documented and needing no display: program changes load effects, and the controller given to ADJUST at Control 3.5
+turns the soft knob. With automation on (Control 3.4) one unit passes value changes to another; the manual says the
+other's mode doesn't follow.</p>
+<h2 id="open-questions">Open questions</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
+<td>Do the remote presses, knobs, display and LED messages work on a unit? Nothing in N1–N7 has been tried</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q7" href="#Q7">Q7</a></td>
+<td>None of the power-on modes has been seen on a unit; they are from the service manual and the code</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q8" href="#Q8">Q8</a></td>
+<td>What the text monitor on commands <code>0D</code>, <code>0E</code> and <code>0F</code> is good for (<a href="/pcm80/midi-undocumented/">Undocumented MIDI</a>); untried</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q9" href="#Q9">Q9</a></td>
+<td>Control 2.1 loads an extension from a card; the manual leaves it for the future and no such card is known here</td>
+</tr>
+</tbody>
+</table><h2 id="pages">PCM 80 pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/pcm80/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/pcm80/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/pcm80/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/pcm80/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>16 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/pcm80/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/pcm80/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><b>Menu map</b></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/pcm80/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>17 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script><script type="module">import m from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";m.initialize({startOnLoad:true,securityLevel:"strict",theme:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"default"});</script></body></html>

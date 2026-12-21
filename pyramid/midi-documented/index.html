@@ -1,0 +1,281 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Squarp Pyramid: Documented MIDI · jamtronix wiki</title><meta name="description" content="Squarp Pyramid: the maker&#x27;s MIDI documents restated, and where the unit differs">
+<link rel="canonical" href="https://wiki.jamtronix.com/pyramid/midi-documented/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Squarp Pyramid: Documented MIDI", "url": "https://wiki.jamtronix.com/pyramid/midi-documented/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "Squarp Pyramid: the maker's MIDI documents restated, and where the unit differs"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/squarp/">Squarp</a> › <a href="/pyramid/">Pyramid</a> › Documented MIDI · last changed 17 Dec 2026 (8a9ff71) · <a id="report" data-title="Pyramid Documented MIDI" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/pyramid/midi-documented.md">GitHub</a> · <a href="/pyramid/midi-documented/index.md">Markdown</a> · <a href="#pages">all Pyramid pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="squarp-pyramid-documented-midi-implementation">Squarp Pyramid: documented MIDI implementation</h1>
+<p>What Squarp documents, restated. Rows say what the code adds.</p>
+<h2 id="sources">Sources</h2>
+<p>Squarp's MIDI implementation chart V4.0, the online manual and the v3.2 user guide (<a href="/pyramid/sources/">Sources</a>).</p>
+<h2 id="conventions">Conventions</h2>
+<ul>
+<li>Inputs are the DIN MIDI IN and USB; outputs are MIDI A, MIDI B and USB. [documented]</li>
+<li>Squarp has no SysEx format of its own for the Pyramid. [documented: the chart lists SysEx only as sent on; code]</li>
+<li>PYRAMiDi is Squarp's name for remote control by MIDI: messages on one channel, chosen in SETTINGS &gt; MIDI IN. [documented]</li>
+</ul>
+<h2 id="messages">Messages</h2>
+<h3 id="received">Received</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Message</th>
+<th>What happens</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="R1" href="#R1">R1</a></td>
+<td>clock, Start, Stop, Continue</td>
+<td>followed on DIN and USB; clock and Start/Stop have their own switches for DIN, clock for USB</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R2" href="#R2">R2</a></td>
+<td>notes, CC 0–119, program change, channel pressure, pitch bend</td>
+<td>played and recorded on the current track, or on the track given by the channel (OMNI MODE). CC, pitch bend, pressure and program change can be filtered</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R3" href="#R3">R3</a></td>
+<td>SysEx</td>
+<td>dropped, or passed to MIDI A, B or both (TRANSMIT SYSEX)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="received-on-the-pyramidi-channel">Received on the PYRAMiDi channel</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Message</th>
+<th>What it does</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Y1" href="#Y1">Y1</a></td>
+<td>CC 0, value 1–64</td>
+<td>select a track (1–16 = bank A, 17–32 = B, 33–48 = C, 49–64 = D)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Y2" href="#Y2">Y2</a></td>
+<td>CC 1–64</td>
+<td>track 1–64: value 0 mutes, 127 toggles, anything between unmutes</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Y3" href="#Y3">Y3</a></td>
+<td>CC 65, value 1–64</td>
+<td>solo a track; the soloed track's number again ends the solo</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the second half)</td>
+</tr>
+<tr>
+<td><a class="rid" id="Y4" href="#Y4">Y4</a></td>
+<td>CC 66, any value</td>
+<td>record on / off</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Y5" href="#Y5">Y5</a></td>
+<td>CC 67, CC 68, any value</td>
+<td>previous, next sequence</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Y6" href="#Y6">Y6</a></td>
+<td>CC 69, value 1–32</td>
+<td>launch that sequence</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Y7" href="#Y7">Y7</a></td>
+<td>CC 70, any value</td>
+<td>hard record on / off</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Y8" href="#Y8">Y8</a></td>
+<td>note 36–99</td>
+<td>toggle the mute of track 1–64; velocity 0 does nothing</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (velocity)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sent">Sent</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Message</th>
+<th>When</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="T1" href="#T1">T1</a></td>
+<td>clock, Start, Stop, Continue</td>
+<td>each output has its own switch for clock and for Start/Stop; clock is on by default, Start/Stop off</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T2" href="#T2">T2</a></td>
+<td>notes, CC, program change, pressure, pitch bend</td>
+<td>from the tracks, on the output and channel each is set to</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T3" href="#T3">T3</a></td>
+<td>All Notes Off</td>
+<td>second press of STOP</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T4" href="#T4">T4</a></td>
+<td>All Sound Off, and each active track's program change</td>
+<td>third press of STOP</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="midi-settings-settings--2nd--fx">MIDI settings (SETTINGS = 2ND + FX)</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Setting</th>
+<th>Options</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="M1" href="#M1">M1</a></td>
+<td>MIDI A MODE</td>
+<td>out, thru, out + thru, off, or TURBO MIDI x2, x4, x5, x6.7 for Elektron machines</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M2" href="#M2">M2</a></td>
+<td>MIDI B MODE</td>
+<td>out, thru, out + thru, off</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M3" href="#M3">M3</a></td>
+<td>CLOCK TIMEOUT</td>
+<td>leave the follower state 2 s or 10 s after the clock is lost</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M4" href="#M4">M4</a></td>
+<td>SYNC STOP</td>
+<td>send clock while stopped, or not</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M5" href="#M5">M5</a></td>
+<td>SYNC LOAD</td>
+<td>keep sending clock while a project loads</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M6" href="#M6">M6</a></td>
+<td>MIDI ECHO</td>
+<td>allow, stop, or ignore what was just sent out on A or B</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="where-the-unit-differs-from-the-documents">Where the unit differs from the documents</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Point</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="D1" href="#D1">D1</a></td>
+<td>The chart ties passing SysEx on to the out + thru mode. In 4.03 an output in THRU mode gets every DIN byte, SysEx included; in the other modes it depends only on TRANSMIT SYSEX. SysEx arriving over USB is dropped</td>
+<td><span class="t t-code">code</span> (<code>0x08070348</code>, <code>0x0806F2B0</code>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="D2" href="#D2">D2</a></td>
+<td>CC 66 and CC 70 first switch the unit to LIVE mode if it is in another mode</td>
+<td><span class="t t-code">code</span> (<code>0x0806FA2C</code>); emulated (<a href="/pyramid/">what that means</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="D3" href="#D3">D3</a></td>
+<td>On the PYRAMiDi channel, CC 71–119 and notes outside 36–99 are swallowed: not played, recorded or passed to the track</td>
+<td><span class="t t-code">code</span> (<code>0x0806FA2C</code>, <code>0x0806F3AC</code>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="D4" href="#D4">D4</a></td>
+<td>Song Position Pointer isn't in the chart. On DIN, position 0 returns to the start if CLOCK SYNC is on; any other position is ignored. USB input has no handling for it</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D5" href="#D5">D5</a></td>
+<td>Stop sends All Notes Off (CC 123) on all 16 channels, and Start sends again each track's tick-0 bank select, program change and CCs from its MIDI file</td>
+<td><span class="t t-measured">measured</span>, 5 December 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="D6" href="#D6">D6</a></td>
+<td>With START STOP on, Start and Stop received on MIDI IN are passed on to the outputs set to send them</td>
+<td><span class="t t-measured">measured</span>, 29 November 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="D7" href="#D7">D7</a></td>
+<td>Loading a project sends the tracks' default bank and program</td>
+<td><span class="t t-measured">measured</span>, 7 December 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="D8" href="#D8">D8</a></td>
+<td>Switching CLOCK SYNC off for USB also drops Start, Stop and Continue from USB</td>
+<td><span class="t t-code">code</span> (<code>0x0806F2B0</code>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="D9" href="#D9">D9</a></td>
+<td>The third press of STOP also sends Song Position 0, and Active Sensing is sent in the TURBO modes (<a href="/pyramid/midi-undocumented/#also-sent">Undocumented MIDI</a>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D10" href="#D10">D10</a></td>
+<td>CC 0 does more than select a track. Any track number closes the pages that assign a control; <strong>another</strong> track's number ends recording, closes the track name editor, and takes an effect's page back to the effect list. The <a href="/pyramid/menu-map/#remote-navigation">menu map</a> has the details</td>
+<td><span class="t t-code">code</span>; emulated</td>
+</tr>
+</tbody>
+</table><h2 id="pages">Pyramid pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/pyramid/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><b>Documented MIDI</b></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/pyramid/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/pyramid/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/pyramid/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/pyramid/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/pyramid/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/pyramid/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/pyramid/pyraos-4.03-m1/">PyraOS 4.03-M1: a patched PyraOS with a SysEx monitor and remote panel</a></td><td>a page of its own</td><td>17 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

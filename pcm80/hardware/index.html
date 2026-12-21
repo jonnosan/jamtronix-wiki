@@ -1,0 +1,306 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lexicon PCM 80: Hardware · jamtronix wiki</title><meta name="description" content="Lexicon PCM 80: specifications, chips, memory map">
+<link rel="canonical" href="https://wiki.jamtronix.com/pcm80/hardware/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Lexicon PCM 80: Hardware", "url": "https://wiki.jamtronix.com/pcm80/hardware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-16", "description": "Lexicon PCM 80: specifications, chips, memory map"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/lexicon/">Lexicon</a> › <a href="/pcm80/">PCM 80</a> › Hardware · last changed 16 Dec 2026 (b731554) · <a id="report" data-title="PCM 80 Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/pcm80/hardware.md">GitHub</a> · <a href="/pcm80/hardware/index.md">Markdown</a> · <a href="#pages">all PCM 80 pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="lexicon-pcm-80-hardware">Lexicon PCM 80: hardware</h1>
+<p>The architecture and the memory map are from the PCM 80 <strong>service manual</strong> (Lexicon part number 070-10348); the
+host ROM contents are read from the image. The PCM 80 is a multi-processor design on a host board and a DSP board.</p>
+<h2 id="specifications">Specifications</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="H1" href="#H1">H1</a></td>
+<td>Host CPU</td>
+<td><strong>NEC V40 (µPD70208), 10 MHz</strong> — an 8086-family part: 16-bit real-mode x86 with an 8-bit external bus, plus an on-chip interrupt controller, DMA, three timers and an async serial port. It runs the UI, the MIDI serial port, the footswitch/pedal and S/PDIF, and downloads the DSP-side code at boot</td>
+<td><span class="t t-documented">documented</span>: service manual; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H2" href="#H2">H2</a></td>
+<td>DSP engine</td>
+<td>Lexicon's proprietary <strong>LexiChip-2</strong> and <strong>Tacochip</strong> ASICs plus a <strong>Motorola DSP56002</strong>; a <strong>Zilog Z80</strong> slave processor does housekeeping for the LexiChip-2</td>
+<td><span class="t t-documented">documented</span>: service manual</td>
+</tr>
+<tr>
+<td><a class="rid" id="H3" href="#H3">H3</a></td>
+<td>Host program memory</td>
+<td>one <strong>256 KB ROM</strong> (a 27C020 EPROM): the V40 program plus the downloaded DSP56002 code and the Z80/LexiChip microcode</td>
+<td><span class="t t-documented">documented</span>: service manual; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H4" href="#H4">H4</a></td>
+<td>Host RAM</td>
+<td><strong>256 KB DRAM</strong> working memory (V40 auto-refresh) and <strong>32 KB battery-backed NVRAM</strong> for user data and the error log</td>
+<td><span class="t t-documented">documented</span>: service manual</td>
+</tr>
+<tr>
+<td><a class="rid" id="H5" href="#H5">H5</a></td>
+<td>Slave RAM</td>
+<td><strong>8 KB</strong> SRAM on the Z80 slave bus</td>
+<td><span class="t t-documented">documented</span>: service manual</td>
+</tr>
+<tr>
+<td><a class="rid" id="H6" href="#H6">H6</a></td>
+<td>Audio</td>
+<td>18-bit A/D and D/A; DSP 18–24 bit; S/PDIF coax in/out (44.1 / 48 kHz); relays mute the outputs at power on/off</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H7" href="#H7">H7</a></td>
+<td>Analogue I/O</td>
+<td>2 × balanced combined XLR / 1/4" TRS inputs; 2 × 1/4" TRS and 2 × XLR balanced outputs; FOOTSWITCH (TRS, two switches) and FOOT CONTROLLER (TRS pedal) jacks</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H8" href="#H8">H8</a></td>
+<td>Expansion</td>
+<td>a PCMCIA Type I SRAM card slot (64 KB–1 MB) for user storage and software updates; up to 4 MB of 30-pin true-parity SIMM delay memory</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="chips">Chips</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Part</th>
+<th>Role</th>
+<th>Designator / address</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="C1" href="#C1">C1</a></td>
+<td>NEC V40 (µPD70208)</td>
+<td>host CPU</td>
+<td>U46</td>
+<td><span class="t t-documented">documented</span>: service manual</td>
+</tr>
+<tr>
+<td><a class="rid" id="C2" href="#C2">C2</a></td>
+<td>LexiChip-2</td>
+<td>reverb/effects DSP ASIC</td>
+<td>U19</td>
+<td><span class="t t-documented">documented</span>: service manual</td>
+</tr>
+<tr>
+<td><a class="rid" id="C3" href="#C3">C3</a></td>
+<td>Zilog Z80</td>
+<td>slave processor, housekeeping for the LexiChip-2</td>
+<td>U33, on the <code>$A0000</code> bus</td>
+<td><span class="t t-documented">documented</span>: service manual</td>
+</tr>
+<tr>
+<td><a class="rid" id="C4" href="#C4">C4</a></td>
+<td>Motorola DSP56002</td>
+<td>DSP, reached through its host port</td>
+<td>at <code>$90000</code></td>
+<td><span class="t t-documented">documented</span>: service manual</td>
+</tr>
+<tr>
+<td><a class="rid" id="C5" href="#C5">C5</a></td>
+<td>Tacochip</td>
+<td>Lexicon ASIC (host↔Z80 link; a POST fault here reads <code>FFH</code>)</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span>: service manual</td>
+</tr>
+<tr>
+<td><a class="rid" id="C6" href="#C6">C6</a></td>
+<td>NVRAM (battery-backed SRAM, 32 KB)</td>
+<td>user registers, setups and the error log; 3 V lithium backup</td>
+<td>U38, at <code>$B0000</code></td>
+<td><span class="t t-documented">documented</span>: service manual</td>
+</tr>
+<tr>
+<td><a class="rid" id="C7" href="#C7">C7</a></td>
+<td>Program EPROM (27C020 / 27C2001, 256 K×8)</td>
+<td>host ROM; a 27C040 (512 K×8) may be fitted, its lower half mapping to <code>$40000</code></td>
+<td>U39, at <code>$C0000</code></td>
+<td><span class="t t-documented">documented</span>: service manual</td>
+</tr>
+<tr>
+<td><a class="rid" id="C8" href="#C8">C8</a></td>
+<td>DRAM (two HM514280)</td>
+<td>V40 working RAM (the memory-map text also calls these 44256-type parts)</td>
+<td>at <code>$00000</code></td>
+<td><span class="t t-documented">documented</span>: service manual</td>
+</tr>
+<tr>
+<td><a class="rid" id="C9" href="#C9">C9</a></td>
+<td>GAL20V8</td>
+<td>address decode for the host memory map</td>
+<td>U49</td>
+<td><span class="t t-documented">documented</span>: service manual</td>
+</tr>
+<tr>
+<td><a class="rid" id="C10" href="#C10">C10</a></td>
+<td>Crystals</td>
+<td>16 MHz (V40), 25.8 MHz (LexiChip), plus Y2 12.28 MHz and Y3 11.28 MHz (the 44.1 / 48 kHz audio clocks)</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span>: service manual</td>
+</tr>
+</tbody>
+</table>
+<h2 id="memory-map">Memory map</h2>
+<p>The host V40 address space, decoded by the GAL20V8 (U49). From the service manual's "Host Memory"; the reset-vector
+contents were confirmed against the ROM image.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Range</th>
+<th>Contents</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="A1" href="#A1">A1</a></td>
+<td><code>$00000</code>–<code>$3FFFF</code></td>
+<td><strong>DRAM, 256 KB</strong> — the V40's working RAM (auto-refresh)</td>
+<td><span class="t t-documented">documented</span>: service manual</td>
+</tr>
+<tr>
+<td><a class="rid" id="A2" href="#A2">A2</a></td>
+<td><code>$40000</code>–<code>$7FFFF</code></td>
+<td>ROM / SRAM expansion (reserved)</td>
+<td><span class="t t-documented">documented</span>: service manual</td>
+</tr>
+<tr>
+<td><a class="rid" id="A3" href="#A3">A3</a></td>
+<td><code>$80000</code>–<code>$8FFFF</code></td>
+<td><strong>PCMCIA memory card</strong> — a 64 KB window; the page (up to 1 MB) is selected by Control Register 3</td>
+<td><span class="t t-documented">documented</span>: service manual</td>
+</tr>
+<tr>
+<td><a class="rid" id="A4" href="#A4">A4</a></td>
+<td><code>$90000</code>–<code>$90007</code></td>
+<td><strong>DSP56002 host port</strong> (8 locations)</td>
+<td><span class="t t-documented">documented</span>: service manual</td>
+</tr>
+<tr>
+<td><a class="rid" id="A5" href="#A5">A5</a></td>
+<td><code>$A0000</code>–<code>$A1FFF</code></td>
+<td><strong>Z80 slave memory bus</strong> (8 KB)</td>
+<td><span class="t t-documented">documented</span>: service manual</td>
+</tr>
+<tr>
+<td><a class="rid" id="A6" href="#A6">A6</a></td>
+<td><code>$B0000</code>–<code>$B7FFF</code></td>
+<td><strong>battery-backed NVRAM, 32 KB</strong> — user registers, setups and the error log</td>
+<td><span class="t t-documented">documented</span>: service manual</td>
+</tr>
+<tr>
+<td><a class="rid" id="A7" href="#A7">A7</a></td>
+<td><code>$B8000</code>–<code>$BFFFF</code></td>
+<td>SRAM expansion (32 KB)</td>
+<td><span class="t t-documented">documented</span>: service manual</td>
+</tr>
+<tr>
+<td><a class="rid" id="A8" href="#A8">A8</a></td>
+<td><code>$C0000</code>–<code>$FFFFF</code></td>
+<td><strong>ROM, 256 KB</strong> — the program EPROM (U39). The reset vector at ROM offset <code>0x3FFF0</code> is <code>EA 00 00 00 C0</code> = <code>JMP C000:0000</code>, so the V40 starts at the bottom of the ROM window</td>
+<td><span class="t t-documented">documented</span>: service manual; <span class="t t-code">code</span> (the reset bytes)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="interrupts-v40-on-chip">Interrupts (V40 on-chip)</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Line</th>
+<th>Source</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="A9" href="#A9">A9</a></td>
+<td>NMI</td>
+<td>digital-audio-receiver error</td>
+<td><span class="t t-documented">documented</span>: service manual</td>
+</tr>
+<tr>
+<td><a class="rid" id="A10" href="#A10">A10</a></td>
+<td>INTP0</td>
+<td>1 ms LFO tick</td>
+<td><span class="t t-documented">documented</span>: service manual</td>
+</tr>
+<tr>
+<td><a class="rid" id="A11" href="#A11">A11</a></td>
+<td>INTP1</td>
+<td><strong>MIDI</strong> (the async serial port)</td>
+<td><span class="t t-documented">documented</span>: service manual</td>
+</tr>
+<tr>
+<td><a class="rid" id="A12" href="#A12">A12</a></td>
+<td>INTP2</td>
+<td>display</td>
+<td><span class="t t-documented">documented</span>: service manual</td>
+</tr>
+<tr>
+<td><a class="rid" id="A13" href="#A13">A13</a></td>
+<td>INTP3</td>
+<td>DSP56002 DMA done</td>
+<td><span class="t t-documented">documented</span>: service manual</td>
+</tr>
+<tr>
+<td><a class="rid" id="A14" href="#A14">A14</a></td>
+<td>INTP4</td>
+<td>DSP (Z80 or 56002)</td>
+<td><span class="t t-documented">documented</span>: service manual</td>
+</tr>
+<tr>
+<td><a class="rid" id="A15" href="#A15">A15</a></td>
+<td>INTP5</td>
+<td>patch calculation</td>
+<td><span class="t t-documented">documented</span>: service manual</td>
+</tr>
+<tr>
+<td><a class="rid" id="A16" href="#A16">A16</a></td>
+<td>INTP7</td>
+<td>front-panel process</td>
+<td><span class="t t-documented">documented</span>: service manual</td>
+</tr>
+</tbody>
+</table>
+<p>The V40's three on-chip timers serve the MIDI UART clock, a 2 ms display tick and a 1 ms tick; one DMA channel
+serves the DSP56002 host port [documented: service manual].</p>
+<h2 id="sources">Sources</h2>
+<p>The PCM 80 service manual (Lexicon part number 070-10348) and the host ROM image. Details in <a href="/pcm80/sources/">Sources</a>.</p><h2 id="pages">PCM 80 pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/pcm80/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/pcm80/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/pcm80/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>16 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/pcm80/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/pcm80/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/pcm80/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/pcm80/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>17 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

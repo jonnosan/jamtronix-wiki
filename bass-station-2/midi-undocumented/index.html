@@ -1,0 +1,276 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Novation Bass Station II: Undocumented MIDI · jamtronix wiki</title><meta name="description" content="Novation Bass Station II: what the firmware accepts or sends beyond the documents">
+<link rel="canonical" href="https://wiki.jamtronix.com/bass-station-2/midi-undocumented/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Novation Bass Station II: Undocumented MIDI", "url": "https://wiki.jamtronix.com/bass-station-2/midi-undocumented/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "Novation Bass Station II: what the firmware accepts or sends beyond the documents"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/novation/">Novation</a> › <a href="/bass-station-2/">Bass Station II</a> › Undocumented MIDI · last changed 17 Dec 2026 (83f2517) · <a id="report" data-title="Bass Station II Undocumented MIDI" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/bass-station-2/midi-undocumented.md">GitHub</a> · <a href="/bass-station-2/midi-undocumented/index.md">Markdown</a> · <a href="#pages">all Bass Station II pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="bass-station-ii-undocumented-midi">Bass Station II: undocumented MIDI</h1>
+<p>What the firmware does on MIDI beyond Novation's documents. <strong>All read from the firmware images; none tried on a
+unit.</strong> Anchored on the AFX build <strong>4.14.19 (675)</strong>, with the pre-AFX build (reports v1.605), <strong>4.14 (673)</strong> and
+<strong>4.15 (696)</strong> compared to date each feature. "Since (diff)" means the version was pinned by comparing those
+images; "Since (guide)" means the oldest image read already had it, so the date is Novation's, not ours.</p>
+<blockquote>
+<p><strong>Three of these messages can do lasting harm.</strong> Class <code>0x75</code> and command <code>04</code> overwrite the synth's calibration in flash
+at once, with no check, and class <code>0x74</code> changes what <code>0x75</code> stores. None of them is for tuning. Don't send them. [code]</p>
+</blockquote>
+<h2 id="summary">Summary</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Find</th>
+<th>Since</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="X1" href="#X1">X1</a></td>
+<td>The SysEx dispatcher reads <strong>byte[5] as a message-CLASS selector</strong>: <code>0x33</code>, <code>0x70</code>, <code>0x71</code>, <code>0x74</code>, <code>0x75</code> — the documents only ever show <code>0x33</code></td>
+<td>≤pre-AFX</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X2" href="#X2">X2</a></td>
+<td><strong><code>F0 00 20 29 00 71 00 33 F7</code> reboots the synth into its update bootloader</strong> (sets a battery-backed flag, then a CPU reset); a firmware file starts with the same command, with a version field added</td>
+<td>≤pre-AFX</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X3" href="#X3">X3</a></td>
+<td>Class <code>0x70</code> = a <strong>version query</strong>: the bootloader's and the application's version words, five nibbles each</td>
+<td>≤pre-AFX</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X4" href="#X4">X4</a></td>
+<td>Class <code>0x74</code> = <strong>analogue calibration and key-velocity tables</strong> (read, set one, load), class <code>0x75</code> = <strong>write the calibration to flash</strong>. Not tuning; <strong>do not send</strong></td>
+<td>≤pre-AFX</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X5" href="#X5">X5</a></td>
+<td>Undocumented class-<code>0x33</code> commands: <strong><code>04</code>/<code>44</code></strong> globals block write/read (<strong><code>04</code> overwrites the wheel calibration</strong>), <strong><code>45</code></strong> panel-report mode, <strong><code>46</code></strong> LED and display lamp test</td>
+<td>≤pre-AFX</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X6" href="#X6">X6</a></td>
+<td><strong><code>50</code></strong> = set the AFX overlay bank over SysEx (the SysEx twin of NRPN 0:112)</td>
+<td>v4.14 (diff)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X7" href="#X7">X7</a></td>
+<td>v4.15 adds an <strong>eight-command overlay-editor block <code>51</code>–<code>58</code></strong>, including <strong>read-back</strong> commands (<code>54</code> reads a 16-byte config slot, <code>58</code> reads the MIDI channel)</td>
+<td>v4.15 (diff)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X8" href="#X8">X8</a></td>
+<td>The BS2 <strong>answers a Universal Device Identity Inquiry</strong> (undocumented)</td>
+<td>≤pre-AFX</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X9" href="#X9">X9</a></td>
+<td>The AFX overlay commands <code>49</code>–<code>4F</code> were <strong>added in v4.14</strong> (absent in the pre-AFX image); their 106-byte body decodes to an 81-byte slot (<a href="/bass-station-2/file-formats/">File formats</a>)</td>
+<td>v4.14 (diff)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X10" href="#X10">X10</a></td>
+<td><strong>No remote front panel</strong>: nothing reads the 7-segment display or injects a panel key over MIDI</td>
+<td>all</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="messages">Messages</h2>
+<h3 id="the-message-class-selector-byte5">The message-class selector (byte[5])</h3>
+<p>Every frame is <code>F0 00 20 29 00 &lt;class&gt; …</code>. After matching the 5-byte prefix <code>F0 00 20 29 00</code>, the dispatcher
+switches on byte[5]. The set is byte-identical across the pre-AFX and all AFX builds [code]:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>byte[5]</th>
+<th>what it does</th>
+<th>tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="C1" href="#C1">C1</a></td>
+<td><code>0x33</code> <code>'3'</code></td>
+<td>the documented patch/config/overlay command set (byte[6] = proto 0, byte[7] = command)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C2" href="#C2">C2</a></td>
+<td><code>0x70</code> <code>'p'</code></td>
+<td>version query → a <code>0x70</code> reply, 19 bytes: bootloader version word, then application version word (five nibbles each; build 675 = <code>00 00 06 07 05</code>), then <code>0C 01</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C3" href="#C3">C3</a></td>
+<td><code>0x71</code> <code>'q'</code></td>
+<td><strong>reboot into the bootloader</strong> (see X2 and <a href="/bass-station-2/boot-and-firmware/">Boot and firmware</a>); gated on length ≥ 9, byte[6] = 0, byte[7] = <code>0x33</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C4" href="#C4">C4</a></td>
+<td><code>0x74</code> <code>'t'</code></td>
+<td><strong>analogue calibration.</strong> Length 7 = read (31-byte reply, 24 of the 32 calibration bytes); 9 = set one calibration byte (<code>nn</code> 0–31, <code>vv</code>), effective at once; 264 = load one of two 128-value tables that turn key speed into velocity (RAM only). <strong>Not tuning. Do not send the 9- or 264-byte form</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C5" href="#C5">C5</a></td>
+<td><code>0x75</code> <code>'u'</code></td>
+<td><strong>writes the 32-byte analogue calibration from RAM to flash</strong>, replacing what the factory stored. No arguments, no check. <strong>Do not send</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>Any other byte[5] value is dropped.</p>
+<h3 id="undocumented-class-0x33-commands-byte7">Undocumented class-<code>0x33</code> commands (byte[7])</h3>
+<p>Alongside the documented commands (<a href="/bass-station-2/midi-documented/">Documented MIDI</a>), these are present but undocumented
+[code]:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>cmd</th>
+<th>behaviour</th>
+<th>since</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="D1" href="#D1">D1</a></td>
+<td><code>04 00 &lt;16 bytes&gt;</code></td>
+<td>overwrites the <strong>globals block</strong> and stores it: MIDI channel, master tune, input gain, two settings not identified, and the <strong>pitch and mod wheel calibration</strong> (bytes 6–15). The length is not checked, so a short message stores leftovers from the receive buffer. The calibration needs bytes above <code>7F</code>, which SysEx cannot carry. <strong>Do not send</strong></td>
+<td>≤pre-AFX</td>
+</tr>
+<tr>
+<td><a class="rid" id="D2" href="#D2">D2</a></td>
+<td><code>44</code></td>
+<td>reads the globals block; the 18-byte reply holds only the first 8 of its 16 bytes, so it is not a backup</td>
+<td>≤pre-AFX</td>
+</tr>
+<tr>
+<td><a class="rid" id="D3" href="#D3">D3</a></td>
+<td><code>45 01 01</code> / <code>45 01 00</code></td>
+<td>panel-report mode on / off (RAM only). While on, controls that have no CC are sent as <code>F0 00 20 29 00 33 00 45 00 cc hh ll F7</code>, and SAVE does nothing on the unit</td>
+<td>≤pre-AFX</td>
+</tr>
+<tr>
+<td><a class="rid" id="D4" href="#D4">D4</a></td>
+<td><code>46 01</code> / <code>46 02</code> / <code>46 00</code></td>
+<td>lamp test: every LED and display segment lit / a changing pattern / off</td>
+<td>≤pre-AFX</td>
+</tr>
+<tr>
+<td><a class="rid" id="D5" href="#D5">D5</a></td>
+<td><code>50 nn</code></td>
+<td>set the AFX overlay bank (internal parameter 0x68 = NRPN 0:112 over SysEx)</td>
+<td>v4.14 (diff)</td>
+</tr>
+<tr>
+<td><a class="rid" id="D6" href="#D6">D6</a></td>
+<td><code>51</code>–<code>58</code></td>
+<td>v4.15 overlay-editor block over a table of 16-byte records, numbered 1–25 and stored per bank by <code>4A</code>: <code>51</code> clear-all, <code>52</code> clear-one, <code>53</code> write-16, <strong><code>54</code> read-16 back</strong> (26-byte reply, sent as command <code>53</code>), <code>55</code>/<code>56</code> set one value each in the overlay in use, <code>57</code> select, <strong><code>58</code> returns the MIDI channel</strong> (10-byte reply)</td>
+<td>v4.15 (diff)</td>
+</tr>
+</tbody>
+</table>
+<p>The patch-dump commands also accept <strong>two body lengths</strong> — 122 bytes (<code>0x7a</code>) and 154 bytes (<code>0x9a</code>) — the longer
+being the current form; both are parsed [code]. Commands <code>0x42</code>/<code>0x43</code> are unimplemented in every build.</p>
+<h3 id="universal-sysex">Universal SysEx</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>message</th>
+<th>behaviour</th>
+<th>tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="U1" href="#U1">U1</a></td>
+<td><strong>Device Identity Inquiry</strong> <code>F0 7E &lt;dev&gt; 06 01 F7</code> (dev <code>0x7F</code> = broadcast)</td>
+<td>the synth <strong>replies</strong> with a 17-byte Identity Reply <code>F0 7E 00 06 02 00 20 29 33 00 00 00 vv vv vv vv F7</code> — manufacturer <code>00 20 29</code>, <strong>family <code>0x0033</code></strong>, member <code>0x0000</code>, the last four bytes are the build number, one digit each (675 = <code>00 06 07 05</code>). Undocumented</td>
+<td><span class="t t-code">code</span> (template read directly)</td>
+</tr>
+<tr>
+<td><a class="rid" id="U2" href="#U2">U2</a></td>
+<td><strong>MTS real-time single-note tuning</strong> <code>F0 7F &lt;id&gt; 08 02 …</code></td>
+<td>accepted into the 9 tuning tables (see midi-documented T1); <code>7F 7F 7F</code> = no-change is skipped, table ≥ 9 rejected</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U3" href="#U3">U3</a></td>
+<td>master volume (<code>7F … 04 01</code>), GM on/off, MMC, non-real-time tuning (<code>7E … 08 xx</code>)</td>
+<td><strong>not handled</strong> — only U1 and U2 on the universal path</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="how-it-was-found">How it was found</h2>
+<p>Four firmware images were decoded from their SysEx-stream distribution files and placed as ARM Cortex-M3 images
+at <code>0x08003020</code> (<a href="/bass-station-2/boot-and-firmware/">Boot and firmware</a>), then disassembled and decompiled. The receive
+path was followed from the generic MIDI byte parser (which buffers <code>F0</code>…<code>F7</code> and hands each complete frame to a
+callback) to the SysEx dispatcher, and the class/command switches read off directly.</p>
+<p>Each feature's <strong>version</strong> was dated by comparing the images: the AFX overlay commands <code>49</code>–<code>4F</code> and the bank-
+select <code>50</code> are absent in the pre-AFX image and present from build 673 (v4.14); the editor block <code>51</code>–<code>58</code> is
+absent in 675 and present in 696 (v4.15). Features already in the oldest (pre-AFX) image — the message-class
+architecture, the Identity Reply, the config/settings commands — can only be dated to "≤ pre-AFX" from the images;
+where Novation's own guides name a version (greeting, microtuning, the v2.5 NRPNs) that is used instead.</p>
+<h2 id="open-questions">Open questions</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
+<td>Confirm the Identity Reply on a unit</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
+<td>What globals bytes 2 (NRPN 64:7, 0–12) and 4 (NRPN 64:20) do</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q6" href="#Q6">Q6</a></td>
+<td>Whether sending <code>71</code> actually drops a unit into the loader (risky — recovery is the loader itself)</td>
+</tr>
+</tbody>
+</table><h2 id="pages">Bass Station II pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/bass-station-2/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/bass-station-2/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><b>Undocumented MIDI</b></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/bass-station-2/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/bass-station-2/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/bass-station-2/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/bass-station-2/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/bass-station-2/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>17 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

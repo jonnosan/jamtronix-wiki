@@ -1,0 +1,256 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Korg KP3+: Documented MIDI · jamtronix wiki</title><meta name="description" content="Korg KP3+: the maker&#x27;s MIDI documents restated, and where the unit differs">
+<link rel="canonical" href="https://wiki.jamtronix.com/kp3plus/midi-documented/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Korg KP3+: Documented MIDI", "url": "https://wiki.jamtronix.com/kp3plus/midi-documented/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "Korg KP3+: the maker's MIDI documents restated, and where the unit differs"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/korg/">Korg</a> › <a href="/kp3plus/">KP3+</a> › Documented MIDI · last changed 17 Dec 2026 (683f6b9) · <a id="report" data-title="KP3+ Documented MIDI" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/kp3plus/midi-documented.md">GitHub</a> · <a href="/kp3plus/midi-documented/index.md">Markdown</a> · <a href="#pages">all KP3+ pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="kp3-documented-midi-implementation">KP3+: documented MIDI implementation</h1>
+<p>What the maker documents, restated in our own words. The last section records where the firmware was found to
+differ from or complete the documents.</p>
+<h2 id="sources">Sources</h2>
+<p>Korg's KP3+ owner's manual and the separate KP3+ MIDI implementation document (both linked in <a href="/kp3plus/sources/">Sources</a>).</p>
+<h2 id="conventions">Conventions</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="C1" href="#C1">C1</a></td>
+<td>SysEx header</td>
+<td><code>F0 42 3g 00 01 1A</code> — <code>42</code> Korg, <code>3g</code> the format ID with <em>g</em> = the global MIDI channel, <code>00 01 1A</code> the KP3+ model ID, then a one-byte function code, data, <code>F7</code></td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C2" href="#C2">C2</a></td>
+<td>Packing</td>
+<td>data is sent 7 bytes into 8: the first byte of each group carries the seven high bits of the next seven data bytes, least-significant first</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C3" href="#C3">C3</a></td>
+<td>Channels</td>
+<td>one global MIDI channel (1–16), set in the panel's MESSAGE menu</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="messages">Messages</h2>
+<p><strong>Function codes</strong> (the one byte after the header):</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Code</th>
+<th>Direction</th>
+<th>Function</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="F1" href="#F1">F1</a></td>
+<td><code>0E</code></td>
+<td>received</td>
+<td>Global Data Dump Request</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F2" href="#F2">F2</a></td>
+<td><code>1C</code></td>
+<td>received</td>
+<td>1 Program Memory Data Dump Request</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F3" href="#F3">F3</a></td>
+<td><code>1E</code></td>
+<td>received</td>
+<td>Sample Data Dump Request</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F4" href="#F4">F4</a></td>
+<td><code>27</code></td>
+<td>both</td>
+<td>Sample Receive Ready (handshake)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F5" href="#F5">F5</a></td>
+<td><code>4C</code></td>
+<td>both</td>
+<td>1 Program Memory Data Dump</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F6" href="#F6">F6</a></td>
+<td><code>4E</code></td>
+<td>both</td>
+<td>Sample Header Data Dump</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F7" href="#F7">F7</a></td>
+<td><code>4F</code></td>
+<td>both</td>
+<td>Sample Data Dump</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F8" href="#F8">F8</a></td>
+<td><code>51</code></td>
+<td>both</td>
+<td>Global Data Dump</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F9" href="#F9">F9</a></td>
+<td><code>21</code></td>
+<td>transmitted</td>
+<td>Write Completed</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F10" href="#F10">F10</a></td>
+<td><code>22</code></td>
+<td>transmitted</td>
+<td>Write Error</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F11" href="#F11">F11</a></td>
+<td><code>28</code></td>
+<td>transmitted</td>
+<td>Irregular Mode Error</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F12" href="#F12">F12</a></td>
+<td><code>29</code></td>
+<td>transmitted</td>
+<td>Irregular Condition Error</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<p>Eight codes are recognised on receive (<code>0E 1C 1E 27 4C 4E 4F 51</code>); nine are transmitted (<code>21 22 28 29 27 4C 4E 4F 51</code>).
+The whole surface is request-a-dump / send-a-dump plus status replies — there is <strong>no documented parameter-change
+message</strong>. Samples move in both directions (<code>1E</code> request → <code>4E</code> header + <code>4F</code> data, with <code>27</code> as the handshake);
+the dump payload layouts are in <a href="/kp3plus/file-formats/">File formats</a>.</p>
+<p><strong>Control Change and notes</strong> (normal mode; sent and received, editable in the panel's MESSAGE menu):</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Control</th>
+<th>Message</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="M1" href="#M1">M1</a></td>
+<td>Touch pad X / Y</td>
+<td>CC 12 / CC 13</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M2" href="#M2">M2</a></td>
+<td>Touch pad on/off</td>
+<td>CC 92</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M3" href="#M3">M3</a></td>
+<td>LEVEL slider (gate time)</td>
+<td>CC 93</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M4" href="#M4">M4</a></td>
+<td>FX DEPTH knob</td>
+<td>CC 94</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M5" href="#M5">M5</a></td>
+<td>HOLD button</td>
+<td>CC 95</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M6" href="#M6">M6</a></td>
+<td>Sample bank A / B / C / D</td>
+<td>note 36 / 37 / 38 / 39</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M7" href="#M7">M7</a></td>
+<td>PROGRAM/BPM knob</td>
+<td>program change + bank select; and MIDI clock when the clock source is Internal</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>External Control mode</strong> (a panel mode that turns the unit into a controller) reassigns these: pad X/Y to CC 70/71,
+the half-axis and diagonal to CC 72–76, the eight MEMORY buttons to CC 49–56, with the pad on/off, knob, slider and
+HOLD as above. [documented]</p>
+<p><strong>Device Inquiry</strong>: the unit answers the universal <code>F0 7E &lt;dev&gt; 06 01 F7</code> with a reply carrying manufacturer <code>42</code>,
+family bytes <code>1A 01</code> (matching the <code>00 01 1A</code> model ID) and a revision field; <code>dev</code> is the global channel less one. [documented; the responder is at <code>0x3EEA</code> in the code]</p>
+<h2 id="where-the-unit-differs-from-the-documents">Where the unit differs from the documents</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Finding</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="W1" href="#W1">W1</a></td>
+<td>The incoming function code is looked up in a validation table that holds <strong>exactly the eight documented receive codes</strong>, high-bit-terminated; nothing else is accepted on the documented header. So the documented receive path is complete, not merely all we happened to try. (<code>0x41DA</code> dispatch, table at <code>0x41FA</code>.)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="W2" href="#W2">W2</a></td>
+<td>The dump sizes match the document's predictions, confirmed on a unit: the Global dump returns 301 wire bytes (7 header + 293 packed + <code>F7</code>; the 293 unpack to 256), each Program Memory dump 812 bytes, and a Sample Header dump 19 wire bytes (16 unpacked).</td>
+<td><span class="t t-measured">measured</span> (15 December 2026)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W3" href="#W3">W3</a></td>
+<td>With no samples loaded, a Sample Header dump reports no sample and the <code>27</code> handshake then yields no <code>4F</code> — the documented empty-bank behaviour.</td>
+<td><span class="t t-measured">measured</span> (15 December 2026)</td>
+</tr>
+</tbody>
+</table><h2 id="pages">KP3+ pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/kp3plus/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><b>Documented MIDI</b></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/kp3plus/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/kp3plus/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/kp3plus/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/kp3plus/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/kp3plus/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/kp3plus/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>17 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

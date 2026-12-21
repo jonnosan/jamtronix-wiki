@@ -1,0 +1,354 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Novation Bass Station II: Documented MIDI · jamtronix wiki</title><meta name="description" content="Novation Bass Station II: the maker&#x27;s MIDI documents restated, and where the unit differs">
+<link rel="canonical" href="https://wiki.jamtronix.com/bass-station-2/midi-documented/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Novation Bass Station II: Documented MIDI", "url": "https://wiki.jamtronix.com/bass-station-2/midi-documented/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "Novation Bass Station II: the maker's MIDI documents restated, and where the unit differs"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/novation/">Novation</a> › <a href="/bass-station-2/">Bass Station II</a> › Documented MIDI · last changed 17 Dec 2026 (83f2517) · <a id="report" data-title="Bass Station II Documented MIDI" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/bass-station-2/midi-documented.md">GitHub</a> · <a href="/bass-station-2/midi-documented/index.md">Markdown</a> · <a href="#pages">all Bass Station II pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="bass-station-ii-documented-midi-implementation">Bass Station II: documented MIDI implementation</h1>
+<p>What Novation documents, restated in our own words. The byte-level SysEx below is from Novation's own
+"New Features" guides (v2.5 and v4.14); the base synth CC/NRPN list is from the user guide. Where a documented
+message behaves differently in the code, that is under "Where the unit differs".</p>
+<h2 id="sources">Sources</h2>
+<p>User Guide v5.0; the v2.5 and v4.14 "New Features" guides (byte-level SysEx and the added NRPNs). Details and
+links in <a href="/bass-station-2/sources/">Sources</a>.</p>
+<h2 id="conventions">Conventions</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="V1" href="#V1">V1</a></td>
+<td>Manufacturer ID</td>
+<td><code>00 20 29</code> (Novation / Focusrite)</td>
+</tr>
+<tr>
+<td><a class="rid" id="V2" href="#V2">V2</a></td>
+<td>Product SysEx frame</td>
+<td><code>F0 00 20 29 00 33 00 &lt;cmd&gt; … F7</code> — <code>00 33</code> = BS2 product id, the <code>00</code> after it = message-protocol version</td>
+</tr>
+<tr>
+<td><a class="rid" id="V3" href="#V3">V3</a></td>
+<td>Channel</td>
+<td>one channel 1–16 for both transmit and receive, stored</td>
+</tr>
+<tr>
+<td><a class="rid" id="V4" href="#V4">V4</a></td>
+<td>14-bit controllers</td>
+<td>MSB:LSB CC pairs for the finer parameters</td>
+</tr>
+<tr>
+<td><a class="rid" id="V5" href="#V5">V5</a></td>
+<td>Patch value encoding (in a patch dump)</td>
+<td>an 8-bit value splits across two 7-bit bytes: byte1 = value÷2, byte2 = 0 (even) or 0x40 (odd); decode value = byte1×2 + byte2÷64</td>
+</tr>
+<tr>
+<td><a class="rid" id="V6" href="#V6">V6</a></td>
+<td>Program change</td>
+<td>patches 0–127 (0–63 factory, 64–127 user); bank select not documented</td>
+</tr>
+</tbody>
+</table>
+<h2 id="messages">Messages</h2>
+<h3 id="cc-and-nrpn-base-synth">CC and NRPN (base synth)</h3>
+<p>Nearly every panel control has a CC or NRPN (full list: user guide pp. 71–74). The most useful:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>CC</th>
+<th>parameter</th>
+<th>ID</th>
+<th>CC</th>
+<th>parameter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="M1" href="#M1">M1</a></td>
+<td>5</td>
+<td>portamento time</td>
+<td>M2</td>
+<td>7</td>
+<td>patch volume</td>
+</tr>
+<tr>
+<td><a class="rid" id="M3" href="#M3">M3</a></td>
+<td>16:48</td>
+<td>filter frequency</td>
+<td>M4</td>
+<td>82</td>
+<td>filter resonance</td>
+</tr>
+<tr>
+<td><a class="rid" id="M5" href="#M5">M5</a></td>
+<td>83 / 84 / 106</td>
+<td>filter type / shape / slope</td>
+<td>M6</td>
+<td>85</td>
+<td>filter mod-env depth</td>
+</tr>
+<tr>
+<td><a class="rid" id="M7" href="#M7">M7</a></td>
+<td>20:52 / 21:53 / 22:54</td>
+<td>osc1 / osc2 / sub level</td>
+<td>M8</td>
+<td>23:55 / 24:56 / 25:57</td>
+<td>noise / ring / ext level</td>
+</tr>
+<tr>
+<td><a class="rid" id="M9" href="#M9">M9</a></td>
+<td>70 / 75</td>
+<td>osc1 / osc2 range</td>
+<td>M10</td>
+<td>27:59 / 30:62</td>
+<td>osc1 / osc2 coarse</td>
+</tr>
+<tr>
+<td><a class="rid" id="M11" href="#M11">M11</a></td>
+<td>90–93</td>
+<td>amp env A/D/S/R</td>
+<td>M12</td>
+<td>102–105</td>
+<td>mod env A/D/S/R</td>
+</tr>
+<tr>
+<td><a class="rid" id="M13" href="#M13">M13</a></td>
+<td>18:50 / 19:51</td>
+<td>LFO1 / LFO2 speed</td>
+<td>M14</td>
+<td>88 / 89</td>
+<td>LFO1 / LFO2 wave</td>
+</tr>
+<tr>
+<td><a class="rid" id="M15" href="#M15">M15</a></td>
+<td>108 / 109</td>
+<td>arp on / latch</td>
+<td>M16</td>
+<td>119 / 118 / 111</td>
+<td>arp rhythm / note mode / octaves</td>
+</tr>
+<tr>
+<td><a class="rid" id="M17" href="#M17">M17</a></td>
+<td>64</td>
+<td>sustain</td>
+<td>M18</td>
+<td>94 / 114</td>
+<td>distortion / filter overdrive</td>
+</tr>
+</tbody>
+</table>
+<p>Aftertouch (channel pressure) and pitch bend are both received and sent. Many further parameters are NRPNs
+(MSB 0): oscillator waveforms, LFO sync values, envelope triggering, mod-wheel/aftertouch routing, sequencer
+retrigger.</p>
+<h3 id="sysex-command-set-class-0x33">SysEx command set (class <code>0x33</code>)</h3>
+<p>Frame <code>F0 00 20 29 00 33 00 &lt;cmd&gt; … F7</code>. "Since" is the firmware the command was first documented/present in
+(see <a href="/bass-station-2/midi-undocumented/">Undocumented MIDI</a> for how the version was dated).</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>cmd</th>
+<th>message</th>
+<th>since</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="S1" href="#S1">S1</a></td>
+<td><code>40</code></td>
+<td>request current patch → device replies with the patch dump (<code>00</code>)</td>
+<td>v1.x</td>
+</tr>
+<tr>
+<td><a class="rid" id="S2" href="#S2">S2</a></td>
+<td><code>41 nn</code></td>
+<td>request patch nn → device replies with a patch dump (<code>01</code>)</td>
+<td>v1.x</td>
+</tr>
+<tr>
+<td><a class="rid" id="S3" href="#S3">S3</a></td>
+<td><code>47</code></td>
+<td>set greeting/splash text (<code>01</code> + ASCII) or disable (<code>00</code>)</td>
+<td>v2.5</td>
+</tr>
+<tr>
+<td><a class="rid" id="S4" href="#S4">S4</a></td>
+<td><code>48</code></td>
+<td>save the tuning tables</td>
+<td>v2.5</td>
+</tr>
+<tr>
+<td><a class="rid" id="S5" href="#S5">S5</a></td>
+<td><code>49</code></td>
+<td>AFX: clear current overlay bank</td>
+<td>v4.14</td>
+</tr>
+<tr>
+<td><a class="rid" id="S6" href="#S6">S6</a></td>
+<td><code>4A</code></td>
+<td>AFX: save current overlay bank</td>
+<td>v4.14</td>
+</tr>
+<tr>
+<td><a class="rid" id="S7" href="#S7">S7</a></td>
+<td><code>4B nn mm</code></td>
+<td>AFX: copy overlay (dest nn, src mm)</td>
+<td>v4.14</td>
+</tr>
+<tr>
+<td><a class="rid" id="S8" href="#S8">S8</a></td>
+<td><code>4C nn</code></td>
+<td>AFX: clear single overlay</td>
+<td>v4.14</td>
+</tr>
+<tr>
+<td><a class="rid" id="S9" href="#S9">S9</a></td>
+<td><code>4D nn mm</code></td>
+<td>AFX: move overlay (dest nn, src mm; source cleared)</td>
+<td>v4.14</td>
+</tr>
+<tr>
+<td><a class="rid" id="S10" href="#S10">S10</a></td>
+<td><code>4E nn &lt;data&gt;</code></td>
+<td>AFX: import overlay nn (106-byte frame)</td>
+<td>v4.14</td>
+</tr>
+<tr>
+<td><a class="rid" id="S11" href="#S11">S11</a></td>
+<td><code>4F nn</code></td>
+<td>AFX: export/dump overlay nn → 106-byte reply (import format)</td>
+<td>v4.14</td>
+</tr>
+</tbody>
+</table>
+<p>The patch dump itself (<code>00</code> current, <code>01 nn</code> for patch nn) is emitted by the On-Key Global Dump too. Novation does
+not publish the patch dump's byte layout; it is in <a href="/bass-station-2/file-formats/">File formats</a> (from <a href="https://github.com/francoisgeorgy/BS2-SysEx">francoisgeorgy/BS2-SysEx</a> + the code).</p>
+<h3 id="tuning-midi-tuning-standard">Tuning (MIDI Tuning Standard)</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>message</th>
+<th>function</th>
+<th>since</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="T1" href="#T1">T1</a></td>
+<td><code>F0 7F &lt;id&gt; 08 02 tt ll [kk xx yy zz] …</code></td>
+<td>real-time single-note retuning into table tt (0–8), ll notes</td>
+<td>v2.5</td>
+</tr>
+<tr>
+<td><a class="rid" id="T2" href="#T2">T2</a></td>
+<td><code>B0 64 03 65 00 06 tt …</code></td>
+<td>select the current tuning table by RPN (tt 0–8; 9 is taken as 8, though Novation's note says 0–9)</td>
+<td>v2.5</td>
+</tr>
+</tbody>
+</table>
+<p>9 tuning tables, the last 8 saveable. Scala-style retuning is possible.</p>
+<h3 id="nrpn-additions-by-version">NRPN additions by version</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>NRPN (MSB 0)</th>
+<th>parameter</th>
+<th>since</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="N1" href="#N1">N1</a></td>
+<td>0:107 / 0:108 / 0:109 / 0:110 / 0:111</td>
+<td>paraphonic / filter tracking / amp-env retrigger / mod-env retrigger / osc tuning error</td>
+<td>v2.5</td>
+</tr>
+<tr>
+<td><a class="rid" id="N2" href="#N2">N2</a></td>
+<td>0:112 / 0:116</td>
+<td>AFX overlay bank select / overlay write-protect</td>
+<td>v4.14</td>
+</tr>
+<tr>
+<td><a class="rid" id="N3" href="#N3">N3</a></td>
+<td>0:113 / 0:114 / 0:115 / 0:117 / 0:118</td>
+<td>glide divergence / fixed-duration amp env / fixed-duration mod env / amp-env retrigger count / mod-env retrigger count</td>
+<td>v4.14</td>
+</tr>
+<tr>
+<td><a class="rid" id="N4" href="#N4">N4</a></td>
+<td>0:77 / 0:84</td>
+<td>sub-oscillator fine / coarse tune (extended sub)</td>
+<td>v4.14</td>
+</tr>
+</tbody>
+</table>
+<h2 id="where-the-unit-differs-from-the-documents">Where the unit differs from the documents</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Point</th>
+<th>Detail</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="W1" href="#W1">W1</a></td>
+<td>SysEx <code>48</code></td>
+<td>stores tuning tables 1–8, as documented; the panel's SAVE on the tuning page runs the same code</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="W2" href="#W2">W2</a></td>
+<td>The documented AFX overlay set stops at <code>0x4F</code></td>
+<td>The firmware has a further command <code>0x50</code> (SysEx bank-select) and, in v4.15, <code>0x51</code>–<code>0x58</code> — none documented (<a href="/bass-station-2/midi-undocumented/">Undocumented MIDI</a>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="W3" href="#W3">W3</a></td>
+<td>Transport</td>
+<td>The guide does not mention Start/Stop/Continue or Song Position; the arp/sequencer is started by notes, and neither transport nor SPP is acted on. The unit can send it: FUNCTION + ARP ON sends Start or Stop, and clock while started</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="W4" href="#W4">W4</a></td>
+<td>Panel transmit</td>
+<td>Every panel edit is transmitted as the CC or NRPN that sets it (CC via <code>B0</code>, NRPN via CC 98 then 6), plus pitch bend and channel pressure</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table><h2 id="pages">Bass Station II pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/bass-station-2/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><b>Documented MIDI</b></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/bass-station-2/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/bass-station-2/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/bass-station-2/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/bass-station-2/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/bass-station-2/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/bass-station-2/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>17 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

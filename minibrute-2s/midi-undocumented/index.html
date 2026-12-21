@@ -1,0 +1,310 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arturia MiniBrute 2S: Undocumented MIDI · jamtronix wiki</title><meta name="description" content="Arturia MiniBrute 2S: what the firmware accepts or sends beyond the documents">
+<link rel="canonical" href="https://wiki.jamtronix.com/minibrute-2s/midi-undocumented/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Arturia MiniBrute 2S: Undocumented MIDI", "url": "https://wiki.jamtronix.com/minibrute-2s/midi-undocumented/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "Arturia MiniBrute 2S: what the firmware accepts or sends beyond the documents"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/arturia/">Arturia</a> › <a href="/minibrute-2s/">MiniBrute 2S</a> › Undocumented MIDI · last changed 17 Dec 2026 (f04e4b0) · <a id="report" data-title="MiniBrute 2S Undocumented MIDI" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/minibrute-2s/midi-undocumented.md">GitHub</a> · <a href="/minibrute-2s/midi-undocumented/index.md">Markdown</a> · <a href="#pages">all MiniBrute 2S pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="arturia-minibrute-2s-undocumented-midi">Arturia MiniBrute 2S: undocumented MIDI</h1>
+<h2 id="summary">Summary</h2>
+<p>Arturia ship no MIDI implementation chart and no SysEx specification for the MiniBrute 2/2S, yet the firmware implements the modern
+Arturia <strong>"MCC v2" SysEx control protocol</strong> in full. From the code of <code>1.0.18.73</code>:</p>
+<ul>
+<li><strong>some commands erase or write flash</strong> (U4, U5, U7, U11, U23): don't send unknown commands to a unit you care about;</li>
+<li>the command set, with what each command does on this device;</li>
+<li>the settings page (<code>41</code>): the 56 ids published by <a href="https://github.com/soyersoyer/sysex-controls">soyersoyer/sysex-controls</a>, five more, and a
+  panel lock;</li>
+<li>pattern transfer by bank, pattern and step;</li>
+<li>messages for single LEDs, all LEDs, display segments and a factory test;</li>
+<li>the <strong>Identity Reply</strong>.</li>
+</ul>
+<p>Nothing was sent to a unit, so no item is "measured".</p>
+<h2 id="frame">Frame</h2>
+<p><code>F0 00 20 6B &lt;dev&gt; 42 &lt;cmd&gt; &lt;pr&gt; &lt;p&gt; &lt;c&gt; [value…] F7</code> (<span class="t t-code">code</span>). <code>&lt;dev&gt;</code> is the stored device id (default <code>10</code>) or <code>7F</code>. Messages are
+accepted on USB and on DIN; <strong>all answers leave on USB only</strong>. Answers carry <code>7F</code> in the <code>&lt;dev&gt;</code> place; no code that changes it was
+found. After a read, and after a write with two or more values, an ACK follows: <code>F0 00 20 6B 7F 42 1C 00 F7</code>. A write with one value
+gets none. Several <code>&lt;c&gt; &lt;value&gt;</code> pairs can follow one another in one write. (<span class="t t-code">code</span>)</p>
+<p>The parser is a 42-state machine (<code>0x08010DBC</code>, jump table <code>0x08010DD0</code>, byte input <code>0x08011938</code>). Messages are dispatched at
+<code>0x08010498</code>; writes are handled at <code>0x080102F4</code>, reads at <code>0x08010200</code>. (<span class="t t-code">code</span>)</p>
+<h2 id="messages">Messages</h2>
+<h3 id="commands">Commands</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Cmd</th>
+<th>Function</th>
+<th>Flash</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="U1" href="#U1">U1</a></td>
+<td><code>01</code></td>
+<td>read a setting: <code>01 &lt;pr&gt; 41 &lt;c&gt;</code>, answered by <code>02 &lt;pr&gt; 41 &lt;c&gt; &lt;v&gt;</code> and the ACK</td>
+<td>–</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U2" href="#U2">U2</a></td>
+<td><code>02</code></td>
+<td>write; the page decides what (next table)</td>
+<td>depends</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U3" href="#U3">U3</a></td>
+<td><code>03</code></td>
+<td><code>03 &lt;pr&gt; 6D 10</code> reads the USB serial text; answered with command <code>04</code></td>
+<td>–</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U4" href="#U4">U4</a></td>
+<td><code>04</code></td>
+<td><code>04 &lt;pr&gt; 6D 10 &lt;text&gt; 00</code> <strong>writes the USB serial text</strong>. Every other page, <code>41</code> and <code>60</code> included, does nothing</td>
+<td><strong>writes</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U5" href="#U5">U5</a></td>
+<td><code>06</code></td>
+<td><code>06 41</code> stores the 16 pad thresholds, <code>06 40</code> the MiniBrute 2 wheel and strip calibration</td>
+<td><strong>writes</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U6" href="#U6">U6</a></td>
+<td><code>08</code></td>
+<td><code>08 &lt;pr&gt; 32 &lt;70–7F&gt;</code> takes the present reading of one pad as its threshold, until power-off unless U5 follows; pages <code>32</code>–<code>34</code> with <code>41</code>/<code>42</code> do the same for the MiniBrute 2 wheel and strip</td>
+<td>–</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U7" href="#U7">U7</a></td>
+<td><code>0B</code> / <code>0C</code></td>
+<td>read / write pattern data (below)</td>
+<td><strong>saves patterns</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U8" href="#U8">U8</a></td>
+<td><code>05</code> <code>07</code> <code>09</code> <code>0A</code> <code>0F</code></td>
+<td>accepted, no action</td>
+<td>–</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U9" href="#U9">U9</a></td>
+<td><code>1C</code></td>
+<td>the ACK the unit sends; ignored when received</td>
+<td>–</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U10" href="#U10">U10</a></td>
+<td><code>20</code>–<code>25</code></td>
+<td>answered with the ACK, no other action</td>
+<td>–</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U11" href="#U11">U11</a></td>
+<td><strong><code>26</code></strong></td>
+<td>the same action as <code>F0 5A 57 6E 28 3C 4E 44 F7</code>: erases a page of the unit's program flash and writes the update marker, see <a href="/minibrute-2s/boot-and-firmware/">Boot and firmware</a>. <strong>Don't send</strong></td>
+<td><strong>erases and writes</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p><code>0D</code> and <code>0E</code> are parsed but not dispatched. Commands whose last byte is a value: <code>02 0A 0C 21 23 25</code> (table <code>0x08010D5A</code>). (<span class="t t-code">code</span>)</p>
+<h3 id="pages-of-command-02">Pages of command <code>02</code></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Message after <code>42</code></th>
+<th>Function</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="U19" href="#U19">U19</a></td>
+<td><code>02 00 41 &lt;c&gt; &lt;v&gt;</code></td>
+<td>write a setting; the block goes to flash 1 s after the last change. Ids <code>02</code> and <code>7C</code> are validity marks: changing one brings factory defaults at the next power-on</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U20" href="#U20">U20</a></td>
+<td><code>02 00 41 7D &lt;v&gt;</code></td>
+<td>panel lock: <code>01</code> on, <code>00</code> off; off after every power-on</td>
+<td><span class="t t-code">code</span>; untried</td>
+</tr>
+<tr>
+<td><a class="rid" id="U21" href="#U21">U21</a></td>
+<td><code>02 00 10 &lt;led&gt; &lt;v&gt;</code></td>
+<td>set one LED or group: <code>15</code>–<code>18</code>, <code>57</code>, <code>5B</code>–<code>5E</code>, <code>70</code>–<code>7F</code> (the 16 pads), <code>6A</code> (5 LEDs), <code>6E</code> (4), <code>6B</code> (all 60 display segments)</td>
+<td><span class="t t-code">code</span>; untried</td>
+</tr>
+<tr>
+<td><a class="rid" id="U17" href="#U17">U17</a></td>
+<td><code>02 7D 7D 0B &lt;v&gt;</code></td>
+<td><strong>all</strong> LEDs and display segments on (<code>v</code> not 0) or off (<code>00</code>)</td>
+<td><span class="t t-code">code</span>; untried</td>
+</tr>
+<tr>
+<td><a class="rid" id="U22" href="#U22">U22</a></td>
+<td><code>02 7D 7D 09 &lt;v&gt;</code>, <code>v</code> above <code>40</code></td>
+<td>factory test until power-off: CV outputs and LEDs off, panel lock on, and every button, encoder and knob sent as a CC, the pads as notes from <code>24</code> and channel pressure, on USB channel 1</td>
+<td><span class="t t-code">code</span>; untried</td>
+</tr>
+<tr>
+<td><a class="rid" id="U23" href="#U23">U23</a></td>
+<td><strong><code>02 00 0F &lt;c&gt; &lt;v&gt;</code></strong></td>
+<td>self test of the pattern flash. <strong>Erases pattern D-01.</strong> Answers <code>B0 02 0F</code> if good. <strong>Don't send</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U24" href="#U24">U24</a></td>
+<td><code>02 00 4E</code>–<code>54</code></td>
+<td>production tests: clock and gate toggles, DIN and pin loopbacks (answers <code>B0 02 50</code> to <code>B0 02 53</code>), CV outputs</td>
+<td><span class="t t-code">code</span>; untried</td>
+</tr>
+</tbody>
+</table>
+<h3 id="pattern-data">Pattern data</h3>
+<p><code>0B &lt;pr&gt; &lt;p&gt; &lt;n&gt; &lt;n+1 index bytes&gt; &lt;len&gt;</code> reads and <code>0C</code>, with <code>&lt;len&gt;</code> data bytes added, writes. <code>&lt;n&gt;</code> is 0 to 3. The index gives bank
+(<code>4D</code> B, <code>4E</code> C, <code>4F</code> D, anything else A), pattern from 1, and first step from 1. Page <code>5F</code> selects a bank, <code>60</code>–<code>6B</code> are per-track
+values, <code>6C</code>–<code>76</code> blocks of 16 step values, <code>77</code>–<code>79</code> the tempo, <code>7A</code> the empty/used mark [code].</p>
+<p><strong>Even a read changes the unit.</strong> The first message stops playback, leaves record mode and locks the panel. Two seconds after the
+last one the unit saves every non-empty pattern of the loaded bank and reloads the bank. Edited patterns you had left are therefore
+saved over the old ones, and unsaved edits of the current pattern are lost [code].</p>
+<h3 id="five-more-settings">Five more settings</h3>
+<p>The defaults constructor (<code>0x0800A904</code>) sets 61 ids: the 56 in the <a href="https://github.com/soyersoyer/sysex-controls">soyersoyer/sysex-controls</a> map and
+these five.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Id</th>
+<th>Default</th>
+<th>Note</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="U12" href="#U12">U12</a></td>
+<td><code>16</code></td>
+<td>0</td>
+<td>no code that uses it was found</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U13" href="#U13">U13</a></td>
+<td><code>18</code></td>
+<td>0</td>
+<td>response curve of keyboard pressure on the MiniBrute 2: 0 square, 2 cube, else linear</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U14" href="#U14">U14</a></td>
+<td><code>24</code></td>
+<td>1</td>
+<td>no code that uses it was found</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U15" href="#U15">U15</a></td>
+<td><code>3A</code></td>
+<td>0</td>
+<td>pick-up behaviour of the MiniBrute 2's tempo knob</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U16" href="#U16">U16</a></td>
+<td><code>51</code></td>
+<td>0</td>
+<td>no code that uses it was found</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="identity">Identity</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Message</th>
+<th>Function</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="U18" href="#U18">U18</a></td>
+<td><code>F0 7E 7F 06 01 F7</code> → <code>F0 7E 7F 06 02 00 20 6B 04 00 04 01 49 12 00 01 F7</code></td>
+<td>Family <code>04 00</code>, member <code>04 01</code>, version low byte first (1.0.18.73). Constants in the code, the same for both models</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-is-not-present">What is NOT present</h2>
+<ul>
+<li>No command asks for panel, LED or display state. The factory test (U22) does send panel events as they happen. (<span class="t t-code">code</span>)</li>
+<li>No command injects a key press. Keys are read from shift registers over SPI, and nothing received writes there. (<span class="t t-code">code</span>)</li>
+<li>No message writes a text on the display. Page <code>60</code> text is parsed and dropped; only raw segments can be set. (<span class="t t-code">code</span>)</li>
+<li>Program change is ignored. (<span class="t t-code">code</span>)</li>
+</ul>
+<h2 id="how-it-was-found">How it was found</h2>
+<p>The file was unpacked record by record and loaded at <code>0x08004000</code>. The receive machine, its tables and the dispatch were read in the
+disassembly, and each command was followed to its action. The settings were taken from the defaults constructor (<code>0x0800A904</code>) and
+compared with the <a href="https://github.com/soyersoyer/sysex-controls">soyersoyer/sysex-controls</a> map.</p>
+<h2 id="open-questions">Open questions</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
+<td>Do <code>16</code>, <code>24</code> and <code>51</code> do anything?</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
+<td>Do U17, U20, U21 and U22 work on a unit as read?</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
+<td>Does clearing the panel lock during the factory test bring the buttons back while they are still sent? By the code it should</td>
+</tr>
+</tbody>
+</table><h2 id="pages">MiniBrute 2S pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/minibrute-2s/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/minibrute-2s/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><b>Undocumented MIDI</b></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/minibrute-2s/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/minibrute-2s/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/minibrute-2s/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/minibrute-2s/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/minibrute-2s/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>17 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

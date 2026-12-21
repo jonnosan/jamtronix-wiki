@@ -1,0 +1,542 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roland TR-808: Hardware · jamtronix wiki</title><meta name="description" content="Roland TR-808: specifications, chips, memory map">
+<link rel="canonical" href="https://wiki.jamtronix.com/tr-808/hardware/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Roland TR-808: Hardware", "url": "https://wiki.jamtronix.com/tr-808/hardware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "Roland TR-808: specifications, chips, memory map"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/roland/">Roland</a> › <a href="/tr-808/">TR-808</a> › Hardware · last changed 17 Dec 2026 (545cce2) · <a id="report" data-title="TR-808 Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tr-808/hardware.md">GitHub</a> · <a href="/tr-808/hardware/index.md">Markdown</a> · <a href="#pages">all TR-808 pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="roland-tr-808-hardware">Roland TR-808: hardware</h1>
+<p>OM / SN page references are to the owner's manual and the service notes; NEC's 1982 data book is cited for the
+CPU (<a href="/tr-808/sources/">Sources</a>). "inferred (emulator run)" is explained in the <a href="/tr-808/">README</a>.</p>
+<h2 id="specifications">Specifications</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="H1" href="#H1">H1</a></td>
+<td>CPU</td>
+<td>NEC <strong>uPD650C-085</strong>: a 4-bit uCOM-43C, CMOS, 42-pin DIP, +5 V</td>
+<td><span class="t t-documented">documented</span> (SN p.3, p.16; NEC data book pp.161–162)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H2" href="#H2">H2</a></td>
+<td>Program memory</td>
+<td>mask ROM inside the CPU, rated 2,000 × 8 bits; the image is 2,048 bytes</td>
+<td><span class="t t-documented">documented</span> (NEC data book); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H3" href="#H3">H3</a></td>
+<td>CPU RAM</td>
+<td>96 × 4 bits, inside the CPU</td>
+<td><span class="t t-documented">documented</span> (NEC data book)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H4" href="#H4">H4</a></td>
+<td>CPU clock</td>
+<td>500 kHz from an LC tank, adjusted to 2 µs per clock at TP1</td>
+<td><span class="t t-documented">documented</span> (SN p.8, p.14)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H5" href="#H5">H5</a></td>
+<td>Machine cycle</td>
+<td>taken as 8 µs per instruction cycle (4 clocks per cycle) on our model; not measured (Q1)</td>
+<td><span class="t t-inferred">inferred</span> (from <a href="https://github.com/mamedev/mame/tree/master/src/devices/cpu/ucom4">MAME's uCOM-4 core</a> and the data book's 10 µs at 400 kHz)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H6" href="#H6">H6</a></td>
+<td>Pattern memory</td>
+<td>4 × 1K × 4 static CMOS RAM = 4,096 nibbles (2 KB), kept by three 1.5 V cells</td>
+<td><span class="t t-documented">documented</span> (SN p.4, p.13, p.16)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H7" href="#H7">H7</a></td>
+<td>Sound engine</td>
+<td>all analogue: 11 instrument channels, 16 sounds through 5 voice switches (LT/LC, MT/MC, HT/HC, RS/CL, CP/MA). No PCM</td>
+<td><span class="t t-documented">documented</span> (SN p.5–7; OM p.5–6)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H8" href="#H8">H8</a></td>
+<td>Accent</td>
+<td>one common trigger for all voices, ANDed per voice with its instrument bit; accent raises the trigger's height (about 4 V plain, up to 14 V accented, set by AC LEVEL), so there is <strong>one accent level per step</strong></td>
+<td><span class="t t-documented">documented</span> (SN p.3–4); <span class="t t-code">code</span> (AC is chip 2 bit 3, on PF3)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H9" href="#H9">H9</a></td>
+<td>Tempo</td>
+<td>analogue oscillator, 40–300 BPM, 24 tempo clocks per quarter note</td>
+<td><span class="t t-documented">documented</span> (SN p.5, p.14; OM p.24)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H10" href="#H10">H10</a></td>
+<td>I/O</td>
+<td>master and multi outs, three trigger outs, two pedal-switch jacks, DIN SYNC in/out. <strong>No MIDI, no tape, no cartridge</strong></td>
+<td><span class="t t-documented">documented</span> (OM p.8–9, p.24); <span class="t t-code">code</span> (no such routine)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="chips">Chips</h2>
+<p>The CPU has <strong>no address bus</strong>: everything, the RAM included, hangs off its ports, so the "address" column gives
+the ports.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Ref</th>
+<th>Part</th>
+<th>Role</th>
+<th>Ports</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="C1" href="#C1">C1</a></td>
+<td>IC4</td>
+<td>NEC uPD650C-085</td>
+<td>the CPU: panel scan, pattern and track memory, instrument data, common trigger</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span> (SN p.3, p.16)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C2" href="#C2">C2</a></td>
+<td>IC7–IC10</td>
+<td>uPD444C (HM4334P-4 alternate), 1K × 4 static CMOS, four of them</td>
+<td>pattern and track memory, battery-backed</td>
+<td>data PC0–3; address PD, PF, PE0–1; select PE2–3</td>
+<td><span class="t t-documented">documented</span> (SN p.3–4, p.13, p.16)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C3" href="#C3">C3</a></td>
+<td>IC5</td>
+<td>MC14051, used as a 1-of-8 decoder</td>
+<td>picks the RAM chip from PE2–PE3, gated by PI1 (/CE)</td>
+<td>PE2–3, PI1</td>
+<td><span class="t t-documented">documented</span> (SN p.3–4, p.8)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C4" href="#C4">C4</a></td>
+<td>IC1 (main board)</td>
+<td>HD14584B hex Schmitt</td>
+<td>the tempo oscillator, the 1.9 ms interrupt oscillator (trimmed by TM1), reset shaping</td>
+<td>INT</td>
+<td><span class="t t-documented">documented</span> (SN p.5, p.8)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C5" href="#C5">C5</a></td>
+<td>IC2 (main board)</td>
+<td>TC4013 dual D flip-flop</td>
+<td>the START/STOP latch; tempo divide-by-2</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span> (SN p.5)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C6" href="#C6">C6</a></td>
+<td>IC3 (main board)</td>
+<td>TC4001 quad NOR</td>
+<td>the <strong>status gate</strong>: puts the four status lines on port A while no scan column is driven</td>
+<td>PA, PH</td>
+<td><span class="t t-documented">documented</span> (SN p.3, p.8)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C7" href="#C7">C7</a></td>
+<td>IC6 (main board)</td>
+<td>TC4011 quad NAND</td>
+<td>a one-shot that stretches the CPU's short PI2 pulse to about 1 ms: the common trigger</td>
+<td>PI2</td>
+<td><span class="t t-documented">documented</span> (SN p.4, p.8)</td>
+</tr>
+</tbody>
+</table>
+<p>Which RAM IC holds which chip number of the program (chip 0 = IC8, 1 = IC10, 2 = IC7, 3 = IC9) is inferred from
+SN p.4, Fig. 4.</p>
+<h2 id="memory-map">Memory map</h2>
+<p>The ports are the whole memory and I/O map. Found from the service notes' schematic and pin list; the bit order
+and the uses from the code.</p>
+<h3 id="ports">Ports</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Port</th>
+<th>Pins</th>
+<th>Dir</th>
+<th>Use</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="P1" href="#P1">P1</a></td>
+<td>PH0–3</td>
+<td>26–29</td>
+<td>out</td>
+<td>panel scan columns; all high = status gate open</td>
+<td><span class="t t-documented">documented</span> (SN p.3)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P2" href="#P2">P2</a></td>
+<td>PA0–3</td>
+<td>33–36</td>
+<td>in</td>
+<td>with all PH high: the four status lines (P13); with column n low: that column's switches</td>
+<td><span class="t t-documented">documented</span> (SN p.3, p.8)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P3" href="#P3">P3</a></td>
+<td>PB0–3</td>
+<td>37–40</td>
+<td>in</td>
+<td>the step / rhythm keys of the driven column; <strong>PB0 at reset = the factory-loader request</strong></td>
+<td><span class="t t-documented">documented</span> (SN p.3); <span class="t t-code">code</span> (<code>0x0CF</code>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P4" href="#P4">P4</a></td>
+<td>PG0–3</td>
+<td>22–25</td>
+<td>out</td>
+<td>the step-LED row for the driven column, held until the next interrupt</td>
+<td><span class="t t-documented">documented</span> (SN p.3); <span class="t t-code">code</span> (the interrupt)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P5" href="#P5">P5</a></td>
+<td>PC0–3</td>
+<td>2–5</td>
+<td>I/O</td>
+<td>RAM data</td>
+<td><span class="t t-documented">documented</span> (SN p.3)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P6" href="#P6">P6</a></td>
+<td>PD0–3</td>
+<td>8–11</td>
+<td>out</td>
+<td>RAM A0–A3, time-shared with the instrument data CH, OH, CY, CB</td>
+<td><span class="t t-documented">documented</span> (SN p.3, p.8); bit order <span class="t t-code">code</span> (sub_69B)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P7" href="#P7">P7</a></td>
+<td>PE0–3</td>
+<td>12–15</td>
+<td>out</td>
+<td>RAM A8–A9 and chip select, time-shared with CP, RS, HT, MT; PE0 / PE1 also feed the 1ST/2ND and A/B lamps</td>
+<td><span class="t t-documented">documented</span> (SN p.3, p.8)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P8" href="#P8">P8</a></td>
+<td>PF0–3</td>
+<td>16–19</td>
+<td>out</td>
+<td>RAM A4–A7, time-shared with LT, SD, BD, AC</td>
+<td><span class="t t-documented">documented</span> (SN p.3, p.8)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P9" href="#P9">P9</a></td>
+<td>PI0</td>
+<td>30</td>
+<td>out</td>
+<td>RAM /WE, through the MODE switch's second deck (SW1b), which cuts it in PLAY and MANUAL PLAY</td>
+<td><span class="t t-documented">documented</span> (SN p.3, p.8)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P10" href="#P10">P10</a></td>
+<td>PI1</td>
+<td>31</td>
+<td>out</td>
+<td>RAM /CE (enables IC5)</td>
+<td><span class="t t-documented">documented</span> (SN p.3)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P11" href="#P11">P11</a></td>
+<td>PI2</td>
+<td>32</td>
+<td>out</td>
+<td>the common trigger pulse</td>
+<td><span class="t t-documented">documented</span> (SN p.3–4)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P12" href="#P12">P12</a></td>
+<td>INT</td>
+<td>6</td>
+<td>in</td>
+<td>the 1.9 ms interrupt clock (TP2)</td>
+<td><span class="t t-documented">documented</span> (SN p.3, p.14)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P13" href="#P13">P13</a></td>
+<td>status lines on PA</td>
+<td>—</td>
+<td>in</td>
+<td>PA0 = START/STOP (DIN pin 1), PA1 = TAP/FILL IN (DIN pin 5), PA2 = RESET &amp; START (DIN pin 4), PA3 = TEMPO CLOCK (DIN pin 3)</td>
+<td><span class="t t-documented">documented</span> (SN p.8, as we read the drawing; see <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tr-808/midi-&lt;span class=&quot;t t-documented&quot;&gt;documented&lt;/span&gt;.md">midi-<span class="t t-documented">documented</span>.md</a> X1); uses <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P14" href="#P14">P14</a></td>
+<td>TEST</td>
+<td>20</td>
+<td>—</td>
+<td>NEC's factory test pin; where it goes on the 808 board is not traced</td>
+<td><span class="t t-documented">documented</span> (NEC data book p.161)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="battery-ram">Battery RAM</h3>
+<p>Four 1K × 4 chips, addressed by chip, A9–A0. Chips 0–2 hold the steps (one bit per instrument row plus accent);
+chip 3 holds step counts, pre-scale and the rhythm tracks. The full layout is in
+<a href="/tr-808/file-formats/">File formats</a> (<span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (emulator run)).</p>
+<h3 id="cpu-internal-ram-96--4">CPU internal RAM (96 × 4)</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Cells</th>
+<th>Use</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="N1" href="#N1">N1</a></td>
+<td><code>$00</code>–<code>$03</code></td>
+<td>LED rows</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N2" href="#N2">N2</a></td>
+<td><code>$04</code>–<code>$07</code></td>
+<td>key cells, one per column: a latch the main program empties</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N3" href="#N3">N3</a></td>
+<td><code>$0A</code></td>
+<td>play flags: bit 0 this track measure overridden by a key, bit 1 MANUAL PLAY entered (cleared at track entry and stop), bit 2 record from measure 1 (COMPOSE + CLEAR), bit 3 MODE bit 0 (0 only for the unreachable code 2)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N4" href="#N4">N4</a></td>
+<td><code>$0B</code></td>
+<td>copy of the status lines</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N5" href="#N5">N5</a></td>
+<td><code>$0C</code>, <code>$0D</code></td>
+<td>clock within the step, step</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N6" href="#N6">N6</a></td>
+<td><code>$0E</code></td>
+<td>play state: bit 0 part playing, bit 1 variation playing, bit 2 has run (in write modes: an I/F rhythm), bit 3 variation state for AB</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N7" href="#N7">N7</a></td>
+<td><code>$0F</code></td>
+<td>interrupt slot</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N8" href="#N8">N8</a></td>
+<td><code>$10</code>–<code>$13</code></td>
+<td>port A of each column (MODE, PRE SCALE / VARIATION, INSTRUMENT, AUTO FILL / I/F VARIATION)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N9" href="#N9">N9</a></td>
+<td><code>$14</code>, <code>$15</code>, <code>$16</code>, <code>$17</code></td>
+<td>basic rhythm, I/F rhythm, last key, playing rhythm</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N10" href="#N10">N10</a></td>
+<td><code>$18</code></td>
+<td>flash counter</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N11" href="#N11">N11</a></td>
+<td><code>$19</code>, <code>$1A</code></td>
+<td>measure count 0–47 (auto fill)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N12" href="#N12">N12</a></td>
+<td><code>$1C</code>, <code>$1D</code></td>
+<td>clocks per step; the part's step count (1–15, 0 = 16, compared after the increment)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N13" href="#N13">N13</a></td>
+<td><code>$20</code>–<code>$4F</code></td>
+<td>copies of chip 3's step counts and pre-scale cells</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N14" href="#N14">N14</a></td>
+<td><code>$70</code>–<code>$74</code></td>
+<td><code>$70</code> track column, <code>$71</code> <code>$72</code> track length, <code>$73</code> <code>$74</code> measure pointer</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N15" href="#N15">N15</a></td>
+<td>F0–F3, C'</td>
+<td>F0 clock level, F1 intro flag / key lock, F2 TAP level, F3 fill request; C' spare (phase of the flash, 2nd-part flag)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>All of N1–N15 were watched on the model as well (inferred (emulator run)).</p>
+<h3 id="interrupt">Interrupt</h3>
+<p>Every 1.9 ms (<code>0x03C</code>–<code>0x0B5</code>), the whole panel interface: save registers; open the status gate (PH = 1111);
+copy PA into <code>$0B</code> and set the fill request F3 if PA1 is high; then dispatch with <code>JPA</code> on the slot counter <code>$0F</code>
+(3 → 11 → 9 → 10; slots <code>0x04C</code>, <code>0x06C</code>, <code>0x064</code> → <code>0x084</code>, <code>0x068</code> → <code>0x09C</code>). Slot n puts LED row <code>$0n</code> on PG,
+drives column n low, latches PB into key cell <code>$04</code>+n <strong>only if that cell is empty</strong>, and stores PA in <code>$10</code>+n. So
+the status lines are read every 1.9 ms and each column every 7.6 ms, as SN p.3 says; the column stays driven after
+the return until the next interrupt (<span class="t t-code">code</span>; <span class="t t-documented">documented</span> SN p.3).</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Phase</th>
+<th>Cycles from INT</th>
+<th>At 8 µs per cycle</th>
+<th>SN p.3</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="T1" href="#T1">T1</a></td>
+<td>status read</td>
+<td>12</td>
+<td>about 96 µs</td>
+<td>about 150 µs</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (emulator run); <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T2" href="#T2">T2</a></td>
+<td>column driven</td>
+<td>26</td>
+<td>about 210 µs</td>
+<td>—</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (emulator run)</td>
+</tr>
+<tr>
+<td><a class="rid" id="T3" href="#T3">T3</a></td>
+<td>return</td>
+<td>53</td>
+<td>about 430 µs</td>
+<td>about 600 µs for the whole service routine</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (emulator run); <span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<p>SN p.3's 150 µs and 600 µs fit this code at no single cycle time (they imply about 5.8 µs and about 11 µs per
+cycle), so they read as approximate (<span class="t t-code">code</span>; <span class="t t-documented">documented</span>). Only a scope settles the real cycle (Q1).</p>
+<h3 id="panel-encoders">Panel encoders</h3>
+<p>Four columns; PB carries steps 4n+1 to 4n+4 of column n, PA carries the encoded switches. Codes as the program
+uses them, also read independently from the diode matrices on SN p.8 (documented SN p.3 Fig. 2, p.8; code).</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Column</th>
+<th>PA bits</th>
+<th>Codes</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="K1" href="#K1">K1</a></td>
+<td>0</td>
+<td>MODE (bits 0–2), CLEAR (bit 3)</td>
+<td>1 MANUAL PLAY; <strong>3 = both PLAY and COMPOSE</strong> (the CPU cannot tell them apart; SW1b cuts /WE in PLAY); 5 PATTERN CLEAR; 6 1ST PART; 7 2ND PART. CLEAR is tested only in write modes and at track entry (<code>0x2C0</code>, <code>0x380</code>, <code>0x3DA</code>, <code>0x44A</code>)</td>
+<td><span class="t t-code">code</span> (<code>0x100</code>–<code>0x113</code>, <code>0x374</code>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K2" href="#K2">K2</a></td>
+<td>1</td>
+<td>PRE SCALE (bits 0–1), BASIC VARIATION (B = bit 2, AB = bit 3)</td>
+<td>PRE SCALE positions 1–4 give codes 3, 1, 2, 0, stored as 0, 4, 6, 3, meaning 8, 4, 6, 3 tempo clocks per step (0 means 8) = 3, 6, 4, 8 steps per beat</td>
+<td><span class="t t-code">code</span> (<code>0x478</code>–<code>0x481</code>, sub_5E2)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K3" href="#K3">K3</a></td>
+<td>2</td>
+<td>INSTRUMENT / TRACK</td>
+<td>code = chip × 4 + bit: 11 AC, 10 BD, 9 SD, 8 LT, 7 MT, 6 HT, 5 RS, 4 CP, 3 CB, 2 CY, 1 OH, 0 CH. As a track: position 1 = code 11 = track 1; column = 15 − code</td>
+<td><span class="t t-code">code</span> (<code>0x3EA</code>–<code>0x3F4</code>, sub_014, sub_566)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K4" href="#K4">K4</a></td>
+<td>3</td>
+<td>AUTO FILL IN (bits 0–2), I/F VARIATION (B = bit 3)</td>
+<td>0 MANUAL; 1–5 = every 2, 4, 8, 12, 16 measures; 6 and 7 also mean 16</td>
+<td><span class="t t-code">code</span> (<code>0x217</code>–<code>0x26C</code>, <code>0x50D</code>–<code>0x515</code>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="trigger-output">Trigger output</h3>
+<p>sub_69B (<code>0x69B</code>–<code>0x6C2</code>): read RAM chips 0, 1 and 2; put the data on PF (LT SD BD AC), PE and PD; disable
+interrupts; PI2 high for one NOP, <strong>16 µs</strong> at 8 µs per cycle (SN p.4 says about 10 µs; the difference depends on
+the real cycle, Q1); enable interrupts; hold the data about 1.0 ms; then PE back to <code>$0E</code> (code; inferred
+(emulator run); documented SN p.4). Between triggers PE holds <code>$0E</code>, so the HT gate input sits high most of the
+time while running (bit 2, "has run"); it is silent without a common trigger (code, sub_020 / sub_549; the effect
+inferred from SN p.3–4).</p>
+<h2 id="sources">Sources</h2>
+<p>The service notes (pin list, interrupt and scan timing, RAM map, schematic, parts list, adjustments), the owner's
+manual, and NEC's 1982 data book for the uPD650. No board was examined. See <a href="/tr-808/sources/">Sources</a>.</p>
+<h2 id="open-questions">Open questions</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+<th>What would settle it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
+<td>The real machine-cycle time. 8 µs is assumed (the 2 µs clock, 4 clocks per cycle); SN p.3's interrupt timings fit no single value</td>
+<td>scope TP1, or the PH pins through one interrupt</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
+<td>Where PB0's row line and the TEST pin go on the board</td>
+<td>trace the schematic sheets off line; on a unit, a board photo</td>
+</tr>
+</tbody>
+</table><h2 id="pages">TR-808 pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/tr-808/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/tr-808/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/tr-808/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/tr-808/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/tr-808/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/tr-808/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/tr-808/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>17 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

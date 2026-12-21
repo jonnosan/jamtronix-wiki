@@ -1,0 +1,632 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roland TR-909: Hardware · jamtronix wiki</title><meta name="description" content="Roland TR-909: specifications, chips, memory map">
+<link rel="canonical" href="https://wiki.jamtronix.com/tr-909/hardware/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Roland TR-909: Hardware", "url": "https://wiki.jamtronix.com/tr-909/hardware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "Roland TR-909: specifications, chips, memory map"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/roland/">Roland</a> › <a href="/tr-909/">TR-909</a> › Hardware · last changed 17 Dec 2026 (6c283e5) · <a id="report" data-title="TR-909 Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tr-909/hardware.md">GitHub</a> · <a href="/tr-909/hardware/index.md">Markdown</a> · <a href="#pages">all TR-909 pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="roland-tr-909-hardware">Roland TR-909: hardware</h1>
+<p>Addresses are hexadecimal, for v4.0 unless marked v1. "SN p.N" is a page of the service notes, "OM p.N" a printed
+page of the owner's manual (details in <a href="/tr-909/sources/">Sources</a>). No unit was examined.</p>
+<h2 id="specifications">Specifications</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="H1" href="#H1">H1</a></td>
+<td>Voices</td>
+<td>11: BD, SD, LT, MT, HT, RS and HC are analog; closed/open hi-hat, crash and ride are 6-bit PCM</td>
+<td><span class="t t-documented">documented</span> (SN p.4–5; OM p.39)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H2" href="#H2">H2</a></td>
+<td>Sequencer</td>
+<td>2 banks × 3 pattern groups × 16 patterns, up to 16 steps, 4 scales; 4 tracks per bank sharing 896 measures</td>
+<td><span class="t t-documented">documented</span> (OM p.12, p.15–17, p.24, p.39)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H3" href="#H3">H3</a></td>
+<td>Outputs</td>
+<td>mix L and R/mono, plus 10 individual outs; plugging one in takes that voice out of the mix</td>
+<td><span class="t t-documented">documented</span> (OM p.32, p.39; SN p.12)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H4" href="#H4">H4</a></td>
+<td>MIDI</td>
+<td>1 IN, 2 OUT</td>
+<td><span class="t t-documented">documented</span> (OM p.39)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H5" href="#H5">H5</a></td>
+<td>Sync</td>
+<td>DIN sync <strong>in only</strong>; tape sync in and out (FSK); an RS trigger out (+14 V, 20 ms in the specifications, 18 ms in the OM text); a start/stop foot switch</td>
+<td><span class="t t-documented">documented</span> (OM p.34–39; SN p.1, p.5)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H6" href="#H6">H6</a></td>
+<td>Storage</td>
+<td>battery RAM (2 × AA); tape SAVE/VERIFY/LOAD; the M-64C memory cartridge; the SysEx bank dump</td>
+<td><span class="t t-documented">documented</span> (OM p.4, p.19–23, p.33; SN p.16)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H7" href="#H7">H7</a></td>
+<td>Tempo</td>
+<td>37–290 BPM</td>
+<td><span class="t t-documented">documented</span> (OM p.39, SN p.1)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H8" href="#H8">H8</a></td>
+<td>Programmer</td>
+<td>Atsushi Hoshiai wrote the program; the design team was Kikumoto, Oe and Hoshiai</td>
+<td><span class="t t-reported">reported</span> (<a href="https://www.attackmagazine.com/features/interview/atsushi-hoshiai-the-man-behind-the-tr-909/">Attack Magazine interview</a>)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="chips">Chips</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Ref</th>
+<th>Part</th>
+<th>Role</th>
+<th>Address</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="H9" href="#H9">H9</a></td>
+<td>IC604</td>
+<td>NEC <strong>µPD7811G</strong> (<code>-033-036</code> in the parts list), 12.00 MHz crystal</td>
+<td>main CPU. MODE0 and MODE1 are both pulled high, which selects external 64 KB with the internal ROM off, so it runs as a ROM-less µPD7810</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span> (SN p.2, p.8); mode table <span class="t t-reported">reported</span> (<a href="https://zine.r-massive.com/?p=4597">R-Massive RZ-1 article</a>); <a href="https://github.com/mamedev/mame/blob/782b0468f98d4a28175ad349afe0afdeeb1ff3d6/src/mame/roland/roland_tr909.cpp">MAME's driver</a> models it as a µPD7810</td>
+</tr>
+<tr>
+<td><a class="rid" id="H10" href="#H10">H10</a></td>
+<td>IC609</td>
+<td>M5M2764 EPROM or M5M2364 mask ROM, 8 KB</td>
+<td>program</td>
+<td>0000–1FFF</td>
+<td><span class="t t-documented">documented</span> (SN p.2, p.7, p.8)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H11" href="#H11">H11</a></td>
+<td>IC608</td>
+<td>TC5565PL-15, 8 KB CMOS SRAM</td>
+<td>pattern memory, battery-backed; its CE2 is on RESET</td>
+<td>2000–3FFF</td>
+<td><span class="t t-documented">documented</span> (SN p.2, p.8)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H12" href="#H12">H12</a></td>
+<td>IC606</td>
+<td>74LS138</td>
+<td>decodes A13–A15 into 8 KB blocks: ROM, RAM, I/O, cartridge</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span> (SN p.8)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H13" href="#H13">H13</a></td>
+<td>IC610 / IC612, IC613</td>
+<td>74LS244 / 2 × 74LS138</td>
+<td>key-matrix read / strobes for the voicing-board latches</td>
+<td>4000; 4001–400A</td>
+<td><span class="t t-documented">documented</span> (SN p.4, p.8); addresses <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H14" href="#H14">H14</a></td>
+<td>IC601</td>
+<td>HD14511</td>
+<td>driver for the 3-digit 7-segment display, latched by PB5</td>
+<td>port B</td>
+<td><span class="t t-documented">documented</span> (SN p.5, p.8)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H15" href="#H15">H15</a></td>
+<td>IC605</td>
+<td>PC-900</td>
+<td>MIDI IN opto-isolator</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span> (SN p.2)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H16" href="#H16">H16</a></td>
+<td>voicing IC1, IC10</td>
+<td>HD14174</td>
+<td>trigger latches</td>
+<td>4009, 400A</td>
+<td><span class="t t-documented">documented</span> (SN p.4–5); addresses <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H17" href="#H17">H17</a></td>
+<td>voicing IC2–IC9</td>
+<td>HD14174 + RM0621 resistor arrays</td>
+<td>eight 6-bit accent DACs, each holding its level until next written (RS and HC share one, the cymbals share one)</td>
+<td>4001–4008</td>
+<td><span class="t t-documented">documented</span> (SN p.4–5, p.11); addresses <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H18" href="#H18">H18</a></td>
+<td>voicing IC69, IC62, IC54</td>
+<td>HN61256P C43, C42, C44 (32 KB mask ROMs)</td>
+<td>hi-hat, crash and ride PCM</td>
+<td>(voice board, not on the CPU bus)</td>
+<td><span class="t t-documented">documented</span> (SN p.2, p.11); ROM names as in <a href="https://github.com/mamedev/mame/blob/782b0468f98d4a28175ad349afe0afdeeb1ff3d6/src/mame/roland/roland_tr909.cpp">MAME's driver</a></td>
+</tr>
+<tr>
+<td><a class="rid" id="H19" href="#H19">H19</a></td>
+<td>M-64C</td>
+<td>4 × TC5517 (2 KB each) = 8 KB, lithium cell, protect switch</td>
+<td>memory cartridge</td>
+<td>6000–7FFF</td>
+<td><span class="t t-documented">documented</span> (SN p.13; M-16C/M-64C sheet); address <span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="memory-map">Memory map</h2>
+<p>Found from the service notes' decoder (SN p.8) and the code's accesses; the I/O roles were cross-checked with
+<a href="https://github.com/mamedev/mame/blob/782b0468f98d4a28175ad349afe0afdeeb1ff3d6/src/mame/roland/roland_tr909.cpp">MAME's driver</a>.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Range</th>
+<th>Contents</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="A1" href="#A1">A1</a></td>
+<td>0000–1FFF</td>
+<td>program ROM (8 KB). Reset vector <code>JMP 02CD</code> (v1 <code>02CB</code>). The serial interrupt vector <code>0028</code> → <code>162F</code>; the A/D interrupt vector <code>0020</code> counts down to the panel scan</td>
+<td><span class="t t-documented">documented</span> (SN p.8); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A2" href="#A2">A2</a></td>
+<td>2000–2FFF, 3000–3FFF</td>
+<td>battery SRAM: <strong>Bank I and Bank II</strong>, 4 KB each, the same layout (see <a href="/tr-909/file-formats/">File formats</a>)</td>
+<td><span class="t t-documented">documented</span> (SN p.8); the split <span class="t t-code">code</span> (<code>FF33</code>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="A3" href="#A3">A3</a></td>
+<td>4000</td>
+<td>read: the key row selected by PA0–PA4. The firmware reads keys only here</td>
+<td><span class="t t-code">code</span>; <a href="https://github.com/mamedev/mame/blob/782b0468f98d4a28175ad349afe0afdeeb1ff3d6/src/mame/roland/roland_tr909.cpp">MAME</a> agrees</td>
+</tr>
+<tr>
+<td><a class="rid" id="A4" href="#A4">A4</a></td>
+<td>4001–4008</td>
+<td>write: the eight accent-DAC latches</td>
+<td><span class="t t-code">code</span> (the firmware's writes); which DAC is which voice <span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/782b0468f98d4a28175ad349afe0afdeeb1ff3d6/src/mame/roland/roland_tr909.cpp">MAME</a>, <a href="https://github.com/lemus-dev/lemus/tree/808eb8c4a17daa7f8b06089e2448f827dd687f2c/machines/tr909">lemus-dev/lemus</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="A5" href="#A5">A5</a></td>
+<td>4009, 400A</td>
+<td>write: trigger latches 1 and 2</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A6" href="#A6">A6</a></td>
+<td>6000–6FFF, 7000–7FFF</td>
+<td>M-64C cartridge Bank I and Bank II, each a byte-for-byte bank image</td>
+<td><span class="t t-code">code</span> (<code>11A5</code>–<code>11AA</code>, a block copy of 1000h bytes)</td>
+</tr>
+<tr>
+<td><a class="rid" id="A7" href="#A7">A7</a></td>
+<td>8000–FEFF</td>
+<td>not decoded (the decoder's outputs Y4–Y7 are unused)</td>
+<td><span class="t t-inferred">inferred</span> from SN p.8</td>
+</tr>
+<tr>
+<td><a class="rid" id="A8" href="#A8">A8</a></td>
+<td>FF00–FFFF</td>
+<td>on-chip RAM. Reset sets V = FF in both register banks, so every <code>V</code>-relative operand addresses FFxx</td>
+<td><span class="t t-code">code</span> (<code>02CD</code>–<code>02D0</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Every voice write goes through an image in on-chip RAM: once per panel scan one block move copies <code>FF00</code>–<code>FF09</code> to
+<code>4001</code>–<code>400A</code> (<code>02B4</code>–<code>02BD</code>) [code].</p>
+<h3 id="ports-and-analog-inputs">Ports and analog inputs</h3>
+<p>The port roles are from SN p.5 [documented]; the last column says what the firmware does with each [code].</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Pin</th>
+<th>Documented role</th>
+<th>What the code does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="P1" href="#P1">P1</a></td>
+<td>PA0–PA4, PB0–PB4</td>
+<td>key rows; LED scan</td>
+<td>panel scan <code>012B</code>; LED/digit phases <code>01B3</code>–<code>02CC</code></td>
+</tr>
+<tr>
+<td><a class="rid" id="P2" href="#P2">P2</a></td>
+<td>PB5</td>
+<td>7-segment latch</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="rid" id="P3" href="#P3">P3</a></td>
+<td>PB6–PB7</td>
+<td>tape data out (a 2-bit DAC)</td>
+<td>tape writer <code>1D5F</code></td>
+</tr>
+<tr>
+<td><a class="rid" id="P4" href="#P4">P4</a></td>
+<td>PC0 / PC1</td>
+<td>MIDI TxD / RxD</td>
+<td>serial interrupt <code>162F</code></td>
+</tr>
+<tr>
+<td><a class="rid" id="P5" href="#P5">P5</a></td>
+<td>PC2</td>
+<td>foot switch</td>
+<td>its edge goes into <code>FF21</code> bit 2</td>
+</tr>
+<tr>
+<td><a class="rid" id="P6" href="#P6">P6</a></td>
+<td>PC3</td>
+<td>tape data in</td>
+<td>the tape reader polls its edges</td>
+</tr>
+<tr>
+<td><a class="rid" id="P7" href="#P7">P7</a></td>
+<td>PC4</td>
+<td>tape sync out</td>
+<td>timer tones (T1 below)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P8" href="#P8">P8</a></td>
+<td>PC5 / PC6</td>
+<td>DIN Start/Stop / Continue</td>
+<td>polled in DIN mode: PC5 = Start/Stop (low = run, high = stop), PC6 = Continue (<code>135E</code>, <code>1365</code>, <code>12E2</code>; v1 <code>131B</code>, <code>1322</code>, <code>12BD</code>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P9" href="#P9">P9</a></td>
+<td>INT1</td>
+<td>DIN clock</td>
+<td><code>00BC</code>: sends F8, then runs the clock tick <code>17F8</code></td>
+</tr>
+<tr>
+<td><a class="rid" id="P10" href="#P10">P10</a></td>
+<td>INT2</td>
+<td>(not listed)</td>
+<td>tape sync in, an edge timer at <code>00C5</code></td>
+</tr>
+<tr>
+<td><a class="rid" id="P11" href="#P11">P11</a></td>
+<td>AN0</td>
+<td>TEMPO pot</td>
+<td>filtered into the tempo value v (T2)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P12" href="#P12">P12</a></td>
+<td>AN1</td>
+<td><strong>unused (SN p.5)</strong></td>
+<td><strong>cartridge sense: CR1 &lt; 40h means a cartridge is present</strong> (<code>034A</code>, <code>04CE</code>, <code>116A</code>). <strong>The code contradicts the document.</strong> <a href="https://github.com/mamedev/mame/blob/782b0468f98d4a28175ad349afe0afdeeb1ff3d6/src/mame/roland/roland_tr909.cpp">MAME's driver</a> also has AN1 as a cartridge-sense to-do</td>
+</tr>
+<tr>
+<td><a class="rid" id="P13" href="#P13">P13</a></td>
+<td>AN3</td>
+<td>TOTAL ACCENT pot</td>
+<td>TA = CR3 &gt;&gt; 3 (V5)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P14" href="#P14">P14</a></td>
+<td>AN2, AN4–AN7</td>
+<td>unused</td>
+<td>CR2 is never read</td>
+</tr>
+</tbody>
+</table>
+<h3 id="on-chip-ram-variables-selected">On-chip RAM variables (selected)</h3>
+<p>All code. The names are ours, or follow <a href="https://github.com/lemus-dev/lemus/blob/808eb8c4a17daa7f8b06089e2448f827dd687f2c/machines/tr909/docs/firmware.md">lemus-dev/lemus</a> (<span class="t t-reported">reported</span>).</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Address</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="I1" href="#I1">I1</a></td>
+<td>FF00–FF07, FF08/FF09</td>
+<td>DAC image; trigger images (<code>FF09</code> bit 3 = closed/open hi-hat select)</td>
+</tr>
+<tr>
+<td><a class="rid" id="I2" href="#I2">I2</a></td>
+<td>FF21</td>
+<td>key/transport event byte. Panel edges: bit 1 SCALE, bit 2 foot switch, bit 6 STOP/CONT, bit 7 START (suppressed while a modifier is held). MIDI requests: bit 3 FA, bit 4 FB, bit 5 FC</td>
+</tr>
+<tr>
+<td><a class="rid" id="I3" href="#I3">I3</a></td>
+<td>FF22</td>
+<td>raw key row 3 (TRACK 1 = bit 1, PATTERN 1 = bit 5; bit names as in <a href="https://github.com/mamedev/mame/blob/782b0468f98d4a28175ad349afe0afdeeb1ff3d6/src/mame/roland/roland_tr909.cpp">MAME</a>, reported)</td>
+</tr>
+<tr>
+<td><a class="rid" id="I4" href="#I4">I4</a></td>
+<td>FF33, FF34</td>
+<td><code>bank_page</code>, the high address byte of every pattern/track access; the pattern group</td>
+</tr>
+<tr>
+<td><a class="rid" id="I5" href="#I5">I5</a></td>
+<td>FF3C, FF41, FF66 bit 2, FF74</td>
+<td>MIDI transmit channel, receive channel, omni-off bit, mono channel count</td>
+</tr>
+<tr>
+<td><a class="rid" id="I6" href="#I6">I6</a></td>
+<td>FF4B, FFD0</td>
+<td>slots for real-time bytes waiting for MIDI OUT (<code>FFD0</code> is v4.0 only)</td>
+</tr>
+<tr>
+<td><a class="rid" id="I7" href="#I7">I7</a></td>
+<td>FF4C–FF4E, FF80–FF9F</td>
+<td>thru ring pointers and buffer. <code>FF4F</code>/<code>FF50</code> point at the transmit buffer</td>
+</tr>
+<tr>
+<td><a class="rid" id="I8" href="#I8">I8</a></td>
+<td>FF5A, FF5B, FF5C, FF60</td>
+<td>A/D-interrupt countdown (panel scan every 10th); clock phase; flam counter; ticks per step − 1</td>
+</tr>
+<tr>
+<td><a class="rid" id="I9" href="#I9">I9</a></td>
+<td>FF63</td>
+<td>mode in the high nibble (80 track play, 40 track write, 20 pattern play, 10 pattern write); sync in the low bits (bit 0 MIDI, bit 1 DIN)</td>
+</tr>
+<tr>
+<td><a class="rid" id="I10" href="#I10">I10</a></td>
+<td>FF67</td>
+<td>bit 4 dump being sent, bit 5 load mode open, <strong>bit 6 SysEx-thru bypass (nothing sets it)</strong>, bit 7 tape-write cell wait</td>
+</tr>
+<tr>
+<td><a class="rid" id="I11" href="#I11">I11</a></td>
+<td>FF69</td>
+<td>bit 0 a thru message is being forwarded, <strong>bit 1 thru gate (nothing sets it)</strong>, bit 7 checksum of the received block good</td>
+</tr>
+<tr>
+<td><a class="rid" id="I12" href="#I12">I12</a></td>
+<td>FF6A, FF6B</td>
+<td>LED scan phase; MIDI receive state</td>
+</tr>
+<tr>
+<td><a class="rid" id="I13" href="#I13">I13</a></td>
+<td>FF73, FF7D/FF7E</td>
+<td>SysEx block counter; tape file number (BCD)</td>
+</tr>
+<tr>
+<td><a class="rid" id="I14" href="#I14">I14</a></td>
+<td>FFD1, FFD2</td>
+<td>v4.0 only: sequencer tick counter; tick phase at stop</td>
+</tr>
+</tbody>
+</table>
+<h2 id="panel">Panel</h2>
+<ul>
+<li>The panel has 16 main (step) keys with LEDs, mode, track, pattern-group, bank, shift and function keys, a
+  3-digit 7-segment display and per-voice knobs [documented, OM p.8–10]. The keys are a 5-row matrix scanned on
+  PA0–PA4 and read at <code>4000</code> [documented, SN p.5, p.8].</li>
+<li>The panel and voice scan runs on every 10th A/D interrupt (<code>FF5A</code> counts 9 to 0; <code>0020</code>–<code>0023</code>, <code>0131</code>), with
+  the A/D interrupt masked during it (<code>01A9</code>–<code>02C8</code>) [code]. <a href="https://github.com/lemus-dev/lemus/tree/808eb8c4a17daa7f8b06089e2448f827dd687f2c/machines/tr909">lemus-dev/lemus</a>
+  and <a href="https://github.com/mamedev/mame/blob/782b0468f98d4a28175ad349afe0afdeeb1ff3d6/src/mame/roland/roland_tr909.cpp">MAME</a>
+  give the A/D interrupt period as 192 µs [reported], which makes a <strong>1.92 ms scan</strong> [inferred].</li>
+<li>The scan ends in a five-way dispatch on <code>FF6A</code>, one branch per LED-column/digit phase (<code>01B3</code>–<code>02CC</code>) [code].</li>
+<li>Pressing SCALE sets the last step to 16 (12 for the triplet scales) <strong>and clears the pattern's shuffle</strong>
+  (<code>0AAD</code>–<code>0AC4</code>); the owner's manual does not mention the shuffle part [code].</li>
+<li>In SHUFFLE/FLAM, key 8 does nothing [code].</li>
+<li>SHIFT + keys 12–16 are INS, DEL, SAVE, VERIFY and LOAD (table <code>0FEA</code>) [code].</li>
+</ul>
+<h2 id="voices-and-timing">Voices and timing</h2>
+<p>Read once (the data-model and timing read, no second reader).</p>
+<h3 id="sequencer-and-voice-timing">Sequencer and voice timing</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Quantity</th>
+<th>Fact</th>
+<th>Where</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="V1" href="#V1">V1</a></td>
+<td>Resolution</td>
+<td><strong>48 ppqn</strong>: a 16th is 12 ticks, a 32nd 6, an 8th triplet 16, a 16th triplet 8</td>
+<td><code>0908</code>–<code>094B</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="V2" href="#V2">V2</a></td>
+<td>Scan</td>
+<td>the panel and voice scan runs every 1.92 ms</td>
+<td><code>0020</code>–<code>0023</code>, <code>0131</code></td>
+<td><span class="t t-code">code</span>; the A/D period <span class="t t-reported">reported</span> (see Panel)</td>
+</tr>
+<tr>
+<td><a class="rid" id="V3" href="#V3">V3</a></td>
+<td>Trigger groups</td>
+<td>group A (BD, SD, LT, MT) goes out on the scans after key rows 2/3 are read; group B (HT, RS, HC, HH, crash, ride) on the row-4 scans, alternately (<code>FF64</code> bit 7)</td>
+<td><code>013F</code>–<code>0176</code>, <code>0222</code>–<code>02B1</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="V4" href="#V4">V4</a></td>
+<td>Trigger pulse</td>
+<td>triggers are latched by the scan's block move and cleared in the image at once, so <strong>each lasts one scan (about 1.92 ms)</strong>. The DACs hold their level, as does the closed/open hat select. Agrees with SN p.5 (a 2 ms trigger)</td>
+<td><code>02B4</code>–<code>02C1</code></td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="V5" href="#V5">V5</a></td>
+<td>Accent</td>
+<td>TA = CR3 &gt;&gt; 3 (0–31) on TOTAL ACCENT steps, else 0. DAC byte = table[(base + TA) &gt;&gt; 1], with fixed bases per voice class: BD–HT 32h normal / 50h accent, RS and HC 50h, from the first table; closed hat 32h/50h and open hat, crash, ride 40h from the second. The first table has a dip, so <strong>an accented BD–HT step with TA at 6–7 comes out softer than at TA 0</strong></td>
+<td><code>0962</code>–<code>096E</code>, <code>121D</code>–<code>1223</code>, <code>025E</code>–<code>02B1</code>; tables at <code>1F80</code>/<code>1FC0</code>, identical in v1.0 and v4.0</td>
+<td><span class="t t-code">code</span>; the dip's effect computed from the tables (<span class="t t-inferred">inferred</span>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="V6" href="#V6">V6</a></td>
+<td>Shuffle</td>
+<td>16th: even steps last 12 + s ticks, odd steps 12 − s. 32nd: (12 + s) &gt;&gt; 1 and 12 minus that, so settings 1/2, 3/4 and 5/6 give the same result. No shuffle on triplets. With an odd step count, the even-indexed last step is not lengthened. Agrees with OM p.26</td>
+<td><code>0927</code>–<code>094B</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="V7" href="#V7">V7</a></td>
+<td>Flam</td>
+<td>a step sets <code>FF5C</code> = f + 5, and only group-B scans count it down. The BD–MT main note fires on the first group-A scan after it reaches 0 (f + 4 or f + 5 group periods after the grace note, by phase); HT on the group-B scan where it passes below 0 (f + 5). The grace note is at normal level, the main note at accent level. <strong>The interval does not depend on tempo.</strong> With a two-scan group period (about 3.84 ms) that is about 15–50 ms. Agrees with OM p.26</td>
+<td><code>0997</code>–<code>099B</code>, <code>0226</code>–<code>024C</code>, <code>09B1</code></td>
+<td><span class="t t-code">code</span>; the ms range <span class="t t-inferred">inferred</span>. <a href="https://github.com/lemus-dev/lemus/blob/808eb8c4a17daa7f8b06089e2448f827dd687f2c/machines/tr909/docs/research.md">lemus-dev/lemus</a> reports 20–49 ms on a real unit (<span class="t t-reported">reported</span>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sync">Sync</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Fact</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="T1" href="#T1">T1</a></td>
+<td>Tempo modes</td>
+<td>INT → MIDI → DIN, cycled with SHIFT + TEMPO MODE; powers up in INT. The manual says that in MIDI or DIN mode only the external source starts and stops it. In the code the panel still works: in DIN mode, and in MIDI mode on v1.0, START arms the unit and it runs as soon as clocks come; in MIDI mode on v4.0 START waits for a received Start or Continue; STOP/CONT stops it in every mode</td>
+<td><span class="t t-documented">documented</span> (OM p.34–35); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T2" href="#T2">T2</a></td>
+<td>Internal tempo</td>
+<td>one tick lasts ETM1 = floor(1099138 / B) µs, where B = 32 + floor(225 v / 256) and v is the filtered TEMPO A/D value, 1–254. That gives <strong>36.39–290.02 BPM</strong>; the display shows v + 36 (37–290). A recalled tempo memory clamps 0 → 1 and FF → FE (<code>1432</code>–<code>144C</code>, <code>13FC</code>–<code>1431</code>, <code>146C</code>–<code>1476</code>, <code>03FE</code>–<code>0404</code>)</td>
+<td><span class="t t-code">code</span>; the BPM range computed from the formula (<span class="t t-inferred">inferred</span>); agrees with OM p.39</td>
+</tr>
+<tr>
+<td><a class="rid" id="T3" href="#T3">T3</a></td>
+<td>MIDI clock in</td>
+<td>each F8 gives <strong>two sequencer ticks</strong>: one at once and one half the measured clock interval later. The first clock after Start reuses the stored half-period; when behind, a quarter interval is used to catch up. So 24 ppqn in, 48 inside (<code>17F8</code>–<code>1827</code>, <code>010B</code>–<code>0129</code>)</td>
+<td><span class="t t-code">code</span>; <a href="https://github.com/lemus-dev/lemus/blob/808eb8c4a17daa7f8b06089e2448f827dd687f2c/machines/tr909/docs/research.md">lemus-dev/lemus</a> describes the same (<span class="t t-reported">reported</span>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="T4" href="#T4">T4</a></td>
+<td>DIN sync</td>
+<td>input only. The DIN clock (INT1) runs the same two-ticks-per-clock routine, so <strong>24 ppqn</strong>; the documents give no rate. (<code>00BC</code>–<code>00C0</code>). Start/Stop (PC5) and Continue (PC6) are polled by the main loop, not by an interrupt (<code>135E</code>, <code>1365</code>, <code>12E2</code>)</td>
+<td><span class="t t-documented">documented</span> (OM p.39, SN p.5); <span class="t t-code">code</span>; the rate <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T5" href="#T5">T5</a></td>
+<td>Tape sync out</td>
+<td>alternates 1202 Hz and 2404 Hz at every tick while running; 1202 Hz when stopped (v4.0 resets it at the stop tick) (<code>12D4</code>–<code>12DA</code>, <code>12C4</code>). Agrees with SN p.6 (1200/2400 Hz, a change every 1/48 quarter note)</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T6" href="#T6">T6</a></td>
+<td>Tape sync in</td>
+<td>INT2 edge timer. State 0 waits for a period of 256–511 µs, state 1 for one over 680 µs; <strong>each frequency change is one tick</strong> (<code>00C5</code>–<code>00F4</code>). Agrees with SN p.6</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T7" href="#T7">T7</a></td>
+<td>Song position</td>
+<td>each measure counts (last step + 1) × {6, 3, 8, 4} / 6 sixteenths by scale, with the remainder carried (<code>1B4B</code>–<code>1B79</code>, table <code>1B53</code>). A position inside a measure is located to the 16th (<code>1AD1</code>–<code>1AFA</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="voice-architecture">Voice architecture</h3>
+<p>From the service notes (SN p.4–6, p.11) [documented].</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Voice</th>
+<th>How it is made</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="N1" href="#N1">N1</a></td>
+<td>BD</td>
+<td>VCO with a pitch-sweep CV, waveshaper, VCA; the click from a pulse plus low-passed noise</td>
+</tr>
+<tr>
+<td><a class="rid" id="N2" href="#N2">N2</a></td>
+<td>SD</td>
+<td>two VCOs reset by the trigger with a short pitch bend; "snappy" is filtered noise through a VCA</td>
+</tr>
+<tr>
+<td><a class="rid" id="N3" href="#N3">N3</a></td>
+<td>LT / MT / HT</td>
+<td>three synced VCOs each, waveshaping, a shared tom-noise VCA</td>
+</tr>
+<tr>
+<td><a class="rid" id="N4" href="#N4">N4</a></td>
+<td>RS, HC</td>
+<td>RS: three band-pass filters and a clipper; HC: band-passed noise with a multi-hit envelope plus a tail</td>
+</tr>
+<tr>
+<td><a class="rid" id="N5" href="#N5">N5</a></td>
+<td>HH</td>
+<td>PCM from C43 through a 6-bit DAC, then an analog VCA and low-pass. One ROM holds both sounds: open plays from 0000, closed from 6000 (the play lengths inferred from SN p.5's table)</td>
+</tr>
+<tr>
+<td><a class="rid" id="N6" href="#N6">N6</a></td>
+<td>Crash, ride</td>
+<td>PCM from C42/C44 through a 6-bit DAC. The envelope is rebuilt from the ROM <strong>address</strong> through a second DAC and VCA. Tune changes the sample clock</td>
+</tr>
+<tr>
+<td><a class="rid" id="N7" href="#N7">N7</a></td>
+<td>Noise</td>
+<td>one shared 32-stage shift-register source</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sources">Sources</h2>
+<p>The service notes (first edition, 15 Jun 1984) for the chips, decoder and port roles; the owner's manual for the
+specifications; the code read of v4.0 and v1.0 for addresses and behaviour;
+<a href="https://github.com/mamedev/mame/blob/782b0468f98d4a28175ad349afe0afdeeb1ff3d6/src/mame/roland/roland_tr909.cpp">MAME's TR-909 driver</a>
+and <a href="https://github.com/lemus-dev/lemus/tree/808eb8c4a17daa7f8b06089e2448f827dd687f2c/machines/tr909">lemus-dev/lemus</a>
+for cross-checks. See <a href="/tr-909/sources/">Sources</a>.</p><h2 id="pages">TR-909 pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/tr-909/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/tr-909/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/tr-909/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/tr-909/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/tr-909/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/tr-909/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/tr-909/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>17 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

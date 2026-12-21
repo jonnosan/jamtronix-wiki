@@ -1,0 +1,314 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TASCAM Studio Bridge: Boot and firmware · jamtronix wiki</title><meta name="description" content="TASCAM Studio Bridge: flash layout, boot, power-on keys, update and recovery">
+<link rel="canonical" href="https://wiki.jamtronix.com/studio-bridge/boot-and-firmware/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "TASCAM Studio Bridge: Boot and firmware", "url": "https://wiki.jamtronix.com/studio-bridge/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "TASCAM Studio Bridge: flash layout, boot, power-on keys, update and recovery"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/tascam/">TASCAM</a> › <a href="/studio-bridge/">Studio Bridge</a> › Boot and firmware · last changed 17 Dec 2026 (4b19adc) · <a id="report" data-title="Studio Bridge Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/studio-bridge/boot-and-firmware.md">GitHub</a> · <a href="/studio-bridge/boot-and-firmware/index.md">Markdown</a> · <a href="#pages">all Studio Bridge pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="studio-bridge-boot-and-firmware">Studio Bridge: boot and firmware</h1>
+<h2 id="firmware-images">Firmware images</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Detail</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="F1" href="#F1">F1</a></td>
+<td>Releases</td>
+<td>V1.00 (first) and V1.01 (2 Apr 2026: fixes a white-screen start-up hang and a key lock-up after the DATE/TIME screen)</td>
+<td><span class="t t-documented">documented</span> (release notes)</td>
+</tr>
+<tr>
+<td><a class="rid" id="F2" href="#F2">F2</a></td>
+<td>Image file</td>
+<td><code>StudioBrg_0018.101</code>, 2,525,216 bytes, inside TASCAM's update zip</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F3" href="#F3">F3</a></td>
+<td>Header</td>
+<td>a 0x20-byte header: magic <code>M24R_A</code>; build number; date (big-endian year, month, day); file size (big-endian 32-bit)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F4" href="#F4">F4</a></td>
+<td>Obfuscation</td>
+<td>the image is <strong>not plain</strong>: every byte is passed through one <strong>fixed 256-entry substitution table</strong> (a byte-for-byte remap, the same for every position — no compression, no per-position key). Undo it and the file is an ordinary Blackfin LDR boot stream. The table belongs to the vendor's tooling, not the image</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F5" href="#F5">F5</a></td>
+<td>Format underneath</td>
+<td>a <strong>Blackfin LDR boot stream</strong>: 16-byte block headers (block-code sign byte, header checksum, flags, DMA code, a 32-bit target address, a 32-bit byte count, an argument), little-endian, 1,728 blocks that tile with no gap, the last one carrying the final flag. Every header's 16 bytes XOR to zero, which is the check that the de-substitution is right</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F6" href="#F6">F6</a></td>
+<td>Version on the unit</td>
+<td>read over USB (control id <code>31</code>): V1.00, build 17, 19 Aug 2024</td>
+<td><span class="t t-measured">measured</span> 14 Dec 2026</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why it looks un-decodable at first:</strong> a plain <code>strings</code> on the raw file finds nothing, because the substitution
+moves ASCII out of its range. Run the file through the table and the whole debug-built source tree, the menu text
+and the command names appear. The substitution table can be recovered from TASCAM's own update tool (which must
+hold it to build an update file); the table is not reproduced here.</p>
+<h2 id="memory-map-from-the-ldr-block-targets">Memory map (from the LDR block targets)</h2>
+<p>The LDR headers give each block's load address, so the runtime map falls straight out [code]:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Region</th>
+<th>Load address</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="M1" href="#M1">M1</a></td>
+<td>L1 instruction SRAM</td>
+<td>0xFFA00000</td>
+<td>fast code: the RTOS and drivers (no USB/MIDI command handling)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M2" href="#M2">M2</a></td>
+<td>L1 data SRAM</td>
+<td>0xFF800000</td>
+<td>small data, jump tables, string constants</td>
+</tr>
+<tr>
+<td><a class="rid" id="M3" href="#M3">M3</a></td>
+<td>SDRAM (application)</td>
+<td>0x00001000–0x001D88BC</td>
+<td>~1.9 MB: the whole application (≈3,900 functions), strings, tables</td>
+</tr>
+<tr>
+<td><a class="rid" id="M4" href="#M4">M4</a></td>
+<td>SDRAM BSS</td>
+<td>0x001D88BC on</td>
+<td>zeroed</td>
+</tr>
+<tr>
+<td><a class="rid" id="M5" href="#M5">M5</a></td>
+<td>font data</td>
+<td>0x0666C004, 0x066A9580</td>
+<td>~507 KB of LCD glyph/font bitmaps (no code; the text renderer picks a font bank here)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M6" href="#M6">M6</a></td>
+<td>L2 SRAM data</td>
+<td>0xC808xxxx</td>
+<td>~60 KB of initialised data and globals</td>
+</tr>
+<tr>
+<td><a class="rid" id="M7" href="#M7">M7</a></td>
+<td>DDR type tag</td>
+<td>0x07FFFFF0</td>
+<td>a <code>TEAC</code>-tagged word at the top of SDRAM holding the SDRAM part type, read at boot and shown in the test mode (<code>1G ES</code> / <code>1G PR</code> / <code>2Gbit</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>The debug build carries <code>__FILE__</code>/line asserts, so the source paths (<code>..\src\uquest\...</code>) name the modules.</p>
+<h2 id="boot-sequence">Boot sequence</h2>
+<p>The boot ROM/loader (not in the file) loads the LDR blocks, then the application runs. Early in init the firmware
+reads the held front-panel keys and, on certain combinations, enters a hidden mode (below). The application does
+<strong>not</strong> construct addresses in the loader's own destination range, so the scatter-load is done by that external
+loader, not by code in this image [code].</p>
+<h2 id="power-on-key-combinations">Power-on key combinations</h2>
+<p>Held while the unit is switched on, specific key combinations enter hidden modes. Read from the boot combo matcher
+in the V1.01 image, which compares the held keys against a table and rejects the combo if other keys are also down.
+The key-identity mapping is cross-checked by the update combo matching TASCAM's documented Model 24 procedure.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Hold at power-on</th>
+<th>Mode</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="K1" href="#K1">K1</a></td>
+<td><strong>track 1 REC + track 2 REC</strong></td>
+<td><strong>factory test mode</strong></td>
+<td><span class="t t-code">code</span>; <strong><span class="t t-measured">measured</span> 15 Dec 2026</strong> (entered a <code>TEST MODE</code> screen)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K2" href="#K2">K2</a></td>
+<td><strong>STOP + REW</strong></td>
+<td>firmware update (reads the SD card <code>UTILITY</code> folder; shows <code>No Update File</code> if none)</td>
+<td><span class="t t-code">code</span>; matches the <span class="t t-documented">documented</span> Model 24 update combo</td>
+</tr>
+<tr>
+<td><a class="rid" id="K3" href="#K3">K3</a></td>
+<td><strong>STOP + REC + REW</strong></td>
+<td>firmware downgrade</td>
+<td><span class="t t-code">code</span>; matches a <span class="t t-reported">reported</span> Model 12 combo</td>
+</tr>
+<tr>
+<td><a class="rid" id="K4" href="#K4">K4</a></td>
+<td>PLAY + MENU; REC13 alone; (with an internal flag set) REC13 + REC15</td>
+<td>further entries in the table of combinations. Nothing in V1.01 was found to ask for the first two; what V1.00 does with them isn't known</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-factory-test-mode-k1">The factory test mode (K1)</h3>
+<p>A full production-test suite with its own display task and a 12-item menu (navigate with the transport/dial, ENTER
+to run a test). Read from the firmware and entered on a unit [code; measured 15 Dec 2026]:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Menu item</th>
+<th>Tests</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="T1" href="#T1">T1</a></td>
+<td>AUDIO1, AUDIO2</td>
+<td>audio paths</td>
+</tr>
+<tr>
+<td><a class="rid" id="T2" href="#T2">T2</a></td>
+<td>VOLUME</td>
+<td>a level check</td>
+</tr>
+<tr>
+<td><a class="rid" id="T3" href="#T3">T3</a></td>
+<td>CARD</td>
+<td>the SD card</td>
+</tr>
+<tr>
+<td><a class="rid" id="T4" href="#T4">T4</a></td>
+<td>USB</td>
+<td>USB on/off</td>
+</tr>
+<tr>
+<td><a class="rid" id="T5" href="#T5">T5</a></td>
+<td>LCD</td>
+<td>the display</td>
+</tr>
+<tr>
+<td><a class="rid" id="T6" href="#T6">T6</a></td>
+<td>RTC</td>
+<td>the real-time clock</td>
+</tr>
+<tr>
+<td><a class="rid" id="T7" href="#T7">T7</a></td>
+<td>ROM</td>
+<td>an EEPROM read/write test</td>
+</tr>
+<tr>
+<td><a class="rid" id="T8" href="#T8">T8</a></td>
+<td>SWITCH</td>
+<td>a key test: shows each control pressed, by name</td>
+</tr>
+<tr>
+<td><a class="rid" id="T9" href="#T9">T9</a></td>
+<td>BG</td>
+<td>the backlight</td>
+</tr>
+<tr>
+<td><a class="rid" id="T10" href="#T10">T10</a></td>
+<td>VERSION</td>
+<td>model, firmware version, serial, date, time</td>
+</tr>
+<tr>
+<td><a class="rid" id="T11" href="#T11">T11</a></td>
+<td>MIDI</td>
+<td>a MIDI send/receive test</td>
+</tr>
+</tbody>
+</table>
+<p>The main screen is a live monitor: the current key by name, the encoder value, an LED field, the SD-card presence
+and ADC type, and the SDRAM part type. <strong>The ROM test writes the EEPROM and the CARD test can write the card</strong> —
+viewing the menus is harmless, running those two is not.</p>
+<h2 id="firmware-update">Firmware update</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Topic</th>
+<th>Detail</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="U1" href="#U1">U1</a></td>
+<td>SD-card route</td>
+<td>hold STOP + REW at power-on; the unit reads a firmware file from the card's <code>UTILITY</code> folder and shows a <code>PROGRAM UPDATE</code> screen</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span> (the family's update guide)</td>
+</tr>
+<tr>
+<td><a class="rid" id="U2" href="#U2">U2</a></td>
+<td>USB route</td>
+<td>the USB control channel carries firmware-update commands (write-start, data transfer, data check, status), which TASCAM's Update Manager drives. <strong>Never send these</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U3" href="#U3">U3</a></td>
+<td>What the app refuses</td>
+<td>the running application logs-and-ignores most of the control channel; the update path is a distinct set of commands</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U4" href="#U4">U4</a></td>
+<td>Recovery</td>
+<td>no recovery path beyond the two update routes is known</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2 id="open-questions">Open questions</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
+<td>Whether the combinations of K4 do anything on V1.00</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
+<td>The boot loader itself (not in the image file)</td>
+</tr>
+</tbody>
+</table><h2 id="pages">Studio Bridge pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/studio-bridge/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/studio-bridge/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>15 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/studio-bridge/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/studio-bridge/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>15 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/studio-bridge/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/studio-bridge/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/studio-bridge/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>16 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

@@ -1,0 +1,109 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Behringer DSP2024P (Virtualizer Pro): Undocumented MIDI · jamtronix wiki</title><meta name="description" content="Behringer DSP2024P (Virtualizer Pro): what the firmware accepts or sends beyond the documents">
+<link rel="canonical" href="https://wiki.jamtronix.com/dsp2024p/midi-undocumented/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Behringer DSP2024P (Virtualizer Pro): Undocumented MIDI", "url": "https://wiki.jamtronix.com/dsp2024p/midi-undocumented/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-18", "description": "Behringer DSP2024P (Virtualizer Pro): what the firmware accepts or sends beyond the documents"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/behringer/">Behringer</a> › <a href="/dsp2024p/">DSP2024P (Virtualizer Pro)</a> › Undocumented MIDI · last changed 18 Dec 2026 (67de7c8) · <a id="report" data-title="DSP2024P (Virtualizer Pro) Undocumented MIDI" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/dsp2024p/midi-undocumented.md">GitHub</a> · <a href="/dsp2024p/midi-undocumented/index.md">Markdown</a> · <a href="#pages">all DSP2024P (Virtualizer Pro) pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="behringer-dsp2024p-undocumented-midi">Behringer DSP2024P: undocumented MIDI</h1>
+<p>The DSP2024P answers the <strong>same undocumented SysEx command set as the single-engine
+<a href="/dsp1000p/midi-undocumented/">DSP1000P</a></strong>, confirmed present in this unit's own firmware (version 1.01). The
+maker's MIDI implementation chart describes only a bulk dump; these commands are not in it. Everything here is
+read from the code, untested on a unit.</p>
+<h2 id="summary">Summary</h2>
+<p>The DSP2024P carries the Behringer synth-range SysEx surface under model byte <code>10</code>: an identify command, two read
+commands and a whole-unit dump-on-request, none of which the maker's chart lists. They mirror the
+<a href="/dsp1000p/midi-undocumented/">DSP1000P</a>'s set (model <code>07</code>), confirmed present in this unit's own firmware.</p>
+<h2 id="the-frame">The frame</h2>
+<pre><code>F0  00 20 32  dd  10  cc  F7
+   └ maker ┘  │   │   └ command
+              │   └ model byte 10 (DSP2024P)
+              └ device byte: 7F = all, or the unit's number
+</code></pre>
+<p>The frame is the Behringer synth-range shape; the <strong>model byte is <code>10</code></strong> (the DSP1000P uses <code>07</code>), and the device
+byte <code>7F</code> addresses any unit [code].</p>
+<h2 id="messages">Messages</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Cmd</th>
+<th>Name</th>
+<th>Does</th>
+<th>Reply</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="X1" href="#X1">X1</a></td>
+<td><code>40</code></td>
+<td>identify</td>
+<td>asks what the unit is</td>
+<td><code>.. 10 00 00 00</code> (the model byte then a version/zero field)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X2" href="#X2">X2</a></td>
+<td><code>44</code></td>
+<td>read meters/state</td>
+<td>returns a live reading, as the DSP1000P's <code>44</code> returns the two output meters</td>
+<td>a data reply</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X3" href="#X3">X3</a></td>
+<td><code>45</code></td>
+<td>read settings</td>
+<td>returns the global/MIDI settings flags</td>
+<td>a data reply</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X4" href="#X4">X4</a></td>
+<td><code>4F</code></td>
+<td>whole-unit dump</td>
+<td>sends the entire store (all presets and settings) on request, without touching the panel</td>
+<td>the packed dump</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>The field-by-field meaning of <code>44</code> and <code>45</code> was decoded in detail on the DSP1000P
+(<a href="/dsp1000p/midi-undocumented/">Undocumented MIDI</a>); the DSP2024P's replies have the same shape
+but their individual bytes were not separately mapped here.</p>
+<h2 id="how-it-was-found">How it was found</h2>
+<p>The DSP2024P's program EPROM was dumped, the D3/D4 data-line scramble undone (<a href="/dsp2024p/hardware/">Hardware</a>), and the
+image disassembled as 8051 (Ghidra). The SysEx parser builds and matches the frame above and dispatches on the
+command byte; the <code>40</code>/<code>44</code>/<code>45</code>/<code>4F</code> handlers are the same design as the DSP1000P's, which were read first and in
+more depth.</p>
+<h2 id="open-questions">Open questions</h2>
+<ul>
+<li>Whether a dump <strong>receive over SysEx</strong> (as opposed to the panel's DREN) is implemented — on the DSP1000P the
+  incoming-dump path appears absent, and the same looks likely here, but it was not confirmed in this image.</li>
+<li>The exact bytes of the <code>44</code>/<code>45</code> replies for this model.</li>
+<li>Whether the dual-engine unit exposes anything the single-engine DSP1000P does not (a second engine's state).</li>
+</ul><h2 id="pages">DSP2024P (Virtualizer Pro) pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/dsp2024p/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/dsp2024p/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><b>Undocumented MIDI</b></td><td>what the firmware accepts or sends beyond the documents</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/dsp2024p/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/dsp2024p/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/dsp2024p/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/dsp2024p/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/dsp2024p/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>18 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

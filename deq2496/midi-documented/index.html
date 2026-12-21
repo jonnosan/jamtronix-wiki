@@ -1,0 +1,290 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Behringer DEQ2496 (Ultracurve Pro): Documented MIDI · jamtronix wiki</title><meta name="description" content="Behringer DEQ2496 (Ultracurve Pro): the maker&#x27;s MIDI documents restated, and where the unit differs">
+<link rel="canonical" href="https://wiki.jamtronix.com/deq2496/midi-documented/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Behringer DEQ2496 (Ultracurve Pro): Documented MIDI", "url": "https://wiki.jamtronix.com/deq2496/midi-documented/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "Behringer DEQ2496 (Ultracurve Pro): the maker's MIDI documents restated, and where the unit differs"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/behringer/">Behringer</a> › <a href="/deq2496/">DEQ2496 (Ultracurve Pro)</a> › Documented MIDI · last changed 17 Dec 2026 (4b19adc) · <a id="report" data-title="DEQ2496 (Ultracurve Pro) Documented MIDI" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/deq2496/midi-documented.md">GitHub</a> · <a href="/deq2496/midi-documented/index.md">Markdown</a> · <a href="#pages">all DEQ2496 (Ultracurve Pro) pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="behringer-deq2496-documented-midi-implementation">Behringer DEQ2496: documented MIDI implementation</h1>
+<p>What Behringer documents, restated in our own words. The last section says where the unit and its firmware differ.</p>
+<h2 id="sources">Sources</h2>
+<p>The user manual's MIDI chart and UTILITY page description, and Behringer's separate "DEQ2496 MIDI SysEx
+Implementation" document, V1.4 (January 2004), which Behringer no longer publishes (details in
+<a href="/deq2496/sources/">Sources</a>). The document was written for V1 hardware; its protocol holds for V2 [code; measured],
+its firmware-transfer section does not (see <a href="/deq2496/boot-and-firmware/">Boot and firmware</a>).</p>
+<h2 id="conventions">Conventions</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="C1" href="#C1">C1</a></td>
+<td>Frame</td>
+<td><code>F0 00 20 32 &lt;device&gt; &lt;model&gt; &lt;command&gt; &lt;data&gt; F7</code>; all data bytes 7-bit</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C2" href="#C2">C2</a></td>
+<td>Manufacturer</td>
+<td><code>00 20 32</code> (Behringer)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C3" href="#C3">C3</a></td>
+<td>Model</td>
+<td><code>12</code> (DEQ2496)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C4" href="#C4">C4</a></td>
+<td>Device</td>
+<td>0–126, <code>7F</code> = any</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C5" href="#C5">C5</a></td>
+<td>Channel</td>
+<td>one channel for receive and send, set on UTILITY page 2; MIDI OFF there ignores all MIDI; sending and receiving CC, program change and SysEx each switch separately</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C6" href="#C6">C6</a></td>
+<td>Two-byte values</td>
+<td>7-bit high byte then 7-bit low byte</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C7" href="#C7">C7</a></td>
+<td>Parameter address</td>
+<td>module (0–12), channel mode (0 dual mono, 1 stereo link), offset; the document's table gives every module's offsets, ranges and units</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="messages">Messages</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Message</th>
+<th>Function</th>
+<th>Source</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="M1" href="#M1">M1</a></td>
+<td>SysEx <code>01</code></td>
+<td>identify; answered <code>02</code> + an ASCII product and version string</td>
+<td>SysEx document</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-measured">measured</span> 15 Dec 2026 (<code>DEQ2496 V 2.5</code>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M2" href="#M2">M2</a></td>
+<td>SysEx <code>20</code></td>
+<td>write one preset (1–64) or, with preset 0, the edit buffer: preset number, 14-bit length, data</td>
+<td>SysEx document</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-measured">measured</span> (a store to preset 1)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M3" href="#M3">M3</a></td>
+<td>SysEx <code>21</code></td>
+<td>write one module of a preset</td>
+<td>SysEx document</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M4" href="#M4">M4</a></td>
+<td>SysEx <code>22</code></td>
+<td>write one value: module, channel mode, offset, length (1 or 2), value</td>
+<td>SysEx document</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M5" href="#M5">M5</a></td>
+<td>SysEx <code>24</code></td>
+<td>set the MIDI channel</td>
+<td>SysEx document</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M6" href="#M6">M6</a></td>
+<td>SysEx <code>34</code> / <code>35</code></td>
+<td>firmware block transfer and its acknowledgement</td>
+<td>SysEx document</td>
+<td><span class="t t-documented">documented</span> (V1 format; see <a href="/deq2496/boot-and-firmware/">Boot and firmware</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M7" href="#M7">M7</a></td>
+<td>SysEx <code>60</code></td>
+<td>request a preset (1–64) or the edit buffer (0); answered <code>20</code></td>
+<td>SysEx document</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M8" href="#M8">M8</a></td>
+<td>SysEx <code>61</code></td>
+<td>request one module of a preset; answered <code>21</code></td>
+<td>SysEx document</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M9" href="#M9">M9</a></td>
+<td>SysEx <code>76</code></td>
+<td>request a screen dump; answered <code>36</code>: 80 rows of 46 seven-bit groups, one bit per pixel</td>
+<td>SysEx document</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M10" href="#M10">M10</a></td>
+<td>CC 1–31 / 33–63 (DIRECT mode)</td>
+<td>graphic EQ bands 20 Hz–20 kHz, left / right; value 0–60</td>
+<td>chart</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M11" href="#M11">M11</a></td>
+<td>NRPN (NRPN mode): CC 99, 98, 6, 38, 96, 97</td>
+<td>any module value, plus increment and decrement</td>
+<td>chart</td>
+<td><span class="t t-documented">documented</span>; see D6</td>
+</tr>
+<tr>
+<td><a class="rid" id="M12" href="#M12">M12</a></td>
+<td>Program change</td>
+<td>1–64 recall a user preset, 0 the read-only initial data</td>
+<td>chart</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M13" href="#M13">M13</a></td>
+<td>Module 127, offset 0</td>
+<td>select which menu the panel shows (0–12)</td>
+<td>SysEx document</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M14" href="#M14">M14</a></td>
+<td>Offset 127 in modules 2, 4, 5, 9, 12</td>
+<td>"switch" entries the document names but does not explain</td>
+<td>SysEx document</td>
+<td><span class="t t-documented">documented</span>; explained in <a href="/deq2496/midi-undocumented/">Undocumented MIDI</a></td>
+</tr>
+<tr>
+<td><a class="rid" id="M15" href="#M15">M15</a></td>
+<td>Clock, transport, SPP, notes</td>
+<td>not used</td>
+<td>chart</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="where-the-unit-differs-from-the-documents">Where the unit differs from the documents</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>The document</th>
+<th>The firmware and the unit</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="D1" href="#D1">D1</a></td>
+<td>replies carry device <code>00</code></td>
+<td>replies carry <strong>the unit's MIDI channel (0–15)</strong>; the device byte the unit accepts is that same channel or <code>7F</code></td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="D2" href="#D2">D2</a></td>
+<td>model <code>12</code></td>
+<td>model <code>7F</code> is also accepted, as a wildcard</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D3" href="#D3">D3</a></td>
+<td><code>24</code> sets channel 0–15</td>
+<td>larger values are stored too, after which the unit sends no SysEx at all (its reply header is suppressed above 15)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D4" href="#D4">D4</a></td>
+<td><code>22</code> writes a value</td>
+<td><strong>ignored without a word unless the channel-mode byte matches the unit's current mode</strong></td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D5" href="#D5">D5</a></td>
+<td>replies need SEND SYSEX</td>
+<td>replies to <code>01</code>, <code>60</code>, <code>61</code> and <code>76</code> need only MIDI ON and RECEIVE SYSEX; SEND SYSEX gates the unit's own messages (the <code>22</code> echo of a panel edit, the streams)</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="D6" href="#D6">D6</a></td>
+<td>NRPN: CC 6 = module, CC 38 = offset</td>
+<td><strong>CC 99 = module, CC 98 = offset, CC 6 = value high, CC 38 = value low, and CC 38 commits the write</strong>; CC 6 alone does nothing. NRPN carries no channel mode</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D7" href="#D7">D7</a></td>
+<td>GEQ CCs 0–60</td>
+<td><strong>inverted</strong>: stored value = 60 − CC value, so 0 = −15 dB, 30 = 0 dB, 60 = +15 dB; values above 60 are ignored. In stereo link, CC 1–31 set both sides and <strong>CC 33–63 set the right side alone</strong></td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="D8" href="#D8">D8</a></td>
+<td>the screen dump</td>
+<td>the reply is the full 80 × 46 groups (3,688-byte message) on 2.5</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D9" href="#D9">D9</a></td>
+<td>the flash transfer is a boot-loader matter</td>
+<td>the running application accepts <code>34</code> and writes flash</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D10" href="#D10">D10</a></td>
+<td>preset requests</td>
+<td>an empty preset slot gets no reply at all</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D11" href="#D11">D11</a></td>
+<td>UTIL (module 8) offsets 3–11 set MIDI on/off, channel, send/receive switches and CC mode</td>
+<td>over MIDI these writes are ignored; only page, contrast and the message-box switch are taken</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span></td>
+</tr>
+</tbody>
+</table><h2 id="pages">DEQ2496 (Ultracurve Pro) pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/deq2496/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><b>Documented MIDI</b></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/deq2496/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/deq2496/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>16 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/deq2496/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/deq2496/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>16 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/deq2496/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/deq2496/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>15 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

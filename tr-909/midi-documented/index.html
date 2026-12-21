@@ -1,0 +1,394 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roland TR-909: Documented MIDI · jamtronix wiki</title><meta name="description" content="Roland TR-909: the maker&#x27;s MIDI documents restated, and where the unit differs">
+<link rel="canonical" href="https://wiki.jamtronix.com/tr-909/midi-documented/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Roland TR-909: Documented MIDI", "url": "https://wiki.jamtronix.com/tr-909/midi-documented/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "Roland TR-909: the maker's MIDI documents restated, and where the unit differs"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/roland/">Roland</a> › <a href="/tr-909/">TR-909</a> › Documented MIDI · last changed 17 Dec 2026 (6c283e5) · <a id="report" data-title="TR-909 Documented MIDI" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tr-909/midi-documented.md">GitHub</a> · <a href="/tr-909/midi-documented/index.md">Markdown</a> · <a href="#pages">all TR-909 pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="roland-tr-909-documented-midi-implementation">Roland TR-909: documented MIDI implementation</h1>
+<p>What Roland documents for the TR-909, restated in our own words. The last section gives where the code read of the
+firmware differs. Addresses are hexadecimal, for v4.0 unless marked v1; nothing here was tried on a unit.</p>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>The service notes, first edition, 15 Jun 1984: the MIDI implementation (p.14–15) and the SysEx bank dump (p.16);
+  the power-up defaults are notes 1 and 6 on p.15.</li>
+<li>The owner's manual (Dec 1983): MIDI (p.38), external instruments (p.37), specifications (p.39), and the MIDI
+  implementation chart (PDF p.41).</li>
+</ul>
+<p>Details and links in <a href="/tr-909/sources/">Sources</a>. Facts are paraphrased, not quoted.</p>
+<h2 id="conventions">Conventions</h2>
+<ul>
+<li>One MIDI IN, two MIDI OUTs [documented, OM p.39].</li>
+<li>Separate receive and transmit channels. Receive powers up on <strong>10</strong> with omni on and poly; transmit powers up on
+  <strong>11</strong> [documented, SN p.15]. The channels, omni/mono and the sync mode are not kept in battery RAM: they reset at
+  every power-on [code; agrees with SN p.15].</li>
+<li>SysEx frames are <code>F0 41 &lt;op&gt; … F7</code> with <strong>no device or model ID</strong> [documented, SN p.16].</li>
+<li>In a dump block each data byte travels as two nibbles, low nibble first; the checksum is (−sum of the nibbles)
+  &amp; 7F [code; the opcode set documented, SN p.16].</li>
+<li>All MIDI handling stops during tape SAVE/VERIFY/LOAD [documented].</li>
+</ul>
+<h2 id="messages">Messages</h2>
+<h3 id="channel-and-mode-messages">Channel and mode messages</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Documented behaviour</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="D1" href="#D1">D1</a></td>
+<td>Channels</td>
+<td>receive on 10 (omni on, poly) at power-up; choosing a receive channel (SHUFFLE/FLAM + a step key) turns omni off. Transmit on 11; choosing a transmit channel (LAST STEP + a step key) also sends Omni Off and Poly On on it</td>
+<td><span class="t t-documented">documented</span> (SN p.15, OM p.38)</td>
+</tr>
+<tr>
+<td><a class="rid" id="D2" href="#D2">D2</a></td>
+<td>Notes in</td>
+<td>35/36 BD, 37 RS, 38/40 SD, 39 HC, 41/43 LT, 42/44 closed HH, 45/47 MT, 46 open HH, 48/50 HT, 49 crash, 51 ride. Velocity 1–127 sets the accent; note off is ignored</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D3" href="#D3">D3</a></td>
+<td>Notes out</td>
+<td>external-instrument (EXT INST) mode: notes 36–51 on the transmit channel, velocity 64–96, note off sent as velocity 0</td>
+<td><span class="t t-documented">documented</span> (OM p.37)</td>
+</tr>
+<tr>
+<td><a class="rid" id="D4" href="#D4">D4</a></td>
+<td>Mode messages</td>
+<td>received: 124–127 (omni off / omni on / mono with M channels / poly); sent: 124 and 127 when the transmit channel changes</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D8" href="#D8">D8</a></td>
+<td>Not recognised</td>
+<td>program change, control change (other than mode), pitch bend, aftertouch, active sensing, local control, all notes off</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="system-common-and-real-time">System common and real time</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Documented behaviour</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="D5" href="#D5">D5</a></td>
+<td>System common</td>
+<td>Song Position Pointer sent and received in track play and stop. Song Select 0–7 = Bank I tracks 1–4 and Bank II tracks 1–4; receiving one enters track play</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D6" href="#D6">D6</a></td>
+<td>Real time</td>
+<td>sends clock, Start, Continue, Stop. Receives clock (MIDI tempo mode only), Start, Continue, Stop and <strong>System Reset</strong></td>
+<td><span class="t t-documented">documented</span> (chart, SN p.15)</td>
+</tr>
+<tr>
+<td><a class="rid" id="D7" href="#D7">D7</a></td>
+<td>Thru</td>
+<td>MIDI OUT merges every valid message from MIDI IN <strong>except clock and SysEx</strong> with the 909's own output</td>
+<td><span class="t t-documented">documented</span> (SN p.15)</td>
+</tr>
+<tr>
+<td><a class="rid" id="D9" href="#D9">D9</a></td>
+<td>During tape I/O</td>
+<td>all MIDI handling stops</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="sysex-the-bank-dump">SysEx: the bank dump</h3>
+<p>The only SysEx the documents describe is a handshaked dump of one 4 KB bank in 16 blocks
+[documented, SN p.16]. The code implements the same message set (<code>1829</code>–<code>1993</code>, identical in v1.0 and v4.0) [code].</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Direction</th>
+<th>Message</th>
+<th>Meaning</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="X1" href="#X1">X1</a></td>
+<td>host → 909</td>
+<td><code>F0 41 51 F7</code></td>
+<td>send me the bank. Accepted only in track play when not running; otherwise answered with abort <code>F0 41 70 F7</code> (<code>18A4</code>, <code>197F</code>)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> ("not running" <span class="t t-inferred">inferred</span>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="X2" href="#X2">X2</a></td>
+<td>909 → host</td>
+<td><code>F0 41 52 01 4n &lt;512 nibbles&gt; &lt;cs&gt; F7</code></td>
+<td>data block n = 0–F: 256 bank bytes as 512 nibbles, low first; cs = (−sum of the nibbles) &amp; 7F (<code>18C7</code>–<code>1905</code>)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X3" href="#X3">X3</a></td>
+<td>909 → host</td>
+<td><code>F0 41 54 F7</code> / <code>F0 41 55 F7</code></td>
+<td>sent after each block / after the last block (<code>1906</code>–<code>190E</code>)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X4" href="#X4">X4</a></td>
+<td>host → 909</td>
+<td><code>F0 41 53 F7</code> / <code>F0 41 71 F7</code></td>
+<td>next block / resend; the block counter runs 40 to 50 (<code>1851</code>–<code>186A</code>)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X5" href="#X5">X5</a></td>
+<td>host → 909</td>
+<td><code>F0 41 50 F7</code></td>
+<td>I will send a bank. Accepted only stopped, in track play and <strong>not</strong> playing from the cartridge; answered <code>F0 41 51 F7</code>, else <code>70</code> (<code>1910</code>–<code>1926</code>)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X6" href="#X6">X6</a></td>
+<td>host → 909</td>
+<td><code>F0 41 52 01 4n … F7</code></td>
+<td>data block, <strong>written straight into page n of the current RAM bank as it arrives</strong> (<code>1928</code>–<code>197C</code>)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X7" href="#X7">X7</a></td>
+<td>host → 909</td>
+<td><code>F0 41 54 F7</code> / <code>F0 41 55 F7</code></td>
+<td>end of block; the 909 answers <code>53</code> if the checksum was good, <code>71</code> if not (<code>188E</code>–<code>189F</code>, <code>1981</code>–<code>1993</code>)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X8" href="#X8">X8</a></td>
+<td>either</td>
+<td><code>F0 41 70 F7</code> / <code>F0 41 71 F7</code></td>
+<td>abort / error</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D10" href="#D10">D10</a></td>
+<td>—</td>
+<td>anything else</td>
+<td>no other SysEx is documented</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<p>A dump of the 16 data blocks is 16 × 519 = 8,304 bytes, the size of the <code>.syx</code> the
+<a href="https://sites.google.com/ddv.com/ddv-909-librarian">DDV 909 Librarian</a> writes; that tool uses the same opcodes
+and checksum [reported]. The 8,368-byte files of AudioRealism's <code>sysex909</code>
+(<a href="https://www.matrixsynth.com/2009/11/roland-tr-909-sysex-data-patch-tool.html">matrixsynth, 2009</a>) are
+16 × (519 + 4), each block with its <code>54</code> [inferred].</p>
+<h2 id="where-the-unit-differs-from-the-documents">Where the unit differs from the documents</h2>
+<h3 id="receive-as-the-code-does-it-serial-interrupt-162f-v1-15db">Receive, as the code does it (serial interrupt <code>162F</code>; v1 <code>15DB</code>)</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Message</th>
+<th>What the code does</th>
+<th>Against the documents</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="R1" href="#R1">R1</a></td>
+<td>Status dispatch</td>
+<td>bytes F8 and above are handled at once and do not disturb running status; system bytes go through one 16-entry table by low nibble (<code>1683</code>); channel data through a state machine (<code>FF6B</code>, table <code>165A</code>). Running status works</td>
+<td>agrees</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R2" href="#R2">R2</a></td>
+<td>Note on <code>9n</code></td>
+<td>omni on: any channel. Omni off: channels rx to rx + M − 1. Velocity 0 is ignored; notes 35–51 accepted. Each note sets its trigger bit and writes its accent DAC from a table at <strong>velocity &gt;&gt; 1</strong> (one table for the drums and RS/HC, one for the hi-hats and cymbals). Note 46 selects the open hat, 42/44 the closed (<code>172A</code>–<code>177D</code>)</td>
+<td>agrees with D2</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R3" href="#R3">R3</a></td>
+<td>Mode CCs</td>
+<td><strong>only a CC on exactly the receive channel</strong> counts, not the mono range. 7C value 0 = omni off; 7D value 0 = omni on; 7E = mono with M = value (0 counts as 1); 7F value 0 = poly. Other values of 7C/7D/7F do nothing (<code>1787</code>–<code>17AE</code>)</td>
+<td>agrees; <strong>the value-0 and channel rules are undocumented</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R4" href="#R4">R4</a></td>
+<td>Other CCs, program change, pitch bend, aftertouch</td>
+<td>ignored</td>
+<td>agrees with D8</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R5" href="#R5">R5</a></td>
+<td>F8 clock</td>
+<td>used only in MIDI sync; each F8 gives two internal ticks (48 ppqn inside)</td>
+<td>agrees</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R6" href="#R6">R6</a></td>
+<td>FA / FB / FC</td>
+<td>set request bits 3, 4, 5 of the transport event byte <code>FF21</code> (FB only when <code>FF70</code> ≠ FF. A song-position locate leaves in <code>FF70</code> the number of ticks to wait before the measure begins, when measure lengths put its start between two 16ths (<code>1AB0</code>, <code>0541</code>–<code>054B</code>). FF means the position was past the end of the track with cycle off (<code>1B37</code>), so there is nothing to continue from: STOP/CONT is refused too (<code>13B7</code>), and START clears it (<code>13CF</code>)). FC also clears bits 3–4 and records the stop phase. <strong>v4.0, in MIDI sync</strong>: FA and FB also restart the clock counter inside the interrupt (<code>17D0</code>–<code>17E2</code>)</td>
+<td>agrees</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R7" href="#R7">R7</a></td>
+<td>F2 SPP, F3 Song Select</td>
+<td>SPP (states 4/5) is accepted only when <strong>not running and in track play</strong> (<code>FF64</code> bit 6 = 0 and <code>FF63</code> bit 7 = 1); on accept it sets a locate-pending flag and the main loop runs the SPP locate (<code>16FE</code>, <code>1A6E</code>). Song Select (state 6) is stored only when <strong>not running</strong> — it does <em>not</em> also require track play, unlike SPP (<code>1719</code>). Identical in v1.0 and v4.0</td>
+<td>agrees; the SPP-vs-Song-Select gate asymmetry is undocumented</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R8" href="#R8">R8</a></td>
+<td>F1, F4, F5, F6, F7, F9, FD, FE</td>
+<td>ignored (F6/F7 return to the thru state). Active sensing is ignored, as documented</td>
+<td>agrees</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R9" href="#R9">R9</a></td>
+<td><strong>FF System Reset</strong></td>
+<td><strong>v4.0: ignored, only echoed. v1.0: passes FF on, finishes any track edit and jumps to the cold reset <code>02CB</code></strong> (v1 <code>1783</code>–<code>178F</code>)</td>
+<td><strong>v4.0 contradicts the chart and SN p.15</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R10" href="#R10">R10</a></td>
+<td><strong>Thru</strong></td>
+<td><strong>every channel message, accepted or not, and every SysEx except the 909's own dump opcodes is copied to MIDI OUT through the thru ring.</strong> The gates (bit 1 of <code>FF69</code> for channel messages, bit 6 of <code>FF67</code> for SysEx) are set by no instruction in v1.0 or v4.0, and on-chip RAM is cleared at reset. Non-Roland SysEx, and Roland SysEx with an unknown opcode, are re-sent from F0. Real-time bytes are echoed through the real-time slots; F8 only in MIDI sync (<code>16C9</code>, <code>182F</code>–<code>188B</code>, <code>19D2</code>). For an unknown-opcode <strong>Roland</strong> SysEx the thru happens whenever no dump is in progress (gated by <code>FF67</code> bits 4/5, not bit 6); even the dump protocol's own handshake headers <code>F0 41 &lt;op&gt;</code> go out via the thru ring (only the bulk data blocks use the direct transmit register). An indirect write to the gate bits was not found, but is not fully excluded</td>
+<td><strong>the SysEx thru contradicts SN p.15 (D7)</strong> — a documentation error; the clock handling agrees. <a href="https://github.com/lemus-dev/lemus/blob/808eb8c4a17daa7f8b06089e2448f827dd687f2c/machines/tr909/docs/research.md">lemus-dev/lemus</a> appears to disagree only because its host-side wrapper strips SysEx from the MIDI stream on both input and output; its emulator core runs the real firmware, which does forward</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="transmit">Transmit</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>What the code does</th>
+<th>Where</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="T1" href="#T1">T1</a></td>
+<td>F8 at every second tick (24 ppqn) <strong>also while stopped</strong>, from whichever tempo source is active; a DIN sync clock is also sent as F8</td>
+<td><code>00EC</code>–<code>00FD</code>, <code>00BC</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T2" href="#T2">T2</a></td>
+<td>FC is sent at the stop tick (internal and DIN tempo), gated to "not MIDI sync", in <strong>both v1.0 (<code>12DB</code>) and v4.0 (<code>12CE</code>)</strong>; only the stop-tick-phase handling and sending no F8 between a stop request and that tick are v4.0-specific</td>
+<td><code>12C8</code>–<code>12CE</code>, <code>00F7</code>–<code>00FB</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T3" href="#T3">T3</a></td>
+<td>F2 Song Position is computed per measure and sent</td>
+<td><code>1A4C</code>, <code>1B4B</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T4" href="#T4">T4</a></td>
+<td>EXT INST notes: note on at the step with velocity 64, or 64 + TA on a TOTAL ACCENT step, where TA is 0–31, so <strong>the top velocity is 95, not the documented 96</strong>. Only notes not already on are sent. Note off (velocity 0) goes out after half the step's ticks (5 ticks into a 12-tick 16th). <strong>EXT notes on a step are skipped while a thru message is being forwarded</strong> (undocumented)</td>
+<td><code>0B19</code>–<code>0BA3</code>, <code>0973</code>–<code>097C</code>, <code>134D</code>–<code>1354</code></td>
+<td><span class="t t-code">code</span>; the 95 maximum <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T5" href="#T5">T5</a></td>
+<td>after every tape operation the 909 sends one F8</td>
+<td><code>1DCA</code>–<code>1DCC</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T6" href="#T6">T6</a></td>
+<td><strong>FA/FB</strong> (Start/Continue) go through the real-time transmit slot, FA-vs-FB chosen by the transport request bits, sent only when the 909 is <strong>not</strong> a MIDI slave (<code>1393</code>/<code>13A7</code>; v1 <code>1351</code>/<code>1364</code>). <strong>F3</strong> (Song Select) is a buffered 2-byte message sent on entering track play; song # = current track, +4 for Bank II (<code>1A03</code>; v1 <code>199D</code>). The <strong>Omni Off (<code>Bn 7C 00</code>) + Poly On (<code>Bn 7F 00</code>)</strong> burst on a transmit-channel change is at <code>0450</code>–<code>046F</code> (v1 <code>044E</code>–<code>046D</code>), skipped while a thru message is being forwarded</td>
+<td><code>0D08</code>, <code>1A03</code>, <code>0450</code>–<code>046F</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="summary-of-the-differences">Summary of the differences</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Document says</th>
+<th>Code does</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Z1" href="#Z1">Z1</a></td>
+<td>System Reset is received (chart, SN p.15)</td>
+<td>v4.0 ignores it; v1.0 reboots (R9)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Z2" href="#Z2">Z2</a></td>
+<td>thru excludes SysEx (SN p.15)</td>
+<td>SysEx is passed to MIDI OUT (R10), with the caveat in R10</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Z3" href="#Z3">Z3</a></td>
+<td>EXT INST velocity up to 96</td>
+<td>95 at most (T4)</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Z4" href="#Z4">Z4</a></td>
+<td>mode messages 124–127 received</td>
+<td>only with value 0 (124/125/127) and only on exactly the receive channel (R3)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Z5" href="#Z5">Z5</a></td>
+<td>power-on factory reload restores patterns</td>
+<td>a no-op on v4.0 (see <a href="/tr-909/boot-and-firmware/#power-on-keys-and-other-entries">Boot and firmware</a>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table><h2 id="pages">TR-909 pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/tr-909/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><b>Documented MIDI</b></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/tr-909/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/tr-909/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/tr-909/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/tr-909/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/tr-909/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/tr-909/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>17 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

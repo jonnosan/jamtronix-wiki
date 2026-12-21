@@ -1,0 +1,301 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roland TR-707 (and TR-727): Boot and firmware · jamtronix wiki</title><meta name="description" content="Roland TR-707 (and TR-727): flash layout, boot, power-on keys, update and recovery">
+<link rel="canonical" href="https://wiki.jamtronix.com/tr-707/boot-and-firmware/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Roland TR-707 (and TR-727): Boot and firmware", "url": "https://wiki.jamtronix.com/tr-707/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "Roland TR-707 (and TR-727): flash layout, boot, power-on keys, update and recovery"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/roland/">Roland</a> › <a href="/tr-707/">TR-707 (and TR-727)</a> › Boot and firmware · last changed 17 Dec 2026 (6c283e5) · <a id="report" data-title="TR-707 (and TR-727) Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tr-707/boot-and-firmware.md">GitHub</a> · <a href="/tr-707/boot-and-firmware/index.md">Markdown</a> · <a href="#pages">all TR-707 (and TR-727) pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="roland-tr-707-boot-and-firmware">Roland TR-707: boot and firmware</h1>
+<p>Addresses are for MAME's dump (see <a href="/tr-707/">TR-707 (and TR-727)</a>). Nothing here has been tried on a unit.</p>
+<h2 id="firmware-images">Firmware images</h2>
+<p>The OS is a plain 16 KB image in IC13, at <code>$8000-$BFFF</code> and mirrored at <code>$C000-$FFFF</code>; the code runs in the upper
+copy, so the image's first byte is the reset entry <code>$C000</code> and its last 22 bytes are the vectors <code>$FFEA-$FFFF</code>.
+There is no header, no version string and no checksum. (<span class="t t-code">code</span>)</p>
+<p>Roland's service notes list three OS versions and their parts (<span class="t t-documented">documented</span>, service notes p.3):</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Version</th>
+<th>Part</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="R1" href="#R1">R1</a></td>
+<td>Ver.0</td>
+<td>EPROM HN4827128G-25</td>
+<td>can re-initialise as at power-on when the pattern scale is changed during repeated STOP and START/CONTINUE</td>
+</tr>
+<tr>
+<td><a class="rid" id="R2" href="#R2">R2</a></td>
+<td>Ver.1</td>
+<td>EPROM HN4827128G-25, or mask ROM HN613128PE95</td>
+<td>as master, can send a stray F8 after more than 30 STOP/CONTINUE; as slave, can miss an F8 followed by STOP within 1 ms</td>
+</tr>
+<tr>
+<td><a class="rid" id="R3" href="#R3">R3</a></td>
+<td>Ver.2</td>
+<td>mask ROM HN613128PG24, from serial 533100</td>
+<td>Roland recommends Ver.2 or later as the spare</td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-three-builds-read">The three builds read</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Build</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="B1" href="#B1">B1</a></td>
+<td><strong>MAME's dump</strong> (the OS image in <a href="https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr707.cpp">MAME</a>'s <code>tr707</code> ROM set). Not labelled. <strong>Ver.2 or later</strong>: it carries changes exactly where the service notes place the Ver.1 bugs, but no labelled Ver.1 or Ver.2 dump exists to compare, and the mechanism of the 30-repetition bug was not found. The file is described as a 27128 EPROM, which fits a Ver.2 EPROM upgrade of the kind <a href="https://www.florian-anwander.de/yahoo/tr-707/1270.html">reported on the Yahoo tr-707 list</a> and <a href="https://www.matrixsynth.com/2010/07/roland-tr-707-rhythm-composer-drum.html">on MatrixSynth</a></td>
+<td><span class="t t-inferred">inferred</span>; not independently confirmed</td>
+</tr>
+<tr>
+<td><a class="rid" id="B2" href="#B2">B2</a></td>
+<td><strong>Ver.0</strong>, as labelled by the owner who dumped it. Not in MAME's set; a different revision, not a bad copy of B1</td>
+<td><span class="t t-reported">reported</span> (the label); <span class="t t-code">code</span> (the differences below)</td>
+</tr>
+<tr>
+<td><a class="rid" id="B3" href="#B3">B3</a></td>
+<td><strong>TR-727 OS v1.0</strong>, the image in MAME's <code>tr727</code> set</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>All 200 functions pair one-to-one across the three. (<span class="t t-code">code</span>)</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Pair</th>
+<th>Differences</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="W1" href="#W1">W1</a></td>
+<td>MAME's dump against <strong>Ver.0</strong></td>
+<td>16 instruction runs in 6 functions. (1) MAME's dump adds three calls that reset the bar position when a pattern is chosen while stopped, and after a song select or a bulk transfer (<code>$C6B2</code>, <code>$C702</code>, <code>$E112</code>). (2) It ends a step on <code>&gt;=</code> (BLT) where Ver.0 tests <code>=</code> (BNE, Ver.0 <code>$E8FB</code>): in Ver.0 a step index that overshoots (one step case advances it by a variable amount) indexes past the 8-entry step jump table (Ver.0 <code>$FE6A</code>; <code>$FE9D</code> in MAME's dump) into the bitmask data just after it, so the computed <code>JMP</code> leaves the code, and the HD6303 faults through its TRAP vector <code>$FFEE</code> = <code>$C000</code> (the reset entry) — a reboot that keeps only the pattern/song RAM. <strong>This is the documented Ver.0 "re-initialise as at power-on"</strong>; later builds' <code>&gt;=</code> test cannot overshoot and so never trip it. (3) It defers a STOP that arrives during a MIDI clock tick (<code>$BB</code> bits 3-4). (4) It gives master F8 its own transmit slot (<code>$2FB1</code>) and sends FC through the priority slot. (5) It no longer echoes FE in MIDI sync. The factory demo data is byte-identical</td>
+<td><span class="t t-code">code</span>; only the final "runaway → undefined opcode → TRAP" hop <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="W2" href="#W2">W2</a></td>
+<td>MAME's dump against <strong>TR-727 v1.0</strong></td>
+<td>6 runs in 3 places: the demo track ends (the 727 has one 75-bar demo on track I), the default receive map (727: notes 60-74), the test-mode LED-walk delay. Data: demo patterns, receive map, transmit Setting A (727: 60-74) and B, the flam-out tables. <strong>No code tests which model it is.</strong> The 727 v1.0 contains every change of W1</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="W3" href="#W3">W3</a></td>
+<td>Ver.0 filler</td>
+<td><code>$FF97-$FFE9</code> holds <code>00 00 FF FF</code> following address bit A1 exactly and is never referenced: a fill artefact of how it was programmed or read, not used by the firmware. The other two fill with <code>FF</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Leads for the Ver.1 master bug, not followed to the end: the transmit-ring writer has no full check and is not
+  atomic; the stop routine's CLI re-enables interrupts inside the handlers that call it; and <code>$2FB0</code> is shared by
+  the echo, FC and tape-mode F8. (<span class="t t-code">code</span>; consequences <span class="t t-inferred">inferred</span>)</li>
+<li>A TR-727 is <a href="https://www.florian-anwander.de/yahoo/tr-707/1270.html">reported to run the 707 OS</a>; the code agrees
+  as far as checked (no model test, the same hardware addresses). (<span class="t t-reported">reported</span>; not confirmed)</li>
+</ul>
+<p>The handler addresses shift by small amounts between the builds: Ver.0's IRQ2, SCI, TOI and OCI handlers sit 25
+bytes lower than MAME's dump's and its ICI handler 11 bytes lower; the 727's are all 6 bytes lower. (<span class="t t-code">code</span>)</p>
+<h2 id="boot-sequence">Boot sequence</h2>
+<p>The reset path (<code>$C000-$C114</code>) (<span class="t t-code">code</span>):</p>
+<ol>
+<li>Read the LCD reset strobe twice and blank the LCD; stack at <code>$2FFF</code>.</li>
+<li>Clear the on-chip RAM and <code>$2F50-$2FFF</code> (the work area; the stored data below <code>$2F50</code> is kept).</li>
+<li>Set the cartridge latch to <code>$63FF</code> (A10 = A11 = 0); set up ports, timers and the serial port.</li>
+<li>Run the memory check (below).</li>
+<li>Select Track Play and track I; wait about 0.36 s (<span class="t t-inferred">inferred</span>) while the tick debounces the keys.</li>
+<li>Mask interrupts and test the held keys (table below), then clear the key events, so a held key never reaches
+   the main loop.</li>
+<li>Render the display and enter the main loop at <code>$C11B</code>.</li>
+</ol>
+<h3 id="power-on-key-combinations">Power-on key combinations</h3>
+<p>The code tests <strong>exactly two</strong> combinations, each with nothing else held; the first has two outcomes, depending on
+the cartridge.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Hold at power-on</th>
+<th>Effect</th>
+<th>Documented?</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="K1" href="#K1">K1</a></td>
+<td><strong>PATTERN CLEAR + INST SELECT</strong>, no cartridge</td>
+<td>the <strong>test mode</strong> (below)</td>
+<td>yes (service notes p.8)</td>
+<td><span class="t t-code">code</span> (<code>$C089-$C0B3</code>); <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K2" href="#K2">K2</a></td>
+<td><strong>PATTERN CLEAR + INST SELECT with a cartridge inserted</strong> (P54 low)</td>
+<td><strong><code>JMP $3000</code>: runs code from the cartridge RAM</strong> instead of the test mode. MIDI and the tempo clock are off; the timer tick keeps scanning keys and refreshing the LEDs and LCD for it</td>
+<td><strong>no</strong></td>
+<td><span class="t t-code">code</span> (<code>$C0AB-$C0B0</code>, byte-identical in all three builds)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K3" href="#K3">K3</a></td>
+<td><strong>TRACK + GROUP A</strong>, SHIFT not held</td>
+<td>demo restore ("factory reset"): clears <code>$2000-$2EFF</code>, copies the demo from ROM, writes the validity word <code>$707A</code>. <strong>It keeps the MIDI channel, OMNI and the receive note map</strong> (<code>$2F00-$2F4F</code>)</td>
+<td>the demo restore yes (owner's manual p.8); that the MIDI settings survive, no</td>
+<td><span class="t t-code">code</span> (<code>$C0B6-$C0F5</code>); <span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<p>Published versions of K3 name it "TRACK + PATTERN GROUP A"
+(<a href="https://www.hkadesign.org.uk/tr707expansion/tr707expansion-manual-rev2.pdf">HKA Design install manual</a>) and
+"TRACK WRITE + TRACK 1" (<a href="https://www.florian-anwander.de/yahoo/tr-707/367.html">Yahoo tr-707 list, msg 367</a>;
+<a href="https://www.polynominal.com/Roland-Tr707/index.html">Polynominal</a>). These are the same two keys, since GROUP A is
+track I in the track modes (<code>$CB66</code>). (<span class="t t-reported">reported</span>; <span class="t t-code">code</span>)</p>
+<p>The ENTER + step 1-8 bank select of the
+<a href="https://hkadesign.org.uk/tr707expansion.html">HKA Design expansion</a> belongs to the microcontroller on that board,
+which watches the switch matrix; the stock OS has no such combination. (<span class="t t-reported">reported</span>; <span class="t t-code">code</span>)</p>
+<h3 id="k2-the-cartridge-boot">K2: the cartridge boot</h3>
+<ul>
+<li>The branch is taken only when the cartridge-present line P54 is low; the CPU then jumps to <code>$3000</code>, the first
+  byte of the cartridge window, and runs whatever the cartridge RAM holds there. (<span class="t t-code">code</span>)</li>
+<li>At this point the cartridge latch has A10 = A11 = 0. On the M-64C that makes the cartridge's bank line (A12) 0,
+  so the <strong>lower chip pair</strong> is what runs at <code>$3000</code> — the boot half is fixed. What is <strong>not</strong> settled is which of
+  the OS's two numbered banks (2 or 3) maps onto that A12 = 0 half: the host drives A10 for bank 2 and A11 for bank
+  3, and how the main board folds those onto the cartridge's single A12 is not on the M-64C schematic;
+  <a href="https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr707.cpp">MAME</a> models only A10. (<span class="t t-code">code</span>; schematic; the bank↔half mapping open)</li>
+<li>No document mentions it. A cartridge of patterns run as code would do whatever those bytes decode to; treat the
+  combination as unsafe with a data cartridge inserted. (<span class="t t-inferred">inferred</span>)</li>
+</ul>
+<h3 id="k1-the-test-mode">K1: the test mode</h3>
+<p>Documented in the service notes (p.8-9); the code (<code>$EE98-$F06A</code>) agrees step for step:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Step</th>
+<th>What the code does</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="T1" href="#T1">T1</a></td>
+<td>LED walk</td>
+<td>one LED at a time (main keys 1-16, then the scale and group LEDs; the cartridge LED red and green alternately); ENTER advances</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T2" href="#T2">T2</a></td>
+<td>All on</td>
+<td>every LED and all 26 LCD bytes; ENTER advances</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T3" href="#T3">T3</a></td>
+<td>Keys and accent</td>
+<td>clears the dot matrix, then for ever shows held keys 1-16 on the bass-drum row and 17-32 on the snare row, and the accent reading 1-16 in the digits</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T4" href="#T4">T4</a></td>
+<td>Accent trim</td>
+<td>uses the T3 reading (trimmers TM2, TM3)</td>
+<td><span class="t t-documented">documented</span> (service notes p.9)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>No exit except power-off, no hidden further step, MIDI off</strong> (serial interrupts disabled). It writes only the
+  on-chip RAM, the stack area (already cleared) and hardware latches: <strong>non-destructive</strong>. (<span class="t t-code">code</span>)</li>
+<li>T3 clears only the dot matrix (<code>$E0-$F3</code>); the annunciators lit in T2 (LCD addresses 23-25) stay lit, where the
+  service notes say the whole LCD clears (<code>$EF4E-$EF5C</code>). (<span class="t t-code">code</span>; the visible result <span class="t t-inferred">inferred</span>)</li>
+<li>The service notes' 32 numbered buttons map as: 1-16 main keys, 17 SHIFT, 18 START, 19 STOP/CONT, 20 PATTERN
+  CLEAR, 21 SCALE, 22 LAST STEP, 23 INST SELECT, 24 SHUFFLE/FLAM, 25 TEMPO, 26 TRACK, 27 PATTERN, 28-31 GROUP A-D,
+  32 ENTER. (<span class="t t-code">code</span>, table <code>$F06B</code>; key names <span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr707.cpp">MAME</a>))</li>
+<li>Ver.0 and the 727 run the same test mode; only the T1 step delay differs (707 <code>$7000</code> loops, 727 <code>$4000</code>).
+  (<span class="t t-code">code</span>)</li>
+</ul>
+<h3 id="the-memory-check">The memory check</h3>
+<p>Run at every boot, after a cartridge bank change and after every bulk SysEx exchange (<code>$D916-$D984</code>) (<span class="t t-code">code</span>):</p>
+<ul>
+<li>It passes when <code>$2E00</code> holds <code>$707A</code>, the four track-end words never decrease, and the last is at most 998.</li>
+<li>On failure it rewrites the validity word, sets <strong>MIDI channel 10, OMNI off and the factory receive map</strong>, zeroes
+  the track ends (in the <em>selected</em> bank, which may be a cartridge bank) and clears bits 6-7 of the four group-end
+  attribute bytes <code>$2E4F</code>, <code>$2E5F</code>, <code>$2E6F</code>, <code>$2E7F</code>.</li>
+<li><strong>Patterns are never checked or cleared, and there is no checksum anywhere.</strong></li>
+<li>The validity word is always read from internal RAM, so <strong>selecting a cartridge bank with bad track ends also
+  resets the internal MIDI settings</strong> (<code>$CC2A</code>, <code>$D91C</code>). (<span class="t t-code">code</span>; consequence <span class="t t-inferred">inferred</span>)</li>
+</ul>
+<h2 id="firmware-update">Firmware update</h2>
+<p>There is no loader of any kind: no SysEx, tape or cartridge route writes program memory, and nothing reached over
+MIDI can reboot the unit into another mode. An update is a <strong>chip swap</strong>: Ver.0 and Ver.1 units carry a 27128
+EPROM, and Ver.2 EPROM copies are <a href="https://www.florian-anwander.de/yahoo/tr-707/1270.html">reported</a> as an upgrade.
+(<span class="t t-code">code</span>; the parts <span class="t t-documented">documented</span>, the upgrade <span class="t t-reported">reported</span>.) Because the reset path has no ROM self-check, a modified image
+would run as burned (<span class="t t-code">code</span>), and recovery is putting the old chip back (<span class="t t-inferred">inferred</span>). Whether IC13 is socketed on a
+given unit was not checked.</p>
+<h2 id="open-questions">Open questions</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
+<td>Which build a given unit has: the IC13 part (EPROM HN4827128 = Ver.0 or Ver.1; HN613128PE95 = Ver.1; HN613128PG24 = Ver.2) and the serial number tell it</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
+<td>The Ver.1 master bug (an extra F8 after more than 30 STOP/CONTINUE): run Ver.0 and MAME's dump in an emulator as master and log the serial output</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q4" href="#Q4">Q4</a></td>
+<td>With an M-64C: which cartridge half is bank 2 and which bank 3, and which appears at <code>$3000</code> at boot (K2). An M-64C schematic is <a href="https://forum.midibox.org/t/yamaha-data-cartridges/6060">reported on the midibox forum</a> to have been in the Yahoo tr-707 group's files</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q5" href="#Q5">Q5</a></td>
+<td>Test mode T3: do the annunciators stay lit on a unit?</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q6" href="#Q6">Q6</a></td>
+<td>Any labelled Ver.1 or Ver.2 dump, to settle which MAME's dump is</td>
+</tr>
+</tbody>
+</table><h2 id="pages">TR-707 (and TR-727) pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/tr-707/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/tr-707/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/tr-707/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/tr-707/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/tr-707/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/tr-707/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/tr-707/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/tr-707/compare-tr-707-808-909/">Roland TR-707, TR-808 and TR-909 compared</a></td><td>a page of its own</td><td>17 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

@@ -1,0 +1,340 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Korg volca bass and volca beats: Boot and firmware · jamtronix wiki</title><meta name="description" content="Korg volca bass and volca beats: flash layout, boot, power-on keys, update and recovery">
+<link rel="canonical" href="https://wiki.jamtronix.com/volca/boot-and-firmware/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Korg volca bass and volca beats: Boot and firmware", "url": "https://wiki.jamtronix.com/volca/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "Korg volca bass and volca beats: flash layout, boot, power-on keys, update and recovery"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/korg/">Korg</a> › <a href="/volca/">volca bass and volca beats</a> › Boot and firmware · last changed 17 Dec 2026 (4b19adc) · <a id="report" data-title="volca bass and volca beats Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/volca/boot-and-firmware.md">GitHub</a> · <a href="/volca/boot-and-firmware/index.md">Markdown</a> · <a href="#pages">all volca bass and volca beats pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="korg-volca-bass-and-volca-beats-boot-and-firmware">Korg volca bass and volca beats: boot and firmware</h1>
+<h2 id="firmware-images">Firmware images</h2>
+<p>The firmware update is <strong>not</strong> a MIDI file. Each System Updater ships a 16-bit 44.1 kHz mono WAV that is <strong>played
+into the SYNC IN jack</strong>. The SYNC IN comparator (see <a href="/volca/hardware/">Hardware</a>) turns the audio into digital
+edges, so the receiver reads edge <em>timing</em>, not audio samples. Sizes and hashes are in <a href="/volca/sources/">Sources</a>.</p>
+<h3 id="audio-modulation-measured-from-the-makers-wavs-16-dec-2026">Audio modulation (measured from the maker's WAVs, 16 Dec 2026)</h3>
+<p>A near-square full-scale carrier where <strong>one cycle = one bit</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Symbol</th>
+<th>Cycle length @44.1 kHz</th>
+<th>Frequency</th>
+<th>Bit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="B1" href="#B1">B1</a></td>
+<td>short</td>
+<td>10 samples</td>
+<td>4410 Hz</td>
+<td>1 (mark / idle)</td>
+</tr>
+<tr>
+<td><a class="rid" id="B2" href="#B2">B2</a></td>
+<td>long</td>
+<td>20 samples</td>
+<td>2205 Hz</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>The stream opens with a long all-ones leader and closes with an all-ones trailer; demodulation is exact (bass: no
+off-length cycles; beats: every packet checksum good). This is the <a href="https://blog.gg8.se/wordpress/2011/12/04/korg-monotribe-firmware-20-analysis/">Korg monotribe-lineage audio format</a>,
+distinct from the QAM format of the volca sample, fm, kick and drum.</p>
+<h3 id="packet-format">Packet format</h3>
+<p>Each packet is an idle gap of ones, a single 0 start bit, then payload bytes LSB-first.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Packet</th>
+<th>Layout</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="B3" href="#B3">B3</a></td>
+<td>header</td>
+<td><code>A9</code> + <code>KORG SYSTEM FILE</code> + fields + checksum (sum of the preceding payload bytes, low 8 bits)</td>
+<td><span class="t t-measured">measured</span> from the files</td>
+</tr>
+<tr>
+<td><a class="rid" id="B4" href="#B4">B4</a></td>
+<td>data</td>
+<td><code>A9</code> + 256 data bytes + <code>55 55 55</code> + checksum (sum of the 256 data bytes, low 8 bits)</td>
+<td><span class="t t-measured">measured</span> from the files</td>
+</tr>
+<tr>
+<td><a class="rid" id="B5" href="#B5">B5</a></td>
+<td>fill</td>
+<td><code>4E v ~v</code>: stands for one 256-byte packet filled with byte v</td>
+<td><span class="t t-measured">measured</span> from the files; format from <a href="https://uglyduck.vajn.icu/ep/archive/2018/01/MIDI_Note_Velocity_for_Korg_Volca_FM.html">Emil's decoder source</a></td>
+</tr>
+<tr>
+<td><a class="rid" id="B6" href="#B6">B6</a></td>
+<td>footer</td>
+<td>the last <code>A9</code> packet: one CRC-16 per 1,024-byte block of the image (reflected polynomial <code>0x8408</code>, initial value <code>0xFFFF</code>), then one byte = the sum of those CRC bytes. The packet closes with <code>FF FF FF</code> and has no checksum byte</td>
+<td><span class="t t-measured">measured</span> from the files (every CRC matches); format from the same source</td>
+</tr>
+</tbody>
+</table>
+<p>Header fields after the magic, by the struct in that decoder source: a 4-byte device id (<code>B2 2F 00 FF</code> bass,
+<code>A8 2F 00 FF</code> beats: its first two bytes are the product word found in every pattern), a block code, a count,
+and the version as two bytes (<code>01 02</code>, <code>01 04</code>).</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Stream</th>
+<th>Data packets</th>
+<th>Fill packets</th>
+<th>Footer</th>
+<th>Image</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="B7" href="#B7">B7</a></td>
+<td>volca bass 1.02</td>
+<td>208</td>
+<td>48 (<code>00</code> over <code>0xB800</code>–<code>0xDFFF</code>, <code>30</code> over <code>0xF700</code>–<code>0xFEFF</code>)</td>
+<td>129 bytes</td>
+<td>65,536 bytes</td>
+</tr>
+<tr>
+<td><a class="rid" id="B8" href="#B8">B8</a></td>
+<td>volca beats 1.04</td>
+<td>128</td>
+<td>none</td>
+<td>65 bytes</td>
+<td>32,768 bytes</td>
+</tr>
+</tbody>
+</table>
+<p>The image is the data and fill packets in order. A decoder must expand the fill packets in place and must not
+append the footer: skipping the fills still yields a plausible-looking bass image, correct only below <code>0xB800</code>.</p>
+<h2 id="boot-sequence">Boot sequence</h2>
+<p>The application reads the buttons once at power-on and compares them with a table of 13 combinations, on both models
+(bass scan <code>0x000016d2</code>, table <code>0x0000a908</code>; beats scan <code>0x000040fa</code>, table <code>0x00007e4c</code>). The match is exact: with
+any other button down, or a step key touched, the unit starts normally. PLAY + REC alone is in neither table. What
+each mode shows and how to leave it: <a href="/volca/menu-map/">Menu map</a>.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Combination</th>
+<th>Mode</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="B9" href="#B9">B9</a></td>
+<td>FUNC + PLAY</td>
+<td>firmware update (display <code>UPdt</code>), to a newer version only</td>
+<td><span class="t t-documented">documented</span> (update guide); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B10" href="#B10">B10</a></td>
+<td>REC</td>
+<td>show the versions: system, touch panel and, on the beats, the second flash bank</td>
+<td><span class="t t-documented">documented</span> (update guide); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B11" href="#B11">B11</a></td>
+<td>PLAY + REC + VCO2</td>
+<td>bass: factory test. VCO1, VCO3, FUNC or MEMORY as the third button enter it too, with other inspection lists</td>
+<td><span class="t t-documented">documented</span> (service manual: VCO2); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B26" href="#B26">B26</a></td>
+<td>PLAY + REC + PART &lt;, PART &gt;, MUTE, FUNC or MEMORY</td>
+<td>beats: factory test. Its program is in the second flash bank, which no update file carries</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B27" href="#B27">B27</a></td>
+<td>FUNC; MEMORY; FUNC + MEMORY</td>
+<td>global settings; MIDI channel; restore the factory sequences</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B28" href="#B28">B28</a></td>
+<td>MEMORY + PLAY</td>
+<td>firmware update <strong>without the version check</strong> (<code>UPdt.</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B29" href="#B29">B29</a></td>
+<td>FUNC + REC; MEMORY + REC</td>
+<td>reprogram the touch controller: if the stored image is newer; always</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="sync-in-modes">SYNC-IN modes</h3>
+<p>The two SYNC-IN edge interrupt handlers (<code>0x0000266c</code>, <code>0x000026cc</code>) share a mode byte (sync state struct
+<code>0x20000450</code>) with exactly three states, so every use of the SYNC input is accounted for (bass addresses; the beats has the
+same three modes):</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Mode</th>
+<th>Use</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="B12" href="#B12">B12</a></td>
+<td>0</td>
+<td>advance the sequencer one step (normal running)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B13" href="#B13">B13</a></td>
+<td>2</td>
+<td>capture inter-edge intervals — the firmware-update BFSK demodulation</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B14" href="#B14">B14</a></td>
+<td>3</td>
+<td>count edges — the factory SYNC-jack self-test (below)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>There is no further SYNC data channel in normal operation.</p>
+<h3 id="factory-test-mode">Factory test mode</h3>
+<p>A factory test mode is documented in the service manual and matched in the firmware (a test-function pointer
+table around image <code>0xaea4</code>). Entry on the bass: B11; the inspection number shows on the 7-segment display.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>No.</th>
+<th>Inspection</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="B15" href="#B15">B15</a></td>
+<td>0</td>
+<td>pins, ROM and panel self-check</td>
+</tr>
+<tr>
+<td><a class="rid" id="B16" href="#B16">B16</a></td>
+<td>1</td>
+<td>LEDs and buttons</td>
+</tr>
+<tr>
+<td><a class="rid" id="B17" href="#B17">B17</a></td>
+<td>2</td>
+<td>the rotary switch in the service manual; in 1.02 a stub, in no list</td>
+</tr>
+<tr>
+<td><a class="rid" id="B18" href="#B18">B18</a></td>
+<td>3</td>
+<td>knob ADCs</td>
+</tr>
+<tr>
+<td><a class="rid" id="B19" href="#B19">B19</a></td>
+<td>4</td>
+<td>SYNC in/out loopback</td>
+</tr>
+<tr>
+<td><a class="rid" id="B20" href="#B20">B20</a></td>
+<td>5</td>
+<td>audio</td>
+</tr>
+<tr>
+<td><a class="rid" id="B21" href="#B21">B21</a></td>
+<td>6</td>
+<td>audio board</td>
+</tr>
+<tr>
+<td><a class="rid" id="B22" href="#B22">B22</a></td>
+<td>7</td>
+<td>battery</td>
+</tr>
+<tr>
+<td><a class="rid" id="B23" href="#B23">B23</a></td>
+<td>8</td>
+<td>tuner in the service manual; in 1.02 a stub, in no list, as are 9 to 12</td>
+</tr>
+<tr>
+<td><a class="rid" id="B30" href="#B30">B30</a></td>
+<td>13</td>
+<td>read-out of the VCO self-tuning table (code; not in the service manual)</td>
+</tr>
+<tr>
+<td><a class="rid" id="B24" href="#B24">B24</a></td>
+<td>14</td>
+<td>touch-sensor readout</td>
+</tr>
+<tr>
+<td><a class="rid" id="B25" href="#B25">B25</a></td>
+<td>15</td>
+<td>power-off</td>
+</tr>
+</tbody>
+</table>
+<p>Inspection 4 (<code>0x000097cc</code>) uses SYNC mode 3: it drives SYNC OUT and counts the resulting SYNC-IN edges through a
+loopback jig, checking one input edge per output pulse. (<span class="t t-code">code</span>; service manual for the entry and inspection list)</p>
+<h2 id="firmware-update">Firmware update</h2>
+<p>The update receiver is part of the running application on both models (bass <code>0x0000369c</code>), not a separate
+bootloader. In update mode it:</p>
+<ul>
+<li>switches the SYNC-IN edge interrupts into interval-capture mode (timing the edges is the demodulation);</li>
+<li>matches the incoming header against <code>KORG SYSTEM FILE</code> and the header fields;</li>
+<li>runs a <strong>version check</strong>: the new version must be strictly newer, and an equal one is refused. Entering with
+  MEMORY + PLAY skips the check;</li>
+<li><strong>erases the flash bank that holds the saved memories and settings</strong> (bass <code>0x10000</code>, beats <code>0x8000</code>) and writes
+  the received image there in 256-byte blocks, stepping the step LEDs as progress;</li>
+<li>compares the CRC of every 1,024-byte block (64 on the bass, 32 on the beats) with the footer;</li>
+<li>copies the image over the running one at <code>0x0</code>, comparing as it goes, and writes the memories and settings back.</li>
+</ul>
+<p>So a power cut during reception loses the memories and settings. On the beats, the second flash bank (factory
+patterns: code; PCM data: reported) is not in the 1.04 update file, but the receiver also accepts a second kind of
+image for it, written straight to <code>0x10000</code> with a version check of its own. (<span class="t t-code">code</span>)</p>
+<p>The bass application also contains a programmer for its touch controller: it clocks the 8 KB image at <code>0xE000</code> into
+that chip. The beats calls one in its second flash bank. It ends at <code>P.End</code>, or <code>P.Er.</code> and a digit. It is entered by B29, and runs by itself if the
+controller doesn't answer at power-on. (<span class="t t-code">code</span>)</p>
+<h3 id="custom-firmware-feasibility-only">Custom firmware (feasibility only)</h3>
+<p>The WAV format and the receiver's gates (header magic, header fields, a version gate, per-packet checksums, block
+CRCs) are known. A crafted image is therefore plausible in principle, and public projects do exactly that: for the bass
+<a href="https://github.com/labestiaroot/vbassreworkd">REWORKD</a> and
+<a href="https://github.com/mpasserini/volca-bass-custom-firmware">a velocity and legato patch</a>, for the beats
+<a href="https://github.com/pauloricca/beatroots">BEATROOTS</a>. This is a feasibility note, not a method. No image signature was found beyond the CRCs.</p>
+<h2 id="open-questions">Open questions</h2>
+<ul>
+<li>The contents of the beats' second flash bank: its factory test and the touch-controller programming routine.</li>
+<li>Whether older bass firmware opens the factory test on PLAY + REC alone, which the service manual gives at one point.</li>
+</ul><h2 id="pages">volca bass and volca beats pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/volca/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/volca/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>16 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/volca/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/volca/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>16 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/volca/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>16 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/volca/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/volca/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/volca/volca-fm/">Korg volca fm (original)</a></td><td>a page of its own</td><td>20 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

@@ -1,0 +1,204 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Korg opsix: Hardware · jamtronix wiki</title><meta name="description" content="Korg opsix: specifications, chips, memory map">
+<link rel="canonical" href="https://wiki.jamtronix.com/opsix/hardware/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Korg opsix: Hardware", "url": "https://wiki.jamtronix.com/opsix/hardware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-16", "description": "Korg opsix: specifications, chips, memory map"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/korg/">Korg</a> › <a href="/opsix/">opsix</a> › Hardware · last changed 16 Dec 2026 (5593a09) · <a id="report" data-title="opsix Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/opsix/hardware.md">GitHub</a> · <a href="/opsix/hardware/index.md">Markdown</a> · <a href="#pages">all opsix pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="korg-opsix-hardware">Korg opsix: hardware</h1>
+<p>No schematic or service manual was available. Everything here comes from Korg's update files and manuals.</p>
+<h2 id="specifications">Specifications</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="H1" href="#H1">H1</a></td>
+<td>Main processor</td>
+<td>Raspberry Pi Compute Module 3 (Broadcom BCM2837, 64-bit ARM); Korg's updater lists the opsix as <code>cm3</code>, and the recovery tool installs a "BCM2710 Boot" driver</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H2" href="#H2">H2</a></td>
+<td>Operating system</td>
+<td>Linux 4.14 (kernel modules 4.14.112), built with Yocto/poky</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H3" href="#H3">H3</a></td>
+<td>Synth program</td>
+<td><code>/Korg/Operator6/Operator6</code>, C++, AArch64, stripped (19,236,240 bytes in OS 3.1.2). Korg's names: product <strong>Operator6</strong>, framework <strong>Inspiration</strong>, platform <strong>Spark</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H4" href="#H4">H4</a></td>
+<td>Storage</td>
+<td>eMMC: <code>mmcblk0p1</code> boot (<code>config.txt</code>), <code>p2</code> root file system, <code>p3</code> mounted at <code>/Korg</code> (sounds, settings, the update staging folder <code>/Korg/Updater</code>, also mounted at <code>/Updater</code>)</td>
+<td><span class="t t-code">code</span> (start-up script)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H5" href="#H5">H5</a></td>
+<td>Panel controllers</td>
+<td>three STM32F0 microcontrollers: a key scanner and two panel boards</td>
+<td><span class="t t-code">code</span>; part family <span class="t t-inferred">inferred</span> (below)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H6" href="#H6">H6</a></td>
+<td>USB</td>
+<td>device port: composite gadget, vendor <code>0x0944</code> (KORG Inc.), product <code>0x0F0A</code> "opsix", serial number = the CPU's OTP serial; functions USB-MIDI (one in, one out) and a network (NCM by default, RNDIS selectable in GLOBAL → SYS → USB Network)</td>
+<td><span class="t t-code">code</span> (gadget scripts); <span class="t t-documented">documented</span> (the setting)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H7" href="#H7">H7</a></td>
+<td>Network</td>
+<td><code>usb0</code> asks for an address by DHCP; host-side MAC <code>00:&lt;4 bytes of the CPU serial&gt;:01</code>, so stable across boots; Bonjour via avahi</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H8" href="#H8">H8</a></td>
+<td>Panel switches and LEDs</td>
+<td>the program creates 63 switch objects and 56 of a second kind (LEDs, inferred)</td>
+<td><span class="t t-code">code</span> (<code>0x004ecb80</code>)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="chips">Chips</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Part</th>
+<th>Role</th>
+<th>Address / bus</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="C1" href="#C1">C1</a></td>
+<td>BCM2837 (Compute Module 3)</td>
+<td>everything: synth engine, UI, USB, storage</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C2" href="#C2">C2</a></td>
+<td>STM32F0, 64 KB flash / 8 KB RAM class</td>
+<td><strong>panel 0</strong>: scans a key matrix, decides the start-up mode (see <a href="/opsix/boot-and-firmware/">Boot and firmware</a>); uses TIM1/3/15/16/17, DMA</td>
+<td>flash <code>0x08000000</code>, RAM <code>0x20000000</code>–<code>0x20002000</code></td>
+<td><span class="t t-code">code</span>; part family <span class="t t-inferred">inferred</span> from the peripheral map (GPIO at <code>0x48000000</code>, TIM14–17)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C3" href="#C3">C3</a></td>
+<td>STM32F0 class</td>
+<td><strong>panel 1</strong> (same peripheral set as panel 0)</td>
+<td>as C2</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C4" href="#C4">C4</a></td>
+<td>STM32F0 class</td>
+<td><strong>key scanner</strong>: USART1, ADC, IWDG, TIM14</td>
+<td>as C2</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span></td>
+</tr>
+</tbody>
+</table>
+<p>The program reaches the hardware through two UARTs (<code>/dev/ttyAMA0</code>, <code>/dev/ttyS0</code>), SPI (<code>/dev/spidev0.*</code>), GPIO,
+<code>/dev/mem</code> and ALSA, with a messaging layer named <code>korgPiBoard::messaging</code> for the panels [code]. Which controller
+sits on which bus has not been mapped.</p>
+<h2 id="memory-map">Memory map</h2>
+<p>The Pi side is ordinary Linux user space; the useful map is of the program and the panel controllers.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Range or address</th>
+<th>Contents</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="A1" href="#A1">A1</a></td>
+<td><code>0x004e8b40</code></td>
+<td><code>Operator6</code> <code>main</code>: options <code>--version</code>, <code>--flash-firmware</code>, <code>--no-flash-firmware</code>, <code>--no-reset-mcus</code>; arguments MIDI port and API port (default 50000)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A2" href="#A2">A2</a></td>
+<td><code>0x00758060</code></td>
+<td>the API server set-up</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A3" href="#A3">A3</a></td>
+<td><code>0x0098a050</code></td>
+<td>Bonjour registration</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A4" href="#A4">A4</a></td>
+<td><code>0x00807f20</code> / <code>0x005ead90</code></td>
+<td>the two SysEx handlers (main output; factory test page)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A5" href="#A5">A5</a></td>
+<td><code>0x004f79e0</code></td>
+<td>page set-up by start-up mode</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A6" href="#A6">A6</a></td>
+<td><code>0x08000000</code>–<code>0x0800f347</code></td>
+<td>panel 0 flash image (62,280 bytes), vector table first</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A7" href="#A7">A7</a></td>
+<td><code>0x0800f314</code> → <code>0x20000000</code>–<code>0x20000030</code></td>
+<td>panel 0 initialised data, copied at reset</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A8" href="#A8">A8</a></td>
+<td><code>0x0800acc4</code></td>
+<td>panel 0 power-on key sets</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>Program addresses are as Ghidra shows them for the OS 3.1.2 <code>Operator6</code> (its default image base); MCU addresses
+are runtime addresses.</p>
+<h2 id="sources">Sources</h2>
+<p>No schematic or service manual. The update file and the two Korg manuals in <a href="/opsix/sources/">Sources</a>.</p><h2 id="pages">opsix pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/opsix/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/opsix/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/opsix/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>16 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>16 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/opsix/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/opsix/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>16 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/opsix/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/opsix/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>16 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

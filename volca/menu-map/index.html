@@ -1,0 +1,2196 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Korg volca bass and volca beats: Menu map · jamtronix wiki</title><meta name="description" content="Korg volca bass and volca beats: every panel state and the moves between them">
+<link rel="canonical" href="https://wiki.jamtronix.com/volca/menu-map/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Korg volca bass and volca beats: Menu map", "url": "https://wiki.jamtronix.com/volca/menu-map/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "Korg volca bass and volca beats: every panel state and the moves between them"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/korg/">Korg</a> › <a href="/volca/">volca bass and volca beats</a> › Menu map · last changed 17 Dec 2026 (4b19adc) · <a id="report" data-title="volca bass and volca beats Menu map" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/volca/menu-map.md">GitHub</a> · <a href="/volca/menu-map/index.md">Markdown</a> · <a href="/data/volca/menu-map.json">menu map JSON</a> · <a href="#pages">all volca bass and volca beats pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="korg-volca-bass-and-volca-beats-menu-map">Korg volca bass and volca beats: menu map</h1>
+<p>Neither unit has menus. The panel has <strong>modes</strong>, chosen by a button or by FUNC + a button, and the four-character
+display names the mode. A second set of modes is reached only by <strong>holding keys at power-on</strong>. States starting <code>bass.</code>
+are the volca bass, states starting <code>beats.</code> the volca beats.</p>
+<p>For bass 1.02 and beats 1.04, from the owner's manuals, the bass service manual and the firmware. No unit was examined.
+Every mode the key handlers know is here; the beats' factory test is one closed box, because its program is in no
+update file. "Code" for the display text means the text the firmware writes, not a photograph of it. Sound knobs don't
+change the state and are left out. The format is explained in <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md">the template</a>.</p>
+<h2 id="what-the-two-share">What the two share</h2>
+<ul>
+<li><strong>FUNC and MEMORY are held, not toggled</strong>, and so is MUTE on the beats. The mode lasts while the button is down.
+  Below, <code>hold FUNC</code> and <code>release FUNC</code> are steps of their own; <code>FUNC</code> alone is a press. [code; the manuals describe
+  holding FUNC, but MEMORY and MUTE as presses]</li>
+<li><strong>The transport is separate from the mode.</strong> PLAY and REC work in every mode except step recording, and the mode
+  stays on. So <code>bass.transport.*</code> and <code>beats.transport.*</code> are listed as seen from the start mode. [code]</li>
+<li><strong>Three modes stay on until FUNC is pressed</strong>: active step, step recording, and slide edit (bass) or step jump
+  (beats). The button used to enter blinks together with FUNC. Pressing FUNC ends the mode at once, so pressing the
+  same chord again enters it afresh instead of switching it off. [documented (FUNC leaves); code (the rest)]</li>
+<li><strong>STEP MODE is remembered</strong> under FUNC, MEMORY, active step and step recording: leaving them puts you back in step
+  mode if it was on. Slide edit and step jump switch it off. [code]</li>
+<li><strong>Memories, MIDI channel and global settings are kept in RAM</strong> and reach flash only when the unit is switched off
+  with its switch, or by auto power-off. Pulling the power loses them. [code]</li>
+<li>Neither unit has the mode other volcas call flux. [documented; code]</li>
+<li><strong>Each step key has two lights</strong>: the key itself, and an LED below it. Modes light the keys. The running light, the
+  FUNC settings, the selected part (beats) and the battery use the LEDs below. [documented; code]</li>
+<li><strong>Two modes look like transport states</strong>: PLAY blinking means active step, not a pause, and REC blinking
+  <strong>with</strong> FUNC means step recording, not record-ready. The display settles it. [code]</li>
+</ul>
+<p>Keys held at power-on are the same on both. The match is exact: with any other key down as well, or a step key touched,
+the unit starts normally.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Held at power-on</th>
+<th>What it does</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="K1" href="#K1">K1</a></td>
+<td>REC</td>
+<td>shows the versions</td>
+<td><span class="t t-documented">documented</span> (update guide); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K2" href="#K2">K2</a></td>
+<td>FUNC</td>
+<td>global settings</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K3" href="#K3">K3</a></td>
+<td>MEMORY</td>
+<td>MIDI channel</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K4" href="#K4">K4</a></td>
+<td>FUNC+MEMORY</td>
+<td>offers to restore the factory sequences</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K5" href="#K5">K5</a></td>
+<td>FUNC+PLAY</td>
+<td>firmware update, only to a <strong>newer</strong> version</td>
+<td><span class="t t-documented">documented</span> (the keys); <span class="t t-code">code</span> (an equal version is refused)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K6" href="#K6">K6</a></td>
+<td>MEMORY+PLAY</td>
+<td>firmware update <strong>without the version check</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K7" href="#K7">K7</a></td>
+<td>FUNC+REC</td>
+<td>reprograms the touch-panel controller if the stored image is newer than what it runs</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K8" href="#K8">K8</a></td>
+<td>MEMORY+REC</td>
+<td>reprograms the touch-panel controller <strong>always</strong>. The unit also does this by itself if the panel doesn't answer at power-on</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K9" href="#K9">K9</a></td>
+<td>PLAY+REC and one of five other keys</td>
+<td>factory test: VCO1, VCO2, VCO3, FUNC or MEMORY on the bass; PART &lt;, PART &gt;, MUTE, FUNC or MEMORY on the beats</td>
+<td><span class="t t-documented">documented</span> (PLAY+REC+VCO2 on the bass); <span class="t t-code">code</span> (all ten)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="panel">Panel</h2>
+<p>Notes and the sound knobs can be worked over MIDI; see <a href="/volca/midi-documented/">Documented MIDI</a>. No button can in normal running.</p>
+<h3 id="both">Both</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Control</th>
+<th>What it does</th>
+<th>Remote</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="C1" href="#C1">C1</a></td>
+<td>power switch</td>
+<td>hold about 1 s until <code>OFF</code> shows (the code waits about 0.4 s). In normal running <strong>this writes the memories and settings to flash</strong>, with REC lit meanwhile</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the write, the time)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C2" href="#C2">C2</a></td>
+<td>PLAY, REC, FUNC, MEMORY, STEP MODE</td>
+<td>the modes: see Moves</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="volca-bass">volca bass</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Control</th>
+<th>What it does</th>
+<th>Remote</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="C3" href="#C3">C3</a></td>
+<td>STEP 1–16</td>
+<td>keyboard, or the 16 steps, or a setting while FUNC or MEMORY is down</td>
+<td>as a keyboard: notes</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C4" href="#C4">C4</a></td>
+<td>OCTAVE</td>
+<td>a knob: the keyboard's octave</td>
+<td>CC 40</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C5" href="#C5">C5</a></td>
+<td>VCO1, VCO2, VCO3</td>
+<td>choose the oscillator to play and edit; a grouped one brings its whole group</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the group)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C6" href="#C6">C6</a></td>
+<td>FUNC+VCO1, FUNC+VCO2, FUNC+VCO3</td>
+<td>mute or unmute it; with FUNC down the lit buttons are the unmuted ones</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C7" href="#C7">C7</a></td>
+<td>FUNC+STEP 1–3</td>
+<td>group: three separate, 1+2 and 3, all three. Kept in the sequence</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (kept)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C8" href="#C8">C8</a></td>
+<td>FUNC+STEP 4–6</td>
+<td>LFO to amp, pitch, cutoff</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C9" href="#C9">C9</a></td>
+<td>FUNC+STEP 7</td>
+<td>LFO wave: lit square, unlit triangle</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C10" href="#C10">C10</a></td>
+<td>FUNC+STEP 8–10</td>
+<td>wave of VCO1, 2, 3: lit square, unlit saw</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C11" href="#C11">C11</a></td>
+<td>FUNC+STEP 11, 12</td>
+<td>sustain; EG to amp</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C12" href="#C12">C12</a></td>
+<td>FUNC+STEP 13</td>
+<td>clears the slides of the selected VCO; <code>S.LId</code> shows for about 1 s</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C13" href="#C13">C13</a></td>
+<td>FUNC+STEP 14</td>
+<td>resets the active steps; <code>A.StP</code>. The manual says it turns them <strong>off</strong>, for the selected VCO; the code turns every step <strong>on</strong>, for all three</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span> and <span class="t t-code">code</span> disagree</td>
+</tr>
+<tr>
+<td><a class="rid" id="C14" href="#C14">C14</a></td>
+<td>FUNC+STEP 15</td>
+<td>erases the selected VCO's sequence and its slides; <code>PArt</code></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C15" href="#C15">C15</a></td>
+<td>FUNC+STEP 16</td>
+<td>erases all three and their slides, and sets all active steps on; <code>ALL</code></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C26" href="#C26">C26</a></td>
+<td>FUNC + LFO RATE</td>
+<td>a rate locked to the tempo, in nine doublings; <code>r</code> and the value show for about 1 s. Not in the manual</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>C8–C11 are <strong>not stored</strong> anywhere: each power-on starts with settings 6 and 10 lit, and 1 for the group unless
+the sequence says otherwise [code].</p>
+<h3 id="volca-beats">volca beats</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Control</th>
+<th>What it does</th>
+<th>Remote</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="C16" href="#C16">C16</a></td>
+<td>STEP 1–10</td>
+<td>the parts: kick, snare, lo tom, hi tom, closed hat, open hat, clap, claves, agogo, crash. Playing one also <strong>selects</strong> it</td>
+<td>notes</td>
+<td><span class="t t-documented">documented</span> (the parts); <span class="t t-code">code</span> (it selects)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C17" href="#C17">C17</a></td>
+<td>STEP 1–16</td>
+<td>in step mode, the steps of the selected part</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C18" href="#C18">C18</a></td>
+<td>PART &lt;, PART &gt;</td>
+<td>select the part, going round from 1 to 10. In step recording: back and forward</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (round)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C19" href="#C19">C19</a></td>
+<td>FUNC+STEP 1–10</td>
+<td>select a part without playing it</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C20" href="#C20">C20</a></td>
+<td>FUNC+STEP 11, 12</td>
+<td>arm motion recording of STUTTER TIME and DEPTH; of PCM SPEED. Each switches itself off after one pass</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C21" href="#C21">C21</a></td>
+<td>FUNC+STEP 13</td>
+<td>stutter on all parts instead of the selected one. Kept in the sequence</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (kept)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C22" href="#C22">C22</a></td>
+<td>FUNC+STEP 14</td>
+<td>all active steps on; <code>A.StP</code> shows for about 1 s</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C23" href="#C23">C23</a></td>
+<td>FUNC+STEP 15</td>
+<td>erases the selected part; <code>PArt</code></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C24" href="#C24">C24</a></td>
+<td>FUNC+STEP 16</td>
+<td>erases all parts, sets all active steps on, switches stutter on all parts (C21) on and motion recording off; <code>ALL</code></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C25" href="#C25">C25</a></td>
+<td>PART LEVEL, PCM SPEED</td>
+<td>act on the selected part; after a part change the level waits until the knob is turned. PCM SPEED does nothing unless the part is clap, claves, agogo or crash</td>
+<td>CC 40–49, 50–53</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C27" href="#C27">C27</a></td>
+<td>FUNC + STUTTER TIME</td>
+<td>one of eleven times locked to the tempo; <code>St.</code> and the value show for about 1 s. Not in the manual</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>On both units, repeating a clear (C12–C15, C22–C24) straight away brings the old contents back [documented (bass);
+code].</p>
+<h2 id="overview">Overview</h2>
+<pre class="mermaid">stateDiagram-v2
+    off --&gt; bass_mode_keyboard: power on
+    off --&gt; bass_boot: power on, keys held
+    off --&gt; bass_test: PLAY, REC and a third key held
+    bass_mode_keyboard --&gt; bass_transport: PLAY or REC
+    bass_mode_keyboard --&gt; bass_mode_func: hold FUNC
+    bass_mode_keyboard --&gt; bass_mode_step: STEP MODE
+    bass_mode_keyboard --&gt; bass_mode_slide: FUNC+STEP MODE
+    bass_mode_keyboard --&gt; bass_mode_active_step: FUNC+PLAY
+    bass_mode_keyboard --&gt; bass_mode_step_rec: FUNC+REC
+    bass_mode_keyboard --&gt; bass_mode_load: hold MEMORY
+    bass_mode_keyboard --&gt; bass_mode_save: FUNC+MEMORY
+    off --&gt; beats_mode_live: power on
+    off --&gt; beats_boot: power on, keys held
+    off --&gt; beats_test: PLAY, REC and a third key held
+    beats_mode_live --&gt; beats_transport: PLAY or REC
+    beats_mode_live --&gt; beats_mode_func: hold FUNC
+    beats_mode_live --&gt; beats_mode_mute: hold MUTE
+    beats_mode_func --&gt; beats_mode_solo: hold MUTE
+    beats_mode_live --&gt; beats_mode_step: STEP MODE
+    beats_mode_live --&gt; beats_mode_step_jump: FUNC+STEP MODE
+    beats_mode_live --&gt; beats_mode_active_step: FUNC+PLAY
+    beats_mode_live --&gt; beats_mode_step_rec: FUNC+REC
+    beats_mode_live --&gt; beats_mode_load: hold MEMORY
+    beats_mode_live --&gt; beats_mode_save: FUNC+MEMORY
+</pre>
+<h2 id="states">States</h2>
+<h3 id="volca-bass_1">volca bass</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>State</th>
+<th>You see</th>
+<th>Path</th>
+<th>Set here</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="S1" href="#S1">S1</a></td>
+<td><code>bass.mode.keyboard</code></td>
+<td><code>notE</code>; STEP MODE and FUNC dark; the VCO LEDs show what is selected</td>
+<td>(home)</td>
+<td>nothing; the steps play notes</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (text)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S2" href="#S2">S2</a></td>
+<td><code>bass.mode.step</code></td>
+<td><code>StEP</code>; STEP MODE lit; a key is lit where the selected VCO plays</td>
+<td>STEP MODE</td>
+<td>steps on and off. An empty step can't be switched on</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (text)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S3" href="#S3">S3</a></td>
+<td><code>bass.mode.func</code></td>
+<td><code>Func</code>; FUNC lit; the LEDs below steps 1–12 show the settings, the VCO buttons the <strong>unmuted</strong> VCOs</td>
+<td>hold FUNC</td>
+<td>C6–C15</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (text)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S4" href="#S4">S4</a></td>
+<td><code>bass.mode.slide</code></td>
+<td><code>SLId</code>; STEP MODE and FUNC blink; a lit key slides into the next step</td>
+<td>FUNC+STEP MODE</td>
+<td>slide per step</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (text)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S5" href="#S5">S5</a></td>
+<td><code>bass.mode.active-step</code></td>
+<td><code>A.StP</code>; PLAY and FUNC blink, <strong>even when stopped</strong>; a lit key is played, a dark one skipped</td>
+<td>FUNC+PLAY</td>
+<td>active steps</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (text)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S6" href="#S6">S6</a></td>
+<td><code>bass.mode.step-rec</code></td>
+<td><code>S.rEc</code>; REC and FUNC blink; the LED below the current step, starting at 1</td>
+<td>FUNC+REC</td>
+<td>the note of each step</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (text)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S7" href="#S7">S7</a></td>
+<td><code>bass.mode.load</code></td>
+<td><code>LoAd</code>; MEMORY lit; keys 1–8 lit, the last memory used <strong>blinks</strong>. After a load only the loaded one is lit</td>
+<td>hold MEMORY</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (text, keys, and that it is a hold)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S8" href="#S8">S8</a></td>
+<td><code>bass.mode.save</code></td>
+<td><code>SAVE</code>; keys 1–8 lit, the last memory used blinks; once MEMORY is let go, MEMORY and FUNC blink too</td>
+<td>FUNC+MEMORY</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (text, LEDs)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S9" href="#S9">S9</a></td>
+<td><code>bass.transport.playing</code></td>
+<td>PLAY lit; a light runs along the LEDs below the steps</td>
+<td>PLAY</td>
+<td>as the mode</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S10" href="#S10">S10</a></td>
+<td><code>bass.transport.rec-ready</code></td>
+<td>REC blinks <strong>and FUNC does not</strong>; stopped</td>
+<td>REC</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S11" href="#S11">S11</a></td>
+<td><code>bass.transport.recording</code></td>
+<td>PLAY and REC lit; the light runs</td>
+<td>REC, PLAY</td>
+<td>what you play is written</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S12" href="#S12">S12</a></td>
+<td><code>bass.boot.version</code></td>
+<td>PLAY blinks; the display alternates every 3 s: system version, then <code>P</code> and the panel's version</td>
+<td>power-on: REC</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span> (update guide); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S13" href="#S13">S13</a></td>
+<td><code>bass.boot.global</code></td>
+<td><code>GLob.</code>; PLAY and REC blink; keys 1–8 show the settings</td>
+<td>power-on: FUNC</td>
+<td>the eight global settings (below)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (text)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S14" href="#S14">S14</a></td>
+<td><code>bass.boot.midi-channel</code></td>
+<td><code>Ch</code> and the number; its key lit; PLAY and REC blink</td>
+<td>power-on: MEMORY</td>
+<td>the MIDI channel, steps 1–16</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (text)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S15" href="#S15">S15</a></td>
+<td><code>bass.boot.factory-reset</code></td>
+<td><code>Ld.Pr</code>; PLAY and REC blink</td>
+<td>power-on: FUNC+MEMORY</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S16" href="#S16">S16</a></td>
+<td><code>bass.boot.update</code></td>
+<td><code>UPdt</code>; waits for the update audio at SYNC IN; the steps then show progress. <code>End</code> when done: switch off. An error blinks the knobs and alternates <code>Err</code> with a reason</td>
+<td>power-on: FUNC+PLAY</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S17" href="#S17">S17</a></td>
+<td><code>bass.boot.update-any</code></td>
+<td><code>UPdt.</code>, with a last dot: the only sign that the version check is off</td>
+<td>power-on: MEMORY+PLAY</td>
+<td>nothing</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S18" href="#S18">S18</a></td>
+<td><code>bass.boot.panel-update</code></td>
+<td><code>P.LSt</code> and PLAY blinking if the panel is up to date, else as <code>bass.boot.panel-force</code></td>
+<td>power-on: FUNC+REC</td>
+<td>nothing</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S19" href="#S19">S19</a></td>
+<td><code>bass.boot.panel-force</code></td>
+<td>ends with <code>P.End</code>, or <code>P.Er.</code> and a digit, and stays there</td>
+<td>power-on: MEMORY+REC</td>
+<td>nothing</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S20" href="#S20">S20</a></td>
+<td><code>bass.test.main.internal</code></td>
+<td><code>tESt</code>, then <code>0.n</code> (inspection, step). Moves on by itself if it passes</td>
+<td>power-on: PLAY+REC+VCO2</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S21" href="#S21">S21</a></td>
+<td><code>bass.test.main.leds</code></td>
+<td>the versions, all LEDs together, the buttons, a slide along the touch strip, the key LEDs one by one, then the display's segments</td>
+<td>power-on: PLAY+REC+VCO2, VCO1+FUNC</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S22" href="#S22">S22</a></td>
+<td><code>bass.test.main.knobs</code></td>
+<td><code>3.n</code></td>
+<td>power-on: PLAY+REC+VCO2, VCO1+FUNC x2</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S23" href="#S23">S23</a></td>
+<td><code>bass.test.main.sync</code></td>
+<td><code>4.n</code>; SYNC OUT to SYNC IN: the cable must be <strong>out</strong> at 4.1 and <strong>in</strong> from 4.2</td>
+<td>power-on: PLAY+REC+VCO2, VCO1+FUNC x3</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S24" href="#S24">S24</a></td>
+<td><code>bass.test.main.audio</code></td>
+<td><code>5.n</code></td>
+<td>power-on: PLAY+REC+VCO2, VCO1+FUNC x4</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S25" href="#S25">S25</a></td>
+<td><code>bass.test.main.power-off</code></td>
+<td><code>15.n</code>; the last one</td>
+<td>power-on: PLAY+REC+VCO2, VCO1+FUNC x5</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S26" href="#S26">S26</a></td>
+<td><code>bass.test.standby</code></td>
+<td><strong>all LEDs blink</strong>; the inspection number. Entered by hand, or by itself after an error</td>
+<td>power-on: PLAY+REC+VCO2, VCO1+VCO2</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S27" href="#S27">S27</a></td>
+<td><code>bass.test.choose</code></td>
+<td><code>tESt</code>; VCO1–VCO3 and FUNC blink: waits for one of them</td>
+<td>power-on: PLAY+REC+MEMORY</td>
+<td>which inspections to run</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S28" href="#S28">S28</a></td>
+<td><code>bass.test.other</code></td>
+<td>as <code>bass.test.main.internal</code>, with another list of inspections (below)</td>
+<td>power-on: PLAY+REC+VCO3</td>
+<td>nothing</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="volca-beats_1">volca beats</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>State</th>
+<th>You see</th>
+<th>Path</th>
+<th>Set here</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="S29" href="#S29">S29</a></td>
+<td><code>beats.mode.live</code></td>
+<td><code>LIVE</code>; STEP MODE, FUNC and MUTE dark</td>
+<td>(home)</td>
+<td>nothing; steps 1–10 play the parts</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (text)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S30" href="#S30">S30</a></td>
+<td><code>beats.mode.step</code></td>
+<td><code>StEP</code>; STEP MODE lit; a key is lit where the selected part plays</td>
+<td>STEP MODE</td>
+<td>steps on and off</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (text)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S31" href="#S31">S31</a></td>
+<td><code>beats.mode.func</code></td>
+<td><code>Func</code>; FUNC lit (the manual also says it blinks); the LEDs below the steps show the selected part and settings 11–13</td>
+<td>hold FUNC</td>
+<td>C19–C24</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (text)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S32" href="#S32">S32</a></td>
+<td><code>beats.mode.mute</code></td>
+<td><code>MutE</code>; MUTE lit; a lit key is a part that <strong>sounds</strong></td>
+<td>hold MUTE</td>
+<td>mutes, steps 1–10</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (text, and that it is a hold)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S33" href="#S33">S33</a></td>
+<td><code>beats.mode.solo</code></td>
+<td><code>SoLo</code>; MUTE lit; the keys as in mute</td>
+<td>hold FUNC, hold MUTE</td>
+<td>the one part that sounds, steps 1–10</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S34" href="#S34">S34</a></td>
+<td><code>beats.mode.step-jump</code></td>
+<td><code>StP.J</code>; STEP MODE and FUNC blink</td>
+<td>FUNC+STEP MODE</td>
+<td>which step plays next</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (text)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S35" href="#S35">S35</a></td>
+<td><code>beats.mode.active-step</code></td>
+<td><code>A.StP</code>; PLAY and FUNC blink, <strong>even when stopped</strong>; a lit key is played, a dark one skipped</td>
+<td>FUNC+PLAY</td>
+<td>active steps</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (text)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S36" href="#S36">S36</a></td>
+<td><code>beats.mode.step-rec</code></td>
+<td><code>S.rEc</code>; REC and FUNC blink; the LED below the current step, starting at 1; lit keys are the parts on it</td>
+<td>FUNC+REC</td>
+<td>the parts on each step</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (text)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S37" href="#S37">S37</a></td>
+<td><code>beats.mode.load</code></td>
+<td><code>LoAd</code>; MEMORY lit; keys 1–8 lit, the last memory used <strong>blinks</strong>. After a load only the loaded one is lit</td>
+<td>hold MEMORY</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (text, keys, and that it is a hold)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S38" href="#S38">S38</a></td>
+<td><code>beats.mode.save</code></td>
+<td><code>SAvE</code>; keys 1–8 lit, the last memory used blinks; once MEMORY is let go, MEMORY and FUNC blink too</td>
+<td>FUNC+MEMORY</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (text, LEDs)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S39" href="#S39">S39</a></td>
+<td><code>beats.transport.playing</code></td>
+<td>PLAY lit; a light runs along the LEDs below the steps</td>
+<td>PLAY</td>
+<td>as the mode</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S40" href="#S40">S40</a></td>
+<td><code>beats.transport.rec-ready</code></td>
+<td>REC blinks <strong>and FUNC does not</strong>; stopped</td>
+<td>REC</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S41" href="#S41">S41</a></td>
+<td><code>beats.transport.recording</code></td>
+<td>PLAY and REC lit; the light runs</td>
+<td>REC, PLAY</td>
+<td>what you play is written</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S42" href="#S42">S42</a></td>
+<td><code>beats.boot.version</code></td>
+<td>as the bass, with a third number, <code>E</code> and the version of the second flash bank (<code>----</code> if it has none)</td>
+<td>power-on: REC</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span> (update guide); <span class="t t-code">code</span> (the third number)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S43" href="#S43">S43</a></td>
+<td><code>beats.boot.global</code></td>
+<td><code>GLob</code>; PLAY and REC blink; keys 1–8 show the settings</td>
+<td>power-on: FUNC</td>
+<td>the eight global settings (below)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (text)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S44" href="#S44">S44</a></td>
+<td><code>beats.boot.midi-channel</code></td>
+<td><code>Ch</code> and the number; its key lit; PLAY and REC blink</td>
+<td>power-on: MEMORY</td>
+<td>the MIDI channel, steps 1–16</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (text)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S45" href="#S45">S45</a></td>
+<td><code>beats.boot.factory-reset</code></td>
+<td><code>Ld.Pr</code>; PLAY and REC blink</td>
+<td>power-on: FUNC+MEMORY</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S46" href="#S46">S46</a></td>
+<td><code>beats.boot.update</code></td>
+<td><code>UPdt</code>; as the bass</td>
+<td>power-on: FUNC+PLAY</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S47" href="#S47">S47</a></td>
+<td><code>beats.boot.update-any</code></td>
+<td><code>UPdt.</code>, with a last dot</td>
+<td>power-on: MEMORY+PLAY</td>
+<td>nothing</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S48" href="#S48">S48</a></td>
+<td><code>beats.boot.panel-update</code></td>
+<td><code>P.LSt</code> if the panel is up to date, else as <code>beats.boot.panel-force</code></td>
+<td>power-on: FUNC+REC</td>
+<td>nothing</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S49" href="#S49">S49</a></td>
+<td><code>beats.boot.panel-force</code></td>
+<td>as the bass</td>
+<td>power-on: MEMORY+REC</td>
+<td>nothing</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S50" href="#S50">S50</a></td>
+<td><code>beats.test</code></td>
+<td>unknown: the program is in the second flash bank, which no update file carries</td>
+<td>power-on: PLAY+REC+PART &gt;</td>
+<td>unknown</td>
+<td><span class="t t-code">code</span> (that it is entered)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="global-settings">Global settings</h3>
+<p>Steps 1–8 in <code>bass.boot.global</code> and <code>beats.boot.global</code>. The display shows the new value for a moment. (documented;
+code for the display text, which differs from the manual's only in dots and capitals)</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Step</th>
+<th>Setting</th>
+<th>Key lit</th>
+<th>Key unlit</th>
+<th>From the factory</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="G1" href="#G1">G1</a></td>
+<td>1</td>
+<td>auto power-off after 4 hours</td>
+<td>on, <code>AP.on</code></td>
+<td>off, <code>AP.oF</code></td>
+<td>on</td>
+</tr>
+<tr>
+<td><a class="rid" id="G2" href="#G2">G2</a></td>
+<td>2</td>
+<td>battery type</td>
+<td>NiMH, <code>bt.nH</code></td>
+<td>alkaline, <code>bt.AL</code></td>
+<td>alkaline</td>
+</tr>
+<tr>
+<td><a class="rid" id="G3" href="#G3">G3</a></td>
+<td>3</td>
+<td>SYNC OUT polarity</td>
+<td>fall, <code>So.Lo</code></td>
+<td>rise, <code>So.HI</code></td>
+<td>rise</td>
+</tr>
+<tr>
+<td><a class="rid" id="G4" href="#G4">G4</a></td>
+<td>4</td>
+<td>SYNC IN polarity</td>
+<td>fall, <code>SI.Lo</code></td>
+<td>rise, <code>SI.HI</code></td>
+<td>rise</td>
+</tr>
+<tr>
+<td><a class="rid" id="G5" href="#G5">G5</a></td>
+<td>5</td>
+<td>tempo range</td>
+<td>full, 10–600, <code>tP.FL</code></td>
+<td>narrow, 56–240, <code>tP.nr</code></td>
+<td>narrow</td>
+</tr>
+<tr>
+<td><a class="rid" id="G6" href="#G6">G6</a></td>
+<td>6</td>
+<td>MIDI Clock Src</td>
+<td>Auto, <code>CL.At</code></td>
+<td>Internal, <code>CL.In</code></td>
+<td>Auto</td>
+</tr>
+<tr>
+<td><a class="rid" id="G7" href="#G7">G7</a></td>
+<td>7</td>
+<td>MIDI RX ShortMessage (notes, CCs)</td>
+<td>on, <code>St.on</code></td>
+<td>off, <code>St.oF</code></td>
+<td>on</td>
+</tr>
+<tr>
+<td><a class="rid" id="G8" href="#G8">G8</a></td>
+<td>8</td>
+<td>steps per sync pulse</td>
+<td>1, <code>StP.1</code></td>
+<td>2, <code>StP.2</code></td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<h3 id="which-inspections-the-bass-test-runs">Which inspections the bass test runs</h3>
+<p>The third key picks the list (<span class="t t-code">code</span>; the second row is also the service manual's order). In <code>bass.test.choose</code> the key
+is pressed after <code>tESt</code> appears. What each number tests is in <a href="/volca/boot-and-firmware/">Boot and firmware</a>.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Held with PLAY and REC</th>
+<th>Pressed in <code>bass.test.choose</code></th>
+<th>Inspections</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="L1" href="#L1">L1</a></td>
+<td>VCO1</td>
+<td></td>
+<td>0, 7, 15</td>
+</tr>
+<tr>
+<td><a class="rid" id="L2" href="#L2">L2</a></td>
+<td>VCO2, or FUNC</td>
+<td>VCO3</td>
+<td>0, 1, 3, 4, 5, 15</td>
+</tr>
+<tr>
+<td><a class="rid" id="L3" href="#L3">L3</a></td>
+<td>VCO3</td>
+<td></td>
+<td>0, 1, 3, 4, 15</td>
+</tr>
+<tr>
+<td><a class="rid" id="L4" href="#L4">L4</a></td>
+<td></td>
+<td>VCO1</td>
+<td>0, 1, 3, 4, 6, 7, 15</td>
+</tr>
+<tr>
+<td><a class="rid" id="L5" href="#L5">L5</a></td>
+<td></td>
+<td>VCO2</td>
+<td>0, 1, 15</td>
+</tr>
+<tr>
+<td><a class="rid" id="L6" href="#L6">L6</a></td>
+<td></td>
+<td>FUNC</td>
+<td>0, 13, 15 (13 reads out the VCO self-tuning table: VCO, reference point, value in per cent; FUNC steps through all twelve)</td>
+</tr>
+<tr>
+<td><a class="rid" id="L7" href="#L7">L7</a></td>
+<td></td>
+<td>no key; only the message in N5</td>
+<td>0, 14, 15</td>
+</tr>
+</tbody>
+</table>
+<p>Inspections 2 and 8 of the service manual are empty in 1.02 and in no list. 13 isn't in the manual.</p>
+<h2 id="moves">Moves</h2>
+<h3 id="volca-bass_2">volca bass</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>From</th>
+<th>Do</th>
+<th>To</th>
+<th>When</th>
+<th>Remote</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="M1" href="#M1">M1</a></td>
+<td><code>off</code></td>
+<td>power-on</td>
+<td><code>bass.mode.keyboard</code></td>
+<td>the name scrolls past and the LEDs below the steps show the battery while the VCOs tune themselves; wait for <code>notE</code></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M2" href="#M2">M2</a></td>
+<td><code>bass.mode.keyboard</code>, <code>bass.transport.*</code>, <code>bass.mode.slide</code>, <code>bass.mode.active-step</code></td>
+<td>STEP MODE</td>
+<td><code>bass.mode.step</code></td>
+<td>from slide or active step it ends that mode first; if step mode was on before active step, you land in the keyboard instead</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M3" href="#M3">M3</a></td>
+<td><code>bass.mode.step</code></td>
+<td>STEP MODE</td>
+<td><code>bass.mode.keyboard</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M4" href="#M4">M4</a></td>
+<td><code>bass.mode.*</code>, <code>bass.transport.*</code></td>
+<td>hold FUNC</td>
+<td><code>bass.mode.func</code></td>
+<td>ends slide, active step, step recording and a waiting save. If MEMORY was down first, its mode ends</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M5" href="#M5">M5</a></td>
+<td><code>bass.mode.func</code></td>
+<td>release FUNC</td>
+<td><code>bass.mode.keyboard</code></td>
+<td>or step mode if it was on</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M6" href="#M6">M6</a></td>
+<td><code>bass.mode.slide</code>, <code>bass.mode.active-step</code>, <code>bass.mode.step-rec</code></td>
+<td>FUNC</td>
+<td><code>bass.mode.keyboard</code></td>
+<td>or step mode, if it was on before active step or step recording</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M7" href="#M7">M7</a></td>
+<td><code>bass.mode.keyboard</code>, <code>bass.mode.step</code>, <code>bass.mode.active-step</code>, <code>bass.mode.step-rec</code>, <code>bass.transport.*</code></td>
+<td>FUNC+STEP MODE</td>
+<td><code>bass.mode.slide</code></td>
+<td>step mode is switched off for good</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M8" href="#M8">M8</a></td>
+<td><code>bass.mode.keyboard</code>, <code>bass.mode.step</code>, <code>bass.mode.slide</code>, <code>bass.mode.step-rec</code>, <code>bass.transport.*</code></td>
+<td>FUNC+PLAY</td>
+<td><code>bass.mode.active-step</code></td>
+<td>doesn't start or stop playback</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M9" href="#M9">M9</a></td>
+<td><code>bass.mode.keyboard</code>, <code>bass.mode.step</code>, <code>bass.mode.slide</code>, <code>bass.mode.active-step</code>, <code>bass.transport.*</code></td>
+<td>FUNC+REC</td>
+<td><code>bass.mode.step-rec</code></td>
+<td>stops playback and recording</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M10" href="#M10">M10</a></td>
+<td><code>bass.mode.keyboard</code>, <code>bass.mode.step</code>, <code>bass.mode.slide</code>, <code>bass.mode.active-step</code>, <code>bass.transport.*</code></td>
+<td>hold MEMORY</td>
+<td><code>bass.mode.load</code></td>
+<td>ignored in step recording. From a waiting save it goes to load</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M11" href="#M11">M11</a></td>
+<td><code>bass.mode.load</code></td>
+<td>release MEMORY</td>
+<td><code>bass.mode.keyboard</code></td>
+<td>or the mode it was pressed in</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M12" href="#M12">M12</a></td>
+<td><code>bass.mode.load</code></td>
+<td>STEP 1–8</td>
+<td>same</td>
+<td>loads that memory; <code>Mry n</code> shows for about 4 s. Keep MEMORY down. Playing: from the next step, without losing its place, and recording ends. Steps 9–16 do nothing</td>
+<td>none; see N3</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M13" href="#M13">M13</a></td>
+<td><code>bass.mode.keyboard</code>, <code>bass.mode.step</code>, <code>bass.mode.slide</code>, <code>bass.mode.active-step</code>, <code>bass.transport.*</code></td>
+<td>FUNC+MEMORY</td>
+<td><code>bass.mode.save</code></td>
+<td><strong>FUNC first.</strong> Both may then be let go: it waits for a step. From step recording too, since FUNC ends that first</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M14" href="#M14">M14</a></td>
+<td><code>bass.mode.save</code></td>
+<td>STEP 1–8</td>
+<td><code>bass.mode.keyboard</code></td>
+<td>saves there; <code>SAVE</code> shows for about 1 s. Leaves once MEMORY and FUNC are up. Playing: saved at the next step</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M15" href="#M15">M15</a></td>
+<td><code>bass.mode.save</code></td>
+<td>FUNC</td>
+<td><code>bass.mode.keyboard</code></td>
+<td>without saving, while it waits with both buttons up</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M16" href="#M16">M16</a></td>
+<td><code>bass.mode.keyboard</code>, <code>bass.mode.step</code>, <code>bass.mode.slide</code>, <code>bass.mode.active-step</code></td>
+<td>PLAY</td>
+<td><code>bass.transport.playing</code></td>
+<td>always from the first step; the mode stays on</td>
+<td>Start FA and a running clock, see N2</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M17" href="#M17">M17</a></td>
+<td><code>bass.transport.playing</code>, <code>bass.transport.recording</code></td>
+<td>PLAY</td>
+<td><code>bass.mode.keyboard</code></td>
+<td>stops, and ends recording too</td>
+<td>Stop FC, see N2</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M18" href="#M18">M18</a></td>
+<td><code>bass.mode.keyboard</code>, <code>bass.mode.step</code>, <code>bass.mode.slide</code>, <code>bass.mode.active-step</code></td>
+<td>REC</td>
+<td><code>bass.transport.rec-ready</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M19" href="#M19">M19</a></td>
+<td><code>bass.transport.rec-ready</code></td>
+<td>REC</td>
+<td><code>bass.mode.keyboard</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M20" href="#M20">M20</a></td>
+<td><code>bass.transport.rec-ready</code></td>
+<td>PLAY</td>
+<td><code>bass.transport.recording</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M21" href="#M21">M21</a></td>
+<td><code>bass.transport.rec-ready</code></td>
+<td>STEP 1–16</td>
+<td><code>bass.transport.recording</code></td>
+<td><strong>the first note played starts it too</strong> (from the keyboard, not step mode)</td>
+<td>any note on the unit's channel, in any mode</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M22" href="#M22">M22</a></td>
+<td><code>bass.transport.playing</code></td>
+<td>REC</td>
+<td><code>bass.transport.recording</code></td>
+<td>from the current step</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M23" href="#M23">M23</a></td>
+<td><code>bass.transport.recording</code></td>
+<td>REC</td>
+<td><code>bass.transport.playing</code></td>
+<td>plays on</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M24" href="#M24">M24</a></td>
+<td><code>bass.mode.step-rec</code></td>
+<td>STEP 1–16</td>
+<td>same</td>
+<td>writes the note; letting go moves to the next step</td>
+<td>a note on the unit's channel; note off moves on</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M25" href="#M25">M25</a></td>
+<td><code>bass.mode.step-rec</code></td>
+<td>PLAY</td>
+<td>same</td>
+<td>plays the step, moves on</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M26" href="#M26">M26</a></td>
+<td><code>bass.mode.step-rec</code></td>
+<td>REC</td>
+<td>same</td>
+<td><strong>clears</strong> the step, moves on</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M27" href="#M27">M27</a></td>
+<td><code>bass.mode.func</code></td>
+<td>STEP 13–16</td>
+<td>same</td>
+<td>clears (C12–C15)</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M28" href="#M28">M28</a></td>
+<td><code>off</code></td>
+<td>power-on: REC</td>
+<td><code>bass.boot.version</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span> (update guide); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M29" href="#M29">M29</a></td>
+<td><code>off</code></td>
+<td>power-on: FUNC</td>
+<td><code>bass.boot.global</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M30" href="#M30">M30</a></td>
+<td><code>off</code></td>
+<td>power-on: MEMORY</td>
+<td><code>bass.boot.midi-channel</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M31" href="#M31">M31</a></td>
+<td><code>off</code></td>
+<td>power-on: FUNC+MEMORY</td>
+<td><code>bass.boot.factory-reset</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M32" href="#M32">M32</a></td>
+<td><code>off</code></td>
+<td>power-on: FUNC+PLAY</td>
+<td><code>bass.boot.update</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M33" href="#M33">M33</a></td>
+<td><code>off</code></td>
+<td>power-on: MEMORY+PLAY</td>
+<td><code>bass.boot.update-any</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M34" href="#M34">M34</a></td>
+<td><code>off</code></td>
+<td>power-on: FUNC+REC</td>
+<td><code>bass.boot.panel-update</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M35" href="#M35">M35</a></td>
+<td><code>off</code></td>
+<td>power-on: MEMORY+REC</td>
+<td><code>bass.boot.panel-force</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M36" href="#M36">M36</a></td>
+<td><code>bass.boot.global</code>, <code>bass.boot.midi-channel</code></td>
+<td>REC</td>
+<td><code>bass.mode.keyboard</code></td>
+<td>keeps the changes and starts. The manual calls it a restart</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the MIDI channel)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M37" href="#M37">M37</a></td>
+<td><code>bass.boot.global</code>, <code>bass.boot.midi-channel</code>, <code>bass.boot.factory-reset</code></td>
+<td>PLAY</td>
+<td><code>bass.mode.keyboard</code></td>
+<td>drops the changes and starts</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the MIDI channel)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M38" href="#M38">M38</a></td>
+<td><code>bass.boot.factory-reset</code></td>
+<td>REC</td>
+<td><code>bass.mode.keyboard</code></td>
+<td><strong>replaces all 8 memories</strong></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M39" href="#M39">M39</a></td>
+<td><code>bass.boot.version</code></td>
+<td>PLAY</td>
+<td><code>bass.mode.keyboard</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M40" href="#M40">M40</a></td>
+<td><code>bass.boot.panel-update</code></td>
+<td>PLAY</td>
+<td><code>bass.mode.keyboard</code></td>
+<td>only if it shows <code>P.LSt</code></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M41" href="#M41">M41</a></td>
+<td><code>off</code></td>
+<td>power-on: PLAY+REC+VCO2</td>
+<td><code>bass.test.main.internal</code></td>
+<td>let go when <code>tESt</code> shows. FUNC instead of VCO2 does the same</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M42" href="#M42">M42</a></td>
+<td><code>off</code></td>
+<td>power-on: PLAY+REC+VCO1</td>
+<td><code>bass.test.other</code></td>
+<td>list L1</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M43" href="#M43">M43</a></td>
+<td><code>off</code></td>
+<td>power-on: PLAY+REC+VCO3</td>
+<td><code>bass.test.other</code></td>
+<td>list L3</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M44" href="#M44">M44</a></td>
+<td><code>off</code></td>
+<td>power-on: PLAY+REC+MEMORY</td>
+<td><code>bass.test.choose</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M45" href="#M45">M45</a></td>
+<td><code>bass.test.choose</code></td>
+<td>VCO3</td>
+<td><code>bass.test.main.internal</code></td>
+<td>list L2</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M46" href="#M46">M46</a></td>
+<td><code>bass.test.choose</code></td>
+<td>VCO1</td>
+<td><code>bass.test.other</code></td>
+<td>list L4</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M47" href="#M47">M47</a></td>
+<td><code>bass.test.choose</code></td>
+<td>VCO2</td>
+<td><code>bass.test.other</code></td>
+<td>list L5</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M48" href="#M48">M48</a></td>
+<td><code>bass.test.choose</code></td>
+<td>FUNC</td>
+<td><code>bass.test.other</code></td>
+<td>list L6</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M49" href="#M49">M49</a></td>
+<td><code>bass.test.choose</code></td>
+<td>remote: step key</td>
+<td><code>bass.test.other</code></td>
+<td>list L7, the touch-sensor readout: no key gives it. 01 to 03 give list L4</td>
+<td><code>F0 42 22 22 03 00 F7</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M50" href="#M50">M50</a></td>
+<td><code>bass.test.main.*</code></td>
+<td>VCO1+FUNC</td>
+<td>next</td>
+<td>leaves the inspection unfinished</td>
+<td><code>F0 42 22 22 03 02 F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M51" href="#M51">M51</a></td>
+<td><code>bass.test.main.*</code></td>
+<td>VCO1+VCO3</td>
+<td>prev</td>
+<td></td>
+<td><code>F0 42 22 22 03 03 F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M52" href="#M52">M52</a></td>
+<td><code>bass.test.main.*</code>, <code>bass.test.other</code></td>
+<td>FUNC</td>
+<td>same</td>
+<td>the next step; after the last one, the next inspection. In inspection 3, and at 4.2, straight to the next inspection; at 4.3 and 4.5 only VCO2 goes on (or this message)</td>
+<td><code>F0 42 22 22 03 00 F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M53" href="#M53">M53</a></td>
+<td><code>bass.test.main.*</code>, <code>bass.test.other</code></td>
+<td>VCO3</td>
+<td>same</td>
+<td>the step before; in inspection 3, and at 4.2, the inspection before; ignored at 4.3 and 4.5</td>
+<td><code>F0 42 22 22 03 01 F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M54" href="#M54">M54</a></td>
+<td><code>bass.test.main.*</code>, <code>bass.test.other</code></td>
+<td>VCO1+VCO2</td>
+<td><code>bass.test.standby</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M55" href="#M55">M55</a></td>
+<td><code>bass.test.standby</code></td>
+<td>VCO2</td>
+<td><code>bass.test.main.*</code></td>
+<td>runs the inspection shown, in whichever list was chosen</td>
+<td><code>F0 42 22 22 03 00 F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M56" href="#M56">M56</a></td>
+<td><code>bass.test.standby</code></td>
+<td>VCO1+FUNC</td>
+<td>same</td>
+<td>shows the next inspection, VCO1+VCO3 the one before. The manual gives FUNC and VCO3 <strong>alone</strong>; the code ignores those here</td>
+<td><code>F0 42 22 22 03 02 F7</code></td>
+<td><span class="t t-documented">documented</span> and <span class="t t-code">code</span> disagree</td>
+</tr>
+<tr>
+<td><a class="rid" id="M57" href="#M57">M57</a></td>
+<td><code>bass.test.standby</code></td>
+<td>VCO1+VCO2</td>
+<td>same</td>
+<td>after an error: the inspection, then the two error values. One line of the manual gives MEMORY+STEP MODE instead, which the code doesn't have</td>
+<td><code>F0 42 22 22 03 01 F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="volca-beats_2">volca beats</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>From</th>
+<th>Do</th>
+<th>To</th>
+<th>When</th>
+<th>Remote</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="M58" href="#M58">M58</a></td>
+<td><code>off</code></td>
+<td>power-on</td>
+<td><code>beats.mode.live</code></td>
+<td>the name scrolls past and the LEDs below the steps show the battery; wait for <code>LIVE</code></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M59" href="#M59">M59</a></td>
+<td><code>beats.mode.live</code>, <code>beats.transport.*</code>, <code>beats.mode.step-jump</code>, <code>beats.mode.active-step</code></td>
+<td>STEP MODE</td>
+<td><code>beats.mode.step</code></td>
+<td>from step jump or active step it ends that mode first; if step mode was on before active step, you land in live instead. While MUTE or MEMORY is held it ends that hold too</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M60" href="#M60">M60</a></td>
+<td><code>beats.mode.step</code></td>
+<td>STEP MODE</td>
+<td><code>beats.mode.live</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M61" href="#M61">M61</a></td>
+<td><code>beats.mode.*</code>, <code>beats.transport.*</code></td>
+<td>hold FUNC</td>
+<td><code>beats.mode.func</code></td>
+<td>ends step jump, active step, step recording and a waiting save. If MEMORY or MUTE was down first, its mode ends</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M62" href="#M62">M62</a></td>
+<td><code>beats.mode.func</code></td>
+<td>release FUNC</td>
+<td><code>beats.mode.live</code></td>
+<td>or step mode if it was on</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M63" href="#M63">M63</a></td>
+<td><code>beats.mode.step-jump</code>, <code>beats.mode.active-step</code>, <code>beats.mode.step-rec</code></td>
+<td>FUNC</td>
+<td><code>beats.mode.live</code></td>
+<td>or step mode, if it was on before active step or step recording</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M64" href="#M64">M64</a></td>
+<td><code>beats.mode.live</code>, <code>beats.mode.step</code>, <code>beats.mode.active-step</code>, <code>beats.mode.step-rec</code>, <code>beats.transport.*</code></td>
+<td>FUNC+STEP MODE</td>
+<td><code>beats.mode.step-jump</code></td>
+<td>step mode is switched off for good</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M65" href="#M65">M65</a></td>
+<td><code>beats.mode.live</code>, <code>beats.mode.step</code>, <code>beats.mode.step-jump</code>, <code>beats.mode.step-rec</code>, <code>beats.transport.*</code></td>
+<td>FUNC+PLAY</td>
+<td><code>beats.mode.active-step</code></td>
+<td>doesn't start or stop playback</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M66" href="#M66">M66</a></td>
+<td><code>beats.mode.live</code>, <code>beats.mode.step</code>, <code>beats.mode.step-jump</code>, <code>beats.mode.active-step</code>, <code>beats.transport.*</code></td>
+<td>FUNC+REC</td>
+<td><code>beats.mode.step-rec</code></td>
+<td>stops playback and recording</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M67" href="#M67">M67</a></td>
+<td><code>beats.mode.live</code>, <code>beats.mode.step</code>, <code>beats.mode.step-jump</code>, <code>beats.mode.active-step</code>, <code>beats.transport.*</code></td>
+<td>hold MUTE</td>
+<td><code>beats.mode.mute</code></td>
+<td>ignored in step recording</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M68" href="#M68">M68</a></td>
+<td><code>beats.mode.mute</code>, <code>beats.mode.solo</code></td>
+<td>release MUTE</td>
+<td><code>beats.mode.live</code></td>
+<td>or the mode it was pressed in. The mutes stay</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M69" href="#M69">M69</a></td>
+<td><code>beats.mode.func</code></td>
+<td>hold MUTE</td>
+<td><code>beats.mode.solo</code></td>
+<td><strong>FUNC first</strong>, the other way round gives FUNC. FUNC may then be let go</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M70" href="#M70">M70</a></td>
+<td><code>beats.mode.mute</code></td>
+<td>STEP 1–10</td>
+<td>same</td>
+<td>mutes or unmutes that part</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M71" href="#M71">M71</a></td>
+<td><code>beats.mode.solo</code></td>
+<td>STEP 1–10</td>
+<td>same</td>
+<td>only that part sounds; the same step again unmutes all</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M72" href="#M72">M72</a></td>
+<td><code>beats.mode.mute</code>, <code>beats.mode.solo</code></td>
+<td>STEP 16</td>
+<td>same</td>
+<td>unmutes all; again: the earlier mutes return</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span> (unmutes); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M73" href="#M73">M73</a></td>
+<td><code>beats.mode.live</code>, <code>beats.mode.step</code>, <code>beats.mode.step-jump</code>, <code>beats.mode.active-step</code>, <code>beats.transport.*</code></td>
+<td>hold MEMORY</td>
+<td><code>beats.mode.load</code></td>
+<td>ignored in step recording. From a waiting save it goes to load</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M74" href="#M74">M74</a></td>
+<td><code>beats.mode.load</code></td>
+<td>release MEMORY</td>
+<td><code>beats.mode.live</code></td>
+<td>or the mode it was pressed in</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M75" href="#M75">M75</a></td>
+<td><code>beats.mode.load</code></td>
+<td>STEP 1–8</td>
+<td>same</td>
+<td>loads that memory; <code>Mry n</code> shows for about 4 s. Keep MEMORY down. Playing: at the next step, and recording ends</td>
+<td>none; see N3</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M76" href="#M76">M76</a></td>
+<td><code>beats.mode.live</code>, <code>beats.mode.step</code>, <code>beats.mode.step-jump</code>, <code>beats.mode.active-step</code>, <code>beats.transport.*</code></td>
+<td>FUNC+MEMORY</td>
+<td><code>beats.mode.save</code></td>
+<td><strong>FUNC first.</strong> Both may then be let go: it waits for a step. From step recording too, since FUNC ends that first</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M77" href="#M77">M77</a></td>
+<td><code>beats.mode.save</code></td>
+<td>STEP 1–8</td>
+<td><code>beats.mode.live</code></td>
+<td>saves there; <code>SAvE</code> shows for about 1 s. Leaves once MEMORY and FUNC are up. Playing: at the next step, and recording ends</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M78" href="#M78">M78</a></td>
+<td><code>beats.mode.save</code></td>
+<td>FUNC</td>
+<td><code>beats.mode.live</code></td>
+<td>without saving, while it waits with both buttons up</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M79" href="#M79">M79</a></td>
+<td><code>beats.mode.live</code>, <code>beats.mode.step</code>, <code>beats.mode.step-jump</code>, <code>beats.mode.active-step</code></td>
+<td>PLAY</td>
+<td><code>beats.transport.playing</code></td>
+<td>the mode stays on</td>
+<td>Start FA and a running clock, see N2</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M80" href="#M80">M80</a></td>
+<td><code>beats.transport.playing</code>, <code>beats.transport.recording</code></td>
+<td>PLAY</td>
+<td><code>beats.mode.live</code></td>
+<td>stops, and ends recording too</td>
+<td>Stop FC, see N2</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M81" href="#M81">M81</a></td>
+<td><code>beats.mode.step-jump</code></td>
+<td>STEP 1–16</td>
+<td>same</td>
+<td>playing: jumps to that step; <strong>held</strong>, it repeats, and several held steps are played in turn. Stopped: the manual says playback starts there; in the code it only chooses the step, and PLAY starts it</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span> and <span class="t t-code">code</span> disagree (stopped); <span class="t t-code">code</span> (held)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M82" href="#M82">M82</a></td>
+<td><code>beats.mode.live</code>, <code>beats.mode.step</code>, <code>beats.mode.step-jump</code>, <code>beats.mode.active-step</code></td>
+<td>REC</td>
+<td><code>beats.transport.rec-ready</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M83" href="#M83">M83</a></td>
+<td><code>beats.transport.rec-ready</code></td>
+<td>REC</td>
+<td><code>beats.mode.live</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M84" href="#M84">M84</a></td>
+<td><code>beats.transport.rec-ready</code></td>
+<td>PLAY</td>
+<td><code>beats.transport.recording</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M85" href="#M85">M85</a></td>
+<td><code>beats.transport.rec-ready</code></td>
+<td>STEP 1–10</td>
+<td><code>beats.transport.recording</code></td>
+<td><strong>the first part played starts it too</strong> (from live, not from step mode)</td>
+<td>a part's note on the unit's channel, in any mode; it doesn't select the part</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M86" href="#M86">M86</a></td>
+<td><code>beats.transport.playing</code></td>
+<td>REC</td>
+<td><code>beats.transport.recording</code></td>
+<td>from the current step</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M87" href="#M87">M87</a></td>
+<td><code>beats.transport.recording</code></td>
+<td>REC</td>
+<td><code>beats.transport.playing</code></td>
+<td>plays on</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M88" href="#M88">M88</a></td>
+<td><code>beats.mode.step-rec</code></td>
+<td>STEP 1–10</td>
+<td>same</td>
+<td>writes the parts pressed together; moves on when all are up</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M89" href="#M89">M89</a></td>
+<td><code>beats.mode.step-rec</code></td>
+<td>PART &gt;</td>
+<td>same</td>
+<td>plays the step, moves on; PLAY does the same, PART &lt; moves back</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M90" href="#M90">M90</a></td>
+<td><code>beats.mode.step-rec</code></td>
+<td>REC</td>
+<td>same</td>
+<td><strong>clears</strong> the step, moves on</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M91" href="#M91">M91</a></td>
+<td><code>beats.mode.func</code></td>
+<td>STEP 14–16</td>
+<td>same</td>
+<td>clears (C22–C24)</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M92" href="#M92">M92</a></td>
+<td><code>off</code></td>
+<td>power-on: REC</td>
+<td><code>beats.boot.version</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span> (update guide); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M93" href="#M93">M93</a></td>
+<td><code>off</code></td>
+<td>power-on: FUNC</td>
+<td><code>beats.boot.global</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M94" href="#M94">M94</a></td>
+<td><code>off</code></td>
+<td>power-on: MEMORY</td>
+<td><code>beats.boot.midi-channel</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M95" href="#M95">M95</a></td>
+<td><code>off</code></td>
+<td>power-on: FUNC+MEMORY</td>
+<td><code>beats.boot.factory-reset</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M96" href="#M96">M96</a></td>
+<td><code>off</code></td>
+<td>power-on: FUNC+PLAY</td>
+<td><code>beats.boot.update</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M97" href="#M97">M97</a></td>
+<td><code>off</code></td>
+<td>power-on: MEMORY+PLAY</td>
+<td><code>beats.boot.update-any</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M98" href="#M98">M98</a></td>
+<td><code>off</code></td>
+<td>power-on: FUNC+REC</td>
+<td><code>beats.boot.panel-update</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M99" href="#M99">M99</a></td>
+<td><code>off</code></td>
+<td>power-on: MEMORY+REC</td>
+<td><code>beats.boot.panel-force</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M100" href="#M100">M100</a></td>
+<td><code>beats.boot.global</code>, <code>beats.boot.midi-channel</code></td>
+<td>REC</td>
+<td><code>beats.mode.live</code></td>
+<td>keeps the changes and starts. The manual calls it a restart</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the MIDI channel)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M101" href="#M101">M101</a></td>
+<td><code>beats.boot.global</code>, <code>beats.boot.midi-channel</code>, <code>beats.boot.factory-reset</code></td>
+<td>PLAY</td>
+<td><code>beats.mode.live</code></td>
+<td>drops the changes and starts</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the MIDI channel)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M102" href="#M102">M102</a></td>
+<td><code>beats.boot.factory-reset</code></td>
+<td>REC</td>
+<td><code>beats.mode.live</code></td>
+<td><strong>replaces all 8 memories</strong></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M103" href="#M103">M103</a></td>
+<td><code>beats.boot.version</code></td>
+<td>PLAY</td>
+<td><code>beats.mode.live</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M104" href="#M104">M104</a></td>
+<td><code>beats.boot.panel-update</code></td>
+<td>PLAY</td>
+<td><code>beats.mode.live</code></td>
+<td>only if it shows <code>P.LSt</code></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M105" href="#M105">M105</a></td>
+<td><code>off</code></td>
+<td>power-on: PLAY+REC+PART &gt;</td>
+<td><code>beats.test</code></td>
+<td>also with PART &lt;, MUTE, FUNC or MEMORY as the third key</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="tasks">Tasks</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>To do this</th>
+<th>Go to</th>
+<th>Then</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="T1" href="#T1">T1</a></td>
+<td>Load a sequence</td>
+<td><code>bass.mode.load</code>, <code>beats.mode.load</code></td>
+<td><strong>keep MEMORY down</strong>, press STEP 1–8</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T2" href="#T2">T2</a></td>
+<td>Save a sequence</td>
+<td><code>bass.mode.save</code>, <code>beats.mode.save</code></td>
+<td>press STEP 1–8, then at the end switch off with the switch, not at the plug</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T3" href="#T3">T3</a></td>
+<td>Record while playing along</td>
+<td><code>bass.transport.rec-ready</code>, <code>beats.transport.rec-ready</code></td>
+<td>press PLAY, or just play</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T4" href="#T4">T4</a></td>
+<td>Enter notes step by step</td>
+<td><code>bass.mode.step-rec</code>, <code>beats.mode.step-rec</code></td>
+<td>a key per step; FUNC when done</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T5" href="#T5">T5</a></td>
+<td>Shorten or thin the loop</td>
+<td><code>bass.mode.active-step</code>, <code>beats.mode.active-step</code></td>
+<td>switch steps off; FUNC when done</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T6" href="#T6">T6</a></td>
+<td>Solo a drum</td>
+<td><code>beats.mode.solo</code></td>
+<td>press the part; STEP 16 for all</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T7" href="#T7">T7</a></td>
+<td>Set the MIDI channel</td>
+<td><code>bass.boot.midi-channel</code>, <code>beats.boot.midi-channel</code></td>
+<td>a step 1–16, REC, later switch off with the switch</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T8" href="#T8">T8</a></td>
+<td>Follow MIDI clock, or ignore it</td>
+<td><code>bass.boot.global</code>, <code>beats.boot.global</code></td>
+<td>STEP 6: lit follows, unlit doesn't; REC, later switch off with the switch</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T9" href="#T9">T9</a></td>
+<td>See the firmware version</td>
+<td><code>bass.boot.version</code>, <code>beats.boot.version</code></td>
+<td>read; PLAY to start</td>
+<td><span class="t t-documented">documented</span> (update guide); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T10" href="#T10">T10</a></td>
+<td>Get the factory sequences back</td>
+<td><code>bass.boot.factory-reset</code>, <code>beats.boot.factory-reset</code></td>
+<td>REC; see H2</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T11" href="#T11">T11</a></td>
+<td>Run the factory test (bass)</td>
+<td><code>bass.test.main.internal</code></td>
+<td>FUNC for each next step, VCO2 at 4.3 and 4.5. SYNC wants a cable (S23), and the manual sets VOLUME and CUTOFF to maximum and PEAK to minimum first</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="take-care">Take care</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Where</th>
+<th>What happens</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="H1" href="#H1">H1</a></td>
+<td>M14, M77</td>
+<td>overwrites that memory, with no question</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H2" href="#H2">H2</a></td>
+<td>M38, M102</td>
+<td>replaces all eight memories. Flash still holds the old ones until the unit is switched off with its switch, so pulling the power before that should bring them back</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (flash); <span class="t t-inferred">inferred</span> (pulling the power)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H3" href="#H3">H3</a></td>
+<td>M12, M75</td>
+<td>the sequence being edited is replaced; it is gone unless saved</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H4" href="#H4">H4</a></td>
+<td>M27, M91</td>
+<td>clears at one press. The same press again undoes it, but only before anything else is written</td>
+<td><span class="t t-documented">documented</span> (bass); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H5" href="#H5">H5</a></td>
+<td>M26, M90</td>
+<td>in step recording REC means "clear this step"</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H6" href="#H6">H6</a></td>
+<td><code>bass.boot.panel-force</code>, <code>beats.boot.panel-force</code></td>
+<td>rewrites the touch-panel controller at once, with no question. If it is cut off, the step keys may be dead until it has been run again</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (the last part)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H7" href="#H7">H7</a></td>
+<td><code>bass.boot.panel-update</code>, <code>beats.boot.panel-update</code></td>
+<td>the same, when the stored image is newer</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H8" href="#H8">H8</a></td>
+<td>The two update modes</td>
+<td>harmless until audio is fed to SYNC IN. <strong>As soon as a valid file starts, the flash that holds the eight memories and the settings is erased</strong> and used for the new image; they are written back at the end, or after an error. Cut the power in between and they are lost. Cutting it during the last copy, over the running firmware, leaves no working copy. Every 1 KB block is checked before the new one is taken. The one without the version check also takes older or equal versions</td>
+<td><span class="t t-documented">documented</span> (don't switch off); <span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (the last part)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H9" href="#H9">H9</a></td>
+<td>Pulling the power</td>
+<td>everything saved, set or reset since the last proper switch-off is lost. Switching off <strong>inside</strong> a power-on editor doesn't store it either: leave with REC first. In the bass factory test the switch works and stores nothing; in the updater it works only while waiting or after an error</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H10" href="#H10">H10</a></td>
+<td>MEMORY first, then FUNC</td>
+<td>in this order FUNC wins and a step key then changes a setting or, at 13–16, clears. For saving, FUNC goes down first</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H11" href="#H11">H11</a></td>
+<td>Battery reading at power-on</td>
+<td>all LEDs lit means full, but with a mains adaptor the number means nothing</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H12" href="#H12">H12</a></td>
+<td>Low battery</td>
+<td><code>bt.Lo</code> blinks, then the unit switches itself off; in normal running that stores the memories as the switch does. Auto power-off counts down for its last 30 s</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="remote-navigation">Remote navigation</h2>
+<p><strong>Not in normal running, on either unit.</strong> No message presses a button, and nothing reports the display or the LEDs
+[code]. MIDI can play, set the sound knobs and run the transport; the mode has to be set by hand.</p>
+<p><strong>The bass factory test is the exception.</strong> Once it has been entered by hand, it can be stepped through by SysEx on
+MIDI IN. Nothing comes back, so a person has to read the display. [code; untried]</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Rule for a script</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="N1" href="#N1">N1</a></td>
+<td>The modes can't be read back. Start from a power-on, or have someone press FUNC once: that ends every mode that stays on except step mode, which needs STEP MODE if that button is lit</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N2" href="#N2">N2</a></td>
+<td>Start <code>FA</code>, Stop <code>FC</code>, Continue <code>FB</code> and Song Position work the transport if MIDI Clock Src is Auto (G6). The steps then follow the incoming clock, so send <code>F8</code> too. On the beats Start and Continue also end step recording</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-inferred">inferred</span> (the last part)</td>
+</tr>
+<tr>
+<td><a class="rid" id="N3" href="#N3">N3</a></td>
+<td>A memory can't be <em>selected</em> by MIDI, but a sequence can be sent: one SysEx writes the sequence being edited (and stops the unit), another writes a memory. See <a href="/volca/midi-undocumented/">Undocumented MIDI</a></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N4" href="#N4">N4</a></td>
+<td>In the bass test: <code>F0 42 22 22 03 nn F7</code>, nn 00 next step, 01 previous step, 02 next inspection, 03 previous inspection. In standby 00 starts the inspection. There is no message for going to standby</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N5" href="#N5">N5</a></td>
+<td><code>F0 42 22 22 03 00 F7</code> at <code>bass.test.choose</code> picks the touch-sensor list (L7), which no key does</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N6" href="#N6">N6</a></td>
+<td><code>F0 42 22 22 03 11 05 xx F7</code> goes to step xx of inspection 5, and only works while that one is running</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N7" href="#N7">N7</a></td>
+<td>The test can't be entered by MIDI, and outside it these messages are ignored</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="open-questions">Open questions</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
+<td>Nothing here has been seen on a unit. Most worth a look: that MEMORY and MUTE only work while held, SOLO on the beats, the first note starting a recording, and FUNC+STEP 14 on the bass</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
+<td>What the beats shows and runs in its factory test, and what its five entries do differently: each passes the program its own code. The program can't be read from an update</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
+<td>Whether PLAY+REC alone, which the service manual gives at one point, opened the test on older bass firmware. In 1.02 it doesn't</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q4" href="#Q4">Q4</a></td>
+<td>Which unit the tempo-locked values of C26 and C27 count in</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q5" href="#Q5">Q5</a></td>
+<td>How long each knob's value stays on the display before the mode name returns</td>
+</tr>
+</tbody>
+</table><h2 id="pages">volca bass and volca beats pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/volca/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/volca/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>16 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/volca/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/volca/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>16 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/volca/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/volca/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>16 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><b>Menu map</b></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/volca/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/volca/volca-fm/">Korg volca fm (original)</a></td><td>a page of its own</td><td>20 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script><script type="module">import m from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";m.initialize({startOnLoad:true,securityLevel:"strict",theme:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"default"});</script></body></html>

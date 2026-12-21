@@ -1,0 +1,281 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arturia MiniBrute 2S: Hardware · jamtronix wiki</title><meta name="description" content="Arturia MiniBrute 2S: specifications, chips, memory map">
+<link rel="canonical" href="https://wiki.jamtronix.com/minibrute-2s/hardware/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Arturia MiniBrute 2S: Hardware", "url": "https://wiki.jamtronix.com/minibrute-2s/hardware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "Arturia MiniBrute 2S: specifications, chips, memory map"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/arturia/">Arturia</a> › <a href="/minibrute-2s/">MiniBrute 2S</a> › Hardware · last changed 17 Dec 2026 (f04e4b0) · <a id="report" data-title="MiniBrute 2S Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/minibrute-2s/hardware.md">GitHub</a> · <a href="/minibrute-2s/hardware/index.md">Markdown</a> · <a href="#pages">all MiniBrute 2S pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="arturia-minibrute-2s-hardware">Arturia MiniBrute 2S: hardware</h1>
+<p>No schematic or service manual was used; everything here is read from the firmware image.</p>
+<h2 id="specifications">Specifications</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="H1" href="#H1">H1</a></td>
+<td>CPU</td>
+<td>ARM Cortex-M3, STM32F103xC-class</td>
+<td><span class="t t-code">code</span> / <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H2" href="#H2">H2</a></td>
+<td>Program memory</td>
+<td>about 135.5 KB of code and constants, linked at <code>0x08004000</code>; the records used at <code>0x0803F000</code> and <code>0x0803F800</code> fit a 256 KB part</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H3" href="#H3">H3</a></td>
+<td>RAM</td>
+<td>SRAM at <code>0x20000000</code>; initial stack pointer <code>0x2000C000</code> (≈ 48 KB)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H4" href="#H4">H4</a></td>
+<td>Build</td>
+<td>release build — no debug symbols, asserts or source paths</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H5" href="#H5">H5</a></td>
+<td>Image serves</td>
+<td>both models; a strap on PC15 is read at start-up (<code>0x0800B044</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>The MCU family is inferred from the SRAM size and the set of STM32F1 peripheral base addresses referenced by the
+code (below); no part number is printed in the image.</p>
+<h2 id="chips">Chips</h2>
+<p>Peripheral blocks by the base addresses the code references (no part is named in the image).</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Part / block</th>
+<th>Role</th>
+<th>Address</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="C1" href="#C1">C1</a></td>
+<td>USB full-speed device</td>
+<td>class-compliant USB-MIDI; product ID <code>0404</code> for the 2S, <code>0405</code> for the MiniBrute 2</td>
+<td><code>0x40005C00</code> (start-up code <code>0x0800D104</code>, <code>0x0800D1A0</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C2" href="#C2">C2</a></td>
+<td>FLASH interface</td>
+<td>writes the calibration, the USB serial text and the update marker</td>
+<td><code>0x40022000</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C3" href="#C3">C3</a></td>
+<td>RCC</td>
+<td>clocks</td>
+<td><code>0x40021000</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C4" href="#C4">C4</a></td>
+<td>GPIO ports</td>
+<td>panel I/O, CS lines, the model strap</td>
+<td><code>0x40010800</code> (A), <code>0x40010C00</code> (B), <code>0x40011000</code> (C), <code>0x40011400</code> (D)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C5" href="#C5">C5</a></td>
+<td>USART1</td>
+<td>5-pin DIN MIDI</td>
+<td><code>0x40013800</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C6" href="#C6">C6</a></td>
+<td>ADC1 / ADC2 / ADC3 with DMA</td>
+<td>pads and analogue controls (set-up <code>0x0800C19C</code>)</td>
+<td><code>0x40012400</code>, <code>0x40012800</code>, <code>0x40013C00</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C7" href="#C7">C7</a></td>
+<td>key shift registers</td>
+<td>22 keys in 4 bytes, read over SPI2 (<code>0x0801BCCC</code>, <code>0x0801E678</code>)</td>
+<td>on SPI2</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C8" href="#C8">C8</a></td>
+<td>SPI1</td>
+<td>a DMA stream with its chip-select pulses on port B (set-up <code>0x0801F4B0</code>); probably the CV DAC</td>
+<td><code>0x40013000</code></td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (the DAC)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C9" href="#C9">C9</a></td>
+<td>SPI2</td>
+<td>serial flash (chip select PA8; ID bytes <code>62 06 13</code>) and the panel shift registers</td>
+<td><code>0x40003800</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C10" href="#C10">C10</a></td>
+<td>internal DAC</td>
+<td>switched off by the factory test; its use was not traced</td>
+<td><code>0x40007400</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C11" href="#C11">C11</a></td>
+<td>display</td>
+<td>four characters of 14 segments with dots, 60 segments; character table <code>0x08022E6C</code></td>
+<td>–</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="memory-map">Memory map</h2>
+<p>Flash, base <code>0x08004000</code>; <code>0x08000000</code> to <code>0x08003FFF</code> is not in the update file.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Address</th>
+<th>Contents</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="M1" href="#M1">M1</a></td>
+<td><code>0x08004000</code></td>
+<td>vector table (SP <code>0x2000C000</code>, reset <code>0x0800DD2D</code>, default handler <code>0x0800DD75</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M2" href="#M2">M2</a></td>
+<td><code>0x08010498</code> / <code>0x080102F4</code> / <code>0x08010200</code></td>
+<td>SysEx dispatch / writes / reads</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M3" href="#M3">M3</a></td>
+<td><code>0x0800ED64</code> / <code>0x0800E84C</code></td>
+<td>pattern data read / write</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M4" href="#M4">M4</a></td>
+<td><code>0x08010DBC</code></td>
+<td>receive state machine (jump table <code>0x08010DD0</code>, finalise <code>0x08010D24</code>, value table <code>0x08010D5A</code>, answer header <code>0x080115E4</code>, serialiser <code>0x08011610</code>, byte input <code>0x08011938</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M5" href="#M5">M5</a></td>
+<td><code>0x080117B4</code> / <code>0x08011784</code> / <code>0x08011814</code></td>
+<td>Identity Reply builder / header / transmit</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M6" href="#M6">M6</a></td>
+<td><code>0x0800FC54</code> / <code>0x0800FBEC</code></td>
+<td>note-in / note priority</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M7" href="#M7">M7</a></td>
+<td><code>0x0800F914</code> / <code>0x0801B8F8</code></td>
+<td>LED or group by id (table from <code>0x080229E0</code>) / single LED</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M8" href="#M8">M8</a></td>
+<td><code>0x0800A904</code></td>
+<td>settings defaults (id = byte offset)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M9" href="#M9">M9</a></td>
+<td><code>0x08006120</code></td>
+<td>flash unlock; used by <code>0x08020908</code> and <code>0x0802088C</code>, which SysEx can reach, and by <code>0x08020B3C</code> (power-on only)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M10" href="#M10">M10</a></td>
+<td><code>0x0800B84C</code></td>
+<td><code>main()</code>, with the power-on combinations at <code>0x0800BDD6</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M11" href="#M11">M11</a></td>
+<td><code>0x08023174</code> / <code>0x08023184</code> / <code>0x08023194</code></td>
+<td>step-encoder acceleration tables; the pad curves are computed (<code>0x0801DFD0</code>), not stored</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M12" href="#M12">M12</a></td>
+<td><code>0x08025478</code></td>
+<td>twelve 16-bit values <code>0x8000·2^(n/12)</code>; envelope and LFO tables follow</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M13" href="#M13">M13</a></td>
+<td><code>0x080230A8</code> (demo names <code>0x08023114</code>)</td>
+<td>label table for the display</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M14" href="#M14">M14</a></td>
+<td><code>0x080229C0</code></td>
+<td><code>Rst</code> and <code>Calb</code>, shown by the two power-on combinations</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M15" href="#M15">M15</a></td>
+<td><code>0x08025C0C</code></td>
+<td>USB device descriptor (VID/PID at <code>0x08025C14</code>, ID patched at start-up); name template <code>0x08025C24</code>; names <code>0x08022994</code> (2S), <code>0x080229AC</code> (MiniBrute 2)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M16" href="#M16">M16</a></td>
+<td><code>0x08025DD0</code> / <code>0x0802BFFE</code></td>
+<td>end of content / image checksum</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="sources">Sources</h2>
+<p>No schematic or service manual; addresses are from the firmware image. See <a href="/minibrute-2s/sources/">Sources</a>.</p><h2 id="pages">MiniBrute 2S pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/minibrute-2s/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/minibrute-2s/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/minibrute-2s/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/minibrute-2s/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/minibrute-2s/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/minibrute-2s/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/minibrute-2s/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>17 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

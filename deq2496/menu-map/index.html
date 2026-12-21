@@ -1,0 +1,1851 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Behringer DEQ2496 (Ultracurve Pro): Menu map · jamtronix wiki</title><meta name="description" content="Behringer DEQ2496 (Ultracurve Pro): every panel state and the moves between them">
+<link rel="canonical" href="https://wiki.jamtronix.com/deq2496/menu-map/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Behringer DEQ2496 (Ultracurve Pro): Menu map", "url": "https://wiki.jamtronix.com/deq2496/menu-map/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "Behringer DEQ2496 (Ultracurve Pro): every panel state and the moves between them"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/behringer/">Behringer</a> › <a href="/deq2496/">DEQ2496 (Ultracurve Pro)</a> › Menu map · last changed 17 Dec 2026 (6c283e5) · <a id="report" data-title="DEQ2496 (Ultracurve Pro) Menu map" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/deq2496/menu-map.md">GitHub</a> · <a href="/deq2496/menu-map/index.md">Markdown</a> · <a href="/data/deq2496/menu-map.json">menu map JSON</a> · <a href="#pages">all DEQ2496 (Ultracurve Pro) pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="behringer-deq2496-menu-map">Behringer DEQ2496: menu map</h1>
+<p>Every page of the front panel of a V2 unit on <strong>firmware 2.5</strong>, and what moves between them. The pages and key actions
+come from the code, checked against the manual; about two thirds of the menu pages were also seen on a unit, by screen
+dump. The map is complete for the menus, their questions and the power-on modes. Two things are not in the manual: a
+third UTILITY page, <code>MODULE LOCK</code>, and holding METER to reach the contrast setting. Every menu page but the auto-EQ can
+be opened over MIDI; the softkeys and wheels can't be worked that way.</p>
+<p>The format is explained in <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md">the template</a>; <code>python3 menumap.py route deq2496 STATE</code> prints a
+route.</p>
+<h2 id="panel">Panel</h2>
+<p>A short press acts when the key is let go; a hold acts once, after about a second, and then letting go does nothing
+[code]. In "Remote", "menu 4" is the menu-select message with that number; the complete ones are in Moves.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Control</th>
+<th>What it does</th>
+<th>Remote</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="C1" href="#C1">C1</a></td>
+<td>UPPER</td>
+<td>the upper data wheel, right of the screen: turn, press. What it does is written beside it</td>
+<td>none; the value itself can be written (<a href="/deq2496/midi-documented/">Documented MIDI</a>)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C2" href="#C2">C2</a></td>
+<td>LARGE</td>
+<td>the middle data wheel: turn, press. In a question on the screen a press means OK</td>
+<td>as UPPER</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C3" href="#C3">C3</a></td>
+<td>LOWER</td>
+<td>the lower data wheel: turn, press, hold</td>
+<td>as UPPER</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C4" href="#C4">C4</a></td>
+<td>A</td>
+<td>the upper softkey left of the screen; its label is on the screen. Short press and hold differ</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C5" href="#C5">C5</a></td>
+<td>B</td>
+<td>the lower softkey; as A</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C6" href="#C6">C6</a></td>
+<td>PAGE</td>
+<td>next page of the open menu, round and round</td>
+<td>a second select of the same menu</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026 (remote)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C7" href="#C7">C7</a></td>
+<td>GEQ</td>
+<td>opens the graphic EQ. Hold: bypass that module on or off</td>
+<td>menu 0</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026 (remote)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C8" href="#C8">C8</a></td>
+<td>PEQ</td>
+<td>opens the parametric EQ. Hold: bypass</td>
+<td>menu 1</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026 (remote)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C9" href="#C9">C9</a></td>
+<td>DEQ</td>
+<td>opens the dynamic EQ. Hold: bypass</td>
+<td>menu 2</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026 (remote)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C10" href="#C10">C10</a></td>
+<td>WIDTH</td>
+<td>opens the stereo imager. Hold: bypass</td>
+<td>menu 3</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026 (remote)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C11" href="#C11">C11</a></td>
+<td>DYN</td>
+<td>opens the compressor/expander and the limiter. Hold: bypass</td>
+<td>menu 4</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026 (remote)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C12" href="#C12">C12</a></td>
+<td>FBD</td>
+<td>opens the feedback filters. Hold does nothing</td>
+<td>menu 6</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026 (remote)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C13" href="#C13">C13</a></td>
+<td>I/O</td>
+<td>opens the inputs and outputs. Hold does nothing</td>
+<td>menu 5</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026 (remote)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C14" href="#C14">C14</a></td>
+<td>BYPASS</td>
+<td>opens the bypass page; the press itself bypasses nothing. Hold: relay bypass of both sides, at once</td>
+<td>menu 7 (the page only)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026 (remote)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C15" href="#C15">C15</a></td>
+<td>UTILITY</td>
+<td>opens the setup pages. Hold: lock or unlock the panel</td>
+<td>menu 8 (no lock)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026 (remote)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C16" href="#C16">C16</a></td>
+<td>RTA</td>
+<td>opens the analyser, and from it the auto-EQ. Hold does nothing</td>
+<td>menu 9</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026 (remote)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C17" href="#C17">C17</a></td>
+<td>COMPARE</td>
+<td>swaps the edited and the stored settings (M70)</td>
+<td>menu 10: acts at once; not tried</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C18" href="#C18">C18</a></td>
+<td>MEMORY</td>
+<td>opens the presets. Hold does nothing</td>
+<td>menu 11</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026 (remote)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C19" href="#C19">C19</a></td>
+<td>METER</td>
+<td>opens the level meters. <strong>Hold: opens UTILITY page 1 with the cursor on CONTRAST</strong>, a way back when the screen can't be read; not in the manual</td>
+<td>menu 12 (no hold)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the hold); <span class="t t-measured">measured</span> 15 Dec 2026 (remote)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="overview">Overview</h2>
+<pre class="mermaid">stateDiagram-v2
+    off --&gt; menu_geq: power on
+    menu_geq --&gt; menu_peq: PEQ
+    menu_geq --&gt; menu_deq: DEQ
+    menu_geq --&gt; menu_width: WIDTH
+    menu_geq --&gt; menu_dyn: DYN
+    menu_dyn --&gt; menu_limiter: LIMIT MENU
+    menu_limiter --&gt; menu_dyn: DYN MENU or PAGE
+    menu_geq --&gt; menu_fbd: FBD
+    menu_geq --&gt; menu_io: I/O
+    menu_geq --&gt; menu_bypass: BYPASS
+    menu_geq --&gt; menu_util: UTILITY
+    menu_util --&gt; entry_password: first use of MODULE LOCK
+    menu_geq --&gt; menu_rta: RTA
+    menu_rta --&gt; menu_aeq: AUTO EQ
+    menu_aeq --&gt; menu_rta: DONE
+    menu_geq --&gt; menu_memory: MEMORY
+    menu_memory --&gt; dialog: store, recall, unprotect
+    dialog --&gt; menu_memory: CANCEL or OK
+    dialog --&gt; entry_preset_name: OK to overwrite
+    menu_memory --&gt; entry_preset_name: STORE PRESET
+    menu_geq --&gt; menu_meter: METER
+    menu_geq --&gt; compare: COMPARE
+    menu_geq --&gt; panel_locked: hold UTILITY
+    off --&gt; clear_presets: COMPARE and MEMORY
+    off --&gt; logo_editor: PAGE
+    off --&gt; factory_test: GEQ, PEQ and DEQ
+    off --&gt; audio_tests: WIDTH, FBD and DYN
+    factory_test --&gt; audio_tests: all passed
+    audio_tests --&gt; clear_presets: DONE
+</pre>
+<p>The diagram starts every menu from GEQ to stay readable: any menu key works from any menu. The boot loader's update
+mode is left out.</p>
+<h2 id="states">States</h2>
+<p><code>menu.geq</code> stands as home because the unit starts there after its settings are erased. <strong>Otherwise it starts on the menu
+last used</strong> [code]. A menu opens on the page it last showed, not on page 1 [code; measured 17 Dec 2026]. The screen's top left corner shows the menu's name in a black box with its page tabs underneath, the
+open one black with its number, the others grey. Most texts quoted are softkey and wheel labels. In stereo link A does
+nothing on GEQ, PEQ, DEQ, DYN and FBD; in dual mono it picks the side shown [documented; code].</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>State</th>
+<th>You see</th>
+<th>Path</th>
+<th>Set here</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="S1" href="#S1">S1</a></td>
+<td><code>menu.geq</code></td>
+<td><code>GEQ</code>, tab 1; 31 faders; <code>FREQ:</code>, <code>GAIN:</code>, <code>BW/OCT</code>; <code>RESET GEQ</code></td>
+<td>(home)</td>
+<td>UPPER: band; LARGE: gain; LOWER: bandwidth, or after a press of LOWER a low or high shelf. <strong>Press UPPER for <code>FULL</code>: LARGE then moves the whole curve</strong> (not in the manual). B: band to 0; hold B: all to 0; <code>ACCEPT VALUES</code> on B means a new bandwidth or shelf can be <strong>heard but isn't kept yet</strong>: B or LARGE press keeps it, and leaving the page, by hand or by a remote select, drops it</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026 (the screen)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S2" href="#S2">S2</a></td>
+<td><code>menu.peq.curve</code></td>
+<td><code>PEQ</code>, tab 1 of 2; the curve; <code>PEQ NO</code> and the filter's number on B</td>
+<td>PEQ, PAGE to page</td>
+<td>UPPER: frequency; LARGE: gain; LOWER: bandwidth or type. B or LARGE press: next filter; hold B: that filter flat</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026 (the screen)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S3" href="#S3">S3</a></td>
+<td><code>menu.peq.list</code></td>
+<td><code>PEQ</code>, tab 2 of 2; a table of ten filters, <code>NO.</code> <code>MODE</code> <code>FREQ(Hz)</code> <code>BW(OCT)</code> <code>GAIN(dB)</code>; <code>VALUE:</code>; <code>RESET PEQ</code></td>
+<td>PEQ, PAGE to page</td>
+<td>UPPER: column; LOWER: row; LARGE: value; LARGE press on <code>MODE</code>: PARAM or OFF. B: that filter's gain to 0; hold B: all PARAM filters. Filters used by FBD can't be changed here</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026 (the screen)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S4" href="#S4">S4</a></td>
+<td><code>menu.deq.threshold</code></td>
+<td><code>DEQ</code>, tab 1 of 3; <code>M-GAIN:</code> <code>THRESHOLD:</code> <code>RATIO:</code></td>
+<td>DEQ, PAGE to page</td>
+<td>the three, top to bottom, with UPPER, LARGE, LOWER (a press switches coarse and fine). B: which of the 3 filters; hold B: reset it</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026 (the screen)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S5" href="#S5">S5</a></td>
+<td><code>menu.deq.timing</code></td>
+<td><code>DEQ</code>, tab 2 of 3; <code>ATTACK(ms):</code> <code>THRESHOLD:</code> <code>RELEASE(ms):</code></td>
+<td>DEQ, PAGE to page</td>
+<td>as the labels; B as on page 1</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026 (the screen)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S6" href="#S6">S6</a></td>
+<td><code>menu.deq.filter</code></td>
+<td><code>DEQ</code>, tab 3 of 3; <code>MODE:</code> <code>FREQUENCY:</code> <code>BW(OCT.):</code>; the last only for a band-pass</td>
+<td>DEQ, PAGE to page</td>
+<td>as the labels; B as on page 1</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 17 Dec 2026 (the screen)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S7" href="#S7">S7</a></td>
+<td><code>menu.width.image</code></td>
+<td><code>WIDTH</code>, tab 1 of 2; the fan diagram; <code>ASYMMETRY:</code> <code>STEREOWIDTH:</code> <code>ROTATION:</code></td>
+<td>WIDTH, PAGE to page</td>
+<td>as the labels. <code>RESET WIDTH</code>: <strong>hold</strong> B; a short press does nothing</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026 (the screen)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S8" href="#S8">S8</a></td>
+<td><code>menu.width.shuffle</code></td>
+<td><code>WIDTH</code>, tab 2 of 2; <code>BASS TRIM:</code> <code>FREQUENCY:</code> <code>SHUFFLE:</code></td>
+<td>WIDTH, PAGE to page</td>
+<td>as the labels; B as on page 1</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026 (the screen)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S9" href="#S9">S9</a></td>
+<td><code>menu.dyn.curve</code></td>
+<td><code>DYN</code>, tab 1 of 2; <code>GAIN:</code> <code>THRESHOLD:</code> <code>RATIO:</code>; <code>EXPA.</code> <code>COMP.</code></td>
+<td>DYN, PAGE to page</td>
+<td>as the labels; B: expander or compressor; hold B: reset</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026 (the screen)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S10" href="#S10">S10</a></td>
+<td><code>menu.dyn.timing</code></td>
+<td><code>DYN</code>, tab 2 of 2; <code>ATTACK[ms]:</code> <code>KNEE[ΔdB]:</code> <code>RELEASE[ms]:</code>; <code>LIMIT MENU</code></td>
+<td>DYN, PAGE to page</td>
+<td>as the labels (knee: compressor only); hold B: reset</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026 (the screen)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S11" href="#S11">S11</a></td>
+<td><code>menu.limiter</code></td>
+<td><code>DYN</code>, one wide tab reading <code>LIMIT</code>; <code>HOLD[ms]:</code> <code>THRESHOLD:</code> <code>RELEASE[ms]:</code>; <code>DYN MENU</code></td>
+<td>DYN, PAGE to page, B</td>
+<td>the peak limiter: as the labels, threshold 0 to −24 dB; hold B: reset. The unit counts it as page 3 of DYN</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 17 Dec 2026 (the screen)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S12" href="#S12">S12</a></td>
+<td><code>menu.fbd.curve</code></td>
+<td><code>FBD</code>, tab 1 of 3; the curve; <code>FBD NO</code> and a number on B</td>
+<td>FBD, PAGE to page</td>
+<td>one feedback filter: as <code>menu.peq.curve</code>. Opens only if a filter is set to AUTO or SNGL</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S13" href="#S13">S13</a></td>
+<td><code>menu.fbd.list</code></td>
+<td><code>FBD</code>, tab 2 of 3; the same ten filters as PEQ page 2; <code>RESET FBD</code>, or <code>LOCK</code> / <code>UNLOCK</code> on a SNGL filter</td>
+<td>FBD, PAGE to page</td>
+<td>UPPER: column; LOWER: row; LARGE: value; on <code>MODE</code>: AUTO, SNGL or OFF. B: reset an AUTO filter, lock or unlock a SNGL one; hold B: reset all feedback filters</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026 (the screen)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S14" href="#S14">S14</a></td>
+<td><code>menu.fbd.detection</code></td>
+<td><code>FBD</code>, tab 3 of 3; the table; <code>SENS:</code> <code>THRESHOLD:</code> <code>MAX. DEPTH:</code>; <code>LEARN MODE</code>, <code>RUN</code> <code>STOP</code></td>
+<td>FBD, PAGE to page</td>
+<td>as the labels. A: start or stop learning (H9); B: let the filters hunt, or stop them; hold B: reset the AUTO filters (by the code, the unlocked SNGL ones too)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026 (the screen)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S15" href="#S15">S15</a></td>
+<td><code>menu.io.input</code></td>
+<td><code>I/O</code>, tab 1 of 4; <code>SELECT INPUT</code> under a signal diagram; <code>SAMPLERATE:</code> <code>CLOCK:</code> <code>NOISE-GAIN:</code></td>
+<td>I/O, PAGE to page</td>
+<td>LARGE: main, pink noise, digital XLR or optical; UPPER: internal clock; LOWER: noise level. A changed input or clock waits for B (<code>ACCEPT SOURCE</code>, <code>ACCEPT S.RATE</code>), or a press of LARGE or UPPER; leaving the page drops it</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026 (the screen)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S16" href="#S16">S16</a></td>
+<td><code>menu.io.aux-digital-out</code></td>
+<td><code>I/O</code>, tab 2 of 4; <code>SELECT AUX/DIG. OUT</code>; <code>DITHER</code>; <code>S/PDIF</code> <code>AES3</code>; <code>NOISE SHAPER</code></td>
+<td>I/O, PAGE to page</td>
+<td>LARGE: where in the chain the aux and digital outputs take their signal; UPPER: dither; A: format; B: noise shaper</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026 (the screen)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S17" href="#S17">S17</a></td>
+<td><code>menu.io.rta-input</code></td>
+<td><code>I/O</code>, tab 3 of 4; <code>SELECT RTA INPUT</code></td>
+<td>I/O, PAGE to page</td>
+<td>LARGE: what the analyser listens to; A: left, right or both, or on the RTA/MIC input line or mic. B: <strong>+15 V phantom power</strong>, mic only</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 17 Dec 2026 (the screen)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S18" href="#S18">S18</a></td>
+<td><code>menu.io.delay</code></td>
+<td><code>I/O</code>, tab 4 of 4; <code>DIGITAL DELAY</code>; <code>DELAY LEFT:</code> <code>DELAY RIGHT:</code></td>
+<td>I/O, PAGE to page</td>
+<td>LARGE: delay; UPPER: ms, feet or metres; LOWER: air temperature (feet and metres only). A: side (hold: both), whatever the channel mode; B: main or aux outputs; hold B: delays to 0</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 17 Dec 2026 (the screen)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S19" href="#S19">S19</a></td>
+<td><code>menu.bypass</code></td>
+<td><code>BYP</code>, tab 1; the chain <code>GEQ</code> <code>PEQ</code> <code>DEQ</code> <code>DYN</code> <code>WIDTH</code> <code>LIMIT</code>, a bypassed one crossed out; <code>BYPASS ALL</code> twice</td>
+<td>BYPASS</td>
+<td>LARGE or LOWER: module; B or LARGE press: bypass it; hold B: clear all six. Press UPPER or LOWER: relay bypass (in dual mono, left and right)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026 (the screen)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S20" href="#S20">S20</a></td>
+<td><code>menu.util.general</code></td>
+<td><code>UTIL</code>, tab 1 of 3; <code>GENERAL SETUP</code> and the firmware version</td>
+<td>UTILITY, PAGE to page</td>
+<td>UPPER or LOWER: row; LARGE: value. Contrast, channel mode (needs B, <code>ACCEPT MODE</code>; dropped on leaving), GEQ mode, EQ gain offset, RTA noise correction, message boxes, RTA/MIC input and its levels</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026 (seen on the unit)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S21" href="#S21">S21</a></td>
+<td><code>menu.util.midi</code></td>
+<td><code>UTIL</code>, tab 2 of 3; <code>MIDI SETUP</code>; <code>DUMP EDIT</code>, <code>DUMP ALL</code></td>
+<td>UTILITY, PAGE to page</td>
+<td>UPPER or LOWER: row; LARGE: value. MIDI on, channel, send and receive switches, CC mode. A: send the edit buffer; B: send all presets. With MIDI off the other rows are hidden</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026 (the screen)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S22" href="#S22">S22</a></td>
+<td><code>menu.util.module-lock</code></td>
+<td><code>UTIL</code>, tab 3 of 3; <code>MODULE LOCK</code></td>
+<td>UTILITY, PAGE to page</td>
+<td><strong>not in the manual.</strong> Any wheel: one of GEQ, PEQ, DEQ, DYN, WIDTH, FBD, I/O; B or LARGE press: lock or unlock it; A: all of them. Asks for a password first (M66)</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 17 Dec 2026 (the screen)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S23" href="#S23">S23</a></td>
+<td><code>entry.password</code></td>
+<td>the character screen of <code>entry.preset-name</code> with <code>PASSWORD:</code>; <code>ENTER NEW PASSWORD</code> if nothing is locked, else <code>ENTER PASSWORD</code></td>
+<td>UTILITY, PAGE to page, A</td>
+<td>16 characters, entered as a preset name</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S24" href="#S24">S24</a></td>
+<td><code>menu.rta.main</code></td>
+<td><code>RTA</code>, tab 1 of 3; the graph; <code>MAX:</code> <code>LEVEL:</code> or <code>PEAKH:</code> <code>RANGE:</code>; <code>AUTO EQ</code></td>
+<td>RTA, PAGE to page</td>
+<td>UPPER: top of the scale (press: automatic); LARGE: band to read; LOWER: range. A: source; hold A: left, right or both. Hold B: clear the peaks</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026 (the screen)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S25" href="#S25">S25</a></td>
+<td><code>menu.rta.rate-peak</code></td>
+<td><code>RTA</code>, tab 2 of 3; <code>RATE:</code> on A, <code>PEAK:</code> on B</td>
+<td>RTA, PAGE to page</td>
+<td>A: how fast it moves; B: peak hold time; the wheels as on page 1</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 17 Dec 2026 (the screen)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S26" href="#S26">S26</a></td>
+<td><code>menu.rta.full-screen</code></td>
+<td>the graph alone, edge to edge: no menu name, no tab, no softkey labels</td>
+<td>RTA, PAGE to page</td>
+<td>A, B, UPPER and LOWER work as on page 2, unlabelled; LARGE does nothing</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026 (the screen)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S27" href="#S27">S27</a></td>
+<td><code>menu.aeq.target</code></td>
+<td>box <code>AEQ</code>, tab 1, otherwise like GEQ; for a moment <code>EDIT TARGET CURVE AND PRESS 'PAGE'</code></td>
+<td>RTA, PAGE to page, B</td>
+<td>the curve the auto-EQ aims at: UPPER: band; LARGE: gain; LARGE press: leave the band out; B: reset</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S28" href="#S28">S28</a></td>
+<td><code>menu.aeq.measure</code></td>
+<td>box <code>AEQ</code>, tab 2; <code>START/STOP AUTOEQ</code> on A, <code>ROOM CORR.</code> on B; <code>MAX:</code> <code>NOISE-GAIN:</code> and the speed</td>
+<td>RTA, PAGE to page, B, PAGE</td>
+<td>as the labels; A starts and stops (H8)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S29" href="#S29">S29</a></td>
+<td><code>menu.aeq.limits</code></td>
+<td>box <code>AEQ</code>, tab 3; START/STOP on A, <code>DONE</code> on B; <code>ΔMAX:</code> <code>NOISE-GAIN:</code> <code>MAX. SPAN:</code></td>
+<td>RTA, PAGE to page, B, PAGE x2</td>
+<td>as the labels; <strong>B keeps the result</strong></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S30" href="#S30">S30</a></td>
+<td><code>menu.memory.presets</code></td>
+<td><code>MEM</code>, tab 1 of 2; <code>NO.</code> <code>TITLE</code>; <code>STORE PRESET</code>, <code>RECALL PRESET</code>, <code>PROTEC ON/OFF</code>. Preset 0 is <code>INITIAL DATA</code>, <code>READONLY</code></td>
+<td>MEMORY, PAGE to page</td>
+<td>LARGE: preset 0–64; UPPER or LOWER press: one up or down; hold LOWER: protect it</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026 (the screen)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S31" href="#S31">S31</a></td>
+<td><code>menu.memory.modules</code></td>
+<td><code>MEM</code>, tab 2 of 2; <code>MODULE ONLY</code> up the side; <code>STORE MODULE</code>, <code>RECALL MODULE</code></td>
+<td>MEMORY, PAGE to page</td>
+<td>LARGE: preset; LOWER: GEQ, PEQ, DEQ, WIDTH, DYN or I/O, already the one you came from; UPPER, for GEQ: recall replaces (<code>COPY</code>), adds to or subtracts from the present curve</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026 (the screen)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S32" href="#S32">S32</a></td>
+<td><code>entry.preset-name</code></td>
+<td>the title under a cursor, rows of characters, <code>OVR</code> or <code>INS</code>; <code>CANCEL</code> on A, <code>OK</code> on B</td>
+<td>MEMORY, PAGE to page, A</td>
+<td>16 characters. UPPER: row; LARGE: character, press to enter it; LOWER: position, press to delete, hold to erase all; PAGE: overwrite or insert</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S33" href="#S33">S33</a></td>
+<td><code>menu.meter.level</code></td>
+<td><code>METER</code>, tab 1 of 3; <code>PEAK/RMS METER</code>; two bars, −80 to 0</td>
+<td>METER, PAGE to page</td>
+<td>A: input, output or digital output; B: clear the peaks</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026 (the screen)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S34" href="#S34">S34</a></td>
+<td><code>menu.meter.spl</code></td>
+<td><code>METER</code>, tab 2 of 3; <code>SPL-METER (SOURCE: RTA/MIC IN)</code>; one bar, 40 to 120</td>
+<td>METER, PAGE to page</td>
+<td>A: weighting A, C or off; B: clear the peak</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026 (the screen)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S35" href="#S35">S35</a></td>
+<td><code>menu.meter.vu</code></td>
+<td><code>METER</code>, tab 3 of 3; two VU needles</td>
+<td>METER, PAGE to page</td>
+<td>A: input, output or digital output</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 17 Dec 2026 (the screen)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S36" href="#S36">S36</a></td>
+<td><code>dialog.recall-preset</code></td>
+<td><code>RECALL ALL DATA?</code>; A is <code>CANCEL</code>, B is <code>OK</code>, here and in the four below</td>
+<td>MEMORY, PAGE to page, B</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S37" href="#S37">S37</a></td>
+<td><code>dialog.overwrite-preset</code></td>
+<td><code>OVERWRITE PRESET?</code></td>
+<td>MEMORY, PAGE to page, A</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S38" href="#S38">S38</a></td>
+<td><code>dialog.unprotect-preset</code></td>
+<td><code>UNLOCK PRESET?</code></td>
+<td>MEMORY, PAGE to page, hold LOWER</td>
+<td>nothing</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S39" href="#S39">S39</a></td>
+<td><code>dialog.store-module</code></td>
+<td><code>STORE MODULE DATA?</code></td>
+<td>MEMORY, PAGE to page, A</td>
+<td>nothing</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S40" href="#S40">S40</a></td>
+<td><code>dialog.recall-module</code></td>
+<td><code>RECALL MODULE DATA?</code>, or <code>RECALL LEFT MODULE AND COPY TO RIGHT CHANNEL?</code> from a dual-mono preset into stereo link</td>
+<td>MEMORY, PAGE to page, B</td>
+<td>nothing</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S41" href="#S41">S41</a></td>
+<td><code>compare</code></td>
+<td>the page it was pressed on, with the other settings in it; for a moment <code>COMPARE ON (MODULE)</code> or <code>(ALL)</code>. Every other key and wheel answers <code>COMPARE ACTIVE!</code></td>
+<td>COMPARE</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S42" href="#S42">S42</a></td>
+<td><code>panel-locked</code></td>
+<td>the page it was locked on; <code>PANEL LOCKED!</code>, then <code>PANEL LOCK ACTIVE!</code> at every key and wheel</td>
+<td>hold UTILITY</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S43" href="#S43">S43</a></td>
+<td><code>firmware-update</code></td>
+<td>the boot loader's update screen; identifies itself over MIDI as <code>DEQ2496V2 BOOTLOAD</code></td>
+<td>power-on: UTILITY</td>
+<td>waits for an update file</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/Malvineous/behringerctl/blob/master/doc/behringer-deq2496.md">Malvineous</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S44" href="#S44">S44</a></td>
+<td><code>logo-editor</code></td>
+<td>a picture with a blinking brush, no text</td>
+<td>power-on: PAGE</td>
+<td>UPPER, LARGE: brush width; LOWER: its height (LARGE changes both); the module keys move it; hold A to draw, B to erase, PAGE as well to fill or clear all; hold COMPARE: Behringer's logo (<a href="/deq2496/boot-and-firmware/">K6</a>)</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026 (opened)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S45" href="#S45">S45</a></td>
+<td><code>factory-test</code></td>
+<td><code>ADJUST VR1</code>, then <code>CHECK THE LEDS</code>, <code>CHECK ALL BUTTONS/KNOBS</code>, the wheels and the self-tests</td>
+<td>power-on: GEQ+PEQ+DEQ</td>
+<td>nothing. B goes on from the first two and the last; the button test wants every key, the wheel test every wheel turned fully both ways (<a href="/deq2496/boot-and-firmware/">K4</a>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S46" href="#S46">S46</a></td>
+<td><code>audio-tests</code></td>
+<td>nine numbered tests; <code>PREV</code> on A, <code>NEXT</code> on B, <code>DONE</code> at the ninth</td>
+<td>power-on: WIDTH+FBD+DYN</td>
+<td>nothing (<a href="/deq2496/boot-and-firmware/">K5</a>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S47" href="#S47">S47</a></td>
+<td><code>clear-presets</code></td>
+<td><code>CLEAR ALL PRESETS, ARE YOU SURE?</code></td>
+<td>power-on: COMPARE+MEMORY</td>
+<td>nothing</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="moves">Moves</h2>
+<p>A menu key opens the page last used in that menu. The unit has no EXIT key: any menu key leaves any menu page. "Remote"
+gives whole messages for a unit in stereo link; in dual mono the byte after the module number is <code>00</code> instead of <code>01</code>.
+<code>remote: set page</code> rows have no key of their own; "When" says how to do it by hand. They change the screen only while
+that menu is open, otherwise they choose the page it will open on [code].</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>From</th>
+<th>Do</th>
+<th>To</th>
+<th>When</th>
+<th>Remote</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="M1" href="#M1">M1</a></td>
+<td><code>off</code></td>
+<td>power-on</td>
+<td><code>menu.*</code></td>
+<td>the menu and page open at the last automatic save (a few seconds after a change); RTA if that was auto-EQ; GEQ if the settings were erased. MEMORY seems always to open at page 1</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M2" href="#M2">M2</a></td>
+<td><code>menu.*</code></td>
+<td>GEQ</td>
+<td><code>menu.geq</code></td>
+<td>one page only: a second press does nothing</td>
+<td><code>F0 00 20 32 7F 12 22 7F 01 00 01 00 F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="M3" href="#M3">M3</a></td>
+<td><code>menu.*</code></td>
+<td>PEQ</td>
+<td><code>menu.peq.*</code></td>
+<td>page 1 gives way to page 2 if no filter is PARAM, with <code>NO PEQ IS SET TO PARAM!</code></td>
+<td><code>F0 00 20 32 7F 12 22 7F 01 00 01 01 F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="M4" href="#M4">M4</a></td>
+<td><code>menu.*</code></td>
+<td>DEQ</td>
+<td><code>menu.deq.*</code></td>
+<td></td>
+<td><code>F0 00 20 32 7F 12 22 7F 01 00 01 02 F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="M5" href="#M5">M5</a></td>
+<td><code>menu.*</code></td>
+<td>WIDTH</td>
+<td><code>menu.width.*</code></td>
+<td>in dual mono it opens with <code>NOT ACTIVE IN DUAL MONO MODE!</code></td>
+<td><code>F0 00 20 32 7F 12 22 7F 01 00 01 03 F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="M6" href="#M6">M6</a></td>
+<td><code>menu.*</code></td>
+<td>DYN</td>
+<td><code>menu.dyn.*</code></td>
+<td>the limiter if that was the last DYN page</td>
+<td><code>F0 00 20 32 7F 12 22 7F 01 00 01 04 F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="M7" href="#M7">M7</a></td>
+<td><code>menu.*</code></td>
+<td>FBD</td>
+<td><code>menu.fbd.*</code></td>
+<td>page 1 gives way to page 2 if no filter is AUTO or SNGL, with <code>NO PEQ IS SET TO FBD-MODE!</code></td>
+<td><code>F0 00 20 32 7F 12 22 7F 01 00 01 06 F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="M8" href="#M8">M8</a></td>
+<td><code>menu.*</code></td>
+<td>I/O</td>
+<td><code>menu.io.*</code></td>
+<td></td>
+<td><code>F0 00 20 32 7F 12 22 7F 01 00 01 05 F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="M9" href="#M9">M9</a></td>
+<td><code>menu.*</code></td>
+<td>BYPASS</td>
+<td><code>menu.bypass</code></td>
+<td>one page only</td>
+<td><code>F0 00 20 32 7F 12 22 7F 01 00 01 07 F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="M10" href="#M10">M10</a></td>
+<td><code>menu.*</code></td>
+<td>UTILITY</td>
+<td><code>menu.util.*</code></td>
+<td>page 3 if it was left at the password screen</td>
+<td><code>F0 00 20 32 7F 12 22 7F 01 00 01 08 F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="M11" href="#M11">M11</a></td>
+<td><code>menu.*</code></td>
+<td>RTA</td>
+<td><code>menu.rta.*</code></td>
+<td></td>
+<td><code>F0 00 20 32 7F 12 22 7F 01 00 01 09 F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="M12" href="#M12">M12</a></td>
+<td><code>menu.*</code></td>
+<td>MEMORY</td>
+<td><code>menu.memory.*</code></td>
+<td>page 1 after a name was being entered</td>
+<td><code>F0 00 20 32 7F 12 22 7F 01 00 01 0B F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="M13" href="#M13">M13</a></td>
+<td><code>menu.*</code></td>
+<td>METER</td>
+<td><code>menu.meter.*</code></td>
+<td></td>
+<td><code>F0 00 20 32 7F 12 22 7F 01 00 01 0C F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="M14" href="#M14">M14</a></td>
+<td><code>menu.peq.*</code>, <code>menu.deq.*</code>, <code>menu.width.*</code>, <code>menu.dyn.*</code>, <code>menu.fbd.*</code>, <code>menu.io.*</code>, <code>menu.util.*</code>, <code>menu.rta.*</code>, <code>menu.memory.*</code>, <code>menu.meter.*</code></td>
+<td>PAGE</td>
+<td>next, wraps</td>
+<td>the menu's own key does the same. PEQ and FBD skip page 1 as in M3 and M7</td>
+<td>a second select of the open menu (M3–M13)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026 (remote)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M15" href="#M15">M15</a></td>
+<td><code>menu.dyn.timing</code></td>
+<td>B</td>
+<td><code>menu.limiter</code></td>
+<td><code>LIMIT MENU</code></td>
+<td>none; or M32</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M16" href="#M16">M16</a></td>
+<td><code>menu.limiter</code></td>
+<td>B</td>
+<td><code>menu.dyn.curve</code></td>
+<td><code>DYN MENU</code>. PAGE and DYN do the same</td>
+<td>none; or M30</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M17" href="#M17">M17</a></td>
+<td><code>menu.rta.main</code></td>
+<td>B</td>
+<td><code>menu.aeq.target</code></td>
+<td><code>AUTO EQ</code>. Takes a copy of the GEQ first</td>
+<td>none; menu 13 opens the page <strong>without that copy</strong> (N9)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M18" href="#M18">M18</a></td>
+<td><code>menu.aeq.target</code></td>
+<td>PAGE</td>
+<td><code>menu.aeq.measure</code></td>
+<td><strong>pink noise replaces the programme at once</strong>, before A is pressed, and the analyser listens to the RTA/MIC input (H8)</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M19" href="#M19">M19</a></td>
+<td><code>menu.aeq.measure</code></td>
+<td>PAGE</td>
+<td><code>menu.aeq.limits</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M20" href="#M20">M20</a></td>
+<td><code>menu.aeq.limits</code></td>
+<td>PAGE</td>
+<td><code>menu.aeq.measure</code></td>
+<td>the target page comes back only by leaving and starting again</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M21" href="#M21">M21</a></td>
+<td><code>menu.aeq.measure</code>, <code>menu.aeq.limits</code></td>
+<td>A</td>
+<td>same</td>
+<td>starts or stops the measurement (H8)</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M22" href="#M22">M22</a></td>
+<td><code>menu.aeq.limits</code></td>
+<td>B</td>
+<td><code>menu.rta.*</code></td>
+<td><code>DONE</code>: the new GEQ curve stays. Leaving by any menu key puts the old GEQ back; hold METER does not (H17)</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M23" href="#M23">M23</a></td>
+<td><code>menu.peq.*</code></td>
+<td>remote: set page 1</td>
+<td><code>menu.peq.curve</code></td>
+<td>by hand: PAGE until tab 1 is black; needs a filter in PARAM</td>
+<td><code>F0 00 20 32 7F 12 22 01 01 00 01 01 F7</code></td>
+<td><span class="t t-documented">documented</span> (the value); <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 17 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="M24" href="#M24">M24</a></td>
+<td><code>menu.peq.*</code></td>
+<td>remote: set page 2</td>
+<td><code>menu.peq.list</code></td>
+<td>by hand: PAGE until tab 2 is black</td>
+<td><code>F0 00 20 32 7F 12 22 01 01 00 01 02 F7</code></td>
+<td><span class="t t-documented">documented</span> (the value); <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 17 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="M25" href="#M25">M25</a></td>
+<td><code>menu.deq.*</code></td>
+<td>remote: set page 1</td>
+<td><code>menu.deq.threshold</code></td>
+<td>by hand: PAGE until tab 1 is black</td>
+<td><code>F0 00 20 32 7F 12 22 02 01 00 01 01 F7</code></td>
+<td><span class="t t-documented">documented</span> (the value); <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 17 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="M26" href="#M26">M26</a></td>
+<td><code>menu.deq.*</code></td>
+<td>remote: set page 2</td>
+<td><code>menu.deq.timing</code></td>
+<td>by hand: PAGE until tab 2 is black</td>
+<td><code>F0 00 20 32 7F 12 22 02 01 00 01 02 F7</code></td>
+<td><span class="t t-documented">documented</span> (the value); <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 17 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="M27" href="#M27">M27</a></td>
+<td><code>menu.deq.*</code></td>
+<td>remote: set page 3</td>
+<td><code>menu.deq.filter</code></td>
+<td>by hand: PAGE until tab 3 is black</td>
+<td><code>F0 00 20 32 7F 12 22 02 01 00 01 03 F7</code></td>
+<td><span class="t t-documented">documented</span> (the value); <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 17 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="M28" href="#M28">M28</a></td>
+<td><code>menu.width.*</code></td>
+<td>remote: set page 1</td>
+<td><code>menu.width.image</code></td>
+<td>by hand: PAGE until tab 1 is black</td>
+<td><code>F0 00 20 32 7F 12 22 03 01 00 01 01 F7</code></td>
+<td><span class="t t-documented">documented</span> (the value); <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 17 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="M29" href="#M29">M29</a></td>
+<td><code>menu.width.*</code></td>
+<td>remote: set page 2</td>
+<td><code>menu.width.shuffle</code></td>
+<td>by hand: PAGE until tab 2 is black</td>
+<td><code>F0 00 20 32 7F 12 22 03 01 00 01 02 F7</code></td>
+<td><span class="t t-documented">documented</span> (the value); <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 17 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="M30" href="#M30">M30</a></td>
+<td><code>menu.dyn.*</code>, <code>menu.limiter</code></td>
+<td>remote: set page 1</td>
+<td><code>menu.dyn.curve</code></td>
+<td>by hand: PAGE until tab 1 is black</td>
+<td><code>F0 00 20 32 7F 12 22 04 01 00 01 01 F7</code></td>
+<td><span class="t t-documented">documented</span> (the value); <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 17 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="M31" href="#M31">M31</a></td>
+<td><code>menu.dyn.*</code>, <code>menu.limiter</code></td>
+<td>remote: set page 2</td>
+<td><code>menu.dyn.timing</code></td>
+<td>by hand: PAGE until tab 2 is black</td>
+<td><code>F0 00 20 32 7F 12 22 04 01 00 01 02 F7</code></td>
+<td><span class="t t-documented">documented</span> (the value); <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 17 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="M32" href="#M32">M32</a></td>
+<td><code>menu.dyn.*</code>, <code>menu.limiter</code></td>
+<td>remote: set page 3</td>
+<td><code>menu.limiter</code></td>
+<td>by hand: PAGE to tab 2, B</td>
+<td><code>F0 00 20 32 7F 12 22 04 01 00 01 03 F7</code></td>
+<td><span class="t t-documented">documented</span> (the value); <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 17 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="M33" href="#M33">M33</a></td>
+<td><code>menu.fbd.*</code></td>
+<td>remote: set page 1</td>
+<td><code>menu.fbd.curve</code></td>
+<td>by hand: PAGE until tab 1 is black. Needs a filter in AUTO or SNGL; without one, <code>NO PEQ IS SET TO FBD-MODE!</code> shows and page 2 opens</td>
+<td><code>F0 00 20 32 7F 12 22 06 01 00 01 01 F7</code></td>
+<td><span class="t t-documented">documented</span> (the value); <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 17 Dec 2026 (without one)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M34" href="#M34">M34</a></td>
+<td><code>menu.fbd.*</code></td>
+<td>remote: set page 2</td>
+<td><code>menu.fbd.list</code></td>
+<td>by hand: PAGE until tab 2 is black</td>
+<td><code>F0 00 20 32 7F 12 22 06 01 00 01 02 F7</code></td>
+<td><span class="t t-documented">documented</span> (the value); <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 17 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="M35" href="#M35">M35</a></td>
+<td><code>menu.fbd.*</code></td>
+<td>remote: set page 3</td>
+<td><code>menu.fbd.detection</code></td>
+<td>by hand: PAGE until tab 3 is black</td>
+<td><code>F0 00 20 32 7F 12 22 06 01 00 01 03 F7</code></td>
+<td><span class="t t-documented">documented</span> (the value); <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 17 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="M36" href="#M36">M36</a></td>
+<td><code>menu.io.*</code></td>
+<td>remote: set page 1</td>
+<td><code>menu.io.input</code></td>
+<td>by hand: PAGE until tab 1 is black</td>
+<td><code>F0 00 20 32 7F 12 22 05 01 00 01 01 F7</code></td>
+<td><span class="t t-documented">documented</span> (the value); <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 17 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="M37" href="#M37">M37</a></td>
+<td><code>menu.io.*</code></td>
+<td>remote: set page 2</td>
+<td><code>menu.io.aux-digital-out</code></td>
+<td>by hand: PAGE until tab 2 is black</td>
+<td><code>F0 00 20 32 7F 12 22 05 01 00 01 02 F7</code></td>
+<td><span class="t t-documented">documented</span> (the value); <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 17 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="M38" href="#M38">M38</a></td>
+<td><code>menu.io.*</code></td>
+<td>remote: set page 3</td>
+<td><code>menu.io.rta-input</code></td>
+<td>by hand: PAGE until tab 3 is black</td>
+<td><code>F0 00 20 32 7F 12 22 05 01 00 01 03 F7</code></td>
+<td><span class="t t-documented">documented</span> (the value); <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 17 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="M39" href="#M39">M39</a></td>
+<td><code>menu.io.*</code></td>
+<td>remote: set page 4</td>
+<td><code>menu.io.delay</code></td>
+<td>by hand: PAGE until tab 4 is black</td>
+<td><code>F0 00 20 32 7F 12 22 05 01 00 01 04 F7</code></td>
+<td><span class="t t-documented">documented</span> (the value); <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 17 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="M40" href="#M40">M40</a></td>
+<td><code>menu.util.*</code></td>
+<td>remote: set page 1</td>
+<td><code>menu.util.general</code></td>
+<td>by hand: PAGE until tab 1 is black</td>
+<td><code>F0 00 20 32 7F 12 22 08 01 00 01 01 F7</code></td>
+<td><span class="t t-documented">documented</span> (the value); <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 17 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="M41" href="#M41">M41</a></td>
+<td><code>menu.util.*</code></td>
+<td>remote: set page 2</td>
+<td><code>menu.util.midi</code></td>
+<td>by hand: PAGE until tab 2 is black</td>
+<td><code>F0 00 20 32 7F 12 22 08 01 00 01 02 F7</code></td>
+<td><span class="t t-documented">documented</span> (the value); <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 17 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="M42" href="#M42">M42</a></td>
+<td><code>menu.util.*</code></td>
+<td>remote: set page 3</td>
+<td><code>menu.util.module-lock</code></td>
+<td>by hand: PAGE until tab 3 is black</td>
+<td><code>F0 00 20 32 7F 12 22 08 01 00 01 03 F7</code></td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 17 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="M43" href="#M43">M43</a></td>
+<td><code>menu.rta.*</code></td>
+<td>remote: set page 1</td>
+<td><code>menu.rta.main</code></td>
+<td>by hand: PAGE until tab 1 is black</td>
+<td><code>F0 00 20 32 7F 12 22 09 01 00 01 01 F7</code></td>
+<td><span class="t t-documented">documented</span> (the value); <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 17 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="M44" href="#M44">M44</a></td>
+<td><code>menu.rta.*</code></td>
+<td>remote: set page 2</td>
+<td><code>menu.rta.rate-peak</code></td>
+<td>by hand: PAGE until tab 2 is black</td>
+<td><code>F0 00 20 32 7F 12 22 09 01 00 01 02 F7</code></td>
+<td><span class="t t-documented">documented</span> (the value); <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 17 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="M45" href="#M45">M45</a></td>
+<td><code>menu.rta.*</code></td>
+<td>remote: set page 3</td>
+<td><code>menu.rta.full-screen</code></td>
+<td>by hand: PAGE until the tabs are gone</td>
+<td><code>F0 00 20 32 7F 12 22 09 01 00 01 03 F7</code></td>
+<td><span class="t t-documented">documented</span> (the value); <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 17 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="M46" href="#M46">M46</a></td>
+<td><code>menu.memory.*</code></td>
+<td>remote: set page 1</td>
+<td><code>menu.memory.presets</code></td>
+<td>by hand: PAGE until tab 1 is black</td>
+<td><code>F0 00 20 32 7F 12 22 0B 01 00 01 01 F7</code></td>
+<td><span class="t t-documented">documented</span> (the value); <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 17 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="M47" href="#M47">M47</a></td>
+<td><code>menu.memory.*</code></td>
+<td>remote: set page 2</td>
+<td><code>menu.memory.modules</code></td>
+<td>by hand: PAGE until tab 2 is black</td>
+<td><code>F0 00 20 32 7F 12 22 0B 01 00 01 02 F7</code></td>
+<td><span class="t t-documented">documented</span> (the value); <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 17 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="M48" href="#M48">M48</a></td>
+<td><code>menu.meter.*</code></td>
+<td>remote: set page 1</td>
+<td><code>menu.meter.level</code></td>
+<td>by hand: PAGE until tab 1 is black</td>
+<td><code>F0 00 20 32 7F 12 22 0C 01 00 01 01 F7</code></td>
+<td><span class="t t-documented">documented</span> (the value); <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 17 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="M49" href="#M49">M49</a></td>
+<td><code>menu.meter.*</code></td>
+<td>remote: set page 2</td>
+<td><code>menu.meter.spl</code></td>
+<td>by hand: PAGE until tab 2 is black</td>
+<td><code>F0 00 20 32 7F 12 22 0C 01 00 01 02 F7</code></td>
+<td><span class="t t-documented">documented</span> (the value); <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 17 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="M50" href="#M50">M50</a></td>
+<td><code>menu.meter.*</code></td>
+<td>remote: set page 3</td>
+<td><code>menu.meter.vu</code></td>
+<td>by hand: PAGE until tab 3 is black</td>
+<td><code>F0 00 20 32 7F 12 22 0C 01 00 01 03 F7</code></td>
+<td><span class="t t-documented">documented</span> (the value); <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 17 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="M51" href="#M51">M51</a></td>
+<td><code>menu.memory.presets</code></td>
+<td>A</td>
+<td><code>dialog.overwrite-preset</code></td>
+<td>the preset is in use. Preset 0 and protected ones refuse: <code>SORRY, PRESET PROTECTED!</code></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M52" href="#M52">M52</a></td>
+<td><code>menu.memory.presets</code></td>
+<td>A</td>
+<td><code>entry.preset-name</code></td>
+<td>the preset is empty</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M53" href="#M53">M53</a></td>
+<td><code>dialog.overwrite-preset</code></td>
+<td>B</td>
+<td><code>entry.preset-name</code></td>
+<td>nothing is written yet</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M54" href="#M54">M54</a></td>
+<td><code>entry.preset-name</code></td>
+<td>B</td>
+<td><code>menu.memory.presets</code></td>
+<td><strong>writes the preset</strong></td>
+<td>none</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span>, but the manual names the keys both ways round (Q3)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M55" href="#M55">M55</a></td>
+<td><code>entry.preset-name</code></td>
+<td>A</td>
+<td><code>menu.memory.presets</code></td>
+<td>nothing is written</td>
+<td>none</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span>, as above</td>
+</tr>
+<tr>
+<td><a class="rid" id="M56" href="#M56">M56</a></td>
+<td><code>menu.memory.presets</code></td>
+<td>B</td>
+<td><code>dialog.recall-preset</code></td>
+<td>or LARGE press. An empty one refuses: <code>SORRY, PRESET EMPTY!</code></td>
+<td>none; a program change recalls without asking</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M57" href="#M57">M57</a></td>
+<td><code>dialog.recall-preset</code></td>
+<td>B</td>
+<td><code>menu.memory.presets</code></td>
+<td><strong>replaces the live settings</strong>; locked modules keep theirs</td>
+<td>none</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span>, as above</td>
+</tr>
+<tr>
+<td><a class="rid" id="M58" href="#M58">M58</a></td>
+<td><code>menu.memory.presets</code></td>
+<td>hold LOWER</td>
+<td><code>dialog.unprotect-preset</code></td>
+<td>only if it is protected; protecting doesn't ask</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M59" href="#M59">M59</a></td>
+<td><code>dialog.unprotect-preset</code></td>
+<td>B</td>
+<td><code>menu.memory.presets</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M60" href="#M60">M60</a></td>
+<td><code>menu.memory.modules</code></td>
+<td>A</td>
+<td><code>dialog.store-module</code></td>
+<td>needs a preset in use and not protected; refused for a stereo preset in dual mono</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M61" href="#M61">M61</a></td>
+<td><code>dialog.store-module</code></td>
+<td>B</td>
+<td><code>menu.memory.modules</code></td>
+<td><strong>writes that module into the preset</strong></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M62" href="#M62">M62</a></td>
+<td><code>menu.memory.modules</code></td>
+<td>B</td>
+<td><code>dialog.recall-module</code></td>
+<td>or LARGE press</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M63" href="#M63">M63</a></td>
+<td><code>dialog.recall-module</code></td>
+<td>B</td>
+<td><code>menu.*</code></td>
+<td><strong>replaces the live module</strong> and jumps to that module's menu</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M64" href="#M64">M64</a></td>
+<td><code>dialog.recall-preset</code>, <code>dialog.overwrite-preset</code>, <code>dialog.unprotect-preset</code></td>
+<td>A</td>
+<td><code>menu.memory.presets</code></td>
+<td>cancel. <strong>Nothing but A, B and LARGE press works in a question</strong></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span> (the overwrite question); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M65" href="#M65">M65</a></td>
+<td><code>dialog.store-module</code>, <code>dialog.recall-module</code></td>
+<td>A</td>
+<td><code>menu.memory.modules</code></td>
+<td>cancel</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M66" href="#M66">M66</a></td>
+<td><code>menu.util.module-lock</code></td>
+<td>A</td>
+<td><code>entry.password</code></td>
+<td>the first use after opening UTILITY, also by B or LARGE press. The key that brought you here is carried out when the password is accepted (H18)</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M67" href="#M67">M67</a></td>
+<td><code>entry.password</code></td>
+<td>B</td>
+<td><code>menu.util.module-lock</code></td>
+<td>with nothing locked, <strong>what you type becomes the password</strong>, stored at once; otherwise it must match, or <code>WRONG PASSWORD! PLEASE TRY AGAIN</code></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M68" href="#M68">M68</a></td>
+<td><code>entry.password</code></td>
+<td>A</td>
+<td><code>menu.util.module-lock</code></td>
+<td>cancel</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M69" href="#M69">M69</a></td>
+<td><code>entry.*</code></td>
+<td>GEQ</td>
+<td><code>menu.geq</code></td>
+<td>any other menu key opens its menu in the same way; what was typed is dropped. MEMORY in the name screen and UTILITY in the password screen act as PAGE: <code>OVR</code> or <code>INS</code></td>
+<td><code>F0 00 20 32 7F 12 22 7F 01 00 01 00 F7</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M70" href="#M70">M70</a></td>
+<td><code>menu.geq</code>, <code>menu.peq.*</code>, <code>menu.deq.*</code>, <code>menu.width.*</code>, <code>menu.dyn.*</code>, <code>menu.limiter</code>, <code>menu.fbd.*</code>, <code>menu.io.*</code>, <code>menu.bypass</code>, <code>menu.util.*</code>, <code>menu.memory.*</code></td>
+<td>COMPARE</td>
+<td><code>compare</code></td>
+<td>this module only on GEQ, PEQ, DEQ, WIDTH, DYN, I/O and MEMORY page 2; the whole preset elsewhere. Refused by an empty preset or one of the other channel mode. Does nothing in RTA, METER or auto-EQ</td>
+<td>menu 10: acts at once; not tried</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M71" href="#M71">M71</a></td>
+<td><code>compare</code></td>
+<td>COMPARE</td>
+<td>back</td>
+<td></td>
+<td>as above</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M72" href="#M72">M72</a></td>
+<td><code>menu.*</code></td>
+<td>hold UTILITY</td>
+<td><code>panel-locked</code></td>
+<td>about 1 s</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M73" href="#M73">M73</a></td>
+<td><code>panel-locked</code></td>
+<td>hold UTILITY</td>
+<td>back</td>
+<td><code>PANEL UNLOCKED!</code></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M74" href="#M74">M74</a></td>
+<td><code>menu.*</code></td>
+<td>hold METER</td>
+<td><code>menu.util.general</code></td>
+<td>about 1 s; the cursor is on CONTRAST. Not from auto-EQ (H17)</td>
+<td>none; or M40</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M75" href="#M75">M75</a></td>
+<td><code>menu.*</code></td>
+<td>hold GEQ (or PEQ, DEQ, WIDTH, DYN)</td>
+<td>same</td>
+<td>bypasses that module or brings it back; the page stays</td>
+<td>module 7, see <a href="/deq2496/midi-documented/">Documented MIDI</a></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M76" href="#M76">M76</a></td>
+<td><code>menu.*</code></td>
+<td>hold BYPASS</td>
+<td>same</td>
+<td>relay bypass of both sides, on or off</td>
+<td>module 7, see <a href="/deq2496/midi-documented/">Documented MIDI</a></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M77" href="#M77">M77</a></td>
+<td><code>off</code></td>
+<td>power-on: UTILITY</td>
+<td><code>firmware-update</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/Malvineous/behringerctl/blob/master/doc/behringer-deq2496.md">Malvineous</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M78" href="#M78">M78</a></td>
+<td><code>off</code></td>
+<td>power-on: MEMORY</td>
+<td><code>menu.geq</code></td>
+<td><strong>erases the settings</strong>, then starts</td>
+<td>none</td>
+<td><span class="t t-code">code</span>; <span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M79" href="#M79">M79</a></td>
+<td><code>off</code></td>
+<td>power-on: COMPARE+MEMORY</td>
+<td><code>clear-presets</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M80" href="#M80">M80</a></td>
+<td><code>clear-presets</code></td>
+<td>A</td>
+<td><code>menu.*</code></td>
+<td>starts as usual; nothing erased</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M81" href="#M81">M81</a></td>
+<td><code>clear-presets</code></td>
+<td>B</td>
+<td><code>menu.geq</code></td>
+<td><strong>erases all 64 presets and the settings</strong>, then starts</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M82" href="#M82">M82</a></td>
+<td><code>off</code></td>
+<td>power-on: PAGE</td>
+<td><code>logo-editor</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="M83" href="#M83">M83</a></td>
+<td><code>logo-editor</code></td>
+<td>hold MEMORY</td>
+<td><code>menu.*</code></td>
+<td><strong>saves the picture as the boot logo</strong>, sends it over MIDI, then starts. Only this and switching off leave the editor</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M84" href="#M84">M84</a></td>
+<td><code>logo-editor</code></td>
+<td>MEMORY</td>
+<td>same</td>
+<td>sends the picture over MIDI as an update file</td>
+<td>none</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="M85" href="#M85">M85</a></td>
+<td><code>off</code></td>
+<td>power-on: GEQ+PEQ+DEQ</td>
+<td><code>factory-test</code></td>
+<td>exactly these keys, as for every combination</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M86" href="#M86">M86</a></td>
+<td><code>factory-test</code></td>
+<td>B</td>
+<td><code>audio-tests</code></td>
+<td>after every test has passed</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M87" href="#M87">M87</a></td>
+<td><code>off</code></td>
+<td>power-on: WIDTH+FBD+DYN</td>
+<td><code>audio-tests</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M88" href="#M88">M88</a></td>
+<td><code>audio-tests</code></td>
+<td>B x9</td>
+<td><code>clear-presets</code></td>
+<td><code>DONE</code> at the ninth <strong>leads straight to the question that erases everything</strong>; answer A</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M89" href="#M89">M89</a></td>
+<td><code>off</code></td>
+<td>power-on: METER</td>
+<td><code>menu.*</code></td>
+<td>a normal start with the front LED meter off until the next one</td>
+<td>none</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (the effect)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="tasks">Tasks</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>To do this</th>
+<th>Go to</th>
+<th>Then</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="T1" href="#T1">T1</a></td>
+<td>Set one band of the graphic EQ</td>
+<td><code>menu.geq</code></td>
+<td>UPPER to the band, LARGE for the gain. For a bandwidth or shelf: LOWER, then B at <code>ACCEPT VALUES</code> <strong>before leaving the page</strong></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T2" href="#T2">T2</a></td>
+<td>Flatten an EQ</td>
+<td><code>menu.geq</code>, or <code>menu.peq.list</code></td>
+<td>hold B about 1 s</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T3" href="#T3">T3</a></td>
+<td>Add a parametric filter</td>
+<td><code>menu.peq.list</code></td>
+<td>LOWER to a row that is OFF, LARGE press on <code>MODE</code> for PARAM; then set it here or on <code>menu.peq.curve</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T4" href="#T4">T4</a></td>
+<td>Set the output ceiling</td>
+<td><code>menu.limiter</code></td>
+<td>LARGE: threshold</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T5" href="#T5">T5</a></td>
+<td>Bypass one module</td>
+<td><code>menu.bypass</code></td>
+<td>LARGE to the module, B; or hold the module's own key. The limiter can be bypassed only here, and even then it still limits at 0 dB</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T6" href="#T6">T6</a></td>
+<td>Bypass the whole unit</td>
+<td>any page</td>
+<td>hold BYPASS; again to come back</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T7" href="#T7">T7</a></td>
+<td>Edit left and right apart</td>
+<td><code>menu.util.general</code></td>
+<td>CHANNEL MODE to dual mono, B (<code>ACCEPT MODE</code>); then A picks left or right on the GEQ, PEQ, DEQ, DYN and FBD pages (hold A on GEQ: both)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T8" href="#T8">T8</a></td>
+<td>Go back to one setting for both sides</td>
+<td><code>menu.util.general</code></td>
+<td>CHANNEL MODE: copy left or copy right, B. <strong>The other side's settings are replaced</strong></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T9" href="#T9">T9</a></td>
+<td>Choose the input and clock</td>
+<td><code>menu.io.input</code></td>
+<td>LARGE to the input, B; UPPER to the clock, B; without B the choice is dropped when you leave</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T10" href="#T10">T10</a></td>
+<td>Store everything</td>
+<td><code>menu.memory.presets</code></td>
+<td>LARGE to a preset, A, B if it asks <code>OVERWRITE PRESET?</code>, type the name, B</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T11" href="#T11">T11</a></td>
+<td>Recall one module from a preset</td>
+<td><code>menu.memory.modules</code></td>
+<td>LARGE: preset; LOWER: module; B, then B</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T12" href="#T12">T12</a></td>
+<td>Correct a room automatically</td>
+<td><code>menu.aeq.target</code></td>
+<td>measurement mic on the RTA/MIC input; draw the target, PAGE, set the noise level, A; when it settles PAGE to the third page, B</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T13" href="#T13">T13</a></td>
+<td>Let a script work the unit</td>
+<td><code>menu.util.midi</code></td>
+<td>MIDI on, RECEIVE SYSTEM EXCLUSIVE on; SEND SYSTEM EXCLUSIVE on as well to hear panel moves. By hand only</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="T14" href="#T14">T14</a></td>
+<td>Back up all presets</td>
+<td><code>menu.util.midi</code></td>
+<td>B (<code>DUMP ALL</code>) sends them one after another</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T15" href="#T15">T15</a></td>
+<td>Read the screen again after the contrast was lost</td>
+<td>any page</td>
+<td>hold METER, turn LARGE</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="take-care">Take care</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Where</th>
+<th>What happens</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="H1" href="#H1">H1</a></td>
+<td>M78</td>
+<td>MEMORY held at power-on erases the settings: the live sound, UTILITY, MIDI. Presets are kept</td>
+<td><span class="t t-code">code</span>; <span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H2" href="#H2">H2</a></td>
+<td>M81</td>
+<td>erases all 64 presets and the settings, and puts Behringer's boot logo back</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H3" href="#H3">H3</a></td>
+<td><code>factory-test</code></td>
+<td>any failed test stops it <strong>for good: switch off</strong>. It also drives test signals to every output; nothing should be connected</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (the advice)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H4" href="#H4">H4</a></td>
+<td><code>audio-tests</code></td>
+<td>test signals on every output. B steps through them, and after the ninth the same key answers <strong>yes</strong> to erasing all presets</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H5" href="#H5">H5</a></td>
+<td>M83</td>
+<td>overwrites the boot logo</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H6" href="#H6">H6</a></td>
+<td>M54, M61</td>
+<td>write to a preset, replacing what was there</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H7" href="#H7">H7</a></td>
+<td>M57, M63</td>
+<td>replace the live settings, which are then saved over the old ones within seconds. Store first what you want to keep</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H8" href="#H8">H8</a></td>
+<td>M18</td>
+<td>opening auto-EQ page 2 <strong>puts pink noise through the outputs in place of the programme</strong>, at the NOISE-GAIN level; A then rewrites the GEQ step by step, and pressing A again stops that but not the noise. A menu key, or a remote menu select, ends the noise and puts the old GEQ back; DONE ends it and keeps the new curve</td>
+<td><span class="t t-documented">documented</span> (the noise while measuring); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H9" href="#H9">H9</a></td>
+<td>LEARN MODE, A on FBD page 3</td>
+<td>sends pulses and raises the gain until the room feeds back</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H10" href="#H10">H10</a></td>
+<td>BYPASS held, or the upper and lower wheels pressed on the bypass page</td>
+<td>the relays join input to output at once, and nothing limits the level. By the code the relays may stay put with pink noise or a digital input selected. On a unit the direct path was 0.2 dB louder than the processed one</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026 (the level, at power-off)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H11" href="#H11">H11</a></td>
+<td>COMPARE, at the panel or as menu 10</td>
+<td>changes the sound at once, and the panel then refuses every other key. Press it again <strong>on the same page</strong>: if a remote menu select has moved the screen, switching off acts on the new page's module instead, and on RTA, METER or auto-EQ it does nothing at all, so the panel is stuck until another menu select</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H12" href="#H12">H12</a></td>
+<td>Input select over MIDI</td>
+<td>acts at once: the panel's ACCEPT step isn't there. Pink noise is one of the inputs</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="H13" href="#H13">H13</a></td>
+<td>Channel mode over MIDI (module 11, offset 1)</td>
+<td>copies one side's settings over the other at once, without ACCEPT</td>
+<td><span class="t t-code">code</span>; not tried</td>
+</tr>
+<tr>
+<td><a class="rid" id="H14" href="#H14">H14</a></td>
+<td>Phantom power on the third I/O page</td>
+<td>puts +15 V on the RTA/MIC input</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H15" href="#H15">H15</a></td>
+<td>The module lock</td>
+<td>a locked module refuses the panel, page and value messages and preset recall (not its bypass by holding its key, nor a write to the edit buffer), and the password is kept through power-off. Without it, erasing the settings (H1) should clear it</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (the way out)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H16" href="#H16">H16</a></td>
+<td>SysEx command 34</td>
+<td><strong>never send it.</strong> It writes flash, and the running unit accepts it as readily as the boot loader does</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H17" href="#H17">H17</a></td>
+<td>Holding METER in auto-EQ</td>
+<td>leaves auto-EQ <strong>without ending it</strong>: the noise stays on as the input, the old GEQ isn't put back and automatic saving stays off. Go back with a menu key first. From the GEQ page it also keeps an unaccepted bandwidth</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H18" href="#H18">H18</a></td>
+<td>Setting the module password with A</td>
+<td>with nothing locked, A asks for a new password and then <strong>locks all seven modules</strong> in the same stroke; B or LARGE press locks only the selected one. The password is stored at once</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H19" href="#H19">H19</a></td>
+<td>A remote page message while a question is open</td>
+<td>see N8: A and B then store or recall</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="remote-navigation">Remote navigation</h2>
+<p><strong>Yes, to every menu page, the limiter included, but not to the auto-EQ, the questions or the typing screens.</strong> It needs
+MIDI and RECEIVE SYSTEM EXCLUSIVE on, which can only be set by hand.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Rule for a script</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="N1" href="#N1">N1</a></td>
+<td><strong>Message form</strong>: <code>F0 00 20 32 &lt;device&gt; 12 22 &lt;module&gt; &lt;mode&gt; 00 01 &lt;value&gt; F7</code>. Device <code>7F</code> is every unit. <strong>The mode byte must be the unit's own: <code>01</code> in stereo link, as in all the messages on this page, <code>00</code> in dual mono.</strong> With the wrong one the message is ignored without a word</td>
+<td><span class="t t-documented">documented</span> (the form); <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="N2" href="#N2">N2</a></td>
+<td><strong>Stereo link or dual mono</strong>: ask for the edit buffer, <code>F0 00 20 32 7F 12 60 00 F7</code>; byte 359 of the answer, counting <code>F0</code> as 0, is 1 in stereo link. The request also makes the unit save its settings</td>
+<td><span class="t t-measured">measured</span> 15 Dec 2026; <span class="t t-code">code</span> (the save)</td>
+</tr>
+<tr>
+<td><a class="rid" id="N3" href="#N3">N3</a></td>
+<td><strong>Go to a page in two messages</strong>: select the menu (M2–M13), then set its page (M23–M50). Selecting a menu that is already open turns a page, and the second message puts that right</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 17 Dec 2026 (every page in M23–M50 but FBD page 1, which needs a filter set)</td>
+</tr>
+<tr>
+<td><a class="rid" id="N4" href="#N4">N4</a></td>
+<td><strong>Where am I</strong>: <code>F0 00 20 32 7F 12 76 F7</code> returns the screen as a picture, 320 × 80. The black box top left names the menu, and the tab with a number in it is the page. No box at all is RTA page 3, the name or password screen (<code>OVR</code> or <code>INS</code> top left), or the logo editor, which doesn't listen. The edit buffer holds the page last used in PEQ, DEQ, WIDTH, DYN, I/O and FBD, but not which menu is open</td>
+<td><span class="t t-measured">measured</span> 15 Dec 2026; <span class="t t-code">code</span> (the last)</td>
+</tr>
+<tr>
+<td><a class="rid" id="N5" href="#N5">N5</a></td>
+<td><strong>Wait about 2 s before reading</strong>, 4 s after a long message: a message box covers the page for about 1.6 s, or 3.2 s with two lines. SHOW MESSAGEBOX in UTILITY turns the boxes off (remotely: module 8, offset 2), but not the questions</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026 (a box in a screen dump)</td>
+</tr>
+<tr>
+<td><a class="rid" id="N6" href="#N6">N6</a></td>
+<td><strong>Hearing the panel</strong>: with SEND SYSTEM EXCLUSIVE on, a key that opens a menu or turns a page sends the same message a script would</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="N7" href="#N7">N7</a></td>
+<td><strong>Nothing presses A, B or a wheel.</strong> So no remote route to the questions, the name and password screens or the auto-EQ run. The MIDI setup page opens (M41), but its switches need hands; only the channel can be set, by command 24 (<a href="/deq2496/midi-documented/">Documented MIDI</a>). Values are written straight to their module instead (<a href="/deq2496/midi-documented/">Documented MIDI</a>). A preset is recalled by program change, with no question</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span> (program change)</td>
+</tr>
+<tr>
+<td><a class="rid" id="N8" href="#N8">N8</a></td>
+<td><strong>A question on the screen isn't closed by a menu select.</strong> The page changes, but the panel stays in the question: only A, B and LARGE press work, and they act on the page now showing. To clear it, send the MEMORY select (M12) <strong>only</strong>, no page message, and press A. With a page message after it, A stores a preset and B recalls one, over the live settings; B also confirms the old question though its text is gone</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N9" href="#N9">N9</a></td>
+<td><strong>Don't open auto-EQ by menu 13.</strong> It shows the auto-EQ page last used, without the noise, but skips the copy of the GEQ that the softkey makes, and leaving then puts back whatever copy there was. It doesn't start a measurement</td>
+<td><span class="t t-code">code</span>; not tried</td>
+</tr>
+<tr>
+<td><a class="rid" id="N10" href="#N10">N10</a></td>
+<td><strong>Panel lock and COMPARE don't stop MIDI</strong>: menus still open. In COMPARE that is a trap (see Take care)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N11" href="#N11">N11</a></td>
+<td><strong>Locked modules</strong> refuse their page message too, with <code>MIDI: MODULE IS LOCKED!</code>; the menu select still works</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N12" href="#N12">N12</a></td>
+<td><strong>When lost</strong>: select GEQ (M2). It has one page, so one message always ends there, unless a question is open or the unit is in a power-on mode</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026 (GEQ stays on a second select)</td>
+</tr>
+<tr>
+<td><a class="rid" id="N13" href="#N13">N13</a></td>
+<td><strong>No answer at all</strong>: MIDI or RECEIVE SYSTEM EXCLUSIVE is off, the MIDI channel is above 15 (its replies are lost), or it is in a power-on mode. All need hands</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026 (the replies follow the switches)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="traps-for-a-script">Traps for a script</h3>
+<p>States and conditions that a script can't leave by itself. Never enter one with nobody at the unit.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Trap</th>
+<th>Why</th>
+<th>Can a script get in</th>
+<th>Way out</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="X1" href="#X1">X1</a></td>
+<td><code>dialog.recall-preset</code>, <code>dialog.overwrite-preset</code>, <code>dialog.unprotect-preset</code>, <code>dialog.store-module</code>, <code>dialog.recall-module</code></td>
+<td>only A, B and LARGE press answer a question, and no message presses them; a menu select changes the page underneath and makes it worse (N8)</td>
+<td>no: each is opened by a key</td>
+<td>A on the panel, as N8 says</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X2" href="#X2">X2</a></td>
+<td>A locked module</td>
+<td>it refuses its page and value messages, and unlocking needs the password typed on the panel</td>
+<td>no: locking needs A or B</td>
+<td>UTILITY page 3, the password</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X3" href="#X3">X3</a></td>
+<td><code>menu.util.midi</code> with MIDI or RECEIVE SYSTEM EXCLUSIVE switched off</td>
+<td>the unit stops listening, and over MIDI these switches can't be changed</td>
+<td>no: the page opens, the switches don't</td>
+<td>the switches, on the panel</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="X4" href="#X4">X4</a></td>
+<td><code>logo-editor</code>, <code>factory-test</code>, <code>audio-tests</code>, <code>clear-presets</code>, <code>firmware-update</code></td>
+<td>the power-on modes don't read the page messages. <code>clear-presets</code> <strong>erases everything on B</strong></td>
+<td>no: keys held at power-on</td>
+<td>switch off (<code>clear-presets</code>: A)</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026 (the logo editor); <span class="t t-inferred">inferred</span> (the others)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Not a trap:</strong> <code>compare</code>. It can be switched on by message and then seems to lock the panel on some pages, but another menu select
+frees it (H11). [code]</p>
+<h2 id="open-questions">Open questions</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
+<td>Seen on a unit: every page of every menu except FBD 1 and auto-EQ, and the logo editor. <strong>Not seen</strong>: FBD 1, auto-EQ, every question, the name and password screens, COMPARE, the panel lock, the factory and audio tests. Those come from the code, most of them also from the manual</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
+<td>Naming and recalling: the manual says in one place that A confirms and B cancels, and in another the reverse. In the code A is <code>CANCEL</code> and B is <code>OK</code> everywhere. Read the softkeys before pressing</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q4" href="#Q4">Q4</a></td>
+<td>The manual and Behringer's SysEx document give UTILITY two pages. The unit shows three tabs, and the code has <code>MODULE LOCK</code> on the third. Its screen has been seen; locking a module has not been tried</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q5" href="#Q5">Q5</a></td>
+<td>The manual says to use the upper and lower wheels for the relay bypass; in the code it is a press, not a turn</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q6" href="#Q6">Q6</a></td>
+<td>Whether the panel lock survives power-off. It isn't among the saved settings the code was seen to write, so probably not</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q7" href="#Q7">Q7</a></td>
+<td>How the factory test's screens look and whether a unit passes without its test adapters</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q8" href="#Q8">Q8</a></td>
+<td>Other firmware versions: everything here is 2.5. V1 hardware (1.4) was not read for its menus</td>
+</tr>
+</tbody>
+</table><h2 id="pages">DEQ2496 (Ultracurve Pro) pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/deq2496/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/deq2496/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/deq2496/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/deq2496/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>16 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/deq2496/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/deq2496/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>16 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><b>Menu map</b></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/deq2496/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>15 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script><script type="module">import m from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";m.initialize({startOnLoad:true,securityLevel:"strict",theme:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"default"});</script></body></html>

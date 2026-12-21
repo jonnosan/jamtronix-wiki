@@ -1,0 +1,117 @@
+# E6400: boot and firmware
+
+## Firmware images
+
+**Where it lives.** All CPU code is in the 2 MB flash SIMM at address 0 and runs in place [code]:
+
+| ID | Flash range | Contents | Written by |
+|---|---|---|---|
+| F1 | 0x000000–0x00FFFF | boot block ("E-mu boot v2.0a" on the unit studied) | never by an OS update; only by E-mu's own tools or a programmer |
+| F2 | 0x010000–0x13FFFF | the OS (EOS) | the boot block's floppy update |
+| F3 | 0x140000–0x1FFFFF | Resident Flash: user presets and sequences | EOS (Master → Bank → Flash) |
+
+The flash is AMD-style (JEDEC 29F) on a 32-bit bus, commands on all four byte lanes: unlock `AAAAAAAA` to 0x15554
+and `55555555` to 0xAAA8; autoselect `90`, reset `F0`, program `A0`, sector erase `80` then `30`. E-mu's Flash Prep
+accepts device codes 0x58, 0x20, 0x52, 0xA4 and 0xAB; the 2 MB part (0x58) is bottom-boot: 32K, 16K, 16K, 64K, then
+15 × 128K sectors [code: Flash Prep].
+
+**How builds are distributed.** E-mu shipped each OS as a DOS program that writes a 1.44 MB floppy. The program is a
+5,668-byte stub with the raw floppy image appended byte for byte; the floppy image is the OS image [code]. The
+Classic image format:
+
+| ID | Offset | Field | Tag |
+|---|---|---|---|
+| M1 | 0x00 | magic `0x12345678` (big-endian) | code |
+| M2 | 0x04 | build name (text) | code |
+| M3 | 0x1C | payload length in 512-byte blocks (4.62: 0x97E) | code |
+| M4 | 0x20 | checksum: 32-bit sum of the payload's big-endian longs from 0x400 | code; checked against the 4.62 image |
+| M5 | 0x400 | the 68020 vector table (1 KB), then code. **Uncompressed**; loads at 0x10000 (file offset = address − 0x10000) | code |
+
+**Ultra builds are different** and don't run on a Classic: ColdFire code, magic `0x76543211`, LZ77-compressed (an
+MSB-first bit stream: a flag bit, then an 8-bit literal or an 8-bit distance and 8-bit length into a 256-byte window)
+[code: EOS 4.61 and the Ultra Flash Prep]. 4.6x is the newest Classic OS; 4.7 is Ultra-only [documented].
+
+**At reset** the OS's vector (0x10404 → 0x12E408) sets the cache, copies 0x8000 bytes of initialised data from flash
+0x138000 to RAM 0xF00400, and starts the OS at 0x104FDE [code].
+
+**What EOS is built with** [code; inferred]: C++ of the cfront era (about 1,500 virtual calls through tables with
+cfront's 8-byte entry layout: a 16-bit `this` adjustment then the function pointer) compiled with the GNU toolchain
+for m68k: the double-precision soft-float is libgcc's `lb1sf68.S` instruction for instruction. The calling convention
+is GCC's (arguments on the stack, result in d0, d0–d1/a0–a1 scratch), so modern `m68k-elf-gcc -m68020` code can call
+EOS and be called by it.
+
+## Boot sequence
+
+The boot block v2.0a was read in full: 305 functions, of which a conservative walk from reset reaches 190; the
+unreached 133 are all accounted for (unused library code, unused floppy write and format routines, stubs, a dropped
+self-test). Interrupts stay masked throughout boot. EOS 4.62 never calls into the boot block. The boot never writes
+or formats a floppy [code].
+
+| ID | Step | What happens | Tag |
+|---|---|---|---|
+| B1 | Power on | latches, MFP and LCD set up; "E-mu boot v2.0a" | code; measured (seen on the unit's power-on screen, by 15 Dec 2026) |
+| B2 | Keys held at power-on | read once from the scanner. Only the debug-monitor combinations below count; **anything else, ENTER included, is ignored** | code |
+| B3 | Self-tests | Scanner (a K-chip register reads back), Serial (the MIDI SCC answers: reset, write and read back 0xAA), Jack Detect and Floppy (both always pass). Each pass lights another LED. A failure asks to continue: **ENTER continues, EXIT hangs**. In every boot prompt only ENTER and EXIT count | code |
+| B4 | Floppy check | reads sector 0. Only magic `0x12345678` counts; no disk, or a DOS or bank floppy, is ignored. If found: shows the image's name and asks to update the flash (see [Firmware update](#firmware-update)) | code |
+| B5 | Boot from flash | checks the magic at 0x10000, then the checksum (M3, M4). If good: copies the image's 1 KB vector table from 0x10400 to RAM 0xFFC000 and jumps to its reset address | code |
+| B6 | Bad or missing OS | waits 8 s and goes back to B4 ("Checking floppy…"), forever | code |
+| B7 | After a failed update | "Try to boot from FLASH?": ENTER → B5; EXIT → "Boot Failed", hang | code |
+
+**Power-on keys for the debug monitor** [code]:
+
+| ID | Held | Monitor port speed | Crystal assumed |
+|---|---|---|---|
+| K1 | Previous Page + Next Page | 38.4 kbaud | 16 MHz |
+| K2 | cursor left | 38.4 kbaud | 14.86 MHz |
+| K3 | cursor up | 76.8 kbaud | 14.86 MHz |
+| K4 | cursor down | 115.2 kbaud | 14.86 MHz |
+| K5 | cursor right | 153.6 kbaud | 14.86 MHz |
+
+The screen shows "[debugging @NN.Nkb...]" and, after the keys are released, waits for the monitor's serial chip.
+**On a production unit it should hang there; power off to recover** [inferred from the code; not tried]. The monitor needs a Z8530-type SCC at
+0x54FF00 on a development board plugged into the processor breakout connectors, which production boards don't carry
+(on SK524 rev C the MFP's serial pins are tied off) [code; documented: schematic].
+
+**The debug monitor** (unreachable on production units, read from the code): it programs that SCC (×16 clock, 8N1),
+prints the clock and time constant, moves the vector base to 0xFFC000, and runs a command loop:
+
+| ID | Command | Function |
+|---|---|---|
+| D1 | `t1` | **GDB remote protocol**: `$…#cs` packets; `?` → `S05`; `g`/`G` registers; `m`/`M` memory; `c`/`s` continue/step; `k` |
+| D2 | `t0` | standalone mode, `*` prompt: `r REG[=v]`, `m[bwla] addr[..addr]`, `m[bwl] addr=data`, `c`/`s [addr]`, `x n` / `y n` (H-chip / G-chip registers), `z a..b` (sound memory), `h` help |
+| D3 | `i` | route bus/address errors, trace and other exceptions into the monitor |
+| D4 | `b addr,len:` + raw bytes | binary download with a 16-bit sum reply. Into 0x10000–0x13FFFF it erases the OS region on the first segment, programs each segment, and rebuilds the image header on the header segment. So E-mu flashed development builds over this port |
+
+**Once EOS is running** [code]:
+
+| ID | Item | Detail |
+|---|---|---|
+| E1 | CPU RAM size | probed by writing patterns at 0xC4428A, 0xD4428A, 0xE4428A and 0xF4428A (1, 3 or 4 MB) |
+| E2 | Sound chips | the second G-chip window answering means 128 voices ("128 Channel Card Installed"); the EMU8000 probe (ID 0x50) sets "Effects Installed" |
+| E3 | **Disk held at power-on** | checked during OS start (0x105366): "Skipping mount step". EOS doesn't mount the SCSI drives and doesn't load the Auto Load bank, leaving the floppy current. An escape from a hanging SCSI device or a bad auto-load bank. Not in the EOS 4.0 manual |
+| E4 | Auto Load bank | otherwise loaded after the mount (drive/folder/bank at 0xF06256/58/5A); with no bank loaded and flash sound memory fitted, the first flash preset not named "Empty" or "Untitled" is selected |
+
+## Firmware update
+
+| ID | Topic | Detail | Tag |
+|---|---|---|---|
+| U1 | Route | **floppy only** on the Classic: power on with the OS floppy in the drive; the boot block finds it (B4) and asks "Update FLASH from floppy?". EXIT skips, ENTER updates | code; documented (EOS manual) |
+| U2 | What it writes | erases and programs **0x10000 up to min(flash size, 0x140000)** in 256 KB chunks through a buffer at RAM 0xE00000 ("Erasing FLASH…", "Updating FLASH…"). The boot sectors and Resident Flash are never touched | code |
+| U3 | Checks | the update itself doesn't check the floppy image's checksum; B5 does, at the next boot, so a bad image is found only after the old OS is gone, and the unit then waits in B6 for a good disk | code |
+| U4 | Recovery | because the boot block is never rewritten and loops on B4/B6, **any good OS floppy recovers a unit whose OS is broken**, as long as the boot block itself is intact | code; measured 17 Dec 2026 (after U10) |
+| U5 | Errors | "Prog err", "Erase error", "Floppy read err" → B7 | code |
+| U6 | Afterwards | initialise the EEPROM and recalibrate (Master → Utils → Tests) | documented (technical documents) |
+| U7 | Flash Prep (Classic v1.0) | a separate floppy in the 4.62 package: offers to save the current system to floppy, prepares the auxiliary flash, then installs the new OS disk. May not leave Resident Flash alone: save anything stored there first | code; inferred |
+| U8 | Backing up the installed OS | a stock soft key **CpySys** on a disk screen ("Saving System to Floppy") writes the flash from 0x10000 (header + payload) to a floppy **in the update-disk format**, offering to format it first. It gave no error on a disk with bad sectors, so read the disk back on a computer before relying on it | code; measured 17 Dec 2026 (the bad disk) |
+| U9 | Over MIDI | **not on the Classic.** Boot v2.0a has no MIDI download, and EOS 4.62 drops MIDI File Dump. E-mu's E-Loader manual describes OS-over-MIDI for "EOS samplers" (hold ENTER at power-on, MIDI File Dump of a `.dli`), but the code for it ("Download OS from MIDI?", "Searching for OS…", File Dump of type `CEXE`/`EXE`) exists only in the **Ultra** loader that Ultra Flash Prep installs | code; documented (E-Loader manual) |
+| U10 | **A disk with bad sectors** | leaves the unit without a working OS: the boot block found the OS on it, erased the flash, then hit a read error during "Updating FLASH…" and asked "Try to boot from FLASH?" (not taken). Updating again from a good 4.62 disk restored the unit. Use only a disk that reads back without errors, and have a second good one ready | measured 17 Dec 2026 |
+| U10 | Size limit | the OS region ends where Resident Flash starts (0x140000); 4.62 is about 1.24 MB | code |
+
+## Open questions
+
+| ID | Question |
+|---|---|
+| Q1 | The boot block was read from a community dump labelled v2.0a whose OS half is byte-identical to the official 4.62; the unit studied shows v2.0a at power-on (seen on the unit), but its own boot block hasn't been read out, so the two are known to share a version, not proven byte-identical |
+| Q2 | Other boot block versions (earlier Classic units) haven't been compared |
+| Q3 | What Flash Prep's "auxiliary flash" step writes, exactly |
+| Q4 | The EOS 4.10a image studied ends about 84 KB short of its header's length |

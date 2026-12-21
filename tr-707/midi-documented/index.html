@@ -1,0 +1,448 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roland TR-707 (and TR-727): Documented MIDI · jamtronix wiki</title><meta name="description" content="Roland TR-707 (and TR-727): the maker&#x27;s MIDI documents restated, and where the unit differs">
+<link rel="canonical" href="https://wiki.jamtronix.com/tr-707/midi-documented/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Roland TR-707 (and TR-727): Documented MIDI", "url": "https://wiki.jamtronix.com/tr-707/midi-documented/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "Roland TR-707 (and TR-727): the maker's MIDI documents restated, and where the unit differs"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/roland/">Roland</a> › <a href="/tr-707/">TR-707 (and TR-727)</a> › Documented MIDI · last changed 17 Dec 2026 (6c283e5) · <a id="report" data-title="TR-707 (and TR-727) Documented MIDI" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tr-707/midi-documented.md">GitHub</a> · <a href="/tr-707/midi-documented/index.md">Markdown</a> · <a href="#pages">all TR-707 (and TR-727) pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="roland-tr-707-documented-midi-implementation">Roland TR-707: documented MIDI implementation</h1>
+<p>What Roland documents, restated in our own words. Rows say where the code differs. Addresses are for MAME's dump
+(see <a href="/tr-707/">TR-707 (and TR-727)</a>); nothing here has been tried on a unit.</p>
+<h2 id="sources">Sources</h2>
+<ul>
+<li><strong>TR-707 Owner's Manual</strong>: MIDI operation and note tables p.42-46, the MIDI chart p.50, quick reference p.53, the
+  MIDI implementation and bulk-dump handshake p.55-56. The scan of the implementation pages is hard to read.</li>
+<li><strong>TR-727 Owner's Manual</strong>: chart p.49, implementation p.50-51. The same protocol, and the legible copy.</li>
+<li><strong>TR-707/727 Service Notes</strong> (1st edition, July 1985): MIDI implementation p.17 (a poor scan).</li>
+</ul>
+<p>Details and links in <a href="/tr-707/sources/">Sources</a>.</p>
+<h2 id="conventions">Conventions</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>What the documents say</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="C1" href="#C1">C1</a></td>
+<td>Channel</td>
+<td>one channel for send and receive, 1-16, kept through power-off. The factory value, 10, is not in the documents: it is what the memory check sets</td>
+<td><span class="t t-documented">documented</span>; factory value <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C2" href="#C2">C2</a></td>
+<td>OMNI</td>
+<td>on or off from the panel, and by CC 7C (off) / 7D (on)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C3" href="#C3">C3</a></td>
+<td>Mode gate</td>
+<td>notes, Song Select and Song Position act only in Track Play</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C4" href="#C4">C4</a></td>
+<td>Tape</td>
+<td>all MIDI is ignored while a tape operation runs</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C5" href="#C5">C5</a></td>
+<td>SysEx header</td>
+<td><code>F0 41 &lt;op&gt;</code>: Roland's maker ID and an operation byte, with <strong>no device or model byte</strong></td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C6" href="#C6">C6</a></td>
+<td>Bulk data</td>
+<td>each RAM byte sent as two 7-bit bytes, a checksum per block (details from the code in <a href="/tr-707/file-formats/">File formats</a>)</td>
+<td><span class="t t-documented">documented</span>; details <span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="messages">Messages</h2>
+<h3 id="channel-messages">Channel messages</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Message</th>
+<th>Function</th>
+<th>Source</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="M1" href="#M1">M1</a></td>
+<td>Note On, receive</td>
+<td>plays a voice; velocity sets the level; notes 35-98, user-assignable map (factory map below)</td>
+<td>owner's manual p.42-45, p.55</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M2" href="#M2">M2</a></td>
+<td>Note Off, receive</td>
+<td>ignored</td>
+<td>chart</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M3" href="#M3">M3</a></td>
+<td>Note On, transmit</td>
+<td>in transmit-notes mode the pattern goes out as notes from one of two fixed tables (A, B); the internal voices are silent meanwhile</td>
+<td>p.44-46</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M4" href="#M4">M4</a></td>
+<td>Note Off, transmit</td>
+<td>sent as Note On with velocity 0</td>
+<td>p.55</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M5" href="#M5">M5</a></td>
+<td>Velocity, transmit</td>
+<td>stated as 40-124</td>
+<td>chart</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M6" href="#M6">M6</a></td>
+<td>CC 7C 00 / 7D 00</td>
+<td>OMNI off / on</td>
+<td>p.55</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="transmit-note-tables">Transmit note tables</h3>
+<p>Order of the 15 sounds: BD1 SD1 LT MT HT CH RS HCP BD2 SD2 OH CB TAMB CRASH RIDE.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Table</th>
+<th>Notes</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="N1" href="#N1">N1</a></td>
+<td>Setting A</td>
+<td>35 38 41 45 48 42 37 39 36 40 46 56 54 49 51</td>
+<td><span class="t t-documented">documented</span> (owner's manual p.46); the image's tables at <code>$FFA4</code> / <code>$FFB3</code> match (<span class="t t-code">code</span>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="N2" href="#N2">N2</a></td>
+<td>Setting B</td>
+<td>36 38 40 41 42 47 43 45 37 39 48 44 46 49 50</td>
+<td>as N1</td>
+</tr>
+</tbody>
+</table>
+<h3 id="factory-receive-map">Factory receive map</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Notes</th>
+<th>Sound</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="R1" href="#R1">R1</a></td>
+<td>35 / 36</td>
+<td>BD1 / BD2</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (table <code>$FF6C</code>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="R2" href="#R2">R2</a></td>
+<td>37 / 39</td>
+<td>rim shot / hand clap</td>
+<td>as R1</td>
+</tr>
+<tr>
+<td><a class="rid" id="R3" href="#R3">R3</a></td>
+<td>38 / 40</td>
+<td>SD1 / SD2</td>
+<td>as R1</td>
+</tr>
+<tr>
+<td><a class="rid" id="R4" href="#R4">R4</a></td>
+<td>41 and 43 / 45 and 47 / 48 and 50</td>
+<td>low / mid / high tom</td>
+<td>as R1</td>
+</tr>
+<tr>
+<td><a class="rid" id="R5" href="#R5">R5</a></td>
+<td>42 / 44</td>
+<td>closed hat (main keys 12 and 13: the same sound)</td>
+<td>as R1</td>
+</tr>
+<tr>
+<td><a class="rid" id="R6" href="#R6">R6</a></td>
+<td>46</td>
+<td>open hat</td>
+<td>as R1</td>
+</tr>
+<tr>
+<td><a class="rid" id="R7" href="#R7">R7</a></td>
+<td>49 / 51</td>
+<td>crash / ride</td>
+<td>as R1</td>
+</tr>
+<tr>
+<td><a class="rid" id="R8" href="#R8">R8</a></td>
+<td>54 / 56</td>
+<td>tambourine / cowbell</td>
+<td>as R1</td>
+</tr>
+<tr>
+<td><a class="rid" id="R9" href="#R9">R9</a></td>
+<td>52, 53, 55, 57-98</td>
+<td>nothing</td>
+<td>as R1</td>
+</tr>
+</tbody>
+</table>
+<p>The TR-727 v1.0 uses notes 60-74 for its factory map and transmit Setting A (<span class="t t-code">code</span>).</p>
+<h3 id="system-messages">System messages</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Message</th>
+<th>Function</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Y1" href="#Y1">Y1</a></td>
+<td>F8 / FA / FB / FC</td>
+<td>sent as master; received only in MIDI sync mode</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Y2" href="#Y2">Y2</a></td>
+<td>FE, FF</td>
+<td>marked as sent, with a footnote limiting that to when they arrive in MIDI sync mode</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Y3" href="#Y3">Y3</a></td>
+<td>F2 Song Position</td>
+<td>sent and received, stopped, in Track Play</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Y4" href="#Y4">Y4</a></td>
+<td>F3 Song Select</td>
+<td>sent and received, stopped, in Track Play; 0-3 = tracks I-IV</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="sysex-the-bulk-dump-handshake">SysEx: the bulk-dump handshake</h3>
+<p>An early Roland handshake dump of the pattern and track memory.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Message</th>
+<th>Bytes</th>
+<th>Function</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="X1" href="#X1">X1</a></td>
+<td>WSF, want to send</td>
+<td><code>F0 41 50 F7</code></td>
+<td>the sender offers a dump</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X2" href="#X2">X2</a></td>
+<td>RQF, request</td>
+<td><code>F0 41 51 F7</code></td>
+<td>asks the unit to dump</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X3" href="#X3">X3</a></td>
+<td>DAT, data</td>
+<td><code>F0 41 52 …</code></td>
+<td>one block of data</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X4" href="#X4">X4</a></td>
+<td>ACK</td>
+<td><code>F0 41 53 F7</code></td>
+<td>block received, send the next</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X5" href="#X5">X5</a></td>
+<td>CNT</td>
+<td><code>F0 41 54 F7</code></td>
+<td>ready to receive</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X6" href="#X6">X6</a></td>
+<td>EOF</td>
+<td><code>F0 41 55 F7</code></td>
+<td>end of the dump</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X7" href="#X7">X7</a></td>
+<td>ERR</td>
+<td><code>F0 41 71 F7</code></td>
+<td>checksum error, resend the block</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X8" href="#X8">X8</a></td>
+<td>RJC, reject</td>
+<td><code>F0 41 70 F7</code></td>
+<td>the request is refused</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="where-the-unit-differs-from-the-documents">Where the unit differs from the documents</h2>
+<p>All read from the code; none tried on a unit.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Point</th>
+<th>Documents</th>
+<th>Code</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="D1" href="#D1">D1</a></td>
+<td>DAT opcode in the receive table</td>
+<td>the receive table prints <code>F0 41 42</code> (both owner's manuals)</td>
+<td>the code compares the DAT opcode with <code>$52</code> and accepts no <code>$42</code> anywhere: the table is a misprint; the handshake section's <code>52</code> is right (<code>$E50C</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D2" href="#D2">D2</a></td>
+<td>Top transmitted velocity</td>
+<td>40-124</td>
+<td>2 × the accent code: 40 unaccented, up to 70 weak, up to 112 strong, +6 on a flam's second hit (at most 118). 124 cannot be reached in any of the three builds (<code>$E1BC-$E200</code>, tables <code>$FF1E</code> / <code>$FF2E</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D3" href="#D3">D3</a></td>
+<td>Where OMNI and note assignment are set</td>
+<td>the manual contradicts itself: Track Write on p.43 and p.45, Track Play on p.44 and in the operation table on p.53</td>
+<td>the MIDI settings page (SHIFT + MIDI CH) opens <strong>only from Track Play, stopped</strong>; the running loop ignores it (<code>$C2B4-$C2F0</code>, <code>$D210-$D2FE</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D4" href="#D4">D4</a></td>
+<td>Re-assigning a note</td>
+<td>the old assignment is dropped and the new one made in one step</td>
+<td>assigning a note that is already assigned <strong>clears</strong> it; a second press assigns it to the held key (<code>$D2B6-$D2EA</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D5" href="#D5">D5</a></td>
+<td>CC 7C / 7D with OMNI on</td>
+<td>not stated</td>
+<td>acted on <strong>only on the basic channel</strong>, even with OMNI on, only in Track Play, and only with value 0; the result is stored in battery RAM (<code>$ED82-$ED98</code>, <code>$EAB6-$EAE6</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D6" href="#D6">D6</a></td>
+<td>Note-on outside Track Play</td>
+<td>not received</td>
+<td>not parsed; and while not in Track Play the parser discards only one ring byte per 2.8 ms pass, slower than MIDI fills the 32-byte ring (no overflow check), so a dense stream wraps it and stale bytes can be parsed on return to Track Play (<code>$EA52</code>, <code>$EDA6</code>)</td>
+<td><span class="t t-code">code</span>; consequence <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D7" href="#D7">D7</a></td>
+<td>Song Position</td>
+<td>per the chart</td>
+<td>stopped, Track Play: measure = SPP / 16 + 1 (clamped); the remainder × 6 clocks is walked through the steps, so SPP is honoured <strong>below bar resolution</strong> (it assumes 16 SPP beats per bar) (<code>$E11A-$E17F</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D8" href="#D8">D8</a></td>
+<td>Song Select 4-127</td>
+<td>not stated</td>
+<td>ignored (<code>$E3EE</code>, <code>$E0FB</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D9" href="#D9">D9</a></td>
+<td>F8 out</td>
+<td>sent as master</td>
+<td>one per 24 ppqn tempo cycle, <strong>not gated by running</strong>: clock goes out while stopped whenever the oscillator runs; not sent in MIDI sync (<code>$E754</code>)</td>
+<td><span class="t t-code">code</span>; free-running <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D10" href="#D10">D10</a></td>
+<td>Real-time in, MIDI sync</td>
+<td>received</td>
+<td>F8 FA FB FC acted on; every byte <code>F8</code>-<code>FF</code> <strong>except FE</strong> is also echoed to MIDI OUT (F9, FD, FF included). Outside MIDI sync all real-time bytes are dropped (<code>$EDDE-$EDE5</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D11" href="#D11">D11</a></td>
+<td>Bulk dump contents</td>
+<td>the pattern and track memory</td>
+<td>15 blocks of 256 bytes, <code>$2000-$2EFF</code>; the MIDI channel, OMNI and note map are <strong>not</strong> in it</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D12" href="#D12">D12</a></td>
+<td>Pitch bend, aftertouch, program change</td>
+<td>not received</td>
+<td>pitch bend dropped at the interrupt on every channel; the rest skipped to the next status byte</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table><h2 id="pages">TR-707 (and TR-727) pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/tr-707/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><b>Documented MIDI</b></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/tr-707/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/tr-707/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/tr-707/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/tr-707/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/tr-707/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/tr-707/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/tr-707/compare-tr-707-808-909/">Roland TR-707, TR-808 and TR-909 compared</a></td><td>a page of its own</td><td>17 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

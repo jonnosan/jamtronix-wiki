@@ -1,0 +1,207 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Behringer DSP1000P (Virtualizer Pro): Undocumented MIDI · jamtronix wiki</title><meta name="description" content="Behringer DSP1000P (Virtualizer Pro): what the firmware accepts or sends beyond the documents">
+<link rel="canonical" href="https://wiki.jamtronix.com/dsp1000p/midi-undocumented/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Behringer DSP1000P (Virtualizer Pro): Undocumented MIDI", "url": "https://wiki.jamtronix.com/dsp1000p/midi-undocumented/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-19", "description": "Behringer DSP1000P (Virtualizer Pro): what the firmware accepts or sends beyond the documents"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/behringer/">Behringer</a> › <a href="/dsp1000p/">DSP1000P (Virtualizer Pro)</a> › Undocumented MIDI · last changed 19 Dec 2026 (5262b58) · <a id="report" data-title="DSP1000P (Virtualizer Pro) Undocumented MIDI" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/dsp1000p/midi-undocumented.md">GitHub</a> · <a href="/dsp1000p/midi-undocumented/index.md">Markdown</a> · <a href="#pages">all DSP1000P (Virtualizer Pro) pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="behringer-dsp1000p-undocumented-midi">Behringer DSP1000P: undocumented MIDI</h1>
+<p>Everything the firmware accepts or sends that the manual's chart does not describe (it marks SysEx ✕ both ways).
+Read from the code; the four SysEx replies were then <strong>confirmed on a unit</strong> (19 Dec 2026). The dump's load-back
+has not been tried.</p>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>An undocumented <strong>SysEx command set</strong> — <code>F0 00 20 32 dd 07 cc F7</code>, five bytes from <code>F0</code> to <code>F7</code>, no arguments
+  — with four commands: <code>40</code> identify, <code>44</code> read the two level meters, <code>45</code> read the state, <code>4F</code> dump the whole
+  unit [code].</li>
+<li><code>4F</code> is a <strong>whole-unit backup on request</strong>, needing no panel action [code].</li>
+<li><code>44</code> reads the <strong>two level meters live</strong> (the values behind the front-panel L/R ladders). Every DSP program meters its <strong>inputs</strong>, not its outputs (<a href="/dsp1000p/hardware/#what-the-dsp-programs-do">Hardware</a>) [code].</li>
+<li>Every SysEx <strong>command</strong> is a query the unit answers; none writes a setting, presses a key or reads the panel
+  [code]. Our <a href="/dsp1000p/firmware-2.0/">firmware 2.0</a> adds a command <code>48</code>, a monitor that does all three. But a <code>4F</code> dump <strong>can be loaded back</strong>: the panel's dump-receive mode (MIDI page <code>d</code> = 1, then STORE)
+  takes exactly that stream, from any unit (<a href="#loading-a-dump-back">below</a>). Presets can also be restored one at a
+  time as CCs (<a href="/dsp1000p/midi-documented/#backing-up-and-restoring-presets-as-ccs">Documented MIDI</a>).</li>
+</ul>
+<h2 id="messages">Messages</h2>
+<p>Frame: <code>F0 00 20 32 dd 07 cc F7</code>. <code>00 20 32</code> is Behringer; <strong><code>07</code> is the DSP1000P's model byte</strong> (the DSP2024P's
+is <code>10</code>). <code>dd</code> is the device byte: low nibble = MIDI channel − 1, <strong>bit 5 set = any channel</strong>, <strong>bit 6 set = any
+model</strong>, so <code>7F</code> reaches any unit. Replies carry the unit's own channel − 1 as <code>dd</code> and the same model byte <code>07</code>
+[code]. The reply's multi-byte payloads are packed 7 data bytes into 8 (a continuous MSB-first bitstream) [code].</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Send</th>
+<th>Reply</th>
+<th>Function</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="X1" href="#X1">X1</a></td>
+<td><code>F0 00 20 32 7F 07 40 F7</code></td>
+<td><code>F0 00 20 32 dd 07 00 01 01 F7</code></td>
+<td><strong>identify</strong>: subcommand <code>00</code>, then <code>01 01</code> — likely a version/revision (the power-on display shows "1.0", the label says REV 1.0a)</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> (reply <code>00 01 01</code>); the meaning <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X2" href="#X2">X2</a></td>
+<td><code>F0 00 20 32 7F 07 45 F7</code></td>
+<td><code>F0 00 20 32 dd 07 05 aa bb F7</code></td>
+<td><strong>read the state</strong> (fields below)</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X3" href="#X3">X3</a></td>
+<td><code>F0 00 20 32 7F 07 44 F7</code></td>
+<td><code>F0 00 20 32 dd 07 04</code> + 8 bytes <code>F7</code></td>
+<td><strong>read the two level meters</strong> (input level, see above): the DSP words at 0xFA and 0xFB, packed, then three zero pad bytes. These are the same two values that drive the front-panel L/R LED ladders (the panel meter update reads the same two addresses)</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X4" href="#X4">X4</a></td>
+<td><code>F0 00 20 32 7F 07 4F F7</code></td>
+<td><code>F0 00 20 32 dd 07 0F</code> + 1,176 bytes <code>F7</code> (1,184 in all)</td>
+<td><strong>dump the whole unit</strong>: the 1 KB serial EEPROM (all 100 presets and the settings) as <strong>147 blocks of 7 bytes packed into 8</strong>, the last block ending with the ASCII marker <code>AllOK</code>. The panel's MIDI page <code>d</code> = 2 sends the same thing, and page <code>d</code> = 1 loads it back</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> (1,184 bytes, unpacking to 1,029 bytes ending <code>AllOK</code>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-45-state-reply-fields">The <code>45</code> state reply fields</h3>
+<p><code>aa</code> and <code>bb</code> are two bytes read from the firmware's flags [code]:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Field</th>
+<th>Meaning</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="F1" href="#F1">F1</a></td>
+<td><code>aa</code> bit 0</td>
+<td>IN/OUT (bypass) active (the flag inverted)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F2" href="#F2">F2</a></td>
+<td><code>aa</code> bit 1</td>
+<td>Mix mode (the flag inverted)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F3" href="#F3">F3</a></td>
+<td><code>bb</code> bit 5</td>
+<td>store enable (MIDI page <code>S</code>: CC 28 may store; off at power-on)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F4" href="#F4">F4</a></td>
+<td><code>bb</code> bit 4</td>
+<td>Omni on</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F5" href="#F5">F5</a></td>
+<td><code>bb</code> bits 3–2</td>
+<td>program-change mode (0 off, 1 rx, 2 tx, 3 both)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F6" href="#F6">F6</a></td>
+<td><code>bb</code> bits 1–0</td>
+<td>controller mode (0 off, 1 rx, 2 tx, 3 both)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="loading-a-dump-back">Loading a dump back</h2>
+<p>The receive half is not a SysEx command: it is started on the panel, MIDI page <code>d</code> = 1 then STORE (the manual's
+"receive" mode). Read from the code, untested on a unit:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Step</th>
+<th>What the firmware does</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="R1" href="#R1">R1</a></td>
+<td>arm</td>
+<td>mutes the audio, lights both level ladders and animates the display while it waits; a key press now restarts the unit and writes nothing</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R2" href="#R2">R2</a></td>
+<td>header</td>
+<td>waits for <code>F0 00 20 32 dd 07 0F</code> — the <code>4F</code> reply's header. <strong><code>dd</code> is not checked</strong>, so a dump made on another unit (or on another channel) is accepted</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R3" href="#R3">R3</a></td>
+<td>data</td>
+<td>takes the 147 packed blocks, unpacks each 8 bytes back into 7 and parks the data in the DSP's memory (the CPU has only 256 bytes of RAM; the DSP is given a small buffer program for the purpose)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R4" href="#R4">R4</a></td>
+<td>errors</td>
+<td>a status byte inside a block: <code>F0</code> starts the receive again, anything else shows an error and waits for a new dump</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R5" href="#R5">R5</a></td>
+<td>end</td>
+<td>on <code>F7</code>, writes all 1 KB to the EEPROM and restarts the unit. <strong>No checksum</strong> is checked, and the <code>AllOK</code> marker is not looked at</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>So the pair is: <code>4F</code> (or page <code>d</code> = 2) to back up, page <code>d</code> = 1 + STORE then play the dump back to restore.</p>
+<h2 id="how-it-was-found">How it was found</h2>
+<p>The 32 KB program EPROM was dumped and the <strong>data lines D3 and D4 un-crossed</strong> (the board swaps those two bits
+between the EPROM and the CPU; swapping them back gives plain 8051 code — see <a href="/dsp1000p/hardware/">Hardware</a>), then
+decompiled in Ghidra with its 8051 processor. The MIDI input runs through a UART interrupt into a 16-byte ring;
+the main loop dispatches by status nibble, and the <code>Fn</code> branch is the SysEx parser. That parser compares the
+command byte against exactly <code>40</code>, <code>45</code>, <code>44</code> and <code>4F</code> and builds each reply; <code>44</code>'s DSP reads and <code>4F</code>'s EEPROM
+read and packing were followed, and the device-byte wildcard bits read off the receive state machine. The dump
+receive is not reached from the SysEx parser at all: it is the panel handler for page <code>d</code> (found through the
+panel's state × key table), and its unpacker is reached by a jump rather than a call, so a search for callers of
+a 7→8 unpacker finds nothing — a pitfall worth knowing on this firmware.</p>
+<p>The four requests were then sent to a unit (19 Dec 2026): each reply came back as the code says. The unit runs
+our <a href="/dsp1000p/firmware-2.0/">firmware 2.0</a>, whose parser hook passes these five-byte frames to the stock code unchanged.</p>
+<p><strong>Practical</strong>: the unit answers SysEx only while its MIDI channel (menu page <code>c</code>) is a number. With channel <code>-</code>
+(MIDI off) it answers nothing, not even <code>7F</code> [measured].</p>
+<h2 id="open-questions">Open questions</h2>
+<ul>
+<li>Whether the <code>44</code> meters are pre- or post-processing, and their scaling (not measured).</li>
+<li>The exact meaning of the <code>01 01</code> in the identify reply.</li>
+</ul><h2 id="pages">DSP1000P (Virtualizer Pro) pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/dsp1000p/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>19 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/dsp1000p/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><b>Undocumented MIDI</b></td><td>what the firmware accepts or sends beyond the documents</td><td>19 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/dsp1000p/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>19 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/dsp1000p/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>19 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/dsp1000p/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>19 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/dsp1000p/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/dsp1000p/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>19 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/dsp1000p/firmware-2.0/">DSP1000P firmware 2.0: tempo sync, freeze, tap tempo and a SysEx monitor</a></td><td>a page of its own</td><td>19 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

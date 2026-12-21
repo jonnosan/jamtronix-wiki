@@ -1,0 +1,22 @@
+# DSP2024P: file and filesystem formats
+
+What the DSP2024P stores for the user, from the version 1.01 firmware. It has no removable media; the program is in
+the EPROM ([boot-and-firmware.md](boot-and-firmware.md)), and the user data is in a small non-volatile store.
+
+## Storage
+
+| ID | Medium | Holds | Tag |
+|---|---|---|---|
+| S1 | a serial EEPROM | the 100 user presets and the global/MIDI settings | inferred (the DSP1000P uses an I²C EEPROM for this; very likely the same here, not separately confirmed) |
+
+## Formats
+
+| ID | Item | What is known | Tag |
+|---|---|---|---|
+| C1 | the **whole-unit dump** (`4F` reply / SETUP → DUMP → GO) | the entire store, sent as a 7-into-8 packed bitstream, the same K3-style packing as the DSP1000P ([../dsp1000p/file-formats.md](../dsp1000p/file-formats.md)); the display shows `GO` while sending and `DONE` at the end | code; inferred (the exact packing matches the sibling) |
+| C2 | a **preset** | one of 100 slots: the algorithm, its variation, the edit parameters, the EQ and the engine/mix configuration (`SER1`/`SER2`/`PARA` routing of the two engines). The per-slot byte layout was not decoded | inferred |
+| C3 | the **settings** | the MIDI channel, Omni, PRGM and CONT modes, store-enable, input mode (`STER`/`MONO`) and output mix (`EXTN`/`INTN`) — the fields the SETUP menu exposes ([menu-map.md](menu-map.md)) | code (the labels); inferred (the byte layout) |
+
+The dual-engine configuration (`SER1` = engines in series, `SER2` = series the other way, `PARA` = parallel) is
+part of a preset and is the main thing that distinguishes the DSP2024P's storage from the single-engine
+DSP1000P's.

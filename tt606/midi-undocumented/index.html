@@ -1,0 +1,249 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cyclone Analogic TT-606: Undocumented MIDI · jamtronix wiki</title><meta name="description" content="Cyclone Analogic TT-606: what the firmware accepts or sends beyond the documents">
+<link rel="canonical" href="https://wiki.jamtronix.com/tt606/midi-undocumented/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Cyclone Analogic TT-606: Undocumented MIDI", "url": "https://wiki.jamtronix.com/tt606/midi-undocumented/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "Cyclone Analogic TT-606: what the firmware accepts or sends beyond the documents"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/cyclone-analogic/">Cyclone Analogic</a> › <a href="/tt606/">TT-606</a> › Undocumented MIDI · last changed 17 Dec 2026 (4b19adc) · <a id="report" data-title="TT-606 Undocumented MIDI" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tt606/midi-undocumented.md">GitHub</a> · <a href="/tt606/midi-undocumented/index.md">Markdown</a> · <a href="#pages">all TT-606 pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="tt-606-undocumented-midi-the-backup-and-restore-protocol">TT-606: undocumented MIDI (the backup and restore protocol)</h1>
+<p>Cyclone document that SysEx carries backups, restores and updates, but not the format. This is the protocol as
+captured from Cyclone Studio 2.0 talking to a TT-606 through a logging relay, then reimplemented and run against the
+unit. The framing, 6-bit packing and pattern bit map were first decoded by
+<a href="https://github.com/baskooiker/rezosdrum-tools">rezosdrum-tools</a> (MIT) [reported]; every row below was confirmed
+on a unit [measured, Nov 2026] unless tagged otherwise.</p>
+<blockquote>
+<p><strong>Backups carry the unit's serial number</strong> in every packet, and a restore is checked against it. Never publish
+or share a backup file. Nothing in this repo contains one.</p>
+</blockquote>
+<h2 id="summary">Summary</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Find</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="X1" href="#X1">X1</a></td>
+<td>Framing <code>F0 00 01 7A &lt;product&gt; &lt;cmd&gt; &lt;packed payload&gt; F7</code>; the TT-606's product byte is <code>08</code></td>
+<td><span class="t t-measured">measured</span>; <span class="t t-reported">reported</span> (first decoded by <a href="https://github.com/baskooiker/rezosdrum-tools">rezosdrum-tools</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="X2" href="#X2">X2</a></td>
+<td>A backup can be <strong>requested</strong> directly, with no Cyclone Studio, after a connect sequence</td>
+<td><span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X3" href="#X3">X3</a></td>
+<td>A restore is refused unless <strong>TAP is held</strong>, which the host checks with a button query</td>
+<td><span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X4" href="#X4">X4</a></td>
+<td>The first packet after the unlock is <strong>dropped</strong>; restart the stream from packet 0</td>
+<td><span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X5" href="#X5">X5</a></td>
+<td>Patterns restore; <strong>track sections are ignored</strong>, in any mode, even from an untouched backup</td>
+<td><span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X6" href="#X6">X6</a></td>
+<td>The track format is decoded (records the generator writes match the unit's own byte for byte)</td>
+<td><span class="t t-measured">measured</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="messages">Messages</h2>
+<h3 id="framing-and-packing">Framing and packing</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Detail</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="F1" href="#F1">F1</a></td>
+<td>Header</td>
+<td><code>F0 00 01 7A</code> (Cyclone Analogic), product (<code>08</code> = TT-606; <code>00</code> is a wildcard in discovery), command</td>
+<td><span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F2" href="#F2">F2</a></td>
+<td>Packing</td>
+<td>every 2 payload bytes travel as 3: the low 6 bits of each, then one byte holding both high-bit pairs (<code>(b1 &gt;&gt; 6) &lt;&lt; 2 \ | (b0 &gt;&gt; 6)</code>)</td>
+<td>measured; reported</td>
+</tr>
+<tr>
+<td><a class="rid" id="F3" href="#F3">F3</a></td>
+<td>Backup packet</td>
+<td>command <code>14</code>; decoded payload = <strong>serial (4 bytes)</strong>, section, index, data; the last byte is a checksum = the sum of everything after the serial, mod 256</td>
+<td><span class="t t-measured">measured</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="commands">Commands</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Command</th>
+<th>Direction</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="K1" href="#K1">K1</a></td>
+<td><code>13</code> (product <code>00</code>)</td>
+<td>host → unit</td>
+<td>keep-alive, sent every few moments. The app's code calls it "thru bypass" (value <code>41</code>); we call it the discovery ping: <code>F0 00 01 7A 00 13 3F 3F 0F 3F 3F 0F 00 00 00 00 00 00 01 00 01 F7</code></td>
+</tr>
+<tr>
+<td><a class="rid" id="K2" href="#K2">K2</a></td>
+<td><code>10</code> (product <code>00</code>)</td>
+<td>host → unit</td>
+<td>connect: <code>F0 00 01 7A 00 10 3F 3F 0F 3F 3F 0F 00 00 00 F7</code>; the unit answers with its device info (its serial, then <code>FF FF FF FF</code>, …)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K3" href="#K3">K3</a></td>
+<td><code>13</code></td>
+<td>host → unit</td>
+<td><strong>backup request</strong>: payload <code>FF FF FF FF &lt;serial&gt; 01 00 00 00</code></td>
+</tr>
+<tr>
+<td><a class="rid" id="K4" href="#K4">K4</a></td>
+<td><code>13</code></td>
+<td>host → unit</td>
+<td><strong>button query</strong>: payload <code>&lt;serial&gt; &lt;serial&gt; 40 00</code>. <strong>Don't vary the <code>40</code></strong>: <code>42</code> in the same message is what the app's code calls a reboot request, sent before a firmware update; never tried</td>
+</tr>
+<tr>
+<td><a class="rid" id="K5" href="#K5">K5</a></td>
+<td><code>11</code></td>
+<td>unit → host</td>
+<td>replies. To a button query: <code>14 B3</code> until TAP is held, then <code>13 40 00 00 40 …</code> (bit <code>0x40</code> = TAP)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K6" href="#K6">K6</a></td>
+<td><code>14</code></td>
+<td>both</td>
+<td>backup packets (F3): the unit sends them for a backup, the host for a restore; the unit acks each restore packet with <code>14 B3</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="sequences">Sequences</h3>
+<p><strong>Backup</strong> [measured]:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Step</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="B1" href="#B1">B1</a></td>
+<td>MIDI Stop; discovery pings (K1) and connect (K2) until the device info comes back; then a few seconds more of pings</td>
+</tr>
+<tr>
+<td><a class="rid" id="B2" href="#B2">B2</a></td>
+<td>Send the backup request (K3)</td>
+</tr>
+<tr>
+<td><a class="rid" id="B3" href="#B3">B3</a></td>
+<td>Collect <code>14</code> packets until one with section 127 (the end)</td>
+</tr>
+</tbody>
+</table>
+<p>The result is more complete than Cyclone Studio's own backup, which can drop a packet.</p>
+<p><strong>Restore</strong> [measured]:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Step</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="R1" href="#R1">R1</a></td>
+<td>Connect as B1, then <strong>settle: several seconds of discovery pings</strong>. Without them the unit never answers the button query, however long TAP is held</td>
+</tr>
+<tr>
+<td><a class="rid" id="R2" href="#R2">R2</a></td>
+<td>Check the unit's serial matches the backup's</td>
+</tr>
+<tr>
+<td><a class="rid" id="R3" href="#R3">R3</a></td>
+<td>Unlock: repeat rounds of (discovery ping, the file's first packet, a button query) until a reply shows the TAP bit. The person at the unit holds TAP throughout. Packets streamed without the unlock are ignored</td>
+</tr>
+<tr>
+<td><a class="rid" id="R4" href="#R4">R4</a></td>
+<td>Stream every packet from the <strong>first</strong> again (the packet right after the unlock is dropped), each followed by its wire time (31,250 baud, 10 bits a byte) plus 20 ms. Each is acked <code>14 B3</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="backup-contents">Backup contents</h3>
+<p>The decoded contents of a backup — the sections, the pattern packet and step word, and the track-section layout — are in <a href="/tt606/file-formats/">File formats</a>. The framing, packing and the restore sequence above are the transport that carries them.</p>
+<h2 id="how-it-was-found">How it was found</h2>
+<p>Cyclone Studio 2.0 (Mac, run under Rosetta) was put through a logging MIDI relay while it backed up and restored
+the unit; the connect, settle and unlock steps were read off the log. A script then did the same without the app,
+and the unit confirmed each step (acks, patterns playing). Pattern bytes were checked by restoring generated
+patterns and listening.</p>
+<h2 id="open-questions">Open questions</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
+<td>The pattern flags byte (<code>00</code>/<code>20</code>/<code>40</code>/<code>80</code>): colour or time scale?</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
+<td>The undecoded sections (kits, settings)</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
+<td>A way to load tracks over MIDI (a different command, or none)</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q4" href="#Q4">Q4</a></td>
+<td>The firmware-update messages</td>
+</tr>
+</tbody>
+</table><h2 id="pages">TT-606 pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/tt606/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/tt606/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><b>Undocumented MIDI</b></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/tt606/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>15 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/tt606/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/tt606/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>16 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/tt606/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/tt606/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/tt606/compare-tt606-tr-606/">TT-606 vs TR-606: the clone and the original</a></td><td>a page of its own</td><td>17 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

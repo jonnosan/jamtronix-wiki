@@ -1,0 +1,876 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Behringer REV2496: Documented MIDI · jamtronix wiki</title><meta name="description" content="Behringer REV2496: the maker&#x27;s MIDI documents restated, and where the unit differs">
+<link rel="canonical" href="https://wiki.jamtronix.com/rev2496/midi-documented/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Behringer REV2496: Documented MIDI", "url": "https://wiki.jamtronix.com/rev2496/midi-documented/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-18", "description": "Behringer REV2496: the maker's MIDI documents restated, and where the unit differs"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/behringer/">Behringer</a> › <a href="/rev2496/">REV2496</a> › Documented MIDI · last changed 18 Dec 2026 (25084fe) · <a id="report" data-title="REV2496 Documented MIDI" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/rev2496/midi-documented.md">GitHub</a> · <a href="/rev2496/midi-documented/index.md">Markdown</a> · <a href="#pages">all REV2496 pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="behringer-rev2496-documented-midi-implementation">Behringer REV2496: documented MIDI implementation</h1>
+<p>What Behringer documents, restated in our own words. Nothing here has been tried on a unit.</p>
+<h2 id="sources">Sources</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Document</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="S1" href="#S1">S1</a></td>
+<td>User manual, English, version 1.0 (Nov 2003), chapter 6 and the chart</td>
+<td>channels, bank and program change, the dump from the panel, the SETUP MIDI page</td>
+</tr>
+<tr>
+<td><a class="rid" id="S2" href="#S2">S2</a></td>
+<td>MIDI implementation, Rev A (version 1.0, Jan 2004): the "Control Change" and "SysEx" documentation the manual points to</td>
+<td>every NRPN with its range, the remote panel, the SysEx command set, the flash map</td>
+</tr>
+</tbody>
+</table>
+<p>Details and links in <a href="/rev2496/sources/">Sources</a>.</p>
+<h2 id="conventions">Conventions</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="C1" href="#C1">C1</a></td>
+<td>Channels</td>
+<td>three, each 1–16: <strong>engine A</strong>, <strong>engine B</strong> and <strong>combination</strong>, set on the SETUP MIDI page or by SysEx (<code>22</code>–<code>24</code>). A program change or NRPN on an engine's channel acts on that engine; setup, menu and remote-panel NRPNs go on the combination channel. No omni setting</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C2" href="#C2">C2</a></td>
+<td>What is received and sent</td>
+<td>SEND and RECEIVE are set apart on the SETUP MIDI page: off, program changes, controllers, SysEx, or a pair, or all</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C3" href="#C3">C3</a></td>
+<td>Bank select</td>
+<td>CC 0 then CC 32; bank 0 = ROM (factory, read-only), 1 = USER</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C4" href="#C4">C4</a></td>
+<td>Program change</td>
+<td>1–100 within the bank. Engines share 200 memories (ROM 1–100, USER 101–200); combinations have their own 200</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C5" href="#C5">C5</a></td>
+<td>NRPN</td>
+<td>CC 99 (number, high 7 bits), CC 98 (low 7 bits), then CC 6 and CC 38 (value, high and low 7 bits); CC 96 and 97 step the value up and down</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C6" href="#C6">C6</a></td>
+<td>Running status</td>
+<td>accepted, with a 2 s timeout</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C7" href="#C7">C7</a></td>
+<td>Not used</td>
+<td>notes, velocity, aftertouch, pitch bend, mode messages, system common, real time</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C8" href="#C8">C8</a></td>
+<td>SysEx frame</td>
+<td><code>F0 00 20 32 &lt;device&gt; &lt;model&gt; &lt;command&gt; … F7</code>. Behringer's ID is <code>00 20 32</code>; the REV2496's model is <code>16</code>; model <code>7F</code> reaches any Behringer product, and <code>00</code> would start a longer model number</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C9" href="#C9">C9</a></td>
+<td>SysEx device</td>
+<td>the combination channel is the device number; <code>7F</code> reaches every unit</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="messages">Messages</h2>
+<h3 id="program-and-bank">Program and bank</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Message</th>
+<th>Function</th>
+<th>Source</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="P1" href="#P1">P1</a></td>
+<td><code>Bn 00 00</code>, <code>Bn 20 00</code>, <code>Cn pp</code></td>
+<td>load ROM memory pp (1–100) on the engine or combination whose channel is n</td>
+<td>S1, S2</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P2" href="#P2">P2</a></td>
+<td><code>Bn 00 00</code>, <code>Bn 20 01</code>, <code>Cn pp</code></td>
+<td>load USER memory pp (101–200 on the panel)</td>
+<td>S1, S2</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P3" href="#P3">P3</a></td>
+<td>(program value 0)</td>
+<td>not documented</td>
+<td>S1</td>
+<td><span class="t t-documented">documented</span> (absent)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="effect-parameters-nrpn-on-the-engines-channel">Effect parameters (NRPN, on the engine's channel)</h3>
+<p>The numbers are global: a parameter keeps its number in every algorithm that has it, and the others ignore it. "Raw"
+is the 14-bit value sent, "Shown" the panel's value. Algorithms: 1 V-Verb, 2 Concert, 3 Cathedral, 4 Theater, 5 Gold
+Plate, 6 Ambience, 7 Gated, 8 Reverse, 9 Delay, 10 XOver Delay, 11 Chorus/Flanger, 12 Phaser, 13 Tremolo, 14
+Compressor. All rows documented (S2).</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>NRPN</th>
+<th>Parameter</th>
+<th>Raw</th>
+<th>Shown</th>
+<th>Algorithms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="N1" href="#N1">N1</a></td>
+<td>0</td>
+<td>Dry</td>
+<td>0–71</td>
+<td>off, −60 to 0 dB (0.5 dB steps above −10)</td>
+<td>1–10</td>
+</tr>
+<tr>
+<td><a class="rid" id="N2" href="#N2">N2</a></td>
+<td>1</td>
+<td>FX level</td>
+<td>0–71</td>
+<td>as Dry</td>
+<td>1–10</td>
+</tr>
+<tr>
+<td><a class="rid" id="N3" href="#N3">N3</a></td>
+<td>2</td>
+<td>ER/REV balance</td>
+<td>0–100</td>
+<td>0–100 %</td>
+<td>1–5</td>
+</tr>
+<tr>
+<td><a class="rid" id="N4" href="#N4">N4</a></td>
+<td>3</td>
+<td>ER predelay</td>
+<td>0–150 or 0–200</td>
+<td>ms</td>
+<td>1–4</td>
+</tr>
+<tr>
+<td><a class="rid" id="N5" href="#N5">N5</a></td>
+<td>4</td>
+<td>Reverb predelay</td>
+<td>0–150 or 0–200</td>
+<td>ms</td>
+<td>1–8</td>
+</tr>
+<tr>
+<td><a class="rid" id="N6" href="#N6">N6</a></td>
+<td>5, 6</td>
+<td>ER width, reverb width</td>
+<td>0–100</td>
+<td>%</td>
+<td>1</td>
+</tr>
+<tr>
+<td><a class="rid" id="N7" href="#N7">N7</a></td>
+<td>7</td>
+<td>ER type</td>
+<td>0–3 or 0–7</td>
+<td>the algorithm's room list</td>
+<td>1–4</td>
+</tr>
+<tr>
+<td><a class="rid" id="N8" href="#N8">N8</a></td>
+<td>8</td>
+<td>ER size</td>
+<td>0–99</td>
+<td>1–100</td>
+<td>1–4</td>
+</tr>
+<tr>
+<td><a class="rid" id="N9" href="#N9">N9</a></td>
+<td>9</td>
+<td>ER diffusion</td>
+<td>0–29</td>
+<td>1–30</td>
+<td>1–5</td>
+</tr>
+<tr>
+<td><a class="rid" id="N10" href="#N10">N10</a></td>
+<td>10–12</td>
+<td>ER or input low cut, high frequency, high gain</td>
+<td>0–200, 0–130, 0–40</td>
+<td>10–500 Hz, 1–20 kHz, −30 to 0 dB</td>
+<td>1–8</td>
+</tr>
+<tr>
+<td><a class="rid" id="N11" href="#N11">N11</a></td>
+<td>13</td>
+<td>Mic distance</td>
+<td>0–4</td>
+<td>1–5</td>
+<td>1</td>
+</tr>
+<tr>
+<td><a class="rid" id="N12" href="#N12">N12</a></td>
+<td>14</td>
+<td>Material</td>
+<td>0–11</td>
+<td>twelve surfaces</td>
+<td>1</td>
+</tr>
+<tr>
+<td><a class="rid" id="N13" href="#N13">N13</a></td>
+<td>15</td>
+<td>Size</td>
+<td>0–99</td>
+<td>1–100</td>
+<td>1–8</td>
+</tr>
+<tr>
+<td><a class="rid" id="N14" href="#N14">N14</a></td>
+<td>16</td>
+<td>Decay</td>
+<td>0–100</td>
+<td>0.1–20 s; the range depends on Size</td>
+<td>1–8</td>
+</tr>
+<tr>
+<td><a class="rid" id="N15" href="#N15">N15</a></td>
+<td>17</td>
+<td>Damping</td>
+<td>0–130</td>
+<td>1–20 kHz</td>
+<td>2–5</td>
+</tr>
+<tr>
+<td><a class="rid" id="N16" href="#N16">N16</a></td>
+<td>18</td>
+<td>Diffusion</td>
+<td>0–29</td>
+<td>1–30</td>
+<td>1–8</td>
+</tr>
+<tr>
+<td><a class="rid" id="N17" href="#N17">N17</a></td>
+<td>19</td>
+<td>Spread</td>
+<td>0–49</td>
+<td>1–50</td>
+<td>2, 4, 6</td>
+</tr>
+<tr>
+<td><a class="rid" id="N18" href="#N18">N18</a></td>
+<td>20</td>
+<td>Attack</td>
+<td>0–29 or 0–50</td>
+<td></td>
+<td>4, 7</td>
+</tr>
+<tr>
+<td><a class="rid" id="N19" href="#N19">N19</a></td>
+<td>21</td>
+<td>Density</td>
+<td>0–50</td>
+<td></td>
+<td>7</td>
+</tr>
+<tr>
+<td><a class="rid" id="N20" href="#N20">N20</a></td>
+<td>22</td>
+<td>Rise</td>
+<td>0–50</td>
+<td></td>
+<td>8</td>
+</tr>
+<tr>
+<td><a class="rid" id="N21" href="#N21">N21</a></td>
+<td>25, 26</td>
+<td>Bass multiplier, bass frequency</td>
+<td>0–100, 0–200</td>
+<td>×0.25–×2, 10–500 Hz</td>
+<td>2–5, 7, 8 (frequency: 2, 3, 7, 8)</td>
+</tr>
+<tr>
+<td><a class="rid" id="N22" href="#N22">N22</a></td>
+<td>27–29</td>
+<td>Modulation type (linear, random), depth, speed</td>
+<td>0–1, 0–49, 0–99</td>
+<td></td>
+<td>1–5 (speed: 1)</td>
+</tr>
+<tr>
+<td><a class="rid" id="N23" href="#N23">N23</a></td>
+<td>30–32</td>
+<td>Reverb low cut, high frequency, high gain</td>
+<td>as N10</td>
+<td></td>
+<td>1</td>
+</tr>
+<tr>
+<td><a class="rid" id="N24" href="#N24">N24</a></td>
+<td>33–35</td>
+<td>Low, mid, high decay multipliers</td>
+<td>0–100</td>
+<td>×0.05–×10</td>
+<td>1</td>
+</tr>
+<tr>
+<td><a class="rid" id="N25" href="#N25">N25</a></td>
+<td>36–38</td>
+<td>Low, mid, high crossovers</td>
+<td>0–400</td>
+<td>20 Hz–20 kHz</td>
+<td>1</td>
+</tr>
+<tr>
+<td><a class="rid" id="N26" href="#N26">N26</a></td>
+<td>40–43</td>
+<td>Reflection gains 1–4</td>
+<td>0–100</td>
+<td>%</td>
+<td>5</td>
+</tr>
+<tr>
+<td><a class="rid" id="N27" href="#N27">N27</a></td>
+<td>44–47</td>
+<td>Reflection balances 1–4</td>
+<td>0–100</td>
+<td>100 L to 100 R in steps of 2</td>
+<td>5</td>
+</tr>
+<tr>
+<td><a class="rid" id="N28" href="#N28">N28</a></td>
+<td>48–51</td>
+<td>Reflection delays 1–4</td>
+<td>0–500</td>
+<td>ms</td>
+<td>5</td>
+</tr>
+<tr>
+<td><a class="rid" id="N29" href="#N29">N29</a></td>
+<td>52–55</td>
+<td>Input EQ low frequency, low gain, high frequency, high gain</td>
+<td>0–200, 0–40, 0–130, 0–40</td>
+<td>20–1000 Hz, dB, 1–20 kHz, dB</td>
+<td>9, 11</td>
+</tr>
+<tr>
+<td><a class="rid" id="N30" href="#N30">N30</a></td>
+<td>56–59</td>
+<td>Crossover low frequency, low slope, high frequency, high slope</td>
+<td>0–200, 0–2, 0–130, 0–2</td>
+<td>slopes 6, 12, 18 dB</td>
+<td>10</td>
+</tr>
+<tr>
+<td><a class="rid" id="N31" href="#N31">N31</a></td>
+<td>60–67</td>
+<td>Delay 1: predelay, delay, feedback, gain, low gain, mid gain, high gain, balance</td>
+<td></td>
+<td>feedback −100 to +100 %</td>
+<td>9, 10 (band gains: 10)</td>
+</tr>
+<tr>
+<td><a class="rid" id="N32" href="#N32">N32</a></td>
+<td>68–75</td>
+<td>Delay 2: the same eight</td>
+<td></td>
+<td></td>
+<td>9, 10</td>
+</tr>
+<tr>
+<td><a class="rid" id="N33" href="#N33">N33</a></td>
+<td>76–83</td>
+<td>Delay 3: the same eight</td>
+<td></td>
+<td></td>
+<td>10</td>
+</tr>
+<tr>
+<td><a class="rid" id="N34" href="#N34">N34</a></td>
+<td>84, 85</td>
+<td>Mix, output gain</td>
+<td>0–100, 0–24</td>
+<td>%, −6 to +6 dB</td>
+<td>11–13</td>
+</tr>
+<tr>
+<td><a class="rid" id="N35" href="#N35">N35</a></td>
+<td>86, 87</td>
+<td>Stereo spread; mode (stereo, quad, hexa, octa)</td>
+<td>0–100, 0–3</td>
+<td></td>
+<td>11</td>
+</tr>
+<tr>
+<td><a class="rid" id="N36" href="#N36">N36</a></td>
+<td>88–94</td>
+<td>Stages (4–12), resonance, colour, low cut, high cut, resonance low cut, resonance high cut</td>
+<td></td>
+<td></td>
+<td>12</td>
+</tr>
+<tr>
+<td><a class="rid" id="N37" href="#N37">N37</a></td>
+<td>95</td>
+<td>Speed</td>
+<td>0–99 or 0–199</td>
+<td></td>
+<td>11–13</td>
+</tr>
+<tr>
+<td><a class="rid" id="N38" href="#N38">N38</a></td>
+<td>96–100</td>
+<td>Mod delay, mod predelay, delay spread, pan mode (off, sync, random), pan speed</td>
+<td></td>
+<td></td>
+<td>11</td>
+</tr>
+<tr>
+<td><a class="rid" id="N39" href="#N39">N39</a></td>
+<td>101, 102</td>
+<td>Depth, range</td>
+<td></td>
+<td></td>
+<td>12</td>
+</tr>
+<tr>
+<td><a class="rid" id="N40" href="#N40">N40</a></td>
+<td>103</td>
+<td>Phase/spread (one control, two halves); phase on the Tremolo</td>
+<td>0–86; 0–72</td>
+<td></td>
+<td>11–13</td>
+</tr>
+<tr>
+<td><a class="rid" id="N41" href="#N41">N41</a></td>
+<td>104</td>
+<td>LFO resonance modulation</td>
+<td>0–200</td>
+<td>−100 to +100 %</td>
+<td>12</td>
+</tr>
+<tr>
+<td><a class="rid" id="N42" href="#N42">N42</a></td>
+<td>105</td>
+<td>Wave</td>
+<td>0–50, 0–99 or 0–100</td>
+<td></td>
+<td>11–13</td>
+</tr>
+<tr>
+<td><a class="rid" id="N43" href="#N43">N43</a></td>
+<td>106–108</td>
+<td>Feedback, LFO modulation by feedback, cross feed</td>
+<td></td>
+<td></td>
+<td>11</td>
+</tr>
+<tr>
+<td><a class="rid" id="N44" href="#N44">N44</a></td>
+<td>109–112</td>
+<td>Feedback EQ low frequency, low gain, high frequency, high gain</td>
+<td>as N29</td>
+<td></td>
+<td>9, 11</td>
+</tr>
+<tr>
+<td><a class="rid" id="N45" href="#N45">N45</a></td>
+<td>113–116</td>
+<td>Envelope: LFO modulation, attack, hold, release</td>
+<td></td>
+<td>10–1000 ms, 1–2000 ms, 10–1000 ms</td>
+<td>11–13</td>
+</tr>
+<tr>
+<td><a class="rid" id="N46" href="#N46">N46</a></td>
+<td>117–124</td>
+<td>Compressor threshold, ratio, knee, make-up gain, attack, hold, release, look-ahead</td>
+<td></td>
+<td></td>
+<td>14</td>
+</tr>
+<tr>
+<td><a class="rid" id="N47" href="#N47">N47</a></td>
+<td>125–132</td>
+<td>Compressor filter mode, frequency, gain, Q, transient, detector (peak, RMS 1–20 ms), crossover mode, crossover frequency</td>
+<td></td>
+<td></td>
+<td>14</td>
+</tr>
+</tbody>
+</table>
+<h3 id="combination-and-setup-nrpn-on-the-combination-channel">Combination and setup (NRPN, on the combination channel)</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>NRPN</th>
+<th>Parameter</th>
+<th>Raw</th>
+<th>Source</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="N50" href="#N50">N50</a></td>
+<td>200</td>
+<td>Routing: parallel 1–6, serial 1–4</td>
+<td>0–9</td>
+<td>S2</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N51" href="#N51">N51</a></td>
+<td>201</td>
+<td>Master input: analog, digital</td>
+<td>0–1</td>
+<td>S2</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N52" href="#N52">N52</a></td>
+<td>202</td>
+<td>Input mode: mono, stereo</td>
+<td>0–1</td>
+<td>S2</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N53" href="#N53">N53</a></td>
+<td>203</td>
+<td>Wet/dry mix: internal, external</td>
+<td>0–1</td>
+<td>S2</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N54" href="#N54">N54</a></td>
+<td>204</td>
+<td>LCD contrast</td>
+<td>0–15</td>
+<td>S2</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N55" href="#N55">N55</a></td>
+<td>205</td>
+<td>Clock: 44.1, 48, 96 kHz, word clock, digital input</td>
+<td>0–4</td>
+<td>S2</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N56" href="#N56">N56</a></td>
+<td>206</td>
+<td>Digital input: XLR, optical</td>
+<td>0–1</td>
+<td>S2</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N57" href="#N57">N57</a></td>
+<td>207</td>
+<td>Dither: off, 24, 20, 16 bit, and the three with noise shaping</td>
+<td>0–6</td>
+<td>S2</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N58" href="#N58">N58</a></td>
+<td>208</td>
+<td>Digital output format: S/PDIF, AES3</td>
+<td>0–1</td>
+<td>S2</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N59" href="#N59">N59</a></td>
+<td>209–212</td>
+<td>Gain trims: analog in, analog out, digital in, digital out</td>
+<td>0–24 (−6 to +6 dB)</td>
+<td>S2</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="remote-panel-nrpn-on-the-combination-channel-receive-only">Remote panel (NRPN, on the combination channel; receive only)</h3>
+<p>Each acts as the panel control does. Keys and encoder pushes take the value 1; a turn's value is the number of steps.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>NRPN</th>
+<th>Control</th>
+<th>Source</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="R1" href="#R1">R1</a></td>
+<td>220</td>
+<td>ENGINE A</td>
+<td>S2</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R2" href="#R2">R2</a></td>
+<td>221</td>
+<td>EDIT</td>
+<td>S2</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R3" href="#R3">R3</a></td>
+<td>222, 223</td>
+<td>PAGE ◄, PAGE ►</td>
+<td>S2</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R4" href="#R4">R4</a></td>
+<td>224</td>
+<td>ENGINE B</td>
+<td>S2</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R5" href="#R5">R5</a></td>
+<td>225</td>
+<td>GRAPH</td>
+<td>S2</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R6" href="#R6">R6</a></td>
+<td>226</td>
+<td>COMPARE: 0 off, 1 on. The only two remote rows not marked receive-only, so the unit probably sends them too</td>
+<td>S2</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-inferred">inferred</span> (sending)</td>
+</tr>
+<tr>
+<td><a class="rid" id="R7" href="#R7">R7</a></td>
+<td>227</td>
+<td>BYPASS: 0 off, 1 on; as R6</td>
+<td>S2</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-inferred">inferred</span> (sending)</td>
+</tr>
+<tr>
+<td><a class="rid" id="R8" href="#R8">R8</a></td>
+<td>228</td>
+<td>COMBI.</td>
+<td>S2</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R9" href="#R9">R9</a></td>
+<td>229</td>
+<td>STORE</td>
+<td>S2</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R10" href="#R10">R10</a></td>
+<td>230</td>
+<td>SETUP</td>
+<td>S2</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R11" href="#R11">R11</a></td>
+<td>231</td>
+<td>OK/TAP</td>
+<td>S2</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R12" href="#R12">R12</a></td>
+<td>232–235</td>
+<td>push encoder A, B, C, D</td>
+<td>S2</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R13" href="#R13">R13</a></td>
+<td>236–240</td>
+<td>turn encoder A, B, C, D, PRESET to the left</td>
+<td>S2</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R14" href="#R14">R14</a></td>
+<td>241–245</td>
+<td>turn encoder A, B, C, D, PRESET to the right</td>
+<td>S2</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="sysex-commands">SysEx commands</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Command</th>
+<th>Function</th>
+<th>Source</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="X1" href="#X1">X1</a></td>
+<td><code>01</code></td>
+<td>identify: the answer is command <code>02</code> followed by ASCII text naming the product and its software version</td>
+<td>S2</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X2" href="#X2">X2</a></td>
+<td><code>20 &lt;n hi&gt; &lt;n lo&gt; &lt;len&gt; &lt;data…&gt;</code></td>
+<td>write an engine memory, accepted only for a USER memory; n = 0 writes the temporary edit buffer, which holds both engines and the combination</td>
+<td>S2</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X3" href="#X3">X3</a></td>
+<td><code>21 &lt;n hi&gt; &lt;n lo&gt; &lt;len&gt; &lt;data…&gt;</code></td>
+<td>write a combination, USER only</td>
+<td>S2</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X4" href="#X4">X4</a></td>
+<td><code>22</code>, <code>23</code>, <code>24</code> <code>&lt;ch&gt;</code></td>
+<td>set the channel (0–15) of engine A, engine B, combination</td>
+<td>S2</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X5" href="#X5">X5</a></td>
+<td><code>60 &lt;n hi&gt; &lt;n lo&gt;</code></td>
+<td>request an engine memory (0 = the edit buffer); the answer is <code>20</code></td>
+<td>S2</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X6" href="#X6">X6</a></td>
+<td><code>61 &lt;n hi&gt; &lt;n lo&gt;</code></td>
+<td>request a combination; the answer is <code>21</code></td>
+<td>S2</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X7" href="#X7">X7</a></td>
+<td><code>34 &lt;block data&gt;</code></td>
+<td>write a 256-byte flash block (the firmware update; <a href="/rev2496/boot-and-firmware/">Boot and firmware</a>). After every 16 blocks the unit answers <code>35 &lt;block hi&gt; &lt;block lo&gt; &lt;status&gt;</code>: 0 written, 1 a block missing, 2 erase failed, 3 write failed</td>
+<td>S2</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X8" href="#X8">X8</a></td>
+<td><code>76</code></td>
+<td>request the screen: the answer is command <code>36</code> with 16 × 128 bytes (the 128 × 64 display, one bit a pixel)</td>
+<td>S2</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X9" href="#X9">X9</a></td>
+<td>dump from the panel</td>
+<td>SETUP MIDI page: EDIT D chooses ALL (every user memory) or EDIT (the current combination and both engines' settings); pressing EDIT D sends it</td>
+<td>S1</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X10" href="#X10">X10</a></td>
+<td>receiving a dump</td>
+<td>each memory is written back to the place it came from, at once, with no question; a whole dump replaces the USER bank</td>
+<td>S1</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="where-the-unit-differs-from-the-documents">Where the unit differs from the documents</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>What was found</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="D1" href="#D1">D1</a></td>
+<td>Effect NRPNs on 1.2</td>
+<td>an owner with two 1.2 units found that only COMPARE and BYPASS answered NRPNs; tap and the parameters did not (<a href="https://logic-users-group.com/threads/midi-control-for-behringer-v-verb.7943/">Logic Users Group, 2013</a>). The emulator <a href="https://github.com/joelanders/reflecticon">joelanders/reflecticon</a>, running the 1.2 image, sets every parameter by NRPN and reports that the firmware passes each one to the running algorithm. Not settled</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D2" href="#D2">D2</a></td>
+<td>Program numbering</td>
+<td><a href="https://github.com/joelanders/reflecticon">joelanders/reflecticon</a> loads memory n with bank 0 or 1 by CC 0 alone and a program change of 1–100, as the chart says (not 0–99)</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D3" href="#D3">D3</a></td>
+<td>Theater room types</td>
+<td>the manual lists eight Theater ER types; a 2006 Cubase panel by Cubeast (<a href="https://archive.org/details/v-verb-panel">archive.org</a>) lists seven; the MIDI implementation lists eight</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-reported">reported</span></td>
+</tr>
+</tbody>
+</table><h2 id="pages">REV2496 pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/rev2496/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><b>Documented MIDI</b></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/rev2496/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/rev2496/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/rev2496/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/rev2496/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/rev2496/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/rev2496/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>18 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

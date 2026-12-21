@@ -1,0 +1,67 @@
+# AVE-100: hardware
+
+No schematic or service manual has been seen. Everything below is read from the V1.2.0 firmware image, unless tagged
+otherwise.
+
+## Specifications
+
+| ID | Item | Value | Tag |
+|---|---|---|---|
+| H1 | CPU | NXP i.MX RT1050 / 1060 / 1064 class, Arm Cortex-M7. The start-up code is NXP's, and it configures 16 FlexRAM banks, which only those parts have | code; the part family inferred |
+| H2 | Clock | not set by the application (the boot loader does it) | code |
+| H3 | On-chip RAM | FlexRAM split as 224 KB ITCM, 256 KB DTCM, 32 KB OCRAM | code |
+| H4 | External memory | SDRAM at 0x80000000, about 26 MB of it zeroed at start-up (probably the looper's buffer); FlexSPI flash at 0x60000000, probably 8 MB | code; inferred (looper, flash size) |
+| H5 | Audio | 44.1 kHz, blocks of 16 frames, through SAI1: two stereo converter pairs in, one stereo pair out, plus USB playback | code |
+| H6 | Inputs and outputs | XLR/6.35 mm combo (the 6.35 mm side bypasses the mic preamp), 48 V switch, two mono 6.35 mm outputs, 3.5 mm stereo headphones, 3.5 mm AUX IN, USB, 9 V DC centre-negative | documented |
+| H7 | Load | the vocal chain runs about 117 to 120 million instructions per second whatever the settings, as harmony and effects are computed even when turned down: about a fifth of a 528 to 600 MHz Cortex-M7 at one instruction per cycle. Cycles not measured | code; run in an emulator, 22 Dec 2026 |
+
+## Chips
+
+| ID | Part | Role | Address | Tag |
+|---|---|---|---|---|
+| C1 | i.MX RT10xx | everything | | code; inferred (exact part) |
+| C2 | SDRAM | looper and data tables | 0x80000000 | code |
+| C3 | QSPI flash on FlexSPI | boot loader, application, settings, pad calibration | 0x60000000 | code |
+
+## Memory map
+
+From the start-up code and the image's scatter-load table.
+
+| ID | Address range | Contents | Tag |
+|---|---|---|---|
+| M1 | 0x60000000–0x6000FFFF | boot loader (update mode); not in the update file | inferred |
+| M2 | 0x60010000 | the application: vector table first. Most code is copied to ITCM at 0x400 at start-up | code |
+| M3 | 0x00000400 | ITCM: most of the code, stored uncompressed in the image | code |
+| M4 | 0x20000000 | DTCM: initialised data (compressed in the image), including the USB descriptors and the scale table at 0x200021B0; zeroed RAM from 0x20002800 | code |
+| M5 | 0x80000000 | SDRAM: data tables, then about 26 MB zeroed | code |
+| M6 | flash 0x100000 | settings: 128 slots of 0x200 bytes, first byte 0xA5 | code |
+| M7 | flash 0x111000 | the two pads' calibration values | code |
+
+## Audio path
+
+| ID | Point | Tag |
+|---|---|---|
+| A1 | The SAI1 interrupt (0xE808) moves 16 frames at a time. Three stereo inputs reach the processing: AUX IN, the mic/line input (summed to mono), and USB playback | code; which converter pair is which inferred from the processing |
+| A2 | **Everything is summed into one stereo output**, sent to both output jacks and the headphones alike: processed voice, AUX and USB playback | code |
+| A3 | The USB recording carries processed voice plus AUX, **not** USB playback | code |
+| A4 | AUX and USB playback share a ducker that lowers them under the voice when it is enabled | code |
+| A5 | Vocal Erase works on AUX only: left minus right | code |
+| A6 | KeyLearn listens to the mic, AUX and USB playback summed, left side | code |
+| A7 | Just before the per-sample call at 0x15594 the inputs sit as floats: voice 0x20002D00, AUX left/right 0x20002D08 / 0x20002D0C, USB playback left/right 0x20002D10 / 0x20002D14 | code |
+
+## Pitch correction
+
+| ID | Point | Tag |
+|---|---|---|
+| P1 | **Detector** (0x5308): the voice is filtered and taken every 8th sample (5512.5 Hz), in blocks of 120; each new pitch comes from two blocks (43.5 ms), every 21.8 ms. Lags 6 to 75, about 73.5 to 919 Hz; a YIN-like difference function. It runs in a low-priority timer interrupt (GPT1, 0x9740) | code |
+| P2 | Above about 840 Hz the detector reads low (an 880 Hz tone reads about 848); within 82 to 350 Hz a steady tone reads within 3 cents | code; run in an emulator, 22 Dec 2026 |
+| P3 | **Target** (0x98B0): the pitch in semitones from the key root (0–11); Natural snaps to the nearest of the mode's 7 degrees, Chromatic to the nearest semitone. The result is one ratio, target ÷ detected | code |
+| P4 | **Nine modes** in a table at 0x200021B0: major, natural minor, harmonic minor, melodic minor, dorian, phrygian, lydian, mixolydian, locrian. Only major and natural minor can be selected | code |
+| P5 | **The ratio is clamped to 0.9357–1.0687** (about ±1.15 semitones; constants at ITCM 0x2D10 / 0x2D14) | code; confirmed in an emulator, 22 Dec 2026 |
+| P6 | With the Auto-Tune knob full up the ratio changes within a fraction of a millisecond, but vibrato on a held note is not flattened: it comes out about as deep as it went in, because the detector lags the voice | code; run in an emulator, 22 Dec 2026 |
+| P7 | KeyLearn (0x16828) scores 24 keys (12 major, 12 minor), shows the best as a root and major/minor, then clears: a one-off key estimate, not a note follower | code |
+| P8 | Harmony (+3rd, unison, +6th) is computed all the time; its knob sets only its level | code; run in an emulator, 22 Dec 2026 |
+
+## Sources
+
+No schematic or service manual. The firmware build and the manual are listed in [sources.md](sources.md).

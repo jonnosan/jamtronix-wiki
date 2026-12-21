@@ -1,0 +1,292 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roland TB-303: Undocumented MIDI · jamtronix wiki</title><meta name="description" content="Roland TB-303: what the firmware accepts or sends beyond the documents">
+<link rel="canonical" href="https://wiki.jamtronix.com/tb-303/midi-undocumented/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Roland TB-303: Undocumented MIDI", "url": "https://wiki.jamtronix.com/tb-303/midi-undocumented/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "Roland TB-303: what the firmware accepts or sends beyond the documents"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/roland/">Roland</a> › <a href="/tb-303/">TB-303</a> › Undocumented MIDI · last changed 17 Dec 2026 (8a9ff71) · <a id="report" data-title="TB-303 Undocumented MIDI" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tb-303/midi-undocumented.md">GitHub</a> · <a href="/tb-303/midi-undocumented/index.md">Markdown</a> · <a href="#pages">all TB-303 pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="roland-tb-303-undocumented-midi">Roland TB-303: undocumented MIDI</h1>
+<p><strong>There is no MIDI surface on a stock TB-303</strong>: no MIDI circuit, no serial routine, and no other data port. What
+this file records instead is everything the µPD650C-133 program does that no Roland document describes — the
+hidden service loader, the LED map, the pattern and track memory, the pitch, gate, accent and slide outputs, the clock input,
+and the unreached ROM tail.</p>
+<p>Nothing here was tried on a real TB-303; "emulated (MAME 0.289)" means the stock program was seen running in
+MAME 0.289 (see the <a href="/tb-303/">README</a>).</p>
+<h2 id="summary">Summary</h2>
+<ul>
+<li><strong>No MIDI, no SysEx, no remote panel.</strong> The only externally drivable inputs are the STATUS
+  lines (Run/Stop, Tap and the tempo/step clock, carried on the rear SYNC jack) and, at reset only, port B bit 0.
+  (<span class="t t-code">code</span>; <span class="t t-documented">documented</span>)</li>
+<li><strong>A hidden key-gated service loader</strong>: with port B bit 0 (SYNC pin 2) high at power-on, the CPU fills all pattern and track
+  memory from the STATUS lines, one nibble per strobe, write-only. After 4096 strobes it ends by itself and the unit starts
+  normally. It needs a fixture; no panel key can raise that line. The <a href="/tr-808/">TR-808</a> and TR-606 programs have the same
+  kind of loader. (<span class="t t-code">code</span>; <span class="t t-documented">documented</span> (the line))</li>
+<li><strong>The LEDs' RAM cells</strong>: <code>$0E</code>, <code>$0F</code>, <code>$0D</code>, <code>$0C</code> for the key rows, <code>$02</code> on port C for TIME, A#, PITCH and NORMAL. (code;
+  documented)</li>
+<li><strong>A step is two nibbles in two planes</strong> selected by port F bit 3 (A7): the note (0–12, 15 = rest) and the flags (DOWN, UP,
+  ACCENT, SLIDE). (<span class="t t-code">code</span>; <span class="t t-documented">documented</span> step contents)</li>
+<li><strong>Accent and slide have their own CPU lines</strong>: port E bit 0 latched with the pitch, and port I bit 1 held high. (code;
+  documented)</li>
+<li><strong>The tempo clock enters on port A bit 3</strong> (SYNC pin 3), not an internal counter. (<span class="t t-code">code</span>; <span class="t t-documented">documented</span>)</li>
+<li><strong>An unreached ROM tail</strong> shared byte for byte with the TR-808/TR-606 but for its first byte, inferred to be
+  NEC's chip test. (<span class="t t-code">code</span>; purpose <span class="t t-inferred">inferred</span>)</li>
+</ul>
+<h3 id="standing-goals">Standing goals</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Goal</th>
+<th>Present?</th>
+<th>Detail</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="G1" href="#G1">G1</a></td>
+<td>Factory / test / service modes</td>
+<td><strong>present, not user-reachable</strong>; <strong>absent</strong> as a panel or power-on test mode</td>
+<td>the service loader (L1–L6) and the unreached tail (K1–K2); before the main loop only port B bit 0 is read, with no column driven, and there is no RAM or LED self-test</td>
+<td><span class="t t-code">code</span>; emulated (MAME 0.289)</td>
+</tr>
+<tr>
+<td><a class="rid" id="G2" href="#G2">G2</a></td>
+<td>Remote panel: read the screen</td>
+<td><strong>absent</strong></td>
+<td>no MIDI or serial, no screen; nothing sends LED or memory state out</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G3" href="#G3">G3</a></td>
+<td>Remote panel: inject a key</td>
+<td><strong>absent</strong> as such</td>
+<td>the only drivable inputs are the STATUS lines (the SYNC jack) and the write-only loader (a fixture on SYNC pin 2, port B bit 0)</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G4" href="#G4">G4</a></td>
+<td>Anything else undocumented</td>
+<td><strong>present</strong></td>
+<td>the tables under Messages</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="messages">Messages</h2>
+<p>No MIDI messages: the TB-303 has no MIDI. The undocumented "messages" are the firmware's behaviour behind the
+panel and on the external lines.</p>
+<h3 id="the-key-gated-service-loader-reset--port-b-bit-0">The key-gated service loader (reset + port B bit 0)</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Detail</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="L1" href="#L1">L1</a></td>
+<td>Entry</td>
+<td>at reset, after the STATUS group is selected (port H = 15), the program tests port B bit 0 at <code>$0AB</code>. Low → <code>JMP $17F</code> (the normal loop); <strong>high → the loader at <code>$0AE</code></strong>. By the Service Notes' diagram the line is SYNC pin 2, through 15K, with 22 ohms to ground</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span> (the line)</td>
+</tr>
+<tr>
+<td><a class="rid" id="L2" href="#L2">L2</a></td>
+<td>Address</td>
+<td>the loop (<code>$0AE</code>–<code>$0C9</code>) drives a 3-nibble external-RAM address from RAM <code>$03</code>/<code>$04</code>/<code>$05</code> onto ports D/E/F</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L3" href="#L3">L3</a></td>
+<td>Strobe</td>
+<td>for each nibble, port B bit 0 goes high, then low</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L4" href="#L4">L4</a></td>
+<td>Data</td>
+<td>it reads port A after the strobe falls, SYNC pins 1, 4, 5, 3 = bits 0–3, and writes the nibble to pattern memory</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span> (the pins)</td>
+</tr>
+<tr>
+<td><a class="rid" id="L5" href="#L5">L5</a></td>
+<td>End</td>
+<td>the address counts port D, then F, then E. After <strong>4096 strobes</strong> (the first 1024 select no chip, the other 3072 fill the whole memory) it goes on to the normal program at <code>$17F</code>. Write-only</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L6" href="#L6">L6</a></td>
+<td>What it is</td>
+<td>a <strong>factory-only loader</strong> needing an external fixture: a panel key cannot raise port B bit 0 with the status gate open. The <a href="/tr-808/">TR-808</a> and TR-606 have the same kind of loader. It <strong>overwrites every pattern and track</strong></td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-unreached-tail">The unreached tail</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Detail</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="K1" href="#K1">K1</a></td>
+<td>Where</td>
+<td><code>$7D0</code>–<code>$7FF</code>: no traced flow reaches it; it decodes as plausible code fragments</td>
+<td><span class="t t-code">code</span>; purpose <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K2" href="#K2">K2</a></td>
+<td>Shared</td>
+<td>the µPD650C family's shared top-of-ROM block, byte-identical to the TR-808/TR-606 tail <strong>except the first byte</strong> (<code>$7CF</code>: on the 303 = <code>48</code>/<code>RT</code>, on the 606/808 = <code>00</code>/<code>NOP</code>). Inferred to be <strong>NEC's mask-ROM chip-test routine</strong> in the silicon, not Roland code</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span>; see the family comparison</td>
+</tr>
+</tbody>
+</table>
+<h3 id="leds-and-entry-modes">LEDs and entry modes</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Detail</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="D1" href="#D1">D1</a></td>
+<td>Note keys</td>
+<td><code>sub_6BB</code> lights one of the 13 note-key LEDs, chosen by RAM <code>$1F</code> (0–12 = C to C')</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D2" href="#D2">D2</a></td>
+<td>LED rows</td>
+<td>the interrupt sends RAM <code>$0E</code>, <code>$0F</code>, <code>$0D</code>, <code>$0C</code> to the four LED rows; port C carries RAM <code>$02</code>: bit 3 NORMAL, 2 PITCH, 1 A#, 0 TIME</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D4" href="#D4">D4</a></td>
+<td>Entry modes</td>
+<td>the foreground picks an entry mode on RAM <code>$04</code> (the H2-row port-A snapshot): bit 2 (Pitch Mode) → <code>loc_700</code>, bit 3 (Time Mode) → <code>loc_770</code> — the pitch-write and time-write handlers</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-pitch-cv--gate-output">The pitch-CV + GATE output</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Detail</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="O1" href="#O1">O1</a></td>
+<td>Pitch build</td>
+<td><code>sub_600</code> adds the octave (flags bit 0 = down, bit 1 = up), the note (RAM <code>$0A</code>) and, when a transpose is on, RAM <code>$2F</code>: a 6-bit value, 0–59</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="O2" href="#O2">O2</a></td>
+<td>Latch</td>
+<td>bits 0–3 on port D, 4–5 on port F, latched by a pulse on port I bit 1 into a six-bit latch (IC9) and the R-2R ladder</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="O3" href="#O3">O3</a></td>
+<td>Gate</td>
+<td>it raises the <strong>GATE on port I bit 2</strong> (ON = +12 V); the note-off <code>sub_004</code> clears it</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="O4" href="#O4">O4</a></td>
+<td>Accent / slide</td>
+<td><strong>per-step flags with their own CPU lines</strong>. <strong>ACCENT</strong> leaves on port E bit 0, latched together with the pitch. <strong>SLIDE</strong> holds port I bit 1 high, which switches a capacitor (C35, through IC12) into the CV path so that the pitch glides; the gate stays on between the two notes</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-tempostep-clock-on-a-status-line">The tempo/step clock on a STATUS line</h3>
+<p>The only hardware clock is the ~1.8 ms <code>$03C</code> interrupt, which does the scan and does <strong>not</strong> count a tempo. The
+run engine advances by spinning (<code>TMB</code>) on a STATUS-group flag the scan sets, inside <code>DI</code>/<code>EI</code> critical sections
+that protect the shared D/E/F/C/I ports. So the <strong>tempo/step clock enters on a port-A STATUS line</strong> (read with the
+mux at 0), not from an internal counter. The Service Notes' diagram gives the lines: SYNC pin 1 Run/Stop → port A bit 0, pin 4
+Tap → bit 1, pin 5 → bit 2 (the program never tests it), pin 3 Tempo Clock → bit 3. The program acts on the rising edge of the
+clock and of Tap, and reads Run/Stop as a level. (<span class="t t-code">code</span>; <span class="t t-documented">documented</span>)</p>
+<h2 id="how-it-was-found">How it was found</h2>
+<ul>
+<li>The 2 KB image was disassembled with a µCOM-43 toolchain ported from
+  <a href="https://github.com/mamedev/mame/tree/master/src/devices/cpu/ucom4">MAME's µCOM-4 core</a> (there is no Ghidra
+  processor module for the family).</li>
+<li>The flow was followed from reset (<code>$000</code>), the interrupt (<code>$03C</code>) and the main loop (<code>$17F</code>); every
+  port access was listed, which is how the complete set of inputs (the STATUS lines, port B bit 0 at reset, the
+  key matrix) and outputs (the SRAM strobes, the pitch-CV latch, the gate, the LED matrix) was established.</li>
+<li>The program was then run in <strong>MAME 0.289</strong> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tb303.cpp"><code>roland_tb303.cpp</code></a>).
+  The driver models the CPU, the matrix and the interrupt, but pattern memory never reads back there, and the tempo clock, the
+  pitch latch and the gate are not modelled; a script and a separate model of the board, built from the Service Notes' diagram,
+  supplied what the driver lacks.</li>
+<li>The TB-303 Service Notes supplied the chip complement, the CV D/A and gate levels, the clock and interrupt
+  periods, the SYNC-jack pinout and the step's stored contents (Pitch, Value, Accent, Slide), which match the
+  firmware read.</li>
+<li>The die/firmware reverse-engineering in <a href="https://github.com/furrtek/GB303">furrtek/GB303</a> and the
+  µPD650C-socket replacement firmware <a href="https://github.com/djphazer/OS-303">djphazer/OS-303</a> model the same CPU
+  and corroborate the port and matrix map.</li>
+</ul>
+<h2 id="open-questions">Open questions</h2>
+<p>Each needs further work or a real TB-303.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+<th>What would settle it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Q4" href="#Q4">Q4</a></td>
+<td>What fixture Roland used with the service loader, and what it loaded</td>
+<td>factory documents</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q6" href="#Q6">Q6</a></td>
+<td>Whether the <code>$7D0</code>–<code>$7FF</code> tail is NEC's chip test or 303-specific data</td>
+<td>compare further family images (the comparison page)</td>
+</tr>
+</tbody>
+</table><h2 id="pages">TB-303 pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/tb-303/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/tb-303/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><b>Undocumented MIDI</b></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/tb-303/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/tb-303/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/tb-303/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/tb-303/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/tb-303/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>17 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

@@ -1,0 +1,691 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alesis SR18: Boot and firmware · jamtronix wiki</title><meta name="description" content="Alesis SR18: flash layout, boot, power-on keys, update and recovery">
+<link rel="canonical" href="https://wiki.jamtronix.com/sr18/boot-and-firmware/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Alesis SR18: Boot and firmware", "url": "https://wiki.jamtronix.com/sr18/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-21", "description": "Alesis SR18: flash layout, boot, power-on keys, update and recovery"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/alesis/">Alesis</a> › <a href="/sr18/">SR18</a> › Boot and firmware · last changed 21 Dec 2026 (828f09e) · <a id="report" data-title="SR18 Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/sr18/boot-and-firmware.md">GitHub</a> · <a href="/sr18/boot-and-firmware/index.md">Markdown</a> · <a href="#pages">all SR18 pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="sr18-boot-and-firmware">SR18: boot and firmware</h1>
+<h2 id="firmware-images">Firmware images</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Detail</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="F1" href="#F1">F1</a></td>
+<td>Releases</td>
+<td>units shipped with V1.01 or V1.02; <strong>V1.02 (1 Oct 2008) is the only update ever released</strong>: SysEx data exchange between two SR18s, and stability</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F2" href="#F2">F2</a></td>
+<td>Distribution</td>
+<td>a 223 KB zip holding one file, <code>ld32-app-1.02.syx</code>, offered by Alesis behind a name-and-email form; the file itself was never archived publicly</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F3" href="#F3">F3</a></td>
+<td>The file</td>
+<td><strong>1,707 SysEx messages</strong>, each <code>F0 00 00 0E 2D 03 &lt;232 bytes&gt; F7</code>. <code>2D</code> and <code>03</code> are constant throughout (product and message type, presumably)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F4" href="#F4">F4</a></td>
+<td><strong>Packing</strong></td>
+<td>each payload byte contributes its <strong>low 7 bits, most significant first, to one continuous big-endian bitstream</strong>, which is cut into 8-bit bytes: 232 × 7 / 8 = 203 bytes per message. Neither common group-of-eight scheme (high bits first or last) decodes: they give plausible-looking noise with no strings</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F5" href="#F5">F5</a></td>
+<td>Block</td>
+<td>192 bytes of image, a <strong>little-endian load address</strong>, five zero bytes, a constant <code>05</code>, one checksum byte. The checksum is the <strong>XOR of every decoded byte before it</strong> — the 192 image bytes, the 4 address bytes, the 5 zeros and the <code>05</code> (the trailing <code>05</code> must be included, which is why image-only and image+address spans fail). With it the format is closed: the stock <code>.syx</code> rebuilds <strong>byte for byte</strong>, so a patched update can be built (<a href="/sr18/firmware-v2.07/">SR-18 / XR20 &quot;V2.07&quot;: an unofficial firmware with a SysEx monitor</a>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F6" href="#F6">F6</a></td>
+<td>Image</td>
+<td>addresses run 0x00020000 to 0x0006FFD0 in steps of 0xC0, no gaps or overlaps; the last message carries 80 bytes. So <strong>327,632 bytes loaded at 0x20000</strong>, a staging area. The boot loader below 0x20000 is <strong>not</strong> in the file (but has since been read off the unit's flash — see <a href="#the-flash-and-the-boot-loader-read-off-the-unit">The flash and the boot loader</a>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F7" href="#F7">F7</a></td>
+<td><strong>Image format</strong></td>
+<td>a <strong>Blackfin BF53x boot stream</strong> of 260 blocks, each with a 10-byte header giving its runtime address, byte count and flags; the boot loader scatters them into SDRAM and L1 SRAM. The runtime map is in <a href="/sr18/hardware/">Hardware</a></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F8" href="#F8">F8</a></td>
+<td>Build</td>
+<td>a <strong>debug build</strong>: asserts with <code>__FILE__</code>, line and expression, <code>__func__</code> names, about 70 source files (<code>midi/</code>, <code>sequence/</code>, <code>song/</code>, <code>pattern/</code>, <code>program/</code>, <code>property/</code>, <code>page/</code>, <code>ui/</code>, <code>voices/</code>, <code>effects/</code>, <code>drivers/</code>, <code>file/</code>, <code>panel/</code>, <code>message/</code>, <code>tables/</code>, <code>utils/</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F9" href="#F9">F9</a></td>
+<td>Hidden modes</td>
+<td>the <strong>application</strong> has no test/factory/diagnostic mode (no such strings in the app image), but the <strong>boot loader has a factory Diagnostics self-test menu</strong> — hold <code>[1]+[2]+[3]</code> at power-up (see "Boot-loader diagnostics" below). The app's own hidden things are the power-on version page (B3) and three effect-edit pages no code can reach (<a href="/sr18/midi-undocumented/">Undocumented MIDI</a>)</td>
+<td><span class="t t-code">code</span>; <span class="t t-reported">reported</span> (<a href="https://www.alesisdrummer.com/index.php?topic=9193.0">alesisdrummer.com</a>)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="boot-sequence">Boot sequence</h2>
+<p>The boot loader isn't in the update file; the application's own start-up was read from the code (runtime
+addresses: main start-up 0x38AC, first page 0x15E2A). Key codes are the scanner's bit index + 1; their names come from
+the manual's key combinations and from the page each code opens elsewhere in the firmware [code; inferred for
+ERASE and REC].</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Held at power-on</th>
+<th>What it does</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="B1" href="#B1">B1</a></td>
+<td>SAVE/COPY (key 0x18)</td>
+<td>mounts the filesystem in <strong>RESTORE</strong> mode and shows <code>RESTORE MIDI</code>: the only mode in which <code>04</code>/<code>05</code>/<code>06</code> are accepted</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B2" href="#B2">B2</a></td>
+<td>SAVE/COPY + ERASE (0x18 + 0x12)</td>
+<td>LCD <code>SYSTEM</code> / <code>REINIT</code>, then the serial-flash filesystem is wiped (0x105F2) and mounts empty: the <strong>factory reset</strong></td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B3" href="#B3">B3</a></td>
+<td><strong>SYSTEM SETUP</strong> (0x19)</td>
+<td>a read-only two-page list, <code>HIDDEN</code> in the code (a name it isn't seen to draw): <code>VERSION</code>, the application version (<code>V1.02</code>), and <strong><code>SOUNDROM</code></strong>, the version string from the sample flash's table header (<code>V1.06d</code> on the unit seen). The <code>SOUNDROM</code> page is undocumented. Seen on a unit: holding SYSTEM SETUP at power-on opened it on <code>VERSION</code>, and a panel control stepped to <code>SOUNDROM V1.06d</code></td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 21 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="B4" href="#B4">B4</a></td>
+<td>REC</td>
+<td>the boot loader's download mode ("Download Ready"); a blank screen instead means a hardware fault. Not in this image</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B5" href="#B5">B5</a></td>
+<td>Footswitch</td>
+<td>two inputs are sampled into the key state at boot and on every scan; that they are the footswitch jacks, and how the polarity the manual mentions is learned, is not traced</td>
+<td><span class="t t-inferred">inferred</span></td>
+</tr>
+</tbody>
+</table>
+<p>No other key is tested during start-up: every call of the key-held test (0x1305E) outside these two routines is in a
+page handler at run time [code].</p>
+<p><strong>A failed assert halts the unit</strong> (0x37E0): it loops forever, scrolling <code>Assert</code> and the failing <code>file.c:line
+expression</code> on the LCD. A power cycle is the only way out [code].</p>
+<h2 id="the-whole-memory-backup-and-restore">The whole-memory backup and restore</h2>
+<p>The manual documents only that Setup page 17 "SEND OUT MIDI?" dumps patterns and songs, and that powering on with
+SAVE/COPY held restores them. The format below was worked out from captures and the firmware, and <strong>used to build a
+configuration off line and write it into a unit</strong>. Code addresses in this section are <strong>runtime</strong>.</p>
+<h3 id="on-the-wire">On the wire</h3>
+<p>A dump is one <code>04</code> header, then one <code>05</code> message per occupied flash block, then one <code>06</code> end. <strong>Only the panel starts
+a dump</strong> (System Setup page 17); there is no MIDI trigger (<a href="/sr18/midi-undocumented/">Undocumented MIDI</a>, N4) [code].</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Message</th>
+<th>Detail</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="W1" href="#W1">W1</a></td>
+<td><code>F0 00 00 0E 2D 04 … F7</code></td>
+<td>21 bytes: two NUL-terminated strings, the <strong>firmware and boot versions</strong> (<code>V1.02</code>, <code>V1.06d</code> on the unit read)</td>
+<td><span class="t t-measured">measured</span> 15 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="W2" href="#W2">W2</a></td>
+<td><code>F0 00 00 0E 2D 05 &lt;80 packed bytes&gt; F7</code></td>
+<td>87 bytes: <strong>70 data bytes</strong> 7-bit packed</td>
+<td><span class="t t-measured">measured</span> 15 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="W3" href="#W3">W3</a></td>
+<td><code>F0 00 00 0E 2D 06 &lt;3 packed bytes&gt; F7</code></td>
+<td>10 bytes: a packed u16, the number of <code>05</code> packets, checked against the packets received</td>
+<td><span class="t t-measured">measured</span> 15 Dec 2026; <span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-7-bit-packing-groups-of-eight-first-byte-carries">The 7-bit packing: groups of eight, first byte carries</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Fact</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="K1" href="#K1">K1</a></td>
+<td>Each group of 8 bytes on the wire is <strong>one high-bit carrier followed by seven payload bytes</strong>, the carrier holding bit 7 of each of the next seven, <strong>most significant first</strong>: carrier bit 6 belongs to the first payload byte, bit 0 to the seventh. 80 packed bytes → 70 data bytes</td>
+<td><span class="t t-measured">measured</span> 15 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="K2" href="#K2">K2</a></td>
+<td>This is <strong>not</strong> the eighth-byte-carries scheme used by several other makers. The firmware file itself (F4 above) uses a third scheme again — a continuous MSB-first bitstream — so this device uses two different packings in two places</td>
+<td><span class="t t-measured">measured</span> 15 Dec 2026</td>
+</tr>
+</tbody>
+</table>
+<p><strong>How the packing was settled</strong>: by a test the data could fail. Under the eighth-byte scheme <strong>no</strong> checksum form
+held for a single packet; under the first-byte scheme a complemented sum held for <strong>all twelve</strong> packets across two
+captures.</p>
+<p><strong>A sum cannot settle the carrier's bit order</strong>, because moving high bits between the bytes of one group leaves
+their sum unchanged. Three tests that can, all from captures of a unit holding drum kits, patterns and a setup:</p>
+<ul>
+<li><strong>Text</strong> never carries bit 7. Of 1,110 letters in runs of letters, MSB-first gives <strong>0</strong> a high bit; LSB-first
+  gives 177.</li>
+<li><strong>Packet numbers</strong> run 0 to 80 in order under MSB-first, against 0–11, then 140, 141, 158, 42… under LSB-first.</li>
+<li><strong>Block indices</strong> form clean runs (0–5, 228–233, 700–731…).</li>
+</ul>
+<h3 id="inside-a-70-byte-packet">Inside a 70-byte packet</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Byte</th>
+<th>Field</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="S1" href="#S1">S1</a></td>
+<td>0–1</td>
+<td><strong>packet number</strong>, u16 little-endian, from 0. The restore refuses a packet whose number isn't its own count of packets so far, so byte 1 is non-zero only from the 257th packet on</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026 (byte 1 zero in all 93 packets seen)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S2" href="#S2">S2</a></td>
+<td><strong>2</strong></td>
+<td><strong>checksum</strong>: chosen so all 70 bytes sum to <strong>0xFF</strong> (mod 256)</td>
+<td><span class="t t-measured">measured</span> 15 Dec 2026; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S3" href="#S3">S3</a></td>
+<td>3</td>
+<td>zero in all 93 packets seen</td>
+<td><span class="t t-measured">measured</span> 15 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="S4" href="#S4">S4</a></td>
+<td>4–5</td>
+<td><strong>flash block index</strong> the dump read the block from, little-endian. <strong>The restore ignores it</strong> and writes packet <em>n</em> to flash block <em>n</em>, so a restored filesystem is packed into blocks 0 upward wherever the dump found it</td>
+<td><span class="t t-measured">measured</span> 15 Dec 2026; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S5" href="#S5">S5</a></td>
+<td>6–69</td>
+<td>the <strong>64 bytes</strong> of that flash block</td>
+<td><span class="t t-measured">measured</span> 15 Dec 2026</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Which byte is the checksum could not be decided arithmetically.</strong> "Byte 2 is the complement of the sum of the
+rest" and "byte 69 is the complement of the sum of bytes 0–68" are <strong>the same statement</strong> — both reduce to "all 70
+sum to 0xFF" — so the data cannot choose between them. Behaviour does: byte 69 holds steady per packet number across
+every dump, while byte 2 moves to absorb any change; and the restore's check (0xD59C) is on the sum of all 70.</p>
+<h3 id="the-restore-path">The restore path</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Step</th>
+<th>What the firmware does</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="P1" href="#P1">P1</a></td>
+<td><code>04</code></td>
+<td>starts the restore (only in RESTORE mode) and zeroes its two counters (0xD716); reads none of the message's bytes</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P2" href="#P2">P2</a></td>
+<td>each <code>05</code></td>
+<td>K1-decodes 70 bytes (0xD850); requires all 70 to sum to 0xFF and bytes 0–1 to equal the packets received so far (0xD59C); requires that count to be below the filesystem's block count and writes bytes 6–69 to flash block <em>count</em> (0xD7CA)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P3" href="#P3">P3</a></td>
+<td><code>06</code></td>
+<td>K1-decodes a u16 and fails (error 5) unless it equals the packets received (0xD77C)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P4" href="#P4">P4</a></td>
+<td>next power-on</td>
+<td>the mount checks every block and file and frees what breaks the rules below (H1–H6, F1–F2)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>decoded byte layouts</strong> — the filesystem's 64-byte block header, the five file types and each file's fields (setup, pattern, song, drum kit, bass program) — are in <a href="/sr18/file-formats/">File formats</a>. The restore writes each packet's 64 data bytes straight into one flash block.</p>
+<h3 id="restoring-and-the-trap-in-it">Restoring, and the trap in it</h3>
+<p>Power on holding SAVE/COPY; the display reads <code>RESTORE MIDI</code>. Send the header, the packets and the end.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Fact</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="R1" href="#R1">R1</a></td>
+<td>The display <strong>counts each packet</strong> (<code>restore 1</code>, <code>restore 2</code>, …) and then shows <code>CLEANUP</code> with a rising counter before returning to <code>RESTORE MIDI</code></td>
+<td><span class="t t-measured">measured</span> 15 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="R2" href="#R2">R2</a></td>
+<td>Replaying a unit's own dump restores it correctly, verified by reading the value back from the panel after a power cycle</td>
+<td><span class="t t-measured">measured</span> 15 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="R3" href="#R3">R3</a></td>
+<td><strong>A packet count on the display does not mean the configuration was kept.</strong> A restored file whose checksum (F2) is wrong is counted and cleaned up, and then <strong>silently freed at the next boot</strong> by the mount (F3), leaving the unit with nothing saved</td>
+<td><span class="t t-measured">measured</span> 15 Dec 2026; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R4" href="#R4">R4</a></td>
+<td>With the file checksum recomputed, an edited setup is accepted <strong>and kept</strong>: a MIDI channel set to a value the unit had never held read back from the panel after a power cycle</td>
+<td><span class="t t-measured">measured</span> 15 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="R5" href="#R5">R5</a></td>
+<td>A restore replaces all user memory: patterns and songs by the manual, and with them the kits and setup, which are files in the same filesystem</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-inferred">inferred</span> (kits, setup)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>So a configuration can be built off line and written to a unit.</strong> The chain: capture a dump (or start from
+nothing), unpack the packets, reassemble the files, edit or add fields, recompute each file's checksum, put the bytes
+into blocks with valid headers, number the packets from 0, recompute each packet's checksum, repack, and send in
+RESTORE mode with an <code>06</code> count that matches. A setup built this way is proven on a unit; a built pattern, song or
+kit has not yet been restored.</p>
+<p><strong>If you try this</strong>: always power cycle and read the result back. Nothing on the wire reports failure — the device
+never replies to any of these three commands — and the display's packet count looks identical either way.</p>
+<h2 id="firmware-update">Firmware update</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Topic</th>
+<th>Detail</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="U1" href="#U1">U1</a></td>
+<td>Route</td>
+<td>hold REC at power-on (B4), then send the <code>.syx</code> from a computer (Alesis named MIDI-OX and SysEx Librarian)</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U2" href="#U2">U2</a></td>
+<td>What it writes</td>
+<td>the application flash only; patterns and sounds are on other chips</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U3" href="#U3">U3</a></td>
+<td>Safety</td>
+<td>the running application ignores command <code>03</code>, so only the boot loader can take update blocks</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U4" href="#U4">U4</a></td>
+<td><strong>Risk</strong></td>
+<td>owners on three separate forums (among them <a href="https://www.talkbass.com/threads/alesis-sr-18-firmware-update-1-02-problem.973524/">talkbass.com</a>, <a href="https://homerecording.com/bbs/threads/sr-18-firmware-update-unit-is-dead.360106/">homerecording.com</a>) report units left stuck or dead after this update, including one who sent it as a rescue to a blank-screen unit, saw every expected message, and stayed bricked</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U5" href="#U5">U5</a></td>
+<td><strong>Reflash from running mode</strong></td>
+<td>the stock application has no update path, but an <strong>unofficial build with a SysEx monitor can reprogram the application flash over MIDI from normal running mode, and reboot itself</strong> by the watchdog — proven on a unit, writing the app region only (<a href="/sr18/firmware-v2.07/">SR-18 / XR20 &quot;V2.07&quot;: an unofficial firmware with a SysEx monitor</a>)</td>
+<td><span class="t t-measured">measured</span> 18 Dec 2026</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-flash-and-the-boot-loader-read-off-the-unit">The flash and the boot loader (read off the unit)</h2>
+<p>A stock SR-18 has no read command, so this was blank until an unofficial firmware with a SysEx monitor was built
+(<a href="/sr18/firmware-v2.07/">SR-18 / XR20 &quot;V2.07&quot;: an unofficial firmware with a SysEx monitor</a>); with its <strong>peek</strong> the flash and the boot loader were read directly off
+the unit. All of the following is our own reverse engineering of the device, not a service manual.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Detail</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="D1" href="#D1">D1</a></td>
+<td><strong>Two flash devices</strong></td>
+<td>the app and boot loader are on a <strong>banked parallel NOR</strong> mapped into the Blackfin async bank at <code>0x20000000</code> (offset <em>N</em> reads at <code>0x20000000 + N</code>); the user filesystem (setup, patterns, songs, kits) is a <strong>separate serial SPI flash</strong> on chip-select SSEL2</td>
+<td><span class="t t-code">code</span>; app region proven by peek, <span class="t t-measured">measured</span> 18 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="D2" href="#D2">D2</a></td>
+<td><strong>The NOR</strong></td>
+<td>AMD/Spansion command set, <strong>32 MB</strong> (<code>FLASH_BYTES = 0x2000000</code>) in <strong>32 × 1 MB banks</strong> (<code>FLASH_NUM_BANKS = 0x20</code>), active bank selected by a register at <code>0x20100000</code>. The boot loader (<code>0x0</code>–<code>0x1FFFF</code>) and the app (<code>0x20000</code>–<code>0x6FFD0</code>) are in bank 0; the <strong>factory samples live in the other banks</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D3" href="#D3">D3</a></td>
+<td><strong>The boot loader</strong></td>
+<td>flash <code>0x0</code>–<code>0x1FFFF</code> (used to ~<code>0xADEE</code>, ~44 KB), the part the update file doesn't carry. Three concatenated Blackfin boot streams: a small loader, the <strong>updater</strong> (code to L1 <code>0xFFA08000</code>–<code>0xFFA0B752</code>), and a third L1 bank. Holds the RAM test, a <strong>baud menu</strong> (MIDI 31250 up through ~2 Mbaud), the SysEx download and the flash writer</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D4" href="#D4">D4</a></td>
+<td><strong>No firmware-version gate</strong></td>
+<td>the updater asserts a <strong>SysEx update <em>format</em> version</strong> (0 or 1) and parses the payload accordingly; there is <strong>no comparison against the installed firmware version</strong>, so the loader does not reject a same-version or modified image</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D5" href="#D5">D5</a></td>
+<td><strong>Flash-write protocol</strong></td>
+<td><strong>sector erase</strong> <code>AA→0x555, 55→0x2AA, 80→0x555, AA→0x555, 55→0x2AA, 30→sector</code> then poll; <strong>page program</strong> (32-byte / 16-word) <code>AA→0x555, 55→0x2AA, 25→page, (nwords−1)→page, &lt;16 words&gt;, 29→page</code> then poll. Command cycles go to word offsets <code>0x555</code>/<code>0x2AA</code> (byte <code>0x20000AAA</code>/<code>0x20000554</code>). This is the path a reflash drives (<a href="/sr18/firmware-v2.07/">SR-18 / XR20 &quot;V2.07&quot;: an unofficial firmware with a SysEx monitor</a>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>Because the NOR is memory-mapped, the monitor reads any of it — app, boot loader and sample banks — with plain
+peek. <strong>Recovery is unaffected</strong>: an unofficial build writes only the app region, never the boot loader, so the
+hold-REC → <code>Download Ready</code> path (U1) always brings a unit back with stock <code>ld32-app-1.02.syx</code>.</p>
+<h2 id="boot-loader-diagnostics-and-power-up-modes">Boot-loader diagnostics and power-up modes</h2>
+<p>The boot loader's three Blackfin boot streams (D3) are three separate DXEs (executables) that load to the same L1
+address, so only one runs: a <strong>first-stage</strong> loader (RAM test, reads the power-up keys), the <strong>updater</strong>
+(<code>Download</code>/<code>Baud</code>, the firmware download), and a <strong>diagnostics</strong> self-test menu. Which runs is chosen by the key
+combo held at power-up. The first-stage loader reads the panel — the timer-scanned key matrix
+(<a href="/sr18/hardware/">Hardware</a>, C4) plus two direct port-F GPIOs (REC = bit <code>0x200</code>, footswitch = bits <code>0xC000</code>) —
+so these are plain key combos, no case opening.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Hold at power-up</th>
+<th>Mode</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="M1" href="#M1">M1</a></td>
+<td><code>[1]</code> + <code>[2]</code> + <code>[3]</code></td>
+<td><strong>Diagnostics</strong> self-test menu (<code>Diags LCD</code>)</td>
+<td><span class="t t-reported">reported</span> (<a href="https://www.alesisdrummer.com/index.php?topic=9193.0">alesisdrummer.com</a>); matches our firmware read</td>
+</tr>
+<tr>
+<td><a class="rid" id="M2" href="#M2">M2</a></td>
+<td><code>[REC]</code></td>
+<td>firmware <strong>download</strong> (<code>DOWNLOAD READY</code> → <code>MIDI Baud</code>; <code>[INC]</code> steps the baud rate, a manufacturing option)</td>
+<td><span class="t t-reported">reported</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M3" href="#M3">M3</a></td>
+<td><code>[PLAY]</code></td>
+<td><strong>RAM test</strong> (<code>RAM Test Wait..</code> → <code>Passed</code>/<code>Failed</code>)</td>
+<td><span class="t t-reported">reported</span>; <span class="t t-code">code</span> (the <code>RAM Test</code>/<code>Wait..</code>/<code>Passed</code>/<code>Failed</code> strings)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M4" href="#M4">M4</a></td>
+<td><code>[SYSTEM SETUP]</code></td>
+<td>application <strong>version</strong> page (<code>VERSION Vn.nn</code>, then <code>SOUNDROM</code>: <code>V1.04</code> reported, <code>V1.06d</code> on the unit seen) — the <code>HIDDEN</code> page (B3)</td>
+<td><span class="t t-reported">reported</span>; <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 21 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="M5" href="#M5">M5</a></td>
+<td><code>[SAVE/COPY]</code> + <code>[ERASE]</code></td>
+<td>factory reset (<code>SYSTEM REINIT</code>) — (B2)</td>
+<td><span class="t t-reported">reported</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M6" href="#M6">M6</a></td>
+<td><code>[SAVE/COPY]</code></td>
+<td>MIDI restore (<code>RESTORE MIDI</code>) — (B1)</td>
+<td><span class="t t-reported">reported</span>; <span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>In the Diagnostics menu, <code>[PLAY]</code> runs the selected test, <code>[STOP]</code> exits it, and <code>[PAGE UP]</code>/<code>[PAGE DOWN]</code> select
+the next/previous test; exit by power-cycling. The twelve tests — <strong>read independently from the boot-loader image
+(the menu table and each handler) and matching the reported list exactly</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Test</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="T1" href="#T1">T1</a></td>
+<td><code>LCD</code></td>
+<td>all LCD segments on</td>
+</tr>
+<tr>
+<td><a class="rid" id="T2" href="#T2">T2</a></td>
+<td><code>LED</code></td>
+<td>both LEDs on</td>
+</tr>
+<tr>
+<td><a class="rid" id="T3" href="#T3">T3</a></td>
+<td><code>Switch</code></td>
+<td>press each upper-panel button; names it, <code>Passed</code> when all seen</td>
+</tr>
+<tr>
+<td><a class="rid" id="T4" href="#T4">T4</a></td>
+<td><code>Pads</code></td>
+<td>press each pad; shows pad number + velocity, <code>Passed</code> when all seen</td>
+</tr>
+<tr>
+<td><a class="rid" id="T5" href="#T5">T5</a></td>
+<td><code>Footsw</code></td>
+<td>operate both footswitches (<code>Count</code>/<code>Start</code>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="T6" href="#T6">T6</a></td>
+<td><code>Jog</code></td>
+<td>rotate the data dial both ways</td>
+</tr>
+<tr>
+<td><a class="rid" id="T7" href="#T7">T7</a></td>
+<td><code>Audio</code></td>
+<td>output a tone; <code>[PAGE]</code> selects All / MainL / MainR / AuxL / AuxR</td>
+</tr>
+<tr>
+<td><a class="rid" id="T8" href="#T8">T8</a></td>
+<td><code>MIDI</code></td>
+<td>loop MIDI OUT→IN; <code>Passed</code>/<code>Failed</code></td>
+</tr>
+<tr>
+<td><a class="rid" id="T9" href="#T9">T9</a></td>
+<td><code>Flash</code></td>
+<td><code>FLASH Write 100% Passed</code> (no user data overwritten)</td>
+</tr>
+<tr>
+<td><a class="rid" id="T10" href="#T10">T10</a></td>
+<td><code>EEPROM</code></td>
+<td><code>EEPROM Passed</code> (no user data overwritten)</td>
+</tr>
+<tr>
+<td><a class="rid" id="T11" href="#T11">T11</a></td>
+<td><code>Board</code></td>
+<td><code>BOARD ID Passed</code> (checks two internal boards are compatible)</td>
+</tr>
+<tr>
+<td><a class="rid" id="T12" href="#T12">T12</a></td>
+<td><code>Vers.</code></td>
+<td><code>BootVers 1.00</code> (the boot-loader version)</td>
+</tr>
+</tbody>
+</table>
+<p>Our firmware read gave the same twelve tests, in this order, and the same <code>BootVers 1.00</code>; the diagnostics menu
+code is the renderer at runtime <code>0xFFA0B304</code>, its table at <code>0xFF80412C</code>, and the key-index→name table at
+<code>0xFFA097C4</code>. (The exact internal routing that selects a DXE from the key combo is not yet read out; the combos
+above are the observable behaviour.)</p>
+<h2 id="recovering-a-sound-rom-sector">Recovering a sound-ROM sector</h2>
+<p>The download mode (hold <code>[REC]</code> at power-on → <code>Download Ready</code>, M2) is <strong>bank-aware</strong>, so it can rewrite any sector
+of the 32 MB flash, not only the application. This is the way back from a <strong>sound-ROM sector write that is
+interrupted</strong>: an unfinished write leaves the sector erased, and the application then asserts at boot on the blank
+sample's header and never reaches its command loop — so an in-application monitor cannot repair it, but the boot
+loader, which runs first, still can.</p>
+<p>Send a firmware-update <code>.syx</code> (F3–F5) whose blocks carry the sector's correct bytes, each block's <strong>load address
+being that byte's physical NOR offset</strong>. What the updater does with a block (read from the updater code, confirmed
+on a unit):</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Step</th>
+<th>Detail</th>
+<th>Provenance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="C1" href="#C1">C1</a></td>
+<td>Bank select</td>
+<td>the updater reads the bank from the load address and writes the bank latch at <code>0x20100000</code>, then addresses within the 1 MB window — so a sound-ROM address is written to its own bank, not bank 0</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C2" href="#C2">C2</a></td>
+<td>Sector erase</td>
+<td>the per-page writer is called with a <strong>word</strong> address, so its <code>address &amp; 0xFFFF == 0</code> erase test is a <strong>128 KB</strong> byte boundary: the 128 KB sector is erased once, by the block at the sector base, and later blocks only program</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 19 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="C3" href="#C3">C3</a></td>
+<td>Page program</td>
+<td>32-byte pages, <code>0xFF</code>-padding a short final page; the write length is the block's own</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C4" href="#C4">C4</a></td>
+<td>Checksum</td>
+<td>each block's XOR (F5) is re-checked, and on a mismatch the loader prints <code>download csum!</code> and <strong>stops</strong> — it never writes a bad block</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span></td>
+</tr>
+</tbody>
+</table>
+<p>Three constraints on the <code>.syx</code> follow, each of which shows on the unit if broken:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Rule</th>
+<th>Symptom if broken</th>
+<th>Provenance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="C5" href="#C5">C5</a></td>
+<td>Use the stock <strong>192-image-byte</strong> block size only</td>
+<td>a larger block overflows the receive buffer and the counter stays at <code>Download 0k</code></td>
+<td><span class="t t-measured">measured</span> 19 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="C6" href="#C6">C6</a></td>
+<td>No short final block with a zero-padded 7-bit tail</td>
+<td>it mis-decodes and fails the checksum (<code>download csum!</code>)</td>
+<td><span class="t t-measured">measured</span> 19 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="C7" href="#C7">C7</a></td>
+<td>The checksum is the full <strong>8-bit</strong> XOR (F5), not masked to 7 bits</td>
+<td>every block fails the checksum</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>Because 192 bytes does not divide a 128 KB sector, tile the sector with 192-byte blocks and let the <strong>final block
+overlap</strong> its neighbour so it ends exactly on the sector boundary; the overlap reprograms identical bytes, which is
+idempotent on this NOR. On the unit the write-address counter then climbs to the sector end with no <code>csum!</code>;
+power-cycle normally afterwards, and the rebuilt sector reads back byte-identical to its source. <strong>The source must
+be that unit's own bytes</strong> for the sector (from a prior read-back of the same unit) — banks differ between units
+and firmware builds.</p>
+<h2 id="open-questions">Open questions</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
+<td>The factory <strong>sample ROM</strong> (the other NOR banks, D2) is read out and its layout decoded, and the <strong>write path is proven</strong> — a 128 KB sound-ROM sector was erased, reprogrammed over MIDI and verified against the unit's own contents (<a href="/sr18/sound-rom/">SR18: the factory sound ROM</a>, "Writing a sample"). Open is installing a <strong>different</strong> sample ≤ its slot and confirming it plays correctly</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
+<td>Whether the XR20's release is the same image (no second image is known to exist)</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q4" href="#Q4">Q4</a></td>
+<td>Whether a pattern, song or kit built off line restores and plays as built; the layouts are proven only on files the unit wrote</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q5" href="#Q5">Q5</a></td>
+<td>The range of bass notes the pattern player accepts: the firmware checks a bass note plus transpose against bounds not yet read</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q6" href="#Q6">Q6</a></td>
+<td>Which serial-flash size a unit has (1 MB inferred, <a href="/sr18/hardware/">Hardware</a>); the MEM FREE page after a restore of known size would tell</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q7" href="#Q7">Q7</a></td>
+<td>The effect of a song tempo above 255 BPM, read from code only</td>
+</tr>
+</tbody>
+</table><h2 id="pages">SR18 pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/sr18/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>21 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/sr18/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>21 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/sr18/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>21 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/sr18/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>21 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>21 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/sr18/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>21 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/sr18/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>21 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/sr18/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/sr18/firmware-v2.07/">SR-18 / XR20 &quot;V2.07&quot;: an unofficial firmware with a SysEx monitor</a></td><td>a page of its own</td><td>21 Dec 2026</td></tr><tr><td><a class="rid" id="page-P10" href="#page-P10">P10</a></td><td><a href="/sr18/sound-rom/">SR18: the factory sound ROM</a></td><td>a page of its own</td><td>21 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

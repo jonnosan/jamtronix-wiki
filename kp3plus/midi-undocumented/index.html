@@ -1,0 +1,194 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Korg KP3+: Undocumented MIDI · jamtronix wiki</title><meta name="description" content="Korg KP3+: what the firmware accepts or sends beyond the documents">
+<link rel="canonical" href="https://wiki.jamtronix.com/kp3plus/midi-undocumented/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Korg KP3+: Undocumented MIDI", "url": "https://wiki.jamtronix.com/kp3plus/midi-undocumented/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "Korg KP3+: what the firmware accepts or sends beyond the documents"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/korg/">Korg</a> › <a href="/kp3plus/">KP3+</a> › Undocumented MIDI · last changed 17 Dec 2026 (a4df262) · <a id="report" data-title="KP3+ Undocumented MIDI" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/kp3plus/midi-undocumented.md">GitHub</a> · <a href="/kp3plus/midi-undocumented/index.md">Markdown</a> · <a href="#pages">all KP3+ pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="kp3-undocumented-midi">KP3+: undocumented MIDI</h1>
+<p>Everything the firmware accepts that no maker's document for this device describes. All of it is <strong>read from the
+code</strong>; nothing on this path was sent to a unit.</p>
+<h2 id="summary">Summary</h2>
+<p>Alongside the documented header <code>F0 42 3g 00 01 1A</code> (channel-matched), the receive parser accepts three header
+shapes the maker never documents, the most interesting of which is <strong>channel-independent</strong>:</p>
+<pre><code>F0 42 3g 00 01 1A &lt;fn&gt; … F7     documented
+F0 42 3g 72       &lt;fn&gt; … F7     short form, still channel-matched
+F0 42 21 00 01 1A 7F &lt;sub&gt; … F7 channel-independent
+F0 42 21 72       7F &lt;sub&gt; … F7 short form and channel-independent
+</code></pre>
+<p>The <code>0x21</code> third byte takes a <strong>separate handler</strong> (<code>0x122D6</code>) that never checks the MIDI channel — the shape of a
+service/editor path, not an ordinary musical one. It requires a <code>0x7F</code> lead byte, then one of <strong>five sub-commands</strong>.
+Together they are a <strong>DSP access channel tunnelled over MIDI</strong>: they load and reset a second processor and set its
+parameters. <strong>The whole path is write-only over MIDI</strong> — none of its handlers reaches a MIDI-out path — so it can
+drive the DSP but cannot read anything back out over MIDI.</p>
+<h2 id="messages">Messages</h2>
+<p><strong>Service sub-commands</strong> (after <code>F0 42 21 … 7F</code>):</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Sub</th>
+<th>Payload</th>
+<th>Function</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="U1" href="#U1">U1</a></td>
+<td><code>0x59</code></td>
+<td>variable</td>
+<td>sub-dispatcher: on its first 16-bit word, a DSP-mailbox write of a 3- or 4-word message (via <code>0x2776</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U2" href="#U2">U2</a></td>
+<td><code>0x70</code></td>
+<td>6 bytes</td>
+<td>DSP reset-and-handshake: pulse a line, wait on a ready flag, then act (<code>0x002FD8</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U3" href="#U3">U3</a></td>
+<td><code>0x71</code></td>
+<td>3 bytes + stream</td>
+<td>set a 21-bit address, then stream data to it with autoincrement — the writes land at external <code>0x200000</code>+</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U4" href="#U4">U4</a></td>
+<td><code>0x72</code></td>
+<td>6 bytes</td>
+<td>the effect-parameter editor, below (<code>0x00C774</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U5" href="#U5">U5</a></td>
+<td><code>0x73</code></td>
+<td>8 bytes</td>
+<td>copy the payload into four parallel RAM tables, indexed by its first byte (<code>0x00C964</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>The <code>0x72</code> parameter editor.</strong> The 6-byte payload is <code>GROUP ITEM VALUE DATA_MSB DATA_LSB &lt;unused&gt;</code>; the two data
+bytes combine to a 14-bit value <code>(DATA_MSB &lt;&lt; 7) | DATA_LSB</code>.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Field</th>
+<th>Role</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="E1" href="#E1">E1</a></td>
+<td>GROUP (byte 0)</td>
+<td>one of five dispatch paths at <code>0x00C774</code> (groups 0–4 are the parameter path; 5–9, ≥0x0A and 0x0F branch elsewhere)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E2" href="#E2">E2</a></td>
+<td>ITEM (byte 1)</td>
+<td>a parameter category: non-zero and below 0x28, sized by a per-item exclusive-maximum table at <code>0x27C94</code>; 33 of the 40 slots are live (1–30, 35, 37, 39)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E3" href="#E3">E3</a></td>
+<td>VALUE (byte 2)</td>
+<td>the sub-parameter, bounded by that item's maximum; it indexes a per-item pointer table at <code>0x27B14</code> whose entries (in <code>0x031904</code>+) point in turn to a per-value routine (near <code>0x12882</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E4" href="#E4">E4</a></td>
+<td>DATA (bytes 3–4)</td>
+<td>the 14-bit value written: each routine masks it, stores it in a RAM shadow and posts a mailbox message to the DSP</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>So <code>0x72</code> is the single-parameter write the documented protocol lacks: a bounded <code>group → item → value → routine</code>
+dispatch targeting the DSP. What each item and value <em>mean</em> as a named effect parameter is <strong>inferred</strong>, not read.</p>
+<p><strong>The DSP host port.</strong> <code>0x71</code> and the <code>0x59</code> mailbox writers drive a small window of 16-bit register pairs at
+external <code>0x200000</code>–<code>0x200006</code> as address / data (with autoincrement) / control, with a reset line and a ready
+flag — the signature of a host-port interface to the TMS320VC5501 DSP (see <a href="/kp3plus/hardware/">Hardware</a>). The
+firmware <em>can</em> read that window back internally (<code>0x20000A</code>), but no code on the <code>0x21</code> service path transmits, so
+the read-back is not exposed over MIDI.</p>
+<p><strong>What the factory test program sends.</strong> With the <a href="/kp3plus/menu-map/#the-factory-test-program">test program</a> running, the unit reports on its serial MIDI port (the MIDI OUT
+socket, inferred), with a third header, <code>F0 42 22 00 01 1A</code>. The messages are sent from <code>0xE20A</code>–<code>0xE2A4</code>:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Message</th>
+<th>When</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="R1" href="#R1">R1</a></td>
+<td><code>F0 42 22 00 01 1A 6E nn F7</code></td>
+<td>one of tests 0–7 starts (those that check the unit by itself); <code>nn</code> = the test plus 1</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R2" href="#R2">R2</a></td>
+<td><code>F0 42 22 00 01 1A 6F nn F7</code></td>
+<td>one of tests 8 and up starts (those that need a person); <code>nn</code> = the test less 7</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R3" href="#R3">R3</a></td>
+<td><code>F0 42 22 00 01 1A 6D ss F7</code></td>
+<td>a step inside the test</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R4" href="#R4">R4</a></td>
+<td><code>F0 42 22 00 01 1A 6C ss rr F7</code></td>
+<td>a step's result</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>The code also holds a receive routine for this header (<code>0xE0E2</code>), but nothing found in this version calls it, so the tests
+can't be started over MIDI as far as the code shows.</p>
+<h2 id="how-it-was-found">How it was found</h2>
+<p>Read from the 1.04 image with Ghidra (the H8S processor module) and confirmed against the raw disassembly. The
+receive state machine is at <code>0x0400A</code>; it installs the <code>0x122D6</code> handler directly for the <code>0x21</code> header. That the
+path is <strong>write-only</strong> is a call-graph result: from the five sub-handlers and every routine they reach, none calls
+any of the firmware's three MIDI-out enqueue routines (<code>0x3EEA</code>, <code>0x3F42</code>, <code>0x3F70</code>).</p>
+<p><strong>Hazard.</strong> <code>0x71</code> and the <code>0x59</code> mailbox writers put data into a second processor's memory from outside the box
+with no channel check; a wrong address is not a wrong parameter. Nothing here has been sent to a unit.</p>
+<h2 id="open-questions">Open questions</h2>
+<ul>
+<li>What each <code>0x72</code> item and value <em>is</em> as an effect parameter (the records they reach are not yet interpreted).</li>
+<li>How the SD card attaches (it is on none of the external memory areas, so probably a serial interface).</li>
+<li>On-unit confirmation of the whole service path — untried by design, given the hazard.</li>
+</ul><h2 id="pages">KP3+ pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/kp3plus/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/kp3plus/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><b>Undocumented MIDI</b></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/kp3plus/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/kp3plus/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/kp3plus/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/kp3plus/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/kp3plus/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>17 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

@@ -1,0 +1,543 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roland TR-808: Undocumented MIDI · jamtronix wiki</title><meta name="description" content="Roland TR-808: what the firmware accepts or sends beyond the documents">
+<link rel="canonical" href="https://wiki.jamtronix.com/tr-808/midi-undocumented/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Roland TR-808: Undocumented MIDI", "url": "https://wiki.jamtronix.com/tr-808/midi-undocumented/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "Roland TR-808: what the firmware accepts or sends beyond the documents"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/roland/">Roland</a> › <a href="/tr-808/">TR-808</a> › Undocumented MIDI · last changed 17 Dec 2026 (5d0f33c) · <a id="report" data-title="TR-808 Undocumented MIDI" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tr-808/midi-undocumented.md">GitHub</a> · <a href="/tr-808/midi-undocumented/index.md">Markdown</a> · <a href="#pages">all TR-808 pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="roland-tr-808-undocumented-midi">Roland TR-808: undocumented MIDI</h1>
+<p><strong>There is no MIDI surface on a stock TR-808</strong>: no MIDI circuit, no serial routine in the program, and no other
+data port (<span class="t t-documented">documented</span>; <span class="t t-code">code</span>). What this file records instead is everything the uPD650C-085 program does through
+its real external lines (the four DIN SYNC / pedal signals and one port line) that no Roland document describes,
+and the sequencer behaviour that the code explains and the owner's manual does not.</p>
+<p>Nothing here was tried on a real TR-808. "inferred (emulator run)" means the stock program was run on a software
+model of the board (see the <a href="/tr-808/">README</a>). OM / SN page references are to the owner's manual and the
+service notes (<a href="/tr-808/sources/">Sources</a>).</p>
+<h2 id="summary">Summary</h2>
+<ul>
+<li><strong>No MIDI, no SysEx, no remote panel.</strong> The only externally drivable inputs are the four sync lines (START/STOP,
+  TAP/FILL IN, RESET &amp; START, TEMPO CLOCK) and, at reset only, port line PB0. (<span class="t t-code">code</span>)</li>
+<li><strong>A hidden factory RAM loader</strong>: with PB0 held high at reset, the CPU fills all 4,096 nibbles of pattern RAM
+  from the four sync lines, one nibble per PB0 strobe, then halts. It needs a fixture; no panel key can raise PB0
+  at that moment. The TR-606 program has the same loader. (<span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (emulator run))</li>
+<li><strong>An unreached 49-byte tail</strong> shared byte for byte with the TR-606 image, coherent code that looks like a chip
+  test. (<span class="t t-code">code</span>; purpose <span class="t t-inferred">inferred</span>)</li>
+<li><strong>Three MODE codes the switch cannot produce</strong> are still decoded, one of them a second track mode. (code;
+  inferred (emulator run))</li>
+<li><strong>The sequencer's undocumented rules</strong>, from the code, most also run on the model: one step write per step, TAP
+  quantisation, fills of one beat or less that never end, PLAY running the compose code, auto fill recorded into
+  tracks, the TRACK knob re-read at the loop point, a level-sensitive RESET line, the trigger pulsing only while
+  running.</li>
+</ul>
+<h3 id="standing-goals">Standing goals</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Goal</th>
+<th>Present?</th>
+<th>Detail</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="G1" href="#G1">G1</a></td>
+<td>Factory / test / service modes</td>
+<td><strong>present, not user-reachable</strong>; <strong>absent</strong> as a panel or power-on test mode</td>
+<td>the factory RAM loader (L1–L8 below) and the unreached test-like tail (K1–K4). Before the main loop only PB0 is read, with no panel column driven; the only key combinations decoded are the documented CLEAR uses and TAP; there is no RAM test and no diagnostic LED pattern. The service notes give only analogue adjustments (SN p.14)</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (emulator run, coverage); <span class="t t-documented">documented</span> (SN p.14)</td>
+</tr>
+<tr>
+<td><a class="rid" id="G2" href="#G2">G2</a></td>
+<td>Remote panel: read the screen</td>
+<td><strong>absent</strong></td>
+<td>the 808 has no screen, and nothing sends LED or memory state out. The outputs are the LED matrix, two lamps, and the trigger and instrument lines; the trigger outs and multi outs expose pattern rows only by playing them</td>
+<td><span class="t t-code">code</span> (every output port and its uses)</td>
+</tr>
+<tr>
+<td><a class="rid" id="G3" href="#G3">G3</a></td>
+<td>Remote panel: inject a key</td>
+<td><strong>absent</strong> as such</td>
+<td>the only drivable inputs are the four sync lines (in write modes TAP is real-time entry into the selected instrument, which is the nearest thing to a remote key) and the write-only loader, which needs a fixture on PB0</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G4" href="#G4">G4</a></td>
+<td>Anything else undocumented</td>
+<td><strong>present</strong></td>
+<td>the tables under Messages</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (emulator run)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="messages">Messages</h2>
+<p>No MIDI messages: the TR-808 has no MIDI. The undocumented "messages" are signals on the sync lines and the
+behaviour behind the panel.</p>
+<h3 id="the-factory-ram-loader-sync-lines--pb0">The factory RAM loader (sync lines + PB0)</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Detail</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="L1" href="#L1">L1</a></td>
+<td>Entry</td>
+<td>at reset, with all scan columns high (PH = 1111), the program tests PB0 (<code>0x0CF</code>–<code>0x0D3</code>). If it is high, the interrupt is never enabled and the loader runs instead of the sequencer</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L2" href="#L2">L2</a></td>
+<td>Setup</td>
+<td>the loader (<code>0x239</code>–<code>0x23E</code>, <code>0x2B9</code>–<code>0x2BD</code>) zeroes the RAM address held in <code>$03</code> (PD: A3–A0), <code>$04</code> (PE: A9–A8 and chip select) and <code>$05</code> (PF: A7–A4)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L3" href="#L3">L3</a></td>
+<td>Strobe</td>
+<td>for each nibble it waits for PB0 high, then low (<code>0x4B4</code>–<code>0x4B9</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L4" href="#L4">L4</a></td>
+<td>Data</td>
+<td>it then reads <strong>port A</strong>, which with no column driven carries the four sync lines: DIN pin 1 (bit 0), pin 5 (bit 1), pin 4 (bit 2), pin 3 (bit 3), and writes it to RAM (sub_53E)</td>
+<td><span class="t t-code">code</span>; the pin order from SN p.8 as we read it (see Q1)</td>
+</tr>
+<tr>
+<td><a class="rid" id="L5" href="#L5">L5</a></td>
+<td>Address order</td>
+<td>it steps PF, then PE, then PD (<code>0x6F4</code>–<code>0x6FD</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L6" href="#L6">L6</a></td>
+<td>End</td>
+<td>after 4,096 writes it halts in a one-instruction loop at <code>0x6FE</code>. Nothing is read back out</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L7" href="#L7">L7</a></td>
+<td>On the model</td>
+<td>strobed nibbles land in RAM in that order; with the MODE switch on MANUAL PLAY the switch's write cut blocks them</td>
+<td><span class="t t-inferred">inferred</span> (emulator run)</td>
+</tr>
+<tr>
+<td><a class="rid" id="L8" href="#L8">L8</a></td>
+<td>What it was for</td>
+<td>loading the factory patterns at Roland, through DIN SYNC plus a PB0 strobe. The service notes' production change 4b names CPU pin 37 (PB0) in a fix at DIN pin 2, but their schematic shows pin 2 only to ground through R21: a lead, not a finding</td>
+<td><span class="t t-inferred">inferred</span>; <span class="t t-documented">documented</span> (SN p.15, p.8)</td>
+</tr>
+</tbody>
+</table>
+<p>The TR-606 program carries the same loader (<code>0x0F7</code> → <code>0x7C0</code>), stepping its address in the order PF, PD, PE
+(<span class="t t-code">code</span>, from the 606 image; not run).</p>
+<h3 id="the-unreached-tail">The unreached tail</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Detail</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="K1" href="#K1">K1</a></td>
+<td>Where</td>
+<td><code>0x7CF</code>–<code>0x7FF</code>, 49 bytes, past the 2,000 bytes NEC rates the part for</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span> (NEC data book)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K2" href="#K2">K2</a></td>
+<td>Shared</td>
+<td>byte-identical to the same range of the TR-606 image, although the two images agree in only 98 of 2,048 positions overall</td>
+<td><span class="t t-code">code</span> (byte comparison of the two images)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K3" href="#K3">K3</a></td>
+<td>What it is</td>
+<td>coherent code: port reads and adds, <code>5</code> / <code>A</code> (0101 / 1010) patterns written to ports, a three-deep call chain <code>0x7E8</code> → <code>0x7F3</code> → <code>0x7F8</code> → <code>0x7FD</code> (the uCOM-43's full stack), a <code>JPA</code> to <code>OCD $00</code> + <code>CZP $000</code>. Nothing jumps in, and <code>0x7CD</code> is a <code>JMP</code>, so it is never reached</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K4" href="#K4">K4</a></td>
+<td>Purpose</td>
+<td>most likely NEC's chip test. Running it through the TEST pin is <strong>not</strong> supported by what is known: <a href="https://github.com/lmiori92/ucom43-tools">lmiori92/ucom43-tools</a> reports that the related uPD553's TEST mode puts ROM bytes out on ports C and D and runs no code, and NEC's data book only labels pin 20 a factory test pin</td>
+<td><span class="t t-inferred">inferred</span>; <span class="t t-reported">reported</span> (<a href="https://github.com/lmiori92/ucom43-tools">lmiori92/ucom43-tools</a>); <span class="t t-documented">documented</span> (NEC data book p.161)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="mode-codes-the-switch-cannot-produce">MODE codes the switch cannot produce</h3>
+<p>The MODE switch gives codes 1, 3, 5, 6 and 7 (hardware.md, panel encoders). The program also decodes the others
+(<span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (emulator run); "development leftover" inferred). Harmless with the stock switch.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Code</th>
+<th>Acts as</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="M1" href="#M1">M1</a></td>
+<td>0</td>
+<td>MANUAL PLAY</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (emulator run)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M2" href="#M2">M2</a></td>
+<td>4</td>
+<td>PATTERN WRITE 1ST PART</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (emulator run)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M3" href="#M3">M3</a></td>
+<td>2</td>
+<td>a second track mode that keeps entries in columns 13–15 only, with its length at RAM chip 3, A3–A0 = 0, A9–A8 = 3 (sub_566 <code>0x56E</code>–<code>0x574</code>, sub_5C8 <code>0x5D6</code>–<code>0x5E0</code>, sub_52E)</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (emulator run)</td>
+</tr>
+</tbody>
+</table>
+<p>Dead code: <code>0x6CC</code>–<code>0x6DA</code>, an inverse variant of the "no 2nd part" test of sub_6C3, has no caller (<span class="t t-code">code</span>).</p>
+<h3 id="panel-and-key-handling">Panel and key handling</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Behaviour</th>
+<th>Detail</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="P1" href="#P1">P1</a></td>
+<td><strong>One step write per step</strong></td>
+<td>a step-key write happens only at a step's first clock and only if a key lock (flag F1) is clear. The write sets F1 (<code>0x3E4</code>, and <code>0x3DC</code> whenever CLEAR is held); F1 is released at clock 3 or 5 only if all four key cells are empty (<code>0x49C</code>–<code>0x4A4</code>). The interrupt re-latches a held key, so presses latched after clock 1 and still in the cells at the last release check are dropped. On the model, 16 presses at 60/100 ms gave 10 writes, at 10/10 ms gave 1</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (emulator run)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P2" href="#P2">P2</a></td>
+<td>Debounce</td>
+<td>the code has the key lock of P1 and no three-sample debounce. <a href="https://github.com/bjornlustic/SuperOS-808">bjornlustic/SuperOS-808</a> reports dropped fast presses (consistent with P1) and a debounce of three samples 7.6 ms apart</td>
+<td><span class="t t-code">code</span>; <span class="t t-reported">reported</span> (<a href="https://github.com/bjornlustic/SuperOS-808">bjornlustic/SuperOS-808</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P3" href="#P3">P3</a></td>
+<td>Key cells</td>
+<td>each interrupt slot latches its column's keys into a key cell <strong>only if the cell is empty</strong>; when the cell is full the slot jumps past the store (JCP at <code>0x055</code> / <code>0x075</code> / <code>0x08D</code> / <code>0x0A5</code>) and leaves it. Cells are emptied only by the main program (sub_5A8). <a href="https://github.com/bjornlustic/SuperOS-808">bjornlustic/SuperOS-808</a>'s emulator notes (<code>src/d650/emu/ucom4_hle.h</code>) model a slot that zeroes a full cell instead</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P4" href="#P4">P4</a></td>
+<td>Chords</td>
+<td>the lowest key wins, both for rhythm keys (lowest per column, then lowest overall, sub_600) and step keys (sub_67D), so a chord writes one step. On the model, a chord of steps 3 and 7 wrote step 3</td>
+<td><span class="t t-code">code</span> (<code>0x600</code>–<code>0x630</code>, <code>0x67D</code>–<code>0x69A</code>); <span class="t t-inferred">inferred</span> (emulator run)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P5" href="#P5">P5</a></td>
+<td>When rhythm keys are read</td>
+<td>every 11 ms while stopped (a timer), on every pass of the write-mode stopped loop, and at every clock from 3 on while running</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P6" href="#P6">P6</a></td>
+<td><strong>Tempo flash while stopped</strong></td>
+<td>the selected rhythm's LED flashes once per beat at the set tempo (lit 16, dark 8 of 24 clocks; sub_554, driven by TEMPO CLOCK edges). On the model: 1,001 / 500 / 250 ms at 60 / 120 / 240 BPM</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (emulator run)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P7" href="#P7">P7</a></td>
+<td><strong>Chase LED is 2 clocks long</strong></td>
+<td>toggled at clock 1 (sub_666), redrawn from clock 3 (sub_631): 41.7 ms at 120 BPM on the model. <a href="https://github.com/bjornlustic/SuperOS-808">bjornlustic/SuperOS-808</a> models it the same way</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (emulator run); <span class="t t-reported">reported</span> (<a href="https://github.com/bjornlustic/SuperOS-808">bjornlustic/SuperOS-808</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P8" href="#P8">P8</a></td>
+<td>Write-mode LEDs</td>
+<td>the selected instrument's steps are drawn at clock 2 (sub_766)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P9" href="#P9">P9</a></td>
+<td>A/B and 1ST/2ND lamps</td>
+<td>RC-averaged from PE1 / PE0 (SN p.8); the program parks PE at <code>$0E</code> between RAM accesses (bit 0 part, bit 1 variation), so on the model PE1 is high 99 % of the time with B, about 33 % with AB, 0 % with A</td>
+<td><span class="t t-documented">documented</span> (SN p.8); <span class="t t-code">code</span> (sub_020, sub_549); <span class="t t-inferred">inferred</span> (emulator run)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="writing-quirks">Writing quirks</h3>
+<p>The byte-level effect of each write path is in <a href="/tr-808/file-formats/">File formats</a>.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Behaviour</th>
+<th>Detail</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="W1" href="#W1">W1</a></td>
+<td><strong>TAP is quantised</strong></td>
+<td>TAP is checked at clocks 1, 3 and 5 of each step, so a tap after the last check lands on the next step (6 clocks per step: clocks 1–4 → this step, 5–6 → next; 3 clocks per step: 1–2 / 3). A new note found at clock 3 or 5 is sounded at once (<code>0x41F</code>–<code>0x443</code>)</td>
+<td><span class="t t-code">code</span> (sub_700); <span class="t t-inferred">inferred</span> (emulator run, tap-position sweep)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W2" href="#W2">W2</a></td>
+<td><strong>CLEAR of variation B arms the intro</strong></td>
+<td>it leaves F1 = 1 (<code>0x396</code>), and the stopped MANUAL loop copies F1 to the fill request (<code>0x14C</code>), so the next START plays the INTRO/FILL IN rhythm once first. Not after clearing A or AB</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (emulator run: after CLEAR-B, START played rhythm 13 for one measure, then the basic rhythm)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W3" href="#W3">W3</a></td>
+<td><strong>START does nothing in PATTERN CLEAR</strong></td>
+<td>the running loop is entered only for other MODE codes (<code>0x37C</code> / <code>0x381</code>). The press is kept by a latch outside the CPU, so the unit starts as soon as MODE is turned to another position</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (emulator run)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W4" href="#W4">W4</a></td>
+<td><strong>STOP keeps the partial measure</strong></td>
+<td>when composing, STOP writes the track length and also the rhythm of the measure STOP fell in (<code>0x303</code>–<code>0x307</code> → <code>0x323</code>, sub_5A0), with or without CLEAR</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="W5" href="#W5">W5</a></td>
+<td><strong>TRACK re-read at the loop point</strong></td>
+<td>in track PLAY and edit, the program re-reads the TRACK knob when it loops (<code>0x2A9</code>–<code>0x2AD</code>, sub_566), so turning TRACK changes the track at the loop point</td>
+<td><span class="t t-code">code</span> (not run)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W6" href="#W6">W6</a></td>
+<td><strong>PLAY runs the compose code</strong></td>
+<td>MODE code 3 means both PLAY and COMPOSE (the CPU cannot tell them apart); it always takes the compose path, calling sub_5A0 at each measure end, which pulses the write line. In PLAY the MODE switch's second deck cuts that line (SN p.8), so the owner's manual's memory protection holds (OM p.5). The result: in PLAY a rhythm key pressed in beat 1 replaces that measure live, a key after beat 1 replaces the next measure (<code>0x2B4</code>), neither is stored; and CLEAR before START in PLAY plays the manual selections for that run</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span> (SN p.8, OM p.5); <span class="t t-inferred">inferred</span> (emulator run)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W7" href="#W7">W7</a></td>
+<td>Write line in PLAY</td>
+<td>follows from W6: the CPU's write line should pulse once per measure while running in PLAY, but the switch blocks it. <a href="https://github.com/bjornlustic/SuperOS-808">bjornlustic/SuperOS-808</a> reports the line low only in PATTERN CLEAR (a sampled measurement with a held step key, in <code>src/d650/emu/d650_host.h</code>); that fits this code, since a held key writes once and the PLAY pulse is short and only while running</td>
+<td><span class="t t-code">code</span>; <span class="t t-reported">reported</span> (<a href="https://github.com/bjornlustic/SuperOS-808">bjornlustic/SuperOS-808</a>); <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="W8" href="#W8">W8</a></td>
+<td><strong>Turning MODE while running doesn't select the new mode</strong></td>
+<td>there are two running loops: the write loop (<code>0x3C9</code>–<code>0x4FA</code>) looks only at MODE bit 0, the play loop (<code>0x157</code>–<code>0x2B7</code>) only at bit 1, and the rest of the knob is read after STOP. Turned from MANUAL PLAY to COMPOSE or a write position, the unit <strong>writes the playing rhythm's number into track memory</strong> (<code>0x280</code>, sub_5A0). Every case is in <a href="/tr-808/menu-map/">Menu map</a> M16–M24</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (emulator run)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sequencer-behaviour">Sequencer behaviour</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Behaviour</th>
+<th>Detail</th>
+<th>In the owner's manual?</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="B1" href="#B1">B1</a></td>
+<td>Step engine</td>
+<td><code>$0C</code> counts TEMPO CLOCK edges: clock 1 plays (sub_69B) and moves the chase; clock 2 nothing; clock 3 on keys and LEDs; the step ends at the clocks-per-step value in <code>$1C</code>; part and measure ends at <code>0x1A0</code>–<code>0x237</code></td>
+<td>in effect</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B2" href="#B2">B2</a></td>
+<td>First-beat rule</td>
+<td>in the 1st part, when the step reaches one beat (sub_522), the rhythm is re-selected (<code>0x1B2</code>–<code>0x1CF</code>): a change made in beat 1 takes over at beat 2 of the same measure</td>
+<td>yes (OM p.11)</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (emulator run, every step at three pre-scales)</td>
+</tr>
+<tr>
+<td><a class="rid" id="B3" href="#B3">B3</a></td>
+<td><strong>TAP in beat 1</strong></td>
+<td>the same check applies a pending fill, so a TAP in beat 1 starts the fill at beat 2 of that measure, not at the measure's end</td>
+<td><strong>differs</strong> (OM p.14)</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (emulator run)</td>
+</tr>
+<tr>
+<td><a class="rid" id="B4" href="#B4">B4</a></td>
+<td><strong>Fills of one beat or less never end</strong></td>
+<td>the fill request is cleared only at the first-beat check (<code>0x1CC</code>) or at stop, and the part-end test (<code>0x1AE</code>) comes first, so a fill whose 1st part is one beat or shorter loops; holding TAP repeats fills. 3- and 4-step fills loop on the model, 5 returns</td>
+<td>extends OM p.22 note 3 (fills shorter than a quarter note cannot be programmed)</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (emulator run)</td>
+</tr>
+<tr>
+<td><a class="rid" id="B5" href="#B5">B5</a></td>
+<td>Rhythms of one beat or less</td>
+<td>never reach the first-beat check, so in a track mode a key override (<code>$0A</code> bit 0) is never released until stop</td>
+<td>no</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (emulator run, 4-step rhythms)</td>
+</tr>
+<tr>
+<td><a class="rid" id="B6" href="#B6">B6</a></td>
+<td>Auto fill</td>
+<td>a measure counter (<code>$19</code> / <code>$1A</code>, 0–47) and a compare chain request a fill on measures N, 2N, …; an armed intro presets 47 so the intro is not counted (<code>0x504</code>–<code>0x50C</code>)</td>
+<td>positions yes (OM p.14)</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (emulator run, all positions)</td>
+</tr>
+<tr>
+<td><a class="rid" id="B7" href="#B7">B7</a></td>
+<td><strong>Auto fill is recorded</strong></td>
+<td>auto fill also runs while composing from the start, and the fill is written into the track (<code>0x285</code> → <code>0x20C</code>); track playback and edit skip it. Composing with AUTO FILL 2 recorded 2, 13, 2, 13 on the model</td>
+<td>no</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (emulator run)</td>
+</tr>
+<tr>
+<td><a class="rid" id="B8" href="#B8">B8</a></td>
+<td>Auto-fill count after a mode change</td>
+<td>switching from a track mode to MANUAL PLAY while running zeroes the count at the next manual measure end (<code>0x200</code>–<code>0x209</code>)</td>
+<td>no</td>
+<td><span class="t t-code">code</span> (effect not run)</td>
+</tr>
+<tr>
+<td><a class="rid" id="B9" href="#B9">B9</a></td>
+<td>Variation</td>
+<td>switched at measure end (<code>0x1D9</code>–<code>0x1EE</code>); AB restarts on A after stop (<code>0x0F6</code>–<code>0x0FD</code>); I/F rhythms use I/F VARIATION, and the basic variation is restored at <code>0x1C6</code></td>
+<td>yes (OM p.14)</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (emulator run)</td>
+</tr>
+<tr>
+<td><a class="rid" id="B10" href="#B10">B10</a></td>
+<td><strong>Write modes play both parts</strong></td>
+<td>the MODE part bit only picks where keys write and what the LEDs show (<code>0x024</code>, <code>0x766</code>); a 4 + 2-step rhythm played 1.1–1.4 then 2.1–2.2</td>
+<td>no</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (emulator run)</td>
+</tr>
+<tr>
+<td><a class="rid" id="B11" href="#B11">B11</a></td>
+<td><strong>RESET &amp; START is a level</strong></td>
+<td>DIN pin 4 held high while running holds the counters at 0 (midi-documented.md X2)</td>
+<td>no (pin not in the OM)</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (emulator run)</td>
+</tr>
+<tr>
+<td><a class="rid" id="B12" href="#B12">B12</a></td>
+<td><strong>Trigger only while running</strong></td>
+<td>no trigger pulse at all while stopped (midi-documented.md X9)</td>
+<td>contradicts SN p.3</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (emulator run)</td>
+</tr>
+<tr>
+<td><a class="rid" id="B13" href="#B13">B13</a></td>
+<td>Track continuation</td>
+<td>at 64 measures recording moves on to the next track, and after track 12 it wraps to track 1 (<code>0x5C2</code>–<code>0x5C4</code>, sub_52E)</td>
+<td>no</td>
+<td><span class="t t-code">code</span> (not run)</td>
+</tr>
+<tr>
+<td><a class="rid" id="B14" href="#B14">B14</a></td>
+<td><code>$12</code> scratch window</td>
+<td>sub_766 rewrites <code>$12</code> (the copy of the INSTRUMENT knob) in place with interrupts off (<code>0x77C</code>–<code>0x77F</code>) and leaves it for up to 7.6 ms until the interrupt rewrites it; a latent hazard, no fault seen in TAP tests at 300–500 BPM on the model</td>
+<td>no</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (emulator run); hazard <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B15" href="#B15">B15</a></td>
+<td>Interrupts off</td>
+<td>only around the trigger pulse (<code>0x6B7</code>–<code>0x6BB</code>, <code>0x43F</code>–<code>0x443</code>) and the <code>$12</code> scratch, so the pulse width is fixed while the delay to it varies</td>
+<td>no</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="how-it-was-found">How it was found</h2>
+<ul>
+<li>The 2,048-byte image was disassembled with a small uCOM-43 disassembler written for this read, ported from
+  <a href="https://github.com/mamedev/mame/tree/master/src/devices/cpu/ucom4">MAME's uCOM-4 disassembler</a> and checked
+  against MAME's own disassembler, compiled from source, on all 65,536 opcode / next-byte pairs. Ghidra has no
+  uCOM-43 processor module.</li>
+<li>The flow was followed from reset (<code>0x000</code>), the interrupt (<code>0x03C</code>) and its <code>JPA</code> slots. Every port access was
+  listed, which is how the complete set of inputs (four sync lines, PB0 at reset, the panel matrix) and outputs
+  was established.</li>
+<li>The program was then run on a software model of the main board, built for this read on a uCOM-43 instruction
+  emulator with <a href="https://github.com/mamedev/mame/tree/master/src/devices/cpu/ucom4">MAME's uCOM-4</a> semantics and cycle counts: panel matrix and encoders, the sync lines, the tempo clock, the
+  four RAM chips, the MODE switch's write cut, and a log of the trigger line. Each behaviour above tagged
+  "inferred (emulator run)" is an experiment on that model (timing, layout, clear, step counts, play, fill, auto
+  fill, variation, track, reset, the loader, MODE codes, LEDs, lamps, keys, code coverage).</li>
+<li>Most findings were derived a second time by an independent linear decoder built from <a href="https://github.com/mamedev/mame/tree/master/src/devices/cpu/ucom4">MAME's uCOM-4</a> opcode table, and
+  the DIN and encoder wiring was re-read from a 300 dpi rendering of the service notes' schematic page.</li>
+<li>Roland's TR-606 program was read beside it (not run) to separate what is the 808's own from what the two
+  share.</li>
+</ul>
+<h2 id="open-questions">Open questions</h2>
+<p>Each needs a real TR-808.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+<th>What would settle it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
+<td>Are status bits 1 and 2 TAP/FILL IN and RESET &amp; START (the code and our reading of SN p.8), or TAP and FILL IN (<a href="https://github.com/bjornlustic/SuperOS-808">bjornlustic/SuperOS-808</a>)?</td>
+<td>meter CPU pins 34 and 35 while pressing TAP and pulsing DIN pin 4</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
+<td>The minimum clock-to-trigger delay: about 1.1–1.3 ms (one sample, the code) or 2.9 ms (<a href="https://tubbutec.de/blog/tr-808-timing-groove-and-jitter/">Tubbutec</a>)?</td>
+<td>scope DIN pin 3 against CPU pin 32</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
+<td>Does the trigger line (pin 32) pulse while stopped (SN p.3: yes; the code: no)?</td>
+<td>scope CPU pin 32 while stopped</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q4" href="#Q4">Q4</a></td>
+<td>Does the write line (pin 30) pulse once per measure while running in PLAY, as the code predicts?</td>
+<td>scope pin 30, running in PLAY</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q5" href="#Q5">Q5</a></td>
+<td>Where PB0's row line and the TEST pin (20) go on the board, and how Roland's fixture fed the loader (DIN SYNC plus a PB0 strobe is inferred; SN p.15 change 4b ties pin 37 to DIN pin 2)</td>
+<td>off line: trace the schematic sheets; on a unit: a board photo</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q6" href="#Q6">Q6</a></td>
+<td>Is the <code>0x7CF</code>–<code>0x7FF</code> tail NEC's test code?</td>
+<td>compare other uPD650 / uPD553 images (the TB-303's <code>d650c-133</code>, the uPD553 images listed by <a href="https://github.com/lmiori92/ucom43-tools">lmiori92/ucom43-tools</a>) for the same bytes</td>
+</tr>
+</tbody>
+</table><h2 id="pages">TR-808 pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/tr-808/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/tr-808/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><b>Undocumented MIDI</b></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/tr-808/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/tr-808/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/tr-808/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/tr-808/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/tr-808/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>17 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

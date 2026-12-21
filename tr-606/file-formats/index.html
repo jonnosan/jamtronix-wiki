@@ -1,0 +1,184 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roland TR-606: File formats · jamtronix wiki</title><meta name="description" content="Roland TR-606: files and data the device stores or exchanges">
+<link rel="canonical" href="https://wiki.jamtronix.com/tr-606/file-formats/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Roland TR-606: File formats", "url": "https://wiki.jamtronix.com/tr-606/file-formats/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "Roland TR-606: files and data the device stores or exchanges"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/roland/">Roland</a> › <a href="/tr-606/">TR-606</a> › File formats · last changed 17 Dec 2026 (8a9ff71) · <a id="report" data-title="TR-606 File formats" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tr-606/file-formats.md">GitHub</a> · <a href="/tr-606/file-formats/index.md">Markdown</a> · <a href="#pages">all TR-606 pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="roland-tr-606-file-and-filesystem-formats">Roland TR-606: file and filesystem formats</h1>
+<p>The firmware image is in <a href="/tr-606/boot-and-firmware/">Boot and firmware</a>. The TR-606 has no MIDI and no data port, so
+its stored data never travels anywhere: this file is the model of the battery RAM as the program reads and writes
+it. The address lines and the slot→voice map are <strong>documented</strong> by the TR-606 Service Notes; what the cells hold was read
+from the code and seen again when running the program in a model of the board.</p>
+<h2 id="storage">Storage</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Medium</th>
+<th>Holds</th>
+<th>Reached by</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="S1" href="#S1">S1</a></td>
+<td>battery RAM: 2 × µPD444C 1K × 4 static CMOS (IC7, IC8; 2,048 nibbles), battery-backed</td>
+<td>the 32 patterns with their scale and last step, and the 8 tracks with their D.C. bar, D.S. bar and pattern group</td>
+<td>the panel only; at the factory, the hidden RAM loader (<a href="/tr-606/midi-undocumented/">Undocumented MIDI</a> L1–L7)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S2" href="#S2">S2</a></td>
+<td>tape, cartridge, data port</td>
+<td><strong>none</strong></td>
+<td>—</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (no such routine)</td>
+</tr>
+</tbody>
+</table>
+<p>The SRAMs sit on the CPU's ports, not on a bus: an address is a chip-enable (PE bits 2–3) plus A9–A0, and each
+cell is one nibble (<a href="/tr-606/hardware/">Hardware</a>). A pattern cell is addressed from <code>$22</code> (pattern) and <code>$21</code> (step); a
+track cell from <code>$1A</code> (block), <code>$1B</code> and <code>$1C</code> (bar), driven out by <code>sub_624</code>. A read is <code>sub_004</code>, a write is <code>sub_00C</code> +
+<code>sub_00E</code> (<span class="t t-code">code</span>).</p>
+<h2 id="formats">Formats</h2>
+<p>Read from the code (<code>sub_624</code>, <code>sub_004</code>, <code>sub_00C</code>/<code>sub_00E</code>, the step-write toggle <code>$3D1</code>–<code>$3E5</code>, <code>sub_59F</code>).
+No filesystem: fixed addresses.</p>
+<h3 id="address-fields-of-a-pattern">Address fields of a pattern</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Field</th>
+<th>Address lines</th>
+<th>Cell / port</th>
+<th>Meaning</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="R1" href="#R1">R1</a></td>
+<td>pattern 1–16</td>
+<td>A0–A3</td>
+<td><code>$22</code> (→ port D)</td>
+<td>the pattern playing or chosen</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R2" href="#R2">R2</a></td>
+<td>step 1–16</td>
+<td>A4–A7</td>
+<td><code>$21</code> (→ port F)</td>
+<td>the step</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R3" href="#R3">R3</a></td>
+<td>pattern group I / II</td>
+<td>A8</td>
+<td>PE bit 0</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R4" href="#R4">R4</a></td>
+<td>instrument half, IC7</td>
+<td>A9</td>
+<td>PE bit 2</td>
+<td>0 = AC BD SD LT, 1 = HT CY OH CH</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R5" href="#R5">R5</a></td>
+<td>chip select</td>
+<td>—</td>
+<td>PE bits 2, 3</td>
+<td>both high = IC8 (tracks, settings), otherwise IC7 (patterns). IC8's A9 is PE bit 1, forced to 0 for port F = 14 and 15</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="a-step">A step</h3>
+<p>One step is <strong>2 nibbles (8 bits) = 7 voices + accent</strong>, in the two halves of one SRAM (IC7). The step-write toggle
+(<code>$3D1</code>–<code>$3E5</code>) builds a one-hot mask from the instrument-code cell <code>$06</code> bits 0–1 (00 → 8, 01 → 4, 10 → 2, 11 → 1),
+exclusive-ors it into the stored nibble, and picks the half from bit 2 of the same code (<span class="t t-code">code</span>). The slot→voice map is
+documented by the service notes: <strong>port E bits 0–3 = CH, OH, CY, HT</strong> and <strong>port F bits 0–3 = LT, SD, BD, AC</strong> (accent)
+(<span class="t t-documented">documented</span>; <span class="t t-code">code</span>). Port D carries no instrument data.</p>
+<p>IC7 holds 16 steps × 16 patterns × 2 groups × 2 halves = 1,024 nibbles, the 32 patterns. IC8 holds 12 blocks × 64 bars = 768
+nibbles of tracks, and the settings (<span class="t t-code">code</span>).</p>
+<h3 id="tracks-and-settings-ic8">Tracks and settings (IC8)</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Port F</th>
+<th>Indexed by</th>
+<th>Holds</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="G1" href="#G1">G1</a></td>
+<td>0–11</td>
+<td>12 blocks of 64 bars</td>
+<td>the tracks: one nibble a bar, the pattern number</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G2" href="#G2">G2</a></td>
+<td>12</td>
+<td>track</td>
+<td>the D.C. bar (PE bit 1 = 0) and the D.S. bar (PE bit 1 = 1), low nibble then high, stored as bar − 1</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G3" href="#G3">G3</a></td>
+<td>13</td>
+<td>track</td>
+<td>bit 0 = the track's pattern group</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G4" href="#G4">G4</a></td>
+<td>14</td>
+<td>pattern and group</td>
+<td>the scale, as clocks a step minus 1: 5, 2, 7, 3 for SCALE 1–4</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G5" href="#G5">G5</a></td>
+<td>15</td>
+<td>pattern and group</td>
+<td>the last step, minus 1</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>Track <em>n</em> starts at block <em>n</em> − 1 and runs on into the next blocks, 256 bars at most. The wrap at block 12 (<code>$6D4</code>) is never
+reached from a track. Deleting and inserting bars uses a block shift loop (<code>$29F</code>) (<span class="t t-code">code</span>).</p><h2 id="pages">TR-606 pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/tr-606/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/tr-606/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/tr-606/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/tr-606/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/tr-606/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><b>File formats</b></td><td>files and data the device stores or exchanges</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/tr-606/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/tr-606/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>17 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

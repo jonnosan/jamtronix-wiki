@@ -1,0 +1,49 @@
+# Novation Drum Station: boot and firmware
+
+## Firmware images
+
+| ID | Item | Value | Tag |
+|---|---|---|---|
+| B1 | Program | one 32 KB ROM (`u15`) for the CPU; the DSP's program is in it too and is copied into the DSP at start-up | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/novation/drumsta.cpp)); inferred (that the DSP code lives in `u15`, since the DSP has only internal RAM in MAME's model) |
+| B2 | Samples | one 512 KB ROM (`u28`) | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/novation/drumsta.cpp)) |
+| B3 | Versions | MAME's set is labelled **v1.2** (both ROMs). The final production version is **1.3** (documented). The 1.3 sample ROM is byte-identical to MAME's v1.2 one; only the program changed, by **six bytes** (measured + code, 20 Dec 2026, one unit; see below); the V2 model shipped with 1.3, which fixed a polyphony bug that glitched some sampled sounds (reported, [polynominal.com](https://polynominal.com/novation-drum-station-v2/index.html)) | reported; documented; code |
+| B4 | Distribution | none: Novation never issued firmware files; an upgrade meant a new chip from the dealer | documented |
+
+## Boot sequence
+
+| ID | Step | Tag |
+|---|---|---|
+| S1 | At power-on the unit starts in Program mode on the last program used | documented |
+| S2 | Start-up (`0x0EC0`) sets the stack, clears RAM, initialises the ports, timers and UART, then at `0x0F7C` tests **AUDITION** (CPU port 2): if it is held, it takes a special branch (`0x0F85`) that writes the version-tracking bytes (below). The manual describes holding **AUDITION at power-on** as showing the OS version on the display | code (20 Dec 2026); documented |
+| S3 | The CPU loads the DSP's program over IDMA before sound can play | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/novation/drumsta.cpp)) |
+| S4 | No other power-on key test is in the reset path; AUDITION is the only key wired to a CPU port pin, so no other boot combo is possible before the UI starts. A **service / test mode was looked for and not found**: the SysEx handler accepts only the two dump shapes, the key decoder dispatches one key at a time (no multi-key combo), and the main loop is a **round-robin task scheduler** whose index is only ever cleared at boot and stepped forward — never loaded with a chosen value — so no key can divert it to a hidden task | code (20 Dec 2026) |
+
+## Firmware update
+
+Not possible in the field: the firmware is in ROM, not flash, and the manual says so (documented). Replacing the
+program ROM is the only route (1.2 → 1.3 needs the program only; the sample ROMs are identical). Both ROMs are
+socketed EPROMs on the 1.3 unit we opened (measured). A custom firmware would be a new 32 KB program image: the
+boot path shows no image checksum or signature, so a rebuilt image is feasible (code; inferred).
+
+## Difference 1.2 → 1.3 (six bytes, code)
+
+The 1.3 program differs from MAME's v1.2 `u15` in exactly six bytes; nothing moved, both end at `0x7FD8`, and the
+sample ROM is unchanged. What each byte is was read from the disassembly:
+
+| ID | Offset(s) | 1.2 → 1.3 | What it is | Tag |
+|---|---|---|---|---|
+| X1 | `0x00DA`, `0x00E5`, `0x00EF` | `1C` → `19` (28 → 25) | one entry in each of three per-voice parameter sub-tables in low ROM (the sub-tables start at the pointer bytes at `0x00F0`) | code; inferred (the parameter's exact meaning) |
+| X2 | `0x0F89`, `0x0F8E` | `0C` → `0D` (12 → 13) | the immediate written on the **AUDITION power-on branch** (`0x0F85`) into the variables that otherwise hold the current program number; it tracks the version number | code; inferred (that this is the version shown) |
+| X3 | `0x3677` | `FF` → `FE` (bit 0 cleared) | the immediate in a `mov (xp), imm` that writes a **per-voice state byte** in the voice-allocation code | code |
+
+The V2's polyphony fix is **X1 and X3** — the per-voice parameter and the voice-state marker; **X2** is the
+version number (cosmetic). The sample ROM did not change, so the fix is entirely in these program bytes (code;
+inferred which byte does what).
+
+## Open questions
+
+| ID | Question |
+|---|---|
+| Q2 | Any power-on key combination or SysEx that reaches a test/initialise mode (nothing in the reset path; a jump table is unfollowed) |
+| Q3 | Are the ROMs socketed EPROMs on every version (seen on one 1.3 unit)? |
+| Q4 | The exact per-voice parameter that X1 lowers from 28 to 25 |

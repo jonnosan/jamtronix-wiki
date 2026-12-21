@@ -1,0 +1,577 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Squarp Pyramid: File formats · jamtronix wiki</title><meta name="description" content="Squarp Pyramid: files and data the device stores or exchanges">
+<link rel="canonical" href="https://wiki.jamtronix.com/pyramid/file-formats/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Squarp Pyramid: File formats", "url": "https://wiki.jamtronix.com/pyramid/file-formats/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "Squarp Pyramid: files and data the device stores or exchanges"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/squarp/">Squarp</a> › <a href="/pyramid/">Pyramid</a> › File formats · last changed 17 Dec 2026 (8a9ff71) · <a id="report" data-title="Pyramid File formats" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/pyramid/file-formats.md">GitHub</a> · <a href="/pyramid/file-formats/index.md">Markdown</a> · <a href="#pages">all Pyramid pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="squarp-pyramid-file-and-filesystem-formats">Squarp Pyramid: file and filesystem formats</h1>
+<h2 id="storage">Storage</h2>
+<p>An SD card (FAT32), in folders that a computer can read and write. The unit's own flash holds only the SETTINGS and the
+track defaults, not projects. [documented; code]</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Path</th>
+<th>Contents</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="S1" href="#S1">S1</a></td>
+<td><code>PYRA_&lt;name&gt;/core.pyr</code></td>
+<td>the project: settings, tracks, effects, sequences, chain. Text</td>
+<td><span class="t t-documented">documented</span> (its role); <span class="t t-code">code</span> and <span class="t t-measured">measured</span> (its format)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S2" href="#S2">S2</a></td>
+<td><code>PYRA_&lt;name&gt;/trackNN.mid</code></td>
+<td>a track's notes, CCs and program changes, 01 to 64, only for tracks that have any</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S3" href="#S3">S3</a></td>
+<td><code>PYRA_&lt;name&gt;/FX_trackNN.pyr</code></td>
+<td>effect automation, text</td>
+<td><span class="t t-documented">documented</span> (its role); <span class="t t-code">code</span> (its format)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S4" href="#S4">S4</a></td>
+<td><code>PYRA_&lt;name&gt;/CC_trackNN.mid</code></td>
+<td>CC automation from older versions: 4.03 reads it if it is there and never writes it</td>
+<td><span class="t t-documented">documented</span> (the v3.2 guide); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S5" href="#S5">S5</a></td>
+<td><code>BACKUP/PYRA_&lt;name&gt;/</code></td>
+<td>the copy made when a project is saved over. The LOAD list doesn't show it</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S6" href="#S6">S6</a></td>
+<td><code>autoload.pyr</code></td>
+<td>the name of the project to load at start-up, a full stop and a line feed. Written on saving only if AUTOLOAD is set to the last project</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S7" href="#S7">S7</a></td>
+<td><code>&lt;name&gt;.txt</code> in the card's root</td>
+<td>instrument definitions: names for a channel's CCs and notes</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S8" href="#S8">S8</a></td>
+<td><code>PyraOs.bin</code></td>
+<td>a firmware update (<a href="/pyramid/boot-and-firmware/">Boot and firmware</a>)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<p>Tracks 01–16 are bank A, 17–32 B, 33–48 C and 49–64 D. [documented]</p>
+<h2 id="formats">Formats</h2>
+<h3 id="corepyr"><code>core.pyr</code></h3>
+<p>ASCII text, one <code>KEY:VALUE</code> per line, line feeds only. It starts with <code>PYRAMID CORE FILE</code> and <code>VERSION:43</code>, where <code>43</code> is
+PyraOS 4.03 (the save routine writes its own version number, 4 and 3). Then, in this order: [code <code>0x0807E178</code>; measured]</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Section</th>
+<th>Lines</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="C1" href="#C1">C1</a></td>
+<td><code>---- CORE DATA ----</code></td>
+<td>81, always</td>
+<td>project state, then a copy of the SETTINGS menu</td>
+</tr>
+<tr>
+<td><a class="rid" id="C2" href="#C2">C2</a></td>
+<td><code>---- TRACK01 ----</code> to <code>TRACK64</code></td>
+<td>varies</td>
+<td>one section per track</td>
+</tr>
+<tr>
+<td><a class="rid" id="C3" href="#C3">C3</a></td>
+<td><code>----- ASSIGN PER PROJECT -----</code></td>
+<td>varies</td>
+<td>what the encoders and other controls are assigned to</td>
+</tr>
+<tr>
+<td><a class="rid" id="C4" href="#C4">C4</a></td>
+<td><code>----- ASSIGN PER TRACK -----</code></td>
+<td>varies</td>
+<td>the same, per track: 14 places for each of 64 tracks</td>
+</tr>
+<tr>
+<td><a class="rid" id="C5" href="#C5">C5</a></td>
+<td><code>---- CUSTOM CHORDS ----</code></td>
+<td>one per chord note in use</td>
+<td><code>CUST&gt;</code> lines</td>
+</tr>
+<tr>
+<td><a class="rid" id="C6" href="#C6">C6</a></td>
+<td><code>---- CREATED SEQ ----</code></td>
+<td>4</td>
+<td>which sequences exist</td>
+</tr>
+<tr>
+<td><a class="rid" id="C7" href="#C7">C7</a></td>
+<td><code>----- SEQ01 -----</code> to <code>SEQ32</code></td>
+<td>4 each</td>
+<td>mutes</td>
+</tr>
+<tr>
+<td><a class="rid" id="C8" href="#C8">C8</a></td>
+<td><code>---- SEQ CHAIN ----</code></td>
+<td>2 per step</td>
+<td>the chain</td>
+</tr>
+</tbody>
+</table>
+<p><strong>A key that isn't there means its default</strong>: 4.03 writes most track keys only when they differ from it. In the ten or so projects at hand that
+4.03 saved, CORE DATA held exactly the 81 keys below. [code; measured]</p>
+<h4 id="core-data">CORE DATA</h4>
+<p>In the order written: [code]</p>
+<p><code>Mode</code>, <code>Seq_Mode</code>, <code>Track</code>, <code>Sequence</code>, <code>BPM</code>, <code>SWING</code>, <code>SCALE</code>, <code>SCALE_KEY</code>, <code>QUANTIZE</code>, <code>CHANCE</code>, <code>PROBA</code>, <code>Octave</code>,
+<code>Base_Tonality</code>, <code>Tonality</code>, <code>Complexity</code>, <code>Maj_Min</code>, <code>Pyramid_Channel_In</code>, <code>Ignore_CC</code>, <code>Ignore_RT</code>, <code>Ignore_SYNC</code>,
+<code>Ignore_Pitch</code>, <code>Ignore_Aftertouch</code>, <code>Ignore_PC</code>, <code>Assign_Note_In</code>, <code>Note_Transpose</code>, <code>Omni_Mode</code>, <code>Midi_Loop_Mode</code>,
+<code>Midi_A_mode</code>, <code>Midi_B_mode</code>, <code>Anti_echo</code>, <code>Send_SYNC_A</code>, <code>Send_SYNC_B</code>, <code>Send_SYNC_USB</code>, <code>Send_RT_A</code>, <code>Send_RT_B</code>,
+<code>Send_RT_USB</code>, <code>Pyramid_Channel_Out</code>, <code>Clock_Stop</code>, <code>Din_Sync_Type</code>, <code>Din_Sync_Stop</code>, <code>Mode_Analog_In</code>, <code>CV_In_Type</code>,
+<code>Note_CV_In</code>, <code>CV_Out_Type</code>, <code>Note_CV_Out</code>, <code>CV_enveloppe_type</code>, <code>Gate_out_level</code>, <code>CV_in_tuning</code>, <code>CV_out_tuning</code>,
+<code>Mode_Pedal_1</code>, <code>Mode_Pedal_2</code>, <code>Doubletap</code>, <code>Countdown</code>, <code>Metronome</code>, <code>Metro_note</code>, <code>Step_edit</code>, <code>CC_Autorec</code>, <code>Play_Pad</code>,
+<code>Default_Track_Run</code>, <code>Settings_Zoom</code>, <code>Settings_Length</code>, <code>Settings_TSL</code>, <code>Settings_TSR</code>, <code>Settings_Perform</code>,
+<code>Settings_Assign</code>, <code>Touchpad_Smartpads</code>, <code>Touchpad</code>, <code>Touchpad_Relatch</code>, <code>USB</code>, <code>Inst_Mute</code>, <code>Inst_Pattern</code>, <code>Step_Learn</code>,
+<code>Live_Looper</code>, <code>Filter_Sysex</code>, <code>Startup_Play</code>, <code>Default_Polyrhy</code>, <code>Ignore_USB_SYNC</code>, <code>Seq_Autoset_Pattern</code>,
+<code>CV_Active_Track</code>, <code>Assign_Track</code>, <code>Analog_Sync</code>.</p>
+<p>Values that have been worked out:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Key</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="D1" href="#D1">D1</a></td>
+<td><code>BPM</code></td>
+<td>tempo × 10</td>
+<td><span class="t t-measured">measured</span>, 5 December 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="D2" href="#D2">D2</a></td>
+<td><code>Track</code>, <code>Sequence</code></td>
+<td>the selected track and sequence, from 1</td>
+<td><span class="t t-measured">measured</span> (<code>Track</code>); <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D3" href="#D3">D3</a></td>
+<td><code>Mode</code></td>
+<td>the open mode; 0 is LIVE. Loading the project opens that mode</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D4" href="#D4">D4</a></td>
+<td><code>Midi_A_mode</code></td>
+<td>0 out, 1 thru, 2 out + thru, 3 off, 4 to 8 TURBO x2, x4, x5, x6.7, x8</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D5" href="#D5">D5</a></td>
+<td><code>Filter_Sysex</code></td>
+<td>TRANSMIT SYSEX: 0 off, 1 MIDI A, 2 MIDI B, 3 both</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D6" href="#D6">D6</a></td>
+<td><code>Pyramid_Channel_In</code></td>
+<td>the PYRAMiDi channel, from 0; 16 is off</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D7" href="#D7">D7</a></td>
+<td><code>Omni_Mode</code></td>
+<td>0 the current track, 1–4 a bank (channel n plays its track n), 5–20 only channel 1–16</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D8" href="#D8">D8</a></td>
+<td><code>Ignore_…</code></td>
+<td>1 means that kind of message is filtered; <code>RT</code> is Start/Stop and <code>SYNC</code> is clock</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h4 id="tracks">Tracks</h4>
+<p>Each key starts <code>TR&gt;nn_</code>, nn = 01 to 64.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Key</th>
+<th>Value</th>
+<th>Written</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="K1" href="#K1">K1</a></td>
+<td><code>Pattern</code></td>
+<td>1 if patterns (PTRN) are on</td>
+<td>always</td>
+<td><span class="t t-measured">measured</span>, 5 December 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="K2" href="#K2">K2</a></td>
+<td><code>Zoom</code></td>
+<td>zoom × 100</td>
+<td>always</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (the unit)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K3" href="#K3">K3</a></td>
+<td><code>Live_Mode</code>, <code>Step_Mode</code></td>
+<td>the page chosen in LIVE and STEP mode; <code>Step_Mode:4</code> is CC MESSAGES</td>
+<td>if not 0</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K4" href="#K4">K4</a></td>
+<td><code>Channel</code></td>
+<td>MIDI channel from 0</td>
+<td>if below 17</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K5" href="#K5">K5</a></td>
+<td><code>Track_ID</code></td>
+<td>a track number</td>
+<td>if it isn't nn</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K6" href="#K6">K6</a></td>
+<td><code>Name</code></td>
+<td>the track's name</td>
+<td>if it has one</td>
+<td><span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K7" href="#K7">K7</a></td>
+<td><code>Midi_Output</code></td>
+<td>the sum of 1 = MIDI A, 2 = MIDI B, and 4 and 8 for USB and CV (which is which isn't known)</td>
+<td>if below 14</td>
+<td><span class="t t-measured">measured</span> (A, B); <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K8" href="#K8">K8</a></td>
+<td><code>Step_CC</code>, <code>Step_Velocity</code></td>
+<td>the item and velocity last used in STEP mode</td>
+<td>if not 1, not 100</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K9" href="#K9">K9</a></td>
+<td><code>Euclid_Enable</code>, <code>Euclid_Gate</code></td>
+<td>Euclid mode</td>
+<td>if not 0, not 5</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K10" href="#K10">K10</a></td>
+<td><code>Scale</code>, <code>NR_Gate</code>, <code>Chord</code>, <code>Hold</code></td>
+<td>LIVE mode settings</td>
+<td>if not 0, 5, 1, 0</td>
+<td><span class="t t-code">code</span> (<code>Hold</code>: <span class="t t-inferred">inferred</span>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K11" href="#K11">K11</a></td>
+<td><code>DefaultPC</code>, <code>DefaultMSB</code>, <code>DefaultLSB</code></td>
+<td>the track's program and bank, as MIDI value + 1</td>
+<td>if set</td>
+<td><span class="t t-measured">measured</span> (PC, LSB), 7 December 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="K12" href="#K12">K12</a></td>
+<td><code>Transpose</code></td>
+<td>the track's transpose setting</td>
+<td>if not 0</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K13" href="#K13">K13</a></td>
+<td><code>PATIDss</code></td>
+<td>the pattern, from 1, that sequence ss plays. Without it the track keeps the pattern it is on</td>
+<td>if set</td>
+<td><span class="t t-measured">measured</span>, 5 December 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="K14" href="#K14">K14</a></td>
+<td><code>PATtrigpp</code> to <code>PATloo2pp</code></td>
+<td>one block per pattern, below</td>
+<td>always</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K15" href="#K15">K15</a></td>
+<td><code>Pattern_ID</code></td>
+<td>the current pattern, from 0</td>
+<td>if PTRN is on</td>
+<td><span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K16" href="#K16">K16</a></td>
+<td><code>FXn</code>, <code>FXn_P01</code> to <code>P05</code></td>
+<td>effect slot n (1 to 5): its type and parameters. <code>P06</code> too, for effect type 4 only</td>
+<td>if the slot is used</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K17" href="#K17">K17</a></td>
+<td><code>HOLD</code>, <code>LEARN</code></td>
+<td>lists of notes, each note × 256 + velocity</td>
+<td>if there are any</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span></td>
+</tr>
+</tbody>
+</table>
+<p>The pattern block, for pattern pp (01 to 32):</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Key</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="P1" href="#P1">P1</a></td>
+<td><code>PATtrigpp</code></td>
+<td>run mode: 0 free, 1 relatch; 2 is probably trig</td>
+<td><span class="t t-measured">measured</span> (0, 1); <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P2" href="#P2">P2</a></td>
+<td><code>PATonofpp</code></td>
+<td>not known; it isn't the PTRN switch</td>
+<td><span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P3" href="#P3">P3</a></td>
+<td><code>PATlengpp</code></td>
+<td>length in beats (4 = one bar of 4/4)</td>
+<td><span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P4" href="#P4">P4</a></td>
+<td><code>PATsiglpp</code>, <code>PATsigrpp</code></td>
+<td>time signature, upper and lower number</td>
+<td><span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P5" href="#P5">P5</a></td>
+<td><code>PATnotepp</code>, <code>PATfillpp</code>, <code>PATsteppp</code>, <code>PATpattpp</code>, <code>PATrotapp</code></td>
+<td>Euclid note, fills, steps, pattern, rotation</td>
+<td><span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P6" href="#P6">P6</a></td>
+<td><code>PATloo1pp</code>, <code>PATloo2pp</code></td>
+<td>loop points</td>
+<td><span class="t t-inferred">inferred</span></td>
+</tr>
+</tbody>
+</table>
+<h4 id="sequences-and-chain">Sequences and chain</h4>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Line</th>
+<th>Meaning</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
+<td><code>Seq_Created</code></td>
+<td>one bit per sequence that exists; bit 0 is SE01</td>
+<td><span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
+<td><code>SEQ&gt;ss_Mute_BankA</code> to <code>BankD</code></td>
+<td>16 bits per bank; bit 0 is the bank's first track, and 1 means <strong>muted</strong></td>
+<td><span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
+<td><code>uCHAIN&gt;ss_Bar:uu</code>, then <code>CHAIN&gt;ss_Bar:bb</code></td>
+<td>one pair per step of the chain, in playing order: sequence ss for bb bars. <code>uu</code> was always 00 and is probably the part of a bar</td>
+<td><span class="t t-measured">measured</span>; <span class="t t-inferred">inferred</span> (<code>uu</code>)</td>
+</tr>
+</tbody>
+</table>
+<h4 id="assignments-and-chords">Assignments and chords</h4>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Line</th>
+<th>Meaning</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="G1" href="#G1">G1</a></td>
+<td><code>Assign&gt;iii_TYPE</code></td>
+<td>1 an effect parameter, 2 a CC; 200 in saved files where nothing is assigned</td>
+<td><span class="t t-code">code</span> (1, 2); <span class="t t-inferred">inferred</span> (200)</td>
+</tr>
+<tr>
+<td><a class="rid" id="G2" href="#G2">G2</a></td>
+<td><code>…_CC_NUMBER</code>, <code>_CC_VALUE</code>, <code>_CC_OUT</code>, <code>_CC_CHANNEL</code></td>
+<td>follow type 2. <code>CC_OUT</code> uses the same numbers as <code>Midi_Output</code></td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G3" href="#G3">G3</a></td>
+<td><code>…_FX_TRACK</code>, <code>_FX_POSITION</code>, <code>_FX_PARAM</code></td>
+<td>follow type 1: track from 1, slot and parameter from 0</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G4" href="#G4">G4</a></td>
+<td><code>AssignTR&gt;iii_tt_…</code></td>
+<td>the same lines per track; tt is the track from 0</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G5" href="#G5">G5</a></td>
+<td><code>CUST&gt;cc&gt;n&gt;aaa:bbb</code></td>
+<td>custom chords, up to 8 notes each. The last two numbers aren't decoded</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="tracknnmid"><code>trackNN.mid</code></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Point</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="T1" href="#T1">T1</a></td>
+<td>A standard MIDI file, type 1, 96 ticks per quarter note, one track chunk per pattern</td>
+<td><span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T2" href="#T2">T2</a></td>
+<td>Each chunk is named <code>PYRAMID TRnn Ppp &lt;track name&gt;</code>. The unit pads the name with leftover bytes; a file with a clean name loads</td>
+<td><span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T3" href="#T3">T3</a></td>
+<td>Events are on channel 1; the track's own channel is used when playing</td>
+<td><span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T4" href="#T4">T4</a></td>
+<td>Program changes, bank selects and CCs in the file play, and those at tick 0 are sent again at every Start</td>
+<td><span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T5" href="#T5">T5</a></td>
+<td>A bank select at tick 0 overrides the bank set on the screen</td>
+<td><span class="t t-measured">measured</span>, 7 December 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="T6" href="#T6">T6</a></td>
+<td>Files made on a computer load. The unit writes them its own way when it saves, keeping notes, program changes and CCs</td>
+<td><span class="t t-measured">measured</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx_tracknnpyr"><code>FX_trackNN.pyr</code></h3>
+<p>Text: <code>PYRAMID FX FILE</code>, <code>TYPE FX_AUTO_02</code>, then for each pattern <code>PATTERN:pp</code> (from 0), and for each automated parameter <code>FX:n</code>
+(the slot) and <code>PARAM:p</code>, followed by its points, one per line, as <code>position&gt;value</code>. [code <code>0x080801A0</code>; no such file has been seen. That the
+first number is the position is inferred]</p>
+<h3 id="older-versions">Older versions</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th><code>VERSION</code></th>
+<th>Shape</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="O1" href="#O1">O1</a></td>
+<td>none</td>
+<td>only the tracks in use; Euclid, length and time signature per track, not per pattern; often a <code>CTRL</code> section, and a <code>TYPE CORE_SET_01</code> line where VERSION would be</td>
+</tr>
+<tr>
+<td><a class="rid" id="O2" href="#O2">O2</a></td>
+<td><code>2@0</code></td>
+<td>64 tracks with pattern blocks, <code>CTRL</code> instead of ASSIGN. Probably PyraOS 2.0 (inferred: the display font uses <code>@</code> for a decimal point)</td>
+</tr>
+<tr>
+<td><a class="rid" id="O3" href="#O3">O3</a></td>
+<td><code>29922</code></td>
+<td>64 tracks, ASSIGN sections, pattern blocks; what the number means isn't known</td>
+</tr>
+<tr>
+<td><a class="rid" id="O4" href="#O4">O4</a></td>
+<td><code>42</code> (4.02)</td>
+<td>as 4.03</td>
+</tr>
+</tbody>
+</table>
+<p>Measured, from the files of one owner's card.</p>
+<h3 id="writing-a-project-on-a-computer">Writing a project on a computer</h3>
+<p>What worked on the unit: start from a <code>core.pyr</code> that the unit saved, change the values of lines that are there, add keys only in the
+places the save routine would write them, and put a <code>trackNN.mid</code> beside it for each track used. Such projects
+loaded with the right lengths, tempo, outputs, patterns and sequences. [measured, 5 December 2026]</p>
+<p>Replace a project folder whole instead of copying into it: any <code>trackNN.mid</code> left behind in the folder loads as a track
+too. [inferred]</p><h2 id="pages">Pyramid pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/pyramid/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/pyramid/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/pyramid/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/pyramid/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/pyramid/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><b>File formats</b></td><td>files and data the device stores or exchanges</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/pyramid/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/pyramid/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/pyramid/pyraos-4.03-m1/">PyraOS 4.03-M1: a patched PyraOS with a SysEx monitor and remote panel</a></td><td>a page of its own</td><td>17 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

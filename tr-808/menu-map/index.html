@@ -1,0 +1,673 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roland TR-808: Menu map · jamtronix wiki</title><meta name="description" content="Roland TR-808: every panel state and the moves between them">
+<link rel="canonical" href="https://wiki.jamtronix.com/tr-808/menu-map/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Roland TR-808: Menu map", "url": "https://wiki.jamtronix.com/tr-808/menu-map/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "Roland TR-808: every panel state and the moves between them"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/roland/">Roland</a> › <a href="/tr-808/">TR-808</a> › Menu map · last changed 17 Dec 2026 (5d0f33c) · <a id="report" data-title="TR-808 Menu map" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tr-808/menu-map.md">GitHub</a> · <a href="/tr-808/menu-map/index.md">Markdown</a> · <a href="/data/tr-808/menu-map.json">menu map JSON</a> · <a href="#pages">all TR-808 pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="roland-tr-808-menu-map">Roland TR-808: menu map</h1>
+<p>The TR-808 has no screen and no menus. The <strong>MODE knob</strong> says what it will do when it starts, and starting puts it into
+one of six running states. The knob is only fully read while the unit is stopped: turning it while running doesn't
+simply select the new mode, and from some positions it <strong>overwrites memory</strong> (M16–M24, and Take care).</p>
+<p>Covers the stock unit, from the owner's manual and the CPU's program. No unit was examined; "inferred (emulator run)"
+is explained in the <a href="/tr-808/">README</a>. The sound controls (levels, tone, decay, tuning, instrument switches, accent,
+volume) don't change the state and are left out. The format is explained in <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md">the template</a>.</p>
+<h2 id="panel">Panel</h2>
+<p>No control has a MIDI message. Three can be worked through sockets on the back, with the SYNC switch there at INPUT for
+the DIN ones; see <a href="/tr-808/midi-documented/">Documented MIDI</a>.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Control</th>
+<th>What it does</th>
+<th>Remote</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="C1" href="#C1">C1</a></td>
+<td>MODE</td>
+<td>six positions: PATTERN CLEAR, PATTERN WRITE 1st PART, 2nd PART, MANUAL PLAY, PLAY, COMPOSE</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C2" href="#C2">C2</a></td>
+<td>INSTRUMENT/TRACK</td>
+<td>writing: which instrument the step buttons write (AC, BD, SD … CH). PLAY and COMPOSE: track 1–12</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C3" href="#C3">C3</a></td>
+<td>START/STOP</td>
+<td>starts and stops</td>
+<td>pedal jack; or DIN SYNC pin 1, which is a level (high = run) and replaces the button</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C4" href="#C4">C4</a></td>
+<td>TAP</td>
+<td>playing: an intro (stopped) or a fill (running). Writing: enters the selected instrument in real time</td>
+<td>pedal jack; or DIN SYNC pin 5, which units from serial 010600 on may not accept at 5 V</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (the 5 V doubt, from a changed resistor)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C5" href="#C5">C5</a></td>
+<td>CLEAR</td>
+<td>PATTERN CLEAR: erases. Writing: stores the pre-scale and, with a step, the length. PLAY and COMPOSE, stopped: arms (M14, M15)</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C6" href="#C6">C6</a></td>
+<td>STEP 1–16</td>
+<td>playing: pick BASIC RHYTHM 1–12 or INTRO/FILL IN 1–4. Writing and running: the 16 steps</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C7" href="#C7">C7</a></td>
+<td>BASIC VARIATION</td>
+<td>A, AB or B</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C8" href="#C8">C8</a></td>
+<td>I/F VARIATION</td>
+<td>A or B, for the intro and fill rhythms</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C9" href="#C9">C9</a></td>
+<td>AUTO FILL IN</td>
+<td>MANUAL, or a fill every 16, 12, 8, 4 or 2 measures</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C10" href="#C10">C10</a></td>
+<td>PRE SCALE</td>
+<td>positions 1–4: 3, 6, 4 or 8 steps to a beat, stored with the pattern by CLEAR</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C11" href="#C11">C11</a></td>
+<td>TEMPO, FINE</td>
+<td>tempo; no effect on the state</td>
+<td>DIN SYNC pin 3 (the clock) replaces it</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="overview">Overview</h2>
+<pre class="mermaid">stateDiagram-v2
+    off --&gt; stopped: power on
+    stopped --&gt; running_manual_play: START
+    stopped --&gt; running_write_1: START
+    running_write_1 --&gt; running_write_2: turn MODE
+    stopped --&gt; running_play: START
+    stopped --&gt; running_compose_edit: START
+    stopped --&gt; running_compose_record: CLEAR, START
+    running_manual_play --&gt; running_play: PLAY
+    running_manual_play --&gt; running_compose_edit: COMPOSE (overwrites)
+    running_play --&gt; running_manual_play: MANUAL PLAY
+</pre>
+<p>Which START you get depends on the MODE knob; START/STOP leads back to <code>stopped</code> from all of them. Moves has every case.</p>
+<h2 id="states">States</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>State</th>
+<th>You see</th>
+<th>Path</th>
+<th>Set here</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="S1" href="#S1">S1</a></td>
+<td><code>stopped.manual-play</code></td>
+<td>knob at MANUAL PLAY. The rhythm that will start flashes at the tempo, the other one (basic or intro/fill) is lit. After power-on: BASIC 1 and INTRO/FILL IN 1</td>
+<td>(home)</td>
+<td>the basic rhythm, the intro/fill rhythm, which of them starts (TAP)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (power-on selection)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S2" href="#S2">S2</a></td>
+<td><code>stopped.pattern-clear</code></td>
+<td>knob at PATTERN CLEAR. The selected rhythm is lit <strong>without flashing</strong></td>
+<td>MODE=PATTERN CLEAR</td>
+<td>which rhythm CLEAR will erase</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-inferred">inferred</span> (emulator run)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S3" href="#S3">S3</a></td>
+<td><code>stopped.write-1</code></td>
+<td>knob at 1st PART. The selected rhythm flashes, nothing else is lit</td>
+<td>MODE=1st PART</td>
+<td>which rhythm will be written</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-inferred">inferred</span> (emulator run)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S4" href="#S4">S4</a></td>
+<td><code>stopped.write-2</code></td>
+<td>knob at 2nd PART. Otherwise as 1st PART, the part lamp too: it shows the part being played, not written</td>
+<td>MODE=2nd PART</td>
+<td>which rhythm will be written</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-inferred">inferred</span> (emulator run)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S5" href="#S5">S5</a></td>
+<td><code>stopped.play</code></td>
+<td>knob at PLAY. The first rhythm of the track flashes</td>
+<td>MODE=PLAY</td>
+<td>the track; the variations</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-inferred">inferred</span> (emulator run)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S6" href="#S6">S6</a></td>
+<td><code>stopped.compose</code></td>
+<td>knob at COMPOSE. The first rhythm of the stored track flashes</td>
+<td>MODE=COMPOSE</td>
+<td>the track</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-inferred">inferred</span> (emulator run)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S7" href="#S7">S7</a></td>
+<td><code>stopped.compose-ready</code></td>
+<td>knob at COMPOSE. Looks like MANUAL PLAY: one rhythm flashes, one is lit</td>
+<td>MODE=COMPOSE, CLEAR</td>
+<td>the rhythm the track begins with, or an intro first (TAP); the variations</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-inferred">inferred</span> (emulator run)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S8" href="#S8">S8</a></td>
+<td><code>running.manual-play</code></td>
+<td>a light runs along the steps; the selected rhythms stay lit; the A or B lamp</td>
+<td>START/STOP</td>
+<td>the next rhythm (takes over at the end of the measure, or at beat 2 if pressed in beat 1); fills (TAP)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S9" href="#S9">S9</a></td>
+<td><code>running.write-1</code></td>
+<td>the written steps of the chosen instrument; a light runs along them while the 1st part plays, and turns a written step briefly <strong>dark</strong></td>
+<td>MODE=1st PART, START/STOP</td>
+<td>steps 1–16 of the 1st part; its length (CLEAR+STEP); the pre-scale (CLEAR)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S10" href="#S10">S10</a></td>
+<td><code>running.write-2</code></td>
+<td>the same for the 2nd part. No running light until the part has a length</td>
+<td>MODE=2nd PART, START/STOP</td>
+<td>steps 1–16 of the 2nd part; its length (CLEAR+STEP); the pre-scale (CLEAR)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (emulator run)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S11" href="#S11">S11</a></td>
+<td><code>running.play</code></td>
+<td>the running light, and which rhythm the track is playing</td>
+<td>MODE=PLAY, START/STOP</td>
+<td>nothing is stored. A rhythm button replaces a measure this once; another TRACK position takes over when the track repeats</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (emulator run)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S12" href="#S12">S12</a></td>
+<td><code>running.compose-edit</code></td>
+<td>as <code>running.play</code></td>
+<td>MODE=COMPOSE, START/STOP</td>
+<td>a rhythm button replaces a measure <strong>in the stored track</strong>; its length can't change</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S13" href="#S13">S13</a></td>
+<td><code>running.compose-record</code></td>
+<td>as <code>running.manual-play</code></td>
+<td>MODE=COMPOSE, CLEAR, START/STOP</td>
+<td>the new track: every measure is recorded, automatic fills too</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="moves">Moves</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>From</th>
+<th>Do</th>
+<th>To</th>
+<th>When</th>
+<th>Remote</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="M1" href="#M1">M1</a></td>
+<td><code>off</code></td>
+<td>power-on</td>
+<td><code>stopped.*</code></td>
+<td>whatever the MODE knob is at. No key held at power-on has a special function</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M2" href="#M2">M2</a></td>
+<td><code>stopped.*</code></td>
+<td>MODE=MANUAL PLAY</td>
+<td><code>stopped.manual-play</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M3" href="#M3">M3</a></td>
+<td><code>stopped.*</code></td>
+<td>MODE=PATTERN CLEAR</td>
+<td><code>stopped.pattern-clear</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M4" href="#M4">M4</a></td>
+<td><code>stopped.*</code></td>
+<td>MODE=1st PART</td>
+<td><code>stopped.write-1</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M5" href="#M5">M5</a></td>
+<td><code>stopped.*</code></td>
+<td>MODE=2nd PART</td>
+<td><code>stopped.write-2</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M6" href="#M6">M6</a></td>
+<td><code>stopped.*</code></td>
+<td>MODE=PLAY</td>
+<td><code>stopped.play</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M7" href="#M7">M7</a></td>
+<td><code>stopped.*</code></td>
+<td>MODE=COMPOSE</td>
+<td><code>stopped.compose</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M8" href="#M8">M8</a></td>
+<td><code>stopped.manual-play</code>, <code>stopped.write-1</code>, <code>stopped.write-2</code>, <code>stopped.play</code></td>
+<td>START/STOP</td>
+<td><code>running.=</code></td>
+<td></td>
+<td>pedal; DIN pin 1</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M9" href="#M9">M9</a></td>
+<td><code>stopped.compose</code></td>
+<td>START/STOP</td>
+<td><code>running.compose-edit</code></td>
+<td>without pressing CLEAR first</td>
+<td>pedal; DIN pin 1</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M10" href="#M10">M10</a></td>
+<td><code>stopped.compose-ready</code></td>
+<td>START/STOP</td>
+<td><code>running.compose-record</code></td>
+<td>records over the old track from measure 1</td>
+<td>pedal; DIN pin 1</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M11" href="#M11">M11</a></td>
+<td><code>stopped.pattern-clear</code></td>
+<td>START/STOP</td>
+<td>same</td>
+<td>nothing plays, but the press is remembered: the unit <strong>starts as soon as MODE is turned</strong> to anything else</td>
+<td>pedal; DIN pin 1</td>
+<td><span class="t t-code">code</span> (<code>0x37C</code>, <code>0x381</code>); <span class="t t-documented">documented</span> (the latch); <span class="t t-inferred">inferred</span> (emulator run)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M12" href="#M12">M12</a></td>
+<td><code>running.*</code></td>
+<td>START/STOP</td>
+<td><code>stopped.*</code></td>
+<td>the state the MODE knob is now at</td>
+<td>pedal; DIN pin 1</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M13" href="#M13">M13</a></td>
+<td><code>stopped.pattern-clear</code></td>
+<td>CLEAR</td>
+<td>same</td>
+<td><strong>erases</strong> the selected rhythm (see H1)</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M14" href="#M14">M14</a></td>
+<td><code>stopped.compose</code></td>
+<td>CLEAR</td>
+<td><code>stopped.compose-ready</code></td>
+<td>turning MODE to anything but PLAY or COMPOSE cancels it</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (emulator run)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M15" href="#M15">M15</a></td>
+<td><code>stopped.play</code></td>
+<td>CLEAR</td>
+<td>same</td>
+<td>the next START plays the rhythms you select, like MANUAL PLAY, instead of the track; nothing is stored</td>
+<td>none</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (emulator run)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M16" href="#M16">M16</a></td>
+<td><code>running.write-1</code></td>
+<td>MODE=2nd PART</td>
+<td><code>running.write-2</code></td>
+<td>keeps running</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M17" href="#M17">M17</a></td>
+<td><code>running.write-2</code></td>
+<td>MODE=1st PART</td>
+<td><code>running.write-1</code></td>
+<td>keeps running</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M18" href="#M18">M18</a></td>
+<td><code>running.write-1</code></td>
+<td>MODE=any other</td>
+<td><code>running.write-2</code></td>
+<td>the pattern plays on and the panel acts as 2nd PART until STOP. Steps are still stored at PATTERN CLEAR and COMPOSE, not at MANUAL PLAY and PLAY</td>
+<td>none</td>
+<td><span class="t t-code">code</span> (<code>0x3C9</code>–<code>0x4FA</code>); <span class="t t-inferred">inferred</span> (emulator run)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M19" href="#M19">M19</a></td>
+<td><code>running.manual-play</code></td>
+<td>MODE=PLAY</td>
+<td><code>running.play</code></td>
+<td>at the end of the measure; the track starts at measure 1</td>
+<td>none</td>
+<td><span class="t t-code">code</span> (<code>0x1FB</code>); <span class="t t-inferred">inferred</span> (emulator run)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M20" href="#M20">M20</a></td>
+<td><code>running.manual-play</code></td>
+<td>MODE=COMPOSE</td>
+<td><code>running.compose-edit</code></td>
+<td>the same at 1st and 2nd PART. <strong>Overwrites memory on the way</strong> (H3)</td>
+<td>none</td>
+<td><span class="t t-code">code</span> (<code>0x280</code>); <span class="t t-inferred">inferred</span> (emulator run)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M21" href="#M21">M21</a></td>
+<td><code>running.play</code></td>
+<td>MODE=COMPOSE</td>
+<td><code>running.compose-edit</code></td>
+<td>the same at 1st and 2nd PART: the track plays on, but changes are now stored</td>
+<td>none</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (emulator run)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M22" href="#M22">M22</a></td>
+<td><code>running.compose-edit</code></td>
+<td>MODE=PLAY</td>
+<td><code>running.play</code></td>
+<td>the track plays on, changes are no longer stored</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M23" href="#M23">M23</a></td>
+<td><code>running.play</code>, <code>running.compose-edit</code></td>
+<td>MODE=MANUAL PLAY</td>
+<td><code>running.manual-play</code></td>
+<td>from the next measure; the same at PATTERN CLEAR</td>
+<td>none</td>
+<td><span class="t t-code">code</span> (<code>0x1FB</code>); <span class="t t-inferred">inferred</span> (emulator run)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M24" href="#M24">M24</a></td>
+<td><code>running.manual-play</code></td>
+<td>MODE=PATTERN CLEAR</td>
+<td>same</td>
+<td>plays on; CLEAR does nothing, so nothing is erased</td>
+<td>none</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (emulator run)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M25" href="#M25">M25</a></td>
+<td><code>stopped.manual-play</code>, <code>stopped.compose-ready</code></td>
+<td>TAP</td>
+<td>same</td>
+<td>swaps which rhythm starts: the intro or the basic one</td>
+<td>pedal; DIN pin 5</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-inferred">inferred</span> (emulator run)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M26" href="#M26">M26</a></td>
+<td><code>running.manual-play</code>, <code>running.compose-record</code></td>
+<td>TAP</td>
+<td>same</td>
+<td>plays the fill once, from the end of the measure, or from beat 2 if pressed in beat 1</td>
+<td>pedal; DIN pin 5</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M27" href="#M27">M27</a></td>
+<td><code>running.play</code>, <code>running.compose-edit</code></td>
+<td>TAP</td>
+<td>same</td>
+<td>a fill, but only if pressed in beat 1; later presses are lost</td>
+<td>pedal; DIN pin 5</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (emulator run)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M28" href="#M28">M28</a></td>
+<td><code>running.write-1</code>, <code>running.write-2</code></td>
+<td>CLEAR+STEP</td>
+<td>same</td>
+<td>sets the number of steps in that part and stores the pre-scale; written steps stay</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (<code>0x448</code>–<code>0x49B</code>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M29" href="#M29">M29</a></td>
+<td><code>running.write-1</code>, <code>running.write-2</code></td>
+<td>CLEAR</td>
+<td>same</td>
+<td>stores the PRE SCALE setting with the pattern</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (<code>0x448</code>–<code>0x49B</code>)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="tasks">Tasks</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>To do this</th>
+<th>Go to</th>
+<th>Then</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="T1" href="#T1">T1</a></td>
+<td>Play a rhythm</td>
+<td><code>stopped.manual-play</code></td>
+<td>press STEP 1–12; if it is lit but not flashing, TAP; START/STOP</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T2" href="#T2">T2</a></td>
+<td>Start with an intro</td>
+<td><code>stopped.manual-play</code></td>
+<td>pick INTRO/FILL IN 1–4, TAP until it flashes, START/STOP</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T3" href="#T3">T3</a></td>
+<td>Write a pattern</td>
+<td><code>stopped.pattern-clear</code></td>
+<td>pick the rhythm and variation, CLEAR, MODE=1st PART, START/STOP, set PRE SCALE and press CLEAR to store it, choose an instrument, press steps, START/STOP</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T4" href="#T4">T4</a></td>
+<td>Set an odd length</td>
+<td><code>running.write-1</code></td>
+<td>hold CLEAR, press the last step</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T5" href="#T5">T5</a></td>
+<td>Use more than 16 steps</td>
+<td><code>running.write-2</code></td>
+<td>hold CLEAR, press the last step of the 2nd part, then write it</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T6" href="#T6">T6</a></td>
+<td>Compose a track</td>
+<td><code>stopped.compose</code></td>
+<td>pick the track, CLEAR, pick the first rhythm and the variations, START/STOP, change rhythms as it runs, START/STOP in the last measure</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T7" href="#T7">T7</a></td>
+<td>Edit a track</td>
+<td><code>stopped.compose</code></td>
+<td>pick the track, <strong>don't press CLEAR or a rhythm</strong>, START/STOP, press the new rhythm at the measure to change</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-inferred">inferred</span> (emulator run: a rhythm pressed first lands on measure 1)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="take-care">Take care</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Where</th>
+<th>What happens</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="H1" href="#H1">H1</a></td>
+<td>M13</td>
+<td>erases both parts of the pattern at once, with no second question. <strong>A and B share their length</strong>: clearing only A also sets B back to 16 steps with no 2nd part</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (emulator run)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H2" href="#H2">H2</a></td>
+<td>M10</td>
+<td>records over the old track; past 64 measures it goes on into the <strong>next</strong> track</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H3" href="#H3">H3</a></td>
+<td>M20</td>
+<td>stop before turning MODE from MANUAL PLAY to COMPOSE or a write position. While running, the number of the playing rhythm is written over measure 1 of the track last used; if no track was used since power-on, the model wrote it over the length of BASIC RHYTHM 1</td>
+<td><span class="t t-code">code</span> (<code>0x280</code>); <span class="t t-inferred">inferred</span> (emulator run)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H4" href="#H4">H4</a></td>
+<td>Stopping a recording</td>
+<td>the measure you stop in becomes the last one. If MODE is turned to PLAY before STOP, the new length is <strong>not stored</strong></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (emulator run)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H5" href="#H5">H5</a></td>
+<td>Switching the power</td>
+<td>only MANUAL PLAY and PLAY protect the memory; set the knob to one of them before switching off. Roland's service notes name switching on as a risk too, with more protection from serial 020800</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="remote-navigation">Remote navigation</h2>
+<p><strong>No.</strong> The MODE knob and the buttons can't be worked from outside, and nothing sends the LEDs or the state out
+[code]. Start, stop, tempo and fills can be given through the DIN SYNC socket or the pedal jacks, so a controller can
+play whatever the knob was left on. With the rear SYNC switch at INPUT the unit doesn't run on its own [documented].</p>
+<h2 id="open-questions">Open questions</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
+<td>Nothing here has been seen on a unit. The knob turns (M18–M24) and H3 most need it: they come from the code and a software model of the board</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
+<td>The manual's first walk-through has rhythm 6 flashing at MANUAL PLAY; the code selects rhythm 1 at power-on</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
+<td>What the MODE switch puts out between two positions, as it turns</td>
+</tr>
+</tbody>
+</table><h2 id="pages">TR-808 pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/tr-808/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/tr-808/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/tr-808/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/tr-808/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/tr-808/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/tr-808/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><b>Menu map</b></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/tr-808/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>17 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script><script type="module">import m from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";m.initialize({startOnLoad:true,securityLevel:"strict",theme:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"default"});</script></body></html>

@@ -1,0 +1,2097 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Korg opsix: Menu map · jamtronix wiki</title><meta name="description" content="Korg opsix: every panel state and the moves between them">
+<link rel="canonical" href="https://wiki.jamtronix.com/opsix/menu-map/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Korg opsix: Menu map", "url": "https://wiki.jamtronix.com/opsix/menu-map/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "Korg opsix: every panel state and the moves between them"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/korg/">Korg</a> › <a href="/opsix/">opsix</a> › Menu map · last changed 17 Dec 2026 (6c283e5) · <a id="report" data-title="opsix Menu map" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/opsix/menu-map.md">GitHub</a> · <a href="/opsix/menu-map/index.md">Markdown</a> · <a href="/data/opsix/menu-map.json">menu map JSON</a> · <a href="#pages">all opsix pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="korg-opsix-menu-map">Korg opsix: menu map</h1>
+<p>How to get to every page of the opsix, opsix SE and opsix module. The pages, their order and what they set come from the
+Owner's Manual (edition E6) and were checked against the code of <strong>OS 3.1.2</strong>, which also gave the hidden pages. No row
+has been seen on a unit. The map is complete for the home page, the twelve page groups, the dialogs and the factory
+reset. The buttons for the service modes were read from the code; their pages are listed only briefly. The opsix mk II and
+opsix native are not covered.</p>
+<p>The format is explained in <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md">the template</a>; <code>python3 menumap.py route opsix STATE</code> prints a
+route.</p>
+<h2 id="panel">Panel</h2>
+<p>Button names are written with both labels, the upper first. Nothing on the panel has a remote message of its own; the
+Remote column gives the MIDI message with the same effect, where there is one.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Control</th>
+<th>What it does</th>
+<th>Remote</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="C1" href="#C1">C1</a></td>
+<td>PROGRAM</td>
+<td>knob: opens the program list and moves through it; changes the character or the program number on the Write pages, and <strong>the selected setting on the GLOBAL pages</strong></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (GLOBAL)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C2" href="#C2">C2</a></td>
+<td>PAGE &lt; / PAGE &gt;</td>
+<td>previous / next page of the group; they act when the page guide shows in the display. The pages go round, except in GLOBAL, where they stop at the ends</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span> (that they change page); <span class="t t-code">code</span> (going round, the stops)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C3" href="#C3">C3</a></td>
+<td>OP SELECT − / NO and OP SELECT + / YES</td>
+<td>on the operator pages: choose operator 1–6, going round; both together: operator 1. In lists and questions: NO and YES (they blink while a question waits)</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (going round)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C4" href="#C4">C4</a></td>
+<td>ALGO</td>
+<td>(the house symbol) the home page. <strong>On the home page: All Sound Off</strong></td>
+<td><code>B0 78 00</code> on channel 1 has much the same effect; the page: none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C5" href="#C5">C5</a></td>
+<td>ANALYZER</td>
+<td>spectrum, then oscilloscope, then the page you came from</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C6" href="#C6">C6</a></td>
+<td>DATA ENTRY A–F</td>
+<td>the six parameters on the display, in two rows of three: A B C over D E F; with SHIFT, fine steps</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C7" href="#C7">C7</a></td>
+<td>MODE/ARP, PITCH/SEQ, LEVEL/EG/VOICE, MOD/V.PATCH, FILTER/MISC, EFFECT/GLOBAL</td>
+<td>the page groups: the upper name alone, the lower name with SHIFT. Pressed again, the next page of the group</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span> (the groups); <span class="t t-code">code</span> (pressed again)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C8" href="#C8">C8</a></td>
+<td>DICE</td>
+<td>(the dice symbol, INITIALIZE below it) randomise; with SHIFT, initialise</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C9" href="#C9">C9</a></td>
+<td>WRITE/RECALL</td>
+<td>save; with SHIFT, go back to the saved program. WRITE acts when you let go</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (on release)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C10" href="#C10">C10</a></td>
+<td>SHIFT</td>
+<td>the second function of a control, and shows the values on the page for a while. <strong>Double-click locks it</strong>; one more press unlocks it</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C11" href="#C11">C11</a></td>
+<td>RATIO OP 1–6</td>
+<td>operator ratio; with SHIFT, operator mode. The LED shows red for a carrier, blue for a modulator, purple for both</td>
+<td>ratio: CC 108–113</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C12" href="#C12">C12</a></td>
+<td>LEVEL OP 1–6</td>
+<td>operator level; with SHIFT, waveform</td>
+<td>level: CC 102–107</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C13" href="#C13">C13</a></td>
+<td>TAP TEMPO</td>
+<td>tempo, by tapping</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C14" href="#C14">C14</a></td>
+<td>ARPEGGIATOR</td>
+<td>arpeggiator on or off; held, latch</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C15" href="#C15">C15</a></td>
+<td>SEQUENCER/FAVORITES</td>
+<td>what the STEP buttons do: sequencer steps or favourite programs. On the module a third choice, with both LEDs lit: play notes</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C16" href="#C16">C16</a></td>
+<td>PLAY, REC, CLEAR, DUP.</td>
+<td>the sequencer; see the second table under "States"</td>
+<td>PLAY: <code>FA</code> starts, <code>FC</code> stops, if Rx Transport is on</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C17" href="#C17">C17</a></td>
+<td>STEP 1–16</td>
+<td>steps, favourites or (module) notes; with SHIFT, step jump or, for 1–4, FAVORITE BANKS A–D</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C18" href="#C18">C18</a></td>
+<td>Power</td>
+<td>(rear panel; on the module, the front) on; hold until <code>Shutting down...</code> for off</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C19" href="#C19">C19</a></td>
+<td>VOLUME, OCTAVE −/+, pitch and modulation wheels</td>
+<td>sound and range; no effect on the page. Not on the module, but for VOLUME</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="overview">Overview</h2>
+<p>Every box marked "edit" opens from every other one by its button; only the way from the home page is drawn.</p>
+<pre class="mermaid">stateDiagram-v2
+    off --&gt; home: power-on
+    off --&gt; factory_reset: hold SHIFT and WRITE
+    home --&gt; analyzer: ANALYZER
+    home --&gt; program_list: PROGRAM knob
+    program_list --&gt; home: YES or NO
+    home --&gt; edit_mode: MODE
+    home --&gt; edit_pitch: PITCH
+    home --&gt; edit_level: LEVEL
+    home --&gt; edit_mod: MOD
+    home --&gt; edit_filter: FILTER
+    home --&gt; edit_effect: EFFECT
+    home --&gt; edit_arp: SHIFT+ARP
+    home --&gt; edit_seq: SHIFT+SEQ
+    home --&gt; edit_voice: SHIFT+VOICE
+    home --&gt; edit_v_patch: SHIFT+V.PATCH
+    home --&gt; edit_misc: SHIFT+MISC
+    home --&gt; edit_global: SHIFT+GLOBAL
+    edit_misc --&gt; user_alg: YES on USER ALG
+    home --&gt; randomize: DICE
+    home --&gt; initialize: SHIFT+DICE
+    home --&gt; recall: SHIFT+RECALL
+    home --&gt; write: WRITE
+    home --&gt; utility: both PAGE buttons and ALGO
+    edit_global --&gt; life: SHIFT+NO+YES
+    home --&gt; snake: STEP 1, 4, 6 and 9
+</pre>
+<h2 id="states">States</h2>
+<p>Pages are in the order PAGE &gt; steps through them. A group opens at the page last used in it, so a path ends with "PAGE &gt;
+to page": step until the title shows.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>State</th>
+<th>You see</th>
+<th>Path</th>
+<th>Set here</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="S1" href="#S1">S1</a></td>
+<td><code>home</code></td>
+<td>the program number and name, the algorithm as a drawing, <code>ALGO ATK DECAY</code> and the names of the three effects</td>
+<td>(home)</td>
+<td>algorithm, attack, decay/release, the first parameter of FX 1, 2 and 3</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S2" href="#S2">S2</a></td>
+<td><code>analyzer.spectrum</code></td>
+<td>a spectrum</td>
+<td>ANALYZER</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S3" href="#S3">S3</a></td>
+<td><code>analyzer.oscilloscope</code></td>
+<td>a waveform</td>
+<td>ANALYZER x2</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S4" href="#S4">S4</a></td>
+<td><code>program-list</code></td>
+<td><code>Change Program?</code>, a list, <code>NO</code> and <code>YES</code></td>
+<td>PROGRAM</td>
+<td>the program; it sounds as soon as it is highlighted</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S5" href="#S5">S5</a></td>
+<td><code>edit.mode</code></td>
+<td><code>MODE: OP1</code> (the operator number follows OP SELECT)</td>
+<td>MODE/ARP</td>
+<td>operator mode (FM, ring mod, filter, filter FM, wave folder, effect, bypass, mute), waveform; <strong>the other fields depend on the mode</strong>, and in Effect mode on the effect</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S6" href="#S6">S6</a></td>
+<td><code>edit.pitch.pitch</code></td>
+<td><code>PITCH: OP1</code></td>
+<td>PITCH/SEQ, PAGE &gt; to page</td>
+<td>FREQ: RATIO or FIXED; transpose. With RATIO: COARSE, FINE, DETUNE; with FIXED: x100, x1, x0.01</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S7" href="#S7">S7</a></td>
+<td><code>edit.pitch.p-mod</code></td>
+<td><code>P MOD: OP1</code></td>
+<td>PITCH/SEQ, PAGE &gt; to page</td>
+<td>EG1 and LFO1 to pitch, velocity, their control sources and the velocity destination</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S8" href="#S8">S8</a></td>
+<td><code>edit.level.eg</code></td>
+<td><code>EG:OP1</code></td>
+<td>LEVEL/EG/VOICE, PAGE &gt; to page</td>
+<td>ATK, DECAY, REL, LEVEL, SUS, CURVE</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S9" href="#S9">S9</a></td>
+<td><code>edit.level.ktrk</code></td>
+<td><code>KTRK:OP1</code></td>
+<td>LEVEL/EG/VOICE, PAGE &gt; to page</td>
+<td>level key tracking: low and high slope, centre key, low and high curve</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S10" href="#S10">S10</a></td>
+<td><code>edit.level.lmod</code></td>
+<td><code>LMOD:OP1</code></td>
+<td>LEVEL/EG/VOICE, PAGE &gt; to page</td>
+<td>LFO1 and velocity to level, control source</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S11" href="#S11">S11</a></td>
+<td><code>edit.mod.eg1</code></td>
+<td><code>EG1 PITCH</code></td>
+<td>MOD/V.PATCH, PAGE &gt; to page</td>
+<td>ATK, DECAY, REL, SUS, CURVE</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S12" href="#S12">S12</a></td>
+<td><code>edit.mod.eg2</code></td>
+<td><code>EG2 FLTR</code></td>
+<td>MOD/V.PATCH, PAGE &gt; to page</td>
+<td>the same</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S13" href="#S13">S13</a></td>
+<td><code>edit.mod.eg3</code></td>
+<td><code>EG3</code></td>
+<td>MOD/V.PATCH, PAGE &gt; to page</td>
+<td>the same</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S14" href="#S14">S14</a></td>
+<td><code>edit.mod.lfo1</code></td>
+<td><code>LFO1 OP</code></td>
+<td>MOD/V.PATCH, PAGE &gt; to page</td>
+<td>WAVE, SPEED, KSYNC, PHASE, TEMPO (sync), FADE</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S15" href="#S15">S15</a></td>
+<td><code>edit.mod.lfo2</code></td>
+<td><code>LFO2 FLTR</code></td>
+<td>MOD/V.PATCH, PAGE &gt; to page</td>
+<td>the same</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S16" href="#S16">S16</a></td>
+<td><code>edit.mod.lfo3</code></td>
+<td><code>LFO3</code></td>
+<td>MOD/V.PATCH, PAGE &gt; to page</td>
+<td>the same</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S17" href="#S17">S17</a></td>
+<td><code>edit.filter.filter</code></td>
+<td><code>FILTER</code></td>
+<td>FILTER/MISC, PAGE &gt; to page</td>
+<td>TYPE, CUTOFF, EG2, ENABLE, RESO, CTRL</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S18" href="#S18">S18</a></td>
+<td><code>edit.filter.fltr-mod</code></td>
+<td><code>FLTR MOD</code></td>
+<td>FILTER/MISC, PAGE &gt; to page</td>
+<td>cutoff key tracking (LOW, HIGH, CENTER), LFO2, CTRL</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S19" href="#S19">S19</a></td>
+<td><code>edit.effect.fx1</code></td>
+<td><code>FX1</code></td>
+<td>EFFECT/GLOBAL, PAGE &gt; to page</td>
+<td>effect type, ENABLE, and four parameters that depend on the type</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S20" href="#S20">S20</a></td>
+<td><code>edit.effect.fx2</code></td>
+<td><code>FX2</code></td>
+<td>EFFECT/GLOBAL, PAGE &gt; to page</td>
+<td>the same</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S21" href="#S21">S21</a></td>
+<td><code>edit.effect.fx3</code></td>
+<td><code>FX3</code></td>
+<td>EFFECT/GLOBAL, PAGE &gt; to page</td>
+<td>the same</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S22" href="#S22">S22</a></td>
+<td><code>edit.arp</code></td>
+<td><code>ARPEGGIATOR</code></td>
+<td>SHIFT+MODE/ARP</td>
+<td>RUN (off, on, latch), PTRN, RESO, GATE, OCT</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S23" href="#S23">S23</a></td>
+<td><code>edit.seq.sequencer</code></td>
+<td><code>SEQUENCER</code></td>
+<td>SHIFT+PITCH/SEQ, PAGE &gt; to page</td>
+<td>TEMPO, RESO, SWING, MODE (direction), LENGTH (1–16 steps), ACTIVE (notes, motion or both)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S24" href="#S24">S24</a></td>
+<td><code>edit.seq.seq-note</code></td>
+<td><code>SEQ NOTE</code>; the selected step blinks</td>
+<td>SHIFT+PITCH/SEQ, PAGE &gt; to page</td>
+<td>for the step chosen with STEP 1–16: LANE (which of six notes), NOTE, START, ACTIVE, VEL, GATE</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S25" href="#S25">S25</a></td>
+<td><code>edit.seq.motion</code></td>
+<td><code>MOTION</code>; the selected step blinks</td>
+<td>SHIFT+PITCH/SEQ, PAGE &gt; to page</td>
+<td>LANE 1–6, what it moves (scope and destination), VALUE at the chosen step, SYNC, CURVE</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S26" href="#S26">S26</a></td>
+<td><code>edit.seq.seq-util</code></td>
+<td><code>SEQ UTIL</code></td>
+<td>SHIFT+PITCH/SEQ, PAGE &gt; to page</td>
+<td>TARGET (notes or a motion lane), FUNC and its arguments. <strong>YES does it</strong></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S27" href="#S27">S27</a></td>
+<td><code>edit.voice</code></td>
+<td><code>VOICE</code></td>
+<td>SHIFT+LEVEL/EG/VOICE</td>
+<td>ASSIGN (poly, mono, mono legato), GLIDE, TIME, UNISON, DETUNE, SPREAD</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S28" href="#S28">S28</a></td>
+<td><code>edit.v-patch</code></td>
+<td><code>V.PATCH</code> and the numbers 1–12, the current one highlighted</td>
+<td>SHIFT+MOD/V.PATCH</td>
+<td>for each of 12 connections: source, intensity, control source, destination</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S29" href="#S29">S29</a></td>
+<td><code>edit.misc.prog-pitch</code></td>
+<td><code>PROG PITCH</code></td>
+<td>SHIFT+FILTER/MISC, PAGE &gt; to page</td>
+<td>transpose, octave, bend up and down, LFO1 to pitch</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S30" href="#S30">S30</a></td>
+<td><code>edit.misc.prog-misc</code></td>
+<td><code>PROG MISC</code></td>
+<td>SHIFT+FILTER/MISC, PAGE &gt; to page</td>
+<td>program level, algorithm feedback, oscillator phase, lo-fi</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S31" href="#S31">S31</a></td>
+<td><code>edit.misc.user-alg</code></td>
+<td><code>USER ALG</code>, <code>Press 'YES' to edit user algorithm</code></td>
+<td>SHIFT+FILTER/MISC, PAGE &gt; to page</td>
+<td>nothing; the way into <code>user-alg.*</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S32" href="#S32">S32</a></td>
+<td><code>edit.misc.op-util</code></td>
+<td><code>OP UTIL</code>, <code>PRESS 'YES' TO EXECUTE</code></td>
+<td>SHIFT+FILTER/MISC, PAGE &gt; to page</td>
+<td>COPY OP, COPY EG or COPY KTRK; FROM and TO. <code>SELECT DIFFERENT OPs</code> if they are the same</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S33" href="#S33">S33</a></td>
+<td><code>user-alg.fm-matrix</code></td>
+<td><code>FM MATRIX</code>: a grid of dots, operators across and down</td>
+<td>SHIFT+FILTER/MISC, PAGE &gt; to page, YES, PAGE &gt; to page</td>
+<td>for the operator chosen with OP SELECT: its own feedback, its level into each other operator</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S34" href="#S34">S34</a></td>
+<td><code>user-alg.direct-out</code></td>
+<td><code>DIRECT OUT</code></td>
+<td>SHIFT+FILTER/MISC, PAGE &gt; to page, YES, PAGE &gt; to page</td>
+<td>which operators are heard directly</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S35" href="#S35">S35</a></td>
+<td><code>edit.global.tune</code></td>
+<td><code>Global Parameters</code>, Cat. <code>TUNE</code></td>
+<td>SHIFT+EFFECT/GLOBAL, PAGE &gt; to page</td>
+<td>Master Tune, Transpose</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S36" href="#S36">S36</a></td>
+<td><code>edit.global.midi</code></td>
+<td><code>Global Parameters</code>, Cat. <code>MIDI</code></td>
+<td>SHIFT+EFFECT/GLOBAL, PAGE &gt; to page</td>
+<td>Global Channel, Local Control, Clock, Convert Position, Rx and Tx switches, Aftertouch Src</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S37" href="#S37">S37</a></td>
+<td><code>edit.global.ctrl</code></td>
+<td><code>Global Parameters</code>, Cat. <code>CTRL</code></td>
+<td>SHIFT+EFFECT/GLOBAL, PAGE &gt; to page</td>
+<td>Velocity Curve, Aftertouch Curve, Prog Chg Lock, Knob Mode, SST Hold Time; on the module also Note Trigger Vel</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S38" href="#S38">S38</a></td>
+<td><code>edit.global.seq</code></td>
+<td><code>Global Parameters</code>, Cat. <code>SEQ</code></td>
+<td>SHIFT+EFFECT/GLOBAL, PAGE &gt; to page</td>
+<td>Trigger Quantize, Record Quantize, Metronome, Metronome Level, High Click, Key Trig Velocity</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S39" href="#S39">S39</a></td>
+<td><code>edit.global.sys</code></td>
+<td><code>Global Parameters</code>, Cat. <code>SYS</code></td>
+<td>SHIFT+EFFECT/GLOBAL, PAGE &gt; to page</td>
+<td>Auto Power Off, Screen Bright, LED Bright, System ID, USB Network (<code>RESTART REQUIRED</code> after changing it)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S40" href="#S40">S40</a></td>
+<td><code>value-list</code></td>
+<td><code>Change Wave?</code> or <code>Change Effect?</code>, a list, <code>NO</code> and <code>YES</code></td>
+<td>EFFECT/GLOBAL, DATA ENTRY A</td>
+<td>the waveform or effect type. Closes by itself after a short time, keeping the choice</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S41" href="#S41">S41</a></td>
+<td><code>randomize.settings</code></td>
+<td><code>Randomize</code>, <code>PRESS 'YES' TO RANDOMIZE</code></td>
+<td>DICE</td>
+<td>SCOPE (the program or a part of it), TYPE (RND, SHFFL, NOISE), AMT</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S42" href="#S42">S42</a></td>
+<td><code>randomize.confirm</code></td>
+<td><code>Randomize Program?</code> (or the scope chosen), over the page</td>
+<td>DICE, YES</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S43" href="#S43">S43</a></td>
+<td><code>initialize</code></td>
+<td><code>Initialize all param values?</code></td>
+<td>SHIFT+DICE</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S44" href="#S44">S44</a></td>
+<td><code>recall</code></td>
+<td><code>Revert current changes?</code></td>
+<td>SHIFT+WRITE/RECALL</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S45" href="#S45">S45</a></td>
+<td><code>write.name</code></td>
+<td><code>Write Program</code> and the name, YES and NO blinking</td>
+<td>WRITE/RECALL</td>
+<td>the name: PROGRAM changes the character, SHIFT the kind of character, PAGE or DATA ENTRY moves the cursor, SHIFT+PAGE &lt; deletes, SHIFT+PAGE &gt; inserts a space</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S46" href="#S46">S46</a></td>
+<td><code>write.destination</code></td>
+<td><code>Write destination</code>, the program it goes to</td>
+<td>WRITE/RECALL, YES</td>
+<td>the program number to write to: PROGRAM or a DATA ENTRY knob</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S47" href="#S47">S47</a></td>
+<td><code>import-sysex</code></td>
+<td><code>Import SysEx?</code>, <code>Overwrite programs</code> and the range of 32</td>
+<td>receive a DX7 bank</td>
+<td>the first of the 32 programs: PROGRAM or PAGE</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S48" href="#S48">S48</a></td>
+<td><code>power-off-countdown</code></td>
+<td>a notice that auto power-off is on, with the minutes left</td>
+<td>wait</td>
+<td>nothing</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S49" href="#S49">S49</a></td>
+<td><code>factory-reset.choice</code></td>
+<td><code>Factory Reset</code>, <code>WHAT DO YOU WANT TO RESET?</code></td>
+<td>power-on: SHIFT+WRITE/RECALL</td>
+<td>Preset, Global or All: PROGRAM or PAGE</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S50" href="#S50">S50</a></td>
+<td><code>factory-reset.confirm</code></td>
+<td><code>Reset all preset programs?</code>, <code>Reset global settings?</code> or <code>Reset all data?</code></td>
+<td>power-on: SHIFT+WRITE/RECALL, WRITE/RECALL</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S51" href="#S51">S51</a></td>
+<td><code>utility.diagnostics</code></td>
+<td><code>Diagnostics</code></td>
+<td>PAGE &lt;+PAGE &gt;+ALGO, SHIFT+PAGE &gt; to page</td>
+<td><code>Show Controller Values</code>; <code>Turn On All Leds</code> (off, on, animated, flashing steps) with <code>Begin</code> and <code>End</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S52" href="#S52">S52</a></td>
+<td><code>utility.test-signal</code></td>
+<td><code>Test Signal</code></td>
+<td>PAGE &lt;+PAGE &gt;+ALGO, SHIFT+PAGE &gt; to page</td>
+<td>a test tone: Enable, Frequency, Level, Channel</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S53" href="#S53">S53</a></td>
+<td><code>utility.stats</code></td>
+<td><code>Stats</code></td>
+<td>PAGE &lt;+PAGE &gt;+ALGO, SHIFT+PAGE &gt; to page</td>
+<td>nothing; CPU use, voices sounding, voices stolen, temperature</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S54" href="#S54">S54</a></td>
+<td><code>utility.build-info</code></td>
+<td><code>Build Info</code></td>
+<td>PAGE &lt;+PAGE &gt;+ALGO, SHIFT+PAGE &gt; to page</td>
+<td>nothing; the version</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S55" href="#S55">S55</a></td>
+<td><code>life</code></td>
+<td>a grid of cells that plays notes; <code>A:Mutate B:Rate C:Auto</code>, <code>D:Tone E:Root F:Rhythm</code></td>
+<td>SHIFT+EFFECT/GLOBAL, SHIFT+NO+YES</td>
+<td>DATA ENTRY A–F, as labelled; NO and YES move a value from −3 to 0 (the octave, inferred). PLAY does nothing here</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (the octave)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S56" href="#S56">S56</a></td>
+<td><code>snake</code></td>
+<td>a snake game: <code>Speed:</code>, <code>Points:</code></td>
+<td>STEP 1+STEP 4+STEP 6+STEP 9</td>
+<td>PAGE &lt; or NO turns left, PAGE &gt; or YES right</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S57" href="#S57">S57</a></td>
+<td><code>service.factory-test</code></td>
+<td><code>Factory Test</code>, then entry, all LEDs, switches/LEDs, knobs, rotary encoder, calibration, OLED, pedal, keyboard, end</td>
+<td>power-on: REC+DUP.+STEP 1</td>
+<td>STEP 16 goes on (YES on the encoder page), and on the last page <strong>switches the unit off</strong>; the calibration page sets the wheels and aftertouch. Pages for parts a model lacks are left out</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S58" href="#S58">S58</a></td>
+<td><code>service.kis-test</code></td>
+<td><code>KIS Test</code>: four pages, <code>Internal</code> (with a MIDI loop-back check), <code>Model And Version</code>, <code>Audio</code>, <code>Auto Power Off</code></td>
+<td>power-on: REC+DUP.+STEP 2</td>
+<td>STEP 16 goes on, and on the last page <strong>switches the unit off</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S59" href="#S59">S59</a></td>
+<td><code>service.validation</code></td>
+<td><code>Service Validation</code>, then a page titled <code>Validation</code>: entry, MIDI loop-back, all LEDs, switches/LEDs, knobs, rotary encoder, wheels, OLED, pedal, keyboard, aftertouch, audio</td>
+<td>power-on: REC+DUP.+STEP 3</td>
+<td>STEP 16 goes on; there is no end page</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S60" href="#S60">S60</a></td>
+<td><code>service.oled-test</code></td>
+<td><code>OLED Test</code>, and nothing more: the synth program adds no test pages</td>
+<td>power-on: PAGE &lt;+OP SELECT +</td>
+<td>nothing</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S61" href="#S61">S61</a></td>
+<td><code>service.usb-boot</code></td>
+<td><code>USB Boot Mode</code></td>
+<td>power-on: REC+DUP.+SEQUENCER/FAVORITES</td>
+<td>nothing; Korg's USB Boot Utility also shows the buttons</td>
+<td><span class="t t-documented">documented</span> (the mode); <span class="t t-code">code</span> (the buttons)</td>
+</tr>
+</tbody>
+</table>
+<p>These lie over any of the pages. They are told apart by the LEDs, and most of them can be on together with a page
+change.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Overlay</th>
+<th>You see</th>
+<th>How it starts and ends</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="O1" href="#O1">O1</a></td>
+<td>Sequencer playing</td>
+<td>PLAY lit; the steps run</td>
+<td>PLAY; again to stop. It always starts from step 1</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="O2" href="#O2">O2</a></td>
+<td>Key trigger</td>
+<td>each key starts the sequence, transposed to the key</td>
+<td>SHIFT+PLAY; held long, with latch</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="O3" href="#O3">O3</a></td>
+<td>Step recording</td>
+<td>REC lit, STEP 1 blinking, the display on <code>SEQ NOTE</code></td>
+<td>REC while stopped. Ends by itself after the last step, or with REC. A held key + STEP records a tie</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="O4" href="#O4">O4</a></td>
+<td>Real-time recording</td>
+<td>REC and PLAY lit</td>
+<td>REC while playing, or PLAY then REC. Records notes and up to six knob, slider or wheel movements (<code>Motion Full</code> after six). REC ends it; recording a movement also ends by itself after the set number of steps</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="O5" href="#O5">O5</a></td>
+<td>Mute while CLEAR is held</td>
+<td></td>
+<td>CLEAR held while playing; in real-time recording it deletes the notes instead</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="O6" href="#O6">O6</a></td>
+<td>Choosing steps to erase</td>
+<td><code>Select step(s) to clear</code>, <code>Release to erase steps</code></td>
+<td>CLEAR held while stopped, then STEP 1–16; <strong>erases when you let go</strong></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="O7" href="#O7">O7</a></td>
+<td>Choosing steps to copy</td>
+<td><code>Select step(s) to duplicate</code>, <code>Select destination</code></td>
+<td>DUP. held, STEP for the source (two for a range), then for each destination; copies when you let go</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="O8" href="#O8">O8</a></td>
+<td>STEP buttons mute steps</td>
+<td>SEQUENCER lit, no SEQ page on the display, REC dark</td>
+<td>STEP turns a step off or on. Motion goes on through a muted step</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="O9" href="#O9">O9</a></td>
+<td>STEP buttons choose a step</td>
+<td>SEQUENCER lit, a SEQ page on the display or REC lit</td>
+<td>STEP selects the step and shows <code>SEQ NOTE</code>; SHIFT+STEP on the selected step lengthens its gate by 25 %</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="O10" href="#O10">O10</a></td>
+<td>STEP buttons jump</td>
+<td>the sequencer playing</td>
+<td>SHIFT+STEP jumps to that step and shortens the pattern while it lasts</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="O11" href="#O11">O11</a></td>
+<td>STEP buttons recall favourites</td>
+<td>FAVORITES lit</td>
+<td>SEQUENCER/FAVORITES. STEP recalls, SHIFT+STEP 1–4 changes bank, WRITE held + STEP stores the current program there</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="O12" href="#O12">O12</a></td>
+<td>STEP buttons play notes (module)</td>
+<td>both LEDs lit</td>
+<td>SEQUENCER/FAVORITES. 1–13 an octave, 14 velocity, 15 and 16 octave down and up</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="O13" href="#O13">O13</a></td>
+<td>Arpeggiator</td>
+<td><code>Arpeggiator Run = On</code>, <code>Latch</code> or <code>Off</code>, for a moment</td>
+<td>ARPEGGIATOR; held, latch</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="O14" href="#O14">O14</a></td>
+<td>SHIFT locked</td>
+<td>every control does its second function</td>
+<td>SHIFT twice quickly; SHIFT once to end</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="moves">Moves</h2>
+<p>YES is OP SELECT +, NO is OP SELECT −. <code>back</code> is the page that was showing before the dialog.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>From</th>
+<th>Do</th>
+<th>To</th>
+<th>When</th>
+<th>Remote</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="M1" href="#M1">M1</a></td>
+<td><code>off</code></td>
+<td>power-on</td>
+<td><code>home</code></td>
+<td>if auto power-off is on, a notice comes first: YES opens GLOBAL SYS, anything else closes it</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the notice)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M2" href="#M2">M2</a></td>
+<td><code>analyzer.*</code>, <code>edit.*</code>, <code>user-alg.*</code></td>
+<td>ALGO</td>
+<td><code>home</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M3" href="#M3">M3</a></td>
+<td><code>home</code></td>
+<td>ALGO</td>
+<td>same</td>
+<td>All Sound Off</td>
+<td><code>B0 78 00</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M4" href="#M4">M4</a></td>
+<td><code>home</code></td>
+<td>SHIFT+ALGO</td>
+<td>same</td>
+<td>the display stays; the opsix sends a MIDI-CI Discovery message</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M5" href="#M5">M5</a></td>
+<td><code>home</code>, <code>edit.*</code>, <code>user-alg.*</code></td>
+<td>ANALYZER</td>
+<td><code>analyzer.spectrum</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M6" href="#M6">M6</a></td>
+<td><code>analyzer.spectrum</code></td>
+<td>ANALYZER</td>
+<td><code>analyzer.oscilloscope</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M7" href="#M7">M7</a></td>
+<td><code>analyzer.oscilloscope</code></td>
+<td>ANALYZER</td>
+<td>back</td>
+<td>to the page before the analyzer</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M8" href="#M8">M8</a></td>
+<td><code>home</code>, <code>analyzer.*</code>, <code>edit.mode</code>, <code>edit.pitch.*</code>, <code>edit.level.*</code>, <code>edit.mod.*</code>, <code>edit.filter.*</code>, <code>edit.effect.*</code>, <code>edit.arp</code>, <code>edit.seq.*</code>, <code>edit.voice</code>, <code>edit.v-patch</code>, <code>edit.misc.*</code>, <code>user-alg.*</code></td>
+<td>PROGRAM</td>
+<td><code>program-list</code></td>
+<td>Prog Chg Lock can limit this to the home page, or to SHIFT+PROGRAM: <code>Locked: Use on the Home page</code>, <code>Locked: Use Shift+Program</code>. <strong>Not from GLOBAL (M95)</strong></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the messages, GLOBAL)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M9" href="#M9">M9</a></td>
+<td><code>program-list</code></td>
+<td>PROGRAM</td>
+<td>same</td>
+<td>the highlighted program sounds at once</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M10" href="#M10">M10</a></td>
+<td><code>program-list</code></td>
+<td>PAGE &gt;</td>
+<td>same</td>
+<td>one program on; PAGE &lt; one back; stops at the ends</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (one at a time)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M11" href="#M11">M11</a></td>
+<td><code>program-list</code></td>
+<td>YES</td>
+<td>back</td>
+<td>keeps the new program; <strong>unsaved edits to the old one are lost</strong></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M12" href="#M12">M12</a></td>
+<td><code>program-list</code></td>
+<td>NO</td>
+<td>back</td>
+<td>returns to the previous program</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M13" href="#M13">M13</a></td>
+<td><code>home</code>, <code>analyzer.*</code>, <code>edit.*</code>, <code>user-alg.*</code></td>
+<td>MODE/ARP</td>
+<td><code>edit.mode</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M14" href="#M14">M14</a></td>
+<td><code>home</code>, <code>analyzer.*</code>, <code>edit.*</code>, <code>user-alg.*</code></td>
+<td>PITCH/SEQ</td>
+<td><code>edit.pitch.*</code></td>
+<td>from any other group: opens the page last used</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span> (the group); <span class="t t-code">code</span> (the last page)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M15" href="#M15">M15</a></td>
+<td><code>home</code>, <code>analyzer.*</code>, <code>edit.*</code>, <code>user-alg.*</code></td>
+<td>LEVEL/EG/VOICE</td>
+<td><code>edit.level.*</code></td>
+<td>from any other group: opens the page last used</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span> (the group); <span class="t t-code">code</span> (the last page)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M16" href="#M16">M16</a></td>
+<td><code>home</code>, <code>analyzer.*</code>, <code>edit.*</code>, <code>user-alg.*</code></td>
+<td>MOD/V.PATCH</td>
+<td><code>edit.mod.*</code></td>
+<td>from any other group: opens the page last used</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span> (the group); <span class="t t-code">code</span> (the last page)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M17" href="#M17">M17</a></td>
+<td><code>home</code>, <code>analyzer.*</code>, <code>edit.*</code>, <code>user-alg.*</code></td>
+<td>FILTER/MISC</td>
+<td><code>edit.filter.*</code></td>
+<td>from any other group: opens the page last used</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span> (the group); <span class="t t-code">code</span> (the last page)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M18" href="#M18">M18</a></td>
+<td><code>home</code>, <code>analyzer.*</code>, <code>edit.*</code>, <code>user-alg.*</code></td>
+<td>EFFECT/GLOBAL</td>
+<td><code>edit.effect.*</code></td>
+<td>from any other group: opens the page last used</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span> (the group); <span class="t t-code">code</span> (the last page)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M19" href="#M19">M19</a></td>
+<td><code>home</code>, <code>analyzer.*</code>, <code>edit.*</code>, <code>user-alg.*</code></td>
+<td>SHIFT+MODE/ARP</td>
+<td><code>edit.arp</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M20" href="#M20">M20</a></td>
+<td><code>home</code>, <code>analyzer.*</code>, <code>edit.*</code>, <code>user-alg.*</code></td>
+<td>SHIFT+PITCH/SEQ</td>
+<td><code>edit.seq.*</code></td>
+<td>from any other group: opens the page last used</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span> (the group); <span class="t t-code">code</span> (the last page)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M21" href="#M21">M21</a></td>
+<td><code>home</code>, <code>analyzer.*</code>, <code>edit.*</code>, <code>user-alg.*</code></td>
+<td>SHIFT+LEVEL/EG/VOICE</td>
+<td><code>edit.voice</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M22" href="#M22">M22</a></td>
+<td><code>home</code>, <code>analyzer.*</code>, <code>edit.*</code>, <code>user-alg.*</code></td>
+<td>SHIFT+MOD/V.PATCH</td>
+<td><code>edit.v-patch</code></td>
+<td>shows the connection last used</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M23" href="#M23">M23</a></td>
+<td><code>home</code>, <code>analyzer.*</code>, <code>edit.*</code>, <code>user-alg.*</code></td>
+<td>SHIFT+FILTER/MISC</td>
+<td><code>edit.misc.*</code></td>
+<td>from any other group: opens the page last used</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span> (the group); <span class="t t-code">code</span> (the last page)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M24" href="#M24">M24</a></td>
+<td><code>home</code>, <code>analyzer.*</code>, <code>edit.*</code>, <code>user-alg.*</code></td>
+<td>SHIFT+EFFECT/GLOBAL</td>
+<td><code>edit.global.*</code></td>
+<td>from any other group: opens the page last used</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span> (the group); <span class="t t-code">code</span> (the last page)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M25" href="#M25">M25</a></td>
+<td><code>edit.pitch.*</code></td>
+<td>PITCH/SEQ</td>
+<td>next, wraps</td>
+<td>already in the group</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M26" href="#M26">M26</a></td>
+<td><code>edit.level.*</code></td>
+<td>LEVEL/EG/VOICE</td>
+<td>next, wraps</td>
+<td>already in the group</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M27" href="#M27">M27</a></td>
+<td><code>edit.mod.*</code></td>
+<td>MOD/V.PATCH</td>
+<td>next, wraps</td>
+<td>already in the group</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M28" href="#M28">M28</a></td>
+<td><code>edit.filter.*</code></td>
+<td>FILTER/MISC</td>
+<td>next, wraps</td>
+<td>already in the group</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M29" href="#M29">M29</a></td>
+<td><code>edit.effect.*</code></td>
+<td>EFFECT/GLOBAL</td>
+<td>next, wraps</td>
+<td>already in the group</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M30" href="#M30">M30</a></td>
+<td><code>edit.seq.*</code></td>
+<td>SHIFT+PITCH/SEQ</td>
+<td>next, wraps</td>
+<td>already in the group</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M31" href="#M31">M31</a></td>
+<td><code>edit.misc.*</code></td>
+<td>SHIFT+FILTER/MISC</td>
+<td>next, wraps</td>
+<td>already in the group</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M32" href="#M32">M32</a></td>
+<td><code>edit.global.*</code></td>
+<td>SHIFT+EFFECT/GLOBAL</td>
+<td>next, wraps</td>
+<td>already in the group</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M33" href="#M33">M33</a></td>
+<td><code>edit.v-patch</code></td>
+<td>SHIFT+MOD/V.PATCH</td>
+<td>same</td>
+<td>already there: the next of the 12 connections; PAGE does it too</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span> (PAGE); <span class="t t-code">code</span> (the button)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M34" href="#M34">M34</a></td>
+<td><code>edit.pitch.*</code>, <code>edit.level.*</code>, <code>edit.mod.*</code>, <code>edit.filter.*</code>, <code>edit.effect.*</code>, <code>edit.seq.*</code>, <code>edit.misc.*</code>, <code>user-alg.*</code></td>
+<td>PAGE &gt;</td>
+<td>next, wraps</td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (going round)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M35" href="#M35">M35</a></td>
+<td><code>edit.pitch.*</code>, <code>edit.level.*</code>, <code>edit.mod.*</code>, <code>edit.filter.*</code>, <code>edit.effect.*</code>, <code>edit.seq.*</code>, <code>edit.misc.*</code>, <code>user-alg.*</code></td>
+<td>PAGE &lt;</td>
+<td>prev, wraps</td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (going round)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M36" href="#M36">M36</a></td>
+<td><code>edit.global.*</code></td>
+<td>PAGE &gt;</td>
+<td>next</td>
+<td>stops at SYS; DATA ENTRY A or D does the same</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the stop)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M37" href="#M37">M37</a></td>
+<td><code>edit.global.*</code></td>
+<td>PAGE &lt;</td>
+<td>prev</td>
+<td>stops at TUNE</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the stop)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M38" href="#M38">M38</a></td>
+<td><code>edit.global.*</code></td>
+<td>PAGE &lt; x4</td>
+<td><code>edit.global.tune</code></td>
+<td>from any category, because it stops at the first</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M39" href="#M39">M39</a></td>
+<td><code>edit.pitch.*</code></td>
+<td>PAGE &gt; to page</td>
+<td><code>edit.pitch.pitch</code></td>
+<td>until the title reads <code>PITCH</code>; from there count</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M40" href="#M40">M40</a></td>
+<td><code>edit.level.*</code></td>
+<td>PAGE &gt; to page</td>
+<td><code>edit.level.eg</code></td>
+<td>until the title reads <code>EG</code>; from there count</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M41" href="#M41">M41</a></td>
+<td><code>edit.mod.*</code></td>
+<td>PAGE &gt; to page</td>
+<td><code>edit.mod.eg1</code></td>
+<td>until the title reads <code>EG1 PITCH</code>; from there count</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M42" href="#M42">M42</a></td>
+<td><code>edit.filter.*</code></td>
+<td>PAGE &gt; to page</td>
+<td><code>edit.filter.filter</code></td>
+<td>until the title reads <code>FILTER</code>; from there count</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M43" href="#M43">M43</a></td>
+<td><code>edit.effect.*</code></td>
+<td>PAGE &gt; to page</td>
+<td><code>edit.effect.fx1</code></td>
+<td>until the title reads <code>FX1</code>; from there count</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M44" href="#M44">M44</a></td>
+<td><code>edit.seq.*</code></td>
+<td>PAGE &gt; to page</td>
+<td><code>edit.seq.sequencer</code></td>
+<td>until the title reads <code>SEQUENCER</code>; from there count</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M45" href="#M45">M45</a></td>
+<td><code>edit.misc.*</code></td>
+<td>PAGE &gt; to page</td>
+<td><code>edit.misc.prog-pitch</code></td>
+<td>until the title reads <code>PROG PITCH</code>; from there count</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M46" href="#M46">M46</a></td>
+<td><code>user-alg.*</code></td>
+<td>PAGE &gt; to page</td>
+<td><code>user-alg.fm-matrix</code></td>
+<td>until the title reads <code>FM MATRIX</code>; from there count</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M47" href="#M47">M47</a></td>
+<td><code>edit.mode</code>, <code>edit.pitch.*</code>, <code>edit.level.*</code>, <code>user-alg.*</code></td>
+<td>OP SELECT +</td>
+<td>same</td>
+<td>the next operator; OP SELECT − the one before</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M48" href="#M48">M48</a></td>
+<td><code>edit.global.*</code></td>
+<td>OP SELECT +</td>
+<td>same</td>
+<td>the next parameter; OP SELECT − the one before. DATA ENTRY B or E too; C or F sets the value</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M49" href="#M49">M49</a></td>
+<td><code>edit.misc.user-alg</code></td>
+<td>YES</td>
+<td><code>user-alg.*</code></td>
+<td>leave it by opening any other page</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M50" href="#M50">M50</a></td>
+<td><code>edit.misc.op-util</code></td>
+<td>YES</td>
+<td>same</td>
+<td><strong>copies over the TO operator</strong></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M51" href="#M51">M51</a></td>
+<td><code>edit.seq.seq-util</code></td>
+<td>YES</td>
+<td>same</td>
+<td><strong>does the chosen function</strong>, CLEAR included, to the steps</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M52" href="#M52">M52</a></td>
+<td><code>edit.seq.sequencer</code>, <code>edit.seq.seq-note</code></td>
+<td>STEP 1–16</td>
+<td><code>edit.seq.seq-note</code></td>
+<td>SEQUENCER lit; selects that step</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M53" href="#M53">M53</a></td>
+<td><code>edit.seq.motion</code></td>
+<td>STEP 1–16</td>
+<td>same</td>
+<td>selects the step whose value is edited</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M54" href="#M54">M54</a></td>
+<td><code>home</code>, <code>analyzer.*</code>, <code>edit.*</code>, <code>user-alg.*</code></td>
+<td>REC</td>
+<td><code>edit.seq.*</code></td>
+<td>the <code>SEQ NOTE</code> page; sequencer stopped: <strong>step recording starts</strong>, so it is not a way to get about</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M55" href="#M55">M55</a></td>
+<td><code>home</code>, <code>analyzer.*</code>, <code>edit.*</code>, <code>user-alg.*</code></td>
+<td>PLAY</td>
+<td>same</td>
+<td>starts or stops the sequencer</td>
+<td><code>FA</code> to start, <code>FC</code> to stop</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M56" href="#M56">M56</a></td>
+<td><code>edit.effect.*</code></td>
+<td>DATA ENTRY A</td>
+<td><code>value-list</code></td>
+<td>the effect type</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M57" href="#M57">M57</a></td>
+<td><code>edit.mode</code></td>
+<td>DATA ENTRY D</td>
+<td><code>value-list</code></td>
+<td>the waveform</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M93" href="#M93">M93</a></td>
+<td><code>edit.mod.lfo1</code>, <code>edit.mod.lfo2</code>, <code>edit.mod.lfo3</code></td>
+<td>DATA ENTRY A</td>
+<td><code>value-list</code></td>
+<td>the LFO's waveform</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M94" href="#M94">M94</a></td>
+<td><code>value-list</code></td>
+<td>wait</td>
+<td>back</td>
+<td>after a short time, keeping the choice. Any other button or knob does the same, and then its normal job. PAGE only moves one entry along the list</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M95" href="#M95">M95</a></td>
+<td><code>edit.global.*</code></td>
+<td>PROGRAM</td>
+<td>same</td>
+<td><strong>changes the selected global setting at once</strong> (H14)</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M58" href="#M58">M58</a></td>
+<td><code>value-list</code></td>
+<td>YES</td>
+<td>back</td>
+<td>keeps the choice</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M59" href="#M59">M59</a></td>
+<td><code>value-list</code></td>
+<td>NO</td>
+<td>back</td>
+<td>goes back to the old value</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M60" href="#M60">M60</a></td>
+<td><code>home</code>, <code>analyzer.*</code>, <code>edit.*</code>, <code>user-alg.*</code></td>
+<td>DICE</td>
+<td><code>randomize.settings</code></td>
+<td>lies over the page you were on</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M61" href="#M61">M61</a></td>
+<td><code>randomize.settings</code></td>
+<td>YES</td>
+<td><code>randomize.confirm</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M62" href="#M62">M62</a></td>
+<td><code>randomize.settings</code></td>
+<td>DICE</td>
+<td><code>randomize.confirm</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M63" href="#M63">M63</a></td>
+<td><code>randomize.settings</code></td>
+<td>NO</td>
+<td>back</td>
+<td>closes the page</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M64" href="#M64">M64</a></td>
+<td><code>randomize.confirm</code></td>
+<td>YES</td>
+<td><code>randomize.settings</code></td>
+<td><strong>randomises</strong></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M65" href="#M65">M65</a></td>
+<td><code>randomize.confirm</code></td>
+<td>DICE</td>
+<td><code>randomize.settings</code></td>
+<td><strong>randomises; each further DICE does it again without asking</strong>, until YES or NO is pressed</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M66" href="#M66">M66</a></td>
+<td><code>randomize.confirm</code></td>
+<td>NO</td>
+<td><code>randomize.settings</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M67" href="#M67">M67</a></td>
+<td><code>home</code>, <code>analyzer.*</code>, <code>edit.*</code>, <code>user-alg.*</code></td>
+<td>SHIFT+DICE</td>
+<td><code>initialize</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M68" href="#M68">M68</a></td>
+<td><code>initialize</code></td>
+<td>YES</td>
+<td>back</td>
+<td><strong>sets every parameter of the program in use to the INIT values</strong>; <code>Program Initialized</code></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M69" href="#M69">M69</a></td>
+<td><code>initialize</code></td>
+<td>NO</td>
+<td>back</td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M70" href="#M70">M70</a></td>
+<td><code>home</code>, <code>analyzer.*</code>, <code>edit.*</code>, <code>user-alg.*</code></td>
+<td>SHIFT+WRITE/RECALL</td>
+<td><code>recall</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M71" href="#M71">M71</a></td>
+<td><code>recall</code></td>
+<td>YES</td>
+<td>back</td>
+<td><strong>drops all unsaved edits</strong>; <code>Program Recalled</code></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M72" href="#M72">M72</a></td>
+<td><code>recall</code></td>
+<td>NO</td>
+<td>back</td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M73" href="#M73">M73</a></td>
+<td><code>home</code>, <code>analyzer.*</code>, <code>edit.*</code>, <code>user-alg.*</code></td>
+<td>WRITE/RECALL</td>
+<td><code>write.name</code></td>
+<td>when you let go, unless a STEP was pressed meanwhile (that stores a favourite)</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (on release)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M74" href="#M74">M74</a></td>
+<td><code>write.name</code></td>
+<td>YES</td>
+<td><code>write.destination</code></td>
+<td>WRITE does the same</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (WRITE)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M75" href="#M75">M75</a></td>
+<td><code>write.destination</code></td>
+<td>YES</td>
+<td>back</td>
+<td><strong>overwrites the program shown</strong>; <code>Write Completed</code>. WRITE does the same</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (WRITE)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M76" href="#M76">M76</a></td>
+<td><code>write.name</code>, <code>write.destination</code></td>
+<td>NO</td>
+<td>back</td>
+<td><code>Write Cancelled</code>; the typed name is not kept</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span> (NO cancels); <span class="t t-code">code</span> (the message); <span class="t t-inferred">inferred</span> (the name)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M77" href="#M77">M77</a></td>
+<td><code>home</code>, <code>analyzer.*</code>, <code>edit.*</code>, <code>user-alg.*</code></td>
+<td>receive a DX7 bank</td>
+<td><code>import-sysex</code></td>
+<td>a 32-voice DX7 bank dump arrives over MIDI or USB; judged half a second after its last block. A bad one gives <code>No readable data</code> or <code>Unsupported data</code></td>
+<td>the bank dump itself, 4,104 bytes</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the half second, the length)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M78" href="#M78">M78</a></td>
+<td><code>import-sysex</code></td>
+<td>YES</td>
+<td>back</td>
+<td><strong>overwrites 32 programs</strong>, from the number shown. If the program in use is one of them it is loaded again, without its unsaved edits</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M79" href="#M79">M79</a></td>
+<td><code>import-sysex</code></td>
+<td>NO</td>
+<td>back</td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M80" href="#M80">M80</a></td>
+<td><code>home</code>, <code>analyzer.*</code>, <code>edit.*</code>, <code>user-alg.*</code></td>
+<td>wait</td>
+<td><code>power-off-countdown</code></td>
+<td>Auto Power Off on, and no panel, key or MIDI use for most of the four hours</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span> (the time); <span class="t t-code">code</span> (the notice)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M81" href="#M81">M81</a></td>
+<td><code>power-off-countdown</code></td>
+<td>YES</td>
+<td><code>edit.global.*</code></td>
+<td>the SYS page</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M82" href="#M82">M82</a></td>
+<td><code>power-off-countdown</code></td>
+<td>NO</td>
+<td>back</td>
+<td>any other button does what it normally does</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M83" href="#M83">M83</a></td>
+<td><code>off</code></td>
+<td>power-on: SHIFT+WRITE/RECALL</td>
+<td><code>factory-reset.choice</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M84" href="#M84">M84</a></td>
+<td><code>factory-reset.choice</code></td>
+<td>WRITE/RECALL</td>
+<td><code>factory-reset.confirm</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M85" href="#M85">M85</a></td>
+<td><code>factory-reset.confirm</code></td>
+<td>YES</td>
+<td>same</td>
+<td><strong>resets what was chosen</strong>; <code>Factory Reset Completed</code>, then switch off and on</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M86" href="#M86">M86</a></td>
+<td><code>factory-reset.confirm</code></td>
+<td>NO</td>
+<td><code>factory-reset.choice</code></td>
+<td>the choice page itself has no way out: to leave without a reset, switch off there</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (no way out)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M87" href="#M87">M87</a></td>
+<td><code>home</code></td>
+<td>PAGE &lt;+PAGE &gt;+ALGO</td>
+<td><code>utility.diagnostics</code></td>
+<td>hold both PAGE buttons, press ALGO, on the home page</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M88" href="#M88">M88</a></td>
+<td><code>utility.*</code></td>
+<td>SHIFT+PAGE &gt;</td>
+<td>next, wraps</td>
+<td>plain PAGE &gt; steps through the fields first, then to the next page</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M89" href="#M89">M89</a></td>
+<td><code>utility.*</code></td>
+<td>SHIFT+PAGE &lt;</td>
+<td>prev, wraps</td>
+<td>the other way</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M90" href="#M90">M90</a></td>
+<td><code>utility.*</code>, <code>life</code>, <code>snake</code></td>
+<td>ALGO</td>
+<td><code>home</code></td>
+<td>any page-group button leaves too. Not while <code>Show Controller Values</code> is on: switch that off first</td>
+<td>none</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (leaving)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M91" href="#M91">M91</a></td>
+<td><code>edit.global.*</code></td>
+<td>SHIFT+NO+YES</td>
+<td><code>life</code></td>
+<td>hold SHIFT and NO, press YES, on any GLOBAL page</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M92" href="#M92">M92</a></td>
+<td><code>home</code>, <code>analyzer.*</code>, <code>edit.*</code>, <code>user-alg.*</code></td>
+<td>STEP 1+STEP 4+STEP 6+STEP 9</td>
+<td><code>snake</code></td>
+<td>all four held at once, sequencer stopped, STEP buttons on SEQUENCER or FAVORITES. <strong>The presses also do their normal job</strong></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M96" href="#M96">M96</a></td>
+<td><code>off</code></td>
+<td>power-on: REC+DUP.+STEP 1</td>
+<td><code>service.factory-test</code></td>
+<td>all held before switching on (H15)</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M97" href="#M97">M97</a></td>
+<td><code>off</code></td>
+<td>power-on: REC+DUP.+STEP 2</td>
+<td><code>service.kis-test</code></td>
+<td>as M96</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M98" href="#M98">M98</a></td>
+<td><code>off</code></td>
+<td>power-on: REC+DUP.+STEP 3</td>
+<td><code>service.validation</code></td>
+<td>as M96</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M99" href="#M99">M99</a></td>
+<td><code>off</code></td>
+<td>power-on: PAGE &lt;+OP SELECT +</td>
+<td><code>service.oled-test</code></td>
+<td>as M96</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M100" href="#M100">M100</a></td>
+<td><code>off</code></td>
+<td>power-on: REC+DUP.+SEQUENCER/FAVORITES</td>
+<td><code>service.usb-boot</code></td>
+<td>H6</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="tasks">Tasks</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>To do this</th>
+<th>Go to</th>
+<th>Then</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="T1" href="#T1">T1</a></td>
+<td>Change the algorithm</td>
+<td><code>home</code></td>
+<td>DATA ENTRY A; past 40 is the user algorithm</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T2" href="#T2">T2</a></td>
+<td>Make a user algorithm</td>
+<td><code>user-alg.fm-matrix</code></td>
+<td>OP SELECT for the operator, DATA ENTRY for its level into each other one; then <code>user-alg.direct-out</code>. Choose "User" as the algorithm on <code>home</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-inferred">inferred</span> (the order)</td>
+</tr>
+<tr>
+<td><a class="rid" id="T3" href="#T3">T3</a></td>
+<td>Save a program</td>
+<td><code>write.destination</code></td>
+<td>PROGRAM to the number, YES</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T4" href="#T4">T4</a></td>
+<td>Try an edit against the saved program</td>
+<td><code>recall</code></td>
+<td>YES gives the saved one back. There is no undo: the edit is gone</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T5" href="#T5">T5</a></td>
+<td>Copy one operator to another</td>
+<td><code>edit.misc.op-util</code></td>
+<td>COPY OP, FROM, TO, YES</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T6" href="#T6">T6</a></td>
+<td>Route a controller to a parameter</td>
+<td><code>edit.v-patch</code></td>
+<td>pick one of the 12 connections; source, intensity, destination</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T7" href="#T7">T7</a></td>
+<td>Set the MIDI channel or the clock source</td>
+<td><code>edit.global.midi</code></td>
+<td>OP SELECT to Global Channel or Clock, DATA ENTRY C or F. Saved at once, for all programs</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T8" href="#T8">T8</a></td>
+<td>Stop it switching itself off</td>
+<td><code>edit.global.sys</code></td>
+<td>Auto Power Off to Off</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T9" href="#T9">T9</a></td>
+<td>Guard against changing the program by accident</td>
+<td><code>edit.global.ctrl</code></td>
+<td>Prog Chg Lock: Shift or Home</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T10" href="#T10">T10</a></td>
+<td>Record a sequence step by step</td>
+<td><code>edit.seq.seq-note</code></td>
+<td>stop the sequencer, SEQUENCER lit, REC, play each note or chord; save the program to keep it</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T11" href="#T11">T11</a></td>
+<td>Erase one step</td>
+<td>any page</td>
+<td>hold CLEAR, press the STEP, let go of CLEAR</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T12" href="#T12">T12</a></td>
+<td>Clear a motion lane</td>
+<td><code>edit.seq.seq-util</code></td>
+<td>TARGET to the lane, FUNC to CLEAR, YES</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T13" href="#T13">T13</a></td>
+<td>Store a favourite</td>
+<td>any page</td>
+<td>FAVORITES lit; hold WRITE, press a STEP</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T14" href="#T14">T14</a></td>
+<td>Load a DX7 bank</td>
+<td><code>import-sysex</code></td>
+<td>choose the first program <em>before</em> sending; check the range shown; YES</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T15" href="#T15">T15</a></td>
+<td>See the version and the CPU load</td>
+<td><code>utility.build-info</code>, <code>utility.stats</code></td>
+<td>nothing to set</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="take-care">Take care</h2>
+<p>The rows with a state or a move number erase or replace something; the others only need knowing.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Where</th>
+<th>What happens</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="H1" href="#H1">H1</a></td>
+<td>M75</td>
+<td>overwrites the program shown, after the two questions of the Write pages</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H2" href="#H2">H2</a></td>
+<td>M78</td>
+<td>overwrites 32 programs at once, and drops the unsaved edits of the one in use if it is among them</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the edits)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H3" href="#H3">H3</a></td>
+<td>M85, <code>factory-reset.confirm</code></td>
+<td>Preset restores the factory programs, Global the settings; <strong>All also erases every user program</strong>. Never switch off during it</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H4" href="#H4">H4</a></td>
+<td>M68, M71, M64, M65</td>
+<td>the edit in use is replaced and there is no undo. The saved program isn't touched until you write</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (no undo)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H5" href="#H5">H5</a></td>
+<td>M50, M51</td>
+<td>copy over an operator, or change or clear steps, at once and without a question. Only M71 gets the old state back, with the rest of the edits</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-inferred">inferred</span> (no question, no undo)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H6" href="#H6">H6</a></td>
+<td><code>service.usb-boot</code></td>
+<td>the unit becomes a USB disk holding its own system; it is for Korg's recovery tool. To get out, pull the power plug</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H7" href="#H7">H7</a></td>
+<td><code>service.factory-test</code></td>
+<td>its calibration page stores new wheel and aftertouch calibration</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (that it is stored)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H8" href="#H8">H8</a></td>
+<td>Choosing another program, by knob, favourite or MIDI</td>
+<td>unsaved edits are lost, the recorded sequence with them</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H9" href="#H9">H9</a></td>
+<td>Auto power-off, on by default</td>
+<td>after about four hours without use the unit switches off; unsaved edits are lost</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H10" href="#H10">H10</a></td>
+<td>The snake buttons</td>
+<td>with FAVORITES lit, each of the four presses also recalls a favourite, which drops unsaved edits; with SEQUENCER lit they switch steps off and on</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span> (what STEP does)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H11" href="#H11">H11</a></td>
+<td>Show Controller Values on the Diagnostics page (no buttons work as usual)</td>
+<td>while it is on, button and knob movements are shown instead of acting. The PROGRAM knob still works: use it to switch this off</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H12" href="#H12">H12</a></td>
+<td>The Test Signal page</td>
+<td>a continuous tone while Enable is on: turn the volume down first</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H13" href="#H13">H13</a></td>
+<td>USB Network on the SYS page</td>
+<td>needs a restart, and the wrong choice cuts Korg's software off from the unit; MIDI over USB is separate</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-inferred">inferred</span> (MIDI)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H14" href="#H14">H14</a></td>
+<td>M95</td>
+<td>someone expecting the program list alters a global setting instead, and it is kept at once</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H15" href="#H15">H15</a></td>
+<td><code>service.kis-test</code>, <code>service.validation</code>, <code>service.oled-test</code></td>
+<td>no way back to normal running was found but switching off. The combinations differ by one button, so a slip can give USB Boot Mode (H6)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="remote-navigation">Remote navigation</h2>
+<p><strong>No.</strong> A script can't press the opsix's buttons or learn which page shows. It can change the sound and the program
+behind the page.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Fact</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="N1" href="#N1">N1</a></td>
+<td><strong>Pages can't be opened over MIDI.</strong> No CC, SysEx or Property Exchange message for a page or a button is documented or was found in the OS 3.1.2 code</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N2" href="#N2">N2</a></td>
+<td><strong>One dialog can be opened</strong>: a 32-voice DX7 bank dump brings up the import question. It can't be answered over MIDI, so it waits for a hand</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (no remote buttons)</td>
+</tr>
+<tr>
+<td><a class="rid" id="N3" href="#N3">N3</a></td>
+<td><strong>The display can't be read.</strong> Nothing sends its text, the page or the LEDs</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N4" href="#N4">N4</a></td>
+<td>What can be read: the current program and channel (the ChannelList resource), the program names (ProgramList) and the values of 22 parameters (X-ProgramEdit), over MIDI-CI Property Exchange; see <a href="/opsix/midi-documented/">Documented MIDI</a></td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N5" href="#N5">N5</a></td>
+<td>What can be changed without a page: the parameters with a CC, the program (bank select and program change, if Rx Prog Chg is on), and start and stop (<code>FA</code>, <code>FC</code>, if Rx Transport is on). These change the sound, not the page</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N6" href="#N6">N6</a></td>
+<td>The USB network API (<a href="/opsix/midi-undocumented/">Undocumented MIDI</a>) reads and sets every parameter, and has calls for randomise and undo. Its message definitions have no call for a page, a button or the display; the nearest thing is an event that carries a panel layer number. It hasn't been tried on a unit</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N7" href="#N7">N7</a></td>
+<td><strong>To get to a known page by hand</strong>: ALGO. From the Write, Initialize, Recall and import questions press NO first. Don't press ALGO twice: on the home page it silences the sound</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="traps-for-a-script">Traps for a script</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Trap</th>
+<th>Why</th>
+<th>Can a script get in</th>
+<th>Way out</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="X1" href="#X1">X1</a></td>
+<td><code>import-sysex</code></td>
+<td>the question can't be answered over MIDI</td>
+<td><strong>yes</strong>: a DX7 bank dump opens it</td>
+<td>NO on the panel; YES overwrites 32 programs</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="open-questions">Open questions</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
+<td>None of this has been seen on a unit. The page names and what each page sets are from the manual (edition E6, 2023, older than OS 3.1) and agree with the code; going round, "pressed again", the hidden pages and the notices are from the code alone</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
+<td>Documented and code disagree on one small thing: the manual says PAGE steps through the GLOBAL pages like any other; the code stops at TUNE and SYS</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
+<td>The manual's own picture of the <code>SEQUENCER</code> page shows a field KEYTRG where its parameter list has ACTIVE. ACTIVE is taken to be the newer one</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q4" href="#Q4">Q4</a></td>
+<td>The service-mode buttons (M96–M100) are from the code and haven't been tried. The factory reset's, read in the same way, agree with the manual</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q5" href="#Q5">Q5</a></td>
+<td>Whether any service page erases user data, and whether the normal power button works there</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q6" href="#Q6">Q6</a></td>
+<td>What the Life page does to the program in use: whether its notes or its scale are kept anywhere</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q7" href="#Q7">Q7</a></td>
+<td>Whether STEP opens <code>SEQ NOTE</code> from the <code>SEQ UTIL</code> page as it does from <code>SEQUENCER</code></td>
+</tr>
+<tr>
+<td><a class="rid" id="Q8" href="#Q8">Q8</a></td>
+<td>The code also holds a page for editing colours, with load and save. Nothing was found that opens it</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q9" href="#Q9">Q9</a></td>
+<td>Whether SHIFT + a LEVEL slider opens the waveform list, as DATA ENTRY does</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q10" href="#Q10">Q10</a></td>
+<td>The value list for Auto Power Off in OS 3.1.2 holds <code>20m</code> beside the documented Off and 4 hours; whether it can be chosen isn't known</td>
+</tr>
+</tbody>
+</table><h2 id="pages">opsix pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/opsix/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/opsix/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/opsix/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>16 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/opsix/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>16 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/opsix/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/opsix/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>16 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><b>Menu map</b></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/opsix/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>16 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script><script type="module">import m from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";m.initialize({startOnLoad:true,securityLevel:"strict",theme:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"default"});</script></body></html>

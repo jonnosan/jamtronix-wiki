@@ -1,0 +1,244 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Strymon BigSky: Boot and firmware · jamtronix wiki</title><meta name="description" content="Strymon BigSky: flash layout, boot, power-on keys, update and recovery">
+<link rel="canonical" href="https://wiki.jamtronix.com/bigsky/boot-and-firmware/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Strymon BigSky: Boot and firmware", "url": "https://wiki.jamtronix.com/bigsky/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-20", "description": "Strymon BigSky: flash layout, boot, power-on keys, update and recovery"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/strymon/">Strymon</a> › <a href="/bigsky/">BigSky</a> › Boot and firmware · last changed 20 Dec 2026 (1522da5) · <a id="report" data-title="BigSky Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/bigsky/boot-and-firmware.md">GitHub</a> · <a href="/bigsky/boot-and-firmware/index.md">Markdown</a> · <a href="#pages">all BigSky pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="strymon-bigsky-boot-and-firmware">Strymon BigSky: boot and firmware</h1>
+<h2 id="firmware-images">Firmware images</h2>
+<p>Firmware is distributed as a SysEx file and installed over MIDI IN. Strymon issued these builds; all are still
+downloadable (sizes and SHA-256 in <a href="/bigsky/sources/">Sources</a>):</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Build</th>
+<th>Date</th>
+<th>What changed (from Strymon's release notes)</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="B1" href="#B1">B1</a></td>
+<td>1.11</td>
+<td>Oct 2013</td>
+<td>not in the release notes (the earliest file in Strymon's store)</td>
+<td><span class="t t-documented">documented</span> (the file)</td>
+</tr>
+<tr>
+<td><a class="rid" id="B2" href="#B2">B2</a></td>
+<td>1.15</td>
+<td>Feb 2014</td>
+<td>MIDI clock added; <strong>a level test added to the test mode</strong>; fixes to MIDI preset loading above 255, PARAM display text and the Tone and Mod CCs</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B3" href="#B3">B3</a></td>
+<td>1.19</td>
+<td>Jun 2014</td>
+<td>Reverse coefficient fix and minor fixes</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B4" href="#B4">B4</a></td>
+<td>1.23</td>
+<td>Feb 2015</td>
+<td>MultiSwitch support on EXP (TAP, BANK, PRESET modes); <code>MIDICL</code> global to turn off clock response; preset-name display fix</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B5" href="#B5">B5</a></td>
+<td>1.44</td>
+<td>Nov 2017</td>
+<td>MIDI clock per preset (<code>MIDI CL</code> moves from Globals to the preset parameters); MIDI Through gains THRU (the old ON becomes MERGE); Nixie 1.0 support; first-cycle clock count fix</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B6" href="#B6">B6</a></td>
+<td>1.49</td>
+<td>Mar 2019</td>
+<td>MultiSwitch Plus support (the current release)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<p>Dates and changes from Strymon's <a href="https://www.strymon.net/faq/bigsky-firmware-download-revision-release-notes/">release notes</a>; 1.11's date is its file's. The notes call 1.15 and 1.19 no longer available, but both files are still in Strymon's file store.</p>
+<h3 id="the-update-file-at-message-level">The update file at message level</h3>
+<p>Each file is a fixed recording of the boot-loader protocol (the opcodes are in
+<a href="/bigsky/midi-undocumented/">Undocumented MIDI</a>). For 1.49:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Messages</th>
+<th>What</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="W1" href="#W1">W1</a></td>
+<td>1 × <code>F0 00 01 55 12 03 1B F7</code></td>
+<td>private reset of the running pedal</td>
+<td><span class="t t-code">code</span> (the file)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W2" href="#W2">W2</a></td>
+<td>1,279 × <code>F0 00 01 55 42 11 F7</code></td>
+<td>enable recovery, repeated so that one lands in the boot loader's window after the reset whatever the sender's timing</td>
+<td><span class="t t-code">code</span> (the file); <span class="t t-inferred">inferred</span> (why so many)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W3" href="#W3">W3</a></td>
+<td>1,199 × 319 bytes, plus two of 23 bytes and one of 167 bytes, <code>F0 00 01 55 42 0C …</code></td>
+<td>firmware packets; byte 6 is <code>00</code> or <code>08</code></td>
+<td><span class="t t-code">code</span> (the file)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W4" href="#W4">W4</a></td>
+<td>1 × <code>F0 00 01 55 42 01 F7</code></td>
+<td>leave the boot loader</td>
+<td><span class="t t-code">code</span> (the file)</td>
+</tr>
+</tbody>
+</table>
+<p>1.11 has the same shape (2,423 messages). <strong>Not yet examined:</strong> how the 8-bit image is packed into 7-bit bytes,
+each packet's header and checksum, whether the image is encrypted, and what the unpacked image is (an Analog
+Devices SHARC boot stream would be the first guess; inferred, not checked).</p>
+<h2 id="boot-sequence">Boot sequence</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>At power-on</th>
+<th>What happens</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="P1" href="#P1">P1</a></td>
+<td>nothing held</td>
+<td>the last active bank is shown</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P2" href="#P2">P2</a></td>
+<td>A + C held, kept 5 s after start-up</td>
+<td><code>REINIT</code>: all 300 presets are replaced by the factory set (the first 100, repeated at 33B–66B and 66C–99C)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P3" href="#P3">P3</a></td>
+<td>TYPE encoder held</td>
+<td>all Globals go back to their defaults (<a href="https://www.strymon.net/faq/how-to-perform-a-factory-reset-on-timeline-and-mobius/">Strymon FAQ</a>)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P4" href="#P4">P4</a></td>
+<td>private reset (U8) then enable recovery (U14) within ~300 ms</td>
+<td>the pedal stays in its boot loader</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>A test mode exists</strong>: the 1.15 release notes say a level test was added to it. How it is entered is not documented and not known.</p>
+<h2 id="firmware-update">Firmware update</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>What</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="F1" href="#F1">F1</a></td>
+<td>Route</td>
+<td>MIDI IN (and OUT for the replies) from Strymon Update, or from any SysEx sender with no pause between messages: Strymon's own instructions name SysEx Librarian (macOS) and SendSX (Windows)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F2" href="#F2">F2</a></td>
+<td>Banks</td>
+<td>the boot loader keeps <strong>two firmware banks</strong>, reports each one's state (<code>02</code> = invalid) and can activate one and deactivate the other</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F3" href="#F3">F3</a></td>
+<td>Checks</td>
+<td>per packet: good / bad packet / failed; the status names include checksum errors and a checksum-good report</td>
+<td><span class="t t-code">code</span> (names)</td>
+</tr>
+<tr>
+<td><a class="rid" id="F4" href="#F4">F4</a></td>
+<td>Recovery</td>
+<td>the updater has a "recovery" path: enter the boot loader by reset + enable recovery even when the application doesn't answer</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F5" href="#F5">F5</a></td>
+<td>Same file everywhere</td>
+<td>1.49 from the update zip, from the file store and inside Strymon Update 2.0.4.8 are byte-identical</td>
+<td><span class="t t-inferred">inferred</span> (compared 20 Dec 2026)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="open-questions">Open questions</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
+<td>The packet format: packing, address, length, checksum; is the image encrypted?</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
+<td>What the 14-byte bank-information reply holds (version, size, checksum?)</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
+<td>Does a failed update fall back to the other bank by itself?</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q4" href="#Q4">Q4</a></td>
+<td>Which SHARC, and does its boot stream match the Analog Devices loader format?</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q5" href="#Q5">Q5</a></td>
+<td>How the test mode is entered (a power-on key, or a private command such as U9 boot option), and what its pages test</td>
+</tr>
+</tbody>
+</table><h2 id="pages">BigSky pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/bigsky/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/bigsky/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/bigsky/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/bigsky/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/bigsky/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/bigsky/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/bigsky/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>20 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

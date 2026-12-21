@@ -1,0 +1,179 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Behringer FCB1010: Boot and firmware · jamtronix wiki</title><meta name="description" content="Behringer FCB1010: flash layout, boot, power-on keys, update and recovery">
+<link rel="canonical" href="https://wiki.jamtronix.com/fcb1010/boot-and-firmware/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Behringer FCB1010: Boot and firmware", "url": "https://wiki.jamtronix.com/fcb1010/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-20", "description": "Behringer FCB1010: flash layout, boot, power-on keys, update and recovery"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/behringer/">Behringer</a> › <a href="/fcb1010/">FCB1010</a> › Boot and firmware · last changed 20 Dec 2026 (b571f2d) · <a id="report" data-title="FCB1010 Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/fcb1010/boot-and-firmware.md">GitHub</a> · <a href="/fcb1010/boot-and-firmware/index.md">Markdown</a> · <a href="#pages">all FCB1010 pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="behringer-fcb1010-boot-and-firmware">Behringer FCB1010: boot and firmware</h1>
+<h2 id="firmware-images">Firmware images</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Point</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="B1" href="#B1">B1</a></td>
+<td>The firmware is in a one-time-programmable PROM in a socket, outside the MCU; an update means fitting a new chip</td>
+<td><span class="t t-reported">reported</span> (<a href="https://www.fcb1010.eu/">fcb1010.eu FAQ</a>); <span class="t t-documented">documented</span> (Behringer's chip-upgrade instructions for UnO)</td>
+</tr>
+<tr>
+<td><a class="rid" id="B2" href="#B2">B2</a></td>
+<td>Behringer's own versions: the manual says versions <strong>1.4 and later</strong> calibrate the pedals directly by 1+5 at power-on, so older versions exist. No list of versions was found</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B3" href="#B3">B3</a></td>
+<td>No stock image is published that we could find (searched 20 Dec 2026)</td>
+<td><span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B4" href="#B4">B4</a></td>
+<td><strong>Replacement firmwares</strong>, each sold as a programmed PROM: <a href="https://www.fcb1010.eu/uno.html">UnO, UnO2, UnO4Kemper and FCB-505</a> (UnO since 2006; UnO2 is registered online to one unit and shows <code>-lic</code> until then) and <a href="https://sites.google.com/a/eurekasound.com/www/eurekaprom">EurekaPROM</a> (revisions 1.1–3.2, 2011–2016)</td>
+<td><span class="t t-reported">reported</span>; <span class="t t-documented">documented</span> (UnO2 manual)</td>
+</tr>
+<tr>
+<td><a class="rid" id="B5" href="#B5">B5</a></td>
+<td>A from-scratch firmware project, <a href="https://github.com/jspyve/FCB1010-lib">jspyve/FCB1010-lib</a> (2019, public domain, unfinished), builds with SDCC. For development its author replaced the MCU with an AT89C51RD2 programmed over its serial bootloader, after an EPROM emulator proved less reliable</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="boot-sequence">Boot sequence</h2>
+<p>Power-on key combinations, stock firmware (all documented in Behringer's manual unless tagged otherwise). The
+switches are held while switching on, for about 2.5 s where stated.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Held at power-on</th>
+<th>What happens</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="K1" href="#K1">K1</a></td>
+<td>none</td>
+<td>normal start: the last bank and preset</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K2" href="#K2">K2</a></td>
+<td>DOWN (about 2.5 s)</td>
+<td>global configuration (DIRECT SELECT, MIDI FUNCTION and CONFIG pages)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K3" href="#K3">K3</a></td>
+<td>1+3</td>
+<td><strong>self-test</strong>: all LEDs light; each switch, UP and DOWN included, is pressed to turn its LED off; the relays click four times; the display shows <code>A1</code> if MIDI OUT is looped to MIDI IN, <code>F1</code> if not; DOWN then leads into pedal calibration</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K4" href="#K4">K4</a></td>
+<td>1+5</td>
+<td>pedal calibration directly (versions 1.4 and later): pedal A up, down, then pedal B up, down, each confirmed with UP</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K5" href="#K5">K5</a></td>
+<td>1+6, 1+7 or 1+8 (about 2.5 s)</td>
+<td><strong>factory reset</strong>: all presets overwritten with one of three default sets (1+6 for V-AMP products, 1+7 for Behringer guitar amps, 1+8 for BASS V-AMP); the display counts down <code>09</code> to <code>00</code> with flashing points</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K6" href="#K6">K6</a></td>
+<td>1+9 (UnO only)</td>
+<td>initialises UnO's extended memory, needed once after fitting the UnO chip; countdown 9 to 0</td>
+<td><span class="t t-documented">documented</span> (UnO 1.0.4 guide)</td>
+</tr>
+</tbody>
+</table>
+<p>Pedal calibration by 1+5 also cleared the global settings on every Behringer firmware and on UnO up to 1.0.2.f;
+UnO 1.0.3 stopped that (<span class="t t-reported">reported</span>, <a href="https://www.fcb1010.eu/downloads/uno_changelog.txt">UnO changelog</a>). A forum
+post mentions a "factory mode" entered by held switches without naming them
+(<a href="https://community.cantabilesoftware.com/t/behringer-fcb1010-improved-rom/4185">Cantabile forum</a>); it is probably
+one of K3–K5 (<span class="t t-inferred">inferred</span>).</p>
+<h2 id="firmware-update">Firmware update</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Point</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="U1" href="#U1">U1</a></td>
+<td>No update over MIDI: the program is in a one-time PROM; an update is a chip swap with the unit open (note the chip's orientation)</td>
+<td><span class="t t-reported">reported</span> (<a href="https://www.fcb1010.eu/">fcb1010.eu</a>; <a href="https://el34world.com/Misc/Music/FCB_1.htm">el34world</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="U2" href="#U2">U2</a></td>
+<td>Recovery from a bad chip is fitting another chip; there is nothing to brick in the MCU (its program is external)</td>
+<td><span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U3" href="#U3">U3</a></td>
+<td>Presets are kept across a chip swap (they are in the EEPROM), but UnO asks for a dump first and then needs K6</td>
+<td><span class="t t-documented">documented</span> (UnO 1.0.4 guide)</td>
+</tr>
+<tr>
+<td><a class="rid" id="U4" href="#U4">U4</a></td>
+<td>A custom firmware is plainly possible: five independent ones exist (B4, B5). Each build costs a PROM, unless the MCU is swapped for a flash-based 8051 as <a href="https://github.com/jspyve/FCB1010-lib">jspyve/FCB1010-lib</a> did</td>
+<td><span class="t t-reported">reported</span>; <span class="t t-inferred">inferred</span> (the cost)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="open-questions">Open questions</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
+<td>The stock PROM's part number and size (an online listing for a "2.50.1E" chip names a 27C256 or 27C512; unchecked), and how much of it is used</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
+<td>Behringer's version history: which versions exist, and what 1.4 changed besides direct calibration</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
+<td>Where the version is shown, if anywhere (the manual describes no version display)</td>
+</tr>
+</tbody>
+</table><h2 id="pages">FCB1010 pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/fcb1010/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/fcb1010/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/fcb1010/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/fcb1010/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/fcb1010/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/fcb1010/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/fcb1010/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>20 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

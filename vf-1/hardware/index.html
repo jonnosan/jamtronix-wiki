@@ -1,0 +1,206 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BOSS (Roland) VF-1: Hardware · jamtronix wiki</title><meta name="description" content="BOSS (Roland) VF-1: specifications, chips, memory map">
+<link rel="canonical" href="https://wiki.jamtronix.com/vf-1/hardware/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "BOSS (Roland) VF-1: Hardware", "url": "https://wiki.jamtronix.com/vf-1/hardware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-18", "description": "BOSS (Roland) VF-1: specifications, chips, memory map"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/boss-roland/">BOSS (Roland)</a> › <a href="/vf-1/">VF-1</a> › Hardware · last changed 18 Dec 2026 (25084fe) · <a id="report" data-title="VF-1 Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/vf-1/hardware.md">GitHub</a> · <a href="/vf-1/hardware/index.md">Markdown</a> · <a href="#pages">all VF-1 pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="boss-vf-1-hardware">BOSS VF-1: hardware</h1>
+<p>No schematic, service manual or board photograph was available, and no chip has been identified. The specifications
+below are BOSS's; the rest is what follows from them and from owners' reports.</p>
+<h2 id="specifications">Specifications</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="H1" href="#H1">H1</a></td>
+<td>Type</td>
+<td>24-bit multiple effects processor with COSM modelling; half-rack (a rack adaptor was an option); made in Japan</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H2" href="#H2">H2</a></td>
+<td>Processing</td>
+<td>a custom DSP, high-speed in BOSS's words; no part number given anywhere. BOSS's marketing gives 30-bit internal processing</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H3" href="#H3">H3</a></td>
+<td>Program</td>
+<td>system software in rewritable flash, updated over MIDI (see <a href="/vf-1/boot-and-firmware/">Boot and firmware</a>); an update carries 15 pieces of 64 KiB, so the flash holds at least 960 KiB, probably 1 MiB</td>
+<td><span class="t t-documented">documented</span> (MIDI update); <span class="t t-code">code</span> (the pieces); <span class="t t-inferred">inferred</span> (the size)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H4" href="#H4">H4</a></td>
+<td>A/D</td>
+<td>24-bit, 64 times oversampling, delta-sigma</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H5" href="#H5">H5</a></td>
+<td>D/A</td>
+<td>24-bit, 128 times oversampling, delta-sigma</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H6" href="#H6">H6</a></td>
+<td>Sample rate</td>
+<td>44.1 kHz</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H7" href="#H7">H7</a></td>
+<td>Memory</td>
+<td>404 patches since 1.10: 202 user (UA, UB) and 202 preset (PA, PB), 101 a bank; 400 (100 a bank) in 1.00</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H8" href="#H8">H8</a></td>
+<td>Algorithms</td>
+<td>36 in 1.00; Speaker Modeling added as the 37th</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H9" href="#H9">H9</a></td>
+<td>Inputs</td>
+<td>front GUITAR (Hi-Z), 1 MΩ, −20 dBm; rear INPUT L (MONO) and R, 20 kΩ, −20 or +4 dBm. A plug in the front jack cuts off the rear L input; R stays live</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-reported">reported</span> (<a href="https://synth-diy.org/yg-archives2/group/BOSSVF1/thread/242/">owners' group thread 242</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H10" href="#H10">H10</a></td>
+<td>Outputs</td>
+<td>OUTPUT L (MONO) and R, 1 kΩ, −20 or +4 dBm; one rear LEVEL switch sets the input and output level together</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H11" href="#H11">H11</a></td>
+<td>Digital output</td>
+<td>coaxial (RCA), S/PDIF to EIAJ CP-1201, 75 Ω; output only, no digital input</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H12" href="#H12">H12</a></td>
+<td>Dynamic range</td>
+<td>97 dB or more (IHF-A)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H13" href="#H13">H13</a></td>
+<td>Display</td>
+<td>backlit graphic LCD with a level meter; no LEDs</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H14" href="#H14">H14</a></td>
+<td>Controls</td>
+<td>six buttons, one push-turn encoder (NUMBER/VALUE with EFFECTS/ENTER), and a concentric input-level knob whose push is the power switch (see <a href="/vf-1/menu-map/">Menu map</a>)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H15" href="#H15">H15</a></td>
+<td>MIDI</td>
+<td>IN and OUT (no THRU)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H16" href="#H16">H16</a></td>
+<td>Pedal jacks</td>
+<td>EXP PEDAL/CTL 1,2: an expression pedal, or one or two footswitches (two with a split cable)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H17" href="#H17">H17</a></td>
+<td>Power</td>
+<td>14 V AC adaptor (BRC-120 / 230 / 240), 800 mA; the same adaptor as the GT-6 and GR-33. After switch-on a protection circuit keeps the output muted for a few seconds</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-reported">reported</span> (<a href="https://synth-diy.org/yg-archives2/group/BOSSVF1/thread/977/">owners' group thread 977</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H18" href="#H18">H18</a></td>
+<td>Size, weight</td>
+<td>218 × 248 × 44 mm (W × D × H), 1.4 kg</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H19" href="#H19">H19</a></td>
+<td>Backup battery</td>
+<td>inside, keeping memory; its type is quoted from a BOSS FAQ as CR3232, probably a slip for CR2032</td>
+<td><span class="t t-reported">reported</span> (<a href="https://synth-diy.org/yg-archives2/group/BOSSVF1/thread/1013/">owners' group thread 1013</a>); <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H20" href="#H20">H20</a></td>
+<td>Construction</td>
+<td>one large board with the jacks mounted on it</td>
+<td><span class="t t-reported">reported</span> (<a href="https://synth-diy.org/yg-archives2/group/BOSSVF1/thread/242/">owners' group thread 242</a>)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="chips">Chips</h2>
+<p><strong>None identified.</strong> No CPU, DSP, flash, RAM or converter part number appears in any BOSS document, review, owners'
+post or listing found. Service documentation is listed by third-party sites but was not obtained, and BOSS does not
+supply it to the public [reported].</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Part</th>
+<th>Role</th>
+<th>Address</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="C1" href="#C1">C1</a></td>
+<td>not identified</td>
+<td>the custom DSP</td>
+<td>not known</td>
+<td><span class="t t-documented">documented</span> (that it exists)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C2" href="#C2">C2</a></td>
+<td>not identified</td>
+<td>flash memory with the system software</td>
+<td>not known</td>
+<td><span class="t t-inferred">inferred</span> (from the MIDI update)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="memory-map">Memory map</h2>
+<p><strong>Not known.</strong> The firmware has not been read and no schematic was available. The only addresses known are SysEx
+addresses: the user-data map in <a href="/vf-1/midi-documented/">Documented MIDI</a> and the update window <code>10 00 00 00</code> …
+<code>10 07 7E 00</code> in <a href="/vf-1/boot-and-firmware/">Boot and firmware</a>. Neither says where anything sits on the CPU's bus.</p>
+<p>Owners' reports bear on the hardware: Roland service treated a failed update (a flash checksum error that no longer
+let the unit start its update mode) as a main-board replacement [reported (<a href="https://synth-diy.org/yg-archives2/group/BOSSVF1/thread/1148/">owners' group thread 1148</a>)].</p>
+<h2 id="sources">Sources</h2>
+<p>The owner's manual's specifications and the Speaker Modeling leaflet; BOSS's product page; owners' reports. Details in
+<a href="/vf-1/sources/">Sources</a>.</p><h2 id="pages">VF-1 pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/vf-1/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/vf-1/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/vf-1/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/vf-1/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/vf-1/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/vf-1/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/vf-1/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>18 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

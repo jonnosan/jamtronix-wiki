@@ -1,0 +1,396 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Korg volca bass and volca beats: File formats · jamtronix wiki</title><meta name="description" content="Korg volca bass and volca beats: files and data the device stores or exchanges">
+<link rel="canonical" href="https://wiki.jamtronix.com/volca/file-formats/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Korg volca bass and volca beats: File formats", "url": "https://wiki.jamtronix.com/volca/file-formats/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-16", "description": "Korg volca bass and volca beats: files and data the device stores or exchanges"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/korg/">Korg</a> › <a href="/volca/">volca bass and volca beats</a> › File formats · last changed 16 Dec 2026 (a02f089) · <a id="report" data-title="volca bass and volca beats File formats" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/volca/file-formats.md">GitHub</a> · <a href="/volca/file-formats/index.md">Markdown</a> · <a href="#pages">all volca bass and volca beats pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="korg-volca-bass-and-volca-beats-file-and-filesystem-formats">Korg volca bass and volca beats: file and filesystem formats</h1>
+<p>Neither model has removable media. The stored user data is the <strong>pattern</strong> (eight memories and a working copy)
+and one <strong>global-settings record</strong>. Patterns travel over MIDI as described in
+<a href="/volca/midi-undocumented/">Undocumented MIDI</a>; the same bytes are what sits in RAM and in flash.</p>
+<p>All of it is read from the firmware. The bass layout was checked against the eight factory patterns in the bass
+image: all 146 sounding steps decode to notes between A0 and C6 and the patterns read as music, where shifted
+layouts do not. The beats image holds no factory patterns, so its layout rests on the code and on running the
+firmware's own init, write, select and dump routines in a CPU emulator. Neither has been tried on a unit.</p>
+<h2 id="storage">Storage</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>volca bass</th>
+<th>volca beats</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="F1" href="#F1">F1</a></td>
+<td>Pattern size</td>
+<td>256 bytes</td>
+<td>512 bytes</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F2" href="#F2">F2</a></td>
+<td>Memories in RAM</td>
+<td>8, at <code>0x200012b4</code></td>
+<td>8, at <code>0x200005f8</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F3" href="#F3">F3</a></td>
+<td>Working pattern (played and edited in place)</td>
+<td><code>0x20001ab4</code></td>
+<td><code>0x20000000</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F4" href="#F4">F4</a></td>
+<td>Flash</td>
+<td>append journal from <code>0x10000</code>, one 256-byte page per pattern; the newest page for a memory wins</td>
+<td>append journal <code>0x8000</code>–<code>0xFFFF</code>, two pages per pattern</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F5" href="#F5">F5</a></td>
+<td>When flash is written</td>
+<td>only in the power-off sequence</td>
+<td>the same</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F6" href="#F6">F6</a></td>
+<td>Factory patterns</td>
+<td>eight, in the application image at <code>0xAF48</code></td>
+<td>in a second flash bank, in no update file</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>At power-on each memory is filled from its newest valid journal record, else its factory pattern, else a blank
+pattern. A journal record is valid only with the magic, the product word, the tail and a slot byte below 8.</p>
+<h2 id="formats">Formats</h2>
+<p>Multi-byte values are little-endian. In every step bitmap <strong>bit 0 is step 1</strong>.</p>
+<h3 id="volca-bass-pattern-256-bytes">volca bass pattern (256 bytes)</h3>
+<p><code>B</code> = <code>0x10 + 0x40 × q</code> for sequence q = 0, 1, 2 (VCO 1, 2, 3). <code>s</code> = step 0–15.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Offset</th>
+<th>Size</th>
+<th>Field</th>
+<th>Encoding</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="F7" href="#F7">F7</a></td>
+<td><code>0x00</code></td>
+<td>4</td>
+<td>magic</td>
+<td><code>53 45 01 00</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F8" href="#F8">F8</a></td>
+<td><code>0x04</code></td>
+<td>2</td>
+<td>product word</td>
+<td><code>B2 2F</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F9" href="#F9">F9</a></td>
+<td><code>0x06</code></td>
+<td>1</td>
+<td>slot byte</td>
+<td>written by the unit: <code>FF</code> in the working pattern, the memory number in a flash page</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F10" href="#F10">F10</a></td>
+<td><code>0x07</code></td>
+<td>1</td>
+<td>VCO group</td>
+<td>0 = three separate sequences; 1 = VCO 1 and 2 play sequence 1, VCO 3 its own; 2 = all three play sequence 1</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F11" href="#F11">F11</a></td>
+<td><code>0x08</code></td>
+<td>8</td>
+<td>unused</td>
+<td><code>FF</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F12" href="#F12">F12</a></td>
+<td><code>B+0x00</code></td>
+<td>2</td>
+<td>step-on bitmap</td>
+<td>bit set = the step sounds</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F13" href="#F13">F13</a></td>
+<td><code>B+0x02</code></td>
+<td>2</td>
+<td>active-step bitmap</td>
+<td>bit set = the step is in the loop; 0 plays all sixteen</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F14" href="#F14">F14</a></td>
+<td><code>B+0x04</code></td>
+<td>2</td>
+<td>slide bitmap</td>
+<td>bit set = the step is held for its full length and the next sounding step is not re-triggered</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F15" href="#F15">F15</a></td>
+<td><code>B+0x06</code></td>
+<td>10</td>
+<td>unused</td>
+<td><code>FF</code> in a blank pattern (factory patterns hold <code>FF 24</code> pairs here in unplayed sequences)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F16" href="#F16">F16</a></td>
+<td><code>B+0x10+3s</code></td>
+<td>1</td>
+<td>note</td>
+<td>MIDI note number; <code>FF</code> = nothing recorded, a rest whatever F12 says</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F17" href="#F17">F17</a></td>
+<td><code>B+0x11+3s</code></td>
+<td>1</td>
+<td>slide time</td>
+<td>0–72 (36 until a CC 5 has been received). Only zero / non-zero acts, and on the step being slid into</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F18" href="#F18">F18</a></td>
+<td><code>B+0x12+3s</code></td>
+<td>1</td>
+<td>key-LED index</td>
+<td>0–15: which keyboard key lights, 0 = leftmost. Display only</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F19" href="#F19">F19</a></td>
+<td><code>0xD0+s</code></td>
+<td>1</td>
+<td>velocity, one row shared by the three sequences</td>
+<td>1–127; <code>FF</code> plays as 127. Panel keys record 127</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F20" href="#F20">F20</a></td>
+<td><code>0xE0</code></td>
+<td>28</td>
+<td>unused</td>
+<td><code>FF</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F21" href="#F21">F21</a></td>
+<td><code>0xFC</code></td>
+<td>4</td>
+<td>magic again</td>
+<td><code>53 45 01 00</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>4 + 2 + 1 + 1 + 8 + 3 × 64 + 16 + 28 + 4 = 256.</p>
+<ul>
+<li>A step sounds only if its note is not <code>FF</code> and its step-on bit is set.</li>
+<li>In group 1 or 2 the grouped VCOs play the leader's block; their own blocks are kept but not played.</li>
+<li>A slide bit on a step that does not sound does nothing.</li>
+<li>Not in the pattern: tempo, octave, knob positions, VCO mutes, gate time, and the FUNC settings (LFO target and
+  wave, VCO waveforms, sustain, amp EG), which are a RAM word set to the same value at every power-on.</li>
+<li>A writer should send F7, F8 and F21 exactly, F9 = <code>FF</code>, F10 in 0–2, unused bytes <code>FF</code>, non-zero active
+  bitmaps, and for each sounding step a note, slide time <code>24</code> (36) and key index <code>(note − 21) mod 12</code>; velocity <code>7F</code>.</li>
+</ul>
+<p><a href="https://github.com/labestiaroot/vbassreworkd">REWORKD</a>, a custom-firmware project for the bass, publishes a
+partial struct for this pattern. Against the code its magic, product word, slot byte and velocity row are right;
+it marks <code>0x07</code> reserved, starts the parts at <code>0x08</code> and takes the step-on word for the active-step mask.</p>
+<h3 id="volca-beats-pattern-512-bytes">volca beats pattern (512 bytes)</h3>
+<p>Parts 0–9 = kick, snare, lo tom, hi tom, closed hat, open hat, clap, claves, agogo, crash.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Offset</th>
+<th>Size</th>
+<th>Field</th>
+<th>Encoding</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="F22" href="#F22">F22</a></td>
+<td><code>0x000</code></td>
+<td>4</td>
+<td>magic</td>
+<td><code>53 45 01 00</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F23" href="#F23">F23</a></td>
+<td><code>0x004</code></td>
+<td>2</td>
+<td>product word</td>
+<td><code>A8 2F</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F24" href="#F24">F24</a></td>
+<td><code>0x006</code></td>
+<td>1</td>
+<td>slot byte</td>
+<td>as F9</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F25" href="#F25">F25</a></td>
+<td><code>0x007</code></td>
+<td>1</td>
+<td>flags</td>
+<td>bit 0 = stutter motion on; bit 1 = PCM-speed motion on; bit 2 = global stutter (the stutter knobs act on all parts)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F26" href="#F26">F26</a></td>
+<td><code>0x008</code></td>
+<td>4</td>
+<td>stored PCM speed: clap, claves, agogo, crash</td>
+<td><code>00</code>–<code>FE</code>; <code>FF</code> = none stored</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F27" href="#F27">F27</a></td>
+<td><code>0x00C</code></td>
+<td>160</td>
+<td>step bytes, <code>0x0C + part × 16 + step</code></td>
+<td>bit 7 = step on; bits 0–6 = stutter time recorded on the step, <code>7F</code> = none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F28" href="#F28">F28</a></td>
+<td><code>0x0AC</code></td>
+<td>80</td>
+<td>stutter depth nibbles, <code>0xAC + part × 8 + step ÷ 2</code></td>
+<td>even step index in the low nibble, odd in the high; 0–14, with <code>F</code> the filler the firmware writes. Read only when the step's stutter time is not <code>7F</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F29" href="#F29">F29</a></td>
+<td><code>0x0FC</code></td>
+<td>256</td>
+<td>PCM-speed motion, <code>0xFC + lane × 64 + step × 4 + point</code>; lanes = clap, claves, agogo, crash</td>
+<td>four points per step, at ticks 0, 24, 48 and 72 of a 72-tick step, <code>00</code>–<code>FE</code>, linear between. Point 0 = <code>FF</code> means no motion on the step</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F30" href="#F30">F30</a></td>
+<td><code>0x1FC</code></td>
+<td>2</td>
+<td>active-step bitmap</td>
+<td>bit set = the step is in the loop; 0 plays all sixteen</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F31" href="#F31">F31</a></td>
+<td><code>0x1FE</code></td>
+<td>2</td>
+<td>end marker</td>
+<td><code>AA 55</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>4 + 2 + 1 + 1 + 4 + 160 + 80 + 256 + 2 + 2 = 512.</p>
+<ul>
+<li>A block whose last two bytes are <code>01 00</code> is treated as an older layout: on select the unit overwrites the last
+  four bytes with all-steps-active and the end marker. <code>01 00</code> is how the bass's closing magic ends, so the older
+  layout most likely closed with the magic. (<span class="t t-code">code</span>; the identification is <span class="t t-inferred">inferred</span>) Beats 1.02 and 1.03 behave the
+  same way.</li>
+<li>Stutter time t is a repeat period in ticks: t + 3 up to 106, steeper above. Stutter depth indexes a 16-entry
+  table of per-repeat level multipliers. PCM speed is a three-segment curve; <code>80</code> is taken as normal speed
+  (<span class="t t-inferred">inferred</span>).</li>
+<li>Not in the pattern: tempo, part levels, mutes, step jump, the analogue voice knobs.</li>
+<li>A writer should send F22, F23 and F31 exactly, F24 = <code>FF</code>, stutter time <code>7F</code> and motion <code>FF FF FF FF</code> where
+  there is none, and F30 = <code>FF FF</code>.</li>
+<li>The blank pattern the firmware builds has kick on steps 1, 5, 9 and 13 and nothing else.</li>
+</ul>
+<h3 id="global-settings-record-flash-only">Global-settings record (flash only)</h3>
+<p>One 256-byte journal page, the same on both models (bass: code; beats: inferred from the same default and scan).</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Offset</th>
+<th>Field</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="F32" href="#F32">F32</a></td>
+<td><code>0x00</code>, <code>0xFC</code></td>
+<td><code>47 4C 4F 42</code> ("GLOB")</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F33" href="#F33">F33</a></td>
+<td><code>0x08</code></td>
+<td>u16 flags, bit n−1 = the LED of step n in the power-on global editor: auto power-off, battery type, sync-out polarity, sync-in polarity, tempo range, MIDI clock source, MIDI short-message receive, sync unit. Default <code>0x61</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F34" href="#F34">F34</a></td>
+<td><code>0x0A</code></td>
+<td>MIDI channel − 1</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>This record is in no MIDI message.</p>
+<h3 id="what-is-not-yet-decoded">What is not yet decoded</h3>
+<ul>
+<li>The purpose of the bytes the bass firmware never accesses (F11, F15, F20), and of the <code>01 00</code> after <code>53 45</code> in
+  the magic.</li>
+<li>The volca beats factory patterns: not in any update file, so they need a dump from a unit.</li>
+</ul><h2 id="pages">volca bass and volca beats pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/volca/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/volca/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>16 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/volca/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/volca/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>16 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/volca/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><b>File formats</b></td><td>files and data the device stores or exchanges</td><td>16 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/volca/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/volca/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/volca/volca-fm/">Korg volca fm (original)</a></td><td>a page of its own</td><td>20 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

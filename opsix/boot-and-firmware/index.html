@@ -1,0 +1,240 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Korg opsix: Boot and firmware · jamtronix wiki</title><meta name="description" content="Korg opsix: flash layout, boot, power-on keys, update and recovery">
+<link rel="canonical" href="https://wiki.jamtronix.com/opsix/boot-and-firmware/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Korg opsix: Boot and firmware", "url": "https://wiki.jamtronix.com/opsix/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "Korg opsix: flash layout, boot, power-on keys, update and recovery"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/korg/">Korg</a> › <a href="/opsix/">opsix</a> › Boot and firmware · last changed 17 Dec 2026 (6c283e5) · <a id="report" data-title="opsix Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/opsix/boot-and-firmware.md">GitHub</a> · <a href="/opsix/boot-and-firmware/index.md">Markdown</a> · <a href="#pages">all opsix pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="korg-opsix-boot-and-firmware">Korg opsix: boot and firmware</h1>
+<p>From Korg's OS 3.1.2 update file and the code in it. <strong>Nothing here has been tried on a unit</strong>, including the key
+combinations.</p>
+<h2 id="firmware-images">Firmware images</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="F1" href="#F1">F1</a></td>
+<td>Distribution</td>
+<td>Korg's System Updater fetches a product list, <code>https://systemupdater.korg.app/ProductVersionInfo.xml</code>, naming each product's current OS, its CPU module (<code>cm3</code> / <code>cm4</code>) and the zip's URL. The files are plain public downloads</td>
+<td><span class="t t-code">code</span> (the updater); the list fetched</td>
+</tr>
+<tr>
+<td><a class="rid" id="F2" href="#F2">F2</a></td>
+<td>Update file</td>
+<td>a zip of <code>install.info</code> (version, a time estimate, an <strong>md5 per file</strong>), <code>.versioninfo.xml</code> (product, version, architecture) and <code>rootfs.tgz</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F3" href="#F3">F3</a></td>
+<td><code>rootfs.tgz</code></td>
+<td>an <strong>overlay</strong> unpacked over the installed system, not a whole root file system: the synth program, its data and waveforms, the three panel MCU images with their own md5 list, the USB gadget scripts, kernel modules, <code>e2fsck</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F4" href="#F4">F4</a></td>
+<td>Panel MCU images</td>
+<td>Cortex-M images at <code>0x08000000</code> (key scanner 18,776 bytes, panel 0 62,280, panel 1 19,568). Panel 0 checks for the ASCII marker <code>KORG</code> at its first and last words and halts if either is missing</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>The synth's <strong>sound-file formats</strong> (<code>.op6All</code>, <code>.op6lib</code>, <code>.op6favs</code>) and the factory sound bundle are in <a href="/opsix/file-formats/">File formats</a>.</p>
+<h2 id="boot-sequence">Boot sequence</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Step</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="B1" href="#B1">B1</a></td>
+<td>Linux starts; a start-up script checks and mounts <code>mmcblk0p3</code> at <code>/Korg</code> and binds <code>/Korg/Updater</code> to <code>/Updater</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B2" href="#B2">B2</a></td>
+<td>The USB gadget is built: MIDI and NCM functions, port names from the hostname</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B3" href="#B3">B3</a></td>
+<td><code>Operator6</code> queries the MCUs: each reports status and version, and <strong>panel 0 reports a start-up mode</strong>. If a version check fails, or <code>/usr/Korg/firmware/UpdateMCUs</code> exists, or <code>--flash-firmware</code> is given, the MCUs are reflashed from the images in the OS</td>
+<td><span class="t t-code">code</span> (<code>0x004e8b40</code>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="B4" href="#B4">B4</a></td>
+<td>The mode decides the start: 0 normal; 1 Factory Test; 2 KIS Test; 3 Service Validation; 4 Factory Reset; 5 OLED Test (the synth program adds no test pages); 6 USB Boot Mode (if the program is running in mode 6, it restarts panel 0 and starts normally)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="power-on-key-combinations">Power-on key combinations</h3>
+<p>Panel 0 scans its key matrix once at power-on and compares the keys held with fixed sets, in this order. A key is
+named by its matrix position, <code>(row &lt;&lt; 4) | column</code> (rows 0–7, five return lines, active low). The
+synth program's own table (<code>0x00e2a9d0</code>) maps each position to a button: <code>00</code> PAGE &lt;, <code>03</code> OP SELECT +, <code>23</code> WRITE, <code>24</code> SHIFT,
+<code>31</code> SEQUENCER/FAVORITES, <code>33</code> REC, <code>40</code> DUP., <code>41</code>–<code>43</code> STEP 1–3. Read from the code, not tried; SHIFT + WRITE agrees with the
+manual.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Keys held (matrix positions)</th>
+<th>Mode</th>
+<th>Result</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="K1" href="#K1">K1</a></td>
+<td><code>33</code> + <code>40</code> + <code>31</code> (REC + DUP. + SEQUENCER/FAVORITES)</td>
+<td>6</td>
+<td><strong>USB Boot Mode</strong>: panel 0 first drives a GPIO line high (port F pin 5, by the clock-enable bit it sets), very likely the CM3's USB-boot select</td>
+<td><span class="t t-code">code</span>; the pin's purpose <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K2" href="#K2">K2</a></td>
+<td><code>33</code> + <code>40</code> + <code>41</code> (REC + DUP. + STEP 1)</td>
+<td>1</td>
+<td><strong>Factory Test</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K3" href="#K3">K3</a></td>
+<td><code>33</code> + <code>40</code> + <code>42</code> (REC + DUP. + STEP 2)</td>
+<td>2</td>
+<td><strong>KIS Test</strong>, a separate four-page test; the only mode that accepts the <code>03 11</code> / <code>07</code> test SysEx</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K4" href="#K4">K4</a></td>
+<td><code>33</code> + <code>40</code> + <code>43</code> (REC + DUP. + STEP 3)</td>
+<td>3</td>
+<td><strong>Service Validation</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K5" href="#K5">K5</a></td>
+<td><code>00</code> + <code>03</code> (PAGE &lt; + OP SELECT +)</td>
+<td>5</td>
+<td><strong>OLED Test</strong>: panel 0 writes the text on the display; the synth program adds no test pages</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K6" href="#K6">K6</a></td>
+<td><code>24</code> + <code>23</code> (SHIFT + WRITE)</td>
+<td>4</td>
+<td><strong>Factory Reset</strong>, as in the owner's manual: Preset, Global or All, with a question before it acts</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K7" href="#K7">K7</a></td>
+<td><code>24</code> alone (SHIFT)</td>
+<td>0</td>
+<td>normal start, with a flag set in panel 0 (meaning not read)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>Factory Test steps through: entry, all LEDs, switches and LEDs, knobs, rotary encoder, calibration, OLED, pedal, keyboard,
+end. Service Validation: entry, MIDI loop-back, all LEDs, switches and LEDs, knobs, rotary encoder, wheels, OLED, pedal,
+keyboard, aftertouch, audio. Pages for parts a model lacks are left out [code]. Separately, four <strong>UTILITY</strong> pages
+(Diagnostics, Test Signal, Stats, Build Info) open from the home page by holding both PAGE buttons and pressing ALGO
+[code]; <a href="/opsix/menu-map/">Menu map</a> has them all.</p>
+<h2 id="firmware-update">Firmware update</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="U1" href="#U1">U1</a></td>
+<td>Normal path</td>
+<td>Korg System Updater over the USB network (TCP 50000/50001, Bonjour); the API has <code>FileSystemService.StartSystemUpdate(updater_path)</code>, and the update is staged in <code>/Updater</code> (transfer by <code>WriteFile</code> inferred)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U2" href="#U2">U2</a></td>
+<td>Checks</td>
+<td>md5 per file in <code>install.info</code>; <strong>no signature</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U3" href="#U3">U3</a></td>
+<td>Recovery</td>
+<td><strong>USB Boot Mode</strong> (K1): the CM3's own USB boot, through Korg's USB Boot Utility; the unit appears as a USB storage device holding part of its eMMC</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U4" href="#U4">U4</a></td>
+<td>MCUs</td>
+<td>reflashed by the synth program from the images in the OS (B3)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="open-questions">Open questions</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
+<td>What the flag set by K7 (SHIFT held alone) does</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
+<td>The base system (kernel, device tree, whether an SSH server runs): not in the OS update, only in the USB Boot Utility's image</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q4" href="#Q4">Q4</a></td>
+<td>The Pi ↔ panel protocol, and which controller is on which UART or SPI bus</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q5" href="#Q5">Q5</a></td>
+<td>The body types of <code>.op6lib</code> and <code>.op6favs</code>, and the arpeggiator's unknown field</td>
+</tr>
+</tbody>
+</table><h2 id="pages">opsix pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/opsix/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/opsix/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/opsix/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>16 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/opsix/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>16 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/opsix/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>16 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/opsix/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/opsix/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>16 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

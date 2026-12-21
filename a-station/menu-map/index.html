@@ -1,0 +1,2215 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Novation A-Station: Menu map · jamtronix wiki</title><meta name="description" content="Novation A-Station: every panel state and the moves between them">
+<link rel="canonical" href="https://wiki.jamtronix.com/a-station/menu-map/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Novation A-Station: Menu map", "url": "https://wiki.jamtronix.com/a-station/menu-map/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "Novation A-Station: every panel state and the moves between them"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/novation/">Novation</a> › <a href="/a-station/">A-Station</a> › Menu map · last changed 17 Dec 2026 (4b19adc) · <a id="report" data-title="A-Station Menu map" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/a-station/menu-map.md">GitHub</a> · <a href="/a-station/menu-map/index.md">Markdown</a> · <a href="/data/a-station/menu-map.json">menu map JSON</a> · <a href="#pages">all A-Station pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="novation-a-station-menu-map">Novation A-Station: menu map</h1>
+<p>How to get to every page and mode of an A-Station running <strong>OS 2.1.02</strong>. Page names, page order, the values shown
+and what every key does in every mode were read from the firmware, and compared with the user guide (written for
+OS 1.1) and the OS 2.1.02 notes. The map is complete for the running OS and the two power-on procedures. Almost
+nothing of it has been tried on a unit; the few rows that have are tagged measured.</p>
+<p><strong>The FUNCTION switch decides what the keypad is</strong>: at NORMAL it selects programs, at SHIFT it opens ten menus, 84
+pages in all. MODE SELECT steps through the five modes. The format is explained in
+<a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md">the template</a>; <code>python3 menumap.py route a-station STATE</code> prints a route.</p>
+<h2 id="panel">Panel</h2>
+<p>The display has two seven-segment characters, each with a dot. Beside it, from the top, are five mode LEDs: PROGRAM,
+MIDI RX CH, MIDI TX CH, UTILITY, SAVE. Nothing on the panel can be pressed over MIDI; "Remote" is what does the same
+job.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Control</th>
+<th>What it does</th>
+<th>Remote</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="C1" href="#C1">C1</a></td>
+<td>FUNCTION</td>
+<td>a slide switch, NORMAL or SHIFT. Its LED shows SHIFT, <strong>but in Save and Utility it shows that memory protect is off</strong></td>
+<td>none; it is not sent either</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (0x38BC, 0x392E)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C2" href="#C2">C2</a></td>
+<td>MODE SELECT</td>
+<td>(marked MODE and SELECT) next mode: Program, Save, Utility, MIDI TX CH, MIDI RX CH, Program. There is no step back</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C3" href="#C3">C3</a></td>
+<td>KEY 0 to KEY 9</td>
+<td>digits; with SHIFT the menus printed under the keys; in Utility the dumps and two menus</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C4" href="#C4">C4</a></td>
+<td><code>+</code>, <code>-</code></td>
+<td>next or previous program. Save: write, compare. Utility: memory protect off, on; confirm a restore</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C5" href="#C5">C5</a></td>
+<td>DEMO</td>
+<td>(marked AUDITION and DEMO) plays a note. In a menu: <strong>previous page</strong>. In Utility: the demo</td>
+<td>a note</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C6" href="#C6">C6</a></td>
+<td>PORTA/DATA</td>
+<td>portamento; on a menu page or a channel mode, the value</td>
+<td>CC 5; or the page's message</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C7" href="#C7">C7</a></td>
+<td>VOLUME</td>
+<td>output volume; with SHIFT the program's level</td>
+<td>CC 7; CC 119</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C8" href="#C8">C8</a></td>
+<td>FREQUENCY, RESONANCE</td>
+<td>with SHIFT: filter overdrive, resonance normalise</td>
+<td>CC 105, 106; CC 104, 103</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C9" href="#C9">C9</a></td>
+<td>PULSE WIDTH</td>
+<td>width, or LFO 2 or (with SHIFT) mod envelope depth when PWM SOURCE is at LFO 2</td>
+<td>CC 45; CC 46, 47 for osc 1</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C10" href="#C10">C10</a></td>
+<td>WAVEFORM</td>
+<td>with SHIFT: sine and triangle instead of saw and square</td>
+<td>in CC 70</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C11" href="#C11">C11</a></td>
+<td>OSC SELECT, LFO SELECT, mixer SOURCE, PWM SOURCE</td>
+<td>which oscillator, LFO, source and PWM depth the shared knobs edit. They don't change the sound or the display</td>
+<td>sent as NRPN 26, all four in one value; receiving it doesn't move them</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (0x4906, 0x4484)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C12" href="#C12">C12</a></td>
+<td>The other knobs and switches</td>
+<td>edit the sound directly; they have no second function</td>
+<td>their CC, see <a href="/a-station/midi-documented/">Documented MIDI</a>, N5</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="overview">Overview</h2>
+<pre class="mermaid">stateDiagram-v2
+    off --&gt; program: power-on
+    program --&gt; menu: FUNCTION to SHIFT
+    menu --&gt; program: FUNCTION to NORMAL
+    program --&gt; save: MODE SELECT
+    menu --&gt; save: MODE SELECT
+    save --&gt; program: + writes
+    save --&gt; utility: MODE SELECT
+    utility --&gt; tx_channel: MODE SELECT
+    tx_channel --&gt; rx_channel: MODE SELECT
+    rx_channel --&gt; program: MODE SELECT
+    utility --&gt; global: KEY 0
+    utility --&gt; restore: KEY 9
+    utility --&gt; demo: DEMO
+    demo --&gt; utility: DEMO
+    global --&gt; utility: KEY 5
+    restore --&gt; confirm: +
+    confirm --&gt; confirm_2: + (banks)
+    confirm --&gt; program: + overwrites
+    confirm_2 --&gt; program: + overwrites
+    off --&gt; os_update: hold MODE SELECT
+    off --&gt; os_restore: hold DEMO
+</pre>
+<p><code>menu</code> stands for ten groups, one per key; a key of one opens another directly. MODE SELECT also leaves <code>global</code>,
+<code>restore</code> and <code>confirm</code> for <code>tx-channel</code>.</p>
+<h2 id="states">States</h2>
+<p>"You see": on a menu page the <strong>name and the value take turns</strong>, about half a second each (<code>↔</code>); the name comes first,
+and the value stays while you turn PORTA/DATA. Letters are given in the shape the segments make: an <code>i</code> is a single
+short bar, <code>S</code> looks like <code>5</code> and <code>g</code> like <code>9</code>. <strong>A dot after a number means add 100, or a minus sign if the page can
+go negative</strong>: <code>27.</code> is 127 on a 0–127 page and −27 on a ± page; −1 to −9 have a real minus. Two dots mean add 200
+[documented; code].</p>
+<p>"Set by MIDI" is the message the page sends and obeys. "in CC 65" means it shares that message with other settings;
+see N6 for how to set one alone.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>State</th>
+<th>You see</th>
+<th>Path</th>
+<th>Set here</th>
+<th>Set by MIDI</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="S1" href="#S1">S1</a></td>
+<td><code>program</code></td>
+<td>the last two digits of the program number; only the PROGRAM LED is lit, and it goes dark once, twice, three or four times a cycle for bank 1–4; FUNCTION LED off; left dot = edited</td>
+<td>(home)</td>
+<td>the program (three digits, 100–499, or <code>+</code>/<code>-</code>)</td>
+<td>CC 32 (1–4), then program change</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S2" href="#S2">S2</a></td>
+<td><code>menu.vel-trig-sync.vel-amp</code></td>
+<td><code>uA</code> ↔ <code>64.</code> to <code>63</code></td>
+<td>FUNCTION=SHIFT</td>
+<td>velocity to amp envelope level</td>
+<td>CC 112</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S3" href="#S3">S3</a></td>
+<td><code>menu.vel-trig-sync.vel-mod</code></td>
+<td><code>uE</code> ↔ <code>64.</code> to <code>63</code></td>
+<td>FUNCTION=SHIFT, KEY 0 to page</td>
+<td>velocity to mod envelope level</td>
+<td>CC 118</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S4" href="#S4">S4</a></td>
+<td><code>menu.vel-trig-sync.vel-fm</code></td>
+<td><code>uF</code> ↔ <code>64.</code> to <code>63</code></td>
+<td>FUNCTION=SHIFT, KEY 0 to page</td>
+<td>velocity to FM envelope level</td>
+<td>NRPN 2</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S5" href="#S5">S5</a></td>
+<td><code>menu.vel-trig-sync.voice-mode</code></td>
+<td><code>nn</code> ↔ <code>nA</code> <code>Ag</code> <code>P1</code> <code>P2</code></td>
+<td>FUNCTION=SHIFT, KEY 0 to page</td>
+<td>voice mode: mono, mono with autoglide, poly 1, poly 2</td>
+<td>in CC 67</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S6" href="#S6">S6</a></td>
+<td><code>menu.vel-trig-sync.porta-type</code></td>
+<td><code>Pt</code> ↔ <code>E</code> <code>L</code></td>
+<td>FUNCTION=SHIFT, KEY 0 to page</td>
+<td>portamento curve: exponential or linear</td>
+<td>in CC 70</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S7" href="#S7">S7</a></td>
+<td><code>menu.vel-trig-sync.env-trig</code></td>
+<td><code>Et</code> ↔ <code>nE</code> <code>AE</code> <code>FE</code> <code>bE</code></td>
+<td>FUNCTION=SHIFT, KEY 0 to page</td>
+<td>which envelopes restart on legato notes (mono modes): none, amp, mod + FM, all</td>
+<td>in CC 65</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S8" href="#S8">S8</a></td>
+<td><code>menu.vel-trig-sync.ext-trig</code></td>
+<td><code>EE</code> ↔ <code>oF</code> <code>tr</code> <code>Fd</code> <code>td</code></td>
+<td>FUNCTION=SHIFT, KEY 0 to page</td>
+<td>what the audio input does: nothing, triggers the envelopes, goes straight to the effects; <code>td</code> = both (the menu pages of the manual leave <code>td</code> out; its packed-parameter table has the two as separate bits)</td>
+<td>in NRPN 23</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S9" href="#S9">S9</a></td>
+<td><code>menu.vel-trig-sync.lfo-delay-trig</code></td>
+<td><code>Ld</code> ↔ <code>nL</code> <code>1L</code> <code>2L</code> <code>bL</code></td>
+<td>FUNCTION=SHIFT, KEY 0 to page</td>
+<td>which LFO delays restart on legato notes: none, 1, 2, both</td>
+<td>in CC 78</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S10" href="#S10">S10</a></td>
+<td><code>menu.vel-trig-sync.lfo1-lock</code></td>
+<td><code>L1</code> ↔ <code>--</code> <code>k-</code> <code>ko</code> <code>-L</code> <code>kL</code> <code>k0</code></td>
+<td>FUNCTION=SHIFT, KEY 0 to page</td>
+<td>LFO 1 key sync (<code>k-</code>), with offset (<code>ko</code>), lock of all voices (<code>-L</code>, <code>kL</code>, <code>k0</code>)</td>
+<td>in CC 79</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S11" href="#S11">S11</a></td>
+<td><code>menu.vel-trig-sync.lfo2-lock</code></td>
+<td><code>L2</code> ↔ the same six</td>
+<td>FUNCTION=SHIFT, KEY 0 to page</td>
+<td>the same for LFO 2</td>
+<td>in CC 79</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S12" href="#S12">S12</a></td>
+<td><code>menu.vel-trig-sync.lfo1-sync</code></td>
+<td><code>y1</code> ↔ <code>oF</code>, then <code>3t</code> (32nd triplet) to <code>12</code> (12 bars)</td>
+<td>FUNCTION=SHIFT, KEY 0 to page</td>
+<td>LFO 1 clock sync</td>
+<td>CC 81</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S13" href="#S13">S13</a></td>
+<td><code>menu.vel-trig-sync.lfo2-sync</code></td>
+<td><code>y2</code> ↔ the same</td>
+<td>FUNCTION=SHIFT, KEY 0 to page</td>
+<td>LFO 2 clock sync</td>
+<td>CC 84</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S14" href="#S14">S14</a></td>
+<td><code>menu.delay.level</code></td>
+<td><code>dL</code> ↔ <code>0</code> to <code>27.</code></td>
+<td>FUNCTION=SHIFT, KEY 1</td>
+<td>delay level</td>
+<td>CC 92</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S15" href="#S15">S15</a></td>
+<td><code>menu.delay.time</code></td>
+<td><code>dt</code> ↔ <code>0</code> to <code>27.</code></td>
+<td>FUNCTION=SHIFT, KEY 1, KEY 1 to page</td>
+<td>delay time</td>
+<td>CC 19</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S16" href="#S16">S16</a></td>
+<td><code>menu.delay.feedback</code></td>
+<td><code>dF</code> ↔ <code>0</code> to <code>27.</code></td>
+<td>FUNCTION=SHIFT, KEY 1, KEY 1 to page</td>
+<td>delay feedback (the manual's table: 64.–63)</td>
+<td>CC 21</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S17" href="#S17">S17</a></td>
+<td><code>menu.delay.sync</code></td>
+<td><code>dy</code> ↔ <code>oF</code>, then <code>3t</code> to <code>2b</code> (2 bars)</td>
+<td>FUNCTION=SHIFT, KEY 1, KEY 1 to page</td>
+<td>delay clock sync</td>
+<td>CC 20</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S18" href="#S18">S18</a></td>
+<td><code>menu.delay.width</code></td>
+<td><code>dS</code> ↔ <code>0</code> to <code>27.</code></td>
+<td>FUNCTION=SHIFT, KEY 1, KEY 1 to page</td>
+<td>stereo width</td>
+<td>CC 22</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S19" href="#S19">S19</a></td>
+<td><code>menu.delay.ratio</code></td>
+<td><code>dr</code> ↔ <code>11</code> (1:1) to <code>01</code> (0:1)</td>
+<td>FUNCTION=SHIFT, KEY 1, KEY 1 to page</td>
+<td>left to right time ratio, 13 choices</td>
+<td>CC 23</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S20" href="#S20">S20</a></td>
+<td><code>menu.delay.wheel</code></td>
+<td><code>du</code> ↔ <code>64.</code> to <code>63</code></td>
+<td>FUNCTION=SHIFT, KEY 1, KEY 1 to page</td>
+<td>mod wheel to delay level (the manual's tables disagree with each other: 0–27 here, ± in the CC list)</td>
+<td>CC 18</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S21" href="#S21">S21</a></td>
+<td><code>menu.reverb.level</code></td>
+<td><code>rL</code> ↔ <code>0</code> to <code>27.</code></td>
+<td>FUNCTION=SHIFT, KEY 2</td>
+<td>reverb level</td>
+<td>CC 91</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S22" href="#S22">S22</a></td>
+<td><code>menu.reverb.type</code></td>
+<td><code>rt</code> ↔ <code>Ec</code> <code>Sr</code> <code>Sh</code> <code>Lr</code> <code>Lh</code> <code>gh</code></td>
+<td>FUNCTION=SHIFT, KEY 2, KEY 2 to page</td>
+<td>echo chamber, small room, small hall, large room, large hall, grand hall</td>
+<td>in NRPN 21</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S23" href="#S23">S23</a></td>
+<td><code>menu.reverb.decay</code></td>
+<td><code>rd</code> ↔ <code>0</code> to <code>27.</code></td>
+<td>FUNCTION=SHIFT, KEY 2, KEY 2 to page</td>
+<td>decay time</td>
+<td>CC 25</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S24" href="#S24">S24</a></td>
+<td><code>menu.reverb.wheel</code></td>
+<td><code>ru</code> ↔ <code>64.</code> to <code>63</code></td>
+<td>FUNCTION=SHIFT, KEY 2, KEY 2 to page</td>
+<td>mod wheel to reverb level (the manual's tables disagree with each other: 0–27 here, ± in the CC list)</td>
+<td>CC 24</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S25" href="#S25">S25</a></td>
+<td><code>menu.chorus.level</code></td>
+<td><code>cL</code> ↔ <code>0</code> to <code>27.</code></td>
+<td>FUNCTION=SHIFT, KEY 3</td>
+<td>chorus or phaser level</td>
+<td>CC 93</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S26" href="#S26">S26</a></td>
+<td><code>menu.chorus.type</code></td>
+<td><code>ct</code> ↔ <code>ch</code> <code>Ph</code></td>
+<td>FUNCTION=SHIFT, KEY 3, KEY 3 to page</td>
+<td>chorus or phaser</td>
+<td>in NRPN 21</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S27" href="#S27">S27</a></td>
+<td><code>menu.chorus.rate</code></td>
+<td><code>cr</code> ↔ <code>0</code> to <code>27.</code></td>
+<td>FUNCTION=SHIFT, KEY 3, KEY 3 to page</td>
+<td>LFO rate</td>
+<td>CC 27</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S28" href="#S28">S28</a></td>
+<td><code>menu.chorus.sync</code></td>
+<td><code>cy</code> ↔ <code>oF</code>, then <code>3t</code> (32nd triplet) to <code>12</code> (12 bars)</td>
+<td>FUNCTION=SHIFT, KEY 3, KEY 3 to page</td>
+<td>LFO clock sync</td>
+<td>CC 28</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S29" href="#S29">S29</a></td>
+<td><code>menu.chorus.depth</code></td>
+<td><code>cd</code> ↔ <code>0</code> to <code>27.</code></td>
+<td>FUNCTION=SHIFT, KEY 3, KEY 3 to page</td>
+<td>mod depth</td>
+<td>CC 30</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S30" href="#S30">S30</a></td>
+<td><code>menu.chorus.centre</code></td>
+<td><code>cc</code> ↔ <code>64.</code> to <code>63</code></td>
+<td>FUNCTION=SHIFT, KEY 3, KEY 3 to page</td>
+<td>mod centre</td>
+<td>CC 31</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S31" href="#S31">S31</a></td>
+<td><code>menu.chorus.feedback</code></td>
+<td><code>cF</code> ↔ <code>64.</code> to <code>63</code></td>
+<td>FUNCTION=SHIFT, KEY 3, KEY 3 to page</td>
+<td>feedback</td>
+<td>CC 29</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S32" href="#S32">S32</a></td>
+<td><code>menu.chorus.lfo-start</code></td>
+<td><code>ck</code> ↔ <code>oF</code> <code>Lt</code> <code>ct</code> <code>rt</code></td>
+<td>FUNCTION=SHIFT, KEY 3, KEY 3 to page</td>
+<td>where the LFO starts after a sync event: off, left, centre, right</td>
+<td>in NRPN 22</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S33" href="#S33">S33</a></td>
+<td><code>menu.chorus.wheel</code></td>
+<td><code>cu</code> ↔ <code>64.</code> to <code>63</code></td>
+<td>FUNCTION=SHIFT, KEY 3, KEY 3 to page</td>
+<td>mod wheel to chorus level (the manual's tables disagree with each other: 0–27 here, ± in the CC list)</td>
+<td>CC 26</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S34" href="#S34">S34</a></td>
+<td><code>menu.distort-pan-eq.dist-level</code></td>
+<td><code>dd</code> ↔ <code>0</code> to <code>27.</code></td>
+<td>FUNCTION=SHIFT, KEY 4</td>
+<td>distortion drive</td>
+<td>CC 90</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S35" href="#S35">S35</a></td>
+<td><code>menu.distort-pan-eq.dist-comp</code></td>
+<td><code>dc</code> ↔ <code>0</code> to <code>27.</code></td>
+<td>FUNCTION=SHIFT, KEY 4, KEY 4 to page</td>
+<td>distortion compensation</td>
+<td>CC 17</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S36" href="#S36">S36</a></td>
+<td><code>menu.distort-pan-eq.dist-wheel</code></td>
+<td><code>du</code> ↔ <code>64.</code> to <code>63</code></td>
+<td>FUNCTION=SHIFT, KEY 4, KEY 4 to page</td>
+<td>mod wheel to distortion (the manual's tables disagree with each other: 0–27 here, ± in the CC list)</td>
+<td>CC 16</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S37" href="#S37">S37</a></td>
+<td><code>menu.distort-pan-eq.pan-position</code></td>
+<td><code>PP</code> ↔ <code>64.</code> to <code>63</code></td>
+<td>FUNCTION=SHIFT, KEY 4, KEY 4 to page</td>
+<td>pan position</td>
+<td>CC 10</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S38" href="#S38">S38</a></td>
+<td><code>menu.distort-pan-eq.pan-depth</code></td>
+<td><code>Pd</code> ↔ <code>0</code> to <code>27.</code></td>
+<td>FUNCTION=SHIFT, KEY 4, KEY 4 to page</td>
+<td>auto-pan depth</td>
+<td>CC 94</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S39" href="#S39">S39</a></td>
+<td><code>menu.distort-pan-eq.pan-rate</code></td>
+<td><code>Pr</code> ↔ <code>0</code> to <code>27.</code></td>
+<td>FUNCTION=SHIFT, KEY 4, KEY 4 to page</td>
+<td>auto-pan rate</td>
+<td>CC 12</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S40" href="#S40">S40</a></td>
+<td><code>menu.distort-pan-eq.pan-sync</code></td>
+<td><code>Py</code> ↔ <code>oF</code>, then <code>3t</code> (32nd triplet) to <code>12</code> (12 bars)</td>
+<td>FUNCTION=SHIFT, KEY 4, KEY 4 to page</td>
+<td>auto-pan clock sync</td>
+<td>CC 13</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S41" href="#S41">S41</a></td>
+<td><code>menu.distort-pan-eq.pan-start</code></td>
+<td><code>Pk</code> ↔ <code>oF</code> <code>Lt</code> <code>ct</code> <code>rt</code></td>
+<td>FUNCTION=SHIFT, KEY 4, KEY 4 to page</td>
+<td>where the pan LFO starts after a sync event</td>
+<td>in NRPN 22</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S42" href="#S42">S42</a></td>
+<td><code>menu.distort-pan-eq.eq-amount</code></td>
+<td><code>EA</code> ↔ <code>64.</code> to <code>63</code></td>
+<td>FUNCTION=SHIFT, KEY 4, KEY 4 to page</td>
+<td>output EQ filter: low-pass, flat, high-pass</td>
+<td>CC 33</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S43" href="#S43">S43</a></td>
+<td><code>menu.distort-pan-eq.eq-freq</code></td>
+<td><code>EF</code> ↔ <code>0</code> to <code>27.</code></td>
+<td>FUNCTION=SHIFT, KEY 4, KEY 4 to page</td>
+<td>its frequency</td>
+<td>CC 34</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S44" href="#S44">S44</a></td>
+<td><code>menu.distort-pan-eq.eq-depth</code></td>
+<td><code>Ed</code> ↔ <code>0</code> to <code>27.</code></td>
+<td>FUNCTION=SHIFT, KEY 4, KEY 4 to page</td>
+<td>its LFO depth</td>
+<td>CC 37</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S45" href="#S45">S45</a></td>
+<td><code>menu.distort-pan-eq.eq-rate</code></td>
+<td><code>Er</code> ↔ <code>0</code> to <code>27.</code></td>
+<td>FUNCTION=SHIFT, KEY 4, KEY 4 to page</td>
+<td>its LFO rate</td>
+<td>CC 35</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S46" href="#S46">S46</a></td>
+<td><code>menu.distort-pan-eq.eq-sync</code></td>
+<td><code>Ey</code> ↔ <code>oF</code>, then <code>3t</code> (32nd triplet) to <code>12</code> (12 bars)</td>
+<td>FUNCTION=SHIFT, KEY 4, KEY 4 to page</td>
+<td>its LFO clock sync</td>
+<td>CC 36</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S47" href="#S47">S47</a></td>
+<td><code>menu.distort-pan-eq.eq-start</code></td>
+<td><code>Ek</code> ↔ <code>oF</code> <code>LF</code> <code>cF</code> <code>hF</code></td>
+<td>FUNCTION=SHIFT, KEY 4, KEY 4 to page</td>
+<td>where its LFO starts after a sync event: off, low, centre, high (the manual prints Lo, CE, Hi)</td>
+<td>in NRPN 22</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S48" href="#S48">S48</a></td>
+<td><code>menu.vocoder.balance</code></td>
+<td><code>ub</code> ↔ <code>oF</code>, <code>1</code> to <code>27.</code></td>
+<td>FUNCTION=SHIFT, KEY 5</td>
+<td>balance: off (the manual prints 0), vocoder (64), modulator only</td>
+<td>CC 95</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S49" href="#S49">S49</a></td>
+<td><code>menu.vocoder.sib-level</code></td>
+<td><code>uL</code> ↔ <code>0</code> to <code>27.</code></td>
+<td>FUNCTION=SHIFT, KEY 5, KEY 5 to page</td>
+<td>sibilance level</td>
+<td>CC 15</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S50" href="#S50">S50</a></td>
+<td><code>menu.vocoder.sib-type</code></td>
+<td><code>ut</code> ↔ <code>hP</code> <code>no</code></td>
+<td>FUNCTION=SHIFT, KEY 5, KEY 5 to page</td>
+<td>sibilance from a high-pass or from noise</td>
+<td>in NRPN 23</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S51" href="#S51">S51</a></td>
+<td><code>menu.vocoder.width</code></td>
+<td><code>uS</code> ↔ <code>0</code> to <code>27.</code></td>
+<td>FUNCTION=SHIFT, KEY 5, KEY 5 to page</td>
+<td>stereo width</td>
+<td>CC 14</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S52" href="#S52">S52</a></td>
+<td><code>menu.arpeggiator.condition</code></td>
+<td><code>Ac</code> ↔ <code>oF</code> <code>on</code> <code>ok</code> <code>oL</code> <code>ob</code></td>
+<td>FUNCTION=SHIFT, KEY 6</td>
+<td>off; on; on + key sync; latched; latched + key sync</td>
+<td>in CC 89</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S53" href="#S53">S53</a></td>
+<td><code>menu.arpeggiator.rate</code></td>
+<td><code>Ar</code> ↔ <code>64</code> to <code>91.</code></td>
+<td>FUNCTION=SHIFT, KEY 6, KEY 6 to page</td>
+<td>arp rate, which is also the internal tempo: 64–191 BPM</td>
+<td>CC 9</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S54" href="#S54">S54</a></td>
+<td><code>menu.arpeggiator.octaves</code></td>
+<td><code>Ao</code> ↔ <code>1</code> to <code>4</code></td>
+<td>FUNCTION=SHIFT, KEY 6, KEY 6 to page</td>
+<td>range in octaves</td>
+<td>in CC 89</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S55" href="#S55">S55</a></td>
+<td><code>menu.arpeggiator.gate</code></td>
+<td><code>Ag</code> ↔ <code>0</code> to <code>27.</code></td>
+<td>FUNCTION=SHIFT, KEY 6, KEY 6 to page</td>
+<td>gate time</td>
+<td>CC 88</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S56" href="#S56">S56</a></td>
+<td><code>menu.arpeggiator.pattern</code></td>
+<td><code>AP</code> ↔ <code>uP</code> <code>dn</code> <code>Ud</code> <code>ud</code> <code>LP</code> <code>rd</code></td>
+<td>FUNCTION=SHIFT, KEY 6, KEY 6 to page</td>
+<td>up, down, up/down, up/down with the ends repeated, as played, random</td>
+<td>CC 3</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S57" href="#S57">S57</a></td>
+<td><code>menu.arpeggiator.sync</code></td>
+<td><code>Ay</code> ↔ <code>3t</code> to <code>1b</code></td>
+<td>FUNCTION=SHIFT, KEY 6, KEY 6 to page</td>
+<td>step length: 32nd triplet to 1 bar. There is no <code>oF</code> in this OS; the manual's menu page has one, its CC list doesn't</td>
+<td>CC 87</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S58" href="#S58">S58</a></td>
+<td><code>menu.arpeggiator.destination</code></td>
+<td><code>Ad</code> ↔ <code>1</code> <code>E</code> <code>1E</code> <code>EP</code></td>
+<td>FUNCTION=SHIFT, KEY 6, KEY 6 to page</td>
+<td>where the notes go: internal, MIDI OUT, both, MIDI OUT + the held notes inside</td>
+<td>in CC 89</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S59" href="#S59">S59</a></td>
+<td><code>menu.oscillators.unison</code></td>
+<td><code>un</code> ↔ <code>oF</code>, <code>2</code> to <code>8</code></td>
+<td>FUNCTION=SHIFT, KEY 7</td>
+<td>voices per note</td>
+<td>in CC 67</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S60" href="#S60">S60</a></td>
+<td><code>menu.oscillators.detune</code></td>
+<td><code>ud</code> ↔ <code>0</code> to <code>27.</code></td>
+<td>FUNCTION=SHIFT, KEY 7, KEY 7 to page</td>
+<td>unison detune</td>
+<td>CC 68</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S61" href="#S61">S61</a></td>
+<td><code>menu.oscillators.drift</code></td>
+<td><code>dr</code> ↔ <code>0</code> to <code>27.</code></td>
+<td>FUNCTION=SHIFT, KEY 7, KEY 7 to page</td>
+<td>oscillator drift</td>
+<td>CC 69</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S62" href="#S62">S62</a></td>
+<td><code>menu.oscillators.preglide</code></td>
+<td><code>Pg</code> ↔ <code>12.</code> to <code>12</code></td>
+<td>FUNCTION=SHIFT, KEY 7, KEY 7 to page</td>
+<td>preglide, ±12 semitones</td>
+<td>CC 8</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S63" href="#S63">S63</a></td>
+<td><code>menu.oscillators.start-phase</code></td>
+<td><code>oP</code> ↔ <code>oF</code>, <code>1</code> to <code>15</code></td>
+<td>FUNCTION=SHIFT, KEY 7, KEY 7 to page</td>
+<td>start phase: free, or 15 fixed ones (24° apart; the manual's menu page has 14, its parameter table 15)</td>
+<td>in CC 65</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S64" href="#S64">S64</a></td>
+<td><code>menu.oscillators.fm-level</code></td>
+<td><code>FL</code> ↔ <code>0</code> to <code>27.</code></td>
+<td>FUNCTION=SHIFT, KEY 7, KEY 7 to page</td>
+<td>osc 2 to 3 FM, fixed amount</td>
+<td>NRPN 0</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S65" href="#S65">S65</a></td>
+<td><code>menu.oscillators.fm-env</code></td>
+<td><code>FE</code> ↔ <code>64.</code> to <code>63</code></td>
+<td>FUNCTION=SHIFT, KEY 7, KEY 7 to page</td>
+<td>osc 2 to 3 FM, envelope amount</td>
+<td>NRPN 1</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S66" href="#S66">S66</a></td>
+<td><code>menu.oscillators.fm-attack</code></td>
+<td><code>FA</code> ↔ <code>0</code> to <code>27.</code></td>
+<td>FUNCTION=SHIFT, KEY 7, KEY 7 to page</td>
+<td>FM envelope attack</td>
+<td>NRPN 3</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S67" href="#S67">S67</a></td>
+<td><code>menu.oscillators.fm-decay</code></td>
+<td><code>Fd</code> ↔ <code>0</code> to <code>27.</code></td>
+<td>FUNCTION=SHIFT, KEY 7, KEY 7 to page</td>
+<td>FM envelope decay</td>
+<td>NRPN 4</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S68" href="#S68">S68</a></td>
+<td><code>menu.wheels.bend-osc1</code></td>
+<td><code>b1</code> ↔ <code>12.</code> to <code>12</code></td>
+<td>FUNCTION=SHIFT, KEY 8</td>
+<td>pitch bend range of osc 1, ±12 semitones</td>
+<td>CC 42</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S69" href="#S69">S69</a></td>
+<td><code>menu.wheels.bend-osc2</code></td>
+<td><code>b2</code> ↔ <code>12.</code> to <code>12</code></td>
+<td>FUNCTION=SHIFT, KEY 8, KEY 8 to page</td>
+<td>the same for osc 2</td>
+<td>CC 50</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S70" href="#S70">S70</a></td>
+<td><code>menu.wheels.bend-osc3</code></td>
+<td><code>b3</code> ↔ <code>12.</code> to <code>12</code></td>
+<td>FUNCTION=SHIFT, KEY 8, KEY 8 to page</td>
+<td>the same for osc 3</td>
+<td>CC 58</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S71" href="#S71">S71</a></td>
+<td><code>menu.wheels.pitch</code></td>
+<td><code>PA</code> ↔ <code>64.</code> to <code>63</code></td>
+<td>FUNCTION=SHIFT, KEY 8, KEY 8 to page</td>
+<td>mod wheel to pitch</td>
+<td>NRPN 5</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S72" href="#S72">S72</a></td>
+<td><code>menu.wheels.vibrato</code></td>
+<td><code>PL</code> ↔ <code>64.</code> to <code>63</code></td>
+<td>FUNCTION=SHIFT, KEY 8, KEY 8 to page</td>
+<td>mod wheel to LFO 1 on pitch</td>
+<td>NRPN 8</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S73" href="#S73">S73</a></td>
+<td><code>menu.wheels.filter</code></td>
+<td><code>FA</code> ↔ <code>64.</code> to <code>63</code></td>
+<td>FUNCTION=SHIFT, KEY 8, KEY 8 to page</td>
+<td>mod wheel to cutoff</td>
+<td>NRPN 12</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S74" href="#S74">S74</a></td>
+<td><code>menu.wheels.wah</code></td>
+<td><code>FL</code> ↔ <code>64.</code> to <code>63</code></td>
+<td>FUNCTION=SHIFT, KEY 8, KEY 8 to page</td>
+<td>mod wheel to LFO 2 on cutoff</td>
+<td>NRPN 15</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S75" href="#S75">S75</a></td>
+<td><code>menu.wheels.amp</code></td>
+<td><code>AL</code> ↔ <code>64.</code> to <code>63</code></td>
+<td>FUNCTION=SHIFT, KEY 8, KEY 8 to page</td>
+<td>mod wheel to level</td>
+<td>NRPN 18</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S76" href="#S76">S76</a></td>
+<td><code>menu.touch-breath.touch-pitch</code></td>
+<td><code>AP</code> ↔ <code>64.</code> to <code>63</code></td>
+<td>FUNCTION=SHIFT, KEY 9</td>
+<td>aftertouch to pitch</td>
+<td>NRPN 6</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S77" href="#S77">S77</a></td>
+<td><code>menu.touch-breath.touch-vibrato</code></td>
+<td><code>AL</code> ↔ <code>64.</code> to <code>63</code></td>
+<td>FUNCTION=SHIFT, KEY 9, KEY 9 to page</td>
+<td>aftertouch to LFO 1 on pitch</td>
+<td>NRPN 9</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S78" href="#S78">S78</a></td>
+<td><code>menu.touch-breath.touch-filter</code></td>
+<td><code>AF</code> ↔ <code>64.</code> to <code>63</code></td>
+<td>FUNCTION=SHIFT, KEY 9, KEY 9 to page</td>
+<td>aftertouch to cutoff</td>
+<td>NRPN 13</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S79" href="#S79">S79</a></td>
+<td><code>menu.touch-breath.touch-wah</code></td>
+<td><code>An</code> ↔ <code>64.</code> to <code>63</code></td>
+<td>FUNCTION=SHIFT, KEY 9, KEY 9 to page</td>
+<td>aftertouch to LFO 2 on cutoff</td>
+<td>NRPN 16</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S80" href="#S80">S80</a></td>
+<td><code>menu.touch-breath.touch-amp</code></td>
+<td><code>AA</code> ↔ <code>64.</code> to <code>63</code></td>
+<td>FUNCTION=SHIFT, KEY 9, KEY 9 to page</td>
+<td>aftertouch to level</td>
+<td>NRPN 19</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S81" href="#S81">S81</a></td>
+<td><code>menu.touch-breath.breath-pitch</code></td>
+<td><code>bP</code> ↔ <code>64.</code> to <code>63</code></td>
+<td>FUNCTION=SHIFT, KEY 9, KEY 9 to page</td>
+<td>breath to pitch</td>
+<td>NRPN 7</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S82" href="#S82">S82</a></td>
+<td><code>menu.touch-breath.breath-vibrato</code></td>
+<td><code>bL</code> ↔ <code>64.</code> to <code>63</code></td>
+<td>FUNCTION=SHIFT, KEY 9, KEY 9 to page</td>
+<td>breath to LFO 1 on pitch</td>
+<td>NRPN 10</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S83" href="#S83">S83</a></td>
+<td><code>menu.touch-breath.breath-filter</code></td>
+<td><code>bF</code> ↔ <code>64.</code> to <code>63</code></td>
+<td>FUNCTION=SHIFT, KEY 9, KEY 9 to page</td>
+<td>breath to cutoff</td>
+<td>NRPN 14</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S84" href="#S84">S84</a></td>
+<td><code>menu.touch-breath.breath-wah</code></td>
+<td><code>bn</code> ↔ <code>64.</code> to <code>63</code></td>
+<td>FUNCTION=SHIFT, KEY 9, KEY 9 to page</td>
+<td>breath to LFO 2 on cutoff</td>
+<td>NRPN 17</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S85" href="#S85">S85</a></td>
+<td><code>menu.touch-breath.breath-amp</code></td>
+<td><code>bA</code> ↔ <code>64.</code> to <code>63</code></td>
+<td>FUNCTION=SHIFT, KEY 9, KEY 9 to page</td>
+<td>breath to level</td>
+<td>NRPN 20</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S86" href="#S86">S86</a></td>
+<td><code>save</code></td>
+<td>the program number (the destination); SAVE LED lit as well as PROGRAM; FUNCTION LED lit = memory unprotected</td>
+<td>MODE SELECT</td>
+<td>the destination, three digits; <code>+</code> writes, <code>-</code> compares</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S87" href="#S87">S87</a></td>
+<td><code>utility</code></td>
+<td>the program number; UTILITY LED lit as well as PROGRAM; FUNCTION LED lit = memory unprotected</td>
+<td>MODE SELECT, MODE SELECT</td>
+<td><code>+</code> memory protect off, <code>-</code> on; keys 1–4, 6, 7 and 8 send dumps</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S88" href="#S88">S88</a></td>
+<td><code>global.tuning</code></td>
+<td><code>tu</code> ↔ <code>64.</code> to <code>63</code></td>
+<td>MODE SELECT, MODE SELECT, KEY 0</td>
+<td>master tuning in cents (the manual says ±50)</td>
+<td>NRPN 40</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 14 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="S89" href="#S89">S89</a></td>
+<td><code>global.local</code></td>
+<td><code>Lo</code> ↔ <code>oF</code> <code>on</code></td>
+<td>MODE SELECT, MODE SELECT, KEY 0, KEY 0 to page</td>
+<td>Local Control</td>
+<td>CC 122</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S90" href="#S90">S90</a></td>
+<td><code>global.clock-source</code></td>
+<td><code>cS</code> ↔ <code>A</code> <code>1</code> <code>E</code> <code>1S</code> <code>ES</code></td>
+<td>MODE SELECT, MODE SELECT, KEY 0, KEY 0 to page</td>
+<td>auto, internal, external; <code>1S</code> and <code>ES</code> also send clock. Seen on a unit 10 Dec 2026</td>
+<td>NRPN 38</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 10 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="S91" href="#S91">S91</a></td>
+<td><code>global.clock-inspector</code></td>
+<td><code>ci</code>: the name shows for an instant only, then the source (<code>1</code> internal, <code>E</code> external, <code>F</code> external but the clock has stopped) alternates with the tempo; one dot = +100, two dots = +200. The manual says it shows <code>--</code> when no clock arrives; the code never does</td>
+<td>MODE SELECT, MODE SELECT, KEY 0, KEY 0 to page</td>
+<td>nothing: it shows the tempo</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (what it shows)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S92" href="#S92">S92</a></td>
+<td><code>global.clock-sync-type</code></td>
+<td><code>St</code> ↔ <code>nk</code> <code>Pc</code> <code>SS</code></td>
+<td>MODE SELECT, MODE SELECT, KEY 0, KEY 0 to page</td>
+<td>what restarts the chorus, pan and EQ LFOs: first note after all keys are up (in the manual's parameter lists, not on its menu page), first note after a program change, MIDI Start</td>
+<td>NRPN 45</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S93" href="#S93">S93</a></td>
+<td><code>global.pot-persistence</code></td>
+<td><code>PP</code> ↔ <code>0</code> to <code>27.</code></td>
+<td>MODE SELECT, MODE SELECT, KEY 0, KEY 0 to page</td>
+<td>how long a knob value stays on the display: about 8 ms a step plus 0.2 s; <code>0</code> = never</td>
+<td>NRPN 46</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S94" href="#S94">S94</a></td>
+<td><code>global.velocity-curve</code></td>
+<td><code>uc</code> ↔ <code>St</code> <code>hd</code></td>
+<td>MODE SELECT, MODE SELECT, KEY 0, KEY 0 to page</td>
+<td>soft or hard</td>
+<td>NRPN 41</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S95" href="#S95">S95</a></td>
+<td><code>global.menu-initial</code></td>
+<td><code>id</code> ↔ <code>oF</code> <code>on</code></td>
+<td>MODE SELECT, MODE SELECT, KEY 0, KEY 0 to page</td>
+<td>what a menu key opens: the first page (<code>oF</code>) or the page last used (<code>on</code>)</td>
+<td>NRPN 47</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S96" href="#S96">S96</a></td>
+<td><code>global.input-sensitivity</code></td>
+<td><code>iS</code> ↔ <code>Lo</code> <code>hi</code></td>
+<td>MODE SELECT, MODE SELECT, KEY 0, KEY 0 to page</td>
+<td>audio input gain; <strong>the mode LEDs become its level meter</strong></td>
+<td>NRPN 42</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S97" href="#S97">S97</a></td>
+<td><code>global.input-trim</code></td>
+<td><code>it</code> ↔ <code>10.</code> to <code>20</code></td>
+<td>MODE SELECT, MODE SELECT, KEY 0, KEY 0 to page</td>
+<td>input trim in dB; <strong>the mode LEDs become its level meter</strong></td>
+<td>NRPN 43</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S98" href="#S98">S98</a></td>
+<td><code>global.input-trigger</code></td>
+<td><code>iL</code> ↔ <code>0</code> to <code>127</code> (over 99 the hundreds are not marked)</td>
+<td>MODE SELECT, MODE SELECT, KEY 0, KEY 0 to page</td>
+<td>input level that triggers the envelopes</td>
+<td>NRPN 44</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S99" href="#S99">S99</a></td>
+<td><code>restore.one-program</code></td>
+<td><code>1P</code>, steady</td>
+<td>MODE SELECT, MODE SELECT, KEY 9</td>
+<td>nothing yet. Would overwrite the selected program, from the factory program with the same last two digits (banks 3 and 4 use factory banks 1 and 2)</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S100" href="#S100">S100</a></td>
+<td><code>restore.bank-1</code></td>
+<td><code>b1</code>, steady</td>
+<td>MODE SELECT, MODE SELECT, KEY 9, KEY 9 to page</td>
+<td>nothing yet. Would overwrite the whole bank of the selected program, from factory bank 1</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S101" href="#S101">S101</a></td>
+<td><code>restore.bank-2</code></td>
+<td><code>b2</code>, steady</td>
+<td>MODE SELECT, MODE SELECT, KEY 9, KEY 9 to page</td>
+<td>nothing yet. Would overwrite the whole bank of the selected program, from factory bank 2</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S102" href="#S102">S102</a></td>
+<td><code>restore.globals</code></td>
+<td><code>gL</code>, steady</td>
+<td>MODE SELECT, MODE SELECT, KEY 9, KEY 9 to page</td>
+<td>nothing yet. Would overwrite all global settings, to their defaults</td>
+<td>none</td>
+<td><span class="t t-code">code</span> (undocumented)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S103" href="#S103">S103</a></td>
+<td><code>confirm.one-program</code></td>
+<td><code>1P</code> flashing on and off</td>
+<td>MODE SELECT, MODE SELECT, KEY 9, +</td>
+<td><code>+</code> does it</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S104" href="#S104">S104</a></td>
+<td><code>confirm.bank-1</code></td>
+<td><code>b1</code> flashing on and off</td>
+<td>MODE SELECT, MODE SELECT, KEY 9, KEY 9 to page, +</td>
+<td><code>+</code> asks once more</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S105" href="#S105">S105</a></td>
+<td><code>confirm.bank-2</code></td>
+<td><code>b2</code> flashing on and off</td>
+<td>MODE SELECT, MODE SELECT, KEY 9, KEY 9 to page, +</td>
+<td><code>+</code> asks once more</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S106" href="#S106">S106</a></td>
+<td><code>confirm.globals</code></td>
+<td><code>gL</code> flashing on and off</td>
+<td>MODE SELECT, MODE SELECT, KEY 9, KEY 9 to page, +</td>
+<td><code>+</code> does it</td>
+<td>none</td>
+<td><span class="t t-code">code</span> (undocumented)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S107" href="#S107">S107</a></td>
+<td><code>confirm-2.bank-1</code></td>
+<td><code>b1</code> alternating with both dots</td>
+<td>MODE SELECT, MODE SELECT, KEY 9, KEY 9 to page, +, +</td>
+<td><code>+</code> overwrites the bank</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S108" href="#S108">S108</a></td>
+<td><code>confirm-2.bank-2</code></td>
+<td><code>b2</code> alternating with both dots</td>
+<td>MODE SELECT, MODE SELECT, KEY 9, KEY 9 to page, +, +</td>
+<td><code>+</code> overwrites the bank</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S109" href="#S109">S109</a></td>
+<td><code>demo</code></td>
+<td>the program number, presumably following the factory programs the demo picks; the demo plays; UTILITY LED lit</td>
+<td>MODE SELECT, MODE SELECT, DEMO</td>
+<td>VOLUME; nothing else works</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (the number)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S110" href="#S110">S110</a></td>
+<td><code>tx-channel</code></td>
+<td>the channel, <code>1</code> to <code>16</code>; MIDI TX CH LED lit as well as PROGRAM</td>
+<td>MODE SELECT x3</td>
+<td>MIDI transmit channel, with PORTA/DATA</td>
+<td>NRPN 33</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S111" href="#S111">S111</a></td>
+<td><code>rx-channel</code></td>
+<td>the channel, <code>1</code> to <code>16</code>; MIDI RX CH LED lit as well as PROGRAM</td>
+<td>MODE SELECT x4</td>
+<td>MIDI receive channel, with PORTA/DATA</td>
+<td>NRPN 32</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S112" href="#S112">S112</a></td>
+<td><code>os-update.new-os</code></td>
+<td><code>nu</code> ↔ <code>oS</code></td>
+<td>power-on: MODE SELECT</td>
+<td>nothing yet</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S113" href="#S113">S113</a></td>
+<td><code>os-update.send</code></td>
+<td><code>SE</code> ↔ <code>nd</code></td>
+<td>power-on: MODE SELECT, DEMO</td>
+<td>waits for an OS file on MIDI IN</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S114" href="#S114">S114</a></td>
+<td><code>os-update.receiving</code></td>
+<td>a rising percentage of the blocks received, then of the pages written</td>
+<td>power-on: MODE SELECT, DEMO, send the file</td>
+<td>nothing</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S115" href="#S115">S115</a></td>
+<td><code>os-update.done</code></td>
+<td><code>tn</code> ↔ <code>oF</code></td>
+<td>power-on: MODE SELECT, DEMO, send the file, wait</td>
+<td>nothing: switch off and on</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-measured">measured</span> 5 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="S116" href="#S116">S116</a></td>
+<td><code>os-update.block-error</code></td>
+<td><code>PA</code> ↔ <code>Er</code></td>
+<td>power-on: MODE SELECT, DEMO, send the file, a bad block</td>
+<td>nothing; the installed OS is untouched. Switch off</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S117" href="#S117">S117</a></td>
+<td><code>os-update.sum-error</code></td>
+<td><code>cS</code> ↔ <code>Er</code></td>
+<td>power-on: MODE SELECT, DEMO, send the file, a bad total</td>
+<td>the same</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S118" href="#S118">S118</a></td>
+<td><code>os-restore.factory-os</code></td>
+<td><code>FA</code> ↔ <code>oS</code>, staying on while DEMO is held</td>
+<td>power-on: DEMO</td>
+<td>nothing yet</td>
+<td>none</td>
+<td><span class="t t-code">code</span> (undocumented)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S119" href="#S119">S119</a></td>
+<td><code>os-restore.sure</code></td>
+<td><code>Su</code> ↔ <code>rE</code></td>
+<td>power-on: DEMO, DEMO+MODE SELECT</td>
+<td>nothing yet; MODE SELECT alone goes ahead</td>
+<td>none</td>
+<td><span class="t t-code">code</span> (undocumented)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="moves">Moves</h2>
+<p>Paths and routes count from power-on. After that, <strong>two things depend on history</strong>: FUNCTION to SHIFT shows the page
+last open, and the key of the menu that is already open steps to its next page. So read the name before relying on a
+count.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>From</th>
+<th>Do</th>
+<th>To</th>
+<th>When</th>
+<th>Remote</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="M1" href="#M1">M1</a></td>
+<td><code>off</code></td>
+<td>power-on</td>
+<td><code>program</code></td>
+<td>the stored power-up program (H8; the manual says the last one selected). It first shows the OS version for 0.4 s (<code>2.1</code>). FUNCTION at NORMAL; at SHIFT it starts on the first page of KEY 0</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span> (the mode); <span class="t t-code">code</span> (0x17D2)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M2" href="#M2">M2</a></td>
+<td><code>off</code></td>
+<td>power-on: KEY 3</td>
+<td><code>program</code></td>
+<td>also shows the last part of the version (<code>02.</code>); the code takes any of keys 1–4</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (0x17D2)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M3" href="#M3">M3</a></td>
+<td><code>program</code></td>
+<td>three digits</td>
+<td>same</td>
+<td>selects a program: 1–4 for the bank, then two more. The digits typed so far show; here, an unfinished number is dropped by <code>+</code>, <code>-</code> or FUNCTION; MODE SELECT carries it over into Save (H11)</td>
+<td>CC 32, then program change</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (0x409C)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M4" href="#M4">M4</a></td>
+<td><code>program</code>, <code>menu.*</code></td>
+<td>+</td>
+<td>same</td>
+<td>next program, 499 to 100; held 0.4 s: nine further, then ten more every 0.3 s</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (0x3E78)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M5" href="#M5">M5</a></td>
+<td><code>program</code>, <code>menu.*</code></td>
+<td>-</td>
+<td>same</td>
+<td>the same downwards. On a menu page the number shows for 0.4 s, then the page comes back</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (0x3E78)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M6" href="#M6">M6</a></td>
+<td><code>program</code>, <code>tx-channel</code>, <code>rx-channel</code></td>
+<td>DEMO</td>
+<td>same</td>
+<td>plays a note while held, six semitones higher each time</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M7" href="#M7">M7</a></td>
+<td><code>program</code></td>
+<td>FUNCTION=SHIFT</td>
+<td><code>menu.vel-trig-sync.vel-amp</code></td>
+<td>the first time after power-on; later <strong>the page last open</strong></td>
+<td>none</td>
+<td><span class="t t-code">code</span> (0x38BC)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M8" href="#M8">M8</a></td>
+<td><code>menu.*</code></td>
+<td>FUNCTION=NORMAL</td>
+<td><code>program</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (0x38BC)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M9" href="#M9">M9</a></td>
+<td><code>menu.delay.*</code>, <code>menu.reverb.*</code>, <code>menu.chorus.*</code>, <code>menu.distort-pan-eq.*</code>, <code>menu.vocoder.*</code>, <code>menu.arpeggiator.*</code>, <code>menu.oscillators.*</code>, <code>menu.wheels.*</code>, <code>menu.touch-breath.*</code></td>
+<td>KEY 0</td>
+<td><code>menu.vel-trig-sync.vel-amp</code></td>
+<td>from another menu. With page <code>id</code> at <code>on</code>: the page last used in this menu</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (0x3A84)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M10" href="#M10">M10</a></td>
+<td><code>menu.vel-trig-sync.*</code>, <code>menu.reverb.*</code>, <code>menu.chorus.*</code>, <code>menu.distort-pan-eq.*</code>, <code>menu.vocoder.*</code>, <code>menu.arpeggiator.*</code>, <code>menu.oscillators.*</code>, <code>menu.wheels.*</code>, <code>menu.touch-breath.*</code></td>
+<td>KEY 1</td>
+<td><code>menu.delay.level</code></td>
+<td>from another menu. With page <code>id</code> at <code>on</code>: the page last used in this menu</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (0x3A84)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M11" href="#M11">M11</a></td>
+<td><code>menu.vel-trig-sync.*</code>, <code>menu.delay.*</code>, <code>menu.chorus.*</code>, <code>menu.distort-pan-eq.*</code>, <code>menu.vocoder.*</code>, <code>menu.arpeggiator.*</code>, <code>menu.oscillators.*</code>, <code>menu.wheels.*</code>, <code>menu.touch-breath.*</code></td>
+<td>KEY 2</td>
+<td><code>menu.reverb.level</code></td>
+<td>from another menu. With page <code>id</code> at <code>on</code>: the page last used in this menu</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (0x3A84)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M12" href="#M12">M12</a></td>
+<td><code>menu.vel-trig-sync.*</code>, <code>menu.delay.*</code>, <code>menu.reverb.*</code>, <code>menu.distort-pan-eq.*</code>, <code>menu.vocoder.*</code>, <code>menu.arpeggiator.*</code>, <code>menu.oscillators.*</code>, <code>menu.wheels.*</code>, <code>menu.touch-breath.*</code></td>
+<td>KEY 3</td>
+<td><code>menu.chorus.level</code></td>
+<td>from another menu. With page <code>id</code> at <code>on</code>: the page last used in this menu</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (0x3A84)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M13" href="#M13">M13</a></td>
+<td><code>menu.vel-trig-sync.*</code>, <code>menu.delay.*</code>, <code>menu.reverb.*</code>, <code>menu.chorus.*</code>, <code>menu.vocoder.*</code>, <code>menu.arpeggiator.*</code>, <code>menu.oscillators.*</code>, <code>menu.wheels.*</code>, <code>menu.touch-breath.*</code></td>
+<td>KEY 4</td>
+<td><code>menu.distort-pan-eq.dist-level</code></td>
+<td>from another menu. With page <code>id</code> at <code>on</code>: the page last used in this menu</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (0x3A84)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M14" href="#M14">M14</a></td>
+<td><code>menu.vel-trig-sync.*</code>, <code>menu.delay.*</code>, <code>menu.reverb.*</code>, <code>menu.chorus.*</code>, <code>menu.distort-pan-eq.*</code>, <code>menu.arpeggiator.*</code>, <code>menu.oscillators.*</code>, <code>menu.wheels.*</code>, <code>menu.touch-breath.*</code></td>
+<td>KEY 5</td>
+<td><code>menu.vocoder.balance</code></td>
+<td>from another menu. With page <code>id</code> at <code>on</code>: the page last used in this menu</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (0x3A84)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M15" href="#M15">M15</a></td>
+<td><code>menu.vel-trig-sync.*</code>, <code>menu.delay.*</code>, <code>menu.reverb.*</code>, <code>menu.chorus.*</code>, <code>menu.distort-pan-eq.*</code>, <code>menu.vocoder.*</code>, <code>menu.oscillators.*</code>, <code>menu.wheels.*</code>, <code>menu.touch-breath.*</code></td>
+<td>KEY 6</td>
+<td><code>menu.arpeggiator.condition</code></td>
+<td>from another menu. With page <code>id</code> at <code>on</code>: the page last used in this menu</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (0x3A84)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M16" href="#M16">M16</a></td>
+<td><code>menu.vel-trig-sync.*</code>, <code>menu.delay.*</code>, <code>menu.reverb.*</code>, <code>menu.chorus.*</code>, <code>menu.distort-pan-eq.*</code>, <code>menu.vocoder.*</code>, <code>menu.arpeggiator.*</code>, <code>menu.wheels.*</code>, <code>menu.touch-breath.*</code></td>
+<td>KEY 7</td>
+<td><code>menu.oscillators.unison</code></td>
+<td>from another menu. With page <code>id</code> at <code>on</code>: the page last used in this menu</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (0x3A84)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M17" href="#M17">M17</a></td>
+<td><code>menu.vel-trig-sync.*</code>, <code>menu.delay.*</code>, <code>menu.reverb.*</code>, <code>menu.chorus.*</code>, <code>menu.distort-pan-eq.*</code>, <code>menu.vocoder.*</code>, <code>menu.arpeggiator.*</code>, <code>menu.oscillators.*</code>, <code>menu.touch-breath.*</code></td>
+<td>KEY 8</td>
+<td><code>menu.wheels.bend-osc1</code></td>
+<td>from another menu. With page <code>id</code> at <code>on</code>: the page last used in this menu</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (0x3A84)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M18" href="#M18">M18</a></td>
+<td><code>menu.vel-trig-sync.*</code>, <code>menu.delay.*</code>, <code>menu.reverb.*</code>, <code>menu.chorus.*</code>, <code>menu.distort-pan-eq.*</code>, <code>menu.vocoder.*</code>, <code>menu.arpeggiator.*</code>, <code>menu.oscillators.*</code>, <code>menu.wheels.*</code></td>
+<td>KEY 9</td>
+<td><code>menu.touch-breath.touch-pitch</code></td>
+<td>from another menu. With page <code>id</code> at <code>on</code>: the page last used in this menu</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (0x3A84)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M19" href="#M19">M19</a></td>
+<td><code>menu.vel-trig-sync.*</code></td>
+<td>KEY 0</td>
+<td>next, wraps</td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (0x3A84)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M20" href="#M20">M20</a></td>
+<td><code>menu.delay.*</code></td>
+<td>KEY 1</td>
+<td>next, wraps</td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (0x3A84)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M21" href="#M21">M21</a></td>
+<td><code>menu.reverb.*</code></td>
+<td>KEY 2</td>
+<td>next, wraps</td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (0x3A84)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M22" href="#M22">M22</a></td>
+<td><code>menu.chorus.*</code></td>
+<td>KEY 3</td>
+<td>next, wraps</td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (0x3A84)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M23" href="#M23">M23</a></td>
+<td><code>menu.distort-pan-eq.*</code></td>
+<td>KEY 4</td>
+<td>next, wraps</td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (0x3A84)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M24" href="#M24">M24</a></td>
+<td><code>menu.vocoder.*</code></td>
+<td>KEY 5</td>
+<td>next, wraps</td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (0x3A84)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M25" href="#M25">M25</a></td>
+<td><code>menu.arpeggiator.*</code></td>
+<td>KEY 6</td>
+<td>next, wraps</td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (0x3A84)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M26" href="#M26">M26</a></td>
+<td><code>menu.oscillators.*</code></td>
+<td>KEY 7</td>
+<td>next, wraps</td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (0x3A84)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M27" href="#M27">M27</a></td>
+<td><code>menu.wheels.*</code></td>
+<td>KEY 8</td>
+<td>next, wraps</td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (0x3A84)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M28" href="#M28">M28</a></td>
+<td><code>menu.touch-breath.*</code></td>
+<td>KEY 9</td>
+<td>next, wraps</td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (0x3A84)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M29" href="#M29">M29</a></td>
+<td><code>menu.*</code></td>
+<td>DEMO</td>
+<td>prev, wraps</td>
+<td>FUNCTION at SHIFT: the key steps back instead of playing a note</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (0x3A5A)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M30" href="#M30">M30</a></td>
+<td><code>menu.*</code></td>
+<td>PORTA/DATA</td>
+<td>same</td>
+<td>sets the value of the page</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (0x3B34)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M31" href="#M31">M31</a></td>
+<td><code>program</code>, <code>menu.*</code>, <code>save</code>, <code>utility</code>, <code>global.*</code>, <code>restore.*</code>, <code>confirm.*</code>, <code>confirm-2.*</code>, <code>tx-channel</code>, <code>rx-channel</code></td>
+<td>any other knob</td>
+<td>same</td>
+<td>changes the sound and shows its value for about 0.7 s (page <code>PP</code>), then what was there before</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (0x364C)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M32" href="#M32">M32</a></td>
+<td><code>program</code>, <code>menu.*</code></td>
+<td>MODE SELECT</td>
+<td><code>save</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (0x34F0)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M33" href="#M33">M33</a></td>
+<td><code>save</code></td>
+<td>MODE SELECT</td>
+<td><code>utility</code></td>
+<td>nothing is saved</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (0x34F0)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M34" href="#M34">M34</a></td>
+<td><code>utility</code>, <code>global.*</code>, <code>restore.*</code>, <code>confirm.*</code>, <code>confirm-2.*</code></td>
+<td>MODE SELECT</td>
+<td><code>tx-channel</code></td>
+<td>closes any menu, abandons a restore; stores the globals</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (0x34F0, 0x4976)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M35" href="#M35">M35</a></td>
+<td><code>tx-channel</code></td>
+<td>MODE SELECT</td>
+<td><code>rx-channel</code></td>
+<td>stores the globals</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (0x34F0, 0x4976)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M36" href="#M36">M36</a></td>
+<td><code>rx-channel</code></td>
+<td>MODE SELECT</td>
+<td><code>program</code></td>
+<td>stores the globals. FUNCTION at SHIFT: the menu page last open</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (0x34F0, 0x4976)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M37" href="#M37">M37</a></td>
+<td><code>save</code></td>
+<td>three digits</td>
+<td>same</td>
+<td>sets the destination</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M38" href="#M38">M38</a></td>
+<td><code>save</code></td>
+<td>+</td>
+<td><code>program</code></td>
+<td><strong>overwrites the destination program</strong>; let go of <code>-</code> first and finish the number (H11, H12). With FUNCTION at SHIFT you land on the menu page last open. Both dots flash (the right one alone if nothing had changed). Memory protected: the FUNCTION LED flashes for a second, nothing is stored, and the mode goes back to Program all the same</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (0x423C, 0x4328: protected)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M39" href="#M39">M39</a></td>
+<td><code>save</code></td>
+<td>hold -</td>
+<td>same</td>
+<td>while held: the stored program at the <strong>destination number</strong>, so it also previews what would be overwritten</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (0x3FDA: the destination)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M40" href="#M40">M40</a></td>
+<td><code>save</code></td>
+<td>DEMO</td>
+<td>same</td>
+<td>while held: plays a note with that stored program</td>
+<td>none</td>
+<td><span class="t t-code">code</span> (0x4056)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M41" href="#M41">M41</a></td>
+<td><code>utility</code>, <code>global.*</code></td>
+<td>+</td>
+<td>same</td>
+<td>memory protect off (FUNCTION LED on). Works with the Global menu open too</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (0x3EEA)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M42" href="#M42">M42</a></td>
+<td><code>utility</code>, <code>global.*</code></td>
+<td>-</td>
+<td>same</td>
+<td>memory protect on (FUNCTION LED off)</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (0x3EEA)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M43" href="#M43">M43</a></td>
+<td><code>utility</code></td>
+<td>KEY 1–4, 6, 7 or 8</td>
+<td>same</td>
+<td>sends a dump: a bank, all banks, the current sound, the globals. By the code the display counts programs (the manual: the bank number flashes); keys and knobs wait. KEY 5 does nothing</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (0x2C72)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M44" href="#M44">M44</a></td>
+<td><code>utility</code></td>
+<td>DEMO</td>
+<td><code>demo</code></td>
+<td>only with no menu open. <strong>Drops unsaved edits</strong>: the program is loaded again afterwards</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (0x4C10)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M45" href="#M45">M45</a></td>
+<td><code>demo</code></td>
+<td>DEMO</td>
+<td><code>utility</code></td>
+<td>or when the demo ends. MODE SELECT does nothing in the code, though the manual says it stops the demo too</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (0x4C10)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M46" href="#M46">M46</a></td>
+<td><code>utility</code></td>
+<td>KEY 0</td>
+<td><code>global.tuning</code></td>
+<td>with page <code>id</code> at <code>on</code>: the page last used. <strong>If this menu was closed with M51 since Utility was entered: the page after that one</strong></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (0x3F38)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M47" href="#M47">M47</a></td>
+<td><code>global.*</code></td>
+<td>KEY 0</td>
+<td>next, wraps</td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M48" href="#M48">M48</a></td>
+<td><code>global.*</code>, <code>restore.*</code></td>
+<td>DEMO</td>
+<td>prev, wraps</td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span> (backwards in menus); <span class="t t-code">code</span> (0x3A5A, 0x3F12)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M49" href="#M49">M49</a></td>
+<td><code>confirm.*</code></td>
+<td>DEMO</td>
+<td>prev, wraps</td>
+<td><strong>still armed</strong>, now for the page it steps to</td>
+<td>none</td>
+<td><span class="t t-code">code</span> (0x3A5A, 0x3F12)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M50" href="#M50">M50</a></td>
+<td><code>restore.*</code>, <code>confirm.*</code>, <code>confirm-2.*</code></td>
+<td>KEY 0</td>
+<td><code>global.tuning</code></td>
+<td>with page <code>id</code> at <code>on</code>: the page last used</td>
+<td>none</td>
+<td><span class="t t-code">code</span> (0x3F38)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M51" href="#M51">M51</a></td>
+<td><code>global.*</code>, <code>restore.*</code>, <code>confirm.*</code>, <code>confirm-2.*</code></td>
+<td>KEY 5</td>
+<td><code>utility</code></td>
+<td>any of keys 1–8 closes the menu without sending anything; a second press sends. KEY 5 never sends. Closed from <code>ci</code>, the display keeps showing the tempo, and from <code>iS</code> or <code>it</code> the LEDs stay an input meter, until MODE SELECT or another page</td>
+<td>none</td>
+<td><span class="t t-code">code</span> (0x3F20)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M52" href="#M52">M52</a></td>
+<td><code>utility</code>, <code>global.*</code></td>
+<td>KEY 9</td>
+<td><code>restore.one-program</code></td>
+<td>with page <code>id</code> at <code>on</code>: the page last used. After closing with M51: as in M46</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (0x3F48)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M53" href="#M53">M53</a></td>
+<td><code>restore.*</code></td>
+<td>KEY 9</td>
+<td>next, wraps</td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (0x3F48)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M54" href="#M54">M54</a></td>
+<td><code>confirm.*</code>, <code>confirm-2.*</code></td>
+<td>KEY 9</td>
+<td><code>restore.*</code></td>
+<td>the next page, no longer armed</td>
+<td>none</td>
+<td><span class="t t-code">code</span> (0x3F48)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M55" href="#M55">M55</a></td>
+<td><code>restore.*</code></td>
+<td>+</td>
+<td><code>confirm.=</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (0x3F5E)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M56" href="#M56">M56</a></td>
+<td><code>confirm.bank-1</code>, <code>confirm.bank-2</code></td>
+<td>+</td>
+<td><code>confirm-2.=</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (0x3F72)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M57" href="#M57">M57</a></td>
+<td><code>confirm.one-program</code></td>
+<td>+</td>
+<td><code>program</code></td>
+<td><strong>overwrites the selected program</strong> with the factory one, and loads it</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (0x43AC)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M58" href="#M58">M58</a></td>
+<td><code>confirm.globals</code></td>
+<td>+</td>
+<td><code>program</code></td>
+<td><strong>resets every global setting</strong>: both channels 1, memory protect on</td>
+<td>none</td>
+<td><span class="t t-code">code</span> (0x4440, 0xA326)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M59" href="#M59">M59</a></td>
+<td><code>confirm-2.*</code></td>
+<td>+</td>
+<td><code>program</code></td>
+<td><strong>overwrites 100 programs</strong>. The old sound stays in use until you select a program, and saving it would write the old sound back</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (0x43E4)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M60" href="#M60">M60</a></td>
+<td><code>tx-channel</code></td>
+<td>KEY 4+KEY 6</td>
+<td>same</td>
+<td>held together, KEY 5 up: sends the factory OS from MIDI OUT (X6 in <a href="/a-station/midi-undocumented/">Undocumented MIDI</a>); only sends</td>
+<td>none</td>
+<td><span class="t t-code">code</span> (0x3432)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M61" href="#M61">M61</a></td>
+<td><code>tx-channel</code>, <code>rx-channel</code></td>
+<td>PORTA/DATA</td>
+<td>same</td>
+<td>sets the channel. The number keys, <code>+</code> and <code>-</code> do nothing here</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (0x35D0, 0xA240)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M62" href="#M62">M62</a></td>
+<td><code>save</code>, <code>utility</code>, <code>global.*</code>, <code>restore.*</code>, <code>confirm.*</code>, <code>confirm-2.*</code>, <code>tx-channel</code>, <code>rx-channel</code></td>
+<td>FUNCTION=SHIFT</td>
+<td>same</td>
+<td>only changes the second functions of the knobs; also drops an unfinished number</td>
+<td>none</td>
+<td><span class="t t-code">code</span> (0x3888)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M63" href="#M63">M63</a></td>
+<td><code>off</code></td>
+<td>power-on: MODE SELECT</td>
+<td><code>os-update.new-os</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (0x12F8)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M64" href="#M64">M64</a></td>
+<td><code>os-update.new-os</code></td>
+<td>DEMO</td>
+<td><code>os-update.send</code></td>
+<td>after releasing MODE SELECT; any other key starts the unit normally</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (0x1372)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M65" href="#M65">M65</a></td>
+<td><code>os-update.send</code></td>
+<td>send the file</td>
+<td><code>os-update.receiving</code></td>
+<td>Novation's <code>.syx</code></td>
+<td>the update file</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M66" href="#M66">M66</a></td>
+<td><code>os-update.receiving</code></td>
+<td>wait</td>
+<td><code>os-update.done</code></td>
+<td>every check passed, and the OS is written</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (0x1440)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M67" href="#M67">M67</a></td>
+<td><code>os-update.receiving</code></td>
+<td>a bad block</td>
+<td><code>os-update.block-error</code></td>
+<td>it stops there; nothing has been written</td>
+<td>none</td>
+<td><span class="t t-code">code</span> (0x1794)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M68" href="#M68">M68</a></td>
+<td><code>os-update.receiving</code></td>
+<td>a bad total</td>
+<td><code>os-update.sum-error</code></td>
+<td>the same</td>
+<td>none</td>
+<td><span class="t t-code">code</span> (0x17A6)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M69" href="#M69">M69</a></td>
+<td><code>off</code></td>
+<td>power-on: DEMO</td>
+<td><code>os-restore.factory-os</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-code">code</span> (0x12F8)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M70" href="#M70">M70</a></td>
+<td><code>os-restore.factory-os</code></td>
+<td>DEMO+MODE SELECT</td>
+<td><code>os-restore.sure</code></td>
+<td>DEMO still held; letting go of it starts the unit normally</td>
+<td>none</td>
+<td><span class="t t-code">code</span> (0x133A)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M71" href="#M71">M71</a></td>
+<td><code>os-restore.sure</code></td>
+<td>MODE SELECT</td>
+<td><code>os-update.done</code></td>
+<td>after releasing both: <strong>writes the factory OS over the installed one</strong>; any other key starts the unit normally</td>
+<td>none</td>
+<td><span class="t t-code">code</span> (0x1358)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M72" href="#M72">M72</a></td>
+<td><code>os-update.*</code>, <code>os-restore.*</code></td>
+<td>switch off</td>
+<td><code>off</code></td>
+<td>not while a percentage is counting after the file has arrived: the OS is being written then</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span> (the end); <span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="tasks">Tasks</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>To do this</th>
+<th>Go to</th>
+<th>Then</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="T1" href="#T1">T1</a></td>
+<td>Select a program</td>
+<td><code>program</code></td>
+<td>three digits: bank 1–4, then 00–99</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T2" href="#T2">T2</a></td>
+<td>Edit an effect, the arpeggiator or a wheel depth</td>
+<td>its <code>menu</code> page</td>
+<td>PORTA/DATA; then FUNCTION=NORMAL</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T3" href="#T3">T3</a></td>
+<td>Keep an edited sound</td>
+<td><code>utility</code></td>
+<td><code>+</code> (the FUNCTION LED comes on), MODE SELECT x4 to <code>save</code>, all three digits of the destination, hold <code>-</code> to hear what is there now, <strong>let go of <code>-</code></strong>, <code>+</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (what <code>-</code> plays)</td>
+</tr>
+<tr>
+<td><a class="rid" id="T4" href="#T4">T4</a></td>
+<td>Set the MIDI channels</td>
+<td><code>rx-channel</code>, <code>tx-channel</code></td>
+<td>PORTA/DATA, <strong>then MODE SELECT</strong>, which stores it</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T5" href="#T5">T5</a></td>
+<td>Follow an external clock</td>
+<td><code>global.clock-source</code></td>
+<td><code>A</code> or <code>E</code>; <code>global.clock-inspector</code> shows whether a clock arrives</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T6" href="#T6">T6</a></td>
+<td>Back up the sounds</td>
+<td><code>utility</code></td>
+<td>record MIDI OUT, then KEY 6 for all banks, KEY 8 for the globals. The OS notes say KEY 7 for all banks; the code agrees with the manual</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T7" href="#T7">T7</a></td>
+<td>Receive a bank</td>
+<td><code>utility</code></td>
+<td><code>+</code> for memory protect off; go to <code>program</code> and select any program of the bank to overwrite; send a single-bank dump. A dump made with KEY 6 (all banks) goes back over banks 1–4 whatever is selected</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T8" href="#T8">T8</a></td>
+<td>Set the audio input level</td>
+<td><code>global.input-trim</code></td>
+<td>with sound coming in, turn until all LEDs but PROGRAM light often</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T9" href="#T9">T9</a></td>
+<td>Get one factory sound back</td>
+<td><code>restore.one-program</code></td>
+<td>select the program first; memory protect must be off</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the protection)</td>
+</tr>
+<tr>
+<td><a class="rid" id="T10" href="#T10">T10</a></td>
+<td>Read the OS version</td>
+<td><code>off</code></td>
+<td>hold KEY 3 while switching on</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="take-care">Take care</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Where</th>
+<th>What happens</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="H1" href="#H1">H1</a></td>
+<td>M38</td>
+<td>overwrites the destination program, with no second question, once memory protect is off</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H2" href="#H2">H2</a></td>
+<td>M57, M58, M59</td>
+<td>the last <code>+</code> of a restore: overwrites one program, all global settings, or 100 programs. With memory protect on nothing is written, but the program or the stored globals are still loaded again, so unsaved changes go</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H3" href="#H3">H3</a></td>
+<td>M49, and DEMO at the second confirmation</td>
+<td>steps to another page but leaves the confirmation armed, so the next <code>+</code> acts on the page now shown. At the second one the source is then wrong: from <code>b1</code>, <code>1P</code> copies whatever lies outside the sound memory over the whole bank, <code>gL</code> copies your bank 1 over it, and from <code>b2</code> you get <code>b1</code>. Memory protect blocks it. <strong>Use KEY 9 or MODE SELECT, never DEMO</strong></td>
+<td><span class="t t-code">code</span> (0x3F8A, 0x43E4); <span class="t t-inferred">inferred</span> (what <code>1P</code> copies)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H4" href="#H4">H4</a></td>
+<td><code>os-update.*</code>, <code>os-restore.*</code>, M71</td>
+<td>replace the installed OS. The restore puts back the OS the unit was made with, which may be older and store things differently (<a href="/a-station/boot-and-firmware/">Boot and firmware</a>, K1 and K2)</td>
+<td><span class="t t-documented">documented</span> (update); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H5" href="#H5">H5</a></td>
+<td>Anything that loads a program</td>
+<td>unsaved edits go without a question: a digit entry, <code>+</code> and <code>-</code>, a program change over MIDI, <strong>and the demo</strong></td>
+<td><span class="t t-code">code</span> (0x41D8, 0x4D00)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H6" href="#H6">H6</a></td>
+<td>Save mode, while MIDI is arriving</td>
+<td>a program change received there loads a program <strong>and changes the destination</strong></td>
+<td><span class="t t-code">code</span> (0x4196)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H7" href="#H7">H7</a></td>
+<td>Utility and its Global menu</td>
+<td><code>+</code> and <code>-</code> switch memory protect even when a menu page is showing; that is where a stray press unprotects the memory</td>
+<td><span class="t t-code">code</span> (0x3EEA)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H8" href="#H8">H8</a></td>
+<td>Leaving Utility, MIDI TX CH or MIDI RX CH</td>
+<td>stores all the globals at once, whatever memory protect says. With protect off, the selected program also becomes the one that loads at power-on</td>
+<td><span class="t t-documented">documented</span> (channels); <span class="t t-code">code</span> (0x4976)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H9" href="#H9">H9</a></td>
+<td>Local Control off</td>
+<td>panel edits are sent but not heard, and on most pages the value shown doesn't move either. A program chosen on the panel is sent but not loaded</td>
+<td><span class="t t-code">code</span> (0x4A98)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H10" href="#H10">H10</a></td>
+<td>The demo</td>
+<td>reads no MIDI while it plays</td>
+<td><span class="t t-code">code</span> (0x4C78)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H11" href="#H11">H11</a></td>
+<td>The + key in Save with one or two digits typed</td>
+<td>writes to the <strong>previous</strong> destination, not to the number on the display. Digits typed in Program and left unfinished carry over into Save. Type all three</td>
+<td><span class="t t-code">code</span> (0x423C)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H12" href="#H12">H12</a></td>
+<td>The + key in Save while - is still held</td>
+<td>writes the stored program over itself, and your edit is lost: the preview and the save share one buffer</td>
+<td><span class="t t-code">code</span> (0x3FDA, 0x423C); <span class="t t-inferred">inferred</span> (that both keys register)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H13" href="#H13">H13</a></td>
+<td>Sounds and globals arriving over MIDI</td>
+<td>with memory protect off, program, bank and globals dumps overwrite the memory <strong>without asking</strong>; a received current sound replaces the one being edited</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H14" href="#H14">H14</a></td>
+<td>A sequence of moving segments instead of the display</td>
+<td>a panel switch stands between two positions, and the keys are ignored. Push the switches fully over</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="remote-navigation">Remote navigation</h2>
+<p><strong>No.</strong> No message presses a key, opens a page or moves the FUNCTION switch, and none reads the display, the mode or the
+page [code: the whole receive map and every SysEx type, see <a href="/a-station/midi-undocumented/">Undocumented MIDI</a>, M1–M5 and S3].
+<strong>It is hardly needed</strong>: all 84 menu pages and all of the Global menu but the clock inspector can be set by message.
+Only saving to a chosen place (a program dump does it), memory protect, restores and the demo need hands.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Rule</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="N1" href="#N1">N1</a></td>
+<td><strong>Set a page without opening it</strong>: send its message from "Set by MIDI". Ranges and the byte behind each are in <a href="/a-station/midi-undocumented/">Undocumented MIDI</a> ("One map for every CC and NRPN") and the manual's lists. If the page is open, its value changes on the display</td>
+<td><span class="t t-code">code</span> (0x4B24, 0x4B62); <span class="t t-measured">measured</span> 10 Dec 2026 (68 CCs)</td>
+</tr>
+<tr>
+<td><a class="rid" id="N2" href="#N2">N2</a></td>
+<td><strong>Read values back</strong> with a dump request for the current sound or the globals (<a href="/a-station/midi-documented/">Documented MIDI</a>, D1). The globals come from the stored copy, so a change made by NRPN shows only after the mode is left by hand</td>
+<td><span class="t t-measured">measured</span> 5 Dec 2026 (the requests); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N3" href="#N3">N3</a></td>
+<td><strong>Watch where a person is</strong>: turning PORTA/DATA on a page sends that page's message. Moving OSC SELECT, SOURCE, PWM SOURCE or LFO SELECT sends NRPN 26: bits 0–1 the oscillator, 2–3 the source, 4–5 the PWM source, 6 the LFO, each from 0; the same byte is in a dump of the current sound</td>
+<td><span class="t t-code">code</span> (0x4906, 0x4A54)</td>
+</tr>
+<tr>
+<td><a class="rid" id="N4" href="#N4">N4</a></td>
+<td><strong>Make the menu keys predictable</strong>: NRPN 47 = 0 sets the <code>id</code> page to <code>oF</code>, so that the key of another menu always opens its first page. On channel 1: <code>B0 62 2F 06 00</code>. The manual gives <code>oF</code> as the factory setting; this OS's built-in defaults have <code>on</code></td>
+<td><span class="t t-code">code</span> (0x3A94, 0xA326); <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N5" href="#N5">N5</a></td>
+<td>NRPN 46 sets how long a knob's value hides the page (<code>PP</code>); 0 keeps the display still for a camera</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N6" href="#N6">N6</a></td>
+<td><strong>One setting out of a shared message</strong>: NRPN 104–107 carry the field and its value (<a href="/a-station/midi-undocumented/">Undocumented MIDI</a>, P1–P4)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N7" href="#N7">N7</a></td>
+<td><strong>Know the mode from the lowest LED that is lit.</strong> PROGRAM is lit in every mode and blinks the bank number; the mode's own LED is lit as well. The manual speaks of one LED per mode</td>
+<td><span class="t t-code">code</span> (0xC4E, 0xD62); <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N8" href="#N8">N8</a></td>
+<td><strong>LEDs that lie for a moment</strong>: MIDI RX CH and MIDI TX CH flicker in any mode: RX with any channel message on the receive channel and with the unit's own audition notes, TX with panel dumps and with every arpeggiator step, even one that isn't sent. On <code>iS</code> and <code>it</code> all five are an input meter, filling from SAVE upwards</td>
+<td><span class="t t-documented">documented</span> (RX, meter); <span class="t t-code">code</span> (0xC68, 0xD12, 0xD3A)</td>
+</tr>
+<tr>
+<td><a class="rid" id="N9" href="#N9">N9</a></td>
+<td><strong>Dots that lie</strong>: in <code>program</code> the left dot (EDIT) means edited, <strong>but for half a second after a knob turn it means "back at the stored value"</strong>. The right one (WRITE) flashes whenever flash is written, also on leaving a global mode</td>
+<td><span class="t t-documented">documented</span> (the two dots); <span class="t t-code">code</span> (0x39CE, 0x3A06, 0x42D8)</td>
+</tr>
+<tr>
+<td><a class="rid" id="N10" href="#N10">N10</a></td>
+<td><strong>Two names for one thing</strong>: <code>AL</code> (KEY 8, KEY 9), <code>AP</code> (KEY 6, KEY 9), <code>FA</code> (KEY 7, KEY 8), <code>FL</code> (KEY 7, KEY 8), <code>PP</code> (KEY 4, utility KEY 0), <code>b1</code> (KEY 8, utility KEY 9), <code>b2</code> (KEY 8, utility KEY 9), <code>dr</code> (KEY 1, KEY 7), <code>du</code> (KEY 1, KEY 4). Which one you have depends on the key pressed</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N11" href="#N11">N11</a></td>
+<td>Seen in passing: <code>rS</code> = a sound arrived over MIDI, <code>rg</code> = globals arrived, a running number = programs arriving or being sent, <code>uP</code> then <code>ud</code> = sounds being converted on the first start of a new OS, <code>FA</code> ↔ <code>oS</code> at power-on = running the factory OS. The manual has <code>--</code> for an arriving sound</td>
+<td><span class="t t-code">code</span> (0x2A28, 0x2A56, 0x4E60); <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N12" href="#N12">N12</a></td>
+<td><strong>When lost</strong>: press MODE SELECT until only PROGRAM is lit (four presses at most), then FUNCTION=NORMAL. That also drops a half-made restore. If MODE SELECT does nothing, the demo is playing: press DEMO</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N13" href="#N13">N13</a></td>
+<td><strong>To reach a page from an unknown one</strong>: press the key of some other menu, then the key you want, and go on pressing it until the name shows</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="open-questions">Open questions</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
+<td>Only the tuning and clock source pages, the dump requests and the OS update have been used on a unit. Most worth a look: the PROGRAM LED in other modes (N7), the DEMO key during a restore (H3, with a worthless bank only), <code>td</code> on page <code>EE</code></td>
+</tr>
+<tr>
+<td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
+<td>What a restore shows while it waits: the code flashes the page's name; the manual says the number of the destination</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
+<td>The manual ends the demo with MODE SELECT too; the code reads only DEMO</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q4" href="#Q4">Q4</a></td>
+<td>The manual's names for two pages are <code>cI</code> and <code>PI</code> (LFO start); the code has <code>ck</code> and <code>Pk</code>. It shows program 108 as <code>08</code>; the code leaves the first digit blank</td>
+</tr>
+</tbody>
+</table><h2 id="pages">A-Station pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/a-station/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/a-station/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>15 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/a-station/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/a-station/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/a-station/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/a-station/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>16 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><b>Menu map</b></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/a-station/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>16 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script><script type="module">import m from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";m.initialize({startOnLoad:true,securityLevel:"strict",theme:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"default"});</script></body></html>

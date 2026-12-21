@@ -1,0 +1,396 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Novation A-Station: Undocumented MIDI · jamtronix wiki</title><meta name="description" content="Novation A-Station: what the firmware accepts or sends beyond the documents">
+<link rel="canonical" href="https://wiki.jamtronix.com/a-station/midi-undocumented/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Novation A-Station: Undocumented MIDI", "url": "https://wiki.jamtronix.com/a-station/midi-undocumented/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "Novation A-Station: what the firmware accepts or sends beyond the documents"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/novation/">Novation</a> › <a href="/a-station/">A-Station</a> › Undocumented MIDI · last changed 17 Dec 2026 (4b19adc) · <a id="report" data-title="A-Station Undocumented MIDI" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/a-station/midi-undocumented.md">GitHub</a> · <a href="/a-station/midi-undocumented/index.md">Markdown</a> · <a href="#pages">all A-Station pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="a-station-undocumented-midi">A-Station: undocumented MIDI</h1>
+<p>What OS 2.1.02 does on MIDI beyond the user guide. <strong>All read from the code; none of it has been tried on a
+unit.</strong> Addresses are for OS 2.1.02.</p>
+<h2 id="summary">Summary</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Find</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="X1" href="#X1">X1</a></td>
+<td><strong>NRPN 104–107</strong>: edit one field of a packed parameter</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X2" href="#X2">X2</a></td>
+<td><strong>CC 90 = Distortion Level</strong> (the manual: no CC); CC 113 and NRPN 24–26 reach "reserved" program bytes</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X3" href="#X3">X3</a></td>
+<td>NRPN 34–37 and 39 store global bytes the manual marks "future"</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X4" href="#X4">X4</a></td>
+<td>SysEx product <strong><code>41</code></strong> accepted as well as <code>40</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X5" href="#X5">X5</a></td>
+<td>No hidden SysEx: only types <code>00</code>–<code>03</code> and <code>40</code>–<code>43</code>; no identity reply</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X6" href="#X6">X6</a></td>
+<td><strong>A panel combination sends the factory OS out of MIDI OUT</strong> as an update file</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X7" href="#X7">X7</a></td>
+<td><strong>The globals dump sends the stored globals, not the live ones</strong>, and the globals are stored only on leaving the mode: an NRPN to a global works at once but doesn't show in a dump</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X8" href="#X8">X8</a></td>
+<td><strong>The panel transmits exactly what the unit receives</strong>: each edit goes out as its CC or NRPN (including CC 90, CC 113, NRPN 24–26), only when the value changes; packed parameters as the whole byte</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X9" href="#X9">X9</a></td>
+<td><strong>Local Control off: edits and program selections are sent but not applied</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X10" href="#X10">X10</a></td>
+<td>Globals edited on the panel go out as CC 122 (Local Control) and NRPN 32–47, even with Local Control off; power-up bank, power-up program and memory protect never go out</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="messages">Messages</h2>
+<h3 id="one-map-for-every-cc-and-nrpn">One map for every CC and NRPN</h3>
+<p>Every CC that isn't special-cased, and NRPN 0–47, goes through one 176-byte table at 0xA4AE: CC <em>n</em> → entry <em>n</em>,
+NRPN <em>n</em> → entry 128 + <em>n</em>; each entry is a byte offset into the sound (program bytes 0–127, at 0xA280) or the
+globals (global byte = offset − 0xA6). It agrees with the manual except [code]:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Message</th>
+<th>Sets</th>
+<th>Manual (v1.1)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="M1" href="#M1">M1</a></td>
+<td><strong>CC 90</strong></td>
+<td>program byte 97, <strong>Distortion Level</strong></td>
+<td>not listed: the manual says distortion level has no CC</td>
+</tr>
+<tr>
+<td><a class="rid" id="M2" href="#M2">M2</a></td>
+<td>CC 113</td>
+<td>program byte 71</td>
+<td>"future" (byte 71 reserved)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M3" href="#M3">M3</a></td>
+<td>NRPN 24, 25</td>
+<td>program bytes 124, 126</td>
+<td>reserved</td>
+</tr>
+<tr>
+<td><a class="rid" id="M4" href="#M4">M4</a></td>
+<td>NRPN 26</td>
+<td>program byte 127: packed parameter 11 (oscillator, source, PW and LFO selectors)</td>
+<td>reserved; packed 11 has no listed CC or NRPN</td>
+</tr>
+<tr>
+<td><a class="rid" id="M5" href="#M5">M5</a></td>
+<td>NRPN 34–37, 39</td>
+<td>global bytes 6–9, 11</td>
+<td>"future"; nothing reads them directly, so probably stored and unused</td>
+</tr>
+</tbody>
+</table>
+<p>Special-cased CCs, outside the map: 1 mod, 2 breath, 7 volume, 32 bank (1–4), 64 sustain/arp latch, 98 + 6 NRPN,
+120 all sound off, 123–125 and 127 all notes off (value 0 only), 126 all notes off (any value). CC 0, CC 99, CC 38 and
+CC 121 do nothing [code].</p>
+<h3 id="nrpn-104107-packed-field-edits">NRPN 104–107: packed-field edits</h3>
+<p>The packed CCs (65, 67, 70, 71, 78, 79, 89) set several bit-fields at once. NRPN 104–107 set <strong>one field</strong> and leave
+the rest of the byte alone; the value carries the field number and the setting [code]:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>NRPN</th>
+<th>Field width</th>
+<th>Value</th>
+<th>Fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="P1" href="#P1">P1</a></td>
+<td>104</td>
+<td>1 bit</td>
+<td>field × 2 + bit</td>
+<td>22</td>
+</tr>
+<tr>
+<td><a class="rid" id="P2" href="#P2">P2</a></td>
+<td>105</td>
+<td>2 bits</td>
+<td>field × 4 + value</td>
+<td>17</td>
+</tr>
+<tr>
+<td><a class="rid" id="P3" href="#P3">P3</a></td>
+<td>106</td>
+<td>3 bits</td>
+<td>field × 8 + value</td>
+<td>3</td>
+</tr>
+<tr>
+<td><a class="rid" id="P4" href="#P4">P4</a></td>
+<td>107</td>
+<td>4 bits</td>
+<td>field × 16 + value</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p>The fields are the manual's packed parameters 1–11 (program bytes 0, 5, 6, 78, 79, 80, 88, 121–123, 127) plus a
+3-bit field (bits 0–2) and a 4-bit field (bits 3–6) in <strong>program byte 126</strong>, which the manual calls reserved. What
+bytes 126, 124 and 71 do in the sound engine is not traced: the engine gets program bytes through bulk copies.</p>
+<h3 id="sysex">SysEx</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Detail</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="S1" href="#S1">S1</a></td>
+<td>Products</td>
+<td><code>40</code> (A-Station) or <strong><code>41</code></strong>, very probably the K-Station's ID</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S2" href="#S2">S2</a></td>
+<td>Channel</td>
+<td><code>7F</code> or the Rx channel</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S3" href="#S3">S3</a></td>
+<td>Types</td>
+<td><code>00</code>–<code>03</code> (sound, program, pair, global; 128 or 256 bytes) and <code>40</code>–<code>43</code> (their requests). <code>41</code>/<code>42</code> need bank 1–4 and program &lt; 100; <code>42</code> an even program</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S4" href="#S4">S4</a></td>
+<td>OS update types</td>
+<td><code>7D</code>/<code>7E</code>/<code>7F</code> are not handled by the running OS's parser: the same image's boot code takes them, at power-on with MODE SELECT held (<a href="/a-station/boot-and-firmware/">Boot and firmware</a>, K1)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="sending-the-factory-os-x6">Sending the factory OS (X6)</h3>
+<p><strong>In MIDI TX CH mode (MODE SELECT until the Tx channel LED is lit), hold number buttons 4 and 6 together, without 5</strong>:
+the OS sends the factory image (flash 0x200000) out of MIDI OUT as a complete update file in the format of
+<a href="/a-station/boot-and-firmware/">Boot and firmware</a>, U1–U3 [code: 0x3432 tracks buttons 4–6 in that mode only and calls
+the sender at 0x10DC]. It only sends; nothing is written. A recording of it is that unit's factory OS, and its
+version bytes say which OS it is.</p>
+<p>The mode numbers in the code: 0 Program, 1 MIDI Rx channel, 2 MIDI Tx channel, 3 Utility, 4 Save; MODE SELECT
+steps down and wraps from 0 to 4 [code]. Panel keys reach the OS as ASCII codes: <code>0</code>–<code>9</code> the number buttons, <code>S</code>
+MODE SELECT, <code>P</code> +, <code>N</code> −, <code>D</code> DEMO [code].</p>
+<h3 id="live-and-stored-globals-x7">Live and stored globals (X7)</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Detail</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="G1" href="#G1">G1</a></td>
+<td>NRPN 0–47</td>
+<td>CC 98 (number) then CC 6 (value) writes the live value at once; the only gate is the channel</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G2" href="#G2">G2</a></td>
+<td>Storing</td>
+<td>the globals are written to flash (0x21FF00) <strong>only when MODE SELECT leaves the Rx, Tx or Utility mode</strong>, or when a global dump (type <code>03</code>) is received with memory protect off</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G3" href="#G3">G3</a></td>
+<td>The globals dump</td>
+<td>type <code>03</code> (and request <code>43</code>) sends the 256-byte <strong>page in flash</strong>, not the live values</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G4" href="#G4">G4</a></td>
+<td>So</td>
+<td>an NRPN to a global (e.g. 40, master tuning) takes effect but a dump shows the old value until the mode is left with MODE SELECT. This fits the measured D8 in <a href="/a-station/midi-documented/">Documented MIDI</a></td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (that D8 is this)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-it-transmits-x8x10">What it transmits (X8–X10)</h2>
+<p>Every writer of the MIDI-out queue (a 256-byte ring at 0xAB50, filled by 0xF28, emptied by the SCI0 transmit
+interrupt at 0xF6C, which sends a waiting clock byte first) was listed. All channel messages use the <strong>Tx
+channel</strong> (global byte 5) [code].</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Sent</th>
+<th>When</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="T1" href="#T1">T1</a></td>
+<td><strong>A CC or NRPN per panel edit</strong> (knob, or a value changed in a keypad menu); an NRPN as CC 98 = number then CC 6 = value (CC 99 never sent)</td>
+<td>only when the value differs from the last one sent for that parameter; that memory is cleared whenever a program is loaded, so the first touch of each control after a program change always sends (0x4A54)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T2" href="#T2">T2</a></td>
+<td><strong>CC 32 = bank (1–4), then the program change</strong></td>
+<td>a program selected on the panel (keypad or ±)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T3" href="#T3">T3</a></td>
+<td>Arpeggiator notes</td>
+<td>per the arp's note destination (<a href="/a-station/midi-documented/">Documented MIDI</a>, D17)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T4" href="#T4">T4</a></td>
+<td>Clock (F8)</td>
+<td>Clock Source <code>IS</code> or <code>ES</code> only (D18)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T5" href="#T5">T5</a></td>
+<td>SysEx dumps</td>
+<td>on a request (<code>40</code>–<code>43</code>) or from the UTILITY keys (D15). Each data byte is sent as it is, masked to 7 bits (no 8-to-7 packing); the header is a template in the image, so the SysEx channel is always <code>7F</code> and the version bytes are the image's</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T6" href="#T6">T6</a></td>
+<td>The factory OS</td>
+<td>the Tx-mode combination (X6)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>Nothing else is ever sent: no pitch bend or pressure, no Start/Stop/Continue/SPP, no Active Sensing, and nothing
+received is passed on [code].</p>
+<p><strong>How an edit becomes a message.</strong> Two tables in the image, 186 entries each, one per edit-buffer offset (program
+bytes 0–127, then 38 bytes of packed-parameter fields kept unpacked for the menus, then the 20 globals) [code]:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Table</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="E1" href="#E1">E1</a></td>
+<td>0xA33A, the message</td>
+<td>below 0x80 = CC <em>n</em>; 0x80 and up = NRPN (<em>n</em> − 0x80). For program bytes it is <strong>exactly the inverse of the receive map</strong> at 0xA4AE (checked entry by entry), so every edit goes out on the message that sets it</td>
+</tr>
+<tr>
+<td><a class="rid" id="E2" href="#E2">E2</a></td>
+<td>0xA3F4, the kind</td>
+<td>0 = a plain program byte: applied only if Local Control is on, then sent. 1–11 = a field of packed parameter <em>n</em>: the field is packed back into its byte and <strong>the whole byte</strong> goes out on that byte's message. 0x7F = a global: always applied and sent. 0xFE / 0xFF = never sent (power-up bank and program, memory protect, and four menu-only fields)</td>
+</tr>
+</tbody>
+</table>
+<p>Recording the panel into a sequencer therefore captures every move as a message the unit takes back; a packed
+parameter replays as its whole byte, so a recorded change to one field also re-sends the others in that byte
+[code; inferred (replay)].</p>
+<h2 id="how-it-was-found">How it was found</h2>
+<p>Novation's OS 2.1.02 update file was decoded into its 43,008-byte program image (see
+<a href="/a-station/boot-and-firmware/">Boot and firmware</a>), then disassembled with GNU binutils built for <code>h8300-elf</code> and decompiled in Ghidra with an H8/300H processor
+module. The receive path was followed from the serial interrupt to the parser's tables (one 6-byte entry per status: handler,
+data bytes, flags), and the CC/NRPN map read off its table. The documented CC column was then checked on the unit
+(68 CCs each set exactly the program byte the manual says), which is good evidence the map was read right.</p>
+<p>The transmit side was found from the other end: every write to the serial transmit register, then every caller of
+the queue's put routine. Much of the panel code is reached only through jump tables and handler records, which
+Ghidra's auto-analysis doesn't follow; seeding it with every call target from the binutils listing and every code
+pointer in the table area recovered about 5 KB of it, including the edit-to-MIDI path.</p>
+<h2 id="open-questions">Open questions</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
+<td>The transmit side on a unit: a capture of knob turns, a panel program change and <code>IS</code> clock</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
+<td>Whether program bytes 71, 124 and 126, which no code was seen to read, change the sound on a unit</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
+<td>Whether product <code>41</code> is the K-Station</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q4" href="#Q4">Q4</a></td>
+<td>Everything above on a unit (NRPN 104–107, CC 90, X6 and X7 first)</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q5" href="#Q5">Q5</a></td>
+<td>Whether one tick of the internal clock is one F8 (24 per beat)</td>
+</tr>
+</tbody>
+</table><h2 id="pages">A-Station pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/a-station/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/a-station/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>15 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><b>Undocumented MIDI</b></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/a-station/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/a-station/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/a-station/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>16 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/a-station/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/a-station/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>16 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

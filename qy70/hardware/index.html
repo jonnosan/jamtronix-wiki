@@ -1,0 +1,225 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yamaha Yamaha QY70: Hardware · jamtronix wiki</title><meta name="description" content="Yamaha Yamaha QY70: specifications, chips, memory map">
+<link rel="canonical" href="https://wiki.jamtronix.com/qy70/hardware/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Yamaha Yamaha QY70: Hardware", "url": "https://wiki.jamtronix.com/qy70/hardware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-16", "description": "Yamaha Yamaha QY70: specifications, chips, memory map"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/yamaha/">Yamaha</a> › <a href="/qy70/">Yamaha QY70</a> › Hardware · last changed 16 Dec 2026 (d17cdce) · <a id="report" data-title="Yamaha QY70 Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/qy70/hardware.md">GitHub</a> · <a href="/qy70/hardware/index.md">Markdown</a> · <a href="#pages">all Yamaha QY70 pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="yamaha-qy70-hardware">Yamaha QY70: hardware</h1>
+<p>No schematic was held. The CPU and memory map are read from the Ver 1.10 main-CPU ROM; the chip list and the
+bus/port roles are corroborated by a <a href="http://sandsoftwaresound.net/yamaha-qy-70-anatomy/">reported service-manual parts list</a> and by <a href="https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymqy70.cpp">MAME's port map</a> (both built from
+the service manual). <strong>No unit has been examined.</strong></p>
+<h2 id="specifications">Specifications</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="H1" href="#H1">H1</a></td>
+<td>Main CPU</td>
+<td>Hitachi <strong>HD6413002FP16 = H8/3002</strong> (H8/300H core, 24-bit advanced mode), <strong>10.0 MHz</strong>; drives the panel, LCD, MIDI and sequencer; runs Hitachi's <strong>HI8-3H</strong> real-time kernel (the image carries the string <code>HI8-3H V2.1 (c) Hitachi, Ltd. 1995.</code>)</td>
+<td><span class="t t-reported">reported</span> (<a href="http://sandsoftwaresound.net/yamaha-qy-70-anatomy/">service manual, via Drongowski</a>); <span class="t t-code">code</span> (clock agrees with the serial divisor and the on-chip I/O layout; kernel string read)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H2" href="#H2">H2</a></td>
+<td>Sub CPU</td>
+<td>a second <strong>HD6413002FP16 (H8/3002) at 12.0 MHz</strong>, with its own 8 Mbit ROM and SRAM; it drives the tone generator and is spoken to by the main CPU over a handshaking port. Its firmware is a separate ROM, not studied here</td>
+<td><span class="t t-reported">reported</span> (<a href="http://sandsoftwaresound.net/yamaha-qy-70-anatomy/">service manual, via Drongowski</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H3" href="#H3">H3</a></td>
+<td>Tone generator</td>
+<td>Yamaha <strong>SWP00</strong> (<code>TC203C060AF-001</code>, 33.8688 MHz) — the same AWM2 + effects engine family as the MU50 — with an 18-bit NEC DAC</td>
+<td><span class="t t-reported">reported</span> (<a href="http://sandsoftwaresound.net/yamaha-qy-70-anatomy/">service manual, via Drongowski</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H4" href="#H4">H4</a></td>
+<td>Polyphony / parts</td>
+<td>32-note polyphony; 16-part XG multi-timbral; 519 normal voices and 20 drum kits (from the voice tables in ROM and the XG set)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (voice/kit name tables in ROM)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H5" href="#H5">H5</a></td>
+<td>Memory</td>
+<td>2 MB main mask ROM; 128 KB + 32 KB external SRAM; 32 Mbit wave ROM; H8/3002 on-chip RAM/I-O (see the map)</td>
+<td><span class="t t-code">code</span>; <span class="t t-reported">reported</span> (<a href="http://sandsoftwaresound.net/yamaha-qy-70-anatomy/">service manual, via Drongowski</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H6" href="#H6">H6</a></td>
+<td>Power / backup</td>
+<td>runs on six AA cells or a PA-3C adaptor; a <strong>CR2032</strong> backup cell holds user memory (the firmware warns when it is low)</td>
+<td><span class="t t-reported">reported</span> (<a href="http://sandsoftwaresound.net/yamaha-qy-70-anatomy/">service manual, via Drongowski</a>); <span class="t t-code">code</span> (the warning string)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="chips">Chips</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Part</th>
+<th>Role</th>
+<th>Address / bus</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="C1" href="#C1">C1</a></td>
+<td>HD6413002FP16 (H8/3002), 10 MHz</td>
+<td>main CPU (this ROM): panel, LCD, MIDI, sequencer</td>
+<td>on-chip I/O at <code>0xFFF000</code>–<code>0xFFFFFF</code></td>
+<td><span class="t t-reported">reported</span> (<a href="http://sandsoftwaresound.net/yamaha-qy-70-anatomy/">service manual, via Drongowski</a>); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C2" href="#C2">C2</a></td>
+<td>HD6413002FP16 (H8/3002), 12 MHz</td>
+<td>sub CPU: tone-generator controller</td>
+<td>reached through the sub-CPU port at <code>0x400000</code></td>
+<td><span class="t t-reported">reported</span> (<a href="http://sandsoftwaresound.net/yamaha-qy-70-anatomy/">service manual, via Drongowski</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C3" href="#C3">C3</a></td>
+<td>Yamaha SWP00 (<code>TC203C060AF-001</code>), 33.8688 MHz</td>
+<td>AWM2 tone generator + effects, driven by the sub CPU</td>
+<td>—</td>
+<td><span class="t t-reported">reported</span> (<a href="http://sandsoftwaresound.net/yamaha-qy-70-anatomy/">service manual, via Drongowski</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C4" href="#C4">C4</a></td>
+<td>main mask ROM <code>XT34410</code> (<code>341MV030</code>), 2 MB / 16 Mbit</td>
+<td>main-CPU program + XG voice/drum-kit name tables + sequencer/arranger data</td>
+<td><code>0x000000</code>–<code>0x1FFFFF</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C5" href="#C5">C5</a></td>
+<td>sub-CPU ROM <code>XT650A0</code>, 8 Mbit</td>
+<td>sub-CPU firmware (not available to read)</td>
+<td>sub-CPU bus</td>
+<td><span class="t t-reported">reported</span> (<a href="http://sandsoftwaresound.net/yamaha-qy-70-anatomy/">service manual, via Drongowski</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C6" href="#C6">C6</a></td>
+<td>wave ROM <code>XT346A00</code>, 32 Mbit</td>
+<td>the SWP00's PCM samples — <strong>not</strong> in the 2 MB main image</td>
+<td>SWP00 bus</td>
+<td><span class="t t-reported">reported</span> (<a href="http://sandsoftwaresound.net/yamaha-qy-70-anatomy/">service manual, via Drongowski</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C7" href="#C7">C7</a></td>
+<td>SRAM <code>HM628128</code>, 128 KB</td>
+<td>user songs / patterns / phrases</td>
+<td><code>0x200000</code>–<code>0x21FFFF</code></td>
+<td><span class="t t-code">code</span>; <span class="t t-reported">reported</span> (<a href="http://sandsoftwaresound.net/yamaha-qy-70-anatomy/">service manual, via Drongowski</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C8" href="#C8">C8</a></td>
+<td>SRAM <code>M5M5256</code>, 32 KB</td>
+<td>work area and saved settings (battery-backed)</td>
+<td><code>0x600000</code>–<code>0x607FFF</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C9" href="#C9">C9</a></td>
+<td>Toshiba <strong>T6963C</strong> graphic LCD controller</td>
+<td>the display</td>
+<td><code>0x440000</code> / <code>0x440001</code></td>
+<td><span class="t t-code">code</span> (access pattern); <span class="t t-reported">reported</span> (part from <a href="http://sandsoftwaresound.net/yamaha-qy-70-anatomy/">service manual, via Drongowski</a> / <a href="https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymqy70.cpp">MAME</a>)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="memory-map">Memory map</h2>
+<p>The main CPU's map, found by reading the Ver 1.10 program and cross-checked against <a href="https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymqy70.cpp">MAME's port map</a> (which was
+written from the service manual).</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Range or address</th>
+<th>Contents</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="A1" href="#A1">A1</a></td>
+<td><code>0x000000</code>–<code>0x1FFFFF</code></td>
+<td>the 2 MB main mask ROM (<code>XT34410</code>). Program roughly <code>0x000100</code>–<code>0x0D6000</code>; above that the XG voice/drum-kit name tables and the sequencer/arranger data. (PCM lives in the wave ROM, not here)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A2" href="#A2">A2</a></td>
+<td><code>0x200000</code>–<code>0x21FFFF</code></td>
+<td>external SRAM, 128 KB: user songs / patterns / phrases. Cleared and re-initialised at boot when the RAM magic is absent</td>
+<td><span class="t t-code">code</span>; <span class="t t-reported">reported</span> (<a href="http://sandsoftwaresound.net/yamaha-qy-70-anatomy/">service manual, via Drongowski</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="A3" href="#A3">A3</a></td>
+<td><code>0x400000</code></td>
+<td><strong>sub-CPU port</strong>: the main CPU polls port B (<code>0xFFFFD6</code>) for the sub-CPU's ready (SBSY) line, then writes a command/data byte here — the path to the sub CPU, and so to the SWP00</td>
+<td><span class="t t-code">code</span> (access); role <span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymqy70.cpp">MAME</a> / <a href="http://sandsoftwaresound.net/yamaha-qy-70-anatomy/">service manual, via Drongowski</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="A4" href="#A4">A4</a></td>
+<td><code>0x440000</code> / <code>0x440001</code></td>
+<td><strong>T6963C graphic LCD</strong>: a byte is written to <code>0x440000</code> after waiting for <code>0x440001</code> bits 0–1 = <code>11</code> (the T6963C STA0/STA1 ready flags)</td>
+<td><span class="t t-code">code</span> (access); part <span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A5" href="#A5">A5</a></td>
+<td><code>0x480000</code></td>
+<td><strong>front-panel key-matrix read latch</strong> (8 rows). Columns are strobed active-low on port A (DDR <code>0xFFFFD1</code>, data <code>0xFFFFD3</code>); the rows read back here</td>
+<td><span class="t t-code">code</span>; <span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymqy70.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="A6" href="#A6">A6</a></td>
+<td><code>0x600000</code>–<code>0x607FFF</code></td>
+<td>external SRAM, 32 KB (battery-backed): work area and saved settings. Holds the init magic <code>0x51593758</code> = ASCII <strong>"QY7X"</strong> at <code>0x604404</code>; a valid magic means user memory survived power-off. The test-entry flag (see the undocumented MIDI notes) sits here at <code>0x600ee1</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A7" href="#A7">A7</a></td>
+<td><code>0xFFF000</code>–<code>0xFFFFFF</code></td>
+<td>H8/3002 on-chip RAM and I/O: ports, two serial channels (SCI0/SCI1), timers, A/D, DMA, interrupt controller</td>
+<td><span class="t t-code">code</span>; <span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymqy70.cpp">MAME</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>The A/D converter is used for inputs, not audio: channel 0 reads the main-battery voltage, channel 2 reads the
+<strong>HOST SELECT</strong> switch position, and channel 4 reads the backup-battery voltage [reported (<a href="https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymqy70.cpp">MAME</a> / <a href="http://sandsoftwaresound.net/yamaha-qy-70-anatomy/">service manual, via Drongowski</a>)].</p>
+<p>MIDI OUT and one MIDI IN path are on the main CPU's serial channel SCI0; the other MIDI IN path and the TO HOST
+port are on SCI1. DIN MIDI is 31250 baud (SCI0's rate divisor is fixed at that); SCI1's divisor is one of two
+values — 31250 or roughly 38400 — chosen by the HOST SELECT position [code; port routing reported].</p>
+<h2 id="sources">Sources</h2>
+<p>No schematic held. The chip list is reported from <a href="http://sandsoftwaresound.net/yamaha-qy-70-anatomy/">Paul Drongowski's service-manual write-up</a>; the port roles are
+cross-checked against <a href="https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymqy70.cpp">MAME's QY70 driver</a>. Details in <a href="/qy70/sources/">Sources</a>.</p><h2 id="pages">Yamaha QY70 pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/qy70/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/qy70/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/qy70/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>16 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/qy70/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/qy70/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>16 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/qy70/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/qy70/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>16 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

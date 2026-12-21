@@ -1,0 +1,292 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lexicon PCM 80: Undocumented MIDI · jamtronix wiki</title><meta name="description" content="Lexicon PCM 80: what the firmware accepts or sends beyond the documents">
+<link rel="canonical" href="https://wiki.jamtronix.com/pcm80/midi-undocumented/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Lexicon PCM 80: Undocumented MIDI", "url": "https://wiki.jamtronix.com/pcm80/midi-undocumented/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "Lexicon PCM 80: what the firmware accepts or sends beyond the documents"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/lexicon/">Lexicon</a> › <a href="/pcm80/">PCM 80</a> › Undocumented MIDI · last changed 17 Dec 2026 (6c283e5) · <a id="report" data-title="PCM 80 Undocumented MIDI" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/pcm80/midi-undocumented.md">GitHub</a> · <a href="/pcm80/midi-undocumented/index.md">Markdown</a> · <a href="#pages">all PCM 80 pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="lexicon-pcm-80-undocumented-midi">Lexicon PCM 80: undocumented MIDI</h1>
+<p>What the host firmware does beyond the documents that could be had. The User Guide says that SysEx exists and leaves the bytes
+to a separate Lexicon document, which was not available; the frame, the command set and a <strong>remote front panel</strong> below were
+read from the code of OS 1.10. <strong>None of the commands has been tried on a unit.</strong></p>
+<h2 id="summary">Summary</h2>
+<ul>
+<li><strong>The frame is <code>F0 06 07 &lt;device&gt; &lt;command&gt; … F7</code></strong>, and the code accepts 23 commands [code].</li>
+<li><strong>There is a full remote panel</strong>: press any button, turn either knob, read the display as text, and have display and LED
+  changes sent as they happen. How to use it is in <a href="/pcm80/menu-map/#remote-navigation">Menu map</a> [code].</li>
+<li><strong>Received dumps ignore memory protect.</strong> They can replace or delete registers, maps, chains and setups [code].</li>
+<li><strong>A small text monitor</strong> answers over SysEx: help, build date, memory dump; it can't write [code].</li>
+<li><strong>The host ROM is 16-bit x86, not 68000.</strong> The reset vector decodes as <code>JMP C000:0000</code> and the whole image decompiles as
+  8086-family (NEC V40) code. This is the key to reading any of the rest [code].</li>
+<li><strong>The ROM 8-bit checksum is 0</strong>: a hand-built EPROM must carry a corrected final byte to pass the power-on test [measured].</li>
+</ul>
+<h2 id="messages">Messages</h2>
+<h3 id="frame">Frame</h3>
+<p><code>F0 06 07 &lt;device&gt; &lt;command&gt; &lt;data…&gt; F7</code></p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Byte</th>
+<th>Meaning</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="N1" href="#N1">N1</a></td>
+<td><code>06</code></td>
+<td>Lexicon, the maker</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 13 Dec 2026 (the identity reply)</td>
+</tr>
+<tr>
+<td><a class="rid" id="N2" href="#N2">N2</a></td>
+<td><code>07</code></td>
+<td>the PCM 80. The PCM 90 has <code>08</code> in <a href="https://cycling74.com/tools/lexicon-pcm90-editor">an editor for it</a></td>
+<td><span class="t t-code">code</span>; <span class="t t-reported">reported</span> (the PCM 90)</td>
+</tr>
+<tr>
+<td><a class="rid" id="N3" href="#N3">N3</a></td>
+<td><code>&lt;device&gt;</code></td>
+<td>0–126, the unit's ID (Control 3.7, factory 0), or <code>7F</code> for any</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N4" href="#N4">N4</a></td>
+<td><code>&lt;command&gt;</code></td>
+<td>below. <code>7F</code> = a request: the next byte says what is wanted, then five data bytes</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N5" href="#N5">N5</a></td>
+<td>length</td>
+<td>only a minimum is checked: with too few bytes the message is dropped, extra ones are ignored. No checksum on <code>0C</code>, <code>14</code>, <code>1E</code> and <code>7F</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>SysEx receive must be on at Control 3.7, as it is from the factory. The MIDI channel and memory protect play no part. While an
+effect loads, messages wait and are then handled all at once [code].</p>
+<h3 id="commands-received">Commands received</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Command</th>
+<th>What it does</th>
+<th>Risk</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="R1" href="#R1">R1</a></td>
+<td><code>0C &lt;n&gt;</code></td>
+<td>presses a button, <code>00</code>–<code>0B</code>. <strong>Don't send higher numbers</strong></td>
+<td><code>0C 05</code> is Store</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R2" href="#R2">R2</a></td>
+<td><code>14 &lt;knob&gt; &lt;a b c d&gt;</code></td>
+<td>turns SELECT (<code>00</code>) or ADJUST (<code>01</code>)</td>
+<td>changes values</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R3" href="#R3">R3</a></td>
+<td><code>7F &lt;what&gt; …</code></td>
+<td>a request; see below</td>
+<td>none seen</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R4" href="#R4">R4</a></td>
+<td><code>1E 02</code>, <code>1E 00</code></td>
+<td>sends display and LED changes as they happen, on and off. Not in OS 1.00</td>
+<td>none seen</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R5" href="#R5">R5</a></td>
+<td><code>01</code>, <code>02</code></td>
+<td>a bank; one register. A special marker in the data <strong>deletes</strong> the register</td>
+<td><strong>overwrites, protect or not</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R6" href="#R6">R6</a></td>
+<td><code>03</code>, <code>04</code></td>
+<td>a program map; one entry of it</td>
+<td><strong>overwrites, protect or not</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R7" href="#R7">R7</a></td>
+<td><code>05</code>, <code>06</code>, <code>07</code></td>
+<td>chains and chain entries</td>
+<td><strong>overwrites, protect or not</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R8" href="#R8">R8</a></td>
+<td><code>18</code></td>
+<td>the running settings, or a stored setup</td>
+<td><strong>overwrites, protect or not</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R9" href="#R9">R9</a></td>
+<td><code>0B</code></td>
+<td>sets any parameter or system setting, SysEx off and the device ID included</td>
+<td>can end remote control</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R10" href="#R10">R10</a></td>
+<td><code>12</code>, <code>13</code></td>
+<td>a soft-row slot; a patch. <code>13</code> was read only in part</td>
+<td>changes the running effect</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R11" href="#R11">R11</a></td>
+<td><code>15</code></td>
+<td>loads an effect</td>
+<td>unsaved edits are lost</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R12" href="#R12">R12</a></td>
+<td><code>19</code></td>
+<td>stores the running effect under a name. Read only in part; no protect check was seen</td>
+<td><strong>overwrites</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R13" href="#R13">R13</a></td>
+<td><code>23</code></td>
+<td>sets a value of 0–127, probably the soft knob. Not in OS 1.00</td>
+<td>changes a value</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R14" href="#R14">R14</a></td>
+<td><code>0D</code>, <code>0E</code>, <code>0F &lt;text&gt;</code></td>
+<td>the text monitor: output on, off, and a line of text for it. It knows help, repeat, build date, dump an address and list extensions, and <strong>can't write</strong>. It answers <code>F0 06 7E 07 &lt;device&gt; &lt;text&gt; F7</code>. A dump over the hardware windows (<code>$80000</code>–<code>$BFFFF</code>) could disturb the unit</td>
+<td>read only</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (the disturbance)</td>
+</tr>
+<tr>
+<td><a class="rid" id="R15" href="#R15">R15</a></td>
+<td><code>00</code>, <code>08</code></td>
+<td>accepted; not followed</td>
+<td>unknown</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>MIDI Sample Dump Standard messages (<code>7E &lt;device&gt;</code> with <code>01</code>, <code>02</code>, <code>03</code>, <code>05</code>) reach handlers that do nothing unless an
+extension from a card is loaded [code].</p>
+<h3 id="requests">Requests</h3>
+<p>After <code>7F</code> the code accepts: <code>00</code>, <code>02</code>–<code>08</code>, <code>0A</code>, <code>0B</code>, <code>12</code>, <code>13</code>, <code>16</code>–<code>18</code>, <code>1A</code>, <code>21</code>, <code>22</code>, <code>24</code> and <code>87</code> [code]. A refused
+request gets <code>F0 06 07 &lt;device&gt; 7C F7</code> [code]. <code>08</code> is the display. For the others, the PCM 90 editor gives these names:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Request</th>
+<th>In the PCM 90</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Q11" href="#Q11">Q11</a></td>
+<td><code>02</code></td>
+<td>current program dump</td>
+<td><span class="t t-reported">reported</span> (<a href="https://cycling74.com/tools/lexicon-pcm90-editor">PCM 90 editor</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q12" href="#Q12">Q12</a></td>
+<td><code>03</code></td>
+<td>table dump</td>
+<td><span class="t t-reported">reported</span> (<a href="https://cycling74.com/tools/lexicon-pcm90-editor">PCM 90 editor</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q13" href="#Q13">Q13</a></td>
+<td><code>05</code></td>
+<td>chain dump</td>
+<td><span class="t t-reported">reported</span> (<a href="https://cycling74.com/tools/lexicon-pcm90-editor">PCM 90 editor</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q14" href="#Q14">Q14</a></td>
+<td><code>0B</code>, <code>16</code>, <code>17</code></td>
+<td>parameters</td>
+<td><span class="t t-reported">reported</span> (<a href="https://cycling74.com/tools/lexicon-pcm90-editor">PCM 90 editor</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q15" href="#Q15">Q15</a></td>
+<td><code>1A</code></td>
+<td>algorithm and name</td>
+<td><span class="t t-reported">reported</span> (<a href="https://cycling74.com/tools/lexicon-pcm90-editor">PCM 90 editor</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>Dumps travel as <strong>half-bytes, low one first</strong>, with a 7-bit sum at the end [code].</p>
+<h2 id="how-it-was-found">How it was found</h2>
+<ul>
+<li>The image was read in Ghidra with its <strong>built-in x86 16-bit real-mode</strong> processor module. The reset entry at ROM
+  offset <code>0x3FFF0</code> is <code>EA 00 00 00 C0</code> (<code>JMP C000:0000</code>); the init code sets <code>SS=0x200</code>, <code>SP=0x800</code> and far-jumps
+  into the start-up [code].</li>
+<li>Ghidra guesses the code segments wrongly, which hides the jump tables. Taking the segments from the far calls (<code>C000</code>, <code>CF9F</code>,
+  <code>D8A9</code>, <code>F172</code>, <code>FE6F</code>) and disassembling from the MIDI interrupt on leads straight to the parser and its table of 23
+  commands; two separate reads agreed [code].</li>
+<li>The button command sets one bit in the word that the front-panel scan also writes, so a remote press and a real one are the same
+  thing to the rest of the program [code].</li>
+<li>The image is a <strong>debug build</strong>: it carries assert and debug strings (for example <code>Z80 is dead</code>), the build date
+  <code>Aug 10 1995</code>, and the version string <code>(C) Lexicon 1994 V1.1</code>. A second copyright, <code>Copyright 1990 Lexicon Inc</code>,
+  tags an embedded <code>V#X2.00</code> blob, the downloaded DSP/LexiChip microcode [code].</li>
+</ul>
+<h2 id="open-questions">Open questions</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
+<td>Do the commands work on a unit? None has been sent. The display request is the safest first try</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
+<td>What commands <code>00</code> and <code>08</code> do when received, and what each byte of the dumps means</td>
+</tr>
+</tbody>
+</table><h2 id="pages">PCM 80 pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/pcm80/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/pcm80/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><b>Undocumented MIDI</b></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/pcm80/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>16 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/pcm80/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/pcm80/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/pcm80/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/pcm80/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>17 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

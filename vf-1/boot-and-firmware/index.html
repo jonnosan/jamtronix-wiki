@@ -1,0 +1,355 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BOSS (Roland) VF-1: Boot and firmware · jamtronix wiki</title><meta name="description" content="BOSS (Roland) VF-1: flash layout, boot, power-on keys, update and recovery">
+<link rel="canonical" href="https://wiki.jamtronix.com/vf-1/boot-and-firmware/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "BOSS (Roland) VF-1: Boot and firmware", "url": "https://wiki.jamtronix.com/vf-1/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-18", "description": "BOSS (Roland) VF-1: flash layout, boot, power-on keys, update and recovery"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/boss-roland/">BOSS (Roland)</a> › <a href="/vf-1/">VF-1</a> › Boot and firmware · last changed 18 Dec 2026 (25084fe) · <a id="report" data-title="VF-1 Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/vf-1/boot-and-firmware.md">GitHub</a> · <a href="/vf-1/boot-and-firmware/index.md">Markdown</a> · <a href="#pages">all VF-1 pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="boss-vf-1-boot-and-firmware">BOSS VF-1: boot and firmware</h1>
+<p>The system software has not been disassembled. This page covers the versions, the two power-on key combinations, the
+update procedure as Roland describe it, the update files' format as we read it from the 1.13 files, and what owners
+report about failed updates.</p>
+<h2 id="firmware-images">Firmware images</h2>
+<h3 id="versions">Versions</h3>
+<p>No release notes were ever published; Roland's readmes describe only the procedure [reported
+(<a href="https://synth-diy.org/yg-archives2/group/BOSSVF1/thread/293/">owners' group thread 293</a>)].</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Version</th>
+<th>What it changed</th>
+<th>Distributed</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="V1" href="#V1">V1</a></td>
+<td>1.00</td>
+<td>as shipped in 1999: 36 algorithms, 4 banks of 100 patches</td>
+<td>in the unit</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="V2" href="#V2">V2</a></td>
+<td>1.10</td>
+<td>the SPEAKER MODELING algorithm, and a 101st patch in each bank (PA101, PB101, UA101, UB101): 404 patches. The MIDI Implementation v1.10 (April 2000) describes it</td>
+<td>Roland US, as Standard MIDI Files</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-reported">reported</span> (<a href="https://synth-diy.org/yg-archives2/group/BOSSVF1/thread/18/">owners' group thread 18</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="V3" href="#V3">V3</a></td>
+<td>1.12</td>
+<td>the NRM(TAP) source mode for Assigns (tap tempo); patch dumps carry the common area twice; owners saw fewer freezes than on 1.10</td>
+<td>Roland US (2001, for Windows and Mac), Roland UK by e-mail on request</td>
+<td><span class="t t-reported">reported</span> (<a href="https://synth-diy.org/yg-archives2/group/BOSSVF1/thread/18/">thread 18</a>, <a href="https://synth-diy.org/yg-archives2/group/BOSSVF1/thread/3/">thread 3</a>, <a href="https://synth-diy.org/yg-archives2/group/BOSSVF1/thread/1107/">thread 1107</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="V4" href="#V4">V4</a></td>
+<td>1.13</td>
+<td>per Roland US, relayed by an owner: no jump in volume when switching to a VOCAL MULTI patch</td>
+<td>Roland Germany only</td>
+<td><span class="t t-reported">reported</span> (<a href="https://synth-diy.org/yg-archives2/group/BOSSVF1/thread/1037/">owners' group thread 1037</a>, <a href="https://synth-diy.org/yg-archives2/group/BOSSVF1/thread/519/">thread 519</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>BOSS's support page for the VF-1 lists no updates today [documented (absence), checked 18 Dec 2026]. No archived copy
+of the makers' download pages was found.</p>
+<h3 id="the-update-files-113">The update files (1.13)</h3>
+<p>Read from the fifteen files of an archived copy of Roland Germany's 1.13 package; sizes and hashes in
+<a href="/vf-1/sources/">Sources</a>. The 1.10 and 1.12 sets were not read.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="F1" href="#F1">F1</a></td>
+<td>Files</td>
+<td>Standard MIDI Files <code>vf1-01.mid</code> … <code>vf1-14.mid</code> and <code>vf1-16.mid</code>, each 138,828 bytes</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F2" href="#F2">F2</a></td>
+<td>SMF</td>
+<td>format 0, one track, 96 ticks a quarter note, 120 BPM, 4/4; no channel messages, only SysEx and three meta events</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F3" href="#F3">F3</a></td>
+<td>Messages</td>
+<td>513 SysEx in every file, all Roland DT1 under the VF-1's model ID: <code>F0 41 00 00 23 12</code>, device <code>00</code>. All 7,695 pass the Roland checksum</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F4" href="#F4">F4</a></td>
+<td>Address</td>
+<td><strong>four bytes</strong>, where the documented map uses three; the alignment of the data and of the last message only works with four</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F5" href="#F5">F5</a></td>
+<td>Data messages</td>
+<td>512 a file, 268 bytes each: 256 nibbles (high first) = 128 bytes of program. Addresses <code>10 00 00 00</code> to <code>10 07 7E 00</code>, rising by 256 nibble addresses (<code>10 00 02 00</code>, <code>10 00 04 00</code>, …)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F6" href="#F6">F6</a></td>
+<td>Size</td>
+<td>64 KiB a file, 960 KiB in the fifteen</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F7" href="#F7">F7</a></td>
+<td>Same window</td>
+<td><strong>every file writes the same addresses.</strong> So the address is a window into a receive buffer, not a flash address; where a piece goes must come from its order or from the piece number in F8</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F8" href="#F8">F8</a></td>
+<td>Last message</td>
+<td>to <code>10 08 00 00</code> (just past the window), 20 nibbles: five 16-bit values <code>0000</code>, <code>FFFF</code>, <code>001p</code>, <code>0000</code>, <code>cccc</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F9" href="#F9">F9</a></td>
+<td>Piece number</td>
+<td>the third value: <code>0011</code> … <code>001E</code> for files 01 … 14 and <code>0010</code> for file 16. The low digit is the file number, with 16 wrapping to 0</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F10" href="#F10">F10</a></td>
+<td>Check value</td>
+<td>the fifth value is the two's complement of the 16-bit sum of the file's 65,536 bytes, so the bytes plus the value add up to zero; true for all fifteen files. The first two values may be a start and end offset within the piece</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (meaning of <code>0000</code>, <code>FFFF</code>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="F11" href="#F11">F11</a></td>
+<td>Timing</td>
+<td>a message every 22 ticks (about 115 ms); a message takes about 86 ms at MIDI speed, so about 29 ms of silence follows each. The last message comes at about 59 s; the file then ends about 20 s later. That pause probably lets the unit write its flash</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (the purpose)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>There is no file 15.</strong> The archived 1.13 copy has files 01–14 and 16. Roland US's readme for the earlier sets
+counts <strong>15</strong> files while naming the range 01 to 16, owners found the same gap in the 1.12 set and updated
+successfully (<a href="https://synth-diy.org/yg-archives2/group/BOSSVF1/thread/77/">owners' group thread 77</a>), and the piece
+number of file 16 is <code>0</code> [documented; reported; code]. Roland Germany's own readme counts 16 files
+[documented]. So one 64 KiB piece of the flash, number 15, is probably never sent by an update: it may hold the
+loader, user data, or nothing [inferred]. For the same reason the fifteen pieces can't be put together into a flash
+image without knowing where each goes; the firmware read that would settle it has not been done.</p>
+<h2 id="boot-sequence">Boot sequence</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>At power-on</th>
+<th>What happens</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="K1" href="#K1">K1</a></td>
+<td>nothing held</td>
+<td>the output stays muted for a few seconds (a protection circuit), then Play mode with the last patch used</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K2" href="#K2">K2</a></td>
+<td><strong>WRITE + PARAMETER ◄</strong></td>
+<td><code>Flash Update</code>: the unit waits for update files on MIDI IN</td>
+<td><span class="t t-documented">documented</span> (both readmes)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K3" href="#K3">K3</a></td>
+<td><strong>EFFECTS/ENTER</strong> (push the knob)</td>
+<td>the version, <code>VF-1 Ver x.xx</code>, for about five seconds; then normal start</td>
+<td><span class="t t-documented">documented</span> (both readmes); <span class="t t-inferred">inferred</span> (then normal start)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K4" href="#K4">K4</a></td>
+<td>CATEGORY</td>
+<td>recalled by an owner as a cure for a blank screen; unconfirmed, and it didn't help the one who asked</td>
+<td><span class="t t-reported">reported</span> (<a href="https://synth-diy.org/yg-archives2/group/BOSSVF1/thread/1007/">owners' group thread 1007</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K5" href="#K5">K5</a></td>
+<td>unnamed combinations</td>
+<td>Roland support gave one owner button combinations by telephone; they are not recorded</td>
+<td><span class="t t-reported">reported</span> (<a href="https://synth-diy.org/yg-archives2/group/BOSSVF1/thread/126/">owners' group thread 126</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>Neither K2 nor K3 is in the owner's manual; both are in Roland's update readmes. No test or diagnostic mode is
+described in any document or post found [documented (absence)]. Factory reset is a menu function (UTILITY, FACT
+RESET), not a power-on combination [documented].</p>
+<h2 id="firmware-update">Firmware update</h2>
+<h3 id="procedure">Procedure</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Step</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="P1" href="#P1">P1</a></td>
+<td>Back up anything to keep with a bulk dump first. Roland Germany's readme says the update initialises the unit; an owner reported that updates left the user patches alone (<a href="https://synth-diy.org/yg-archives2/group/BOSSVF1/thread/1037/">owners' group thread 1037</a>). Assume they are lost</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P2" href="#P2">P2</a></td>
+<td>A sequencer's MIDI OUT to the VF-1's MIDI IN</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P3" href="#P3">P3</a></td>
+<td>Switch on holding WRITE and PARAMETER ◄; the screen shows <code>Flash Update</code></td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P4" href="#P4">P4</a></td>
+<td>Play the files in number order, one after another</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P5" href="#P5">P5</a></td>
+<td>While they arrive the screen shows a digit for each piece (<code>1</code> … <code>E</code>) and some longer numbers; the MIDI indicator flickers</td>
+<td><span class="t t-documented">documented</span> (Roland Germany's readme); <span class="t t-reported">reported</span> (<a href="https://synth-diy.org/yg-archives2/group/BOSSVF1/thread/502/">owners' group thread 502</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P6" href="#P6">P6</a></td>
+<td>After the last file: <code>NOW initializing! TURN OFF, After 40 seconds.</code> Wait at least 40 seconds, switch off, and on again</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P7" href="#P7">P7</a></td>
+<td>Don't switch off while the update runs</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P8" href="#P8">P8</a></td>
+<td>Check the version with EFFECTS/ENTER held at power-on (K3)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<p>An owner updating to 1.12 saw <code>checksum: 8042</code> after the fourteenth file, with no error, and the unit worked
+[reported (<a href="https://synth-diy.org/yg-archives2/group/BOSSVF1/thread/1159/">owners' group thread 1159</a>)]. That fits the
+longer numbers of P5 and a check value per piece (F10) [inferred].</p>
+<h3 id="failures-and-recovery">Failures and recovery</h3>
+<p>All reported by owners.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Report</th>
+<th>Reported cause or fix</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="R1" href="#R1">R1</a></td>
+<td>1.12: a checksum error on file 3, then a blank start-up screen</td>
+<td>playing the files again with Roland's own SMF player, instead of a sequencer, worked</td>
+<td><span class="t t-reported">reported</span> (<a href="https://synth-diy.org/yg-archives2/group/BOSSVF1/thread/125/">thread 125</a>, <a href="https://synth-diy.org/yg-archives2/group/BOSSVF1/thread/126/">thread 126</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="R2" href="#R2">R2</a></td>
+<td>1.00 straight to 1.13: a checksum error and a blank screen; afterwards <code>Flash Update</code> could no longer be started</td>
+<td>Roland US service: a checksum error means a new main board</td>
+<td><span class="t t-reported">reported</span> (<a href="https://synth-diy.org/yg-archives2/group/BOSSVF1/thread/1148/">thread 1148</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="R3" href="#R3">R3</a></td>
+<td>1.13 failed for another owner; 1.12 then worked. A third recalled that 1.00 must go to 1.12 before 1.13 (unconfirmed)</td>
+<td></td>
+<td><span class="t t-reported">reported</span> (<a href="https://synth-diy.org/yg-archives2/group/BOSSVF1/thread/1148/">thread 1148</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="R4" href="#R4">R4</a></td>
+<td><code>MIDI FORMAT ERR!</code> and <code>Flash Chksum Err</code> with a FireWire MIDI interface</td>
+<td>an uneven data rate overrunning the VF-1's buffer; a slow, old sender worked</td>
+<td><span class="t t-reported">reported</span> (<a href="https://synth-diy.org/yg-archives2/group/BOSSVF1/thread/1699/">thread 1699</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="R5" href="#R5">R5</a></td>
+<td>format and checksum errors from Roland's player on a 64-bit Windows with a USB cable</td>
+<td>a SysEx sender playing one file at a time worked</td>
+<td><span class="t t-reported">reported</span> (<a href="https://synth-diy.org/yg-archives2/group/BOSSVF1/thread/1121/">thread 1121</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="R6" href="#R6">R6</a></td>
+<td>a blank unit after a computer crash during editing</td>
+<td>re-sending the update files</td>
+<td><span class="t t-reported">reported</span> (<a href="https://synth-diy.org/yg-archives2/group/BOSSVF1/thread/221/">thread 221</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>So <code>Flash Update</code> survives some failed updates (R1, R6) but not all (R2): the loader, or something it depends on,
+may lie in a part an update can damage [inferred]. The reported fixes all slow the sender down or keep the files'
+timing (F11) [inferred].</p>
+<h2 id="open-questions">Open questions</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
+<td>Does the loader place each piece by its number (F9) or by its order, and what does it do with a piece out of order?</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
+<td>What is in flash piece 15, which no update sends?</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
+<td>Does the loader check the value of F10 for each piece, and is that the <code>checksum</code> number on screen?</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q4" href="#Q4">Q4</a></td>
+<td>Is there a test or diagnostic mode behind other power-on keys (K4, K5)?</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q5" href="#Q5">Q5</a></td>
+<td>Where are the user patches kept (flash or battery-backed RAM), and does an update clear them (P1)?</td>
+</tr>
+</tbody>
+</table><h2 id="pages">VF-1 pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/vf-1/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/vf-1/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/vf-1/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/vf-1/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/vf-1/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/vf-1/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/vf-1/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>18 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

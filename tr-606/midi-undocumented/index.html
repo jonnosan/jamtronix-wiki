@@ -1,0 +1,379 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roland TR-606: Undocumented MIDI · jamtronix wiki</title><meta name="description" content="Roland TR-606: what the firmware accepts or sends beyond the documents">
+<link rel="canonical" href="https://wiki.jamtronix.com/tr-606/midi-undocumented/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Roland TR-606: Undocumented MIDI", "url": "https://wiki.jamtronix.com/tr-606/midi-undocumented/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "Roland TR-606: what the firmware accepts or sends beyond the documents"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/roland/">Roland</a> › <a href="/tr-606/">TR-606</a> › Undocumented MIDI · last changed 17 Dec 2026 (8a9ff71) · <a id="report" data-title="TR-606 Undocumented MIDI" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tr-606/midi-undocumented.md">GitHub</a> · <a href="/tr-606/midi-undocumented/index.md">Markdown</a> · <a href="#pages">all TR-606 pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="roland-tr-606-undocumented-midi">Roland TR-606: undocumented MIDI</h1>
+<p><strong>There is no MIDI surface on a stock TR-606</strong>: no MIDI circuit, no serial routine in the program, and no other
+data port (<span class="t t-documented">documented</span>; <span class="t t-code">code</span>). What this file records instead is what the µPD650C-128 program does through its real
+external lines (the DIN-sync / status lines and one port line) that no Roland document describes, and the
+firmware-level behaviour that the code explains and the manual does not.</p>
+<p>Nothing here was tried on a real TR-606. The firmware is read from the image; MAME's TR-606 driver is a port-less
+skeleton, so it confirms only CPU/instruction execution, and the program was run in a µCOM-43 model of the board wired
+from the service notes' schematic (see the <a href="/tr-606/">README</a>). The port map, STATUS inputs and voice-slot map are <strong>documented</strong> by
+the TR-606 Service Notes; the rest is <strong>code</strong> or <strong>inferred</strong>, never measured.</p>
+<h2 id="summary">Summary</h2>
+<ul>
+<li><strong>No MIDI, no SysEx, no remote panel.</strong> The only externally drivable inputs are the sync/status lines (START/STOP,
+  the tempo clock and the TAP input) and, at reset only, port line PB0. (<span class="t t-code">code</span>)</li>
+<li><strong>A hidden factory RAM loader</strong>: with PB0 held high at reset, the CPU fills the pattern RAM from the status lines,
+  one nibble per PB0 strobe, then rejoins normal flow at <code>$133</code>. It needs a fixture; no panel key can raise PB0
+  with the status gate open. The TR-808 program has the same loader (and halts instead of rejoining). (code;
+  inferred)</li>
+<li><strong>An unreached 49-byte tail</strong> shared byte for byte with the TR-808 image, coherent code that looks like a chip
+  test. (<span class="t t-code">code</span>; purpose <span class="t t-inferred">inferred</span>)</li>
+<li><strong>Triggers are quantised to the ~1.8 ms interrupt</strong> — a real 606/808 difference. (<span class="t t-code">code</span>)</li>
+<li><strong>The MODE switch is read as a 2-bit code</strong> in <code>$04</code>: PATTERN PLAY 0, PATTERN WRITE 1, TRACK PLAY 2, TRACK WRITE 3.
+  (documented: the main-board schematic's diodes; code)</li>
+<li><strong>The battery-RAM data model</strong> the manual never states: one step is 2 nibbles (7 voices + accent) in two halves of one
+  SRAM; the second SRAM holds the tracks and settings. The slot→voice map is documented by the service notes (PE b0–3 = CH,
+  OH, CY, HT; PF b0–3 = LT, SD, BD, AC). (<span class="t t-documented">documented</span>; <span class="t t-code">code</span>)</li>
+</ul>
+<h3 id="standing-goals">Standing goals</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Goal</th>
+<th>Present?</th>
+<th>Detail</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="G1" href="#G1">G1</a></td>
+<td>Factory / test / service modes</td>
+<td><strong>present, not user-reachable</strong>; <strong>absent</strong> as a panel or power-on test mode</td>
+<td>the factory RAM loader (L1–L6) and the unreached test-like tail (K1–K4). Before the main loop only PB0 is read; there is no RAM test or diagnostic LED pattern</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G2" href="#G2">G2</a></td>
+<td>Remote panel: read the screen</td>
+<td><strong>absent</strong></td>
+<td>the 606 has no screen and nothing sends LED or memory state out</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G3" href="#G3">G3</a></td>
+<td>Remote panel: inject a key</td>
+<td><strong>absent</strong> as such</td>
+<td>the only drivable inputs are the sync/status lines and the write-only loader (a fixture on PB0)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G4" href="#G4">G4</a></td>
+<td>Anything else undocumented</td>
+<td><strong>present</strong></td>
+<td>the tables under Messages</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="messages">Messages</h2>
+<p>No MIDI messages: the TR-606 has no MIDI. The undocumented "messages" are signals on the sync/status lines and the
+behaviour behind the panel.</p>
+<h3 id="the-factory-ram-loader-status-lines--pb0">The factory RAM loader (status lines + PB0)</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Detail</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="L1" href="#L1">L1</a></td>
+<td>Entry</td>
+<td>at reset, with all scan columns high (PH = 15), the program tests PB0 (<code>$0F7</code>), which is wired to DIN SYNC <strong>pin 2</strong>, the socket's ground pin, tied to ground on the board through only 22 Ω. If it is high, <code>$0F9</code> does <code>JMP $7C0</code>; the interrupt is <strong>never enabled</strong> and the loader runs instead of the sequencer</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span> (the wiring)</td>
+</tr>
+<tr>
+<td><a class="rid" id="L2" href="#L2">L2</a></td>
+<td>Setup</td>
+<td><code>$7C0</code> sets flag F1 (loader mode) and clears the address cells <code>$05</code> / <code>$03</code> / <code>$04</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L3" href="#L3">L3</a></td>
+<td>Address out</td>
+<td>at <code>$102</code> it drives the address on ports F, D and E (<code>$104</code> / <code>$107</code> / <code>$10A</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L4" href="#L4">L4</a></td>
+<td>Strobe</td>
+<td>it handshakes on port B bit 0, DIN pin 2 (<code>$10C</code>–<code>$110</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L5" href="#L5">L5</a></td>
+<td>Data</td>
+<td>it reads the data nibble off <strong>port A</strong> (the status lines, no column driven: DIN pins 1, 4, 5 and 3 are bits 0–3) and writes it via port C, stepping the address in the order <strong>PF → PD → PE</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L6" href="#L6">L6</a></td>
+<td>End</td>
+<td>after 4,096 nibbles it clears F1 and <strong>rejoins normal flow at <code>$133</code></strong> (the TR-808 instead halts in a one-instruction loop). <strong>Write-only, no read-back</strong>; a panel key cannot raise PB0 with the status gate open, so it needs an external fixture</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L7" href="#L7">L7</a></td>
+<td>What it was for</td>
+<td>loading the factory patterns at Roland, by direct analogy to the TR-808's identical loader</td>
+<td><span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L8" href="#L8">L8</a></td>
+<td>Two more fixture paths</td>
+<td>while stopped, the program tests two lines of the SCALE switch's column that no panel switch drives (<code>$133</code>–<code>$13F</code>). Port A bit 2 steps through the whole RAM <strong>writing the same nibble to every cell</strong>, stepped by PB0; bit 3 does the same walk without writing. What they were for is not known</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-unreached-tail">The unreached tail</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Detail</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="K1" href="#K1">K1</a></td>
+<td>Where</td>
+<td><code>$7CF</code>–<code>$7FF</code>, 49 bytes, past the 2,000 bytes NEC rates the part for. The last executable instruction is <code>$7CD</code> <code>JMP $102</code>; nothing jumps past it</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K2" href="#K2">K2</a></td>
+<td>Shared</td>
+<td><strong>byte-identical</strong> to the same range of the TR-808 image, and all but the first byte of the TB-303's</td>
+<td><span class="t t-code">code</span> (byte comparison of the images)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K3" href="#K3">K3</a></td>
+<td>What it is</td>
+<td>coherent code: port I/O and a call chain, sitting past the rated ROM size with no entry point</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K4" href="#K4">K4</a></td>
+<td>Purpose</td>
+<td>most likely <strong>NEC's mask-ROM chip-test block baked into the µPD650C silicon</strong>, not Roland code. See the µPD650C family comparison, <a href="/topics/compare-upd650c-tr808-tr606-tb303/">The Roland µPD650C family: TR-808, TR-606 and TB-303 firmware compared</a>, and the TR-808's treatment at <a href="/tr-808/midi-undocumented/">Undocumented MIDI</a></td>
+<td><span class="t t-inferred">inferred</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="triggers-quantised-to-the-interrupt">Triggers quantised to the interrupt</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Detail</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
+<td>Request</td>
+<td>the step engine requests a hit with <code>SFB 2</code> (<code>$320</code> / <code>$376</code>) and busy-waits on <code>FBF 2</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
+<td>Emit</td>
+<td>the next ~1.8 ms interrupt raises the common trigger on port I bit 2 and drops it later in the same interrupt (<code>$0D2</code>–<code>$0D8</code>, after a 2-unit width timer)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
+<td>Effect</td>
+<td>every drum hit is aligned to the scan grid. <strong>Unlike the TR-808</strong>, which pulses its common trigger from the main loop, the 606 raises it inside the interrupt — a real 606/808 difference</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-mode-code-and-the-chain-display">The mode code and the chain display</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Detail</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="M1" href="#M1">M1</a></td>
+<td>Chain display</td>
+<td><code>sub_728</code> turns the chosen pattern (<code>$12</code>, 0–15) and the number of further patterns in its chain (<code>$13</code>, 0–3) into the LED row in <code>$08</code>: the first pattern and the rest of its chain within a block of four</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M2" href="#M2">M2</a></td>
+<td>Mode code</td>
+<td><code>$04</code> bit 0 = a WRITE position, bit 1 = a TRACK position: PATTERN PLAY 0, PATTERN WRITE 1, TRACK PLAY 2, TRACK WRITE 3. Every path tests it as it goes, so turning MODE while running acts at once (<a href="/tr-606/menu-map/">Menu map</a>)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="panel-and-key-handling">Panel and key handling</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Behaviour</th>
+<th>Detail</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="P1" href="#P1">P1</a></td>
+<td>Scan</td>
+<td>the interrupt scans four columns round-robin by the slot counter <code>$17</code>. Each column drives one port-H bit low, puts an LED-row nibble (<code>$0C</code>–<code>$0F</code>) on port G, reads the 4 step keys on port B into <code>$00</code>–<code>$03</code> (gated by the per-column one-shot arm <code>$19</code>), and reads a switch/encoder nibble on port A into <code>$04</code>–<code>$07</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P2" href="#P2">P2</a></td>
+<td>Most-tested cell</td>
+<td>RAM <code>$04</code> is the MODE switch; run/stop is <code>$0B</code> bit 0</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P3" href="#P3">P3</a></td>
+<td>The other switches</td>
+<td><code>$05</code> SCALE, <code>$06</code> TRACK/INSTRUMENT (a number, 0–7), <code>$07</code> CLEAR/RESET (bit 0), FUNCTION (bit 1), PATTERN GROUP (bit 2)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P4" href="#P4">P4</a></td>
+<td>Step LEDs</td>
+<td>the 16 step LEDs are the four nibbles <code>$0C</code>–<code>$0F</code>, one row per scan column, held until the next interrupt</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-data-model">The data model</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Detail</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="B1" href="#B1">B1</a></td>
+<td>A step</td>
+<td><strong>one step = 2 nibbles (8 bits) = 7 voices + accent</strong>, in the two halves of one µPD444C SRAM (IC7)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B2" href="#B2">B2</a></td>
+<td>Step-write toggle</td>
+<td>the toggle (<code>$3D1</code>–<code>$3E5</code>) builds a one-hot mask from the instrument-code cell <code>$06</code> bits 0–1 (00 → 8, 01 → 4, 10 → 2, 11 → 1), exclusive-ors it into the stored nibble, and picks the half of IC7 from bit 2 of the same code</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B3" href="#B3">B3</a></td>
+<td>Slot → voice</td>
+<td><strong>documented</strong> by the service notes' INSTRUMENT-DATA labelling: port E bits 0–3 = CH, OH, CY, HT; port F bits 0–3 = LT, SD, BD, AC (accent), matching the one-hot write</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B4" href="#B4">B4</a></td>
+<td>Capacity</td>
+<td>IC7: 16 steps × 16 patterns × 2 groups × 2 halves = 1,024 nibbles, the 32 patterns. IC8: 12 blocks of 64 bars, 768 nibbles of tracks, the rest for settings</td>
+<td><span class="t t-documented">documented</span> (the address lines); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B5" href="#B5">B5</a></td>
+<td>Settings</td>
+<td>in IC8 at port F = 12–15: the D.C. and D.S. bars and the group of each track; the scale and last step of each pattern (<a href="/tr-606/file-formats/">File formats</a> G2–G5)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B6" href="#B6">B6</a></td>
+<td>Tracks</td>
+<td>one nibble a bar, the pattern number, with a block shift loop (<code>$29F</code>) for deleting and inserting; the track is cell <code>$2A</code>, loaded from the TRACK/INSTRUMENT switch <code>$06</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>The byte-level view is in <a href="/tr-606/file-formats/">File formats</a>.</p>
+<h2 id="how-it-was-found">How it was found</h2>
+<ul>
+<li>The 2,048-byte image was disassembled with a small µCOM-43 disassembler ported from
+  <a href="https://github.com/mamedev/mame/tree/master/src/devices/cpu/ucom4">MAME's µCOM-4 disassembler</a>, the same tool
+  used for the TR-808 read.</li>
+<li>The flow was followed from reset (<code>$000</code>), the interrupt (<code>$03C</code>) and its <code>JPA</code> slots. Every port access was
+  listed, which is how the set of inputs (the status lines, PB0 at reset, the panel matrix) and outputs was
+  established.</li>
+<li>Because MAME's TR-606 driver is a port-less skeleton (no I/O map, no INPUT_PORTS), it was used only to confirm
+  CPU/instruction execution. The image was run in a µCOM-43 model of the board, wired from the service notes' schematic, for
+  the loader, the panel and the memory map. The port→pin assignments are documented by
+  the TR-606 Service Notes and match how the ROM drives each port.</li>
+<li>The TR-808 image was read beside it to separate what is the 606's own from what the two share (the loader, the
+  tail, the strobe conventions).</li>
+</ul>
+<h2 id="open-questions">Open questions</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+<th>What would settle it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="O4" href="#O4">O4</a></td>
+<td>Is the <code>$7CF</code>–<code>$7FF</code> tail NEC's chip-test block (K4)?</td>
+<td>compare the TB-303's <code>d650c-133</code> and the related µPD553 images; see <a href="/topics/compare-upd650c-tr808-tr606-tb303/">The Roland µPD650C family: TR-808, TR-606 and TB-303 firmware compared</a></td>
+</tr>
+<tr>
+<td><a class="rid" id="O5" href="#O5">O5</a></td>
+<td>Was the factory loader really the way Roland loaded the patterns, and what were the two paths in L8 for?</td>
+<td>a Roland document or the fixture</td>
+</tr>
+</tbody>
+</table><h2 id="pages">TR-606 pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/tr-606/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/tr-606/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><b>Undocumented MIDI</b></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/tr-606/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/tr-606/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/tr-606/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/tr-606/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/tr-606/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>17 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

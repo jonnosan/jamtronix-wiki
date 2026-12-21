@@ -1,0 +1,213 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Behringer DEQ2496 (Ultracurve Pro): Hardware · jamtronix wiki</title><meta name="description" content="Behringer DEQ2496 (Ultracurve Pro): specifications, chips, memory map">
+<link rel="canonical" href="https://wiki.jamtronix.com/deq2496/hardware/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Behringer DEQ2496 (Ultracurve Pro): Hardware", "url": "https://wiki.jamtronix.com/deq2496/hardware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-16", "description": "Behringer DEQ2496 (Ultracurve Pro): specifications, chips, memory map"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/behringer/">Behringer</a> › <a href="/deq2496/">DEQ2496 (Ultracurve Pro)</a> › Hardware · last changed 16 Dec 2026 (d17cdce) · <a id="report" data-title="DEQ2496 (Ultracurve Pro) Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/deq2496/hardware.md">GitHub</a> · <a href="/deq2496/hardware/index.md">Markdown</a> · <a href="#pages">all DEQ2496 (Ultracurve Pro) pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="behringer-deq2496-hardware">Behringer DEQ2496: hardware</h1>
+<p>V2 hardware unless said otherwise. Addresses are runtime addresses in firmware 2.5.</p>
+<h2 id="specifications">Specifications</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="H1" href="#H1">H1</a></td>
+<td>Host processor (V2)</td>
+<td>Analog Devices Blackfin ADSP-BF531</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/Malvineous/behringerctl/blob/master/doc/behringer-deq2496.md">Malvineous</a>); <span class="t t-code">code</span> (the instruction set)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H2" href="#H2">H2</a></td>
+<td>Host processor (V1)</td>
+<td>an ARM core: the 1.4 application opens with an ARM exception vector table</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H3" href="#H3">H3</a></td>
+<td>Audio DSPs</td>
+<td>2 × Analog Devices ADSP-21065L (SHARC)</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H4" href="#H4">H4</a></td>
+<td>Program flash</td>
+<td>512 KB, SST39SF040</td>
+<td><span class="t t-reported">reported</span>; <span class="t t-code">code</span> (its unlock sequence)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H5" href="#H5">H5</a></td>
+<td>RAM</td>
+<td>2 MB SDRAM</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H6" href="#H6">H6</a></td>
+<td>Converters</td>
+<td>AKM 24-bit (AK5393 ADC, AK4393 DAC, AK4524 codec), AK4114 digital audio transceiver</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H7" href="#H7">H7</a></td>
+<td>Display</td>
+<td>320 × 80 monochrome LCD with no controller of its own (see M6)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H8" href="#H8">H8</a></td>
+<td>MIDI</td>
+<td>DIN in, out and thru on the UART</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="chips">Chips</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Part</th>
+<th>Role</th>
+<th>Address</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="C1" href="#C1">C1</a></td>
+<td>SST39SF040</td>
+<td>program, presets, settings, boot logo</td>
+<td>async bank 0, <code>0x2000_0000</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C2" href="#C2">C2</a></td>
+<td>ADSP-21065L (A)</td>
+<td>audio DSP</td>
+<td>async bank 1, <code>0x2010_0000</code></td>
+<td><span class="t t-code">code</span>; that it is the DSP's host port is <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C3" href="#C3">C3</a></td>
+<td>ADSP-21065L (B)</td>
+<td>audio DSP</td>
+<td>async bank 2, <code>0x2020_0000</code></td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> as C2</td>
+</tr>
+<tr>
+<td><a class="rid" id="C4" href="#C4">C4</a></td>
+<td>AKM converters / AK4114</td>
+<td>audio I/O</td>
+<td>SPI (master, 16-bit words)</td>
+<td><span class="t t-code">code</span> (the SPI set-up); the target <span class="t t-inferred">inferred</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="memory-map">Memory map</h2>
+<p>From the code: the application's boot-stream block headers give every load address, and the code's own
+accesses give the rest.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Address range</th>
+<th>Contents</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="M1" href="#M1">M1</a></td>
+<td><code>0x0000_8000</code>–<code>0x0006_B312</code></td>
+<td>SDRAM: application code and data (the boot stream loads them here)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M2" href="#M2">M2</a></td>
+<td><code>0x2000_0000</code>–<code>0x2007_FFFF</code></td>
+<td>flash: JEDEC unlock at <code>0x2000_5554</code> / <code>0x2000_AAAA</code> (the chip's <code>5555</code> / <code>2AAA</code>). Accesses up to <code>0x200F_BFFF</code> also occur, presumably a mirror reaching the preset and settings areas</td>
+<td><span class="t t-code">code</span>; the mirror <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M3" href="#M3">M3</a></td>
+<td><code>0x2010_0000</code>, <code>0x2020_0000</code></td>
+<td>the two SHARCs: a 32-bit word moved as four byte accesses to one address, register = offset ÷ 2</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M4" href="#M4">M4</a></td>
+<td><code>0xFF80_6000</code>–<code>0xFF80_7937</code></td>
+<td>L1 data, zero-filled at boot: DMA buffers for SPORT0 receive (<code>0xFF80_6010</code>), SPORT1 transmit (<code>0xFF80_6024</code>) and the <strong>LCD frame</strong> (<code>0xFF80_6038</code>, 6,400 bytes)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M5" href="#M5">M5</a></td>
+<td><code>0xFFA0_8000</code>–<code>0xFFA0_8211</code></td>
+<td>L1 instruction memory: the start-up code (the entry point)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M6" href="#M6">M6</a></td>
+<td>PPI + DMA channel 0, timers 0 and 1</td>
+<td><strong>the LCD is driven directly</strong>: the PPI streams the frame buffer in an endless DMA loop; timer 0 is the line pulse and timer 1 the frame pulse (every 80 lines)</td>
+<td><span class="t t-code">code</span>; the pulse roles <span class="t t-inferred">inferred</span> from their periods</td>
+</tr>
+<tr>
+<td><a class="rid" id="M7" href="#M7">M7</a></td>
+<td>Timer 2 (PWM, period 1,000)</td>
+<td>set from the CONTRAST value</td>
+<td><span class="t t-code">code</span>; that it is the LCD bias is <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M8" href="#M8">M8</a></td>
+<td>SPORT0 receive and transmit, SPORT1 transmit</td>
+<td>32-bit words, small 4-word DMA loops: the running link to the DSPs or converters</td>
+<td><span class="t t-code">code</span>; the role <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M9" href="#M9">M9</a></td>
+<td>UART</td>
+<td>MIDI; the receive state machine reads <code>UART_RBR</code> (<code>0xFFC0_0400</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M10" href="#M10">M10</a></td>
+<td>GPIO</td>
+<td>pins 2, 6 and 7 inputs, the rest outputs</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="sources">Sources</h2>
+<p>Chip list from <a href="https://github.com/Malvineous/behringerctl/blob/master/doc/behringer-deq2496.md">Malvineous' write-up and photo</a> of the main board; everything else from the 2.5 code
+(<a href="/deq2496/sources/">Sources</a>).</p><h2 id="pages">DEQ2496 (Ultracurve Pro) pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/deq2496/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/deq2496/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/deq2496/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>16 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/deq2496/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/deq2496/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>16 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/deq2496/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/deq2496/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>15 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

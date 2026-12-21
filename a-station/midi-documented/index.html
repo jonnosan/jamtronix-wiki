@@ -1,0 +1,333 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Novation A-Station: Documented MIDI · jamtronix wiki</title><meta name="description" content="Novation A-Station: the maker&#x27;s MIDI documents restated, and where the unit differs">
+<link rel="canonical" href="https://wiki.jamtronix.com/a-station/midi-documented/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Novation A-Station: Documented MIDI", "url": "https://wiki.jamtronix.com/a-station/midi-documented/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-15", "description": "Novation A-Station: the maker's MIDI documents restated, and where the unit differs"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/novation/">Novation</a> › <a href="/a-station/">A-Station</a> › Documented MIDI · last changed 15 Dec 2026 (ea59f79) · <a id="report" data-title="A-Station Documented MIDI" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/a-station/midi-documented.md">GitHub</a> · <a href="/a-station/midi-documented/index.md">Markdown</a> · <a href="#pages">all A-Station pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="a-station-documented-midi-implementation">A-Station: documented MIDI implementation</h1>
+<p>What Novation document in the A-Station User Guide (v1.1, for OS 1.1) and the OS 2.1.02 upgrade notes, restated in
+our own words, and where the unit differs.</p>
+<h2 id="sources">Sources</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Document</th>
+<th>Covers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="A1" href="#A1">A1</a></td>
+<td>Novation, <em>A-Station User Guide</em> v1.1 (MAN-AST-UK, 2001)</td>
+<td>CC list (pp. A-5–A-7), NRPN list (A-8), packed parameters (A-9), SysEx (A-10–A-15), MIDI chart (A-16), global menu, banks</td>
+</tr>
+<tr>
+<td><a class="rid" id="A2" href="#A2">A2</a></td>
+<td>Novation, <em>A-Station OS 2.1.02 upgrade notes</em> (2005)</td>
+<td>reading the version, the update, clock source A/I/E/IS/ES, arp destination</td>
+</tr>
+</tbody>
+</table>
+<p>Details and links in <a href="/a-station/sources/">Sources</a>.</p>
+<h2 id="conventions">Conventions</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="V1" href="#V1">V1</a></td>
+<td>Ports</td>
+<td>MIDI IN, OUT, THRU (DIN); no USB</td>
+</tr>
+<tr>
+<td><a class="rid" id="V2" href="#V2">V2</a></td>
+<td>Channels</td>
+<td>separate Rx and Tx channels 1–16, stored</td>
+</tr>
+<tr>
+<td><a class="rid" id="V3" href="#V3">V3</a></td>
+<td>SysEx header</td>
+<td><code>F0 00 20 29 01 40</code>: Novation <code>00 20 29</code>, <code>01</code>, product <code>40</code>; then SysEx channel (sent as <code>7F</code>; received on <code>7F</code> or the Rx channel), message type, control byte, OS version bytes (<code>11 02</code> for 2.1.02), bank, program, data, <code>F7</code></td>
+</tr>
+<tr>
+<td><a class="rid" id="V4" href="#V4">V4</a></td>
+<td>Banks</td>
+<td>400 programs: 100–199, 200–299 factory; 300–399, 400–499 user. Bank select is <strong>CC 32 = 1–4</strong>; CC 0 is ignored. Program change 0–99 within the bank</td>
+</tr>
+<tr>
+<td><a class="rid" id="V5" href="#V5">V5</a></td>
+<td>NRPN</td>
+<td>CC 98 = number, CC 6 = value; CC 99 ignored</td>
+</tr>
+</tbody>
+</table>
+<h2 id="messages">Messages</h2>
+<h3 id="channel-messages">Channel messages</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Message</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="N1" href="#N1">N1</a></td>
+<td>Notes</td>
+<td>0–127; note-on velocity received (soft/hard curve); release velocity unused. Notes are sent only by the arpeggiator (D17)</td>
+</tr>
+<tr>
+<td><a class="rid" id="N2" href="#N2">N2</a></td>
+<td>Pitch bend</td>
+<td>sent and received (the chart); range per oscillator ±12. Never sent in practice (D16)</td>
+</tr>
+<tr>
+<td><a class="rid" id="N3" href="#N3">N3</a></td>
+<td>Channel aftertouch, CC 2 breath, CC 1 mod wheel</td>
+<td>received only; routed per program</td>
+</tr>
+<tr>
+<td><a class="rid" id="N4" href="#N4">N4</a></td>
+<td>Poly aftertouch</td>
+<td>unused</td>
+</tr>
+<tr>
+<td><a class="rid" id="N5" href="#N5">N5</a></td>
+<td>CCs</td>
+<td>about 90 program parameters have a CC, sent by the panel knobs and received: oscillators (40–63), mixer (72–77), filter (102–107, cutoff 105, resonance 106), envelopes (108–118), LFOs (78–85), arp (3, 9, 87–89), effects (10–37, 91–95). Several are <strong>packed</strong>: one value sets several bit-fields (65, 67, 70, 71, 78, 79, 89)</td>
+</tr>
+<tr>
+<td><a class="rid" id="N6" href="#N6">N6</a></td>
+<td>NRPNs 0–47</td>
+<td>FM envelope (0–4), wheel / aftertouch / breath depths (5–20), effect types and positions, vocoder sibilance, input routing (21–23), globals 32–47 (Rx/Tx channel, clock source, tuning, velocity curve, input range/trim/trigger, sync type)</td>
+</tr>
+<tr>
+<td><a class="rid" id="N7" href="#N7">N7</a></td>
+<td>Modes</td>
+<td>CC 120, 123–127 all notes off; CC 121 reset controllers; CC 122 local; CC 64 sustain (also momentary arp latch)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sysex">SysEx</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Type</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="S1" href="#S1">S1</a></td>
+<td><code>00</code></td>
+<td>current sound (edit buffer, not stored)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S2" href="#S2">S2</a></td>
+<td><code>01</code></td>
+<td>one program (128 bytes)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S3" href="#S3">S3</a></td>
+<td><code>02</code></td>
+<td>a program pair (bank dumps are 50 pairs)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S4" href="#S4">S4</a></td>
+<td><code>03</code></td>
+<td>globals (256 bytes)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S5" href="#S5">S5</a></td>
+<td><code>40</code>–<code>43</code></td>
+<td>requests for each of the above</td>
+</tr>
+<tr>
+<td><a class="rid" id="S6" href="#S6">S6</a></td>
+<td>OS update</td>
+<td>type <code>7F</code> start, <code>7E</code> data blocks, <code>7D</code> end, received by the loader (hold MODE at power-up)</td>
+</tr>
+</tbody>
+</table>
+<p>From the panel (UTILITY mode): keys send a bank, all banks, the current sound or the globals; KEY 9 restores
+factory sounds. A received bank needs memory protect off.</p>
+<h3 id="sync">Sync</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Message</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Y1" href="#Y1">Y1</a></td>
+<td>Clock</td>
+<td>Clock Source <code>i</code> / <code>e</code> (OS 1.1); OS 2.1.02 adds <code>A</code> (auto), <code>IS</code> and <code>ES</code> (clock also sent from MIDI OUT; <code>ES</code> cleans up jittery clock)</td>
+</tr>
+<tr>
+<td><a class="rid" id="Y2" href="#Y2">Y2</a></td>
+<td>Real-time</td>
+<td>chart: received ("Start Song, Clock"), not sent. Start restarts chorus, pan and EQ LFOs when Clock Sync Type is <code>SS</code></td>
+</tr>
+<tr>
+<td><a class="rid" id="Y3" href="#Y3">Y3</a></td>
+<td>SPP</td>
+<td>not sent or received</td>
+</tr>
+</tbody>
+</table>
+<h2 id="where-the-unit-differs-from-the-documents">Where the unit differs from the documents</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Topic</th>
+<th>What the unit or its firmware does</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="D1" href="#D1">D1</a></td>
+<td><strong>Dump requests</strong></td>
+<td>on OS 2.1.02 a request must carry the bank and program bytes too, even for globals: <code>F0 00 20 29 01 40 7F 43 00 11 02 00 00 F7</code> returns the 270-byte global dump, type <code>40</code> with the same tail the 142-byte current sound. Without the trailing <code>00 00</code> there is no reply</td>
+<td><span class="t t-measured">measured</span> 5 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="D2" href="#D2">D2</a></td>
+<td>OS 1.0.06</td>
+<td><strong>ignores every dump request</strong> (<code>40</code>–<code>43</code>, any channel, with or without version bytes); panel-initiated dumps and receiving work</td>
+<td><span class="t t-measured">measured</span> 5 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="D3" href="#D3">D3</a></td>
+<td><strong>Storing a program</strong></td>
+<td>the control byte after the type must be <strong>1</strong>; with 0 a program or pair dump is accepted and silently not stored</td>
+<td><span class="t t-measured">measured</span> 6 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="D4" href="#D4">D4</a></td>
+<td>Bank select</td>
+<td>CC 32 = 1/2/3 then a program change loads from that bank; a program change alone stays in the last bank</td>
+<td><span class="t t-measured">measured</span> 7 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="D6" href="#D6">D6</a></td>
+<td>CC 119 (voice level)</td>
+<td>on the init sound 0 and 64 play at the same level, 32 is 30 dB down, 96 and up are silent</td>
+<td><span class="t t-measured">measured</span> 6 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="D7" href="#D7">D7</a></td>
+<td>NRPN 32 / 33</td>
+<td>set the Rx / Tx channel and are stored</td>
+<td><span class="t t-measured">measured</span> 5 and 13 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="D8" href="#D8">D8</a></td>
+<td>NRPN 40 (tuning)</td>
+<td>a globals dump taken after it still showed the old tuning (sent on two channels). The dump sends the stored globals, which are written only on leaving the mode (<a href="/a-station/midi-undocumented/">Undocumented MIDI</a>, X7), so whether the live tuning changed is not settled</td>
+<td><span class="t t-measured">measured</span> 14 Dec 2026 (the dump); <span class="t t-code">code</span> (why)</td>
+</tr>
+<tr>
+<td><a class="rid" id="D9" href="#D9">D9</a></td>
+<td>Clock source coding (OS 2.1.02)</td>
+<td>global byte 10: <strong>0 = A, 1 = I, 2 = E, 3 = IS, 4 = ES</strong>; for 1–4, value − 1 holds two switches (bit 0 external, bit 1 send clock). OS 1.1 coded <code>i</code> = 0, <code>e</code> = 1, so a reading of 1 means different things on the two OS versions</td>
+<td><span class="t t-measured">measured</span> 10 Dec 2026 (A = 0); <span class="t t-code">code</span> (all)</td>
+</tr>
+<tr>
+<td><a class="rid" id="D10" href="#D10">D10</a></td>
+<td>CC map</td>
+<td>every documented CC sets the program byte the manual's table says, and nothing else (68 CCs checked)</td>
+<td><span class="t t-measured">measured</span> 10 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="D11" href="#D11">D11</a></td>
+<td><strong>CC 121</strong></td>
+<td>does nothing, though listed as received</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D12" href="#D12">D12</a></td>
+<td><strong>Transport</strong></td>
+<td>only Start (FA) is used; Stop, Continue, SPP, Song Select, MTC, Active Sensing and Reset are ignored</td>
+<td><span class="t t-code">code</span> (0x7618)</td>
+</tr>
+<tr>
+<td><a class="rid" id="D13" href="#D13">D13</a></td>
+<td>Clock in</td>
+<td>handled inside the receive interrupt, so sync doesn't wait behind other MIDI data</td>
+<td><span class="t t-code">code</span> (0x1D9A)</td>
+</tr>
+<tr>
+<td><a class="rid" id="D14" href="#D14">D14</a></td>
+<td>All Notes Off</td>
+<td>CC 123–125 and 127 act only with value 0; CC 126 with any value</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D15" href="#D15">D15</a></td>
+<td>Panel dump keys</td>
+<td>UTILITY KEY 1–4 send a bank, <strong>KEY 6 all banks, KEY 7 the current sound</strong>, KEY 8 the globals: the manual is right and the OS notes' "KEY 7 = all banks" is not</td>
+<td><span class="t t-documented">documented</span> (both); <span class="t t-code">code</span> (0x2C72)</td>
+</tr>
+<tr>
+<td><a class="rid" id="D16" href="#D16">D16</a></td>
+<td>Pitch bend, pressure</td>
+<td><strong>never transmitted</strong>: the OS has no sender for either (the unit has no wheel), though the chart has pitch bend as sent</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D17" href="#D17">D17</a></td>
+<td>Notes sent</td>
+<td>only arpeggiator notes, on the Tx channel, when the arp's note destination is External, Internal + External or External + Played; note-offs go out as <code>8n kk 40</code>. Notes received are never passed on (no soft-thru)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D18" href="#D18">D18</a></td>
+<td>Clock out (<code>IS</code>, <code>ES</code>)</td>
+<td>F8 is generated by the unit's own clock and sent ahead of anything queued; with <code>ES</code> that clock follows the incoming one, so the clock sent is regenerated, not echoed. Start, Stop, Continue, SPP and Active Sensing are never sent</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (the <code>ES</code> lock)</td>
+</tr>
+<tr>
+<td><a class="rid" id="D19" href="#D19">D19</a></td>
+<td>Panel CCs</td>
+<td>sent on the Tx channel when a knob or menu value changes (details in <a href="/a-station/midi-undocumented/">Undocumented MIDI</a>, "What it transmits"); a panel program change sends CC 32 (bank) then the program change</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table><h2 id="pages">A-Station pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/a-station/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><b>Documented MIDI</b></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>15 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/a-station/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/a-station/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/a-station/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/a-station/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>16 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/a-station/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/a-station/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>16 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

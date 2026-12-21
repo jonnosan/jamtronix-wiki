@@ -1,0 +1,214 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roland TR-808: Boot and firmware · jamtronix wiki</title><meta name="description" content="Roland TR-808: flash layout, boot, power-on keys, update and recovery">
+<link rel="canonical" href="https://wiki.jamtronix.com/tr-808/boot-and-firmware/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Roland TR-808: Boot and firmware", "url": "https://wiki.jamtronix.com/tr-808/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "Roland TR-808: flash layout, boot, power-on keys, update and recovery"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/roland/">Roland</a> › <a href="/tr-808/">TR-808</a> › Boot and firmware · last changed 17 Dec 2026 (8a9ff71) · <a id="report" data-title="TR-808 Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tr-808/boot-and-firmware.md">GitHub</a> · <a href="/tr-808/boot-and-firmware/index.md">Markdown</a> · <a href="#pages">all TR-808 pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="roland-tr-808-boot-and-firmware">Roland TR-808: boot and firmware</h1>
+<p>"inferred (emulator run)" is explained in the <a href="/tr-808/">README</a>; SN page references are to the service notes
+(<a href="/tr-808/sources/">Sources</a>).</p>
+<h2 id="firmware-images">Firmware images</h2>
+<p>The program is a <strong>mask ROM inside the CPU</strong> (NEC uPD650C, mask code 085): 2,048 bytes of uCOM-43 code, with no
+external program memory and no way to change it short of replacing the chip (documented SN p.3, p.16; NEC data
+book).</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Detail</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="V1" href="#V1">V1</a></td>
+<td>Mask code</td>
+<td>uPD650C-<strong>085</strong> in every document read; none of the production changes listed in the service notes touches the CPU or its program</td>
+<td><span class="t t-documented">documented</span> (SN p.3, p.15, p.16)</td>
+</tr>
+<tr>
+<td><a class="rid" id="V2" href="#V2">V2</a></td>
+<td>Image</td>
+<td>2,048 bytes. MAME's ROM set lists it as <code>d650c-085.ic4</code> (CRC32 <code>06f0c405</code>, SHA-1 <code>eddac7af6396c3f220914d9cad2c9e398872b034</code>), in <a href="https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr808.cpp">MAME's TR-808 driver</a> since 0.238 (2021). The copy read here matches those hashes; its SHA-256 is in <a href="/tr-808/sources/">Sources</a></td>
+<td><span class="t t-code">code</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr808.cpp">MAME's TR-808 driver</a>); hashes computed</td>
+</tr>
+<tr>
+<td><a class="rid" id="V3" href="#V3">V3</a></td>
+<td>Siblings</td>
+<td>TR-606 = uPD650C-128 (read here for comparison), TB-303 = uPD650C-133 (not read)</td>
+<td><span class="t t-reported">reported</span> (<a href="https://notebook.zoeblade.com/UPD650.html">notebook.zoeblade.com, uPD650</a>); the 606 image <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="V4" href="#V4">V4</a></td>
+<td>Did the mask program ever change?</td>
+<td>unknown: only one dump is known, and no document names a second mask code</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>The image has no header, checksum or version string; it is the uCOM-43 program from address <code>0x000</code>. Beyond the
+2,000 bytes NEC rates the part for sits an unreached 49-byte tail (<code>0x7CF</code>–<code>0x7FF</code>) shared with the TR-606, see
+<a href="/tr-808/midi-undocumented/">Undocumented MIDI</a> K1–K4. Padding (NOP / <code>00</code>) fills many short gaps (<code>0x134</code>–<code>0x13E</code>,
+<code>0x2F3</code>–<code>0x2F6</code>, <code>0x26F</code>–<code>0x27F</code>, <code>0x5FB</code>–<code>0x5FF</code> and more) (<span class="t t-code">code</span>).</p>
+<h2 id="boot-sequence">Boot sequence</h2>
+<h3 id="reset">Reset</h3>
+<p>From <code>0x000</code> to <code>0x0B6</code>–<code>0x0F2</code>, read twice independently (<span class="t t-code">code</span>):</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Step</th>
+<th>Detail</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="R1" href="#R1">R1</a></td>
+<td>Write line</td>
+<td>/WE (PI0) high</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R2" href="#R2">R2</a></td>
+<td>Clear</td>
+<td>internal RAM <code>$00</code>–<code>$1F</code> and the flags cleared</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R3" href="#R3">R3</a></td>
+<td>Defaults</td>
+<td>INTRO/FILL IN selection = rhythm 13 (<code>$15</code> = 12); interrupt slot = 3; PH = 1111 (status gate open)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R4" href="#R4">R4</a></td>
+<td><strong>Factory-loader test</strong></td>
+<td>PB0 read at <code>0x0CF</code>; if high, the factory RAM loader runs and the sequencer never starts (<a href="/tr-808/midi-undocumented/">Undocumented MIDI</a> L1–L8)</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (emulator run)</td>
+</tr>
+<tr>
+<td><a class="rid" id="R5" href="#R5">R5</a></td>
+<td>Parameter copy</td>
+<td>the 48 per-rhythm parameter nibbles of RAM chip 3 (step counts and pre-scale) are copied into internal RAM <code>$20</code>–<code>$4F</code> (sub_72F, called only from here)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R6" href="#R6">R6</a></td>
+<td>Start</td>
+<td>interrupts enabled (<code>0x0EE</code>); a wait of about 10.6 ms</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R7" href="#R7">R7</a></td>
+<td>No RAM test</td>
+<td>none at reset (see below)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>After R5 every write updates both copies, so a battery-RAM change made behind the CPU's back is not seen until the
+next reset (inferred (emulator run)).</p>
+<h3 id="power-on-keys-and-hidden-modes">Power-on keys and hidden modes</h3>
+<p><strong>None reachable from the panel.</strong> Before the main loop the program reads only PB0, with no panel column driven,
+so no key held at power-on is seen; the only key combinations decoded anywhere are the documented CLEAR uses and
+TAP. There is no RAM test and no diagnostic LED pattern (code, <code>0x0B6</code>–<code>0x0F2</code>; inferred (emulator run, code
+coverage)). The service notes' own procedure is analogue only: CPU clock at TP1 (2 µs), interrupt at TP2
+(1.9 ms), tempo at TP3 (8.33 ms at maximum), noise at TP4 (130 mV rms), the hand-clap offset, the cowbell
+frequencies, then a voice table and a troubleshooting order (supplies, switch scan, RAM, trigger pulse, CPU last)
+(documented SN p.14).</p>
+<p>The two hidden paths are not user-reachable: the factory RAM loader (a fixture on PB0 at reset) and the unreached
+tail (no entry at all). Both are in <a href="/tr-808/midi-undocumented/">Undocumented MIDI</a>.</p>
+<h3 id="compared-with-the-tr-606">Compared with the TR-606</h3>
+<p>Roland's TR-606 program (uPD650C-128) was read for comparison (<span class="t t-code">code</span>, not run). It shares the slot-dispatched
+interrupt, the RAM strobe conventions, the same bit-test table (in reverse order), the same PB0 factory loader
+(<code>0x0F7</code> → <code>0x7C0</code>, though it steps PF, PD, PE where the 808 steps PF, PE, PD) and the identical tail. It differs in that the 606's interrupt
+detects the clock and TAP edges itself and <strong>raises its trigger inside the interrupt</strong> (<code>0x03F</code>–<code>0x051</code>), tying
+its triggers to the 1.9 ms grid; the 808 does both in the main loop.</p>
+<h2 id="firmware-update">Firmware update</h2>
+<p><strong>None.</strong> The program is a mask ROM in the CPU: there is no loader for code, no update path and no recovery mode
+(<span class="t t-documented">documented</span>; <span class="t t-code">code</span>). The only loader in the image fills the pattern RAM, not the program.</p>
+<p>Changing the program means replacing the CPU. Boards that drop into the uPD650C socket, for comparison only (none
+examined here):</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Product</th>
+<th>Approach</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="U1" href="#U1">U1</a></td>
+<td><a href="https://github.com/bjornlustic/SuperOS-808">bjornlustic/SuperOS-808</a></td>
+<td>an AT90USB1286 board with new firmware; a "combined" build emulates the owner's own -085 program; ships no Roland image</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/bjornlustic/SuperOS-808">bjornlustic/SuperOS-808</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="U2" href="#U2">U2</a></td>
+<td><a href="https://tubbutec.de/tr-8oh8/">Tubbutec TR-8oh8</a></td>
+<td>a replacement CPU with MIDI and extra sounds</td>
+<td><span class="t t-reported">reported</span> (<a href="https://tubbutec.de/tr-8oh8/">Tubbutec</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="U3" href="#U3">U3</a></td>
+<td><a href="https://github.com/sunflowr/recpu">sunflowr/recpu</a> (RE-CPU)</td>
+<td>a D650C replacement for the TB-303, TR-606 and TR-808 that runs an emulator of the original program, uploaded by the user as SysEx</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/sunflowr/recpu">sunflowr/recpu</a>)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="open-questions">Open questions</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+<th>What would settle it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
+<td>Is the <code>0x7CF</code>–<code>0x7FF</code> tail NEC's test code?</td>
+<td>compare other uPD650 / uPD553 images (the TB-303's <code>d650c-133</code>, the uPD553 images listed by <a href="https://github.com/lmiori92/ucom43-tools">lmiori92/ucom43-tools</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
+<td>Was there ever a second mask code for the 808?</td>
+<td>a dump from a late unit</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
+<td>How Roland's fixture fed the factory loader (DIN SYNC plus a PB0 strobe is inferred)</td>
+<td>trace PB0 on the schematic sheets; a board photo</td>
+</tr>
+</tbody>
+</table><h2 id="pages">TR-808 pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/tr-808/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/tr-808/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/tr-808/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/tr-808/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/tr-808/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/tr-808/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/tr-808/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>17 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

@@ -1,0 +1,54 @@
+# BOSS VF-1: hardware
+
+No schematic, service manual or board photograph was available, and no chip has been identified. The specifications
+below are BOSS's; the rest is what follows from them and from owners' reports.
+
+## Specifications
+
+| ID | Item | Value | Tag |
+|---|---|---|---|
+| H1 | Type | 24-bit multiple effects processor with COSM modelling; half-rack (a rack adaptor was an option); made in Japan | documented |
+| H2 | Processing | a custom DSP, high-speed in BOSS's words; no part number given anywhere. BOSS's marketing gives 30-bit internal processing | documented |
+| H3 | Program | system software in rewritable flash, updated over MIDI (see [boot-and-firmware.md](boot-and-firmware.md)); an update carries 15 pieces of 64 KiB, so the flash holds at least 960 KiB, probably 1 MiB | documented (MIDI update); code (the pieces); inferred (the size) |
+| H4 | A/D | 24-bit, 64 times oversampling, delta-sigma | documented |
+| H5 | D/A | 24-bit, 128 times oversampling, delta-sigma | documented |
+| H6 | Sample rate | 44.1 kHz | documented |
+| H7 | Memory | 404 patches since 1.10: 202 user (UA, UB) and 202 preset (PA, PB), 101 a bank; 400 (100 a bank) in 1.00 | documented |
+| H8 | Algorithms | 36 in 1.00; Speaker Modeling added as the 37th | documented |
+| H9 | Inputs | front GUITAR (Hi-Z), 1 MΩ, −20 dBm; rear INPUT L (MONO) and R, 20 kΩ, −20 or +4 dBm. A plug in the front jack cuts off the rear L input; R stays live | documented; reported ([owners' group thread 242](https://synth-diy.org/yg-archives2/group/BOSSVF1/thread/242/)) |
+| H10 | Outputs | OUTPUT L (MONO) and R, 1 kΩ, −20 or +4 dBm; one rear LEVEL switch sets the input and output level together | documented |
+| H11 | Digital output | coaxial (RCA), S/PDIF to EIAJ CP-1201, 75 Ω; output only, no digital input | documented |
+| H12 | Dynamic range | 97 dB or more (IHF-A) | documented |
+| H13 | Display | backlit graphic LCD with a level meter; no LEDs | documented |
+| H14 | Controls | six buttons, one push-turn encoder (NUMBER/VALUE with EFFECTS/ENTER), and a concentric input-level knob whose push is the power switch (see [menu-map.md](menu-map.md)) | documented |
+| H15 | MIDI | IN and OUT (no THRU) | documented |
+| H16 | Pedal jacks | EXP PEDAL/CTL 1,2: an expression pedal, or one or two footswitches (two with a split cable) | documented |
+| H17 | Power | 14 V AC adaptor (BRC-120 / 230 / 240), 800 mA; the same adaptor as the GT-6 and GR-33. After switch-on a protection circuit keeps the output muted for a few seconds | documented; reported ([owners' group thread 977](https://synth-diy.org/yg-archives2/group/BOSSVF1/thread/977/)) |
+| H18 | Size, weight | 218 × 248 × 44 mm (W × D × H), 1.4 kg | documented |
+| H19 | Backup battery | inside, keeping memory; its type is quoted from a BOSS FAQ as CR3232, probably a slip for CR2032 | reported ([owners' group thread 1013](https://synth-diy.org/yg-archives2/group/BOSSVF1/thread/1013/)); inferred |
+| H20 | Construction | one large board with the jacks mounted on it | reported ([owners' group thread 242](https://synth-diy.org/yg-archives2/group/BOSSVF1/thread/242/)) |
+
+## Chips
+
+**None identified.** No CPU, DSP, flash, RAM or converter part number appears in any BOSS document, review, owners'
+post or listing found. Service documentation is listed by third-party sites but was not obtained, and BOSS does not
+supply it to the public [reported].
+
+| ID | Part | Role | Address | Tag |
+|---|---|---|---|---|
+| C1 | not identified | the custom DSP | not known | documented (that it exists) |
+| C2 | not identified | flash memory with the system software | not known | inferred (from the MIDI update) |
+
+## Memory map
+
+**Not known.** The firmware has not been read and no schematic was available. The only addresses known are SysEx
+addresses: the user-data map in [midi-documented.md](midi-documented.md) and the update window `10 00 00 00` …
+`10 07 7E 00` in [boot-and-firmware.md](boot-and-firmware.md). Neither says where anything sits on the CPU's bus.
+
+Owners' reports bear on the hardware: Roland service treated a failed update (a flash checksum error that no longer
+let the unit start its update mode) as a main-board replacement [reported ([owners' group thread 1148](https://synth-diy.org/yg-archives2/group/BOSSVF1/thread/1148/))].
+
+## Sources
+
+The owner's manual's specifications and the Speaker Modeling leaflet; BOSS's product page; owners' reports. Details in
+[sources.md](sources.md).

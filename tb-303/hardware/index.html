@@ -1,0 +1,388 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roland TB-303: Hardware · jamtronix wiki</title><meta name="description" content="Roland TB-303: specifications, chips, memory map">
+<link rel="canonical" href="https://wiki.jamtronix.com/tb-303/hardware/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Roland TB-303: Hardware", "url": "https://wiki.jamtronix.com/tb-303/hardware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "Roland TB-303: specifications, chips, memory map"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/roland/">Roland</a> › <a href="/tb-303/">TB-303</a> › Hardware · last changed 17 Dec 2026 (8a9ff71) · <a id="report" data-title="TB-303 Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tb-303/hardware.md">GitHub</a> · <a href="/tb-303/hardware/index.md">Markdown</a> · <a href="#pages">all TB-303 pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="roland-tb-303-hardware">Roland TB-303: hardware</h1>
+<p>The hardware model is taken from the TB-303 Service Notes and from MAME 0.289's TB-303 driver (<a href="https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tb303.cpp"><code>roland_tb303.cpp</code></a>), and checked
+against the ROM where noted (<a href="/tb-303/sources/">Sources</a>). The driver models the CPU, the key and LED matrix, the RAM decode and
+the interrupt; in 0.289 pattern memory never reads back, and the tempo clock, the pitch latch, the gate, four panel LEDs and
+the battery LED are not modelled. "emulated (MAME 0.289)" is explained in the <a href="/tb-303/">README</a>. The CPU has <strong>no
+external address bus</strong>: the SRAM and the panel both hang off the nine ports, so the "address" of everything is a set of port
+lines.</p>
+<h2 id="specifications">Specifications</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="H1" href="#H1">H1</a></td>
+<td>CPU</td>
+<td><strong>IC8</strong>, NEC <strong>µPD650C-133</strong>: a 4-bit µCOM-43-class microcontroller with 2 KB of internal mask ROM, internal 4-bit RAM and nine ports A–I; no external address bus</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-reported">reported</span> (MAME); <span class="t t-code">code</span> (the program runs as µCOM-43)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H2" href="#H2">H2</a></td>
+<td>Program memory</td>
+<td>2 KB mask ROM inside the CPU (image <code>d650c-133.ic8</code>, 2048 bytes); no external program memory</td>
+<td><span class="t t-reported">reported</span> (MAME); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H3" href="#H3">H3</a></td>
+<td>CPU clock</td>
+<td>an LC oscillator (a TI S74230 device): <strong>2.2 µs per clock</strong> (MAME runs it at 454545 Hz)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-reported">reported</span> (MAME)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H4" href="#H4">H4</a></td>
+<td>Scan / tempo interrupt</td>
+<td>an external interrupt clock of <strong>1.8 ms</strong> (MAME's <code>irq_clock</code>, 1800 µs, 10 % duty): the scan tick</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-reported">reported</span> (MAME)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H5" href="#H5">H5</a></td>
+<td>Pattern / track memory</td>
+<td><strong>three</strong> NEC <strong>µPD444C</strong> 1024×4 static CMOS SRAMs (IC5, IC3, IC4) = <strong>3072 nibbles</strong>, battery-backed</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-reported">reported</span> (MAME); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H6" href="#H6">H6</a></td>
+<td>Sound engine</td>
+<td>a monophonic analogue bass voice (oscillator, 24 dB ladder filter, envelope), with accent and slide. The program drives a <strong>pitch-CV D/A and a gate</strong>; the voice itself is analogue and not in the program</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the program's outputs)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H7" href="#H7">H7</a></td>
+<td>I/O</td>
+<td><strong>CV/GATE</strong> out: the pitch control voltage from an <strong>R-2R ladder D/A</strong> (R74–90) and the <strong>GATE</strong> (ON = +12 V). <strong>No MIDI, no tape or cartridge port</strong></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (no such routine); <span class="t t-reported">reported</span> (MAME)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H8" href="#H8">H8</a></td>
+<td>Rear SYNC jack</td>
+<td>a DIN <strong>sync input</strong> carrying the transport as the sequencer's STATUS lines: pin 1 <strong>RUN/STOP</strong> (PA0), pin 2 <strong>GND</strong>, pin 3 <strong>TEMPO CLOCK</strong> (PA3), pin 4 <strong>TAP</strong> (PA1). Pin 5 is wired to PA2, which the program never tests. The same connector as the TR-606's. No MIDI</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the STATUS lines)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="chips">Chips</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Ref</th>
+<th>Part</th>
+<th>Role</th>
+<th>Ports</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="C1" href="#C1">C1</a></td>
+<td>IC8</td>
+<td>NEC µPD650C-133</td>
+<td>the CPU: panel scan, LEDs, pattern and track memory, pitch CV and gate</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-reported">reported</span> (MAME); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C2" href="#C2">C2</a></td>
+<td>IC3–IC5</td>
+<td>µPD444C, 1024×4 static CMOS, three of them</td>
+<td>pattern and track memory, battery-backed</td>
+<td>data PC; address PD, PF, PE0–1; select PE2–3</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-reported">reported</span> (MAME); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C3" href="#C3">C3</a></td>
+<td>IC2</td>
+<td>4556 decoder</td>
+<td>decodes port-E bits 2,3 to one SRAM chip-enable: 0 = none, 1 = IC5, 2 = IC3, 3 = IC4</td>
+<td>PE2–3</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-reported">reported</span> (MAME)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C4" href="#C4">C4</a></td>
+<td>—</td>
+<td>LC oscillator (TI S74230)</td>
+<td>the CPU clock</td>
+<td>—</td>
+<td><span class="t t-reported">reported</span> (MAME)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="memory-map">Memory map</h2>
+<p>The ports are the whole memory and I/O map. The bit order and uses are read from the code; the chip select and
+the interrupt period come from MAME's driver and the Service Notes.</p>
+<h3 id="ports">Ports</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Port</th>
+<th>Dir</th>
+<th>Use</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="P1" href="#P1">P1</a></td>
+<td>A</td>
+<td>in</td>
+<td>multiplexed key/switch inputs; with H = 15, the <strong>STATUS group</strong>: PA0 run/stop, PA1 TAP, PA2 SYNC pin 5 (unused), PA3 tempo clock</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P2" href="#P2">P2</a></td>
+<td>B</td>
+<td>in</td>
+<td>multiplexed key inputs; with H = 15, <strong>bit 0</strong> is SYNC pin 2, normally ground: the reset service-loader line</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P3" href="#P3">P3</a></td>
+<td>C</td>
+<td>i/o</td>
+<td>external SRAM data nibble; between accesses, four LEDs: bit 0 TIME MODE, 1 A#, 2 PITCH MODE, 3 NORMAL MODE</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P4" href="#P4">P4</a></td>
+<td>D</td>
+<td>out</td>
+<td>SRAM A0–A3, <strong>and</strong> pitch bits 0–3 (latched by port I bit 1)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P5" href="#P5">P5</a></td>
+<td>E</td>
+<td>out</td>
+<td>SRAM A8/A9 (bits 0, 1) and the chip select (bits 2, 3 → 4556); bit 0 is also the <strong>ACCENT</strong> line, latched with the pitch</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P6" href="#P6">P6</a></td>
+<td>F</td>
+<td>out</td>
+<td>SRAM A4–A7 (bit 3 / A7 selects the note or the flag plane), <strong>and</strong> pitch bits 4–5 on bits 0–1</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P7" href="#P7">P7</a></td>
+<td>G</td>
+<td>out</td>
+<td>the 4×4 LED-matrix rows (driven from RAM <code>$0C</code>–<code>$0F</code>)</td>
+<td><span class="t t-code">code</span>; <span class="t t-reported">reported</span> (MAME)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P8" href="#P8">P8</a></td>
+<td>H</td>
+<td>out</td>
+<td>the input/LED <strong>mux select, active-low</strong> (MAME inverts it); H = 15 selects the port-A STATUS group</td>
+<td><span class="t t-code">code</span>; <span class="t t-reported">reported</span> (MAME)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P9" href="#P9">P9</a></td>
+<td>I</td>
+<td>out</td>
+<td><strong>bit 0</strong> SRAM write (high = write, inverted by a transistor to /WE), <strong>bit 1</strong> the pitch and accent latch; held high it is also <strong>SLIDE</strong> on, <strong>bit 2</strong> the <strong>GATE</strong></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="panel-and-matrix">Panel and matrix</h3>
+<p>The keyboard enters notes as the chromatic keys <strong>C C# D D# E F F# G G# A# B</strong>; the black keys double as DEL/INS
+and the numeric/step legends (1–8, 9/Step, 0/3n, 100/A, 200/B). The controls are a <strong>Mode</strong> rotary (Pattern Play /
+Pattern Write / Track Play / Track Write), a <strong>Track / Pattern-Group</strong> rotary (tracks 1–7, groups I–IV), and the
+<strong>Function, Pitch Mode, Time Mode, Pattern Clear, DEL, INS, Back, Run/Stop</strong> and <strong>Tap</strong> keys (<span class="t t-documented">documented</span>). The
+scan matrix, from MAME's input ports cross-checked to the scan row each key is read on:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Scan row (port H low)</th>
+<th>port A (switches)</th>
+<th>port B (keys)</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="K1" href="#K1">K1</a></td>
+<td>H0</td>
+<td>Mode rotary (2 bits), DEL/C#, INS/D#</td>
+<td>1/C, 2/D, 3/E, 4/F</td>
+<td><span class="t t-reported">reported</span> (MAME); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K2" href="#K2">K2</a></td>
+<td>H1</td>
+<td>Track / Pattern-Group (3 bits)</td>
+<td>5/G, 6/A, 7/B, 8/C</td>
+<td><span class="t t-reported">reported</span> (MAME); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K3" href="#K3">K3</a></td>
+<td>H2</td>
+<td>Pattern Clear, Function, Pitch Mode, Time Mode</td>
+<td>9/Step, 0/3n, 100/A, 200/B</td>
+<td><span class="t t-reported">reported</span> (MAME); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K4" href="#K4">K4</a></td>
+<td>H3</td>
+<td>—</td>
+<td>F#, G#, A#, Back</td>
+<td><span class="t t-reported">reported</span> (MAME); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K5" href="#K5">K5</a></td>
+<td>mux 0 (H = 15)</td>
+<td>STATUS group: PA0 run/stop, PA1 TAP, PA2 SYNC pin 5 (unused), PA3 tempo clock</td>
+<td>—</td>
+<td><span class="t t-code">code</span>; <span class="t t-reported">reported</span> (MAME)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="cpu-internal-ram">CPU internal RAM</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Cells</th>
+<th>Use</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="N1" href="#N1">N1</a></td>
+<td><code>$00</code>, <code>$01</code>, <code>$03</code>–<code>$06</code>, <code>$09</code></td>
+<td>the scanned key/switch snapshot, one group per scan row</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N2" href="#N2">N2</a></td>
+<td><code>$04</code></td>
+<td>the H2-row port-A snapshot (Pattern Clear / Function / Pitch Mode / Time Mode): the run-engine select</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N3" href="#N3">N3</a></td>
+<td><code>$07</code></td>
+<td>the upper part of the 6-bit pitch (bits 4–5); the lower four bits go straight to port D</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N4" href="#N4">N4</a></td>
+<td><code>$0A</code> / <code>$0B</code></td>
+<td>the note / the step's flags: bit 0 DOWN, 1 UP, 2 ACCENT, 3 SLIDE</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N5" href="#N5">N5</a></td>
+<td><code>$0E</code>, <code>$0F</code>, <code>$0D</code>, <code>$0C</code>, <code>$02</code></td>
+<td><strong>the LEDs</strong>: the four matrix rows (keys 1–4; 5–8; DOWN, UP, ACCENT, SLIDE; C#, D#, F#, G#) and, on port C, TIME MODE, A#, PITCH MODE, NORMAL MODE</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N6" href="#N6">N6</a></td>
+<td><code>$10</code> / <code>$11</code> / <code>$12</code></td>
+<td>the bar number's decimal digits: hundreds, tens, units</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N7" href="#N7">N7</a></td>
+<td><code>$13</code>, <code>$14</code>, <code>$15</code></td>
+<td>the current track bar: bar &gt;&gt; 4, bar &amp; 15, track</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N8" href="#N8">N8</a></td>
+<td><code>$1B</code></td>
+<td>the last STATUS reading: bit 0 run/stop, 1 TAP, 3 clock; rising edges of TAP and clock set CPU flags</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N9" href="#N9">N9</a></td>
+<td><code>$1C</code></td>
+<td>the scan-slot counter (init 15), the interrupt's <code>JPA</code> index</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N10" href="#N10">N10</a></td>
+<td><code>$1F</code></td>
+<td>the note key whose LED is to be lit, 0–12 (C to C'); also the bar's transpose</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N11" href="#N11">N11</a></td>
+<td><code>$25</code>, <code>$2C</code>, <code>$2D</code></td>
+<td>the <strong>PLAY</strong> pointer into pattern SRAM (port E, A0–3, A4–7)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N12" href="#N12">N12</a></td>
+<td><code>$2C</code>–<code>$2F</code> ↔ <code>$3C</code>–<code>$3F</code></td>
+<td>the shadow-pointer swap that saves the read cursor around edits</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N13" href="#N13">N13</a></td>
+<td><code>$2F</code></td>
+<td>the transpose, added to every note while it is switched on</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N14" href="#N14">N14</a></td>
+<td><code>$35</code> / <code>$36</code></td>
+<td>metronome and LED-flash phase: <code>$36</code> counts clocks 0–5, <code>$35</code> counts sixteenths 0–7</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="interrupt">Interrupt</h3>
+<p>Every ~1.8 ms the external interrupt (<code>$03C</code>–<code>$095</code>) does the panel scan: it saves context (<code>XHR</code>/<code>XLS</code>/<code>XAZ</code>),
+drives the mux on port H, reads the STATUS group on port A and edge-detects two bits into F flags, then runs
+<strong>one of four matrix rows per tick</strong> by <code>JPA</code> on RAM <code>$1C</code> — the row's LED on port G, the keys read on ports A/B
+into RAM <code>$00</code>–<code>$06</code>,<code>$09</code> — and returns <code>EI; RT</code> at <code>$095</code>. The boot-to-scan settle and the per-tick scan were
+watched in a MAME run (the machine lands in the <code>$04E</code>/<code>$050</code> scan page and the RAM cells tick as expected).
+(<span class="t t-code">code</span>; emulated (MAME 0.289))</p>
+<h2 id="sources">Sources</h2>
+<p>MAME's TB-303 driver (the port map, the three uPD444C + 4556, the 4×4 matrix, the interrupt and the ROM hashes), the TB-303
+Service Notes (the schematic's port, SYNC, accent and slide lines, the chip list including IC8/IC2, the R-2R CV D/A, the
++12 V gate, the 2.2 µs clock and 1.8 ms interrupt, and the SYNC-jack pinout), NEC's µCOM-43 data for the CPU, and
+the owner's manual for the panel. No board was examined. See <a href="/tb-303/sources/">Sources</a>.</p><h2 id="pages">TB-303 pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/tb-303/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/tb-303/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/tb-303/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/tb-303/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/tb-303/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/tb-303/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/tb-303/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>17 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

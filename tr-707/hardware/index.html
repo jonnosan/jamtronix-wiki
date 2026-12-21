@@ -1,0 +1,597 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roland TR-707 (and TR-727): Hardware · jamtronix wiki</title><meta name="description" content="Roland TR-707 (and TR-727): specifications, chips, memory map">
+<link rel="canonical" href="https://wiki.jamtronix.com/tr-707/hardware/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Roland TR-707 (and TR-727): Hardware", "url": "https://wiki.jamtronix.com/tr-707/hardware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "Roland TR-707 (and TR-727): specifications, chips, memory map"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/roland/">Roland</a> › <a href="/tr-707/">TR-707 (and TR-727)</a> › Hardware · last changed 17 Dec 2026 (6c283e5) · <a id="report" data-title="TR-707 (and TR-727) Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tr-707/hardware.md">GitHub</a> · <a href="/tr-707/hardware/index.md">Markdown</a> · <a href="#pages">all TR-707 (and TR-727) pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="roland-tr-707-hardware">Roland TR-707: hardware</h1>
+<p>The parts and the CPU port wiring are from Roland's service notes. The service notes print no memory map; the map
+here is the one in <a href="https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr707.cpp">MAME's TR-707 driver</a>,
+written from the same notes, and every block of it is used by the code as described at the addresses given.
+Addresses are for MAME's dump (see <a href="/tr-707/">TR-707 (and TR-727)</a>). The TR-727 uses the same board.</p>
+<h2 id="specifications">Specifications</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="H1" href="#H1">H1</a></td>
+<td>CPU</td>
+<td>Hitachi HD6303X (IC5), a 6801-family CPU with no on-chip ROM; 4 MHz crystal, E = 1 MHz</td>
+<td><span class="t t-documented">documented</span> (service notes p.4, p.13, p.16)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H2" href="#H2">H2</a></td>
+<td>Program memory</td>
+<td>16 KB ROM IC13 (a 27128 EPROM or an HN613128 mask ROM) at <code>$8000-$BFFF</code>, mirrored at <code>$C000-$FFFF</code></td>
+<td><span class="t t-documented">documented</span> (service notes p.3, p.13); mirror <span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr707.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H3" href="#H3">H3</a></td>
+<td>Battery RAM</td>
+<td>4 KB: two HM6116LP-4 (IC14, IC15) on the backup rail, at <code>$2000-$2FFF</code>; two AA cells</td>
+<td><span class="t t-documented">documented</span> (service notes p.13; owner's manual p.5)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H4" href="#H4">H4</a></td>
+<td>CPU RAM</td>
+<td>192 bytes on chip (<code>$0040-$00FF</code>), zeroed at every reset</td>
+<td><span class="t t-code">code</span> (<code>$C010</code>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H5" href="#H5">H5</a></td>
+<td>Voices</td>
+<td>15 PCM voices. 12 drum sounds in 8-bit PCM on 8 multiplexed channels through one DAC and 8 sample-and-holds; crash and ride in 6-bit PCM, each with its own ROM, counter and DAC. Format in <a href="/tr-707/file-formats/#voice-roms">File formats</a></td>
+<td><span class="t t-documented">documented</span> (service notes p.5-8); 6-bit <span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr707.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H6" href="#H6">H6</a></td>
+<td>Accent</td>
+<td><strong>one 6-bit accent DAC for all voices</strong> (a total accent)</td>
+<td><span class="t t-code">code</span> (<code>$5000</code> writes); <span class="t t-documented">documented</span> (service notes p.7-8)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H7" href="#H7">H7</a></td>
+<td>Display</td>
+<td>segment LCD driven by an HD61602 (1/4 duty): a 10 × 16 step grid, three 7-segment digits, instrument triangles, mode labels and track numbers</td>
+<td><span class="t t-documented">documented</span> (service notes p.3, p.10); layout <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H8" href="#H8">H8</a></td>
+<td>MIDI</td>
+<td>IN (PC900 opto, IC6) and OUT on the CPU's serial port, 31,250 baud</td>
+<td><span class="t t-documented">documented</span>; baud <span class="t t-inferred">inferred</span> (from the register values and <a href="https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr707.cpp">MAME</a>'s HD6303X model)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H9" href="#H9">H9</a></td>
+<td>Sync</td>
+<td>DIN sync in and out; tape sync in and out; a start/stop pedal jack; a trigger out (rim shot on the 707, hi agogo on the 727)</td>
+<td><span class="t t-documented">documented</span> (service notes p.1, p.16)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H10" href="#H10">H10</a></td>
+<td>Tempo</td>
+<td>analogue oscillator, about 38-250 BPM (trimmed with TM1), timed by the CPU's input capture with 1 µs resolution</td>
+<td><span class="t t-documented">documented</span> (service notes p.9); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H11" href="#H11">H11</a></td>
+<td>Cartridge</td>
+<td>M-64C RAM cartridge, two banks seen through one 4 KB window</td>
+<td><span class="t t-documented">documented</span> (owner's manual p.35-36); <span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="chips">Chips</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Part</th>
+<th>Role</th>
+<th>Address</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="C1" href="#C1">C1</a></td>
+<td>HD6303X (IC5)</td>
+<td>main CPU</td>
+<td>on-chip registers <code>$0000-$001F</code></td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C2" href="#C2">C2</a></td>
+<td>27128 / HN613128 (IC13)</td>
+<td>program ROM</td>
+<td><code>$8000-$FFFF</code> (16 KB twice)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C3" href="#C3">C3</a></td>
+<td>2 × HM6116LP-4 (IC14, IC15)</td>
+<td>battery RAM</td>
+<td><code>$2000-$2FFF</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C4" href="#C4">C4</a></td>
+<td>RD63H114 gate array (IC30; MAME calls it MB63H114)</td>
+<td>eight 13-bit sample address counters clocked from 1.6 MHz</td>
+<td>started by the trigger writes at <code>$6000</code></td>
+<td><span class="t t-documented">documented</span> (service notes p.6, p.16); <span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/roland/mb63h114.cpp">MAME <code>mb63h114.cpp</code></a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C5" href="#C5">C5</a></td>
+<td>2 × HN61256P (IC34, IC35) + µPC624C 8-bit DAC</td>
+<td>the 12 multiplexed drum sounds</td>
+<td>not on the CPU bus</td>
+<td><span class="t t-documented">documented</span> (service notes p.6-7)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C6" href="#C6">C6</a></td>
+<td>2 × HN61256P (IC19 crash, IC22 ride)</td>
+<td>cymbals, each with its own counter and DAC</td>
+<td>not on the CPU bus</td>
+<td><span class="t t-documented">documented</span> (service notes p.5, p.8)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C7" href="#C7">C7</a></td>
+<td>HD61602 (LCD board)</td>
+<td>LCD driver</td>
+<td><code>$1000</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C8" href="#C8">C8</a></td>
+<td>PC900 (IC6)</td>
+<td>MIDI IN opto</td>
+<td>CPU port P23</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C9" href="#C9">C9</a></td>
+<td>M5218L (IC17)</td>
+<td>tape interface (save, load, sync)</td>
+<td>CPU ports P20, P25</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C10" href="#C10">C10</a></td>
+<td>4013 (IC4)</td>
+<td>one half the tempo flip-flop, the other half the accent-knob "ADC" (a capacitor timed by the CPU)</td>
+<td>P20, P22, IRQ2</td>
+<td><span class="t t-documented">documented</span> (service notes p.13); <span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr707.cpp">MAME</a>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="cpu-ports">CPU ports</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Pin</th>
+<th>Use</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="P1" href="#P1">P1</a></td>
+<td>P20 (TIN)</td>
+<td>tempo clock in (internal oscillator, DIN, tape, or none in MIDI sync), timestamped by input capture</td>
+<td><span class="t t-documented">documented</span> (service notes p.16); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P2" href="#P2">P2</a></td>
+<td>P21</td>
+<td>DIN sync clock out</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (<code>$E742</code>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P3" href="#P3">P3</a></td>
+<td>P22</td>
+<td>pulse that starts an accent-knob reading</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (<code>$ECE6</code>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P4" href="#P4">P4</a></td>
+<td>P23 / P24</td>
+<td>MIDI in / out (serial port)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P5" href="#P5">P5</a></td>
+<td>P25</td>
+<td>tape save and tape-sync tone (timer output compare 2)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (<code>$ED2B</code>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P6" href="#P6">P6</a></td>
+<td>P26 / P27</td>
+<td>DIN continue out / DIN start-stop out</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (<code>$DF98</code>, <code>$DFB4</code>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P7" href="#P7">P7</a></td>
+<td>P51 (IRQ2)</td>
+<td>accent-knob reading done</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (<code>$ED54</code>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P8" href="#P8">P8</a></td>
+<td>P54</td>
+<td>cartridge present (low = inserted)</td>
+<td><span class="t t-documented">documented</span> (service notes p.16); meaning <span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr707.cpp">MAME</a>); <span class="t t-code">code</span> (<code>$CC0D</code>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P9" href="#P9">P9</a></td>
+<td>P55 / P56</td>
+<td>DIN continue in / DIN start-stop in</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (<code>$EB1F</code>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P10" href="#P10">P10</a></td>
+<td>P57</td>
+<td>start/stop pedal jack</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (<code>$EC35</code>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P11" href="#P11">P11</a></td>
+<td>P60-P63</td>
+<td>key and LED scan rows</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (<code>$EBE6</code>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P12" href="#P12">P12</a></td>
+<td>P64 / P65 / P66</td>
+<td>tempo source: internal / DIN / tape (all clear = MIDI sync)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (<code>$CBBF</code>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P13" href="#P13">P13</a></td>
+<td>P67</td>
+<td>trigger out</td>
+<td><span class="t t-documented">documented</span> (service notes p.1); <span class="t t-code">code</span> (<code>$DD48</code>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="timers-and-interrupts">Timers and interrupts</h3>
+<p>Output compare 1 adds <code>$2BC</code> per interrupt, a 0.7 ms system tick; input capture times the tempo clock; output
+compare 2 drives P25; timer 2 clocks the serial port (RMCR <code>$24</code>, TCONR 0). RCR is written <code>$FC</code> at reset, so IRQ1
+and IRQ2 start disabled; IRQ2 is armed for each accent reading and disarmed in its handler. (code, <code>$C058-$C07D</code>,
+<code>$C06E</code>, <code>$ECF0</code>, <code>$ED54</code>)</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Vector</th>
+<th>Handler</th>
+<th>What it does</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="V1" href="#V1">V1</a></td>
+<td>OCI <code>$FFF4</code></td>
+<td><code>$E9A0</code></td>
+<td><strong>the 0.7 ms scheduler, in four phases (a 2.8 ms cycle), free-running and never tied to tempo.</strong> Phase 0 fires pending triggers, writes voice select, runs the flam and MIDI note-off countdowns and scans one key/LED row; phase 1 handles DIN start/stop and a pulled cartridge; phase 2 releases the triggers (pulses last 1.4 ms); phase 3 parses MIDI. Every tick also refreshes one LCD byte, and every 56 ms one starts an accent reading. Its OCF2 branch toggles P25 for the tape tone</td>
+<td><span class="t t-code">code</span> (<code>$E9B0</code>, <code>$EC94</code>, <code>$EB89-$EBC3</code>, <code>$EC68</code>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="V2" href="#V2">V2</a></td>
+<td>ICI <code>$FFF6</code></td>
+<td><code>$E71F</code></td>
+<td>tempo clock edge: DIN clock out, MIDI F8 out, the step sequencer (24 clocks per quarter note)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="V3" href="#V3">V3</a></td>
+<td>SCI <code>$FFF0</code></td>
+<td><code>$ED61</code></td>
+<td>MIDI receive into a 32-byte ring at <code>$2F60</code>, real-time bytes handled at once; transmit from two priority bytes, then a 32-byte ring</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="V4" href="#V4">V4</a></td>
+<td>IRQ2 <code>$FFEA</code></td>
+<td><code>$ED54</code></td>
+<td>accent reading done: the elapsed time into <code>$9B</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="V5" href="#V5">V5</a></td>
+<td>TOI <code>$FFF2</code></td>
+<td><code>$E998</code></td>
+<td><strong>dead code</strong>: no write to the timer control register ever enables it</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="V6" href="#V6">V6</a></td>
+<td>CMI, TRAP, IRQ1, SWI, NMI, RESET</td>
+<td><code>$C000</code></td>
+<td>all point at reset, so an illegal opcode (TRAP) reboots the unit</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>There is no ROM self-check in the reset path. (<span class="t t-code">code</span>)</p>
+<h3 id="voice-timing">Voice timing</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Point</th>
+<th>Behaviour</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="T1" href="#T1">T1</a></td>
+<td>Step placement</td>
+<td><strong>steps land on the free-running 2.8 ms grid, not on the clock edge</strong>: the tempo interrupt builds the trigger word and writes the accent DAC, and the trigger write waits for the next phase 0, so every sequenced hit is 0-2.8 ms after its clock (<code>$DD67</code>, <code>$EBA7</code>)</td>
+<td><span class="t t-code">code</span>; spread <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T2" href="#T2">T2</a></td>
+<td>Accent levels</td>
+<td>none <code>$14</code>; weak <code>$14 + k</code>; strong from <code>$14</code> up to <code>$38</code>, where k = the accent-knob reading 0-15. <strong>With the knob at minimum, weak = strong = no accent</strong> (tables <code>$FF1E</code> / <code>$FF2E</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T3" href="#T3">T3</a></td>
+<td>Accent knob</td>
+<td>read every 56 ms by timing a capacitor (P22 pulse, then IRQ2) against 15 thresholds (5.5-9.7 ms) and averaged over four readings (<code>$ECA7-$ECF0</code>, <code>$C5DD</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T4" href="#T4">T4</a></td>
+<td>Tempo display</td>
+<td>internal sync only: BPM = round(39062.5 / S), S = clock period in µs / 64; within ±1 it holds, 2-4 off it steps by 1, 5 or more off it jumps on the second such reading; 16 readings are ignored after a start; no clamp (<code>$C519-$C5D1</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T5" href="#T5">T5</a></td>
+<td>Trigger out</td>
+<td>starts when a rim-shot step is built and lasts 28 timer periods (19.6-20.3 ms; the specification says 20 ms). It fires for the RS pad, a MIDI note mapped to RS, and <strong>the tap-write guide click</strong> (the rim shot on every beat). The rim shot and cowbell are the same voice but on different trigger-word planes; the trigger-out test reads only the rim-shot plane, so <strong>the cowbell never fires the trigger out</strong> (<code>$DD3E-$DD48</code>, <code>$EC9A</code>)</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span> (service notes p.1, owner's manual p.15, p.37)</td>
+</tr>
+<tr>
+<td><a class="rid" id="T6" href="#T6">T6</a></td>
+<td>Trigger pulses</td>
+<td>1.4 ms (two timer phases)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T7" href="#T7">T7</a></td>
+<td>MIDI note latency</td>
+<td>about 0.7-5.6 ms from the last byte to the trigger</td>
+<td><span class="t t-inferred">inferred</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="sync">Sync</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Behaviour</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Y1" href="#Y1">Y1</a></td>
+<td>Sync mode</td>
+<td>SHIFT + SYNC MODE cycles internal → DIN → tape → MIDI → internal, in Track Play <strong>with the sequencer stopped</strong> (while it runs, the key loop ignores SHIFT; <code>$C29B</code>, <code>$C48A</code>). It is held only in the port latch, so the unit is <strong>back in internal sync at every power-on</strong> (<code>$CBBF</code>, <code>$C038</code>)</td>
+<td><span class="t t-code">code</span>; the cycle <span class="t t-documented">documented</span> (owner's manual p.38-39)</td>
+</tr>
+<tr>
+<td><a class="rid" id="Y2" href="#Y2">Y2</a></td>
+<td>START / STOP in DIN or MIDI sync</td>
+<td><strong>the panel and pedal START/STOP are discarded</strong>: only the external clock starts the unit (<code>$EC54-$EC5E</code>). This fits a <a href="https://www.florian-anwander.de/yahoo/tr-707/1230.html">Yahoo tr-707 list report</a> of a unit that seemed dead after a sync change and was "fixed" by a restart (the restart restores internal sync)</td>
+<td><span class="t t-code">code</span>; the link to the report <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Y3" href="#Y3">Y3</a></td>
+<td>DIN sync out</td>
+<td>P21 follows each clock edge <strong>in internal mode only</strong>; in tape mode it is driven from the tape decoder; P27 start/stop, P26 continue (<code>$E742-$E751</code>, <code>$DF98</code>, <code>$DFB4</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Y4" href="#Y4">Y4</a></td>
+<td>DIN sync in</td>
+<td>24 ppqn on P20; P56 start/stop and P55 continue read in timer phase 1 (<code>$EB1F-$EB62</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Y5" href="#Y5">Y5</a></td>
+<td>Tape sync</td>
+<td>the tape FSK tones; format in <a href="/tr-707/file-formats/#tape">File formats</a></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Y6" href="#Y6">Y6</a></td>
+<td>STOP in tape-sync mode</td>
+<td><strong>switches the sync mode back to internal</strong>; so does the end of the track (<code>$E94F</code>) (<code>$E006-$E017</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="lcd">LCD</h3>
+<p>The HD61602 (1/4 duty) is refreshed <strong>one logical address per 0.7 ms tick</strong>, cycling 27 slots; a renderer rebuilds
+the shadow bytes (<code>$E0</code>–<code>$F9</code>) between pushes, and the 27th slot writes the chip's control word that sets the 1/4
+duty. The 26 shadow addresses map as: <strong>0–19</strong> the 10 × 16 dot grid; <strong>20–22</strong> the three 7-segment digits (with a
+dedicated MEASURE/TEMPO indicator segment, not a decimal point); <strong>23–25</strong> the annunciators — one byte for the
+bass/accent triangles plus the TRACK WRITE/PLAY labels, one for the cymbal/hi-hat/hcp/rim triangles plus the
+TAP/STEP/PATTERN labels, and one for the four track-number indicators. In STEP WRITE the ten instrument triangles
+double as a selected-instrument cursor. The per-bit segment assignment was read from the renderer and matches
+MAME's panel layout (<code>$D5CA</code>–<code>$D6CD</code> rebuild, <code>$EC68</code> push) [code; cross-checked against MAME's HD61602 model].</p>
+<h2 id="memory-map">Memory map</h2>
+<p>From <a href="https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr707.cpp">MAME's TR-707 driver</a> (<span class="t t-reported">reported</span>), each
+block confirmed by its uses in the code. The RAM layout is in <a href="/tr-707/file-formats/">File formats</a>.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Range</th>
+<th>Contents</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="M1" href="#M1">M1</a></td>
+<td><code>$0000-$001F</code></td>
+<td>HD6303X on-chip registers: ports, timers, serial port, RCR</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M2" href="#M2">M2</a></td>
+<td><code>$0040-$00FF</code></td>
+<td>on-chip RAM, 192 bytes, zeroed at every reset</td>
+<td><span class="t t-code">code</span> (<code>$C010</code>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M3" href="#M3">M3</a></td>
+<td><code>$0800</code> (mirrored to <code>$0FFF</code>)</td>
+<td>key-matrix read; the row is selected on P60-P63</td>
+<td><span class="t t-code">code</span> (<code>$EC0B</code>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M4" href="#M4">M4</a></td>
+<td><code>$1000</code> (to <code>$1FFF</code>)</td>
+<td>HD61602 LCD: a write is data, a read is the reset strobe (read twice at reset)</td>
+<td><span class="t t-code">code</span> (<code>$C000</code>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M5" href="#M5">M5</a></td>
+<td><code>$2000-$2FFF</code></td>
+<td>battery RAM; stack top <code>$2FFF</code></td>
+<td><span class="t t-code">code</span> (<code>$C00D</code>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M6" href="#M6">M6</a></td>
+<td><code>$3000-$3FFF</code></td>
+<td>M-64C cartridge window, one bank at a time; the bank is chosen by A10/A11 of a trigger write (M9)</td>
+<td><span class="t t-code">code</span>; <span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr707.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M7" href="#M7">M7</a></td>
+<td><code>$4000</code></td>
+<td>LED column latch (shadow <code>$58-$5B</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M8" href="#M8">M8</a></td>
+<td><code>$5000</code></td>
+<td>accent level latch, the 6-bit DAC for all voices</td>
+<td><span class="t t-code">code</span> (<code>$DD2B</code>, <code>$DD34</code>, <code>$DDE4</code>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M9" href="#M9">M9</a></td>
+<td><code>$6000-$6FFF</code></td>
+<td>voice triggers, <strong>with the data in the address</strong>: A0-A7 the 8 multiplexed voices, A8 crash, A9 ride, A10/A11 the cartridge bank and its red/green LED; active low; the data byte is ignored</td>
+<td><span class="t t-code">code</span> (<code>$DD4B-$DD67</code>); bit meanings <span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr707.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M10" href="#M10">M10</a></td>
+<td><code>$7000</code></td>
+<td>voice select (the second sound of each pair)</td>
+<td><span class="t t-code">code</span> (written only at <code>$EBB0</code>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M11" href="#M11">M11</a></td>
+<td><code>$8000-$FFFF</code></td>
+<td>program ROM, 16 KB twice; vectors <code>$FFEA-$FFFF</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="panel">Panel</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Row (state / event byte)</th>
+<th>Bits 0-7</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="K1" href="#K1">K1</a></td>
+<td>R0 <code>$50</code> / <code>$54</code></td>
+<td>main keys 1-8</td>
+<td><span class="t t-code">code</span> (<code>$EBE6-$EC66</code>); names <span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr707.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K2" href="#K2">K2</a></td>
+<td>R1 <code>$51</code> / <code>$55</code></td>
+<td>main keys 9-16</td>
+<td>as K1</td>
+</tr>
+<tr>
+<td><a class="rid" id="K3" href="#K3">K3</a></td>
+<td>R2 <code>$52</code> / <code>$56</code></td>
+<td>START, STOP/CONT, ENTER, SHIFT, PATTERN CLEAR, SCALE, LAST STEP, INST SELECT</td>
+<td>as K1</td>
+</tr>
+<tr>
+<td><a class="rid" id="K4" href="#K4">K4</a></td>
+<td>R3 <code>$53</code> / <code>$57</code></td>
+<td>TEMPO, TRACK, PATTERN, SHUFFLE/FLAM, GROUP A, B, C, D</td>
+<td>as K1</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>One row is scanned per 2.8 ms cycle; a key's state is the OR of its last four samples (about 45 ms of release
+  debounce, inferred); newly pressed bits are OR'd into the event byte, a bit set rather than a queue. (<span class="t t-code">code</span>)</li>
+<li>The mode byte <code>$6D</code>: <code>$0C</code> Track Play (the power-on default), <code>$0A</code> Track Write, <code>$04</code> Pattern Play, <code>$01</code> Step
+  Write, <code>$00</code> Tap Write (<code>$C64A-$C69D</code>). (<span class="t t-code">code</span>)</li>
+<li>The LCD has 26 addresses (shadow <code>$E0-$F9</code>, one byte per 0.7 ms tick): 0-19 the 10 × 16 step grid, 20-22 the
+  three digits (digit table <code>$FF4E</code>), 23-25 the triangles, mode labels and track numbers (<code>$EC68</code>, <code>$D5CA-$D6CD</code>).
+  (<span class="t t-code">code</span>)</li>
+</ul>
+<h2 id="sources">Sources</h2>
+<p>The TR-707/727 Service Notes (parts, schematic, circuit description, CPU port table) and the owner's manual; the
+memory map from <a href="https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr707.cpp">MAME's TR-707 driver</a>
+and its <a href="https://github.com/mamedev/mame/blob/master/src/mame/roland/mb63h114.cpp">MB63H114 counter model</a>. The
+trigger-out circuit is described by
+<a href="https://synthhacker.blogspot.com/2015/04/s-triggers-from-tr-707-drum-machine.html">synthhacker, "S-triggers from the TR-707"</a>.
+Details in <a href="/tr-707/sources/">Sources</a>.</p><h2 id="pages">TR-707 (and TR-727) pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/tr-707/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/tr-707/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/tr-707/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/tr-707/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/tr-707/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/tr-707/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/tr-707/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/tr-707/compare-tr-707-808-909/">Roland TR-707, TR-808 and TR-909 compared</a></td><td>a page of its own</td><td>17 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

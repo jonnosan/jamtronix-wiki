@@ -1,0 +1,148 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BOSS (Roland) VF-1: Undocumented MIDI · jamtronix wiki</title><meta name="description" content="BOSS (Roland) VF-1: what the firmware accepts or sends beyond the documents">
+<link rel="canonical" href="https://wiki.jamtronix.com/vf-1/midi-undocumented/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "BOSS (Roland) VF-1: Undocumented MIDI", "url": "https://wiki.jamtronix.com/vf-1/midi-undocumented/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-18", "description": "BOSS (Roland) VF-1: what the firmware accepts or sends beyond the documents"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/boss-roland/">BOSS (Roland)</a> › <a href="/vf-1/">VF-1</a> › Undocumented MIDI · last changed 18 Dec 2026 (25084fe) · <a id="report" data-title="VF-1 Undocumented MIDI" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/vf-1/midi-undocumented.md">GitHub</a> · <a href="/vf-1/midi-undocumented/index.md">Markdown</a> · <a href="#pages">all VF-1 pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="boss-vf-1-undocumented-midi">BOSS VF-1: undocumented MIDI</h1>
+<p><strong>Not yet studied (no firmware read).</strong> The VF-1's program has not been disassembled, so nothing here says what the
+firmware accepts beyond the MIDI Implementation. What is known beyond the documents comes from two places: the 1.13
+update files, which are themselves SysEx under the VF-1's model ID [code], and owners' reports [reported]. Nothing
+here has been sent to a unit.</p>
+<h2 id="summary">Summary</h2>
+<ul>
+<li><strong>The update is a SysEx stream the documents don't describe</strong>: DT1 messages to <code>F0 41 00 00 23 12</code> with a
+  four-byte address in a window at <code>10 00 00 00</code>, taken only in the power-on <code>Flash Update</code> mode [code; documented
+  (the mode)]. Full format in <a href="/vf-1/boot-and-firmware/">Boot and firmware</a>.</li>
+<li><strong>Dumps changed after the MI was written</strong>: from 1.12 each patch carries its common area twice, and 1.10 already
+  has 202 user patches [reported; inferred].</li>
+<li><strong>NRM(TAP)</strong>, the tap-tempo source mode added in 1.12, has no documented value [reported].</li>
+<li>No remote front panel, display read, identity reply or test mode is known from any document or report. That is
+  an absence of evidence, not a finding: the firmware has not been read [documented (absence)].</li>
+</ul>
+<h2 id="messages">Messages</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Message</th>
+<th>Function</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="N1" href="#N1">N1</a></td>
+<td><code>F0 41 00 00 23 12 10 aa bb 00 &lt;256 nibbles&gt; sum F7</code></td>
+<td>update data: 128 bytes of program, as nibbles high first, to a four-byte address. 512 of them in each file, <code>aa bb</code> running from <code>00 00</code> to <code>07 7E</code> with <code>bb</code> going up by 2 each time (in 7-bit arithmetic, one step = 256 nibble addresses). Device ID <code>00</code>, i.e. panel DEV. ID 1; whether the loader checks it is not known</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (device ID)</td>
+</tr>
+<tr>
+<td><a class="rid" id="N2" href="#N2">N2</a></td>
+<td><code>F0 41 00 00 23 12 10 08 00 00 &lt;20 nibbles&gt; sum F7</code></td>
+<td>closes each update file: five 16-bit values in nibbles, <code>0000</code>, <code>FFFF</code>, <code>001p</code> (p = the piece number, below), <code>0000</code>, and a check value that makes the 16-bit sum of the file's 64 KiB plus itself zero</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N3" href="#N3">N3</a></td>
+<td>piece numbers in N2</td>
+<td><code>0011</code> to <code>001E</code> for files 01 to 14, <code>0010</code> for file 16; no file 15 exists (see <a href="/vf-1/boot-and-firmware/">Boot and firmware</a>)</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (no 15)</td>
+</tr>
+<tr>
+<td><a class="rid" id="N4" href="#N4">N4</a></td>
+<td>ASSIGN SOURCE MODE NRM(TAP)</td>
+<td>a third source mode, offered from 1.12: a footswitch tapped four times sets the target (for example Master BPM) from the interval. Its stored value is probably <code>02</code>, after NORMAL <code>00</code> and TOGGLE <code>01</code></td>
+<td><span class="t t-reported">reported</span> (<a href="https://synth-diy.org/yg-archives2/group/BOSSVF1/thread/519/">owners' group thread 519</a>); <span class="t t-inferred">inferred</span> (the value)</td>
+</tr>
+<tr>
+<td><a class="rid" id="N5" href="#N5">N5</a></td>
+<td>PATCH dump, 1.12 and later</td>
+<td>each patch is three DT1 messages, 585 bytes: the common area (<code>00 00</code>–<code>01 23</code>), then the common area again with the start of the parameters (<code>00 00</code>–<code>01 73</code>), then the rest (<code>01 74</code>–<code>03 03</code>). A dump of all 202 user patches is 118,170 bytes, plus the edit buffer and two SCR messages</td>
+<td><span class="t t-reported">reported</span> (<a href="https://synth-diy.org/yg-archives2/group/BOSSVF1/thread/1107/">owners' group thread 1107</a>, <a href="https://synth-diy.org/yg-archives2/raw/BOSSVF1/files/3_VF-1-Editor-MANUAL-0.10.3.pdf">Ryan's VF-1 Editor manual</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="N6" href="#N6">N6</a></td>
+<td>PATCH dump, 1.10 and 1.00</td>
+<td>410 bytes a patch (no repeat). A unit on 1.10 sent 83,256 bytes (202 patches); another sent 82,436 bytes, which fits 200 patches, i.e. 1.00</td>
+<td><span class="t t-reported">reported</span> (<a href="https://synth-diy.org/yg-archives2/group/BOSSVF1/thread/1159/">owners' group thread 1159</a>, <a href="https://synth-diy.org/yg-archives2/group/BOSSVF1/thread/1107/">thread 1107</a>); <span class="t t-inferred">inferred</span> (1.00)</td>
+</tr>
+<tr>
+<td><a class="rid" id="N7" href="#N7">N7</a></td>
+<td>Patch bytes past the documented ones</td>
+<td>a dumped patch runs to <code>03 03</code> (388 nibble addresses), past the highest documented parameter (<code>02 73</code>). What the rest holds is not known</td>
+<td><span class="t t-inferred">inferred</span> (from a shared patch file and the MI)</td>
+</tr>
+<tr>
+<td><a class="rid" id="N8" href="#N8">N8</a></td>
+<td>RQ1 for one patch</td>
+<td>answered with 410 bytes on 1.12 (messages two and three of N5), only on the BULK LOAD page</td>
+<td><span class="t t-reported">reported</span> (<a href="https://synth-diy.org/yg-archives2/raw/BOSSVF1/files/3_VF-1-Editor-MANUAL-0.10.3.pdf">Ryan's VF-1 Editor manual</a>)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="how-it-was-found">How it was found</h2>
+<p>N1–N3: by parsing the fifteen 1.13 update files (Standard MIDI Files, format 0) with a small SysEx reader: every one
+of the 7,695 messages passes the Roland checksum, and the check value in N2 was recomputed for every file [code].
+N4–N8: from owners' posts in the BOSS VF-1 owners' group (2001–2019, archived at
+<a href="https://synth-diy.org/yg-archives2/group/BOSSVF1/">synth-diy.org</a>), from
+<a href="https://synth-diy.org/yg-archives2/raw/BOSSVF1/files/3_VF-1-Editor-MANUAL-0.10.3.pdf">Ryan's VF-1 Editor manual</a>,
+and from one patch file shared there, whose four messages we parsed [reported; inferred].</p>
+<p>A firmware read would look for the SysEx handler of model <code>00 23</code>: which commands besides <code>11</code> and <code>12</code> it takes,
+what the write-only area at <code>20 00 00</code> maps to, whether it answers an identity request, the loader behind
+<code>Flash Update</code>, and any key or display path reachable over MIDI.</p>
+<h2 id="open-questions">Open questions</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
+<td>Does the firmware take any SysEx beyond RQ1 and DT1 (a remote panel, a display read, an identity reply)? Not studied.</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
+<td>Does the loader check the device ID, the piece number and the check value of N2, and what does it do on a mismatch?</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
+<td>What is NRM(TAP)'s stored value?</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q4" href="#Q4">Q4</a></td>
+<td>What do the patch bytes past <code>02 73</code> hold?</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q5" href="#Q5">Q5</a></td>
+<td>Does writing to <code>10 xx xx</code> without an SCR change the sound at once on every version (W10 in <a href="/vf-1/midi-documented/">Documented MIDI</a>)?</td>
+</tr>
+</tbody>
+</table><h2 id="pages">VF-1 pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/vf-1/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/vf-1/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><b>Undocumented MIDI</b></td><td>what the firmware accepts or sends beyond the documents</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/vf-1/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/vf-1/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/vf-1/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/vf-1/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/vf-1/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>18 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

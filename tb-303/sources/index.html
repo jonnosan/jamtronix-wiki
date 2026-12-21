@@ -1,0 +1,169 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roland TB-303: Sources · jamtronix wiki</title><meta name="description" content="Roland TB-303: documents, firmware builds read, prior art">
+<link rel="canonical" href="https://wiki.jamtronix.com/tb-303/sources/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Roland TB-303: Sources", "url": "https://wiki.jamtronix.com/tb-303/sources/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "Roland TB-303: documents, firmware builds read, prior art"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/roland/">Roland</a> › <a href="/tb-303/">TB-303</a> › Sources · last changed 17 Dec 2026 (8a9ff71) · <a id="report" data-title="TB-303 Sources" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tb-303/sources.md">GitHub</a> · <a href="/tb-303/sources/index.md">Markdown</a> · <a href="#pages">all TB-303 pages</a></p><h1 id="roland-tb-303-sources">Roland TB-303: sources</h1>
+<h2 id="documents">Documents</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Title</th>
+<th>Version, date</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="D1" href="#D1">D1</a></td>
+<td><a href="https://static.roland.com/assets/media/pdf/TB-303_OM.pdf">TB-303 Owner's Manual</a> (Roland)</td>
+<td>1982</td>
+<td>note entry and the chromatic key legends, the Pattern Play / Pattern Write / Track Play / Track Write modes, programming, accent and slide</td>
+</tr>
+<tr>
+<td><a class="rid" id="D2" href="#D2">D2</a></td>
+<td>NEC µCOM-43 (µPD650 family) device data</td>
+<td>NEC, early 1980s</td>
+<td>the CPU: ROM and RAM size, the nine ports, the TEST pin, instruction timing</td>
+</tr>
+<tr>
+<td><a class="rid" id="D3" href="#D3">D3</a></td>
+<td><a href="https://archive.org/details/synthmanual-roland-tb-303-service-notes">Roland TB-303 Service Notes</a></td>
+<td>Roland, 19 Feb 1982</td>
+<td>the chip complement (CPU IC8, the three µPD444C SRAMs + the 4556 chip-select IC2), the CV output as an R-2R ladder D/A (R74–90), Gate ON = +12 V, the CPU-clock (2.2 µs) and external-interrupt (1.8 ms) periods, the rear SYNC-jack pinout (RUN/STOP, GND, TEMPO CLOCK, TAP) and its wiring to the CPU, the step's stored contents (Pitch, Value, Accent, Slide), and the SLIDE (a capacitor switched into the CV path, IC12 + C35) and ACCENT (envelope boost, ACC ON/OFF) analogue-control paths</td>
+</tr>
+</tbody>
+</table>
+<p>Facts are paraphrased from these documents, not quoted. No unit was examined and no board was traced.</p>
+<h2 id="firmware-builds-read">Firmware builds read</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Build</th>
+<th>Size (bytes)</th>
+<th>CRC32</th>
+<th>SHA-1</th>
+<th>Where from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="B1" href="#B1">B1</a></td>
+<td>TB-303 program, NEC µPD650C-<strong>133</strong> mask ROM</td>
+<td>2048</td>
+<td><code>268a8d8b</code></td>
+<td><code>7a4236b2bc9a5cd4c80c63ca1a193e03becfcb4c</code></td>
+<td>the <strong>MAME 0.289 ROM set</strong>, where it is listed as <code>d650c-133.ic8</code> for the <a href="https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tb303.cpp">TB-303 driver</a>. The copy read here matches those hashes</td>
+</tr>
+</tbody>
+</table>
+<p>Roland never issued the program as a file. <strong>No firmware image, decoded image or dump is included in this
+repository</strong> — only the size and hashes above, so a copy can be checked. No image download is linked.</p>
+<h2 id="tools">Tools</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Tool</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="T1" href="#T1">T1</a></td>
+<td><a href="https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tb303.cpp">MAME 0.289</a></td>
+<td>running the stock program on MAME's partial model of the board, to cross-check the read</td>
+</tr>
+<tr>
+<td><a class="rid" id="T2" href="#T2">T2</a></td>
+<td>a µCOM-43 disassembler ported from <a href="https://github.com/mamedev/mame/tree/master/src/devices/cpu/ucom4">MAME's µCOM-4 core</a></td>
+<td>the listing, cross-references and port uses</td>
+</tr>
+<tr>
+<td><a class="rid" id="T3" href="#T3">T3</a></td>
+<td>Ghidra</td>
+<td><strong>not usable</strong>: there is no Ghidra processor module for the µCOM-43 family</td>
+</tr>
+</tbody>
+</table>
+<h2 id="prior-art">Prior art</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Project / write-up</th>
+<th>What it covers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="R1" href="#R1">R1</a></td>
+<td><a href="https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tb303.cpp">MAME <code>roland_tb303.cpp</code></a></td>
+<td>a partial hardware model: the nine ports, the three uPD444C SRAMs behind a 4556, the 4×4 key/LED matrix, the ~1.8 ms interrupt, and the ROM name and hashes. Pattern memory never reads back, and there is no tempo clock, pitch latch or gate</td>
+</tr>
+<tr>
+<td><a class="rid" id="R2" href="#R2">R2</a></td>
+<td><a href="https://github.com/mamedev/mame/tree/master/src/devices/cpu/ucom4">MAME µCOM-4 core</a></td>
+<td>the µCOM-4 family CPU core and disassembler; the toolchain was ported from it</td>
+</tr>
+<tr>
+<td><a class="rid" id="R3" href="#R3">R3</a></td>
+<td><a href="https://github.com/furrtek/GB303">furrtek/GB303</a></td>
+<td>die- and firmware-level reverse engineering of the TB-303; models the same CPU and corroborates the port/matrix map</td>
+</tr>
+<tr>
+<td><a class="rid" id="R4" href="#R4">R4</a></td>
+<td><a href="https://github.com/djphazer/OS-303">djphazer/OS-303</a></td>
+<td>replacement firmware for a µPD650C-socket board; its <code>pins.h</code> models the same scan matrix</td>
+</tr>
+<tr>
+<td><a class="rid" id="R5" href="#R5">R5</a></td>
+<td><a href="https://github.com/sunflowr/recpu">sunflowr/recpu</a> (RE-CPU)</td>
+<td>a D650C replacement for the TB-303, TR-606 and TR-808 that runs an emulator of the original program</td>
+</tr>
+<tr>
+<td><a class="rid" id="R6" href="#R6">R6</a></td>
+<td><a href="https://github.com/lmiori92/ucom43-tools">lmiori92/ucom43-tools</a></td>
+<td>a µCOM-43 disassembler and the finding that the related µPD553's TEST mode outputs ROM bytes and runs no code (bearing on the shared ROM tail)</td>
+</tr>
+<tr>
+<td><a class="rid" id="R7" href="#R7">R7</a></td>
+<td><a href="https://notebook.zoeblade.com/UPD650.html">notebook.zoeblade.com, µPD650</a></td>
+<td>the µPD650 mask codes of the TR-606, TR-808 and TB-303, with technical notes</td>
+</tr>
+<tr>
+<td><a class="rid" id="R8" href="#R8">R8</a></td>
+<td><a href="http://www.firstpr.com.au/rwi/dfish/">Robin Whittle, Devil Fish</a></td>
+<td>a long-standing technical analysis of the TB-303's circuit and sequencer design</td>
+</tr>
+</tbody>
+</table>
+<p>See also the sibling <a href="/tr-808/">TR-808</a> and the µPD650C family comparison,
+<a href="/topics/compare-upd650c-tr808-tr606-tb303/">The Roland µPD650C family: TR-808, TR-606 and TB-303 firmware compared</a>.</p><h2 id="pages">TB-303 pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/tb-303/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/tb-303/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/tb-303/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/tb-303/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/tb-303/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/tb-303/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/tb-303/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><b>Sources</b></td><td>documents, firmware builds read, prior art</td><td>17 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

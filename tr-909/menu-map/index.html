@@ -1,0 +1,1741 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roland TR-909: Menu map · jamtronix wiki</title><meta name="description" content="Roland TR-909: every panel state and the moves between them">
+<link rel="canonical" href="https://wiki.jamtronix.com/tr-909/menu-map/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Roland TR-909: Menu map", "url": "https://wiki.jamtronix.com/tr-909/menu-map/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "Roland TR-909: every panel state and the moves between them"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/roland/">Roland</a> › <a href="/tr-909/">TR-909</a> › Menu map · last changed 17 Dec 2026 (6c283e5) · <a id="report" data-title="TR-909 Menu map" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tr-909/menu-map.md">GitHub</a> · <a href="/tr-909/menu-map/index.md">Markdown</a> · <a href="/data/tr-909/menu-map.json">menu map JSON</a> · <a href="#pages">all TR-909 pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="roland-tr-909-menu-map">Roland TR-909: menu map</h1>
+<p>The TR-909 has no menus: its buttons choose one of five modes, the LEDs show which, and a three-digit display shows the
+measure, the tempo or a number being typed. Modes can only be changed while the unit is <strong>stopped</strong>, apart from STEP
+and TAP. Holding a button opens a short-lived view or a second function; letting go ends it.</p>
+<p>Covers the stock unit, from the owner's manual, the service notes and the key handling in the v4.0 program. v1.0 handles
+the keys the same way, apart from START in MIDI sync (H11) and the factory reload (M3). <strong>No unit was examined</strong>: what
+the LEDs show is read from the code, and most of it was also checked by running the two program images off line in a
+simple model of the CPU board [tagged code, like the reading]. All modes are covered. The sound knobs, TOTAL ACCENT and
+VOLUME don't change the state and are left out. The format is explained in <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md">the template</a>.</p>
+<h2 id="panel">Panel</h2>
+<p>In this page <code>hold X</code> is pressing X and keeping it down, <code>release X</code> is letting go, and <code>X+Y</code> is holding X and pressing
+Y. STEP 1–16 are the sixteen main keys. After <code>SHIFT+…</code>, <strong>keep SHIFT down</strong> until the last key of the sequence.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Control</th>
+<th>What it does</th>
+<th>Remote</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="C1" href="#C1">C1</a></td>
+<td>START</td>
+<td>starts from the beginning. Nothing while running, nor while SHIFT, SCALE, INSTRUMENT SELECT, SHUFFLE/FLAM or LAST STEP is held</td>
+<td><code>FA</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (when it is ignored)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C2" href="#C2">C2</a></td>
+<td>STOP/CONT</td>
+<td>stops; stopped, carries on from there. The same five buttons block it</td>
+<td><code>FC</code> stops, <code>FB</code> continues</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the blocking)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C3" href="#C3">C3</a></td>
+<td>START/STOP pedal</td>
+<td>starts from the beginning, or stops; it never continues</td>
+<td><code>FA</code>, <code>FC</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (no continue)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C4" href="#C4">C4</a></td>
+<td>TRACK 1–4</td>
+<td>Track Play; with SHIFT, Track Write</td>
+<td><code>F3 00</code>–<code>F3 03</code> for Bank I, <code>F3 04</code>–<code>F3 07</code> for Bank II: Track Play only</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C5" href="#C5">C5</a></td>
+<td>PATTERN 1–3</td>
+<td>Pattern Play; with SHIFT, Pattern Write. The number is the pattern group</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C6" href="#C6">C6</a></td>
+<td>TEMPO / STEP</td>
+<td>held: shows the tempo. With SHIFT: step write</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C7" href="#C7">C7</a></td>
+<td>BACK / TAP</td>
+<td>one measure back. With SHIFT: tap write</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C8" href="#C8">C8</a></td>
+<td>FWD / BANK I</td>
+<td>one measure on. With SHIFT: Bank I</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C9" href="#C9">C9</a></td>
+<td>AVAILABLE MEAS / BANK II</td>
+<td>held: how many measures are free. With SHIFT: Bank II</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C10" href="#C10">C10</a></td>
+<td>CYCLE/GUIDE / LAST MEAS</td>
+<td>cycle on and off, or the guide click in tap write: one setting, one LED. With SHIFT: the last measure of the track</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (one setting)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C11" href="#C11">C11</a></td>
+<td>TAPE SYNC / TEMPO MODE</td>
+<td>tape sync on and off. With SHIFT: the sync mode, INT → MIDI → DIN → INT</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C12" href="#C12">C12</a></td>
+<td>ENTER / CARTRIDGE / TOTAL ACCENT</td>
+<td>confirms; stores a measure; turns the cartridge on and off; stands for TOTAL ACCENT in Pattern Write</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (off again)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C13" href="#C13">C13</a></td>
+<td>EXT INST</td>
+<td>with SHIFT only: writes external instruments instead of the 909's own</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C14" href="#C14">C14</a></td>
+<td>STEP 1–16</td>
+<td>play voices, choose patterns or write steps, by mode (C20). With SHIFT: 1–9 and 0 (key 10), COPY, INS, DEL, SAVE, VERIFY, LOAD (11–16)</td>
+<td>notes 35–51 play the voices; they don't write</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (not written)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C15" href="#C15">C15</a></td>
+<td>SCALE</td>
+<td>while writing: steps to a beat. <strong>Also sets the last step to 16 (12 for triplets) and the shuffle to none</strong></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the shuffle)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C16" href="#C16">C16</a></td>
+<td>LAST STEP, SHUFFLE/FLAM</td>
+<td>while writing, held with a STEP key: the length; shuffle (1–7) and flam spacing (9–16). In Track Play: the MIDI channels</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C17" href="#C17">C17</a></td>
+<td>INSTRUMENT SELECT</td>
+<td>step write, running: held with a STEP key, or two for flam or open hi-hat: what the keys write</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C18" href="#C18">C18</a></td>
+<td>CLEAR</td>
+<td>held with a STEP key: erases a pattern (stopped) or an instrument (tap write, running). Step write: M36</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C19" href="#C19">C19</a></td>
+<td>TEMPO knob</td>
+<td>tempo, 37–290. No effect after TEMPO+TRACK (M16) until the knob is freed, nor in MIDI, DIN or tape sync</td>
+<td><code>F8</code> clock, in MIDI sync</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="what-each-button-does-in-each-mode">What each button does in each mode</h3>
+<p>"—" = nothing. START, STOP/CONT and TEMPO (held) work in all of them. With the cartridge on (<code>stopped.cartridge</code>) the
+Track Play column applies, except that the mode buttons, SHIFT+COPY and the tape functions do nothing [code].</p>
+<p><strong>Step write, tap write and Pattern Play, once running, don't look at SHIFT when a STEP key is pressed</strong>: SHIFT+number, COPY,
+INS, DEL, SAVE, VERIFY and LOAD act as the bare STEP key, which in step and tap write changes the pattern [code].</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Button</th>
+<th>Track Play, stopped</th>
+<th>Track Write, stopped and running</th>
+<th>Pattern Play, stopped</th>
+<th>Pattern Write, stopped</th>
+<th>Step write, running</th>
+<th>Tap write, running</th>
+<th>Track or Pattern Play, running</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="C20" href="#C20">C20</a></td>
+<td>STEP 1–16</td>
+<td>play the voices</td>
+<td>choose the pattern</td>
+<td>choose the pattern</td>
+<td>choose the pattern</td>
+<td>write steps</td>
+<td>play and write voices</td>
+<td>Track: play the voices. Pattern: choose the next pattern</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C21" href="#C21">C21</a></td>
+<td>two STEP keys at once</td>
+<td>open hi-hat (13 and 14)</td>
+<td>a run of patterns</td>
+<td>a run of patterns</td>
+<td>a run of patterns</td>
+<td>— (with INSTRUMENT SELECT: flam)</td>
+<td>flam, open hi-hat</td>
+<td>Pattern: a run of patterns</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (flam by tapping)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C22" href="#C22">C22</a></td>
+<td>TRACK 1–4</td>
+<td>choose the track</td>
+<td>→ Track Play; running: —</td>
+<td>→ Track Play</td>
+<td>→ Track Play</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span> (stopped); <span class="t t-code">code</span> (the rest)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C23" href="#C23">C23</a></td>
+<td>PATTERN 1–3</td>
+<td>→ Pattern Play</td>
+<td>choose the group</td>
+<td>choose the group</td>
+<td>→ Pattern Play</td>
+<td>—</td>
+<td>—</td>
+<td>Pattern: the next group. Track: —</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (—, and leaving Pattern Write)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C24" href="#C24">C24</a></td>
+<td>BACK, FWD</td>
+<td>move</td>
+<td>move</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span> (Track Write); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C25" href="#C25">C25</a></td>
+<td>AVAILABLE MEAS</td>
+<td>—</td>
+<td>free measures</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span> (Track Write); <span class="t t-code">code</span> (—)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C26" href="#C26">C26</a></td>
+<td>CYCLE/GUIDE</td>
+<td>cycle</td>
+<td>—</td>
+<td>—</td>
+<td>guide</td>
+<td>—</td>
+<td>guide</td>
+<td>Track: cycle. Pattern: —</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (—)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C27" href="#C27">C27</a></td>
+<td>TAPE SYNC</td>
+<td>on, off</td>
+<td>—</td>
+<td>on, off</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span> (Track Play); <span class="t t-code">code</span> (the rest)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C28" href="#C28">C28</a></td>
+<td>ENTER</td>
+<td>cartridge on, off</td>
+<td>stores the pattern in the measure</td>
+<td>—</td>
+<td>with STEP keys held: chain</td>
+<td>with INSTRUMENT SELECT: total accent</td>
+<td><strong>writes total accent</strong> on the step playing, or external accent with EXT INST lit</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (tap write, —)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C29" href="#C29">C29</a></td>
+<td>LAST STEP</td>
+<td>transmit channel</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>length</td>
+<td><strong>the STEP key writes a voice</strong> (H14)</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (—; <span class="t t-documented">documented</span> and <span class="t t-code">code</span> disagree on tap write)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C30" href="#C30">C30</a></td>
+<td>SHUFFLE/FLAM</td>
+<td>receive channel</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>shuffle, flam</td>
+<td><strong>the STEP key writes a voice</strong> (H14)</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (—)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C31" href="#C31">C31</a></td>
+<td>SCALE</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>scale</td>
+<td>scale</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (—)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C32" href="#C32">C32</a></td>
+<td>CLEAR</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>with STEP: erases the pattern</td>
+<td>erases the chosen instrument as it passes</td>
+<td>with STEP: erases that instrument</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (step write, —)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C33" href="#C33">C33</a></td>
+<td>SHIFT+TRACK</td>
+<td>→ Track Write</td>
+<td>another track; running: —</td>
+<td>→ Track Write</td>
+<td>→ Track Write</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span> (Track Play); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C34" href="#C34">C34</a></td>
+<td>SHIFT+PATTERN</td>
+<td>→ Pattern Write</td>
+<td>—</td>
+<td>→ Pattern Write</td>
+<td>another group</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span> (stopped, mode not named); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C35" href="#C35">C35</a></td>
+<td>SHIFT+STEP, SHIFT+TAP</td>
+<td>→ Pattern Write</td>
+<td>—</td>
+<td>→ Pattern Write</td>
+<td>change over</td>
+<td>change over</td>
+<td>change over</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span> (Pattern Write, stopped); <span class="t t-code">code</span> (the rest)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C36" href="#C36">C36</a></td>
+<td>SHIFT+BANK I or II</td>
+<td>changes bank</td>
+<td>—</td>
+<td>—</td>
+<td>only inside a pattern copy</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (—)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C37" href="#C37">C37</a></td>
+<td>SHIFT+LAST MEAS, SHIFT+number</td>
+<td>finds a measure</td>
+<td>finds a measure</td>
+<td>—</td>
+<td>—</td>
+<td><strong>as the STEP key: writes</strong></td>
+<td><strong>as the STEP key: writes</strong></td>
+<td>Track: —. Pattern: as the STEP key</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (—)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C38" href="#C38">C38</a></td>
+<td>SHIFT+COPY</td>
+<td>to or from the cartridge</td>
+<td>measures; running: —</td>
+<td>—</td>
+<td>a pattern</td>
+<td><strong>as the STEP key: writes</strong></td>
+<td><strong>as the STEP key: writes</strong></td>
+<td>Track: —. Pattern: as the STEP key</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (—)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C39" href="#C39">C39</a></td>
+<td>SHIFT+INS, SHIFT+DEL</td>
+<td>—</td>
+<td>insert, delete</td>
+<td>—</td>
+<td>—</td>
+<td><strong>as the STEP key: writes</strong></td>
+<td><strong>as the STEP key: writes</strong></td>
+<td>Track: —. Pattern: as the STEP key</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (—)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C40" href="#C40">C40</a></td>
+<td>SHIFT+SAVE, VERIFY, LOAD</td>
+<td>tape, with the cartridge off</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td><strong>as the STEP key: writes</strong></td>
+<td><strong>as the STEP key: writes</strong></td>
+<td>Track: —. Pattern: as the STEP key</td>
+<td><span class="t t-documented">documented</span> (tape); <span class="t t-code">code</span> (where)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C41" href="#C41">C41</a></td>
+<td>SHIFT+TEMPO MODE</td>
+<td>sync mode</td>
+<td>sync mode; running: —</td>
+<td>sync mode</td>
+<td>sync mode</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span> (stopped); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C42" href="#C42">C42</a></td>
+<td>SHIFT+EXT INST</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>on, off</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (—)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="overview">Overview</h2>
+<pre class="mermaid">stateDiagram-v2
+    off --&gt; stopped_track_play: power on
+    off --&gt; version_check: TRACK 1 held
+    stopped_track_play --&gt; stopped_track_write: SHIFT+TRACK
+    stopped_track_play --&gt; stopped_pattern_play: PATTERN
+    stopped_track_play --&gt; stopped_step_write: SHIFT+PATTERN
+    stopped_track_play --&gt; stopped_cartridge: ENTER
+    stopped_track_play --&gt; shift_tape_save: SHIFT+SAVE
+    shift_tape_save --&gt; tape_save: ENTER
+    stopped_track_write --&gt; stopped_track_play: TRACK
+    stopped_pattern_play --&gt; stopped_step_write: SHIFT+PATTERN
+    stopped_pattern_play --&gt; stopped_track_play: TRACK
+    stopped_step_write --&gt; stopped_pattern_play: PATTERN
+    stopped_step_write --&gt; stopped_tap_write: SHIFT+TAP
+    stopped_step_write --&gt; stopped_track_play: TRACK
+    stopped_track_play --&gt; running_track_play: START
+    stopped_track_write --&gt; running_track_write: START
+    stopped_pattern_play --&gt; running_pattern_play: START
+    stopped_step_write --&gt; running_step_write: START
+    stopped_tap_write --&gt; running_tap_write: START
+    running_step_write --&gt; running_tap_write: SHIFT+TAP
+</pre>
+<p>STOP/CONT leads from every <code>running</code> state back to the <code>stopped</code> state of the same name.</p>
+<h2 id="states">States</h2>
+<p>How to read the LEDs:</p>
+<ul>
+<li><strong>TRACK and PATTERN buttons</strong> tell the modes apart: a steady light is Play, a blinking one is Write. In the two Track
+  modes both a TRACK and a PATTERN LED are lit; in the two Pattern modes only a PATTERN LED is, and the display is
+  blank [code; documented (the blinking group in Pattern Write)].</li>
+<li><strong>STEP 1–16</strong>, except in step write running: the pattern now selected blinks; the others of a chain or a run are
+  steady. While running, a light also moves along the keys [code; documented (the moving light)].</li>
+<li>The SCALE LEDs show the scale of the selected pattern. The BANK LED is steady [code].</li>
+<li>Blinking follows the tempo, once a beat. <strong>With MIDI, DIN or tape sync chosen and no clock coming in, nothing
+  blinks</strong>, so Play and Write look alike [code; inferred (the look)].</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>State</th>
+<th>You see</th>
+<th>Path</th>
+<th>Set here</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="S1" href="#S1">S1</a></td>
+<td><code>stopped.track-play</code></td>
+<td>TRACK and PATTERN LED steady; the display shows the measure: <code>1</code>, or <code>0</code> for an empty track. After power-on: Bank I, track 1, sync INT</td>
+<td>(home)</td>
+<td>the track, bank and measure; cycle; tape sync; the sync mode; the MIDI channels</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the LEDs)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S2" href="#S2">S2</a></td>
+<td><code>stopped.cartridge</code></td>
+<td>as <code>stopped.track-play</code>, with the ENTER LED lit: the tracks now play <strong>from the cartridge</strong>. <strong>The other modes can't be reached from here</strong>: ENTER first</td>
+<td>ENTER</td>
+<td>as <code>stopped.track-play</code>. A tempo is stored in the cartridge</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S3" href="#S3">S3</a></td>
+<td><code>stopped.track-write</code></td>
+<td>TRACK LED <strong>blinking</strong>, PATTERN LED steady; the display shows the measure</td>
+<td>SHIFT+TRACK</td>
+<td>the pattern in each measure; insert, delete, copy</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the LEDs)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S4" href="#S4">S4</a></td>
+<td><code>stopped.pattern-play</code></td>
+<td>PATTERN LED steady, TRACK and STEP/TAP LEDs dark; display blank</td>
+<td>PATTERN</td>
+<td>the pattern, a run of patterns; tape sync</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the LEDs)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S5" href="#S5">S5</a></td>
+<td><code>stopped.step-write</code></td>
+<td>PATTERN LED <strong>blinking</strong>, STEP LED lit; display blank</td>
+<td>SHIFT+PATTERN</td>
+<td>the pattern; chains; EXT INST; guide; clearing and copying patterns</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the LEDs)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S6" href="#S6">S6</a></td>
+<td><code>stopped.tap-write</code></td>
+<td>as <code>stopped.step-write</code>, with the TAP LED in place of STEP</td>
+<td>SHIFT+TAP</td>
+<td>the same</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the LEDs)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S7" href="#S7">S7</a></td>
+<td><code>running.track-play</code></td>
+<td>as stopped, with the moving light; the measure counts up</td>
+<td>START</td>
+<td>cycle. Nothing is stored</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S8" href="#S8">S8</a></td>
+<td><code>running.cartridge</code></td>
+<td>as <code>running.track-play</code>, with the ENTER LED lit</td>
+<td>ENTER, START</td>
+<td>cycle. Pulling the cartridge out stops it and goes back to <code>stopped.track-play</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S9" href="#S9">S9</a></td>
+<td><code>running.track-write</code></td>
+<td>TRACK LED blinking, the moving light. The chosen pattern repeats: <strong>the measure number stands still</strong> until ENTER, FWD or BACK</td>
+<td>SHIFT+TRACK, START</td>
+<td>as <code>stopped.track-write</code>, without copy</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S10" href="#S10">S10</a></td>
+<td><code>running.pattern-play</code></td>
+<td>PATTERN LED steady, the moving light. A newly chosen pattern is steady until it takes over at the next measure, then blinks</td>
+<td>PATTERN, START</td>
+<td>the next pattern, group or run</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the LEDs)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S11" href="#S11">S11</a></td>
+<td><code>running.step-write</code></td>
+<td>the steps of the chosen instrument: bright = accent, dim = normal; the moving light. Steps past the last one are dark. <strong>Flam steps are dark</strong> unless flam is chosen; with flam chosen only they are lit. Nothing shows which instrument is chosen: hold INSTRUMENT SELECT</td>
+<td>SHIFT+PATTERN, START</td>
+<td>steps; scale, last step, shuffle, flam; the instrument (bass drum on entering the mode)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (flam, dark steps, the first instrument)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S12" href="#S12">S12</a></td>
+<td><code>running.tap-write</code></td>
+<td>TAP LED lit; the moving light and the pattern's key, not its steps</td>
+<td>SHIFT+TAP, START</td>
+<td>voices as you play them; total accent; scale; guide</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the LEDs, total accent)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S13" href="#S13">S13</a></td>
+<td><code>hold.tempo</code></td>
+<td>the tempo; a single <code>0</code> in the <strong>middle</strong> = MIDI sync, on the <strong>left</strong> = DIN sync</td>
+<td>hold TEMPO</td>
+<td>Track Play, sync INT: ENTER stores the tempo with the track (M14)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (in every mode)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S14" href="#S14">S14</a></td>
+<td><code>hold.receive-channel</code></td>
+<td>MIDI receive channel 1–16, or <code>0</code> for omni</td>
+<td>hold SHUFFLE/FLAM</td>
+<td>STEP 1–16 sets the channel and turns omni off</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S15" href="#S15">S15</a></td>
+<td><code>hold.transmit-channel</code></td>
+<td>MIDI transmit channel 1–16</td>
+<td>hold LAST STEP</td>
+<td>STEP 1–16 sets the channel and sends omni off and poly on</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S16" href="#S16">S16</a></td>
+<td><code>hold.available</code></td>
+<td>the number of free measures in the bank</td>
+<td>SHIFT+TRACK, hold AVAILABLE MEAS</td>
+<td></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S17" href="#S17">S17</a></td>
+<td><code>hold.instrument</code></td>
+<td>the keys of the chosen instrument. Bass to high tom and closed hi-hat: the accent key bright and the normal one dim in the code; the manual says the accent key is the dimmer. Both bright = flam, or open hi-hat. ENTER lit = total accent</td>
+<td>SHIFT+PATTERN, START, hold INSTRUMENT SELECT</td>
+<td>what STEP 1–16 write</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (<span class="t t-documented">documented</span> and <span class="t t-code">code</span> disagree on the dim key)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S18" href="#S18">S18</a></td>
+<td><code>hold.shuffle-flam</code></td>
+<td>two keys lit: shuffle (1–7) and flam spacing (9–16)</td>
+<td>SHIFT+PATTERN, START, hold SHUFFLE/FLAM</td>
+<td>shuffle, flam spacing; key 8 does nothing</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (key 8)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S19" href="#S19">S19</a></td>
+<td><code>shift.number</code></td>
+<td>the number typed, last three digits</td>
+<td>SHIFT+number</td>
+<td>the measure to go to</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S20" href="#S20">S20</a></td>
+<td><code>shift.last-measure</code></td>
+<td>the number of the last measure</td>
+<td>SHIFT+LAST MEAS</td>
+<td></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S21" href="#S21">S21</a></td>
+<td><code>shift.copy-measures</code></td>
+<td>the number typed; at first the display is unchanged</td>
+<td>SHIFT+TRACK, SHIFT+COPY</td>
+<td>first measure, ENTER, last measure, ENTER</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S22" href="#S22">S22</a></td>
+<td><code>shift.copy-pattern</code></td>
+<td>at first the destination, blinking; then the <strong>source</strong> you choose: its key steady, its PATTERN LED blinking, its BANK LED</td>
+<td>SHIFT+PATTERN, SHIFT+COPY</td>
+<td>source bank, group and pattern</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S23" href="#S23">S23</a></td>
+<td><code>shift.tape-save</code></td>
+<td>key 14 (SAVE) the only STEP key lit; display blank until a file number is typed</td>
+<td>SHIFT+SAVE</td>
+<td>file number 0–999</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S24" href="#S24">S24</a></td>
+<td><code>shift.tape-verify</code></td>
+<td>key 15 (VERIFY) the only STEP key lit; the display shows the last file number saved or loaded</td>
+<td>SHIFT+VERIFY</td>
+<td>file number</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S25" href="#S25">S25</a></td>
+<td><code>shift.tape-load</code></td>
+<td>key 16 (LOAD) the only STEP key lit; display blank until a file number is typed</td>
+<td>SHIFT+LOAD</td>
+<td>file number; none = the first file found</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S26" href="#S26">S26</a></td>
+<td><code>shift.cartridge</code></td>
+<td>key 11 (COPY) the only STEP key lit</td>
+<td>SHIFT+COPY</td>
+<td>SAVE or LOAD</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span> (the keys)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S27" href="#S27">S27</a></td>
+<td><code>shift.cartridge-save</code></td>
+<td>key 11 lit, key 14 blinking, both BANK LEDs dark. Once a bank is chosen: its LED and ENTER</td>
+<td>SHIFT+COPY, SAVE</td>
+<td>the cartridge bank</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span> (the keys)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S28" href="#S28">S28</a></td>
+<td><code>shift.cartridge-load</code></td>
+<td>key 11 lit, key 16 blinking, then as <code>shift.cartridge-save</code></td>
+<td>SHIFT+COPY, LOAD</td>
+<td>the cartridge bank</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span> (the keys)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S29" href="#S29">S29</a></td>
+<td><code>tape.save</code></td>
+<td>no LED lit but the SCALE LEDs: the bottom two = pilot tone (about 6 s), the bottom and the third = data (about 13 s); then the file number for 0.6 s</td>
+<td>SHIFT+SAVE, ENTER</td>
+<td></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S30" href="#S30">S30</a></td>
+<td><code>tape.verify</code></td>
+<td>SCALE LEDs only: the bottom one = waiting, bottom two = pilot found, bottom and third = reading</td>
+<td>SHIFT+VERIFY, ENTER</td>
+<td></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S31" href="#S31">S31</a></td>
+<td><code>tape.load</code></td>
+<td>as <code>tape.verify</code></td>
+<td>SHIFT+LOAD, ENTER</td>
+<td></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S32" href="#S32">S32</a></td>
+<td><code>version-check</code></td>
+<td>one key blinks, once a beat, while TRACK 1 is held: 1 = v1.0, 4 = v4.0; the service notes give key 2 for Ver. 2</td>
+<td>power-on: TRACK 1</td>
+<td></td>
+<td><span class="t t-documented">documented</span> (key 2, the blinking); <span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="moves">Moves</h2>
+<p><code>stopped.*</code> covers the six stopped states and <code>running.*</code> the six running ones. "Remote" messages are for the sync mode
+INT unless a row says otherwise.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>From</th>
+<th>Do</th>
+<th>To</th>
+<th>When</th>
+<th>Remote</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="M1" href="#M1">M1</a></td>
+<td><code>off</code></td>
+<td>power-on: nothing held</td>
+<td><code>stopped.track-play</code></td>
+<td>Bank I, track 1, INT, channels 10 (omni) and 11, cartridge off. None of these are remembered</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M2" href="#M2">M2</a></td>
+<td><code>off</code></td>
+<td>power-on: TRACK 1</td>
+<td><code>version-check</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M3" href="#M3">M3</a></td>
+<td><code>off</code></td>
+<td>power-on: TRACK 1+PATTERN 1</td>
+<td><code>stopped.track-play</code></td>
+<td>no other button of that row down. <strong>v1.0 replaces Bank I with the factory patterns; v4.0 does nothing</strong></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M4" href="#M4">M4</a></td>
+<td><code>version-check</code></td>
+<td>release TRACK 1</td>
+<td><code>stopped.track-play</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M5" href="#M5">M5</a></td>
+<td><code>stopped.track-play</code>, <code>stopped.cartridge</code></td>
+<td>TRACK</td>
+<td>same</td>
+<td>chooses the track and goes to measure 1</td>
+<td><code>F3 00</code> (track 1 of Bank I; C4)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M6" href="#M6">M6</a></td>
+<td><code>stopped.track-write</code>, <code>stopped.pattern-play</code>, <code>stopped.step-write</code>, <code>stopped.tap-write</code></td>
+<td>TRACK</td>
+<td><code>stopped.track-play</code></td>
+<td></td>
+<td><code>F3 00</code> (track 1 of Bank I; C4)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (from Track Write and Pattern Write)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M7" href="#M7">M7</a></td>
+<td><code>stopped.track-play</code>, <code>stopped.pattern-play</code>, <code>stopped.step-write</code>, <code>stopped.tap-write</code></td>
+<td>SHIFT+TRACK</td>
+<td><code>stopped.track-write</code></td>
+<td>at measure 1</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span> (Track Play); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M8" href="#M8">M8</a></td>
+<td><code>stopped.track-play</code>, <code>stopped.step-write</code>, <code>stopped.tap-write</code></td>
+<td>PATTERN</td>
+<td><code>stopped.pattern-play</code></td>
+<td>not from Track Write, where it chooses the group</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M9" href="#M9">M9</a></td>
+<td><code>stopped.track-play</code>, <code>stopped.pattern-play</code></td>
+<td>SHIFT+PATTERN</td>
+<td><code>stopped.step-write</code></td>
+<td>the step or tap write last used: step after power-on, otherwise it may be <code>stopped.tap-write</code></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (last used)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M10" href="#M10">M10</a></td>
+<td><code>stopped.track-play</code>, <code>stopped.pattern-play</code>, <code>stopped.tap-write</code></td>
+<td>SHIFT+STEP</td>
+<td><code>stopped.step-write</code></td>
+<td>keeps the pattern group</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span> (Pattern Write); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M11" href="#M11">M11</a></td>
+<td><code>stopped.track-play</code>, <code>stopped.pattern-play</code>, <code>stopped.step-write</code></td>
+<td>SHIFT+TAP</td>
+<td><code>stopped.tap-write</code></td>
+<td>keeps the pattern group</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span> (Pattern Write); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M12" href="#M12">M12</a></td>
+<td><code>stopped.track-play</code></td>
+<td>ENTER</td>
+<td><code>stopped.cartridge</code></td>
+<td>a cartridge is plugged in, TEMPO is not held. Goes to measure 1, and may correct the cartridge's track ends (H7)</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M13" href="#M13">M13</a></td>
+<td><code>stopped.cartridge</code></td>
+<td>ENTER</td>
+<td><code>stopped.track-play</code></td>
+<td>the same; so does pulling the cartridge out</td>
+<td>none</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span> (in the service notes' fault guide)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M14" href="#M14">M14</a></td>
+<td><code>stopped.track-play</code>, <code>stopped.cartridge</code></td>
+<td>TEMPO+ENTER</td>
+<td>same</td>
+<td>stores the tempo with the track, at once. INT only, with TAPE SYNC off: with it on, nothing is stored and ENTER turns the cartridge on or off</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (INT only, tape sync)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M15" href="#M15">M15</a></td>
+<td><code>stopped.track-play</code>, <code>stopped.cartridge</code></td>
+<td>SHIFT+BANK I</td>
+<td>same</td>
+<td>the same track number, measure 1; BANK II likewise</td>
+<td><code>F3 00</code> (with its track 1; <code>F3 04</code> for Bank II)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M16" href="#M16">M16</a></td>
+<td><code>stopped.track-play</code>, <code>stopped.cartridge</code></td>
+<td>TEMPO+TRACK</td>
+<td>same</td>
+<td>chooses the track and recalls its tempo; the knob then does nothing (T15). A track with none stored gives 37</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (37)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M16a" href="#M16a">M16a</a></td>
+<td><code>stopped.track-write</code>, <code>stopped.pattern-play</code>, <code>stopped.step-write</code>, <code>stopped.tap-write</code></td>
+<td>TEMPO+TRACK</td>
+<td><code>stopped.track-play</code></td>
+<td>as M16</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M17" href="#M17">M17</a></td>
+<td><code>stopped.track-play</code>, <code>stopped.cartridge</code>, <code>stopped.track-write</code>, <code>running.track-write</code></td>
+<td>FWD</td>
+<td>same</td>
+<td>one measure on. It stops at the last; in Track Write only ENTER goes on to the empty measure after it. BACK: one back, as far as 1</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the ends)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M18" href="#M18">M18</a></td>
+<td><code>stopped.*</code></td>
+<td>START</td>
+<td><code>running.=</code></td>
+<td>from Track Play, not on an empty track. From measure 1 in Track Play, from the start of the pattern elsewhere. With MIDI, DIN or tape sync: H11</td>
+<td><code>FA</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M19" href="#M19">M19</a></td>
+<td><code>stopped.*</code></td>
+<td>STOP/CONT</td>
+<td><code>running.=</code></td>
+<td>carries on where it stopped, or from the measure you went to</td>
+<td><code>FB</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M20" href="#M20">M20</a></td>
+<td><code>running.*</code></td>
+<td>STOP/CONT</td>
+<td><code>stopped.=</code></td>
+<td>at once. Also turns tape sync off</td>
+<td><code>FC</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M21" href="#M21">M21</a></td>
+<td><code>running.track-play</code>, <code>running.cartridge</code></td>
+<td>the track ends</td>
+<td><code>stopped.=</code></td>
+<td>cycle off, INT. In MIDI or DIN sync it goes quiet and ignores the panel until the external stop, or STOP/CONT</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (MIDI and DIN)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M22" href="#M22">M22</a></td>
+<td><code>running.step-write</code></td>
+<td>SHIFT+TAP</td>
+<td><code>running.tap-write</code></td>
+<td>keeps running</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M23" href="#M23">M23</a></td>
+<td><code>running.tap-write</code></td>
+<td>SHIFT+STEP</td>
+<td><code>running.step-write</code></td>
+<td>keeps running</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M24" href="#M24">M24</a></td>
+<td><code>stopped.*</code>, <code>running.*</code></td>
+<td>hold TEMPO</td>
+<td><code>hold.tempo</code></td>
+<td>not while tape sync is on</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M25" href="#M25">M25</a></td>
+<td><code>hold.tempo</code></td>
+<td>release TEMPO</td>
+<td>back</td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M26" href="#M26">M26</a></td>
+<td><code>stopped.track-play</code>, <code>stopped.cartridge</code></td>
+<td>hold SHUFFLE/FLAM</td>
+<td><code>hold.receive-channel</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M27" href="#M27">M27</a></td>
+<td><code>running.step-write</code></td>
+<td>hold SHUFFLE/FLAM</td>
+<td><code>hold.shuffle-flam</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M28" href="#M28">M28</a></td>
+<td><code>hold.receive-channel</code>, <code>hold.shuffle-flam</code></td>
+<td>release SHUFFLE/FLAM</td>
+<td>back</td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M29" href="#M29">M29</a></td>
+<td><code>stopped.track-play</code>, <code>stopped.cartridge</code></td>
+<td>hold LAST STEP</td>
+<td><code>hold.transmit-channel</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M30" href="#M30">M30</a></td>
+<td><code>hold.transmit-channel</code></td>
+<td>release LAST STEP</td>
+<td>back</td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M31" href="#M31">M31</a></td>
+<td><code>stopped.track-write</code>, <code>running.track-write</code></td>
+<td>hold AVAILABLE MEAS</td>
+<td><code>hold.available</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (running)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M32" href="#M32">M32</a></td>
+<td><code>hold.available</code></td>
+<td>release AVAILABLE MEAS</td>
+<td>back</td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M33" href="#M33">M33</a></td>
+<td><code>running.step-write</code></td>
+<td>hold INSTRUMENT SELECT</td>
+<td><code>hold.instrument</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M34" href="#M34">M34</a></td>
+<td><code>hold.instrument</code></td>
+<td>release INSTRUMENT SELECT</td>
+<td>back</td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M35" href="#M35">M35</a></td>
+<td><code>stopped.step-write</code>, <code>stopped.tap-write</code></td>
+<td>CLEAR+STEP 1–16</td>
+<td>same</td>
+<td><strong>erases</strong> that pattern at once, whichever key goes down first. With two STEP keys held it erases nothing</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the order)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M36" href="#M36">M36</a></td>
+<td><code>running.step-write</code></td>
+<td>hold CLEAR</td>
+<td>same</td>
+<td><strong>erases</strong> the chosen instrument from each step the light passes. With a normal/accent voice chosen it leaves flams, with flam chosen the rest</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M37" href="#M37">M37</a></td>
+<td><code>running.tap-write</code></td>
+<td>CLEAR+STEP 1–16</td>
+<td>same</td>
+<td><strong>erases</strong> that voice from each step the light passes, while both are held; CLEAR+ENTER does it to total accent</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (total accent)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M38" href="#M38">M38</a></td>
+<td><code>stopped.step-write</code>, <code>stopped.tap-write</code></td>
+<td>STEP 1–16+ENTER</td>
+<td>same</td>
+<td>two keys held: chains them and all between. One key held: takes it out of its chain</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M39" href="#M39">M39</a></td>
+<td><code>stopped.track-write</code>, <code>running.track-write</code></td>
+<td>ENTER</td>
+<td>same</td>
+<td><strong>stores the chosen pattern in the measure shown</strong>, over what was there, and moves on; a chain or run fills several measures. <code>0</code> while ENTER is held: no room</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M40" href="#M40">M40</a></td>
+<td><code>stopped.track-write</code>, <code>running.track-write</code></td>
+<td>SHIFT+INS, ENTER</td>
+<td>same</td>
+<td>inserts the chosen pattern, chain or run before the measure shown. <code>0</code> = no room</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M41" href="#M41">M41</a></td>
+<td><code>stopped.track-write</code>, <code>running.track-write</code></td>
+<td>SHIFT+DEL, ENTER</td>
+<td>same</td>
+<td><strong>deletes</strong> the measure shown; with a number, or LAST MEAS, before ENTER: up to and including that one</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M42" href="#M42">M42</a></td>
+<td><code>stopped.track-play</code>, <code>stopped.cartridge</code>, <code>stopped.track-write</code>, <code>running.track-write</code></td>
+<td>SHIFT+number</td>
+<td><code>shift.number</code></td>
+<td>0 is key 10</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (running)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M42a" href="#M42a">M42a</a></td>
+<td><code>stopped.track-play</code>, <code>stopped.cartridge</code></td>
+<td>SHIFT+number, ENTER</td>
+<td>same</td>
+<td>goes to that measure</td>
+<td>song position <code>F2</code>, two data bytes, low first; INT or not</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M43" href="#M43">M43</a></td>
+<td><code>stopped.track-play</code>, <code>stopped.cartridge</code>, <code>stopped.track-write</code>, <code>running.track-write</code></td>
+<td>SHIFT+LAST MEAS</td>
+<td><code>shift.last-measure</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (Track Play, running)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M44" href="#M44">M44</a></td>
+<td><code>shift.number</code>, <code>shift.last-measure</code></td>
+<td>ENTER</td>
+<td>back</td>
+<td>at that measure, or at the last if there are fewer. Then STOP/CONT, <strong>not START</strong>, plays from it</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the limit)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M45" href="#M45">M45</a></td>
+<td><code>stopped.track-write</code></td>
+<td>SHIFT+COPY</td>
+<td><code>shift.copy-measures</code></td>
+<td>the copy goes in before the measure shown</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M46" href="#M46">M46</a></td>
+<td><code>shift.copy-measures</code></td>
+<td>ENTER, ENTER</td>
+<td><code>stopped.track-write</code></td>
+<td>a number before each ENTER; none before the second = one measure. <code>000</code> until SHIFT is released: refused, as into the middle of itself</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M47" href="#M47">M47</a></td>
+<td><code>stopped.step-write</code>, <code>stopped.tap-write</code></td>
+<td>SHIFT+COPY</td>
+<td><code>shift.copy-pattern</code></td>
+<td>choose the <strong>destination</strong> first</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M48" href="#M48">M48</a></td>
+<td><code>shift.copy-pattern</code></td>
+<td>ENTER</td>
+<td>back</td>
+<td><strong>overwrites the destination</strong> at once</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M49" href="#M49">M49</a></td>
+<td><code>stopped.track-play</code></td>
+<td>SHIFT+SAVE</td>
+<td><code>shift.tape-save</code></td>
+<td>refused while the cartridge is on; the same for VERIFY and LOAD</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the refusal)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M50" href="#M50">M50</a></td>
+<td><code>stopped.track-play</code></td>
+<td>SHIFT+VERIFY</td>
+<td><code>shift.tape-verify</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M51" href="#M51">M51</a></td>
+<td><code>stopped.track-play</code></td>
+<td>SHIFT+LOAD</td>
+<td><code>shift.tape-load</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M52" href="#M52">M52</a></td>
+<td><code>shift.tape-save</code></td>
+<td>ENTER</td>
+<td><code>tape.save</code></td>
+<td>saves the current bank only</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M53" href="#M53">M53</a></td>
+<td><code>shift.tape-verify</code></td>
+<td>ENTER</td>
+<td><code>tape.verify</code></td>
+<td>changes nothing in memory</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M54" href="#M54">M54</a></td>
+<td><code>shift.tape-load</code></td>
+<td>ENTER</td>
+<td><code>tape.load</code></td>
+<td>replaces the current bank (H3)</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M55" href="#M55">M55</a></td>
+<td><code>tape.*</code></td>
+<td>STEP 1</td>
+<td><code>stopped.track-play</code></td>
+<td>cancels; <strong>looks just like a successful end</strong>. So do STEP 9 while the bottom two SCALE LEDs are lit, and <strong>SHIFT</strong> while the bottom and third are</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span> (STEP 1); <span class="t t-code">code</span> (the look, the other keys)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M56" href="#M56">M56</a></td>
+<td><code>tape.*</code></td>
+<td>finished</td>
+<td><code>stopped.track-play</code></td>
+<td>by itself, at measure 1</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M57" href="#M57">M57</a></td>
+<td><code>stopped.track-play</code></td>
+<td>SHIFT+COPY</td>
+<td><code>shift.cartridge</code></td>
+<td>a cartridge is plugged in and <strong>ENTER is not lit</strong></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span> (the service notes; the owner's manual says to light ENTER first); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M58" href="#M58">M58</a></td>
+<td><code>shift.cartridge</code></td>
+<td>SAVE</td>
+<td><code>shift.cartridge-save</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M59" href="#M59">M59</a></td>
+<td><code>shift.cartridge</code></td>
+<td>LOAD</td>
+<td><code>shift.cartridge-load</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M60" href="#M60">M60</a></td>
+<td><code>shift.cartridge-save</code>, <code>shift.cartridge-load</code></td>
+<td>BANK I</td>
+<td>same</td>
+<td>chooses the <strong>cartridge's</strong> bank, or BANK II; needed before ENTER. The 909's own bank is the one that was current</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M61" href="#M61">M61</a></td>
+<td><code>shift.cartridge-save</code></td>
+<td>ENTER</td>
+<td><code>stopped.track-play</code></td>
+<td>overwrites that cartridge bank and compares it. <code>000</code> for 0.6 s = not the same; try the protect switch</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the compare)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M62" href="#M62">M62</a></td>
+<td><code>shift.cartridge-load</code></td>
+<td>ENTER</td>
+<td><code>stopped.track-play</code></td>
+<td>overwrites the 909's current bank</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M63" href="#M63">M63</a></td>
+<td><code>shift.*</code></td>
+<td>release SHIFT</td>
+<td>back</td>
+<td>cancels: whatever was typed is dropped</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M64" href="#M64">M64</a></td>
+<td><code>stopped.*</code></td>
+<td>SHIFT+TEMPO MODE</td>
+<td>same</td>
+<td>INT → MIDI → DIN → INT. While SHIFT is held the display shows the new one, as in <code>hold.tempo</code>. Turns tape sync off on leaving INT</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M65" href="#M65">M65</a></td>
+<td><code>stopped.track-play</code>, <code>stopped.cartridge</code>, <code>stopped.pattern-play</code></td>
+<td>TAPE SYNC</td>
+<td>same</td>
+<td>on or off; its LED shows it. INT only</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (Pattern Play)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M66" href="#M66">M66</a></td>
+<td><code>stopped.track-play</code>, <code>stopped.cartridge</code>, <code>running.track-play</code>, <code>running.cartridge</code>, <code>stopped.step-write</code>, <code>stopped.tap-write</code>, <code>running.tap-write</code></td>
+<td>CYCLE/GUIDE</td>
+<td>same</td>
+<td>cycle in Track Play, guide click in tap write; the setting stays on from one mode to the other</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M67" href="#M67">M67</a></td>
+<td><code>stopped.step-write</code>, <code>stopped.tap-write</code></td>
+<td>SHIFT+EXT INST</td>
+<td>same</td>
+<td>on or off; its LED shows it. Off again on leaving Pattern Write</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (off again)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M68" href="#M68">M68</a></td>
+<td><code>running.step-write</code></td>
+<td>SCALE</td>
+<td>same</td>
+<td>next scale; also resets the last step and the shuffle (C15)</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M69" href="#M69">M69</a></td>
+<td><code>running.tap-write</code></td>
+<td>SCALE</td>
+<td>same</td>
+<td>the same</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M70" href="#M70">M70</a></td>
+<td><code>running.step-write</code></td>
+<td>LAST STEP+STEP 1–16</td>
+<td>same</td>
+<td>sets the length. Steps beyond it are kept, but not played or shown. Not in tap write: H14</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (kept)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="tasks">Tasks</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>To do this</th>
+<th>Go to</th>
+<th>Then</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="T1" href="#T1">T1</a></td>
+<td>Play a track</td>
+<td><code>stopped.track-play</code></td>
+<td>SHIFT+BANK I or II, TRACK 1–4, START. CYCLE/GUIDE to repeat it</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T2" href="#T2">T2</a></td>
+<td>Start a track at measure 25</td>
+<td><code>shift.number</code></td>
+<td>SHIFT still down: 2, 5, ENTER; release SHIFT; STOP/CONT</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T3" href="#T3">T3</a></td>
+<td>Play a pattern, or several in a row</td>
+<td><code>stopped.pattern-play</code></td>
+<td>PATTERN 1–3, then one STEP key, or the first and last together; START</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T4" href="#T4">T4</a></td>
+<td>Write a pattern step by step</td>
+<td><code>stopped.step-write</code></td>
+<td>CLEAR+STEP to empty it, START, SCALE and LAST STEP+STEP, then INSTRUMENT SELECT+STEP and press steps. Bass drum, snare, toms and closed hi-hat: once = normal, twice = accent, three times = off. The other voices, total accent and flam: once = on, twice = off</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T5" href="#T5">T5</a></td>
+<td>Write flam</td>
+<td><code>running.step-write</code></td>
+<td>INSTRUMENT SELECT with both keys of the drum, press steps, SHUFFLE/FLAM+STEP 9–16 for the spacing</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T6" href="#T6">T6</a></td>
+<td>Write total accent</td>
+<td><code>running.step-write</code></td>
+<td>INSTRUMENT SELECT+ENTER, press steps. In tap write, ENTER on the beat does it too (external accent if EXT INST is lit): the manual says it can't be written there</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (<span class="t t-documented">documented</span> and <span class="t t-code">code</span> disagree on tap write)</td>
+</tr>
+<tr>
+<td><a class="rid" id="T7" href="#T7">T7</a></td>
+<td>Play a pattern in by hand</td>
+<td><code>stopped.tap-write</code></td>
+<td>CLEAR+STEP, START, CYCLE/GUIDE for a click, tap; CLEAR+STEP while running to remove a voice</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T8" href="#T8">T8</a></td>
+<td>Write for an external instrument</td>
+<td><code>stopped.step-write</code></td>
+<td>SHIFT+EXT INST until its LED is lit, START, INSTRUMENT SELECT+STEP 1–16 (notes 36–51), press steps. No flam</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T9" href="#T9">T9</a></td>
+<td>Use Pattern Write in the other bank</td>
+<td><code>stopped.track-play</code></td>
+<td>SHIFT+BANK II, then SHIFT+PATTERN: the bank can't be changed from the Pattern modes</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T10" href="#T10">T10</a></td>
+<td>Copy a pattern</td>
+<td><code>shift.copy-pattern</code></td>
+<td>before SHIFT+COPY, choose the destination. Then BANK, PATTERN and STEP of the source, ENTER. <strong>Copies only the 909's own voices, or only the external ones if EXT INST is lit</strong>, with scale, length, shuffle and flam</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (which voices)</td>
+</tr>
+<tr>
+<td><a class="rid" id="T11" href="#T11">T11</a></td>
+<td>Write a track from nothing</td>
+<td><code>stopped.track-write</code></td>
+<td>SHIFT+DEL, LAST MEAS, ENTER; release SHIFT; START; choose a pattern, ENTER, for each measure; STOP/CONT</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T12" href="#T12">T12</a></td>
+<td>Change a measure</td>
+<td><code>running.track-write</code></td>
+<td>FWD or SHIFT+number, ENTER to reach it, choose the pattern, ENTER</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T13" href="#T13">T13</a></td>
+<td>Copy measures</td>
+<td><code>shift.copy-measures</code></td>
+<td>before SHIFT+COPY, go to the measure to insert before. Then first measure, ENTER, last measure, ENTER</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T14" href="#T14">T14</a></td>
+<td>Save a bank to the cartridge</td>
+<td><code>shift.cartridge-save</code></td>
+<td>before it, SHIFT+BANK for the 909's bank, and the protect switch at OFF. Then BANK I or II for the cartridge's, ENTER</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T15" href="#T15">T15</a></td>
+<td>Get the TEMPO knob back after a recalled tempo</td>
+<td><code>hold.tempo</code></td>
+<td>keep TEMPO down and turn the knob through its range: it catches when it passes the recalled tempo. Or press TRACK alone. The manual says this erases the stored tempo; in the code it stays</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (<span class="t t-documented">documented</span> and <span class="t t-code">code</span> disagree on the erasing)</td>
+</tr>
+<tr>
+<td><a class="rid" id="T16" href="#T16">T16</a></td>
+<td>Follow a MIDI or DIN clock</td>
+<td><code>stopped.track-play</code></td>
+<td>SHIFT+TEMPO MODE until the display shows <code>0</code> in the middle (MIDI) or on the left (DIN)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T17" href="#T17">T17</a></td>
+<td>Follow a sync track on tape</td>
+<td><code>stopped.track-play</code></td>
+<td>sync mode INT, TAPE SYNC, start the tape, START <strong>while the steady pilot tone is playing</strong>. STOP/CONT leaves tape sync</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T18" href="#T18">T18</a></td>
+<td>Go back to omni</td>
+<td><code>off</code></td>
+<td>no button does it: switch off and on, or send control change 125, value 0, on the receive channel</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span> (omni at power-on)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="take-care">Take care</h2>
+<p>Patterns and tracks are changed in battery-backed memory <strong>as you make the edit</strong>: there is no save step and no undo
+[code; documented (the backup)].</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Where</th>
+<th>What happens</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="H1" href="#H1">H1</a></td>
+<td>M3</td>
+<td>on v1.0, wipes Bank I, patterns and tracks, and puts in the factory patterns. On v4.0 nothing happens</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H2" href="#H2">H2</a></td>
+<td>M35, M36, M37, M48</td>
+<td>erase or overwrite patterns at once. M35 erases only the 909's own voices and resets scale, length, shuffle and flam; with EXT INST lit it erases only the external ones and leaves those settings</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span> (the external side)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H3" href="#H3">H3</a></td>
+<td><code>tape.load</code>, M54</td>
+<td>replaces the whole current bank, <strong>byte by byte as it reads</strong>: cancelling (M55: <strong>a touch of SHIFT is enough while the data is read</strong>), or a reading error, leaves a mix of old and new. Verify a tape before you need it</td>
+<td><span class="t t-documented">documented</span> (the replacing); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H4" href="#H4">H4</a></td>
+<td>M62</td>
+<td>replaces the whole current bank from the cartridge, without comparing it afterwards</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H5" href="#H5">H5</a></td>
+<td>M61</td>
+<td>replaces a whole bank of the cartridge</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H6" href="#H6">H6</a></td>
+<td>M39, M41</td>
+<td>ENTER in Track Write replaces the measure shown, even if you only meant to move on: use FWD for that. DEL takes one measure if no number is typed</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H7" href="#H7">H7</a></td>
+<td>Turning the cartridge on, changing its track or bank, and storing a tempo while it is on</td>
+<td>all write to <strong>the cartridge</strong> unless its protect switch is on. Turning it on corrects track ends that are out of range, so a blank, damaged or TR-707 cartridge is altered. Its patterns can't be edited in place</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span> (the switch, on the cartridge's sheet)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H8" href="#H8">H8</a></td>
+<td>Switching off in Track Write</td>
+<td>part of the track area is out of place while a track is edited. Press a TRACK button first. If you didn't, the program tries to finish the edit at the next power-on</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H9" href="#H9">H9</a></td>
+<td>Units with the first ROM (no version on its label)</td>
+<td>editing tracks 1–3 while track 4 is empty, then choosing a later track for writing, can lose patterns. Roland's cure is to store a measure in track 4 of both banks: SHIFT+TRACK 4, ENTER, TRACK 4, SHIFT+BANK II, SHIFT+TRACK 4, ENTER</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H10" href="#H10">H10</a></td>
+<td>The cartridge slot</td>
+<td>put a cartridge in or take it out, and switch the power, only with its protect switch at ON</td>
+<td><span class="t t-documented">documented</span> (the cartridge's sheet)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H11" href="#H11">H11</a></td>
+<td>Starting with MIDI or DIN sync on</td>
+<td>the manual says only the external unit can start and stop. In the code the panel still works, but <strong>between START and the first clock it is dead</strong>, except STOP/CONT. MIDI, v4.0: START waits in silence for a MIDI Start or Continue, then clocks. DIN, and MIDI on v1.0: it starts as soon as clocks come</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (<span class="t t-documented">documented</span> and <span class="t t-code">code</span> disagree)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H12" href="#H12">H12</a></td>
+<td>STEP 1 during a SysEx dump</td>
+<td>breaks the transfer off and restarts the program. A bank being received stays half replaced</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H13" href="#H13">H13</a></td>
+<td>SHIFT with a STEP key while step write or tap write runs</td>
+<td>SHIFT is ignored and the STEP key writes: no SAVE, COPY or DEL happens, and the pattern changes</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H14" href="#H14">H14</a></td>
+<td>LAST STEP or SHUFFLE/FLAM with a STEP key while tap write runs</td>
+<td>the STEP key writes a voice. The manual says the last step can be set here; in the code only in step write</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (<span class="t t-documented">documented</span> and <span class="t t-code">code</span> disagree)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="remote-navigation">Remote navigation</h2>
+<p><strong>Partly: the transport and Track Play, nothing else.</strong> No message presses a button or reads the display or the LEDs
+[code; see <a href="/tr-909/midi-undocumented/#standing-goals">Undocumented MIDI</a>].</p>
+<ul>
+<li><strong>Getting home:</strong> send <code>FC</code> to stop, then <code>F3 00</code> to <code>F3 07</code>. From any stopped mode this goes to Track Play, bank and
+  track included; while running it is ignored [documented; code]. With SHIFT held it goes to Track Write instead [code].</li>
+<li><strong>Reaching the other modes</strong> takes a hand on the panel. A controller can then start, stop and continue whichever mode
+  the unit was left in, with <code>FA</code>, <code>FC</code> and <code>FB</code> [code].</li>
+<li><strong>Finding a measure:</strong> song position (<code>F2</code>, two data bytes, low first), only in Track Play and stopped [documented;
+  code]. A position inside a measure is kept, to the 16th. Past the end of the track it goes to the last measure with cycle
+  off, and <code>FB</code> is then refused, though <code>FA</code> still works; with cycle on it wraps round the track [code].</li>
+<li><strong>Knowing where it is:</strong> MIDI OUT gives hints. The unit sends song select when Track Play is entered from the panel or
+  its track or bank changes (but not by SHIFT+BANK until a TRACK button has been pressed, after power-on or a received <code>F3</code>), song
+  position when a measure is chosen by number, and Start, Continue and Stop unless it is
+  in MIDI sync [code]. It also passes on what it receives, so a message coming back may be your own [code]. A refused
+  dump request also tells something: <code>F0 41 51 F7</code> is answered with <code>F0 41 70 F7</code> unless the unit is in Track Play and
+  stopped, and otherwise <strong>starts a bank dump</strong> [documented; code].</li>
+<li><strong>v1.0 only:</strong> System Reset, byte FF, restarts the unit in its power-on state; v4.0 ignores it [code].</li>
+<li><strong>When lost at the panel:</strong> STOP/CONT; if only SCALE LEDs are lit, STEP 1, unless a tape is loading (H3); release everything;
+  ENTER if its LED is lit; TRACK 1.</li>
+</ul>
+<p>There is nothing a script can walk into and not leave: it reaches only Track Play and the transport. Two waits look like one:
+after <code>FA</code> in MIDI sync on v4.0 the unit is silent until clocks come, and after a track ends in MIDI or DIN sync it needs <code>FC</code>
+or STOP/CONT [code].</p>
+<h2 id="open-questions">Open questions</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
+<td>Nothing here has been seen on a unit. What most needs it: the bright and dim keys of S17, START in MIDI sync (H11), total accent in tap write (T6) a half-finished tape load (H3), and the extra keys that cancel a tape operation (M55), which rest on how the key rows are wired</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
+<td>The first ROM and Ver. 2: no image of either is known, so only their documented behaviour is given</td>
+</tr>
+</tbody>
+</table><h2 id="pages">TR-909 pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/tr-909/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/tr-909/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/tr-909/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/tr-909/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/tr-909/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/tr-909/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><b>Menu map</b></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/tr-909/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>17 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script><script type="module">import m from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";m.initialize({startOnLoad:true,securityLevel:"strict",theme:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"default"});</script></body></html>

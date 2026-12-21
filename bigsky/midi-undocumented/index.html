@@ -1,0 +1,296 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Strymon BigSky: Undocumented MIDI · jamtronix wiki</title><meta name="description" content="Strymon BigSky: what the firmware accepts or sends beyond the documents">
+<link rel="canonical" href="https://wiki.jamtronix.com/bigsky/midi-undocumented/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Strymon BigSky: Undocumented MIDI", "url": "https://wiki.jamtronix.com/bigsky/midi-undocumented/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-20", "description": "Strymon BigSky: what the firmware accepts or sends beyond the documents"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/strymon/">Strymon</a> › <a href="/bigsky/">BigSky</a> › Undocumented MIDI · last changed 20 Dec 2026 (1522da5) · <a id="report" data-title="BigSky Undocumented MIDI" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/bigsky/midi-undocumented.md">GitHub</a> · <a href="/bigsky/midi-undocumented/index.md">Markdown</a> · <a href="#pages">all BigSky pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="strymon-bigsky-undocumented-midi">Strymon BigSky: undocumented MIDI</h1>
+<p>Everything here is SysEx that no BigSky manual describes. It comes from the source code of Strymon's own librarian,
+<a href="https://github.com/strymon/spl">strymon/spl</a> (<code>spl/DcMidiDevDefs.h</code>, <code>spl/DcBootControl.h</code>/<code>.cpp</code>,
+<code>spl/DcPresetLib.cpp</code>, <code>spl/DcXferMachine.cpp</code>), which drives the TimeLine, Mobius and BigSky alike, and from the
+update files Strymon issues. <strong>Nothing on this page has been sent to a BigSky yet.</strong> Where the code gives only a
+name, the row says so.</p>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>One header for everything: <code>F0 00 01 55</code> (Strymon), then <code>12 dd</code> to talk to the running pedal (<code>dd</code> = <code>01</code>
+  TimeLine, <code>02</code> Mobius, <strong><code>03</code> BigSky</strong>, <code>04</code> a test device) or <code>42</code> to talk to the <strong>boot loader</strong>.</li>
+<li><strong>Presets</strong> can be read and written one at a time (<code>63</code> request, <code>62</code> write, <code>65</code> factory write), so a script can
+  back up, restore and edit presets without the panel's Preset Dump menu.</li>
+<li><strong>Private commands</strong> reset the pedal, re-initialise or replace the factory presets, and read or write an
+  electronic serial number. Their names come from the code; their exact data has not been seen.</li>
+<li><strong>The boot loader</strong> has two firmware banks, recovery mode and a packet-write command; every Strymon update file
+  is a recording of it (see <a href="/bigsky/boot-and-firmware/">Boot and firmware</a>).</li>
+<li>Against the usual targets: <strong>test mode</strong>: it exists (the 1.15 release notes add a level test to it), its entry is not known; <strong>screen read</strong>: none known; <strong>button press</strong>: none
+  beyond the documented footswitch CCs.</li>
+</ul>
+<h2 id="messages">Messages</h2>
+<h3 id="identity">Identity</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Message</th>
+<th>Function</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="U1" href="#U1">U1</a></td>
+<td><code>F0 7E 7F 06 01 F7</code> → <code>F0 7E cc 06 02 00 01 55 12 00 03 00 v1 v2 v3 v4 F7</code></td>
+<td>universal identity request and reply: family <code>12 00</code>, model <code>03 00</code> = BigSky (TimeLine <code>01</code>, Mobius <code>02</code>), then four version bytes. The librarian's TimeLine example ends <code>00 3B 31 32 34</code>, where <code>31 32 34</code> is the ASCII of <code>124</code>, i.e. 1.24</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (the version reading)</td>
+</tr>
+<tr>
+<td><a class="rid" id="U2" href="#U2">U2</a></td>
+<td><code>F0 00 01 55 12 03 21 F7</code></td>
+<td>named "read serial number" (<code>MIDI_READ_ESN</code>) in the code. The librarian also sends it as a <strong>ping</strong>: device detection waits for any <code>F0 00 01 55</code> reply to it, and on slow MIDI interfaces it sends it around every preset transfer</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="presets">Presets</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Message</th>
+<th>Function</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="U3" href="#U3">U3</a></td>
+<td><code>F0 00 01 55 12 03 63 hi lo F7</code></td>
+<td>request one preset; <code>hi lo</code> = preset number 0–299 as two 7-bit bytes. The reply is a U4 message, or <code>F0 00 01 55 12 03 62 hi lo 47 F7</code> if refused</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U4" href="#U4">U4</a></td>
+<td><code>F0 00 01 55 12 03 62 hi lo</code> + 640 bytes + <code>F7</code> (650 bytes in all)</td>
+<td>write one preset to slot <code>hi lo</code>. Answered <code>45</code> (written) or <code>46</code> (failed). Layout in <a href="/bigsky/file-formats/">File formats</a></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U5" href="#U5">U5</a></td>
+<td><code>F0 00 01 55 12 03 65 hi lo …</code></td>
+<td>write one <strong>factory</strong> preset (the copy restored by power-on A+C). Strymon's factory-preset file is 100 of these</td>
+<td><span class="t t-code">code</span>; <span class="t t-code">code</span> (the file)</td>
+</tr>
+<tr>
+<td><a class="rid" id="U6" href="#U6">U6</a></td>
+<td><code>F0 00 01 55 12 03 67 hi lo F7</code></td>
+<td>an alternative preset read: the reply (<code>67</code>) carries a 14-bit length at byte 11 and a shorter body, which the librarian pads back to the 650-byte form. Behind a build flag in the librarian; which firmware answers it is unknown</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U7" href="#U7">U7</a></td>
+<td><code>… 12 03 64</code>, <code>… 12 03 66</code></td>
+<td>"enter save mode" and "destination bank name"</td>
+<td><span class="t t-code">code</span> (names only)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="private-commands">Private commands</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Message</th>
+<th>Function</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="U8" href="#U8">U8</a></td>
+<td><code>F0 00 01 55 12 03 1B F7</code></td>
+<td><strong>private reset</strong>: restarts the pedal; sent first when entering the boot loader (U14). The bytes after <code>55</code> are the family and model from the identity reply</td>
+<td><span class="t t-code">code</span>; <span class="t t-code">code</span> (every update file starts with it)</td>
+</tr>
+<tr>
+<td><a class="rid" id="U9" href="#U9">U9</a></td>
+<td><code>… 12 03 1C</code></td>
+<td>boot option</td>
+<td><span class="t t-code">code</span> (name only)</td>
+</tr>
+<tr>
+<td><a class="rid" id="U10" href="#U10">U10</a></td>
+<td><code>… 12 03 1D</code></td>
+<td>replace the factory presets with the ones in RAM</td>
+<td><span class="t t-code">code</span> (name only)</td>
+</tr>
+<tr>
+<td><a class="rid" id="U11" href="#U11">U11</a></td>
+<td><code>… 12 03 1F</code></td>
+<td>re-initialise the presets (as power-on A+C does, by its name)</td>
+<td><span class="t t-code">code</span> (name only); <span class="t t-inferred">inferred</span> (the comparison)</td>
+</tr>
+<tr>
+<td><a class="rid" id="U12" href="#U12">U12</a></td>
+<td><code>… 12 03 20</code>, <code>… 12 03 21</code></td>
+<td>write and read the electronic serial number (ESN); answered <code>45</code> / <code>46</code></td>
+<td><span class="t t-code">code</span> (names only)</td>
+</tr>
+<tr>
+<td><a class="rid" id="U13" href="#U13">U13</a></td>
+<td><code>… 12 03 22</code></td>
+<td>get the current state</td>
+<td><span class="t t-code">code</span> (name only)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="boot-loader-f0-00-01-55-42-">Boot loader (<code>F0 00 01 55 42 …</code>)</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Message</th>
+<th>Function</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="U14" href="#U14">U14</a></td>
+<td><code>42 11</code> → <code>42 11 00</code> / <code>01</code> / <code>02</code></td>
+<td><strong>enable recovery</strong> (acknowledged / rejected / failed): keeps the pedal in its boot loader. Must arrive within about 300 ms of a private reset (U8); the librarian waits 100 ms after the reset, then repeats it every 20 ms, up to 40 times</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U15" href="#U15">U15</a></td>
+<td><code>42 08</code>, <code>42 09</code> → <code>42 08</code>/<code>09</code> + 14 bytes, or <code>… 02 F7</code></td>
+<td>information on <strong>firmware bank 0 / bank 1</strong>; <code>02</code> = no valid image. An answer to <code>42 08</code> is also how the librarian tells it is talking to the boot loader</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U16" href="#U16">U16</a></td>
+<td><code>42 02</code>, <code>42 03</code> → <code>… 00 F7</code></td>
+<td>activate bank 0 / bank 1</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U17" href="#U17">U17</a></td>
+<td><code>42 04</code>, <code>42 05</code> → <code>… 00 F7</code></td>
+<td>deactivate bank 0 / bank 1. The librarian always pairs them: activate one bank, deactivate the other</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U18" href="#U18">U18</a></td>
+<td><code>42 0D 02 00 0F 0F 0F 0F 08</code> → the same + product id (two bytes) + two more</td>
+<td>read the product and firmware ids</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U19" href="#U19">U19</a></td>
+<td><code>42 0C …</code> → <code>42 0C 00</code> / <code>01</code> / <code>02</code></td>
+<td><strong>write a firmware packet</strong> (good / bad packet / failed). Byte 8 asks for a status reply (<code>03</code> = reply)</td>
+<td><span class="t t-code">code</span>; <span class="t t-code">code</span> (the files: 319-byte packets)</td>
+</tr>
+<tr>
+<td><a class="rid" id="U20" href="#U20">U20</a></td>
+<td><code>42 01</code></td>
+<td><strong>leave the boot loader</strong> and start the application; the pedal then answers the identity request (U1)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="status-codes">Status codes</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Byte</th>
+<th>Name in the code</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="U21" href="#U21">U21</a></td>
+<td><code>45</code>, <code>46</code>, <code>47</code></td>
+<td>write succeeded, write failed, request failed</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U22" href="#U22">U22</a></td>
+<td><code>70</code>–<code>75</code></td>
+<td>erase complete, flash program complete, program error, checksum error, transmission error, checksum good</td>
+<td><span class="t t-code">code</span> (names only)</td>
+</tr>
+<tr>
+<td><a class="rid" id="U23" href="#U23">U23</a></td>
+<td><code>7A</code>, <code>7B</code></td>
+<td>flash: request packet, program ready</td>
+<td><span class="t t-code">code</span> (names only)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="how-it-was-found">How it was found</h2>
+<p>Every opcode above is a named constant or a literal string in the librarian's source, which Strymon released under
+the Apache 2.0 licence. The firmware itself has not been read, so the handlers have not been seen and the meaning
+of the name-only rows is the code's naming, not observed behaviour. The update files were split into messages and
+counted; their framing matches U8, U14, U19 and U20.</p>
+<p>Other projects list some of the same bytes:
+<a href="https://github.com/keithlively1979/Strymon-SysEx-decoder">keithlively1979/Strymon-SysEx-decoder</a> decodes the
+preset body for all three pedals (its command table is its own guess, marked unconfirmed);
+<a href="https://github.com/gollumsluvslave/StrymonEditors">gollumsluvslave/StrymonEditors</a> sends U3, U4 and a <code>12 dd 26</code>
+request it calls "update display", whose answer it does not parse; and
+<a href="https://github.com/LeeAllenAF/cygnusX2/blob/main/docs/hardware/devices/strymon-timeline.md">LeeAllenAF/cygnusX2</a>
+reports a TimeLine time-set message <code>12 01 6F</code> from Strymon support.</p>
+<h2 id="open-questions">Open questions</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
+<td>What do <code>12 03 26</code> (U6's neighbour in the editors) and <code>22</code> (current state) return: anything screen-like?</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
+<td>The data of the private commands U9–U13 and what the pedal answers</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
+<td>Is the ESN a serial number per unit, and is it checked anywhere (for example by the updater)?</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q4" href="#Q4">Q4</a></td>
+<td>Does the BigSky answer the alternative read U6?</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q5" href="#Q5">Q5</a></td>
+<td>The meaning of byte 6 (<code>00</code> or <code>08</code>) in the firmware packets</td>
+</tr>
+</tbody>
+</table><h2 id="pages">BigSky pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/bigsky/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/bigsky/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><b>Undocumented MIDI</b></td><td>what the firmware accepts or sends beyond the documents</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/bigsky/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/bigsky/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/bigsky/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/bigsky/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/bigsky/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>20 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

@@ -1,0 +1,373 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>iConnectivity mio4 and iConnectMIDI4+: Menu map · jamtronix wiki</title><meta name="description" content="iConnectivity mio4 and iConnectMIDI4+: every panel state and the moves between them">
+<link rel="canonical" href="https://wiki.jamtronix.com/iconnectivity/menu-map/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "iConnectivity mio4 and iConnectMIDI4+: Menu map", "url": "https://wiki.jamtronix.com/iconnectivity/menu-map/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-20", "description": "iConnectivity mio4 and iConnectMIDI4+: every panel state and the moves between them"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/iconnectivity/">iConnectivity</a> › <a href="/iconnectivity/">mio4 and iConnectMIDI4+</a> › Menu map · last changed 20 Dec 2026 (38b5dc3) · <a id="report" data-title="mio4 and iConnectMIDI4+ Menu map" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/iconnectivity/menu-map.md">GitHub</a> · <a href="/iconnectivity/menu-map/index.md">Markdown</a> · <a href="/data/iconnectivity/menu-map.json">menu map JSON</a> · <a href="#pages">all mio4 and iConnectMIDI4+ pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="iconnectivity-mio4-and-iconnectmidi4-menu-map">iConnectivity mio4 and iConnectMIDI4+: menu map</h1>
+<p>These units have no screen and one control, the power button. The states below are what the button and the LEDs
+show, from the two owner's manuals; every setting lives in the maker's configuration protocol
+(<a href="/iconnectivity/midi-documented/">Documented MIDI</a>), which a script can drive in full. Nothing was tried on a unit. The format is
+explained in <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md">the template</a>.</p>
+<h2 id="panel">Panel</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Control</th>
+<th>What it does</th>
+<th>Remote</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="P1" href="#P1">P1</a></td>
+<td>POWER (button)</td>
+<td>held 2 s: sleep; a touch: wake; held 4 s: boot loader; held 7 s: hard reset; iConnectMIDI4+: held while power comes on: boot loader</td>
+<td>SysEx Reset <code>0x10</code> (ID 1 application, ID 2 boot loader); no sleep command known</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P2" href="#P2">P2</a></td>
+<td>Power LED</td>
+<td>green: running; red: about to enter the boot loader; iConnectMIDI4+: off in the boot loader</td>
+<td>the operating mode is read with GetDevice (<code>0x01</code>)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P3" href="#P3">P3</a></td>
+<td>MIDI 1–4, USB host, USB device, network LEDs</td>
+<td>traffic on those ports; all light together at start-up and before a hard reset; MIDI 1 and 2 (iConnectMIDI4+: 1–4 and USB device) flash in the boot loader</td>
+<td>MIDI monitor <code>0x70</code> reports port activity</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="overview">Overview</h2>
+<pre class="mermaid">stateDiagram-v2
+    [*] --&gt; off
+    off --&gt; running
+    off --&gt; bootloader
+    running --&gt; sleep
+    sleep --&gt; running
+    running --&gt; bootloader
+    bootloader --&gt; running
+    running --&gt; hard_reset
+    hard_reset --&gt; running
+</pre>
+<h2 id="states">States</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>State</th>
+<th>You see</th>
+<th>Path</th>
+<th>Set here</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="S1" href="#S1">S1</a></td>
+<td><code>running</code></td>
+<td>power LED green; port LEDs show traffic</td>
+<td>(home)</td>
+<td>everything, by the protocol</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S2" href="#S2">S2</a></td>
+<td><code>sleep</code></td>
+<td>power LED off</td>
+<td><code>POWER hold 2 s</code></td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S3" href="#S3">S3</a></td>
+<td><code>bootloader</code></td>
+<td>power LED red, then mio4: MIDI 1 and 2 alternate; iConnectMIDI4+: power LED off, MIDI 1–4 and USB device LEDs flash</td>
+<td><code>POWER hold 4 s</code></td>
+<td>nothing but a firmware load (update command <code>0x3FF</code>)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S4" href="#S4">S4</a></td>
+<td><code>hard-reset</code></td>
+<td>all LEDs light, then a restart</td>
+<td><code>POWER hold 7 s</code></td>
+<td>— (what it clears is not stated)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S5" href="#S5">S5</a></td>
+<td><code>test-mode</code></td>
+<td>not described</td>
+<td>unknown</td>
+<td>not described</td>
+<td><span class="t t-documented">documented</span> (exists as operating mode 3)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="moves">Moves</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>From</th>
+<th>Do</th>
+<th>To</th>
+<th>When</th>
+<th>Remote</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="M1" href="#M1">M1</a></td>
+<td><code>off</code></td>
+<td>power-on</td>
+<td><code>running</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M2" href="#M2">M2</a></td>
+<td><code>off</code></td>
+<td>power-on: POWER</td>
+<td><code>bootloader</code></td>
+<td>iConnectMIDI4+ only: held until the LEDs flash</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M3" href="#M3">M3</a></td>
+<td><code>running</code></td>
+<td>POWER hold 2 s</td>
+<td><code>sleep</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M4" href="#M4">M4</a></td>
+<td><code>sleep</code></td>
+<td>POWER</td>
+<td><code>running</code></td>
+<td>a touch</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M5" href="#M5">M5</a></td>
+<td><code>sleep</code></td>
+<td>POWER hold at wake</td>
+<td><code>bootloader</code></td>
+<td>iConnectMIDI4+ only</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M6" href="#M6">M6</a></td>
+<td><code>running</code></td>
+<td>POWER hold 4 s</td>
+<td><code>bootloader</code></td>
+<td>release when the power LED turns red</td>
+<td><code>F0 00 01 73 7E pp pp ss ss ss ss ss 00 00 40 10 00 01 02 cs F7</code> (Reset, ID 2)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M7" href="#M7">M7</a></td>
+<td><code>bootloader</code></td>
+<td>POWER hold</td>
+<td><code>running</code></td>
+<td>mio4: press and hold to leave</td>
+<td><code>F0 00 01 73 7E pp pp ss ss ss ss ss 00 00 40 10 00 01 01 cs F7</code> (Reset, ID 1)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M8" href="#M8">M8</a></td>
+<td><code>bootloader</code></td>
+<td>POWER hold 2 s</td>
+<td><code>sleep</code></td>
+<td>iConnectMIDI4+: sleep, then wake, to leave</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M9" href="#M9">M9</a></td>
+<td><code>running</code></td>
+<td>POWER hold 7 s</td>
+<td><code>hard-reset</code></td>
+<td>release when all LEDs light</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M10" href="#M10">M10</a></td>
+<td><code>hard-reset</code></td>
+<td>wait</td>
+<td><code>running</code></td>
+<td>it restarts by itself</td>
+<td>none</td>
+<td><span class="t t-inferred">inferred</span></td>
+</tr>
+</tbody>
+</table>
+<p><code>pp pp</code> is the product ID (<code>00 0A</code> mio4, <code>00 06</code> iConnectMIDI4+), <code>ss</code> the serial (zeros for all units), <code>cs</code> the
+checksum (<a href="/iconnectivity/midi-documented/">Documented MIDI</a>).</p>
+<h2 id="tasks">Tasks</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>To do this</th>
+<th>Go to</th>
+<th>Then</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="T1" href="#T1">T1</a></td>
+<td>update the firmware</td>
+<td><code>bootloader</code></td>
+<td>send the maker's update file's messages one by one, each after its ACK (<a href="/iconnectivity/boot-and-firmware/">Boot and firmware</a>)</td>
+<td><span class="t t-documented">documented</span> (maker's source)</td>
+</tr>
+<tr>
+<td><a class="rid" id="T2" href="#T2">T2</a></td>
+<td>return to factory settings</td>
+<td><code>running</code></td>
+<td>SaveRestore <code>0x11</code> with ID 3</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T3" href="#T3">T3</a></td>
+<td>keep the current settings over a power cycle</td>
+<td><code>running</code></td>
+<td>SaveRestore <code>0x11</code> with ID 1</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T4" href="#T4">T4</a></td>
+<td>see which mode the unit is in</td>
+<td><code>running</code></td>
+<td>GetDevice <code>0x01</code>: the answer's mode byte is 1, 2 or 3</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="take-care">Take care</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Where</th>
+<th>What happens</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="TC1" href="#TC1">TC1</a></td>
+<td><code>bootloader</code></td>
+<td>MIDI routing stops until the unit is back in the application</td>
+<td><span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="TC2" href="#TC2">TC2</a></td>
+<td><code>hard-reset</code></td>
+<td>what it clears is not stated; assume the stored setup may be lost</td>
+<td><span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="TC3" href="#TC3">TC3</a></td>
+<td><code>test-mode</code></td>
+<td>undescribed; may change settings or need a power cycle to leave</td>
+<td><span class="t t-inferred">inferred</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="remote-navigation">Remote navigation</h2>
+<p><strong>Yes, for everything but sleep.</strong> The configuration protocol reads and writes every setting, reports the operating
+mode and restarts the unit into the application or the boot loader; the maker's app does nothing a script cannot.
+There is no screen to read and no button to press over MIDI.</p>
+<h3 id="traps-for-a-script">Traps for a script</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Trap</th>
+<th>Why</th>
+<th>Way out</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="TR1" href="#TR1">TR1</a></td>
+<td><code>sleep</code></td>
+<td>no wake command is known; a sleeping unit may not answer MIDI</td>
+<td>a touch of the power button</td>
+<td><span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="TR2" href="#TR2">TR2</a></td>
+<td><code>test-mode</code></td>
+<td>undescribed</td>
+<td>unknown</td>
+<td><span class="t t-inferred">inferred</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="open-questions">Open questions</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
+<td>How test mode is entered (a Reset with ID 3 is untried) and what it shows on the LEDs</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
+<td>What the 7-second hard reset clears</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
+<td>Whether a sleeping unit answers SysEx</td>
+</tr>
+</tbody>
+</table><h2 id="pages">mio4 and iConnectMIDI4+ pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/iconnectivity/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/iconnectivity/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/iconnectivity/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/iconnectivity/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/iconnectivity/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/iconnectivity/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><b>Menu map</b></td><td>every panel state and the moves between them</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/iconnectivity/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>20 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script><script type="module">import m from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";m.initialize({startOnLoad:true,securityLevel:"strict",theme:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"default"});</script></body></html>

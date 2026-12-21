@@ -1,0 +1,1717 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Korg KP3+: Menu map · jamtronix wiki</title><meta name="description" content="Korg KP3+: every panel state and the moves between them">
+<link rel="canonical" href="https://wiki.jamtronix.com/kp3plus/menu-map/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Korg KP3+: Menu map", "url": "https://wiki.jamtronix.com/kp3plus/menu-map/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "Korg KP3+: every panel state and the moves between them"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/korg/">Korg</a> › <a href="/kp3plus/">KP3+</a> › Menu map · last changed 17 Dec 2026 (a4df262) · <a id="report" data-title="KP3+ Menu map" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/kp3plus/menu-map.md">GitHub</a> · <a href="/kp3plus/menu-map/index.md">Markdown</a> · <a href="/data/kp3plus/menu-map.json">menu map JSON</a> · <a href="#pages">all KP3+ pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="kp3-menu-map">KP3+: menu map</h1>
+<p>The KP3+ shows its state on a <strong>four-character display</strong>, on the button LEDs, and as text scrolling over the 8×8 LEDs of the
+touch pad. In normal use SHIFT and a PROGRAM MEMORY button opens one of eight menus, SHIFT and a SAMPLE BANK button opens
+that sample's settings, and <strong>SHIFT alone is the way out</strong> of all of them, without saving. Buttons held at power-on open
+a factory test program that the owner's manual doesn't mention; some of those pages overwrite your settings (H1, H2).</p>
+<p>From Korg's <a href="https://cdn.korg.com/us/support/download/files/f122899da1fd3f0c176b6936f161aa54.pdf">owner's manual</a> and the code of system version <strong>1.04</strong>. Every menu, page and power-on combination in the code is
+here. <strong>Nothing on this page has been watched on a unit.</strong> The format is explained in
+<a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md">the template</a>.</p>
+<h2 id="panel">Panel</h2>
+<p>Names as printed. "Remote" is what the same control sends and obeys with the factory MIDI settings; <code>n</code> is the global channel.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Control</th>
+<th>What it does</th>
+<th>Remote</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="C1" href="#C1">C1</a></td>
+<td>PROGRAM/BPM (knob)</td>
+<td>turned: program, tempo, or the value of a menu page. Pressed: swaps program and BPM, or goes one level deeper in a menu</td>
+<td>program: bank select + program change (<code>Bn 00</code>, <code>Bn 20</code>, <code>Cn</code>). Menu use: none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C2" href="#C2">C2</a></td>
+<td>SHIFT</td>
+<td>held: second functions. Pressed while lit: leaves the menu or page, unsaved changes are dropped</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C3" href="#C3">C3</a></td>
+<td>WRITE</td>
+<td>stores to a program memory, or stores the settings of a menu</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C4" href="#C4">C4</a></td>
+<td>TAP/RANGE</td>
+<td>tempo by tapping, which also shows the BPM; in a menu, when lit, one level back. SHIFT+TAP/RANGE (ALIGN): sets the start of the bar</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C5" href="#C5">C5</a></td>
+<td>AUTO BPM</td>
+<td>tempo detection on and off</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C6" href="#C6">C6</a></td>
+<td>PROGRAM MEMORY 1–8</td>
+<td>recall a memory. With SHIFT: CARD, LOAD, SAVE, MIDI FILTER, MESSAGE, PAD LED, USB, EXT.CTRL</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C7" href="#C7">C7</a></td>
+<td>SAMPLE BANK A–D</td>
+<td>play or stop a sample. With SHIFT (LOOP EDIT): its settings</td>
+<td>notes 36, 37, 38, 39</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C8" href="#C8">C8</a></td>
+<td>SAMPLING</td>
+<td>gets ready to sample the input. With SHIFT (RESAMPLING): the KP3+'s own output</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C9" href="#C9">C9</a></td>
+<td>HOLD</td>
+<td>keeps the effect on after the finger is lifted</td>
+<td>CC 95</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C10" href="#C10">C10</a></td>
+<td>PAD MOTION</td>
+<td>records and plays a finger movement, also with SHIFT (REVERSE)</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C11" href="#C11">C11</a></td>
+<td>MUTE</td>
+<td>mutes the input while held</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C12" href="#C12">C12</a></td>
+<td>Touch pad</td>
+<td>X, Y and touch; sample levels and menus' text</td>
+<td>CC 12, 13 and 92</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C13" href="#C13">C13</a></td>
+<td>FX DEPTH, LEVEL</td>
+<td>effect balance; level of the samples. SHIFT+LEVEL (FX RELEASE): how long the effect rings on</td>
+<td>CC 94; CC 93</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C14" href="#C14">C14</a></td>
+<td>INPUT SELECT, INPUT VOLUME, CONNECTION</td>
+<td>input and routing. No effect on the menus, but the factory tests read CONNECTION (SEND or DIRECT)</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="overview">Overview</h2>
+<pre class="mermaid">stateDiagram-v2
+    off --&gt; play_program: power on
+    off --&gt; setup_auto_power_off: SHIFT held
+    off --&gt; service: other buttons held
+    play_program --&gt; play_bpm: press the knob
+    play_bpm --&gt; play_program: press the knob
+    play --&gt; write_memory: WRITE
+    play --&gt; sample_ready: SAMPLING
+    sample_ready --&gt; sample_recording: SAMPLE BANK A-D
+    play --&gt; edit: SHIFT and SAMPLE BANK A-D
+    play --&gt; card: SHIFT and 1
+    play --&gt; load: SHIFT and 2
+    play --&gt; save: SHIFT and 3
+    play --&gt; filter: SHIFT and 4
+    play --&gt; message: SHIFT and 5
+    play --&gt; padled: SHIFT and 6
+    play --&gt; usb: SHIFT and 7
+    play --&gt; control: SHIFT and 8
+    card --&gt; done: confirmed
+    load --&gt; done: confirmed
+    save --&gt; done: confirmed
+</pre>
+<p>SHIFT leads back to <code>play</code> from every box except <code>service</code> and <code>setup</code>. It is ignored while a sample is being recorded and while the card is at work.</p>
+<h2 id="states">States</h2>
+<p>In every menu SHIFT is lit. TAP/RANGE is lit when there is a level to go back to, and WRITE blinks once something has been
+changed that can be saved. Texts in quotation marks are the display's; capitals and small letters are mixed because of its segments.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>State</th>
+<th>You see</th>
+<th>Path</th>
+<th>Set here</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="S1" href="#S1">S1</a></td>
+<td><code>play.program</code></td>
+<td>a program such as "FLt.1", PROG lit; its name scrolls over the pad if that is switched on</td>
+<td>(home)</td>
+<td>the program; with SHIFT held, the next category</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S2" href="#S2">S2</a></td>
+<td><code>play.bpm</code></td>
+<td>the tempo, BPM lit; "Ext" while an external clock sets it</td>
+<td>PROGRAM/BPM press</td>
+<td>the tempo in tenths; with SHIFT held, in whole steps</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S3" href="#S3">S3</a></td>
+<td><code>write.memory</code></td>
+<td>the program, WRITE and the PROGRAM MEMORY buttons blink, SHIFT lit</td>
+<td>WRITE</td>
+<td>which memory to overwrite</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S4" href="#S4">S4</a></td>
+<td><code>sample.ready</code></td>
+<td>a length in beats, "[ 4]"; SAMPLING lit and the SAMPLE BANK buttons ready</td>
+<td>SAMPLING</td>
+<td>length: 1, 2, 4, 8 or 16</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S5" href="#S5">S5</a></td>
+<td><code>sample.resample-ready</code></td>
+<td>the same; the source is the KP3+'s output</td>
+<td>SHIFT+SAMPLING</td>
+<td>the same</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S6" href="#S6">S6</a></td>
+<td><code>sample.recording</code></td>
+<td>"rEc "</td>
+<td>SAMPLING, SAMPLE BANK A–D</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S7" href="#S7">S7</a></td>
+<td><code>edit.start-point</code></td>
+<td>the start point of a loop, or "Shot" for a one-shot; the bank's button blinks, and 1–8 show the slices of a loop</td>
+<td>SHIFT+SAMPLE BANK A–D</td>
+<td>start point (knob), slices on or off (1–8), levels (touch pad)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S8" href="#S8">S8</a></td>
+<td><code>edit.trigger</code></td>
+<td>"1. -.-", "2. -.G", "3. r.-" or "4. r.G" (r = reset, G = gate)</td>
+<td>SHIFT+SAMPLE BANK A–D, PROGRAM/BPM press</td>
+<td>how the button starts and stops the sample; a one-shot has only 3 and 4</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S9" href="#S9">S9</a></td>
+<td><code>card.list</code></td>
+<td>"InFo", "FrEE", "ForM"; pad: Card Info?, Free Area?, Format?</td>
+<td>SHIFT+1</td>
+<td>which</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S10" href="#S10">S10</a></td>
+<td><code>card.value</code></td>
+<td>a size</td>
+<td>SHIFT+1, PROGRAM/BPM press</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S11" href="#S11">S11</a></td>
+<td><code>card.confirm</code></td>
+<td>" no " or " YES"; pad: Sure?</td>
+<td>SHIFT+1, on ForM PROGRAM/BPM press</td>
+<td>yes or no, starting at no</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S12" href="#S12">S12</a></td>
+<td><code>load.list</code></td>
+<td>"SMP.A" to "SMP.D", "Prog", "GLob", "ALL", "Snd.A" to "Snd.D" (a WAV or AIFF file into that bank)</td>
+<td>SHIFT+2</td>
+<td>what to load</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S13" href="#S13">S13</a></td>
+<td><code>load.file</code></td>
+<td>a file number; "[--]" if there is none</td>
+<td>SHIFT+2, PROGRAM/BPM press</td>
+<td>which file</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S14" href="#S14">S14</a></td>
+<td><code>load.confirm</code></td>
+<td>" YES" or " no "; pad: Sure?</td>
+<td>SHIFT+2, PROGRAM/BPM press, PROGRAM/BPM press</td>
+<td>yes or no, <strong>starting at yes</strong> (H4)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S15" href="#S15">S15</a></td>
+<td><code>save.list</code></td>
+<td>as <code>load.list</code> without "Snd"; a bank is listed only if it holds a sample</td>
+<td>SHIFT+3</td>
+<td>what to save</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (empty banks)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S16" href="#S16">S16</a></td>
+<td><code>save.file</code></td>
+<td>"- 1-" a new file, "[ 1]" one that will be overwritten, "[--]" can't be used</td>
+<td>SHIFT+3, PROGRAM/BPM press</td>
+<td>the file number</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S17" href="#S17">S17</a></td>
+<td><code>save.confirm</code></td>
+<td>" YES" or " no "; pad: Sure?</td>
+<td>SHIFT+3, PROGRAM/BPM press, PROGRAM/BPM press</td>
+<td>yes or no, <strong>starting at yes</strong> (H4)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S18" href="#S18">S18</a></td>
+<td><code>done.busy</code></td>
+<td>"init", "LOAd" or "SAVE"</td>
+<td>SHIFT+2, PROGRAM/BPM press, PROGRAM/BPM press, on YES PROGRAM/BPM press</td>
+<td>nothing; no button works until it ends</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S19" href="#S19">S19</a></td>
+<td><code>done.end</code></td>
+<td>"End "</td>
+<td>SHIFT+2, PROGRAM/BPM press, PROGRAM/BPM press, on YES PROGRAM/BPM press, wait</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S20" href="#S20">S20</a></td>
+<td><code>done.error</code></td>
+<td>"CArd" no card, "Prct" write-protected, "FuLL", or "Err". Comes after <code>done.busy</code>; "CArd" and "Err" also straight after SHIFT+1, 2 or 3</td>
+<td>SHIFT+1 without a card</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S21" href="#S21">S21</a></td>
+<td><code>filter.list</code></td>
+<td>"CLOC", "Prog", "CC", "notE", "SYS.E"</td>
+<td>SHIFT+4</td>
+<td>which</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S22" href="#S22">S22</a></td>
+<td><code>filter.value</code></td>
+<td>CLOC: "Int.", "EXt." or "Auto"; the others "DiS" or "EnA"</td>
+<td>SHIFT+4, PROGRAM/BPM press</td>
+<td>the value</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S23" href="#S23">S23</a></td>
+<td><code>message.list</code></td>
+<td>"GL.Ch", "SMP.A" to "SMP.D", "PAd.X", "PAd.Y", "PAd.t", "Fx.dP", "SLdr", "HoLD"</td>
+<td>SHIFT+5</td>
+<td>which</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S24" href="#S24">S24</a></td>
+<td><code>message.value</code></td>
+<td>"Ch." and 1–16; a note name; "C." and a controller number; one step past 127: " oFF". The point lights if another control already uses the number</td>
+<td>SHIFT+5, PROGRAM/BPM press</td>
+<td>the value</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the off step)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S25" href="#S25">S25</a></td>
+<td><code>padled.list</code></td>
+<td>"Prog", "ILLu", "Scrl"</td>
+<td>SHIFT+6</td>
+<td>which</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S26" href="#S26">S26</a></td>
+<td><code>padled.value</code></td>
+<td>Prog: off or on; ILLu: "oFF", "ChAr", "tYP.1" to "tYP.8", "tYP.C"; Scrl: "SLow", "Mid", "FASt"</td>
+<td>SHIFT+6, PROGRAM/BPM press</td>
+<td>the value</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S27" href="#S27">S27</a></td>
+<td><code>usb.drive</code></td>
+<td>"USb ", then "rdY " or "buSY"; pad: USB Mode</td>
+<td>SHIFT+7</td>
+<td>nothing; the card is a drive on the computer</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S28" href="#S28">S28</a></td>
+<td><code>control.program</code></td>
+<td>"P." and a program number 1–128; pad: Ext.Ctrl Mode</td>
+<td>SHIFT+8</td>
+<td>the program change to send; buttons, pad and knobs send MIDI</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S29" href="#S29">S29</a></td>
+<td><code>control.bpm</code></td>
+<td>the tempo</td>
+<td>PROGRAM/BPM press, SHIFT+8</td>
+<td>the tempo, by the knob or TAP/RANGE</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S30" href="#S30">S30</a></td>
+<td><code>setup.auto-power-off</code></td>
+<td>"EnA" or "DiS"</td>
+<td>power-on: SHIFT</td>
+<td>switching itself off after four hours, on or off</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S31" href="#S31">S31</a></td>
+<td><code>service.update</code></td>
+<td>"IPL"</td>
+<td>power-on: SAMPLING+SAMPLE BANK C+SAMPLE BANK D</td>
+<td>nothing; waits for Korg's updater over USB</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S32" href="#S32">S32</a></td>
+<td><code>service.tests</code></td>
+<td>the name of a test or of the control to move; "Er" and two digits after a failure. Nothing happens until CONNECTION is at SEND</td>
+<td>power-on: TAP/RANGE+4</td>
+<td>the factory test program, see below</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S33" href="#S33">S33</a></td>
+<td><code>service.version</code></td>
+<td>the system version, "1.04", once CONNECTION is at SEND</td>
+<td>power-on: TAP/RANGE+SAMPLING</td>
+<td>nothing</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S34" href="#S34">S34</a></td>
+<td><code>service.defaults</code></td>
+<td>"PrLd"; SAMPLE BANK D blinks, C is lit</td>
+<td>power-on: 1+2+SAMPLING</td>
+<td>D writes the factory defaults, C doesn't</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S35" href="#S35">S35</a></td>
+<td><code>service.calibration-check</code></td>
+<td>"CAL1" to "CAL4", four pad LEDs lit at each; then "PASS" or "Err."</td>
+<td>power-on: TAP/RANGE+8</td>
+<td>nothing is stored</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S36" href="#S36">S36</a></td>
+<td><code>service.calibration</code></td>
+<td>"CAL1" to "CAL4"</td>
+<td>power-on: 7+8+SAMPLING</td>
+<td>the touch pad's calibration</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S37" href="#S37">S37</a></td>
+<td><code>service.calibration-values</code></td>
+<td>"CAL1" to "CAL4", then numbers: A–D choose which</td>
+<td>power-on: AUTO BPM+SAMPLING</td>
+<td>the touch pad's calibration</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S38" href="#S38">S38</a></td>
+<td><code>service.safe-to-switch-off</code></td>
+<td>"Poff"</td>
+<td>power-on: 1+2+SAMPLING, SAMPLE BANK C</td>
+<td>nothing; no button is read but the power button</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S39" href="#S39">S39</a></td>
+<td><code>service.dsp-test</code></td>
+<td>a test of the DSP's memory</td>
+<td>power-on: 1</td>
+<td>nothing</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S40" href="#S40">S40</a></td>
+<td><code>service.dsp-thru</code></td>
+<td>"thru"</td>
+<td>power-on: 2</td>
+<td>nothing</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S41" href="#S41">S41</a></td>
+<td><code>service.led-patterns</code></td>
+<td>patterns on the LEDs</td>
+<td>power-on: HOLD+SAMPLE BANK A+SAMPLE BANK B</td>
+<td>the pattern, by the knob</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>PAD LED has a fourth page the knob can't reach</strong>: "LooP" ("Looper Type", "tYP.1" or "tYP.2") is in the code's tables, but the
+list stops before it. Its value is byte 22 of the global data, "reserved" in Korg's MIDI document. In this version it changes
+nothing: every place that reads it is switched off. [code]</p>
+<h3 id="the-factory-test-program">The factory test program</h3>
+<p>Which combination is held decides where it starts and what it leaves out. All seven hold TAP/RANGE. <strong>Set CONNECTION to SEND
+first</strong>: at DIRECT the tests don't begin and no key works. Test 14 ends when CONNECTION is moved to DIRECT, and test 15 works
+only at DIRECT. [code; the KP3 <a href="https://www.manualslib.com/manual/1061558/Korg-Kp3.html?page=7">service manual</a> says the same of that model]</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Held with TAP/RANGE</th>
+<th>Starts at test</th>
+<th>Leaves out</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="V1" href="#V1">V1</a></td>
+<td>1</td>
+<td>0</td>
+<td>4, 13, 14</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="V2" href="#V2">V2</a></td>
+<td>2</td>
+<td>13</td>
+<td>-</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="V3" href="#V3">V3</a></td>
+<td>3</td>
+<td>14</td>
+<td>-</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="V4" href="#V4">V4</a></td>
+<td>4</td>
+<td>0</td>
+<td>4</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="V5" href="#V5">V5</a></td>
+<td>5</td>
+<td>0</td>
+<td>13</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="V6" href="#V6">V6</a></td>
+<td>6</td>
+<td>8</td>
+<td>-</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="V7" href="#V7">V7</a></td>
+<td>7</td>
+<td>0</td>
+<td>7</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Test</th>
+<th>What it wants</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="F1" href="#F1">F1</a></td>
+<td>0, 1, 2</td>
+<td>nothing: DSP registers, DSP memory, the checksum of the firmware</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F2" href="#F2">F2</a></td>
+<td>3</td>
+<td>nothing: the settings memory, put back afterwards</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F3" href="#F3">F3</a></td>
+<td>4</td>
+<td>cables from LINE OUT to LINE IN</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (the cables, from the KP3's <a href="https://www.manualslib.com/manual/1061558/Korg-Kp3.html?page=8">service manual</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="F4" href="#F4">F4</a></td>
+<td>5</td>
+<td>a cable from MIDI OUT to MIDI IN</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F5" href="#F5">F5</a></td>
+<td>6</td>
+<td>no card in the slot at the start, or it fails. "Cins": insert an SD card. "Cpul": take it out. <strong>It writes to the card (H3)</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F6" href="#F6">F6</a></td>
+<td>7</td>
+<td>a USB host made for the test. "Upul" shows only on a retry after an error: unplug the cable</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (the host, from the KP3's <a href="https://www.manualslib.com/manual/1061558/Korg-Kp3.html?page=8">service manual</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="F7" href="#F7">F7</a></td>
+<td>8</td>
+<td>look at the LEDs, then press each button as the display names it, with the power button and both positions of CONNECTION. SAMPLE BANK A–D don't move between tests here</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F8" href="#F8">F8</a></td>
+<td>9</td>
+<td>"Enc0": the knob 30 steps each way, then "Good"</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F9" href="#F9">F9</a></td>
+<td>10</td>
+<td>"FxdP", "SLdr": move FX DEPTH and LEVEL from end to end</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F10" href="#F10">F10</a></td>
+<td>11, 12</td>
+<td>touch the pad where it lights. <strong>12 stores a new calibration (H2)</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F11" href="#F11">F11</a></td>
+<td>13, 14</td>
+<td>"LvL ": level meter; pad and sound, until CONNECTION is moved to DIRECT</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F12" href="#F12">F12</a></td>
+<td>15</td>
+<td>"PrLd". <strong>The only way on is to write the factory defaults (H1)</strong>: hold SAMPLE BANK A, press TAP/RANGE. To leave without, switch off</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F13" href="#F13">F13</a></td>
+<td>16</td>
+<td>nothing: restarts into normal use</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>Korg's <a href="https://www.manualslib.com/manual/1061558/Korg-Kp3.html?page=7">KP3 service manual</a> describes the same program on the older KP3, with the cables, the error codes and most of these combinations.
+It isn't the same in detail: what each combination leaves out differs, and its list of keys gives SAMPLE BANK A and B, and C and D, the
+other way round from the KP3+'s code.</p>
+<h2 id="moves">Moves</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>From</th>
+<th>Do</th>
+<th>To</th>
+<th>When</th>
+<th>Remote</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="M1" href="#M1">M1</a></td>
+<td><code>off</code></td>
+<td>power-on</td>
+<td><code>play.program</code></td>
+<td><strong>a card in the slot with a file <code>0.p3a</code> on it is loaded at once</strong>: memories, settings and samples</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M2" href="#M2">M2</a></td>
+<td><code>play.program</code></td>
+<td>PROGRAM/BPM press</td>
+<td><code>play.bpm</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M3" href="#M3">M3</a></td>
+<td><code>play.bpm</code></td>
+<td>PROGRAM/BPM press</td>
+<td><code>play.program</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M4" href="#M4">M4</a></td>
+<td><code>play.program</code></td>
+<td>TAP/RANGE</td>
+<td><code>play.bpm</code></td>
+<td>not while AUTO BPM is on</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M5" href="#M5">M5</a></td>
+<td><code>play.program</code></td>
+<td>AUTO BPM</td>
+<td><code>play.bpm</code></td>
+<td>only while an external clock is followed</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M6" href="#M6">M6</a></td>
+<td><code>play.*</code></td>
+<td>1–8</td>
+<td><code>play.program</code></td>
+<td>recalls that program memory, with its pad motion and HOLD state</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M7" href="#M7">M7</a></td>
+<td><code>play.*</code></td>
+<td>WRITE</td>
+<td><code>write.memory</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M8" href="#M8">M8</a></td>
+<td><code>write.memory</code></td>
+<td>1–8</td>
+<td><code>play.program</code></td>
+<td>stores: program, pad position, FX DEPTH, HOLD, pad motion. "wrt" shows while it does</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M9" href="#M9">M9</a></td>
+<td><code>write.memory</code></td>
+<td>WRITE</td>
+<td><code>play.*</code></td>
+<td>stores the FX RELEASE setting of this program, for every use of the program</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M10" href="#M10">M10</a></td>
+<td><code>write.memory</code></td>
+<td>SHIFT</td>
+<td><code>play.*</code></td>
+<td>stores nothing. Back to what was showing, program or BPM</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M11" href="#M11">M11</a></td>
+<td><code>write.memory</code>, <code>sample.ready</code>, <code>sample.resample-ready</code></td>
+<td>TAP/RANGE</td>
+<td><code>play.bpm</code></td>
+<td>leaves without storing</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M12" href="#M12">M12</a></td>
+<td><code>play.*</code></td>
+<td>SAMPLING</td>
+<td><code>sample.ready</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M13" href="#M13">M13</a></td>
+<td><code>play.*</code></td>
+<td>SHIFT+SAMPLING</td>
+<td><code>sample.resample-ready</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M14" href="#M14">M14</a></td>
+<td><code>sample.ready</code>, <code>sample.resample-ready</code></td>
+<td>SAMPLE BANK A–D</td>
+<td><code>sample.recording</code></td>
+<td><strong>replaces that bank's sample</strong></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M15" href="#M15">M15</a></td>
+<td><code>sample.recording</code></td>
+<td>SAMPLE BANK A–D</td>
+<td><code>play.*</code></td>
+<td>the same button before the length is up: a one-shot</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M16" href="#M16">M16</a></td>
+<td><code>sample.recording</code></td>
+<td>wait</td>
+<td><code>play.*</code></td>
+<td>the length is up: a loop</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M17" href="#M17">M17</a></td>
+<td><code>sample.ready</code>, <code>sample.resample-ready</code></td>
+<td>SHIFT</td>
+<td><code>play.*</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M18" href="#M18">M18</a></td>
+<td><code>sample.ready</code>, <code>sample.resample-ready</code></td>
+<td>1–8</td>
+<td><code>play.program</code></td>
+<td>recalls that memory</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M19" href="#M19">M19</a></td>
+<td><code>play.*</code></td>
+<td>SHIFT+SAMPLE BANK A–D</td>
+<td><code>edit.start-point</code></td>
+<td>only if that bank holds a sample. Opens the page used last, so it may be <code>edit.trigger</code>; after power-on it is this one</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M20" href="#M20">M20</a></td>
+<td><code>edit.start-point</code></td>
+<td>PROGRAM/BPM press</td>
+<td><code>edit.trigger</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M21" href="#M21">M21</a></td>
+<td><code>edit.trigger</code></td>
+<td>PROGRAM/BPM press</td>
+<td><code>edit.start-point</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M22" href="#M22">M22</a></td>
+<td><code>edit.*</code></td>
+<td>SAMPLE BANK A–D</td>
+<td>same</td>
+<td>another bank: its settings. The same bank: plays it. Touching the pad above a bank selects it too</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M23" href="#M23">M23</a></td>
+<td><code>edit.*</code></td>
+<td>SHIFT</td>
+<td><code>play.*</code></td>
+<td>the settings stay, for as long as the sample does</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M24" href="#M24">M24</a></td>
+<td><code>play.*</code>, <code>card.*</code>, <code>load.*</code>, <code>save.*</code>, <code>filter.*</code>, <code>message.*</code>, <code>padled.*</code>, <code>usb.drive</code>, <code>control.*</code>, <code>done.end</code>, <code>done.error</code></td>
+<td>SHIFT+1</td>
+<td><code>card.list</code></td>
+<td>a card in the slot, formatted or not; without one, M49</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span> (from <code>play.*</code>); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M25" href="#M25">M25</a></td>
+<td><code>play.*</code>, <code>card.*</code>, <code>load.*</code>, <code>save.*</code>, <code>filter.*</code>, <code>message.*</code>, <code>padled.*</code>, <code>usb.drive</code>, <code>control.*</code>, <code>done.end</code>, <code>done.error</code></td>
+<td>SHIFT+2</td>
+<td><code>load.list</code></td>
+<td>a card that can be read; without one, M49</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span> (from <code>play.*</code>); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M26" href="#M26">M26</a></td>
+<td><code>play.*</code>, <code>card.*</code>, <code>load.*</code>, <code>save.*</code>, <code>filter.*</code>, <code>message.*</code>, <code>padled.*</code>, <code>usb.drive</code>, <code>control.*</code>, <code>done.end</code>, <code>done.error</code></td>
+<td>SHIFT+3</td>
+<td><code>save.list</code></td>
+<td>the same. Write protection shows only after YES</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span> (from <code>play.*</code>); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M27" href="#M27">M27</a></td>
+<td><code>play.*</code>, <code>card.*</code>, <code>load.*</code>, <code>save.*</code>, <code>filter.*</code>, <code>message.*</code>, <code>padled.*</code>, <code>usb.drive</code>, <code>control.*</code>, <code>done.end</code>, <code>done.error</code></td>
+<td>SHIFT+4</td>
+<td><code>filter.list</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span> (from <code>play.*</code>); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M28" href="#M28">M28</a></td>
+<td><code>play.*</code>, <code>card.*</code>, <code>load.*</code>, <code>save.*</code>, <code>filter.*</code>, <code>message.*</code>, <code>padled.*</code>, <code>usb.drive</code>, <code>control.*</code>, <code>done.end</code>, <code>done.error</code></td>
+<td>SHIFT+5</td>
+<td><code>message.list</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span> (from <code>play.*</code>); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M29" href="#M29">M29</a></td>
+<td><code>play.*</code>, <code>card.*</code>, <code>load.*</code>, <code>save.*</code>, <code>filter.*</code>, <code>message.*</code>, <code>padled.*</code>, <code>usb.drive</code>, <code>control.*</code>, <code>done.end</code>, <code>done.error</code></td>
+<td>SHIFT+6</td>
+<td><code>padled.list</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span> (from <code>play.*</code>); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M30" href="#M30">M30</a></td>
+<td><code>play.*</code>, <code>card.*</code>, <code>load.*</code>, <code>save.*</code>, <code>filter.*</code>, <code>message.*</code>, <code>padled.*</code>, <code>usb.drive</code>, <code>control.*</code>, <code>done.end</code>, <code>done.error</code></td>
+<td>SHIFT+7</td>
+<td><code>usb.drive</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span> (from <code>play.*</code>); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M31" href="#M31">M31</a></td>
+<td><code>play.*</code></td>
+<td>SHIFT+8</td>
+<td><code>control.=</code></td>
+<td>program or BPM, whichever was showing</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M32" href="#M32">M32</a></td>
+<td><code>play.*</code>, <code>card.*</code>, <code>load.*</code>, <code>save.*</code>, <code>filter.*</code>, <code>message.*</code>, <code>padled.*</code>, <code>usb.drive</code>, <code>done.end</code>, <code>done.error</code></td>
+<td>SHIFT+8</td>
+<td><code>control.*</code></td>
+<td>the same</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M33" href="#M33">M33</a></td>
+<td><code>card.list</code>, <code>load.list</code>, <code>save.list</code>, <code>filter.list</code>, <code>message.list</code>, <code>padled.list</code></td>
+<td>PROGRAM/BPM</td>
+<td>same</td>
+<td>chooses the line</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M34" href="#M34">M34</a></td>
+<td><code>card.list</code></td>
+<td>PROGRAM/BPM press</td>
+<td><code>card.value</code></td>
+<td>with InFo or FrEE showing</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M35" href="#M35">M35</a></td>
+<td><code>card.list</code></td>
+<td>on ForM PROGRAM/BPM press</td>
+<td><code>card.confirm</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M36" href="#M36">M36</a></td>
+<td><code>load.list</code></td>
+<td>PROGRAM/BPM press</td>
+<td><code>load.file</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M37" href="#M37">M37</a></td>
+<td><code>save.list</code></td>
+<td>PROGRAM/BPM press</td>
+<td><code>save.file</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M38" href="#M38">M38</a></td>
+<td><code>filter.list</code></td>
+<td>PROGRAM/BPM press</td>
+<td><code>filter.value</code></td>
+<td>the value of that line</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M39" href="#M39">M39</a></td>
+<td><code>message.list</code></td>
+<td>PROGRAM/BPM press</td>
+<td><code>message.value</code></td>
+<td>the value of that line</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M40" href="#M40">M40</a></td>
+<td><code>padled.list</code></td>
+<td>PROGRAM/BPM press</td>
+<td><code>padled.value</code></td>
+<td>the value of that line</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M41" href="#M41">M41</a></td>
+<td><code>load.file</code></td>
+<td>PROGRAM/BPM press</td>
+<td><code>load.confirm</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M42" href="#M42">M42</a></td>
+<td><code>save.file</code></td>
+<td>PROGRAM/BPM press</td>
+<td><code>save.confirm</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M43" href="#M43">M43</a></td>
+<td><code>card.confirm</code>, <code>load.confirm</code>, <code>save.confirm</code></td>
+<td>on YES PROGRAM/BPM press</td>
+<td><code>done.busy</code></td>
+<td><strong>formats, loads or saves</strong></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M44" href="#M44">M44</a></td>
+<td><code>card.confirm</code></td>
+<td>PROGRAM/BPM press</td>
+<td><code>card.list</code></td>
+<td>on no, where it starts</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M45" href="#M45">M45</a></td>
+<td><code>load.confirm</code></td>
+<td>PROGRAM/BPM press</td>
+<td><code>load.file</code></td>
+<td>after turning to no</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M46" href="#M46">M46</a></td>
+<td><code>save.confirm</code></td>
+<td>PROGRAM/BPM press</td>
+<td><code>save.file</code></td>
+<td>after turning to no</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M47" href="#M47">M47</a></td>
+<td><code>done.busy</code></td>
+<td>wait</td>
+<td><code>done.end</code></td>
+<td><code>done.error</code> if it fails</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M48" href="#M48">M48</a></td>
+<td><code>done.busy</code></td>
+<td>wait for a failure</td>
+<td><code>done.error</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M49" href="#M49">M49</a></td>
+<td><code>play.*</code>, <code>card.*</code>, <code>load.*</code>, <code>save.*</code>, <code>filter.*</code>, <code>message.*</code>, <code>padled.*</code>, <code>usb.drive</code>, <code>control.*</code>, <code>done.end</code>, <code>done.error</code></td>
+<td>SHIFT+1 without a card</td>
+<td><code>done.error</code></td>
+<td>the same for SHIFT+2 and SHIFT+3, and for a card that can't be read</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M50" href="#M50">M50</a></td>
+<td><code>done.end</code>, <code>done.error</code></td>
+<td>SHIFT</td>
+<td><code>play.*</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M51" href="#M51">M51</a></td>
+<td><code>card.value</code>, <code>card.confirm</code></td>
+<td>TAP/RANGE</td>
+<td><code>card.list</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M52" href="#M52">M52</a></td>
+<td><code>load.file</code></td>
+<td>TAP/RANGE</td>
+<td><code>load.list</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M53" href="#M53">M53</a></td>
+<td><code>load.confirm</code></td>
+<td>TAP/RANGE</td>
+<td><code>load.file</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M54" href="#M54">M54</a></td>
+<td><code>save.file</code></td>
+<td>TAP/RANGE</td>
+<td><code>save.list</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M55" href="#M55">M55</a></td>
+<td><code>save.confirm</code></td>
+<td>TAP/RANGE</td>
+<td><code>save.file</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M56" href="#M56">M56</a></td>
+<td><code>filter.value</code></td>
+<td>TAP/RANGE</td>
+<td><code>filter.list</code></td>
+<td>keeps the change, not stored yet</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M57" href="#M57">M57</a></td>
+<td><code>message.value</code></td>
+<td>TAP/RANGE</td>
+<td><code>message.list</code></td>
+<td>the same</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M58" href="#M58">M58</a></td>
+<td><code>padled.value</code></td>
+<td>TAP/RANGE</td>
+<td><code>padled.list</code></td>
+<td>the same</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M59" href="#M59">M59</a></td>
+<td><code>filter.*</code>, <code>message.*</code>, <code>padled.*</code></td>
+<td>WRITE</td>
+<td><code>play.*</code></td>
+<td>stores every change. Does nothing if nothing was changed (WRITE isn't blinking)</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M60" href="#M60">M60</a></td>
+<td><code>card.*</code>, <code>load.*</code>, <code>save.*</code>, <code>filter.*</code>, <code>message.*</code>, <code>padled.*</code></td>
+<td>SHIFT</td>
+<td><code>play.*</code></td>
+<td>on letting go. Changes that weren't stored are dropped</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M61" href="#M61">M61</a></td>
+<td><code>message.*</code></td>
+<td>SAMPLE BANK A–D</td>
+<td>same</td>
+<td>sends that button's note, to test it. HOLD sends its controller</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M62" href="#M62">M62</a></td>
+<td><code>usb.drive</code></td>
+<td>SHIFT</td>
+<td><code>play.*</code></td>
+<td>disconnect the drive on the computer first</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M63" href="#M63">M63</a></td>
+<td><code>control.program</code></td>
+<td>PROGRAM/BPM press</td>
+<td><code>control.bpm</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M64" href="#M64">M64</a></td>
+<td><code>control.program</code></td>
+<td>TAP/RANGE x3</td>
+<td><code>control.bpm</code></td>
+<td>once the taps give a new tempo</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M65" href="#M65">M65</a></td>
+<td><code>control.bpm</code></td>
+<td>PROGRAM/BPM press</td>
+<td><code>control.program</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M66" href="#M66">M66</a></td>
+<td><code>control.*</code></td>
+<td>SHIFT</td>
+<td><code>play.=</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M67" href="#M67">M67</a></td>
+<td><code>off</code></td>
+<td>power-on: SHIFT</td>
+<td><code>setup.auto-power-off</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M68" href="#M68">M68</a></td>
+<td><code>setup.auto-power-off</code></td>
+<td>WRITE</td>
+<td><code>play.program</code></td>
+<td>stores the choice and restarts</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M69" href="#M69">M69</a></td>
+<td><code>off</code></td>
+<td>power-on: SAMPLING+SAMPLE BANK C+SAMPLE BANK D</td>
+<td><code>service.update</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M70" href="#M70">M70</a></td>
+<td><code>off</code></td>
+<td>power-on: TAP/RANGE+4</td>
+<td><code>service.tests</code></td>
+<td>CONNECTION=SEND. From test 0; 1, 2, 3, 5, 6 or 7 in place of 4: see V1–V7</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M71" href="#M71">M71</a></td>
+<td><code>service.tests</code></td>
+<td>SAMPLE BANK D</td>
+<td>same</td>
+<td>the next test, up to 15. C: the start of this test, or from there the previous one, but not back below 8. B or TAP/RANGE: the next step. A: the previous step. Some tests ignore B and TAP/RANGE; the button test and tests 14 and 15 ignore all of these</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M72" href="#M72">M72</a></td>
+<td><code>service.tests</code></td>
+<td>TAP/RANGE after "Er"</td>
+<td>same</td>
+<td>tries again; SAMPLE BANK A+TAP/RANGE goes on to the next test</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M73" href="#M73">M73</a></td>
+<td><code>service.tests</code></td>
+<td>SAMPLE BANK A+TAP/RANGE at "PrLd"</td>
+<td><code>play.*</code></td>
+<td>CONNECTION=DIRECT. <strong>Writes the factory defaults</strong>, then restarts</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M74" href="#M74">M74</a></td>
+<td><code>off</code></td>
+<td>power-on: TAP/RANGE+SAMPLING</td>
+<td><code>service.version</code></td>
+<td>CONNECTION=SEND</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M75" href="#M75">M75</a></td>
+<td><code>service.version</code></td>
+<td>SAMPLE BANK D</td>
+<td><code>play.program</code></td>
+<td>restarts</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M76" href="#M76">M76</a></td>
+<td><code>off</code></td>
+<td>power-on: 1+2+SAMPLING</td>
+<td><code>service.defaults</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M77" href="#M77">M77</a></td>
+<td><code>service.defaults</code></td>
+<td>SAMPLE BANK C</td>
+<td><code>service.safe-to-switch-off</code></td>
+<td>nothing is written</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M78" href="#M78">M78</a></td>
+<td><code>service.defaults</code></td>
+<td>SAMPLE BANK D</td>
+<td><code>service.safe-to-switch-off</code></td>
+<td><strong>writes the factory defaults</strong></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M79" href="#M79">M79</a></td>
+<td><code>off</code></td>
+<td>power-on: TAP/RANGE+8</td>
+<td><code>service.calibration-check</code></td>
+<td>after "PASS", switch off; after "Err." TAP/RANGE starts again</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M80" href="#M80">M80</a></td>
+<td><code>off</code></td>
+<td>power-on: 7+8+SAMPLING</td>
+<td><code>service.calibration</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M81" href="#M81">M81</a></td>
+<td><code>service.calibration</code></td>
+<td>touch pad at the four places</td>
+<td><code>service.safe-to-switch-off</code></td>
+<td><strong>stores the calibration</strong></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M82" href="#M82">M82</a></td>
+<td><code>off</code></td>
+<td>power-on: AUTO BPM+SAMPLING</td>
+<td><code>service.calibration-values</code></td>
+<td>stores the calibration too; switch off to leave</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M83" href="#M83">M83</a></td>
+<td><code>off</code></td>
+<td>power-on: 1</td>
+<td><code>service.dsp-test</code></td>
+<td>switch off to leave</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M84" href="#M84">M84</a></td>
+<td><code>off</code></td>
+<td>power-on: 2</td>
+<td><code>service.dsp-thru</code></td>
+<td>switch off to leave</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M85" href="#M85">M85</a></td>
+<td><code>off</code></td>
+<td>power-on: HOLD+SAMPLE BANK A+SAMPLE BANK B</td>
+<td><code>service.led-patterns</code></td>
+<td>switch off to leave</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="tasks">Tasks</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>To do this</th>
+<th>Go to</th>
+<th>Then</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="T1" href="#T1">T1</a></td>
+<td>Store the current effect in a memory</td>
+<td><code>write.memory</code></td>
+<td>press 1–8</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T2" href="#T2">T2</a></td>
+<td>Sample a loop</td>
+<td><code>sample.ready</code></td>
+<td>turn to the length in beats; press a SAMPLE BANK button on the beat and let it run out</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T3" href="#T3">T3</a></td>
+<td>Sample a one-shot</td>
+<td><code>sample.ready</code></td>
+<td>press a SAMPLE BANK button, and the same one again to stop</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T4" href="#T4">T4</a></td>
+<td>Make a bank play only while held</td>
+<td><code>edit.trigger</code></td>
+<td>turn to "2. -.G" or "4. r.G", SHIFT</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T5" href="#T5">T5</a></td>
+<td>Cut slices out of a loop</td>
+<td><code>edit.start-point</code></td>
+<td>press 1–8 to switch them off and on, SHIFT</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T6" href="#T6">T6</a></td>
+<td>Follow a MIDI clock</td>
+<td><code>filter.list</code></td>
+<td>on "CLOC": press the knob, turn to "EXt." or "Auto", WRITE</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T7" href="#T7">T7</a></td>
+<td>Set the MIDI channel</td>
+<td><code>message.list</code></td>
+<td>on "GL.Ch": press the knob, turn, WRITE</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T8" href="#T8">T8</a></td>
+<td>Stop a control from sending</td>
+<td><code>message.list</code></td>
+<td>turn to the control, press the knob, turn past 127 to " oFF", WRITE</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span> (128 = off, in the MIDI document)</td>
+</tr>
+<tr>
+<td><a class="rid" id="T9" href="#T9">T9</a></td>
+<td>Keep everything on the card</td>
+<td><code>save.list</code></td>
+<td>turn to "ALL", press the knob, choose a number, press, press again at "YES"; wait for "End "</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T10" href="#T10">T10</a></td>
+<td>Bring a WAV file in</td>
+<td><code>load.list</code></td>
+<td>turn to "Snd.A" to "Snd.D", press the knob, choose the file, press, press again at "YES"</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T11" href="#T11">T11</a></td>
+<td>Switch the text over the pad off</td>
+<td><code>padled.list</code></td>
+<td>on "Prog": press the knob, turn, WRITE</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T12" href="#T12">T12</a></td>
+<td>Stop it switching itself off</td>
+<td><code>setup.auto-power-off</code></td>
+<td>turn to "DiS", WRITE</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T13" href="#T13">T13</a></td>
+<td>See the system version</td>
+<td><code>service.version</code></td>
+<td>set CONNECTION to SEND, read it; SAMPLE BANK D restarts</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T14" href="#T14">T14</a></td>
+<td>Calibrate the touch pad</td>
+<td><code>service.calibration</code></td>
+<td>touch the middle of the four lit LEDs each time, with something soft and narrow; switch off at "Poff"</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (how to touch it, from the KP3's <a href="https://www.manualslib.com/manual/1061558/Korg-Kp3.html?page=11">service manual</a>)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="take-care">Take care</h2>
+<p>Samples are lost at power-off; save them to a card first [documented].</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Where</th>
+<th>What happens</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="H1" href="#H1">H1</a></td>
+<td>M73, M78</td>
+<td>all eight program memories, the MIDI and other settings and the FX RELEASE settings go back to factory values, and auto power-off is on again. <strong>M78 also replaces the touch pad's calibration with a standard one.</strong> No second question. Save "ALL" to a card first; the calibration isn't in that file</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (the file)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H2" href="#H2">H2</a></td>
+<td><code>service.calibration</code>, <code>service.calibration-values</code>, and test 12 of <code>service.tests</code></td>
+<td>the touch pad's calibration is replaced by the four places touched; a touch far from the right place isn't taken. TAP/RANGE+8 measures the same four places without storing</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H3" href="#H3">H3</a></td>
+<td>Test 6 of <code>service.tests</code></td>
+<td>overwrites the first 1,024 bytes of the SD card four times and then puts them back, <strong>but not if any of the four fails</strong> or the card is taken out: then the card may no longer be readable. Use an empty one</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H4" href="#H4">H4</a></td>
+<td>M43</td>
+<td>Format erases the card; Load replaces what is in memory; Save over "[ 1]" replaces the file. <strong>Load and Save start at YES, so one press too many does it</strong>; only Format starts at no</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (where they start)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H5" href="#H5">H5</a></td>
+<td>Switching on with a card in the slot</td>
+<td>if it has a file <code>0.p3a</code>, that replaces the memories, the settings and the samples</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H6" href="#H6">H6</a></td>
+<td>M14</td>
+<td>the bank's old sample is gone as soon as recording starts</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-inferred">inferred</span> (the moment)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H7" href="#H7">H7</a></td>
+<td>M8</td>
+<td>overwrites the memory at once</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H8" href="#H8">H8</a></td>
+<td><code>service.update</code></td>
+<td>Korg's updater rewrites the firmware from here; switching off during that can leave the unit without any. Leaving before the updater is run hasn't been tried</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H9" href="#H9">H9</a></td>
+<td>M62</td>
+<td>leaving while the computer is still writing can damage the files on the card</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="remote-navigation">Remote navigation</h2>
+<p><strong>No.</strong> No message presses a button, opens a menu or reads the display [code]. What a script can do:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>What</th>
+<th>How</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="N1" href="#N1">N1</a></td>
+<td>Choose a program</td>
+<td>bank select and program change on the global channel, if the filter allows it. It picks the <strong>effect program</strong>, not one of the eight memories</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N2" href="#N2">N2</a></td>
+<td>Play the pad, HOLD, FX DEPTH, LEVEL and the sample banks</td>
+<td>the controllers and notes in the Panel table, if they haven't been changed</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N3" href="#N3">N3</a></td>
+<td>Read and write the settings of the menus 4, 5 and 6 without opening them</td>
+<td>the global data dump, see <a href="/kp3plus/midi-documented/">Documented MIDI</a></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-measured">measured</span> 15 Dec 2026 (reading)</td>
+</tr>
+<tr>
+<td><a class="rid" id="N4" href="#N4">N4</a></td>
+<td>Read and write the eight memories</td>
+<td>the program memory dump, the same page</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-measured">measured</span> 15 Dec 2026 (reading)</td>
+</tr>
+<tr>
+<td><a class="rid" id="N5" href="#N5">N5</a></td>
+<td>Follow the factory tests</td>
+<td>in <code>service.tests</code> the unit reports each test and result on MIDI OUT, see <a href="/kp3plus/midi-undocumented/">Undocumented MIDI</a></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N6" href="#N6">N6</a></td>
+<td>Where is it?</td>
+<td>not answered, but a dump request fails with "irregular mode" (<code>28</code>) in USB mode and "irregular condition" (<code>29</code>) while sampling</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>When lost, by hand:</strong> press SHIFT. If nothing happens, wait until the card has finished, then switch off and on.</p>
+<h2 id="open-questions">Open questions</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
+<td>Nothing here has been watched on a unit: least of all the power-on combinations and what each test shows</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
+<td>After a format, whether TAP/RANGE goes back to the list, as the manual says; in the code only SHIFT works on "End "</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
+<td>When exactly a bank's old sample is lost (H6)</td>
+</tr>
+</tbody>
+</table><h2 id="pages">KP3+ pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/kp3plus/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/kp3plus/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/kp3plus/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/kp3plus/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/kp3plus/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/kp3plus/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><b>Menu map</b></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/kp3plus/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>17 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script><script type="module">import m from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";m.initialize({startOnLoad:true,securityLevel:"strict",theme:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"default"});</script></body></html>

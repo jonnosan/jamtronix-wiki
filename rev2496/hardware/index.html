@@ -1,0 +1,218 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Behringer REV2496: Hardware · jamtronix wiki</title><meta name="description" content="Behringer REV2496: specifications, chips, memory map">
+<link rel="canonical" href="https://wiki.jamtronix.com/rev2496/hardware/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Behringer REV2496: Hardware", "url": "https://wiki.jamtronix.com/rev2496/hardware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-18", "description": "Behringer REV2496: specifications, chips, memory map"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/behringer/">Behringer</a> › <a href="/rev2496/">REV2496</a> › Hardware · last changed 18 Dec 2026 (25084fe) · <a id="report" data-title="REV2496 Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/rev2496/hardware.md">GitHub</a> · <a href="/rev2496/hardware/index.md">Markdown</a> · <a href="#pages">all REV2496 pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="behringer-rev2496-hardware">Behringer REV2496: hardware</h1>
+<p>From Behringer's schematics (the "Ultraverb Pro" sets, revisions B and D, late 2003) and an owner's photos of a 1.2
+unit. No unit examined here.</p>
+<h2 id="specifications">Specifications</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="H1" href="#H1">H1</a></td>
+<td>DSP</td>
+<td>one Analog Devices <strong>ADSP-21161N</strong> SHARC (32-bit floating point), 100 MHz grade, BGA</td>
+<td><span class="t t-documented">documented</span> (schematic); <span class="t t-reported">reported</span> (marking <code>ADSP-21161NKCA-100</code>, <a href="https://sgerasimuk.blogspot.com/2022/11/behringer-v-verb-pro-rev2496-rev-12.html">owner's photos</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H2" href="#H2">H2</a></td>
+<td>Controller</td>
+<td><strong>Triscend TA7S04</strong> (the A7S family: an ARM7TDMI core with configurable logic), 208-pin QFP</td>
+<td><span class="t t-documented">documented</span> (schematic); <span class="t t-reported">reported</span> (marking <code>TA7S04-60QC</code>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H3" href="#H3">H3</a></td>
+<td>Program flash</td>
+<td>SST <strong>39SF040</strong>, 512 KB, 5 V, in a DIP-32 socket; a 1.2 unit's carries a paper label "REV2496 Ver1.2"</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H4" href="#H4">H4</a></td>
+<td>RAM</td>
+<td>three 1M × 16 SDRAMs: two as the DSP's 32-bit bank, one for the controller</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H5" href="#H5">H5</a></td>
+<td>Converters</td>
+<td>one Cirrus Logic <strong>CS4272</strong> stereo codec, 24-bit, up to 96 kHz</td>
+<td><span class="t t-documented">documented</span> (schematic)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H6" href="#H6">H6</a></td>
+<td>Digital I/O</td>
+<td>Cirrus <strong>CS8416</strong> receiver (XLR or optical in) and <strong>CS8406</strong> transmitter (XLR and optical out); AES/EBU or S/PDIF chosen in SETUP; BNC word clock in, locked by a 74HCT4046 PLL</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H7" href="#H7">H7</a></td>
+<td>Clocks</td>
+<td>24.576 and 22.5792 MHz audio crystals; one 25 MHz oscillator drives both the DSP and the controller</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H8" href="#H8">H8</a></td>
+<td>Display</td>
+<td>128 × 64 graphic LCD, two controller halves (left and right); contrast from a 4-bit resistor DAC</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-reported">reported</span> (controller type, <a href="https://github.com/joelanders/reflecticon">joelanders/reflecticon</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H9" href="#H9">H9</a></td>
+<td>Panel</td>
+<td>12 keys, four push encoders, one large encoder, 32 LEDs, read and driven over one serial chain (three 74HC165, four 74HC595)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H10" href="#H10">H10</a></td>
+<td>MIDI</td>
+<td>DIN in (H11L1 opto), out and thru, on the controller's UART</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-reported">reported</span> (UART, <a href="https://github.com/joelanders/reflecticon">joelanders/reflecticon</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H11" href="#H11">H11</a></td>
+<td>Power</td>
+<td>internal switch-mode supply feeding the DSP board on a 7-pin header: ±15 V, +5 V, +3.3 V, and a raw feed for a 7805; LM317 regulators make the DSP and controller core rails</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-inferred">inferred</span> (the core voltages, from the resistor values)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="chips">Chips</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Part</th>
+<th>Role</th>
+<th>Address</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="C1" href="#C1">C1</a></td>
+<td>Triscend TA7S04</td>
+<td>controller: panel chain, LCD, MIDI, flash, the DSP's boot and control</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C2" href="#C2">C2</a></td>
+<td>ADSP-21161N</td>
+<td>audio DSP; its boot pins are strapped for booting from the controller over SPI</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span> (straps); <span class="t t-inferred">inferred</span> (SPI-slave boot from them); <span class="t t-reported">reported</span> (<a href="https://github.com/joelanders/reflecticon">joelanders/reflecticon</a>: the controller boots the DSP over the host link)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C3" href="#C3">C3</a></td>
+<td>SST 39SF040</td>
+<td>program, presets, combinations, settings</td>
+<td>flash <code>0x00000</code>–<code>0x7FFFF</code> (map below)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C4" href="#C4">C4</a></td>
+<td>CS4272, CS8416, CS8406</td>
+<td>audio I/O</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C5" href="#C5">C5</a></td>
+<td>MCP809</td>
+<td>reset supervisor</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<p>The DEQ2496 V1 has the same controller but <strong>two ADSP-21065L</strong> DSPs, so the two units share a firmware platform, not
+a board (<a href="/deq2496/hardware/">Hardware</a>) [documented; reported].</p>
+<h2 id="memory-map">Memory map</h2>
+<p>Only the flash is mapped: Behringer's MIDI implementation numbers its 256-byte blocks [documented]; the update file
+fills the application area up to <code>0x4DFFF</code> [code].</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Flash range</th>
+<th>Contents</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="M1" href="#M1">M1</a></td>
+<td><code>0x00000</code>–<code>0x01FFF</code></td>
+<td>boot loader</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (its strings)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M2" href="#M2">M2</a></td>
+<td><code>0x02000</code>–<code>0x5BFFF</code></td>
+<td>application (1.2 fills <code>0x02000</code>–<code>0x4DFFF</code>), with the DSP's program inside it</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-reported">reported</span> (the DSP program, <a href="https://github.com/joelanders/reflecticon">joelanders/reflecticon</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M3" href="#M3">M3</a></td>
+<td><code>0x5C000</code>–<code>0x5FFFF</code></td>
+<td>combinations</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M4" href="#M4">M4</a></td>
+<td><code>0x60000</code>–<code>0x67FFF</code></td>
+<td>presets</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M5" href="#M5">M5</a></td>
+<td><code>0x68000</code>–<code>0x69FFF</code></td>
+<td>temporary buffers</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (two units' reads differ only in <code>0x68000</code>–<code>0x693FF</code>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M6" href="#M6">M6</a></td>
+<td><code>0x6A000</code>–<code>0x7FFFF</code></td>
+<td>hardware configuration</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="sources">Sources</h2>
+<p>Behringer's schematic sets "REV2496F Ultraverb Pro" rev B (analog I/O, digital I/O and MIDI, front panel) and
+"REV2496 Ultraverb Pro" rev D (codec and clocks, DSP, controller and power), and an owner's teardown photos (details in
+<a href="/rev2496/sources/">Sources</a>). There is no service manual.</p><h2 id="pages">REV2496 pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/rev2496/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/rev2496/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/rev2496/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/rev2496/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/rev2496/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/rev2496/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/rev2496/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>18 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

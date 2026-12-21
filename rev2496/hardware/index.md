@@ -1,0 +1,53 @@
+# Behringer REV2496: hardware
+
+From Behringer's schematics (the "Ultraverb Pro" sets, revisions B and D, late 2003) and an owner's photos of a 1.2
+unit. No unit examined here.
+
+## Specifications
+
+| ID | Item | Value | Tag |
+|---|---|---|---|
+| H1 | DSP | one Analog Devices **ADSP-21161N** SHARC (32-bit floating point), 100 MHz grade, BGA | documented (schematic); reported (marking `ADSP-21161NKCA-100`, [owner's photos](https://sgerasimuk.blogspot.com/2022/11/behringer-v-verb-pro-rev2496-rev-12.html)) |
+| H2 | Controller | **Triscend TA7S04** (the A7S family: an ARM7TDMI core with configurable logic), 208-pin QFP | documented (schematic); reported (marking `TA7S04-60QC`) |
+| H3 | Program flash | SST **39SF040**, 512 KB, 5 V, in a DIP-32 socket; a 1.2 unit's carries a paper label "REV2496 Ver1.2" | documented; reported |
+| H4 | RAM | three 1M × 16 SDRAMs: two as the DSP's 32-bit bank, one for the controller | documented |
+| H5 | Converters | one Cirrus Logic **CS4272** stereo codec, 24-bit, up to 96 kHz | documented (schematic) |
+| H6 | Digital I/O | Cirrus **CS8416** receiver (XLR or optical in) and **CS8406** transmitter (XLR and optical out); AES/EBU or S/PDIF chosen in SETUP; BNC word clock in, locked by a 74HCT4046 PLL | documented |
+| H7 | Clocks | 24.576 and 22.5792 MHz audio crystals; one 25 MHz oscillator drives both the DSP and the controller | documented |
+| H8 | Display | 128 × 64 graphic LCD, two controller halves (left and right); contrast from a 4-bit resistor DAC | documented; reported (controller type, [joelanders/reflecticon](https://github.com/joelanders/reflecticon)) |
+| H9 | Panel | 12 keys, four push encoders, one large encoder, 32 LEDs, read and driven over one serial chain (three 74HC165, four 74HC595) | documented |
+| H10 | MIDI | DIN in (H11L1 opto), out and thru, on the controller's UART | documented; reported (UART, [joelanders/reflecticon](https://github.com/joelanders/reflecticon)) |
+| H11 | Power | internal switch-mode supply feeding the DSP board on a 7-pin header: ±15 V, +5 V, +3.3 V, and a raw feed for a 7805; LM317 regulators make the DSP and controller core rails | documented; inferred (the core voltages, from the resistor values) |
+
+## Chips
+
+| ID | Part | Role | Address | Tag |
+|---|---|---|---|---|
+| C1 | Triscend TA7S04 | controller: panel chain, LCD, MIDI, flash, the DSP's boot and control | — | documented |
+| C2 | ADSP-21161N | audio DSP; its boot pins are strapped for booting from the controller over SPI | — | documented (straps); inferred (SPI-slave boot from them); reported ([joelanders/reflecticon](https://github.com/joelanders/reflecticon): the controller boots the DSP over the host link) |
+| C3 | SST 39SF040 | program, presets, combinations, settings | flash `0x00000`–`0x7FFFF` (map below) | documented |
+| C4 | CS4272, CS8416, CS8406 | audio I/O | — | documented |
+| C5 | MCP809 | reset supervisor | — | documented |
+
+The DEQ2496 V1 has the same controller but **two ADSP-21065L** DSPs, so the two units share a firmware platform, not
+a board ([deq2496/hardware.md](../deq2496/hardware.md)) [documented; reported].
+
+## Memory map
+
+Only the flash is mapped: Behringer's MIDI implementation numbers its 256-byte blocks [documented]; the update file
+fills the application area up to `0x4DFFF` [code].
+
+| ID | Flash range | Contents | Tag |
+|---|---|---|---|
+| M1 | `0x00000`–`0x01FFF` | boot loader | documented; code (its strings) |
+| M2 | `0x02000`–`0x5BFFF` | application (1.2 fills `0x02000`–`0x4DFFF`), with the DSP's program inside it | documented; code; reported (the DSP program, [joelanders/reflecticon](https://github.com/joelanders/reflecticon)) |
+| M3 | `0x5C000`–`0x5FFFF` | combinations | documented |
+| M4 | `0x60000`–`0x67FFF` | presets | documented |
+| M5 | `0x68000`–`0x69FFF` | temporary buffers | documented; code (two units' reads differ only in `0x68000`–`0x693FF`) |
+| M6 | `0x6A000`–`0x7FFFF` | hardware configuration | documented |
+
+## Sources
+
+Behringer's schematic sets "REV2496F Ultraverb Pro" rev B (analog I/O, digital I/O and MIDI, front panel) and
+"REV2496 Ultraverb Pro" rev D (codec and clocks, DSP, controller and power), and an owner's teardown photos (details in
+[sources.md](sources.md)). There is no service manual.

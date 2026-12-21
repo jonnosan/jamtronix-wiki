@@ -1,0 +1,432 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TASCAM Studio Bridge: Undocumented MIDI · jamtronix wiki</title><meta name="description" content="TASCAM Studio Bridge: what the firmware accepts or sends beyond the documents">
+<link rel="canonical" href="https://wiki.jamtronix.com/studio-bridge/midi-undocumented/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "TASCAM Studio Bridge: Undocumented MIDI", "url": "https://wiki.jamtronix.com/studio-bridge/midi-undocumented/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "TASCAM Studio Bridge: what the firmware accepts or sends beyond the documents"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/tascam/">TASCAM</a> › <a href="/studio-bridge/">Studio Bridge</a> › Undocumented MIDI · last changed 17 Dec 2026 (4b19adc) · <a id="report" data-title="Studio Bridge Undocumented MIDI" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/studio-bridge/midi-undocumented.md">GitHub</a> · <a href="/studio-bridge/midi-undocumented/index.md">Markdown</a> · <a href="#pages">all Studio Bridge pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="studio-bridge-undocumented-control-usb-and-what-midi-doesnt-do">Studio Bridge: undocumented control (USB, and what MIDI doesn't do)</h1>
+<p>Nothing in TASCAM's documents describes a way to read or control the recorder from a computer except DAW control
+mode (where the unit is the controller). The firmware has one: a <strong>USB vendor channel</strong>, shared with the rest of
+TASCAM's mixer/recorder family. Its command set was first read from TASCAM's own host software, then read again —
+and settled — from the unit's <strong>de-substituted firmware image</strong> (the command task in <code>..\src\uquest\async_tsk.c</code>),
+so what each command <em>does</em> is now known, not just that it exists.</p>
+<blockquote>
+<p><strong>Hazard: this channel can freeze the unit.</strong> On 14 Dec 2026, after about 250 context probes (<code>61 &lt;block&gt; 62
+&lt;channel&gt; &lt;parameter as a flag&gt;</code>, see "Grammar") on top of about 150 sweep messages, the Studio Bridge hung
+completely: no answer on USB (the host could not even read the sample rate), the display frozen, the armed tracks'
+REC lights out and STOP lit. A power cycle brought it back completely normal; nothing was changed or damaged.</p>
+<p><strong>A single MIDI Start (FA) left its MIDI OUT a few seconds before the first USB error</strong>, with nobody touching the
+panel. So a unit entering this failure <strong>can start everything clocked from it</strong>. What triggered it at that moment
+is unknown: the last control message was one to three minutes earlier.</p>
+<p><strong>An immediate reply proves nothing</strong>: every probe pass ended with the identity query answering normally, and the
+freeze came a minute or two later. Probe this channel only with someone at the unit who can power it off, and with
+anything it could start switched off. The four read queries below were run many times over hours without trouble
+and are the known-safe set [measured 14 Dec 2026].</p>
+</blockquote>
+<h2 id="summary">Summary</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Find</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="X1" href="#X1">X1</a></td>
+<td>A <strong>USB vendor control channel</strong> on the ordinary USB cable, working alongside audio and MIDI with no kernel driver detached</td>
+<td><span class="t t-measured">measured</span> 14 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="X2" href="#X2">X2</a></td>
+<td>Its command dispatch is <strong>fully mapped from the firmware</strong>: every id either has a handler or is logged-and-ignored</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X3" href="#X3">X3</a></td>
+<td>The one useful control write is a <strong>virtual front-panel key press</strong> (<code>1C</code>): transport, MENU, ENTER, F1–F4 and the dial — proven on a unit</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="X4" href="#X4">X4</a></td>
+<td>Four reads answer: <strong>identity</strong> (<code>31</code>), <strong>sample rate</strong> (<code>18</code>), a <strong>per-channel level stream</strong> (<code>71</code>) and the <strong>24 tracks' record-arm state</strong> (<code>3B</code>)</td>
+<td><span class="t t-measured">measured</span> 14 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="X5" href="#X5">X5</a></td>
+<td>There is <strong>no record-arm setter</strong> and <strong>no key code for the track-REC, SHIFT or CLICK keys</strong>, so per-track arming over USB is impossible</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X6" href="#X6">X6</a></td>
+<td><code>3A</code> is a <strong>set-serial-number</strong> command, gated by a four-byte <code>TEAC</code> magic; it writes flash</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X7" href="#X7">X7</a></td>
+<td>Over MIDI the unit is <strong>transmit-only</strong> (clock/SPP/MTC/transport out); it acts on no received MIDI except LED/switch/display feedback in DAW control mode</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="messages">Messages</h2>
+<h3 id="the-transport">The transport</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Direction</th>
+<th>Setup packet</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="U1" href="#U1">U1</a></td>
+<td>OUT</td>
+<td><code>bmRequestType 0x40</code>, <code>bRequest 0x1D</code>, value 0, index 0</td>
+<td>send a command message (≤ 64 bytes)</td>
+</tr>
+<tr>
+<td><a class="rid" id="U2" href="#U2">U2</a></td>
+<td>IN</td>
+<td><code>bmRequestType 0xC0</code>, <code>bRequest 0x1E</code>, value 0, index 0, length 64</td>
+<td>read the unit's reply queue</td>
+</tr>
+</tbody>
+</table>
+<p>A message is a list of entries <code>[id][type][payload]</code> ended by <code>00 00</code>. Types: 0 end, 1 flag (no payload), 2 u8,
+3 u16 LE, 4 u32 LE, 5 blob (<code>[len][bytes]</code>). Replies carry entry <code>A1</code> = 1 when the unit is ready (TASCAM's app waits
+for it before each command) and <code>12</code> for debug text [code; measured].</p>
+<p><strong>The reply queue is a stream, not one answer per question.</strong> A long answer takes many <code>1E</code> reads; a sweep that asks
+the next question before draining the last answer credits the leftovers to the wrong id. Drain first [measured].</p>
+<h3 id="what-the-firmware-does-with-each-command">What the firmware does with each command</h3>
+<p>Read from the V1.01 image's command task (<code>async_tsk.c</code>), which dispatches on each entry's id [code]. The last
+column is what our unit (V1.00) did where it was tried.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>id</th>
+<th>What the firmware does</th>
+<th>On the unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="C1" href="#C1">C1</a></td>
+<td><code>18</code></td>
+<td>reply <code>18</code> = the sample rate</td>
+<td><strong>answers 48000</strong> [measured 14 Dec 2026]</td>
+</tr>
+<tr>
+<td><a class="rid" id="C2" href="#C2">C2</a></td>
+<td><code>1C</code></td>
+<td><strong>virtual key press</strong> (see below)</td>
+<td><strong>works</strong> [measured 15 Dec 2026]</td>
+</tr>
+<tr>
+<td><a class="rid" id="C3" href="#C3">C3</a></td>
+<td><code>1D</code></td>
+<td>nothing — the "key up" half is skipped</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a class="rid" id="C4" href="#C4">C4</a></td>
+<td><code>21</code>, <code>25</code>, <code>26</code></td>
+<td>firmware-update steps (write-start, data transfer) — <strong>never send</strong></td>
+<td>not sent</td>
+</tr>
+<tr>
+<td><a class="rid" id="C5" href="#C5">C5</a></td>
+<td><code>22</code>, <code>27</code></td>
+<td>reply flags for update status</td>
+<td>not sent</td>
+</tr>
+<tr>
+<td><a class="rid" id="C6" href="#C6">C6</a></td>
+<td><code>29</code></td>
+<td>writes a system-reset register and spins: <strong>reboots the unit</strong> — never send</td>
+<td>not sent</td>
+</tr>
+<tr>
+<td><a class="rid" id="C7" href="#C7">C7</a></td>
+<td><code>31</code></td>
+<td>identity reply (<code>32</code>–<code>37</code>: version, build, product name, date, time, signature)</td>
+<td><strong>answers</strong> [measured 14 Dec 2026]</td>
+</tr>
+<tr>
+<td><a class="rid" id="C8" href="#C8">C8</a></td>
+<td><code>38</code></td>
+<td>reply <code>39</code> = the serial-number string</td>
+<td><strong>answers</strong> [measured 14 Dec 2026]</td>
+</tr>
+<tr>
+<td><a class="rid" id="C9" href="#C9">C9</a></td>
+<td><code>3A</code></td>
+<td><strong>set serial number</strong> (below) — never send</td>
+<td>not sent</td>
+</tr>
+<tr>
+<td><a class="rid" id="C10" href="#C10">C10</a></td>
+<td><code>3B</code></td>
+<td>reply <code>3B</code> = the 24-byte record-arm blob; <strong>no setter exists</strong></td>
+<td><strong>answers</strong> [measured 14 Dec 2026]</td>
+</tr>
+<tr>
+<td><a class="rid" id="C11" href="#C11">C11</a></td>
+<td><code>71</code></td>
+<td>start the per-channel level stream</td>
+<td><strong>answers</strong> [measured 14 Dec 2026]</td>
+</tr>
+<tr>
+<td><a class="rid" id="C12" href="#C12">C12</a></td>
+<td>every other id</td>
+<td><strong>logged as unknown and ignored</strong> — so <code>13</code> (all LEDs), <code>14</code>/<code>15</code> (power save), <code>17</code>, <code>41</code>–<code>62</code> (the family's mixer commands) and <code>A2</code> do nothing in this firmware</td>
+<td>no reply [measured 14 Dec 2026]</td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-virtual-key-press-1c">The virtual key press (<code>1C</code>)</h3>
+<p>Command <code>1C</code> carries a u32 key code, which the firmware maps through a table to one internal key event posted to
+the UI [code]. So a computer can drive the front panel. The map (V1.01 code; the verified subset was tried on a
+V1.00 unit) [code; measured 15 Dec 2026]:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Key code</th>
+<th>Panel key</th>
+<th>Proven</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="P1" href="#P1">P1</a></td>
+<td>1</td>
+<td>MENU</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><a class="rid" id="P2" href="#P2">P2</a></td>
+<td>2</td>
+<td>ENTER</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><a class="rid" id="P3" href="#P3">P3</a></td>
+<td>6</td>
+<td>PLAY</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><a class="rid" id="P4" href="#P4">P4</a></td>
+<td>7</td>
+<td>STOP</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><a class="rid" id="P5" href="#P5">P5</a></td>
+<td>8</td>
+<td>locate to start (◀◀)</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><a class="rid" id="P6" href="#P6">P6</a></td>
+<td>9</td>
+<td>locate to end (▶▶)</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><a class="rid" id="P7" href="#P7">P7</a></td>
+<td>10</td>
+<td>REC</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><a class="rid" id="P8" href="#P8">P8</a></td>
+<td>11 / 12</td>
+<td>dial one step back / forward</td>
+<td>partly (the dial moved)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P9" href="#P9">P9</a></td>
+<td>26–29</td>
+<td>F1–F4</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><a class="rid" id="P10" href="#P10">P10</a></td>
+<td>0, 3–5, 13–25, and any code not above</td>
+<td>nothing (NONE), except code 98: it posts an event that only the recording screen and the Meter let through, and no handler was found that acts on it</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>What it cannot reach:</strong> the table has <strong>no code that produces a track-REC button, SHIFT or CLICK</strong>. Those keys
+exist in the panel scanner (the factory key test reads all 24 track-REC, 24 INPUT and 24 MON switches), but the
+<code>1C</code> table never emits them. Combined with there being no <code>3B</code> setter, <strong>per-track record-arming from a computer
+is not possible over this channel</strong> [code]. The ready-made remote-transport route is instead the footswitch jack.</p>
+<p><strong>Driving menus:</strong> because <code>1C</code> reaches MENU, ENTER, F-keys and the dial, a computer can navigate the menus, not
+just the transport: <a href="/studio-bridge/menu-map/">Menu map</a> has every page and the messages that lead there. It is open-loop,
+since the screen cannot be read back over this channel. <strong>DAW control mode can be left this way (F1, then F4) but
+probably not started</strong>: its last question acts when F4 is let go, and <code>1C</code> sends only a press [code; not tried].</p>
+<h3 id="3a-set-the-serial-number"><code>3A</code>: set the serial number</h3>
+<p>Command <code>3A</code> carries an 11-character string. The firmware requires the first four bytes to be the ASCII magic
+<strong><code>TEAC</code></strong>; the remaining seven become the unit's serial. It writes them into a 512-byte parameter block (header
+<code>TASCAM_M</code>, the serial at offset 0x28 — the same field the <code>38</code>→<code>39</code> read returns), recomputes the block's
+checksum and <strong>saves it to flash</strong>. A wrong length, a missing payload or the wrong magic each raise an assert and
+change nothing. <strong>Never send it</strong> — it overwrites the unit's stored serial and writes flash [code].</p>
+<h3 id="3b-record-arm-and-recording-state"><code>3B</code>: record-arm and recording state</h3>
+<p>A 24-byte blob, byte <em>n</em>−1 = track <em>n</em>, following each track's REC button [measured 14 Dec 2026]:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Value</th>
+<th>REC button</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="A1" href="#A1">A1</a></td>
+<td><code>00</code></td>
+<td>unlit</td>
+<td>not armed</td>
+</tr>
+<tr>
+<td><a class="rid" id="A2" href="#A2">A2</a></td>
+<td><code>02</code></td>
+<td>blinking</td>
+<td>armed, standby</td>
+</tr>
+<tr>
+<td><a class="rid" id="A3" href="#A3">A3</a></td>
+<td><code>01</code></td>
+<td>lit</td>
+<td>recording</td>
+</tr>
+</tbody>
+</table>
+<p>Steady across repeated reads. It does <strong>not</strong> show the transport: armed tracks stay <code>02</code> through play and stop.
+The firmware raises only a reply flag for <code>3B</code>; <strong>nothing else in the firmware touches the arm state over USB</strong>,
+so there is no way to set it [code].</p>
+<h3 id="71-the-per-channel-stream"><code>71</code>: the per-channel stream</h3>
+<p>One <code>71</code> query returns about 160 reads' worth of entries: <code>61 &lt;block&gt;</code>, then per channel <code>62 &lt;channel 1–24&gt;</code> and
+<code>72 &lt;value&gt;</code>, for four blocks [measured 14 Dec 2026]:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Block</th>
+<th>Holds</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="B1" href="#B1">B1</a></td>
+<td>4</td>
+<td><strong>level</strong>, a linear peak: dBFS = 20·log10(value / 32767)</td>
+<td>0–1 on quiet channels, 29 (−61 dBFS) on idle gear noise, ~11,000–14,000 (about −9 dBFS) with sound in the room</td>
+</tr>
+<tr>
+<td><a class="rid" id="B2" href="#B2">B2</a></td>
+<td>6</td>
+<td><strong>a level</strong>, in the same scale; probably the signal feeding the recorder and monitor (inferred)</td>
+<td>with a −30 dBFS tone played in on USB 21/22, both blocks read 1036 on 21 and 22; at rest they carry the levels of idle inputs. Measured 15 Dec 2026, one run</td>
+</tr>
+<tr>
+<td><a class="rid" id="B3" href="#B3">B3</a></td>
+<td>7</td>
+<td>the same; it read the same as block 6 each time</td>
+<td>the same</td>
+</tr>
+<tr>
+<td><a class="rid" id="B4" href="#B4">B4</a></td>
+<td>3</td>
+<td><strong>the computer (USB playback) level</strong></td>
+<td>the same tone read 1036 on 21 and 22, exactly −30 dBFS, and 0 elsewhere; all zeros when the computer plays nothing. Measured 15 Dec 2026</td>
+</tr>
+</tbody>
+</table>
+<p>24 channels = the 22 inputs plus the main mix L/R. TASCAM's app reads only block 4, for its meter bridge. The values
+are the <strong>peak since the last <code>71</code> read</strong> [measured 15 Dec 2026, one run]. Which tracks are armed: <code>3B</code>, above.</p>
+<h3 id="grammar">Grammar</h3>
+<p>Read from TASCAM's host library's channel setters [code]: a request sets a context, then names a parameter.</p>
+<pre><code>61 &lt;block&gt;   62 &lt;channel&gt;   &lt;parameter id&gt; [value]
+</code></pre>
+<p>The family's <strong>mixer</strong> commands (<code>41</code>–<code>62</code>: route, fader, pan, mute, EQ, compressor — digital faders on the Model
+12/16/24) ride this grammar. On the Studio Bridge the firmware <strong>logs and ignores them</strong> (C12): the Studio Bridge's
+mixer is analogue, so it has no such parameters [code]. <a href="https://github.com/torvalds/linux/blob/master/sound/usb/mixer_us16x08.c">The Linux kernel's TASCAM US-16x08 mixer driver</a> (2017,
+reverse-engineered from USB captures) documents the same channel and grammar for the US-16x08 independently
+[reported], which is where the parameter-id meanings come from.</p>
+<h3 id="teacs-control-sysex-ignored">TEAC's control SysEx (ignored)</h3>
+<p>TASCAM's Update Manager can wrap the same messages in SysEx (<code>F0 4E 50 23 00</code>, the message's bytes repacked 7 bits
+to a byte, <code>F7</code>) [code: Update Manager]. Sent to the Studio Bridge's DIN MIDI IN (proven to arrive — the unit
+forwards MIDI IN to USB cable 0, where it echoed) and on all four USB MIDI cables, the identity and record queries
+got <strong>no reply</strong> anywhere [measured 14 Dec 2026]. So <strong>USB is the only way into this channel</strong>; the DIN/USB MIDI
+ports do not carry it.</p>
+<h3 id="midi-is-transmit-only">MIDI is transmit-only</h3>
+<p>Over MIDI the Studio Bridge sends sync and transport from its own clock and never follows: no clock/SPP/MTC/MMC
+input, no CC or note handling [code; documented — see <a href="/studio-bridge/midi-documented/">Documented MIDI</a>]. The one receive
+path is <strong>DAW control mode</strong>, where per TASCAM's DAW manual it recognises MCU/HUI <strong>LED, switch and display
+feedback</strong> (lighting its buttons and updating its display from the DAW) — documented, not a hidden feature, and it
+still takes no transport or sync even then.</p>
+<h2 id="how-it-was-found">How it was found</h2>
+<p>The channel was read out of TASCAM's ModelMixer Settings Panel for Mac, which statically links TEAC's internal
+<code>usctl</code> factory-test library (its <code>ustest/usctl.c</code>, <code>usmsg.c</code>, <code>usbdevs.c</code> source paths remain in the binary);
+Ghidra decompiled every <code>usctl_*</code> function, and the Update Manager's build added the SysEx wrapping and the update
+steps. Each query was then tried on the unit over USB. Later the firmware image itself was de-substituted and
+disassembled, which gave the authoritative command handler, the <code>1C</code> key table, the <code>3A</code> serial write and the
+absence of any arm setter. No other public work on the Studio Bridge or the Model series was found (searched
+14 Dec 2026).</p>
+<h2 id="open-questions">Open questions</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
+<td>What, if anything, key code 98 does, and the dial codes 11/12 on the unit (one stepped unexpectedly)</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
+<td>The host→device USB-MIDI path in full (the manual: passed to DIN OUT, does not control the unit)</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
+<td>Building and testing the remote DAW ⇄ direct mode-switch macro on a unit</td>
+</tr>
+</tbody>
+</table><h2 id="pages">Studio Bridge pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/studio-bridge/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/studio-bridge/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>15 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><b>Undocumented MIDI</b></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/studio-bridge/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>15 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/studio-bridge/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/studio-bridge/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/studio-bridge/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/studio-bridge/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>16 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

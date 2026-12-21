@@ -1,0 +1,233 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roland TB-303: File formats · jamtronix wiki</title><meta name="description" content="Roland TB-303: files and data the device stores or exchanges">
+<link rel="canonical" href="https://wiki.jamtronix.com/tb-303/file-formats/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Roland TB-303: File formats", "url": "https://wiki.jamtronix.com/tb-303/file-formats/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "Roland TB-303: files and data the device stores or exchanges"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/roland/">Roland</a> › <a href="/tb-303/">TB-303</a> › File formats · last changed 17 Dec 2026 (8a9ff71) · <a id="report" data-title="TB-303 File formats" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tb-303/file-formats.md">GitHub</a> · <a href="/tb-303/file-formats/index.md">Markdown</a> · <a href="#pages">all TB-303 pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="roland-tb-303-file-and-filesystem-formats">Roland TB-303: file and filesystem formats</h1>
+<p>The TB-303 has no MIDI, no removable media and no data port, so its stored data never travels anywhere: its
+"file format" is the layout of its <strong>battery-backed pattern/track memory</strong>, as the program reads and writes it.
+The firmware image is in <a href="/tb-303/boot-and-firmware/">Boot and firmware</a>. "emulated (MAME 0.289)" is explained in the
+<a href="/tb-303/">README</a>.</p>
+<h2 id="storage">Storage</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Medium</th>
+<th>Holds</th>
+<th>Reached by</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="S1" href="#S1">S1</a></td>
+<td>battery RAM: <strong>three</strong> µPD444C 1024×4 static CMOS SRAMs = <strong>3072 nibbles</strong>, battery-backed</td>
+<td>the patterns and the track/pattern-group chains</td>
+<td>the panel only; at the factory, the hidden service loader (<a href="/tb-303/midi-undocumented/">Undocumented MIDI</a> L1–L6)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-reported">reported</span> (MAME); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S2" href="#S2">S2</a></td>
+<td>tape, cartridge, MIDI, any data port</td>
+<td><strong>none</strong></td>
+<td>—</td>
+<td><span class="t t-code">code</span> (no such routine); <span class="t t-reported">reported</span> (MAME)</td>
+</tr>
+</tbody>
+</table>
+<p>The SRAMs sit on the CPU's ports, not on a bus: an address is a chip number (port E bits 2,3 → the 4556) plus
+A9–A0, and each cell is one nibble (<a href="/tb-303/hardware/">Hardware</a>). The reset does not clear this memory, so patterns
+persist across power-off.</p>
+<h2 id="formats">Formats</h2>
+<p>Read from the code (<code>sub_010</code>, <code>sub_00C</code>, <code>$400</code>, <code>sub_676</code>, <code>sub_689</code>, <code>$473</code>–<code>$4A0</code>); the address
+decode agrees with the Service Notes' diagram. There is no filesystem: the pointers address a flat 3072-nibble space.</p>
+<h3 id="the-address">The address</h3>
+<p>The 3072 nibbles form a 12-bit space:</p>
+<pre><code>address = chip&lt;&lt;10 | PE.b1&lt;&lt;9 | PE.b0&lt;&lt;8 | PF&lt;&lt;4 | PD
+</code></pre>
+<p>with chip = 0 for IC5, 1 for IC3, 2 for IC4 (port E bits 2–3 hold 1, 2, 3; 0 selects none), i.e. PD = A0–A3, PF = A4–A7, port E bits 0/1 = A8/A9, and port E bits 2/3 → the 4556 → one of IC5/IC3/IC4. The
+address is <strong>never held in latches</strong> between accesses: the ROM re-drives D/F/E from internal-RAM pointers before
+every access. (<span class="t t-code">code</span>; <span class="t t-documented">documented</span>)</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Detail</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="A1" href="#A1">A1</a></td>
+<td>PLAY pointer</td>
+<td>RAM <code>$2C</code> = step (A0–3), <code>$2D</code> = pattern (A4–6) with bit 3 = section B (A8), <code>$25</code> = group (port E): the running read cursor</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A2" href="#A2">A2</a></td>
+<td>Track-bar pointer</td>
+<td>RAM <code>$14</code> = bar &amp; 15 (A0–3), <code>$15</code> = track (A4–6), <code>$13</code> = bar &gt;&gt; 4 (port E)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A3" href="#A3">A3</a></td>
+<td>Read</td>
+<td><code>sub_010</code>: output the address (<code>OP 0</code>), then input the nibble on port C (<code>IP</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A4" href="#A4">A4</a></td>
+<td>Write</td>
+<td><code>sub_00C</code> (output the data to port C) + <code>$400</code> (the /WE pulse on port I bit 0, then clear the port E chip-select)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="where-things-are">Where things are</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>What</th>
+<th>Address</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="A5" href="#A5">A5</a></td>
+<td>Pattern step (IC3: groups I–II, IC4: III–IV)</td>
+<td><code>0x400 + group × 0x200 + section B × 0x100 + pattern × 16 + step</code>, all counted from 0; the flags at + <code>0x80</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A6" href="#A6">A6</a></td>
+<td>Track bar (IC5)</td>
+<td>bar &gt;&gt; 4 in A8–A9, track in A4–A6, bar &amp; 15 in A0–A3: bits 0–2 the pattern, bit 3 section B; the transpose, 0–12, at + <code>0x80</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A7" href="#A7">A7</a></td>
+<td>Last bar, repeat point (IC5)</td>
+<td>low nibble at <code>0x370 + track</code>, <code>0x378 + track</code>; high nibble at + <code>0x80</code>; bars counted from 0</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A8" href="#A8">A8</a></td>
+<td>Pitch work area (IC5)</td>
+<td>48 notes, filled downwards: <code>0x27F</code>–<code>0x270</code>, <code>0x17F</code>–<code>0x170</code>, <code>0x07F</code>–<code>0x070</code>; flags at + <code>0x80</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-step">The step</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Detail</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="T1" href="#T1">T1</a></td>
+<td>Two planes</td>
+<td>a step is <strong>two nibbles at one low address</strong>, in two planes selected by <strong>port F bit 3 (A7)</strong>. <code>sub_676</code> reads the A7 = 1 nibble into W and the A7 = 0 nibble into ACC</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T2" href="#T2">T2</a></td>
+<td>Rest marker</td>
+<td>a value of <strong>15 (<code>F</code>)</strong> marks a <strong>rest / empty step</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T3" href="#T3">T3</a></td>
+<td>The two planes</td>
+<td>the <strong>A7 = 0</strong> plane is the note, 0–12 = C to C' (15 = rest; 13 and 14 are markers, L3); the <strong>A7 = 1</strong> plane is the flags: bit 0 DOWN, 1 UP, 2 ACCENT, 3 SLIDE</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T4" href="#T4">T4</a></td>
+<td>Note vs rest</td>
+<td>the step reader signals note-vs-rest to its caller by a <strong>return-and-skip</strong>: <code>RTS</code> skips the caller's rest branch when a real note is present</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T5" href="#T5">T5</a></td>
+<td>Stored contents</td>
+<td>the Service Notes name a step's contents as <strong>Pitch, Value</strong> (gate/time), <strong>Accent</strong> and <strong>Slide</strong>, which matches the two planes</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="step-advance-and-length">Step advance and length</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Detail</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="L1" href="#L1">L1</a></td>
+<td>Advance</td>
+<td><code>sub_689</code>: increment RAM <code>$2C</code> (the step), carry into RAM <code>$2D</code> (the block/pattern)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L2" href="#L2">L2</a></td>
+<td>Shadow swap</td>
+<td>a shadow-pointer swap (RAM <code>$2C</code>–<code>$2F</code> ↔ <code>$3C</code>–<code>$3F</code>) saves the read cursor around edits</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L3" href="#L3">L3</a></td>
+<td>Markers</td>
+<td><strong>14</strong> in the step after the last one ends a pattern shorter than 16 steps. <strong>13</strong> in step 16 marks a pattern in triplets (8 clocks a step instead of 6) and ends one of 15 steps</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L4" href="#L4">L4</a></td>
+<td>Timing phase</td>
+<td>RAM <code>$36</code> counts clocks 0–5 and <code>$35</code> sixteenths 0–7, for the metronome and the flashing LEDs; a pattern's length is its marker (L3), a track's is its last-bar mark (A7)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="key-internal-ram-cells">Key internal-RAM cells</h3>
+<p>The internal-RAM cells that back the store are listed in <a href="/tb-303/hardware/">Hardware</a> (N1–N14): the key/switch snapshot, the
+pitch, note and flag cells, the LED rows, the STATUS reading (<code>$1B</code>), the scan-slot counter (<code>$1C</code>), the bar number's digits,
+and the pattern and track pointers.</p><h2 id="pages">TB-303 pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/tb-303/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/tb-303/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/tb-303/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/tb-303/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/tb-303/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><b>File formats</b></td><td>files and data the device stores or exchanges</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/tb-303/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/tb-303/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>17 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

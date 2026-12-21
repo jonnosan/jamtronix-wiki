@@ -1,0 +1,57 @@
+# Yamaha QY70: hardware
+
+No schematic was held. The CPU and memory map are read from the Ver 1.10 main-CPU ROM; the chip list and the
+bus/port roles are corroborated by a [reported service-manual parts list](http://sandsoftwaresound.net/yamaha-qy-70-anatomy/) and by [MAME's port map](https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymqy70.cpp) (both built from
+the service manual). **No unit has been examined.**
+
+## Specifications
+
+| ID | Item | Value | Tag |
+|---|---|---|---|
+| H1 | Main CPU | Hitachi **HD6413002FP16 = H8/3002** (H8/300H core, 24-bit advanced mode), **10.0 MHz**; drives the panel, LCD, MIDI and sequencer; runs Hitachi's **HI8-3H** real-time kernel (the image carries the string `HI8-3H V2.1 (c) Hitachi, Ltd. 1995.`) | reported ([service manual, via Drongowski](http://sandsoftwaresound.net/yamaha-qy-70-anatomy/)); code (clock agrees with the serial divisor and the on-chip I/O layout; kernel string read) |
+| H2 | Sub CPU | a second **HD6413002FP16 (H8/3002) at 12.0 MHz**, with its own 8 Mbit ROM and SRAM; it drives the tone generator and is spoken to by the main CPU over a handshaking port. Its firmware is a separate ROM, not studied here | reported ([service manual, via Drongowski](http://sandsoftwaresound.net/yamaha-qy-70-anatomy/)) |
+| H3 | Tone generator | Yamaha **SWP00** (`TC203C060AF-001`, 33.8688 MHz) — the same AWM2 + effects engine family as the MU50 — with an 18-bit NEC DAC | reported ([service manual, via Drongowski](http://sandsoftwaresound.net/yamaha-qy-70-anatomy/)) |
+| H4 | Polyphony / parts | 32-note polyphony; 16-part XG multi-timbral; 519 normal voices and 20 drum kits (from the voice tables in ROM and the XG set) | documented; code (voice/kit name tables in ROM) |
+| H5 | Memory | 2 MB main mask ROM; 128 KB + 32 KB external SRAM; 32 Mbit wave ROM; H8/3002 on-chip RAM/I-O (see the map) | code; reported ([service manual, via Drongowski](http://sandsoftwaresound.net/yamaha-qy-70-anatomy/)) |
+| H6 | Power / backup | runs on six AA cells or a PA-3C adaptor; a **CR2032** backup cell holds user memory (the firmware warns when it is low) | reported ([service manual, via Drongowski](http://sandsoftwaresound.net/yamaha-qy-70-anatomy/)); code (the warning string) |
+
+## Chips
+
+| ID | Part | Role | Address / bus | Tag |
+|---|---|---|---|---|
+| C1 | HD6413002FP16 (H8/3002), 10 MHz | main CPU (this ROM): panel, LCD, MIDI, sequencer | on-chip I/O at `0xFFF000`–`0xFFFFFF` | reported ([service manual, via Drongowski](http://sandsoftwaresound.net/yamaha-qy-70-anatomy/)); code |
+| C2 | HD6413002FP16 (H8/3002), 12 MHz | sub CPU: tone-generator controller | reached through the sub-CPU port at `0x400000` | reported ([service manual, via Drongowski](http://sandsoftwaresound.net/yamaha-qy-70-anatomy/)) |
+| C3 | Yamaha SWP00 (`TC203C060AF-001`), 33.8688 MHz | AWM2 tone generator + effects, driven by the sub CPU | — | reported ([service manual, via Drongowski](http://sandsoftwaresound.net/yamaha-qy-70-anatomy/)) |
+| C4 | main mask ROM `XT34410` (`341MV030`), 2 MB / 16 Mbit | main-CPU program + XG voice/drum-kit name tables + sequencer/arranger data | `0x000000`–`0x1FFFFF` | code |
+| C5 | sub-CPU ROM `XT650A0`, 8 Mbit | sub-CPU firmware (not available to read) | sub-CPU bus | reported ([service manual, via Drongowski](http://sandsoftwaresound.net/yamaha-qy-70-anatomy/)) |
+| C6 | wave ROM `XT346A00`, 32 Mbit | the SWP00's PCM samples — **not** in the 2 MB main image | SWP00 bus | reported ([service manual, via Drongowski](http://sandsoftwaresound.net/yamaha-qy-70-anatomy/)) |
+| C7 | SRAM `HM628128`, 128 KB | user songs / patterns / phrases | `0x200000`–`0x21FFFF` | code; reported ([service manual, via Drongowski](http://sandsoftwaresound.net/yamaha-qy-70-anatomy/)) |
+| C8 | SRAM `M5M5256`, 32 KB | work area and saved settings (battery-backed) | `0x600000`–`0x607FFF` | code |
+| C9 | Toshiba **T6963C** graphic LCD controller | the display | `0x440000` / `0x440001` | code (access pattern); reported (part from [service manual, via Drongowski](http://sandsoftwaresound.net/yamaha-qy-70-anatomy/) / [MAME](https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymqy70.cpp)) |
+
+## Memory map
+
+The main CPU's map, found by reading the Ver 1.10 program and cross-checked against [MAME's port map](https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymqy70.cpp) (which was
+written from the service manual).
+
+| ID | Range or address | Contents | Tag |
+|---|---|---|---|
+| A1 | `0x000000`–`0x1FFFFF` | the 2 MB main mask ROM (`XT34410`). Program roughly `0x000100`–`0x0D6000`; above that the XG voice/drum-kit name tables and the sequencer/arranger data. (PCM lives in the wave ROM, not here) | code |
+| A2 | `0x200000`–`0x21FFFF` | external SRAM, 128 KB: user songs / patterns / phrases. Cleared and re-initialised at boot when the RAM magic is absent | code; reported ([service manual, via Drongowski](http://sandsoftwaresound.net/yamaha-qy-70-anatomy/)) |
+| A3 | `0x400000` | **sub-CPU port**: the main CPU polls port B (`0xFFFFD6`) for the sub-CPU's ready (SBSY) line, then writes a command/data byte here — the path to the sub CPU, and so to the SWP00 | code (access); role reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymqy70.cpp) / [service manual, via Drongowski](http://sandsoftwaresound.net/yamaha-qy-70-anatomy/)) |
+| A4 | `0x440000` / `0x440001` | **T6963C graphic LCD**: a byte is written to `0x440000` after waiting for `0x440001` bits 0–1 = `11` (the T6963C STA0/STA1 ready flags) | code (access); part reported |
+| A5 | `0x480000` | **front-panel key-matrix read latch** (8 rows). Columns are strobed active-low on port A (DDR `0xFFFFD1`, data `0xFFFFD3`); the rows read back here | code; reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymqy70.cpp)) |
+| A6 | `0x600000`–`0x607FFF` | external SRAM, 32 KB (battery-backed): work area and saved settings. Holds the init magic `0x51593758` = ASCII **"QY7X"** at `0x604404`; a valid magic means user memory survived power-off. The test-entry flag (see the undocumented MIDI notes) sits here at `0x600ee1` | code |
+| A7 | `0xFFF000`–`0xFFFFFF` | H8/3002 on-chip RAM and I/O: ports, two serial channels (SCI0/SCI1), timers, A/D, DMA, interrupt controller | code; reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymqy70.cpp)) |
+
+The A/D converter is used for inputs, not audio: channel 0 reads the main-battery voltage, channel 2 reads the
+**HOST SELECT** switch position, and channel 4 reads the backup-battery voltage [reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymqy70.cpp) / [service manual, via Drongowski](http://sandsoftwaresound.net/yamaha-qy-70-anatomy/))].
+
+MIDI OUT and one MIDI IN path are on the main CPU's serial channel SCI0; the other MIDI IN path and the TO HOST
+port are on SCI1. DIN MIDI is 31250 baud (SCI0's rate divisor is fixed at that); SCI1's divisor is one of two
+values — 31250 or roughly 38400 — chosen by the HOST SELECT position [code; port routing reported].
+
+## Sources
+
+No schematic held. The chip list is reported from [Paul Drongowski's service-manual write-up](http://sandsoftwaresound.net/yamaha-qy-70-anatomy/); the port roles are
+cross-checked against [MAME's QY70 driver](https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymqy70.cpp). Details in [sources.md](sources.md).

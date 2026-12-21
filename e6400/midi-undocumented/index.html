@@ -1,0 +1,908 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-mu Systems E6400 (EIV Classic family): Undocumented MIDI · jamtronix wiki</title><meta name="description" content="E-mu Systems E6400 (EIV Classic family): what the firmware accepts or sends beyond the documents">
+<link rel="canonical" href="https://wiki.jamtronix.com/e6400/midi-undocumented/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "E-mu Systems E6400 (EIV Classic family): Undocumented MIDI", "url": "https://wiki.jamtronix.com/e6400/midi-undocumented/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-19", "description": "E-mu Systems E6400 (EIV Classic family): what the firmware accepts or sends beyond the documents"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/e-mu-systems/">E-mu Systems</a> › <a href="/e6400/">E6400 (EIV Classic family)</a> › Undocumented MIDI · last changed 19 Dec 2026 (cb6e773) · <a id="report" data-title="E6400 (EIV Classic family) Undocumented MIDI" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/e6400/midi-undocumented.md">GitHub</a> · <a href="/e6400/midi-undocumented/index.md">Markdown</a> · <a href="#pages">all E6400 (EIV Classic family) pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="e6400-undocumented-midi">E6400: undocumented MIDI</h1>
+<p>Everything EOS 4.62 accepts or sends over MIDI that E-mu's EOS documents don't describe. Firmware addresses are
+for EOS 4.62 (Classic). The E-mu manufacturer ID is <code>18</code>; <code>dd</code> is the unit's device ID.</p>
+<h2 id="summary">Summary</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Find</th>
+<th>What it gives you</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="X1" href="#X1">X1</a></td>
+<td><strong>Remote front panel</strong> ("PEPtalk"), E-mu product <code>7F</code> (<code>F0 18 7F dd ss cc …</code>). Session, keys, wheel, screen and LED read were public before this page (see below)</td>
+<td>press any button, turn the wheel, read the screen, read/set LEDs, lock out the local panel, show messages: the whole UI from a computer</td>
+<td><span class="t t-measured">measured</span> 11–14 Dec 2026 (main commands); <span class="t t-code">code</span> (the rest)</td>
+</tr>
+<tr>
+<td><a class="rid" id="X2" href="#X2">X2</a></td>
+<td><strong>Remote disk</strong> commands <code>05</code>, <code>06</code>, <code>07</code> under product <code>21</code></td>
+<td>list drives/folders/banks/items; load a bank, preset, sample or sequence; save the RAM bank; audition from disk</td>
+<td><span class="t t-code">code</span> (also in 4.10a)</td>
+</tr>
+<tr>
+<td><a class="rid" id="X3" href="#X3">X3</a></td>
+<td>Screen read in the editor command space (<code>55 00 00 04</code>)</td>
+<td>the LCD as 10 messages, with a settable pause</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X4" href="#X4">X4</a></td>
+<td>Open-loop preset dump (<code>55 0F</code>) and a fifth dump subcommand (<code>55 0D 05</code>)</td>
+<td>preset dumps over a one-way cable</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X5" href="#X5">X5</a></td>
+<td><code>55 77</code></td>
+<td>re-selects the current sequence when stopped</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X6" href="#X6">X6</a></td>
+<td>Product <code>21</code> commands <code>00</code>–<code>03</code></td>
+<td>three empty hooks and a level setting</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X7" href="#X7">X7</a></td>
+<td>MIDI over SCSI (SMDI <code>0200</code>, E-mu <code>F202</code>)</td>
+<td>all of the above from a SCSI host</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X8" href="#X8">X8</a></td>
+<td><strong>Sent</strong> on preset select for each external MIDI link: CC 7, CC 10 and controllers A–D</td>
+<td>an external module's level, pan and controllers set from the preset</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>With X1 and the documented editor protocol, stock EOS 4.62 can be operated entirely from a computer: every screen
+can be read and every button pressed. Anything the documented SysEx can't reach (arming a track, sequencer setup
+pages, naming, sampling) can be done by stepping through the screens.</p>
+<h2 id="messages">Messages</h2>
+<h3 id="remote-front-panel-product-7f-f0-18-7f-dd-ss-cc--f7">Remote front panel: product <code>7F</code> (<code>F0 18 7F dd ss cc … F7</code>)</h3>
+<p>E-mu called this protocol <strong>PEPtalk</strong> and described it in a 1996 document that has not been published
+[reported: <a href="https://github.com/lentferj/eosed">lentferj/eosed</a>]. None of E-mu's public EOS documents covers it.
+<a href="https://www.emu.tools/#/e-remote">Ray Bellis</a> has since reverse-engineered and extended that document against EOS
+firmware (his updated <em>SMDIPepTalk</em>, W14 in <a href="/e6400/sources/">Sources</a>); the fuller decode of the graphics commands
+(P5, <a href="#graphics-commands-30">below</a>) is from it. Its everyday commands were worked out from traffic before this
+page, mostly on Ultra units:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Earlier public work</th>
+<th>What it covers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="E1" href="#E1">E1</a></td>
+<td><a href="https://midimachines.wordpress.com/2016/04/30/arduino-midi-and-sampler-ultra-series/">midimachines, "Talking SysEx with E-MU Ultra" (2016)</a></td>
+<td>the session open (<code>10</code>) and its <code>7F 11 00 08</code> reply, close, and key press/release messages, captured between an Ultra and a Windows program called E-remote</td>
+</tr>
+<tr>
+<td><a class="rid" id="E2" href="#E2">E2</a></td>
+<td><a href="https://www.emu.tools/#/e-remote">Ray Bellis's e-remote on emu.tools</a></td>
+<td>a browser front panel over Web MIDI: session open and close, key and rotary events, LED read, full and run-length-coded screen reads (<code>10</code>, <code>11</code>, <code>40</code>, <code>43</code>, <code>50</code>–<code>52</code>, <code>60</code>/<code>61</code>, <code>7F</code> status)</td>
+</tr>
+<tr>
+<td><a class="rid" id="E3" href="#E3">E3</a></td>
+<td><a href="https://github.com/chrispurusha/EmuUtility">chrispurusha/EmuUtility</a></td>
+<td>a macOS front-panel app (GPL-3.0): session, keys, rotary events, full and delta screen reads; notes from an E5000</td>
+</tr>
+<tr>
+<td><a class="rid" id="E4" href="#E4">E4</a></td>
+<td><a href="https://github.com/lentferj/eosed">lentferj/eosed</a></td>
+<td>a terminal editor whose front-panel mode drives keys, wheel and the 240×64 screen (full and delta reads), reverse-engineered on an E4XT Ultra (EOS 4.70); the key map and screen captures are in the repo</td>
+</tr>
+</tbody>
+</table>
+<p>The E-mu Proteus 2000 family's published SysEx specification has a related remote-control set (open and close
+session <code>10</code>/<code>11</code>, button, rotary and LED events) under its own product ID and framing [documented: W6 in
+<a href="/e6400/sources/">Sources</a>]. The tables below come from reading the 4.62 receive handler, so they also list the
+commands those clients don't use.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Rule</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="R1" href="#R1">R1</a></td>
+<td>Accepted only when <code>dd</code> is the unit's own device ID (<strong>not</strong> <code>7F</code>)</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R2" href="#R2">R2</a></td>
+<td><code>ss</code> is any byte; the unit echoes it in its replies, which have the form <code>F0 18 7F ss dd …</code></td>
+<td><span class="t t-code">code</span> (0xF1DD5E); <span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R3" href="#R3">R3</a></td>
+<td>Until a session is open, only <code>10</code> and <code>14</code> are accepted (a screen request before <code>10</code> or after <code>11</code> gets no reply)</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 14 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="R4" href="#R4">R4</a></td>
+<td>Handler 0xAEC6A queues the message; 0xAEE88 runs it; registered at boot from 0xAEC40</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th><code>cc</code> and arguments</th>
+<th>Function</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="P1" href="#P1">P1</a></td>
+<td><code>00 ch note</code></td>
+<td>note off, straight to the voice allocator</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P2" href="#P2">P2</a></td>
+<td><code>01 ch note vel</code></td>
+<td>note on, straight to the voice allocator</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P3" href="#P3">P3</a></td>
+<td><code>10</code></td>
+<td><strong>open a session</strong>: turns on the panel mirror (below) and sets a flow-control window of 0x400 bytes. Replies at once <code>F0 18 7F ss dd 7F 11 00 08 F7</code>, in 8–40 ms</td>
+<td><span class="t t-measured">measured</span> 11 and 14 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="P4" href="#P4">P4</a></td>
+<td><code>11</code></td>
+<td>close the session</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P5" href="#P5">P5</a></td>
+<td><code>30 …</code></td>
+<td><strong>draw on the LCD</strong> (E-mu's "Graphics Command"): a stream of canvas drawing operations — a 14-bit sub-command then 14-bit arguments, most starting with a canvas ID — run by EOS's own canvas code. The sub-command set is detailed <a href="#graphics-commands-30">below</a>. <strong>Confirmed on our unit</strong>: a filled or outlined rectangle drawn on canvas 1 appears on the live 240×64 screen and reads back through the <code>51</code> dump</td>
+<td><span class="t t-code">code</span>; decode <a href="/e6400/sources/">Ray Bellis, W14</a>; <span class="t t-measured">measured</span> 19 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="P6" href="#P6">P6</a></td>
+<td><strong><code>40 kL kH p</code></strong></td>
+<td><strong>press (p = 1) or release (p = 0) front-panel key k</strong> (14-bit, codes in the table below). Press then release is a real button press; there is no auto-repeat. Nothing is sent back for remote presses</td>
+<td><span class="t t-measured">measured</span> 11 Dec 2026 (Master, soft keys, EXIT, cursors, Inc/Dec, and many more since)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P7" href="#P7">P7</a></td>
+<td><code>41 00 00 dL dH</code></td>
+<td>turn the <strong>data wheel</strong> by d (only the low 8 bits, signed, are used)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P8" href="#P8">P8</a></td>
+<td><code>41 01 00 vL vH</code></td>
+<td>set a 14-bit level (also reachable as <code>F0 18 21 dd 03</code>); probably the volume setting</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P9" href="#P9">P9</a></td>
+<td><code>42 n f</code></td>
+<td>front-panel <strong>LED</strong> bit n of the LED latch: <strong>f = 0 sets the bit, f = 1 clears it</strong> (<code>f = 2</code> is inert; which bit value lights the LED is not checked). <a href="/e6400/sources/">Ray Bellis's doc (W14)</a> models <code>42</code> instead as <code>&lt;led-id&gt; &lt;Off/On/Flash&gt;</code>, but reading the latch back with <code>60</code> shows plain set/clear on our unit</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 19 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="P10" href="#P10">P10</a></td>
+<td><code>43 c vL vH</code></td>
+<td>post a <strong>data-entry event</strong> with code c and a signed 14-bit value (c = 1 is the data wheel)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P11" href="#P11">P11</a></td>
+<td><strong><code>51</code></strong></td>
+<td><strong>screen dump</strong>. Reply <code>F0 18 7F ss dd 50 01 01 xL xH yL yH wL wH hL hH &lt;bitmap&gt; F7</code>, 2,212 bytes: x 0, y 0, w 240, h 64 as 14-bit LSB-first pairs, then the 240×64 bitmap as a stream of <strong>7 bits per byte, MSB first, row by row</strong>, 1 = dark pixel. Complete 0.73–0.75 s after the request on an idle unit (MIDI speed)</td>
+<td><span class="t t-measured">measured</span> 11 and 14 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="P12" href="#P12">P12</a></td>
+<td><code>52</code></td>
+<td>compressed screen dump: same header; the bitmap as run lengths of alternating colour (<code>FF</code> = run continues) or the raw bitmap if that is smaller, 7-in-8 packed. A busy screen doesn't compress (2,212 bytes, 0.90 s)</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 14 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="P13" href="#P13">P13</a></td>
+<td><code>60</code></td>
+<td>read the LEDs: reply <code>… 61 lL lH F7</code></td>
+<td><span class="t t-measured">measured</span> 11 and 14 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="P14" href="#P14">P14</a></td>
+<td><code>62</code></td>
+<td>read the level: reply <code>… 63 vL vH F7</code></td>
+<td><span class="t t-measured">measured</span> 14 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="P15" href="#P15">P15</a></td>
+<td><code>7F 00</code> / <code>7F 01</code></td>
+<td>toggle the panel's <strong>input-event forwarding</strong> flag (<code>0xF023D6</code> on our 4.63 build; reads <code>01</code> after <code>7F 00</code>, <code>00</code> after <code>7F 01</code>). <a href="/e6400/sources/">Ray Bellis's doc (W14)</a> describes it as forwarding the unit's own key/wheel events back to the remote (the panel mirror, Q1/Q2); the mirror with keys pressed <em>on the unit</em> is still unobserved (Q9)</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 19 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="P16" href="#P16">P16</a></td>
+<td><code>7F 09 v n ms</code></td>
+<td>repeat a data-wheel step n times, ms apart. v: bits 4–5 = step size 0–3, bit 6 = direction (set = up)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P17" href="#P17">P17</a></td>
+<td><code>7F 0B &lt;text&gt;</code></td>
+<td>show a <strong>message box</strong> with the text (&lt; 128 characters)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P18" href="#P18">P18</a></td>
+<td><code>7F 0C</code></td>
+<td>close the message box</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P19" href="#P19">P19</a></td>
+<td><code>7F 10 &lt;6 labels&gt;</code></td>
+<td>draw custom <strong>soft-key labels</strong>: six labels, up to 32 characters each as 14-bit pairs, in the six 40-pixel boxes along the bottom of the screen</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>What the unit sends while a session is open</strong> [code]:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Message</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
+<td><code>F0 18 7F ss dd 40 kL kH p F7</code></td>
+<td>every key press and release <strong>on the unit's own panel</strong> (the panel mirror)</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
+<td><code>F0 18 7F ss dd 43 class vL vH F7</code></td>
+<td>every wheel or other UI event on the unit</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
+<td><code>F0 18 7F ss dd 7F 11 nL nH F7</code></td>
+<td>flow control: the unit sums <code>(message length + 2)</code> over received messages and sends this once the total passes 512, with <code>n</code> = the accumulated count, then resets (measured <code>n</code> = 518). The mechanism is detailed in <a href="/e6400/sources/">Ray Bellis's doc (W14)</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Front-panel key codes</strong> (rack model; from the key table at 0xDDB2A and the Panel Test names) [code; the mode keys,
+soft keys, ENTER, EXIT, cursors and Inc/Dec measured 11–14 Dec 2026]:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Code</th>
+<th>Button</th>
+<th>ID</th>
+<th>Code</th>
+<th>Button</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="K1" href="#K1">K1</a></td>
+<td>88</td>
+<td>Preset Manage</td>
+<td>K11</td>
+<td>98, 100, 102, 104, 106, 108</td>
+<td>F1–F6</td>
+</tr>
+<tr>
+<td><a class="rid" id="K2" href="#K2">K2</a></td>
+<td>89</td>
+<td>Sample Manage</td>
+<td>K12</td>
+<td>105 / 107</td>
+<td>Previous / Next Page</td>
+</tr>
+<tr>
+<td><a class="rid" id="K3" href="#K3">K3</a></td>
+<td>90</td>
+<td>Preset Edit</td>
+<td>K13</td>
+<td>109</td>
+<td>ENTER</td>
+</tr>
+<tr>
+<td><a class="rid" id="K4" href="#K4">K4</a></td>
+<td>91</td>
+<td>Sample Edit</td>
+<td>K14</td>
+<td>110 / 111 / 112 / 113</td>
+<td>cursor up / left / right / down</td>
+</tr>
+<tr>
+<td><a class="rid" id="K5" href="#K5">K5</a></td>
+<td>92</td>
+<td>Master</td>
+<td>K15</td>
+<td>114 / 115</td>
+<td>Decrement / Increment</td>
+</tr>
+<tr>
+<td><a class="rid" id="K6" href="#K6">K6</a></td>
+<td>93</td>
+<td>Disk</td>
+<td>K16</td>
+<td>116–124, 126</td>
+<td>keypad 1–9, 0</td>
+</tr>
+<tr>
+<td><a class="rid" id="K7" href="#K7">K7</a></td>
+<td>94</td>
+<td>EXIT</td>
+<td>K17</td>
+<td>125 / 127</td>
+<td>keypad − / .</td>
+</tr>
+<tr>
+<td><a class="rid" id="K8" href="#K8">K8</a></td>
+<td>95 / 96 / 99</td>
+<td>Assignable Keys 1–3</td>
+<td>K18</td>
+<td>81–87, 97, 103</td>
+<td>unused</td>
+</tr>
+<tr>
+<td><a class="rid" id="K9" href="#K9">K9</a></td>
+<td>101</td>
+<td>Audition</td>
+<td>K19</td>
+<td>below 81</td>
+<td><strong>never send</strong>: keyboard note codes on keyboard models; the table is indexed with code − 81</td>
+</tr>
+</tbody>
+</table>
+<p>The buttons are read by E-mu's keyboard scanner chip as key numbers 80–127 of a keyboard matrix (see
+<a href="/e6400/hardware/">Hardware</a>). Transport, Sequencer and Controls/FX events exist for the keyboard models but have no
+button on the rack [code].</p>
+<h4 id="graphics-commands-30">Graphics commands (<code>30</code>)</h4>
+<p>The <code>30</code> command is a general drawing interface to EOS's own canvas code: <code>F0 18 7F dd ss 30 &lt;sub-command&gt; &lt;args…&gt;
+F7</code>, where the sub-command and every argument are 14-bit, LSB first. The sub-command set below is from
+<a href="/e6400/sources/">Ray Bellis's updated <em>SMDIPepTalk</em></a> (W14), reverse-engineered against EOS firmware; the rows marked
+<em>confirmed</em> were checked on our own unit (EOS 4.63) by drawing and reading the result back with the <code>51</code> screen dump.</p>
+<p>Most sub-commands take a leading <strong>canvas ID</strong>; shape commands then take a <strong>mode</strong> (0 = erase with the background
+pattern, 1 = outline with the pen pattern, 2 = fill with the fill pattern) and coordinates. A separate
+<strong>compositing mode</strong> (copy, OR, invert, XOR, AND) and the three 8-byte fill/pen/background patterns can be set first.</p>
+<table>
+<thead>
+<tr>
+<th>Sub</th>
+<th>Draws</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>02</code></td>
+<td>box around the canvas rectangle</td>
+<td>Ray's doc (W14)</td>
+</tr>
+<tr>
+<td><code>03</code></td>
+<td>rectangle (mode, xmin, ymin, xmax, ymax)</td>
+<td><strong>confirmed</strong> (fill and outline)</td>
+</tr>
+<tr>
+<td><code>04</code></td>
+<td>line (mode, x0, y0, x1, y1)</td>
+<td>Ray's doc (W14)</td>
+</tr>
+<tr>
+<td><code>05</code></td>
+<td>ellipse (mode, cx, cy, w, h)</td>
+<td>Ray's doc (W14)</td>
+</tr>
+<tr>
+<td><code>06</code></td>
+<td>pixel line (packed 1-bit-per-pixel data)</td>
+<td>Ray's doc (W14)</td>
+</tr>
+<tr>
+<td><code>07</code> / <code>16</code></td>
+<td>32×32 / 16×16 bitmap (inline, or a firmware bitmap by index)</td>
+<td><strong>confirmed</strong> (inline)</td>
+</tr>
+<tr>
+<td><code>08</code> / <code>09</code> / <code>0A</code></td>
+<td>set the fill / pen / background pattern (8-byte tile)</td>
+<td>Ray's doc (W14)</td>
+</tr>
+<tr>
+<td><code>0B</code></td>
+<td>set the canvas font</td>
+<td>Ray's doc (W14)</td>
+</tr>
+<tr>
+<td><code>0C</code></td>
+<td>draw a string (canvas, x, y, text)</td>
+<td><strong>confirmed</strong> — with the default font; setting font 0 (<code>0B</code>) blanks it</td>
+</tr>
+<tr>
+<td><code>0D</code></td>
+<td>word-wrapped string in a rectangle (alignment, compositing override)</td>
+<td>Ray's doc (W14)</td>
+</tr>
+<tr>
+<td><code>0E</code></td>
+<td>set the compositing mode</td>
+<td>Ray's doc (W14)</td>
+</tr>
+<tr>
+<td><code>0F</code></td>
+<td>delete a canvas</td>
+<td>Ray's doc (W14)</td>
+</tr>
+<tr>
+<td><code>10</code></td>
+<td>lock / unlock a screen for update (screen 1–3)</td>
+<td>Ray's doc (W14); <strong>optional</strong> for a single draw on our unit</td>
+</tr>
+<tr>
+<td><code>11</code></td>
+<td>create a canvas (screen, canvas ID, rectangle)</td>
+<td>Ray's doc (W14)</td>
+</tr>
+<tr>
+<td><code>12</code></td>
+<td>set the canvas clip rectangle</td>
+<td>Ray's doc (W14)</td>
+</tr>
+<tr>
+<td><code>13</code></td>
+<td>rounded rectangle (mode, rectangle, corner radii)</td>
+<td>Ray's doc (W14)</td>
+</tr>
+<tr>
+<td><code>17</code> / <code>18</code></td>
+<td>define a 32×32 / 16×16 user bitmap</td>
+<td>Ray's doc (W14)</td>
+</tr>
+</tbody>
+</table>
+<p>On our unit the visible 240×64 screen is <strong>canvas 1</strong>: a fill drawn there appears and reads back, while the same
+draw on canvas 0, canvas 2–4 or a freshly created canvas changed nothing. A scribble stays until a screen change
+repaints the whole LCD (a cursor key only repaints the region it touches). Confirmed on our unit: rectangles (fill
+and outline), the string (<code>0C</code>, with the default font — setting font 0 blanks it), and the 16×16 and 32×32 bitmaps;
+the lock/unlock (<code>10</code>) is not needed for a single draw. Not yet checked: the <code>17</code>/<code>18</code> user-bitmap definitions, and
+whether <code>30</code> behaves the same on stock EOS 4.62 (ours ran 4.63).</p>
+<h3 id="remote-disk-product-21-commands-0507-f0-18-21-dd-cc-sub-">Remote disk: product <code>21</code>, commands <code>05</code>–<code>07</code> (<code>F0 18 21 dd cc sub …</code>)</h3>
+<p>Fields after the subcommand: drive <code>d</code> (0–8, <code>7F</code> = current), then 14-bit LSB-first folder <code>f</code>, bank <code>b</code>, item <code>i</code>
+and destination <code>t</code>. Queued like the editor messages; registered at boot (0xAE38A) and dispatched by 0xADF48 [code].</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Message</th>
+<th>Function</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="L1" href="#L1">L1</a></td>
+<td><code>05 00</code></td>
+<td>list drives</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L2" href="#L2">L2</a></td>
+<td><code>05 01 d</code></td>
+<td>list the drive's folders</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L3" href="#L3">L3</a></td>
+<td><code>05 02 d fL fH</code></td>
+<td>list the folder's banks</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L4" href="#L4">L4</a></td>
+<td><code>05 03</code> / <code>04</code> / <code>05 d fL fH bL bH</code></td>
+<td>list that bank's presets / samples / sequences</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L5" href="#L5">L5</a></td>
+<td><code>05 06 d fL fH bL bH</code></td>
+<td>presets, samples and sequences together</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L6" href="#L6">L6</a></td>
+<td><code>05 07 d</code></td>
+<td>the whole drive: its name, every folder, every bank in each, in one reply</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L7" href="#L7">L7</a></td>
+<td><code>06 01 d fL fH bL bH</code></td>
+<td><strong>load a bank</strong> (the same call as Magic Load)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L8" href="#L8">L8</a></td>
+<td><code>06 02 d f f b b iL iH tL tH</code></td>
+<td>load preset i from that bank into t (−1 = default)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L9" href="#L9">L9</a></td>
+<td><code>06 03 …</code> / <code>06 04 …</code></td>
+<td>load a sample / a sequence (same layout)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L10" href="#L10">L10</a></td>
+<td><code>06 11 d fL fH bL bH</code></td>
+<td><strong>save the RAM bank</strong> to that drive, folder and bank number (the same save as the panel's)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L11" href="#L11">L11</a></td>
+<td><code>06 12</code> / <code>13</code> / <code>14 d f f b b iL iH</code></td>
+<td>save one preset / sample / sequence as a bank</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L12" href="#L12">L12</a></td>
+<td><code>07 01 d f f b b iL iH t</code></td>
+<td><strong>audition</strong> a preset (t = 0) or a sample from disk, until stopped</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L13" href="#L13">L13</a></td>
+<td><code>07 02</code></td>
+<td>does nothing</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>Replies [code]:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Reply</th>
+<th>Form</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="L14" href="#L14">L14</a></td>
+<td>list</td>
+<td><code>F0 18 21 dd 12 tt</code>, then entries <code>09 L n n n 20 &lt;16-character name&gt;</code> (L = a type letter, D/F/B/P/S…; nnn = three ASCII digits; samples above 999 use x or y), then <code>F7</code></td>
+</tr>
+<tr>
+<td><a class="rid" id="L15" href="#L15">L15</a></td>
+<td>error</td>
+<td><code>F0 18 21 dd 11 ee F7</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="other-product-21-commands-outside-the-editor-set-f0-18-21-dd-cc-">Other product-<code>21</code> commands outside the editor set (<code>F0 18 21 dd cc …</code>)</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Message</th>
+<th>Function</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="H1" href="#H1">H1</a></td>
+<td><code>00 kk</code> / <code>01 kk</code></td>
+<td>reach an <strong>empty</strong> function (0x10FCA4) with (0xC3 or 0xC0, kk): a stubbed button hook, superseded by product <code>7F</code>. <a href="/e6400/eos-4.63/">EOS 4.63</a> hooks it (G4)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H2" href="#H2">H2</a></td>
+<td><code>02 vL vH</code></td>
+<td>reaches an empty function (0x10A16E) with a 14-bit value. <a href="/e6400/eos-4.63/">EOS 4.63</a> hooks it (G5)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H3" href="#H3">H3</a></td>
+<td><code>03 vL vH</code></td>
+<td>sets a 14-bit level, the same as P8 (probably master volume)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="editor-protocol-extras-f0-18-21-dd-55-">Editor-protocol extras (<code>F0 18 21 dd 55 …</code>)</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Message</th>
+<th>Function</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="N1" href="#N1">N1</a></td>
+<td><code>55 00 xx 04</code></td>
+<td><strong>screen read</strong>: the unit sends the 240×64 bitmap (1,920 bytes, 7-in-8 packed) as 10 messages <code>55 00 00 03 nn …</code>. A Proteus 2000-family "LCD Screen Dump" does the same with different bytes</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N2" href="#N2">N2</a></td>
+<td><code>55 00 xx 05 vL vH</code> / <code>55 00 xx 06</code></td>
+<td>set / read the pause between N1's 10 messages, in ms (0–47, clamped; 47 at power-on). The read replies <code>55 00 00 05 vL vH</code>. A full read takes about 1.2 s at 47, 0.8 s at 0</td>
+<td><span class="t t-code">code</span> (0xF045FE)</td>
+</tr>
+<tr>
+<td><a class="rid" id="N3" href="#N3">N3</a></td>
+<td><code>55 00 xx 03 …</code></td>
+<td>screen data (the reply form; ignored when received)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N4" href="#N4">N4</a></td>
+<td><code>55 0D 05</code></td>
+<td>a fifth preset-dump subcommand; resets the dump state</td>
+<td><span class="t t-code">code</span> (0xF1C3C)</td>
+</tr>
+<tr>
+<td><a class="rid" id="N5" href="#N5">N5</a></td>
+<td><code>55 0F …</code></td>
+<td><strong>the preset dump receiver without handshakes</strong>: no ACK/NAK replies for the old format (for a one-way cable). The new format always replies. The Proteus 2000 family documents open-loop dumps</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N6" href="#N6">N6</a></td>
+<td><code>55 77</code></td>
+<td>re-selects the current sequence when the sequencer is stopped (purpose unclear)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="sysex-over-scsi-smdi">SysEx over SCSI (SMDI)</h3>
+<p>EOS is an SMDI target only: it never starts a SCSI conversation with anything but a disk. A host on the bus sends
+SCSI SEND/RECEIVE carrying an <code>SMDI</code> header, a message ID and a 3-byte length (entry 0xB1AA2, table at 0x139FE0)
+[code; untried].</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>SMDI message</th>
+<th>Handler</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="S1" href="#S1">S1</a></td>
+<td><code>0000</code> Master Identify</td>
+<td>0xB0D46</td>
+<td>replies Slave Identify</td>
+</tr>
+<tr>
+<td><a class="rid" id="S2" href="#S2">S2</a></td>
+<td><code>0103</code>, <code>0105</code>, <code>0110</code>, <code>0120</code>, <code>0121</code>, <code>0122</code></td>
+<td>0xAFAE6</td>
+<td>sample transfer state machine (next packet, abort, data packet, header request, header, begin)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S3" href="#S3">S3</a></td>
+<td><code>0123</code></td>
+<td>0xB0D9A</td>
+<td>send a sample to the host</td>
+</tr>
+<tr>
+<td><a class="rid" id="S4" href="#S4">S4</a></td>
+<td><code>0124</code>, <code>0125</code></td>
+<td>0xB0EFC, 0xB10CE</td>
+<td>receive a sample</td>
+</tr>
+<tr>
+<td><a class="rid" id="S5" href="#S5">S5</a></td>
+<td><strong><code>0200</code> MIDI message</strong></td>
+<td>0xB1464</td>
+<td>up to 512 bytes of raw MIDI fed into the MIDI input ring as if from a port; E-mu <code>18 7F</code> and <code>18 21</code> SysEx gets the unit's own device ID patched in. So notes, CCs and every message in these files work over SCSI</td>
+</tr>
+<tr>
+<td><a class="rid" id="S6" href="#S6">S6</a></td>
+<td><code>F200</code>, <code>F204</code></td>
+<td>0xB158E, 0xB1A04</td>
+<td>E-mu extensions (not decoded)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S7" href="#S7">S7</a></td>
+<td><strong><code>F202</code></strong></td>
+<td>0xB16B8</td>
+<td>E-mu SysEx over SCSI <strong>with the replies returned over SCSI</strong> (explicit cases for Identity and the panel's <code>51</code>, <code>60</code>, <code>62</code>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sent-on-preset-select-external-links">Sent on preset select: external links</h3>
+<p>The manual says a MIDI (external) link sends a program change on its channel when the preset is selected, and that
+its fades scale the MIDI volume it sends [documented, W2]. The preset-select code (0xFAB4A) also sends, for every
+external link (a link element whose +0x19 holds its MIDI channel; <a href="/e6400/file-formats/">File formats</a>, L7), <strong>CC 7,
+CC 10 and the preset's initial values of controllers A–D</strong> (P7 there). A controller mapped to 0x20 or 0x21 goes out
+as pitch bend or channel pressure instead of a CC [code; untried].</p>
+<h2 id="how-it-was-found">How it was found</h2>
+<p>The 4.62 image was loaded into Ghidra as 68020 code at 0x10000 (7,056 functions after analysis). The MIDI parser's
+SysEx path leads to a dispatcher (0x111BAE) that takes <code>F0 18 21 dd …</code> and a table of handlers registered at boot
+by command byte; following every registration found the <code>05</code>–<code>07</code> and <code>55</code> handlers. A second registration, for E-mu
+product <code>7F</code>, leads to the panel handler. Each command's bytes were read from its comparison, not guessed.</p>
+<p>The panel protocol was then tried on a unit over MIDI (11 Dec 2026): a session opened with exactly the predicted
+reply, and key presses, screen dumps and LED reads worked. A survey on 14 Dec 2026 timed every reply.</p>
+<p>The command bytes agree with <a href="https://www.emu.tools/#/e-remote">Ray Bellis's e-remote</a> (its command table, read from the page's code), and the screen format with <a href="https://github.com/lentferj/eosed">lentferj/eosed</a>'s (240×64, seven bits per byte).</p>
+<p><strong>It is almost certainly E-mu's EOS Link protocol</strong> [inferred]. EOS Link (shipped October 1999) was Mac/PC
+software that showed the sampler's front panel and operated it over SCSI, for any E4 with EOS 4.01 or later
+[reported: <a href="https://sonicstate.com/news/1999/10/26/e-mu-ships-eos-link-software/">Sonicstate, 26 Oct 1999</a>]. The SCSI path above carries exactly this SysEx with its replies, and 4.62 also
+accepts it over MIDI. A compiled-out graphics stream in the drawing code (a queue at 0x37334 feeding three empty
+stubs, 0xB37DC/E4/EC) looks like the sending half of P5, removed from release builds [code; inferred].</p>
+<h3 id="practical-notes-from-driving-a-unit-this-way">Practical notes from driving a unit this way</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Note</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="T1" href="#T1">T1</a></td>
+<td><strong>A screen reply waits for the redraw.</strong> After a key that changes the page, a <code>51</code> reply arrives 1.5 s (Master), 1.9 s (a soft key opening a settings page) or 2.4 s (EXIT) after the key, whenever it was requested; six or seven page changes 0.3 s apart delay it 3–6 s. A cursor key costs nothing</td>
+<td><span class="t t-measured">measured</span> 14 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="T2" href="#T2">T2</a></td>
+<td><strong>A reader that gives up early goes one screen behind</strong>: the late reply is taken for the next request's. Wait 8 s, drain the port, and read until two dumps agree</td>
+<td><span class="t t-measured">measured</span> 14 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="T3" href="#T3">T3</a></td>
+<td>A request sent while the unit is busy (a screen change, a drive scan, a take being processed) can go unanswered: retry</td>
+<td><span class="t t-measured">measured</span> 11 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="T4" href="#T4">T4</a></td>
+<td>Pause 0.25–0.4 s between key presses that change pages; 0.12 s is enough for Inc/Dec on one field</td>
+<td><span class="t t-measured">measured</span> 11 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="T5" href="#T5">T5</a></td>
+<td>Values stop at their ends, so "Decrement many times, then Increment n times" sets a list field to its n-th value from anywhere</td>
+<td><span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T6" href="#T6">T6</a></td>
+<td><strong>While sampling is armed or recording, no remote command runs</strong>: the arm loop polls only the local panel (and a PC keyboard), and the queue waits. A take armed on a threshold that never triggers locks remote control out until a sound arrives or EXIT is pressed on the unit; keys sent meanwhile run afterwards</td>
+<td><span class="t t-measured">measured</span> 11 Dec 2026; <span class="t t-code">code</span> (0x11FF10, 0x11FF68)</td>
+</tr>
+<tr>
+<td><a class="rid" id="T7" href="#T7">T7</a></td>
+<td>How a take ends: armed → recording when either input passes the threshold (Force starts at once); F1, F6, ENTER or EXIT cancel an armed take; F1, F5, F6, ENTER or EXIT stop a recording and keep it; otherwise it stops when Length runs out. Nothing ends a take on silence, and MIDI can't stop it, so <strong>Length decides when an automated take ends</strong></td>
+<td><span class="t t-code">code</span> (state 0xF06C6E, loop 0x1202EA)</td>
+</tr>
+<tr>
+<td><a class="rid" id="T8" href="#T8">T8</a></td>
+<td><strong>Don't ask an armed unit for its screen</strong>: a screen request while armed made takes start about 165 ms early or not end on time</td>
+<td><span class="t t-measured">measured</span> 12 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="T9" href="#T9">T9</a></td>
+<td>Placing a take: the "Place" option needs the target preset to exist; it adds a voice with one zone. In the placement mode stored as −1 the key range comes from <strong>the last MIDI note-on received</strong> (stepping on if it repeats the previous take's key), so a synth played over MIDI is placed on its own key</td>
+<td><span class="t t-code">code</span> (0x6B17C, 0x1295DA)</td>
+</tr>
+<tr>
+<td><a class="rid" id="T10" href="#T10">T10</a></td>
+<td>New Sample takes the current sample's number if that slot is empty, otherwise the lowest free number 1–999</td>
+<td><span class="t t-code">code</span> (0x12022C)</td>
+</tr>
+<tr>
+<td><a class="rid" id="T11" href="#T11">T11</a></td>
+<td><strong>A running diagnostics test also locks remote control out</strong>: the tests run outside the main loop that takes SysEx from its queue. A remote can enter the password and start a test, but not leave it</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 12 Dec 2026 (RAM test); untested for the others</td>
+</tr>
+<tr>
+<td><a class="rid" id="T12" href="#T12">T12</a></td>
+<td>Read the soft-key labels from the screen before each F key: the same key differs by row, and some of them erase. The EOS 4.0 manual's text gives wrong F numbers in places; its screen pictures agree with the code. See <a href="/e6400/menu-map/">Menu map</a></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="open-questions">Open questions</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Q4" href="#Q4">Q4</a></td>
+<td>The <code>30</code> user-bitmap definitions (<code>17</code>/<code>18</code>), not yet drawn on our unit, and whether <code>30</code> behaves the same on stock EOS 4.62 (confirmed on 4.63)</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q5" href="#Q5">Q5</a></td>
+<td>Which LED each P9 bit drives, and whether 0 or 1 lights it</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q6" href="#Q6">Q6</a></td>
+<td>What P8/H3's level is (master volume is the likely answer)</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q7" href="#Q7">Q7</a></td>
+<td>The remote disk commands (X2) and the SCSI path (X7) have not been tried on a unit</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q8" href="#Q8">Q8</a></td>
+<td>What <code>55 77</code> and <code>55 0D 05</code> are for</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q9" href="#Q9">Q9</a></td>
+<td>The panel mirror (Q1, Q2) with keys pressed on the unit has not been observed</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q10" href="#Q10">Q10</a></td>
+<td>The SMDI extensions <code>F200</code> and <code>F204</code></td>
+</tr>
+</tbody>
+</table><h2 id="pages">E6400 (EIV Classic family) pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/e6400/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/e6400/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><b>Undocumented MIDI</b></td><td>what the firmware accepts or sends beyond the documents</td><td>19 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/e6400/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/e6400/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/e6400/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>16 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/e6400/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/e6400/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>19 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/e6400/eos-4.63/">EOS 4.63: a patched Classic EOS with a SysEx monitor</a></td><td>a page of its own</td><td>17 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

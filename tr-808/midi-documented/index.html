@@ -1,0 +1,305 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roland TR-808: Documented MIDI · jamtronix wiki</title><meta name="description" content="Roland TR-808: the maker&#x27;s MIDI documents restated, and where the unit differs">
+<link rel="canonical" href="https://wiki.jamtronix.com/tr-808/midi-documented/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Roland TR-808: Documented MIDI", "url": "https://wiki.jamtronix.com/tr-808/midi-documented/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "Roland TR-808: the maker's MIDI documents restated, and where the unit differs"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/roland/">Roland</a> › <a href="/tr-808/">TR-808</a> › Documented MIDI · last changed 17 Dec 2026 (545cce2) · <a id="report" data-title="TR-808 Documented MIDI" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tr-808/midi-documented.md">GitHub</a> · <a href="/tr-808/midi-documented/index.md">Markdown</a> · <a href="#pages">all TR-808 pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="roland-tr-808-documented-midi-implementation">Roland TR-808: documented MIDI implementation</h1>
+<p><strong>None: the TR-808 has no MIDI.</strong> It predates MIDI; the stock unit has no MIDI circuit and its program has no
+serial routine (documented: no MIDI in the service notes' circuits or the owner's manual's specifications; code).
+This file restates instead what Roland documents for the 808's external control: the <strong>DIN SYNC</strong> socket, the two
+pedal jacks and the three trigger outputs, then where the program differs from those documents.</p>
+<p>Page references: <strong>OM p.N</strong> is a PDF page of the owner's manual scan, <strong>SN p.N</strong> a page of the service notes (both
+linked in <a href="/tr-808/sources/">Sources</a>). "inferred (emulator run)" is explained in the <a href="/tr-808/">README</a>.</p>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>TR-808 Owner's Manual (Roland; 42-page scan): connections and sync on OM p.8–9, specifications on OM p.24.</li>
+<li>TR-808 Service Notes (Roland, first edition June 1981; scan with the 1983 and 1986 reprint marks): the DIN
+  wiring on the main-board schematic, SN p.8; tempo and sync circuits, SN p.5; trigger-out specification, SN p.1.</li>
+</ul>
+<p>Facts are paraphrased, not quoted. Details in <a href="/tr-808/sources/">Sources</a>.</p>
+<h2 id="conventions">Conventions</h2>
+<p>None: the TR-808 has no MIDI, so there are no header bytes, IDs or checksums. The conventions of its sync
+interface instead:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="C1" href="#C1">C1</a></td>
+<td>Connector</td>
+<td>one 5-pin DIN socket, <strong>SYNC</strong>, with a rear switch choosing INPUT or OUTPUT. In INPUT the 808's own tempo and start/stop circuits are replaced by the socket's signals; the switch must be at OUTPUT for the 808 to run on its own</td>
+<td><span class="t t-documented">documented</span> (SN p.5, p.8; OM p.9)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C2" href="#C2">C2</a></td>
+<td>Clock rate</td>
+<td>TEMPO CLOCK at <strong>24 pulses per quarter note</strong></td>
+<td><span class="t t-documented">documented</span> (SN p.5, p.14)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C3" href="#C3">C3</a></td>
+<td>Tempo range (own oscillator)</td>
+<td>40–300 BPM, analogue oscillator with a fine control; 8.33 ms clock period at 300 BPM</td>
+<td><span class="t t-documented">documented</span> (SN p.5, p.14; OM p.24)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C4" href="#C4">C4</a></td>
+<td>Pedal jacks</td>
+<td>two 1/4-inch pedal-switch jacks, for remote START/STOP and FILL IN (the TAP function)</td>
+<td><span class="t t-documented">documented</span> (OM p.9)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C5" href="#C5">C5</a></td>
+<td>Trigger outs</td>
+<td>three jacks, CB, CP (MA) and AC: <strong>+15 V, 20 ms</strong> pulses, 1 kΩ, following the programmed CB, CP and AC rows</td>
+<td><span class="t t-documented">documented</span> (SN p.1; OM p.9, p.24)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C6" href="#C6">C6</a></td>
+<td>Multi outs</td>
+<td>plugging a voice's individual output removes that voice from the mix</td>
+<td><span class="t t-documented">documented</span> (OM p.8)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="messages">Messages</h2>
+<p>None: the TR-808 has no MIDI. The signals on the DIN SYNC socket take their place:</p>
+<h3 id="din-sync-pins">DIN SYNC pins</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>DIN pin</th>
+<th>Signal</th>
+<th>In the owner's manual</th>
+<th>In the service notes</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="D1" href="#D1">D1</a></td>
+<td>1</td>
+<td>START/STOP</td>
+<td>yes</td>
+<td>yes</td>
+<td><span class="t t-documented">documented</span> (OM p.24; SN p.8)</td>
+</tr>
+<tr>
+<td><a class="rid" id="D2" href="#D2">D2</a></td>
+<td>2</td>
+<td>ground</td>
+<td>yes</td>
+<td>yes (through R21)</td>
+<td><span class="t t-documented">documented</span> (OM p.24; SN p.8)</td>
+</tr>
+<tr>
+<td><a class="rid" id="D3" href="#D3">D3</a></td>
+<td>3</td>
+<td>TEMPO CLOCK, 24 per quarter note</td>
+<td>yes</td>
+<td>yes</td>
+<td><span class="t t-documented">documented</span> (OM p.24; SN p.8)</td>
+</tr>
+<tr>
+<td><a class="rid" id="D4" href="#D4">D4</a></td>
+<td>4</td>
+<td>RESET &amp; START</td>
+<td><strong>no</strong></td>
+<td>yes</td>
+<td><span class="t t-documented">documented</span> (SN p.8)</td>
+</tr>
+<tr>
+<td><a class="rid" id="D5" href="#D5">D5</a></td>
+<td>5</td>
+<td>FILL IN (the same line as the TAP button and the FILL IN pedal)</td>
+<td><strong>no</strong></td>
+<td>yes</td>
+<td><span class="t t-documented">documented</span> (SN p.8, as we read the drawn crossing of pins 4 and 5; the <span class="t t-code">code</span> fits, see X1)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="trigger-outputs">Trigger outputs</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Jack</th>
+<th>Follows</th>
+<th>Pulse</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="T1" href="#T1">T1</a></td>
+<td>CB</td>
+<td>the cowbell row</td>
+<td>+15 V, 20 ms</td>
+<td><span class="t t-documented">documented</span> (SN p.1; OM p.9)</td>
+</tr>
+<tr>
+<td><a class="rid" id="T2" href="#T2">T2</a></td>
+<td>CP (MA)</td>
+<td>the hand-clap row</td>
+<td>+15 V, 20 ms</td>
+<td><span class="t t-documented">documented</span> (SN p.1; OM p.9)</td>
+</tr>
+<tr>
+<td><a class="rid" id="T3" href="#T3">T3</a></td>
+<td>AC</td>
+<td>the accent row</td>
+<td>+15 V, 20 ms</td>
+<td><span class="t t-documented">documented</span> (SN p.1; OM p.9)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="midi-retrofits-not-rolands">MIDI retrofits (not Roland's)</h3>
+<p>For comparison only; none is part of a stock 808, and none was examined here.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Product</th>
+<th>What it does</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="R1" href="#R1">R1</a></td>
+<td><a href="https://kentonuk.com/product/roland-tr-808-midi-retrofit-kit/">Kenton TR-808 MIDI retrofit</a> (<a href="https://kentonuk.com/wp-content/uploads/2025/06/TR882000-20250619.pdf">instructions</a>)</td>
+<td>a board in the base: notes in and out (default channel 10), MIDI clock and Start/Stop in (clock needs PRE SCALE 3), the decoded clock also put on the DIN socket</td>
+<td><span class="t t-reported">reported</span> (<a href="https://kentonuk.com/product/roland-tr-808-midi-retrofit-kit/">Kenton</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="R2" href="#R2">R2</a></td>
+<td><a href="https://github.com/bjornlustic/SuperOS-808">bjornlustic/SuperOS-808</a></td>
+<td>an AT90USB1286 board in the uPD650C socket: new firmware with GM-map MIDI, clock master/slave, a SysEx editor; a "combined" build emulates the owner's own -085 program. Ships no Roland image</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/bjornlustic/SuperOS-808">bjornlustic/SuperOS-808</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="R3" href="#R3">R3</a></td>
+<td><a href="https://tubbutec.de/tr-8oh8/">Tubbutec TR-8oh8</a></td>
+<td>replacement CPU: MIDI through the DIN socket or the pedal jacks, extra sounds from partial triggering</td>
+<td><span class="t t-reported">reported</span> (<a href="https://tubbutec.de/tr-8oh8/">Tubbutec</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="R4" href="#R4">R4</a></td>
+<td><a href="https://github.com/sunflowr/recpu">sunflowr/recpu</a> (RE-CPU)</td>
+<td>a replacement for the D650C (TB-303, TR-606, TR-808) running an emulator of the original program, which the user uploads as SysEx</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/sunflowr/recpu">sunflowr/recpu</a>)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="where-the-unit-differs-from-the-documents">Where the unit differs from the documents</h2>
+<p>What the program does with the documented signals, read from the code; nothing here was checked on a real unit.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>What the program does</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="X1" href="#X1">X1</a></td>
+<td>Which line is which</td>
+<td>the four signals reach the CPU on port A while no panel column is driven: PA0 = START/STOP (pin 1), PA1 = TAP/FILL IN (pin 5), PA2 = RESET &amp; START (pin 4), PA3 = TEMPO CLOCK (pin 3). The interrupt turns PA1 into the fill request, which matches pin 5 = FILL IN. <a href="https://github.com/bjornlustic/SuperOS-808">bjornlustic/SuperOS-808</a>'s <code>controls.h</code> puts FILL IN on bit 2 instead; a meter on CPU pins 34 and 35 would settle it</td>
+<td><span class="t t-documented">documented</span> (SN p.8, our reading); <span class="t t-code">code</span>; the other assignment <span class="t t-reported">reported</span> (<a href="https://github.com/bjornlustic/SuperOS-808">bjornlustic/SuperOS-808</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="X2" href="#X2">X2</a></td>
+<td>Pin 4, RESET &amp; START</td>
+<td><strong>level-sensitive measure reset</strong>: while it is high and the 808 is running, the clock, step and measure counters are held at 0, so step 1 replays; it also zeroes the auto-fill count; ignored while stopped (<code>0x15B</code>–<code>0x166</code>)</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (emulator run)</td>
+</tr>
+<tr>
+<td><a class="rid" id="X3" href="#X3">X3</a></td>
+<td>Pin 1, START/STOP</td>
+<td>read as a level: low sends the main loop to the stop handler (<code>0x158</code>). <strong>START needs no edge</strong>: the first clock edge seen with START/STOP high plays step 1 (or the armed intro). STOP (<code>0x2F7</code>–<code>0x338</code>) runs once, writes the track length if recording, and resets the counters</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X4" href="#X4">X4</a></td>
+<td>First step after START</td>
+<td>the service notes say the tempo oscillator pauses for 9 ms on START (SN p.5), so with the internal clock the first step comes about 9 ms plus the trigger delay (X6) after START</td>
+<td><span class="t t-documented">documented</span> (SN p.5); timing <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X5" href="#X5">X5</a></td>
+<td>Pin 3, TEMPO CLOCK</td>
+<td>rising edges counted (sub_004 keeps the last level in flag F0). The line is sampled once per 1.9 ms interrupt, so <strong>a pulse shorter than the sampling gap can be missed, and two edges between samples count once</strong></td>
+<td><span class="t t-code">code</span> (<code>0x042</code>, sub_004); the consequence <span class="t t-inferred">inferred</span>, not run</td>
+</tr>
+<tr>
+<td><a class="rid" id="X6" href="#X6">X6</a></td>
+<td>Clock to trigger</td>
+<td>one high sample after a low one starts a step; from that sample to the trigger pulse the work is fixed, about 140–150 machine cycles (mostly three RAM reads), 1.10–1.22 ms on the model. From the clock edge at the CPU pin: minimum about 1.1–1.3 ms, maximum about 3.0–3.1 ms, mean about 2.1 ms, at 40–300 BPM. There is <strong>one sample, not two</strong></td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (emulator run)</td>
+</tr>
+<tr>
+<td><a class="rid" id="X7" href="#X7">X7</a></td>
+<td><a href="https://tubbutec.de/blog/tr-808-timing-groove-and-jitter/">Tubbutec's timing article</a></td>
+<td>reports the 808 sampling the clock twice, with 2.9 ms latency and 1.9 ms jitter. The code has a single sample. The two fit if their 2.9 ms is the worst case (our maximum is about 3.0–3.1 ms), or if the real machine cycle is slower than the 8 µs assumed here; the second reading rests on the service notes' interrupt timings, which fit no single cycle time, so it is weak. A scope on DIN pin 3 against CPU pin 32 would settle it</td>
+<td><span class="t t-reported">reported</span> (<a href="https://tubbutec.de/blog/tr-808-timing-groove-and-jitter/">Tubbutec</a>); <span class="t t-code">code</span>; <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X8" href="#X8">X8</a></td>
+<td>Pin 5, FILL IN / TAP</td>
+<td>the interrupt sets the fill request whenever the line is high. While stopped, each press toggles the intro flag; in the write modes it is the real-time TAP (sub_700)</td>
+<td><span class="t t-code">code</span> (<code>0x043</code>, <code>0x13F</code>–<code>0x14A</code>, sub_700)</td>
+</tr>
+<tr>
+<td><a class="rid" id="X9" href="#X9">X9</a></td>
+<td><strong>The trigger line pulses only while running</strong></td>
+<td>the service notes say the CPU's common trigger runs regardless of START/STOP and of the pattern (SN p.3). In the code every trigger site (<code>0x6B8</code>, <code>0x440</code>) sits behind the START/STOP checks (<code>0x158</code>, <code>0x3CA</code>): a pulse every step while running, empty or not, and none while stopped. On the model, no trigger in 2 s stopped, in any mode</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (emulator run); contradicts SN p.3</td>
+</tr>
+<tr>
+<td><a class="rid" id="X10" href="#X10">X10</a></td>
+<td>Trigger outs while stopped</td>
+<td>follows from X9: the CB, CP and AC jacks fire only while the sequencer runs</td>
+<td><span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X11" href="#X11">X11</a></td>
+<td>TAP in beat 1</td>
+<td>the owner's manual says a fill comes at the end of the measure in which TAP was pressed (OM p.14). The program applies a pending fill at its first-beat check, so a TAP in beat 1 starts the fill at beat 2 of the same measure</td>
+<td><span class="t t-code">code</span> (<code>0x1B2</code>–<code>0x1CF</code>); <span class="t t-inferred">inferred</span> (emulator run)</td>
+</tr>
+</tbody>
+</table><h2 id="pages">TR-808 pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/tr-808/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><b>Documented MIDI</b></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/tr-808/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/tr-808/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/tr-808/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/tr-808/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/tr-808/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/tr-808/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>17 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

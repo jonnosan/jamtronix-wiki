@@ -1,0 +1,400 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alesis SR18: Hardware · jamtronix wiki</title><meta name="description" content="Alesis SR18: specifications, chips, memory map">
+<link rel="canonical" href="https://wiki.jamtronix.com/sr18/hardware/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Alesis SR18: Hardware", "url": "https://wiki.jamtronix.com/sr18/hardware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-21", "description": "Alesis SR18: specifications, chips, memory map"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/alesis/">Alesis</a> › <a href="/sr18/">SR18</a> › Hardware · last changed 21 Dec 2026 (828f09e) · <a id="report" data-title="SR18 Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/sr18/hardware.md">GitHub</a> · <a href="/sr18/hardware/index.md">Markdown</a> · <a href="#pages">all SR18 pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="sr18-hardware">SR18: hardware</h1>
+<p>Alesis' service manual is titled "SR-18 (LD32)", P/N 8-31-0183-A [reported]; we haven't seen it. The CPU, storage
+and memory map below come from the firmware.</p>
+<h2 id="specifications">Specifications</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="H1" href="#H1">H1</a></td>
+<td>CPU</td>
+<td><strong>Analog Devices Blackfin</strong>: 896 <code>LINK</code> and 1,264 <code>UNLINK</code> frame instructions, 6,497 load-immediate-half words, long calls in the <code>E3xx</code> form. Two 16 KB L1 instruction banks at 0xFFA08000 and 0xFFA10000, exactly an ADSP-BF531's; the part is also reported as a BF531</td>
+<td><span class="t t-code">code</span> (architecture, L1 layout); <span class="t t-reported">reported</span> (part)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H2" href="#H2">H2</a></td>
+<td>Board</td>
+<td>"LD32", shared with the Akai XR20; the firmware senses which product it is in</td>
+<td><span class="t t-reported">reported</span> (name); <span class="t t-code">code</span> (sensing)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H3" href="#H3">H3</a></td>
+<td>Storage</td>
+<td>three areas, below</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H4" href="#H4">H4</a></td>
+<td>Outputs</td>
+<td>Main L/R (two TS jacks), Aux L/R (one TRS jack), phones; an instrument input mixed into the output</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H5" href="#H5">H5</a></td>
+<td>MIDI</td>
+<td>IN; one OUT (MIDITHRU merges IN into it)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H6" href="#H6">H6</a></td>
+<td>Panel</td>
+<td>a 6-row key matrix and LEDs, scanned by a timer interrupt; a VALUE dial; two footswitch inputs (inferred, below)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H7" href="#H7">H7</a></td>
+<td>Power</td>
+<td>12 V DC 500 mA, <strong>centre-negative</strong> (the rear-panel symbol; the manual doesn't say), or 6 × AA</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-measured">measured</span> (polarity, from the unit's panel)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The three storage areas</strong> [code]:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Where</th>
+<th>Holds</th>
+<th>Driver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="S1" href="#S1">S1</a></td>
+<td>Banked parallel flash</td>
+<td><strong>the samples</strong>, plus factory programs, kits and effect presets: sample descriptors (2 bytes per sample, loop index, rate, channels) and a streaming cache with RAM copies of end and loop regions. Its table header carries the sound ROM's version string, shown on a hidden page at power-on (<a href="/sr18/boot-and-firmware/">Boot and firmware</a>)</td>
+<td><code>drivers\flash.c</code>, <code>tables\cache.c</code></td>
+</tr>
+<tr>
+<td><a class="rid" id="S2" href="#S2">S2</a></td>
+<td>Serial (SPI) flash, paged, with a RAM shadow</td>
+<td><strong>the filesystem</strong>: user patterns, songs, setup, user drum kits and bass programs, in 64-byte blocks over the whole part. The driver knows two sizes: 1 MB (16,384 blocks) and 128 KB (2,048 blocks)</td>
+<td><code>drivers\sflash.c</code>, <code>file\sflashcache.c</code></td>
+</tr>
+<tr>
+<td><a class="rid" id="S3" href="#S3">S3</a></td>
+<td>Application flash</td>
+<td>the firmware image (the update file replaces only this)</td>
+<td>the boot loader</td>
+</tr>
+</tbody>
+</table>
+<p>So a firmware update should not disturb patterns or sounds: they are on other chips [inferred]. No PCM audio and no
+instrument names are in the image [code]. Which serial-flash size a unit has is not read from the code; the manual's
+note capacity, about 150,000, fits 1 MB (16,384 × 60 bytes ÷ 6 bytes per note ≈ 164,000) and not 128 KB [inferred].</p>
+<h2 id="chips">Chips</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Part</th>
+<th>Role</th>
+<th>Address</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="C1" href="#C1">C1</a></td>
+<td>Blackfin (ADSP-BF531 reported)</td>
+<td>CPU</td>
+<td>UART at 0xFFC00400 (written by one transmit routine, runtime 0x1569C, its init and its TX interrupt); SPI status at 0xFFC00508 (SPI_STAT)</td>
+<td><span class="t t-code">code</span>; <span class="t t-reported">reported</span> (part)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C2" href="#C2">C2</a></td>
+<td>SPI NOR flash</td>
+<td>the filesystem (S2); read with opcode <code>03</code>, the standard SPI NOR read</td>
+<td>on SPI</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C3" href="#C3">C3</a></td>
+<td>parallel flash, banked</td>
+<td>samples and factory tables (S1)</td>
+<td>not placed</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C4" href="#C4">C4</a></td>
+<td>key matrix</td>
+<td>6 rows: row select written at 0x2030A000, columns read at 0x2030C000; LEDs at 0x20306000. The scan interrupt (runtime 0xFFA0B388) keeps the key state at 0x42EF34</td>
+<td>external bus</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C5" href="#C5">C5</a></td>
+<td>product sense</td>
+<td>a probe in L1 instruction memory, result stored at 0x42EBE4 (0 = Alesis SR18, else Akai XR20), tested in about 16 places</td>
+<td>written at image 0x023BC, read at image 0x03878</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C6" href="#C6">C6</a></td>
+<td>footswitch inputs</td>
+<td>two port-F inputs (mask 0xC000, read at runtime 0xFFA08CCC) sampled into the key state at boot and on every scan</td>
+<td>GPIO</td>
+<td><span class="t t-code">code</span> (inputs); <span class="t t-inferred">inferred</span> (that they are the footswitch jacks)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-panel-keys-named">The panel keys, named</h3>
+<p>The boot loader's Diagnostics <code>Switch</code> test names every panel key (switch → name table at runtime <code>0xFFA097C4</code>,
+strings based at <code>0xFF8044C0</code>). In its index order the keys are: 1–12 <code>Pad1</code>–<code>Pad12</code>; 13 <code>Stop</code>, 14 <code>Play</code>,
+15 <code>Rec</code>, 16 <code>A</code>, 17 <code>B</code>, 18 <code>Fill</code>, 19 <code>Mute</code>, 20 <code>NotRep</code> (Note Repeat), 21 <code>Roll</code>, 22 <code>TapTem</code> (Tap Tempo),
+23 <code>Copy</code>, 24 <code>Erase</code>, 25 <code>RecSet</code>, 26 <code>SysSet</code> (System Setup), 27–36 <code>0</code>–<code>9</code>, 37 <code>&lt;Page</code>, 38 <code>Page&gt;</code>, 39 <code>Dec</code>,
+40 <code>Inc</code>, 41 <code>Preset</code>, 42 <code>PatSng</code>, 43 <code>PatPly</code>, 44 <code>DrmSet</code>, 45 <code>Effect</code>, 46 <code>StpEdt</code> (Step Edit), 47–51
+<code>Drum</code>/<code>1Shot</code>/<code>Perc</code>/<code>Synth</code>/<code>Bass</code>, then <code>Count</code>/<code>Start</code>. (This is the boot-loader index numbering; the running
+application scans the same matrix but numbers its key ids differently.) [code]</p>
+<h2 id="memory-map">Memory map</h2>
+<p>The update file loads 327,632 bytes at 0x00020000–0x0006FFD0, but that is the loader's staging area. <strong>The image is
+a Blackfin BF53x boot stream</strong>: 260 blocks, each a 10-byte header (u32 runtime address, u32 byte count, u16 flag:
+<code>0x0001</code> zero-fill with no data following, <code>0x0010</code> ignore, <code>0x8000</code> final) followed by its data. The blocks tile the
+image exactly and only the last is flagged final, so every runtime address is given by the file itself [code]. The
+boot loader that reads these headers is below 0x20000 and not in the file.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Blocks</th>
+<th>Runtime</th>
+<th>In the image</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="A0" href="#A0">A0</a></td>
+<td>1, ignore</td>
+<td>(0xFF800060, 4 bytes)</td>
+<td>0x0000A</td>
+<td>not loaded</td>
+</tr>
+<tr>
+<td><a class="rid" id="A1" href="#A1">A1</a></td>
+<td>1</td>
+<td>0x00004–0x10001</td>
+<td>from 0x00018 (runtime + 0x14)</td>
+<td>SDRAM code, first block</td>
+</tr>
+<tr>
+<td><a class="rid" id="A2" href="#A2">A2</a></td>
+<td>1</td>
+<td>0x10002–0x1E9B5</td>
+<td>from 0x10020 (runtime + 0x1E)</td>
+<td>SDRAM code, second block</td>
+</tr>
+<tr>
+<td><a class="rid" id="A3" href="#A3">A3</a></td>
+<td>188</td>
+<td>0x400000–0x42F893</td>
+<td>headers 0x1E9D4–0x4777E</td>
+<td>SDRAM data and <code>.bss</code>: small blocks alternating data and zero-fill; tables 0x40517C–0x420710; most strings (the asserts) 0x425270–0x42E6E2; <code>.bss</code> 0x42EB18–0x42F894</td>
+</tr>
+<tr>
+<td><a class="rid" id="A4" href="#A4">A4</a></td>
+<td>67</td>
+<td>0xFF804000–0xFF807FB3</td>
+<td>headers 0x47788–0x48054</td>
+<td>L1 data SRAM bank A: initialised data — the <code>Property</code> structs, the message-bus handler slots, zeroed templates</td>
+</tr>
+<tr>
+<td><a class="rid" id="A5" href="#A5">A5</a></td>
+<td>1</td>
+<td>0xFFA08000–0xFFA0BFB3</td>
+<td>from 0x4805E</td>
+<td>L1 instruction SRAM bank A</td>
+</tr>
+<tr>
+<td><a class="rid" id="A6" href="#A6">A6</a></td>
+<td>1, final</td>
+<td>0xFFA10000–0xFFA13FB3</td>
+<td>from 0x4C01C</td>
+<td>L1 instruction SRAM bank B</td>
+</tr>
+</tbody>
+</table>
+<p>Laid out this way, 3,355 of 3,767 direct call targets and 588 of 704 absolute ones land on a <code>LINK</code> (the misses are
+frameless leaf routines such as <code>memcpy</code> and the divide helpers), and all 63 property handlers are function entries
+[code].</p>
+<p><strong>Places in RAM</strong> (runtime) [code]:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Address</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="R1" href="#R1">R1</a></td>
+<td>0x42EE90</td>
+<td>the <code>Setup</code> struct, the saved setup's source (<a href="/sr18/file-formats/">File formats</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="R2" href="#R2">R2</a></td>
+<td>0x42F1C0</td>
+<td>the 256-byte MIDI receive ring, filled by the UART interrupt</td>
+</tr>
+<tr>
+<td><a class="rid" id="R3" href="#R3">R3</a></td>
+<td>0x401008</td>
+<td>the status → message-type tables of the MIDI parser</td>
+</tr>
+<tr>
+<td><a class="rid" id="R4" href="#R4">R4</a></td>
+<td>0x401070</td>
+<td>the parser's 32-state × 16-type transition table</td>
+</tr>
+<tr>
+<td><a class="rid" id="R5" href="#R5">R5</a></td>
+<td>0x42540C</td>
+<td>the 33-entry switch on the parser state</td>
+</tr>
+<tr>
+<td><a class="rid" id="R6" href="#R6">R6</a></td>
+<td>0x42EBFC</td>
+<td>the bank (CC 0/32) per channel</td>
+</tr>
+<tr>
+<td><a class="rid" id="R7" href="#R7">R7</a></td>
+<td>0xFF804174</td>
+<td>the message bus: 20 handler slots, each a bit mask, a handler and a name; broadcast at 0xFFA09764, register at 0xFFA09834</td>
+</tr>
+<tr>
+<td><a class="rid" id="R8" href="#R8">R8</a></td>
+<td>0x42EF34</td>
+<td>the key state, written only by the scan interrupt</td>
+</tr>
+<tr>
+<td><a class="rid" id="R9" href="#R9">R9</a></td>
+<td>0x42EED4, 0x42EED6, 0x42EED7</td>
+<td>the CLOCK IN, MIDITHRU and PROG CHANGE flags the receive path tests</td>
+</tr>
+<tr>
+<td><a class="rid" id="R10" href="#R10">R10</a></td>
+<td>0x42EB2C</td>
+<td>the flag that would open the hidden effect-edit pages (never written)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>SDRAM: 2 MB in each 4 MB bank, mirrored</strong> [code; measured 21 Dec 2026: <code>0x62EB30</code> read the same screen text as <code>0x42EB30</code>, <code>0x200200</code> the app's code at <code>0x000200</code>, and <code>0x300000</code> the same as <code>0x100000</code>]. The boot loader's memory test checks
+only <code>0x000000</code>-<code>0x1FFFFF</code>, <code>0x400000</code>-<code>0x5FFFFF</code>, <code>0x800000</code>-<code>0x9FFFFF</code> and <code>0xC00000</code>-<code>0xDFFFFF</code>, and every
+buffer and heap in the app stops at its bank's base + 2 MB, so the upper half of each bank repeats the lower:
+<code>0x200000</code> reads and writes <code>0x000000</code>, <code>0x300000</code> is <code>0x100000</code>, <code>0x62EB30</code> is <code>0x42EB30</code> [inferred mechanism:
+the controller is set for 16 MB with 8-bit columns, <code>EBIU_SDBCTL = 0x0001</code>, which takes row address bits up to A21,
+and a 64 Mbit part has one row line fewer]. The low 2 MB holds the app's code, then the sequencer's event pool
+(<code>0x1E9B8</code>-<code>0x1F35B8</code>, 1,920,000 bytes); only <code>0x1F35B8</code>-<code>0x1FFFFF</code> (about 48 KB) is used by nothing [code].</p>
+<p>What the 320 KB image holds, by content [code]:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Image offset</th>
+<th>Size</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="M1" href="#M1">M1</a></td>
+<td>0x00014–0x21000</td>
+<td>~132 KB</td>
+<td>application code (SDRAM)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M2" href="#M2">M2</a></td>
+<td>~0x22000–0x3E000</td>
+<td>~110 KB</td>
+<td>DSP lookup tables (smooth curves), some strings interleaved</td>
+</tr>
+<tr>
+<td><a class="rid" id="M3" href="#M3">M3</a></td>
+<td>0x3E000–0x46000</td>
+<td>~32 KB</td>
+<td>strings, mostly asserts; <code>V1.02</code> at 0x42AF4</td>
+</tr>
+<tr>
+<td><a class="rid" id="M4" href="#M4">M4</a></td>
+<td>0x46000–0x4805E</td>
+<td>~8 KB</td>
+<td>the C library's strings, then the L1 data blocks (A4)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M5" href="#M5">M5</a></td>
+<td>0x4805E–0x4FFD0</td>
+<td>~32 KB</td>
+<td>code that runs in L1 instruction SRAM (A5, A6)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Interrupts</strong> [code]: the UART receive interrupt fills R2 and the main loop drains it one byte per pass (runtime
+0x4354), taking real-time bytes out before the parser; a timer interrupt scans the key matrix (C4); the UART
+transmit interrupt drains what 0x1569C queues.</p>
+<h2 id="sources">Sources</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Source</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Z1" href="#Z1">Z1</a></td>
+<td>Firmware V1.02, its boot-stream headers, disassembled and decompiled</td>
+<td>everything tagged code</td>
+</tr>
+<tr>
+<td><a class="rid" id="Z2" href="#Z2">Z2</a></td>
+<td>Alesis, SR18 Reference Manual</td>
+<td>outputs, MIDI, power, the note capacity</td>
+</tr>
+<tr>
+<td><a class="rid" id="Z3" href="#Z3">Z3</a></td>
+<td>Reports of the service manual's title and parts list</td>
+<td>board name, CPU part</td>
+</tr>
+</tbody>
+</table>
+<p>Details in <a href="/sr18/sources/">Sources</a>.</p><h2 id="pages">SR18 pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/sr18/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>21 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/sr18/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>21 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/sr18/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>21 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>21 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/sr18/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>21 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/sr18/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>21 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/sr18/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>21 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/sr18/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/sr18/firmware-v2.07/">SR-18 / XR20 &quot;V2.07&quot;: an unofficial firmware with a SysEx monitor</a></td><td>a page of its own</td><td>21 Dec 2026</td></tr><tr><td><a class="rid" id="page-P10" href="#page-P10">P10</a></td><td><a href="/sr18/sound-rom/">SR18: the factory sound ROM</a></td><td>a page of its own</td><td>21 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

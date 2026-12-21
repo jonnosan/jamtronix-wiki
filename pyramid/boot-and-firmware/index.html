@@ -1,0 +1,237 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Squarp Pyramid: Boot and firmware · jamtronix wiki</title><meta name="description" content="Squarp Pyramid: flash layout, boot, power-on keys, update and recovery">
+<link rel="canonical" href="https://wiki.jamtronix.com/pyramid/boot-and-firmware/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Squarp Pyramid: Boot and firmware", "url": "https://wiki.jamtronix.com/pyramid/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "Squarp Pyramid: flash layout, boot, power-on keys, update and recovery"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/squarp/">Squarp</a> › <a href="/pyramid/">Pyramid</a> › Boot and firmware · last changed 17 Dec 2026 (1938db1) · <a id="report" data-title="Pyramid Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/pyramid/boot-and-firmware.md">GitHub</a> · <a href="/pyramid/boot-and-firmware/index.md">Markdown</a> · <a href="#pages">all Pyramid pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="squarp-pyramid-boot-and-firmware">Squarp Pyramid: boot and firmware</h1>
+<h2 id="firmware-images">Firmware images</h2>
+<p>Squarp publishes every PyraOS as one file, <code>PyraOs.bin</code>, on its
+<a href="https://squarp.net/legacy/pyramid/firmware/">firmware page</a>. [documented]</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Point</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="F1" href="#F1">F1</a></td>
+<td>The 4.03 file is the bare program for flash address <code>0x08010000</code>: neither packed nor encrypted, with the processor's vector table first</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F2" href="#F2">F2</a></td>
+<td>It has no header, and no checksum or signature was found in it</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F3" href="#F3">F3</a></td>
+<td>It doesn't hold the boot loader; that is a separate 64 KB at <code>0x08000000</code>, <strong>Boot7 V1.32</strong> (a debug build), which holds the SD updater below (its strings <code>PyraOs.bin</code>, <code>PYRAOS FOUND</code>, <code>ERASE ERROR</code>, <code>FLASH ERROR</code>, <code>VERSION ERROR</code>, <code>ERROR NO SDCARD</code>…). It is not in any update file; it was read from the running unit over the <a href="/pyramid/pyraos-4.03-m1/">PyraOS 4.03-M1</a> monitor</td>
+<td><span class="t t-inferred">inferred</span> (that it's separate); <span class="t t-measured">measured</span>, 17 Dec 2026 (the dump)</td>
+</tr>
+<tr>
+<td><a class="rid" id="F4" href="#F4">F4</a></td>
+<td>It is a debug build: checks that fail name their source file, so the program's structure is easy to follow</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="boot-sequence">Boot sequence</h2>
+<p>The boot loader runs first (the update below is its work), then PyraOS. PyraOS checks the panel early on, and a held
+control starts one of these instead of the sequencer (<code>0x0802B5B4</code>):</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Hold at power-on</th>
+<th>What it starts</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="B1" href="#B1">B1</a></td>
+<td>menu encoder</td>
+<td>the firmware update, see below</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B2" href="#B2">B2</a></td>
+<td>FX</td>
+<td>default settings, then a normal start. <strong>Erases the saved settings and the CV calibration at once, without asking</strong>; the track defaults are kept</td>
+<td><span class="t t-documented">documented</span> (the defaults); <span class="t t-code">code</span> (<code>0x080693A4</code>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="B3" href="#B3">B3</a></td>
+<td>encoder 5</td>
+<td>CV calibration, 1 to 5 V in five steps</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (<code>0x08060378</code>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="B4" href="#B4">B4</a></td>
+<td>encoder 1</td>
+<td><strong>self-test</strong>, from the beginning</td>
+<td><span class="t t-code">code</span> (<code>0x0805F388</code>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="B5" href="#B5">B5</a></td>
+<td>encoder 2</td>
+<td>self-test, from the touchpad on</td>
+<td>as B4</td>
+</tr>
+<tr>
+<td><a class="rid" id="B6" href="#B6">B6</a></td>
+<td>encoder 3</td>
+<td>self-test, from the MIDI ports on</td>
+<td>as B4</td>
+</tr>
+<tr>
+<td><a class="rid" id="B7" href="#B7">B7</a></td>
+<td>encoder 4</td>
+<td>self-test, CV, gate and pedal only</td>
+<td>as B4</td>
+</tr>
+</tbody>
+</table>
+<p>SETTINGS &gt; SAVE &gt; RESET SETTINGS runs the same routine as FX at power-on, on one CLICK and with no question, so it erases the
+CV calibration as well. [code; emulated]</p>
+<p>B4 to B7 are untried.</p>
+<h3 id="the-self-test">The self-test</h3>
+<p><strong>Unplug everything else first</strong>: the test puts 5 V on the CV, ENV and gate outputs, and sends Start and Stop. [code]</p>
+<p>Each step waits for its action, with no way to skip it or leave except switching off. Nothing in it writes to the SD card or to
+the settings. [code]</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Step</th>
+<th>What it wants</th>
+<th>Starts here with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="V1" href="#V1">V1</a></td>
+<td>pads</td>
+<td>press each of the 8 menu pads, then the 27 large ones</td>
+<td>encoder 1</td>
+</tr>
+<tr>
+<td><a class="rid" id="V2" href="#V2">V2</a></td>
+<td>encoders</td>
+<td>press all 6, then turn each 16 steps right and 17 left; a step back starts the count again</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="rid" id="V3" href="#V3">V3</a></td>
+<td>touchpad</td>
+<td>touch the pad when asked, slide to all four edges, then over the whole surface</td>
+<td>encoder 2</td>
+</tr>
+<tr>
+<td><a class="rid" id="V4" href="#V4">V4</a></td>
+<td>tilt sensor</td>
+<td>lean the unit back, then forward; skipped on later hardware</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="rid" id="V5" href="#V5">V5</a></td>
+<td>MIDI</td>
+<td>cable MIDI A to MIDI IN, then MIDI B to MIDI IN. It sends Start on A and Stop on B until each comes back</td>
+<td>encoder 3</td>
+</tr>
+<tr>
+<td><a class="rid" id="V6" href="#V6">V6</a></td>
+<td>CV</td>
+<td>cable CV OUT, then ENV OUT, to CV IN; it checks 5.0, 2.5 and 0.0 V</td>
+<td>encoder 4</td>
+</tr>
+<tr>
+<td><a class="rid" id="V7" href="#V7">V7</a></td>
+<td>gate</td>
+<td>cable GATE OUT to GATE IN</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="rid" id="V8" href="#V8">V8</a></td>
+<td>pedal</td>
+<td>plug in a double pedal and press each switch</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>All from code. The test ends on "PYRAMID FULLY OPERATIONAL" and stays there until the unit is switched off.</p>
+<h2 id="firmware-update">Firmware update</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Step</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="P1" href="#P1">P1</a></td>
+<td>Put <code>PyraOs.bin</code>, with that name, on a FAT32 SD card</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P2" href="#P2">P2</a></td>
+<td>Switch on while holding the menu encoder and wait a few seconds; the version shows on the start-up screen</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P3" href="#P3">P3</a></td>
+<td>PyraOS never opens <code>PyraOs.bin</code> itself; the boot loader does, before the app runs (F3). So a unit whose PyraOS doesn't start still takes an update — recovery is a boot-loader job</td>
+<td><span class="t t-inferred">inferred</span> (from the app); <span class="t t-measured">measured</span>, 17 Dec 2026 (the updater is in the dumped boot loader)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P4" href="#P4">P4</a></td>
+<td>The boot loader does <strong>not</strong> integrity- or signature-check the app before writing it: a modified app (four spliced branches and an appended block, <a href="/pyramid/pyraos-4.03-m1/">PyraOS 4.03-M1</a>) flashed and booted. It does check a version field (<code>VERSION ERROR</code>), which our image passed</td>
+<td><span class="t t-measured">measured</span>, 17 Dec 2026</td>
+</tr>
+</tbody>
+</table>
+<h2 id="open-questions">Open questions</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
+<td>Do encoders 1 to 4 start the self-test as the code says?</td>
+</tr>
+</tbody>
+</table><h2 id="pages">Pyramid pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/pyramid/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/pyramid/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/pyramid/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/pyramid/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/pyramid/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/pyramid/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/pyramid/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/pyramid/pyraos-4.03-m1/">PyraOS 4.03-M1: a patched PyraOS with a SysEx monitor and remote panel</a></td><td>a page of its own</td><td>17 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

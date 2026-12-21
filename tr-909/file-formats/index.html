@@ -1,0 +1,308 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roland TR-909: File formats · jamtronix wiki</title><meta name="description" content="Roland TR-909: files and data the device stores or exchanges">
+<link rel="canonical" href="https://wiki.jamtronix.com/tr-909/file-formats/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Roland TR-909: File formats", "url": "https://wiki.jamtronix.com/tr-909/file-formats/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "Roland TR-909: files and data the device stores or exchanges"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/roland/">Roland</a> › <a href="/tr-909/">TR-909</a> › File formats · last changed 17 Dec 2026 (6c283e5) · <a id="report" data-title="TR-909 File formats" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tr-909/file-formats.md">GitHub</a> · <a href="/tr-909/file-formats/index.md">Markdown</a> · <a href="#pages">all TR-909 pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="roland-tr-909-file-and-filesystem-formats">Roland TR-909: file and filesystem formats</h1>
+<p>The firmware image is in <a href="/tr-909/boot-and-firmware/">Boot and firmware</a>; how a bank travels over MIDI is in
+<a href="/tr-909/midi-documented/#sysex-the-bank-dump">Documented MIDI</a> and <a href="/tr-909/midi-undocumented/">Undocumented MIDI</a>. This
+file is the data itself. Addresses are hexadecimal, for v4.0 unless marked v1.</p>
+<p>Everything below comes from the data-model read, which was given a second, adversarial read for this write-up; no
+layout was checked against a real unit's memory.</p>
+<h2 id="storage">Storage</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Medium</th>
+<th>Holds</th>
+<th>Reached by</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="S1" href="#S1">S1</a></td>
+<td>battery SRAM, 8 KB (2 × AA)</td>
+<td>two 4,096-byte banks: Bank I at <code>2000</code>, Bank II at <code>3000</code>, the same layout</td>
+<td>the panel; the SysEx bank dump; tape</td>
+<td><span class="t t-documented">documented</span> (SN p.8); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S2" href="#S2">S2</a></td>
+<td>M-64C cartridge, 8 KB RAM, lithium cell, protect switch</td>
+<td>two banks: cartridge Bank I at <code>6000</code>, Bank II at <code>7000</code>, each a byte-for-byte image of a RAM bank; <strong>played in place</strong></td>
+<td>the panel (SAVE/LOAD); the SysEx dump when playing from it</td>
+<td><span class="t t-documented">documented</span> (SN p.13; M-16C/M-64C sheet); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S3" href="#S3">S3</a></td>
+<td>cassette tape</td>
+<td>one RAM bank per file</td>
+<td>SAVE / VERIFY / LOAD</td>
+<td><span class="t t-documented">documented</span> (OM p.19–23); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S4" href="#S4">S4</a></td>
+<td>SysEx</td>
+<td>one bank as 16 blocks</td>
+<td><a href="/tr-909/midi-documented/#sysex-the-bank-dump">Documented MIDI</a></td>
+<td><span class="t t-documented">documented</span> (SN p.16); <span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="formats">Formats</h2>
+<h3 id="bank-layout-battery-ram-and-cartridge">Bank layout (battery RAM and cartridge)</h3>
+<p>A bank is 4,096 bytes. <strong><code>FF33</code> (<code>bank_page</code>) is the high address byte of every pattern and track access</strong>: 20 for
+Bank I, 30 for Bank II, plus 40 for the cartridge, plus 04 × group, plus 02 for the EXT INST rows
+(<code>0A14</code>–<code>0A1A</code>, <code>0BBD</code>, <code>04D3</code>, <code>0C3F</code>) [code]. That is why the 909 can play a cartridge in place.
+Offsets are within the bank; g = group 0–2, p = pattern 0–15, s = step 0–15, t = track 0–3.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Offset</th>
+<th>Contents</th>
+<th>Where</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="M1" href="#M1">M1</a></td>
+<td>000 + 400g + 10p + s</td>
+<td>BD bits 1:0, SD 3:2, LT 5:4, MT 7:6. Per voice: the high bit is a normal hit, the low bit an accented hit, both set = flam</td>
+<td><code>1216</code>–<code>122C</code>, <code>09B1</code>–<code>09C2</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M2" href="#M2">M2</a></td>
+<td>100 + 400g + 10p + s</td>
+<td>HT bits 1:0 (same coding, with flam); RS bit 2; HC bit 3; hi-hat bits 5:4 (20 closed, 10 closed accent, 30 open); crash bit 6; ride bit 7. Only BD–HT can flam</td>
+<td><code>025E</code>–<code>02A1</code>, <code>0989</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M3" href="#M3">M3</a></td>
+<td>200 / 300 + 400g + 10p + s</td>
+<td>EXT INST 1–8 (MIDI notes 36–43) / 9–16 (notes 44–51), one bit each</td>
+<td><code>0B19</code>, <code>0B28</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M4" href="#M4">M4</a></td>
+<td>C00 + 100g + 10p + s</td>
+<td>bit 0 TOTAL ACCENT, bit 1 EXT INST accent</td>
+<td><code>0962</code>–<code>097C</code>, <code>076B</code>–<code>0773</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M5" href="#M5">M5</a></td>
+<td>C00–F7F</td>
+<td><strong>896 track measures, one byte each, sharing bytes with M4</strong>: bits 7:4 pattern, bits 3:2 group, bits 1:0 the step's accent bits, which every track write and block move keeps. A stored group value of 3 is normalised to internal group 0 (<code>0DF9</code>: isolate the group field, and if it is 3 force it to 0)</td>
+<td><code>0DCF</code>–<code>0DDE</code>, <code>0DF9</code>, <code>0F25</code>, <code>0F00</code>–<code>0F09</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M6" href="#M6">M6</a></td>
+<td>F80 + 8p + 2g</td>
+<td>pattern header, 2 bytes. Byte 0: bit 7 chained to the next pattern, bits 5:4 scale (0 16th, 1 32nd, 2 8th triplet, 3 16th triplet), bits 3:0 last step − 1. Byte 1: bits 6:4 flam f (key 9 + f), bits 2:0 shuffle s (key 1 + s). CLEAR writes <code>0F 40</code></td>
+<td><code>006C</code>–<code>007C</code>, <code>09E8</code>–<code>0A07</code>, <code>0CF0</code>–<code>0CF5</code>, <code>0D15</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M7" href="#M7">M7</a></td>
+<td>F86 + 10t</td>
+<td>track t's end: the 16-bit little-endian bank offset of its last measure (high nibble stored as 0)</td>
+<td><code>0DB9</code>–<code>0DCE</code>, <code>0DA4</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M8" href="#M8">M8</a></td>
+<td>F8E + 10t</td>
+<td>track t's tempo memory (v, 1–254; see <a href="/tr-909/hardware/#sync">Hardware</a>, T2)</td>
+<td><code>04B4</code>–<code>04BB</code>, <code>03F7</code>–<code>0414</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M9" href="#M9">M9</a></td>
+<td>FE6/FE7, FF6/FF7, FEF</td>
+<td><strong>Bank I only, global</strong>: the current measure (absolute, e.g. 2C00); the second edit pointer; the interrupted-track-edit flag (5A / A5)</td>
+<td><code>101D</code>/<code>1026</code>, <code>05DC</code>, <code>10A1</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M10" href="#M10">M10</a></td>
+<td>FFE/FFF</td>
+<td>cleared at every reset in both banks and on tape entry; never read for any decision (only copied wholesale by a bank LOAD, a SysEx block-F or a tape save). Why they are cleared: see <a href="/tr-909/boot-and-firmware/#open-questions">Boot and firmware</a> Q3</td>
+<td><code>02F2</code>–<code>02FB</code>, <code>1B84</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M11" href="#M11">M11</a></td>
+<td>other spares</td>
+<td>no fixed-address access found: F8F, F9F, …, FC6–FDF, FEE, and FE6–FF7 in Bank II</td>
+<td>a search of the image's fixed-address accesses</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>M7–M9 live in the two spare bytes of each 8-byte header record (F80 + 8p + 6/7) [code].</li>
+<li><strong>Tracks</strong> are contiguous from C00. Track t + 1 starts after track t's end, and an empty track's end is its
+  start − 1 (<code>0F2E</code>–<code>0F48</code>). Every track end is clamped at power-on and whenever track play is entered
+  (<code>102F</code>–<code>1054</code>) [code].</li>
+<li>The boot path (<code>02CD</code>–<code>03D0</code>) checks <strong>no checksum or signature</strong> of the bank; the rest of the image was not
+  searched for one [code].</li>
+<li>The owner's manual agrees in substance: 48 patterns per bank, 896 measures per bank, one tempo per track and EXT
+  INST per pattern (OM p.12–17, p.32, p.37) [documented]. The byte layout is undocumented.</li>
+<li><a href="https://github.com/lemus-dev/lemus/blob/808eb8c4a17daa7f8b06089e2448f827dd687f2c/machines/tr909/docs/firmware.md">lemus-dev/lemus</a>
+  has a bank-layout write-up too [reported]; the layout above was read again from the code.</li>
+</ul>
+<p>In a SysEx dump, block n carries bank bytes n × 100 to n × 100 + FF, so blocks 0–3 hold the first pattern
+group's steps, 4–7 the second's, 8–B the third's, and C–F the accents, track measures and pattern headers
+[inferred from the dump code and the layout above].</p>
+<h3 id="m-64c-cartridge">M-64C cartridge</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Fact</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="C1" href="#C1">C1</a></td>
+<td>8 KB of RAM: cartridge Bank I at <code>6000</code>, Bank II at <code>7000</code>, each a byte-identical bank image (<code>11A5</code>–<code>11AA</code>)</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span> (SN p.13, M-64C sheet)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C2" href="#C2">C2</a></td>
+<td>present when AN1 reads below 40h (<code>034A</code>, <code>04CE</code>, <code>116A</code>); the service notes list AN1 as unused (see <a href="/tr-909/hardware/#ports-and-analog-inputs">Hardware</a>, P12)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C3" href="#C3">C3</a></td>
+<td><strong>play from cartridge</strong>: ENTER in track mode with a cartridge present sets <code>FF33</code> bit 6, and everything is then read at <code>6000</code>/<code>7000</code>. Pulling the cartridge drops back to RAM (<code>04CE</code>–<code>04E3</code>). Entering it, or changing its track or bank, also clamps its track ends <strong>in place</strong> (<code>102F</code>), so out-of-range ends on the cartridge are rewritten unless it is protected. OM p.33 says tracks play from the cartridge</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C4" href="#C4">C4</a></td>
+<td>SAVE / LOAD: in track play with the cartridge <strong>not</strong> playing (ENTER LED off). Hold SHIFT for the whole sequence: COPY (step 11), SAVE (14) or LOAD (16), then BANK I (FWD) or BANK II (AVAILABLE MEAS) for the cartridge's bank, then ENTER, which does nothing until a bank is chosen. The RAM bank used is the current one (<code>0FD6</code> → <code>10A6</code> → <code>1140</code>, <code>115E</code>–<code>1185</code>). OM p.33 says to press ENTER first; SN p.7 and the code disagree with that</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span> (OM p.33, SN p.7)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C5" href="#C5">C5</a></td>
+<td><strong>SAVE copies the RAM bank, then compares all 4,096 bytes; a mismatch shows 000 for 0.6 s. LOAD does not compare.</strong> Both are refused with no cartridge, or while playing from it (<code>11AB</code>–<code>11D5</code>, <code>1140</code>–<code>1146</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C6" href="#C6">C6</a></td>
+<td>SysEx dumps the cartridge when playing from it; tape never does; a SysEx load is refused while playing from it</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C7" href="#C7">C7</a></td>
+<td>the test-cartridge boot hook needs a ROM cartridge, not an M-64C (see <a href="/tr-909/boot-and-firmware/#test-cartridge-hook-as-a-boot-path">Boot and firmware</a>)</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C8" href="#C8">C8</a></td>
+<td>the TR-707 takes the same M-64C (707 owner's manual), but its bank has a different layout, so a cartridge written by one model is not usable on the other</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C9" href="#C9">C9</a></td>
+<td>the factory <code>.syx</code> shipped with the <a href="https://sites.google.com/ddv.com/ddv-909-librarian">DDV 909 Librarian</a> decodes to <strong>exactly</strong> the Bank I that v1.0's factory loader writes, except one byte: FE7, the runtime current-measure pointer. So the file is a Bank I dump from a v1-family unit after a factory reload. Two independent decodes agree byte for byte</td>
+<td><span class="t t-inferred">inferred</span> (computed: our decode of the file compared with a rebuild of v1.0's loader output)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tape-format">Tape format</h3>
+<p>From the code (<code>1B7A</code>–<code>1DF2</code>, identical in v1.0 and v4.0) [code].</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Fact</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="F1" href="#F1">F1</a></td>
+<td>Cells</td>
+<td>LSB first. A 1 is one 500 µs cell, a 0 one 125 µs cell. PB7 flips every cell; PB6 equals PB7 in a 0 cell and is its inverse in a 1 cell, so the 2-bit DAC swings full scale on short cells and between the middle levels on long ones. The CPU waits out each cell in the image's only <code>HLT</code> (<code>1D7F</code>)</td>
+<td><span class="t t-code">code</span>; the purpose (pre-emphasis) <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F2" href="#F2">F2</a></td>
+<td>Byte frame</td>
+<td><code>1 0</code> then 8 data bits (the stop bit of the previous byte first)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F3" href="#F3">F3</a></td>
+<td>File</td>
+<td>a 6.0 s pilot of 1s; one 0; the file number (BCD: tens/units in <code>FF7D</code>, hundreds in <code>FF7E</code>), framed; ten 1s; then 16 blocks of 256 bank bytes, each followed by a checksum (the two's complement of the byte sum) and ten 1s; finally 1.0 s of 1s. <strong>Always a RAM bank, never the cartridge</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F4" href="#F4">F4</a></td>
+<td>Reader</td>
+<td>pilot = 30 half periods in a row between 440 and 570 µs. A half period over 300 µs is a 1. Framing and each block checksum are checked; any error restarts the pilot search</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F5" href="#F5">F5</a></td>
+<td>File numbers</td>
+<td>LOAD with no number takes the first file. With a number, or for VERIFY, a different file shows its number for 0.6 s and is skipped. VERIFY defaults to the last number saved or loaded</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F6" href="#F6">F6</a></td>
+<td>Other</td>
+<td>step key 1 aborts. Because the key rows share the SCALE LED port, step key 9 also aborts while the pilot LEDs are lit, and SHIFT while the data LEDs are lit (<code>1DDA</code>–<code>1DF2</code>). An aborted LOAD leaves the bank partly replaced. Entering a tape operation clears <code>2FEF</code>, <code>2FF6</code>/<code>2FF7</code> and <code>2FFE</code>/<code>2FFF</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F7" href="#F7">F7</a></td>
+<td>Against the documents</td>
+<td>SN p.6: a 2-bit code on PB6/PB7, a 300 µs threshold, 3.2 kbaud on its figure; OM p.19–23: about 6 s of pilot and 13 s of data, key 1 cancels. The code agrees. The data lasts 6.7–18.9 s depending on content</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; the duration range computed (<span class="t t-inferred">inferred</span>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="notes">Notes</h3>
+<p>A rebuild of v1.0's factory bank from the loader writes gives 333 non-zero bytes for a single 4 KB Bank I;
+<a href="https://github.com/lemus-dev/lemus/blob/808eb8c4a17daa7f8b06089e2448f827dd687f2c/machines/tr909/docs/firmware.md">lemus-dev/lemus</a>
+counts 342 over the whole 8 KB RAM after a real power-on. The nine extra are the current-measure pointer the loader
+never writes (one byte) and Bank II's four empty-track end pointers (two bytes each) — a difference in what each
+count covers, not in the pattern/track data.</p><h2 id="pages">TR-909 pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/tr-909/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/tr-909/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/tr-909/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/tr-909/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/tr-909/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><b>File formats</b></td><td>files and data the device stores or exchanges</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/tr-909/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/tr-909/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>17 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

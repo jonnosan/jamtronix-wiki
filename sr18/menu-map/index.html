@@ -1,0 +1,2461 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alesis SR18: Menu map · jamtronix wiki</title><meta name="description" content="Alesis SR18: every panel state and the moves between them">
+<link rel="canonical" href="https://wiki.jamtronix.com/sr18/menu-map/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Alesis SR18: Menu map", "url": "https://wiki.jamtronix.com/sr18/menu-map/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-21", "description": "Alesis SR18: every panel state and the moves between them"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/alesis/">Alesis</a> › <a href="/sr18/">SR18</a> › Menu map · last changed 21 Dec 2026 (f685a97) · <a id="report" data-title="SR18 Menu map" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/sr18/menu-map.md">GitHub</a> · <a href="/sr18/menu-map/index.md">Markdown</a> · <a href="/data/sr18/menu-map.json">menu map JSON</a> · <a href="#pages">all SR18 pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="alesis-sr18-menu-map">Alesis SR18: menu map</h1>
+<p>How to get to every screen of an SR18 running <strong>V1.02</strong>, and what each button does there. The pages, their order, the
+dialogs and the key handling were read from the firmware and compared with Alesis' reference manual and quick start
+guide; where those disagree, the row says so. All modes, menus and questions are covered. Almost nothing here has been
+stepped through on a unit: the few rows tagged "measured" say what was seen.</p>
+<p>The format is explained in <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md">the template</a>; <code>python3 menumap.py route sr18 STATE</code> prints a
+route.</p>
+<h2 id="panel">Panel</h2>
+<p>No control has a MIDI message: <strong>on stock firmware there is no remote panel</strong> (see <a href="#remote-navigation">Remote navigation</a>). In this
+page <code>hold X</code> is pressing X and keeping it down, and <code>release X</code> is letting go; <code>X+Y</code> is holding X and pressing Y.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Control</th>
+<th>What it does</th>
+<th>Remote</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="C1" href="#C1">C1</a></td>
+<td>PATTERN/SONG</td>
+<td>on a mode's main screen: changes between Pattern and Song mode. <strong>From a menu it first goes to a main screen</strong> (M27–M30)</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span> (the first); <span class="t t-code">code</span> (the second)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C2" href="#C2">C2</a></td>
+<td>PTN PLAY</td>
+<td>Pattern Play mode. It opens the mode but doesn't close it: PATTERN/SONG does</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span> (opening); <span class="t t-code">code</span> (leaving)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C3" href="#C3">C3</a></td>
+<td>STEP EDIT</td>
+<td>step edit of the pattern, or of the Song in Song mode; again to leave</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C4" href="#C4">C4</a></td>
+<td>RECORD SETUP</td>
+<td>opens and closes its menu; in Song mode, the Song name page instead</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C5" href="#C5">C5</a></td>
+<td>DRUM SET, SYSTEM SETUP, EFFECTS</td>
+<td>each opens and closes its menu, in every mode. A menu opens on <strong>the page last used since power-on</strong>. The manual offers EFFECTS in Pattern Mode only</td>
+<td>none</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span> (apart from EFFECTS elsewhere)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C6" href="#C6">C6</a></td>
+<td>PAGE UP / PAGE DOWN</td>
+<td>next / previous page, <strong>stopping at both ends</strong>. On a name page they move the letter cursor; in step edit, the step; while playing, see M44 and M74</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the ends)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C7" href="#C7">C7</a></td>
+<td>VALUE, INC / DEC</td>
+<td>change the value shown; on the main screens, the pattern or Song</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C8" href="#C8">C8</a></td>
+<td>Numbers 0–9</td>
+<td>enter a value; a number not finished within 2 s is dropped</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C9" href="#C9">C9</a></td>
+<td>REC</td>
+<td><strong>also the "yes" or ENTER button</strong>. Its LED is lit while recording, and blinks while a question waits for it or in Practice mode</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (Practice)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C10" href="#C10">C10</a></td>
+<td>PLAY</td>
+<td>starts, pauses, carries on. Its LED blinks when Practice is about to turn into recording</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the LED)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C11" href="#C11">C11</a></td>
+<td>STOP</td>
+<td>stops and goes back to the start. Pressed again at the start: MIDI panic</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C12" href="#C12">C12</a></td>
+<td>A, B, FILL</td>
+<td>choose the part. While playing, A or B is queued and its LED blinks until it comes in; FILL comes in at once (M131)</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the LED)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C13" href="#C13">C13</a></td>
+<td>PRESET/USER</td>
+<td>changes between preset and user patterns, or kits on any Drum Set or Effects page. The screen shows <code>USER</code> for user</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (kits)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C14" href="#C14">C14</a></td>
+<td>ERASE</td>
+<td>held: asks what to erase</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C15" href="#C15">C15</a></td>
+<td>SAVE/COPY</td>
+<td>held: asks where to save</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C16" href="#C16">C16</a></td>
+<td>DRUMS, PERC, BASS</td>
+<td>choose the layer that the pads play and that the menu pages edit. MUTE+layer mutes it. BASS held: transpose</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C17" href="#C17">C17</a></td>
+<td>TAP TEMPO</td>
+<td>tapped: sets the tempo. Held with VALUE, INC/DEC or a number: the same, <strong>only on screens that show the tempo</strong> (not in menus or pattern step edit)</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (where it works)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C18" href="#C18">C18</a></td>
+<td>PAD 1–12</td>
+<td>play; on a page with a pad number, also choose the pad; in Pattern Play, start patterns</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C19" href="#C19">C19</a></td>
+<td>ROLL</td>
+<td>held with a pad: a roll</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C20" href="#C20">C20</a></td>
+<td>START/STOP footswitch</td>
+<td>starts when stopped, stops when playing</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C21" href="#C21">C21</a></td>
+<td>COUNT/A/B/FILL footswitch</td>
+<td>FILL while playing, TAP TEMPO while stopped</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="overview">Overview</h2>
+<pre class="mermaid">stateDiagram-v2
+    off --&gt; pattern: power-on
+    off --&gt; version: hold SYSTEM SETUP
+    off --&gt; restore: hold SAVE/COPY
+    off --&gt; reinit: hold SAVE/COPY and ERASE
+    off --&gt; download: hold REC
+    version --&gt; pattern: PATTERN/SONG
+    reinit --&gt; pattern: by itself
+    pattern --&gt; song: PATTERN/SONG
+    song --&gt; pattern: PATTERN/SONG
+    pattern --&gt; pattern_play: PTN PLAY
+    song --&gt; pattern_play: PTN PLAY
+    pattern_play --&gt; pattern: PATTERN/SONG
+    pattern --&gt; step_edit: STEP EDIT
+    step_edit --&gt; pattern: STEP EDIT
+    pattern --&gt; demo: PATTERN/SONG+PLAY
+    demo --&gt; pattern: STOP
+    pattern --&gt; record_setup: RECORD SETUP
+    pattern --&gt; drum_set: DRUM SET
+    pattern --&gt; effects: EFFECTS
+    pattern --&gt; system_setup: SYSTEM SETUP
+    song --&gt; song_setup: RECORD SETUP
+    pattern --&gt; save_pattern: hold SAVE/COPY
+    pattern --&gt; erase_pattern: hold ERASE
+    song --&gt; save_song: hold SAVE/COPY
+</pre>
+<p>Drum Set, Effects and System Setup open from every mode; Record Setup opens from all but Song mode.</p>
+<h2 id="states">States</h2>
+<p>"You see" gives the two lines of text, with <code>#</code> for a value. The manuals add signs at the edges of the display:
+<code>PATTERN</code>, <code>SONG</code>, <code>PATTERN PLAY</code>, <code>STEP EDIT</code>, <code>RECORD SETUP</code>, <code>DRUM SET</code> or <code>SYSTEM SETUP</code> for where you are, <code>USER</code>
+for a user pattern, and bottom right the page number (in a menu) or the tempo (on a main screen) [documented].</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>State</th>
+<th>You see</th>
+<th>Path</th>
+<th>Set here</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="S1" href="#S1">S1</a></td>
+<td><code>pattern.stopped</code></td>
+<td>the pattern's name, or <code>EMPTY PATT</code>, or <code>NO NAME</code>; its number; the tempo</td>
+<td>(home)</td>
+<td><strong>at power-on always preset pattern 00, part A</strong>, so press PRESET/USER before recording or erasing. Pattern 00–99, A, B, FILL, PRESET/USER, layer, tempo</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S2" href="#S2">S2</a></td>
+<td><code>pattern.playing</code></td>
+<td><code>BEAT ###</code> / the pattern. With a pattern queued: <code>### NEXT</code> / <code>PATT##</code>. PLAY LED lit</td>
+<td>PLAY</td>
+<td>the next pattern or part (queued); tempo</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S3" href="#S3">S3</a></td>
+<td><code>pattern.practice</code></td>
+<td>as stopped, with the metronome running and the <strong>REC LED blinking</strong>. The pads play but nothing is recorded</td>
+<td>PRESET/USER, REC</td>
+<td></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the LED)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S4" href="#S4">S4</a></td>
+<td><code>pattern.recording</code></td>
+<td>as playing, with the REC LED lit</td>
+<td>PRESET/USER, REC+PLAY</td>
+<td>pads record; ROLL; quantize, swing and the rest from Record Setup</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S5" href="#S5">S5</a></td>
+<td><code>refused.record</code></td>
+<td><code>CANT REC</code> / <code>PRESET</code></td>
+<td>REC</td>
+<td>a preset pattern can't be recorded</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S6" href="#S6">S6</a></td>
+<td><code>refused.erase</code></td>
+<td><code>NO ERASE</code> / <code>PRESET</code></td>
+<td>hold ERASE</td>
+<td>a preset pattern can't be erased</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S7" href="#S7">S7</a></td>
+<td><code>transpose.octave</code></td>
+<td><code>TRANSPOS</code> / <code>## OCT</code></td>
+<td>hold BASS</td>
+<td>octave of the bass pads, −1 to +1</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S8" href="#S8">S8</a></td>
+<td><code>transpose.pattern</code></td>
+<td><code>PATTRANS</code> / <code>###</code></td>
+<td>hold BASS, PAGE UP</td>
+<td>transpose the pattern's bass part, −12 to +12 semitones; stored with the pattern when saved</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S9" href="#S9">S9</a></td>
+<td><code>save-pattern.save</code></td>
+<td><code>SAVE TO</code> / <code>PATT##</code></td>
+<td>hold SAVE/COPY</td>
+<td>destination: a user pattern; it offers the <strong>same number</strong>, so a preset saved straight away overwrites the user pattern of that number. Saves all its parts</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S10" href="#S10">S10</a></td>
+<td><code>save-pattern.copy</code></td>
+<td><code>COPY TO</code> / <code>PATT##</code></td>
+<td>hold SAVE/COPY, PAGE UP</td>
+<td>destination pattern and its part (A, B, FILL). Copies the part shown only, <strong>in working memory</strong>: save the destination too (H5)</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S11" href="#S11">S11</a></td>
+<td><code>save-pattern.append</code></td>
+<td><code>APPND TO</code> / <code>PATT##</code></td>
+<td>hold SAVE/COPY, PAGE UP x2</td>
+<td>destination pattern; it must have the same time signature; in working memory, as COPY TO</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S12" href="#S12">S12</a></td>
+<td><code>erase-pattern.main</code></td>
+<td><code>PATTERN</code> / <code>ERASE?</code></td>
+<td>PRESET/USER, hold ERASE</td>
+<td></td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S13" href="#S13">S13</a></td>
+<td><code>erase-pattern.fill</code></td>
+<td><code>FILL</code> / <code>ERASE?</code></td>
+<td>PRESET/USER, FILL, hold ERASE</td>
+<td>shown first if a Fill is selected; otherwise it follows <code>PATTERN ERASED</code></td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span> (the second)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S14" href="#S14">S14</a></td>
+<td><code>erase-pattern.layer</code></td>
+<td><code>DRUMS</code>, <code>PERC</code> or <code>BASS</code> / <code>ERASE?</code></td>
+<td>PRESET/USER, hold ERASE, DRUMS</td>
+<td>the layer whose notes to erase in this part</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S15" href="#S15">S15</a></td>
+<td><code>step-edit</code></td>
+<td><code>###/##</code> (beat / sub-beat) and the pad / <code>VOL #</code>, or a note name for the bass, or <code>EMPTY</code></td>
+<td>STEP EDIT</td>
+<td>add a note with a pad; volume 1–8</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S16" href="#S16">S16</a></td>
+<td><code>erase-step</code></td>
+<td><code>ERASE</code> / <code>STEP?</code></td>
+<td>STEP EDIT, hold ERASE</td>
+<td>one note (pattern) or one step (Song)</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S17" href="#S17">S17</a></td>
+<td><code>pattern-play.stopped</code></td>
+<td><code>PATTERN</code> / <code>PLAY</code></td>
+<td>PTN PLAY</td>
+<td></td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S18" href="#S18">S18</a></td>
+<td><code>pattern-play.playing</code></td>
+<td>the beat, or the next pattern as in S2. The code lights an LED for the pad that plays and blinks the queued one's; the manuals mention no pad LEDs</td>
+<td>PTN PLAY, PAD</td>
+<td>pad, A, B, FILL, PRESET/USER: what plays next</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S19" href="#S19">S19</a></td>
+<td><code>pattern-play.recording</code></td>
+<td>as playing, with the REC LED lit</td>
+<td>PTN PLAY, PAD, REC</td>
+<td>what you play goes into the current Song, which the manual says must be empty</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S86" href="#S86">S86</a></td>
+<td><code>pattern-play.armed</code></td>
+<td><code>PATTERN</code> / <code>PLAY</code>, with the REC LED lit; nothing plays yet</td>
+<td>PTN PLAY, REC+PLAY</td>
+<td>the first pad starts the recording</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S20" href="#S20">S20</a></td>
+<td><code>pattern-play-assign</code></td>
+<td><code>PAD## TO</code> / <code>PATT##</code></td>
+<td>PTN PLAY, PAGE UP</td>
+<td>the pad; its pattern, A or B, PRESET/USER</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S21" href="#S21">S21</a></td>
+<td><code>save-setup</code></td>
+<td><code>SAVE</code> / <code>SETUP?</code></td>
+<td>SYSTEM SETUP, hold SAVE/COPY</td>
+<td>saves System Setup, Record Setup (pages 1–6) and the Pattern Play pads together</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span> (System Setup)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S22" href="#S22">S22</a></td>
+<td><code>song.stopped</code></td>
+<td>the Song's name, or <code>EMPTY SONG</code>, or <code>NO NAME</code>; its number</td>
+<td>PATTERN/SONG</td>
+<td>Song 00–99; tempo</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S23" href="#S23">S23</a></td>
+<td><code>song.playing</code></td>
+<td><code>###: ###</code> (step: beat) / <code>PATT##</code>; <code>NEXT ###</code> / <code>PATT##</code> when the next step is near or chosen</td>
+<td>PATTERN/SONG, PLAY</td>
+<td>FILL; tempo</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S24" href="#S24">S24</a></td>
+<td><code>song.step</code></td>
+<td><code>STEP ##</code> / <code>PATT##</code>; <code>END</code> after the last step. <strong>REC LED lit, though nothing is being recorded</strong></td>
+<td>PATTERN/SONG, STEP EDIT</td>
+<td>the step's pattern, A, B, FILL, PRESET/USER</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span> (the LED too)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S25" href="#S25">S25</a></td>
+<td><code>song.recording</code></td>
+<td>as playing, with the REC LED lit</td>
+<td>PATTERN/SONG, REC, PLAY</td>
+<td>patterns chosen after the last step are added as steps; FILLs are recorded anywhere</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S26" href="#S26">S26</a></td>
+<td><code>save-song.save</code></td>
+<td><code>SAVE TO</code> / <code>SONG##</code></td>
+<td>PATTERN/SONG, hold SAVE/COPY</td>
+<td>destination Song</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S27" href="#S27">S27</a></td>
+<td><code>save-song.append</code></td>
+<td><code>APPND TO</code> / <code>SONG##</code></td>
+<td>PATTERN/SONG, hold SAVE/COPY, PAGE UP</td>
+<td>destination Song; 254 steps at most; in working memory, as COPY TO</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S28" href="#S28">S28</a></td>
+<td><code>erase-song</code></td>
+<td><code>SONG</code> / <code>ERASE?</code></td>
+<td>PATTERN/SONG, hold ERASE</td>
+<td></td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S29" href="#S29">S29</a></td>
+<td><code>insert-step</code></td>
+<td><code>INSERT</code> / <code>PATT##</code></td>
+<td>PATTERN/SONG, STEP EDIT, hold SAVE/COPY</td>
+<td>the pattern to insert before this step</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S30" href="#S30">S30</a></td>
+<td><code>fill-start</code></td>
+<td><code>START AT</code> / <code>###/##</code></td>
+<td>PATTERN/SONG, STEP EDIT, hold FILL</td>
+<td>where in the step the Fill starts: beats with the numbers, sub-beats with INC/DEC or VALUE</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S31" href="#S31">S31</a></td>
+<td><code>step-tempo</code></td>
+<td><code>BEAT ###</code> / <code>###BPM</code></td>
+<td>PATTERN/SONG, STEP EDIT, TAP TEMPO+PAGE UP</td>
+<td>a tempo change at a beat of the step</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S32" href="#S32">S32</a></td>
+<td><code>song-setup</code></td>
+<td><code>########</code> / <code>NAME</code></td>
+<td>PATTERN/SONG, RECORD SETUP</td>
+<td>the Song's name</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S33" href="#S33">S33</a></td>
+<td><code>demo</code></td>
+<td><code>PLAYING</code> / <code>DEMO</code></td>
+<td>PATTERN/SONG+PLAY</td>
+<td></td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S34" href="#S34">S34</a></td>
+<td><code>record-setup.quantize</code></td>
+<td><code>QUANTIZE</code> / <code>SELECT</code></td>
+<td>RECORD SETUP</td>
+<td>recording grid; also the step size in step edit</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S35" href="#S35">S35</a></td>
+<td><code>record-setup.gate</code></td>
+<td><code>GATE</code> / <code>##</code></td>
+<td>RECORD SETUP, PAGE UP to page</td>
+<td>length of recorded notes</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S36" href="#S36">S36</a></td>
+<td><code>record-setup.swing</code></td>
+<td><code>SWING</code> / <code>SELECT</code></td>
+<td>RECORD SETUP, PAGE UP to page</td>
+<td>OFF, 54, 58, 62 %</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S37" href="#S37">S37</a></td>
+<td><code>record-setup.click</code></td>
+<td><code>CLICK</code> / <code>SELECT</code></td>
+<td>RECORD SETUP, PAGE UP to page</td>
+<td>metronome OFF or one of six rhythms</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S38" href="#S38">S38</a></td>
+<td><code>record-setup.click-volume</code></td>
+<td><code>CLICK</code> / <code>VOL ##</code></td>
+<td>RECORD SETUP, PAGE UP to page</td>
+<td>metronome volume</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S39" href="#S39">S39</a></td>
+<td><code>record-setup.velocity</code></td>
+<td><code>VELOCITY</code> / <code>######</code></td>
+<td>RECORD SETUP, PAGE UP to page</td>
+<td>pad response: <code>SOFT</code>, <code>MEDIUM</code>, <code>LOUD</code>, <code>FIXED1</code>–<code>FIXED8</code></td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S40" href="#S40">S40</a></td>
+<td><code>record-setup.beats</code></td>
+<td><code>BEAT</code> / <code>##</code></td>
+<td>RECORD SETUP, PAGE UP to page</td>
+<td>this pattern's beats in a bar; REC to accept. A user pattern only, stopped</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S41" href="#S41">S41</a></td>
+<td><code>record-setup.note-value</code></td>
+<td><code>NOTE VAL</code> / <code>##</code></td>
+<td>RECORD SETUP, PAGE UP to page</td>
+<td>this pattern's beat: 4, 8 or 16; REC to accept. A user pattern only, stopped</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S42" href="#S42">S42</a></td>
+<td><code>record-setup.length</code></td>
+<td><code>PATT LENGTH</code> / <code>###</code></td>
+<td>RECORD SETUP, PAGE UP to page</td>
+<td>this pattern's length in <strong>bars</strong> (at most 128 beats in all); REC to accept. A user pattern only, stopped</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S43" href="#S43">S43</a></td>
+<td><code>record-setup.offset</code></td>
+<td><code>###/384</code> / <code>OFFSET</code></td>
+<td>RECORD SETUP, PAGE UP to page</td>
+<td>shift the pattern, or one pad's notes after pressing that pad; REC to do it. A user pattern only, stopped</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S44" href="#S44">S44</a></td>
+<td><code>record-setup.name</code></td>
+<td><code>########</code> / <code>NAME</code></td>
+<td>RECORD SETUP, PAGE UP to page</td>
+<td>this pattern's name. A user pattern only, stopped</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S45" href="#S45">S45</a></td>
+<td><code>drum-set.kit</code></td>
+<td>the kit's name / <code>DRM###</code>, or <code>BAS###</code> with BASS</td>
+<td>DRUM SET</td>
+<td>kit; PRESET/USER; with BASS, the bass program</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S46" href="#S46">S46</a></td>
+<td><code>drum-set.layer-volume</code></td>
+<td><code>VOLUME</code> / <code>##</code></td>
+<td>DRUM SET, PAGE UP to page</td>
+<td>volume of the layer, 0–99</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S47" href="#S47">S47</a></td>
+<td><code>drum-set.sound</code></td>
+<td>the sound's name / its number</td>
+<td>DRUM SET, PAGE UP to page</td>
+<td>the pad's sound (bass: the one sound for all pads). The quick start guide calls this page 2; it is page 3</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span> (reference manual)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S48" href="#S48">S48</a></td>
+<td><code>drum-set.pad-volume</code></td>
+<td><code>PAD VOL</code> / <code>##</code>; <code>N/A</code> for BASS</td>
+<td>DRUM SET, PAGE UP to page</td>
+<td>pad volume, 0–99</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S49" href="#S49">S49</a></td>
+<td><code>drum-set.pan</code></td>
+<td><code>PANNING</code> / a <code>&lt;</code> or <code>&gt;</code> mark</td>
+<td>DRUM SET, PAGE UP to page</td>
+<td>seven positions; <code>&lt;&gt;</code> is the centre</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S50" href="#S50">S50</a></td>
+<td><code>drum-set.tuning</code></td>
+<td><code>TUNING</code> / <code>###</code></td>
+<td>DRUM SET, PAGE UP to page</td>
+<td>−12 to +12 semitones</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S51" href="#S51">S51</a></td>
+<td><code>drum-set.attack</code></td>
+<td><code>ENV ATTK</code> / <code>##</code>; <code>N/A</code> unless BASS</td>
+<td>DRUM SET, PAGE UP to page</td>
+<td>bass attack</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S52" href="#S52">S52</a></td>
+<td><code>drum-set.decay</code></td>
+<td><code>ENV DEC</code> / <code>##</code></td>
+<td>DRUM SET, PAGE UP to page</td>
+<td>decay; 0 holds the sound while the pad is down</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S53" href="#S53">S53</a></td>
+<td><code>drum-set.release</code></td>
+<td><code>ENV REL</code> / <code>##</code>; <code>N/A</code> unless BASS</td>
+<td>DRUM SET, PAGE UP to page</td>
+<td>bass release</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S54" href="#S54">S54</a></td>
+<td><code>drum-set.filter</code></td>
+<td><code>FILTER</code> / <code>##</code></td>
+<td>DRUM SET, PAGE UP to page</td>
+<td>low-pass; lower is duller</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S55" href="#S55">S55</a></td>
+<td><code>drum-set.assign-mode</code></td>
+<td><code>ASN MODE</code> / <code>######</code></td>
+<td>DRUM SET, PAGE UP to page</td>
+<td><code>MULTI</code>, <code>SINGLE</code>, <code>GROUP1</code>–<code>GROUP8</code></td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S56" href="#S56">S56</a></td>
+<td><code>drum-set.output</code></td>
+<td><code>OUTPUT</code> / <code>MAIN</code> or <code>AUX</code> (number buttons 1 and 2)</td>
+<td>DRUM SET, PAGE UP to page</td>
+<td>the pad's output pair; the bass goes as a whole</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S57" href="#S57">S57</a></td>
+<td><code>drum-set.name</code></td>
+<td><code>########</code> / <code>NAME</code></td>
+<td>DRUM SET, PAGE UP to page</td>
+<td>the name, user kits only</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S58" href="#S58">S58</a></td>
+<td><code>save-set</code></td>
+<td><code>SAVE SET</code> / <code>##</code></td>
+<td>DRUM SET, hold SAVE/COPY</td>
+<td>destination: a user kit</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S59" href="#S59">S59</a></td>
+<td><code>effects.reverb</code></td>
+<td>the type's name / <code>REVERB</code></td>
+<td>EFFECTS</td>
+<td>reverb type. The manual allows Effects changes on user patterns only; the code has no such check here</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S60" href="#S60">S60</a></td>
+<td><code>effects.send</code></td>
+<td><code>SEND AMT</code> / <code>##</code></td>
+<td>EFFECTS, PAGE UP to page</td>
+<td>the pad's reverb amount</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S61" href="#S61">S61</a></td>
+<td><code>effects.eq-comp</code></td>
+<td>the type's name / <code>EQ&amp;CMP</code></td>
+<td>EFFECTS, PAGE UP to page</td>
+<td>EQ and compression type. The manual allows Effects changes on user patterns only; the code has no such check here</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S62" href="#S62">S62</a></td>
+<td><code>effects.eq-comp-on</code></td>
+<td><code>EQ&amp;COMP</code> / <code>ON</code> or <code>OFF</code></td>
+<td>EFFECTS, PAGE UP to page</td>
+<td>whether the pad goes through it</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S63" href="#S63">S63</a></td>
+<td><code>system-setup.midi-channel</code></td>
+<td><code>MIDI CH</code> / <code>##</code></td>
+<td>SYSTEM SETUP</td>
+<td>the layer's MIDI channel</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S64" href="#S64">S64</a></td>
+<td><code>system-setup.notes-in</code></td>
+<td><code>DRUM IN</code>, <code>PERC IN</code> or <code>BASS IN</code> / <code>#####</code></td>
+<td>SYSTEM SETUP, PAGE UP to page</td>
+<td>the layer's notes from MIDI: <code>OFF</code>, <code>ON V1</code>, <code>ON V2</code> (velocity curve)</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S65" href="#S65">S65</a></td>
+<td><code>system-setup.notes-out</code></td>
+<td><code>DRUM OUT</code> (or the other layers) / <code>ON</code> or <code>OFF</code></td>
+<td>SYSTEM SETUP, PAGE UP to page</td>
+<td>the layer's notes to MIDI</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S66" href="#S66">S66</a></td>
+<td><code>system-setup.pad-note</code></td>
+<td><code>NOTE</code> and the note / its number</td>
+<td>SYSTEM SETUP, PAGE UP to page</td>
+<td>the pad's MIDI note</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S67" href="#S67">S67</a></td>
+<td><code>system-setup.clock-in</code></td>
+<td><code>CLOCK IN</code> / <code>ON</code> or <code>OFF</code></td>
+<td>SYSTEM SETUP, PAGE UP to page</td>
+<td>follow MIDI clock, and obey Start, Continue, Stop and SPP</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span> (clock)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S68" href="#S68">S68</a></td>
+<td><code>system-setup.clock-out</code></td>
+<td><code>CLOCKOUT</code> / <code>ON</code> or <code>OFF</code></td>
+<td>SYSTEM SETUP, PAGE UP to page</td>
+<td>send MIDI clock</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S69" href="#S69">S69</a></td>
+<td><code>system-setup.thru</code></td>
+<td><code>MIDITHRU</code> / <code>ON</code> or <code>OFF</code></td>
+<td>SYSTEM SETUP, PAGE UP to page</td>
+<td>merge MIDI IN into MIDI OUT</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S70" href="#S70">S70</a></td>
+<td><code>system-setup.program-change</code></td>
+<td><code>PRG CHNG</code> / <code>ON</code> or <code>OFF</code></td>
+<td>SYSTEM SETUP, PAGE UP to page</td>
+<td>let Program Change select kits</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S71" href="#S71">S71</a></td>
+<td><code>system-setup.tempo-mode</code></td>
+<td><code>TEMPO</code> / <code>PERPATT</code> or <code>GLOBAL</code></td>
+<td>SYSTEM SETUP, PAGE UP to page</td>
+<td>each pattern's own tempo, or one for all</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S72" href="#S72">S72</a></td>
+<td><code>system-setup.note-map</code></td>
+<td><code>NOTE MAP</code> / <code>NORMAL</code>, or <code>D##-##</code> (drums), <code>P##-##</code> (percussion); not for BASS</td>
+<td>SYSTEM SETUP, PAGE UP to page</td>
+<td>the layer's: normal, or ten kits at once across the MIDI notes, <code>00-09</code> to <code>90-99</code>. The manual counts five groups, the firmware has ten</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span> (as noted)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S73" href="#S73">S73</a></td>
+<td><code>system-setup.set-mode</code></td>
+<td><code>SET MODE</code> / <code>MANUAL</code> or <code>PATT</code></td>
+<td>SYSTEM SETUP, PAGE UP to page</td>
+<td>keep the current kit, or take each pattern's own</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S74" href="#S74">S74</a></td>
+<td><code>system-setup.leds</code></td>
+<td><code>LEDS</code> / <code>ON</code> or <code>OFF</code></td>
+<td>SYSTEM SETUP, PAGE UP to page</td>
+<td>panel LEDs; with them off, modes told by an LED can't be told apart</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S75" href="#S75">S75</a></td>
+<td><code>system-setup.backlight</code></td>
+<td><code>BACKLITE</code> / <code>####</code></td>
+<td>SYSTEM SETUP, PAGE UP to page</td>
+<td>OFF, 1–9, FULL</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S76" href="#S76">S76</a></td>
+<td><code>system-setup.battery-level</code></td>
+<td><code>BATT LVL</code> / volts, or <code>DC IN</code> on the adapter</td>
+<td>SYSTEM SETUP, PAGE UP to page</td>
+<td>read only</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S77" href="#S77">S77</a></td>
+<td><code>system-setup.battery-warning</code></td>
+<td><code>LO BATT</code> / <code>@ #.#V</code></td>
+<td>SYSTEM SETUP, PAGE UP to page</td>
+<td>level for the low-battery warning: the page text reads as volts, the manual says per cent</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span> (as noted)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S78" href="#S78">S78</a></td>
+<td><code>system-setup.memory</code></td>
+<td><code>MEM FREE</code> / <code>###%</code></td>
+<td>SYSTEM SETUP, PAGE UP to page</td>
+<td>read only</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S79" href="#S79">S79</a></td>
+<td><code>system-setup.send-out</code></td>
+<td><code>SEND OUT</code> / <code>MIDI?</code></td>
+<td>SYSTEM SETUP, PAGE UP to page</td>
+<td>back up the user memory over MIDI</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S80" href="#S80">S80</a></td>
+<td><code>sending</code></td>
+<td><code>SENDING</code> / <code>MIDI</code></td>
+<td>SYSTEM SETUP, PAGE UP to page, REC</td>
+<td>every button is ignored until it ends</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span> (the screen)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S81" href="#S81">S81</a></td>
+<td><code>version.application</code></td>
+<td><code>VERSION</code> / <code>V#.##</code></td>
+<td>power-on: SYSTEM SETUP</td>
+<td>read only; not in the manual</td>
+<td><span class="t t-code">code</span>; <span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S82" href="#S82">S82</a></td>
+<td><code>version.soundrom</code></td>
+<td><code>SOUNDROM</code> / a version</td>
+<td>power-on: SYSTEM SETUP, PAGE UP</td>
+<td>read only; not in the manual</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S83" href="#S83">S83</a></td>
+<td><code>restore</code></td>
+<td><code>RESTORE</code> / <code>MIDI</code>; then counts <code>RESTORE #</code> and <code>CLEANUP #</code> as data arrives</td>
+<td>power-on: SAVE/COPY</td>
+<td>waits for a backup; every button is ignored</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span>; <span class="t t-measured">measured</span> 15 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="S84" href="#S84">S84</a></td>
+<td><code>reinit</code></td>
+<td><code>SYSTEM</code> / <code>REINIT</code></td>
+<td>power-on: SAVE/COPY+ERASE</td>
+<td>wipes the user memory, then starts as usual</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span>; <span class="t t-measured">measured</span> 15 Dec 2026 (that it resets)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S85" href="#S85">S85</a></td>
+<td><code>download</code></td>
+<td><code>Download Ready</code></td>
+<td>power-on: REC</td>
+<td>the boot loader, waiting for a firmware file</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+</tbody>
+</table>
+<p>Two things can appear over any state. <strong>Error texts</strong> (such as <code>MEMORY FULL</code>, <code>TOO MANY EVENTS</code>, <code>TIME SIG DIFFER</code>,
+<code>SONG TOO LONG</code>, <code>CANNOT SAVE</code>) stay until shortly after the next button press [code]. A failed internal check scrolls
+<code>Assert</code> and a file name for ever: only power-off helps (<a href="/sr18/boot-and-firmware/">Boot and firmware</a>) [code].</p>
+<p>Nineteen reverb, six compressor and eleven EQ edit pages are in the firmware but can't be reached from the panel
+(<a href="/sr18/midi-undocumented/">Undocumented MIDI</a>) [code].</p>
+<h2 id="moves">Moves</h2>
+<p>A question (<code>save-…</code>, <code>erase-…</code>, <code>insert-step</code>) or a held screen (<code>fill-start</code>, <code>step-tempo</code>, <code>transpose</code>) <strong>shows
+only while its button is held</strong>. Letting go cancels a question; while REC is also down, either button keeps it up
+[code]. No mode or menu can be changed while one is up [code].</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>From</th>
+<th>Do</th>
+<th>To</th>
+<th>When</th>
+<th>Remote</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="M1" href="#M1">M1</a></td>
+<td><code>off</code></td>
+<td>power-on</td>
+<td><code>pattern.stopped</code></td>
+<td>always Pattern mode, whatever was open before</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M2" href="#M2">M2</a></td>
+<td><code>off</code></td>
+<td>power-on: SYSTEM SETUP</td>
+<td><code>version.application</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-code">code</span>; <span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M3" href="#M3">M3</a></td>
+<td><code>off</code></td>
+<td>power-on: SAVE/COPY</td>
+<td><code>restore</code></td>
+<td>after a few seconds</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M4" href="#M4">M4</a></td>
+<td><code>off</code></td>
+<td>power-on: SAVE/COPY+ERASE</td>
+<td><code>reinit</code></td>
+<td><strong>no question is asked</strong></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M5" href="#M5">M5</a></td>
+<td><code>off</code></td>
+<td>power-on: REC</td>
+<td><code>download</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M6" href="#M6">M6</a></td>
+<td>any</td>
+<td>power-off</td>
+<td><code>off</code></td>
+<td><strong>loses every unsaved edit</strong> (H6)</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M7" href="#M7">M7</a></td>
+<td><code>reinit</code></td>
+<td>(wait)</td>
+<td><code>pattern.stopped</code></td>
+<td>when the wipe is done</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M8" href="#M8">M8</a></td>
+<td><code>version.*</code></td>
+<td>PATTERN/SONG</td>
+<td><code>pattern.stopped</code></td>
+<td>the menu buttons also work from here</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M9" href="#M9">M9</a></td>
+<td><code>pattern.*</code>, <code>pattern-play.*</code>, <code>pattern-play-assign</code>, <code>step-edit</code>, <code>drum-set.*</code>, <code>effects.*</code>, <code>system-setup.*</code></td>
+<td>RECORD SETUP</td>
+<td><code>record-setup.*</code></td>
+<td>opens the page last used; from a menu, unless that was opened in Song mode</td>
+<td>none</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span> (from Pattern mode)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M10" href="#M10">M10</a></td>
+<td><code>song.*</code></td>
+<td>RECORD SETUP</td>
+<td><code>song-setup</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M11" href="#M11">M11</a></td>
+<td><code>pattern.*</code>, <code>pattern-play.*</code>, <code>pattern-play-assign</code>, <code>song.*</code>, <code>step-edit</code>, <code>record-setup.*</code>, <code>song-setup</code>, <code>effects.*</code>, <code>system-setup.*</code></td>
+<td>DRUM SET</td>
+<td><code>drum-set.*</code></td>
+<td>opens the page last used; playing goes on</td>
+<td>none</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span> (from Pattern mode)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M12" href="#M12">M12</a></td>
+<td><code>pattern.*</code>, <code>pattern-play.*</code>, <code>pattern-play-assign</code>, <code>song.*</code>, <code>step-edit</code>, <code>record-setup.*</code>, <code>song-setup</code>, <code>drum-set.*</code>, <code>system-setup.*</code></td>
+<td>EFFECTS</td>
+<td><code>effects.*</code></td>
+<td>opens the page last used; the manual has it in Pattern Mode only</td>
+<td>none</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span> (from Pattern mode)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M13" href="#M13">M13</a></td>
+<td><code>pattern.*</code>, <code>pattern-play.*</code>, <code>pattern-play-assign</code>, <code>song.*</code>, <code>step-edit</code>, <code>record-setup.*</code>, <code>song-setup</code>, <code>drum-set.*</code>, <code>effects.*</code></td>
+<td>SYSTEM SETUP</td>
+<td><code>system-setup.*</code></td>
+<td>opens the page last used</td>
+<td>none</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span> (from Pattern mode)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M14" href="#M14">M14</a></td>
+<td><code>record-setup.*</code>, <code>song-setup</code></td>
+<td>RECORD SETUP</td>
+<td>back</td>
+<td>to the main screen of the mode it was opened from, or the step in pattern step edit</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M15" href="#M15">M15</a></td>
+<td><code>drum-set.*</code></td>
+<td>DRUM SET</td>
+<td>back</td>
+<td>as M14</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M16" href="#M16">M16</a></td>
+<td><code>effects.*</code></td>
+<td>EFFECTS</td>
+<td>back</td>
+<td>as M14</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M17" href="#M17">M17</a></td>
+<td><code>system-setup.*</code></td>
+<td>SYSTEM SETUP</td>
+<td>back</td>
+<td>as M14</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M18" href="#M18">M18</a></td>
+<td><code>record-setup.*</code>, <code>drum-set.*</code>, <code>effects.*</code>, <code>system-setup.*</code>, <code>version.*</code></td>
+<td>PAGE UP</td>
+<td>next</td>
+<td>stops at the last page; on a name page, moves the letter cursor on and round</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M19" href="#M19">M19</a></td>
+<td><code>record-setup.*</code>, <code>drum-set.*</code>, <code>effects.*</code>, <code>system-setup.*</code>, <code>version.*</code></td>
+<td>PAGE DOWN</td>
+<td>prev</td>
+<td>stops at the first page; on a name page, only from the first letter</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M20" href="#M20">M20</a></td>
+<td><code>record-setup.*</code></td>
+<td>PAGE DOWN x17</td>
+<td><code>record-setup.quantize</code></td>
+<td>from any page: 10 pages, and up to 7 letters on the name page</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M21" href="#M21">M21</a></td>
+<td><code>drum-set.*</code></td>
+<td>PAGE DOWN x19</td>
+<td><code>drum-set.kit</code></td>
+<td>from any page, as M20</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M22" href="#M22">M22</a></td>
+<td><code>effects.*</code></td>
+<td>PAGE DOWN x3</td>
+<td><code>effects.reverb</code></td>
+<td>from any page</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M23" href="#M23">M23</a></td>
+<td><code>system-setup.*</code></td>
+<td>PAGE DOWN x16</td>
+<td><code>system-setup.midi-channel</code></td>
+<td>from any page</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M24" href="#M24">M24</a></td>
+<td><code>record-setup.beats</code>, <code>record-setup.note-value</code>, <code>record-setup.length</code></td>
+<td>REC</td>
+<td>same</td>
+<td>accepts the new value. <strong>Notes past a shorter end are deleted for good</strong>, in every part and layer (a larger NOTE VAL shortens the pattern too). Until then the REC LED blinks, and changing page or leaving drops it</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M25" href="#M25">M25</a></td>
+<td><code>record-setup.offset</code></td>
+<td>REC</td>
+<td>same</td>
+<td>stopped only; shows <code>OFFSET DONE</code> and goes back to 0</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M26" href="#M26">M26</a></td>
+<td><code>system-setup.send-out</code></td>
+<td>REC</td>
+<td><code>sending</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M27" href="#M27">M27</a></td>
+<td><code>record-setup.*</code>, <code>drum-set.*</code>, <code>effects.*</code>, <code>system-setup.*</code></td>
+<td>PATTERN/SONG</td>
+<td><code>pattern.stopped</code></td>
+<td>menu opened in Pattern mode (a playing pattern plays on); opened from Pattern Play or pattern step edit, it leaves that mode as M29 does</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M28" href="#M28">M28</a></td>
+<td><code>drum-set.*</code>, <code>effects.*</code>, <code>system-setup.*</code>, <code>song-setup</code></td>
+<td>PATTERN/SONG</td>
+<td><code>song.stopped</code></td>
+<td>menu opened in Song mode (a playing Song plays on)</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M29" href="#M29">M29</a></td>
+<td><code>pattern-play.*</code>, <code>pattern-play-assign</code>, <code>step-edit</code></td>
+<td>PATTERN/SONG</td>
+<td><code>pattern.stopped</code></td>
+<td><strong>goes to whichever of Pattern or Song mode was used last</strong>, and stops playing</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M30" href="#M30">M30</a></td>
+<td><code>pattern.*</code></td>
+<td>PATTERN/SONG</td>
+<td><code>song.stopped</code></td>
+<td>stops a playing pattern</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the stop)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M31" href="#M31">M31</a></td>
+<td><code>song.stopped</code>, <code>song.playing</code></td>
+<td>PATTERN/SONG</td>
+<td><code>pattern.stopped</code></td>
+<td>stops a playing Song</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the stop)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M32" href="#M32">M32</a></td>
+<td><code>song.step</code>, <code>song.recording</code></td>
+<td>PATTERN/SONG</td>
+<td><code>song.stopped</code></td>
+<td>ends recording first; a second press goes to Pattern mode</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M33" href="#M33">M33</a></td>
+<td><code>pattern.*</code>, <code>song.*</code></td>
+<td>PATTERN/SONG+PLAY</td>
+<td><code>demo</code></td>
+<td>PATTERN/SONG first, and kept down</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M34" href="#M34">M34</a></td>
+<td><code>demo</code></td>
+<td>STOP</td>
+<td><code>pattern.stopped</code></td>
+<td>the only button that leaves, apart from the layer buttons, which work; Pattern mode even if it began in Song mode</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M35" href="#M35">M35</a></td>
+<td><code>demo</code></td>
+<td>(wait)</td>
+<td><code>pattern.stopped</code></td>
+<td>at the end of the demo</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M36" href="#M36">M36</a></td>
+<td><code>pattern.stopped</code></td>
+<td>PRESET/USER</td>
+<td>same</td>
+<td>changes between preset and user patterns</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M37" href="#M37">M37</a></td>
+<td><code>pattern.stopped</code></td>
+<td>FILL</td>
+<td>same</td>
+<td>selects or leaves the part's Fill</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M38" href="#M38">M38</a></td>
+<td><code>pattern.stopped</code></td>
+<td>PLAY</td>
+<td><code>pattern.playing</code></td>
+<td>from where it was paused</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M39" href="#M39">M39</a></td>
+<td><code>pattern.playing</code></td>
+<td>PLAY</td>
+<td><code>pattern.stopped</code></td>
+<td>pause: stays where it is</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M40" href="#M40">M40</a></td>
+<td><code>pattern.playing</code>, <code>pattern.recording</code>, <code>pattern.practice</code></td>
+<td>STOP</td>
+<td><code>pattern.stopped</code></td>
+<td>and back to the first beat</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M41" href="#M41">M41</a></td>
+<td><code>pattern.stopped</code></td>
+<td>STOP</td>
+<td>same</td>
+<td>at the start already: MIDI panic</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M42" href="#M42">M42</a></td>
+<td><code>pattern.stopped</code></td>
+<td>REC+PLAY</td>
+<td><code>pattern.recording</code></td>
+<td>user pattern (PRESET/USER until <code>USER</code> shows)</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M43" href="#M43">M43</a></td>
+<td><code>pattern.playing</code></td>
+<td>REC+PLAY</td>
+<td><code>pattern.recording</code></td>
+<td>user pattern (PRESET/USER until <code>USER</code> shows); recording starts where it is, without a restart</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M44" href="#M44">M44</a></td>
+<td><code>pattern.playing</code></td>
+<td>PAGE UP</td>
+<td>same</td>
+<td>jumps to the queued pattern at once, or restarts with nothing queued; PAGE DOWN restarts the pattern. Stopped, both do nothing</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M45" href="#M45">M45</a></td>
+<td><code>pattern.recording</code></td>
+<td>REC</td>
+<td><code>pattern.playing</code></td>
+<td>stops recording; the pattern plays on</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M46" href="#M46">M46</a></td>
+<td><code>pattern.stopped</code></td>
+<td>REC</td>
+<td><code>pattern.practice</code></td>
+<td>user pattern (PRESET/USER until <code>USER</code> shows)</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M47" href="#M47">M47</a></td>
+<td><code>pattern.practice</code></td>
+<td>REC</td>
+<td><code>pattern.stopped</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M48" href="#M48">M48</a></td>
+<td><code>pattern.practice</code></td>
+<td>PLAY</td>
+<td><code>pattern.recording</code></td>
+<td><strong>it does record</strong>: from the metronome's next first beat, the PLAY LED blinking until then</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M49" href="#M49">M49</a></td>
+<td><code>pattern.stopped</code>, <code>pattern.playing</code></td>
+<td>REC</td>
+<td><code>refused.record</code></td>
+<td>preset pattern</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M50" href="#M50">M50</a></td>
+<td><code>refused.record</code></td>
+<td>release REC</td>
+<td>back</td>
+<td></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M51" href="#M51">M51</a></td>
+<td><code>pattern.stopped</code>, <code>step-edit</code></td>
+<td>hold ERASE</td>
+<td><code>refused.erase</code></td>
+<td>preset pattern</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M52" href="#M52">M52</a></td>
+<td><code>refused.erase</code></td>
+<td>release ERASE</td>
+<td>back</td>
+<td></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M53" href="#M53">M53</a></td>
+<td><code>pattern.recording</code></td>
+<td>ERASE+PAD</td>
+<td>same</td>
+<td>erases that pad's notes as they go by, while both are held</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M54" href="#M54">M54</a></td>
+<td><code>pattern.*</code>, <code>pattern-play.*</code>, <code>song.*</code>, <code>step-edit</code>, <code>record-setup.*</code>, <code>drum-set.*</code>, <code>effects.*</code>, <code>system-setup.*</code></td>
+<td>hold BASS</td>
+<td><code>transpose.octave</code></td>
+<td>also selects the bass layer</td>
+<td>none</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M55" href="#M55">M55</a></td>
+<td><code>transpose.octave</code></td>
+<td>PAGE UP</td>
+<td><code>transpose.pattern</code></td>
+<td>only in Pattern mode and pattern step edit</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M56" href="#M56">M56</a></td>
+<td><code>transpose.pattern</code></td>
+<td>PAGE DOWN</td>
+<td><code>transpose.octave</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M57" href="#M57">M57</a></td>
+<td><code>transpose.*</code></td>
+<td>release BASS</td>
+<td>back</td>
+<td>keeps the value</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M58" href="#M58">M58</a></td>
+<td><code>pattern.stopped</code></td>
+<td>hold SAVE/COPY</td>
+<td><code>save-pattern.save</code></td>
+<td>stopped only, and not while a menu is open</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M59" href="#M59">M59</a></td>
+<td><code>save-pattern.*</code></td>
+<td>PAGE UP</td>
+<td>next, wraps</td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (that it goes round)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M60" href="#M60">M60</a></td>
+<td><code>save-pattern.*</code></td>
+<td>PAGE DOWN</td>
+<td>prev, wraps</td>
+<td></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M61" href="#M61">M61</a></td>
+<td><code>save-pattern.*</code></td>
+<td>REC</td>
+<td>same</td>
+<td><strong>overwrites the destination at once</strong>: <code>SAVE DONE</code>, <code>COPY DONE</code> or <code>APPEND DONE</code>, or an error text. Only SAVE TO writes to permanent memory</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M62" href="#M62">M62</a></td>
+<td><code>save-pattern.*</code></td>
+<td>release SAVE/COPY</td>
+<td><code>pattern.stopped</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M63" href="#M63">M63</a></td>
+<td><code>pattern.stopped</code></td>
+<td>hold ERASE</td>
+<td><code>erase-pattern.main</code></td>
+<td>stopped, user pattern, A or B selected</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M64" href="#M64">M64</a></td>
+<td><code>pattern.stopped</code></td>
+<td>hold ERASE</td>
+<td><code>erase-pattern.fill</code></td>
+<td>stopped, user pattern, a Fill selected</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M65" href="#M65">M65</a></td>
+<td><code>erase-pattern.main</code></td>
+<td>REC</td>
+<td><code>erase-pattern.fill</code></td>
+<td>erases the part (<code>PATTERN ERASED</code>), then <strong>goes straight on to ask about its Fill</strong></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M66" href="#M66">M66</a></td>
+<td><code>erase-pattern.fill</code></td>
+<td>REC</td>
+<td>same</td>
+<td>erases the Fill: <code>FILL ERASED</code></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M67" href="#M67">M67</a></td>
+<td><code>erase-pattern.*</code></td>
+<td>DRUMS</td>
+<td><code>erase-pattern.layer</code></td>
+<td>or PERC, or BASS</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M68" href="#M68">M68</a></td>
+<td><code>erase-pattern.layer</code></td>
+<td>REC</td>
+<td>same</td>
+<td>erases the layer's notes in this part</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M69" href="#M69">M69</a></td>
+<td><code>erase-pattern.*</code></td>
+<td>PAD</td>
+<td>same</td>
+<td><strong>erases that pad's notes at once, without REC</strong></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M70" href="#M70">M70</a></td>
+<td><code>erase-pattern.*</code></td>
+<td>release ERASE</td>
+<td><code>pattern.stopped</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M71" href="#M71">M71</a></td>
+<td><code>song.stopped</code></td>
+<td>PLAY</td>
+<td><code>song.playing</code></td>
+<td>the manual says an empty Song doesn't play</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M72" href="#M72">M72</a></td>
+<td><code>song.playing</code></td>
+<td>STOP</td>
+<td><code>song.stopped</code></td>
+<td>and back to the first step; PLAY pauses instead</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M73" href="#M73">M73</a></td>
+<td><code>song.playing</code></td>
+<td>(wait)</td>
+<td><code>song.stopped</code></td>
+<td>at the end of the Song</td>
+<td>none</td>
+<td><span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M74" href="#M74">M74</a></td>
+<td><code>song.playing</code></td>
+<td>PAGE UP</td>
+<td>same</td>
+<td>on to the next step; PAGE DOWN restarts this one</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M75" href="#M75">M75</a></td>
+<td><code>song.stopped</code></td>
+<td>STEP EDIT</td>
+<td><code>song.step</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M76" href="#M76">M76</a></td>
+<td><code>song.stopped</code></td>
+<td>REC</td>
+<td><code>song.step</code></td>
+<td>the same screen as STEP EDIT</td>
+<td>none</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M77" href="#M77">M77</a></td>
+<td><code>song.step</code></td>
+<td>STEP EDIT</td>
+<td><code>song.stopped</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M78" href="#M78">M78</a></td>
+<td><code>song.step</code></td>
+<td>REC</td>
+<td><code>song.stopped</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M79" href="#M79">M79</a></td>
+<td><code>song.step</code></td>
+<td>PLAY</td>
+<td><code>song.recording</code></td>
+<td><strong>starts from the step shown, with recording on</strong>; REC then makes it plain playing</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M80" href="#M80">M80</a></td>
+<td><code>song.stopped</code></td>
+<td>REC+PLAY</td>
+<td><code>song.recording</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M81" href="#M81">M81</a></td>
+<td><code>song.playing</code></td>
+<td>REC</td>
+<td><code>song.recording</code></td>
+<td>Fills are recorded</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M82" href="#M82">M82</a></td>
+<td><code>song.playing</code></td>
+<td>STEP EDIT</td>
+<td><code>song.recording</code></td>
+<td>while playing it turns recording on; it doesn't open step edit</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M83" href="#M83">M83</a></td>
+<td><code>song.recording</code></td>
+<td>REC</td>
+<td><code>song.playing</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M84" href="#M84">M84</a></td>
+<td><code>song.recording</code></td>
+<td>STOP</td>
+<td><code>song.step</code></td>
+<td>recording stays on, so you land in step edit</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M85" href="#M85">M85</a></td>
+<td><code>song.step</code></td>
+<td>PAGE UP</td>
+<td>same</td>
+<td>next step; PAGE DOWN the one before</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M86" href="#M86">M86</a></td>
+<td><code>song.step</code></td>
+<td>hold FILL</td>
+<td><code>fill-start</code></td>
+<td>not at <code>END</code>. Puts a Fill on the step, or opens the one it has; to remove it, ERASE (M87) or the step's own A or B button</td>
+<td>none</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M87" href="#M87">M87</a></td>
+<td><code>fill-start</code></td>
+<td>ERASE</td>
+<td>same</td>
+<td>removes the Fill</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M88" href="#M88">M88</a></td>
+<td><code>fill-start</code></td>
+<td>release FILL</td>
+<td><code>song.step</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M89" href="#M89">M89</a></td>
+<td><code>song.step</code></td>
+<td>TAP TEMPO+PAGE UP</td>
+<td><code>step-tempo</code></td>
+<td>keep TAP TEMPO down</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M90" href="#M90">M90</a></td>
+<td><code>step-tempo</code></td>
+<td>PAGE UP</td>
+<td>same</td>
+<td>next beat; PAGE DOWN the one before; ERASE removes the tempo change</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M91" href="#M91">M91</a></td>
+<td><code>step-tempo</code></td>
+<td>release TAP TEMPO</td>
+<td><code>song.step</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M92" href="#M92">M92</a></td>
+<td><code>song.step</code></td>
+<td>hold SAVE/COPY</td>
+<td><code>insert-step</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M93" href="#M93">M93</a></td>
+<td><code>insert-step</code></td>
+<td>REC</td>
+<td>same</td>
+<td>inserts the step: <code>INSERT DONE</code>, or <code>SONG TOO LONG</code></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M94" href="#M94">M94</a></td>
+<td><code>insert-step</code></td>
+<td>release SAVE/COPY</td>
+<td><code>song.step</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M95" href="#M95">M95</a></td>
+<td><code>song.step</code>, <code>step-edit</code></td>
+<td>hold ERASE</td>
+<td><code>erase-step</code></td>
+<td>a Song step, or a user pattern's note</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M96" href="#M96">M96</a></td>
+<td><code>erase-step</code></td>
+<td>REC</td>
+<td>same</td>
+<td>erases what was shown: <code>STEP ERASED</code></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M97" href="#M97">M97</a></td>
+<td><code>erase-step</code></td>
+<td>release ERASE</td>
+<td>back</td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M98" href="#M98">M98</a></td>
+<td><code>song.stopped</code></td>
+<td>hold SAVE/COPY</td>
+<td><code>save-song.save</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M99" href="#M99">M99</a></td>
+<td><code>save-song.*</code></td>
+<td>PAGE UP</td>
+<td>next, wraps</td>
+<td>PAGE DOWN does the same, there being two</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M100" href="#M100">M100</a></td>
+<td><code>save-song.*</code></td>
+<td>REC</td>
+<td>same</td>
+<td><strong>overwrites or lengthens the destination at once</strong>: <code>SAVE DONE</code> or <code>APPEND DONE</code>. Only SAVE TO writes to permanent memory</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M101" href="#M101">M101</a></td>
+<td><code>save-song.*</code></td>
+<td>release SAVE/COPY</td>
+<td><code>song.stopped</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M102" href="#M102">M102</a></td>
+<td><code>song.stopped</code></td>
+<td>hold ERASE</td>
+<td><code>erase-song</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M103" href="#M103">M103</a></td>
+<td><code>erase-song</code></td>
+<td>REC</td>
+<td>same</td>
+<td>erases the Song: <code>SONG ERASED</code></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M104" href="#M104">M104</a></td>
+<td><code>erase-song</code></td>
+<td>release ERASE</td>
+<td><code>song.stopped</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M105" href="#M105">M105</a></td>
+<td><code>pattern.*</code>, <code>record-setup.*</code>, <code>drum-set.*</code>, <code>effects.*</code>, <code>system-setup.*</code></td>
+<td>STEP EDIT</td>
+<td><code>step-edit</code></td>
+<td>in Pattern mode or Pattern Play; stops a playing pattern. In Song mode it is M75</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M106" href="#M106">M106</a></td>
+<td><code>pattern-play.*</code>, <code>pattern-play-assign</code></td>
+<td>STEP EDIT</td>
+<td><code>step-edit</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M107" href="#M107">M107</a></td>
+<td><code>step-edit</code></td>
+<td>PAGE UP</td>
+<td>same</td>
+<td>on by one quantize step, or to the next note on the same one; PAGE DOWN back</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M108" href="#M108">M108</a></td>
+<td><code>step-edit</code></td>
+<td>STEP EDIT</td>
+<td><code>pattern.stopped</code></td>
+<td>STOP does the same</td>
+<td>none</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span> (STOP)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M109" href="#M109">M109</a></td>
+<td><code>step-edit</code></td>
+<td>STOP</td>
+<td><code>pattern.stopped</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M110" href="#M110">M110</a></td>
+<td><code>step-edit</code></td>
+<td>PLAY</td>
+<td><code>pattern.playing</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M111" href="#M111">M111</a></td>
+<td><code>pattern.*</code>, <code>song.*</code>, <code>step-edit</code></td>
+<td>PTN PLAY</td>
+<td><code>pattern-play.stopped</code></td>
+<td>stops what is playing</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the stop)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M112" href="#M112">M112</a></td>
+<td><code>drum-set.*</code>, <code>effects.*</code>, <code>system-setup.*</code>, <code>record-setup.*</code>, <code>song-setup</code></td>
+<td>PTN PLAY</td>
+<td><code>pattern-play.stopped</code></td>
+<td>or back to it, if the menu was opened there</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M113" href="#M113">M113</a></td>
+<td><code>pattern-play.stopped</code></td>
+<td>PAD</td>
+<td><code>pattern-play.playing</code></td>
+<td>PLAY starts the pad used last</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M114" href="#M114">M114</a></td>
+<td><code>pattern-play.playing</code></td>
+<td>PAD</td>
+<td>same</td>
+<td>queues that pad's pattern</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M115" href="#M115">M115</a></td>
+<td><code>pattern-play.playing</code>, <code>pattern-play.recording</code></td>
+<td>STOP</td>
+<td><code>pattern-play.stopped</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M116" href="#M116">M116</a></td>
+<td><code>pattern-play.stopped</code></td>
+<td>REC+PLAY</td>
+<td><code>pattern-play.armed</code></td>
+<td>into the current Song, so choose an empty one in Song mode first</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M131" href="#M131">M131</a></td>
+<td><code>pattern.playing</code></td>
+<td>FILL</td>
+<td>same</td>
+<td>the Fill comes in <strong>at once</strong>, then the other main part follows; held past the first beat of the next bar, the same part comes back. While recording, the Fill is queued instead</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M132" href="#M132">M132</a></td>
+<td><code>pattern.recording</code></td>
+<td>PLAY</td>
+<td><code>pattern.stopped</code></td>
+<td>pauses <strong>and ends the recording</strong></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M133" href="#M133">M133</a></td>
+<td><code>pattern.recording</code></td>
+<td>remote: Stop</td>
+<td><code>pattern.stopped</code></td>
+<td>CLOCK IN <code>ON</code>; as M132</td>
+<td><code>FC</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M134" href="#M134">M134</a></td>
+<td><code>pattern-play.armed</code></td>
+<td>PAD</td>
+<td><code>pattern-play.recording</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M135" href="#M135">M135</a></td>
+<td><code>pattern-play.playing</code></td>
+<td>REC</td>
+<td><code>pattern-play.recording</code></td>
+<td>from PLAY first, then REC</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M117" href="#M117">M117</a></td>
+<td><code>pattern-play.*</code></td>
+<td>PAGE UP</td>
+<td><code>pattern-play-assign</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M118" href="#M118">M118</a></td>
+<td><code>pattern-play-assign</code></td>
+<td>PAGE DOWN</td>
+<td><code>pattern-play.stopped</code></td>
+<td>or the playing screen</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M119" href="#M119">M119</a></td>
+<td><code>pattern-play-assign</code></td>
+<td>PTN PLAY</td>
+<td><code>pattern-play.stopped</code></td>
+<td>or the playing screen. On that screen PTN PLAY does nothing more: PATTERN/SONG leaves the mode (M29)</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the last part)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M120" href="#M120">M120</a></td>
+<td><code>pattern-play.stopped</code>, <code>pattern-play-assign</code>, <code>system-setup.*</code></td>
+<td>hold SAVE/COPY</td>
+<td><code>save-setup</code></td>
+<td>in Pattern Play, stopped only</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span> (System Setup); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M121" href="#M121">M121</a></td>
+<td><code>save-setup</code></td>
+<td>REC</td>
+<td>same</td>
+<td>saves: <code>SETUP SAVED</code></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M122" href="#M122">M122</a></td>
+<td><code>save-setup</code></td>
+<td>release SAVE/COPY</td>
+<td>back</td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M123" href="#M123">M123</a></td>
+<td><code>drum-set.*</code>, <code>effects.*</code></td>
+<td>hold SAVE/COPY</td>
+<td><code>save-set</code></td>
+<td>stopped only; while playing nothing happens</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (stopped only)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M124" href="#M124">M124</a></td>
+<td><code>save-set</code></td>
+<td>REC</td>
+<td>same</td>
+<td><strong>writes at once</strong>: <code>SET SAVED</code></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M125" href="#M125">M125</a></td>
+<td><code>save-set</code></td>
+<td>release SAVE/COPY</td>
+<td>back</td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M126" href="#M126">M126</a></td>
+<td><code>sending</code></td>
+<td>(wait)</td>
+<td><code>system-setup.send-out</code></td>
+<td>when the backup has gone out</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M127" href="#M127">M127</a></td>
+<td><code>pattern.stopped</code></td>
+<td>remote: Start</td>
+<td><code>pattern.playing</code></td>
+<td>CLOCK IN <code>ON</code>; it then moves only as clock (<code>F8</code>) arrives</td>
+<td><code>FA</code></td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 26 Nov 2026 (Start is received)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M128" href="#M128">M128</a></td>
+<td><code>pattern.playing</code></td>
+<td>remote: Stop</td>
+<td><code>pattern.stopped</code></td>
+<td>CLOCK IN <code>ON</code></td>
+<td><code>FC</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M129" href="#M129">M129</a></td>
+<td><code>song.stopped</code></td>
+<td>remote: Start</td>
+<td><code>song.playing</code></td>
+<td>as M127</td>
+<td><code>FA</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M130" href="#M130">M130</a></td>
+<td><code>song.playing</code></td>
+<td>remote: Stop</td>
+<td><code>song.stopped</code></td>
+<td>as M128</td>
+<td><code>FC</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="tasks">Tasks</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>To do this</th>
+<th>Go to</th>
+<th>Then</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="T1" href="#T1">T1</a></td>
+<td>Record a pattern</td>
+<td><code>pattern.stopped</code></td>
+<td>PRESET/USER until <code>USER</code> shows, choose a pattern, then REC+PLAY; pads; STOP</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T2" href="#T2">T2</a></td>
+<td>Keep a pattern</td>
+<td><code>save-pattern.save</code></td>
+<td>choose the destination, REC, let go of both. An unsaved pattern is lost at power-off</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T3" href="#T3">T3</a></td>
+<td>Edit a preset pattern</td>
+<td><code>save-pattern.save</code></td>
+<td>with the preset selected, save it to a user pattern and edit that</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T4" href="#T4">T4</a></td>
+<td>Copy one part to another pattern or part</td>
+<td><code>save-pattern.copy</code></td>
+<td>destination number, then A, B or FILL, then REC. Then choose that pattern and save it (T2)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T5" href="#T5">T5</a></td>
+<td>Erase one sound from a pattern</td>
+<td><code>erase-pattern.main</code></td>
+<td>press its pad, <strong>not REC</strong></td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T6" href="#T6">T6</a></td>
+<td>Change a pattern's time signature or length</td>
+<td><code>record-setup.beats</code></td>
+<td>a user pattern, stopped; set it, REC; the same on the two pages after it. Shortening deletes notes (M24)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T7" href="#T7">T7</a></td>
+<td>Hear every pattern with the same kit</td>
+<td><code>system-setup.set-mode</code></td>
+<td><code>MANUAL</code>, then save (T10)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T8" href="#T8">T8</a></td>
+<td>Send a pad to the Aux outputs</td>
+<td><code>drum-set.output</code></td>
+<td>DRUMS or PERC, the pad, <code>AUX</code>; then <code>save-set</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T9" href="#T9">T9</a></td>
+<td>Keep an edited kit or its effects</td>
+<td><code>save-set</code></td>
+<td>choose a user kit, REC</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T10" href="#T10">T10</a></td>
+<td>Keep the System Setup, Record Setup and pad assignments</td>
+<td><code>save-setup</code></td>
+<td>REC. Record Setup has no save of its own: do it from any System Setup page</td>
+<td><span class="t t-documented">documented</span> (System Setup); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T11" href="#T11">T11</a></td>
+<td>Build a Song by hand</td>
+<td><code>song.step</code></td>
+<td>choose a pattern, PAGE UP, the next one; then <code>save-song.save</code></td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T12" href="#T12">T12</a></td>
+<td>Add a step to a Song</td>
+<td><code>insert-step</code></td>
+<td>at the step it should come before: pattern number, REC</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T13" href="#T13">T13</a></td>
+<td>Follow an external clock</td>
+<td><code>system-setup.clock-in</code></td>
+<td><code>ON</code>; also set CLOCKOUT <code>OFF</code>. The manual's sync section calls these Record Setup pages; they are in System Setup</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (which menu)</td>
+</tr>
+<tr>
+<td><a class="rid" id="T14" href="#T14">T14</a></td>
+<td>Back up the user memory</td>
+<td><code>system-setup.send-out</code></td>
+<td>start the receiving end, then REC</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T15" href="#T15">T15</a></td>
+<td>Put a backup back</td>
+<td><code>restore</code></td>
+<td>send the file, wait for the count to stop, switch off and on</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-measured">measured</span> 15 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="T16" href="#T16">T16</a></td>
+<td>See the firmware version</td>
+<td><code>version.application</code></td>
+<td>PAGE UP for the sound ROM's</td>
+<td><span class="t t-code">code</span>; <span class="t t-reported">reported</span> (the first)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="take-care">Take care</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Where</th>
+<th>What happens</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="H1" href="#H1">H1</a></td>
+<td><code>reinit</code></td>
+<td><strong>wipes all user patterns, Songs, kits and the setup</strong>, with no question: the keys held at power-on are the only check</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H2" href="#H2">H2</a></td>
+<td><code>restore</code></td>
+<td>no button works, so the only way out is power-off. Data sent to it <strong>replaces the whole user memory</strong></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H3" href="#H3">H3</a></td>
+<td><code>download</code></td>
+<td>the boot loader, waiting to rewrite the firmware; owners report units left dead after an update (<a href="/sr18/boot-and-firmware/">Boot and firmware</a>, U4)</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H4" href="#H4">H4</a></td>
+<td>M24, M53, M65, M66, M68, M69, M87, M96, M103</td>
+<td>erase, with no undo; so does ERASE in M90. For patterns and Songs, switching off without saving should bring the saved version back. <strong>REC twice on the pattern question erases the Fill as well, and a pad needs no REC at all</strong></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (switching off)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H5" href="#H5">H5</a></td>
+<td>M61, M100, M121, M124</td>
+<td>overwrite the destination, with no second question. SAVE TO offers the number you are on. <strong>Copied and appended patterns and Songs aren't permanent</strong> until the destination is chosen and saved</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H6" href="#H6">H6</a></td>
+<td>M6</td>
+<td>patterns, Songs, kits and setup that weren't saved are lost. An unsaved pattern does survive choosing another</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H7" href="#H7">H7</a></td>
+<td>Choosing another pattern with an edited kit</td>
+<td>loses the kit's edits by the manual; by the code only a preset kit's, while an edited user kit waits until power-off. With SET MODE <code>MANUAL</code> the kit stays. The screen's DRUMSET EDITED sign is the only warning</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H8" href="#H8">H8</a></td>
+<td>Practice (REC alone), then PLAY</td>
+<td>it starts recording into the pattern</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H9" href="#H9">H9</a></td>
+<td>Song steps</td>
+<td>on the STEP screen a turn of VALUE or a number replaces the step shown, without REC</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H10" href="#H10">H10</a></td>
+<td>The demo</td>
+<td>while it plays, CLOCK IN, CLOCKOUT and PRG CHNG are off, so MIDI transport can't stop it; it puts them back after</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="remote-navigation">Remote navigation</h2>
+<p><strong>Not on stock firmware.</strong> Nothing received over MIDI presses a button, and nothing sends the display or the LEDs
+(<a href="/sr18/midi-undocumented/">Undocumented MIDI</a>, X9, N5, N6). A script can't move through these pages or learn which one
+shows. <strong>On the unofficial V2.07 it can</strong>: keys are pressed by posting the main loop's own key message, with the
+key codes measured, and the screen text is read from RAM, so a script can walk these pages and see where it is
+(<a href="/sr18/firmware-v2.07/#operating-a-unit-remotely">SR-18 / XR20 &quot;V2.07&quot;: an unofficial firmware with a SysEx monitor</a>) [measured 19 Dec 2026]. On stock, what a script
+can do without the panel:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Rule for a script</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="N1" href="#N1">N1</a></td>
+<td><strong>Run and stop</strong> the pattern or Song that is selected, with <code>FA</code>, <code>FB</code> and <code>FC</code>, if CLOCK IN is <code>ON</code>. After a start you must send clock as well (<code>F8</code>, 24 a quarter), or it stands still. <code>FB</code> works only while stopped</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 26 Nov 2026 (Start)</td>
+</tr>
+<tr>
+<td><a class="rid" id="N2" href="#N2">N2</a></td>
+<td><strong>Place it</strong>, while stopped, with Song Position Pointer (<code>F2</code>), under the same setting</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N3" href="#N3">N3</a></td>
+<td><strong>A pattern or Song can't be selected</strong>: Song Select is ignored, and no CC, note or SysEx does it (N7 in the undocumented page). Program Change doesn't either: it selects kits</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N4" href="#N4">N4</a></td>
+<td><strong>Select a kit</strong>, the same as <code>drum-set.kit</code>: bank with CC 0 = 0 and CC 32 = 0 (preset) or 1 (user), then Program Change on the layer's channel, if PRG CHNG is <code>ON</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N5" href="#N5">N5</a></td>
+<td><strong>Set a page's value without opening the page</strong>: <code>F0 00 00 0E 2D 07 02 &lt;id&gt; v0 v1 v2 F7</code> covers Record Setup pages 1–6, System Setup 5–9, 13 and 15, Drum Set 3–12 and the pad settings in Effects. Drum Set and Effects values go to the <strong>current pad</strong>: choose it first with ID <code>26</code> (<a href="/sr18/midi-undocumented/">Undocumented MIDI</a>). It isn't saved, and nothing answers</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026 (MIDITHRU, OUTPUT)</td>
+</tr>
+<tr>
+<td><a class="rid" id="N6" href="#N6">N6</a></td>
+<td>The MIDI channels, NOTE MAP, SET MODE, names, saving, erasing and the pages in Record Setup after VELOCITY need the panel</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N7" href="#N7">N7</a></td>
+<td><strong>A known state needs a hand</strong>: power-on always ends on <code>pattern.stopped</code>. From a running unit, STOP, then PATTERN/SONG until <code>PATTERN</code> shows with the tempo bottom right</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span> (the signs)</td>
+</tr>
+<tr>
+<td><a class="rid" id="N8" href="#N8">N8</a></td>
+<td>A whole setup can be written by a restore, but <code>restore</code> has to be entered at power-on, by hand (V2.07 writes the user memory directly instead)</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 15 Dec 2026</td>
+</tr>
+</tbody>
+</table>
+<h2 id="open-questions">Open questions</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
+<td>The page order, dialogs and button rules come from the code and the manual. Seen on a unit: the restore screens, the factory reset, and the effect of the MIDITHRU and OUTPUT pages. The rest hasn't been walked through</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
+<td>RECORD SETUP in pattern step edit: the manual says it leaves step edit; in the code it opens the Record Setup menu, and pressing it again returns to the step</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
+<td>LO BATT in volts (code) or per cent (manual), and ten NOTE MAP groups (code) or five (manual): a look at the two pages would settle it</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q4" href="#Q4">Q4</a></td>
+<td>Whether <code>FC</code> leaves the pattern where it stopped, as a pause, where the STOP button goes back to the start. The code suggests so</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q5" href="#Q5">Q5</a></td>
+<td>The boot loader's download screen is known only from owners' reports, and whether it can be left without an update isn't known</td>
+</tr>
+</tbody>
+</table><h2 id="pages">SR18 pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/sr18/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>21 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/sr18/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>21 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/sr18/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>21 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/sr18/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>21 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/sr18/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>21 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/sr18/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>21 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><b>Menu map</b></td><td>every panel state and the moves between them</td><td>21 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/sr18/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/sr18/firmware-v2.07/">SR-18 / XR20 &quot;V2.07&quot;: an unofficial firmware with a SysEx monitor</a></td><td>a page of its own</td><td>21 Dec 2026</td></tr><tr><td><a class="rid" id="page-P10" href="#page-P10">P10</a></td><td><a href="/sr18/sound-rom/">SR18: the factory sound ROM</a></td><td>a page of its own</td><td>21 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script><script type="module">import m from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";m.initialize({startOnLoad:true,securityLevel:"strict",theme:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"default"});</script></body></html>

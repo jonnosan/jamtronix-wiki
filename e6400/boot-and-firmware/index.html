@@ -1,0 +1,399 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-mu Systems E6400 (EIV Classic family): Boot and firmware · jamtronix wiki</title><meta name="description" content="E-mu Systems E6400 (EIV Classic family): flash layout, boot, power-on keys, update and recovery">
+<link rel="canonical" href="https://wiki.jamtronix.com/e6400/boot-and-firmware/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "E-mu Systems E6400 (EIV Classic family): Boot and firmware", "url": "https://wiki.jamtronix.com/e6400/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "E-mu Systems E6400 (EIV Classic family): flash layout, boot, power-on keys, update and recovery"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/e-mu-systems/">E-mu Systems</a> › <a href="/e6400/">E6400 (EIV Classic family)</a> › Boot and firmware · last changed 17 Dec 2026 (ebdd9d6) · <a id="report" data-title="E6400 (EIV Classic family) Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/e6400/boot-and-firmware.md">GitHub</a> · <a href="/e6400/boot-and-firmware/index.md">Markdown</a> · <a href="#pages">all E6400 (EIV Classic family) pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="e6400-boot-and-firmware">E6400: boot and firmware</h1>
+<h2 id="firmware-images">Firmware images</h2>
+<p><strong>Where it lives.</strong> All CPU code is in the 2 MB flash SIMM at address 0 and runs in place [code]:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Flash range</th>
+<th>Contents</th>
+<th>Written by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="F1" href="#F1">F1</a></td>
+<td>0x000000–0x00FFFF</td>
+<td>boot block ("E-mu boot v2.0a" on the unit studied)</td>
+<td>never by an OS update; only by E-mu's own tools or a programmer</td>
+</tr>
+<tr>
+<td><a class="rid" id="F2" href="#F2">F2</a></td>
+<td>0x010000–0x13FFFF</td>
+<td>the OS (EOS)</td>
+<td>the boot block's floppy update</td>
+</tr>
+<tr>
+<td><a class="rid" id="F3" href="#F3">F3</a></td>
+<td>0x140000–0x1FFFFF</td>
+<td>Resident Flash: user presets and sequences</td>
+<td>EOS (Master → Bank → Flash)</td>
+</tr>
+</tbody>
+</table>
+<p>The flash is AMD-style (JEDEC 29F) on a 32-bit bus, commands on all four byte lanes: unlock <code>AAAAAAAA</code> to 0x15554
+and <code>55555555</code> to 0xAAA8; autoselect <code>90</code>, reset <code>F0</code>, program <code>A0</code>, sector erase <code>80</code> then <code>30</code>. E-mu's Flash Prep
+accepts device codes 0x58, 0x20, 0x52, 0xA4 and 0xAB; the 2 MB part (0x58) is bottom-boot: 32K, 16K, 16K, 64K, then
+15 × 128K sectors [code: Flash Prep].</p>
+<p><strong>How builds are distributed.</strong> E-mu shipped each OS as a DOS program that writes a 1.44 MB floppy. The program is a
+5,668-byte stub with the raw floppy image appended byte for byte; the floppy image is the OS image [code]. The
+Classic image format:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Offset</th>
+<th>Field</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="M1" href="#M1">M1</a></td>
+<td>0x00</td>
+<td>magic <code>0x12345678</code> (big-endian)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M2" href="#M2">M2</a></td>
+<td>0x04</td>
+<td>build name (text)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M3" href="#M3">M3</a></td>
+<td>0x1C</td>
+<td>payload length in 512-byte blocks (4.62: 0x97E)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M4" href="#M4">M4</a></td>
+<td>0x20</td>
+<td>checksum: 32-bit sum of the payload's big-endian longs from 0x400</td>
+<td><span class="t t-code">code</span>; checked against the 4.62 image</td>
+</tr>
+<tr>
+<td><a class="rid" id="M5" href="#M5">M5</a></td>
+<td>0x400</td>
+<td>the 68020 vector table (1 KB), then code. <strong>Uncompressed</strong>; loads at 0x10000 (file offset = address − 0x10000)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ultra builds are different</strong> and don't run on a Classic: ColdFire code, magic <code>0x76543211</code>, LZ77-compressed (an
+MSB-first bit stream: a flag bit, then an 8-bit literal or an 8-bit distance and 8-bit length into a 256-byte window)
+[code: EOS 4.61 and the Ultra Flash Prep]. 4.6x is the newest Classic OS; 4.7 is Ultra-only [documented].</p>
+<p><strong>At reset</strong> the OS's vector (0x10404 → 0x12E408) sets the cache, copies 0x8000 bytes of initialised data from flash
+0x138000 to RAM 0xF00400, and starts the OS at 0x104FDE [code].</p>
+<p><strong>What EOS is built with</strong> [code; inferred]: C++ of the cfront era (about 1,500 virtual calls through tables with
+cfront's 8-byte entry layout: a 16-bit <code>this</code> adjustment then the function pointer) compiled with the GNU toolchain
+for m68k: the double-precision soft-float is libgcc's <code>lb1sf68.S</code> instruction for instruction. The calling convention
+is GCC's (arguments on the stack, result in d0, d0–d1/a0–a1 scratch), so modern <code>m68k-elf-gcc -m68020</code> code can call
+EOS and be called by it.</p>
+<h2 id="boot-sequence">Boot sequence</h2>
+<p>The boot block v2.0a was read in full: 305 functions, of which a conservative walk from reset reaches 190; the
+unreached 133 are all accounted for (unused library code, unused floppy write and format routines, stubs, a dropped
+self-test). Interrupts stay masked throughout boot. EOS 4.62 never calls into the boot block. The boot never writes
+or formats a floppy [code].</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Step</th>
+<th>What happens</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="B1" href="#B1">B1</a></td>
+<td>Power on</td>
+<td>latches, MFP and LCD set up; "E-mu boot v2.0a"</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> (seen on the unit's power-on screen, by 15 Dec 2026)</td>
+</tr>
+<tr>
+<td><a class="rid" id="B2" href="#B2">B2</a></td>
+<td>Keys held at power-on</td>
+<td>read once from the scanner. Only the debug-monitor combinations below count; <strong>anything else, ENTER included, is ignored</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B3" href="#B3">B3</a></td>
+<td>Self-tests</td>
+<td>Scanner (a K-chip register reads back), Serial (the MIDI SCC answers: reset, write and read back 0xAA), Jack Detect and Floppy (both always pass). Each pass lights another LED. A failure asks to continue: <strong>ENTER continues, EXIT hangs</strong>. In every boot prompt only ENTER and EXIT count</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B4" href="#B4">B4</a></td>
+<td>Floppy check</td>
+<td>reads sector 0. Only magic <code>0x12345678</code> counts; no disk, or a DOS or bank floppy, is ignored. If found: shows the image's name and asks to update the flash (see <a href="#firmware-update">Firmware update</a>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B5" href="#B5">B5</a></td>
+<td>Boot from flash</td>
+<td>checks the magic at 0x10000, then the checksum (M3, M4). If good: copies the image's 1 KB vector table from 0x10400 to RAM 0xFFC000 and jumps to its reset address</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B6" href="#B6">B6</a></td>
+<td>Bad or missing OS</td>
+<td>waits 8 s and goes back to B4 ("Checking floppy…"), forever</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B7" href="#B7">B7</a></td>
+<td>After a failed update</td>
+<td>"Try to boot from FLASH?": ENTER → B5; EXIT → "Boot Failed", hang</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Power-on keys for the debug monitor</strong> [code]:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Held</th>
+<th>Monitor port speed</th>
+<th>Crystal assumed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="K1" href="#K1">K1</a></td>
+<td>Previous Page + Next Page</td>
+<td>38.4 kbaud</td>
+<td>16 MHz</td>
+</tr>
+<tr>
+<td><a class="rid" id="K2" href="#K2">K2</a></td>
+<td>cursor left</td>
+<td>38.4 kbaud</td>
+<td>14.86 MHz</td>
+</tr>
+<tr>
+<td><a class="rid" id="K3" href="#K3">K3</a></td>
+<td>cursor up</td>
+<td>76.8 kbaud</td>
+<td>14.86 MHz</td>
+</tr>
+<tr>
+<td><a class="rid" id="K4" href="#K4">K4</a></td>
+<td>cursor down</td>
+<td>115.2 kbaud</td>
+<td>14.86 MHz</td>
+</tr>
+<tr>
+<td><a class="rid" id="K5" href="#K5">K5</a></td>
+<td>cursor right</td>
+<td>153.6 kbaud</td>
+<td>14.86 MHz</td>
+</tr>
+</tbody>
+</table>
+<p>The screen shows "[debugging @NN.Nkb...]" and, after the keys are released, waits for the monitor's serial chip.
+<strong>On a production unit it should hang there; power off to recover</strong> [inferred from the code; not tried]. The monitor needs a Z8530-type SCC at
+0x54FF00 on a development board plugged into the processor breakout connectors, which production boards don't carry
+(on SK524 rev C the MFP's serial pins are tied off) [code; documented: schematic].</p>
+<p><strong>The debug monitor</strong> (unreachable on production units, read from the code): it programs that SCC (×16 clock, 8N1),
+prints the clock and time constant, moves the vector base to 0xFFC000, and runs a command loop:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Command</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="D1" href="#D1">D1</a></td>
+<td><code>t1</code></td>
+<td><strong>GDB remote protocol</strong>: <code>$…#cs</code> packets; <code>?</code> → <code>S05</code>; <code>g</code>/<code>G</code> registers; <code>m</code>/<code>M</code> memory; <code>c</code>/<code>s</code> continue/step; <code>k</code></td>
+</tr>
+<tr>
+<td><a class="rid" id="D2" href="#D2">D2</a></td>
+<td><code>t0</code></td>
+<td>standalone mode, <code>*</code> prompt: <code>r REG[=v]</code>, <code>m[bwla] addr[..addr]</code>, <code>m[bwl] addr=data</code>, <code>c</code>/<code>s [addr]</code>, <code>x n</code> / <code>y n</code> (H-chip / G-chip registers), <code>z a..b</code> (sound memory), <code>h</code> help</td>
+</tr>
+<tr>
+<td><a class="rid" id="D3" href="#D3">D3</a></td>
+<td><code>i</code></td>
+<td>route bus/address errors, trace and other exceptions into the monitor</td>
+</tr>
+<tr>
+<td><a class="rid" id="D4" href="#D4">D4</a></td>
+<td><code>b addr,len:</code> + raw bytes</td>
+<td>binary download with a 16-bit sum reply. Into 0x10000–0x13FFFF it erases the OS region on the first segment, programs each segment, and rebuilds the image header on the header segment. So E-mu flashed development builds over this port</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Once EOS is running</strong> [code]:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="E1" href="#E1">E1</a></td>
+<td>CPU RAM size</td>
+<td>probed by writing patterns at 0xC4428A, 0xD4428A, 0xE4428A and 0xF4428A (1, 3 or 4 MB)</td>
+</tr>
+<tr>
+<td><a class="rid" id="E2" href="#E2">E2</a></td>
+<td>Sound chips</td>
+<td>the second G-chip window answering means 128 voices ("128 Channel Card Installed"); the EMU8000 probe (ID 0x50) sets "Effects Installed"</td>
+</tr>
+<tr>
+<td><a class="rid" id="E3" href="#E3">E3</a></td>
+<td><strong>Disk held at power-on</strong></td>
+<td>checked during OS start (0x105366): "Skipping mount step". EOS doesn't mount the SCSI drives and doesn't load the Auto Load bank, leaving the floppy current. An escape from a hanging SCSI device or a bad auto-load bank. Not in the EOS 4.0 manual</td>
+</tr>
+<tr>
+<td><a class="rid" id="E4" href="#E4">E4</a></td>
+<td>Auto Load bank</td>
+<td>otherwise loaded after the mount (drive/folder/bank at 0xF06256/58/5A); with no bank loaded and flash sound memory fitted, the first flash preset not named "Empty" or "Untitled" is selected</td>
+</tr>
+</tbody>
+</table>
+<h2 id="firmware-update">Firmware update</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Topic</th>
+<th>Detail</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="U1" href="#U1">U1</a></td>
+<td>Route</td>
+<td><strong>floppy only</strong> on the Classic: power on with the OS floppy in the drive; the boot block finds it (B4) and asks "Update FLASH from floppy?". EXIT skips, ENTER updates</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span> (EOS manual)</td>
+</tr>
+<tr>
+<td><a class="rid" id="U2" href="#U2">U2</a></td>
+<td>What it writes</td>
+<td>erases and programs <strong>0x10000 up to min(flash size, 0x140000)</strong> in 256 KB chunks through a buffer at RAM 0xE00000 ("Erasing FLASH…", "Updating FLASH…"). The boot sectors and Resident Flash are never touched</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U3" href="#U3">U3</a></td>
+<td>Checks</td>
+<td>the update itself doesn't check the floppy image's checksum; B5 does, at the next boot, so a bad image is found only after the old OS is gone, and the unit then waits in B6 for a good disk</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U4" href="#U4">U4</a></td>
+<td>Recovery</td>
+<td>because the boot block is never rewritten and loops on B4/B6, <strong>any good OS floppy recovers a unit whose OS is broken</strong>, as long as the boot block itself is intact</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 17 Dec 2026 (after U10)</td>
+</tr>
+<tr>
+<td><a class="rid" id="U5" href="#U5">U5</a></td>
+<td>Errors</td>
+<td>"Prog err", "Erase error", "Floppy read err" → B7</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U6" href="#U6">U6</a></td>
+<td>Afterwards</td>
+<td>initialise the EEPROM and recalibrate (Master → Utils → Tests)</td>
+<td><span class="t t-documented">documented</span> (technical documents)</td>
+</tr>
+<tr>
+<td><a class="rid" id="U7" href="#U7">U7</a></td>
+<td>Flash Prep (Classic v1.0)</td>
+<td>a separate floppy in the 4.62 package: offers to save the current system to floppy, prepares the auxiliary flash, then installs the new OS disk. May not leave Resident Flash alone: save anything stored there first</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U8" href="#U8">U8</a></td>
+<td>Backing up the installed OS</td>
+<td>a stock soft key <strong>CpySys</strong> on a disk screen ("Saving System to Floppy") writes the flash from 0x10000 (header + payload) to a floppy <strong>in the update-disk format</strong>, offering to format it first. It gave no error on a disk with bad sectors, so read the disk back on a computer before relying on it</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 17 Dec 2026 (the bad disk)</td>
+</tr>
+<tr>
+<td><a class="rid" id="U9" href="#U9">U9</a></td>
+<td>Over MIDI</td>
+<td><strong>not on the Classic.</strong> Boot v2.0a has no MIDI download, and EOS 4.62 drops MIDI File Dump. E-mu's E-Loader manual describes OS-over-MIDI for "EOS samplers" (hold ENTER at power-on, MIDI File Dump of a <code>.dli</code>), but the code for it ("Download OS from MIDI?", "Searching for OS…", File Dump of type <code>CEXE</code>/<code>EXE</code>) exists only in the <strong>Ultra</strong> loader that Ultra Flash Prep installs</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span> (E-Loader manual)</td>
+</tr>
+<tr>
+<td><a class="rid" id="U10" href="#U10">U10</a></td>
+<td><strong>A disk with bad sectors</strong></td>
+<td>leaves the unit without a working OS: the boot block found the OS on it, erased the flash, then hit a read error during "Updating FLASH…" and asked "Try to boot from FLASH?" (not taken). Updating again from a good 4.62 disk restored the unit. Use only a disk that reads back without errors, and have a second good one ready</td>
+<td><span class="t t-measured">measured</span> 17 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="U10" href="#U10">U10</a></td>
+<td>Size limit</td>
+<td>the OS region ends where Resident Flash starts (0x140000); 4.62 is about 1.24 MB</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="open-questions">Open questions</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
+<td>The boot block was read from a community dump labelled v2.0a whose OS half is byte-identical to the official 4.62; the unit studied shows v2.0a at power-on (seen on the unit), but its own boot block hasn't been read out, so the two are known to share a version, not proven byte-identical</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
+<td>Other boot block versions (earlier Classic units) haven't been compared</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
+<td>What Flash Prep's "auxiliary flash" step writes, exactly</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q4" href="#Q4">Q4</a></td>
+<td>The EOS 4.10a image studied ends about 84 KB short of its header's length</td>
+</tr>
+</tbody>
+</table><h2 id="pages">E6400 (EIV Classic family) pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/e6400/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/e6400/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/e6400/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>19 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/e6400/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/e6400/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>16 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/e6400/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/e6400/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>19 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/e6400/eos-4.63/">EOS 4.63: a patched Classic EOS with a SysEx monitor</a></td><td>a page of its own</td><td>17 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

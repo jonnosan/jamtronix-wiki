@@ -1,0 +1,261 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roland TR-8: Documented MIDI · jamtronix wiki</title><meta name="description" content="Roland TR-8: the maker&#x27;s MIDI documents restated, and where the unit differs">
+<link rel="canonical" href="https://wiki.jamtronix.com/tr-8/midi-documented/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Roland TR-8: Documented MIDI", "url": "https://wiki.jamtronix.com/tr-8/midi-documented/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "Roland TR-8: the maker's MIDI documents restated, and where the unit differs"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/roland/">Roland</a> › <a href="/tr-8/">TR-8</a> › Documented MIDI · last changed 17 Dec 2026 (6c283e5) · <a id="report" data-title="TR-8 Documented MIDI" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tr-8/midi-documented.md">GitHub</a> · <a href="/tr-8/midi-documented/index.md">Markdown</a> · <a href="#pages">all TR-8 pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="roland-tr-8-documented-midi-implementation">Roland TR-8: documented MIDI implementation</h1>
+<p>What Roland documents for the TR-8, restated in our own words. The device's real behaviour that the documents get
+wrong or omit is in the last section and in <a href="/tr-8/midi-undocumented/">Undocumented MIDI</a>.</p>
+<h2 id="sources">Sources</h2>
+<p>Roland's TR-8 MIDI Implementation Chart (v1.11, 2014), the owner's manual (2014), and the firmware update notes
+covering v1.10–1.60 (details in <a href="/tr-8/sources/">Sources</a>). Facts are paraphrased, not quoted.</p>
+<h2 id="conventions">Conventions</h2>
+<ul>
+<li>One MIDI channel for transmit and receive, set in the power-on setup (OFF, 1–16, or OMNI; OMNI transmits on 10).</li>
+<li>Ports: 5-pin DIN IN and OUT, and USB (MIDI + audio; a Roland driver is required for USB audio). If clock arrives
+  on both DIN and USB, USB wins.</li>
+<li>Note names follow the loaded kit; the note numbers below are for a unit with the 7X7-TR8 expansion.</li>
+</ul>
+<h2 id="messages">Messages</h2>
+<h3 id="notes">Notes</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Instrument</th>
+<th>Note</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="N1" href="#N1">N1</a></td>
+<td>Bass drum</td>
+<td>36 (BD2 = 35)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N2" href="#N2">N2</a></td>
+<td>Snare</td>
+<td>38 (SD2 = 40)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N3" href="#N3">N3</a></td>
+<td>Low / mid / high tom</td>
+<td>43 / 47 / 50</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N4" href="#N4">N4</a></td>
+<td>Rim shot (cowbell 56)</td>
+<td>37</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N5" href="#N5">N5</a></td>
+<td>Hand clap (tambourine 54)</td>
+<td>39</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N6" href="#N6">N6</a></td>
+<td>Closed / open hat</td>
+<td>42 / 46</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N7" href="#N7">N7</a></td>
+<td>Crash / ride</td>
+<td>49 / 51</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<p>Note On is <code>9n</code>; Note Off is sent as <code>9n</code> with velocity 0. From v1.10 the firmware also maps the four effect
+switches and their mutes to low notes: C0, D0, E0, F0 switch the accent, reverb, delay and ext-in steps on and off, and G0,
+A0, B0, C1 mute them. The update notes give note names only, not numbers [documented].</p>
+<h3 id="control-change-sent-and-received-unless-noted">Control Change (sent and received unless noted)</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>CC</th>
+<th>Function</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="CC1" href="#CC1">CC1</a></td>
+<td>9</td>
+<td>shuffle</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="CC2" href="#CC2">CC2</a></td>
+<td>12 / 13</td>
+<td>ext-in level / ext-in side-chain</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="CC3" href="#CC3">CC3</a></td>
+<td>16 / 17 / 18</td>
+<td>delay level / time / feedback</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="CC4" href="#CC4">CC4</a></td>
+<td>89 / 90 / 91</td>
+<td>reverb time / gate / level</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="CC5" href="#CC5">CC5</a></td>
+<td>20–24</td>
+<td>BD tune / attack / comp / decay / level</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="CC6" href="#CC6">CC6</a></td>
+<td>25–29</td>
+<td>SD tune / snappy / comp / decay / level</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="CC7" href="#CC7">CC7</a></td>
+<td>46–57</td>
+<td>LT, MT, HT, RS tune/decay/level (three each)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="CC8" href="#CC8">CC8</a></td>
+<td>58–63</td>
+<td>HC, CH tune/decay/level</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="CC9" href="#CC9">CC9</a></td>
+<td>80–88</td>
+<td>OH, CC, RC tune/decay/level</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="CC10" href="#CC10">CC10</a></td>
+<td>71</td>
+<td>accent</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="CC11" href="#CC11">CC11</a></td>
+<td>68 / 69 / 70</td>
+<td>scatter type / depth / on-off (<strong>received only</strong>)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="program-change-clock-and-transport">Program Change, clock and transport</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Message</th>
+<th>Behaviour</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="P1" href="#P1">P1</a></td>
+<td>Program Change</td>
+<td>received (not sent); values 0–15 select kits 1–16. The kit being left is stored first</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-measured">measured</span> (12 Dec 2026, one unit)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P2" href="#P2">P2</a></td>
+<td>Clock <code>F8</code></td>
+<td>sent; received for tempo (clock source AUTO follows DIN or USB)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P3" href="#P3">P3</a></td>
+<td>Start <code>FA</code> / Stop <code>FC</code></td>
+<td>sent and received; from v1.10 a setup option can ignore received Start/Stop</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P4" href="#P4">P4</a></td>
+<td>Continue <code>FB</code></td>
+<td>received, handled like Start (playback restarts, not resumes)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P5" href="#P5">P5</a></td>
+<td>Song Position Pointer</td>
+<td><strong>not</strong> sent or received</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P6" href="#P6">P6</a></td>
+<td>Active Sensing</td>
+<td>sent and received</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="where-the-unit-differs-from-the-documents">Where the unit differs from the documents</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Reality</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="X1" href="#X1">X1</a></td>
+<td>SysEx</td>
+<td>the chart marks SysEx <strong>not sent, not received</strong>. The firmware has a full SysEx receive path, answers an Identity Request, and accepts undocumented control SysEx — see <a href="/tr-8/midi-undocumented/">Undocumented MIDI</a></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X2" href="#X2">X2</a></td>
+<td>MIDI echo</td>
+<td>Roland documents MIDI IN being passed on to MIDI OUT (a setup option, on from the factory). Not stated: it passes every channel, and SysEx</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-reported">reported</span> (<a href="https://github.com/yo1frenchtoast/tr8-re">yo1frenchtoast/tr8-re</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="X3" href="#X3">X3</a></td>
+<td>Program Change → kit</td>
+<td>the chart prints the range as 1–15; 0–15 works, and 0 is kit 1</td>
+<td><span class="t t-measured">measured</span> (12 Dec 2026, one unit)</td>
+</tr>
+</tbody>
+</table><h2 id="pages">TR-8 pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/tr-8/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><b>Documented MIDI</b></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/tr-8/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/tr-8/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/tr-8/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/tr-8/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>16 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/tr-8/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/tr-8/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>16 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

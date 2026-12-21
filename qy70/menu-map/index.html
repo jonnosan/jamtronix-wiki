@@ -1,0 +1,4214 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yamaha Yamaha QY70: Menu map · jamtronix wiki</title><meta name="description" content="Yamaha Yamaha QY70: every panel state and the moves between them">
+<link rel="canonical" href="https://wiki.jamtronix.com/qy70/menu-map/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Yamaha Yamaha QY70: Menu map", "url": "https://wiki.jamtronix.com/qy70/menu-map/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "Yamaha Yamaha QY70: every panel state and the moves between them"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/yamaha/">Yamaha</a> › <a href="/qy70/">Yamaha QY70</a> › Menu map · last changed 17 Dec 2026 (f04e4b0) · <a id="report" data-title="Yamaha QY70 Menu map" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/qy70/menu-map.md">GitHub</a> · <a href="/qy70/menu-map/index.md">Markdown</a> · <a href="/data/qy70/menu-map.json">menu map JSON</a> · <a href="#pages">all Yamaha QY70 pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="yamaha-qy70-menu-map">Yamaha QY70: menu map</h1>
+<p>Every screen of the front panel that the owner's manual or the <strong>Ver 1.10</strong> firmware shows: song and pattern play,
+voice, effect, play effects, recording, edit, the 25 song jobs, the 24 pattern jobs, utility, the dialogs and the
+factory test. Screens and settings come from the manual, with the names checked against the strings in the ROM; what
+each key does in each screen was read in the code. <strong>Nothing here has been tried on a unit.</strong></p>
+<p>The format is explained in <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md">the template</a>; <code>python3 menumap.py route qy70 STATE</code> prints a
+route.</p>
+<h2 id="panel">Panel</h2>
+<p>Keys act when pressed. No key has a remote command: the MIDI messages that do the same job as a key are under "Remote
+navigation".</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Control</th>
+<th>What it does</th>
+<th>Remote</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="C1" href="#C1">C1</a></td>
+<td>SONG</td>
+<td>song play, then <code>SONG VOICE</code>, then <code>SONG EFFECT</code>, going round; from pattern mode: song play</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C2" href="#C2">C2</a></td>
+<td>PATT</td>
+<td>the same for pattern mode</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C3" href="#C3">C3</a></td>
+<td>SHIFT</td>
+<td>held: SHIFT+SONG and SHIFT+PATT go round backwards; SHIFT+black key types a number, SHIFT+leftmost key (E) its sign; SHIFT+−1 or +1 on a voice jumps a category; SHIFT+F1, F2, F4: see M83 to M86</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C4" href="#C4">C4</a></td>
+<td>MENU</td>
+<td>opens a list of up to four names over the right of the screen, one per F key; again: closes it</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C5" href="#C5">C5</a></td>
+<td>F1 F2 F3 F4</td>
+<td>right of the display, top to bottom: pick from the open menu, or work the label beside them (<code>cler</code>, <code>del</code>, <code>ers</code>, <code>set all</code>…)</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C6" href="#C6">C6</a></td>
+<td>EXIT</td>
+<td>closes a menu; otherwise one level up; also answers NO</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C7" href="#C7">C7</a></td>
+<td>LEFT RIGHT UP DOWN</td>
+<td>move the cursor (highlighted item). The unit remembers the place in song play, pattern play and the job lists</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C8" href="#C8">C8</a></td>
+<td>−1/NO, +1/YES</td>
+<td>change the item at the cursor; held: repeats, faster with the other one held too; answer a question</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C9" href="#C9">C9</a></td>
+<td>ENTER</td>
+<td>takes a number typed with SHIFT (it flashes until then); opens a job; runs a job; inserts an event; takes a changed event</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C10" href="#C10">C10</a></td>
+<td>REC (●)</td>
+<td>arms recording, again: disarms. Red LED</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C11" href="#C11">C11</a></td>
+<td>PLAY (▶)</td>
+<td>plays; records when armed. Green LED flashes at the tempo. SHIFT+PLAY: repeat play</td>
+<td>FB, see N3</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C12" href="#C12">C12</a></td>
+<td>STOP (■)</td>
+<td>stops; the only way out of step recording. SHIFT+STOP: jump to where you stopped from</td>
+<td>FC, see N3</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C13" href="#C13">C13</a></td>
+<td>TOP, BWD, FWD</td>
+<td>to the top (SHIFT: jump to the top), measure back, measure on (SHIFT: jump off)</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C14" href="#C14">C14</a></td>
+<td>OCT DOWN, OCT UP</td>
+<td>octave of the micro keyboard; both: back to 0; while a note is held: pitch bend, modulation</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C15" href="#C15">C15</a></td>
+<td>micro keyboard, 25 keys</td>
+<td>plays the track at the cursor. White keys from the left: INTRO, MAIN A, MAIN B, FILL AB, FILL BA, ENDING, BLANK (pick the section when the cursor is on the style or section); black keys 1 to 0; the rest pick chord roots and types when the cursor is on the chord</td>
+<td>section keys: N1</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C16" href="#C16">C16</a></td>
+<td>POWER</td>
+<td>slide switch, left side. User data is kept by a battery</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C17" href="#C17">C17</a></td>
+<td>VOLUME, CONTRAST, HOST SELECT</td>
+<td>sound level (left); display contrast (rear); MIDI or the computer port (side)</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>What each button does in each mode</strong> [code; the main uses are documented]. "–" = nothing happens.
+Stopped, unless it says so.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Where</th>
+<th>SONG / PATT</th>
+<th>MENU</th>
+<th>EXIT</th>
+<th>REC</th>
+<th>PLAY</th>
+<th>STOP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="B1" href="#B1">B1</a></td>
+<td>song or pattern play, stopped</td>
+<td>own key: voice; other key: the other mode</td>
+<td>menu</td>
+<td>–</td>
+<td>arms</td>
+<td>plays</td>
+<td>no change of screen</td>
+</tr>
+<tr>
+<td><a class="rid" id="B2" href="#B2">B2</a></td>
+<td>song or pattern playing</td>
+<td>own key: voice, still playing; other key: –</td>
+<td>menu, but only <code>Play Fx</code> works (pattern: the F keys otherwise –)</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>stops</td>
+</tr>
+<tr>
+<td><a class="rid" id="B3" href="#B3">B3</a></td>
+<td>a demo song selected</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>plays</td>
+<td>stops</td>
+</tr>
+<tr>
+<td><a class="rid" id="B4" href="#B4">B4</a></td>
+<td>song voice, effect send, voice edit, drum edit</td>
+<td>SONG: from a sub-page to the mixer, from there to effect</td>
+<td>menu</td>
+<td>sub-page: mixer; mixer: play</td>
+<td><strong>arms, and you stay on the page</strong></td>
+<td>plays; records when armed</td>
+<td>stops; disarms</td>
+</tr>
+<tr>
+<td><a class="rid" id="B5" href="#B5">B5</a></td>
+<td>pattern voice pages</td>
+<td>PATT: the same</td>
+<td>menu</td>
+<td>the same</td>
+<td>–</td>
+<td>plays</td>
+<td>stops</td>
+</tr>
+<tr>
+<td><a class="rid" id="B6" href="#B6">B6</a></td>
+<td>effect pages</td>
+<td>from an edit page to the connection page, from there to play</td>
+<td>menu</td>
+<td>the same way</td>
+<td>–</td>
+<td>plays</td>
+<td>stops</td>
+</tr>
+<tr>
+<td><a class="rid" id="B7" href="#B7">B7</a></td>
+<td>play fx</td>
+<td>play</td>
+<td>menu</td>
+<td>play</td>
+<td>–</td>
+<td>plays</td>
+<td>stops</td>
+</tr>
+<tr>
+<td><a class="rid" id="B8" href="#B8">B8</a></td>
+<td>record standby</td>
+<td>own key: voice; other key: the other mode. Both disarm</td>
+<td>–</td>
+<td>disarms</td>
+<td>disarms</td>
+<td>records, or opens step recording</td>
+<td>disarms</td>
+</tr>
+<tr>
+<td><a class="rid" id="B9" href="#B9">B9</a></td>
+<td>realtime recording running</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>stops, back to play</td>
+</tr>
+<tr>
+<td><a class="rid" id="B10" href="#B10">B10</a></td>
+<td>step recording</td>
+<td>–</td>
+<td>only on Pt and Cd</td>
+<td>closes a menu, otherwise –</td>
+<td>–</td>
+<td>–</td>
+<td>back to play</td>
+</tr>
+<tr>
+<td><a class="rid" id="B11" href="#B11">B11</a></td>
+<td>event list of an edit</td>
+<td>play of that mode; –  while it plays</td>
+<td>menu; – while it plays</td>
+<td>play; – while it plays</td>
+<td>–</td>
+<td>plays in place</td>
+<td>stops</td>
+</tr>
+<tr>
+<td><a class="rid" id="B12" href="#B12">B12</a></td>
+<td>edit of Pt or Cd</td>
+<td>play of that mode</td>
+<td>menu</td>
+<td>song play</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td><a class="rid" id="B13" href="#B13">B13</a></td>
+<td>insert, XG view, view filter</td>
+<td>play of that mode</td>
+<td>–</td>
+<td>the event list</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td><a class="rid" id="B14" href="#B14">B14</a></td>
+<td>phrase table</td>
+<td>play of that mode</td>
+<td>–</td>
+<td>the event list</td>
+<td>–</td>
+<td>plays</td>
+<td>stops</td>
+</tr>
+<tr>
+<td><a class="rid" id="B15" href="#B15">B15</a></td>
+<td>job list</td>
+<td>play of that mode</td>
+<td>menu (jumps by category)</td>
+<td>play</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td><a class="rid" id="B16" href="#B16">B16</a></td>
+<td>a job</td>
+<td>play of that mode</td>
+<td>–</td>
+<td>the job list</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td><a class="rid" id="B17" href="#B17">B17</a></td>
+<td>utility</td>
+<td>play of that mode</td>
+<td>menu</td>
+<td>the mode you came from</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td><a class="rid" id="B18" href="#B18">B18</a></td>
+<td>a menu is open</td>
+<td>closes it, and from another mode or page also goes there</td>
+<td>closes</td>
+<td>closes</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<p>Four rules on top of that [code]:</p>
+<ul>
+<li><strong>A message on the display takes the next key press.</strong> The press only clears it; press again to act. <code>Completed !</code> and
+  <code>Now Bulk Mode</code> also go away by themselves.</li>
+<li>A question takes only −1/NO, EXIT and +1/YES.</li>
+<li>While a micro-keyboard key is held, only −1, +1, the OCT keys and other keyboard keys are read; with a
+  menu open only SONG, PATT, MENU, F1 to F4, EXIT and SHIFT.</li>
+<li>With the number of a job typed (SHIFT+black keys), the next ENTER takes the number and opens that job from the list.</li>
+</ul>
+<h2 id="overview">Overview</h2>
+<pre class="mermaid">stateDiagram-v2
+    off --&gt; song_play: power on
+    off --&gt; test: SONG+PATT+FWD at power on
+    song_play --&gt; pattern_play: PATT
+    pattern_play --&gt; song_play: SONG
+    song_play --&gt; song_voice: SONG
+    song_voice --&gt; song_effect: SONG
+    song_effect --&gt; song_play: SONG
+    pattern_play --&gt; pattern_voice: PATT
+    pattern_voice --&gt; pattern_effect: PATT
+    pattern_effect --&gt; pattern_play: PATT
+    song_play --&gt; song_rec: REC
+    pattern_play --&gt; patt_rec: REC
+    song_play --&gt; menu_song: MENU
+    pattern_play --&gt; menu_pattern: MENU
+    menu_song --&gt; song_groove: F1 Play Fx
+    menu_song --&gt; song_list: F2 Job
+    menu_song --&gt; song_edit: F3 Edit
+    menu_song --&gt; utility: F4 Utility
+    menu_pattern --&gt; pattern_groove: F1 Play Fx
+    menu_pattern --&gt; patt_list: F2 Job
+    menu_pattern --&gt; patt_edit: F3 Edit
+    menu_pattern --&gt; utility: F4 Utility
+    song_list --&gt; song_job: ENTER
+    patt_list --&gt; patt_job: ENTER
+    song_job --&gt; ask: no undo possible
+    patt_job --&gt; ask: no undo possible
+</pre>
+<h2 id="states">States</h2>
+<p>The display names the mode top left: <code>SONG</code> or <code>PATT</code>, and <code>(UTILITY)</code>; in effect pages a small S or P. Menus and
+job lists are states too, because a key works differently there.</p>
+<h3 id="play-voice-and-effect">Play, voice and effect</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>State</th>
+<th>You see</th>
+<th>Path</th>
+<th>Set here</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="S1" href="#S1">S1</a></td>
+<td><code>song.play</code></td>
+<td><code>SONG</code>, song number and name, measure, tempo; tracks <code>Pt Cd Tm 1</code>…; style, section and chord below</td>
+<td>(home)</td>
+<td>song 01–20 (demos 21–23), measure, tempo 25–300, time signature, velocity <code>VELO</code>, transpose <code>TRNS</code> ±24, fingered chord <code>FNGR</code>, <code>JUMP</code>, track, style (000 off, 001–128, U01–U64, 129 end), section, chord</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S2" href="#S2">S2</a></td>
+<td><code>song.playing</code></td>
+<td>the same, green LED flashing at the tempo</td>
+<td>PLAY</td>
+<td>the same, live: mute, tempo, style, section, chord</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S3" href="#S3">S3</a></td>
+<td><code>song.demo</code></td>
+<td>the same with song 21, 22 or 23. <strong>Most keys are dead</strong> (H12)</td>
+<td>+1/YES to song 21</td>
+<td>song number; PLAY, STOP</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S4" href="#S4">S4</a></td>
+<td><code>song.voice</code></td>
+<td>mixer: <code>Mute/Solo</code>, a column per track: <code>M/S</code>, <code>VOICE</code>, <code>PAN</code>, <code>VOLUME</code>; plus <code>mst</code> and <code>pat</code></td>
+<td>SONG</td>
+<td>mute, solo, voice, pan, volume of each track; master and pattern volume</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S5" href="#S5">S5</a></td>
+<td><code>song.effect-send</code></td>
+<td>a column per track: <code>REVERB</code>, <code>CHORUS</code>, <code>VARI.</code>, <code>DRY</code></td>
+<td>SONG, MENU, F1</td>
+<td>the sends; with the variation as insertion: on or off, and no <code>DRY</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S6" href="#S6">S6</a></td>
+<td><code>song.voice-edit</code></td>
+<td>a column per track: <code>PB</code>, <code>CUT</code>, <code>RES</code>, <code>A</code>, <code>D</code>, <code>R</code></td>
+<td>SONG, MENU, F2</td>
+<td>bend range, cutoff, resonance, attack, decay, release</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S7" href="#S7">S7</a></td>
+<td><code>song.drum-edit</code></td>
+<td>one drum instrument: <code>PICH REV VAR PAN LVL CUT RES DECAY</code></td>
+<td>SONG, MENU, F3</td>
+<td>per instrument of <code>Ds1</code> or <code>Ds2</code>; a key of the micro keyboard picks the instrument</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S8" href="#S8">S8</a></td>
+<td><code>song.effect</code></td>
+<td>connection picture: <code>REVERB</code>, <code>CHORUS</code>, <code>VARIATION</code>, <code>INSERTION</code>/<code>SYSTEM</code></td>
+<td>SONG, SONG</td>
+<td>the three types, the sends between them, variation as insertion or system. <strong>Not heard while Pt has data</strong>: then the pattern’s variation is used</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S9" href="#S9">S9</a></td>
+<td><code>song.reverb-edit</code></td>
+<td><code>REVERB EDIT</code>, <code>Type</code></td>
+<td>SONG, SONG, MENU, F1</td>
+<td>type and its main parameters</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S10" href="#S10">S10</a></td>
+<td><code>song.chorus-edit</code></td>
+<td><code>CHORUS EDIT</code>, <code>Type</code></td>
+<td>SONG, SONG, MENU, F2</td>
+<td>type and its main parameters</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S11" href="#S11">S11</a></td>
+<td><code>song.vari-edit</code></td>
+<td><code>VARIATION EDIT</code>, <code>Type</code></td>
+<td>SONG, SONG, MENU, F3</td>
+<td>type and its main parameters</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S12" href="#S12">S12</a></td>
+<td><code>song.groove</code></td>
+<td><code>M/S</code>, <code>FX THRU</code>, <code>GROOVE TEMPLT</code>, <code>TIMING</code>, <code>VELOC</code></td>
+<td>MENU, F1, MENU, F1</td>
+<td>per track: bypass, template, timing 0–200, velocity 0–200; kept with the song, not written into the notes</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S13" href="#S13">S13</a></td>
+<td><code>song.drum-table</code></td>
+<td><code>M/S</code>, <code>FX THRU</code>, <code>DRUM TABLE</code></td>
+<td>MENU, F1, MENU, F2</td>
+<td>per track: which drum is swapped for which</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S14" href="#S14">S14</a></td>
+<td><code>pattern.play</code></td>
+<td><code>PATT</code>, style, section, <code>1/2M</code>, <code>VEL</code>, tempo, chord, <code>FNGR</code>, <code>cler</code>; four of the tracks <code>D1 D2 PC BA C1 C2 C3 C4</code></td>
+<td>PATT</td>
+<td>style 001–128 or U01–U64, section, length 1–8 measures, tempo, time signature, chord; per track a preset or user phrase</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S15" href="#S15">S15</a></td>
+<td><code>pattern.playing</code></td>
+<td>the same, green LED flashing</td>
+<td>PATT, PLAY</td>
+<td>the same, live</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S16" href="#S16">S16</a></td>
+<td><code>pattern.voice</code></td>
+<td>mixer of the 8 tracks; <code>--</code> = the phrase’s own voice; no <code>mst</code>, <code>pat</code></td>
+<td>PATT, PATT</td>
+<td>mute, solo, voice, pan, volume</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S17" href="#S17">S17</a></td>
+<td><code>pattern.effect-send</code></td>
+<td>as in song mode</td>
+<td>PATT, PATT, MENU, F1</td>
+<td>the sends</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S18" href="#S18">S18</a></td>
+<td><code>pattern.voice-edit</code></td>
+<td>as in song mode</td>
+<td>PATT, PATT, MENU, F2</td>
+<td>as in song mode</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S19" href="#S19">S19</a></td>
+<td><code>pattern.drum-edit</code></td>
+<td>as in song mode, for <code>Ds3</code></td>
+<td>PATT, PATT, MENU, F3</td>
+<td>as in song mode</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S20" href="#S20">S20</a></td>
+<td><code>pattern.effect</code></td>
+<td>connection picture; only <code>VARIATION</code> is lit</td>
+<td>PATT, PATT, PATT</td>
+<td>variation type, its sends. Reverb is always <code>HALL 1</code>, chorus <code>CHORUS 1</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S21" href="#S21">S21</a></td>
+<td><code>pattern.vari-edit</code></td>
+<td><code>VARIATION EDIT</code>, <code>Type</code></td>
+<td>PATT, PATT, PATT, MENU, F3</td>
+<td>type and its main parameters</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S22" href="#S22">S22</a></td>
+<td><code>pattern.groove</code></td>
+<td>as in song mode</td>
+<td>PATT, MENU, F1, MENU, F1</td>
+<td>as in song mode; kept with a user style</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S23" href="#S23">S23</a></td>
+<td><code>pattern.drum-table</code></td>
+<td>as in song mode</td>
+<td>PATT, MENU, F1, MENU, F2</td>
+<td>as in song mode</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="record">Record</h3>
+<p>Which kind of recording comes up is remembered from last time [code]; the factory choice is replace.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>State</th>
+<th>You see</th>
+<th>Path</th>
+<th>Set here</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="S24" href="#S24">S24</a></td>
+<td><code>song-rec.standby</code></td>
+<td>red LED; <code>REC REPLACE</code>, <code>REC OVERDUB</code>, <code>REC STEP</code> or multi, and the selectors <code>REPL OVER STEP MULTI</code></td>
+<td>REC</td>
+<td>track (cursor on Pt, Cd, Tm or 1–16), kind of recording (+1 or ENTER on a selector). Pt and Cd: replace or step; Tm: replace only</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (ENTER)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S25" href="#S25">S25</a></td>
+<td><code>song-rec.running</code></td>
+<td>red LED, count-in from −01, then the measure</td>
+<td>REC, PLAY</td>
+<td>what you play; Pt: style and section, Cd: chord, Tm: tempo</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S26" href="#S26">S26</a></td>
+<td><code>song-rec.step</code></td>
+<td><code>REC STEP TR=01</code>, <code>MEAS</code>, <code>STEP</code>, <code>VELO</code>, <code>GATE</code>; F1 <code>del</code>, F2 <code>Bdl</code>, F3 <code>rst</code>, F4 <code>tie</code></td>
+<td>REC, PLAY</td>
+<td>step length, velocity, gate; notes on the keys. F1 to F4: delete, back delete, rest, tie</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S27" href="#S27">S27</a></td>
+<td><code>song-rec.step-pattern</code></td>
+<td><code>REC STEP TR=Pt</code>; per measure <code>METER</code>, <code>STYLE</code>, <code>SECTION</code>; F1 <code>ers</code></td>
+<td>REC, PLAY</td>
+<td>the three per measure; F1 erases the one at the cursor</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S28" href="#S28">S28</a></td>
+<td><code>song-rec.step-chord</code></td>
+<td><code>REC STEP TR=Cd</code>; a grid of chords; F1 <code>ers</code></td>
+<td>REC, PLAY</td>
+<td>chords on the keys, OCT UP: syncopation, OCT DOWN: bass; F1 erases</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S29" href="#S29">S29</a></td>
+<td><code>song-rec.chord-sound</code></td>
+<td>a box <code>Sound</code>, on or off</td>
+<td>REC, PLAY, MENU, F3</td>
+<td>whether chords sound while entered</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S30" href="#S30">S30</a></td>
+<td><code>song-rec.voice-armed</code></td>
+<td>the voice page you were on; only the red LED shows it</td>
+<td>SONG, REC</td>
+<td>the voice page</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S31" href="#S31">S31</a></td>
+<td><code>song-rec.voice-running</code></td>
+<td>the voice page, red LED, green LED flashing</td>
+<td>SONG, REC, PLAY</td>
+<td>the voice page: changes can be made while recording</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S32" href="#S32">S32</a></td>
+<td><code>patt-rec.standby</code></td>
+<td>red LED; <code>REC OVERDUB</code> or <code>REC STEP</code>; <code>OVER</code>, <code>STEP</code>, <code>TYPE</code>, voice</td>
+<td>PATT, REC</td>
+<td>kind of recording, phrase type (<code>Bypass</code>, <code>Bass</code>, <code>Chord 1</code>, <code>Chord 2</code>, <code>Parallel</code>), phrase voice</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S33" href="#S33">S33</a></td>
+<td><code>patt-rec.running</code></td>
+<td>red LED; the pattern goes round</td>
+<td>PATT, REC, PLAY</td>
+<td>notes, added on each round; SHIFT+key erases that note while held</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S34" href="#S34">S34</a></td>
+<td><code>patt-rec.step</code></td>
+<td><code>REC STEP</code> for the phrase; F1 to F4 as in song mode</td>
+<td>PATT, REC, PLAY</td>
+<td>as <code>song-rec.step</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="edit">Edit</h3>
+<p>When memory is too full to work in, <code>Memory Full</code> appears in place of the page [code].</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>State</th>
+<th>You see</th>
+<th>Path</th>
+<th>Set here</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="S35" href="#S35">S35</a></td>
+<td><code>song-edit.notes</code></td>
+<td><code>SONG EDIT</code>, <code>TR=01</code>; one event per line from <code>=== Top ===</code> to <code>=== End ===</code>; F1 <code>del</code></td>
+<td>MENU, F3</td>
+<td>place, pitch, gate, velocity or data of the event. A changed line <strong>flashes until ENTER</strong>; moving to another line drops the change</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S36" href="#S36">S36</a></td>
+<td><code>song-edit.pattern</code></td>
+<td>the step display of Pt; <code>ers</code></td>
+<td>MENU, F3</td>
+<td>as <code>song-rec.step-pattern</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S37" href="#S37">S37</a></td>
+<td><code>song-edit.chord</code></td>
+<td>the step display of Cd; <code>ers</code></td>
+<td>MENU, F3</td>
+<td>as <code>song-rec.step-chord</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S38" href="#S38">S38</a></td>
+<td><code>song-edit.chord-sound</code></td>
+<td>a box <code>Sound</code>, on or off</td>
+<td>MENU, F3, MENU, F3</td>
+<td>as <code>song-rec.chord-sound</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S39" href="#S39">S39</a></td>
+<td><code>song-edit.insert</code></td>
+<td><code>EDIT Insert</code>; the new event above, the neighbour below</td>
+<td>MENU, F3, MENU, F1</td>
+<td>−1 and +1 choose the kind: note, <code>PB</code>, <code>PC</code>, <code>CC</code>, <code>CAT</code>, <code>PAT</code>, <code>RPN</code>, <code>NRPN</code>, <code>Exc</code>, then six <code>XG</code> kinds (Tm: tempo only); its place and data; ENTER inserts</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S40" href="#S40">S40</a></td>
+<td><code>song-edit.xg-view</code></td>
+<td><code>EDIT XG View</code>, one tick box</td>
+<td>MENU, F3, MENU, F2</td>
+<td>+1 ticks: XG events shown by name</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S41" href="#S41">S41</a></td>
+<td><code>song-edit.view-filter</code></td>
+<td><code>EDIT ViewFilter</code>, nine tick boxes; <code>set all</code>, <code>clear all</code></td>
+<td>MENU, F3, MENU, F3</td>
+<td>which kinds of event the list shows; hidden events are still there</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S42" href="#S42">S42</a></td>
+<td><code>patt-edit.notes</code></td>
+<td><code>PATT EDIT</code>, the phrase as a list; <code>del</code></td>
+<td>PATT, MENU, F3</td>
+<td>as <code>song-edit.notes</code>. A preset phrase can be looked at, not changed</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S43" href="#S43">S43</a></td>
+<td><code>patt-edit.insert</code></td>
+<td><code>EDIT Insert</code></td>
+<td>PATT, MENU, F3, MENU, F1</td>
+<td>as in song mode</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S44" href="#S44">S44</a></td>
+<td><code>patt-edit.xg-view</code></td>
+<td><code>EDIT XG View</code></td>
+<td>PATT, MENU, F3, MENU, F2</td>
+<td>as in song mode</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S45" href="#S45">S45</a></td>
+<td><code>patt-edit.view-filter</code></td>
+<td><code>EDIT ViewFilter</code></td>
+<td>PATT, MENU, F3, MENU, F3</td>
+<td>as in song mode</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S46" href="#S46">S46</a></td>
+<td><code>patt-edit.phrase-table</code></td>
+<td><code>EDIT PhraseTable</code></td>
+<td>PATT, MENU, F3, MENU, F4</td>
+<td><code>TYPE</code>, <code>PHRASE VOICE</code>, <code>SOURCE CHORD</code>, <code>LO LIMIT</code>, <code>HI LIMIT</code>, <code>CURRENT CHORD</code>, <code>FNGR</code>, <code>HI KEY</code>; on a preset phrase only current chord and <code>FNGR</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="utility-and-the-menus">Utility and the menus</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>State</th>
+<th>You see</th>
+<th>Path</th>
+<th>Set here</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="S47" href="#S47">S47</a></td>
+<td><code>utility.system</code></td>
+<td><code>(UTILITY)System</code></td>
+<td>MENU, F4, MENU, F1</td>
+<td><code>CLICK MODE</code>, <code>CLICK BEAT</code>, <code>REC COUNT</code> (off, 1–8), <code>MASTER TUNE</code>, <code>SYSTEM EXCLUSIVE INTERVAL TIME</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S48" href="#S48">S48</a></td>
+<td><code>utility.midi</code></td>
+<td><code>(UTILITY)MIDI</code></td>
+<td>MENU, F4, MENU, F2</td>
+<td><code>MIDI SYNC</code>, <code>MIDI CONTROL</code> (off, in, out, in/out), <code>ECHO BACK</code>, <code>LOCAL ON/OFF</code>, <code>MIDI FILTER</code>, <code>PATT OUT CH</code>, <code>XG PARM OUT</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S49" href="#S49">S49</a></td>
+<td><code>utility.bulk-dump</code></td>
+<td><code>(UTILITY)Bulk Dump</code>, <code>BULK DATA</code></td>
+<td>MENU, F4, MENU, F3</td>
+<td>song, style or all; which number. Opens on the song or style you came from</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S50" href="#S50">S50</a></td>
+<td><code>utility.fingered-zone</code></td>
+<td><code>(UTILITY)FingeredZone</code>, a keyboard</td>
+<td>MENU, F4, MENU, F4</td>
+<td><code>FINGERED</code>, <code>MIDI CHANNEL</code>, <code>LOW</code>, <code>HIGH</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S51" href="#S51">S51</a></td>
+<td><code>menu.song</code></td>
+<td><code>Play Fx</code>, <code>Job</code>, <code>Edit</code>, <code>Utility</code></td>
+<td>MENU</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S52" href="#S52">S52</a></td>
+<td><code>menu.pattern</code></td>
+<td>the same four</td>
+<td>PATT, MENU</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S53" href="#S53">S53</a></td>
+<td><code>menu.song-playing</code></td>
+<td>the same four; only F1 works</td>
+<td>PLAY, MENU</td>
+<td>nothing</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S54" href="#S54">S54</a></td>
+<td><code>menu.pattern-playing</code></td>
+<td>the same four; only F1 works</td>
+<td>PATT, PLAY, MENU</td>
+<td>nothing</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S55" href="#S55">S55</a></td>
+<td><code>menu.song-voice</code></td>
+<td><code>Effect Send</code>, <code>Voice Edit</code>, and <code>Drum Edit</code> if the track has a <code>Ds1</code> or <code>Ds2</code> voice</td>
+<td>SONG, MENU</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S56" href="#S56">S56</a></td>
+<td><code>menu.pattern-voice</code></td>
+<td>the same; <code>Drum Edit</code> for <code>Ds3</code></td>
+<td>PATT, PATT, MENU</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S57" href="#S57">S57</a></td>
+<td><code>menu.song-effect</code></td>
+<td><code>Reverb Edit</code>, <code>Chorus Edit</code>, <code>Vari. Edit</code></td>
+<td>SONG, SONG, MENU</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S58" href="#S58">S58</a></td>
+<td><code>menu.pattern-effect</code></td>
+<td><code>Vari. Edit</code> on F3, the rest dashes</td>
+<td>PATT, PATT, PATT, MENU</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S59" href="#S59">S59</a></td>
+<td><code>menu.song-fx</code></td>
+<td><code>Groove</code>, <code>Drum Table</code></td>
+<td>MENU, F1, MENU</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S60" href="#S60">S60</a></td>
+<td><code>menu.pattern-fx</code></td>
+<td><code>Groove</code>, <code>Drum Table</code></td>
+<td>PATT, MENU, F1, MENU</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S61" href="#S61">S61</a></td>
+<td><code>menu.utility</code></td>
+<td><code>System</code>, <code>MIDI</code>, <code>Bulk Dump</code>, <code>Fingered Zone</code></td>
+<td>MENU, F4, MENU</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S62" href="#S62">S62</a></td>
+<td><code>menu.song-edit</code></td>
+<td><code>Insert</code>, <code>XG View</code>, <code>View Filter</code></td>
+<td>MENU, F3, MENU</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S63" href="#S63">S63</a></td>
+<td><code>menu.pattern-edit</code></td>
+<td><code>Insert</code>, <code>XG View</code>, <code>View Filter</code>, <code>Phrase Table</code></td>
+<td>PATT, MENU, F3, MENU</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S64" href="#S64">S64</a></td>
+<td><code>menu.edit-pattern</code></td>
+<td><code>Pattern</code>, <code>Chord</code>: while Pt is edited</td>
+<td>MENU, F3, MENU</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S65" href="#S65">S65</a></td>
+<td><code>menu.edit-chord</code></td>
+<td><code>Pattern</code>, <code>Chord</code>, <code>Sound</code>: while Cd is edited</td>
+<td>MENU, F3, MENU</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S66" href="#S66">S66</a></td>
+<td><code>menu.step-pattern</code></td>
+<td><code>Pattern</code>, <code>Chord</code>: in step recording of Pt</td>
+<td>REC, PLAY, MENU</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S67" href="#S67">S67</a></td>
+<td><code>menu.step-chord</code></td>
+<td><code>Pattern</code>, <code>Chord</code>, <code>Sound</code>: in step recording of Cd</td>
+<td>REC, PLAY, MENU</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S68" href="#S68">S68</a></td>
+<td><code>menu.song-list</code></td>
+<td><code>Event</code>, <code>Measure</code>, <code>Track</code>, <code>Song</code></td>
+<td>MENU, F2, MENU</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S69" href="#S69">S69</a></td>
+<td><code>menu.pattern-list</code></td>
+<td><code>Event</code>, <code>Phrase</code>, <code>Track</code>, <code>Pattern</code></td>
+<td>PATT, MENU, F2, MENU</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="displays-messages-and-questions">Displays, messages and questions</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>State</th>
+<th>You see</th>
+<th>Path</th>
+<th>Set here</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="S70" href="#S70">S70</a></td>
+<td><code>show.drum-keys</code></td>
+<td>which drum sits on which key</td>
+<td>SHIFT+F1</td>
+<td>nothing; gone when you let go</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S71" href="#S71">S71</a></td>
+<td><code>show.memory</code></td>
+<td><code>USED MEMORY</code>, a bar from 0% to 100%</td>
+<td>SHIFT+F2</td>
+<td>nothing; gone when you let go</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S72" href="#S72">S72</a></td>
+<td><code>msg.message</code></td>
+<td>a box over the screen: <code>Completed !</code>, <code>No Data</code>, <code>Illegal Input</code>, <code>Memory Full</code>, <code>Preset Phrase</code>, <code>Preset Pattern</code>, <code>Preset Chord</code>, <code>Now Running</code>, <code>MIDI Buffer Full</code>, <code>HOST is OffLine</code>, <code>Checksum Error</code>, <code>Backup Batt.Low</code>, <code>Power Batt.Low</code>, <code>Factory Set</code>…</td>
+<td>MENU, F2, MENU, F1, ENTER, ENTER</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S73" href="#S73">S73</a></td>
+<td><code>msg.sending</code></td>
+<td><code>Transmitting..</code></td>
+<td>MENU, F4, MENU, F3, ENTER, +1/YES</td>
+<td>nothing; keys are ignored until it is done</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S74" href="#S74">S74</a></td>
+<td><code>msg.bulk-mode</code></td>
+<td>the page you were on; any key: <code>Now Bulk Mode</code></td>
+<td>bulk mode on by SysEx</td>
+<td>nothing</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S75" href="#S75">S75</a></td>
+<td><code>ask.cant-undo</code></td>
+<td><code>Can’t Undo Ok?</code> <code>(Yes/No)</code></td>
+<td>MENU, F2, MENU, F4, DOWN, ENTER, ENTER</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S76" href="#S76">S76</a></td>
+<td><code>ask.are-you-sure</code></td>
+<td><code>Are You Sure?</code> <code>(Yes/No)</code></td>
+<td>MENU, F4, MENU, F3, ENTER</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="job-lists-and-jobs">Job lists and jobs</h3>
+<p>The list is headed <code>JOB LIST</code> with the number top right. It stops at both ends [code]. The job page is headed with the
+job’s name. "Writes over" is what the job destroys besides the data it was told to work on. Undo = job 00 can take it
+back, as long as nothing else has been recorded, edited or run since. <code>TR</code> = track, <code>M</code> = range of measures and beats.</p>
+<p><strong>Song jobs</strong></p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>State</th>
+<th>You see</th>
+<th>Path</th>
+<th>Set here</th>
+<th>Writes over</th>
+<th>Undo</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="S78" href="#S78">S78</a></td>
+<td><code>song-job.00-undo</code></td>
+<td><code>Undo/Redo</code></td>
+<td>MENU, F2, MENU, F1, UP, ENTER</td>
+<td>nothing; shows the name of the last operation</td>
+<td>–</td>
+<td>runs back and forth</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S80" href="#S80">S80</a></td>
+<td><code>song-job.01-quantize</code></td>
+<td><code>Quantize</code></td>
+<td>MENU, F2, MENU, F1, ENTER</td>
+<td><code>TR</code>, <code>M</code>, <code>Quantize</code>, <code>Strength</code>, <code>Swing Rate</code>, <code>Gate Time</code></td>
+<td>–</td>
+<td>yes</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S82" href="#S82">S82</a></td>
+<td><code>song-job.02-modify-velocity</code></td>
+<td><code>Modify Velocity</code></td>
+<td>MENU, F2, MENU, F1, DOWN, ENTER</td>
+<td><code>TR</code>, <code>M</code>, <code>SetAll</code>, <code>Rate</code>, <code>Offset</code></td>
+<td>–</td>
+<td>yes</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S84" href="#S84">S84</a></td>
+<td><code>song-job.03-modify-gate-time</code></td>
+<td><code>Modify GateTime</code></td>
+<td>MENU, F2, MENU, F1, DOWN x2, ENTER</td>
+<td><code>TR</code>, <code>M</code>, <code>SetAll</code>, <code>Rate</code>, <code>Offset</code></td>
+<td>–</td>
+<td>yes</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S86" href="#S86">S86</a></td>
+<td><code>song-job.04-crescendo</code></td>
+<td><code>Crescendo</code></td>
+<td>MENU, F2, MENU, F1, DOWN x3, ENTER</td>
+<td><code>TR</code>, <code>M</code>, <code>Range</code></td>
+<td>–</td>
+<td>yes</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S88" href="#S88">S88</a></td>
+<td><code>song-job.05-transpose</code></td>
+<td><code>Transpose</code></td>
+<td>MENU, F2, MENU, F1, DOWN x4, ENTER</td>
+<td><code>TR</code>, <code>M</code>, <code>Note</code>, <code>Transpose</code></td>
+<td>–</td>
+<td>yes</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S90" href="#S90">S90</a></td>
+<td><code>song-job.06-shift-clock</code></td>
+<td><code>Shift Clock</code></td>
+<td>MENU, F2, MENU, F1, DOWN x5, ENTER</td>
+<td><code>TR</code>, <code>M</code>, <code>Clock</code></td>
+<td>–</td>
+<td>yes</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S92" href="#S92">S92</a></td>
+<td><code>song-job.07-chord-sort</code></td>
+<td><code>Chord Sort</code></td>
+<td>MENU, F2, MENU, F1, DOWN x6, ENTER</td>
+<td><code>TR</code>, <code>M</code>, <code>Type</code></td>
+<td>–</td>
+<td>yes</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S94" href="#S94">S94</a></td>
+<td><code>song-job.08-chord-separate</code></td>
+<td><code>Chord Separate</code></td>
+<td>MENU, F2, MENU, F1, DOWN x7, ENTER</td>
+<td><code>TR</code>, <code>M</code>, <code>Clock</code></td>
+<td>–</td>
+<td>yes</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S96" href="#S96">S96</a></td>
+<td><code>song-job.09-copy-event</code></td>
+<td><code>Copy Event</code></td>
+<td>MENU, F2, MENU, F1, DOWN x8, ENTER</td>
+<td>source <code>TR</code> and <code>M</code>, number of times, destination <code>TR</code> and <code>M</code>, <code>Transpose</code></td>
+<td>the destination measures</td>
+<td>yes</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S98" href="#S98">S98</a></td>
+<td><code>song-job.10-erase-event</code></td>
+<td><code>Erase Event</code></td>
+<td>MENU, F2, MENU, F1, DOWN x9, ENTER</td>
+<td><code>TR</code>, <code>M</code></td>
+<td>the measures stay, empty</td>
+<td>yes</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S100" href="#S100">S100</a></td>
+<td><code>song-job.11-extract-event</code></td>
+<td><code>Extract Event</code></td>
+<td>MENU, F2, MENU, F1, DOWN x10, ENTER</td>
+<td>source <code>TR</code> and <code>M</code>, kind of event, destination <code>TR</code> or off</td>
+<td>the events leave the source; destination off: they are thrown away</td>
+<td>yes</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S102" href="#S102">S102</a></td>
+<td><code>song-job.12-create-continuous</code></td>
+<td><code>CreateContinuous Data</code></td>
+<td>MENU, F2, MENU, F1, DOWN x11, ENTER</td>
+<td><code>TR</code>, <code>M</code>, kind of event, <code>Data</code>, <code>Clock</code>, <code>Curve</code>, number of times</td>
+<td>–</td>
+<td>yes</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S104" href="#S104">S104</a></td>
+<td><code>song-job.13-thin-out</code></td>
+<td><code>Thin Out</code></td>
+<td>MENU, F2, MENU, F1, DOWN x12, ENTER</td>
+<td><code>TR</code>, <code>M</code>, kind of event</td>
+<td>–</td>
+<td>yes</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S106" href="#S106">S106</a></td>
+<td><code>song-job.14-time-stretch</code></td>
+<td><code>Time Stretch</code></td>
+<td>MENU, F2, MENU, F1, DOWN x13, ENTER</td>
+<td><code>TR</code>, <code>M</code>, <code>Time</code></td>
+<td>–</td>
+<td>yes</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S108" href="#S108">S108</a></td>
+<td><code>song-job.15-create-measure</code></td>
+<td><code>Create Measure</code></td>
+<td>MENU, F2, MENU, F2, ENTER</td>
+<td>where, how many, time signature</td>
+<td>nothing; later measures move on</td>
+<td>yes</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S110" href="#S110">S110</a></td>
+<td><code>song-job.16-delete-measure</code></td>
+<td><code>Delete Measure</code></td>
+<td>MENU, F2, MENU, F2, DOWN, ENTER</td>
+<td><code>M</code></td>
+<td>the measures <strong>in all tracks</strong>; later ones move up</td>
+<td>yes</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S112" href="#S112">S112</a></td>
+<td><code>song-job.17-copy-track</code></td>
+<td><code>Copy Track</code></td>
+<td>MENU, F2, MENU, F3, ENTER</td>
+<td>two <code>TR</code>; tick <code>Event</code>, <code>Play Effect</code>, <code>Voice</code></td>
+<td>the destination track</td>
+<td>yes</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S114" href="#S114">S114</a></td>
+<td><code>song-job.18-mix-track</code></td>
+<td><code>Mix Track</code></td>
+<td>MENU, F2, MENU, F3, DOWN, ENTER</td>
+<td>two source <code>TR</code>, destination <code>TR</code></td>
+<td>the destination track</td>
+<td>yes</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S116" href="#S116">S116</a></td>
+<td><code>song-job.19-clear-track</code></td>
+<td><code>Clear Track</code></td>
+<td>MENU, F2, MENU, F3, DOWN x2, ENTER</td>
+<td><code>TR</code> (1–16, Pt, Cd, Tm, <code>Al</code>); tick <code>Event</code>, <code>Play Effect</code>, <code>Voice</code></td>
+<td>what is ticked</td>
+<td>yes</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S118" href="#S118">S118</a></td>
+<td><code>song-job.20-expand-backing</code></td>
+<td><code>Expand Backing</code></td>
+<td>MENU, F2, MENU, F3, DOWN x3, ENTER</td>
+<td>nothing; writes Pt and Cd out as notes</td>
+<td><strong>tracks 9–16</strong>; <code>Ds2</code> if the pattern uses <code>Ds3</code></td>
+<td>yes</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S120" href="#S120">S120</a></td>
+<td><code>song-job.21-normalize</code></td>
+<td><code>Normalize</code></td>
+<td>MENU, F2, MENU, F3, DOWN x4, ENTER</td>
+<td><code>TR</code>; writes the play effects into the notes</td>
+<td>the play-effect settings go back to their start values</td>
+<td>yes</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S122" href="#S122">S122</a></td>
+<td><code>song-job.22-copy-song</code></td>
+<td><code>Copy Song</code></td>
+<td>MENU, F2, MENU, F4, ENTER</td>
+<td>source and destination song</td>
+<td>the destination song</td>
+<td>yes</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S124" href="#S124">S124</a></td>
+<td><code>song-job.23-clear-song</code></td>
+<td><code>Clear Song</code></td>
+<td>MENU, F2, MENU, F4, DOWN, ENTER</td>
+<td>song 01–20 or <code>Al</code></td>
+<td>the song; <code>Al</code>: <strong>all 20</strong></td>
+<td>one song: yes; <code>Al</code>: <strong>no</strong></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S126" href="#S126">S126</a></td>
+<td><code>song-job.24-song-name</code></td>
+<td><code>Song Name</code></td>
+<td>MENU, F2, MENU, F4, DOWN x2, ENTER</td>
+<td>8 characters: cursor, then ENTER types; F1 moves on, F4 deletes</td>
+<td>the name, at once: EXIT keeps it</td>
+<td><strong>no</strong></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Pattern jobs</strong></p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>State</th>
+<th>You see</th>
+<th>Path</th>
+<th>Set here</th>
+<th>Writes over</th>
+<th>Undo</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="S128" href="#S128">S128</a></td>
+<td><code>patt-job.00-undo</code></td>
+<td><code>Undo/Redo</code></td>
+<td>PATT, MENU, F2, MENU, F1, UP, ENTER</td>
+<td>nothing; shows the name of the last operation</td>
+<td>–</td>
+<td>runs back and forth</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S130" href="#S130">S130</a></td>
+<td><code>patt-job.01-quantize</code></td>
+<td><code>Quantize</code></td>
+<td>PATT, MENU, F2, MENU, F1, ENTER</td>
+<td><code>TR</code>, <code>M</code>, <code>Quantize</code>, <code>Strength</code>, <code>Swing Rate</code>, <code>Gate Time</code></td>
+<td>–</td>
+<td>yes</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S132" href="#S132">S132</a></td>
+<td><code>patt-job.02-modify-velocity</code></td>
+<td><code>Modify Velocity</code></td>
+<td>PATT, MENU, F2, MENU, F1, DOWN, ENTER</td>
+<td><code>TR</code>, <code>M</code>, <code>SetAll</code>, <code>Rate</code>, <code>Offset</code></td>
+<td>–</td>
+<td>yes</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S134" href="#S134">S134</a></td>
+<td><code>patt-job.03-modify-gate-time</code></td>
+<td><code>Modify GateTime</code></td>
+<td>PATT, MENU, F2, MENU, F1, DOWN x2, ENTER</td>
+<td><code>TR</code>, <code>M</code>, <code>SetAll</code>, <code>Rate</code>, <code>Offset</code></td>
+<td>–</td>
+<td>yes</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S136" href="#S136">S136</a></td>
+<td><code>patt-job.04-crescendo</code></td>
+<td><code>Crescendo</code></td>
+<td>PATT, MENU, F2, MENU, F1, DOWN x3, ENTER</td>
+<td><code>TR</code>, <code>M</code>, <code>Range</code></td>
+<td>–</td>
+<td>yes</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S138" href="#S138">S138</a></td>
+<td><code>patt-job.05-transpose</code></td>
+<td><code>Transpose</code></td>
+<td>PATT, MENU, F2, MENU, F1, DOWN x4, ENTER</td>
+<td><code>TR</code>, <code>M</code>, <code>Note</code>, <code>Transpose</code></td>
+<td>–</td>
+<td>yes</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S140" href="#S140">S140</a></td>
+<td><code>patt-job.06-shift-clock</code></td>
+<td><code>Shift Clock</code></td>
+<td>PATT, MENU, F2, MENU, F1, DOWN x5, ENTER</td>
+<td><code>TR</code>, <code>M</code>, <code>Clock</code></td>
+<td>–</td>
+<td>yes</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S142" href="#S142">S142</a></td>
+<td><code>patt-job.07-chord-sort</code></td>
+<td><code>Chord Sort</code></td>
+<td>PATT, MENU, F2, MENU, F1, DOWN x6, ENTER</td>
+<td><code>TR</code>, <code>M</code>, <code>Type</code></td>
+<td>–</td>
+<td>yes</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S144" href="#S144">S144</a></td>
+<td><code>patt-job.08-chord-separate</code></td>
+<td><code>Chord Separate</code></td>
+<td>PATT, MENU, F2, MENU, F1, DOWN x7, ENTER</td>
+<td><code>TR</code>, <code>M</code>, <code>Clock</code></td>
+<td>–</td>
+<td>yes</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S146" href="#S146">S146</a></td>
+<td><code>patt-job.09-copy-event</code></td>
+<td><code>Copy Event</code></td>
+<td>PATT, MENU, F2, MENU, F1, DOWN x8, ENTER</td>
+<td>source <code>TR</code> and <code>M</code>, number of times, destination <code>TR</code> and <code>M</code>, <code>Transpose</code></td>
+<td>the destination measures</td>
+<td>yes</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S148" href="#S148">S148</a></td>
+<td><code>patt-job.10-erase-event</code></td>
+<td><code>Erase Event</code></td>
+<td>PATT, MENU, F2, MENU, F1, DOWN x9, ENTER</td>
+<td><code>TR</code>, <code>M</code></td>
+<td>the measures stay, empty</td>
+<td>yes</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S150" href="#S150">S150</a></td>
+<td><code>patt-job.11-extract-event</code></td>
+<td><code>Extract Event</code></td>
+<td>PATT, MENU, F2, MENU, F1, DOWN x10, ENTER</td>
+<td>source <code>TR</code> and <code>M</code>, kind of event, destination <code>TR</code> or off</td>
+<td>the events leave the source; destination off: they are thrown away</td>
+<td>yes</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S152" href="#S152">S152</a></td>
+<td><code>patt-job.12-create-continuous</code></td>
+<td><code>CreateContinuous Data</code></td>
+<td>PATT, MENU, F2, MENU, F1, DOWN x11, ENTER</td>
+<td><code>TR</code>, <code>M</code>, kind of event, <code>Data</code>, <code>Clock</code>, <code>Curve</code>, number of times</td>
+<td>–</td>
+<td>yes</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S154" href="#S154">S154</a></td>
+<td><code>patt-job.13-thin-out</code></td>
+<td><code>Thin Out</code></td>
+<td>PATT, MENU, F2, MENU, F1, DOWN x12, ENTER</td>
+<td><code>TR</code>, <code>M</code>, kind of event</td>
+<td>–</td>
+<td>yes</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S156" href="#S156">S156</a></td>
+<td><code>patt-job.14-time-stretch</code></td>
+<td><code>Time Stretch</code></td>
+<td>PATT, MENU, F2, MENU, F1, DOWN x13, ENTER</td>
+<td><code>TR</code>, <code>M</code>, <code>Time</code></td>
+<td>lengthened: what is past the end of the pattern is cut off</td>
+<td>yes</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S158" href="#S158">S158</a></td>
+<td><code>patt-job.15-copy-phrase</code></td>
+<td><code>Copy Phrase</code></td>
+<td>PATT, MENU, F2, MENU, F2, ENTER</td>
+<td>source phrase (preset or user), destination <code>TR</code></td>
+<td>the destination track; a phrase longer than the pattern is cut</td>
+<td>yes</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S160" href="#S160">S160</a></td>
+<td><code>patt-job.16-get-phrase</code></td>
+<td><code>Get Phrase</code></td>
+<td>PATT, MENU, F2, MENU, F2, DOWN, ENTER</td>
+<td>source song, <code>TR</code>, <code>M</code>; destination <code>TR</code></td>
+<td>the destination track</td>
+<td>yes</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S162" href="#S162">S162</a></td>
+<td><code>patt-job.17-put-phrase</code></td>
+<td><code>Put Phrase</code></td>
+<td>PATT, MENU, F2, MENU, F2, DOWN x2, ENTER</td>
+<td>source <code>TR</code>; destination song, <code>TR</code>, <code>M</code></td>
+<td><strong>the song’s</strong> data at the destination</td>
+<td>yes</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S164" href="#S164">S164</a></td>
+<td><code>patt-job.18-copy-track</code></td>
+<td><code>Copy Track</code></td>
+<td>PATT, MENU, F2, MENU, F3, ENTER</td>
+<td>style, section, <code>TR</code>, twice; the same three tick boxes</td>
+<td>the destination track</td>
+<td>yes</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S166" href="#S166">S166</a></td>
+<td><code>patt-job.19-mix-track</code></td>
+<td><code>Mix Track</code></td>
+<td>PATT, MENU, F2, MENU, F3, DOWN, ENTER</td>
+<td>two source <code>TR</code>, destination <code>TR</code></td>
+<td>the destination track</td>
+<td>yes</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S168" href="#S168">S168</a></td>
+<td><code>patt-job.20-clear-track</code></td>
+<td><code>Clear Track</code></td>
+<td>PATT, MENU, F2, MENU, F3, DOWN x2, ENTER</td>
+<td><code>Section</code>, <code>TR</code>; tick <code>Event &amp; Patch</code>, <code>Play Effect</code>, <code>Voice</code></td>
+<td>what is ticked</td>
+<td>yes</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S170" href="#S170">S170</a></td>
+<td><code>patt-job.21-copy-pattern</code></td>
+<td><code>Copy Pattern</code></td>
+<td>PATT, MENU, F2, MENU, F4, ENTER</td>
+<td>style and section, twice</td>
+<td>the destination section or style</td>
+<td>yes</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S172" href="#S172">S172</a></td>
+<td><code>patt-job.22-clear-pattern</code></td>
+<td><code>Clear Pattern</code></td>
+<td>PATT, MENU, F2, MENU, F4, DOWN, ENTER</td>
+<td>style U01–U64 or <code>All</code>, section or <code>All</code></td>
+<td>the sections; style <code>All</code>: <strong>all 64</strong></td>
+<td>some: yes; style <code>All</code>: <strong>no</strong></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S174" href="#S174">S174</a></td>
+<td><code>patt-job.23-style-name</code></td>
+<td><code>Style Name</code></td>
+<td>PATT, MENU, F2, MENU, F4, DOWN x2, ENTER</td>
+<td>as <code>Song Name</code></td>
+<td>the name, at once; on a preset style it is lost with the next style</td>
+<td><strong>no</strong></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>The places in the two lists, needed for the routes: 01–14 are the event jobs; song 15–16 measure, 17–21 track, 22–24
+song; pattern 15–17 phrase, 18–20 track, 21–23 pattern.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>State</th>
+<th>You see</th>
+<th>Path</th>
+<th>Set here</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="S77" href="#S77">S77</a></td>
+<td><code>song-list.00-undo</code></td>
+<td><code>00 Undo/Redo</code> highlighted</td>
+<td>MENU, F2, MENU, F1, UP</td>
+<td>nothing; ENTER opens it</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S79" href="#S79">S79</a></td>
+<td><code>song-list.01-quantize</code></td>
+<td><code>01 Quantize</code> highlighted</td>
+<td>MENU, F2, MENU, F1</td>
+<td>nothing; ENTER opens it</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S81" href="#S81">S81</a></td>
+<td><code>song-list.02-modify-velocity</code></td>
+<td><code>02 Modify Velocity</code> highlighted</td>
+<td>MENU, F2, MENU, F1, DOWN</td>
+<td>nothing; ENTER opens it</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S83" href="#S83">S83</a></td>
+<td><code>song-list.03-modify-gate-time</code></td>
+<td><code>03 Modify Gate Time</code> highlighted</td>
+<td>MENU, F2, MENU, F1, DOWN x2</td>
+<td>nothing; ENTER opens it</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S85" href="#S85">S85</a></td>
+<td><code>song-list.04-crescendo</code></td>
+<td><code>04 Crescendo</code> highlighted</td>
+<td>MENU, F2, MENU, F1, DOWN x3</td>
+<td>nothing; ENTER opens it</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S87" href="#S87">S87</a></td>
+<td><code>song-list.05-transpose</code></td>
+<td><code>05 Transpose</code> highlighted</td>
+<td>MENU, F2, MENU, F1, DOWN x4</td>
+<td>nothing; ENTER opens it</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S89" href="#S89">S89</a></td>
+<td><code>song-list.06-shift-clock</code></td>
+<td><code>06 Shift Clock</code> highlighted</td>
+<td>MENU, F2, MENU, F1, DOWN x5</td>
+<td>nothing; ENTER opens it</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S91" href="#S91">S91</a></td>
+<td><code>song-list.07-chord-sort</code></td>
+<td><code>07 Chord Sort</code> highlighted</td>
+<td>MENU, F2, MENU, F1, DOWN x6</td>
+<td>nothing; ENTER opens it</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S93" href="#S93">S93</a></td>
+<td><code>song-list.08-chord-separate</code></td>
+<td><code>08 Chord Separate</code> highlighted</td>
+<td>MENU, F2, MENU, F1, DOWN x7</td>
+<td>nothing; ENTER opens it</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S95" href="#S95">S95</a></td>
+<td><code>song-list.09-copy-event</code></td>
+<td><code>09 Copy Event</code> highlighted</td>
+<td>MENU, F2, MENU, F1, DOWN x8</td>
+<td>nothing; ENTER opens it</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S97" href="#S97">S97</a></td>
+<td><code>song-list.10-erase-event</code></td>
+<td><code>10 Erase Event</code> highlighted</td>
+<td>MENU, F2, MENU, F1, DOWN x9</td>
+<td>nothing; ENTER opens it</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S99" href="#S99">S99</a></td>
+<td><code>song-list.11-extract-event</code></td>
+<td><code>11 Extract Event</code> highlighted</td>
+<td>MENU, F2, MENU, F1, DOWN x10</td>
+<td>nothing; ENTER opens it</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S101" href="#S101">S101</a></td>
+<td><code>song-list.12-create-continuous</code></td>
+<td><code>12 CreateContinuous Data</code> highlighted</td>
+<td>MENU, F2, MENU, F1, DOWN x11</td>
+<td>nothing; ENTER opens it</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S103" href="#S103">S103</a></td>
+<td><code>song-list.13-thin-out</code></td>
+<td><code>13 Thin Out</code> highlighted</td>
+<td>MENU, F2, MENU, F1, DOWN x12</td>
+<td>nothing; ENTER opens it</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S105" href="#S105">S105</a></td>
+<td><code>song-list.14-time-stretch</code></td>
+<td><code>14 Time Stretch</code> highlighted</td>
+<td>MENU, F2, MENU, F1, DOWN x13</td>
+<td>nothing; ENTER opens it</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S107" href="#S107">S107</a></td>
+<td><code>song-list.15-create-measure</code></td>
+<td><code>15 Create Measure</code> highlighted</td>
+<td>MENU, F2, MENU, F2</td>
+<td>nothing; ENTER opens it</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S109" href="#S109">S109</a></td>
+<td><code>song-list.16-delete-measure</code></td>
+<td><code>16 Delete Measure</code> highlighted</td>
+<td>MENU, F2, MENU, F2, DOWN</td>
+<td>nothing; ENTER opens it</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S111" href="#S111">S111</a></td>
+<td><code>song-list.17-copy-track</code></td>
+<td><code>17 Copy Track</code> highlighted</td>
+<td>MENU, F2, MENU, F3</td>
+<td>nothing; ENTER opens it</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S113" href="#S113">S113</a></td>
+<td><code>song-list.18-mix-track</code></td>
+<td><code>18 Mix Track</code> highlighted</td>
+<td>MENU, F2, MENU, F3, DOWN</td>
+<td>nothing; ENTER opens it</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S115" href="#S115">S115</a></td>
+<td><code>song-list.19-clear-track</code></td>
+<td><code>19 Clear Track</code> highlighted</td>
+<td>MENU, F2, MENU, F3, DOWN x2</td>
+<td>nothing; ENTER opens it</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S117" href="#S117">S117</a></td>
+<td><code>song-list.20-expand-backing</code></td>
+<td><code>20 Expand Backing</code> highlighted</td>
+<td>MENU, F2, MENU, F3, DOWN x3</td>
+<td>nothing; ENTER opens it</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S119" href="#S119">S119</a></td>
+<td><code>song-list.21-normalize</code></td>
+<td><code>21 Normalize</code> highlighted</td>
+<td>MENU, F2, MENU, F3, DOWN x4</td>
+<td>nothing; ENTER opens it</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S121" href="#S121">S121</a></td>
+<td><code>song-list.22-copy-song</code></td>
+<td><code>22 Copy Song</code> highlighted</td>
+<td>MENU, F2, MENU, F4</td>
+<td>nothing; ENTER opens it</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S123" href="#S123">S123</a></td>
+<td><code>song-list.23-clear-song</code></td>
+<td><code>23 Clear Song</code> highlighted</td>
+<td>MENU, F2, MENU, F4, DOWN</td>
+<td>nothing; ENTER opens it</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S125" href="#S125">S125</a></td>
+<td><code>song-list.24-song-name</code></td>
+<td><code>24 Song Name</code> highlighted</td>
+<td>MENU, F2, MENU, F4, DOWN x2</td>
+<td>nothing; ENTER opens it</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S127" href="#S127">S127</a></td>
+<td><code>patt-list.00-undo</code></td>
+<td><code>00 Undo/Redo</code> highlighted</td>
+<td>PATT, MENU, F2, MENU, F1, UP</td>
+<td>nothing; ENTER opens it</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S129" href="#S129">S129</a></td>
+<td><code>patt-list.01-quantize</code></td>
+<td><code>01 Quantize</code> highlighted</td>
+<td>PATT, MENU, F2, MENU, F1</td>
+<td>nothing; ENTER opens it</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S131" href="#S131">S131</a></td>
+<td><code>patt-list.02-modify-velocity</code></td>
+<td><code>02 Modify Velocity</code> highlighted</td>
+<td>PATT, MENU, F2, MENU, F1, DOWN</td>
+<td>nothing; ENTER opens it</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S133" href="#S133">S133</a></td>
+<td><code>patt-list.03-modify-gate-time</code></td>
+<td><code>03 Modify Gate Time</code> highlighted</td>
+<td>PATT, MENU, F2, MENU, F1, DOWN x2</td>
+<td>nothing; ENTER opens it</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S135" href="#S135">S135</a></td>
+<td><code>patt-list.04-crescendo</code></td>
+<td><code>04 Crescendo</code> highlighted</td>
+<td>PATT, MENU, F2, MENU, F1, DOWN x3</td>
+<td>nothing; ENTER opens it</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S137" href="#S137">S137</a></td>
+<td><code>patt-list.05-transpose</code></td>
+<td><code>05 Transpose</code> highlighted</td>
+<td>PATT, MENU, F2, MENU, F1, DOWN x4</td>
+<td>nothing; ENTER opens it</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S139" href="#S139">S139</a></td>
+<td><code>patt-list.06-shift-clock</code></td>
+<td><code>06 Shift Clock</code> highlighted</td>
+<td>PATT, MENU, F2, MENU, F1, DOWN x5</td>
+<td>nothing; ENTER opens it</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S141" href="#S141">S141</a></td>
+<td><code>patt-list.07-chord-sort</code></td>
+<td><code>07 Chord Sort</code> highlighted</td>
+<td>PATT, MENU, F2, MENU, F1, DOWN x6</td>
+<td>nothing; ENTER opens it</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S143" href="#S143">S143</a></td>
+<td><code>patt-list.08-chord-separate</code></td>
+<td><code>08 Chord Separate</code> highlighted</td>
+<td>PATT, MENU, F2, MENU, F1, DOWN x7</td>
+<td>nothing; ENTER opens it</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S145" href="#S145">S145</a></td>
+<td><code>patt-list.09-copy-event</code></td>
+<td><code>09 Copy Event</code> highlighted</td>
+<td>PATT, MENU, F2, MENU, F1, DOWN x8</td>
+<td>nothing; ENTER opens it</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S147" href="#S147">S147</a></td>
+<td><code>patt-list.10-erase-event</code></td>
+<td><code>10 Erase Event</code> highlighted</td>
+<td>PATT, MENU, F2, MENU, F1, DOWN x9</td>
+<td>nothing; ENTER opens it</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S149" href="#S149">S149</a></td>
+<td><code>patt-list.11-extract-event</code></td>
+<td><code>11 Extract Event</code> highlighted</td>
+<td>PATT, MENU, F2, MENU, F1, DOWN x10</td>
+<td>nothing; ENTER opens it</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S151" href="#S151">S151</a></td>
+<td><code>patt-list.12-create-continuous</code></td>
+<td><code>12 CreateContinuous Data</code> highlighted</td>
+<td>PATT, MENU, F2, MENU, F1, DOWN x11</td>
+<td>nothing; ENTER opens it</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S153" href="#S153">S153</a></td>
+<td><code>patt-list.13-thin-out</code></td>
+<td><code>13 Thin Out</code> highlighted</td>
+<td>PATT, MENU, F2, MENU, F1, DOWN x12</td>
+<td>nothing; ENTER opens it</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S155" href="#S155">S155</a></td>
+<td><code>patt-list.14-time-stretch</code></td>
+<td><code>14 Time Stretch</code> highlighted</td>
+<td>PATT, MENU, F2, MENU, F1, DOWN x13</td>
+<td>nothing; ENTER opens it</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S157" href="#S157">S157</a></td>
+<td><code>patt-list.15-copy-phrase</code></td>
+<td><code>15 Copy Phrase</code> highlighted</td>
+<td>PATT, MENU, F2, MENU, F2</td>
+<td>nothing; ENTER opens it</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S159" href="#S159">S159</a></td>
+<td><code>patt-list.16-get-phrase</code></td>
+<td><code>16 Get Phrase</code> highlighted</td>
+<td>PATT, MENU, F2, MENU, F2, DOWN</td>
+<td>nothing; ENTER opens it</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S161" href="#S161">S161</a></td>
+<td><code>patt-list.17-put-phrase</code></td>
+<td><code>17 Put Phrase</code> highlighted</td>
+<td>PATT, MENU, F2, MENU, F2, DOWN x2</td>
+<td>nothing; ENTER opens it</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S163" href="#S163">S163</a></td>
+<td><code>patt-list.18-copy-track</code></td>
+<td><code>18 Copy Track</code> highlighted</td>
+<td>PATT, MENU, F2, MENU, F3</td>
+<td>nothing; ENTER opens it</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S165" href="#S165">S165</a></td>
+<td><code>patt-list.19-mix-track</code></td>
+<td><code>19 Mix Track</code> highlighted</td>
+<td>PATT, MENU, F2, MENU, F3, DOWN</td>
+<td>nothing; ENTER opens it</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S167" href="#S167">S167</a></td>
+<td><code>patt-list.20-clear-track</code></td>
+<td><code>20 Clear Track</code> highlighted</td>
+<td>PATT, MENU, F2, MENU, F3, DOWN x2</td>
+<td>nothing; ENTER opens it</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S169" href="#S169">S169</a></td>
+<td><code>patt-list.21-copy-pattern</code></td>
+<td><code>21 Copy Pattern</code> highlighted</td>
+<td>PATT, MENU, F2, MENU, F4</td>
+<td>nothing; ENTER opens it</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S171" href="#S171">S171</a></td>
+<td><code>patt-list.22-clear-pattern</code></td>
+<td><code>22 Clear Pattern</code> highlighted</td>
+<td>PATT, MENU, F2, MENU, F4, DOWN</td>
+<td>nothing; ENTER opens it</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S173" href="#S173">S173</a></td>
+<td><code>patt-list.23-style-name</code></td>
+<td><code>23 Style Name</code> highlighted</td>
+<td>PATT, MENU, F2, MENU, F4, DOWN x2</td>
+<td>nothing; ENTER opens it</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="factory-test-and-special-starts">Factory test and special starts</h3>
+<p>Read in the code; the first key combination is also given by <a href="https://faq.yamaha.com/usa/s/article/U0003450">Yamaha</a>.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>State</th>
+<th>You see</th>
+<th>Path</th>
+<th>Set here</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="S175" href="#S175">S175</a></td>
+<td><code>test.main</code></td>
+<td><code>**QY70 TEST**</code>; <code>[F1]:AUTO</code>, <code>[F2]:MANUAL</code>, <code>[F3]:Factory Set</code>, <code>[F4]:Exit</code></td>
+<td>power-on: SONG+PATT+FWD</td>
+<td>nothing</td>
+<td><span class="t t-code">code</span>; <span class="t t-reported">reported</span> (the keys)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S176" href="#S176">S176</a></td>
+<td><code>test.auto</code></td>
+<td><code>**QY70 TEST** AUTO</code>; the 14 tests one after the other</td>
+<td>power-on: SONG+PATT+FWD, F1</td>
+<td>−1 and +1: the test to start from; ENTER starts</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S177" href="#S177">S177</a></td>
+<td><code>test.manual</code></td>
+<td><code>**QY70 TEST** MANUAL</code></td>
+<td>power-on: SONG+PATT+FWD, F2</td>
+<td>−1 and +1: which of the 14 tests (listed in <a href="/qy70/boot-and-firmware/">Boot and firmware</a>); ENTER runs it</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S178" href="#S178">S178</a></td>
+<td><code>test.factory-set</code></td>
+<td><code>13: Factory Set</code>, then the unit restarts by itself</td>
+<td>power-on: SONG+PATT+FWD, F3</td>
+<td>nothing</td>
+<td><span class="t t-code">code</span>; <span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S179" href="#S179">S179</a></td>
+<td><code>test.exit</code></td>
+<td><code>14: Exit</code>, <code>[NO] or [YES] ?</code></td>
+<td>power-on: SONG+PATT+FWD, F4</td>
+<td>nothing</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S180" href="#S180">S180</a></td>
+<td><code>test.midi</code></td>
+<td><code>**QY70 TEST** MIDI</code>, <code>[F4]:Exit</code></td>
+<td>test entry by SysEx</td>
+<td>nothing; MIDI messages choose the test</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S181" href="#S181">S181</a></td>
+<td><code>power.factory-reset</code></td>
+<td>nothing special, then song play with everything empty</td>
+<td>power-on: OCT DOWN+OCT UP+first black key</td>
+<td>nothing</td>
+<td><span class="t t-code">code</span>; <span class="t t-reported">reported</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="moves">Moves</h2>
+<h3 id="the-two-mode-keys-play-and-menus">The two mode keys, play and menus</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>From</th>
+<th>Do</th>
+<th>To</th>
+<th>When</th>
+<th>Remote</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="M1" href="#M1">M1</a></td>
+<td><code>off</code></td>
+<td>power on</td>
+<td><code>song.play</code></td>
+<td>whatever was shown at switch-off</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M2" href="#M2">M2</a></td>
+<td><code>song.play</code></td>
+<td>SONG</td>
+<td><code>song.voice</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M3" href="#M3">M3</a></td>
+<td><code>song.playing</code></td>
+<td>SONG</td>
+<td><code>song.voice</code></td>
+<td>still playing</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M4" href="#M4">M4</a></td>
+<td><code>song.voice</code></td>
+<td>SONG</td>
+<td><code>song.effect</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M5" href="#M5">M5</a></td>
+<td><code>song.effect</code></td>
+<td>SONG</td>
+<td><code>song.play</code></td>
+<td><code>song.playing</code> if it plays</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M6" href="#M6">M6</a></td>
+<td><code>song.effect-send</code>, <code>song.voice-edit</code>, <code>song.drum-edit</code></td>
+<td>SONG</td>
+<td><code>song.voice</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M7" href="#M7">M7</a></td>
+<td><code>song.reverb-edit</code>, <code>song.chorus-edit</code>, <code>song.vari-edit</code></td>
+<td>SONG</td>
+<td><code>song.effect</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M8" href="#M8">M8</a></td>
+<td><code>song.play</code></td>
+<td>SHIFT+SONG</td>
+<td><code>song.effect</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M9" href="#M9">M9</a></td>
+<td><code>song.effect</code></td>
+<td>SHIFT+SONG</td>
+<td><code>song.voice</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M10" href="#M10">M10</a></td>
+<td><code>song.voice</code></td>
+<td>SHIFT+SONG</td>
+<td><code>song.play</code></td>
+<td><code>song.playing</code> if it plays</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M11" href="#M11">M11</a></td>
+<td><code>song.groove</code>, <code>song.drum-table</code>, <code>song-edit.*</code>, <code>song-list.*</code>, <code>song-job.*</code>, <code>utility.*</code></td>
+<td>SONG</td>
+<td><code>song.play</code></td>
+<td>not while an edit list plays</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M12" href="#M12">M12</a></td>
+<td><code>pattern.play</code>, <code>pattern.voice</code>, <code>pattern.effect</code>, <code>pattern.effect-send</code>, <code>pattern.voice-edit</code>, <code>pattern.drum-edit</code>, <code>pattern.vari-edit</code>, <code>pattern.groove</code>, <code>pattern.drum-table</code>, <code>patt-edit.*</code>, <code>patt-list.*</code>, <code>patt-job.*</code>, <code>patt-rec.standby</code>, <code>menu.pattern</code></td>
+<td>SONG</td>
+<td><code>song.play</code></td>
+<td>stopped only</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M13" href="#M13">M13</a></td>
+<td><code>song.play</code>, <code>song.voice</code>, <code>song.effect</code>, <code>song.effect-send</code>, <code>song.voice-edit</code>, <code>song.drum-edit</code>, <code>song.reverb-edit</code>, <code>song.chorus-edit</code>, <code>song.vari-edit</code>, <code>song.groove</code>, <code>song.drum-table</code>, <code>song-edit.*</code>, <code>song-list.*</code>, <code>song-job.*</code>, <code>utility.*</code>, <code>song-rec.standby</code>, <code>song-rec.voice-armed</code>, <code>menu.song</code></td>
+<td>PATT</td>
+<td><code>pattern.play</code></td>
+<td>stopped only</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M14" href="#M14">M14</a></td>
+<td><code>pattern.play</code></td>
+<td>PATT</td>
+<td><code>pattern.voice</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M15" href="#M15">M15</a></td>
+<td><code>pattern.playing</code></td>
+<td>PATT</td>
+<td><code>pattern.voice</code></td>
+<td>still playing</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M16" href="#M16">M16</a></td>
+<td><code>pattern.voice</code></td>
+<td>PATT</td>
+<td><code>pattern.effect</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M17" href="#M17">M17</a></td>
+<td><code>pattern.effect</code></td>
+<td>PATT</td>
+<td><code>pattern.play</code></td>
+<td><code>pattern.playing</code> if it plays</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M18" href="#M18">M18</a></td>
+<td><code>pattern.effect-send</code>, <code>pattern.voice-edit</code>, <code>pattern.drum-edit</code></td>
+<td>PATT</td>
+<td><code>pattern.voice</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M19" href="#M19">M19</a></td>
+<td><code>pattern.vari-edit</code></td>
+<td>PATT</td>
+<td><code>pattern.effect</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M20" href="#M20">M20</a></td>
+<td><code>pattern.play</code></td>
+<td>SHIFT+PATT</td>
+<td><code>pattern.effect</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M21" href="#M21">M21</a></td>
+<td><code>pattern.effect</code></td>
+<td>SHIFT+PATT</td>
+<td><code>pattern.voice</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M22" href="#M22">M22</a></td>
+<td><code>pattern.voice</code></td>
+<td>SHIFT+PATT</td>
+<td><code>pattern.play</code></td>
+<td><code>pattern.playing</code> if it plays</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M23" href="#M23">M23</a></td>
+<td><code>pattern.groove</code>, <code>pattern.drum-table</code>, <code>patt-edit.*</code>, <code>patt-list.*</code>, <code>patt-job.*</code></td>
+<td>PATT</td>
+<td><code>pattern.play</code></td>
+<td>not while an edit list plays</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M24" href="#M24">M24</a></td>
+<td><code>song.play</code></td>
+<td>PLAY</td>
+<td><code>song.playing</code></td>
+<td>the song has data; <code>MIDI SYNC</code> is internal</td>
+<td>FB, see N3</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M25" href="#M25">M25</a></td>
+<td><code>song.playing</code></td>
+<td>STOP</td>
+<td><code>song.play</code></td>
+<td></td>
+<td>FC, see N3</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M26" href="#M26">M26</a></td>
+<td><code>song.demo</code></td>
+<td>STOP</td>
+<td>same</td>
+<td>stops; the keys stay dead</td>
+<td>FC, see N3</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M27" href="#M27">M27</a></td>
+<td><code>song.demo</code></td>
+<td>PLAY</td>
+<td>same</td>
+<td>plays on the same screen</td>
+<td>FB, see N3</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M28" href="#M28">M28</a></td>
+<td><code>pattern.play</code></td>
+<td>PLAY</td>
+<td><code>pattern.playing</code></td>
+<td></td>
+<td>FB, see N3</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M29" href="#M29">M29</a></td>
+<td><code>pattern.playing</code></td>
+<td>STOP</td>
+<td><code>pattern.play</code></td>
+<td></td>
+<td>FC, see N3</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M30" href="#M30">M30</a></td>
+<td><code>song.voice</code>, <code>song.effect</code>, <code>song.groove</code>, <code>pattern.voice</code>, <code>pattern.effect</code>, <code>pattern.groove</code>, <code>song-edit.notes</code>, <code>patt-edit.notes</code></td>
+<td>PLAY</td>
+<td>same</td>
+<td>plays on the same page; STOP stops. The sub-pages, drum tables and phrase table do the same</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M31" href="#M31">M31</a></td>
+<td><code>song.play</code></td>
+<td>+1/YES to song 21</td>
+<td><code>song.demo</code></td>
+<td>cursor on the song number</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M32" href="#M32">M32</a></td>
+<td><code>song.demo</code></td>
+<td>−1/NO to song 20</td>
+<td><code>song.play</code></td>
+<td>or, once the demo is stopped, a song select message, N2</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M33" href="#M33">M33</a></td>
+<td><code>song.play</code></td>
+<td>MENU</td>
+<td><code>menu.song</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M34" href="#M34">M34</a></td>
+<td><code>song.playing</code></td>
+<td>MENU</td>
+<td><code>menu.song-playing</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M35" href="#M35">M35</a></td>
+<td><code>pattern.play</code></td>
+<td>MENU</td>
+<td><code>menu.pattern</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M36" href="#M36">M36</a></td>
+<td><code>pattern.playing</code></td>
+<td>MENU</td>
+<td><code>menu.pattern-playing</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M37" href="#M37">M37</a></td>
+<td><code>song.voice</code>, <code>song.effect-send</code>, <code>song.voice-edit</code>, <code>song.drum-edit</code></td>
+<td>MENU</td>
+<td><code>menu.song-voice</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M38" href="#M38">M38</a></td>
+<td><code>pattern.voice</code>, <code>pattern.effect-send</code>, <code>pattern.voice-edit</code>, <code>pattern.drum-edit</code></td>
+<td>MENU</td>
+<td><code>menu.pattern-voice</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M39" href="#M39">M39</a></td>
+<td><code>song.effect</code>, <code>song.reverb-edit</code>, <code>song.chorus-edit</code>, <code>song.vari-edit</code></td>
+<td>MENU</td>
+<td><code>menu.song-effect</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M40" href="#M40">M40</a></td>
+<td><code>pattern.effect</code>, <code>pattern.vari-edit</code></td>
+<td>MENU</td>
+<td><code>menu.pattern-effect</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M41" href="#M41">M41</a></td>
+<td><code>song.groove</code>, <code>song.drum-table</code></td>
+<td>MENU</td>
+<td><code>menu.song-fx</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M42" href="#M42">M42</a></td>
+<td><code>pattern.groove</code>, <code>pattern.drum-table</code></td>
+<td>MENU</td>
+<td><code>menu.pattern-fx</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M43" href="#M43">M43</a></td>
+<td><code>utility.*</code></td>
+<td>MENU</td>
+<td><code>menu.utility</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M44" href="#M44">M44</a></td>
+<td><code>menu.*</code></td>
+<td>MENU</td>
+<td>back</td>
+<td>closes the menu</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M45" href="#M45">M45</a></td>
+<td><code>menu.*</code></td>
+<td>EXIT</td>
+<td>back</td>
+<td>closes the menu</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M46" href="#M46">M46</a></td>
+<td><code>menu.song</code>, <code>menu.song-playing</code></td>
+<td>F1</td>
+<td><code>song.groove</code></td>
+<td>if it was the page last used</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M47" href="#M47">M47</a></td>
+<td><code>menu.song</code>, <code>menu.song-playing</code></td>
+<td>F1</td>
+<td><code>song.drum-table</code></td>
+<td>if it was the page last used</td>
+<td>none</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span> (in part)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M48" href="#M48">M48</a></td>
+<td><code>menu.song</code></td>
+<td>F2</td>
+<td><code>song-list.*</code></td>
+<td>the job last highlighted</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M49" href="#M49">M49</a></td>
+<td><code>menu.song</code></td>
+<td>F3</td>
+<td><code>song-edit.notes</code></td>
+<td>cursor on track 1–16 or Tm</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M50" href="#M50">M50</a></td>
+<td><code>menu.song</code></td>
+<td>F3</td>
+<td><code>song-edit.pattern</code></td>
+<td>cursor on Pt</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M51" href="#M51">M51</a></td>
+<td><code>menu.song</code></td>
+<td>F3</td>
+<td><code>song-edit.chord</code></td>
+<td>cursor on Cd</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M52" href="#M52">M52</a></td>
+<td><code>menu.song</code>, <code>menu.pattern</code></td>
+<td>F4</td>
+<td><code>utility.*</code></td>
+<td>the page last used</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M53" href="#M53">M53</a></td>
+<td><code>menu.pattern</code>, <code>menu.pattern-playing</code></td>
+<td>F1</td>
+<td><code>pattern.groove</code></td>
+<td>if it was the page last used</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M54" href="#M54">M54</a></td>
+<td><code>menu.pattern</code>, <code>menu.pattern-playing</code></td>
+<td>F1</td>
+<td><code>pattern.drum-table</code></td>
+<td>if it was the page last used</td>
+<td>none</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span> (in part)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M55" href="#M55">M55</a></td>
+<td><code>menu.pattern</code></td>
+<td>F2</td>
+<td><code>patt-list.*</code></td>
+<td>the job last highlighted</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M56" href="#M56">M56</a></td>
+<td><code>menu.pattern</code></td>
+<td>F3</td>
+<td><code>patt-edit.notes</code></td>
+<td>in a preset style an empty or user phrase is refused: <code>Preset Pattern</code></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M57" href="#M57">M57</a></td>
+<td><code>menu.song-voice</code></td>
+<td>F1</td>
+<td><code>song.effect-send</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M58" href="#M58">M58</a></td>
+<td><code>menu.song-voice</code></td>
+<td>F2</td>
+<td><code>song.voice-edit</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M59" href="#M59">M59</a></td>
+<td><code>menu.song-voice</code></td>
+<td>F3</td>
+<td><code>song.drum-edit</code></td>
+<td>the track has a <code>Ds1</code> or <code>Ds2</code> voice; otherwise nothing</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M60" href="#M60">M60</a></td>
+<td><code>menu.pattern-voice</code></td>
+<td>F1</td>
+<td><code>pattern.effect-send</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M61" href="#M61">M61</a></td>
+<td><code>menu.pattern-voice</code></td>
+<td>F2</td>
+<td><code>pattern.voice-edit</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M62" href="#M62">M62</a></td>
+<td><code>menu.pattern-voice</code></td>
+<td>F3</td>
+<td><code>pattern.drum-edit</code></td>
+<td>the track has a <code>Ds3</code> voice; otherwise nothing</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M63" href="#M63">M63</a></td>
+<td><code>menu.song-effect</code></td>
+<td>F1</td>
+<td><code>song.reverb-edit</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M64" href="#M64">M64</a></td>
+<td><code>menu.song-effect</code></td>
+<td>F2</td>
+<td><code>song.chorus-edit</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M65" href="#M65">M65</a></td>
+<td><code>menu.song-effect</code></td>
+<td>F3</td>
+<td><code>song.vari-edit</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M66" href="#M66">M66</a></td>
+<td><code>menu.pattern-effect</code></td>
+<td>F3</td>
+<td><code>pattern.vari-edit</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M67" href="#M67">M67</a></td>
+<td><code>menu.song-fx</code></td>
+<td>F1</td>
+<td><code>song.groove</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M68" href="#M68">M68</a></td>
+<td><code>menu.song-fx</code></td>
+<td>F2</td>
+<td><code>song.drum-table</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M69" href="#M69">M69</a></td>
+<td><code>menu.pattern-fx</code></td>
+<td>F1</td>
+<td><code>pattern.groove</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M70" href="#M70">M70</a></td>
+<td><code>menu.pattern-fx</code></td>
+<td>F2</td>
+<td><code>pattern.drum-table</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M71" href="#M71">M71</a></td>
+<td><code>menu.utility</code></td>
+<td>F1</td>
+<td><code>utility.system</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M72" href="#M72">M72</a></td>
+<td><code>menu.utility</code></td>
+<td>F2</td>
+<td><code>utility.midi</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M73" href="#M73">M73</a></td>
+<td><code>menu.utility</code></td>
+<td>F3</td>
+<td><code>utility.bulk-dump</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M74" href="#M74">M74</a></td>
+<td><code>menu.utility</code></td>
+<td>F4</td>
+<td><code>utility.fingered-zone</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M75" href="#M75">M75</a></td>
+<td><code>song.voice</code>, <code>song.effect</code></td>
+<td>EXIT</td>
+<td><code>song.play</code></td>
+<td><code>song.playing</code> if it plays</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M76" href="#M76">M76</a></td>
+<td><code>song.effect-send</code>, <code>song.voice-edit</code>, <code>song.drum-edit</code></td>
+<td>EXIT</td>
+<td><code>song.voice</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M77" href="#M77">M77</a></td>
+<td><code>song.reverb-edit</code>, <code>song.chorus-edit</code>, <code>song.vari-edit</code></td>
+<td>EXIT</td>
+<td><code>song.effect</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M78" href="#M78">M78</a></td>
+<td><code>song.groove</code>, <code>song.drum-table</code></td>
+<td>EXIT</td>
+<td><code>song.play</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M79" href="#M79">M79</a></td>
+<td><code>pattern.voice</code>, <code>pattern.effect</code>, <code>pattern.groove</code>, <code>pattern.drum-table</code></td>
+<td>EXIT</td>
+<td><code>pattern.play</code></td>
+<td><code>pattern.playing</code> if it plays</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M80" href="#M80">M80</a></td>
+<td><code>pattern.effect-send</code>, <code>pattern.voice-edit</code>, <code>pattern.drum-edit</code></td>
+<td>EXIT</td>
+<td><code>pattern.voice</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M81" href="#M81">M81</a></td>
+<td><code>pattern.vari-edit</code></td>
+<td>EXIT</td>
+<td><code>pattern.effect</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M82" href="#M82">M82</a></td>
+<td><code>utility.*</code></td>
+<td>EXIT</td>
+<td>back</td>
+<td>to song or pattern play, whichever you came from</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M83" href="#M83">M83</a></td>
+<td><code>song.play</code>, <code>song.voice</code>, <code>song.effect</code>, <code>pattern.play</code>, <code>pattern.voice</code>, <code>pattern.effect</code>, <code>song-list.*</code>, <code>patt-list.*</code>, <code>song-job.*</code>, <code>patt-job.*</code></td>
+<td>SHIFT+F1</td>
+<td><code>show.drum-keys</code></td>
+<td>stopped, not armed, no menu open. Any other page too, edit and utility included</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M84" href="#M84">M84</a></td>
+<td><code>song.play</code>, <code>song.voice</code>, <code>song.effect</code>, <code>pattern.play</code>, <code>pattern.voice</code>, <code>pattern.effect</code>, <code>song-list.*</code>, <code>patt-list.*</code>, <code>song-job.*</code>, <code>patt-job.*</code></td>
+<td>SHIFT+F2</td>
+<td><code>show.memory</code></td>
+<td>stopped, not armed, no menu open. Any other page too, edit and utility included</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M85" href="#M85">M85</a></td>
+<td><code>show.*</code></td>
+<td>let go</td>
+<td>back</td>
+<td></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M86" href="#M86">M86</a></td>
+<td><code>song.play</code>, <code>song.voice</code>, <code>song.effect</code>, <code>pattern.play</code>, <code>pattern.voice</code>, <code>pattern.effect</code>, <code>song-list.*</code>, <code>patt-list.*</code>, <code>song-job.*</code>, <code>patt-job.*</code></td>
+<td>SHIFT+F4</td>
+<td>same</td>
+<td>undo or redo, at once; from sub-pages and the play effects too; not in edit or utility, while armed, nor while it plays</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="recording">Recording</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>From</th>
+<th>Do</th>
+<th>To</th>
+<th>When</th>
+<th>Remote</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="M87" href="#M87">M87</a></td>
+<td><code>song.play</code></td>
+<td>REC</td>
+<td><code>song-rec.standby</code></td>
+<td>stopped, song 01–20</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M88" href="#M88">M88</a></td>
+<td><code>song-rec.standby</code></td>
+<td>REC</td>
+<td><code>song.play</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M89" href="#M89">M89</a></td>
+<td><code>song-rec.standby</code></td>
+<td>EXIT</td>
+<td><code>song.play</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M90" href="#M90">M90</a></td>
+<td><code>song-rec.standby</code></td>
+<td>STOP</td>
+<td><code>song.play</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M91" href="#M91">M91</a></td>
+<td><code>song-rec.standby</code></td>
+<td>SONG</td>
+<td><code>song.voice</code></td>
+<td>recording is disarmed</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M92" href="#M92">M92</a></td>
+<td><code>song-rec.standby</code></td>
+<td>PLAY</td>
+<td><code>song-rec.running</code></td>
+<td><code>REPL</code>, <code>OVER</code> or <code>MULTI</code>; multi needs an external clock</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M93" href="#M93">M93</a></td>
+<td><code>song-rec.standby</code></td>
+<td>PLAY</td>
+<td><code>song-rec.step</code></td>
+<td><code>STEP</code>, cursor on track 1–16</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M94" href="#M94">M94</a></td>
+<td><code>song-rec.standby</code></td>
+<td>PLAY</td>
+<td><code>song-rec.step-pattern</code></td>
+<td><code>STEP</code>, cursor on Pt</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M95" href="#M95">M95</a></td>
+<td><code>song-rec.standby</code></td>
+<td>PLAY</td>
+<td><code>song-rec.step-chord</code></td>
+<td><code>STEP</code>, cursor on Cd</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M96" href="#M96">M96</a></td>
+<td><code>song-rec.running</code>, <code>song-rec.step</code>, <code>song-rec.step-pattern</code>, <code>song-rec.step-chord</code></td>
+<td>STOP</td>
+<td><code>song.play</code></td>
+<td>the only way out</td>
+<td>FC, see N3 (running)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M97" href="#M97">M97</a></td>
+<td><code>song-rec.step-pattern</code></td>
+<td>MENU</td>
+<td><code>menu.step-pattern</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M98" href="#M98">M98</a></td>
+<td><code>song-rec.step-chord</code></td>
+<td>MENU</td>
+<td><code>menu.step-chord</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M99" href="#M99">M99</a></td>
+<td><code>menu.step-pattern</code></td>
+<td>F2</td>
+<td><code>song-rec.step-chord</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M100" href="#M100">M100</a></td>
+<td><code>menu.step-chord</code></td>
+<td>F1</td>
+<td><code>song-rec.step-pattern</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M101" href="#M101">M101</a></td>
+<td><code>menu.step-chord</code></td>
+<td>F3</td>
+<td><code>song-rec.chord-sound</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M102" href="#M102">M102</a></td>
+<td><code>song-rec.chord-sound</code></td>
+<td>EXIT</td>
+<td><code>song-rec.step-chord</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M103" href="#M103">M103</a></td>
+<td><code>song.voice</code>, <code>song.effect-send</code>, <code>song.voice-edit</code>, <code>song.drum-edit</code></td>
+<td>REC</td>
+<td><code>song-rec.voice-armed</code></td>
+<td>stopped</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M104" href="#M104">M104</a></td>
+<td><code>song-rec.voice-armed</code></td>
+<td>REC</td>
+<td><code>song.voice</code></td>
+<td>the same voice page</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M105" href="#M105">M105</a></td>
+<td><code>song-rec.voice-armed</code></td>
+<td>EXIT</td>
+<td><code>song.voice</code></td>
+<td>the same voice page</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M106" href="#M106">M106</a></td>
+<td><code>song-rec.voice-armed</code></td>
+<td>STOP</td>
+<td><code>song.voice</code></td>
+<td>the same voice page</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M107" href="#M107">M107</a></td>
+<td><code>song-rec.voice-armed</code></td>
+<td>PLAY</td>
+<td><code>song-rec.voice-running</code></td>
+<td>not when the kind of recording is step</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M108" href="#M108">M108</a></td>
+<td><code>song-rec.voice-running</code></td>
+<td>STOP</td>
+<td><code>song.voice</code></td>
+<td>the same voice page</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M109" href="#M109">M109</a></td>
+<td><code>pattern.play</code></td>
+<td>REC</td>
+<td><code>patt-rec.standby</code></td>
+<td>stopped; user style, track with a user phrase or empty; otherwise <code>Preset Pattern</code> or <code>Preset Phrase</code></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M110" href="#M110">M110</a></td>
+<td><code>patt-rec.standby</code></td>
+<td>REC</td>
+<td><code>pattern.play</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M111" href="#M111">M111</a></td>
+<td><code>patt-rec.standby</code></td>
+<td>EXIT</td>
+<td><code>pattern.play</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M112" href="#M112">M112</a></td>
+<td><code>patt-rec.standby</code></td>
+<td>STOP</td>
+<td><code>pattern.play</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M113" href="#M113">M113</a></td>
+<td><code>patt-rec.standby</code></td>
+<td>PATT</td>
+<td><code>pattern.voice</code></td>
+<td>recording is disarmed</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M114" href="#M114">M114</a></td>
+<td><code>patt-rec.standby</code></td>
+<td>PLAY</td>
+<td><code>patt-rec.running</code></td>
+<td><code>OVER</code></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M115" href="#M115">M115</a></td>
+<td><code>patt-rec.standby</code></td>
+<td>PLAY</td>
+<td><code>patt-rec.step</code></td>
+<td><code>STEP</code></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M116" href="#M116">M116</a></td>
+<td><code>patt-rec.running</code>, <code>patt-rec.step</code></td>
+<td>STOP</td>
+<td><code>pattern.play</code></td>
+<td>the only way out</td>
+<td>FC, see N3 (running)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="edit_1">Edit</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>From</th>
+<th>Do</th>
+<th>To</th>
+<th>When</th>
+<th>Remote</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="M117" href="#M117">M117</a></td>
+<td><code>song-edit.notes</code></td>
+<td>MENU</td>
+<td><code>menu.song-edit</code></td>
+<td>not while it plays</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M118" href="#M118">M118</a></td>
+<td><code>song-edit.pattern</code></td>
+<td>MENU</td>
+<td><code>menu.edit-pattern</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M119" href="#M119">M119</a></td>
+<td><code>song-edit.chord</code></td>
+<td>MENU</td>
+<td><code>menu.edit-chord</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M120" href="#M120">M120</a></td>
+<td><code>patt-edit.notes</code></td>
+<td>MENU</td>
+<td><code>menu.pattern-edit</code></td>
+<td>not while it plays</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M121" href="#M121">M121</a></td>
+<td><code>menu.song-edit</code></td>
+<td>F1</td>
+<td><code>song-edit.insert</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M122" href="#M122">M122</a></td>
+<td><code>menu.song-edit</code></td>
+<td>F2</td>
+<td><code>song-edit.xg-view</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M123" href="#M123">M123</a></td>
+<td><code>menu.song-edit</code></td>
+<td>F3</td>
+<td><code>song-edit.view-filter</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M124" href="#M124">M124</a></td>
+<td><code>menu.edit-pattern</code></td>
+<td>F2</td>
+<td><code>song-edit.chord</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M125" href="#M125">M125</a></td>
+<td><code>menu.edit-chord</code></td>
+<td>F1</td>
+<td><code>song-edit.pattern</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M126" href="#M126">M126</a></td>
+<td><code>menu.edit-chord</code></td>
+<td>F3</td>
+<td><code>song-edit.chord-sound</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M127" href="#M127">M127</a></td>
+<td><code>song-edit.chord-sound</code></td>
+<td>EXIT</td>
+<td><code>song-edit.chord</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M128" href="#M128">M128</a></td>
+<td><code>menu.pattern-edit</code></td>
+<td>F1</td>
+<td><code>patt-edit.insert</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M129" href="#M129">M129</a></td>
+<td><code>menu.pattern-edit</code></td>
+<td>F2</td>
+<td><code>patt-edit.xg-view</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M130" href="#M130">M130</a></td>
+<td><code>menu.pattern-edit</code></td>
+<td>F3</td>
+<td><code>patt-edit.view-filter</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M131" href="#M131">M131</a></td>
+<td><code>menu.pattern-edit</code></td>
+<td>F4</td>
+<td><code>patt-edit.phrase-table</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M132" href="#M132">M132</a></td>
+<td><code>song-edit.insert</code>, <code>song-edit.xg-view</code>, <code>song-edit.view-filter</code></td>
+<td>EXIT</td>
+<td><code>song-edit.notes</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M133" href="#M133">M133</a></td>
+<td><code>patt-edit.insert</code>, <code>patt-edit.xg-view</code>, <code>patt-edit.view-filter</code>, <code>patt-edit.phrase-table</code></td>
+<td>EXIT</td>
+<td><code>patt-edit.notes</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M134" href="#M134">M134</a></td>
+<td><code>song-edit.notes</code>, <code>song-edit.pattern</code>, <code>song-edit.chord</code></td>
+<td>EXIT</td>
+<td><code>song.play</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M135" href="#M135">M135</a></td>
+<td><code>patt-edit.notes</code></td>
+<td>EXIT</td>
+<td><code>pattern.play</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M136" href="#M136">M136</a></td>
+<td><code>song-edit.notes</code>, <code>patt-edit.notes</code></td>
+<td>ENTER</td>
+<td>same</td>
+<td>takes the flashing change</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M137" href="#M137">M137</a></td>
+<td><code>song-edit.notes</code>, <code>patt-edit.notes</code></td>
+<td>F1</td>
+<td>same</td>
+<td>deletes the event at the cursor, at once</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M138" href="#M138">M138</a></td>
+<td><code>song-edit.insert</code>, <code>patt-edit.insert</code></td>
+<td>ENTER</td>
+<td>same</td>
+<td>inserts the event</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="jobs-questions-and-messages">Jobs, questions and messages</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>From</th>
+<th>Do</th>
+<th>To</th>
+<th>When</th>
+<th>Remote</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="M139" href="#M139">M139</a></td>
+<td><code>song-list.*</code>, <code>patt-list.*</code></td>
+<td>DOWN</td>
+<td>next</td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M140" href="#M140">M140</a></td>
+<td><code>song-list.*</code>, <code>patt-list.*</code></td>
+<td>UP</td>
+<td>prev</td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M141" href="#M141">M141</a></td>
+<td><code>song-list.*</code></td>
+<td>MENU</td>
+<td><code>menu.song-list</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M142" href="#M142">M142</a></td>
+<td><code>patt-list.*</code></td>
+<td>MENU</td>
+<td><code>menu.pattern-list</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M143" href="#M143">M143</a></td>
+<td><code>menu.song-list</code></td>
+<td>F1</td>
+<td><code>song-list.01-quantize</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M144" href="#M144">M144</a></td>
+<td><code>menu.song-list</code></td>
+<td>F2</td>
+<td><code>song-list.15-create-measure</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M145" href="#M145">M145</a></td>
+<td><code>menu.song-list</code></td>
+<td>F3</td>
+<td><code>song-list.17-copy-track</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M146" href="#M146">M146</a></td>
+<td><code>menu.song-list</code></td>
+<td>F4</td>
+<td><code>song-list.22-copy-song</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M147" href="#M147">M147</a></td>
+<td><code>menu.pattern-list</code></td>
+<td>F1</td>
+<td><code>patt-list.01-quantize</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M148" href="#M148">M148</a></td>
+<td><code>menu.pattern-list</code></td>
+<td>F2</td>
+<td><code>patt-list.15-copy-phrase</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M149" href="#M149">M149</a></td>
+<td><code>menu.pattern-list</code></td>
+<td>F3</td>
+<td><code>patt-list.18-copy-track</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M150" href="#M150">M150</a></td>
+<td><code>menu.pattern-list</code></td>
+<td>F4</td>
+<td><code>patt-list.21-copy-pattern</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M151" href="#M151">M151</a></td>
+<td><code>song-list.*</code></td>
+<td>ENTER</td>
+<td><code>song-job.=</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M152" href="#M152">M152</a></td>
+<td><code>patt-list.*</code></td>
+<td>ENTER</td>
+<td><code>patt-job.=</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M153" href="#M153">M153</a></td>
+<td><code>song-job.*</code></td>
+<td>EXIT</td>
+<td><code>song-list.=</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M154" href="#M154">M154</a></td>
+<td><code>patt-job.*</code></td>
+<td>EXIT</td>
+<td><code>patt-list.=</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M155" href="#M155">M155</a></td>
+<td><code>song-list.*</code></td>
+<td>EXIT</td>
+<td><code>song.play</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M156" href="#M156">M156</a></td>
+<td><code>patt-list.*</code></td>
+<td>EXIT</td>
+<td><code>pattern.play</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M157" href="#M157">M157</a></td>
+<td><code>song-job.*</code>, <code>patt-job.*</code></td>
+<td>ENTER</td>
+<td><code>msg.message</code></td>
+<td><strong>runs the job, no question asked</strong>; then <code>Completed !</code> or why not. When there is no room to keep an undo copy, song jobs 02, 04, 05, 07, 10, 13, 16 and 19 and pattern jobs 02, 04, 05, 07, 10, 13, 20 and 22 ask <code>Can’t Undo Ok?</code> first; the other jobs refuse with <code>Memory Full</code>. In the two name jobs it types a character instead</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M158" href="#M158">M158</a></td>
+<td><code>song-job.23-clear-song</code></td>
+<td>ENTER</td>
+<td><code>ask.cant-undo</code></td>
+<td><code>Al</code> chosen and at least one song has data; otherwise <code>No Data</code></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M159" href="#M159">M159</a></td>
+<td><code>patt-job.22-clear-pattern</code></td>
+<td>ENTER</td>
+<td><code>ask.cant-undo</code></td>
+<td>style <code>All</code> chosen</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M160" href="#M160">M160</a></td>
+<td><code>ask.cant-undo</code></td>
+<td>+1/YES</td>
+<td><code>msg.message</code></td>
+<td>runs the job; it can’t be undone</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M161" href="#M161">M161</a></td>
+<td><code>ask.cant-undo</code>, <code>ask.are-you-sure</code></td>
+<td>−1/NO</td>
+<td>back</td>
+<td>the job isn't run, but <strong>the previous undo is already gone</strong></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M162" href="#M162">M162</a></td>
+<td><code>ask.cant-undo</code>, <code>ask.are-you-sure</code></td>
+<td>EXIT</td>
+<td>back</td>
+<td>the job isn't run, but <strong>the previous undo is already gone</strong></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M163" href="#M163">M163</a></td>
+<td><code>utility.bulk-dump</code></td>
+<td>ENTER</td>
+<td><code>ask.are-you-sure</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M164" href="#M164">M164</a></td>
+<td><code>ask.are-you-sure</code></td>
+<td>+1/YES</td>
+<td><code>msg.sending</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M165" href="#M165">M165</a></td>
+<td><code>msg.sending</code></td>
+<td>wait</td>
+<td><code>msg.message</code></td>
+<td><code>Completed !</code></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M166" href="#M166">M166</a></td>
+<td><code>msg.message</code></td>
+<td>any key</td>
+<td>back</td>
+<td>the key does nothing else</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M167" href="#M167">M167</a></td>
+<td><code>song.play</code>, <code>song.voice</code>, <code>song.effect</code>, <code>pattern.play</code>, <code>pattern.voice</code>, <code>pattern.effect</code></td>
+<td>bulk mode on by SysEx</td>
+<td><code>msg.bulk-mode</code></td>
+<td>stopped, not in a demo song</td>
+<td><code>F0 43 10 5F 00 00 00 01 F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M168" href="#M168">M168</a></td>
+<td><code>msg.bulk-mode</code></td>
+<td>bulk mode off by SysEx</td>
+<td>back</td>
+<td>or switch off and on</td>
+<td><code>F0 43 10 5F 00 00 00 00 F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="factory-test">Factory test</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>From</th>
+<th>Do</th>
+<th>To</th>
+<th>When</th>
+<th>Remote</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="M169" href="#M169">M169</a></td>
+<td><code>off</code></td>
+<td>power-on: SONG+PATT+FWD</td>
+<td><code>test.main</code></td>
+<td>exactly these keys</td>
+<td>none</td>
+<td><span class="t t-code">code</span>; <span class="t t-reported">reported</span> (<a href="https://faq.yamaha.com/usa/s/article/U0003450">Yamaha</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M170" href="#M170">M170</a></td>
+<td><code>off</code></td>
+<td>power-on: OCT DOWN+OCT UP+first black key</td>
+<td><code>power.factory-reset</code></td>
+<td>OCT keys and the leftmost F#, exactly these</td>
+<td>none</td>
+<td><span class="t t-code">code</span>; <span class="t t-reported">reported</span> (<a href="https://www.emmerling.it/xp-30/downloads/The_Yamaha_QY-70_FAQ.pdf">QY-70 FAQ</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M171" href="#M171">M171</a></td>
+<td><code>off</code></td>
+<td>power-on: OCT DOWN+OCT UP+leftmost white key</td>
+<td><code>song.play</code></td>
+<td>starts as usual, but the unit now answers the screen request (N5) until switched off. <strong>Can damage stored songs: H16</strong></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M172" href="#M172">M172</a></td>
+<td>any</td>
+<td>test entry by SysEx</td>
+<td><code>test.midi</code></td>
+<td>restarts the unit</td>
+<td><code>F0 43 10 18 5A 00 F7</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M173" href="#M173">M173</a></td>
+<td><code>test.main</code></td>
+<td>F1</td>
+<td><code>test.auto</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M174" href="#M174">M174</a></td>
+<td><code>test.main</code></td>
+<td>F2</td>
+<td><code>test.manual</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M175" href="#M175">M175</a></td>
+<td><code>test.main</code></td>
+<td>F3</td>
+<td><code>test.factory-set</code></td>
+<td><strong>no question asked</strong></td>
+<td>none</td>
+<td><span class="t t-code">code</span>; <span class="t t-reported">reported</span> (<a href="https://faq.yamaha.com/usa/s/article/U0003450">Yamaha</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M176" href="#M176">M176</a></td>
+<td><code>test.main</code></td>
+<td>F4</td>
+<td><code>test.exit</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M177" href="#M177">M177</a></td>
+<td><code>test.auto</code>, <code>test.manual</code></td>
+<td>F4</td>
+<td><code>test.exit</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M178" href="#M178">M178</a></td>
+<td><code>test.exit</code></td>
+<td>−1/NO</td>
+<td><code>test.main</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M179" href="#M179">M179</a></td>
+<td><code>test.exit</code></td>
+<td>+1/YES</td>
+<td><code>song.play</code></td>
+<td>restarts the unit</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M180" href="#M180">M180</a></td>
+<td><code>test.midi</code></td>
+<td>F4</td>
+<td><code>song.play</code></td>
+<td>restarts the unit; with a result showing, the first F4 only clears it. By message: <code>A0 31 00</code>, which is meant to do the same [code, untried]</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M181" href="#M181">M181</a></td>
+<td><code>test.factory-set</code>, <code>power.factory-reset</code></td>
+<td>wait</td>
+<td><code>song.play</code></td>
+<td>empty memory</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="tasks">Tasks</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>To do this</th>
+<th>Go to</th>
+<th>Then</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="T1" href="#T1">T1</a></td>
+<td>Mute or solo a track</td>
+<td><code>song.voice</code></td>
+<td><code>M/S</code> row; in play fx too</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T2" href="#T2">T2</a></td>
+<td>Choose a track’s voice, pan, volume</td>
+<td><code>song.voice</code></td>
+<td>cursor to the track’s column</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T3" href="#T3">T3</a></td>
+<td>Record a track from scratch</td>
+<td><code>song-rec.standby</code></td>
+<td>cursor on the track, <code>REPL</code>, PLAY; STOP to end</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T4" href="#T4">T4</a></td>
+<td>Build a song from styles</td>
+<td><code>song-rec.standby</code></td>
+<td>cursor on Pt, PLAY, press the section keys; the same on Cd for chords</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T5" href="#T5">T5</a></td>
+<td>Keep changes made to a preset pattern</td>
+<td><code>patt-job.21-copy-pattern</code></td>
+<td>copy to U01–U64 <strong>before</strong> changing the style</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T6" href="#T6">T6</a></td>
+<td>Take back the last thing</td>
+<td><code>song-job.00-undo</code></td>
+<td>ENTER; or SHIFT+F4 from most pages</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T7" href="#T7">T7</a></td>
+<td>See how full the memory is</td>
+<td><code>show.memory</code></td>
+<td>hold SHIFT+F2</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T8" href="#T8">T8</a></td>
+<td>Turn the metronome or the count-in off</td>
+<td><code>utility.system</code></td>
+<td><code>CLICK MODE</code>, <code>REC COUNT</code></td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T9" href="#T9">T9</a></td>
+<td>Follow another sequencer</td>
+<td><code>utility.midi</code></td>
+<td><code>MIDI SYNC</code> external, <code>MIDI CONTROL</code> in</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T10" href="#T10">T10</a></td>
+<td>Let a computer start, stop and change songs</td>
+<td><code>utility.midi</code></td>
+<td><code>MIDI CONTROL</code> in or in/out; after a factory reset it is off</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T11" href="#T11">T11</a></td>
+<td>Back up everything</td>
+<td><code>utility.bulk-dump</code></td>
+<td><code>All</code>, ENTER, +1/YES, with the recorder already listening</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T12" href="#T12">T12</a></td>
+<td>Receive a backup</td>
+<td><code>song.play</code></td>
+<td>nothing to press; for a single style be in <code>pattern.play</code>. <strong>It overwrites</strong> (H8)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T13" href="#T13">T13</a></td>
+<td>Turn style parts into notes you can edit</td>
+<td><code>song-job.20-expand-backing</code></td>
+<td>ENTER; tracks 9–16 are overwritten</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T14" href="#T14">T14</a></td>
+<td>Free memory</td>
+<td><code>song-job.23-clear-song</code>, <code>patt-job.22-clear-pattern</code></td>
+<td>one song or style at a time can be undone</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T15" href="#T15">T15</a></td>
+<td>Erase everything</td>
+<td>see H1 and H2</td>
+<td>no single job does it: song job 23 with <code>Al</code> and pattern job 22 with <code>All</code> erase every song and style, and leave the settings</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T16" href="#T16">T16</a></td>
+<td>Read the version of the sub CPU’s firmware</td>
+<td><code>test.main</code></td>
+<td>it is shown in test mode; leave with F4, +1/YES</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="take-care">Take care</h2>
+<p>Only two questions exist: <code>Are You Sure?</code> before a bulk dump is <strong>sent</strong> (which destroys nothing), and <code>Can’t Undo Ok?</code>
+before a job that can’t be undone. Everything else happens on the key press.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Where</th>
+<th>What happens</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="H1" href="#H1">H1</a></td>
+<td><code>power.factory-reset</code></td>
+<td><strong>erases all songs, styles and settings without a word.</strong> One key away from the combination of M171: the leftmost black key here, the leftmost white one there</td>
+<td><span class="t t-code">code</span>; <span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H2" href="#H2">H2</a></td>
+<td><code>test.factory-set</code>, <code>test.auto</code></td>
+<td>F3 in the test menu erases everything at the restart, no question. Auto runs all tests in a row and so arrives at test 13, Factory Set. Test 13 marks the memory for erasing <strong>when it opens</strong>; answering NO doesn’t take the mark away, and the next start erases [code]. In the manual list, don’t run 13</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H3" href="#H3">H3</a></td>
+<td><code>test.midi</code>, M172</td>
+<td>restarts the unit at once, and unsaved recording is lost. There, polyphonic aftertouch on channel 1 starts the tests: <strong><code>A0 30 00</code> erases everything with no question</strong></td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (what is lost)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H4" href="#H4">H4</a></td>
+<td>M160</td>
+<td>the only warning before Clear Song <code>Al</code>, Clear Pattern <code>All</code> styles, and some jobs when there is no room for an undo copy (M157)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H5" href="#H5">H5</a></td>
+<td>every job page</td>
+<td>ENTER runs the job at once. Copy, get, put and expand jobs replace what is at the destination (see "Writes over")</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H6" href="#H6">H6</a></td>
+<td>undo</td>
+<td><strong>one step only</strong>, shared by songs and patterns: any later job, edit or recording replaces it, even a job that is then answered NO or refused; switching off loses it too. Song Name and Style Name are never undone. Bulk mode also drops it [code]</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H7" href="#H7">H7</a></td>
+<td>recording</td>
+<td>replace recording wipes the track from where it starts; overdub and step change it. Undo takes it back if it is the next thing you do</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H8" href="#H8">H8</a></td>
+<td>receiving a dump</td>
+<td>there is no protection and no question: a song or style dump replaces the one with its number, or the <strong>current</strong> one if it is addressed that way; "all" data replaces every song, every style and the settings. It is taken only after the bulk-mode message, which a dump from a QY70 sends first; that is accepted only in the main play, voice and effect pages, stopped</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (what it takes)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H9" href="#H9">H9</a></td>
+<td>SysEx clear commands</td>
+<td>in bulk mode, address <code>08 00 00</code> clears a song and <code>08 01 00</code> a style (<code>7F</code> = all). Address <code>08 02 00</code>, not in the List Book, <strong>clears all songs, all styles and the settings</strong>. No question, no undo</td>
+<td><span class="t t-documented">documented</span> (first two); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H10" href="#H10">H10</a></td>
+<td>a changed preset pattern</td>
+<td>a phrase swap, voice, or name on a preset style is lost as soon as the style number changes. <code>cler</code> on pattern play only takes the phrase off the track</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H11" href="#H11">H11</a></td>
+<td>a flashing line or number</td>
+<td>a changed event in the edit list is dropped by moving to another line; a typed number isn’t taken until ENTER</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H12" href="#H12">H12</a></td>
+<td>a demo song</td>
+<td>with song 21–23 selected, SONG, PATT, MENU, EXIT, REC, TOP, BWD, FWD, the F keys, the cursor, the OCT keys and the white keys do nothing. Press −1/NO down to song 20. The manual says a demo stops at its end; the code goes on to the next one, for ever</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span> (they disagree on the end)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H13" href="#H13">H13</a></td>
+<td>switching off</td>
+<td>songs, styles and settings stay (battery). A recording still running is not safe. <code>Backup Batt.Low</code>: save everything by bulk dump before the battery is changed. If the unit finds its memory marker gone at the start it shows <code>Factory Set</code> and everything is empty</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (recording)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H14" href="#H14">H14</a></td>
+<td>External sync</td>
+<td>PLAY then does nothing without an incoming clock</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H15" href="#H15">H15</a></td>
+<td>choosing a song</td>
+<td>loads its voices and effects into the sound generator; the manual asks for a second’s wait before PLAY. With <code>XG PARM OUT</code> on, they are also sent out</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H16" href="#H16">H16</a></td>
+<td>M171, the start for the screen dump</td>
+<td>while it is on, the firmware uses part of the <strong>song memory</strong> as its screen buffer, at every screen request and also without one, so stored songs and styles can be overwritten without a sign. Save everything by bulk dump first, and switch off and on afterwards</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="remote-navigation">Remote navigation</h2>
+<p><strong>No message presses a key.</strong> A script can start and stop, change song, style and section, and move data; it can’t open
+a menu, a job or a voice page. The unit can send its screen, but only after a start with three keys held. All of this is
+untested on a unit.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>What</th>
+<th>How</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="N1" href="#N1">N1</a></td>
+<td>Change section</td>
+<td><code>F0 43 7E 00 ss 7F F7</code>: <code>ss</code> = <code>08</code> INTRO, <code>09</code> MAIN A, <code>0A</code> MAIN B, <code>0B</code> FILL AB, <code>0C</code> FILL BA, <code>0D</code> ENDING, <code>0E</code> BLANK (song mode only). The same as the white section keys. Heard in song and pattern play, song standby, and while Pt is recorded; ignored on every other page. The List Book describes it as Section Control</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N2" href="#N2">N2</a></td>
+<td>Change song or style</td>
+<td><code>F3 nn</code>, <code>00</code> = song 01 or style U01. Needs <code>MIDI CONTROL</code> in. Song mode: only stopped, songs 1–20. Pattern mode: also while playing; if a preset style is showing, it picks among the presets</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N3" href="#N3">N3</a></td>
+<td>Transport</td>
+<td><code>FA</code> start, <code>FB</code> continue, <code>FC</code> stop, <code>F2</code> position (song stopped). Needs <code>MIDI CONTROL</code> in or in/out, which a factory reset turns off</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the reset)</td>
+</tr>
+<tr>
+<td><a class="rid" id="N4" href="#N4">N4</a></td>
+<td>Data</td>
+<td><code>F0 43 10 5F 00 00 00 01 F7</code> turns bulk mode on, then songs, styles, settings and directory can be requested and sent; end with <code>… 00 F7</code>. See <a href="/qy70/midi-documented/">Documented MIDI</a>. Dump requests are ignored outside bulk mode, but <code>F0 43 30 5F 00 00 00 F7</code> is always answered, with <code>F0 43 10 5F 00 00 00 ss F7</code>: <code>ss</code> = <code>01</code> bulk mode on, <code>00</code> off [code]</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N5" href="#N5">N5</a></td>
+<td>Read the screen</td>
+<td><code>F0 43 10 18 5A 01 F7</code>. <strong>Answers only if the unit was switched on with OCT DOWN, OCT UP and the leftmost white key (E) held</strong>, otherwise nothing happens. <strong>Back up first: H16.</strong> It answers on MIDI OUT or TO HOST, whichever HOST SELECT picks. The answer is <code>F0 43 30</code>, 1408 bytes, <code>F7</code>: 64 lines of 22 bytes, six pixels a byte, left pixel in bit 5; the last four columns are padding. Two stray bytes <code>00 23</code> follow the <code>F7</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N6" href="#N6">N6</a></td>
+<td>Test mode</td>
+<td><code>F0 43 10 18 5A 00 F7</code> restarts into the factory test: H3</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N7" href="#N7">N7</a></td>
+<td>Sounds</td>
+<td>voice, effect and mixer settings can be set by XG messages without any page open; they can be asked for too, but the unit answers only with <code>XG PARM OUT</code> on, which a factory reset turns off [code]. See <a href="/qy70/midi-documented/">Documented MIDI</a></td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Where am I?</strong> Only the screen answer tells. Without it, the directory requests tell what is stored, not what is
+shown.</p>
+<p><strong>When lost, at the panel:</strong> EXIT, STOP, STOP, EXIT, PATT, SONG. The first EXIT closes a menu, where STOP does nothing; the two
+STOPs end recording and clear a message, the second EXIT answers NO, and SONG from pattern mode always lands on <code>song.play</code> [code]. It doesn’t
+help in three places: a demo song (−1/NO to song 20), bulk mode (send it off, or switch off) and test mode (F4).</p>
+<p><strong>When lost, from a script:</strong> <code>FC</code> and bulk mode off are harmless to send, and in test mode <code>A0 31 00</code> should restart the unit
+normally (never <code>A0 30 00</code>) [code]. The rest takes a hand.</p>
+<h3 id="traps-for-a-script">Traps for a script</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Trap</th>
+<th>Why</th>
+<th>Can a script get in</th>
+<th>Way out</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="X1" href="#X1">X1</a></td>
+<td><code>msg.bulk-mode</code></td>
+<td>the panel and song select are refused until bulk mode is turned off; an interrupted script leaves the unit like that</td>
+<td>yes</td>
+<td>send <code>F0 43 10 5F 00 00 00 00 F7</code>, or switch off and on</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X2" href="#X2">X2</a></td>
+<td><code>test.midi</code></td>
+<td>song and pattern mode are gone; one kind of message starts tests</td>
+<td>yes</td>
+<td><code>A0 31 00</code> on the DIN MIDI IN (untried), F4 at the panel, or switch off and on</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X3" href="#X3">X3</a></td>
+<td><code>song.demo</code></td>
+<td>no section, record or menu key works</td>
+<td>no: song select stops at song 20</td>
+<td><code>FC</code>, then <code>F3 nn</code>, with <code>MIDI CONTROL</code> in; or −1/NO</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X4" href="#X4">X4</a></td>
+<td>bulk mode refused</td>
+<td>the unit is on another page, playing, recording or in a demo song: the message and the dump after it are dropped without an answer. Ask for the state (N4) before sending data</td>
+<td>yes</td>
+<td>a hand: STOP, then the song or pattern play page</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X5" href="#X5">X5</a></td>
+<td>MIDI control off</td>
+<td>start, stop and song select are ignored</td>
+<td>the setting is in the settings dump</td>
+<td>a settings dump in bulk mode can turn it on; or a hand, in <code>(UTILITY)MIDI</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X6" href="#X6">X6</a></td>
+<td>MIDI filter on exclusive</td>
+<td>not a trap: it only stops SysEx from being recorded or echoed; the messages above still work</td>
+<td>no</td>
+<td>–</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="open-questions">Open questions</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
+<td>Everything: no row was seen on a unit. The rows most worth a look are the dead keys in a demo song, arming from the voice page, and EXIT doing nothing in step recording (all from the code only).</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
+<td>The screen request (N5) and its three-key start: does it answer? Use the leftmost <strong>white</strong> key; the leftmost black one erases the unit, and read H16.</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q4" href="#Q4">Q4</a></td>
+<td>What happens to a flashing change when EXIT or a mode key leaves the edit list? The manual speaks only of moving to another line.</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q5" href="#Q5">Q5</a></td>
+<td>Does song data recorded up to a power cut survive?</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q6" href="#Q6">Q6</a></td>
+<td>On which page does an arriving section message wait for the next measure?</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q7" href="#Q7">Q7</a></td>
+<td>The manual calls the jobs 03 and 12 "Modify Gate Time" and "Create Continuous"; the ROM has <code>Modify GateTime</code> and <code>CreateContinuous Data</code> as page titles. The exact line breaks on the display were not checked.</td>
+</tr>
+</tbody>
+</table><h2 id="pages">Yamaha QY70 pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/qy70/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/qy70/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/qy70/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/qy70/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>16 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/qy70/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/qy70/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>16 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><b>Menu map</b></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/qy70/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>16 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script><script type="module">import m from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";m.initialize({startOnLoad:true,securityLevel:"strict",theme:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"default"});</script></body></html>

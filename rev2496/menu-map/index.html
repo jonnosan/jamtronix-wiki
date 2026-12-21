@@ -1,0 +1,871 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Behringer REV2496: Menu map · jamtronix wiki</title><meta name="description" content="Behringer REV2496: every panel state and the moves between them">
+<link rel="canonical" href="https://wiki.jamtronix.com/rev2496/menu-map/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Behringer REV2496: Menu map", "url": "https://wiki.jamtronix.com/rev2496/menu-map/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-18", "description": "Behringer REV2496: every panel state and the moves between them"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/behringer/">Behringer</a> › <a href="/rev2496/">REV2496</a> › Menu map · last changed 18 Dec 2026 (25084fe) · <a id="report" data-title="REV2496 Menu map" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/rev2496/menu-map.md">GitHub</a> · <a href="/rev2496/menu-map/index.md">Markdown</a> · <a href="/data/rev2496/menu-map.json">menu map JSON</a> · <a href="#pages">all REV2496 pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="behringer-rev2496-menu-map">Behringer REV2496: menu map</h1>
+<p>Every page of the front panel and what moves between them, from Behringer's user manual (2003) and MIDI
+implementation (2004), for firmware 1.0 to 1.2: the manual names no version, and none of this has been checked on a
+unit. The map is complete for the levels, menus and power-on modes the manual describes; the EDIT tabs are the
+same four page slots for every algorithm, with their names and contents in a table under States. By the MIDI
+implementation, a script can press every key and turn every encoder, and read the screen back.</p>
+<p>The format is explained in <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md">the template</a>; <code>python3 menumap.py route rev2496 STATE</code> prints a
+route.</p>
+<h2 id="panel">Panel</h2>
+<p>"Remote" is an NRPN number, sent on the <strong>combination</strong> channel: CC 99 = number ÷ 128, CC 98 = the rest, then CC 6
+and CC 38 carry the value (1 for a key; for a turn, the number of steps) [documented].</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Control</th>
+<th>What it does</th>
+<th>Remote</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="C1" href="#C1">C1</a></td>
+<td>ENGINE A</td>
+<td>engine A's recall level: its memory and four quick parameters. Also leaves SETUP and STORE, and drops a memory number turned but not loaded</td>
+<td>NRPN 220</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C2" href="#C2">C2</a></td>
+<td>ENGINE B</td>
+<td>the same for engine B</td>
+<td>NRPN 224</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C3" href="#C3">C3</a></td>
+<td>COMBI.</td>
+<td>the combination's recall level; also leaves SETUP and STORE</td>
+<td>NRPN 228</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C4" href="#C4">C4</a></td>
+<td>EDIT</td>
+<td>all parameters of the engine shown, or the combination's routing and levels</td>
+<td>NRPN 221</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C5" href="#C5">C5</a></td>
+<td>GRAPH</td>
+<td>the graphic page that goes with the EDIT tab shown; again to go back</td>
+<td>NRPN 225</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C6" href="#C6">C6</a></td>
+<td>PAGE ◄, PAGE ►</td>
+<td>previous and next page (at most four) of EDIT, GRAPH or SETUP</td>
+<td>NRPN 222, 223</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C7" href="#C7">C7</a></td>
+<td>COMPARE</td>
+<td>the stored memory against the edit; while lit, editing is locked</td>
+<td>NRPN 226 (0 off, 1 on)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C8" href="#C8">C8</a></td>
+<td>BYPASS</td>
+<td>effects off (dry signal) with WET/DRY MIX internal; the outputs muted with it external</td>
+<td>NRPN 227 (0 off, 1 on)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C9" href="#C9">C9</a></td>
+<td>STORE</td>
+<td>opens the store page; on it, stores. Held at power-on: factory reset</td>
+<td>NRPN 229</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C10" href="#C10">C10</a></td>
+<td>SETUP</td>
+<td>the global settings, four pages</td>
+<td>NRPN 230</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C11" href="#C11">C11</a></td>
+<td>OK/TAP</td>
+<td>loads the memory number turned to; confirms; tapped, sets the tempo of parameters marked T (the average of four taps)</td>
+<td>NRPN 231</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C12" href="#C12">C12</a></td>
+<td>A, B, C, D</td>
+<td>push encoders under the screen: turn to change the value labelled above; push to switch between two stacked values, to apply a SETUP value, to mute in COMBI EDIT, and on the SETUP MIDI page to dump</td>
+<td>turn: NRPN 236–239 (left), 241–244 (right); push: NRPN 232–235</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C13" href="#C13">C13</a></td>
+<td>PRESET</td>
+<td>the large wheel: memory number, routing in COMBI EDIT, destination in STORE</td>
+<td>NRPN 240 (left), 245 (right)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C14" href="#C14">C14</a></td>
+<td>POWER</td>
+<td>mains switch</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="overview">Overview</h2>
+<pre class="mermaid">stateDiagram-v2
+    off --&gt; recall_a: power on
+    off --&gt; boot_update: SETUP held
+    off --&gt; boot_reset: STORE held
+    boot_reset --&gt; recall: OK/TAP
+    recall_a --&gt; recall_b: ENGINE B
+    recall_a --&gt; recall_combi: COMBI.
+    recall_a --&gt; edit: EDIT
+    edit --&gt; graph: GRAPH
+    graph --&gt; edit: GRAPH
+    recall_combi --&gt; combi_edit: EDIT
+    recall_a --&gt; store: STORE
+    store --&gt; recall: OK/TAP twice
+    recall_a --&gt; setup: SETUP
+    setup --&gt; recall_a: ENGINE A
+</pre>
+<h2 id="states">States</h2>
+<p>The unit starts on the memory last used [documented]; which level it shows is not said, so <code>recall.a</code> stands as home.
+<code>edit.1</code>–<code>edit.4</code> are the EDIT tabs of the engine whose recall page you came from, and <code>graph.1</code>–<code>graph.4</code> their
+graphic pages; an algorithm has two to four tabs (table E). The screen's left edge shows A, B or A+B for the engine or
+combination in hand, and an E once something is edited [documented].</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>State</th>
+<th>You see</th>
+<th>Path</th>
+<th>Set here</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="S1" href="#S1">S1</a></td>
+<td><code>recall.a</code></td>
+<td>a routing sketch, <code>BANK ROM</code> or <code>USER</code> and the number, the memory's name and algorithm; four parameters over A–D</td>
+<td>(home)</td>
+<td>PRESET then OK/TAP: memory. A–D: the quick parameters (D is always the output level)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S2" href="#S2">S2</a></td>
+<td><code>recall.b</code></td>
+<td>as <code>recall.a</code>, for engine B</td>
+<td>ENGINE B</td>
+<td>as <code>recall.a</code></td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S3" href="#S3">S3</a></td>
+<td><code>recall.combi</code></td>
+<td>A+B; routing sketch; combination number and name; engine A's algorithm over A–B, engine B's over C–D</td>
+<td>COMBI.</td>
+<td>PRESET then OK/TAP: combination. A–D: two quick parameters per engine</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S4" href="#S4">S4</a></td>
+<td><code>edit.1</code></td>
+<td>the tab bar along the top (the open tab inverted), the algorithm's name, two rows of four values</td>
+<td>EDIT</td>
+<td>A–D: the four values of the row in hand; push: the other row</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S5" href="#S5">S5</a></td>
+<td><code>edit.2</code></td>
+<td>the second tab</td>
+<td>EDIT, PAGE ►</td>
+<td>as <code>edit.1</code></td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S6" href="#S6">S6</a></td>
+<td><code>edit.3</code></td>
+<td>the third tab (four-tab algorithms and the three-tab ones)</td>
+<td>EDIT, PAGE ► x2</td>
+<td>as <code>edit.1</code></td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S7" href="#S7">S7</a></td>
+<td><code>edit.4</code></td>
+<td>the fourth tab (four-tab algorithms)</td>
+<td>EDIT, PAGE ► x3</td>
+<td>as <code>edit.1</code></td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S8" href="#S8">S8</a></td>
+<td><code>graph.1</code></td>
+<td>the same tab bar over a graph of the tab's settings, up to four values on A–D</td>
+<td>EDIT, GRAPH</td>
+<td>A–D</td>
+<td><span class="t t-documented">documented</span> (one is pictured; which tabs have a graph is not said)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S9" href="#S9">S9</a></td>
+<td><code>graph.2</code></td>
+<td>the second tab's graph</td>
+<td>EDIT, PAGE ►, GRAPH</td>
+<td>A–D</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-inferred">inferred</span> (that each tab has one)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S10" href="#S10">S10</a></td>
+<td><code>graph.3</code></td>
+<td>the third tab's graph</td>
+<td>EDIT, PAGE ► x2, GRAPH</td>
+<td>A–D</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S11" href="#S11">S11</a></td>
+<td><code>graph.4</code></td>
+<td>the fourth tab's graph</td>
+<td>EDIT, PAGE ► x3, GRAPH</td>
+<td>A–D</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S12" href="#S12">S12</a></td>
+<td><code>combi.edit</code></td>
+<td><code>ROUTING</code> and its name; the combination's name; two level values per engine</td>
+<td>COMBI., EDIT</td>
+<td>PRESET then OK/TAP: routing (parallel 1–6, serial 1–4). A–D: dry and FX level of each engine; push: mute it until you leave</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S13" href="#S13">S13</a></td>
+<td><code>store.name</code></td>
+<td><code>STORE ENGINE A</code>, <code>STORE ENGINE B</code> or <code>STORE COMBINATION</code>; a character table; the destination number and name</td>
+<td>STORE</td>
+<td>PRESET or A: destination; B: cursor; C, D: the character</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S14" href="#S14">S14</a></td>
+<td><code>store.confirm</code></td>
+<td><code>OVERWRITE</code> and the destination's name, with a question mark</td>
+<td>STORE, OK/TAP</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S15" href="#S15">S15</a></td>
+<td><code>setup.io</code></td>
+<td>tabs <code>I/O DIGI GAIN MIDI</code>, <code>SETUP</code>; the sample rate</td>
+<td>SETUP</td>
+<td>A: master input; B: input mode; C: wet/dry mix; D: LCD contrast. Some values apply only when their encoder is pushed</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S16" href="#S16">S16</a></td>
+<td><code>setup.digi</code></td>
+<td>the second SETUP tab</td>
+<td>SETUP, PAGE ►</td>
+<td>A: clock; B: digital input; C: dither; D: output format</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S17" href="#S17">S17</a></td>
+<td><code>setup.gain</code></td>
+<td>the third SETUP tab</td>
+<td>SETUP, PAGE ► x2</td>
+<td>A–D: analog in, analog out, digital in, digital out (±6 dB)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S18" href="#S18">S18</a></td>
+<td><code>setup.midi</code></td>
+<td>the fourth SETUP tab</td>
+<td>SETUP, PAGE ► x3</td>
+<td>top row A–C: the engine A, engine B and combination channels; bottom row B: SEND, C: RECEIVE, D: dump ALL or EDIT; push D: dump</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S19" href="#S19">S19</a></td>
+<td><code>boot.reset</code></td>
+<td>a question: restore the factory presets?</td>
+<td>power-on: STORE</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S20" href="#S20">S20</a></td>
+<td><code>boot.update</code></td>
+<td>the boot loader waiting for an update</td>
+<td>power-on: SETUP</td>
+<td>—</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="table-e-edit-tabs-per-algorithm">Table E: EDIT tabs per algorithm</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Algorithm</th>
+<th>Tab 1</th>
+<th>Tab 2</th>
+<th>Tab 3</th>
+<th>Tab 4</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="E1" href="#E1">E1</a></td>
+<td>V-Verb</td>
+<td>MIX</td>
+<td>ER</td>
+<td>RV1</td>
+<td>RV2</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E2" href="#E2">E2</a></td>
+<td>Concert, Cathedral, Theater</td>
+<td>MIX</td>
+<td>ER</td>
+<td>REV</td>
+<td>MOD</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E3" href="#E3">E3</a></td>
+<td>Gold Plate</td>
+<td>REV</td>
+<td>EQ</td>
+<td>ER1</td>
+<td>ER2</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E4" href="#E4">E4</a></td>
+<td>Ambience, Gated, Reverse</td>
+<td>REV</td>
+<td>EQ</td>
+<td>—</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E5" href="#E5">E5</a></td>
+<td>Delay</td>
+<td>MIX</td>
+<td>DL1</td>
+<td>DL2</td>
+<td>FDB</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E6" href="#E6">E6</a></td>
+<td>XOver Delay</td>
+<td>MIX</td>
+<td>DL1</td>
+<td>DL2</td>
+<td>DL3</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E7" href="#E7">E7</a></td>
+<td>Chorus/Flanger</td>
+<td>MIX</td>
+<td>LFO</td>
+<td>FDB</td>
+<td>ENV</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E8" href="#E8">E8</a></td>
+<td>Phaser</td>
+<td>MIX</td>
+<td>LFO</td>
+<td>ENV</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E9" href="#E9">E9</a></td>
+<td>Tremolo</td>
+<td>LFO</td>
+<td>ENV</td>
+<td>—</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E10" href="#E10">E10</a></td>
+<td>Compressor</td>
+<td>DYN</td>
+<td>FLT</td>
+<td>—</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="moves">Moves</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>From</th>
+<th>Do</th>
+<th>To</th>
+<th>When</th>
+<th>Remote</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="M1" href="#M1">M1</a></td>
+<td><code>off</code></td>
+<td>power-on</td>
+<td><code>recall.*</code></td>
+<td>the memory last used</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M2" href="#M2">M2</a></td>
+<td><code>off</code></td>
+<td>power-on: STORE</td>
+<td><code>boot.reset</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M3" href="#M3">M3</a></td>
+<td><code>off</code></td>
+<td>power-on: SETUP</td>
+<td><code>boot.update</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M4" href="#M4">M4</a></td>
+<td><code>recall.*</code>, <code>edit.*</code>, <code>graph.*</code>, <code>combi.edit</code>, <code>store.*</code>, <code>setup.*</code></td>
+<td>ENGINE A</td>
+<td><code>recall.a</code></td>
+<td>leaves STORE without storing</td>
+<td><code>NRPN 220</code></td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M5" href="#M5">M5</a></td>
+<td><code>recall.*</code>, <code>edit.*</code>, <code>graph.*</code>, <code>combi.edit</code>, <code>store.*</code>, <code>setup.*</code></td>
+<td>ENGINE B</td>
+<td><code>recall.b</code></td>
+<td></td>
+<td><code>NRPN 224</code></td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M6" href="#M6">M6</a></td>
+<td><code>recall.*</code>, <code>edit.*</code>, <code>graph.*</code>, <code>combi.edit</code>, <code>store.*</code>, <code>setup.*</code></td>
+<td>COMBI.</td>
+<td><code>recall.combi</code></td>
+<td></td>
+<td><code>NRPN 228</code></td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M7" href="#M7">M7</a></td>
+<td><code>recall.a</code>, <code>recall.b</code></td>
+<td>EDIT</td>
+<td><code>edit.1</code></td>
+<td></td>
+<td><code>NRPN 221</code></td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M8" href="#M8">M8</a></td>
+<td><code>recall.combi</code></td>
+<td>EDIT</td>
+<td><code>combi.edit</code></td>
+<td></td>
+<td><code>NRPN 221</code></td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M9" href="#M9">M9</a></td>
+<td><code>edit.*</code>, <code>setup.*</code></td>
+<td>PAGE ►</td>
+<td>next</td>
+<td>past the algorithm's last tab: not documented</td>
+<td><code>NRPN 223</code></td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M10" href="#M10">M10</a></td>
+<td><code>edit.*</code>, <code>setup.*</code></td>
+<td>PAGE ◄</td>
+<td>prev</td>
+<td></td>
+<td><code>NRPN 222</code></td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M11" href="#M11">M11</a></td>
+<td><code>edit.*</code></td>
+<td>GRAPH</td>
+<td><code>graph.=</code></td>
+<td></td>
+<td><code>NRPN 225</code></td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M12" href="#M12">M12</a></td>
+<td><code>graph.*</code></td>
+<td>GRAPH</td>
+<td><code>edit.=</code></td>
+<td></td>
+<td><code>NRPN 225</code></td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M13" href="#M13">M13</a></td>
+<td><code>recall.*</code>, <code>edit.*</code>, <code>graph.*</code>, <code>combi.edit</code></td>
+<td>STORE</td>
+<td><code>store.name</code></td>
+<td></td>
+<td><code>NRPN 229</code></td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M14" href="#M14">M14</a></td>
+<td><code>store.name</code></td>
+<td>OK/TAP</td>
+<td><code>store.confirm</code></td>
+<td>STORE does the same</td>
+<td><code>NRPN 231</code></td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M15" href="#M15">M15</a></td>
+<td><code>store.confirm</code></td>
+<td>OK/TAP</td>
+<td><code>recall.*</code></td>
+<td>stores, over the destination</td>
+<td><code>NRPN 231</code></td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M16" href="#M16">M16</a></td>
+<td><code>recall.*</code>, <code>edit.*</code>, <code>graph.*</code>, <code>combi.edit</code>, <code>store.*</code></td>
+<td>SETUP</td>
+<td><code>setup.io</code></td>
+<td>whether SETUP reopens its last page is not documented</td>
+<td><code>NRPN 230</code></td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M17" href="#M17">M17</a></td>
+<td><code>recall.*</code></td>
+<td>OK/TAP</td>
+<td>same</td>
+<td>after PRESET is turned: loads that memory; otherwise taps the tempo</td>
+<td><code>NRPN 231</code>; or bank select and program change</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M18" href="#M18">M18</a></td>
+<td><code>combi.edit</code></td>
+<td>OK/TAP</td>
+<td>same</td>
+<td>after PRESET is turned: the routing</td>
+<td><code>NRPN 231</code></td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M19" href="#M19">M19</a></td>
+<td><code>setup.midi</code></td>
+<td>D push</td>
+<td>same</td>
+<td>sends the dump chosen on D</td>
+<td><code>NRPN 235</code></td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M20" href="#M20">M20</a></td>
+<td><code>recall.*</code>, <code>edit.*</code>, <code>graph.*</code>, <code>combi.edit</code></td>
+<td>COMPARE</td>
+<td>same</td>
+<td>the stored memory sounds and editing locks; again to return</td>
+<td><code>NRPN 226</code></td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M21" href="#M21">M21</a></td>
+<td><code>recall.*</code>, <code>edit.*</code>, <code>graph.*</code>, <code>combi.edit</code>, <code>setup.*</code></td>
+<td>BYPASS</td>
+<td>same</td>
+<td>toggles</td>
+<td><code>NRPN 227</code></td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M22" href="#M22">M22</a></td>
+<td><code>boot.reset</code></td>
+<td>OK/TAP</td>
+<td><code>recall.*</code></td>
+<td>factory presets restored. How to decline is not documented</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M23" href="#M23">M23</a></td>
+<td><code>boot.update</code></td>
+<td>POWER</td>
+<td><code>off</code></td>
+<td>after the update has been sent, or to abandon waiting</td>
+<td>none</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="tasks">Tasks</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>To do this</th>
+<th>Go to</th>
+<th>Then</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="T1" href="#T1">T1</a></td>
+<td>Load a memory on one engine</td>
+<td><code>recall.a</code> or <code>recall.b</code></td>
+<td>PRESET, OK/TAP; or bank select and program change on that engine's channel</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T2" href="#T2">T2</a></td>
+<td>Load an algorithm afresh</td>
+<td><code>recall.a</code> or <code>recall.b</code></td>
+<td>ROM memories 1–14 are the 14 algorithms in order</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T3" href="#T3">T3</a></td>
+<td>Choose the routing</td>
+<td><code>combi.edit</code></td>
+<td>PRESET, OK/TAP; store the combination to keep it</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T4" href="#T4">T4</a></td>
+<td>Store an edit</td>
+<td><code>store.name</code></td>
+<td>PRESET for the destination, B and C/D for the name, OK/TAP, OK/TAP</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T5" href="#T5">T5</a></td>
+<td>Set the MIDI channels</td>
+<td><code>setup.midi</code></td>
+<td>A, B, C (top row); or SysEx <code>22</code>–<code>24</code></td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T6" href="#T6">T6</a></td>
+<td>Let a script work the unit</td>
+<td><code>setup.midi</code></td>
+<td>RECEIVE to a setting that includes controllers and SysEx (ALL ON)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T7" href="#T7">T7</a></td>
+<td>Back up every user memory</td>
+<td><code>setup.midi</code></td>
+<td>SEND with SysEx, D to ALL, push D</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T8" href="#T8">T8</a></td>
+<td>Use the digital input</td>
+<td><code>setup.io</code>, then <code>setup.digi</code></td>
+<td>A: master input digital; then the clock from the digital input and the connector</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="take-care">Take care</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Where</th>
+<th>What happens</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="H1" href="#H1">H1</a></td>
+<td><code>boot.reset</code>, M22</td>
+<td>every user memory is replaced by the factory set</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H2" href="#H2">H2</a></td>
+<td>M15</td>
+<td>the destination memory is overwritten</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H3" href="#H3">H3</a></td>
+<td><code>boot.update</code></td>
+<td>waits for flash blocks; only a power cycle leaves it</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H4" href="#H4">H4</a></td>
+<td>a dump received (SysEx 20 or 21)</td>
+<td>written at once with no question; a whole dump replaces the USER bank</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H5" href="#H5">H5</a></td>
+<td>SysEx 34</td>
+<td>writes flash. Never send it except as an update</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H6" href="#H6">H6</a></td>
+<td>BYPASS with WET/DRY MIX external</td>
+<td>mutes the outputs entirely</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="remote-navigation">Remote navigation</h2>
+<p><strong>Yes, by Behringer's document: every key and encoder can be worked by NRPN, and the screen can be read back</strong> —
+but none of it has been tried on a unit, and an owner reports that NRPNs other than COMPARE and BYPASS did nothing on
+1.2 (<a href="/rev2496/midi-documented/">Documented MIDI</a>, D1). It needs RECEIVE set to include controllers (and SysEx, for the
+screen) by hand on <code>setup.midi</code>.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Rule for a script</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="N1" href="#N1">N1</a></td>
+<td><strong>Press</strong>: NRPN 220–235 with the value 1, on the combination channel (<a href="/rev2496/midi-documented/">Documented MIDI</a>, R1–R12). <strong>Turn</strong>: NRPN 236–245, the value being the number of steps</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N2" href="#N2">N2</a></td>
+<td><strong>Where am I</strong>: SysEx <code>F0 00 20 32 7F 16 76 F7</code>; the answer, command <code>36</code>, is the 128 × 64 screen, 16 × 128 bytes. The tab bar names the page; an inverted tab is the one open</td>
+<td><span class="t t-documented">documented</span> (the message); <span class="t t-inferred">inferred</span> (reading the page from the picture)</td>
+</tr>
+<tr>
+<td><a class="rid" id="N3" href="#N3">N3</a></td>
+<td><strong>Lost</strong>: ENGINE A (NRPN 220) leaves every menu, unstored edits stay in the edit buffer</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N4" href="#N4">N4</a></td>
+<td><strong>Values without the panel</strong>: every parameter has its own NRPN on the engine's channel, so a script need not walk the pages to set one</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="traps-for-a-script">Traps for a script</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Trap</th>
+<th>Why</th>
+<th>Can a script get in</th>
+<th>Way out</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="X1" href="#X1">X1</a></td>
+<td><code>boot.update</code></td>
+<td>waits for flash data</td>
+<td>no: only by a key held at power-on</td>
+<td>power cycle</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X2" href="#X2">X2</a></td>
+<td><code>boot.reset</code></td>
+<td>a question at power-on</td>
+<td>no</td>
+<td>OK/TAP (which resets); a way to decline is not documented</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="open-questions">Open questions</h2>
+<ul>
+<li>Every page here comes from the manual; none has been seen on a unit.</li>
+<li>Whether PAGE stops at the last tab or goes round, and whether EDIT and SETUP reopen the page last used.</li>
+<li>Which EDIT tabs have a GRAPH page.</li>
+<li>How to decline the factory-reset question.</li>
+<li>Whether the remote-panel NRPNs work on 1.2.</li>
+</ul><h2 id="pages">REV2496 pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/rev2496/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/rev2496/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/rev2496/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/rev2496/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/rev2496/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/rev2496/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><b>Menu map</b></td><td>every panel state and the moves between them</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/rev2496/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>18 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script><script type="module">import m from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";m.initialize({startOnLoad:true,securityLevel:"strict",theme:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"default"});</script></body></html>

@@ -1,0 +1,357 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Novation A-Station: Hardware · jamtronix wiki</title><meta name="description" content="Novation A-Station: specifications, chips, memory map">
+<link rel="canonical" href="https://wiki.jamtronix.com/a-station/hardware/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Novation A-Station: Hardware", "url": "https://wiki.jamtronix.com/a-station/hardware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "Novation A-Station: specifications, chips, memory map"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/novation/">Novation</a> › <a href="/a-station/">A-Station</a> › Hardware · last changed 17 Dec 2026 (4b19adc) · <a id="report" data-title="A-Station Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/a-station/hardware.md">GitHub</a> · <a href="/a-station/hardware/index.md">Markdown</a> · <a href="#pages">all A-Station pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="a-station-hardware">A-Station: hardware</h1>
+<p>No service manual or schematic for the A-Station or K-Station was found (searched 10 Dec 2026). The chips come from
+chip photos published by <a href="https://www.polynominal.com/novation-a-station/index.html">polynominal.com</a>; the addresses from the OS code.</p>
+<h2 id="specifications">Specifications</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="H1" href="#H1">H1</a></td>
+<td>Host CPU</td>
+<td><strong>Hitachi H8/300H</strong>: the reset routine sets a 32-bit stack pointer (a 300H-only instruction). Reported as the <strong>HD6413003F (H8/3003, ROM-less)</strong></td>
+<td><span class="t t-code">code</span> (family); <span class="t t-reported">reported</span> (part)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H2" href="#H2">H2</a></td>
+<td>Sound</td>
+<td>a <strong>Motorola DSP56362</strong></td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H3" href="#H3">H3</a></td>
+<td>OS storage</td>
+<td>flash (Novation's FAQ). Written in <strong>256-byte pages</strong> after the JEDEC unlock <code>AA→5555, 55→2AAA, A0→5555</code>, each page loaded in one burst with interrupts off and polled on its last byte: the Atmel AT29C0x0 page-write scheme. The part isn't identified</td>
+<td><span class="t t-reported">reported</span>; <span class="t t-code">code</span> (the scheme); <span class="t t-inferred">inferred</span> (the family)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H4" href="#H4">H4</a></td>
+<td>Voices</td>
+<td>8; 3 oscillators + noise; 12/24 dB low-pass filter; effects; 12-band vocoder; arpeggiator</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H5" href="#H5">H5</a></td>
+<td>Audio</td>
+<td>stereo line outputs, a mono input (Lo/Hi sensitivity, trim −10 to +20 dB), headphones</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H6" href="#H6">H6</a></td>
+<td>Power</td>
+<td>9 V DC, 600 mA</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="chips">Chips</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Part</th>
+<th>Role</th>
+<th>Address</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="C1" href="#C1">C1</a></td>
+<td>H8/3003</td>
+<td>host CPU</td>
+<td>on-chip RAM 0xFFFD10–0xFFFF0F</td>
+<td><span class="t t-reported">reported</span> (part); <span class="t t-code">code</span> (RAM)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C2" href="#C2">C2</a></td>
+<td>H8 SCI0</td>
+<td>MIDI in and out</td>
+<td>receive interrupt at 0xE7E, transmit interrupt at 0xF6C (transmit data register 0xFFFFB3)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C3" href="#C3">C3</a></td>
+<td>DSP56362</td>
+<td>sound engine</td>
+<td>on the CPU's bus at <code>0x800000</code>, through the DSP56300 host interface. At power-on the CPU sends it its whole program from the OS image (0x7952–0x9655, 2,474 words to P:0), then a 512-word exponential table (0x9656) to DSP address 0x8200</td>
+<td><span class="t t-reported">reported</span> (the part); <span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="memory-map">Memory map</h2>
+<h3 id="the-image">The image</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Address</th>
+<th>Contents</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="A1" href="#A1">A1</a></td>
+<td>0x0000</td>
+<td>vector table: reset → 0x142, every other vector → 0x140 (a bare interrupt return)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A2" href="#A2">A2</a></td>
+<td>0x0100</td>
+<td>image descriptor (holds the length 0xA800)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A3" href="#A3">A3</a></td>
+<td>0x0110</td>
+<td>the name "NOVATION A STATION"</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A4" href="#A4">A4</a></td>
+<td>0x0130</td>
+<td>the SysEx header template <code>00 20 29 01 40 7F 00 00 11 02 00 00</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A5" href="#A5">A5</a></td>
+<td>0x0142–</td>
+<td>code, then tables to 0xA800 (CC/NRPN map at 0xA4AE; parser tables at 0x9C9A and 0x9CC4)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A6" href="#A6">A6</a></td>
+<td>0xA800 up</td>
+<td>RAM variables</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A7" href="#A7">A7</a></td>
+<td>0xFFFD10–0xFFFF0F</td>
+<td>on-chip RAM; the boot clears it from 0xFFFD10 and puts the stack top at 0xFFFF10; the MIDI ring at 0xFFFD3E</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>Each entry of the CC/NRPN map at 0xA4AE is a byte offset: 0–127 is a program byte of the current sound (which
+the code reaches at 0xA280), 0xA6 and up a global byte (offset − 0xA6) [code].</p>
+<h3 id="running">Running</h3>
+<p>The addresses the code uses once booted. Which chip-select drives which device is inferred: there is no schematic.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Address</th>
+<th>Contents</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="M1" href="#M1">M1</a></td>
+<td>0x000000–0x00A7FF</td>
+<td>the running OS, <strong>in RAM</strong> (copied from flash at boot: <a href="/a-station/boot-and-firmware/">Boot and firmware</a>, B4–B5)</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (the remapping)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M2" href="#M2">M2</a></td>
+<td>0xA280</td>
+<td>the current sound (128 program bytes)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M3" href="#M3">M3</a></td>
+<td>0xA326</td>
+<td>the <strong>globals</strong> (20 bytes; 0xA280 + 0xA6, as the CC/NRPN map has it)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M4" href="#M4">M4</a></td>
+<td>0x200000–0x20FFFF</td>
+<td>flash: the <strong>factory OS image</strong>, never written by the OS</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M5" href="#M5">M5</a></td>
+<td>0x210000–0x21FCFF</td>
+<td>flash: the <strong>updated OS image</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M6" href="#M6">M6</a></td>
+<td>0x21FF00</td>
+<td>flash, one 256-byte page: the <strong>stored globals</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M7" href="#M7">M7</a></td>
+<td>0x21FE00</td>
+<td>flash, one page: a globals page written at every start from RAM before the stored globals are loaded (so very probably the defaults); "reset globals" (0x4440) copies it over 0x21FF00</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (defaults)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M8" href="#M8">M8</a></td>
+<td>0x21FC00</td>
+<td>flash, one page, used by the MIDI code (0x1F40); not traced</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M9" href="#M9">M9</a></td>
+<td>0x220000</td>
+<td>flash: <strong>factory sound banks</strong>, 100 programs × 128 bytes (0x3200) per bank; 0x43E4 copies a factory bank into a user bank</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M10" href="#M10">M10</a></td>
+<td>0x226400</td>
+<td>flash: the <strong>four user banks</strong> (programs 100–499), 128 bytes per program</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M11" href="#M11">M11</a></td>
+<td>0x239000</td>
+<td>flash: demo data (read when the demo starts)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M12" href="#M12">M12</a></td>
+<td>0x400000–</td>
+<td>RAM: the boot's copy of the OS; an incoming OS is received at 0x410000</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M13" href="#M13">M13</a></td>
+<td>0x800000–</td>
+<td>a few accesses, not traced</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M14" href="#M14">M14</a></td>
+<td>0xFFFFD3</td>
+<td>port: front-panel keys at power-on (bit 3 MODE SELECT, bit 4 DEMO)</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (which keys)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="midi-input-path">MIDI input path</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Step</th>
+<th>Detail</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="R1" href="#R1">R1</a></td>
+<td>Interrupt</td>
+<td>SCI0 receive (0xE7E) puts bytes into a 256-byte ring at 0xFFFD3E; <strong>clock (F8) is handled in the interrupt itself</strong> (0x1D9A)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R2" href="#R2">R2</a></td>
+<td>Parser</td>
+<td>the main loop (0x1FAE) feeds a table-driven parser (0x225E): one 6-byte entry per status (handler, data bytes, flags) at 0x9C9A (8x–Ex) and 0x9CC4 (F0–FF)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="midi-output-path">MIDI output path</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Step</th>
+<th>Detail</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="O1" href="#O1">O1</a></td>
+<td>Queue</td>
+<td>a 256-byte ring at 0xAB50 (write index 0xAB4C, read index 0xAB4E); the put routine (0xF28) waits while the ring is full</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="O2" href="#O2">O2</a></td>
+<td>Interrupt</td>
+<td>the SCI0 transmit interrupt (0xF6C) sends the next byte, or a waiting clock byte (F8, flagged at 0xFFFE73 by 0xF10) ahead of the queue; it switches itself off when the ring is empty</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="O3" href="#O3">O3</a></td>
+<td>Senders</td>
+<td>panel edits 0x4A54 (through 0x204A), program change 0x2076, arp notes 0x1FF2 / 0x1FDC, clock 0x1CD6, SysEx dumps 0x2B1A–0x2C3E, the factory-OS sender 0x10DC–0x125A. No other code writes the queue</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="sources">Sources</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Source</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Z1" href="#Z1">Z1</a></td>
+<td>OS 2.1.02, decoded, disassembled and decompiled</td>
+<td>every address</td>
+</tr>
+<tr>
+<td><a class="rid" id="Z2" href="#Z2">Z2</a></td>
+<td><a href="https://www.polynominal.com/novation-a-station/index.html">polynominal.com's A-Station chip photos</a></td>
+<td>CPU and DSP parts</td>
+</tr>
+<tr>
+<td><a class="rid" id="Z3" href="#Z3">Z3</a></td>
+<td>Novation, A-Station User Guide, specifications</td>
+<td>H4–H6</td>
+</tr>
+</tbody>
+</table>
+<p>Details in <a href="/a-station/sources/">Sources</a>.</p><h2 id="pages">A-Station pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/a-station/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/a-station/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>15 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/a-station/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/a-station/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/a-station/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>16 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/a-station/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/a-station/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>16 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

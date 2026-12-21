@@ -1,0 +1,214 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roland TR-909: Undocumented MIDI · jamtronix wiki</title><meta name="description" content="Roland TR-909: what the firmware accepts or sends beyond the documents">
+<link rel="canonical" href="https://wiki.jamtronix.com/tr-909/midi-undocumented/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Roland TR-909: Undocumented MIDI", "url": "https://wiki.jamtronix.com/tr-909/midi-undocumented/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "Roland TR-909: what the firmware accepts or sends beyond the documents"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/roland/">Roland</a> › <a href="/tr-909/">TR-909</a> › Undocumented MIDI · last changed 17 Dec 2026 (6c283e5) · <a id="report" data-title="TR-909 Undocumented MIDI" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tr-909/midi-undocumented.md">GitHub</a> · <a href="/tr-909/midi-undocumented/index.md">Markdown</a> · <a href="#pages">all TR-909 pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="roland-tr-909-undocumented-midi">Roland TR-909: undocumented MIDI</h1>
+<p>Everything the v1.0 and v4.0 firmware accepts or sends over MIDI that Roland's documents do not describe. All of it
+was read from the code; <strong>nothing here was tried on a unit</strong>. Addresses are hexadecimal, for v4.0 unless marked v1.</p>
+<h2 id="summary">Summary</h2>
+<p>The 909's SysEx surface is small: the handshaked bank dump of the service notes and nothing else. There is no
+device ID, no identity reply, and no parameter, panel or display access (opcodes <code>50</code>–<code>55</code> and <code>71</code> only;
+<code>182F</code>–<code>18B3</code>) [code]. What is undocumented is how that dump and the MIDI thru behave:</p>
+<ul>
+<li><strong>Non-Roland SysEx passes through to MIDI OUT</strong>, which the service notes say does not happen
+  (<a href="/tr-909/midi-documented/#where-the-unit-differs-from-the-documents">Documented MIDI</a>, R10) [code; an indirect write
+  to the gate bits is not fully excluded].</li>
+<li><strong>An M-64C cartridge can be read out over MIDI</strong>: start playing from it, then request a dump [code].</li>
+<li><strong>Blocks load singly, in any order or subset</strong>, and <strong>the load mode stays open</strong> after one handshake, so later
+  blocks can be written without another handshake [code; read once].</li>
+<li><strong>v1.0 reboots on MIDI System Reset</strong>; v4.0 ignores it [code].</li>
+</ul>
+<p>What it should let you do, untried [inferred]: back up an M-64C over MIDI, and patch single 256-byte pages of a
+bank (a pattern group's steps, the track area, the pattern headers) without sending the whole bank. See
+<a href="/tr-909/file-formats/">File formats</a> for what each page holds.</p>
+<h2 id="messages">Messages</h2>
+<h3 id="the-bank-dump-beyond-the-documents">The bank dump, beyond the documents</h3>
+<p>The documented message set is in <a href="/tr-909/midi-documented/#sysex-the-bank-dump">Documented MIDI</a>. These are the
+behaviours the documents leave out. They come from the read of the data model, which was not checked by a second
+read.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Behaviour</th>
+<th>Where</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="X9" href="#X9">X9</a></td>
+<td><strong>The cartridge is dumped when the 909 plays from it.</strong> The page sent is (<code>FF33</code> &amp; F0) + n, and <code>FF33</code> keeps the cartridge bit (40), so a dump reads <code>6000</code>/<code>7000</code> instead of RAM</td>
+<td><code>18C7</code>–<code>18D0</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X10" href="#X10">X10</a></td>
+<td><strong>Blocks load singly, in any order or subset</strong>: the destination page comes from each block's own <code>4n</code> byte, and nothing counts the blocks</td>
+<td><code>193C</code>–<code>194A</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X11" href="#X11">X11</a></td>
+<td><strong>The load mode stays open</strong> after one <code>50</code>/<code>51</code> handshake (<code>FF67</code> bit 5 is cleared only by a later <code>51</code>). The <code>52</code> data handler (<code>1928</code>) has <strong>no running/track-play/cartridge test at all</strong> — those live only in the <code>50</code>/<code>51</code> handlers — so a block is written whatever the play state</td>
+<td><code>18AD</code>, <code>186D</code>–<code>1872</code>, <code>1928</code></td>
+<td><span class="t t-code">code</span>; how easily a running state is reached mid-load is the open part (whether a block can arrive during playback)</td>
+</tr>
+<tr>
+<td><a class="rid" id="X12" href="#X12">X12</a></td>
+<td>After every received block the track-play loop re-selects the track and re-runs the track-end check, so track ends are repaired after each block</td>
+<td><code>1928</code>–<code>192F</code> → <code>0504</code> → <code>03D0</code> → <code>03D9</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X13" href="#X13">X13</a></td>
+<td>A block is sent or received <strong>entirely inside the serial interrupt, by polling</strong>, with interrupts off, so the sequencer timer is deferred about 166 ms a block (519 bytes × 320 µs). The stall is <strong>per block</strong> — the sequencer runs between blocks — not one freeze for the whole bank. <strong>Step key 1 (and only step key 1)</strong> aborts the transfer and warm-restarts the firmware, polled on every byte in both directions (see <a href="/tr-909/boot-and-firmware/#power-on-keys-and-other-entries">Boot and firmware</a>, K6)</td>
+<td><code>199F</code>, <code>19B6</code>, <code>19C7</code>, <code>19E1</code>–<code>19FA</code></td>
+<td><span class="t t-code">code</span>; the duration <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X14" href="#X14">X14</a></td>
+<td>No identity request, no parameter or panel access, no display read: the dispatch knows opcodes <code>50</code>–<code>55</code> and <code>71</code> only, and everything else goes to the thru</td>
+<td><code>182F</code>–<code>18B3</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="thru-and-other-receive-details">Thru and other receive details</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Behaviour</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="U1" href="#U1">U1</a></td>
+<td><strong>SysEx thru.</strong> Every SysEx except the 909's own dump opcodes is re-sent to MIDI OUT from F0, including non-Roland SysEx; every channel message is merged too, accepted or not. The gate bits are set by no instruction and cleared at reset. Detail and addresses in <a href="/tr-909/midi-documented/#where-the-unit-differs-from-the-documents">Documented MIDI</a>, R10</td>
+<td><span class="t t-code">code</span>; an indirect write to the gate bits not fully excluded</td>
+</tr>
+<tr>
+<td><a class="rid" id="U2" href="#U2">U2</a></td>
+<td><strong>EXT INST notes are skipped while a thru message is being forwarded</strong> (<code>134D</code>–<code>1354</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U3" href="#U3">U3</a></td>
+<td><strong>Mode CCs count only with value 0 and only on exactly the receive channel</strong> (not the mono range); 7E with value 0 means M = 1 (<code>1787</code>–<code>17AE</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U4" href="#U4">U4</a></td>
+<td><strong>v1.0 only: System Reset (FF) is a remote cold reboot</strong> (v1 <code>1783</code>–<code>178F</code> → <code>02CB</code>). v4.0 only echoes FF</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U5" href="#U5">U5</a></td>
+<td>A received DIN sync clock is also sent out as F8 (<code>00BC</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="standing-goals">Standing goals</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Goal</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="G1" href="#G1">G1</a></td>
+<td>Factory / self-test / service modes</td>
+<td><strong>Present, hardware only.</strong> The <strong>test-cartridge hook</strong> calls code in a ROM cartridge signed <code>96 69</code> at reset; it is undocumented and no MIDI path reaches it. Two documented power-on keys: TRACK 1 = version LED; TRACK 1 + PATTERN 1 = factory reload, <strong>a no-op on v4.0</strong>. <strong>v1.0 only: MIDI System Reset reboots the unit</strong> (U4). A key during a SysEx transfer warm-restarts it (X13). <strong>No self-test, no RAM check, and no SysEx that sets a flag and reboots</strong> [code]. Details in <a href="/tr-909/boot-and-firmware/">Boot and firmware</a></td>
+</tr>
+<tr>
+<td><a class="rid" id="G2" href="#G2">G2</a></td>
+<td>Remote panel: read the screen</td>
+<td><strong>Absent.</strong> No message returns display, LED or key state; the SysEx surface is the bank dump only (X14). The nearest thing is the dump itself, which reads the whole data model and even a cartridge (X9) [code]</td>
+</tr>
+<tr>
+<td><a class="rid" id="G3" href="#G3">G3</a></td>
+<td>Remote panel: inject a key</td>
+<td><strong>Absent.</strong> Keys are read only from <code>4000</code>. Received FA/FB/FC set request bits 3–5 of the event byte <code>FF21</code>, the same byte that carries the panel's START, STOP/CONT, SCALE and foot-switch edges, but on bits of their own: that is the ordinary transport, not key injection. No other route from MIDI to key events was seen in the serial interrupt (<code>162F</code>–<code>19C0</code>). Writing pattern data block by block (X10, X11) is the nearest thing to remote editing [code]</td>
+</tr>
+<tr>
+<td><a class="rid" id="G4" href="#G4">G4</a></td>
+<td>Anything else undocumented</td>
+<td><strong>Present</strong> [code]: the SysEx and channel-message thru (U1, contradicts SN p.15); v4.0 ignoring System Reset (contradicts the chart); AN1 as the cartridge sense (contradicts SN p.5, see <a href="/tr-909/hardware/#ports-and-analog-inputs">Hardware</a>); the cartridge dump (X9); blocks in any order and the load mode left open (X10, X11); track ends re-checked after each block (X12); the bank byte layout and the tape format (<a href="/tr-909/file-formats/">File formats</a>); SCALE clears the pattern's shuffle (<a href="/tr-909/hardware/#panel">Hardware</a>); EXT notes skipped during thru (U2); the mode-CC rules (U3); the v1.0/v4.0 differences (<a href="/tr-909/boot-and-firmware/#v10--v40-every-code-difference">Boot and firmware</a>). There is no USB</td>
+</tr>
+</tbody>
+</table>
+<h2 id="how-it-was-found">How it was found</h2>
+<ul>
+<li>Both 8 KB images were disassembled as a µPD7810 (the CPU runs ROM-less in that mode) in Ghidra with the
+  <a href="https://github.com/aleph-void/Ghidra-Rare">aleph-void/Ghidra-Rare</a> UPD78XX processor module, and every
+  instruction was cross-checked against a small independent µPD7810 disassembler written for this read from
+  <a href="https://github.com/mamedev/mame">MAME</a>'s opcode tables [code].</li>
+<li>The serial interrupt (<code>162F</code>; v1 <code>15DB</code>) was traced from its vector at <code>0028</code>: the status dispatch table at
+  <code>1683</code>, the data-byte state table at <code>165A</code>, the mode-message handler, the real-time handlers, the thru ring
+  (<code>FF80</code>–<code>FF9F</code>), and the SysEx opcode dispatch from <code>182F</code> [code].</li>
+<li>For the thru, every instruction in both images that writes bit 1 of <code>FF69</code> or bit 6 of <code>FF67</code> was searched for;
+  none sets them, and on-chip RAM is cleared at reset (<code>02CD</code>–<code>02FB</code>). An indirect write (through a pointer) was
+  not found, but is not fully excluded [code].</li>
+<li>The boot, test-hook and MIDI-receive findings, and the data-model read behind the dump details X9–X13, were each
+  checked by a second, adversarial read against the listings, the ROM bytes and a render of the service notes' MIDI
+  page.</li>
+<li>A small decoder written for this read decodes a bank, a <code>.syx</code> dump or a cartridge image into the layout in
+  <a href="/tr-909/file-formats/">File formats</a>; run on the factory <code>.syx</code> shipped with the
+  <a href="https://sites.google.com/ddv.com/ddv-909-librarian">DDV 909 Librarian</a>, all 16 block checksums come out good.</li>
+<li>µPD7810 pitfall, as general advice: most compare and bit-test instructions <em>skip the next instruction</em> when their
+  condition holds, and a run of <code>MVI A</code> loads executes only the first; read every branch with that in mind.</li>
+</ul>
+<h2 id="open-questions">Open questions</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+<th>How to settle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
+<td>Confirm on a real 909 that SysEx is passed to MIDI OUT (U1). The firmware does (code), and that is all <a href="https://github.com/lemus-dev/lemus/blob/808eb8c4a17daa7f8b06089e2448f827dd687f2c/machines/tr909/docs/research.md">lemus-dev/lemus</a> would show too if its host wrapper did not strip SysEx on both sides; only an untested step remains</td>
+<td>send <code>F0 7D 00 F7</code> to a 909 and watch MIDI OUT, or feed SysEx straight to the emulator core, bypassing the wrapper</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
+<td>A <code>52</code> data block has no play-state gate (X11), so it would be written during playback and stall it (X13) — but the <code>50</code> handshake that opens load mode requires the unit stopped, so a block can only arrive during playback if a Start lands between blocks. Does that happen?</td>
+<td>emulator (it would stall a real unit's playback)</td>
+</tr>
+</tbody>
+</table><h2 id="pages">TR-909 pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/tr-909/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/tr-909/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><b>Undocumented MIDI</b></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/tr-909/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/tr-909/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/tr-909/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/tr-909/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/tr-909/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>17 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

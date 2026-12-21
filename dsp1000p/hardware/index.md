@@ -1,0 +1,213 @@
+# Behringer DSP1000P: hardware
+
+From the code (the REV 1.0a program EPROM) and the board. There is no schematic; chip roles come from how the
+firmware drives them.
+
+## Specifications
+
+| ID | Item | Value | Tag |
+|---|---|---|---|
+| H1 | Host processor | an 8051-family MCU, **8032-class** (256 bytes on-chip RAM, runs from the external program EPROM; it has the 8032's Timer2, which stock leaves unused) | code (the SFR use, the 256-byte RAM use, external code fetch); measured (Timer2 counts, 19 Dec 2026) |
+| H2 | Clock | 12 MHz (Timer 1 reload `0xFF` gives the 31250-baud MIDI rate; Timer 0 ≈ a 1 ms tick) | code |
+| H3 | Program memory | a 32 KB EPROM, socketed, 28-pin DIP, labelled "DSP1000P REV 1.0a" | code (the image); the socket observed |
+| H4 | CPU RAM | 256 bytes on-chip; **no external RAM** (every `MOVX` is memory-mapped I/O, never a RAM) | code |
+| H5 | Non-volatile store | a 1 KB I²C serial EEPROM, bit-banged, holding all 100 presets and the settings (0x000–0x3FF) | code |
+| H6 | Audio engine | a **TI TMS57002** audio DSP, driven over a host port on the CPU's external bus; identified from the code (the tests under [DSP programs](#dsp-programs)), not read off the chip. The sibling DSP2024P's chip is a TMS57002 too | code (the part identified from the code, not seen) |
+| H7 | Display | a 2½-digit 7-segment LED readout plus two 8-LED L/R level ladders and per-button LEDs, all multiplexed from one segment buffer | code |
+| H8 | Panel input | a 10-button key matrix on port P1 and a quadrature data wheel on the two external-interrupt pins | code |
+| H9 | MIDI | DIN in/out/thru on a small opto-isolated interface board, on the CPU's UART | code; the board observed |
+
+## The data-line scramble
+
+The EPROM's **data lines D3 and D4 are crossed** between the chip and the CPU, so every byte read straight off
+the chip has bits 3 and 4 exchanged; swapping them back gives plain 8051 code (the reset vector then lands on
+`MOV SP,#0xD0` and `LCALL` becomes the commonest opcode). The address lines are not crossed. The sibling
+DSP2024P has the same scramble [code].
+
+## Chips
+
+| ID | Part | Role | Address | Tag |
+|---|---|---|---|---|
+| C1 | 8051-family MCU (8032-class) | the host: panel, MIDI, DSP and EEPROM control | — | code |
+| C2 | 32 KB EPROM ("REV 1.0a") | the program | code space `0x0000`–`0x7FFF` | code |
+| C3 | TI TMS57002 audio DSP | all audio processing; 1M words of DRAM delay memory | external bus, host port at XDATA `0x00`/`0x10`/`0x20` | code (identified from the code, not seen) |
+| C4 | 1 KB I²C serial EEPROM | presets and settings | two bit-banged GPIO lines | code |
+| C5 | a display latch | segment and strobe outputs | XDATA `0x30` (digit strobe) / `0x31` (segments) | code |
+
+## Memory map
+
+| ID | Space | Range / address | Contents | Tag |
+|---|---|---|---|---|
+| M1 | code | `0x0000`–`0x7FFF` | the 32 KB program: 8051 code `0x0000`–`0x6376` (the per-effect parameter routines take most of `0x3300` up), **unused `0x6377`–`0x6B1B`** (1,957 bytes, filled with `0x00` rather than `0xFF`, reached by no code), then the DSP programs `0x6B1C`–`0x7FFF` | code |
+| M2 | internal RAM | `0x00`–`0xFF` | the only CPU RAM: a 16-byte MIDI receive ring at `0x80`–`0x8F`, working and preset buffers up to `0xB2`–`0xFF`, the stack at `0xD0+`, the display segment buffer at `0x44`–`0x4B` with a blink overlay at `0x4C`–`0x53`, the key latch at `0x12`/`0x13` | code |
+| M3 | external (MOVX) | XDATA `0x00` / `0x10` / `0x20` | the DSP host port: `0x00` status (bit 0 read-busy, bit 1 write-ready), `0x10` data, `0x20` command: `0xFE` read a word, `0xEA` write parameter words, `0x62` load coefficients, `0x66` load a program, `0x6F` / `0xEF` end a load | code |
+| M4 | external (MOVX) | XDATA `0x30` / `0x31` | the display latch: `0x30` the one-hot digit strobe, `0x31` the segment byte | code |
+| M5 | I²C | device at a fixed address | the 1 KB EEPROM: 100 presets and the settings, `0x000`–`0x3FF` | code |
+
+The CPU's A15 line (port P2 bit 7) is used to select the external peripherals (the firmware sets `P2 = 0x80`); it
+is not an address line into the 32 KB EPROM [code; inferred].
+
+## Keys
+
+The ten keys are a matrix: a key's code is its row bit (high nibble) plus its column bit (low nibble), latched in
+internal RAM `0x12` (current) / `0x13` (new press). Two keys in one row read as the OR of their codes, which is
+how the combinations arise [code]:
+
+| ID | Code | Key | ID | Code | Key or combination |
+|---|---|---|---|---|---|
+| K1 | `0x28` | EFFECT | K8 | `0x41` | ENGINE R |
+| K2 | `0x24` | VARIATION | K9 | `0x22` | IN/OUT |
+| K3 | `0x18` | EDIT A | K10 | `0x21` | STORE |
+| K4 | `0x14` | EDIT B | K11 | `0x43` | ENGINE L + R (couple) |
+| K5 | `0x12` | EQ LO | K12 | `0x13` | EQ LO + EQ HI (Mix; held longer, toggles the Mix mode) |
+| K6 | `0x11` | EQ HI | K13 | `0x23` | IN/OUT + STORE (held: the MIDI menu) |
+| K7 | `0x42` | ENGINE L | K14 | `0x29` | EFFECT + STORE (at power-on: factory reset) |
+
+The keys were named from what each one's handler changes (the effect number, the variation, each Edit and EQ
+value, the engine side) and from the combinations the manual documents [code].
+
+## DSP programs
+
+The DSP is loaded over the host port: a coefficient table (256 words of 4 bytes, stored sparse as runs of
+`[index, count, data]`, the rest zero) and a program (258 words of 3 bytes). Six effect programs fill the end of
+the EPROM [code]:
+
+| ID | Program at | Effects |
+|---|---|---|
+| D1 | `0x7CFA` | the reverbs (1–9, 12 gated, 13 reverse) |
+| D2 | `0x79F4` | 10 delay, 11 echo, 17 pitch, 18 flanger, 19 chorus, 20 tremolo & delay, 30–32 (pitch, flanger or chorus / echo) |
+| D3 | `0x76EE` | 16 vocoder |
+| D4 | `0x73E8` | 21–29 (an effect with a reverb, in series or split L/R) |
+| D5 | `0x70E2` | 14 vocal distortion |
+| D6 | `0x6DDC` | 15 rotary speaker |
+
+Three short 64-word programs sit below them [code]:
+
+| ID | Program at | Does | Tag |
+|---|---|---|---|
+| D7 | `0x6D1C` (boot) | a small diagnostic program the CPU drives through coefficients: a countdown, a **delay-memory test** (write a value into delay memory, wait, read it back) and a test output on all four serial outputs (the second output pair is used by no effect program) | code |
+| D8 | `0x6C1C` (between effects) | mutes and **clears the delay memory**, so no old echo leaks into the next effect; the CPU waits ~370 ms before loading it | code |
+| D9 | `0x6B1C` (dump receive) | mutes and serves host reads: the incoming 1 KB is parked in the DSP's coefficient memory and read back from there | code |
+
+### Which DSP
+
+The chip was not read by eye. The programs and the traffic identify it as a **TI TMS57002**, tested against
+[MAME's TMS57002 core](https://github.com/mamedev/mame/tree/master/src/devices/cpu/tms57002):
+
+| ID | Test | Result | Tag |
+|---|---|---|---|
+| W1 | host protocol | the TMS57002's exactly: a program load is 3-byte words whose first two are the status registers ST0/ST1 (hence 258 = 2 + 256), a coefficient load is 4-byte words, and a live update is an address byte then 4 bytes (the parameter write) | code |
+| W2 | timing | the TMS57002 runs its 256 instructions once per sample: 12 MHz / 256 = 46.875 kHz, the same rate the delay-time arithmetic gives on its own | code |
+| W3 | setup | every program block starts with the same ST0/ST1, decoding to a coherent setup: 1 MB of DRAM delay memory as 512K 16-bit words, room for both 5.1 s delay lines (2 × 239K samples) | code |
+| W4 | decoding | all 1,536 words of the six effect programs decode as TMS57002 instructions, none unknown | code |
+| W5 | cross-check | 148 of the 151 coefficient slots the CPU writes as parameters are read by the matching program (the other three sit behind a computed coefficient pointer), each by the expected instruction: the delay times by `rde` (read delay memory at that address), the feedback amounts by `mac` (multiply-accumulate) | code |
+
+So the parameter addresses below are TMS57002 coefficient-memory slots.
+
+## What the DSP programs do
+
+Each program was read step by step against [MAME's TMS57002 core](https://github.com/mamedev/mame/tree/master/src/devices/cpu/tms57002)'s instruction semantics, then QA'd: three
+independent re-derivations of 104 key claims from the code (75 held as stated, 18 needed a correction, 11 were
+wrong and are not here), including runs of the reverb programs on a small emulator written from MAME's code.
+Everything in this section is **[code]** unless tagged otherwise; none of it has been heard on a unit.
+
+Common to all six: the two audio inputs, the outputs, a peak meter per side in coefficients `0xFA`/`0xFB` (held
+peak × a release factor each sample, replaced by any larger sample: a meter with release, all in the DSP), which
+**meters the inputs, not the outputs**; a master fade coefficient `0xCC` the CPU ramps around effect changes; and a
+host-read service that hands the CPU any coefficient on request. Routing (series or split L/R) and the choice
+between related effects are never branches in a program: each effect's load routine writes a setup table of
+address/value records, and the panel routines write the rest.
+
+| ID | Program | Signal flow | Spare steps |
+|---|---|---|---|
+| G1 | D1 reverbs | L + R → an input filter (Wall Damp) → a pre-delay line → **14 parallel feedback combs**, each damped by a low-pass in its loop → combs 0–6 through two series allpasses for the left tail, combs 7–13 through two more for the right (combs 25.9–48.5 ms, allpasses 16.6–24.0 ms). Early reflections are taps on the pre-delay line, set per effect at load (14–108 ms). **A gate runs in every reverb**; only Gated and Reverse set it to close, keyed on the pre-delayed input, and Reverse adds a squared swell restarted each time the gate opens | 0 |
+| G2 | D2 delay family | two delay lines, each with up to three interpolated voices swept by three LFOs (each with a second phase 180° behind), plus one plain tap per side. A **2×2 feedback matrix**: Delay feeds back straight (L→L, R→R), Echo crossed (the ping-pong), through a 1 kHz low-pass that Delay's setup switches off (why Echo's repeats darken). Pitch is a sawtooth-swept pair of windowed voices; Tremolo acts on the delay-line input, never the dry path | 10 |
+| G3 | D3 vocoder | a **10-band channel vocoder** using no delay memory: the right input through 10 two-pole band-passes (peaks 320, 550, 850, 1150, 1500, 1800, 1975, 2600, 5100, 7600 Hz; Q about 7–8, 4 in the top three), peak followers serviced one band per sample (instant attack), smoothed gains applied to the left input through the same 10 bands, alternate bands inverted | 32 |
+| G4 | D4 effect & reverb | one swept delay line with two interpolated voices and one LFO (saw, triangle and sine half a cycle apart) makes all five first effects (pitch, flanger, chorus, delay, tremolo), then a 12-comb version of D1's reverb in the second half of delay memory | 1 |
+| G5 | D5 vocal distortion | L + R → a DC blocker → a pre-filter crossfade → a **hard clip** (drive up to +25 dB, by the saturating store) multiplied by an **input-envelope noise gate** → a post-filter crossfade → two taps swept in antiphase by one 0.265 Hz oscillator (a flanger at Variation 1–22; from 23 the first tap feeds back, which the manual calls a notch) → a second delay line, its right tap at ⅔ of the left | 86 |
+| G6 | D6 rotary | (L + R)/2 → a Butterworth crossover at about 395 Hz. Rotor: a one-sided clip, amplitude modulation 0.25–1 by a triangle LFO, a modulated delay line. Horn: a resonant low-pass, the same clip, two 8-stage modulated allpass chains in antiphase, two more modulated lines. Three 10.9 ms lines read ±8 (rotor) / ±16 (horn) samples around centre, interpolated: the Doppler. No speed ramp or slow/fast switch in the DSP | 33 |
+
+**One assumption under the LFOs** [inferred]: MAME applies the overflow-mode switches (`raom`/`saom`) after the
+rest of their instruction word; under that timing every LFO phase accumulator in D2, D4, D5 and D6 would saturate
+and stop. The programs plainly intend running LFOs, so the chip must apply them within their own word. No
+published TMS57002 document covers this.
+
+Found on the way [code]:
+
+| ID | Finding | Tag |
+|---|---|---|
+| O1 | In D4's reverb, comb 12's read is stored and never used, and the stage after it reads comb 11 three samples late: comb 11 is heard on both sides, comb 12 nowhere (moving it changes none of 12,000 emulated output samples). D1 has the expected store at that step: likely a slip | code; checked on an emulator |
+| O2 | Chorus/Echo (32) leaves one of its three chorus voices at zero gain: silent | code |
+| O3 | Effect 21 Delay & Reverb mixes half the dry right input into the wet signal | code |
+| O4 | D3's "distortion" bit operations are no smooth waveshaper: with MAME's timing they reduce to the input's lowest set bit (input-gated noise, about −27 dBFS rms), and Edit A blends in at most 20 % of it | code; inferred |
+
+## DSP parameters
+
+Each effect has a routine per panel parameter (variation, Edit A, Edit B, EQ low, EQ high and mix, for the left
+and the right engine), found through three per-effect tables in the firmware; each writes fixed DSP parameter
+addresses. A parameter word is 4 bytes, most significant first, written after the `0xEA` command and the address
+[code]. Decoded so far:
+
+| ID | Effects | Parameter | DSP address | Value | Tag |
+|---|---|---|---|---|---|
+| DP1 | 10 delay, 11 echo | delay time, left / right (variation + Edit A) | `0x4B` / `0x4C` | the delay length **in samples at 46.875 kHz**: a per-variation base (0 to 210,000 samples) plus Edit A × 234.375 (5 ms), doubled for variations 11–32 (10 ms). The right value also carries `0x40000` | code; the sample rate inferred (12 MHz / 256, which makes every step and range in the manual exact) |
+| DP2 | 10 delay, 11 echo | a gain dip around a time change | `0xD2` / `0xD3` | eight steps down and back up, so a change doesn't click | code |
+| DP3 | 10 delay / 11 echo | feedback (Edit B), left and right | `0x04`, `0x08` / `0x05`, `0x07` | 0.01508 × Edit B (0.95 at 63) | code |
+| DP4 | the D2 effects and 15 rotary | EQ low / high, left and right | `0xB4`–`0xB6` / `0xB7`–`0xB9`, `0xBC`–`0xBE` / `0xBF`–`0xC1` | three words each (P1) | code |
+| DP5 | the D2 effects and 15 rotary | mix, left / right | `0xC8`–`0xC9` / `0xCA`–`0xCB` | wet and dry words (P2) | code |
+| DP6 | D2 LFOs | rate | `0x0A`, `0x0C`, `0x0E` | 24-bit phase: f = ⌊c / 256⌋ × 46875 / 2²⁴ Hz, steps of 2.79 mHz | code |
+
+A parameter write may carry several words after one address: the chip queues them and stores them into the
+coefficients the program reads next, in program order (as MAME models it; untested on the chip). The CPU does this
+in 28 places, e.g. four words per reverb comb from one Variation write.
+
+One beat of delay at a given tempo is therefore 46875 × 60 / BPM samples, written to `0x4B`, and the same plus
+`0x40000` to `0x4C`; an LFO synced to the tempo takes 256 × round(f × 2²⁴ / 46875). An LFO's phase can't be reset
+from the CPU (it lives in data memory), so phase-locking to a beat would need DSP code [inferred].
+
+## Parameter ranges and values
+
+From the clamp code and the value routines [code; reverb times also checked on an emulator]:
+
+| ID | Parameter | Range | Value | Tag |
+|---|---|---|---|---|
+| P1 | EQ low / high | −16…+16 | the same first-order shelf in every program, about 1 dB a step: boost keeps the pole at 150 Hz (low) / 8.33 kHz (high), cut keeps the zero there; ±16 gives about ±15–16 dB | code |
+| P2 | Mix | 0–100, even only | an **equal-power crossfade** (−3.1 dB each way at 50, total power within 0.07 dB); changes fade in steps. IN/OUT in Internal mode leaves the dry signal; **in External mode IN/OUT mutes** (wet and dry both 0) | code |
+| P3 | Edit A, Edit B | 0–63 | every delay-time Edit A is 10 ms a step: 0–630 ms | code |
+| P4 | pitch cents (Edit A) | shown −50…+50 | a whole semitone in 25 steps: about ±100 cents, 4 cents a step | code; inferred |
+| P5 | Pre Delay | 0–63 | 0–110 ms in 1.74 ms steps; a change dips the reverb input by 12 dB | code; checked on an emulator |
+| P6 | effect change | — | resets Variation and Edit A/B only: **EQ and Mix are kept** | code |
+
+Each reverb's Variation sets a reverb time on a straight line, and every comb is set to decay in that time (the
+high-frequency time is a fraction of it):
+
+| ID | Effect | Reverb time, Variation 1 → 32 | High-frequency time | Tag |
+|---|---|---|---|---|
+| T1 | 1 Cathedral | 4.5 → 12 s nominally, but from Variation 25 a gain table falls back and it **stays near 10–10.5 s** | Edit B: 0.10–0.90 × | code |
+| T2 | 2 Plate | **1.0 → 8.0 s** | Edit B: 0.10–1.00 × | code; checked on an emulator |
+| T3 | 3 Small Hall, 4 Room, 5 Studio | 0.8 → 5.0, 0.2 → 0.8, 0.5 → 3.5 s | fixed | code |
+| T4 | 6 Concert, 7 Stage, 8 Vocal | 0.5 → 3.0, 0.4 → 4.0, 1.5 → 5.0 s | fixed; Vocal: Edit B 0.50–1.00 × | code |
+| T5 | 9 Percussion | 0.5 → 6.0 s | Edit B moves the damping corner (about 140 Hz to past 10 kHz) | code |
+| T6 | 12 Gated, 13 Reverse | 2.0 → 3.0, 3.0 → 4.5 s; Variation also sets the gate hold, 83–1083 ms, **not monotonic** (15 holds 628 ms, 16 holds 477 ms), and Reverse's swell, 83–1072 ms | fixed | code |
+| T7 | 21–29 (reverb Edit A) | 0.5 → 5.0 s over Edit A | 21–24 fixed; 25–29 Edit B 0.20–1.00 × | code |
+
+Where this differs from the manual [code]: Plate is 1–8 s, not 0–9 s; Vocal Distortion's delay is 0–630 ms, not
+0–200 ms; one of the manual's two Tremolo & Delay descriptions says 0–340 ms, the code gives 0–630 ms; the
+Vocoder's Variation barely changes the sound (its follower times move by a couple of milliseconds); Vocal
+Distortion's drive peaks at Variation 11 (+25 dB) and the rest of its range walks a filter path (telephone band
+at 11, presence peak at 22, swept comb from 23); Rotary's "fewer highs" covers only 9–24, and its distortion
+starts at 25, not 30.
+
+## Interrupts
+
+| ID | Vector | Handler | Tag |
+|---|---|---|---|
+| I1 | reset | sets up the stack, timers, UART and the DSP, then runs the main loop | code |
+| I2 | external 0 | the data wheel: a quadrature decode (step on one pin, direction on the other) | code |
+| I3 | timer 0 (~1 ms) | multiplexes the 8 display banks and scans the key matrix every ~8 ms | code |
+| I4 | serial (UART) | MIDI: transmit from a 4-byte ring, receive with status parsing, channel/message filtering and real-time drop, into the 16-byte ring | code |
+
+## Sources
+
+No schematic or service manual was used; everything here is from the firmware and the board (details in
+[sources.md](sources.md)).

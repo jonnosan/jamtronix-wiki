@@ -1,0 +1,167 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roland TR-8: Boot and firmware · jamtronix wiki</title><meta name="description" content="Roland TR-8: flash layout, boot, power-on keys, update and recovery">
+<link rel="canonical" href="https://wiki.jamtronix.com/tr-8/boot-and-firmware/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Roland TR-8: Boot and firmware", "url": "https://wiki.jamtronix.com/tr-8/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "Roland TR-8: flash layout, boot, power-on keys, update and recovery"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/roland/">Roland</a> › <a href="/tr-8/">TR-8</a> › Boot and firmware · last changed 17 Dec 2026 (6c283e5) · <a id="report" data-title="TR-8 Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tr-8/boot-and-firmware.md">GitHub</a> · <a href="/tr-8/boot-and-firmware/index.md">Markdown</a> · <a href="#pages">all TR-8 pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="roland-tr-8-boot-and-firmware">Roland TR-8: boot and firmware</h1>
+<h2 id="firmware-images">Firmware images</h2>
+<p>Roland distributes the system program as a single file, <code>TR8_UPD.BIN</code>, inside a zip (<code>tr8_sys_vNNN.zip</code>). The file
+is a <strong>raw 4 MiB flash image</strong> (file offset = flash offset) followed by a 16-byte trailer. It carries four modules;
+there is <strong>no encryption and no signature</strong> [code].</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Flash offset</th>
+<th>Module</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="F1" href="#F1">F1</a></td>
+<td><code>0x8000</code></td>
+<td>updater</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F2" href="#F2">F2</a></td>
+<td><code>0x30000</code></td>
+<td>main application (runs at <code>0x60000000</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F3" href="#F3">F3</a></td>
+<td><code>0x280000</code></td>
+<td>second-processor firmware (audio DSP; <code>BSSESC2</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F4" href="#F4">F4</a></td>
+<td>trailer (last 16 bytes)</td>
+<td><code>{0x30, 0x3DF, 0x1000, 0x400000}</code> = first block, last block, block size, image size</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>Each module has a 0x40-byte header (name, load address, compressed size, a <strong>32-bit byte-sum</strong> of the compressed
+payload, destination, decompressed size). The payload is <strong>Okumura LZSS</strong> (4096-byte ring, initial position
+<code>0xFEE</code>). The byte-sums verify, and the LZSS round-trips, for all three compressed modules in v1.61 [code]. A
+bootloader occupies the start of the flash below the updater.</p>
+<h2 id="boot-sequence">Boot sequence</h2>
+<ul>
+<li>The bootloader selects which module to run: normally the application; if a specific power-on input is set it runs
+  the <strong>updater</strong> instead. Roland's update procedure has you hold <strong>step button [1]</strong> at power-on, which is that
+  input [reported].</li>
+<li>For a normal boot it first sends the second-processor module to the audio DSP over an internal link, then
+  decompresses the application to <code>0x60000000</code> and jumps to it [reported; code].</li>
+<li>The bootloader checks <strong>no checksum and no signature</strong> before running the application [code].</li>
+</ul>
+<h3 id="power-on-modes-service-entries">Power-on modes (service entries)</h3>
+<p>Once running, the application's panel task starts in one of several <strong>boot modes</strong> chosen by the buttons held at
+power-on. The selector reads the 16 step buttons into a bitmap and matches a small table; modes numbered 4 and above
+lock the knobs [code]. The table has three entries, and the step buttons must match one exactly [code]:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Hold at power-on</th>
+<th>Mode</th>
+<th>What it is</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="B1" href="#B1">B1</a></td>
+<td>step <strong>[14] + [16]</strong></td>
+<td>4</td>
+<td>the <strong>factory test menu</strong>, pages M-1 to M-9. M-1 shows the firmware version; <strong>M-9 is a factory reset</strong></td>
+<td><span class="t t-code">code</span>; <span class="t t-reported">reported</span> (<a href="https://github.com/yo1frenchtoast/tr8-re">yo1frenchtoast/tr8-re</a>, as the version check)</td>
+</tr>
+<tr>
+<td><a class="rid" id="B2" href="#B2">B2</a></td>
+<td>step <strong>[2]</strong></td>
+<td>7</td>
+<td><strong>USB backup and restore</strong> of kits and patterns, from v1.10</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B3" href="#B3">B3</a></td>
+<td>step <strong>[15]</strong></td>
+<td>9</td>
+<td>a <strong>version page</strong>: pads 1–5 show the application, updater and boot loader versions and the build numbers</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>If none of the three matches, the application also looks for PTN SELECT (setup), CLEAR (factory reset) and steps
+[2] + [4] (all pads lit) [documented (the first two); code]. The updater is a separate entry, step [1], and belongs to the
+bootloader. Every page these open is in <a href="/tr-8/menu-map/">Menu map</a>.</p>
+<h3 id="factory--test-mode">Factory / test mode</h3>
+<p>The v1.61 image contains a factory <strong>test mode</strong> that Roland does not describe;
+<a href="https://github.com/yo1frenchtoast/tr8-re">yo1frenchtoast/tr8-re</a> uses its first page as the version check [code]:</p>
+<ul>
+<li>Holding <strong>[14] + [16]</strong> at power-on opens it (B1). Eight of its nine pages test the panel, memory, MIDI, USB and audio.
+  <strong>Page M-9 erases all patterns, kits and settings on one press of START/STOP, without asking</strong>, and any of pads 9–16 in
+  the menu jumps to it. See <a href="/tr-8/menu-map/">Menu map</a>.</li>
+<li>It has its own parameter database (source <code>hmi\parameter\hmi_prm_testmode.cpp</code>, strings <code>"HMI PrmDB Testmode"</code>,
+  <code>"Testmode"</code>) with about 33 parameters, the first five labelled <strong>"Debug Val 1"–"Debug Val 5"</strong>.</li>
+<li>A stepped self-test (<code>driver\dev_test.cpp</code>, four tests, the first an erase-and-program test of one spare flash sector)
+  runs only when the unit is started into the test menu or the version page, not on a normal power-on.
+  <code>dsp_firm\dsp_efx\dsp_test0.cpp</code> is a DSP self-test; when it runs was not read.</li>
+</ul>
+<h2 id="firmware-update">Firmware update</h2>
+<ul>
+<li>The update is applied over <strong>USB mass storage</strong>: with the TR-8 held in update mode (step [1] at power-on) it
+  mounts as a drive; you copy <code>TR8_UPD.BIN</code> to it and start the update from the panel [documented].</li>
+<li>The updater writes <strong>only flash blocks <code>0x30</code>–<code>0x3DF</code></strong> (the application and second-processor modules), verifying each block
+  by read-back and each module by its byte-sum. It <strong>never rewrites the bootloader or the updater</strong> [code].</li>
+<li>Recovery: because the updater is never overwritten, step [1] at power-on always reaches it, so the original file
+  can be reflashed if a modified application fails to boot [code; reported]. The one unrecoverable case is a power
+  cut during the flash write, which Roland warns against.</li>
+</ul>
+<h2 id="open-questions">Open questions</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
+<td>What the seven settings of the audio test page (M-8) play</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
+<td>What the second-processor (<code>BSSESC2</code>) module is, in detail — the SYSTEM-1/8 ESC DSP is covered by <a href="https://github.com/enorrmann/roland-plugout-reveng">enorrmann/roland-plugout-reveng</a></td>
+</tr>
+</tbody>
+</table><h2 id="pages">TR-8 pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/tr-8/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/tr-8/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/tr-8/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/tr-8/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/tr-8/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>16 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/tr-8/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/tr-8/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>16 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

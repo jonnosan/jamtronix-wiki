@@ -1,0 +1,48 @@
+# Behringer FCB1010: boot and firmware
+
+## Firmware images
+
+| ID | Point | Tag |
+|---|---|---|
+| B1 | The firmware is in a one-time-programmable PROM in a socket, outside the MCU; an update means fitting a new chip | reported ([fcb1010.eu FAQ](https://www.fcb1010.eu/)); documented (Behringer's chip-upgrade instructions for UnO) |
+| B2 | Behringer's own versions: the manual says versions **1.4 and later** calibrate the pedals directly by 1+5 at power-on, so older versions exist. No list of versions was found | documented |
+| B3 | No stock image is published that we could find (searched 20 Dec 2026) | inferred |
+| B4 | **Replacement firmwares**, each sold as a programmed PROM: [UnO, UnO2, UnO4Kemper and FCB-505](https://www.fcb1010.eu/uno.html) (UnO since 2006; UnO2 is registered online to one unit and shows `-lic` until then) and [EurekaPROM](https://sites.google.com/a/eurekasound.com/www/eurekaprom) (revisions 1.1–3.2, 2011–2016) | reported; documented (UnO2 manual) |
+| B5 | A from-scratch firmware project, [jspyve/FCB1010-lib](https://github.com/jspyve/FCB1010-lib) (2019, public domain, unfinished), builds with SDCC. For development its author replaced the MCU with an AT89C51RD2 programmed over its serial bootloader, after an EPROM emulator proved less reliable | reported |
+
+## Boot sequence
+
+Power-on key combinations, stock firmware (all documented in Behringer's manual unless tagged otherwise). The
+switches are held while switching on, for about 2.5 s where stated.
+
+| ID | Held at power-on | What happens | Tag |
+|---|---|---|---|
+| K1 | none | normal start: the last bank and preset | documented |
+| K2 | DOWN (about 2.5 s) | global configuration (DIRECT SELECT, MIDI FUNCTION and CONFIG pages) | documented |
+| K3 | 1+3 | **self-test**: all LEDs light; each switch, UP and DOWN included, is pressed to turn its LED off; the relays click four times; the display shows `A1` if MIDI OUT is looped to MIDI IN, `F1` if not; DOWN then leads into pedal calibration | documented |
+| K4 | 1+5 | pedal calibration directly (versions 1.4 and later): pedal A up, down, then pedal B up, down, each confirmed with UP | documented |
+| K5 | 1+6, 1+7 or 1+8 (about 2.5 s) | **factory reset**: all presets overwritten with one of three default sets (1+6 for V-AMP products, 1+7 for Behringer guitar amps, 1+8 for BASS V-AMP); the display counts down `09` to `00` with flashing points | documented |
+| K6 | 1+9 (UnO only) | initialises UnO's extended memory, needed once after fitting the UnO chip; countdown 9 to 0 | documented (UnO 1.0.4 guide) |
+
+Pedal calibration by 1+5 also cleared the global settings on every Behringer firmware and on UnO up to 1.0.2.f;
+UnO 1.0.3 stopped that (reported, [UnO changelog](https://www.fcb1010.eu/downloads/uno_changelog.txt)). A forum
+post mentions a "factory mode" entered by held switches without naming them
+([Cantabile forum](https://community.cantabilesoftware.com/t/behringer-fcb1010-improved-rom/4185)); it is probably
+one of K3–K5 (inferred).
+
+## Firmware update
+
+| ID | Point | Tag |
+|---|---|---|
+| U1 | No update over MIDI: the program is in a one-time PROM; an update is a chip swap with the unit open (note the chip's orientation) | reported ([fcb1010.eu](https://www.fcb1010.eu/); [el34world](https://el34world.com/Misc/Music/FCB_1.htm)) |
+| U2 | Recovery from a bad chip is fitting another chip; there is nothing to brick in the MCU (its program is external) | inferred |
+| U3 | Presets are kept across a chip swap (they are in the EEPROM), but UnO asks for a dump first and then needs K6 | documented (UnO 1.0.4 guide) |
+| U4 | A custom firmware is plainly possible: five independent ones exist (B4, B5). Each build costs a PROM, unless the MCU is swapped for a flash-based 8051 as [jspyve/FCB1010-lib](https://github.com/jspyve/FCB1010-lib) did | reported; inferred (the cost) |
+
+## Open questions
+
+| ID | Question |
+|---|---|
+| Q1 | The stock PROM's part number and size (an online listing for a "2.50.1E" chip names a 27C256 or 27C512; unchecked), and how much of it is used |
+| Q2 | Behringer's version history: which versions exist, and what 1.4 changed besides direct calibration |
+| Q3 | Where the version is shown, if anywhere (the manual describes no version display) |

@@ -1,0 +1,386 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Strymon BigSky: Documented MIDI · jamtronix wiki</title><meta name="description" content="Strymon BigSky: the maker&#x27;s MIDI documents restated, and where the unit differs">
+<link rel="canonical" href="https://wiki.jamtronix.com/bigsky/midi-documented/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Strymon BigSky: Documented MIDI", "url": "https://wiki.jamtronix.com/bigsky/midi-documented/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-20", "description": "Strymon BigSky: the maker's MIDI documents restated, and where the unit differs"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/strymon/">Strymon</a> › <a href="/bigsky/">BigSky</a> › Documented MIDI · last changed 20 Dec 2026 (1522da5) · <a id="report" data-title="BigSky Documented MIDI" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/bigsky/midi-documented.md">GitHub</a> · <a href="/bigsky/midi-documented/index.md">Markdown</a> · <a href="#pages">all BigSky pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="strymon-bigsky-documented-midi-implementation">Strymon BigSky: documented MIDI implementation</h1>
+<p>What Strymon documents, restated in our own words. The user manual's one-page MIDI specification is the whole of
+it: CCs, program change and bank select. No SysEx is documented beyond the Preset Dump menu item.</p>
+<h2 id="sources">Sources</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Document</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="R1" href="#R1">R1</a></td>
+<td><a href="https://www.strymon.net/manuals/BigSky_UserManual_RevD.pdf">BigSky user manual, Rev D (May 2019)</a>, p. 20–21 (Globals), p. 23 (MIDI specification)</td>
+<td>everything on this page</td>
+</tr>
+<tr>
+<td><a class="rid" id="R2" href="#R2">R2</a></td>
+<td><a href="https://www.strymon.net/faq/bigsky-firmware-download-revision-release-notes/">BigSky firmware release notes</a></td>
+<td>which build added which MIDI feature</td>
+</tr>
+</tbody>
+</table>
+<h2 id="conventions">Conventions</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="C1" href="#C1">C1</a></td>
+<td>Ports</td>
+<td>5-pin DIN MIDI IN and MIDI OUT; no USB</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C2" href="#C2">C2</a></td>
+<td>Channel</td>
+<td>one receive channel, 1–16, set in Globals. No omni</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C3" href="#C3">C3</a></td>
+<td>Enables</td>
+<td>Globals turn CC reception and program-change reception on and off separately</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C4" href="#C4">C4</a></td>
+<td>MIDI OUT</td>
+<td>THRU (input copied, nothing of its own), MERGE (input plus its own) or OFF (its own only); THRU and MERGE from 1.44</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C5" href="#C5">C5</a></td>
+<td>Presets</td>
+<td>100 banks × A, B, C = 300 presets; three MIDI banks (CC 0 = 0, 1, 2) of up to 128 programs, numbered A, B, C through each numbered bank: 00A = 0, 00B = 1, 00C = 2, 01A = 3</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C6" href="#C6">C6</a></td>
+<td>Power-on bank</td>
+<td>always MIDI bank 0; send CC 0 before a program change for presets past 42B</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="messages">Messages</h2>
+<h3 id="program-change-and-bank">Program change and bank</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Message</th>
+<th>Function</th>
+<th>Source</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="M1" href="#M1">M1</a></td>
+<td><code>Bn 00 0–2</code></td>
+<td>MIDI bank: 0 = 00A–42B, 1 = 42C–85A, 2 = 85B–99C</td>
+<td>R1</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M2" href="#M2">M2</a></td>
+<td><code>Cn pp</code></td>
+<td>load a preset in the current MIDI bank</td>
+<td>R1</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-measured">measured</span> (a sequencer's program changes select presets, 30 Nov 2026)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="controls-cc-value-range">Controls (CC, value range)</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Control</th>
+<th>CC</th>
+<th>Range</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="K1" href="#K1">K1</a></td>
+<td>TYPE encoder (machine)</td>
+<td>19</td>
+<td>0–11</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K2" href="#K2">K2</a></td>
+<td>VALUE encoder</td>
+<td>20</td>
+<td>0–1</td>
+<td><span class="t t-documented">documented</span> (what it does is not said)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K3" href="#K3">K3</a></td>
+<td>Decay, Pre-Delay, Mix, Tone, Mod</td>
+<td>17, 18, 15, 3, 14</td>
+<td>0–127</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K4" href="#K4">K4</a></td>
+<td>PARAM 1, PARAM 2</td>
+<td>9, 16</td>
+<td>0–127</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K5" href="#K5">K5</a></td>
+<td>Boost</td>
+<td>23</td>
+<td>0–60 (±3 dB)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K6" href="#K6">K6</a></td>
+<td>Persist off/on</td>
+<td>22</td>
+<td>0–1</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K7" href="#K7">K7</a></td>
+<td>Hold type: Freeze / Infinite</td>
+<td>70</td>
+<td>0–1</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K8" href="#K8">K8</a></td>
+<td>Expression off/on (per preset)</td>
+<td>60</td>
+<td>0–1</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K9" href="#K9">K9</a></td>
+<td>MIDI clock off/on (per preset)</td>
+<td>71</td>
+<td>0–1</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K10" href="#K10">K10</a></td>
+<td>Footswitches A, B, C</td>
+<td>80, 82, 81</td>
+<td>down 0, up 127</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K11" href="#K11">K11</a></td>
+<td>Press-and-hold (Infinite / Freeze)</td>
+<td>97</td>
+<td>0 off, 127 on</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K12" href="#K12">K12</a></td>
+<td>Tap</td>
+<td>93</td>
+<td>any</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K13" href="#K13">K13</a></td>
+<td>Expression pedal</td>
+<td>100</td>
+<td>0–127</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K14" href="#K14">K14</a></td>
+<td>Bypass</td>
+<td>102</td>
+<td>0 bypassed, 127 engaged</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="machine-parameters-cc-value-range">Machine parameters (CC, value range)</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Machine</th>
+<th>Parameters</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="K15" href="#K15">K15</a></td>
+<td>Room</td>
+<td>Low End 61 (0–20), Size 59 (0–1), Diffusion 58 (0–20)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K16" href="#K16">K16</a></td>
+<td>Hall</td>
+<td>Low End 39 (0–20), Size 40 (0–1), Mid 42 (0–20)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K17" href="#K17">K17</a></td>
+<td>Plate</td>
+<td>Low End 69 (0–20), Size 68 (0–1)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K18" href="#K18">K18</a></td>
+<td>Spring</td>
+<td>Low End 64 (0–20), Dwell 63 (0–3), number of springs 62 (0–2)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K19" href="#K19">K19</a></td>
+<td>Swell</td>
+<td>Low End 65 (0–20), Rise 66 (0–22), Mode 67 (0–1)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K20" href="#K20">K20</a></td>
+<td>Bloom</td>
+<td>Low End 31 (0–20), Length 32 (0–17), Feedback 30 (0–17)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K21" href="#K21">K21</a></td>
+<td>Cloud</td>
+<td>Low End 38 (0–20), Diffusion 37 (0–20)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K22" href="#K22">K22</a></td>
+<td>Chorale</td>
+<td>Vowel 33 (0–6), Resonance 34 (0–2)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K23" href="#K23">K23</a></td>
+<td>Shimmer</td>
+<td>Shift 1 25 (0–27), Shift 2 26 (0–28), Amount 27 (0–18), Mode 28 (0–2), Low End 24 (0–20)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K24" href="#K24">K24</a></td>
+<td>Magneto</td>
+<td>Low End 55 (0–20), Diffusion 56 (0–20), Heads 57 (0–2), Spacing 54 (0–1)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K25" href="#K25">K25</a></td>
+<td>Nonlinear</td>
+<td>Low End 44 (0–20), Shape 46 (0–5), Diffusion 45 (0–20), Late Decay 47 (0–17), Late Level 48 (0–18), Mod Speed 43 (0–17)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K26" href="#K26">K26</a></td>
+<td>Reflections</td>
+<td>Low End 52 (0–20), Location Y 50 (0–6), Location X 49 (0–6), Shape 51 (0–2)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="clock-and-dumps">Clock and dumps</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Message</th>
+<th>Function</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="M3" href="#M3">M3</a></td>
+<td>MIDI clock (<code>F8</code>)</td>
+<td>with the preset's MIDI clock parameter on, sets pre-delay; on Magneto and Nonlinear it sets the decay instead. Added in 1.15, per preset from 1.44</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M4" href="#M4">M4</a></td>
+<td>Preset dump (Globals)</td>
+<td>sends one preset or all 300 as SysEx, for another BigSky or a recorder. The format is not documented; it is the preset write of <a href="/bigsky/midi-undocumented/">Undocumented MIDI</a></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the format)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="where-the-unit-differs-from-the-documents">Where the unit differs from the documents</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>What</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="X1" href="#X1">X1</a></td>
+<td>Globals</td>
+<td>a unit on 1.44 or later shows a last Globals item, <code>MIDIST</code>, that the manual does not list. Strymon describes the same item for the TimeLine and Mobius as sending the preset's parameter CCs out of MIDI OUT (<a href="https://www.strymon.net/using-midi-control-pedals-2/">Strymon: using MIDI</a>); not tried on a BigSky</td>
+<td><span class="t t-measured">measured</span> (seen, 30 Nov 2026); <span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X2" href="#X2">X2</a></td>
+<td>Start, Stop, Continue, Song Position</td>
+<td>not mentioned anywhere; not tried</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a class="rid" id="X3" href="#X3">X3</a></td>
+<td>Default channel</td>
+<td>not given in the manual; 1 according to Strymon's MIDI articles</td>
+<td><span class="t t-reported">reported</span> (<a href="https://www.strymon.net/using-midi-control-pedals-2/">Strymon: using MIDI</a>)</td>
+</tr>
+</tbody>
+</table><h2 id="pages">BigSky pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/bigsky/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><b>Documented MIDI</b></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/bigsky/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/bigsky/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/bigsky/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/bigsky/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/bigsky/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/bigsky/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>20 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

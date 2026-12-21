@@ -1,0 +1,267 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Korg volca bass and volca beats: Undocumented MIDI · jamtronix wiki</title><meta name="description" content="Korg volca bass and volca beats: what the firmware accepts or sends beyond the documents">
+<link rel="canonical" href="https://wiki.jamtronix.com/volca/midi-undocumented/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Korg volca bass and volca beats: Undocumented MIDI", "url": "https://wiki.jamtronix.com/volca/midi-undocumented/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "Korg volca bass and volca beats: what the firmware accepts or sends beyond the documents"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/korg/">Korg</a> › <a href="/volca/">volca bass and volca beats</a> › Undocumented MIDI · last changed 17 Dec 2026 (4b19adc) · <a id="report" data-title="volca bass and volca beats Undocumented MIDI" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/volca/midi-undocumented.md">GitHub</a> · <a href="/volca/midi-undocumented/index.md">Markdown</a> · <a href="#pages">all volca bass and volca beats pages</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="korg-volca-bass-and-volca-beats-undocumented-midi">Korg volca bass and volca beats: undocumented MIDI</h1>
+<h2 id="summary">Summary</h2>
+<p>Korg's charts for both models mark every Transmitted column ✕ and System Exclusive ✕ / ✕. The firmware of both
+has:</p>
+<ul>
+<li>a <strong>MIDI transmitter</strong> feeding an unpopulated MIDI OUT;</li>
+<li>answers to the <strong>Identity Request</strong> and Korg's <strong>Search Device</strong> request;</li>
+<li>a <strong>pattern librarian</strong> of four SysEx functions: request or load the current pattern, request or load one of
+  the eight memories.</li>
+</ul>
+<p>Everything here is read from the firmware; on the beats the SysEx path was also run in a CPU emulator. Nothing was
+sent to a unit. The two loads are receive-only, so they should work on a stock unit through MIDI IN; every dump
+and reply needs a MIDI OUT fitted.</p>
+<p><code>g</code> below is the unit's MIDI channel minus 1. <code>mm</code> is the model byte: <code>1F</code> volca bass, <code>1E</code> volca beats.</p>
+<h2 id="messages">Messages</h2>
+<h3 id="transmitted">Transmitted</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Message</th>
+<th>When</th>
+<th>Model</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="U1" href="#U1">U1</a></td>
+<td><code>F8</code> Timing Clock</td>
+<td>from the internal clock</td>
+<td>both</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U2" href="#U2">U2</a></td>
+<td><code>FA</code> Start, <code>FC</code> Stop</td>
+<td>transport</td>
+<td>both</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U3" href="#U3">U3</a></td>
+<td><code>F2</code> Song Position</td>
+<td>position (beats: behind a flag)</td>
+<td>both</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U4" href="#U4">U4</a></td>
+<td><code>FE</code> Active Sensing</td>
+<td>sent by the application</td>
+<td>both</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U5" href="#U5">U5</a></td>
+<td><code>9g nn 7F</code> Note On, <code>8g nn 00</code> Note Off</td>
+<td>every sequencer step that sounds</td>
+<td>bass</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U6" href="#U6">U6</a></td>
+<td><code>Bg cc vv</code>, cc 40–48</td>
+<td>knob movements</td>
+<td>bass</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U7" href="#U7">U7</a></td>
+<td>SysEx replies and dumps</td>
+<td>below</td>
+<td>both</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>Clock and SysEx share one transmit queue, so a dump captured while the clock runs can have <code>F8</code> or <code>FE</code> bytes
+inside it: strip bytes of <code>F8</code> and above before unpacking.</p>
+<h3 id="sysex">SysEx</h3>
+<p>Header <code>F0 42 3g 00 01 mm</code>. A message whose <code>g</code> is not the unit's own channel is ignored with no reply. After the
+header exactly four function bytes are accepted. (The bass's factory test, once entered by hand, listens for
+<code>F0 42 22 22 03 nn F7</code> instead; see <a href="/volca/menu-map/">Menu map</a>, N4.)</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Message</th>
+<th>Length</th>
+<th>What the unit does</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="U8" href="#U8">U8</a></td>
+<td><code>… 10 F7</code></td>
+<td>8</td>
+<td>sends U10 from the working pattern</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U9" href="#U9">U9</a></td>
+<td><code>… 1C nn F7</code>, nn 0–7</td>
+<td>9</td>
+<td>sends U11 from memory nn</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U10" href="#U10">U10</a></td>
+<td><code>… 40 &lt;data&gt; F7</code></td>
+<td>bass 301, beats 594</td>
+<td>as a load: stops the sequencer when <code>40</code> arrives, writes the bytes into the working pattern as they come, replies U12, then applies the pattern. No memory is written</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U11" href="#U11">U11</a></td>
+<td><code>… 4C nn &lt;data&gt; F7</code></td>
+<td>bass 302, beats 595</td>
+<td>as a load: writes the bytes into memory nn (RAM) as they come, replies U12. The working pattern is not refreshed, even if nn is the selected memory, and playback continues</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U12" href="#U12">U12</a></td>
+<td><code>… 23 F7</code></td>
+<td>8</td>
+<td>reply: data load completed</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U13" href="#U13">U13</a></td>
+<td><code>… 26 F7</code></td>
+<td>8</td>
+<td>reply: data format error. Sent for any other function byte, nn above 7, <code>F7</code> before the last data byte, or a data byte after the last</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U14" href="#U14">U14</a></td>
+<td><code>F0 7E &lt;g or 7F&gt; 06 01 F7</code></td>
+<td>6</td>
+<td>Identity Reply <code>F0 7E 0g 06 02 42 mm 01 00 00 01 00 vv 00 F7</code> (vv = <code>02</code> on bass 1.02, <code>04</code> on beats 1.04)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U15" href="#U15">U15</a></td>
+<td><code>F0 42 50 00 ee F7</code></td>
+<td>6</td>
+<td>Search Device reply <code>F0 42 50 01 0g ee mm 01 00 00 01 00 vv 00 F7</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p><code>&lt;data&gt;</code> is one pattern (bass 256 bytes, beats 512; layouts in <a href="/volca/file-formats/">File formats</a>) in Korg's usual
+7-bit packing: each group of up to seven data bytes is preceded by one byte holding their top bits, bit 0 for the
+first. The last group is short, not padded: 256 bytes become 293, 512 become 586. There is no checksum.</p>
+<p>The function bytes are the ones Korg documents for other products (<code>10</code> / <code>40</code> current pattern, <code>1C</code> / <code>4C</code> one
+pattern: <a href="https://www.korg.com/us/support/download/manual/0/892/4952/">volca fm2 MIDI implementation</a>). The
+status replies (<code>23</code> load completed, <code>26</code> format error) and the 7-bit packing are also in the
+<a href="https://www.korg.com/us/support/download/manual/0/867/4951/">volca sample2 MIDI implementation</a>.</p>
+<h3 id="what-a-load-does-and-does-not-check">What a load does and does not check</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Point</th>
+<th>Behaviour</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="U16" href="#U16">U16</a></td>
+<td>Validation</td>
+<td>none beyond the channel, nn and the byte count. No magic, range or checksum test</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U17" href="#U17">U17</a></td>
+<td>Staging</td>
+<td>none: bytes land as they arrive, so a message cut short leaves a partly written pattern (and gets U13)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U18" href="#U18">U18</a></td>
+<td>Cut before any data</td>
+<td><code>40 F7</code> gets no reply on either model and has already stopped the sequencer; on the beats <code>4C F7</code> and <code>1C F7</code> also get none (bass: not read)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U19" href="#U19">U19</a></td>
+<td>Other status bytes inside a message</td>
+<td>real-time bytes pass through; any other status byte below <code>F0</code> ends the message silently</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U20" href="#U20">U20</a></td>
+<td><code>40</code> while the sequencer is started again during the transfer</td>
+<td>U12 is sent and the bytes are stored, but the derived state (active steps, flags, group) is not refreshed</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U21" href="#U21">U21</a></td>
+<td>Persistence</td>
+<td>memories are written to flash only in the power-off sequence. At the next power-on a stored pattern is accepted only with correct framing; otherwise that memory returns to its previous contents or the factory pattern</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U22" href="#U22">U22</a></td>
+<td>A <code>10</code> dump</td>
+<td>carries a few fields as they were at the last select, write or load, not as currently edited (bass: VCO group and active steps; beats: flags, stored PCM speeds, active steps)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>There is no message for the global settings, and no "all data" message.</p>
+<h2 id="how-it-was-found">How it was found</h2>
+<p>The receive state machine of each image was read in full, from the header match (<code>42</code> then <code>50</code> or <code>3g</code>; <code>7E …
+06 01</code>) to the <code>F7</code> dispatch that builds each reply, and the transmit side from the queue routine and each status
+byte it is called with. For the pattern functions two readers worked independently, one from the sequencer's
+reads and one from the edit, save and load writes, and a third re-read every claim in a fresh disassembly. On the
+beats the receive and reply routines were also run in a CPU emulator with crafted messages (peripherals as plain
+memory, no interrupts).</p>
+<p>Pitfall worth knowing: the update stream has "fill" packets (see <a href="/volca/boot-and-firmware/">Boot and firmware</a>). A
+decoder that skips them produces a bass image that is correct only below <code>0xB800</code>.</p>
+<h2 id="open-questions">Open questions</h2>
+<ul>
+<li>Whether a stock unit acts on U10 / U11 as the code reads, including at full MIDI speed (the receiver takes one
+  byte per main-loop pass from a 256-byte ring).</li>
+<li>Byte-exact dumps from a unit with the MIDI OUT fitted, stopped and playing.</li>
+<li>What the beats sends besides clock and transport. A single read of its image found a Note On per trigger and
+  CCs from the level and PCM-speed knobs; that read was not re-checked. Notes are also reported in the comments of
+  a <a href="http://blog.utopianlabs.com/2013/09/korg-volca-beats-midi-out/">MIDI OUT modification write-up</a>.</li>
+<li>A Gearspace thread (<a href="https://gearspace.com/threads/volca-sample-firmware-hack.1232112/">Volca (sample) firmware hack?</a>)
+  is reported to say that the fm, sample, kick and beats have undocumented SysEx pattern dumps needing a MIDI OUT
+  modification. (<span class="t t-reported">reported</span>; known here from search excerpts only, the thread itself was not read)</li>
+</ul><h2 id="pages">volca bass and volca beats pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/volca/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/volca/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>16 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><b>Undocumented MIDI</b></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/volca/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>16 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/volca/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/volca/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>16 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/volca/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/volca/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/volca/volca-fm/">Korg volca fm (original)</a></td><td>a page of its own</td><td>20 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

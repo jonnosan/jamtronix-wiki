@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SR18: the factory sound ROM · jamtronix wiki</title><meta name="description" content="SR18: the factory sound ROM">
+<title>Alesis SR18: SR18: the factory sound ROM · jamtronix wiki</title><meta name="description" content="Alesis SR18: a page of its own">
 <link rel="canonical" href="https://wiki.jamtronix.com/sr18/sound-rom/"><style>
 :root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
 @media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
@@ -13,15 +13,15 @@ th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{back
 .t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
 .rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
 #toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
-.hide{display:none}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "SR18: the factory sound ROM", "url": "https://wiki.jamtronix.com/sr18/sound-rom/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-21", "description": "SR18: the factory sound ROM"}</script></head><body>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Alesis SR18: SR18: the factory sound ROM", "url": "https://wiki.jamtronix.com/sr18/sound-rom/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-21", "description": "Alesis SR18: a page of its own"}</script></head><body>
 <header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<main data-pagefind-body><p class="meta"><a href="/sr18/">SR18</a> › SR18: the factory sound ROM · last changed 21 Dec 2026 (dd6c09e) · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/sr18/sound-rom.md">GitHub</a></p><h1 id="sr18-the-factory-sound-rom">SR18: the factory sound ROM</h1>
+<main data-pagefind-body><p class="meta"><a href="/makers/alesis/">Alesis</a> › <a href="/sr18/">SR18</a> › SR18: the factory sound ROM · last changed 21 Dec 2026 (dd6c09e) · <a id="report" data-title="SR18 SR18: the factory sound ROM" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/sr18/sound-rom.md">GitHub</a> · <a href="/sr18/sound-rom/index.md">Markdown</a> · <a href="#pages">all SR18 pages</a></p><h1 id="sr18-the-factory-sound-rom">SR18: the factory sound ROM</h1>
 <p>The factory sounds live in the upper banks of the same banked parallel NOR as the boot loader and app
-(<a href="/sr18/#boot-and-firmware">Boot and firmware</a>, D1–D2): <strong>32 MB in 32 × 1 MB banks</strong>, mapped into the Blackfin
+(<a href="/sr18/boot-and-firmware/">Boot and firmware</a>, D1–D2): <strong>32 MB in 32 × 1 MB banks</strong>, mapped into the Blackfin
 async bank at <code>0x20000000</code> in a 1 MB window, with the visible bank chosen by a latch at <code>0x20100000</code>. All of the
 layout below was read with the unofficial monitor's <strong>peek</strong> (<a href="/sr18/firmware-v2.07/">SR-18 / XR20 &quot;V2.07&quot;: an unofficial firmware with a SysEx monitor</a>) and
 cross-checked against the firmware's own loader (<code>tables/tbl.c</code>). It is our own reverse engineering — not a service
@@ -197,7 +197,7 @@ to samples by this ID.</p>
 <tr>
 <td><a class="rid" id="X3" href="#X3">X3</a></td>
 <td><strong>Program</strong> (<code>AUX/BAS/DRM PGMS</code>)</td>
-<td>a 504-byte body: header (<code>MonoPoly</code>, <code>MidiPgmNumber</code>, <code>PercSynth</code>, <code>NPads</code>≤24) then 20-byte pads; a pad holds an 8-byte sound (multisample) name at offset +2 plus mix/amp/filter params (the same fields the <code>PROGRAM_*</code> control-batch SysEx sets, <a href="/sr18/#midi-undocumented">Undocumented MIDI</a>)</td>
+<td>a 504-byte body: header (<code>MonoPoly</code>, <code>MidiPgmNumber</code>, <code>PercSynth</code>, <code>NPads</code>≤24) then 20-byte pads; a pad holds an 8-byte sound (multisample) name at offset +2 plus mix/amp/filter params (the same fields the <code>PROGRAM_*</code> control-batch SysEx sets, <a href="/sr18/midi-undocumented/">Undocumented MIDI</a>)</td>
 </tr>
 </tbody>
 </table>
@@ -294,7 +294,7 @@ the dump]. Fine tune is limited to ±3600, cents by its use [inferred].</p>
   is and other keys transpose it; with 0 the voice never computes that, and every key plays the sample at its own
   pitch.</li>
 <li><strong>Envelope:</strong> with 1 the pad's attack, decay and release apply as a full envelope; with 0 it is the drum
-  envelope, one-shot unless DECAY is 0 (<a href="/sr18/#file-formats">File formats</a>).</li>
+  envelope, one-shot unless DECAY is 0 (<a href="/sr18/file-formats/">File formats</a>).</li>
 <li><strong>Where it can be picked:</strong> the firmware sorts the sound table by the flag and the Drum Set page offers the
   flag-0 sounds on the drum and perc layers and the flag-1 sounds on the bass. Programs name their sounds, so the
   order never breaks a kit.</li>
@@ -334,8 +334,8 @@ one of those sounds plays the earlier bank's sample unless that sector is first 
 RAM (<code>tables/cache.c</code>), so a sound-ROM write is invisible to playback until the cache is refilled — by
 <strong>reselecting the kit or power-cycling</strong>. Verified: a full-scale tone written to a current-kit sample, confirmed on
 the NOR by readback, was silent on every pad until a reload; the cached original kept playing [measured 19 Dec
-2026]. So a custom-sample install is: write the sample(s), then reload (kit/pattern reselect, or a power cycle).</p></main>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 892c0f5</footer>
+2026]. So a custom-sample install is: write the sample(s), then reload (kit/pattern reselect, or a power cycle).</p><h2 id="pages">SR18 pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/sr18/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>21 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/sr18/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>21 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/sr18/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>21 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/sr18/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>21 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/sr18/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>21 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/sr18/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>21 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/sr18/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>21 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/sr18/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/sr18/firmware-v2.07/">SR-18 / XR20 &quot;V2.07&quot;: an unofficial firmware with a SysEx monitor</a></td><td>a page of its own</td><td>21 Dec 2026</td></tr><tr><td><a class="rid" id="page-P10" href="#page-P10">P10</a></td><td><b>SR18: the factory sound ROM</b></td><td>a page of its own</td><td>21 Dec 2026</td></tr></tbody></table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 79f0298</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
 f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
