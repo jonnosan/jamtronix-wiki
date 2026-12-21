@@ -1,5 +1,10 @@
 # Contributing
 
+Everything here lives in one GitHub repository:
+**[jonnosan/jtx-undocumented-midi-details](https://github.com/jonnosan/jtx-undocumented-midi-details)**. Send pull
+requests there, and open [issues](https://github.com/jonnosan/jtx-undocumented-midi-details/issues) there; the
+[website](https://wiki.jamtronix.com) is built from it, so a change merged there shows up on the site.
+
 Pull requests are welcome for:
 
 | ID | Kind | What it is |
@@ -8,7 +13,7 @@ Pull requests are welcome for:
 | W2 | **Additions** | new findings for a device that is here: another firmware version, an undocumented message, a memory map, more of its menu map |
 | W3 | **Corrections** | a fact here that is wrong, with the evidence that shows it |
 
-An issue is fine too, if you'd rather report something and leave the writing to us.
+An [issue](https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new) is fine too, if you'd rather report something and leave the writing to us.
 
 ## What a pull request needs
 
