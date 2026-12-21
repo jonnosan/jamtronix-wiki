@@ -1,0 +1,1310 @@
+{
+ "device": "minibrute-2s",
+ "home": [
+  "stopped.pads"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "Display",
+   "What it does": "four characters of 14 segments and a dot, left of TEMPO. Rests on the tempo; see D1 to D25",
+   "Remote": "all segments on or off only (N9)",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C2",
+   "Control": "TEMPO",
+   "What it does": "(Tempo/Value) tempo; with SHIFT swing; with a button held, that button's list",
+   "Remote": "none for tempo in this map; MIDI clock",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C3",
+   "Control": "TAP",
+   "What it does": "tap tempo, only with SYNC at INT",
+   "Remote": "none",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C4",
+   "Control": "SYNC",
+   "What it does": "on release: next clock source, INT, USB, MIDI, CLK; with SHIFT the metronome",
+   "Remote": "none",
+   "Tag": "documented; code (acts on release, and only when stopped)"
+  },
+  {
+   "ID": "C5",
+   "Control": "PADS 1 to 13",
+   "What it does": "notes C to C; steps 1 to 13 in Step mode; pattern numbers with LOAD, SAVE, COPY, PASTE, ERASE, CHAIN",
+   "Remote": "notes, on the MIDI input channel",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C6",
+   "Control": "PADS 14, 15",
+   "What it does": "octave down, octave up, both together = centre; steps 14 and 15 in Step mode",
+   "Remote": "none",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C7",
+   "Control": "PAD 16",
+   "What it does": "hold = Transpose; step 16 in Step mode",
+   "Remote": "notes on the transpose channel",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C8",
+   "Control": "STEP ENCODERS 1 to 16",
+   "What it does": "value of that step on the selected track; with SHIFT its second value. **The first click only shows the value**",
+   "Remote": "none per step",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C9",
+   "Control": "ARP ON",
+   "What it does": "arpeggiator; in Step mode the Looper; with SHIFT Hold",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C10",
+   "Control": "LOAD, CHAIN",
+   "What it does": "pattern choice; chain. SHIFT+LOAD: Instant Change on or off",
+   "Remote": "setting 0x23 for Instant Change",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C11",
+   "Control": "SAVE, COPY, PASTE, ERASE",
+   "What it does": "hold with a pad, a page or a track. SHIFT+SAVE: revert",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C12",
+   "Control": "PITCH, GATE, VELO, PRESS",
+   "What it does": "select the track that pads, encoders and pages work on; with SHIFT mute it",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C13",
+   "Control": "REC, STOP, PLAY",
+   "What it does": "transport; PLAY is also pause. SHIFT+REC: Real time; SHIFT+PLAY: restart",
+   "Remote": "STOP: see M27; the others only as a MIDI clock follower",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C14",
+   "Control": "LAST STEP",
+   "What it does": "hold with a pad or page: pattern length. With SHIFT: Page Follow",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C15",
+   "Control": "16, 32, 48, 64",
+   "What it does": "page: steps 1–16, 17–32, 33–48, 49–64. With SHIFT: lengthen and copy",
+   "Remote": "none",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "stopped.pads": {
+   "ID": "S1",
+   "State": "`stopped.pads`",
+   "You see": "tempo; REC and PLAY dark",
+   "Path": "(home)",
+   "Set here": "sound the pads; step values; tempo",
+   "Tag": "documented; code"
+  },
+  "stopped.step": {
+   "ID": "S2",
+   "State": "`stopped.step`",
+   "You see": "REC red; pads show the steps of the page in view",
+   "Path": "REC",
+   "Set here": "steps on and off; step values; turning an encoder on the Pitch track sounds the note",
+   "Tag": "documented"
+  },
+  "playing.pads": {
+   "ID": "S3",
+   "State": "`playing.pads`",
+   "You see": "PLAY steady",
+   "Path": "PLAY",
+   "Set here": "pads play over the pattern: the Pitch track is silent while one is held",
+   "Tag": "documented"
+  },
+  "playing.step": {
+   "ID": "S4",
+   "State": "`playing.step`",
+   "You see": "PLAY steady, REC red; a purple light runs along the pads",
+   "Path": "REC, PLAY",
+   "Set here": "the same as `stopped.step`, while it plays; no note on turning an encoder",
+   "Tag": "documented"
+  },
+  "playing.real-time": {
+   "ID": "S5",
+   "State": "`playing.real-time`",
+   "You see": "PLAY steady, REC blue",
+   "Path": "SHIFT+REC",
+   "Set here": "pads are recorded, quantised to the time division",
+   "Tag": "documented; code"
+  },
+  "paused.pads": {
+   "ID": "S6",
+   "State": "`paused.pads`",
+   "You see": "PLAY blinks slowly",
+   "Path": "PLAY, PLAY",
+   "Set here": "as stopped, but PLAY goes on from here",
+   "Tag": "documented; code"
+  },
+  "paused.step": {
+   "ID": "S7",
+   "State": "`paused.step`",
+   "You see": "PLAY blinks slowly, REC red, purple on the step where it stands",
+   "Path": "REC, PLAY, PLAY",
+   "Set here": "as `stopped.step`",
+   "Tag": "documented; code"
+  },
+  "waiting.pads": {
+   "ID": "S8",
+   "State": "`waiting.pads`",
+   "You see": "**PLAY blinks fast**; SYNC LED at USB, MIDI or CLK",
+   "Path": "SYNC, PLAY",
+   "Set here": "nothing plays until a clock arrives. One place in the manual says the unit then runs on its own clock; two others and the code say it waits",
+   "Tag": "documented; code"
+  },
+  "waiting.step": {
+   "ID": "S9",
+   "State": "`waiting.step`",
+   "You see": "the same, REC red",
+   "Path": "SYNC, REC, PLAY",
+   "Set here": "steps",
+   "Tag": "code"
+  },
+  "waiting.real-time": {
+   "ID": "S10",
+   "State": "`waiting.real-time`",
+   "You see": "the same, REC blue",
+   "Path": "SYNC, SHIFT+REC",
+   "Set here": "nothing is recorded yet",
+   "Tag": "code"
+  },
+  "hold.shift": {
+   "ID": "S11",
+   "State": "`hold.shift`",
+   "You see": "LOAD, LAST STEP and SYNC show L5; pads show direction, time division and scale",
+   "Path": "SHIFT (hold)",
+   "Set here": "pads 1–4 direction, 5–8 time division, 9–16 scale, all for the selected track; TEMPO swing",
+   "Tag": "documented; code"
+  },
+  "hold.root": {
+   "ID": "S12",
+   "State": "`hold.root`",
+   "You see": "`C` to `B` once TEMPO is turned",
+   "Path": "SHIFT (hold), PAD 9 (hold)",
+   "Set here": "root note. Any scale pad will do (the manual's text and the code; its chart names only pad 16). **The pad also selects its scale**",
+   "Tag": "documented; code"
+  },
+  "hold.user-scale": {
+   "ID": "S13",
+   "State": "`hold.user-scale`",
+   "You see": "pads 1–12 lit = notes in the User scale; pad 1 always lit",
+   "Path": "SHIFT (hold), PAD 16 (hold)",
+   "Set here": "pads 2–12 switch a note on or off; SHIFT may be let go",
+   "Tag": "documented; code"
+  },
+  "hold.transpose": {
+   "ID": "S14",
+   "State": "`hold.transpose`",
+   "You see": "the pad of the present transposition is lit",
+   "Path": "PAD 16 (hold)",
+   "Set here": "pads 1–13 transpose the pattern, 14 and 15 by octaves, both = centre",
+   "Tag": "documented"
+  },
+  "hold.last-step": {
+   "ID": "S15",
+   "State": "`hold.last-step`",
+   "You see": "the pad of the last step is blue",
+   "Path": "LAST STEP (hold)",
+   "Set here": "a pad: last step within the page in view; a page button: length to the end of that page",
+   "Tag": "documented"
+  },
+  "hold.load": {
+   "ID": "S16",
+   "State": "`hold.load`",
+   "You see": "`BnkA` to `BnkD`; pads as L9",
+   "Path": "LOAD (hold)",
+   "Set here": "TEMPO: bank; a pad loads. **The bank alone loads nothing**, and goes back to the loaded one when LOAD is let go",
+   "Tag": "documented; code"
+  },
+  "hold.save": {
+   "ID": "S17",
+   "State": "`hold.save`",
+   "You see": "pads as L10",
+   "Path": "SAVE (hold)",
+   "Set here": "a pad saves that pattern **onto itself**; the pad can be any of the 16 in memory",
+   "Tag": "documented; code"
+  },
+  "hold.copy": {
+   "ID": "S18",
+   "State": "`hold.copy`",
+   "You see": "pads: patterns, or steps in Step mode",
+   "Path": "COPY (hold)",
+   "Set here": "a pad: that pattern (edits included), or steps in Step mode; a page button: that page",
+   "Tag": "documented; code"
+  },
+  "hold.paste": {
+   "ID": "S19",
+   "State": "`hold.paste`",
+   "You see": "the same",
+   "Path": "PASTE (hold)",
+   "Set here": "where to; TEMPO: another bank, with REC dark only",
+   "Tag": "documented; code"
+  },
+  "hold.erase": {
+   "ID": "S20",
+   "State": "`hold.erase`",
+   "You see": "the same",
+   "Path": "ERASE (hold)",
+   "Set here": "what to erase, see H1 to H3; TEMPO: another bank, with REC dark only",
+   "Tag": "documented; code"
+  },
+  "hold.chain": {
+   "ID": "S21",
+   "State": "`hold.chain`",
+   "You see": "the pads flash in the order of the present chain",
+   "Path": "CHAIN (hold)",
+   "Set here": "pads, in order, up to 16: a new chain of patterns of the loaded bank",
+   "Tag": "documented"
+  },
+  "hold.sync": {
+   "ID": "S22",
+   "State": "`hold.sync`",
+   "You see": "nothing until TEMPO is turned",
+   "Path": "SYNC (hold)",
+   "Set here": "analogue clock type, for input and output",
+   "Tag": "documented; code"
+  },
+  "hold.arp": {
+   "ID": "S23",
+   "State": "`hold.arp`",
+   "You see": "nothing until TEMPO is turned; the arpeggiator comes on if it was off",
+   "Path": "ARP ON (hold)",
+   "Set here": "arpeggiator mode",
+   "Tag": "documented; code"
+  },
+  "hold.velo": {
+   "ID": "S24",
+   "State": "`hold.velo`",
+   "You see": "the track type",
+   "Path": "VELO (hold)",
+   "Set here": "type of track 3; also selects track 3",
+   "Tag": "documented; code"
+  },
+  "hold.press": {
+   "ID": "S25",
+   "State": "`hold.press`",
+   "You see": "the track type",
+   "Path": "PRESS (hold)",
+   "Set here": "type of track 4; also selects track 4",
+   "Tag": "documented; code"
+  },
+  "hold.demo-list": {
+   "ID": "S26",
+   "State": "`hold.demo-list`",
+   "You see": "still `BnkA` to `BnkD`; a demo name once TEMPO is turned",
+   "Path": "LOAD x3 and hold",
+   "Set here": "a hidden list of demo patterns; pressing SHIFT, LOAD still held, writes the one shown into the pattern in memory",
+   "Tag": "code"
+  },
+  "layer.arp": {
+   "ID": "S27",
+   "State": "`layer.arp`",
+   "You see": "ARP ON steady",
+   "Path": "ARP ON",
+   "Set here": "held pads or MIDI notes play as an arpeggio, if the sequencer runs or not",
+   "Tag": "documented"
+  },
+  "layer.arp-hold": {
+   "ID": "S28",
+   "State": "`layer.arp-hold`",
+   "You see": "ARP ON blinks",
+   "Path": "SHIFT+ARP ON",
+   "Set here": "the arpeggio goes on when the pads are let go",
+   "Tag": "documented"
+  },
+  "layer.looper": {
+   "ID": "S29",
+   "State": "`layer.looper`",
+   "You see": "ARP ON steady, REC red",
+   "Path": "REC, ARP ON",
+   "Set here": "while playing: hold two or more pads to loop the steps between them",
+   "Tag": "documented"
+  },
+  "layer.chain": {
+   "ID": "S30",
+   "State": "`layer.chain`",
+   "You see": "CHAIN lit; at each change the new pattern blinks in the display",
+   "Path": "CHAIN+PAD",
+   "Set here": "PLAY plays the chain",
+   "Tag": "documented; code"
+  },
+  "locked.transfer": {
+   "ID": "S31",
+   "State": "`locked.transfer`",
+   "You see": "`Load`, all LEDs dark, no button works",
+   "Path": "unknown",
+   "Set here": "nothing; it ends by itself",
+   "Tag": "code"
+  },
+  "locked.frozen": {
+   "ID": "S32",
+   "State": "`locked.frozen`",
+   "You see": "display and LEDs stay as they were; no button, pad or encoder works",
+   "Path": "unknown",
+   "Set here": "nothing",
+   "Tag": "code"
+  },
+  "locked.factory": {
+   "ID": "S33",
+   "State": "`locked.factory`",
+   "You see": "all LEDs dark; no button works",
+   "Path": "unknown",
+   "Set here": "a factory test",
+   "Tag": "code"
+  },
+  "power-on.version": {
+   "ID": "S34",
+   "State": "`power-on.version`",
+   "You see": "`1.0.18`; the LEDs run along the pads",
+   "Path": "power-on: nothing held",
+   "Set here": "nothing",
+   "Tag": "code"
+  },
+  "power-on.reset": {
+   "ID": "S35",
+   "State": "`power-on.reset`",
+   "You see": "`Rst `",
+   "Path": "power-on: SAVE+COPY+PASTE+ERASE",
+   "Set here": "erases everything, H5",
+   "Tag": "code"
+  },
+  "power-on.calibration": {
+   "ID": "S36",
+   "State": "`power-on.calibration`",
+   "You see": "`Calb`",
+   "Path": "power-on: 16+32+48+64",
+   "Set here": "erases the pad calibration, H6",
+   "Tag": "code"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: nothing held",
+   "to": "power-on.version",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "power-on.version"
+   ],
+   "do": "wait",
+   "to": "stopped.pads",
+   "when": "about 1 s",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "stopped.pads",
+    "stopped.step"
+   ],
+   "do": "PLAY",
+   "to": "playing.=",
+   "when": "SYNC at INT, as it always is after power-on",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "stopped.pads",
+    "stopped.step",
+    "paused.pads",
+    "paused.step"
+   ],
+   "do": "PLAY",
+   "to": "waiting.=",
+   "when": "SYNC at USB, MIDI or CLK: press SYNC first, while stopped",
+   "remote": "MIDI Start (FA) on that port does the same",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "waiting.pads",
+    "waiting.step",
+    "waiting.real-time"
+   ],
+   "do": "wait",
+   "to": "playing.=",
+   "when": "the first clock pulse arrives",
+   "remote": "MIDI clock (F8), or MIDI Continue (FB), on the port SYNC is set to",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "playing.pads",
+    "playing.step"
+   ],
+   "do": "PLAY",
+   "to": "paused.=",
+   "when": "",
+   "remote": "MIDI Stop (FC) **pauses**, if SYNC is at that port",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "playing.real-time"
+   ],
+   "do": "PLAY",
+   "to": "paused.pads",
+   "when": "",
+   "remote": "as M6",
+   "tag": "code"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "paused.pads",
+    "paused.step"
+   ],
+   "do": "PLAY",
+   "to": "playing.=",
+   "when": "SYNC at INT; goes on from where it stood",
+   "remote": "MIDI Continue (FB), if SYNC is at that port",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "playing.pads",
+    "playing.step",
+    "paused.pads",
+    "paused.step",
+    "waiting.pads",
+    "waiting.step"
+   ],
+   "do": "STOP",
+   "to": "stopped.=",
+   "when": "back to the first step",
+   "remote": "see M27",
+   "tag": "documented; code (Step stays, see B9)"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "playing.real-time",
+    "waiting.real-time"
+   ],
+   "do": "STOP",
+   "to": "stopped.pads",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "playing.pads",
+    "playing.step",
+    "playing.real-time"
+   ],
+   "do": "SHIFT+PLAY",
+   "to": "same",
+   "when": "starts again from the top at the next step",
+   "remote": "MIDI Start (FA), if SYNC is at that port",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "stopped.pads",
+    "playing.pads",
+    "paused.pads",
+    "waiting.pads"
+   ],
+   "do": "SYNC",
+   "to": "same",
+   "when": "stopped only: next of INT, USB, MIDI, CLK, round and round",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "stopped.pads"
+   ],
+   "do": "REC",
+   "to": "stopped.step",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "playing.pads"
+   ],
+   "do": "REC",
+   "to": "playing.step",
+   "when": "so from Real time press REC twice",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "paused.pads"
+   ],
+   "do": "REC",
+   "to": "paused.step",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M16",
+   "from": [
+    "waiting.pads"
+   ],
+   "do": "REC",
+   "to": "waiting.step",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M17",
+   "from": [
+    "stopped.step"
+   ],
+   "do": "REC",
+   "to": "stopped.pads",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M18",
+   "from": [
+    "playing.step",
+    "playing.real-time"
+   ],
+   "do": "REC",
+   "to": "playing.pads",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M19",
+   "from": [
+    "paused.step"
+   ],
+   "do": "REC",
+   "to": "paused.pads",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M20",
+   "from": [
+    "waiting.step",
+    "waiting.real-time"
+   ],
+   "do": "REC",
+   "to": "waiting.pads",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M21",
+   "from": [
+    "stopped.pads",
+    "stopped.step",
+    "playing.pads",
+    "playing.step",
+    "paused.pads",
+    "paused.step"
+   ],
+   "do": "SHIFT+REC",
+   "to": "playing.real-time",
+   "when": "SYNC at INT, or already playing; starts playback",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M22",
+   "from": [
+    "stopped.pads",
+    "stopped.step",
+    "paused.pads",
+    "paused.step",
+    "waiting.pads",
+    "waiting.step"
+   ],
+   "do": "SHIFT+REC",
+   "to": "waiting.real-time",
+   "when": "SYNC not at INT",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M60",
+   "from": [
+    "stopped.pads",
+    "stopped.step",
+    "waiting.pads",
+    "waiting.step"
+   ],
+   "do": "REC+PLAY",
+   "to": "waiting.real-time",
+   "when": "SYNC not at INT",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M61",
+   "from": [
+    "paused.step"
+   ],
+   "do": "REC+PLAY",
+   "to": "playing.pads",
+   "when": "–",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M23",
+   "from": [
+    "stopped.pads",
+    "stopped.step",
+    "playing.pads",
+    "playing.step"
+   ],
+   "do": "REC+PLAY",
+   "to": "playing.real-time",
+   "when": "SYNC at INT, or already playing (it does not pause)",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M24",
+   "from": [
+    "paused.pads"
+   ],
+   "do": "REC+PLAY",
+   "to": "playing.step",
+   "when": "by the code it does not reach Real time from a pause; the manual makes no exception",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M25",
+   "from": [
+    "power-on.reset",
+    "power-on.calibration"
+   ],
+   "do": "wait",
+   "to": "power-on.version",
+   "when": "when the erasing is done",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M26",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: SAVE+COPY+PASTE+ERASE",
+   "to": "power-on.reset",
+   "when": "no question is asked",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M33",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: 16+32+48+64",
+   "to": "power-on.calibration",
+   "when": "no question is asked",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M27",
+   "from": [
+    "playing.pads",
+    "playing.step",
+    "paused.pads",
+    "paused.step",
+    "waiting.pads",
+    "waiting.step"
+   ],
+   "do": "remote: write the clock type",
+   "to": "stopped.=",
+   "when": "a write to setting 0x20 stops the sequencer whatever SYNC says. **The message writes 1PPS, the factory value**; send the value the unit has",
+   "remote": "`F0 00 20 6B 7F 42 02 00 41 20 01 F7`",
+   "tag": "code"
+  },
+  {
+   "id": "M34",
+   "from": [
+    "playing.real-time",
+    "waiting.real-time"
+   ],
+   "do": "remote: write the clock type",
+   "to": "stopped.pads",
+   "when": "as M27",
+   "remote": "`F0 00 20 6B 7F 42 02 00 41 20 01 F7`",
+   "tag": "code"
+  },
+  {
+   "id": "M28",
+   "from": [
+    "stopped.*",
+    "playing.*",
+    "paused.*",
+    "waiting.*"
+   ],
+   "do": "remote: send or read patterns",
+   "to": "locked.transfer",
+   "when": "stops playback, leaves record mode, see H7",
+   "remote": "any pattern message (commands 0x0B, 0x0C), as the MIDI Control Center sends",
+   "tag": "code"
+  },
+  {
+   "id": "M29",
+   "from": [
+    "locked.transfer"
+   ],
+   "do": "wait",
+   "to": "stopped.pads",
+   "when": "2 s after the last pattern message; loads pattern 1 of the bank last used from the panel",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M30",
+   "from": [
+    "stopped.*",
+    "playing.*",
+    "paused.*",
+    "waiting.*"
+   ],
+   "do": "remote: set the panel lock",
+   "to": "locked.frozen",
+   "when": "the sequencer goes on as it was",
+   "remote": "`F0 00 20 6B 7F 42 02 00 41 7D 01 F7`",
+   "tag": "code"
+  },
+  {
+   "id": "M31",
+   "from": [
+    "locked.frozen"
+   ],
+   "do": "remote: clear the panel lock",
+   "to": "back",
+   "when": "",
+   "remote": "`F0 00 20 6B 7F 42 02 00 41 7D 00 F7`",
+   "tag": "code"
+  },
+  {
+   "id": "M32",
+   "from": [
+    "stopped.*",
+    "playing.*",
+    "paused.*",
+    "waiting.*"
+   ],
+   "do": "remote: factory test",
+   "to": "locked.factory",
+   "when": "see N10",
+   "remote": "not given here as a step, see N10",
+   "tag": "code"
+  },
+  {
+   "id": "M35",
+   "from": [
+    "stopped.*",
+    "playing.*",
+    "paused.*",
+    "waiting.*"
+   ],
+   "do": "SHIFT (hold)",
+   "to": "hold.shift",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M36",
+   "from": [
+    "hold.shift"
+   ],
+   "do": "PAD 9 (hold)",
+   "to": "hold.root",
+   "when": "any of pads 9 to 16",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M37",
+   "from": [
+    "hold.shift"
+   ],
+   "do": "PAD 16 (hold)",
+   "to": "hold.user-scale",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M38",
+   "from": [
+    "stopped.pads",
+    "playing.pads",
+    "paused.pads",
+    "waiting.pads",
+    "playing.real-time"
+   ],
+   "do": "PAD 16 (hold)",
+   "to": "hold.transpose",
+   "when": "not in Step mode",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M39",
+   "from": [
+    "stopped.*",
+    "playing.*",
+    "paused.*",
+    "waiting.*"
+   ],
+   "do": "LAST STEP (hold)",
+   "to": "hold.last-step",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M40",
+   "from": [
+    "stopped.*",
+    "playing.*",
+    "paused.*",
+    "waiting.*"
+   ],
+   "do": "LOAD (hold)",
+   "to": "hold.load",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M41",
+   "from": [
+    "stopped.*",
+    "playing.*",
+    "paused.*",
+    "waiting.*"
+   ],
+   "do": "SAVE (hold)",
+   "to": "hold.save",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M42",
+   "from": [
+    "stopped.*",
+    "playing.*",
+    "paused.*",
+    "waiting.*"
+   ],
+   "do": "COPY (hold)",
+   "to": "hold.copy",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M43",
+   "from": [
+    "stopped.*",
+    "playing.*",
+    "paused.*",
+    "waiting.*"
+   ],
+   "do": "PASTE (hold)",
+   "to": "hold.paste",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M44",
+   "from": [
+    "stopped.*",
+    "playing.pads",
+    "playing.step",
+    "paused.*",
+    "waiting.*"
+   ],
+   "do": "ERASE (hold)",
+   "to": "hold.erase",
+   "when": "in `playing.real-time` holding it erases steps, see B11",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M45",
+   "from": [
+    "stopped.*",
+    "playing.*",
+    "paused.*",
+    "waiting.*"
+   ],
+   "do": "CHAIN (hold)",
+   "to": "hold.chain",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M46",
+   "from": [
+    "stopped.*",
+    "playing.*",
+    "paused.*",
+    "waiting.*"
+   ],
+   "do": "SYNC (hold)",
+   "to": "hold.sync",
+   "when": "letting go after TEMPO was turned does not change the source",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M47",
+   "from": [
+    "stopped.*",
+    "playing.*",
+    "paused.*",
+    "waiting.*"
+   ],
+   "do": "ARP ON (hold)",
+   "to": "hold.arp",
+   "when": "letting go after TEMPO was turned leaves the arpeggiator on",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M48",
+   "from": [
+    "stopped.*",
+    "playing.*",
+    "paused.*",
+    "waiting.*"
+   ],
+   "do": "VELO (hold)",
+   "to": "hold.velo",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M49",
+   "from": [
+    "stopped.*",
+    "playing.*",
+    "paused.*",
+    "waiting.*"
+   ],
+   "do": "PRESS (hold)",
+   "to": "hold.press",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M50",
+   "from": [
+    "stopped.*",
+    "playing.*",
+    "paused.*",
+    "waiting.*"
+   ],
+   "do": "LOAD x3 and hold",
+   "to": "hold.demo-list",
+   "when": "all three within half a second of the first; keep the third down. With `None` showing SHIFT does nothing",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M51",
+   "from": [
+    "hold.demo-list"
+   ],
+   "do": "SHIFT",
+   "to": "same",
+   "when": "LOAD still held: overwrites the pattern in memory, H8",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M52",
+   "from": [
+    "hold.*"
+   ],
+   "do": "let go",
+   "to": "back",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M53",
+   "from": [
+    "stopped.pads",
+    "playing.pads",
+    "playing.real-time",
+    "paused.pads",
+    "waiting.pads"
+   ],
+   "do": "ARP ON",
+   "to": "layer.arp",
+   "when": "the arpeggiator is off",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M54",
+   "from": [
+    "stopped.pads",
+    "playing.pads",
+    "playing.real-time",
+    "paused.pads",
+    "waiting.pads",
+    "layer.arp"
+   ],
+   "do": "SHIFT+ARP ON",
+   "to": "layer.arp-hold",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M55",
+   "from": [
+    "layer.arp-hold"
+   ],
+   "do": "SHIFT+ARP ON",
+   "to": "layer.arp",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M56",
+   "from": [
+    "stopped.step",
+    "playing.step",
+    "paused.step",
+    "waiting.step"
+   ],
+   "do": "ARP ON",
+   "to": "layer.looper",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M57",
+   "from": [
+    "layer.arp",
+    "layer.arp-hold",
+    "layer.looper"
+   ],
+   "do": "ARP ON",
+   "to": "back",
+   "when": "goes off when you let go; **Hold is remembered** for the next time",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M58",
+   "from": [
+    "stopped.*",
+    "playing.*",
+    "paused.*",
+    "waiting.*"
+   ],
+   "do": "CHAIN+PAD",
+   "to": "layer.chain",
+   "when": "one pad for each pattern, in order",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M62",
+   "from": [
+    "stopped.*",
+    "playing.*",
+    "paused.*",
+    "waiting.*"
+   ],
+   "do": "CHAIN",
+   "to": "layer.chain",
+   "when": "pressed and let go alone: the last chain comes on again, also after power-off",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M59",
+   "from": [
+    "layer.chain"
+   ],
+   "do": "CHAIN",
+   "to": "back",
+   "when": "LOAD with a pad ends the chain too",
+   "remote": "none",
+   "tag": "documented; code"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "H1",
+   "Where": "ERASE with a pad, REC dark",
+   "What happens": "erases that pattern **from the flash at once**. Reverting can't bring it back. The pad counts in the bank TEMPO chose, not only the loaded one",
+   "Tag": "documented (erases); code (at once)"
+  },
+  {
+   "ID": "H2",
+   "Where": "ERASE with a page or track button, or with a pad in Step mode",
+   "What happens": "erases in memory only; SHIFT+SAVE brings the saved pattern back",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "H3",
+   "Where": "ERASE held while REC is blue",
+   "What happens": "erases the steps passing by, whatever else you press",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "H4",
+   "Where": "LOAD with a pad of **another bank**",
+   "What happens": "replaces all 16 patterns in memory: every unsaved (purple) pattern of the old bank is lost. Within a bank, edits are kept",
+   "Tag": "documented"
+  },
+  {
+   "ID": "H5",
+   "Where": "`power-on.reset`, M26",
+   "What happens": "erases **all 64 patterns**, the chain and the settings, with no question. The settings go to their defaults; the patterns stay empty, the factory ones are not put back",
+   "Tag": "code"
+  },
+  {
+   "ID": "H6",
+   "Where": "`power-on.calibration`, M33",
+   "What happens": "erases the pad calibration (and the wheel and strip calibration of a MiniBrute 2); pads fall back to one common threshold. No way to calibrate from the panel is known; by SysEx there is one (Q4)",
+   "Tag": "code"
+  },
+  {
+   "ID": "H7",
+   "Where": "M28",
+   "What happens": "even reading patterns by MIDI changes what is stored: when the transfer ends, edited patterns of the loaded bank are **saved over the old ones**, except the one you are on, whose unsaved edits are lost. Save or revert first",
+   "Tag": "code"
+  },
+  {
+   "ID": "H8",
+   "Where": "M51",
+   "What happens": "overwrites the pattern in memory; not saved until you save it, so SHIFT+SAVE undoes it",
+   "Tag": "code"
+  },
+  {
+   "ID": "H9",
+   "Where": "Track type of VELO or PRESS",
+   "What happens": "steps of each type are kept only until another pattern is loaded; saving keeps the type last chosen",
+   "Tag": "documented"
+  },
+  {
+   "ID": "H10",
+   "Where": "PASTE with a pad, REC dark",
+   "What happens": "writes the target pattern to the flash at once",
+   "Tag": "code"
+  },
+  {
+   "ID": "H11",
+   "Where": "M32",
+   "What happens": "the CV outputs stay off and the test goes on until the unit is switched off; the panel lock alone can be cleared (M31); see N10",
+   "Tag": "code"
+  },
+  {
+   "ID": "H12",
+   "Where": "SysEx sweeps",
+   "What happens": "the factory command 0x02 with page 0x0F **erases pattern D-01**, as a test of the flash; 0x06 and 0x04 write calibration or the USB serial text to the flash (0x08 changes the calibration until power-off). Don't try unknown commands on a unit you care about",
+   "Tag": "code"
+  },
+  {
+   "ID": "H13",
+   "Where": "the update marker message, or SysEx command 0x26",
+   "What happens": "F0 5A 57 6E 28 3C 4E 44 F7, and command 0x26 of the settings protocol: each erases a page of the program flash and writes a marker there; the next power-on then probably starts the firmware updater. **Don't send**",
+   "Tag": "code; inferred (the updater)"
+  }
+ ],
+ "traps": [
+  {
+   "ID": "X1",
+   "Trap": "`locked.transfer`",
+   "Why": "the panel is dead while a transfer runs",
+   "Can a script get in": "yes, M28",
+   "Way out": "stop sending and wait 2 s. What happens to unsaved edits: H7",
+   "Tag": "code"
+  },
+  {
+   "ID": "X2",
+   "Trap": "SYNC at INT or CLK",
+   "Why": "Start, Stop, Continue and clock are ignored; it is like this after every power-on",
+   "Can a script get in": "it always starts there",
+   "Way out": "a hand on SYNC; M27 still stops playback",
+   "Tag": "code"
+  },
+  {
+   "ID": "X3",
+   "Trap": "`locked.factory`",
+   "Why": "the test ends only at power-off",
+   "Can a script get in": "yes, M32",
+   "Way out": "power off and on. By the code M31 gives the buttons back meanwhile, still sent as CCs",
+   "Tag": "code"
+  }
+ ]
+}

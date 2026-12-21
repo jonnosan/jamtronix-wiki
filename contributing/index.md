@@ -1,0 +1,64 @@
+# Contributing
+
+Pull requests are welcome for:
+
+| ID | Kind | What it is |
+|---|---|---|
+| W1 | **A new device** | a folder for a device that isn't here yet, laid out like [`TEMPLATE/`](TEMPLATE/) |
+| W2 | **Additions** | new findings for a device that is here: another firmware version, an undocumented message, a memory map, more of its menu map |
+| W3 | **Corrections** | a fact here that is wrong, with the evidence that shows it |
+
+An issue is fine too, if you'd rather report something and leave the writing to us.
+
+## What a pull request needs
+
+| ID | Item | Detail |
+|---|---|---|
+| N1 | **The template's shape** | a new device folder has the template's files, with the template's headings in its order, a `menu-map.md` included. A row for it in the top-level README's device table and menu-map table |
+| N2 | **A provenance tag on every fact** | documented / code / measured / reported / inferred, as defined in the [README](README.md#provenance). A folder of documented facts only is a fine start; tag what you have and leave the rest as open questions |
+| N3 | **Measured means tried on a real unit** | give the date on the fact (`measured 3 Jan 2027`), and say in the device's README which firmware version the unit reported and what was tried on it (rows I3 and I4). Put the exact bytes sent and the reply seen in the page's message tables |
+| N4 | **Code means read from an image you can name** | the device README's I3 row names the build, and `sources.md` gives its size and SHA-256 so others can check their copy. Addresses are for that build |
+| N5 | **Reported means linked** | every mention of someone else's work links straight to it (repo, article, forum post), on every page where it comes up, not only in `sources.md` |
+| N6 | **Sources** | each document you used, with its version and where to get it; each firmware build you read, by version, size and SHA-256 |
+| N7 | **IDs** | every table starts with an ID column (`F1`, `M2`…), unique within its file |
+| N8 | **Current understanding only** | write what is true now. When you correct something, rewrite the fact in place: no "previously", "corrected" or change notes in the text (git keeps the history) |
+| N9 | **The checks pass** | `python3 check.py` ends `check: ok`, and `python3 menumap.py check DEVICE` passes for each folder you touched |
+
+## What can't be accepted
+
+| ID | Never | Why |
+|---|---|---|
+| X1 | firmware images, decoded images, memory dumps, factory samples or presets, SysEx dumps | they are the maker's (or the owner's) to share, not ours. Give the version, size and SHA-256 instead, and a link only when the maker published the file. `check.py` refuses binaries |
+| X2 | text copied from a manual or datasheet | restate the facts in your own tables and words; a quoted phrase is still a copy |
+| X3 | anything identifying a unit or a person: serial numbers, photos of labels, the name of whoever shared a dump | describe a community dump's origin generically ("an owner's dump, shared in an owners' forum") |
+| X4 | plans and wishlists | findings only; open questions go in each page's "Open questions" |
+
+## AI-assisted work
+
+Welcome; this repo's own pages are written by Claude, directed by a person. Say so in the pull request if a model
+helped, and stand behind every tag: a fact tagged `measured` must have been tried on a real unit, whoever wrote it up.
+
+## Credit
+
+Contributors are listed in the top-level [README](README.md#contributors), and in the `sources.md` of each device
+they worked on, by GitHub handle with a link to their profile. Say in the pull request if you'd rather not be
+listed.
+
+## License
+
+Everything here is [CC0 1.0](LICENSE). By opening a pull request you agree that your contribution is released under
+CC0 as well.
+
+## Checklist
+
+Copy into the pull request description:
+
+```
+- [ ] Device(s):
+- [ ] Firmware version(s) studied, and how (image read / unit tried / documents only):
+- [ ] Every fact has a provenance tag; every "measured" fact has a date
+- [ ] No firmware, dumps, presets, samples or manual text added
+- [ ] python3 check.py ends "check: ok"; python3 menumap.py check DEVICE passes
+- [ ] A model helped write this: yes / no
+- [ ] Credit me as (GitHub handle), or: don't list me
+```

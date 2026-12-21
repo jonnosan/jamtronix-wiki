@@ -1,0 +1,1540 @@
+{
+ "device": "kp3plus",
+ "home": [
+  "play.program"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "PROGRAM/BPM (knob)",
+   "What it does": "turned: program, tempo, or the value of a menu page. Pressed: swaps program and BPM, or goes one level deeper in a menu",
+   "Remote": "program: bank select + program change (`Bn 00`, `Bn 20`, `Cn`). Menu use: none",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C2",
+   "Control": "SHIFT",
+   "What it does": "held: second functions. Pressed while lit: leaves the menu or page, unsaved changes are dropped",
+   "Remote": "none",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C3",
+   "Control": "WRITE",
+   "What it does": "stores to a program memory, or stores the settings of a menu",
+   "Remote": "none",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C4",
+   "Control": "TAP/RANGE",
+   "What it does": "tempo by tapping, which also shows the BPM; in a menu, when lit, one level back. SHIFT+TAP/RANGE (ALIGN): sets the start of the bar",
+   "Remote": "none",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C5",
+   "Control": "AUTO BPM",
+   "What it does": "tempo detection on and off",
+   "Remote": "none",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C6",
+   "Control": "PROGRAM MEMORY 1–8",
+   "What it does": "recall a memory. With SHIFT: CARD, LOAD, SAVE, MIDI FILTER, MESSAGE, PAD LED, USB, EXT.CTRL",
+   "Remote": "none",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C7",
+   "Control": "SAMPLE BANK A–D",
+   "What it does": "play or stop a sample. With SHIFT (LOOP EDIT): its settings",
+   "Remote": "notes 36, 37, 38, 39",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C8",
+   "Control": "SAMPLING",
+   "What it does": "gets ready to sample the input. With SHIFT (RESAMPLING): the KP3+'s own output",
+   "Remote": "none",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C9",
+   "Control": "HOLD",
+   "What it does": "keeps the effect on after the finger is lifted",
+   "Remote": "CC 95",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C10",
+   "Control": "PAD MOTION",
+   "What it does": "records and plays a finger movement, also with SHIFT (REVERSE)",
+   "Remote": "none",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C11",
+   "Control": "MUTE",
+   "What it does": "mutes the input while held",
+   "Remote": "none",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C12",
+   "Control": "Touch pad",
+   "What it does": "X, Y and touch; sample levels and menus' text",
+   "Remote": "CC 12, 13 and 92",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C13",
+   "Control": "FX DEPTH, LEVEL",
+   "What it does": "effect balance; level of the samples. SHIFT+LEVEL (FX RELEASE): how long the effect rings on",
+   "Remote": "CC 94; CC 93",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C14",
+   "Control": "INPUT SELECT, INPUT VOLUME, CONNECTION",
+   "What it does": "input and routing. No effect on the menus, but the factory tests read CONNECTION (SEND or DIRECT)",
+   "Remote": "none",
+   "Tag": "documented; code"
+  }
+ ],
+ "states": {
+  "play.program": {
+   "ID": "S1",
+   "State": "`play.program`",
+   "You see": "a program such as \"FLt.1\", PROG lit; its name scrolls over the pad if that is switched on",
+   "Path": "(home)",
+   "Set here": "the program; with SHIFT held, the next category",
+   "Tag": "documented; code"
+  },
+  "play.bpm": {
+   "ID": "S2",
+   "State": "`play.bpm`",
+   "You see": "the tempo, BPM lit; \"Ext\" while an external clock sets it",
+   "Path": "PROGRAM/BPM press",
+   "Set here": "the tempo in tenths; with SHIFT held, in whole steps",
+   "Tag": "documented; code"
+  },
+  "write.memory": {
+   "ID": "S3",
+   "State": "`write.memory`",
+   "You see": "the program, WRITE and the PROGRAM MEMORY buttons blink, SHIFT lit",
+   "Path": "WRITE",
+   "Set here": "which memory to overwrite",
+   "Tag": "documented; code"
+  },
+  "sample.ready": {
+   "ID": "S4",
+   "State": "`sample.ready`",
+   "You see": "a length in beats, \"[ 4]\"; SAMPLING lit and the SAMPLE BANK buttons ready",
+   "Path": "SAMPLING",
+   "Set here": "length: 1, 2, 4, 8 or 16",
+   "Tag": "documented; code"
+  },
+  "sample.resample-ready": {
+   "ID": "S5",
+   "State": "`sample.resample-ready`",
+   "You see": "the same; the source is the KP3+'s output",
+   "Path": "SHIFT+SAMPLING",
+   "Set here": "the same",
+   "Tag": "documented; code"
+  },
+  "sample.recording": {
+   "ID": "S6",
+   "State": "`sample.recording`",
+   "You see": "\"rEc \"",
+   "Path": "SAMPLING, SAMPLE BANK A–D",
+   "Set here": "nothing",
+   "Tag": "documented; code"
+  },
+  "edit.start-point": {
+   "ID": "S7",
+   "State": "`edit.start-point`",
+   "You see": "the start point of a loop, or \"Shot\" for a one-shot; the bank's button blinks, and 1–8 show the slices of a loop",
+   "Path": "SHIFT+SAMPLE BANK A–D",
+   "Set here": "start point (knob), slices on or off (1–8), levels (touch pad)",
+   "Tag": "documented; code"
+  },
+  "edit.trigger": {
+   "ID": "S8",
+   "State": "`edit.trigger`",
+   "You see": "\"1. -.-\", \"2. -.G\", \"3. r.-\" or \"4. r.G\" (r = reset, G = gate)",
+   "Path": "SHIFT+SAMPLE BANK A–D, PROGRAM/BPM press",
+   "Set here": "how the button starts and stops the sample; a one-shot has only 3 and 4",
+   "Tag": "documented; code"
+  },
+  "card.list": {
+   "ID": "S9",
+   "State": "`card.list`",
+   "You see": "\"InFo\", \"FrEE\", \"ForM\"; pad: Card Info?, Free Area?, Format?",
+   "Path": "SHIFT+1",
+   "Set here": "which",
+   "Tag": "documented; code"
+  },
+  "card.value": {
+   "ID": "S10",
+   "State": "`card.value`",
+   "You see": "a size",
+   "Path": "SHIFT+1, PROGRAM/BPM press",
+   "Set here": "nothing",
+   "Tag": "documented; code"
+  },
+  "card.confirm": {
+   "ID": "S11",
+   "State": "`card.confirm`",
+   "You see": "\" no \" or \" YES\"; pad: Sure?",
+   "Path": "SHIFT+1, on ForM PROGRAM/BPM press",
+   "Set here": "yes or no, starting at no",
+   "Tag": "documented; code"
+  },
+  "load.list": {
+   "ID": "S12",
+   "State": "`load.list`",
+   "You see": "\"SMP.A\" to \"SMP.D\", \"Prog\", \"GLob\", \"ALL\", \"Snd.A\" to \"Snd.D\" (a WAV or AIFF file into that bank)",
+   "Path": "SHIFT+2",
+   "Set here": "what to load",
+   "Tag": "documented; code"
+  },
+  "load.file": {
+   "ID": "S13",
+   "State": "`load.file`",
+   "You see": "a file number; \"[--]\" if there is none",
+   "Path": "SHIFT+2, PROGRAM/BPM press",
+   "Set here": "which file",
+   "Tag": "documented; code"
+  },
+  "load.confirm": {
+   "ID": "S14",
+   "State": "`load.confirm`",
+   "You see": "\" YES\" or \" no \"; pad: Sure?",
+   "Path": "SHIFT+2, PROGRAM/BPM press, PROGRAM/BPM press",
+   "Set here": "yes or no, **starting at yes** (H4)",
+   "Tag": "documented; code"
+  },
+  "save.list": {
+   "ID": "S15",
+   "State": "`save.list`",
+   "You see": "as `load.list` without \"Snd\"; a bank is listed only if it holds a sample",
+   "Path": "SHIFT+3",
+   "Set here": "what to save",
+   "Tag": "documented; code (empty banks)"
+  },
+  "save.file": {
+   "ID": "S16",
+   "State": "`save.file`",
+   "You see": "\"- 1-\" a new file, \"[ 1]\" one that will be overwritten, \"[--]\" can't be used",
+   "Path": "SHIFT+3, PROGRAM/BPM press",
+   "Set here": "the file number",
+   "Tag": "documented; code"
+  },
+  "save.confirm": {
+   "ID": "S17",
+   "State": "`save.confirm`",
+   "You see": "\" YES\" or \" no \"; pad: Sure?",
+   "Path": "SHIFT+3, PROGRAM/BPM press, PROGRAM/BPM press",
+   "Set here": "yes or no, **starting at yes** (H4)",
+   "Tag": "documented; code"
+  },
+  "done.busy": {
+   "ID": "S18",
+   "State": "`done.busy`",
+   "You see": "\"init\", \"LOAd\" or \"SAVE\"",
+   "Path": "SHIFT+2, PROGRAM/BPM press, PROGRAM/BPM press, on YES PROGRAM/BPM press",
+   "Set here": "nothing; no button works until it ends",
+   "Tag": "code"
+  },
+  "done.end": {
+   "ID": "S19",
+   "State": "`done.end`",
+   "You see": "\"End \"",
+   "Path": "SHIFT+2, PROGRAM/BPM press, PROGRAM/BPM press, on YES PROGRAM/BPM press, wait",
+   "Set here": "nothing",
+   "Tag": "documented; code"
+  },
+  "done.error": {
+   "ID": "S20",
+   "State": "`done.error`",
+   "You see": "\"CArd\" no card, \"Prct\" write-protected, \"FuLL\", or \"Err\". Comes after `done.busy`; \"CArd\" and \"Err\" also straight after SHIFT+1, 2 or 3",
+   "Path": "SHIFT+1 without a card",
+   "Set here": "nothing",
+   "Tag": "documented; code"
+  },
+  "filter.list": {
+   "ID": "S21",
+   "State": "`filter.list`",
+   "You see": "\"CLOC\", \"Prog\", \"CC\", \"notE\", \"SYS.E\"",
+   "Path": "SHIFT+4",
+   "Set here": "which",
+   "Tag": "documented; code"
+  },
+  "filter.value": {
+   "ID": "S22",
+   "State": "`filter.value`",
+   "You see": "CLOC: \"Int.\", \"EXt.\" or \"Auto\"; the others \"DiS\" or \"EnA\"",
+   "Path": "SHIFT+4, PROGRAM/BPM press",
+   "Set here": "the value",
+   "Tag": "documented; code"
+  },
+  "message.list": {
+   "ID": "S23",
+   "State": "`message.list`",
+   "You see": "\"GL.Ch\", \"SMP.A\" to \"SMP.D\", \"PAd.X\", \"PAd.Y\", \"PAd.t\", \"Fx.dP\", \"SLdr\", \"HoLD\"",
+   "Path": "SHIFT+5",
+   "Set here": "which",
+   "Tag": "documented; code"
+  },
+  "message.value": {
+   "ID": "S24",
+   "State": "`message.value`",
+   "You see": "\"Ch.\" and 1–16; a note name; \"C.\" and a controller number; one step past 127: \" oFF\". The point lights if another control already uses the number",
+   "Path": "SHIFT+5, PROGRAM/BPM press",
+   "Set here": "the value",
+   "Tag": "documented; code (the off step)"
+  },
+  "padled.list": {
+   "ID": "S25",
+   "State": "`padled.list`",
+   "You see": "\"Prog\", \"ILLu\", \"Scrl\"",
+   "Path": "SHIFT+6",
+   "Set here": "which",
+   "Tag": "documented; code"
+  },
+  "padled.value": {
+   "ID": "S26",
+   "State": "`padled.value`",
+   "You see": "Prog: off or on; ILLu: \"oFF\", \"ChAr\", \"tYP.1\" to \"tYP.8\", \"tYP.C\"; Scrl: \"SLow\", \"Mid\", \"FASt\"",
+   "Path": "SHIFT+6, PROGRAM/BPM press",
+   "Set here": "the value",
+   "Tag": "documented; code"
+  },
+  "usb.drive": {
+   "ID": "S27",
+   "State": "`usb.drive`",
+   "You see": "\"USb \", then \"rdY \" or \"buSY\"; pad: USB Mode",
+   "Path": "SHIFT+7",
+   "Set here": "nothing; the card is a drive on the computer",
+   "Tag": "documented; code"
+  },
+  "control.program": {
+   "ID": "S28",
+   "State": "`control.program`",
+   "You see": "\"P.\" and a program number 1–128; pad: Ext.Ctrl Mode",
+   "Path": "SHIFT+8",
+   "Set here": "the program change to send; buttons, pad and knobs send MIDI",
+   "Tag": "documented; code"
+  },
+  "control.bpm": {
+   "ID": "S29",
+   "State": "`control.bpm`",
+   "You see": "the tempo",
+   "Path": "PROGRAM/BPM press, SHIFT+8",
+   "Set here": "the tempo, by the knob or TAP/RANGE",
+   "Tag": "documented; code"
+  },
+  "setup.auto-power-off": {
+   "ID": "S30",
+   "State": "`setup.auto-power-off`",
+   "You see": "\"EnA\" or \"DiS\"",
+   "Path": "power-on: SHIFT",
+   "Set here": "switching itself off after four hours, on or off",
+   "Tag": "documented; code"
+  },
+  "service.update": {
+   "ID": "S31",
+   "State": "`service.update`",
+   "You see": "\"IPL\"",
+   "Path": "power-on: SAMPLING+SAMPLE BANK C+SAMPLE BANK D",
+   "Set here": "nothing; waits for Korg's updater over USB",
+   "Tag": "documented; code"
+  },
+  "service.tests": {
+   "ID": "S32",
+   "State": "`service.tests`",
+   "You see": "the name of a test or of the control to move; \"Er\" and two digits after a failure. Nothing happens until CONNECTION is at SEND",
+   "Path": "power-on: TAP/RANGE+4",
+   "Set here": "the factory test program, see below",
+   "Tag": "code"
+  },
+  "service.version": {
+   "ID": "S33",
+   "State": "`service.version`",
+   "You see": "the system version, \"1.04\", once CONNECTION is at SEND",
+   "Path": "power-on: TAP/RANGE+SAMPLING",
+   "Set here": "nothing",
+   "Tag": "code"
+  },
+  "service.defaults": {
+   "ID": "S34",
+   "State": "`service.defaults`",
+   "You see": "\"PrLd\"; SAMPLE BANK D blinks, C is lit",
+   "Path": "power-on: 1+2+SAMPLING",
+   "Set here": "D writes the factory defaults, C doesn't",
+   "Tag": "code"
+  },
+  "service.calibration-check": {
+   "ID": "S35",
+   "State": "`service.calibration-check`",
+   "You see": "\"CAL1\" to \"CAL4\", four pad LEDs lit at each; then \"PASS\" or \"Err.\"",
+   "Path": "power-on: TAP/RANGE+8",
+   "Set here": "nothing is stored",
+   "Tag": "code"
+  },
+  "service.calibration": {
+   "ID": "S36",
+   "State": "`service.calibration`",
+   "You see": "\"CAL1\" to \"CAL4\"",
+   "Path": "power-on: 7+8+SAMPLING",
+   "Set here": "the touch pad's calibration",
+   "Tag": "code"
+  },
+  "service.calibration-values": {
+   "ID": "S37",
+   "State": "`service.calibration-values`",
+   "You see": "\"CAL1\" to \"CAL4\", then numbers: A–D choose which",
+   "Path": "power-on: AUTO BPM+SAMPLING",
+   "Set here": "the touch pad's calibration",
+   "Tag": "code"
+  },
+  "service.safe-to-switch-off": {
+   "ID": "S38",
+   "State": "`service.safe-to-switch-off`",
+   "You see": "\"Poff\"",
+   "Path": "power-on: 1+2+SAMPLING, SAMPLE BANK C",
+   "Set here": "nothing; no button is read but the power button",
+   "Tag": "code"
+  },
+  "service.dsp-test": {
+   "ID": "S39",
+   "State": "`service.dsp-test`",
+   "You see": "a test of the DSP's memory",
+   "Path": "power-on: 1",
+   "Set here": "nothing",
+   "Tag": "code"
+  },
+  "service.dsp-thru": {
+   "ID": "S40",
+   "State": "`service.dsp-thru`",
+   "You see": "\"thru\"",
+   "Path": "power-on: 2",
+   "Set here": "nothing",
+   "Tag": "code"
+  },
+  "service.led-patterns": {
+   "ID": "S41",
+   "State": "`service.led-patterns`",
+   "You see": "patterns on the LEDs",
+   "Path": "power-on: HOLD+SAMPLE BANK A+SAMPLE BANK B",
+   "Set here": "the pattern, by the knob",
+   "Tag": "code"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power-on",
+   "to": "play.program",
+   "when": "**a card in the slot with a file `0.p3a` on it is loaded at once**: memories, settings and samples",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "play.program"
+   ],
+   "do": "PROGRAM/BPM press",
+   "to": "play.bpm",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "play.bpm"
+   ],
+   "do": "PROGRAM/BPM press",
+   "to": "play.program",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "play.program"
+   ],
+   "do": "TAP/RANGE",
+   "to": "play.bpm",
+   "when": "not while AUTO BPM is on",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "play.program"
+   ],
+   "do": "AUTO BPM",
+   "to": "play.bpm",
+   "when": "only while an external clock is followed",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "play.*"
+   ],
+   "do": "1–8",
+   "to": "play.program",
+   "when": "recalls that program memory, with its pad motion and HOLD state",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "play.*"
+   ],
+   "do": "WRITE",
+   "to": "write.memory",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "write.memory"
+   ],
+   "do": "1–8",
+   "to": "play.program",
+   "when": "stores: program, pad position, FX DEPTH, HOLD, pad motion. \"wrt\" shows while it does",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "write.memory"
+   ],
+   "do": "WRITE",
+   "to": "play.*",
+   "when": "stores the FX RELEASE setting of this program, for every use of the program",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "write.memory"
+   ],
+   "do": "SHIFT",
+   "to": "play.*",
+   "when": "stores nothing. Back to what was showing, program or BPM",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "write.memory",
+    "sample.ready",
+    "sample.resample-ready"
+   ],
+   "do": "TAP/RANGE",
+   "to": "play.bpm",
+   "when": "leaves without storing",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "play.*"
+   ],
+   "do": "SAMPLING",
+   "to": "sample.ready",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "play.*"
+   ],
+   "do": "SHIFT+SAMPLING",
+   "to": "sample.resample-ready",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "sample.ready",
+    "sample.resample-ready"
+   ],
+   "do": "SAMPLE BANK A–D",
+   "to": "sample.recording",
+   "when": "**replaces that bank's sample**",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "sample.recording"
+   ],
+   "do": "SAMPLE BANK A–D",
+   "to": "play.*",
+   "when": "the same button before the length is up: a one-shot",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M16",
+   "from": [
+    "sample.recording"
+   ],
+   "do": "wait",
+   "to": "play.*",
+   "when": "the length is up: a loop",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M17",
+   "from": [
+    "sample.ready",
+    "sample.resample-ready"
+   ],
+   "do": "SHIFT",
+   "to": "play.*",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M18",
+   "from": [
+    "sample.ready",
+    "sample.resample-ready"
+   ],
+   "do": "1–8",
+   "to": "play.program",
+   "when": "recalls that memory",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M19",
+   "from": [
+    "play.*"
+   ],
+   "do": "SHIFT+SAMPLE BANK A–D",
+   "to": "edit.start-point",
+   "when": "only if that bank holds a sample. Opens the page used last, so it may be `edit.trigger`; after power-on it is this one",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M20",
+   "from": [
+    "edit.start-point"
+   ],
+   "do": "PROGRAM/BPM press",
+   "to": "edit.trigger",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M21",
+   "from": [
+    "edit.trigger"
+   ],
+   "do": "PROGRAM/BPM press",
+   "to": "edit.start-point",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M22",
+   "from": [
+    "edit.*"
+   ],
+   "do": "SAMPLE BANK A–D",
+   "to": "same",
+   "when": "another bank: its settings. The same bank: plays it. Touching the pad above a bank selects it too",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M23",
+   "from": [
+    "edit.*"
+   ],
+   "do": "SHIFT",
+   "to": "play.*",
+   "when": "the settings stay, for as long as the sample does",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M24",
+   "from": [
+    "play.*",
+    "card.*",
+    "load.*",
+    "save.*",
+    "filter.*",
+    "message.*",
+    "padled.*",
+    "usb.drive",
+    "control.*",
+    "done.end",
+    "done.error"
+   ],
+   "do": "SHIFT+1",
+   "to": "card.list",
+   "when": "a card in the slot, formatted or not; without one, M49",
+   "remote": "none",
+   "tag": "documented (from `play.*`); code"
+  },
+  {
+   "id": "M25",
+   "from": [
+    "play.*",
+    "card.*",
+    "load.*",
+    "save.*",
+    "filter.*",
+    "message.*",
+    "padled.*",
+    "usb.drive",
+    "control.*",
+    "done.end",
+    "done.error"
+   ],
+   "do": "SHIFT+2",
+   "to": "load.list",
+   "when": "a card that can be read; without one, M49",
+   "remote": "none",
+   "tag": "documented (from `play.*`); code"
+  },
+  {
+   "id": "M26",
+   "from": [
+    "play.*",
+    "card.*",
+    "load.*",
+    "save.*",
+    "filter.*",
+    "message.*",
+    "padled.*",
+    "usb.drive",
+    "control.*",
+    "done.end",
+    "done.error"
+   ],
+   "do": "SHIFT+3",
+   "to": "save.list",
+   "when": "the same. Write protection shows only after YES",
+   "remote": "none",
+   "tag": "documented (from `play.*`); code"
+  },
+  {
+   "id": "M27",
+   "from": [
+    "play.*",
+    "card.*",
+    "load.*",
+    "save.*",
+    "filter.*",
+    "message.*",
+    "padled.*",
+    "usb.drive",
+    "control.*",
+    "done.end",
+    "done.error"
+   ],
+   "do": "SHIFT+4",
+   "to": "filter.list",
+   "when": "",
+   "remote": "none",
+   "tag": "documented (from `play.*`); code"
+  },
+  {
+   "id": "M28",
+   "from": [
+    "play.*",
+    "card.*",
+    "load.*",
+    "save.*",
+    "filter.*",
+    "message.*",
+    "padled.*",
+    "usb.drive",
+    "control.*",
+    "done.end",
+    "done.error"
+   ],
+   "do": "SHIFT+5",
+   "to": "message.list",
+   "when": "",
+   "remote": "none",
+   "tag": "documented (from `play.*`); code"
+  },
+  {
+   "id": "M29",
+   "from": [
+    "play.*",
+    "card.*",
+    "load.*",
+    "save.*",
+    "filter.*",
+    "message.*",
+    "padled.*",
+    "usb.drive",
+    "control.*",
+    "done.end",
+    "done.error"
+   ],
+   "do": "SHIFT+6",
+   "to": "padled.list",
+   "when": "",
+   "remote": "none",
+   "tag": "documented (from `play.*`); code"
+  },
+  {
+   "id": "M30",
+   "from": [
+    "play.*",
+    "card.*",
+    "load.*",
+    "save.*",
+    "filter.*",
+    "message.*",
+    "padled.*",
+    "usb.drive",
+    "control.*",
+    "done.end",
+    "done.error"
+   ],
+   "do": "SHIFT+7",
+   "to": "usb.drive",
+   "when": "",
+   "remote": "none",
+   "tag": "documented (from `play.*`); code"
+  },
+  {
+   "id": "M31",
+   "from": [
+    "play.*"
+   ],
+   "do": "SHIFT+8",
+   "to": "control.=",
+   "when": "program or BPM, whichever was showing",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M32",
+   "from": [
+    "play.*",
+    "card.*",
+    "load.*",
+    "save.*",
+    "filter.*",
+    "message.*",
+    "padled.*",
+    "usb.drive",
+    "done.end",
+    "done.error"
+   ],
+   "do": "SHIFT+8",
+   "to": "control.*",
+   "when": "the same",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M33",
+   "from": [
+    "card.list",
+    "load.list",
+    "save.list",
+    "filter.list",
+    "message.list",
+    "padled.list"
+   ],
+   "do": "PROGRAM/BPM",
+   "to": "same",
+   "when": "chooses the line",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M34",
+   "from": [
+    "card.list"
+   ],
+   "do": "PROGRAM/BPM press",
+   "to": "card.value",
+   "when": "with InFo or FrEE showing",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M35",
+   "from": [
+    "card.list"
+   ],
+   "do": "on ForM PROGRAM/BPM press",
+   "to": "card.confirm",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M36",
+   "from": [
+    "load.list"
+   ],
+   "do": "PROGRAM/BPM press",
+   "to": "load.file",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M37",
+   "from": [
+    "save.list"
+   ],
+   "do": "PROGRAM/BPM press",
+   "to": "save.file",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M38",
+   "from": [
+    "filter.list"
+   ],
+   "do": "PROGRAM/BPM press",
+   "to": "filter.value",
+   "when": "the value of that line",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M39",
+   "from": [
+    "message.list"
+   ],
+   "do": "PROGRAM/BPM press",
+   "to": "message.value",
+   "when": "the value of that line",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M40",
+   "from": [
+    "padled.list"
+   ],
+   "do": "PROGRAM/BPM press",
+   "to": "padled.value",
+   "when": "the value of that line",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M41",
+   "from": [
+    "load.file"
+   ],
+   "do": "PROGRAM/BPM press",
+   "to": "load.confirm",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M42",
+   "from": [
+    "save.file"
+   ],
+   "do": "PROGRAM/BPM press",
+   "to": "save.confirm",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M43",
+   "from": [
+    "card.confirm",
+    "load.confirm",
+    "save.confirm"
+   ],
+   "do": "on YES PROGRAM/BPM press",
+   "to": "done.busy",
+   "when": "**formats, loads or saves**",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M44",
+   "from": [
+    "card.confirm"
+   ],
+   "do": "PROGRAM/BPM press",
+   "to": "card.list",
+   "when": "on no, where it starts",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M45",
+   "from": [
+    "load.confirm"
+   ],
+   "do": "PROGRAM/BPM press",
+   "to": "load.file",
+   "when": "after turning to no",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M46",
+   "from": [
+    "save.confirm"
+   ],
+   "do": "PROGRAM/BPM press",
+   "to": "save.file",
+   "when": "after turning to no",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M47",
+   "from": [
+    "done.busy"
+   ],
+   "do": "wait",
+   "to": "done.end",
+   "when": "`done.error` if it fails",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M48",
+   "from": [
+    "done.busy"
+   ],
+   "do": "wait for a failure",
+   "to": "done.error",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M49",
+   "from": [
+    "play.*",
+    "card.*",
+    "load.*",
+    "save.*",
+    "filter.*",
+    "message.*",
+    "padled.*",
+    "usb.drive",
+    "control.*",
+    "done.end",
+    "done.error"
+   ],
+   "do": "SHIFT+1 without a card",
+   "to": "done.error",
+   "when": "the same for SHIFT+2 and SHIFT+3, and for a card that can't be read",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M50",
+   "from": [
+    "done.end",
+    "done.error"
+   ],
+   "do": "SHIFT",
+   "to": "play.*",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M51",
+   "from": [
+    "card.value",
+    "card.confirm"
+   ],
+   "do": "TAP/RANGE",
+   "to": "card.list",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M52",
+   "from": [
+    "load.file"
+   ],
+   "do": "TAP/RANGE",
+   "to": "load.list",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M53",
+   "from": [
+    "load.confirm"
+   ],
+   "do": "TAP/RANGE",
+   "to": "load.file",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M54",
+   "from": [
+    "save.file"
+   ],
+   "do": "TAP/RANGE",
+   "to": "save.list",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M55",
+   "from": [
+    "save.confirm"
+   ],
+   "do": "TAP/RANGE",
+   "to": "save.file",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M56",
+   "from": [
+    "filter.value"
+   ],
+   "do": "TAP/RANGE",
+   "to": "filter.list",
+   "when": "keeps the change, not stored yet",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M57",
+   "from": [
+    "message.value"
+   ],
+   "do": "TAP/RANGE",
+   "to": "message.list",
+   "when": "the same",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M58",
+   "from": [
+    "padled.value"
+   ],
+   "do": "TAP/RANGE",
+   "to": "padled.list",
+   "when": "the same",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M59",
+   "from": [
+    "filter.*",
+    "message.*",
+    "padled.*"
+   ],
+   "do": "WRITE",
+   "to": "play.*",
+   "when": "stores every change. Does nothing if nothing was changed (WRITE isn't blinking)",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M60",
+   "from": [
+    "card.*",
+    "load.*",
+    "save.*",
+    "filter.*",
+    "message.*",
+    "padled.*"
+   ],
+   "do": "SHIFT",
+   "to": "play.*",
+   "when": "on letting go. Changes that weren't stored are dropped",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M61",
+   "from": [
+    "message.*"
+   ],
+   "do": "SAMPLE BANK A–D",
+   "to": "same",
+   "when": "sends that button's note, to test it. HOLD sends its controller",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M62",
+   "from": [
+    "usb.drive"
+   ],
+   "do": "SHIFT",
+   "to": "play.*",
+   "when": "disconnect the drive on the computer first",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M63",
+   "from": [
+    "control.program"
+   ],
+   "do": "PROGRAM/BPM press",
+   "to": "control.bpm",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M64",
+   "from": [
+    "control.program"
+   ],
+   "do": "TAP/RANGE x3",
+   "to": "control.bpm",
+   "when": "once the taps give a new tempo",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M65",
+   "from": [
+    "control.bpm"
+   ],
+   "do": "PROGRAM/BPM press",
+   "to": "control.program",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M66",
+   "from": [
+    "control.*"
+   ],
+   "do": "SHIFT",
+   "to": "play.=",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M67",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: SHIFT",
+   "to": "setup.auto-power-off",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M68",
+   "from": [
+    "setup.auto-power-off"
+   ],
+   "do": "WRITE",
+   "to": "play.program",
+   "when": "stores the choice and restarts",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M69",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: SAMPLING+SAMPLE BANK C+SAMPLE BANK D",
+   "to": "service.update",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M70",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: TAP/RANGE+4",
+   "to": "service.tests",
+   "when": "CONNECTION=SEND. From test 0; 1, 2, 3, 5, 6 or 7 in place of 4: see V1–V7",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M71",
+   "from": [
+    "service.tests"
+   ],
+   "do": "SAMPLE BANK D",
+   "to": "same",
+   "when": "the next test, up to 15. C: the start of this test, or from there the previous one, but not back below 8. B or TAP/RANGE: the next step. A: the previous step. Some tests ignore B and TAP/RANGE; the button test and tests 14 and 15 ignore all of these",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M72",
+   "from": [
+    "service.tests"
+   ],
+   "do": "TAP/RANGE after \"Er\"",
+   "to": "same",
+   "when": "tries again; SAMPLE BANK A+TAP/RANGE goes on to the next test",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M73",
+   "from": [
+    "service.tests"
+   ],
+   "do": "SAMPLE BANK A+TAP/RANGE at \"PrLd\"",
+   "to": "play.*",
+   "when": "CONNECTION=DIRECT. **Writes the factory defaults**, then restarts",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M74",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: TAP/RANGE+SAMPLING",
+   "to": "service.version",
+   "when": "CONNECTION=SEND",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M75",
+   "from": [
+    "service.version"
+   ],
+   "do": "SAMPLE BANK D",
+   "to": "play.program",
+   "when": "restarts",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M76",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: 1+2+SAMPLING",
+   "to": "service.defaults",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M77",
+   "from": [
+    "service.defaults"
+   ],
+   "do": "SAMPLE BANK C",
+   "to": "service.safe-to-switch-off",
+   "when": "nothing is written",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M78",
+   "from": [
+    "service.defaults"
+   ],
+   "do": "SAMPLE BANK D",
+   "to": "service.safe-to-switch-off",
+   "when": "**writes the factory defaults**",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M79",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: TAP/RANGE+8",
+   "to": "service.calibration-check",
+   "when": "after \"PASS\", switch off; after \"Err.\" TAP/RANGE starts again",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M80",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: 7+8+SAMPLING",
+   "to": "service.calibration",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M81",
+   "from": [
+    "service.calibration"
+   ],
+   "do": "touch pad at the four places",
+   "to": "service.safe-to-switch-off",
+   "when": "**stores the calibration**",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M82",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: AUTO BPM+SAMPLING",
+   "to": "service.calibration-values",
+   "when": "stores the calibration too; switch off to leave",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M83",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: 1",
+   "to": "service.dsp-test",
+   "when": "switch off to leave",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M84",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: 2",
+   "to": "service.dsp-thru",
+   "when": "switch off to leave",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M85",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: HOLD+SAMPLE BANK A+SAMPLE BANK B",
+   "to": "service.led-patterns",
+   "when": "switch off to leave",
+   "remote": "none",
+   "tag": "code"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "H1",
+   "Where": "M73, M78",
+   "What happens": "all eight program memories, the MIDI and other settings and the FX RELEASE settings go back to factory values, and auto power-off is on again. **M78 also replaces the touch pad's calibration with a standard one.** No second question. Save \"ALL\" to a card first; the calibration isn't in that file",
+   "Tag": "code; inferred (the file)"
+  },
+  {
+   "ID": "H2",
+   "Where": "`service.calibration`, `service.calibration-values`, and test 12 of `service.tests`",
+   "What happens": "the touch pad's calibration is replaced by the four places touched; a touch far from the right place isn't taken. TAP/RANGE+8 measures the same four places without storing",
+   "Tag": "code"
+  },
+  {
+   "ID": "H3",
+   "Where": "Test 6 of `service.tests`",
+   "What happens": "overwrites the first 1,024 bytes of the SD card four times and then puts them back, **but not if any of the four fails** or the card is taken out: then the card may no longer be readable. Use an empty one",
+   "Tag": "code"
+  },
+  {
+   "ID": "H4",
+   "Where": "M43",
+   "What happens": "Format erases the card; Load replaces what is in memory; Save over \"[ 1]\" replaces the file. **Load and Save start at YES, so one press too many does it**; only Format starts at no",
+   "Tag": "documented; code (where they start)"
+  },
+  {
+   "ID": "H5",
+   "Where": "Switching on with a card in the slot",
+   "What happens": "if it has a file `0.p3a`, that replaces the memories, the settings and the samples",
+   "Tag": "documented"
+  },
+  {
+   "ID": "H6",
+   "Where": "M14",
+   "What happens": "the bank's old sample is gone as soon as recording starts",
+   "Tag": "documented; inferred (the moment)"
+  },
+  {
+   "ID": "H7",
+   "Where": "M8",
+   "What happens": "overwrites the memory at once",
+   "Tag": "documented"
+  },
+  {
+   "ID": "H8",
+   "Where": "`service.update`",
+   "What happens": "Korg's updater rewrites the firmware from here; switching off during that can leave the unit without any. Leaving before the updater is run hasn't been tried",
+   "Tag": "documented; inferred"
+  },
+  {
+   "ID": "H9",
+   "Where": "M62",
+   "What happens": "leaving while the computer is still writing can damage the files on the card",
+   "Tag": "documented"
+  }
+ ],
+ "traps": []
+}

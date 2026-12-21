@@ -1,0 +1,1330 @@
+{
+ "device": "tr-707",
+ "home": [
+  "track-play.stopped"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "Main keys 1–16",
+   "What it does": "pads, pattern numbers, steps or voices, by mode. With SHIFT: 1–9 and 10 (= 0) are digits, 11 COPY, 12 INSERT, 13 DELETE, 14 SAVE, 15 VERIFY, 16 LOAD",
+   "Remote": "pads only: notes, in TRACK PLAY ([note map](midi-documented.md))",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C2",
+   "Control": "TRACK",
+   "What it does": "TRACK PLAY. With SHIFT: TRACK WRITE",
+   "Remote": "none",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C3",
+   "Control": "PATTERN",
+   "What it does": "PATTERN PLAY. With SHIFT: STEP WRITE, or swaps STEP and TAP WRITE",
+   "Remote": "none",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C4",
+   "Control": "PATTERN GROUP A–D",
+   "What it does": "the group of 16 patterns. With SHIFT: TRACK NUMBER I–IV",
+   "Remote": "track only: `F3 00` to `F3 03`, TRACK PLAY stopped",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C5",
+   "Control": "START",
+   "What it does": "starts from the beginning. Ignored while running",
+   "Remote": "`FA`, in MIDI sync only",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C6",
+   "Control": "STOP/CONT",
+   "What it does": "stops; when stopped, goes on from where it stopped",
+   "Remote": "`FC` and `FB`, in MIDI sync only",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C7",
+   "Control": "ENTER (ACCENT)",
+   "What it does": "ends an entry; writes a bar in TRACK WRITE; the accent in the write modes and on pads. With SHIFT: CARTRIDGE, next memory bank",
+   "Remote": "none",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C8",
+   "Control": "SHIFT",
+   "What it does": "hold for the outlined functions. Does nothing while running, except in STEP WRITE and TAP WRITE",
+   "Remote": "none",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C9",
+   "Control": "CLEAR",
+   "What it does": "hold with a key to erase: a pattern, a voice or a track",
+   "Remote": "none",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C10",
+   "Control": "SCALE (BACK)",
+   "What it does": "write modes: steps per beat, four choices. Track modes: one bar back",
+   "Remote": "none",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C11",
+   "Control": "LAST STEP (FWD)",
+   "What it does": "write modes: hold with a key for the pattern's length. Track modes: one bar on",
+   "Remote": "none",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C12",
+   "Control": "INSTRUMENT/GUIDE (LAST MEAS)",
+   "What it does": "write modes: hold with a key to choose the voice; in TAP WRITE, running, the guide sound on and off. Track modes: the last bar",
+   "Remote": "none",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C13",
+   "Control": "SHUFFLE/FLAM",
+   "What it does": "hold with a key for shuffle, flam interval, or a flam on a pad. With SHIFT: MIDI CH",
+   "Remote": "none",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C14",
+   "Control": "TEMPO/MEAS",
+   "What it does": "track modes: digits show the tempo or the bar. With SHIFT: SYNC MODE",
+   "Remote": "none",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C15",
+   "Control": "TEMPO knob, ACCENT slider, level sliders, VOLUME",
+   "What it does": "sound and speed; no effect on the state",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C16",
+   "Control": "START/STOP pedal socket (rear)",
+   "What it does": "stopped: starts from the beginning. Running: stops. It never continues",
+   "Remote": "none",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C17",
+   "Control": "Cartridge slot",
+   "What it does": "an M-64C adds banks 2 and 3",
+   "Remote": "none",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "track-play.stopped": {
+   "ID": "S1",
+   "State": "`track-play.stopped`",
+   "You see": "TRACK PLAY, the track number, the bar number with MEASURE. After power-on: track I, bar 1, bank 1",
+   "Path": "(home)",
+   "Set here": "the track, the bar, the memory bank; pads can be played",
+   "Tag": "documented; code (power-on)"
+  },
+  "track-play.running": {
+   "ID": "S2",
+   "State": "`track-play.running`",
+   "You see": "the bar number counts; the light walks; the LEDs show the pattern of each bar",
+   "Path": "START",
+   "Set here": "nothing. Pads can be played on top",
+   "Tag": "documented; code"
+  },
+  "track-play.bar-number": {
+   "ID": "S3",
+   "State": "`track-play.bar-number`",
+   "You see": "the digits you type, with MEASURE",
+   "Path": "SHIFT+digit",
+   "Set here": "the bar to go to",
+   "Tag": "documented; code"
+  },
+  "sync.din": {
+   "ID": "S4",
+   "State": "`sync.din`",
+   "You see": "TRACK PLAY, `S-d` with TEMPO",
+   "Path": "SHIFT+SYNC MODE",
+   "Set here": "clock, start and stop come from DIN SYNC",
+   "Tag": "documented; code"
+  },
+  "sync.tape": {
+   "ID": "S5",
+   "State": "`sync.tape`",
+   "You see": "`S-t` with TEMPO",
+   "Path": "SHIFT+SYNC MODE x2",
+   "Set here": "clock from the tape socket",
+   "Tag": "documented; code"
+  },
+  "sync.midi": {
+   "ID": "S6",
+   "State": "`sync.midi`",
+   "You see": "`S-n` with TEMPO",
+   "Path": "SHIFT+SYNC MODE x3",
+   "Set here": "clock, start and stop come from MIDI",
+   "Tag": "documented; code"
+  },
+  "midi.settings": {
+   "ID": "S7",
+   "State": "`midi.settings`",
+   "You see": "left digit `n`, then the channel. **A bar above the `n` = OMNI on**",
+   "Path": "SHIFT+MIDI CH",
+   "Set here": "channel (main key 1–16); OMNI (ENTER); **without any display**: send notes instead of sounding (INSTRUMENT), note table A or B for sending (LAST STEP)",
+   "Tag": "documented; code"
+  },
+  "midi.key-assign": {
+   "ID": "S8",
+   "State": "`midi.key-assign`",
+   "You see": "main key and group LEDs all dark; the LCD still shows `n` and the channel",
+   "Path": "SHIFT+MIDI CH, SHIFT+MIDI CH",
+   "Set here": "which received notes play which voice",
+   "Tag": "documented; code (the LCD)"
+  },
+  "cartridge.copy": {
+   "ID": "S9",
+   "State": "`cartridge.copy`",
+   "You see": "`-` and the selected bank, which is the **destination**; with a source chosen, source-destination, as `1-2`",
+   "Path": "SHIFT+COPY",
+   "Set here": "the source bank (main key 1–3)",
+   "Tag": "documented; code"
+  },
+  "tape.save": {
+   "ID": "S10",
+   "State": "`tape.save`",
+   "You see": "left digit `S`, then the file number if you type one",
+   "Path": "SHIFT+SAVE",
+   "Set here": "file number 1–99, or none",
+   "Tag": "documented; code"
+  },
+  "tape.verify": {
+   "ID": "S11",
+   "State": "`tape.verify`",
+   "You see": "left digit like a `U`, then the file number",
+   "Path": "SHIFT+VERIFY",
+   "Set here": "file number, or none = the first found",
+   "Tag": "documented; code"
+  },
+  "tape.load": {
+   "ID": "S12",
+   "State": "`tape.load`",
+   "You see": "left digit `L`, then the file number",
+   "Path": "SHIFT+LOAD",
+   "Set here": "file number, or none = the first found",
+   "Tag": "documented; code"
+  },
+  "tape.working": {
+   "ID": "S13",
+   "State": "`tape.working`",
+   "You see": "all LEDs dark; dots run along the fifth row. Reading: `P` = passing another file, `F` = found, `Err` = error",
+   "Path": "SHIFT+SAVE, ENTER",
+   "Set here": "nothing; the panel and MIDI are dead but for main key 1",
+   "Tag": "documented; code"
+  },
+  "track-write.stopped": {
+   "ID": "S14",
+   "State": "`track-write.stopped`",
+   "You see": "TRACK WRITE, the track, the bar number",
+   "Path": "SHIFT+TRACK",
+   "Set here": "the pattern for each bar",
+   "Tag": "documented; code"
+  },
+  "track-write.running": {
+   "ID": "S15",
+   "State": "`track-write.running`",
+   "You see": "the selected pattern loops; **the bar number doesn't move** until ENTER",
+   "Path": "SHIFT+TRACK, START",
+   "Set here": "as stopped",
+   "Tag": "documented; code"
+  },
+  "track-write.bar-number": {
+   "ID": "S16",
+   "State": "`track-write.bar-number`",
+   "You see": "the digits you type",
+   "Path": "SHIFT+TRACK, SHIFT+digit",
+   "Set here": "the bar to go to",
+   "Tag": "documented; code"
+  },
+  "track-write.copy": {
+   "ID": "S17",
+   "State": "`track-write.copy`",
+   "You see": "the current bar, then the bars you type. COPY pressed again, SHIFT still held: the **number of free bars** in memory",
+   "Path": "SHIFT+TRACK, SHIFT+COPY",
+   "Set here": "first bar, ENTER, last bar; LAST MEAS can stand for a number",
+   "Tag": "documented; code (when the free bars show)"
+  },
+  "track-write.insert": {
+   "ID": "S18",
+   "State": "`track-write.insert`",
+   "You see": "no change",
+   "Path": "SHIFT+TRACK, SHIFT+INSERT",
+   "Set here": "nothing; it inserts the selected pattern or chain",
+   "Tag": "documented; code (no change)"
+  },
+  "track-write.delete": {
+   "ID": "S19",
+   "State": "`track-write.delete`",
+   "You see": "the bar number, then what you type",
+   "Path": "SHIFT+TRACK, SHIFT+DELETE",
+   "Set here": "the last bar to delete, or LAST MEAS; none = this bar only",
+   "Tag": "documented; code"
+  },
+  "pattern-play.stopped": {
+   "ID": "S20",
+   "State": "`pattern-play.stopped`",
+   "You see": "PATTERN PLAY, the tempo, the pattern on the grid",
+   "Path": "PATTERN",
+   "Set here": "the pattern, or a block (two keys together)",
+   "Tag": "documented; code"
+  },
+  "pattern-play.running": {
+   "ID": "S21",
+   "State": "`pattern-play.running`",
+   "You see": "the light walks; the pattern loops",
+   "Path": "PATTERN, START",
+   "Set here": "the next pattern or block; it takes over when the present one ends",
+   "Tag": "documented; code"
+  },
+  "step-write.stopped": {
+   "ID": "S22",
+   "State": "`step-write.stopped`",
+   "You see": "STEP WRITE, the triangle flashing at the chosen voice, the selected **pattern** on the key LEDs",
+   "Path": "SHIFT+PATTERN",
+   "Set here": "which pattern; erase and chain; scale, length, shuffle, flam, voice. **No steps**",
+   "Tag": "documented; code"
+  },
+  "step-write.running": {
+   "ID": "S23",
+   "State": "`step-write.running`",
+   "You see": "STEP WRITE, the **steps** of the chosen voice on the key LEDs, the light walking over them",
+   "Path": "SHIFT+PATTERN, START",
+   "Set here": "steps 1–16 of the chosen voice; voice, scale, length, shuffle, flam",
+   "Tag": "documented; code"
+  },
+  "step-write.copy": {
+   "ID": "S24",
+   "State": "`step-write.copy`",
+   "You see": "the pattern to copy from: the grid and LEDs follow your choice",
+   "Path": "SHIFT+PATTERN, SHIFT+COPY",
+   "Set here": "the source (group and main key)",
+   "Tag": "documented; code"
+  },
+  "tap-write.stopped": {
+   "ID": "S25",
+   "State": "`tap-write.stopped`",
+   "You see": "TAP WRITE, no triangle, the selected pattern on the key LEDs",
+   "Path": "SHIFT+PATTERN, SHIFT+PATTERN",
+   "Set here": "as `step-write.stopped`",
+   "Tag": "documented; code"
+  },
+  "tap-write.running": {
+   "ID": "S26",
+   "State": "`tap-write.running`",
+   "You see": "TAP WRITE, the light walking; what you tap appears on the grid",
+   "Path": "SHIFT+PATTERN, SHIFT+PATTERN, START",
+   "Set here": "hits, accents and flams in time; scale and length",
+   "Tag": "documented; code"
+  },
+  "tap-write.copy": {
+   "ID": "S27",
+   "State": "`tap-write.copy`",
+   "You see": "as `step-write.copy`",
+   "Path": "SHIFT+PATTERN, SHIFT+PATTERN, SHIFT+COPY",
+   "Set here": "the source",
+   "Tag": "documented; code"
+  },
+  "test.leds": {
+   "ID": "S28",
+   "State": "`test.leds`",
+   "You see": "one LED after another, round and round",
+   "Path": "power-on: CLEAR+INSTRUMENT",
+   "Set here": "nothing",
+   "Tag": "documented; code"
+  },
+  "test.all-on": {
+   "ID": "S29",
+   "State": "`test.all-on`",
+   "You see": "all LEDs and the whole LCD lit",
+   "Path": "power-on: CLEAR+INSTRUMENT, ENTER",
+   "Set here": "nothing",
+   "Tag": "documented; code"
+  },
+  "test.keys": {
+   "ID": "S30",
+   "State": "`test.keys`",
+   "You see": "a dot for each button held, on LCD rows 8 and 9; the digits read the ACCENT slider as 1–16",
+   "Path": "power-on: CLEAR+INSTRUMENT, ENTER, ENTER",
+   "Set here": "nothing",
+   "Tag": "documented; code"
+  },
+  "cartridge-boot": {
+   "ID": "S31",
+   "State": "`cartridge-boot`",
+   "You see": "unknown: the unit runs whatever the cartridge holds",
+   "Path": "power-on: CLEAR+INSTRUMENT",
+   "Set here": "unknown",
+   "Tag": "code"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power-on",
+   "to": "track-play.stopped",
+   "when": "always track I, bar 1, bank 1, internal clock",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: TRACK+TRACK NUMBER I",
+   "to": "track-play.stopped",
+   "when": "**erases everything** and restores the demo (H1)",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: CLEAR+INSTRUMENT",
+   "to": "test.leds",
+   "when": "no cartridge in the slot",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: CLEAR+INSTRUMENT",
+   "to": "cartridge-boot",
+   "when": "with a cartridge in the slot (H2)",
+   "remote": "none",
+   "tag": "code (`$C0AB`)"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "test.leds"
+   ],
+   "do": "ENTER",
+   "to": "test.all-on",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "test.all-on"
+   ],
+   "do": "ENTER",
+   "to": "test.keys",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "test.*",
+    "cartridge-boot"
+   ],
+   "do": "power-off",
+   "to": "off",
+   "when": "the test has no other way out",
+   "remote": "none",
+   "tag": "documented; code; inferred (from `cartridge-boot`)"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "track-play.stopped",
+    "track-write.stopped",
+    "pattern-play.stopped",
+    "step-write.stopped",
+    "tap-write.stopped"
+   ],
+   "do": "TRACK",
+   "to": "track-play.stopped",
+   "when": "at bar 1",
+   "remote": "none",
+   "tag": "documented; code (`$C64A`)"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "track-play.stopped",
+    "track-write.stopped",
+    "pattern-play.stopped",
+    "step-write.stopped",
+    "tap-write.stopped",
+    "sync.*"
+   ],
+   "do": "SHIFT+TRACK",
+   "to": "track-write.stopped",
+   "when": "at bar 1",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "track-play.stopped",
+    "track-write.stopped",
+    "pattern-play.stopped",
+    "step-write.stopped",
+    "tap-write.stopped",
+    "sync.*"
+   ],
+   "do": "PATTERN",
+   "to": "pattern-play.stopped",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "track-play.stopped",
+    "track-write.stopped",
+    "pattern-play.stopped",
+    "tap-write.stopped",
+    "sync.*"
+   ],
+   "do": "SHIFT+PATTERN",
+   "to": "step-write.stopped",
+   "when": "always STEP WRITE first. Coming from a track mode, **you now edit the pattern of the current bar** (H9)",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "step-write.stopped"
+   ],
+   "do": "SHIFT+PATTERN",
+   "to": "tap-write.stopped",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "step-write.running"
+   ],
+   "do": "SHIFT+PATTERN",
+   "to": "tap-write.running",
+   "when": "keeps running",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "tap-write.running"
+   ],
+   "do": "SHIFT+PATTERN",
+   "to": "step-write.running",
+   "when": "keeps running",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "track-play.stopped"
+   ],
+   "do": "START",
+   "to": "track-play.running",
+   "when": "from bar 1; nothing if the track is empty",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M16",
+   "from": [
+    "track-play.stopped"
+   ],
+   "do": "STOP/CONT",
+   "to": "track-play.running",
+   "when": "from the bar shown",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M17",
+   "from": [
+    "track-play.running"
+   ],
+   "do": "STOP/CONT",
+   "to": "track-play.stopped",
+   "when": "internal clock or tape sync; tape sync ends with it",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M18",
+   "from": [
+    "track-play.running"
+   ],
+   "do": "end of track",
+   "to": "track-play.stopped",
+   "when": "it stops by itself, back at bar 1",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M19",
+   "from": [
+    "track-write.stopped"
+   ],
+   "do": "START",
+   "to": "track-write.running",
+   "when": "STOP/CONT goes on from where it stopped",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M20",
+   "from": [
+    "track-write.running"
+   ],
+   "do": "STOP/CONT",
+   "to": "track-write.stopped",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M21",
+   "from": [
+    "pattern-play.stopped"
+   ],
+   "do": "START",
+   "to": "pattern-play.running",
+   "when": "as M19",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M22",
+   "from": [
+    "pattern-play.running"
+   ],
+   "do": "STOP/CONT",
+   "to": "pattern-play.stopped",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M23",
+   "from": [
+    "step-write.stopped"
+   ],
+   "do": "START",
+   "to": "step-write.running",
+   "when": "as M19",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M24",
+   "from": [
+    "step-write.running"
+   ],
+   "do": "STOP/CONT",
+   "to": "step-write.stopped",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M25",
+   "from": [
+    "tap-write.stopped"
+   ],
+   "do": "START",
+   "to": "tap-write.running",
+   "when": "as M19",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M26",
+   "from": [
+    "tap-write.running"
+   ],
+   "do": "STOP/CONT",
+   "to": "tap-write.stopped",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M27",
+   "from": [
+    "track-play.stopped"
+   ],
+   "do": "SHIFT+SYNC MODE",
+   "to": "sync.din",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M28",
+   "from": [
+    "sync.din"
+   ],
+   "do": "SHIFT+SYNC MODE",
+   "to": "sync.tape",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M29",
+   "from": [
+    "sync.tape"
+   ],
+   "do": "SHIFT+SYNC MODE",
+   "to": "sync.midi",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M30",
+   "from": [
+    "sync.midi"
+   ],
+   "do": "SHIFT+SYNC MODE",
+   "to": "track-play.stopped",
+   "when": "internal clock; the digits show the tempo",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M31",
+   "from": [
+    "sync.midi"
+   ],
+   "do": "MIDI start",
+   "to": "track-play.running",
+   "when": "MIDI sync starts the other modes too. The panel's START, STOP/CONT and the pedal are ignored",
+   "remote": "`FA`; with no clock it starts but doesn't move",
+   "tag": "documented; code (`$EC54-$EC5E`)"
+  },
+  {
+   "id": "M32",
+   "from": [
+    "sync.din"
+   ],
+   "do": "DIN start",
+   "to": "track-play.running",
+   "when": "the start line goes high; panel and pedal are ignored",
+   "remote": "none",
+   "tag": "documented; code (`$EC54-$EC5E`)"
+  },
+  {
+   "id": "M33",
+   "from": [
+    "sync.tape"
+   ],
+   "do": "START",
+   "to": "track-play.running",
+   "when": "press it before the pilot tone changes",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M34",
+   "from": [
+    "track-play.stopped",
+    "sync.*"
+   ],
+   "do": "SHIFT+digit",
+   "to": "track-play.bar-number",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M35",
+   "from": [
+    "track-play.bar-number"
+   ],
+   "do": "ENTER",
+   "to": "track-play.stopped",
+   "when": "at that bar; a number past the end gives the last bar",
+   "remote": "none; but see N3",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M36",
+   "from": [
+    "track-play.bar-number"
+   ],
+   "do": "release SHIFT",
+   "to": "track-play.stopped",
+   "when": "cancelled, the old bar",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M37",
+   "from": [
+    "track-play.stopped",
+    "sync.*"
+   ],
+   "do": "SHIFT+MIDI CH",
+   "to": "midi.settings",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M38",
+   "from": [
+    "midi.settings"
+   ],
+   "do": "release SHIFT",
+   "to": "track-play.stopped",
+   "when": "changes are kept at once",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M39",
+   "from": [
+    "midi.settings"
+   ],
+   "do": "SHIFT+MIDI CH",
+   "to": "midi.key-assign",
+   "when": "the second press; SHIFT may then be released",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M40",
+   "from": [
+    "midi.key-assign"
+   ],
+   "do": "ENTER",
+   "to": "track-play.stopped",
+   "when": "the only way out",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M41",
+   "from": [
+    "midi.key-assign"
+   ],
+   "do": "CLEAR",
+   "to": "same",
+   "when": "empties the whole note map (H8)",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M42",
+   "from": [
+    "midi.key-assign"
+   ],
+   "do": "INSTRUMENT",
+   "to": "same",
+   "when": "puts the factory note map back",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M43",
+   "from": [
+    "track-play.stopped",
+    "sync.*"
+   ],
+   "do": "SHIFT+COPY",
+   "to": "cartridge.copy",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M44",
+   "from": [
+    "cartridge.copy"
+   ],
+   "do": "ENTER",
+   "to": "track-play.stopped",
+   "when": "**overwrites the whole destination bank** (H3). Refused (`---`) with no cartridge, no source, or source = destination",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M45",
+   "from": [
+    "cartridge.copy"
+   ],
+   "do": "release SHIFT",
+   "to": "track-play.stopped",
+   "when": "nothing copied",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M46",
+   "from": [
+    "track-play.stopped",
+    "sync.*"
+   ],
+   "do": "SHIFT+CARTRIDGE",
+   "to": "same",
+   "when": "bank 1, 2, 3, 1; nothing without a cartridge. Needs care (H10)",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M47",
+   "from": [
+    "track-play.stopped"
+   ],
+   "do": "SHIFT+SAVE",
+   "to": "tape.save",
+   "when": "internal clock only",
+   "remote": "none",
+   "tag": "documented; code (`$D108`)"
+  },
+  {
+   "id": "M48",
+   "from": [
+    "track-play.stopped"
+   ],
+   "do": "SHIFT+VERIFY",
+   "to": "tape.verify",
+   "when": "internal clock only",
+   "remote": "none",
+   "tag": "documented; code (`$D108`)"
+  },
+  {
+   "id": "M49",
+   "from": [
+    "track-play.stopped"
+   ],
+   "do": "SHIFT+LOAD",
+   "to": "tape.load",
+   "when": "internal clock only",
+   "remote": "none",
+   "tag": "documented; code (`$D108`)"
+  },
+  {
+   "id": "M50",
+   "from": [
+    "tape.save",
+    "tape.verify"
+   ],
+   "do": "ENTER",
+   "to": "tape.working",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M51",
+   "from": [
+    "tape.load"
+   ],
+   "do": "ENTER",
+   "to": "tape.working",
+   "when": "**overwrites the internal memory** as it reads (H4)",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M52",
+   "from": [
+    "tape.save",
+    "tape.verify",
+    "tape.load"
+   ],
+   "do": "release SHIFT",
+   "to": "track-play.stopped",
+   "when": "cancelled",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M53",
+   "from": [
+    "tape.working"
+   ],
+   "do": "main key 1",
+   "to": "track-play.stopped",
+   "when": "also happens by itself at the end. After `Err` it goes on listening until you press this",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M54",
+   "from": [
+    "track-write.stopped"
+   ],
+   "do": "SHIFT+digit",
+   "to": "track-write.bar-number",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M55",
+   "from": [
+    "track-write.bar-number"
+   ],
+   "do": "ENTER",
+   "to": "track-write.stopped",
+   "when": "at that bar",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M56",
+   "from": [
+    "track-write.bar-number",
+    "track-write.copy",
+    "track-write.insert",
+    "track-write.delete"
+   ],
+   "do": "release SHIFT",
+   "to": "track-write.stopped",
+   "when": "cancelled",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M57",
+   "from": [
+    "track-write.stopped"
+   ],
+   "do": "SHIFT+COPY",
+   "to": "track-write.copy",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M58",
+   "from": [
+    "track-write.copy"
+   ],
+   "do": "ENTER",
+   "to": "track-write.stopped",
+   "when": "the second ENTER copies; later bars move up. Refused (`---`) if memory is too small if the current bar is the first of the range or lies inside it, if a bar number is past the end of the track, or if the last comes before the first. It copies within the selected track only: choosing another track for the source, as the manual allows, has no effect in the code",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M59",
+   "from": [
+    "track-write.stopped"
+   ],
+   "do": "SHIFT+INSERT",
+   "to": "track-write.insert",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M60",
+   "from": [
+    "track-write.insert"
+   ],
+   "do": "ENTER",
+   "to": "track-write.stopped",
+   "when": "later bars move up. With all 998 bars used nothing happens, and no `---` shows",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M61",
+   "from": [
+    "track-write.stopped"
+   ],
+   "do": "SHIFT+DELETE",
+   "to": "track-write.delete",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M62",
+   "from": [
+    "track-write.delete"
+   ],
+   "do": "ENTER",
+   "to": "track-write.stopped",
+   "when": "removes the bars (H6)",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M63",
+   "from": [
+    "track-write.stopped",
+    "track-write.running"
+   ],
+   "do": "ENTER",
+   "to": "same",
+   "when": "**replaces the bar shown** with the selected pattern or chain and goes to the next (H6). With all 998 bars used it can't add one at the end, and shows nothing",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M64",
+   "from": [
+    "track-write.stopped"
+   ],
+   "do": "CLEAR+TRACK NUMBER",
+   "to": "same",
+   "when": "**erases that track** and selects it (H5). Without SHIFT",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M65",
+   "from": [
+    "track-play.stopped",
+    "track-write.stopped",
+    "sync.*"
+   ],
+   "do": "SHIFT+TRACK NUMBER",
+   "to": "same",
+   "when": "selects track I–IV, bar 1",
+   "remote": "`F3 00` to `F3 03`, TRACK PLAY only",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M66",
+   "from": [
+    "step-write.stopped"
+   ],
+   "do": "SHIFT+COPY",
+   "to": "step-write.copy",
+   "when": "choose the destination pattern first",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M67",
+   "from": [
+    "tap-write.stopped"
+   ],
+   "do": "SHIFT+COPY",
+   "to": "tap-write.copy",
+   "when": "choose the destination pattern first",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M68",
+   "from": [
+    "step-write.copy"
+   ],
+   "do": "ENTER",
+   "to": "step-write.stopped",
+   "when": "**replaces** the destination pattern (H7)",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M69",
+   "from": [
+    "tap-write.copy"
+   ],
+   "do": "ENTER",
+   "to": "tap-write.stopped",
+   "when": "**replaces** the destination pattern (H7)",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M70",
+   "from": [
+    "step-write.copy"
+   ],
+   "do": "release SHIFT",
+   "to": "step-write.stopped",
+   "when": "nothing copied, but the **source** pattern stays selected",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M71",
+   "from": [
+    "tap-write.copy"
+   ],
+   "do": "release SHIFT",
+   "to": "tap-write.stopped",
+   "when": "as M70",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M72",
+   "from": [
+    "step-write.stopped",
+    "tap-write.stopped"
+   ],
+   "do": "CLEAR+main key",
+   "to": "same",
+   "when": "**erases that pattern** (H5)",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M73",
+   "from": [
+    "tap-write.running"
+   ],
+   "do": "CLEAR+main key",
+   "to": "same",
+   "when": "erases that voice, and the other one of its row, at the steps that pass while held. CLEAR+ENTER erases accents in the same way",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M74",
+   "from": [
+    "track-play.running"
+   ],
+   "do": "MIDI stop",
+   "to": "track-play.stopped",
+   "when": "only in MIDI sync, which stays on (`sync.midi`); STOP/CONT on the panel is ignored",
+   "remote": "`FC`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M75",
+   "from": [
+    "track-play.running"
+   ],
+   "do": "DIN stop",
+   "to": "track-play.stopped",
+   "when": "only in DIN sync, which stays on (`sync.din`): the start line goes low",
+   "remote": "none",
+   "tag": "documented; code"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "H1",
+   "Where": "M2",
+   "What happens": "erases **all patterns and tracks**, then puts the demo back. The MIDI channel, OMNI and the note map stay",
+   "Tag": "documented (the restore); code"
+  },
+  {
+   "ID": "H2",
+   "Where": "`cartridge-boot`",
+   "What happens": "undocumented. The unit runs the cartridge's memory as a program: with patterns in it, anything can happen. Take the cartridge out before using the test mode",
+   "Tag": "code (`$C0AB`); inferred (the result)"
+  },
+  {
+   "ID": "H3",
+   "Where": "M44",
+   "What happens": "replaces all patterns and tracks of the destination, the bank **selected now**. At bank 1 that is the internal memory. The unit can't tell whether the cartridge is write-protected",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "H4",
+   "Where": "M51",
+   "What happens": "the internal memory is overwritten while the tape plays, whatever bank is selected. A load stopped or failed half-way leaves a mixture; after a failure it goes back to listening and takes the next file. Nothing checks the memory until the next power-on",
+   "Tag": "documented (loading replaces); code; inferred (the mixture)"
+  },
+  {
+   "ID": "H5",
+   "Where": "M64, M72",
+   "What happens": "erased at once, with no question. M72 also resets length, scale, shuffle, flam and the chain link",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "H6",
+   "Where": "M62, M63",
+   "What happens": "the old bars are gone. Pressing ENTER in TRACK WRITE to \"confirm\" anything overwrites a bar",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "H7",
+   "Where": "M68, M69",
+   "What happens": "the destination pattern is replaced",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "H8",
+   "Where": "M41",
+   "What happens": "no received note plays anything until notes are assigned again or INSTRUMENT restores the factory map",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "H9",
+   "Where": "Going from TRACK PLAY to STEP WRITE",
+   "What happens": "the pattern being edited is the one the current bar uses, after power-on the first of track I. Choose your own pattern before pressing steps or CLEAR",
+   "Tag": "code"
+  },
+  {
+   "ID": "H10",
+   "Where": "M46",
+   "What happens": "bank 2 and 3 are not copies: writing there changes the cartridge. Choosing a bank whose track data is damaged empties **its tracks** and sets the MIDI channel, OMNI and note map back to factory",
+   "Tag": "documented (used in place); code (`$D916`); inferred (the MIDI reset)"
+  },
+  {
+   "ID": "H11",
+   "Where": "Switching off in TRACK WRITE",
+   "What happens": "**track data is lost**: the bars are kept moved about in memory until you leave the mode, and STOP doesn't put them back. Press TRACK first",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "H12",
+   "Where": "Pulling the cartridge",
+   "What happens": "**in TRACK WRITE with bank 2 or 3 selected it overwrites the internal memory**, from the end of the current track upward, and the display stays on TRACK WRITE. In TRACK PLAY the unit stops and returns to bank 1 with nothing changed. The manual wants it inserted only in TRACK PLAY, stopped, protect switch on",
+   "Tag": "documented (the manual's rule); code; inferred (the result: the program run on an emulator)"
+  },
+  {
+   "ID": "H13",
+   "Where": "Bulk dump over MIDI",
+   "What happens": "a lone handshake message can freeze the panel, LEDs dark, until more data comes or the power is cycled ([midi-undocumented.md](midi-undocumented.md))",
+   "Tag": "code"
+  },
+  {
+   "ID": "H14",
+   "Where": "ENTER in STEP WRITE, running",
+   "What happens": "**pressed alone it writes a hit or accent on step 1 of the next pattern**, and nothing shows it. Hold INSTRUMENT first to choose the accent. LAST STEP + ENTER sets the length to 1 and changes the scale; in Ver.0 it can make the program run away",
+   "Tag": "code; inferred (the result: the program run on an emulator)"
+  },
+  {
+   "ID": "H15",
+   "Where": "Changing the batteries",
+   "What happens": "do it **with the unit switched on**, about once a year, or the memory is lost; and don't switch on again straight after switching off",
+   "Tag": "documented"
+  }
+ ],
+ "traps": []
+}

@@ -1,0 +1,1338 @@
+{
+ "device": "tt606",
+ "home": [
+  "stopped.pattern-play"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "MODE",
+   "What it does": "four positions: TRACK WRITE, TRACK PLAY, PATTERN PLAY, PATTERN WRITE",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C2",
+   "Control": "TRACK/INSTRUMENT",
+   "What it does": "positions 1–9: BD, SD, LT, HT, CY, OH, CH, RS, CP. In the Track modes, stopped: track 1–9",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C3",
+   "Control": "START/STOP",
+   "What it does": "runs and stops the sequencer",
+   "Remote": "`FA` starts, `FC` stops, `FB` continues",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C4",
+   "Control": "1–16",
+   "What it does": "patterns, steps or bars, depending on the mode; the choices of a menu. Hold a low one and press a high one to select a range",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C5",
+   "Control": "FUNC",
+   "What it does": "held, with another button: opens the function printed under that button. Pressed in a menu: leaves it, and in KITS and CLIPS that also **applies** what you were trying out",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C6",
+   "Control": "FUNC+(5–16)",
+   "What it does": "the functions printed under the step buttons: 5 LED, 6 LENGTH, 7 MUTATE, 8 CLIPS, 9 MIX, 10 KITS, 11 NUANCE, 12 INST, 13 COPY, 14 PASTE, 15 MIDI IN, 16 MIDI OUT",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C7",
+   "Control": "TIME",
+   "What it does": "held: time scale and shuffle. With FLAM, FILL or TAP: flam time, auto-fill, tap tempo",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C8",
+   "Control": "CLEAR",
+   "What it does": "means something else in almost every state: erase, mute, cancel, switch off, or no channel (see Moves)",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C9",
+   "Control": "ACCENT, FLAM, ROLL",
+   "What it does": "writing: edit that property of the steps. Playing: add it while held",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C10",
+   "Control": "PAGE",
+   "What it does": "next page of 16 patterns, steps or bars (12 steps with a triplet time scale). Its colour is the page: red 1, yellow 2, green 3, blue 4. In the Track modes PAGE+(1–16) jumps to a page",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C11",
+   "Control": "FILL",
+   "What it does": "writing: edit the fill. Playing: play the fill next. Track Write: the selected bars play their fill",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C12",
+   "Control": "TAP",
+   "What it does": "writing: enter a step. Playing: play the instrument. Track Write: swap the two views. Held: allows a restore",
+   "Remote": "none",
+   "Tag": "documented; measured Nov 2026 (the restore)"
+  },
+  {
+   "ID": "C13",
+   "Control": "TONE",
+   "What it does": "the tone of the instrument on C2 (FUNC+TONE: the cymbal's tuning; its CC had no audible effect on a unit). In a menu it sets that menu's value instead",
+   "Remote": "CC, one per voice; see N5",
+   "Tag": "documented; measured 12 Dec 2026 (the cymbal CC)"
+  },
+  {
+   "ID": "C14",
+   "Control": "TEMPO",
+   "What it does": "tempo; does nothing while the unit follows an incoming MIDI clock",
+   "Remote": "MIDI clock replaces it",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C15",
+   "Control": "ACCENT, level and VOLUME knobs",
+   "What it does": "accent strength, levels, output volume; no effect on the state",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C16",
+   "Control": "Rear OUT/THRU switch",
+   "What it does": "must be at OUT for the unit's own messages to leave it",
+   "Remote": "none",
+   "Tag": "documented; measured Nov 2026"
+  }
+ ],
+ "states": {
+  "stopped.pattern-play": {
+   "ID": "S1",
+   "State": "`stopped.pattern-play`",
+   "You see": "switch at PATTERN PLAY. A page of patterns: the selected one blinks brightly, filled ones are dim, empty ones dark; PAGE in the page's colour",
+   "Path": "(home)",
+   "Set here": "which pattern or range plays; copy, paste, clear, colour and time scale all work here",
+   "Tag": "documented"
+  },
+  "stopped.pattern-write": {
+   "ID": "S2",
+   "State": "`stopped.pattern-write`",
+   "You see": "switch at PATTERN WRITE. The same page of patterns",
+   "Path": "MODE=PATTERN WRITE",
+   "Set here": "the same, and which pattern will be written",
+   "Tag": "documented; inferred (the same display)"
+  },
+  "stopped.track-play": {
+   "ID": "S3",
+   "State": "`stopped.track-play`",
+   "You see": "switch at TRACK PLAY. The track's bars, each in the colour of its pattern",
+   "Path": "MODE=TRACK PLAY",
+   "Set here": "the track (C2); a range of bars to loop",
+   "Tag": "documented"
+  },
+  "stopped.track-write": {
+   "ID": "S4",
+   "State": "`stopped.track-write`",
+   "You see": "switch at TRACK WRITE. Track View: the same bars; an empty track shows only bar 1. FILL is lit if the selected bars play their fill",
+   "Path": "MODE=TRACK WRITE",
+   "Set here": "the track (C2); the bars to change; their fill. Giving a pattern to a bar past the end **lengthens** the track",
+   "Tag": "documented"
+  },
+  "stopped.track-select": {
+   "ID": "S5",
+   "State": "`stopped.track-select`",
+   "You see": "switch at TRACK WRITE. Pattern Selection view: a page of patterns, as S1",
+   "Path": "MODE=TRACK WRITE, TAP",
+   "Set here": "the pattern for the selected bars",
+   "Tag": "documented"
+  },
+  "running.pattern-play": {
+   "ID": "S6",
+   "State": "`running.pattern-play`",
+   "You see": "the patterns, with the playing one marked",
+   "Path": "START/STOP",
+   "Set here": "which pattern or range plays; live accent, flam, roll, mutes and extra hits, none of them stored",
+   "Tag": "documented; inferred (what is shown)"
+  },
+  "running.pattern-write": {
+   "ID": "S7",
+   "State": "`running.pattern-write`",
+   "You see": "the steps of **one instrument**, the one on C2, with a light running along them. PAGE now shows the page of **steps** (1–16, 17–32 …; 12 to a page with a triplet time scale)",
+   "Path": "MODE=PATTERN WRITE, START/STOP",
+   "Set here": "the instrument; its steps, by button or TAP",
+   "Tag": "documented"
+  },
+  "running.track-play": {
+   "ID": "S8",
+   "State": "`running.track-play`",
+   "You see": "the bars of the track. The track repeats",
+   "Path": "MODE=TRACK PLAY, START/STOP",
+   "Set here": "a range of bars to loop; live effects. C2 now only picks an instrument, **not the track**",
+   "Tag": "documented"
+  },
+  "running.track-write": {
+   "ID": "S9",
+   "State": "`running.track-write`",
+   "You see": "not described",
+   "Path": "MODE=TRACK WRITE, START/STOP",
+   "Set here": "not described; looping a range of bars is said to work in both Track modes",
+   "Tag": "inferred"
+  },
+  "running.track-select": {
+   "ID": "S10",
+   "State": "`running.track-select`",
+   "You see": "a page of patterns; the selected one loops so you can hear it",
+   "Path": "MODE=TRACK WRITE, TAP, START/STOP",
+   "Set here": "the pattern for the selected bars",
+   "Tag": "documented"
+  },
+  "edit.accent": {
+   "ID": "S11",
+   "State": "`edit.accent`",
+   "You see": "ACCENT **lit**. Steps without an accent are orange, accented ones red",
+   "Path": "MODE=PATTERN WRITE, START/STOP, ACCENT",
+   "Set here": "accents of the selected instrument; pressing a dark step adds an accented one",
+   "Tag": "documented"
+  },
+  "edit.flam": {
+   "ID": "S12",
+   "State": "`edit.flam`",
+   "You see": "FLAM lit. Plain steps orange, flammed ones in another colour, which isn't named",
+   "Path": "MODE=PATTERN WRITE, START/STOP, FLAM",
+   "Set here": "flams of the selected instrument. A step can't have both flam and roll",
+   "Tag": "documented"
+  },
+  "edit.roll": {
+   "ID": "S13",
+   "State": "`edit.roll`",
+   "You see": "ROLL lit. Plain steps orange, rolled ones in another colour, which isn't named",
+   "Path": "MODE=PATTERN WRITE, START/STOP, ROLL",
+   "Set here": "rolls (the step plays twice)",
+   "Tag": "documented"
+  },
+  "edit.global-accent": {
+   "ID": "S14",
+   "State": "`edit.global-accent`",
+   "You see": "ACCENT **flashing**",
+   "Path": "MODE=PATTERN WRITE, START/STOP, FUNC+ACCENT",
+   "Set here": "steps where every instrument that plays is accented",
+   "Tag": "documented"
+  },
+  "edit.fill": {
+   "ID": "S15",
+   "State": "`edit.fill`",
+   "You see": "FILL blinking, from the start of the next bar",
+   "Path": "MODE=PATTERN WRITE, START/STOP, FILL",
+   "Set here": "the fill's steps, edited like the pattern's; length and time scale are shared with the pattern",
+   "Tag": "documented"
+  },
+  "menu.mix": {
+   "ID": "S16",
+   "State": "`menu.mix`",
+   "You see": "1–9 for the nine instruments: bright orange = heard, dim = muted, a white blink when it plays",
+   "Path": "FUNC+MIX",
+   "Set here": "mutes, for all modes; 16 changes to `menu.trigger`",
+   "Tag": "documented"
+  },
+  "menu.trigger": {
+   "ID": "S17",
+   "State": "`menu.trigger`",
+   "You see": "not described",
+   "Path": "FUNC+MIX, 16",
+   "Set here": "nothing; 1–9 play the instruments",
+   "Tag": "documented"
+  },
+  "menu.kits": {
+   "ID": "S18",
+   "State": "`menu.kits`",
+   "You see": "which of the 16 slots hold a kit",
+   "Path": "FUNC+KITS",
+   "Set here": "the kit: tone, timbre and nuance of every instrument",
+   "Tag": "documented"
+  },
+  "menu.nuance": {
+   "ID": "S19",
+   "State": "`menu.nuance`",
+   "You see": "all sixteen buttons lit: 1–5 cyan (saw), 6–10 green (triangle), 11–15 purple (square), 16 white (random)",
+   "Path": "FUNC+NUANCE",
+   "Set here": "a slow automatic change of the selected instrument's tone: shape and speed by button (two neighbours of one colour together = a speed between), depth with TONE (middle = none)",
+   "Tag": "documented"
+  },
+  "menu.inst": {
+   "ID": "S20",
+   "State": "`menu.inst`",
+   "You see": "the timbres of the selected instrument: the current one bright, the others dim",
+   "Path": "FUNC+INST",
+   "Set here": "timbre of the cymbal and hi-hats; no others have a choice",
+   "Tag": "documented"
+  },
+  "menu.midi-in": {
+   "ID": "S21",
+   "State": "`menu.midi-in`",
+   "You see": "the current channel bright; **all dim = no channel**",
+   "Path": "FUNC+MIDI IN",
+   "Set here": "receive channel 1–16 for notes and CCs, or none (CLEAR)",
+   "Tag": "documented"
+  },
+  "menu.midi-out": {
+   "ID": "S22",
+   "State": "`menu.midi-out`",
+   "You see": "the same",
+   "Path": "FUNC+MIDI OUT",
+   "Set here": "send channel 1–16 for notes and CCs, or none (CLEAR)",
+   "Tag": "documented"
+  },
+  "menu.pattern-colour": {
+   "ID": "S23",
+   "State": "`menu.pattern-colour`",
+   "You see": "1–13 in thirteen colours",
+   "Path": "FUNC+LED",
+   "Set here": "the colour of the selected patterns; CLEAR = follow the system colour",
+   "Tag": "documented"
+  },
+  "menu.system-colour": {
+   "ID": "S24",
+   "State": "`menu.system-colour`",
+   "You see": "the step buttons in different colours",
+   "Path": "MODE=TRACK PLAY, FUNC+LED",
+   "Set here": "the colour of the panel's LEDs (red at first)",
+   "Tag": "documented"
+  },
+  "menu.pattern-length": {
+   "ID": "S25",
+   "State": "`menu.pattern-length`",
+   "You see": "the pattern's steps lit in blue; PAGE for the rest",
+   "Path": "MODE=PATTERN WRITE, START/STOP, FUNC+LENGTH",
+   "Set here": "the last step: 1–64, or 1–48 with a triplet time scale",
+   "Tag": "documented"
+  },
+  "menu.track-length": {
+   "ID": "S26",
+   "State": "`menu.track-length`",
+   "You see": "not described",
+   "Path": "MODE=TRACK WRITE, FUNC+LENGTH",
+   "Set here": "the last bar, 1–240; **cuts off the bars after it**",
+   "Tag": "documented"
+  },
+  "menu.clips": {
+   "ID": "S27",
+   "State": "`menu.clips`",
+   "You see": "the instrument's 16 clips: filled dim yellow, empty dim red; bright red just after saving. The unit stays on one pattern while this is open",
+   "Path": "MODE=PATTERN WRITE, START/STOP, FUNC+CLIPS",
+   "Set here": "a stored rhythm for the selected instrument; turn C2 to choose for another one",
+   "Tag": "documented"
+  },
+  "time.held": {
+   "ID": "S28",
+   "State": "`time.held`",
+   "You see": "1–4 the time scale, the current one bright; 9–16 the shuffle, the current one bright. Only while TIME is held",
+   "Path": "hold TIME",
+   "Set here": "time scale (1/16, 1/32, 1/8 triplet, 1/16 triplet), per pattern; shuffle for everything, finer with TONE",
+   "Tag": "documented"
+  },
+  "time.flam-time": {
+   "ID": "S29",
+   "State": "`time.flam-time`",
+   "You see": "the step buttons as a scale, 10–160 ms",
+   "Path": "TIME+FLAM",
+   "Set here": "the gap between the two hits of a flam, for everything; finer with TONE",
+   "Tag": "documented"
+  },
+  "time.auto-fill": {
+   "ID": "S30",
+   "State": "`time.auto-fill`",
+   "You see": "the choices dim; FILL flashes while auto-fill is on",
+   "Path": "TIME+FILL",
+   "Set here": "a fill every 1, 2, 4, 8 or 16 bars; CLEAR = off. Described for the Pattern modes only",
+   "Tag": "documented"
+  },
+  "restore": {
+   "ID": "S31",
+   "State": "`restore`",
+   "You see": "TAP and PAGE lit red in the app's picture",
+   "Path": "remote: restore while TAP is held",
+   "Set here": "a computer overwrites the patterns",
+   "Tag": "measured Nov 2026 (the restore); code (app) (the LEDs)"
+  },
+  "bootloader": {
+   "ID": "S32",
+   "State": "`bootloader`",
+   "You see": "in the app's pictures of an update, PAGE blue, then a step button blue as well",
+   "Path": "power-on: TAP",
+   "Set here": "a computer installs the firmware",
+   "Tag": "code (app)"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power-on",
+   "to": "stopped.*",
+   "when": "whatever MODE is at. The LEDs fade in; **red with white blinks = v1.0**",
+   "remote": "none",
+   "tag": "documented (the LEDs); inferred (stopped)"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "stopped.*"
+   ],
+   "do": "MODE=PATTERN PLAY",
+   "to": "stopped.pattern-play",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; inferred (from the pattern view, where it isn't described)"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "stopped.*"
+   ],
+   "do": "MODE=PATTERN WRITE",
+   "to": "stopped.pattern-write",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; inferred (from the pattern view, where it isn't described)"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "stopped.*"
+   ],
+   "do": "MODE=TRACK PLAY",
+   "to": "stopped.track-play",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; inferred (from the pattern view, where it isn't described)"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "stopped.pattern-play",
+    "stopped.pattern-write",
+    "stopped.track-play"
+   ],
+   "do": "MODE=TRACK WRITE",
+   "to": "stopped.track-write",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "stopped.pattern-play",
+    "stopped.pattern-write",
+    "stopped.track-play",
+    "stopped.track-select"
+   ],
+   "do": "START/STOP",
+   "to": "running.=",
+   "when": "",
+   "remote": "`FA`",
+   "tag": "documented"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "stopped.track-write"
+   ],
+   "do": "START/STOP",
+   "to": "running.track-write",
+   "when": "",
+   "remote": "`FA`",
+   "tag": "inferred"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "running.*"
+   ],
+   "do": "START/STOP",
+   "to": "stopped.=",
+   "when": "",
+   "remote": "`FC`",
+   "tag": "documented"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "edit.*"
+   ],
+   "do": "START/STOP",
+   "to": "stopped.pattern-write",
+   "when": "",
+   "remote": "`FC`",
+   "tag": "inferred"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "running.pattern-write"
+   ],
+   "do": "MODE=PATTERN PLAY",
+   "to": "running.pattern-play",
+   "when": "**keeps running**; the way to pick another pattern without stopping",
+   "remote": "none",
+   "tag": "documented; inferred (the use)"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "running.pattern-play"
+   ],
+   "do": "MODE=PATTERN WRITE",
+   "to": "running.pattern-write",
+   "when": "keeps running",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "running.pattern-write"
+   ],
+   "do": "ACCENT",
+   "to": "edit.accent",
+   "when": "pressed and released",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "running.pattern-write"
+   ],
+   "do": "FLAM",
+   "to": "edit.flam",
+   "when": "pressed and released",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "running.pattern-write"
+   ],
+   "do": "ROLL",
+   "to": "edit.roll",
+   "when": "pressed and released",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M74",
+   "from": [
+    "edit.accent"
+   ],
+   "do": "FLAM",
+   "to": "edit.flam",
+   "when": "straight from one to the other, as in the manual's worked example; the other pairs presumably work too",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "running.pattern-write"
+   ],
+   "do": "FUNC+ACCENT",
+   "to": "edit.global-accent",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M16",
+   "from": [
+    "running.pattern-write"
+   ],
+   "do": "FILL",
+   "to": "edit.fill",
+   "when": "at the start of the next bar, not at once",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M17",
+   "from": [
+    "edit.accent",
+    "edit.global-accent"
+   ],
+   "do": "ACCENT",
+   "to": "running.pattern-write",
+   "when": "FUNC does it too, from `edit.global-accent`",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M18",
+   "from": [
+    "edit.flam"
+   ],
+   "do": "FLAM",
+   "to": "running.pattern-write",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M19",
+   "from": [
+    "edit.roll"
+   ],
+   "do": "ROLL",
+   "to": "running.pattern-write",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M20",
+   "from": [
+    "edit.fill"
+   ],
+   "do": "FILL",
+   "to": "running.pattern-write",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M21",
+   "from": [
+    "running.pattern-write"
+   ],
+   "do": "ACCENT+(1–16)",
+   "to": "same",
+   "when": "the quick way: changes that step's accent without opening `edit.accent`. FLAM and ROLL work the same, and TAP in place of the step button",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M22",
+   "from": [
+    "running.pattern-write",
+    "edit.fill"
+   ],
+   "do": "TAP",
+   "to": "same",
+   "when": "enters the instrument at the step now playing",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M72",
+   "from": [
+    "edit.accent",
+    "edit.flam",
+    "edit.roll"
+   ],
+   "do": "TAP",
+   "to": "same",
+   "when": "as pressing the step now playing: changes the accent, flam or roll of a step that is on, or adds a step that has it",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M73",
+   "from": [
+    "running.pattern-write"
+   ],
+   "do": "hold CLEAR+TAP",
+   "to": "same",
+   "when": "**replaces** the instrument's steps: all the old ones go, and only what you tap stays",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M23",
+   "from": [
+    "running.pattern-write",
+    "edit.*"
+   ],
+   "do": "hold CLEAR",
+   "to": "same",
+   "when": "**erases** the instrument's steps as the light passes them; while editing accent, flam or roll, only that property",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M24",
+   "from": [
+    "edit.accent",
+    "edit.flam",
+    "edit.roll"
+   ],
+   "do": "hold a step 2 s",
+   "to": "same",
+   "when": "clears the step altogether",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M25",
+   "from": [
+    "running.pattern-write",
+    "edit.fill"
+   ],
+   "do": "FUNC+FILL 2 s",
+   "to": "same",
+   "when": "**copies the pattern over its fill**",
+   "remote": "none",
+   "tag": "documented (from the pattern); inferred (from the fill)"
+  },
+  {
+   "id": "M26",
+   "from": [
+    "stopped.pattern-play",
+    "stopped.pattern-write",
+    "running.pattern-play"
+   ],
+   "do": "CLEAR+(1–16)",
+   "to": "same",
+   "when": "**erases** that pattern, or with two buttons a range: 16 silent steps",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M27",
+   "from": [
+    "running.pattern-play",
+    "running.track-play"
+   ],
+   "do": "CLEAR",
+   "to": "same",
+   "when": "mutes the selected instrument while held; with TAP, your taps replace its steps for as long as you hold it. Nothing is stored",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M28",
+   "from": [
+    "stopped.pattern-play",
+    "stopped.pattern-write",
+    "stopped.track-play",
+    "running.pattern-play",
+    "running.track-play"
+   ],
+   "do": "TAP",
+   "to": "same",
+   "when": "plays the selected instrument; held, it repeats, at a rate set with TONE",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M29",
+   "from": [
+    "running.pattern-play",
+    "running.track-play"
+   ],
+   "do": "ACCENT",
+   "to": "same",
+   "when": "adds accents to the selected instrument while held; with FUNC, to all of them. FLAM and ROLL work the same. Nothing is stored",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M30",
+   "from": [
+    "stopped.pattern-play",
+    "stopped.pattern-write",
+    "running.pattern-play"
+   ],
+   "do": "FILL",
+   "to": "same",
+   "when": "running: the fill plays once, next",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M31",
+   "from": [
+    "stopped.track-write"
+   ],
+   "do": "TAP",
+   "to": "stopped.track-select",
+   "when": "select the bars first",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M32",
+   "from": [
+    "stopped.track-select"
+   ],
+   "do": "TAP",
+   "to": "stopped.track-write",
+   "when": "**writes the selected pattern into the selected bars**. No way to cancel is given",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M33",
+   "from": [
+    "running.track-select"
+   ],
+   "do": "TAP",
+   "to": "running.track-write",
+   "when": "the same",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M34",
+   "from": [
+    "stopped.track-write"
+   ],
+   "do": "FILL",
+   "to": "same",
+   "when": "the selected bars play their fill; again, presumably, stops that",
+   "remote": "none",
+   "tag": "documented; inferred (again)"
+  },
+  {
+   "id": "M35",
+   "from": [
+    "stopped.track-write"
+   ],
+   "do": "CLEAR",
+   "to": "same",
+   "when": "**makes the selected bars silent**. The manual's summary has CLEAR alone; its lesson has CLEAR+(1–16), as for patterns",
+   "remote": "none",
+   "tag": "documented (two versions)"
+  },
+  {
+   "id": "M36",
+   "from": [
+    "stopped.pattern-play",
+    "stopped.pattern-write",
+    "stopped.track-write",
+    "running.pattern-play",
+    "running.pattern-write"
+   ],
+   "do": "FUNC+COPY",
+   "to": "same",
+   "when": "copies the selected patterns with their fills, or the selected instrument's steps (`running.pattern-write`), or the selected bars (Track Write)",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M37",
+   "from": [
+    "stopped.pattern-play",
+    "stopped.pattern-write",
+    "stopped.track-write",
+    "running.pattern-play",
+    "running.pattern-write"
+   ],
+   "do": "FUNC+PASTE",
+   "to": "same",
+   "when": "**overwrites** the selected patterns and their fills, the selected instrument, or the selected bars",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M38",
+   "from": [
+    "stopped.pattern-play",
+    "stopped.pattern-write",
+    "running.pattern-play",
+    "running.pattern-write"
+   ],
+   "do": "FUNC+MUTATE",
+   "to": "same",
+   "when": "**changes the stored pattern** a little, in a way you can't choose; in `running.pattern-write`, only the selected instrument",
+   "remote": "none",
+   "tag": "documented; inferred (stored)"
+  },
+  {
+   "id": "M39",
+   "from": [
+    "stopped.*",
+    "running.*",
+    "edit.*"
+   ],
+   "do": "PAGE",
+   "to": "same",
+   "when": "next page; what it pages is different in each state",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M40",
+   "from": [
+    "stopped.*",
+    "running.*",
+    "edit.*"
+   ],
+   "do": "TIME+TAP",
+   "to": "same",
+   "when": "tap tempo, three taps or more; a single tap shifts the start of the pattern to that moment. Moving TEMPO takes over again",
+   "remote": "MIDI clock",
+   "tag": "documented; inferred (from `edit.*`)"
+  },
+  {
+   "id": "M41",
+   "from": [
+    "stopped.*",
+    "running.*",
+    "edit.*"
+   ],
+   "do": "FUNC+MIX",
+   "to": "menu.mix",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; inferred (from `edit.*`)"
+  },
+  {
+   "id": "M42",
+   "from": [
+    "menu.mix"
+   ],
+   "do": "16",
+   "to": "menu.trigger",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M43",
+   "from": [
+    "menu.mix"
+   ],
+   "do": "CLEAR",
+   "to": "same",
+   "when": "unmutes everything; again: back to the mutes you had",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M44",
+   "from": [
+    "stopped.*",
+    "running.*",
+    "edit.*"
+   ],
+   "do": "FUNC+KITS",
+   "to": "menu.kits",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; inferred (from `edit.*`)"
+  },
+  {
+   "id": "M45",
+   "from": [
+    "stopped.*",
+    "running.*",
+    "edit.*"
+   ],
+   "do": "FUNC+NUANCE",
+   "to": "menu.nuance",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; inferred (from `edit.*`)"
+  },
+  {
+   "id": "M46",
+   "from": [
+    "stopped.*",
+    "running.*",
+    "edit.*"
+   ],
+   "do": "FUNC+INST",
+   "to": "menu.inst",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; inferred (from `edit.*`)"
+  },
+  {
+   "id": "M47",
+   "from": [
+    "stopped.*",
+    "running.*",
+    "edit.*"
+   ],
+   "do": "FUNC+MIDI IN",
+   "to": "menu.midi-in",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; inferred (from `edit.*`)"
+  },
+  {
+   "id": "M48",
+   "from": [
+    "stopped.*",
+    "running.*",
+    "edit.*"
+   ],
+   "do": "FUNC+MIDI OUT",
+   "to": "menu.midi-out",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; inferred (from `edit.*`)"
+  },
+  {
+   "id": "M49",
+   "from": [
+    "stopped.pattern-play",
+    "stopped.pattern-write",
+    "running.pattern-play"
+   ],
+   "do": "FUNC+LED",
+   "to": "menu.pattern-colour",
+   "when": "select the patterns first",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M50",
+   "from": [
+    "stopped.track-play",
+    "stopped.track-write",
+    "running.track-play",
+    "running.track-write"
+   ],
+   "do": "FUNC+LED",
+   "to": "menu.system-colour",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M51",
+   "from": [
+    "running.pattern-write"
+   ],
+   "do": "FUNC+LENGTH",
+   "to": "menu.pattern-length",
+   "when": "the manual's summary lists it for a running sequencer only; one lesson reads as if it works stopped too",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M52",
+   "from": [
+    "stopped.track-write"
+   ],
+   "do": "FUNC+LENGTH",
+   "to": "menu.track-length",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M53",
+   "from": [
+    "running.pattern-write"
+   ],
+   "do": "FUNC+CLIPS",
+   "to": "menu.clips",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M54",
+   "from": [
+    "menu.mix",
+    "menu.trigger",
+    "menu.nuance",
+    "menu.inst",
+    "menu.midi-in",
+    "menu.midi-out",
+    "menu.pattern-colour",
+    "menu.system-colour",
+    "menu.pattern-length",
+    "menu.track-length"
+   ],
+   "do": "FUNC",
+   "to": "back",
+   "when": "the change is already made",
+   "remote": "none",
+   "tag": "documented; inferred (that nothing is left to apply)"
+  },
+  {
+   "id": "M55",
+   "from": [
+    "menu.kits",
+    "menu.clips"
+   ],
+   "do": "FUNC",
+   "to": "back",
+   "when": "**applies the kit or clip you last tried**",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M56",
+   "from": [
+    "menu.kits",
+    "menu.clips"
+   ],
+   "do": "CLEAR",
+   "to": "back",
+   "when": "applies nothing",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M57",
+   "from": [
+    "menu.kits",
+    "menu.clips"
+   ],
+   "do": "hold a slot 2 s",
+   "to": "same",
+   "when": "**saves over that slot**; it turns bright red",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M58",
+   "from": [
+    "menu.kits"
+   ],
+   "do": "CLEAR+(1–16) 2 s",
+   "to": "same",
+   "when": "**erases** that kit. CLEAR alone leaves the menu, so it presumably acts when let go",
+   "remote": "none",
+   "tag": "documented; inferred (when CLEAR acts)"
+  },
+  {
+   "id": "M59",
+   "from": [
+    "menu.nuance"
+   ],
+   "do": "CLEAR",
+   "to": "same",
+   "when": "nuance off for this instrument; held 2 s, off for all of them, and CLEAR flashes",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M60",
+   "from": [
+    "menu.midi-in",
+    "menu.midi-out"
+   ],
+   "do": "CLEAR",
+   "to": "same",
+   "when": "no channel: notes and CCs are ignored, or not sent. Clock, Start and Stop still work",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M61",
+   "from": [
+    "menu.pattern-length"
+   ],
+   "do": "hold a step 2 s",
+   "to": "same",
+   "when": "lengthens the pattern and repeats its content into the new steps; a short press leaves them empty",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M62",
+   "from": [
+    "menu.track-length"
+   ],
+   "do": "(1–16)",
+   "to": "same",
+   "when": "sets the last bar; **everything after it is deleted**",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M63",
+   "from": [
+    "stopped.*",
+    "running.*",
+    "edit.*"
+   ],
+   "do": "hold TIME",
+   "to": "time.held",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; inferred (from `edit.*`)"
+  },
+  {
+   "id": "M64",
+   "from": [
+    "time.held",
+    "time.flam-time"
+   ],
+   "do": "release TIME",
+   "to": "back",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M65",
+   "from": [
+    "time.held"
+   ],
+   "do": "(1–4)",
+   "to": "same",
+   "when": "the time scale. Pattern modes only; stopped, at once; **running, hold it 2 s**",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M66",
+   "from": [
+    "stopped.*",
+    "running.*",
+    "edit.*"
+   ],
+   "do": "TIME+FLAM",
+   "to": "time.flam-time",
+   "when": "",
+   "remote": "CC 17 sets the value",
+   "tag": "documented; inferred (from `edit.*`)"
+  },
+  {
+   "id": "M67",
+   "from": [
+    "stopped.*",
+    "running.*",
+    "edit.*"
+   ],
+   "do": "TIME+FILL",
+   "to": "time.auto-fill",
+   "when": "stays open when TIME is released",
+   "remote": "CC 16 sets the value",
+   "tag": "documented; inferred (from `edit.*`; that it stays open, since FUNC is what leaves it)"
+  },
+  {
+   "id": "M68",
+   "from": [
+    "time.auto-fill"
+   ],
+   "do": "FUNC",
+   "to": "back",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M69",
+   "from": [
+    "stopped.*"
+   ],
+   "do": "remote: restore while TAP is held",
+   "to": "restore",
+   "when": "hold TAP **before** the computer starts, until it has seen it",
+   "remote": "a sequence; see [midi-undocumented.md](midi-undocumented.md)",
+   "tag": "measured Nov 2026"
+  },
+  {
+   "id": "M70",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: TAP",
+   "to": "bootloader",
+   "when": "the app asks for TAP with the unit on, then says to switch off and on with TAP **held throughout the installation**, until it says to let go; if it fails, it says to keep holding",
+   "remote": "none",
+   "tag": "code (app)"
+  },
+  {
+   "id": "M71",
+   "from": [
+    "bootloader"
+   ],
+   "do": "power-off",
+   "to": "off",
+   "when": "not during an update",
+   "remote": "none",
+   "tag": "inferred"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "H1",
+   "Where": "M26",
+   "What happens": "erases a pattern with no question. It works in **PATTERN PLAY too**, though the manual calls that mode safe from editing. CLEAR is also the live mute there, so pressing a pattern while muting looks like the same key press",
+   "Tag": "documented; inferred (the mix-up)"
+  },
+  {
+   "ID": "H2",
+   "Where": "M23",
+   "What happens": "in `running.pattern-write` the same CLEAR erases instead of muting. Check the MODE switch before muting live",
+   "Tag": "documented"
+  },
+  {
+   "ID": "H3",
+   "Where": "M25, M37, M38, M73",
+   "What happens": "overwrite what is stored: the fill, the paste target with its fill, the pattern, the instrument's steps",
+   "Tag": "documented"
+  },
+  {
+   "ID": "H4",
+   "Where": "M32, M33, M35, M62",
+   "What happens": "overwrite, silence or delete bars of the track. A restore can't bring them back (H7), so they must be entered again by hand",
+   "Tag": "documented; measured Nov 2026 (the restore)"
+  },
+  {
+   "ID": "H5",
+   "Where": "M55, M57, M58",
+   "What happens": "FUNC, which just leaves every other menu, here applies the kit or clip last tried; holding a slot saves over it",
+   "Tag": "documented"
+  },
+  {
+   "ID": "H6",
+   "Where": "`restore`",
+   "What happens": "overwrites the patterns in memory. The manual says everything is replaced",
+   "Tag": "documented; measured Nov 2026 (patterns)"
+  },
+  {
+   "ID": "H7",
+   "Where": "Restoring tracks",
+   "What happens": "the unit takes the patterns and **ignores the tracks**, in any mode, even from its own backup",
+   "Tag": "measured Nov 2026"
+  },
+  {
+   "ID": "H8",
+   "Where": "`bootloader`",
+   "What happens": "for firmware updates only. What an interrupted update leaves behind isn't known",
+   "Tag": "code (app); inferred"
+  },
+  {
+   "ID": "H9",
+   "Where": "A muted voice",
+   "What happens": "mutes hold in all modes, so a silent voice may only be muted: FUNC+MIX shows it. A plug in its own output socket silences it in the main mix too",
+   "Tag": "documented"
+  },
+  {
+   "ID": "H10",
+   "Where": "No MIDI channel set (M60)",
+   "What happens": "the unit ignores notes and CCs but still follows clock, so it looks alive",
+   "Tag": "documented"
+  },
+  {
+   "ID": "H11",
+   "Where": "The button query over SysEx ([midi-undocumented.md](midi-undocumented.md), K4)",
+   "What happens": "**don't try other values in it to look for more buttons**: `40` is the query, `41` switches the MIDI thru, and `42` in the same message is the app's reboot request",
+   "Tag": "code (app)"
+  }
+ ],
+ "traps": []
+}

@@ -1,0 +1,611 @@
+{
+ "device": "rev2496",
+ "home": [
+  "recall.a"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "ENGINE A",
+   "What it does": "engine A's recall level: its memory and four quick parameters. Also leaves SETUP and STORE, and drops a memory number turned but not loaded",
+   "Remote": "NRPN 220",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C2",
+   "Control": "ENGINE B",
+   "What it does": "the same for engine B",
+   "Remote": "NRPN 224",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C3",
+   "Control": "COMBI.",
+   "What it does": "the combination's recall level; also leaves SETUP and STORE",
+   "Remote": "NRPN 228",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C4",
+   "Control": "EDIT",
+   "What it does": "all parameters of the engine shown, or the combination's routing and levels",
+   "Remote": "NRPN 221",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C5",
+   "Control": "GRAPH",
+   "What it does": "the graphic page that goes with the EDIT tab shown; again to go back",
+   "Remote": "NRPN 225",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C6",
+   "Control": "PAGE ◄, PAGE ►",
+   "What it does": "previous and next page (at most four) of EDIT, GRAPH or SETUP",
+   "Remote": "NRPN 222, 223",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C7",
+   "Control": "COMPARE",
+   "What it does": "the stored memory against the edit; while lit, editing is locked",
+   "Remote": "NRPN 226 (0 off, 1 on)",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C8",
+   "Control": "BYPASS",
+   "What it does": "effects off (dry signal) with WET/DRY MIX internal; the outputs muted with it external",
+   "Remote": "NRPN 227 (0 off, 1 on)",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C9",
+   "Control": "STORE",
+   "What it does": "opens the store page; on it, stores. Held at power-on: factory reset",
+   "Remote": "NRPN 229",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C10",
+   "Control": "SETUP",
+   "What it does": "the global settings, four pages",
+   "Remote": "NRPN 230",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C11",
+   "Control": "OK/TAP",
+   "What it does": "loads the memory number turned to; confirms; tapped, sets the tempo of parameters marked T (the average of four taps)",
+   "Remote": "NRPN 231",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C12",
+   "Control": "A, B, C, D",
+   "What it does": "push encoders under the screen: turn to change the value labelled above; push to switch between two stacked values, to apply a SETUP value, to mute in COMBI EDIT, and on the SETUP MIDI page to dump",
+   "Remote": "turn: NRPN 236–239 (left), 241–244 (right); push: NRPN 232–235",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C13",
+   "Control": "PRESET",
+   "What it does": "the large wheel: memory number, routing in COMBI EDIT, destination in STORE",
+   "Remote": "NRPN 240 (left), 245 (right)",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C14",
+   "Control": "POWER",
+   "What it does": "mains switch",
+   "Remote": "none",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "recall.a": {
+   "ID": "S1",
+   "State": "`recall.a`",
+   "You see": "a routing sketch, `BANK ROM` or `USER` and the number, the memory's name and algorithm; four parameters over A–D",
+   "Path": "(home)",
+   "Set here": "PRESET then OK/TAP: memory. A–D: the quick parameters (D is always the output level)",
+   "Tag": "documented"
+  },
+  "recall.b": {
+   "ID": "S2",
+   "State": "`recall.b`",
+   "You see": "as `recall.a`, for engine B",
+   "Path": "ENGINE B",
+   "Set here": "as `recall.a`",
+   "Tag": "documented"
+  },
+  "recall.combi": {
+   "ID": "S3",
+   "State": "`recall.combi`",
+   "You see": "A+B; routing sketch; combination number and name; engine A's algorithm over A–B, engine B's over C–D",
+   "Path": "COMBI.",
+   "Set here": "PRESET then OK/TAP: combination. A–D: two quick parameters per engine",
+   "Tag": "documented"
+  },
+  "edit.1": {
+   "ID": "S4",
+   "State": "`edit.1`",
+   "You see": "the tab bar along the top (the open tab inverted), the algorithm's name, two rows of four values",
+   "Path": "EDIT",
+   "Set here": "A–D: the four values of the row in hand; push: the other row",
+   "Tag": "documented"
+  },
+  "edit.2": {
+   "ID": "S5",
+   "State": "`edit.2`",
+   "You see": "the second tab",
+   "Path": "EDIT, PAGE ►",
+   "Set here": "as `edit.1`",
+   "Tag": "documented"
+  },
+  "edit.3": {
+   "ID": "S6",
+   "State": "`edit.3`",
+   "You see": "the third tab (four-tab algorithms and the three-tab ones)",
+   "Path": "EDIT, PAGE ► x2",
+   "Set here": "as `edit.1`",
+   "Tag": "documented"
+  },
+  "edit.4": {
+   "ID": "S7",
+   "State": "`edit.4`",
+   "You see": "the fourth tab (four-tab algorithms)",
+   "Path": "EDIT, PAGE ► x3",
+   "Set here": "as `edit.1`",
+   "Tag": "documented"
+  },
+  "graph.1": {
+   "ID": "S8",
+   "State": "`graph.1`",
+   "You see": "the same tab bar over a graph of the tab's settings, up to four values on A–D",
+   "Path": "EDIT, GRAPH",
+   "Set here": "A–D",
+   "Tag": "documented (one is pictured; which tabs have a graph is not said)"
+  },
+  "graph.2": {
+   "ID": "S9",
+   "State": "`graph.2`",
+   "You see": "the second tab's graph",
+   "Path": "EDIT, PAGE ►, GRAPH",
+   "Set here": "A–D",
+   "Tag": "documented; inferred (that each tab has one)"
+  },
+  "graph.3": {
+   "ID": "S10",
+   "State": "`graph.3`",
+   "You see": "the third tab's graph",
+   "Path": "EDIT, PAGE ► x2, GRAPH",
+   "Set here": "A–D",
+   "Tag": "documented; inferred"
+  },
+  "graph.4": {
+   "ID": "S11",
+   "State": "`graph.4`",
+   "You see": "the fourth tab's graph",
+   "Path": "EDIT, PAGE ► x3, GRAPH",
+   "Set here": "A–D",
+   "Tag": "documented; inferred"
+  },
+  "combi.edit": {
+   "ID": "S12",
+   "State": "`combi.edit`",
+   "You see": "`ROUTING` and its name; the combination's name; two level values per engine",
+   "Path": "COMBI., EDIT",
+   "Set here": "PRESET then OK/TAP: routing (parallel 1–6, serial 1–4). A–D: dry and FX level of each engine; push: mute it until you leave",
+   "Tag": "documented"
+  },
+  "store.name": {
+   "ID": "S13",
+   "State": "`store.name`",
+   "You see": "`STORE ENGINE A`, `STORE ENGINE B` or `STORE COMBINATION`; a character table; the destination number and name",
+   "Path": "STORE",
+   "Set here": "PRESET or A: destination; B: cursor; C, D: the character",
+   "Tag": "documented"
+  },
+  "store.confirm": {
+   "ID": "S14",
+   "State": "`store.confirm`",
+   "You see": "`OVERWRITE` and the destination's name, with a question mark",
+   "Path": "STORE, OK/TAP",
+   "Set here": "—",
+   "Tag": "documented"
+  },
+  "setup.io": {
+   "ID": "S15",
+   "State": "`setup.io`",
+   "You see": "tabs `I/O DIGI GAIN MIDI`, `SETUP`; the sample rate",
+   "Path": "SETUP",
+   "Set here": "A: master input; B: input mode; C: wet/dry mix; D: LCD contrast. Some values apply only when their encoder is pushed",
+   "Tag": "documented"
+  },
+  "setup.digi": {
+   "ID": "S16",
+   "State": "`setup.digi`",
+   "You see": "the second SETUP tab",
+   "Path": "SETUP, PAGE ►",
+   "Set here": "A: clock; B: digital input; C: dither; D: output format",
+   "Tag": "documented"
+  },
+  "setup.gain": {
+   "ID": "S17",
+   "State": "`setup.gain`",
+   "You see": "the third SETUP tab",
+   "Path": "SETUP, PAGE ► x2",
+   "Set here": "A–D: analog in, analog out, digital in, digital out (±6 dB)",
+   "Tag": "documented"
+  },
+  "setup.midi": {
+   "ID": "S18",
+   "State": "`setup.midi`",
+   "You see": "the fourth SETUP tab",
+   "Path": "SETUP, PAGE ► x3",
+   "Set here": "top row A–C: the engine A, engine B and combination channels; bottom row B: SEND, C: RECEIVE, D: dump ALL or EDIT; push D: dump",
+   "Tag": "documented"
+  },
+  "boot.reset": {
+   "ID": "S19",
+   "State": "`boot.reset`",
+   "You see": "a question: restore the factory presets?",
+   "Path": "power-on: STORE",
+   "Set here": "—",
+   "Tag": "documented"
+  },
+  "boot.update": {
+   "ID": "S20",
+   "State": "`boot.update`",
+   "You see": "the boot loader waiting for an update",
+   "Path": "power-on: SETUP",
+   "Set here": "—",
+   "Tag": "reported"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power-on",
+   "to": "recall.*",
+   "when": "the memory last used",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: STORE",
+   "to": "boot.reset",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: SETUP",
+   "to": "boot.update",
+   "when": "",
+   "remote": "none",
+   "tag": "reported"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "recall.*",
+    "edit.*",
+    "graph.*",
+    "combi.edit",
+    "store.*",
+    "setup.*"
+   ],
+   "do": "ENGINE A",
+   "to": "recall.a",
+   "when": "leaves STORE without storing",
+   "remote": "`NRPN 220`",
+   "tag": "documented"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "recall.*",
+    "edit.*",
+    "graph.*",
+    "combi.edit",
+    "store.*",
+    "setup.*"
+   ],
+   "do": "ENGINE B",
+   "to": "recall.b",
+   "when": "",
+   "remote": "`NRPN 224`",
+   "tag": "documented"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "recall.*",
+    "edit.*",
+    "graph.*",
+    "combi.edit",
+    "store.*",
+    "setup.*"
+   ],
+   "do": "COMBI.",
+   "to": "recall.combi",
+   "when": "",
+   "remote": "`NRPN 228`",
+   "tag": "documented"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "recall.a",
+    "recall.b"
+   ],
+   "do": "EDIT",
+   "to": "edit.1",
+   "when": "",
+   "remote": "`NRPN 221`",
+   "tag": "documented"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "recall.combi"
+   ],
+   "do": "EDIT",
+   "to": "combi.edit",
+   "when": "",
+   "remote": "`NRPN 221`",
+   "tag": "documented"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "edit.*",
+    "setup.*"
+   ],
+   "do": "PAGE ►",
+   "to": "next",
+   "when": "past the algorithm's last tab: not documented",
+   "remote": "`NRPN 223`",
+   "tag": "documented"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "edit.*",
+    "setup.*"
+   ],
+   "do": "PAGE ◄",
+   "to": "prev",
+   "when": "",
+   "remote": "`NRPN 222`",
+   "tag": "documented"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "edit.*"
+   ],
+   "do": "GRAPH",
+   "to": "graph.=",
+   "when": "",
+   "remote": "`NRPN 225`",
+   "tag": "documented"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "graph.*"
+   ],
+   "do": "GRAPH",
+   "to": "edit.=",
+   "when": "",
+   "remote": "`NRPN 225`",
+   "tag": "documented"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "recall.*",
+    "edit.*",
+    "graph.*",
+    "combi.edit"
+   ],
+   "do": "STORE",
+   "to": "store.name",
+   "when": "",
+   "remote": "`NRPN 229`",
+   "tag": "documented"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "store.name"
+   ],
+   "do": "OK/TAP",
+   "to": "store.confirm",
+   "when": "STORE does the same",
+   "remote": "`NRPN 231`",
+   "tag": "documented"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "store.confirm"
+   ],
+   "do": "OK/TAP",
+   "to": "recall.*",
+   "when": "stores, over the destination",
+   "remote": "`NRPN 231`",
+   "tag": "documented"
+  },
+  {
+   "id": "M16",
+   "from": [
+    "recall.*",
+    "edit.*",
+    "graph.*",
+    "combi.edit",
+    "store.*"
+   ],
+   "do": "SETUP",
+   "to": "setup.io",
+   "when": "whether SETUP reopens its last page is not documented",
+   "remote": "`NRPN 230`",
+   "tag": "documented"
+  },
+  {
+   "id": "M17",
+   "from": [
+    "recall.*"
+   ],
+   "do": "OK/TAP",
+   "to": "same",
+   "when": "after PRESET is turned: loads that memory; otherwise taps the tempo",
+   "remote": "`NRPN 231`; or bank select and program change",
+   "tag": "documented"
+  },
+  {
+   "id": "M18",
+   "from": [
+    "combi.edit"
+   ],
+   "do": "OK/TAP",
+   "to": "same",
+   "when": "after PRESET is turned: the routing",
+   "remote": "`NRPN 231`",
+   "tag": "documented"
+  },
+  {
+   "id": "M19",
+   "from": [
+    "setup.midi"
+   ],
+   "do": "D push",
+   "to": "same",
+   "when": "sends the dump chosen on D",
+   "remote": "`NRPN 235`",
+   "tag": "documented"
+  },
+  {
+   "id": "M20",
+   "from": [
+    "recall.*",
+    "edit.*",
+    "graph.*",
+    "combi.edit"
+   ],
+   "do": "COMPARE",
+   "to": "same",
+   "when": "the stored memory sounds and editing locks; again to return",
+   "remote": "`NRPN 226`",
+   "tag": "documented"
+  },
+  {
+   "id": "M21",
+   "from": [
+    "recall.*",
+    "edit.*",
+    "graph.*",
+    "combi.edit",
+    "setup.*"
+   ],
+   "do": "BYPASS",
+   "to": "same",
+   "when": "toggles",
+   "remote": "`NRPN 227`",
+   "tag": "documented"
+  },
+  {
+   "id": "M22",
+   "from": [
+    "boot.reset"
+   ],
+   "do": "OK/TAP",
+   "to": "recall.*",
+   "when": "factory presets restored. How to decline is not documented",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M23",
+   "from": [
+    "boot.update"
+   ],
+   "do": "POWER",
+   "to": "off",
+   "when": "after the update has been sent, or to abandon waiting",
+   "remote": "none",
+   "tag": "reported"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "H1",
+   "Where": "`boot.reset`, M22",
+   "What happens": "every user memory is replaced by the factory set",
+   "Tag": "documented"
+  },
+  {
+   "ID": "H2",
+   "Where": "M15",
+   "What happens": "the destination memory is overwritten",
+   "Tag": "documented"
+  },
+  {
+   "ID": "H3",
+   "Where": "`boot.update`",
+   "What happens": "waits for flash blocks; only a power cycle leaves it",
+   "Tag": "reported"
+  },
+  {
+   "ID": "H4",
+   "Where": "a dump received (SysEx 20 or 21)",
+   "What happens": "written at once with no question; a whole dump replaces the USER bank",
+   "Tag": "documented"
+  },
+  {
+   "ID": "H5",
+   "Where": "SysEx 34",
+   "What happens": "writes flash. Never send it except as an update",
+   "Tag": "documented"
+  },
+  {
+   "ID": "H6",
+   "Where": "BYPASS with WET/DRY MIX external",
+   "What happens": "mutes the outputs entirely",
+   "Tag": "documented"
+  }
+ ],
+ "traps": [
+  {
+   "ID": "X1",
+   "Trap": "`boot.update`",
+   "Why": "waits for flash data",
+   "Can a script get in": "no: only by a key held at power-on",
+   "Way out": "power cycle",
+   "Tag": "reported"
+  },
+  {
+   "ID": "X2",
+   "Trap": "`boot.reset`",
+   "Why": "a question at power-on",
+   "Can a script get in": "no",
+   "Way out": "OK/TAP (which resets); a way to decline is not documented",
+   "Tag": "documented"
+  }
+ ]
+}

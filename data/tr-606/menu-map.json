@@ -1,0 +1,751 @@
+{
+ "device": "tr-606",
+ "home": [
+  "stopped.pattern-play"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "MODE",
+   "What it does": "four positions, in this order: TRACK WRITE, TRACK PLAY, PATTERN PLAY, PATTERN WRITE",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C2",
+   "Control": "TRACK/INSTRUMENT",
+   "What it does": "eight positions: AC, BD, SD, LT, HT, CY, OH, CH in PATTERN WRITE; track 1–8 in the two track modes",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C3",
+   "Control": "RUN/STOP",
+   "What it does": "starts and stops. With the SYNC switch at INPUT it does nothing to the sequencer, though by the schematic it still flips the run latch, so the unit may start when the switch goes back to OUTPUT",
+   "Remote": "pedal jack (SYNC at OUTPUT); or DIN SYNC pin 1, a level, high = run (SYNC at INPUT)",
+   "Tag": "documented; inferred (the latch)"
+  },
+  {
+   "ID": "C4",
+   "Control": "SELECTOR 1–16",
+   "What it does": "choose a pattern, write a step or type a bar number (C13–C15)",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C5",
+   "Control": "PATTERN GROUP",
+   "What it does": "group I or II of 16 patterns; in TRACK WRITE, running, sets the D.S. bar (C16)",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C6",
+   "Control": "CLEAR/RESET",
+   "What it does": "erases, goes back to bar 1, or sets the D.C. bar (C17)",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C7",
+   "Control": "TAP",
+   "What it does": "writes a step, restarts the pattern, moves on a bar, stores a bar or jumps to the D.S. bar (C18)",
+   "Remote": "DIN SYNC pin 4, in either position of the SYNC switch",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C8",
+   "Control": "FUNCTION",
+   "What it does": "held: shows the bar number or the beats; changes what other buttons do (C19–C23)",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C9",
+   "Control": "SCALE",
+   "What it does": "steps to a beat: 1 = 4, 2 = 8, 3 = 3, 4 = 6. **Read only while FUNCTION is held** in PATTERN WRITE, running",
+   "Remote": "none",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C10",
+   "Control": "TEMPO",
+   "What it does": "40–300 beats a minute; no effect on the state, not stored",
+   "Remote": "DIN SYNC pin 3, the clock, replaces it (SYNC at INPUT)",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C11",
+   "Control": "SYNC switch (rear)",
+   "What it does": "OUTPUT: runs by itself. INPUT: start, stop and tempo come from the socket",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C12",
+   "Control": "POWER/VOLUME, six mix knobs",
+   "What it does": "no effect on the state",
+   "Remote": "none",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "stopped.pattern-play": {
+   "ID": "S1",
+   "State": "`stopped.pattern-play`",
+   "You see": "knob at PATTERN PLAY, RUN LED out. The chosen pattern flashes; the rest of a chain is lit. After power-on: pattern 1 of group I",
+   "Path": "(home)",
+   "Set here": "the pattern, a chain, the group; none of it is stored",
+   "Tag": "documented; code (power-on choice)"
+  },
+  "stopped.pattern-write": {
+   "ID": "S2",
+   "State": "`stopped.pattern-write`",
+   "You see": "knob at PATTERN WRITE, RUN LED out. The chosen pattern flashes, the rest of a chain is lit. (The manual says twice that it flashes, and once that it stops flashing here)",
+   "Path": "MODE=PATTERN WRITE",
+   "Set here": "the pattern or chain to write, the group; erasing a pattern",
+   "Tag": "documented; code (documented and code disagree in one place)"
+  },
+  "stopped.track-play": {
+   "ID": "S3",
+   "State": "`stopped.track-play`",
+   "You see": "knob at TRACK PLAY. The pattern **stored in the current bar** flashes; the group LED is the track's",
+   "Path": "MODE=TRACK PLAY",
+   "Set here": "the track, the bar to start from",
+   "Tag": "documented; code"
+  },
+  "stopped.track-write": {
+   "ID": "S4",
+   "State": "`stopped.track-write`",
+   "You see": "knob at TRACK WRITE. Looks like `stopped.track-play`",
+   "Path": "MODE=TRACK WRITE",
+   "Set here": "the track, the bar, the track's group; deleting and inserting bars",
+   "Tag": "documented; code"
+  },
+  "running.pattern-play": {
+   "ID": "S5",
+   "State": "`running.pattern-play`",
+   "You see": "RUN LED on, a light runs along the steps. Patterns of a chain stay lit and the one playing flashes; after a new choice the new pattern lights at once, before it plays",
+   "Path": "RUN/STOP",
+   "Set here": "the next pattern or chain",
+   "Tag": "documented; code (LEDs)"
+  },
+  "running.pattern-write": {
+   "ID": "S6",
+   "State": "`running.pattern-write`",
+   "You see": "the written steps of the chosen instrument, and a running light that turns a written step briefly **dark**",
+   "Path": "MODE=PATTERN WRITE, RUN/STOP",
+   "Set here": "steps, last step, scale, of the pattern **now playing** (in a chain each has its own)",
+   "Tag": "documented; code (LEDs)"
+  },
+  "running.track-play": {
+   "ID": "S7",
+   "State": "`running.track-play`",
+   "You see": "the running light, and the pattern of the bar playing",
+   "Path": "MODE=TRACK PLAY, RUN/STOP",
+   "Set here": "nothing is stored. Another TRACK position takes over after the D.C. bar",
+   "Tag": "documented; code (the track change)"
+  },
+  "running.track-write": {
+   "ID": "S8",
+   "State": "`running.track-write`",
+   "You see": "the running light and one pattern lit: **one bar repeats**, and nothing moves on until TAP",
+   "Path": "MODE=TRACK WRITE, RUN/STOP",
+   "Set here": "the patterns of the track, the D.C. bar, the D.S. bar",
+   "Tag": "documented; code"
+  },
+  "hold.bar-number": {
+   "ID": "S9",
+   "State": "`hold.bar-number`",
+   "You see": "the number of the current bar (see below)",
+   "Path": "MODE=TRACK PLAY, hold FUNCTION",
+   "Set here": "the bar to go to; in TRACK WRITE, DEL and INS",
+   "Tag": "documented"
+  },
+  "hold.dc-bar": {
+   "ID": "S10",
+   "State": "`hold.dc-bar`",
+   "You see": "the number of the D.C. bar",
+   "Path": "MODE=TRACK PLAY, hold FUNCTION, hold CLEAR/RESET",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "hold.ds-bar": {
+   "ID": "S11",
+   "State": "`hold.ds-bar`",
+   "You see": "the number of the D.S. bar",
+   "Path": "MODE=TRACK PLAY, hold FUNCTION, hold PATTERN GROUP",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "hold.bar-playing": {
+   "ID": "S12",
+   "State": "`hold.bar-playing`",
+   "You see": "the number of the bar playing",
+   "Path": "MODE=TRACK PLAY, RUN/STOP, hold FUNCTION",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "hold.beats": {
+   "ID": "S13",
+   "State": "`hold.beats`",
+   "You see": "the first step of each beat lit, with the running light. A new SCALE setting shows from the next bar",
+   "Path": "MODE=PATTERN WRITE, RUN/STOP, hold FUNCTION",
+   "Set here": "the last step; the scale is stored just by being here",
+   "Tag": "documented; code"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power-on",
+   "to": "stopped.*",
+   "when": "whatever the MODE knob is at. Nothing is written, and no key held at power-on has a special function",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "off"
+   ],
+   "do": "power-on",
+   "to": "running.*",
+   "when": "only with SYNC at INPUT and pin 1 already high: it starts as soon as clocks come",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "stopped.*"
+   ],
+   "do": "MODE=PATTERN PLAY",
+   "to": "stopped.pattern-play",
+   "when": "from a track mode, the pattern of the bar you were at is chosen, and the track's group",
+   "remote": "none",
+   "tag": "documented; code (what is chosen)"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "stopped.*"
+   ],
+   "do": "MODE=PATTERN WRITE",
+   "to": "stopped.pattern-write",
+   "when": "from a track mode, as in M3",
+   "remote": "none",
+   "tag": "documented; code (what is chosen)"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "stopped.*"
+   ],
+   "do": "MODE=TRACK PLAY",
+   "to": "stopped.track-play",
+   "when": "the bar is kept from the last time in a track mode; a pattern or chain chosen before is forgotten",
+   "remote": "none",
+   "tag": "documented; code (what is kept)"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "stopped.*"
+   ],
+   "do": "MODE=TRACK WRITE",
+   "to": "stopped.track-write",
+   "when": "from a pattern mode, as in M5",
+   "remote": "none",
+   "tag": "documented; code (what is kept)"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "running.*"
+   ],
+   "do": "MODE=PATTERN PLAY",
+   "to": "running.pattern-play",
+   "when": "at once; the pattern plays on",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "running.*"
+   ],
+   "do": "MODE=PATTERN WRITE",
+   "to": "running.pattern-write",
+   "when": "at once; the pattern playing is now the one the keys change. With FUNCTION held during the turn, SCALE is stored at once",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "running.*"
+   ],
+   "do": "MODE=TRACK PLAY",
+   "to": "running.track-play",
+   "when": "at once; the pattern or whole chain finishes, then a track goes on from the bar **after** the current one, in the group in use until the D.C. bar. **Which track: H8**; the one at the knob takes over after that D.C. bar",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "running.*"
+   ],
+   "do": "MODE=TRACK WRITE",
+   "to": "running.track-write",
+   "when": "at once; the pattern, or chain, repeats. **Which track it writes: H8**",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "stopped.*"
+   ],
+   "do": "RUN/STOP",
+   "to": "running.=",
+   "when": "pattern modes: from the start of the pattern or chain. Track modes: from step 1 of the current bar, not of the track",
+   "remote": "pedal; DIN pin 1",
+   "tag": "documented; code (where it starts)"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "running.*"
+   ],
+   "do": "RUN/STOP",
+   "to": "stopped.=",
+   "when": "track modes stay at the bar they stopped in",
+   "remote": "pedal; DIN pin 1",
+   "tag": "documented; code (the bar)"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "stopped.pattern-play",
+    "stopped.pattern-write"
+   ],
+   "do": "SELECTOR",
+   "to": "same",
+   "when": "chooses the pattern; two keys of one block together choose a chain",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "stopped.pattern-play",
+    "stopped.pattern-write"
+   ],
+   "do": "PATTERN GROUP",
+   "to": "same",
+   "when": "changes group; not possible while running",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "stopped.pattern-write"
+   ],
+   "do": "SELECTOR+CLEAR/RESET",
+   "to": "same",
+   "when": "**erases** the pattern or the whole chain at once; scale and last step stay. SELECTOR must go down first: the other way round only chooses",
+   "remote": "none",
+   "tag": "documented; code (the order)"
+  },
+  {
+   "id": "M16",
+   "from": [
+    "stopped.track-play",
+    "stopped.track-write"
+   ],
+   "do": "CLEAR/RESET",
+   "to": "same",
+   "when": "goes to bar 1",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M17",
+   "from": [
+    "stopped.track-play",
+    "stopped.track-write"
+   ],
+   "do": "TAP",
+   "to": "same",
+   "when": "goes to the next bar, past the D.C. bar too",
+   "remote": "DIN pin 4",
+   "tag": "documented; code (past the D.C. bar)"
+  },
+  {
+   "id": "M18",
+   "from": [
+    "stopped.track-play",
+    "stopped.track-write"
+   ],
+   "do": "TRACK/INSTRUMENT",
+   "to": "same",
+   "when": "the other track, **at the same bar number**: press CLEAR/RESET",
+   "remote": "none",
+   "tag": "documented; code (the bar)"
+  },
+  {
+   "id": "M19",
+   "from": [
+    "stopped.track-play",
+    "stopped.track-write"
+   ],
+   "do": "hold FUNCTION",
+   "to": "hold.bar-number",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M20",
+   "from": [
+    "hold.bar-number"
+   ],
+   "do": "SELECTOR 1–12",
+   "to": "same",
+   "when": "types a bar number, hundreds first; each key moves the bar at once (T7)",
+   "remote": "none",
+   "tag": "documented; code (at once)"
+  },
+  {
+   "id": "M21",
+   "from": [
+    "hold.bar-number"
+   ],
+   "do": "hold CLEAR/RESET",
+   "to": "hold.dc-bar",
+   "when": "FUNCTION goes down first: CLEAR/RESET first also goes to bar 1",
+   "remote": "none",
+   "tag": "documented; code (the order)"
+  },
+  {
+   "id": "M22",
+   "from": [
+    "hold.dc-bar"
+   ],
+   "do": "release CLEAR/RESET",
+   "to": "hold.bar-number",
+   "when": "the current bar is unchanged",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M23",
+   "from": [
+    "hold.bar-number"
+   ],
+   "do": "hold PATTERN GROUP",
+   "to": "hold.ds-bar",
+   "when": "FUNCTION goes down first: see H4",
+   "remote": "none",
+   "tag": "documented; code (the order)"
+  },
+  {
+   "id": "M24",
+   "from": [
+    "hold.ds-bar"
+   ],
+   "do": "release PATTERN GROUP",
+   "to": "hold.bar-number",
+   "when": "the current bar is unchanged",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M25",
+   "from": [
+    "hold.bar-number"
+   ],
+   "do": "RUN/STOP",
+   "to": "hold.bar-playing",
+   "when": "",
+   "remote": "pedal; DIN pin 1",
+   "tag": "code"
+  },
+  {
+   "id": "M26",
+   "from": [
+    "hold.bar-playing"
+   ],
+   "do": "RUN/STOP",
+   "to": "hold.bar-number",
+   "when": "",
+   "remote": "pedal; DIN pin 1",
+   "tag": "code"
+  },
+  {
+   "id": "M27",
+   "from": [
+    "hold.bar-number",
+    "hold.bar-playing",
+    "hold.beats"
+   ],
+   "do": "release FUNCTION",
+   "to": "back",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M28",
+   "from": [
+    "stopped.track-write"
+   ],
+   "do": "FUNCTION+SELECTOR 15",
+   "to": "same",
+   "when": "DEL: **deletes** the current bar; later bars up to the D.C. bar move down, and the D.C. bar with them. Not for a track of one bar (H5)",
+   "remote": "none",
+   "tag": "documented; code (how far)"
+  },
+  {
+   "id": "M29",
+   "from": [
+    "stopped.track-write"
+   ],
+   "do": "FUNCTION+SELECTOR 16",
+   "to": "same",
+   "when": "INS: later bars up to the D.C. bar move up, and the D.C. bar with them; the current bar is then there twice",
+   "remote": "none",
+   "tag": "documented; code (how far)"
+  },
+  {
+   "id": "M30",
+   "from": [
+    "stopped.track-write"
+   ],
+   "do": "PATTERN GROUP",
+   "to": "same",
+   "when": "**stores** the other group for the whole track at once",
+   "remote": "none",
+   "tag": "documented; code (at once)"
+  },
+  {
+   "id": "M31",
+   "from": [
+    "running.pattern-play"
+   ],
+   "do": "SELECTOR",
+   "to": "same",
+   "when": "the new pattern or chain starts at the end of the bar; if a chain is playing, when the whole chain has finished",
+   "remote": "none",
+   "tag": "documented; code (the chain)"
+  },
+  {
+   "id": "M32",
+   "from": [
+    "running.pattern-play"
+   ],
+   "do": "TAP",
+   "to": "same",
+   "when": "starts again at once from step 1; a chain from its first pattern. A pattern waiting to start, starts now",
+   "remote": "DIN pin 4",
+   "tag": "documented; code (the waiting one)"
+  },
+  {
+   "id": "M33",
+   "from": [
+    "running.pattern-write"
+   ],
+   "do": "SELECTOR",
+   "to": "same",
+   "when": "**writes** the step, or takes it out. Steps past the last step can be written, but stay dark and silent",
+   "remote": "none",
+   "tag": "documented; code (past the last step)"
+  },
+  {
+   "id": "M34",
+   "from": [
+    "running.pattern-write"
+   ],
+   "do": "TAP",
+   "to": "same",
+   "when": "**writes** the chosen instrument at the nearest step",
+   "remote": "DIN pin 4",
+   "tag": "documented; code (nearest)"
+  },
+  {
+   "id": "M35",
+   "from": [
+    "running.pattern-write"
+   ],
+   "do": "CLEAR/RESET",
+   "to": "same",
+   "when": "**erases** the chosen instrument on each step that passes while it is down",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M36",
+   "from": [
+    "running.pattern-write"
+   ],
+   "do": "hold FUNCTION",
+   "to": "hold.beats",
+   "when": "**stores** the SCALE setting in the pattern playing, on every step while it is down; it acts from the next bar",
+   "remote": "none",
+   "tag": "documented; code (every step, the next bar)"
+  },
+  {
+   "id": "M37",
+   "from": [
+    "hold.beats"
+   ],
+   "do": "SELECTOR",
+   "to": "same",
+   "when": "**sets** the last step, which acts from the next bar. Steps past it are kept, and come back if the pattern is made longer",
+   "remote": "none",
+   "tag": "documented; code (the next bar, kept)"
+  },
+  {
+   "id": "M38",
+   "from": [
+    "running.track-play"
+   ],
+   "do": "TAP",
+   "to": "same",
+   "when": "at the end of the bar, jumps to the D.S. bar and goes on from there. The manual also says \"immediately\" in one place",
+   "remote": "DIN pin 4",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M39",
+   "from": [
+    "running.track-play",
+    "running.track-write"
+   ],
+   "do": "hold FUNCTION",
+   "to": "hold.bar-playing",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M40",
+   "from": [
+    "running.track-write"
+   ],
+   "do": "SELECTOR",
+   "to": "same",
+   "when": "plays the pattern or chain from the next bar on, to try it; after a chain, when the whole chain has finished. **Not stored**: STOP without TAP loses it",
+   "remote": "none",
+   "tag": "documented; code (STOP)"
+  },
+  {
+   "id": "M41",
+   "from": [
+    "running.track-write"
+   ],
+   "do": "TAP",
+   "to": "same",
+   "when": "**stores** the pattern chosen last in the current bar, even if it isn't playing yet, and goes to the next bar. A chain fills as many bars as it has patterns",
+   "remote": "DIN pin 4",
+   "tag": "documented; code (not playing yet)"
+  },
+  {
+   "id": "M42",
+   "from": [
+    "running.track-write"
+   ],
+   "do": "CLEAR/RESET",
+   "to": "same",
+   "when": "**sets** the D.C. bar to the current bar. Press it before TAP: after TAP it marks the next bar",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M43",
+   "from": [
+    "running.track-write"
+   ],
+   "do": "PATTERN GROUP",
+   "to": "same",
+   "when": "**sets** the D.S. bar to the current bar, before TAP too",
+   "remote": "none",
+   "tag": "documented"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "H1",
+   "Where": "M15",
+   "What happens": "erases all instruments of the pattern, or of every pattern in the chain",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "H2",
+   "Where": "M33, M34, M35",
+   "What happens": "change the pattern playing. With a chain, that may not be the one you were looking at a moment ago",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "H3",
+   "Where": "M41, M42, M43",
+   "What happens": "overwrite the bar, or move the end or the return point of the track. With FUNCTION held while running, CLEAR/RESET and PATTERN GROUP **set** the D.C. and D.S. bars; they show them only when stopped",
+   "Tag": "documented; code (with FUNCTION)"
+  },
+  {
+   "ID": "H4",
+   "Where": "M30",
+   "What happens": "every bar of the track now plays the other group. It also happens when PATTERN GROUP goes down **before** FUNCTION to show the D.S. bar, the order one page of the manual gives",
+   "Tag": "documented; code (the order)"
+  },
+  {
+   "ID": "H5",
+   "Where": "M28, M29",
+   "What happens": "DEL on the D.C. bar or past it, and INS past it, don't stop at the end of the track: 256 bars are moved by one, **through up to three of the tracks that follow**. Neither moves the D.S. bar. The bars before the current one shift too. DEL on bar 1 of a one-bar track makes bar 256 its D.C. bar. INS in a track that fills its 64 bars pushes its last bar into the next track",
+   "Tag": "code"
+  },
+  {
+   "ID": "H6",
+   "Where": "M36, M37",
+   "What happens": "the SCALE switch is stored even if you only wanted to see the beats: set it first. Turning MODE to PATTERN WRITE with FUNCTION held stores it too. If FUNCTION is let go too soon after the last-step key, the key **writes a step** instead of the length",
+   "Tag": "documented (the storing); code"
+  },
+  {
+   "ID": "H7",
+   "Where": "Starting a track past its D.C. bar",
+   "What happens": "it doesn't go back to bar 1 but plays on through what is in memory, up to bar 256. You are past the end after composing, or after TAP or a bar number too far; CLEAR/RESET cures it",
+   "Tag": "code"
+  },
+  {
+   "ID": "H8",
+   "Where": "Turning MODE to TRACK WRITE while running",
+   "What happens": "TAP, CLEAR/RESET and PATTERN GROUP then write, but **not into the track the knob shows**: into the one the TRACK/INSTRUMENT knob was at when the unit last stopped, in any mode (track 1 if it hasn't stopped since power-on), at the bar last used. TAP stores a whole chain if one is playing, and only pattern numbers: the track keeps its own group. Stop first",
+   "Tag": "code"
+  },
+  {
+   "ID": "H11",
+   "Where": "Pressing CLEAR/RESET, PATTERN GROUP or TAP just before turning MODE to TRACK WRITE while running",
+   "What happens": "a press already let go is still waiting, and then sets the D.C. or D.S. bar or stores the bar. Leave a whole step between the press and the turn",
+   "Tag": "code"
+  },
+  {
+   "ID": "H9",
+   "Where": "Tracks longer than 64 bars",
+   "What happens": "use the memory of the tracks after them: bar 65 of track 1 is bar 1 of track 2",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "H10",
+   "Where": "Changing batteries",
+   "What happens": "the memory lasts about a minute without them",
+   "Tag": "documented"
+  }
+ ],
+ "traps": []
+}

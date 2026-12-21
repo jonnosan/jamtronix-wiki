@@ -1,0 +1,1183 @@
+{
+ "device": "tr-8",
+ "home": [
+  "stopped.tr-rec"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "TR-REC, PTN SELECT, INST PLAY, INST REC",
+   "What it does": "the first four modes. They work the same stopped and playing, and don't stop playback",
+   "Remote": "none",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C2",
+   "Control": "KIT, INST (DRUM SELECT)",
+   "What it does": "the other two modes: pick a kit, pick an instrument's tone",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C3",
+   "Control": "PAD 1–16",
+   "What it does": "what they do depends on the mode, see States",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C4",
+   "Control": "START/STOP",
+   "What it does": "plays and stops. With TAP held while playing: jumps back to the start of the pattern",
+   "Remote": "`FA` starts, `FC` stops (see M8, M9)",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C5",
+   "Control": "INST SELECT (BD SD LT MT HT RS HC CH OH CC RC)",
+   "What it does": "TR-REC: which instrument the pads write. Elsewhere: see States",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C6",
+   "Control": "STEP in ACCENT, REVERB, DELAY, EXTERNAL IN",
+   "What it does": "selects that row in place of an instrument: its steps in TR-REC, its effect type in INST (not ACCENT, which has none)",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C7",
+   "Control": "A, B",
+   "What it does": "the variation. Both together: A then B. TR-REC+A or TR-REC+B: edit that side while both play",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C8",
+   "Control": "LAST STEP",
+   "What it does": "held with a pad: the pattern's length, if only one pattern is selected. Held while stopped, with the SCATTER dial: local mode (T12)",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C9",
+   "Control": "SCALE",
+   "What it does": "steps through the four step lengths, one per press, in every mode",
+   "Remote": "none",
+   "Tag": "documented (in TR-REC); code (every mode)"
+  },
+  {
+   "ID": "C10",
+   "Control": "CLEAR",
+   "What it does": "erases. With another control in most modes (H1, H2); **on its own** it erases the selected row while a pattern plays in TR-REC or INST REC (H3)",
+   "Remote": "none",
+   "Tag": "documented; code (TR-REC)"
+  },
+  {
+   "ID": "C11",
+   "Control": "SCATTER dial, DEPTH, ON",
+   "What it does": "type, or depth while DEPTH is lit; on and off. DEPTH+ON: this cycle only",
+   "Remote": "CC 68, 69, 70: receive only, see [midi-documented.md](midi-documented.md)",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C12",
+   "Control": "TEMPO, FINE, SHUFFLE, TAP",
+   "What it does": "tempo and shuffle. TEMPO also turns the value of a held button: see States",
+   "Remote": "CC 9 for shuffle; clock `F8` for tempo",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C13",
+   "Control": "Display",
+   "What it does": "the tempo; a value for as long as it is being changed; `CLEA` while CLEAR is held; `----` while the tempo follows an outside clock",
+   "Remote": "none",
+   "Tag": "documented (tempo); code"
+  }
+ ],
+ "states": {
+  "stopped.tr-rec": {
+   "ID": "S1",
+   "State": "`stopped.tr-rec`",
+   "You see": "TR-REC lit. With an instrument or STEP row selected: its steps. With none selected: the pads in four groups of four colours, and they do nothing",
+   "Path": "(home)",
+   "Set here": "steps of the selected row (PAD); weak notes (INST SELECT+PAD); length; scale; variation",
+   "Tag": "documented; code (the start mode, the colour groups)"
+  },
+  "stopped.ptn-select": {
+   "ID": "S2",
+   "State": "`stopped.ptn-select`",
+   "You see": "PTN SELECT lit; the selected pattern's pad blinks",
+   "Path": "PTN SELECT",
+   "Set here": "the pattern (PAD), or a run of patterns (two pads together); the edit lock (PTN SELECT+TEMPO, display `Lock` or `OFF`)",
+   "Tag": "documented; code (display text)"
+  },
+  "stopped.inst-play": {
+   "ID": "S3",
+   "State": "`stopped.inst-play`",
+   "You see": "INST PLAY lit; pads 1–11 light as they are played, 12–15 show the chosen rolls, 16 shows mute",
+   "Path": "INST PLAY",
+   "Set here": "nothing is stored. PAD 1–11 play; PAD 12–15 held: rolls; PAD 16: mute on or off, then pads 1–11 or INST SELECT mute and unmute; INST PLAY+PAD: hold",
+   "Tag": "documented; code (LEDs)"
+  },
+  "stopped.inst-rec": {
+   "ID": "S4",
+   "State": "`stopped.inst-rec`",
+   "You see": "INST REC lit; pads as in INST PLAY",
+   "Path": "INST REC",
+   "Set here": "nothing until it is started",
+   "Tag": "documented; inferred (from the code: playing the pads while stopped records nothing)"
+  },
+  "stopped.kit": {
+   "ID": "S5",
+   "State": "`stopped.kit`",
+   "You see": "KIT lit; the selected kit's pad blinks",
+   "Path": "KIT",
+   "Set here": "the kit (PAD); gain 0–200 (INST SELECT+TEMPO); reverb or delay on and off per instrument (REVERB STEP or DELAY STEP held, INST SELECT)",
+   "Tag": "documented"
+  },
+  "stopped.inst": {
+   "ID": "S6",
+   "State": "`stopped.inst`",
+   "You see": "INST lit; the pads that have a tone are lit, the selected one blinks. 808 tones pink, 909 yellow. Pad 16: white = internal sound, blinking yellow = internal and an SP-404, blinking blue = SP-404 only",
+   "Path": "INST",
+   "Set here": "the tone (INST SELECT, PAD); pan (INST SELECT+TEMPO); effect type (REVERB, DELAY or EXT IN STEP, then PAD); the SP-404 switch (PAD 16) and its bank (TEMPO)",
+   "Tag": "documented"
+  },
+  "stopped.step-loop": {
+   "ID": "S7",
+   "State": "`stopped.step-loop`",
+   "You see": "INST PLAY blinks",
+   "Path": "TR-REC, TR-REC+INST PLAY",
+   "Set here": "nothing to hear until it is started",
+   "Tag": "code; inferred (Roland documents it only while playing)"
+  },
+  "running.tr-rec": {
+   "ID": "S8",
+   "State": "`running.tr-rec`",
+   "You see": "as stopped, START/STOP lit, the running light on the pads",
+   "Path": "START/STOP",
+   "Set here": "as stopped; edits are heard at once",
+   "Tag": "documented; code"
+  },
+  "running.ptn-select": {
+   "ID": "S9",
+   "State": "`running.ptn-select`",
+   "You see": "the playing pattern's pad is lit, the one chosen to come next blinks",
+   "Path": "PTN SELECT, START/STOP",
+   "Set here": "the next pattern; a run of patterns; the lock. Copying doesn't work while playing",
+   "Tag": "documented; code (copy ignored)"
+  },
+  "running.inst-play": {
+   "ID": "S10",
+   "State": "`running.inst-play`",
+   "You see": "as stopped, START/STOP lit",
+   "Path": "INST PLAY, START/STOP",
+   "Set here": "as stopped: play, roll and mute over the pattern",
+   "Tag": "documented"
+  },
+  "running.inst-rec": {
+   "ID": "S11",
+   "State": "`running.inst-rec`",
+   "You see": "as stopped, START/STOP lit",
+   "Path": "INST REC, START/STOP",
+   "Set here": "**records**: pads 1–11 are written into the pattern; ACCENT STEP+PAD writes an accent; CLEAR held erases the selected instrument as it plays",
+   "Tag": "documented"
+  },
+  "running.kit": {
+   "ID": "S12",
+   "State": "`running.kit`",
+   "You see": "as stopped, START/STOP lit",
+   "Path": "KIT, START/STOP",
+   "Set here": "as stopped",
+   "Tag": "documented"
+  },
+  "running.inst": {
+   "ID": "S13",
+   "State": "`running.inst`",
+   "You see": "as stopped, START/STOP lit",
+   "Path": "INST, START/STOP",
+   "Set here": "as stopped",
+   "Tag": "documented"
+  },
+  "running.step-loop": {
+   "ID": "S14",
+   "State": "`running.step-loop`",
+   "You see": "INST PLAY blinks",
+   "Path": "START/STOP, TR-REC+INST PLAY",
+   "Set here": "nothing is stored. PAD held: that step repeats; INST SELECT+PAD: it goes on repeating after the pad is let go",
+   "Tag": "documented"
+  },
+  "pattern-job.copy-pattern": {
+   "ID": "S15",
+   "State": "`pattern-job.copy-pattern`",
+   "You see": "display `COPY`",
+   "Path": "PTN SELECT, PTN SELECT+PAD",
+   "Set here": "which pattern is written over (the next pad)",
+   "Tag": "documented; code (display)"
+  },
+  "pattern-job.copy-instrument": {
+   "ID": "S16",
+   "State": "`pattern-job.copy-instrument`",
+   "You see": "display `COPY`",
+   "Path": "PTN SELECT, PTN SELECT+INST SELECT",
+   "Set here": "more rows to copy (PTN SELECT+INST SELECT again); the STEP rows can be copied too",
+   "Tag": "documented; code (display, STEP rows)"
+  },
+  "pattern-job.random": {
+   "ID": "S17",
+   "State": "`pattern-job.random`",
+   "You see": "TR-REC blinks; a newly made pattern is loaded, not yet stored",
+   "Path": "PTN SELECT+SCATTER ON",
+   "Set here": "PTN SELECT+SCATTER ON again makes another one; with DEPTH held too, it gets random accents",
+   "Tag": "documented; code (another one, accents)"
+  },
+  "screen-saver": {
+   "ID": "S18",
+   "State": "`screen-saver`",
+   "You see": "the panel LEDs run an animation",
+   "Path": "wait",
+   "Set here": "nothing. It starts only while stopped, after the time set in setup (5 minutes from the factory)",
+   "Tag": "documented; code (only while stopped); inferred (the animation)"
+  },
+  "power-on.updater": {
+   "ID": "S19",
+   "State": "`power-on.updater`",
+   "You see": "INST SELECT buttons flash; BD and pad 1 flash once a computer is connected",
+   "Path": "power-on: PAD 1",
+   "Set here": "the USB drive that takes a system update; see [boot-and-firmware.md](boot-and-firmware.md)",
+   "Tag": "code; reported ([yo1frenchtoast/tr8-re](https://github.com/yo1frenchtoast/tr8-re))"
+  },
+  "power-on.usb-backup": {
+   "ID": "S20",
+   "State": "`power-on.usb-backup`",
+   "You see": "SCATTER LEDs fade up and down; INST SELECT buttons and pads are lit or moving",
+   "Path": "power-on: PAD 2",
+   "Set here": "nothing on the panel. A USB drive with the folders `BACKUP` and `RESTORE`",
+   "Tag": "documented; code (LEDs)"
+  },
+  "power-on.version": {
+   "ID": "S21",
+   "State": "`power-on.version`",
+   "You see": "pads 1–5 lit, pad 1 blinks; the display shows a version number (`161`)",
+   "Path": "power-on: PAD 15",
+   "Set here": "what is shown: PAD 1 application version, 2 its build number, 3 updater version, 4 its build number, 5 boot loader version. TAP only runs a light round the SCATTER LEDs",
+   "Tag": "code"
+  },
+  "power-on.all-pads": {
+   "ID": "S22",
+   "State": "`power-on.all-pads`",
+   "You see": "all 16 pads lit in one colour",
+   "Path": "power-on: PAD 2+PAD 4",
+   "Set here": "nothing: no control does anything",
+   "Tag": "code"
+  },
+  "power-on.setup": {
+   "ID": "S23",
+   "State": "`power-on.setup`",
+   "You see": "START/STOP blinks; the display shows the MIDI channel; pads 1–8 show the settings",
+   "Path": "power-on: PTN SELECT",
+   "Set here": "see the next table",
+   "Tag": "documented; code"
+  },
+  "power-on.reset-ask": {
+   "ID": "S24",
+   "State": "`power-on.reset-ask`",
+   "You see": "display `rSt`, START/STOP blinks",
+   "Path": "power-on: CLEAR",
+   "Set here": "nothing",
+   "Tag": "documented"
+  },
+  "power-on.reset-done": {
+   "ID": "S25",
+   "State": "`power-on.reset-done`",
+   "You see": "display `CNP` (after `----` while it works); SCATTER LEDs blink",
+   "Path": "power-on: CLEAR, START/STOP",
+   "Set here": "nothing",
+   "Tag": "documented; code (`----`, LEDs)"
+  },
+  "test-menu.m-1": {
+   "ID": "S26",
+   "State": "`test-menu.m-1`",
+   "You see": "display `M-1`",
+   "Path": "power-on: PAD 14+PAD 16",
+   "Set here": "which test page opens",
+   "Tag": "code"
+  },
+  "test-menu.m-2": {
+   "ID": "S27",
+   "State": "`test-menu.m-2`",
+   "You see": "display `M-2`",
+   "Path": "power-on: PAD 14+PAD 16, TEMPO to page",
+   "Set here": "",
+   "Tag": "code"
+  },
+  "test-menu.m-3": {
+   "ID": "S28",
+   "State": "`test-menu.m-3`",
+   "You see": "display `M-3`",
+   "Path": "power-on: PAD 14+PAD 16, TEMPO to page",
+   "Set here": "",
+   "Tag": "code"
+  },
+  "test-menu.m-4": {
+   "ID": "S29",
+   "State": "`test-menu.m-4`",
+   "You see": "display `M-4`",
+   "Path": "power-on: PAD 14+PAD 16, TEMPO to page",
+   "Set here": "",
+   "Tag": "code"
+  },
+  "test-menu.m-5": {
+   "ID": "S30",
+   "State": "`test-menu.m-5`",
+   "You see": "display `M-5`",
+   "Path": "power-on: PAD 14+PAD 16, TEMPO to page",
+   "Set here": "",
+   "Tag": "code"
+  },
+  "test-menu.m-6": {
+   "ID": "S31",
+   "State": "`test-menu.m-6`",
+   "You see": "display `M-6`",
+   "Path": "power-on: PAD 14+PAD 16, TEMPO to page",
+   "Set here": "",
+   "Tag": "code"
+  },
+  "test-menu.m-7": {
+   "ID": "S32",
+   "State": "`test-menu.m-7`",
+   "You see": "display `M-7`",
+   "Path": "power-on: PAD 14+PAD 16, TEMPO to page",
+   "Set here": "",
+   "Tag": "code"
+  },
+  "test-menu.m-8": {
+   "ID": "S33",
+   "State": "`test-menu.m-8`",
+   "You see": "display `M-8`",
+   "Path": "power-on: PAD 14+PAD 16, TEMPO to page",
+   "Set here": "",
+   "Tag": "code"
+  },
+  "test-menu.m-9": {
+   "ID": "S34",
+   "State": "`test-menu.m-9`",
+   "You see": "display `M-9`",
+   "Path": "power-on: PAD 14+PAD 16, TEMPO to page",
+   "Set here": "",
+   "Tag": "code"
+  },
+  "test.m-1": {
+   "ID": "S35",
+   "State": "`test.m-1`",
+   "You see": "display `161` (the version), START/STOP blinks",
+   "Path": "power-on: PAD 14+PAD 16, START/STOP",
+   "Set here": "nothing",
+   "Tag": "code; reported ([yo1frenchtoast/tr8-re](https://github.com/yo1frenchtoast/tr8-re): the version and the blinking)"
+  },
+  "test.m-2": {
+   "ID": "S36",
+   "State": "`test.m-2`",
+   "You see": "self-test of memory, MIDI and USB: `o` marks as it goes, `Midi`, `USb`, then `OK` or `NG` and a number",
+   "Path": "power-on: PAD 14+PAD 16, TEMPO to page, START/STOP",
+   "Set here": "nothing. The MIDI part needs a cable from MIDI OUT to MIDI IN",
+   "Tag": "code"
+  },
+  "test.m-3": {
+   "ID": "S37",
+   "State": "`test.m-3`",
+   "You see": "buttons and their LEDs: `SW1`, `SW2`, `SW3`, `SCAL`, then `OK` or `NG`",
+   "Path": "power-on: PAD 14+PAD 16, TEMPO to page, START/STOP",
+   "Set here": "START/STOP **twice** to begin, then each button as it lights; START/STOP, LAST STEP and SCALE are part of the test. It ends with CLEAR four times. A wrong button gives `NG`, and then only TAP+TEMPO leaves",
+   "Tag": "code"
+  },
+  "test.m-4": {
+   "ID": "S38",
+   "State": "`test.m-4`",
+   "You see": "pads: `16PD`",
+   "Path": "power-on: PAD 14+PAD 16, TEMPO to page, START/STOP",
+   "Set here": "START/STOP steps through the pad colours, then press each pad as it lights",
+   "Tag": "code"
+  },
+  "test.m-5": {
+   "ID": "S39",
+   "State": "`test.m-5`",
+   "You see": "the two dials: `SCAT`, then the TEMPO dial",
+   "Path": "power-on: PAD 14+PAD 16, TEMPO to page, START/STOP",
+   "Set here": "turn the dial that is asked for",
+   "Tag": "code"
+  },
+  "test.m-6": {
+   "ID": "S40",
+   "State": "`test.m-6`",
+   "You see": "the 11 faders, each by a short name",
+   "Path": "power-on: PAD 14+PAD 16, TEMPO to page, START/STOP",
+   "Set here": "have all faders down first (else `NG`), then push each one fully up",
+   "Tag": "code"
+  },
+  "test.m-7": {
+   "ID": "S41",
+   "State": "`test.m-7`",
+   "You see": "the knobs, each by a short name",
+   "Path": "power-on: PAD 14+PAD 16, TEMPO to page, START/STOP",
+   "Set here": "have all knobs fully left first (else `NG`), then turn each of the 38 fully right; SHUFFLE and FINE go back to the centre afterwards",
+   "Tag": "code"
+  },
+  "test.m-8": {
+   "ID": "S42",
+   "State": "`test.m-8`",
+   "You see": "`AUDO`, the audio test",
+   "Path": "power-on: PAD 14+PAD 16, TEMPO to page, START/STOP",
+   "Set here": "PAD 1–4 and 14–16 pick one of seven test settings",
+   "Tag": "code"
+  },
+  "test.m-9": {
+   "ID": "S43",
+   "State": "`test.m-9`",
+   "You see": "display `rSt`: **a second way to the factory reset**",
+   "Path": "power-on: PAD 14+PAD 16, TEMPO to page, START/STOP",
+   "Set here": "nothing. START/STOP erases at once (H6); then `----`, then `End`",
+   "Tag": "code"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power-on",
+   "to": "stopped.tr-rec",
+   "when": "nothing held. The last kit, pattern and tempo come back",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "stopped.*"
+   ],
+   "do": "TR-REC",
+   "to": "stopped.tr-rec",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "stopped.*"
+   ],
+   "do": "PTN SELECT",
+   "to": "stopped.ptn-select",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "stopped.*"
+   ],
+   "do": "INST PLAY",
+   "to": "stopped.inst-play",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "stopped.*"
+   ],
+   "do": "INST REC",
+   "to": "stopped.inst-rec",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "stopped.*"
+   ],
+   "do": "KIT",
+   "to": "stopped.kit",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "stopped.*"
+   ],
+   "do": "INST",
+   "to": "stopped.inst",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "stopped.*"
+   ],
+   "do": "START/STOP",
+   "to": "running.=",
+   "when": "MIDI Start only with setup's pad 6 unlit; Continue (`FB`) does the same",
+   "remote": "`FA`",
+   "tag": "documented; code (the mode stays)"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "running.*"
+   ],
+   "do": "START/STOP",
+   "to": "stopped.=",
+   "when": "the button also stores the edited pattern; whether `FC` does wasn't read",
+   "remote": "`FC`",
+   "tag": "documented; code (the mode stays, the storing)"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "running.*"
+   ],
+   "do": "TR-REC",
+   "to": "running.tr-rec",
+   "when": "keeps playing",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "running.*"
+   ],
+   "do": "PTN SELECT",
+   "to": "running.ptn-select",
+   "when": "keeps playing",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "running.*"
+   ],
+   "do": "INST PLAY",
+   "to": "running.inst-play",
+   "when": "keeps playing",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "running.*"
+   ],
+   "do": "INST REC",
+   "to": "running.inst-rec",
+   "when": "keeps playing and **starts recording**",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "running.*"
+   ],
+   "do": "KIT",
+   "to": "running.kit",
+   "when": "keeps playing",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "running.*"
+   ],
+   "do": "INST",
+   "to": "running.inst",
+   "when": "keeps playing",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M16",
+   "from": [
+    "running.*"
+   ],
+   "do": "TR-REC+INST PLAY",
+   "to": "running.step-loop",
+   "when": "hold TR-REC first; the other way round just selects TR-REC",
+   "remote": "none",
+   "tag": "documented; code (the order)"
+  },
+  {
+   "id": "M17",
+   "from": [
+    "stopped.*"
+   ],
+   "do": "TR-REC+INST PLAY",
+   "to": "stopped.step-loop",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M18",
+   "from": [
+    "stopped.ptn-select"
+   ],
+   "do": "INST SELECT",
+   "to": "stopped.tr-rec",
+   "when": "the same for the STEP buttons. PTN SELECT not held",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M19",
+   "from": [
+    "running.ptn-select"
+   ],
+   "do": "INST SELECT",
+   "to": "running.tr-rec",
+   "when": "the same",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M20",
+   "from": [
+    "stopped.tr-rec",
+    "running.tr-rec"
+   ],
+   "do": "INST SELECT",
+   "to": "same",
+   "when": "selects it (the STEP buttons too); pressing the selected one again deselects it, and the pads stop writing",
+   "remote": "none",
+   "tag": "documented; code (deselecting)"
+  },
+  {
+   "id": "M21",
+   "from": [
+    "stopped.ptn-select"
+   ],
+   "do": "PTN SELECT+PAD",
+   "to": "pattern-job.copy-pattern",
+   "when": "the pad is the pattern to copy; it also becomes the selected one",
+   "remote": "none",
+   "tag": "documented; code (selected)"
+  },
+  {
+   "id": "M22",
+   "from": [
+    "stopped.ptn-select"
+   ],
+   "do": "PTN SELECT+INST SELECT",
+   "to": "pattern-job.copy-instrument",
+   "when": "select the source pattern first",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M23",
+   "from": [
+    "pattern-job.copy-pattern",
+    "pattern-job.copy-instrument"
+   ],
+   "do": "PAD",
+   "to": "stopped.ptn-select",
+   "when": "**writes over** that pattern, or those rows of it, and selects it",
+   "remote": "none",
+   "tag": "documented; code (selects it)"
+  },
+  {
+   "id": "M24",
+   "from": [
+    "pattern-job.copy-pattern",
+    "pattern-job.copy-instrument"
+   ],
+   "do": "any other button",
+   "to": "stopped.ptn-select",
+   "when": "cancels. PTN SELECT alone does not (Roland has you press it before the pad; the code only ignores it)",
+   "remote": "none",
+   "tag": "code; documented (the press)"
+  },
+  {
+   "id": "M25",
+   "from": [
+    "stopped.*"
+   ],
+   "do": "PTN SELECT+SCATTER ON",
+   "to": "pattern-job.random",
+   "when": "DEPTH not held",
+   "remote": "none",
+   "tag": "documented; code (DEPTH)"
+  },
+  {
+   "id": "M26",
+   "from": [
+    "running.*"
+   ],
+   "do": "PTN SELECT+SCATTER ON",
+   "to": "pattern-job.random",
+   "when": "keeps playing",
+   "remote": "none",
+   "tag": "code; inferred (the manual doesn't say whether it must be stopped)"
+  },
+  {
+   "id": "M27",
+   "from": [
+    "pattern-job.random"
+   ],
+   "do": "TR-REC",
+   "to": "stopped.ptn-select",
+   "when": "or `running.ptn-select` if playing. **Writes over** the selected pattern",
+   "remote": "none",
+   "tag": "documented; code (where it goes)"
+  },
+  {
+   "id": "M28",
+   "from": [
+    "pattern-job.random"
+   ],
+   "do": "PAD",
+   "to": "stopped.ptn-select",
+   "when": "or `running.ptn-select` if playing. Drops the random pattern; nearly any other button does the same",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M29",
+   "from": [
+    "pattern-job.random"
+   ],
+   "do": "START/STOP",
+   "to": "same",
+   "when": "plays or stops it, to listen first",
+   "remote": "`FA` and `FC`",
+   "tag": "code"
+  },
+  {
+   "id": "M30",
+   "from": [
+    "stopped.ptn-select",
+    "running.ptn-select"
+   ],
+   "do": "CLEAR+PAD",
+   "to": "same",
+   "when": "**erases** that pattern; the pad held first and then CLEAR does it too",
+   "remote": "none",
+   "tag": "documented; code (either order)"
+  },
+  {
+   "id": "M31",
+   "from": [
+    "stopped.tr-rec",
+    "stopped.inst-rec",
+    "running.tr-rec",
+    "running.inst-rec"
+   ],
+   "do": "INST SELECT+CLEAR",
+   "to": "same",
+   "when": "**erases** all steps of that instrument, in both variations",
+   "remote": "none",
+   "tag": "documented (INST REC); code (TR-REC, both variations)"
+  },
+  {
+   "id": "M32",
+   "from": [
+    "stopped.tr-rec",
+    "stopped.ptn-select",
+    "stopped.inst-play",
+    "stopped.inst-rec",
+    "stopped.step-loop",
+    "running.tr-rec",
+    "running.ptn-select",
+    "running.inst-play",
+    "running.inst-rec",
+    "running.step-loop"
+   ],
+   "do": "CLEAR+INST SELECT",
+   "to": "same",
+   "when": "**erases** that instrument or STEP row in both variations. From PTN SELECT it lands in TR-REC; with mute on it only mutes",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M33",
+   "from": [
+    "stopped.inst-play",
+    "stopped.inst-rec",
+    "running.inst-play",
+    "running.inst-rec"
+   ],
+   "do": "CLEAR+PAD",
+   "to": "same",
+   "when": "pads 1–11: **erases** that instrument in both variations, with mute on as well",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M34",
+   "from": [
+    "running.tr-rec",
+    "running.inst-rec"
+   ],
+   "do": "CLEAR",
+   "to": "same",
+   "when": "held: **erases** the selected instrument or STEP row in the part that plays meanwhile",
+   "remote": "none",
+   "tag": "documented (INST REC); code (TR-REC, the STEP rows)"
+  },
+  {
+   "id": "M35",
+   "from": [
+    "stopped.kit",
+    "running.kit"
+   ],
+   "do": "PAD",
+   "to": "same",
+   "when": "loads that kit; the kit you leave is stored with its changes",
+   "remote": "`C9 00` (kit 1, channel 10; the second byte is the kit number less one, and it works in any mode)",
+   "tag": "documented; code; measured (12 Dec 2026, one unit: 0–15 = kits 1–16)"
+  },
+  {
+   "id": "M36",
+   "from": [
+    "stopped.kit",
+    "running.kit"
+   ],
+   "do": "KIT+TEMPO",
+   "to": "same",
+   "when": "shows a preset kit (`606`, `707`, `727`, `808`, `909`, or `1` to `16` between dashes). Pressing the **selected** kit's pad next writes the preset over that kit (H5); needs the 7X7-TR8 expansion (Q2)",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M58",
+   "from": [
+    "stopped.tr-rec",
+    "running.tr-rec"
+   ],
+   "do": "TR-REC+TEMPO",
+   "to": "same",
+   "when": "the spacing of a flam's two hits, 0–8 (factory 1); 0 leaves out the second hit",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M37",
+   "from": [
+    "stopped.*"
+   ],
+   "do": "wait",
+   "to": "screen-saver",
+   "when": "nothing touched for the time set in setup",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M38",
+   "from": [
+    "screen-saver"
+   ],
+   "do": "any control",
+   "to": "back",
+   "when": "the first press only ends it, **except START/STOP, which also acts at once**",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M39",
+   "from": [
+    "any"
+   ],
+   "do": "POWER off",
+   "to": "off",
+   "when": "see H8 for what is lost",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M40",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: PAD 1",
+   "to": "power-on.updater",
+   "when": "pad 1 alone",
+   "remote": "none",
+   "tag": "code; reported ([yo1frenchtoast/tr8-re](https://github.com/yo1frenchtoast/tr8-re))"
+  },
+  {
+   "id": "M41",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: PAD 2",
+   "to": "power-on.usb-backup",
+   "when": "no other pad held",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M42",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: PAD 15",
+   "to": "power-on.version",
+   "when": "pad 15 alone",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M43",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: PAD 14+PAD 16",
+   "to": "test-menu.m-1",
+   "when": "exactly these two pads",
+   "remote": "none",
+   "tag": "code; reported ([yo1frenchtoast/tr8-re](https://github.com/yo1frenchtoast/tr8-re), as the version check)"
+  },
+  {
+   "id": "M44",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: PAD 2+PAD 4",
+   "to": "power-on.all-pads",
+   "when": "without pad 3, PTN SELECT or CLEAR. Pad 2 with other pads that fit no row here seems to leave the unit on its start screen: switch off and on",
+   "remote": "none",
+   "tag": "code; inferred (the start screen)"
+  },
+  {
+   "id": "M45",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: PTN SELECT",
+   "to": "power-on.setup",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M46",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: CLEAR",
+   "to": "power-on.reset-ask",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M47",
+   "from": [
+    "power-on.setup"
+   ],
+   "do": "START/STOP",
+   "to": "stopped.tr-rec",
+   "when": "stores the settings and restarts",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M48",
+   "from": [
+    "power-on.reset-ask"
+   ],
+   "do": "START/STOP",
+   "to": "power-on.reset-done",
+   "when": "**erases** everything",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M49",
+   "from": [
+    "power-on.version"
+   ],
+   "do": "PAD",
+   "to": "same",
+   "when": "pads 1–5: another version number",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M50",
+   "from": [
+    "test-menu.*"
+   ],
+   "do": "TEMPO",
+   "to": "next",
+   "when": "one step per click to the right; stops at `M-9`",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M51",
+   "from": [
+    "test-menu.*"
+   ],
+   "do": "TEMPO left",
+   "to": "prev",
+   "when": "stops at `M-1`",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M52",
+   "from": [
+    "test-menu.*"
+   ],
+   "do": "PAD",
+   "to": "test-menu.*",
+   "when": "pads 1–9 pick `M-1` to `M-9` directly; 10–16 pick `M-9`",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M53",
+   "from": [
+    "test-menu.*"
+   ],
+   "do": "START/STOP",
+   "to": "test.=",
+   "when": "",
+   "remote": "none",
+   "tag": "code; reported (M-1)"
+  },
+  {
+   "id": "M54",
+   "from": [
+    "test.*"
+   ],
+   "do": "TAP+TEMPO",
+   "to": "test-menu.m-1",
+   "when": "always back to the first entry",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M55",
+   "from": [
+    "test.m-1",
+    "test.m-8"
+   ],
+   "do": "START/STOP",
+   "to": "next",
+   "when": "at any time; from M-8 that is the reset page",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M56",
+   "from": [
+    "test.m-2",
+    "test.m-3",
+    "test.m-4",
+    "test.m-5",
+    "test.m-6",
+    "test.m-7"
+   ],
+   "do": "START/STOP once it says OK",
+   "to": "test.*",
+   "when": "the next page. Before that it does nothing or is part of the test",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M57",
+   "from": [
+    "test.m-9"
+   ],
+   "do": "START/STOP",
+   "to": "same",
+   "when": "**erases** everything, the same routine as M48",
+   "remote": "none",
+   "tag": "code"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "H1",
+   "Where": "M30",
+   "What happens": "the pattern is erased at once, with no question",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "H2",
+   "Where": "M31, M32, M33",
+   "What happens": "the instrument's steps go at once, with no question, in variation A **and** B. M32 and M33 do it in INST PLAY too, where nothing is recorded. CLEAR pressed on its own in TR-REC or INST REC also drops the pattern's weak accents",
+   "Tag": "documented (M31 in INST REC); code"
+  },
+  {
+   "ID": "H3",
+   "Where": "M34",
+   "What happens": "erases for as long as CLEAR is held, in TR-REC as well as INST REC",
+   "Tag": "documented (INST REC); code"
+  },
+  {
+   "ID": "H4",
+   "Where": "M23, M27",
+   "What happens": "the old contents of the destination, or of the selected pattern, are gone",
+   "Tag": "documented"
+  },
+  {
+   "ID": "H5",
+   "Where": "Preset kits (after KIT+TEMPO)",
+   "What happens": "the selected kit's pad, normally harmless, writes the preset over the kit. Any other pad just changes kit",
+   "Tag": "code"
+  },
+  {
+   "ID": "H6",
+   "Where": "M48, M57, `test-menu.m-9`, `test.m-9`",
+   "What happens": "**factory reset: all patterns, kits and settings, with no question.** In the test menu any of pads 9–16 jumps to `M-9`, and pads 14 and 16 are the two you held to get in; START/STOP then opens it and the next START/STOP erases. From M-8 too it is two presses. The display `rSt` is the only warning",
+   "Tag": "documented (M48); code"
+  },
+  {
+   "ID": "H7",
+   "Where": "CLEAR+PAD 16 in setup, then START/STOP",
+   "What happens": "a hidden switch, meant for shop demos by the look of it. Once stored, **each time the screen saver starts all patterns and kits are overwritten** with the factory's, and kit 1 and pattern 1 selected; settings stay. It can't happen with the screen saver time at `OFF`. Off: in setup press PAD 16 and store. Pad 16 should be unlit",
+   "Tag": "code; inferred (the purpose)"
+  },
+  {
+   "ID": "H8",
+   "Where": "Switching off, and the edit lock",
+   "What happens": "an edited pattern is stored when you press START/STOP to stop, leave TR-REC, INST REC, PTN SELECT or the step loop, or change pattern, and while recording in INST REC at the end of every pass; an edited kit when you change kit or leave KIT or INST. Switched off before that, the change is lost. **Leaving INST PLAY stores nothing**, so an erase made there waits for the next of these. With the lock on nothing is stored: copying and writing a random pattern silently do nothing. But CLEAR+PAD still erases a pattern that isn't the selected one",
+   "Tag": "documented (the lock); code"
+  },
+  {
+   "ID": "H9",
+   "Where": "Changing kit, or a Program Change",
+   "What happens": "the kit you leave is stored with every change made to it; there is no way back to the old one",
+   "Tag": "code; reported ([yo1frenchtoast/tr8-re](https://github.com/yo1frenchtoast/tr8-re))"
+  },
+  {
+   "ID": "H10",
+   "Where": "A restore over USB",
+   "What happens": "the files copied into `RESTORE` replace the kits and patterns of the same numbers",
+   "Tag": "documented; inferred (the replacing)"
+  },
+  {
+   "ID": "H11",
+   "Where": "The updater (PAD 1 at power-on)",
+   "What happens": "harmless to open. Don't cut the power once it writes; see [boot-and-firmware.md](boot-and-firmware.md)",
+   "Tag": "documented; reported"
+  }
+ ],
+ "traps": []
+}

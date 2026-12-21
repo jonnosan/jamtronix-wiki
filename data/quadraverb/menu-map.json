@@ -1,0 +1,3868 @@
+{
+ "device": "quadraverb",
+ "home": [
+  "program"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "PROGRAM",
+   "What it does": "the PROGRAM page (printed PROG). Held: the other buttons become digits, C5",
+   "Remote": "`F0 00 00 0E 02 01 00 00 F7`",
+   "Tag": "documented; code (digits, remote)"
+  },
+  {
+   "ID": "C2",
+   "Control": "REVERB, DELAY, PITCH, EQ, MIDI, CONFIG, MIX, MOD, NAME",
+   "What it does": "the **first** page of that section, also when pressed again. The LED shows the section you are in",
+   "Remote": "one message each, see Moves",
+   "Tag": "documented; code (always the first page, remote)"
+  },
+  {
+   "ID": "C3",
+   "Control": "PAGE up, PAGE down",
+   "What it does": "the next or previous page; stops at both ends. Some screens have two pages that differ only in the cursor",
+   "Remote": "none; a message opens any page directly, N2",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C4",
+   "Control": "VALUE up, VALUE down",
+   "What it does": "changes the value, at once and audibly; harder = faster. **Both together: the default** (on the PROGRAM page: program 00). A press on a page of the effect marks the program edited, even at the end of the range; on the MIDI and STORE pages it doesn't, and on PROGRAM it loads a program",
+   "Remote": "none; a message sets the value, N5",
+   "Tag": "documented; code (edited mark, program 00)"
+  },
+  {
+   "ID": "C5",
+   "Control": "PROGRAM + two digits",
+   "What it does": "loads a program: hold PROGRAM, press two of REVERB 1, DELAY 2, PITCH 3, EQ 4, MIDI 5, CONFIG 6, MIX 7, MOD 8, NAME 9, BYPASS 0. The digits are printed by the buttons. Letting go after one digit loads nothing",
+   "Remote": "N4",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C6",
+   "Control": "STORE",
+   "What it does": "the STORE pages; pressed there: **writes at once**. On the SEND MIDI PROG pages: sends the dump",
+   "Remote": "none writes; N8 stores by SysEx",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C7",
+   "Control": "BYPASS",
+   "What it does": "direct sound only, on or off. If the direct level is 0 or DIRECT SIGNAL is POST-EQ it mutes. Not stored; a program change leaves it as it is; off after power-on. Configuration 8: records",
+   "Remote": "none",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C8",
+   "Control": "INPUT, OUTPUT",
+   "What it does": "levels; not stored",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C9",
+   "Control": "Level LEDs",
+   "What it does": "−18, −12, −6 dB, Clip",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C10",
+   "Control": "BYPASS jack",
+   "What it does": "a footswitch that does what BYPASS does",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C11",
+   "Control": "PROGRAM ADVANCE jack",
+   "What it does": "a footswitch: the next program of the FOOTSWITCH RANGE, round and round. Edits are dropped",
+   "Remote": "none",
+   "Tag": "documented; code (edits)"
+  }
+ ],
+ "states": {
+  "program": {
+   "ID": "S1",
+   "State": "`program`",
+   "You see": "`PROGRAM xx` / `\"the name\"`; a `.` after the number means edited since it was loaded",
+   "Path": "(home)",
+   "Set here": "the program, 00–99, loaded at once",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 00 00 F7`",
+   "Tag": "documented; code"
+  },
+  "compare": {
+   "ID": "S2",
+   "State": "`compare`",
+   "You see": "`PROGRAM xx` / `* COMPARING *`",
+   "Path": "PROGRAM, PAGE up",
+   "Set here": "nothing. You hear the stored program; the edits are kept aside. Only with an edited program, and not when it is in configuration 8",
+   "Opened by SysEx": "no",
+   "Tag": "documented; code"
+  },
+  "version": {
+   "ID": "S3",
+   "State": "`version`",
+   "You see": "`SOFTWARE VERSION` / `NUMBER: 2.03`",
+   "Path": "PROGRAM, PAGE up+PAGE down",
+   "Set here": "nothing; goes by itself",
+   "Opened by SysEx": "no",
+   "Tag": "code"
+  },
+  "credits": {
+   "ID": "S4",
+   "State": "`credits`",
+   "You see": "blank in 2.03; scrolling credits in 2.01",
+   "Path": "PROGRAM+PAGE up",
+   "Set here": "nothing; goes by itself",
+   "Opened by SysEx": "no",
+   "Tag": "code"
+  },
+  "edit.reverb.type": {
+   "ID": "S5",
+   "State": "`edit.reverb.type`",
+   "You see": "`REVERB TYPE:` / the choice",
+   "Path": "REVERB",
+   "Set here": "PLATE 1, ROOM 1, CHAMBER 1, HALL 1, REVERSE 1",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 01 00 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.reverb.input-1": {
+   "ID": "S6",
+   "State": "`edit.reverb.input-1`",
+   "You see": "`REVERB INPUT 1:` / the choice",
+   "Path": "REVERB, PAGE up",
+   "Set here": "PRE-EQ, POST-EQ, PITCH OUTPUT, DELAY MIX INPUT; in 2: PRE-LEZLIE, LEZLIE OUTPUT, DELAY MIX INPUT; in 6: PRE-RING, RING OUTPUT, …; in 7: PRE-RESONATOR, RESONATOR OUTPUT, …",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 01 01 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.reverb.input-2": {
+   "ID": "S7",
+   "State": "`edit.reverb.input-2`",
+   "You see": "`REVERB INPUT 2:` / the choice",
+   "Path": "REVERB, PAGE up x2",
+   "Set here": "PITCH OUTPUT, DELAY OUTPUT; in 2, 6, 7: LEZLIE, RING or RESONATOR OUTPUT instead of PITCH OUTPUT",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 01 02 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.reverb.input-mix": {
+   "ID": "S8",
+   "State": "`edit.reverb.input-mix`",
+   "You see": "`REVERB INPUT MIX` / `1 ←xx→ 2`",
+   "Path": "REVERB, PAGE up x3",
+   "Set here": "balance of the two inputs: 99 to input 1 … 0 … 99 to input 2",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 01 03 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.reverb.predelay": {
+   "ID": "S9",
+   "State": "`edit.reverb.predelay`",
+   "You see": "`REVERB PREDELAY:` / `xxx milliseconds`",
+   "Path": "REVERB, PAGE up x4",
+   "Set here": "1–140 ms",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 01 04 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.reverb.predelay-mix": {
+   "ID": "S10",
+   "State": "`edit.reverb.predelay-mix`",
+   "You see": "`PREDELAY MIX:` / `PRE ←xx→ POST`",
+   "Path": "REVERB, PAGE up x5",
+   "Set here": "reverb input before and after the predelay: 99 PRE … 0 … 99 POST",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 01 05 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.reverb.decay": {
+   "ID": "S11",
+   "State": "`edit.reverb.decay`",
+   "You see": "`REVERB DECAY:` / `xx`",
+   "Path": "REVERB, PAGE up x6",
+   "Set here": "0–99; for REVERSE the page is `REVERB REVERSE` / `TIME: xx`",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 01 06 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.reverb.diffusion": {
+   "ID": "S12",
+   "State": "`edit.reverb.diffusion`",
+   "You see": "`REVERB DIFFUSION` / `AMOUNT: x`",
+   "Path": "REVERB, PAGE up x7",
+   "Set here": "1–9",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 01 07 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.reverb.density": {
+   "ID": "S13",
+   "State": "`edit.reverb.density`",
+   "You see": "`REVERB DENSITY:` / `x`",
+   "Path": "REVERB, PAGE up x8",
+   "Set here": "1–9; **HALL has no such page**",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 01 08 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.reverb.low-decay": {
+   "ID": "S14",
+   "State": "`edit.reverb.low-decay`",
+   "You see": "`LOW FREQUENCY` / `DECAY: -xx`",
+   "Path": "REVERB, PAGE up x9",
+   "Set here": "−60 to 0",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 01 09 F7` (HALL: page `08`)",
+   "Tag": "documented; code"
+  },
+  "edit.reverb.high-decay": {
+   "ID": "S15",
+   "State": "`edit.reverb.high-decay`",
+   "You see": "`HIGH FREQUENCY` / `DECAY: -xx`",
+   "Path": "REVERB, PAGE up x10",
+   "Set here": "−60 to 0; last page for REVERSE",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 01 0A F7` (HALL: page `09`)",
+   "Tag": "documented; code"
+  },
+  "edit.reverb.gate": {
+   "ID": "S16",
+   "State": "`edit.reverb.gate`",
+   "You see": "`REVERB GATE:` / `OFF`",
+   "Path": "REVERB, PAGE up x11",
+   "Set here": "OFF, ON",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 01 0B F7` (HALL: page `0A`)",
+   "Tag": "documented; code"
+  },
+  "edit.reverb.gate-hold": {
+   "ID": "S17",
+   "State": "`edit.reverb.gate-hold`",
+   "You see": "`REVERB GATE HOLD` / `TIME:  xx`",
+   "Path": "REVERB, PAGE up x12",
+   "Set here": "0–99",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 01 0C F7` (HALL: page `0B`)",
+   "Tag": "documented; code"
+  },
+  "edit.reverb.gate-release": {
+   "ID": "S18",
+   "State": "`edit.reverb.gate-release`",
+   "You see": "`REVERB GATE` / `RELEASE TIME: xx`",
+   "Path": "REVERB, PAGE up x13",
+   "Set here": "0–99",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 01 0D F7` (HALL: page `0C`)",
+   "Tag": "documented; code"
+  },
+  "edit.reverb.gate-level": {
+   "ID": "S19",
+   "State": "`edit.reverb.gate-level`",
+   "You see": "`REVERB GATED` / `LEVEL:  xx%`",
+   "Path": "REVERB, PAGE up x14",
+   "Set here": "0–99 %",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 01 0E F7` (HALL: page `0D`)",
+   "Tag": "documented; code"
+  },
+  "edit.reverb-5.type": {
+   "ID": "S20",
+   "State": "`edit.reverb-5.type`",
+   "You see": "`REVERB TYPE:` / the choice",
+   "Path": "REVERB",
+   "Set here": "PLATE 2, ROOM 2, CHAMBER 2, HALL 2, REVERSE 2",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 01 00 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.reverb-5.input": {
+   "ID": "S21",
+   "State": "`edit.reverb-5.input`",
+   "You see": "`REVERB INPUT:` / the choice",
+   "Path": "REVERB, PAGE up",
+   "Set here": "PRE-EQ, POST-EQ",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 01 01 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.reverb-5.predelay": {
+   "ID": "S22",
+   "State": "`edit.reverb-5.predelay`",
+   "You see": "`REVERB PREDELAY:` / `xxx milliseconds`",
+   "Path": "REVERB, PAGE up x2",
+   "Set here": "1–140 ms",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 01 02 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.reverb-5.predelay-mix": {
+   "ID": "S23",
+   "State": "`edit.reverb-5.predelay-mix`",
+   "You see": "`PREDELAY MIX:` / `PRE ←xx→ POST`",
+   "Path": "REVERB, PAGE up x3",
+   "Set here": "reverb input before and after the predelay: 99 PRE … 0 … 99 POST",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 01 03 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.reverb-5.decay": {
+   "ID": "S24",
+   "State": "`edit.reverb-5.decay`",
+   "You see": "`REVERB DECAY:` / `xx`",
+   "Path": "REVERB, PAGE up x4",
+   "Set here": "0–99; for REVERSE the page is `REVERB REVERSE` / `TIME: xx`",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 01 04 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.reverb-5.diffusion": {
+   "ID": "S25",
+   "State": "`edit.reverb-5.diffusion`",
+   "You see": "`REVERB DIFFUSION` / `AMOUNT: x`",
+   "Path": "REVERB, PAGE up x5",
+   "Set here": "1–9",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 01 05 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.reverb-5.density": {
+   "ID": "S26",
+   "State": "`edit.reverb-5.density`",
+   "You see": "`REVERB DENSITY:` / `x`",
+   "Path": "REVERB, PAGE up x6",
+   "Set here": "1–9; **HALL has no such page**",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 01 06 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.reverb-5.low-decay": {
+   "ID": "S27",
+   "State": "`edit.reverb-5.low-decay`",
+   "You see": "`LOW FREQUENCY` / `DECAY: -xx`",
+   "Path": "REVERB, PAGE up x7",
+   "Set here": "−60 to 0",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 01 07 F7` (HALL: page `06`)",
+   "Tag": "documented; code"
+  },
+  "edit.reverb-5.high-decay": {
+   "ID": "S28",
+   "State": "`edit.reverb-5.high-decay`",
+   "You see": "`HIGH FREQUENCY` / `DECAY: -xx`",
+   "Path": "REVERB, PAGE up x8",
+   "Set here": "−60 to 0; last page for REVERSE",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 01 08 F7` (HALL: page `07`)",
+   "Tag": "documented; code"
+  },
+  "edit.reverb-5.gate": {
+   "ID": "S29",
+   "State": "`edit.reverb-5.gate`",
+   "You see": "`REVERB GATE:` / `OFF`",
+   "Path": "REVERB, PAGE up x9",
+   "Set here": "OFF, ON",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 01 09 F7` (HALL: page `08`)",
+   "Tag": "documented; code"
+  },
+  "edit.reverb-5.gate-hold": {
+   "ID": "S30",
+   "State": "`edit.reverb-5.gate-hold`",
+   "You see": "`REVERB GATE HOLD` / `TIME:  xx`",
+   "Path": "REVERB, PAGE up x10",
+   "Set here": "0–99",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 01 0A F7` (HALL: page `09`)",
+   "Tag": "documented; code"
+  },
+  "edit.reverb-5.gate-release": {
+   "ID": "S31",
+   "State": "`edit.reverb-5.gate-release`",
+   "You see": "`REVERB GATE` / `RELEASE TIME: xx`",
+   "Path": "REVERB, PAGE up x11",
+   "Set here": "0–99",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 01 0B F7` (HALL: page `0A`)",
+   "Tag": "documented; code"
+  },
+  "edit.reverb-5.gate-level": {
+   "ID": "S32",
+   "State": "`edit.reverb-5.gate-level`",
+   "You see": "`REVERB GATED` / `LEVEL:  xx%`",
+   "Path": "REVERB, PAGE up x12",
+   "Set here": "0–99 %",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 01 0C F7` (HALL: page `0B`)",
+   "Tag": "documented; code"
+  },
+  "edit.delay.type": {
+   "ID": "S33",
+   "State": "`edit.delay.type`",
+   "You see": "`DELAY TYPE:` / the choice",
+   "Path": "DELAY",
+   "Set here": "MONO DELAY, STEREO DELAY, PING PONG DELAY; MULTI TAP DELAY too in configuration 4",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 02 00 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.delay.input": {
+   "ID": "S34",
+   "State": "`edit.delay.input`",
+   "You see": "`DELAY INPUT 1:` / the choice",
+   "Path": "DELAY, PAGE up",
+   "Set here": "PRE-EQ, POST-EQ",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 02 01 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.delay.mix": {
+   "ID": "S35",
+   "State": "`edit.delay.mix`",
+   "You see": "`DELAY INPUT MIX:` / `1 ←xx→ PITCH`",
+   "Path": "DELAY, PAGE up x2",
+   "Set here": "balance of delay input 1 and the pitch output: 99 … 0 … 99",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 02 02 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.delay.time": {
+   "ID": "S36",
+   "State": "`edit.delay.time`",
+   "You see": "`DELAY TIME:` / `xxx milliseconds`",
+   "Path": "DELAY, PAGE up x3",
+   "Set here": "1–800 ms; configuration 4: to 1500; PING PONG: half of that (400 or 750)",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 02 03 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.delay.feedback": {
+   "ID": "S37",
+   "State": "`edit.delay.feedback`",
+   "You see": "`DELAY FEEDBACK:` / `xx%`",
+   "Path": "DELAY, PAGE up x4",
+   "Set here": "0–99 %",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 02 04 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.delay-stereo.type": {
+   "ID": "S38",
+   "State": "`edit.delay-stereo.type`",
+   "You see": "`DELAY TYPE:` / the choice",
+   "Path": "DELAY",
+   "Set here": "MONO DELAY, STEREO DELAY, PING PONG DELAY; MULTI TAP DELAY too in configuration 4",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 02 00 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.delay-stereo.input": {
+   "ID": "S39",
+   "State": "`edit.delay-stereo.input`",
+   "You see": "`DELAY INPUT 1:` / the choice",
+   "Path": "DELAY, PAGE up",
+   "Set here": "PRE-EQ, POST-EQ",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 02 01 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.delay-stereo.mix": {
+   "ID": "S40",
+   "State": "`edit.delay-stereo.mix`",
+   "You see": "`DELAY INPUT MIX:` / `1 ←xx→ PITCH`",
+   "Path": "DELAY, PAGE up x2",
+   "Set here": "balance of delay input 1 and the pitch output: 99 … 0 … 99",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 02 02 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.delay-stereo.left-time": {
+   "ID": "S41",
+   "State": "`edit.delay-stereo.left-time`",
+   "You see": "`LEFT DELAY TIME` / `xxx milliseconds`",
+   "Path": "DELAY, PAGE up x3",
+   "Set here": "1–400 ms; configuration 4: to 750",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 02 03 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.delay-stereo.left-feedback": {
+   "ID": "S42",
+   "State": "`edit.delay-stereo.left-feedback`",
+   "You see": "`DELAY FEEDBACK` / `LEFT:   xx%`",
+   "Path": "DELAY, PAGE up x4",
+   "Set here": "0–99 %",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 02 04 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.delay-stereo.right-time": {
+   "ID": "S43",
+   "State": "`edit.delay-stereo.right-time`",
+   "You see": "`RIGHT DELAY TIME` / `xxx milliseconds`",
+   "Path": "DELAY, PAGE up x5",
+   "Set here": "1–400 ms; configuration 4: to 750",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 02 05 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.delay-stereo.right-feedback": {
+   "ID": "S44",
+   "State": "`edit.delay-stereo.right-feedback`",
+   "You see": "`DELAY FEEDBACK` / `RIGHT:  xx%`",
+   "Path": "DELAY, PAGE up x6",
+   "Set here": "0–99 %",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 02 06 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.delay-mix.type": {
+   "ID": "S45",
+   "State": "`edit.delay-mix.type`",
+   "You see": "`DELAY TYPE:` / the choice",
+   "Path": "DELAY",
+   "Set here": "MONO DELAY, STEREO DELAY, PING PONG DELAY",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 02 00 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.delay-mix.mix": {
+   "ID": "S46",
+   "State": "`edit.delay-mix.mix`",
+   "You see": "`DELAY INPUT MIX:` / `IN ←xx→ LEZLIE`",
+   "Path": "DELAY, PAGE up",
+   "Set here": "balance of input and Lezlie output: 99 … 0 … 99; `IN ←xx→ RING` in 6, `IN←xx→RESONATOR` in 7",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 02 01 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.delay-mix.time": {
+   "ID": "S47",
+   "State": "`edit.delay-mix.time`",
+   "You see": "`DELAY TIME:` / `xxx milliseconds`",
+   "Path": "DELAY, PAGE up x2",
+   "Set here": "1–800 ms, PING PONG to 400; **configuration 7: 720 and 320**",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 02 02 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.delay-mix.feedback": {
+   "ID": "S48",
+   "State": "`edit.delay-mix.feedback`",
+   "You see": "`DELAY FEEDBACK:` / `xx%`",
+   "Path": "DELAY, PAGE up x3",
+   "Set here": "0–99 %",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 02 03 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.delay-mix-stereo.type": {
+   "ID": "S49",
+   "State": "`edit.delay-mix-stereo.type`",
+   "You see": "`DELAY TYPE:` / the choice",
+   "Path": "DELAY",
+   "Set here": "MONO DELAY, STEREO DELAY, PING PONG DELAY",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 02 00 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.delay-mix-stereo.mix": {
+   "ID": "S50",
+   "State": "`edit.delay-mix-stereo.mix`",
+   "You see": "`DELAY INPUT MIX:` / `IN ←xx→ LEZLIE`",
+   "Path": "DELAY, PAGE up",
+   "Set here": "balance of input and Lezlie output: 99 … 0 … 99; `IN ←xx→ RING` in 6, `IN←xx→RESONATOR` in 7",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 02 01 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.delay-mix-stereo.left-time": {
+   "ID": "S51",
+   "State": "`edit.delay-mix-stereo.left-time`",
+   "You see": "`LEFT DELAY TIME` / `xxx milliseconds`",
+   "Path": "DELAY, PAGE up x2",
+   "Set here": "1–400 ms; **configuration 7: to 320**",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 02 02 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.delay-mix-stereo.left-feedback": {
+   "ID": "S52",
+   "State": "`edit.delay-mix-stereo.left-feedback`",
+   "You see": "`DELAY FEEDBACK` / `LEFT:   xx%`",
+   "Path": "DELAY, PAGE up x3",
+   "Set here": "0–99 %",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 02 03 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.delay-mix-stereo.right-time": {
+   "ID": "S53",
+   "State": "`edit.delay-mix-stereo.right-time`",
+   "You see": "`RIGHT DELAY TIME` / `xxx milliseconds`",
+   "Path": "DELAY, PAGE up x4",
+   "Set here": "1–400 ms; **configuration 7: to 320**",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 02 04 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.delay-mix-stereo.right-feedback": {
+   "ID": "S54",
+   "State": "`edit.delay-mix-stereo.right-feedback`",
+   "You see": "`DELAY FEEDBACK` / `RIGHT:  xx%`",
+   "Path": "DELAY, PAGE up x5",
+   "Set here": "0–99 %",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 02 05 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.delay-graphic.type": {
+   "ID": "S55",
+   "State": "`edit.delay-graphic.type`",
+   "You see": "`DELAY TYPE:` / the choice",
+   "Path": "DELAY",
+   "Set here": "MONO DELAY, STEREO DELAY, PING PONG DELAY",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 02 00 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.delay-graphic.input": {
+   "ID": "S56",
+   "State": "`edit.delay-graphic.input`",
+   "You see": "`DELAY INPUT:` / the choice",
+   "Path": "DELAY, PAGE up",
+   "Set here": "PRE-EQ, POST-EQ",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 02 01 F7`",
+   "Tag": "code"
+  },
+  "edit.delay-graphic.time": {
+   "ID": "S57",
+   "State": "`edit.delay-graphic.time`",
+   "You see": "`DELAY TIME:` / `xxxx millisecs`",
+   "Path": "DELAY, PAGE up x2",
+   "Set here": "1–1500 ms; PING PONG: to 750",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 02 02 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.delay-graphic.feedback": {
+   "ID": "S58",
+   "State": "`edit.delay-graphic.feedback`",
+   "You see": "`DELAY FEEDBACK:` / `xx%`",
+   "Path": "DELAY, PAGE up x3",
+   "Set here": "0–99 %",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 02 03 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.delay-graphic-stereo.type": {
+   "ID": "S59",
+   "State": "`edit.delay-graphic-stereo.type`",
+   "You see": "`DELAY TYPE:` / the choice",
+   "Path": "DELAY",
+   "Set here": "MONO DELAY, STEREO DELAY, PING PONG DELAY",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 02 00 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.delay-graphic-stereo.input": {
+   "ID": "S60",
+   "State": "`edit.delay-graphic-stereo.input`",
+   "You see": "`DELAY INPUT:` / the choice",
+   "Path": "DELAY, PAGE up",
+   "Set here": "PRE-EQ, POST-EQ",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 02 01 F7`",
+   "Tag": "code"
+  },
+  "edit.delay-graphic-stereo.left-time": {
+   "ID": "S61",
+   "State": "`edit.delay-graphic-stereo.left-time`",
+   "You see": "`LEFT DELAY TIME` / `xxx milliseconds`",
+   "Path": "DELAY, PAGE up x2",
+   "Set here": "1–750 ms",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 02 02 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.delay-graphic-stereo.left-feedback": {
+   "ID": "S62",
+   "State": "`edit.delay-graphic-stereo.left-feedback`",
+   "You see": "`DELAY FEEDBACK` / `LEFT:   xx%`",
+   "Path": "DELAY, PAGE up x3",
+   "Set here": "0–99 %",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 02 03 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.delay-graphic-stereo.right-time": {
+   "ID": "S63",
+   "State": "`edit.delay-graphic-stereo.right-time`",
+   "You see": "`RIGHT DELAY TIME` / `xxx milliseconds`",
+   "Path": "DELAY, PAGE up x4",
+   "Set here": "1–750 ms",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 02 04 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.delay-graphic-stereo.right-feedback": {
+   "ID": "S64",
+   "State": "`edit.delay-graphic-stereo.right-feedback`",
+   "You see": "`DELAY FEEDBACK` / `RIGHT:  xx%`",
+   "Path": "DELAY, PAGE up x5",
+   "Set here": "0–99 %",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 02 05 F7`",
+   "Tag": "documented; code"
+  },
+  "tap.type": {
+   "ID": "S65",
+   "State": "`tap.type`",
+   "You see": "`DELAY TYPE:` / the choice",
+   "Path": "DELAY",
+   "Set here": "MONO DELAY, STEREO DELAY, PING PONG DELAY, MULTI TAP DELAY",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 02 00 F7`",
+   "Tag": "documented; code"
+  },
+  "tap.input": {
+   "ID": "S66",
+   "State": "`tap.input`",
+   "You see": "`DELAY INPUT 1:` / the choice",
+   "Path": "DELAY, PAGE up",
+   "Set here": "PRE-EQ, POST-EQ",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 02 01 F7`",
+   "Tag": "documented; code"
+  },
+  "tap.mix": {
+   "ID": "S67",
+   "State": "`tap.mix`",
+   "You see": "`DELAY INPUT MIX:` / `1 ←xx→ PITCH`",
+   "Path": "DELAY, PAGE up x2",
+   "Set here": "balance of delay input 1 and the pitch output: 99 … 0 … 99",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 02 02 F7`",
+   "Tag": "documented; code"
+  },
+  "tap.number": {
+   "ID": "S68",
+   "State": "`tap.number`",
+   "You see": "`TAP NUMBER:` / `x`",
+   "Path": "DELAY, PAGE up x3",
+   "Set here": "which tap the next four pages show: 1–8",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 02 03 F7`",
+   "Tag": "documented; code"
+  },
+  "tap.time": {
+   "ID": "S69",
+   "State": "`tap.time`",
+   "You see": "`TAP x DELAY TIME` / `xxxx millisecs`",
+   "Path": "DELAY, PAGE up x4",
+   "Set here": "1–1500 ms, per tap, counted from the tap before; the eight together stop at 1500",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 02 04 F7`",
+   "Tag": "documented; code"
+  },
+  "tap.volume": {
+   "ID": "S70",
+   "State": "`tap.volume`",
+   "You see": "`TAP x VOLUME:` / `xx`",
+   "Path": "DELAY, PAGE up x5",
+   "Set here": "0–99, per tap",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 02 05 F7`",
+   "Tag": "documented; code"
+  },
+  "tap.panning": {
+   "ID": "S71",
+   "State": "`tap.panning`",
+   "You see": "`TAP x PANNING:` / `LEFT ←xx→ RIGHT`",
+   "Path": "DELAY, PAGE up x6",
+   "Set here": "99 left … 0 … 99 right, per tap",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 02 06 F7`",
+   "Tag": "documented; code"
+  },
+  "tap.feedback": {
+   "ID": "S72",
+   "State": "`tap.feedback`",
+   "You see": "`TAP x FEEDBACK:` / `xx%`",
+   "Path": "DELAY, PAGE up x7",
+   "Set here": "0–99 %, per tap",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 02 07 F7`",
+   "Tag": "documented; code"
+  },
+  "tap.master": {
+   "ID": "S73",
+   "State": "`tap.master`",
+   "You see": "`MASTER FEEDBACK:` / `xx%`",
+   "Path": "DELAY, PAGE up x8",
+   "Set here": "0–99 %; scales the feedback of all the taps",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 02 08 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.sample.playback": {
+   "ID": "S74",
+   "State": "`edit.sample.playback`",
+   "You see": "`SAMPLE PLAYBACK:` / the choice",
+   "Path": "DELAY",
+   "Set here": "LOOPING, ONE SHOT, AUDIO TRIGGER",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 02 00 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.sample.start": {
+   "ID": "S75",
+   "State": "`edit.sample.start`",
+   "You see": "`SAMPLE START:` / `x.xx SECONDS`",
+   "Path": "DELAY, PAGE up",
+   "Set here": "0.00–1.50 s",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 02 01 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.sample.length": {
+   "ID": "S76",
+   "State": "`edit.sample.length`",
+   "You see": "`SAMPLE LENGTH:` / `x.xx SECONDS`",
+   "Path": "DELAY, PAGE up x2",
+   "Set here": "0.05–1.55 s",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 02 02 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.sample.audio-record": {
+   "ID": "S77",
+   "State": "`edit.sample.audio-record`",
+   "You see": "`AUDIO TRIGGER` / `SAMPLING: OFF`",
+   "Path": "DELAY, PAGE up x3",
+   "Set here": "OFF, ON; ON: recording waits for sound",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 02 03 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.sample.midi": {
+   "ID": "S78",
+   "State": "`edit.sample.midi`",
+   "You see": "`MIDI TRIGGER:` / the choice",
+   "Path": "DELAY, PAGE up x4",
+   "Set here": "OFF, GATED, ONE SHOT",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 02 04 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.sample.low-limit": {
+   "ID": "S79",
+   "State": "`edit.sample.low-limit`",
+   "You see": "`MIDI TRIGGER` / `LOW LIMIT: xxx`",
+   "Path": "DELAY, PAGE up x5",
+   "Set here": "0–127; lowest note that plays",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 02 05 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.sample.base": {
+   "ID": "S80",
+   "State": "`edit.sample.base`",
+   "You see": "`MIDI TRIGGER` / `BASE: xxx`",
+   "Path": "DELAY, PAGE up x6",
+   "Set here": "0–127; the note with the original pitch; 60 by default",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 02 06 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.sample.high-limit": {
+   "ID": "S81",
+   "State": "`edit.sample.high-limit`",
+   "You see": "`MIDI TRIGGER` / `HIGH LIMIT: xxx`",
+   "Path": "DELAY, PAGE up x7",
+   "Set here": "0–127; highest note that plays",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 02 07 F7`",
+   "Tag": "documented; code"
+  },
+  "sampling.recording": {
+   "ID": "S82",
+   "State": "`sampling.recording`",
+   "You see": "`SAMPLING........`",
+   "Path": "BYPASS",
+   "Set here": "nothing; 1.55 s at most, then the sample is kept",
+   "Opened by SysEx": "no",
+   "Tag": "documented; code"
+  },
+  "sampling.waiting": {
+   "ID": "S83",
+   "State": "`sampling.waiting`",
+   "You see": "`WAITING FOR` / `AUDIO THRESHOLD`",
+   "Path": "BYPASS",
+   "Set here": "nothing; with AUDIO TRIGGER ON. The sound that lights the −18 dB LED starts the recording",
+   "Opened by SysEx": "no",
+   "Tag": "documented; code"
+  },
+  "sampling.ready": {
+   "ID": "S84",
+   "State": "`sampling.ready`",
+   "You see": "`PUSH EQ TO TRIG.` / `SAMPLE PLAYBACK`",
+   "Path": "BYPASS, wait",
+   "Set here": "nothing; after a recording, or when a loop is stopped",
+   "Opened by SysEx": "no",
+   "Tag": "documented; code"
+  },
+  "sampling.looping": {
+   "ID": "S85",
+   "State": "`sampling.looping`",
+   "You see": "`PUSH EQ TO STOP` / `SAMPLE PLAYBACK`",
+   "Path": "EQ",
+   "Set here": "nothing; with SAMPLE PLAYBACK at LOOPING",
+   "Opened by SysEx": "no",
+   "Tag": "documented; code"
+  },
+  "edit.chorus.mode": {
+   "ID": "S86",
+   "State": "`edit.chorus.mode`",
+   "You see": "`PITCH MODE:` / the choice",
+   "Path": "PITCH",
+   "Set here": "MONO CHORUS, STEREO CHORUS, MONO FLANGE, STEREO FLANGE, PITCH DETUNE, PHASE SHIFTER",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 03 00 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.chorus.input": {
+   "ID": "S87",
+   "State": "`edit.chorus.input`",
+   "You see": "`PITCH INPUT:` / the choice",
+   "Path": "PITCH, PAGE up",
+   "Set here": "PRE-EQ, POST-EQ",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 03 01 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.chorus.wave": {
+   "ID": "S88",
+   "State": "`edit.chorus.wave`",
+   "You see": "`LFO WAVESHAPE:` / the choice",
+   "Path": "PITCH, PAGE up x2",
+   "Set here": "TRIANGLE, SQUARE",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 03 02 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.chorus.speed": {
+   "ID": "S89",
+   "State": "`edit.chorus.speed`",
+   "You see": "`LFO SPEED:` / `xx`",
+   "Path": "PITCH, PAGE up x3",
+   "Set here": "1–99",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 03 03 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.chorus.depth": {
+   "ID": "S90",
+   "State": "`edit.chorus.depth`",
+   "You see": "`LFO DEPTH:` / `xx`",
+   "Path": "PITCH, PAGE up x4",
+   "Set here": "1–99",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 03 04 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.chorus.feedback": {
+   "ID": "S91",
+   "State": "`edit.chorus.feedback`",
+   "You see": "`PITCH FEEDBACK:` / `xx%`",
+   "Path": "PITCH, PAGE up x5",
+   "Set here": "0–99 %",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 03 05 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.flange.mode": {
+   "ID": "S92",
+   "State": "`edit.flange.mode`",
+   "You see": "`PITCH MODE:` / the choice",
+   "Path": "PITCH",
+   "Set here": "MONO CHORUS, STEREO CHORUS, MONO FLANGE, STEREO FLANGE, PITCH DETUNE, PHASE SHIFTER",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 03 00 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.flange.input": {
+   "ID": "S93",
+   "State": "`edit.flange.input`",
+   "You see": "`PITCH INPUT:` / the choice",
+   "Path": "PITCH, PAGE up",
+   "Set here": "PRE-EQ, POST-EQ",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 03 01 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.flange.speed": {
+   "ID": "S94",
+   "State": "`edit.flange.speed`",
+   "You see": "`LFO SPEED:` / `xx`",
+   "Path": "PITCH, PAGE up x2",
+   "Set here": "1–99",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 03 02 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.flange.depth": {
+   "ID": "S95",
+   "State": "`edit.flange.depth`",
+   "You see": "`LFO DEPTH:` / `xx`",
+   "Path": "PITCH, PAGE up x3",
+   "Set here": "1–99",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 03 03 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.flange.feedback": {
+   "ID": "S96",
+   "State": "`edit.flange.feedback`",
+   "You see": "`PITCH FEEDBACK:` / `xx%`",
+   "Path": "PITCH, PAGE up x4",
+   "Set here": "0–99 %",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 03 04 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.flange.trigger": {
+   "ID": "S97",
+   "State": "`edit.flange.trigger`",
+   "You see": "`TRIGGER FLANGE:` / `OFF`",
+   "Path": "PITCH, PAGE up x5",
+   "Set here": "OFF, ON; ON: a loud input restarts the sweep",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 03 05 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.detune.mode": {
+   "ID": "S98",
+   "State": "`edit.detune.mode`",
+   "You see": "`PITCH MODE:` / the choice",
+   "Path": "PITCH",
+   "Set here": "MONO CHORUS, STEREO CHORUS, MONO FLANGE, STEREO FLANGE, PITCH DETUNE, PHASE SHIFTER",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 03 00 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.detune.input": {
+   "ID": "S99",
+   "State": "`edit.detune.input`",
+   "You see": "`PITCH INPUT:` / the choice",
+   "Path": "PITCH, PAGE up",
+   "Set here": "PRE-EQ, POST-EQ",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 03 01 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.detune.amount": {
+   "ID": "S100",
+   "State": "`edit.detune.amount`",
+   "You see": "`DETUNE AMOUNT:` / `+xx`",
+   "Path": "PITCH, PAGE up x2",
+   "Set here": "−99 to +99",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 03 02 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.phaser.mode": {
+   "ID": "S101",
+   "State": "`edit.phaser.mode`",
+   "You see": "`PITCH MODE:` / the choice",
+   "Path": "PITCH",
+   "Set here": "MONO CHORUS, STEREO CHORUS, MONO FLANGE, STEREO FLANGE, PITCH DETUNE, PHASE SHIFTER",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 03 00 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.phaser.input": {
+   "ID": "S102",
+   "State": "`edit.phaser.input`",
+   "You see": "`PITCH INPUT:` / the choice",
+   "Path": "PITCH, PAGE up",
+   "Set here": "PRE-EQ, POST-EQ",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 03 01 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.phaser.speed": {
+   "ID": "S103",
+   "State": "`edit.phaser.speed`",
+   "You see": "`PHASER SPEED:` / `xx`",
+   "Path": "PITCH, PAGE up x2",
+   "Set here": "1–99",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 03 02 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.phaser.depth": {
+   "ID": "S104",
+   "State": "`edit.phaser.depth`",
+   "You see": "`PHASER DEPTH:` / `xx`",
+   "Path": "PITCH, PAGE up x3",
+   "Set here": "1–99",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 03 03 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.lezlie.separation": {
+   "ID": "S105",
+   "State": "`edit.lezlie.separation`",
+   "You see": "`LEZLIE STEREO` / `SEPARATION: xx`",
+   "Path": "PITCH",
+   "Set here": "0–99",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 03 00 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.lezlie.motor": {
+   "ID": "S106",
+   "State": "`edit.lezlie.motor`",
+   "You see": "`LEZLIE MOTOR` / `CONTROL: OFF`",
+   "Path": "PITCH, PAGE up",
+   "Set here": "OFF, ON; the rotors turn or stop",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 03 01 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.lezlie.speed": {
+   "ID": "S107",
+   "State": "`edit.lezlie.speed`",
+   "You see": "`LEZLIE SPEED:` / the choice",
+   "Path": "PITCH, PAGE up x2",
+   "Set here": "SLOW, FAST",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 03 02 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.reverb-chorus.switch": {
+   "ID": "S108",
+   "State": "`edit.reverb-chorus.switch`",
+   "You see": "`REVERB CHORUS:` / `OFF`",
+   "Path": "PITCH",
+   "Set here": "OFF, ON; configuration 5. OFF: this is the only page",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 03 00 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.reverb-chorus.wave": {
+   "ID": "S109",
+   "State": "`edit.reverb-chorus.wave`",
+   "You see": "`LFO WAVESHAPE:` / the choice",
+   "Path": "PITCH, PAGE up",
+   "Set here": "TRIANGLE, SQUARE",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 03 01 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.reverb-chorus.speed": {
+   "ID": "S110",
+   "State": "`edit.reverb-chorus.speed`",
+   "You see": "`LFO SPEED:` / `xx`",
+   "Path": "PITCH, PAGE up x2",
+   "Set here": "1–99",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 03 02 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.reverb-chorus.depth": {
+   "ID": "S111",
+   "State": "`edit.reverb-chorus.depth`",
+   "You see": "`LFO DEPTH:` / `xx`",
+   "Path": "PITCH, PAGE up x3",
+   "Set here": "1–99",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 03 03 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.ring.shift": {
+   "ID": "S112",
+   "State": "`edit.ring.shift`",
+   "You see": "`SPECTRUM SHIFT:` / `xxxHz`",
+   "Path": "PITCH",
+   "Set here": "1–300 Hz",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 03 00 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.ring.output-mix": {
+   "ID": "S113",
+   "State": "`edit.ring.output-mix`",
+   "You see": "`RING MOD. OUTPUT` / `MIX:  DOWN←xx→UP`",
+   "Path": "PITCH, PAGE up",
+   "Set here": "balance of the down- and up-shifted signal at the output: 99 … 0 … 99",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 03 01 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.ring.effects-mix": {
+   "ID": "S114",
+   "State": "`edit.ring.effects-mix`",
+   "You see": "`DEL/REVERB INPUT` / `MIX:  DOWN←xx→UP`",
+   "Path": "PITCH, PAGE up x2",
+   "Set here": "the same balance for what feeds delay and reverb: 99 … 0 … 99",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 03 02 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.resonator.gate": {
+   "ID": "S115",
+   "State": "`edit.resonator.gate`",
+   "You see": "`RESONATOR GATE` / `MODE:` and the choice",
+   "Path": "PITCH",
+   "Set here": "CONTINUOUS, MIDI GATED; GATED: each resonator sounds only while its MIDI note is held",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 03 00 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.resonator.decay": {
+   "ID": "S116",
+   "State": "`edit.resonator.decay`",
+   "You see": "`RESONATOR DECAY:` / `xx`",
+   "Path": "PITCH, PAGE up",
+   "Set here": "0–99",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 03 01 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.resonator.tune-1": {
+   "ID": "S117",
+   "State": "`edit.resonator.tune-1`",
+   "You see": "`RESONATOR 1 TUNE` / `+xx SEMI TONE`",
+   "Path": "PITCH, PAGE up x2",
+   "Set here": "−24 to +36 semitones",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 03 02 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.resonator.tune-2": {
+   "ID": "S118",
+   "State": "`edit.resonator.tune-2`",
+   "You see": "`RESONATOR 2 TUNE` / `+xx SEMI TONE`",
+   "Path": "PITCH, PAGE up x3",
+   "Set here": "−24 to +36 semitones",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 03 03 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.resonator.tune-3": {
+   "ID": "S119",
+   "State": "`edit.resonator.tune-3`",
+   "You see": "`RESONATOR 3 TUNE` / `+xx SEMI TONE`",
+   "Path": "PITCH, PAGE up x4",
+   "Set here": "−24 to +36 semitones",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 03 04 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.resonator.tune-4": {
+   "ID": "S120",
+   "State": "`edit.resonator.tune-4`",
+   "You see": "`RESONATOR 4 TUNE` / `+xx SEMI TONE`",
+   "Path": "PITCH, PAGE up x5",
+   "Set here": "−24 to +36 semitones",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 03 05 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.resonator.tune-5": {
+   "ID": "S121",
+   "State": "`edit.resonator.tune-5`",
+   "You see": "`RESONATOR 5 TUNE` / `+xx SEMI TONE`",
+   "Path": "PITCH, PAGE up x6",
+   "Set here": "−24 to +36 semitones",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 03 06 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.eq.low-freq": {
+   "ID": "S122",
+   "State": "`edit.eq.low-freq`",
+   "You see": "`LOW EQ FREQUENCY` / `xxxHz`",
+   "Path": "EQ",
+   "Set here": "20–999 Hz",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 04 00 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.eq.low-gain": {
+   "ID": "S123",
+   "State": "`edit.eq.low-gain`",
+   "You see": "`LOW EQ AMPLITUDE` / `xx.xxdB`",
+   "Path": "EQ, PAGE up",
+   "Set here": "−14.00 to +14.00 dB",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 04 01 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.eq.mid-freq": {
+   "ID": "S124",
+   "State": "`edit.eq.mid-freq`",
+   "You see": "`MID EQ FREQUENCY` / `xxxxHz`",
+   "Path": "EQ, PAGE up x2",
+   "Set here": "200–9999 Hz",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 04 02 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.eq.mid-width": {
+   "ID": "S125",
+   "State": "`edit.eq.mid-width`",
+   "You see": "`MID EQ BANDWIDTH` / `x.xx OCTAVES`",
+   "Path": "EQ, PAGE up x3",
+   "Set here": "0.20–2.55 octaves",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 04 03 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.eq.mid-gain": {
+   "ID": "S126",
+   "State": "`edit.eq.mid-gain`",
+   "You see": "`MID EQ AMPLITUDE` / `xx.xxdB`",
+   "Path": "EQ, PAGE up x4",
+   "Set here": "−14.00 to +14.00 dB",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 04 04 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.eq.high-freq": {
+   "ID": "S127",
+   "State": "`edit.eq.high-freq`",
+   "You see": "`HI EQ FREQUENCY` / `xxxxxHz`",
+   "Path": "EQ, PAGE up x5",
+   "Set here": "2000–18000 Hz",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 04 05 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.eq.high-gain": {
+   "ID": "S128",
+   "State": "`edit.eq.high-gain`",
+   "You see": "`HI EQ AMPLITUDE` / `xx.xxdB`",
+   "Path": "EQ, PAGE up x6",
+   "Set here": "−14.00 to +14.00 dB",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 04 06 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.eq-5.low-freq": {
+   "ID": "S129",
+   "State": "`edit.eq-5.low-freq`",
+   "You see": "`LOW EQ FREQUENCY` / `xxxHz`",
+   "Path": "EQ",
+   "Set here": "20–999 Hz",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 04 00 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.eq-5.low-gain": {
+   "ID": "S130",
+   "State": "`edit.eq-5.low-gain`",
+   "You see": "`LOW EQ AMPLITUDE` / `xx.xxdB`",
+   "Path": "EQ, PAGE up",
+   "Set here": "−14.00 to +14.00 dB",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 04 01 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.eq-5.low-mid-freq": {
+   "ID": "S131",
+   "State": "`edit.eq-5.low-mid-freq`",
+   "You see": "`LOW MID EQ FREQ` / `xxxHz`",
+   "Path": "EQ, PAGE up x2",
+   "Set here": "20–500 Hz",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 04 02 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.eq-5.low-mid-width": {
+   "ID": "S132",
+   "State": "`edit.eq-5.low-mid-width`",
+   "You see": "`LOW MID EQ WIDTH` / `x.xx OCTAVES`",
+   "Path": "EQ, PAGE up x3",
+   "Set here": "0.20–2.55 octaves",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 04 03 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.eq-5.low-mid-gain": {
+   "ID": "S133",
+   "State": "`edit.eq-5.low-mid-gain`",
+   "You see": "`LOW MID EQ AMP` / `xx.xxdB`",
+   "Path": "EQ, PAGE up x4",
+   "Set here": "−14.00 to +14.00 dB",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 04 04 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.eq-5.mid-freq": {
+   "ID": "S134",
+   "State": "`edit.eq-5.mid-freq`",
+   "You see": "`MID EQ FREQUENCY` / `xxxxHz`",
+   "Path": "EQ, PAGE up x5",
+   "Set here": "200–9999 Hz",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 04 05 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.eq-5.mid-width": {
+   "ID": "S135",
+   "State": "`edit.eq-5.mid-width`",
+   "You see": "`MID EQ BANDWIDTH` / `x.xx OCTAVES`",
+   "Path": "EQ, PAGE up x6",
+   "Set here": "0.20–2.55 octaves",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 04 06 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.eq-5.mid-gain": {
+   "ID": "S136",
+   "State": "`edit.eq-5.mid-gain`",
+   "You see": "`MID EQ AMPLITUDE` / `xx.xxdB`",
+   "Path": "EQ, PAGE up x7",
+   "Set here": "−14.00 to +14.00 dB",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 04 07 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.eq-5.high-mid-freq": {
+   "ID": "S137",
+   "State": "`edit.eq-5.high-mid-freq`",
+   "You see": "`HIGH MID EQ FREQ` / `xxxxxHz`",
+   "Path": "EQ, PAGE up x8",
+   "Set here": "2000–18000 Hz",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 04 08 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.eq-5.high-mid-width": {
+   "ID": "S138",
+   "State": "`edit.eq-5.high-mid-width`",
+   "You see": "`HIGH MID EQ WDTH` / `x.xx OCTAVES`",
+   "Path": "EQ, PAGE up x9",
+   "Set here": "0.20–2.55 octaves",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 04 09 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.eq-5.high-mid-gain": {
+   "ID": "S139",
+   "State": "`edit.eq-5.high-mid-gain`",
+   "You see": "`HIGH MID EQ AMP` / `xx.xxdB`",
+   "Path": "EQ, PAGE up x10",
+   "Set here": "−14.00 to +14.00 dB",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 04 0A F7`",
+   "Tag": "documented; code"
+  },
+  "edit.eq-5.high-freq": {
+   "ID": "S140",
+   "State": "`edit.eq-5.high-freq`",
+   "You see": "`HI EQ FREQUENCY` / `xxxxxHz`",
+   "Path": "EQ, PAGE up x11",
+   "Set here": "2000–18000 Hz",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 04 0B F7`",
+   "Tag": "documented; code"
+  },
+  "edit.eq-5.high-gain": {
+   "ID": "S141",
+   "State": "`edit.eq-5.high-gain`",
+   "You see": "`HI EQ AMPLITUDE` / `xx.xxdB`",
+   "Path": "EQ, PAGE up x12",
+   "Set here": "−14.00 to +14.00 dB",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 04 0C F7`",
+   "Tag": "documented; code"
+  },
+  "edit.eq-graphic.16hz": {
+   "ID": "S142",
+   "State": "`edit.eq-graphic.16hz`",
+   "You see": "`GRAPH` / `16Hz`",
+   "Path": "EQ",
+   "Set here": "−14 to +14 dB",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 04 00 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.eq-graphic.32hz": {
+   "ID": "S143",
+   "State": "`edit.eq-graphic.32hz`",
+   "You see": "`GRAPH` / `32Hz`",
+   "Path": "EQ, PAGE up",
+   "Set here": "−14 to +14 dB",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 04 01 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.eq-graphic.62hz": {
+   "ID": "S144",
+   "State": "`edit.eq-graphic.62hz`",
+   "You see": "`GRAPH` / `62Hz`",
+   "Path": "EQ, PAGE up x2",
+   "Set here": "−14 to +14 dB",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 04 02 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.eq-graphic.126hz": {
+   "ID": "S145",
+   "State": "`edit.eq-graphic.126hz`",
+   "You see": "`GRAPH` / `126Hz`",
+   "Path": "EQ, PAGE up x3",
+   "Set here": "−14 to +14 dB",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 04 03 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.eq-graphic.250hz": {
+   "ID": "S146",
+   "State": "`edit.eq-graphic.250hz`",
+   "You see": "`GRAPH` / `250Hz`",
+   "Path": "EQ, PAGE up x4",
+   "Set here": "−14 to +14 dB",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 04 04 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.eq-graphic.500hz": {
+   "ID": "S147",
+   "State": "`edit.eq-graphic.500hz`",
+   "You see": "`GRAPH` / `500Hz`",
+   "Path": "EQ, PAGE up x5",
+   "Set here": "−14 to +14 dB",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 04 05 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.eq-graphic.1khz": {
+   "ID": "S148",
+   "State": "`edit.eq-graphic.1khz`",
+   "You see": "`GRAPH` / `1KHz`",
+   "Path": "EQ, PAGE up x6",
+   "Set here": "−14 to +14 dB",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 04 06 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.eq-graphic.2khz": {
+   "ID": "S149",
+   "State": "`edit.eq-graphic.2khz`",
+   "You see": "`GRAPH` / `2KHz`",
+   "Path": "EQ, PAGE up x7",
+   "Set here": "−14 to +14 dB",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 04 07 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.eq-graphic.4khz": {
+   "ID": "S150",
+   "State": "`edit.eq-graphic.4khz`",
+   "You see": "`GRAPH` / `4KHz`",
+   "Path": "EQ, PAGE up x8",
+   "Set here": "−14 to +14 dB",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 04 08 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.eq-graphic.8khz": {
+   "ID": "S151",
+   "State": "`edit.eq-graphic.8khz`",
+   "You see": "`GRAPH` / `8KHz`",
+   "Path": "EQ, PAGE up x9",
+   "Set here": "−14 to +14 dB",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 04 09 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.eq-graphic.16khz": {
+   "ID": "S152",
+   "State": "`edit.eq-graphic.16khz`",
+   "You see": "`GRAPH` / `16KHz`",
+   "Path": "EQ, PAGE up x10",
+   "Set here": "−14 to +14 dB",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 04 0A F7`",
+   "Tag": "documented; code"
+  },
+  "edit.eq-rotor": {
+   "ID": "S153",
+   "State": "`edit.eq-rotor`",
+   "You see": "`HIGH ROTOR LEVEL` / `+xx dB`",
+   "Path": "EQ",
+   "Set here": "−20 to +6 dB; the treble horn of the Lezlie. The only page",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 04 00 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.mix.signal": {
+   "ID": "S154",
+   "State": "`edit.mix.signal`",
+   "You see": "`DIRECT SIGNAL:` / the choice",
+   "Path": "MIX",
+   "Set here": "PRE-EQ, POST-EQ, POST-EQ PANNING, POST-EQ TREMOLO",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 08 00 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.mix.direct": {
+   "ID": "S155",
+   "State": "`edit.mix.direct`",
+   "You see": "`DIRECT SIGNAL` / `LEVEL:  +xx`",
+   "Path": "MIX, PAGE up",
+   "Set here": "0–99",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 08 01 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.mix.master": {
+   "ID": "S156",
+   "State": "`edit.mix.master`",
+   "You see": "`MASTER EFFECTS` / `LEVEL:  +xx`",
+   "Path": "MIX, PAGE up x2",
+   "Set here": "0–99",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 08 02 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.mix.pitch": {
+   "ID": "S157",
+   "State": "`edit.mix.pitch`",
+   "You see": "`PITCH OUTPUT` / `LEVEL:  +xx`",
+   "Path": "MIX, PAGE up x3",
+   "Set here": "0–99",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 08 03 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.mix.delay": {
+   "ID": "S158",
+   "State": "`edit.mix.delay`",
+   "You see": "`DELAY OUTPUT` / `LEVEL:  +xx`",
+   "Path": "MIX, PAGE up x4",
+   "Set here": "0–99",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 08 04 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.mix.reverb": {
+   "ID": "S159",
+   "State": "`edit.mix.reverb`",
+   "You see": "`REVERB OUTPUT` / `LEVEL:  +xx`",
+   "Path": "MIX, PAGE up x5",
+   "Set here": "0–99; configuration 1 only",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 08 05 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.mix-post.signal": {
+   "ID": "S160",
+   "State": "`edit.mix-post.signal`",
+   "You see": "`DIRECT SIGNAL:` / the choice",
+   "Path": "MIX",
+   "Set here": "PRE-EQ, POST-EQ, POST-EQ PANNING, POST-EQ TREMOLO",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 08 00 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.mix-post.master": {
+   "ID": "S161",
+   "State": "`edit.mix-post.master`",
+   "You see": "`MASTER EFFECTS` / `LEVEL:  +xx`",
+   "Path": "MIX, PAGE up",
+   "Set here": "0–99",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 08 01 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.mix-post.eq": {
+   "ID": "S162",
+   "State": "`edit.mix-post.eq`",
+   "You see": "`EQ OUTPUT` / `LEVEL:  +xx`",
+   "Path": "MIX, PAGE up x2",
+   "Set here": "0–99",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 08 02 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.mix-post.pitch": {
+   "ID": "S163",
+   "State": "`edit.mix-post.pitch`",
+   "You see": "`PITCH OUTPUT` / `LEVEL:  +xx`",
+   "Path": "MIX, PAGE up x3",
+   "Set here": "0–99",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 08 03 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.mix-post.delay": {
+   "ID": "S164",
+   "State": "`edit.mix-post.delay`",
+   "You see": "`DELAY OUTPUT` / `LEVEL:  +xx`",
+   "Path": "MIX, PAGE up x4",
+   "Set here": "0–99",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 08 04 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.mix-post.reverb": {
+   "ID": "S165",
+   "State": "`edit.mix-post.reverb`",
+   "You see": "`REVERB OUTPUT` / `LEVEL:  +xx`",
+   "Path": "MIX, PAGE up x5",
+   "Set here": "0–99; configuration 1 only",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 08 05 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.mix-post.depth": {
+   "ID": "S166",
+   "State": "`edit.mix-post.depth`",
+   "You see": "`EQ PANNING DEPTH` / `xx`",
+   "Path": "MIX, PAGE up x6",
+   "Set here": "0–99; Plus, with PANNING or TREMOLO; the second shows `EQ TREMOLO DEPTH`",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 08 06 F7` (configuration 4: page `05`)",
+   "Tag": "documented; code"
+  },
+  "edit.mix-post.speed": {
+   "ID": "S167",
+   "State": "`edit.mix-post.speed`",
+   "You see": "`EQ PANNING SPEED` / `xx`",
+   "Path": "MIX, PAGE up x7",
+   "Set here": "1–99; as the page before",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 08 07 F7` (configuration 4: page `06`)",
+   "Tag": "documented; code"
+  },
+  "edit.mix-5.signal": {
+   "ID": "S168",
+   "State": "`edit.mix-5.signal`",
+   "You see": "`DIRECT SIGNAL` / `SELECT:` and the choice",
+   "Path": "MIX",
+   "Set here": "PRE-EQ, POST-EQ",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 08 00 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.mix-5.direct": {
+   "ID": "S169",
+   "State": "`edit.mix-5.direct`",
+   "You see": "`DIRECT SIGNAL` / `LEVEL:  +xx`",
+   "Path": "MIX, PAGE up",
+   "Set here": "0–99",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 08 01 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.mix-5.master": {
+   "ID": "S170",
+   "State": "`edit.mix-5.master`",
+   "You see": "`MASTER EFFECTS` / `LEVEL:  +xx`",
+   "Path": "MIX, PAGE up x2",
+   "Set here": "0–99",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 08 02 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.mix-5.reverb": {
+   "ID": "S171",
+   "State": "`edit.mix-5.reverb`",
+   "You see": "`REVERB OUTPUT` / `LEVEL:  +xx`",
+   "Path": "MIX, PAGE up x3",
+   "Set here": "0–99",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 08 03 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.mix-5-post.signal": {
+   "ID": "S172",
+   "State": "`edit.mix-5-post.signal`",
+   "You see": "`DIRECT SIGNAL` / `SELECT:` and the choice",
+   "Path": "MIX",
+   "Set here": "PRE-EQ, POST-EQ",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 08 00 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.mix-5-post.master": {
+   "ID": "S173",
+   "State": "`edit.mix-5-post.master`",
+   "You see": "`MASTER EFFECTS` / `LEVEL:  +xx`",
+   "Path": "MIX, PAGE up",
+   "Set here": "0–99",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 08 01 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.mix-5-post.eq": {
+   "ID": "S174",
+   "State": "`edit.mix-5-post.eq`",
+   "You see": "`EQ OUTPUT` / `LEVEL:  +xx`",
+   "Path": "MIX, PAGE up x2",
+   "Set here": "0–99",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 08 02 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.mix-5-post.reverb": {
+   "ID": "S175",
+   "State": "`edit.mix-5-post.reverb`",
+   "You see": "`REVERB OUTPUT` / `LEVEL:  +xx`",
+   "Path": "MIX, PAGE up x3",
+   "Set here": "0–99",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 08 03 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.mix-lezlie.master": {
+   "ID": "S176",
+   "State": "`edit.mix-lezlie.master`",
+   "You see": "`MASTER EFFECTS` / `LEVEL:  +xx`",
+   "Path": "MIX",
+   "Set here": "0–99",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 08 00 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.mix-lezlie.lezlie": {
+   "ID": "S177",
+   "State": "`edit.mix-lezlie.lezlie`",
+   "You see": "`LEZLIE OUTPUT` / `LEVEL:  +xx`",
+   "Path": "MIX, PAGE up",
+   "Set here": "0–99",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 08 01 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.mix-lezlie.delay": {
+   "ID": "S178",
+   "State": "`edit.mix-lezlie.delay`",
+   "You see": "`DELAY OUTPUT` / `LEVEL:  +xx`",
+   "Path": "MIX, PAGE up x2",
+   "Set here": "0–99",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 08 02 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.mix-lezlie.reverb": {
+   "ID": "S179",
+   "State": "`edit.mix-lezlie.reverb`",
+   "You see": "`REVERB OUTPUT` / `LEVEL:  +xx`",
+   "Path": "MIX, PAGE up x3",
+   "Set here": "0–99",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 08 03 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.mix-graphic.master": {
+   "ID": "S180",
+   "State": "`edit.mix-graphic.master`",
+   "You see": "`MASTER EFFECTS` / `LEVEL:  +xx`",
+   "Path": "MIX",
+   "Set here": "0–99",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 08 00 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.mix-graphic.eq": {
+   "ID": "S181",
+   "State": "`edit.mix-graphic.eq`",
+   "You see": "`EQ OUTPUT` / `LEVEL:  +xx`",
+   "Path": "MIX, PAGE up",
+   "Set here": "0–99",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 08 01 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.mix-graphic.delay": {
+   "ID": "S182",
+   "State": "`edit.mix-graphic.delay`",
+   "You see": "`DELAY OUTPUT` / `LEVEL:  +xx`",
+   "Path": "MIX, PAGE up x2",
+   "Set here": "0–99",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 08 02 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.mix-ring.master": {
+   "ID": "S183",
+   "State": "`edit.mix-ring.master`",
+   "You see": "`MASTER EFFECTS` / `LEVEL:  +xx`",
+   "Path": "MIX",
+   "Set here": "0–99",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 08 00 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.mix-ring.direct": {
+   "ID": "S184",
+   "State": "`edit.mix-ring.direct`",
+   "You see": "`DIRECT SIGNAL` / `LEVEL:  +xx`",
+   "Path": "MIX, PAGE up",
+   "Set here": "0–99",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 08 01 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.mix-ring.ring": {
+   "ID": "S185",
+   "State": "`edit.mix-ring.ring`",
+   "You see": "`RING MOD. OUTPUT` / `LEVEL:  +xx`",
+   "Path": "MIX, PAGE up x2",
+   "Set here": "0–99",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 08 02 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.mix-ring.delay": {
+   "ID": "S186",
+   "State": "`edit.mix-ring.delay`",
+   "You see": "`DELAY OUTPUT` / `LEVEL:  +xx`",
+   "Path": "MIX, PAGE up x3",
+   "Set here": "0–99",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 08 03 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.mix-ring.reverb": {
+   "ID": "S187",
+   "State": "`edit.mix-ring.reverb`",
+   "You see": "`REVERB OUTPUT` / `LEVEL:  +xx`",
+   "Path": "MIX, PAGE up x4",
+   "Set here": "0–99",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 08 04 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.mix-resonator.master": {
+   "ID": "S188",
+   "State": "`edit.mix-resonator.master`",
+   "You see": "`MASTER EFFECTS` / `LEVEL:  +xx`",
+   "Path": "MIX",
+   "Set here": "0–99",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 08 00 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.mix-resonator.direct": {
+   "ID": "S189",
+   "State": "`edit.mix-resonator.direct`",
+   "You see": "`DIRECT SIGNAL` / `LEVEL:  +xx`",
+   "Path": "MIX, PAGE up",
+   "Set here": "0–99",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 08 01 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.mix-resonator.resonator": {
+   "ID": "S190",
+   "State": "`edit.mix-resonator.resonator`",
+   "You see": "`RESONATOR OUTPUT` / `LEVEL:  +xx`",
+   "Path": "MIX, PAGE up x2",
+   "Set here": "0–99",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 08 02 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.mix-resonator.delay": {
+   "ID": "S191",
+   "State": "`edit.mix-resonator.delay`",
+   "You see": "`DELAY OUTPUT` / `LEVEL:  +xx`",
+   "Path": "MIX, PAGE up x3",
+   "Set here": "0–99",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 08 03 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.mix-resonator.reverb": {
+   "ID": "S192",
+   "State": "`edit.mix-resonator.reverb`",
+   "You see": "`REVERB OUTPUT` / `LEVEL:  +xx`",
+   "Path": "MIX, PAGE up x4",
+   "Set here": "0–99",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 08 04 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.mix-sampling.direct": {
+   "ID": "S193",
+   "State": "`edit.mix-sampling.direct`",
+   "You see": "`DIRECT SIGNAL` / `LEVEL:  +xx`",
+   "Path": "MIX",
+   "Set here": "0–99",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 08 00 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.mix-sampling.sample": {
+   "ID": "S194",
+   "State": "`edit.mix-sampling.sample`",
+   "You see": "`SAMPLE PLAYBACK` / `SIGNAL LEVEL:+xx`",
+   "Path": "MIX, PAGE up",
+   "Set here": "0–99",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 08 01 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.mod.source-1": {
+   "ID": "S195",
+   "State": "`edit.mod.source-1`",
+   "You see": "`MOD 1 SOURCE:` / the value",
+   "Path": "MOD",
+   "Set here": "PITCH BEND, AFTER TOUCH, NOTE NUMBER, NOTE VELOCITY, CONTROLLER 000–121",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 09 00 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.mod.target-1": {
+   "ID": "S196",
+   "State": "`edit.mod.target-1`",
+   "You see": "`MOD 1 TARGET:` / the value",
+   "Path": "MOD, PAGE up",
+   "Set here": "a parameter; the whole list has 112",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 09 01 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.mod.amount-1": {
+   "ID": "S197",
+   "State": "`edit.mod.amount-1`",
+   "You see": "`MOD 1 AMPLITUDE:` / the value",
+   "Path": "MOD, PAGE up x2",
+   "Set here": "−99 to +99",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 09 02 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.mod.source-2": {
+   "ID": "S198",
+   "State": "`edit.mod.source-2`",
+   "You see": "`MOD 2 SOURCE:` / the value",
+   "Path": "MOD, PAGE up x3",
+   "Set here": "as slot 1",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 09 03 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.mod.target-2": {
+   "ID": "S199",
+   "State": "`edit.mod.target-2`",
+   "You see": "`MOD 2 TARGET:` / the value",
+   "Path": "MOD, PAGE up x4",
+   "Set here": "as slot 1",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 09 04 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.mod.amount-2": {
+   "ID": "S200",
+   "State": "`edit.mod.amount-2`",
+   "You see": "`MOD 2 AMPLITUDE:` / the value",
+   "Path": "MOD, PAGE up x5",
+   "Set here": "as slot 1",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 09 05 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.mod.source-3": {
+   "ID": "S201",
+   "State": "`edit.mod.source-3`",
+   "You see": "`MOD 3 SOURCE:` / the value",
+   "Path": "MOD, PAGE up x6",
+   "Set here": "as slot 1",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 09 06 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.mod.target-3": {
+   "ID": "S202",
+   "State": "`edit.mod.target-3`",
+   "You see": "`MOD 3 TARGET:` / the value",
+   "Path": "MOD, PAGE up x7",
+   "Set here": "as slot 1",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 09 07 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.mod.amount-3": {
+   "ID": "S203",
+   "State": "`edit.mod.amount-3`",
+   "You see": "`MOD 3 AMPLITUDE:` / the value",
+   "Path": "MOD, PAGE up x8",
+   "Set here": "as slot 1",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 09 08 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.mod.source-4": {
+   "ID": "S204",
+   "State": "`edit.mod.source-4`",
+   "You see": "`MOD 4 SOURCE:` / the value",
+   "Path": "MOD, PAGE up x9",
+   "Set here": "as slot 1",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 09 09 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.mod.target-4": {
+   "ID": "S205",
+   "State": "`edit.mod.target-4`",
+   "You see": "`MOD 4 TARGET:` / the value",
+   "Path": "MOD, PAGE up x10",
+   "Set here": "as slot 1",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 09 0A F7`",
+   "Tag": "documented; code"
+  },
+  "edit.mod.amount-4": {
+   "ID": "S206",
+   "State": "`edit.mod.amount-4`",
+   "You see": "`MOD 4 AMPLITUDE:` / the value",
+   "Path": "MOD, PAGE up x11",
+   "Set here": "as slot 1",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 09 0B F7`",
+   "Tag": "documented; code"
+  },
+  "edit.mod.source-5": {
+   "ID": "S207",
+   "State": "`edit.mod.source-5`",
+   "You see": "`MOD 5 SOURCE:` / the value",
+   "Path": "MOD, PAGE up x12",
+   "Set here": "as slot 1",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 09 0C F7`",
+   "Tag": "documented; code"
+  },
+  "edit.mod.target-5": {
+   "ID": "S208",
+   "State": "`edit.mod.target-5`",
+   "You see": "`MOD 5 TARGET:` / the value",
+   "Path": "MOD, PAGE up x13",
+   "Set here": "as slot 1",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 09 0D F7`",
+   "Tag": "documented; code"
+  },
+  "edit.mod.amount-5": {
+   "ID": "S209",
+   "State": "`edit.mod.amount-5`",
+   "You see": "`MOD 5 AMPLITUDE:` / the value",
+   "Path": "MOD, PAGE up x14",
+   "Set here": "as slot 1",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 09 0E F7`",
+   "Tag": "documented; code"
+  },
+  "edit.mod.source-6": {
+   "ID": "S210",
+   "State": "`edit.mod.source-6`",
+   "You see": "`MOD 6 SOURCE:` / the value",
+   "Path": "MOD, PAGE up x15",
+   "Set here": "as slot 1",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 09 0F F7`",
+   "Tag": "documented; code"
+  },
+  "edit.mod.target-6": {
+   "ID": "S211",
+   "State": "`edit.mod.target-6`",
+   "You see": "`MOD 6 TARGET:` / the value",
+   "Path": "MOD, PAGE up x16",
+   "Set here": "as slot 1",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 09 10 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.mod.amount-6": {
+   "ID": "S212",
+   "State": "`edit.mod.amount-6`",
+   "You see": "`MOD 6 AMPLITUDE:` / the value",
+   "Path": "MOD, PAGE up x17",
+   "Set here": "as slot 1",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 09 11 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.mod.source-7": {
+   "ID": "S213",
+   "State": "`edit.mod.source-7`",
+   "You see": "`MOD 7 SOURCE:` / the value",
+   "Path": "MOD, PAGE up x18",
+   "Set here": "as slot 1",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 09 12 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.mod.target-7": {
+   "ID": "S214",
+   "State": "`edit.mod.target-7`",
+   "You see": "`MOD 7 TARGET:` / the value",
+   "Path": "MOD, PAGE up x19",
+   "Set here": "as slot 1",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 09 13 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.mod.amount-7": {
+   "ID": "S215",
+   "State": "`edit.mod.amount-7`",
+   "You see": "`MOD 7 AMPLITUDE:` / the value",
+   "Path": "MOD, PAGE up x20",
+   "Set here": "as slot 1",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 09 14 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.mod.source-8": {
+   "ID": "S216",
+   "State": "`edit.mod.source-8`",
+   "You see": "`MOD 8 SOURCE:` / the value",
+   "Path": "MOD, PAGE up x21",
+   "Set here": "as slot 1",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 09 15 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.mod.target-8": {
+   "ID": "S217",
+   "State": "`edit.mod.target-8`",
+   "You see": "`MOD 8 TARGET:` / the value",
+   "Path": "MOD, PAGE up x22",
+   "Set here": "as slot 1",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 09 16 F7`",
+   "Tag": "documented; code"
+  },
+  "edit.mod.amount-8": {
+   "ID": "S218",
+   "State": "`edit.mod.amount-8`",
+   "You see": "`MOD 8 AMPLITUDE:` / the value",
+   "Path": "MOD, PAGE up x23",
+   "Set here": "as slot 1",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 09 17 F7`",
+   "Tag": "documented; code"
+  },
+  "midi.channel": {
+   "ID": "S219",
+   "State": "`midi.channel`",
+   "You see": "`MIDI CHANNEL:` / `xx`",
+   "Path": "MIDI",
+   "Set here": "1–16, OMNI; OMNI after initialising",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 05 00 F7`",
+   "Tag": "documented; code"
+  },
+  "midi.program-change": {
+   "ID": "S220",
+   "State": "`midi.program-change`",
+   "You see": "`MIDI PROGRAM` / `CHANGE: ON`",
+   "Path": "MIDI, PAGE up",
+   "Set here": "OFF, ON, TABLE; ON after initialising. Not OFF: a program chosen at the panel is also sent",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 05 01 F7`",
+   "Tag": "documented; code"
+  },
+  "midi.table-in": {
+   "ID": "S221",
+   "State": "`midi.table-in`",
+   "You see": "`PROGRAM TABLE` / `xxx = yy`, cursor left",
+   "Path": "MIDI, PAGE up x2",
+   "Set here": "the incoming number to look at, 000–127",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 05 02 F7`",
+   "Tag": "documented; code"
+  },
+  "midi.table-out": {
+   "ID": "S222",
+   "State": "`midi.table-out`",
+   "You see": "`PROGRAM TABLE` / `xxx = yy`, cursor right",
+   "Path": "MIDI, PAGE up x3",
+   "Set here": "the program it loads, 00–99",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 05 03 F7`",
+   "Tag": "documented; code"
+  },
+  "midi.thru": {
+   "ID": "S223",
+   "State": "`midi.thru`",
+   "You see": "`MIDI THRU` / `ON`",
+   "Path": "MIDI, PAGE up x4",
+   "Set here": "OFF, ON; ON after initialising",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 05 04 F7`",
+   "Tag": "documented; code"
+  },
+  "midi.sysex": {
+   "ID": "S224",
+   "State": "`midi.sysex`",
+   "You see": "`SYSEX ENABLE` / `OFF`",
+   "Path": "MIDI, PAGE up x5",
+   "Set here": "OFF, ON; **OFF after initialising**. OFF: no dump goes out or comes in, and no remote control",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 05 05 F7`",
+   "Tag": "documented; code"
+  },
+  "midi.send": {
+   "ID": "S225",
+   "State": "`midi.send`",
+   "You see": "`SEND MIDI PROG:` / `xx TO yy`, cursor left",
+   "Path": "MIDI, PAGE up x6",
+   "Set here": "what to send: 00–99, EDIT, ALL DATA. Moves both numbers",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 05 06 F7`",
+   "Tag": "documented; code"
+  },
+  "midi.send-to": {
+   "ID": "S226",
+   "State": "`midi.send-to`",
+   "You see": "`SEND MIDI PROG:` / `xx TO yy`, cursor right",
+   "Path": "MIDI, PAGE up x7",
+   "Set here": "the place it goes to in the receiver. **Left out when ALL DATA is chosen**; opening it by SysEx then lands on a neighbouring page. Opening the first MIDI page sets the choice back to the current program",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 05 07 F7`",
+   "Tag": "documented; code"
+  },
+  "midi.foot-first": {
+   "ID": "S227",
+   "State": "`midi.foot-first`",
+   "You see": "`FOOTSWITCH RANGE` / `xx THROUGH yy`, cursor left",
+   "Path": "MIDI, PAGE up x8",
+   "Set here": "first program of the advance footswitch",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 05 08 F7`",
+   "Tag": "documented; code"
+  },
+  "midi.foot-last": {
+   "ID": "S228",
+   "State": "`midi.foot-last`",
+   "You see": "`FOOTSWITCH RANGE` / `xx THROUGH yy`, cursor right",
+   "Path": "MIDI, PAGE up x9",
+   "Set here": "last program; may be lower than the first, then it steps down",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 05 09 F7`",
+   "Tag": "documented; code"
+  },
+  "store.program": {
+   "ID": "S229",
+   "State": "`store.program`",
+   "You see": "`STORE PROGRAM AT` / `LOCATION: xx`",
+   "Path": "STORE",
+   "Set here": "where to store, 00–99; starts at the program loaded last, unless VALUE has changed it on a STORE page since",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 06 00 F7`",
+   "Tag": "documented; code"
+  },
+  "store.recall-from": {
+   "ID": "S230",
+   "State": "`store.recall-from`",
+   "You see": "`RECALL ALESIS` / `PROG xx INTO yy`, cursor left",
+   "Path": "STORE, PAGE up",
+   "Set here": "the factory program, 00–89",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 06 01 F7`",
+   "Tag": "documented; code"
+  },
+  "store.recall-to": {
+   "ID": "S231",
+   "State": "`store.recall-to`",
+   "You see": "`RECALL ALESIS` / `PROG xx INTO yy`, cursor right",
+   "Path": "STORE, PAGE up x2",
+   "Set here": "the location it overwrites, 00–99",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 06 02 F7`",
+   "Tag": "documented; code"
+  },
+  "store.recall-all": {
+   "ID": "S232",
+   "State": "`store.recall-all`",
+   "You see": "`RECALL ALL 90` / `ALESIS PROGRAMS`",
+   "Path": "STORE, PAGE up x3",
+   "Set here": "nothing",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 06 03 F7`",
+   "Tag": "documented; code"
+  },
+  "config": {
+   "ID": "S233",
+   "State": "`config`",
+   "You see": "`CONFIGURATION:` / one of the eight texts above",
+   "Path": "CONFIG",
+   "Set here": "the configuration, at once; **any VALUE press also resets the EQ** (H6)",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 07 00 F7`",
+   "Tag": "documented; code (the EQ: code)"
+  },
+  "name": {
+   "ID": "S234",
+   "State": "`name`",
+   "You see": "`EDIT NAME:` / `\"the name\"`",
+   "Path": "NAME",
+   "Set here": "the 14 characters: PAGE moves the cursor, VALUE changes the letter, both VALUE buttons give a space",
+   "Opened by SysEx": "`F0 00 00 0E 02 01 0A 00 F7` (last byte before `F7`: cursor `00`–`0D`)",
+   "Tag": "documented; code"
+  },
+  "power.initialise": {
+   "ID": "S235",
+   "State": "`power.initialise`",
+   "You see": "the normal start-up screens",
+   "Path": "power-on: BYPASS+STORE",
+   "Set here": "resets the settings and the edit buffer (H4)",
+   "Opened by SysEx": "no",
+   "Tag": "code"
+  },
+  "power.factory": {
+   "ID": "S236",
+   "State": "`power.factory`",
+   "You see": "the normal start-up screens",
+   "Path": "power-on: BYPASS+PROGRAM",
+   "Set here": "writes all 100 program locations (H3)",
+   "Opened by SysEx": "no",
+   "Tag": "code"
+  },
+  "power.diagnostics": {
+   "ID": "S237",
+   "State": "`power.diagnostics`",
+   "You see": "`QUAD DIAGNOSTICS` / `TESTING RAM...`, then `ALL RAM OK`, `TESTING EPROM...`, `EPROM OK`, `LED TEST`, `MIDI IN/OUT TEST`, `MIDI IN/OUT OK`, `CLIP LED TEST`; or `ERROR IN RAM`, `ERROR IN EPROM`, `MIDI I/O ERROR`",
+   "Path": "power-on: BYPASS+CONFIG",
+   "Set here": "nothing",
+   "Opened by SysEx": "no",
+   "Tag": "code"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power-on",
+   "to": "program",
+   "when": "PROGRAM was showing at switch-off; otherwise the page that was, with the edits that were (inferred from the code)",
+   "remote": "none",
+   "tag": "documented; code; inferred"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: BYPASS+STORE",
+   "to": "power.initialise",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: BYPASS+PROGRAM",
+   "to": "power.factory",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: BYPASS+CONFIG",
+   "to": "power.diagnostics",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "power.initialise"
+   ],
+   "do": "wait",
+   "to": "program",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "power.factory"
+   ],
+   "do": "wait",
+   "to": "program",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "power.diagnostics"
+   ],
+   "do": "wait",
+   "to": "program",
+   "when": "all tests passed: it restarts, with the page that was. On an error it waits for STORE first",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "program",
+    "compare",
+    "edit.*",
+    "tap.*",
+    "midi.*",
+    "store.*",
+    "config",
+    "name",
+    "sampling.ready",
+    "sampling.looping"
+   ],
+   "do": "PROGRAM",
+   "to": "program",
+   "when": "remote: SYSEX ENABLE ON; untested",
+   "remote": "`F0 00 00 0E 02 01 00 00 F7`",
+   "tag": "documented; code (remote: code)"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "program",
+    "compare",
+    "edit.*",
+    "tap.*",
+    "midi.*",
+    "store.*",
+    "config",
+    "name",
+    "sampling.ready",
+    "sampling.looping"
+   ],
+   "do": "REVERB",
+   "to": "edit.reverb.type",
+   "when": "configuration 1, 2, 6 or 7; remote: SYSEX ENABLE ON; untested",
+   "remote": "`F0 00 00 0E 02 01 01 00 F7`",
+   "tag": "documented; code (remote: code)"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "program",
+    "compare",
+    "edit.*",
+    "tap.*",
+    "midi.*",
+    "store.*",
+    "config",
+    "name",
+    "sampling.ready",
+    "sampling.looping"
+   ],
+   "do": "REVERB",
+   "to": "edit.reverb-5.type",
+   "when": "configuration 5; remote: SYSEX ENABLE ON; untested",
+   "remote": "`F0 00 00 0E 02 01 01 00 F7`",
+   "tag": "documented; code (remote: code)"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "program",
+    "compare",
+    "edit.*",
+    "tap.type",
+    "tap.input",
+    "tap.mix",
+    "tap.number",
+    "tap.master",
+    "midi.*",
+    "store.*",
+    "config",
+    "name",
+    "sampling.ready",
+    "sampling.looping"
+   ],
+   "do": "DELAY",
+   "to": "edit.delay.type",
+   "when": "configuration 1 or 4, type MONO or PING PONG; remote: SYSEX ENABLE ON; untested",
+   "remote": "`F0 00 00 0E 02 01 02 00 F7`",
+   "tag": "documented; code (remote: code)"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "program",
+    "compare",
+    "edit.*",
+    "tap.type",
+    "tap.input",
+    "tap.mix",
+    "tap.number",
+    "tap.master",
+    "midi.*",
+    "store.*",
+    "config",
+    "name",
+    "sampling.ready",
+    "sampling.looping"
+   ],
+   "do": "DELAY",
+   "to": "edit.delay-stereo.type",
+   "when": "configuration 1 or 4, type STEREO; remote: SYSEX ENABLE ON; untested",
+   "remote": "`F0 00 00 0E 02 01 02 00 F7`",
+   "tag": "documented; code (remote: code)"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "program",
+    "compare",
+    "edit.*",
+    "tap.type",
+    "tap.input",
+    "tap.mix",
+    "tap.number",
+    "tap.master",
+    "midi.*",
+    "store.*",
+    "config",
+    "name",
+    "sampling.ready",
+    "sampling.looping"
+   ],
+   "do": "DELAY",
+   "to": "edit.delay-mix.type",
+   "when": "configuration 2, 6 or 7, type MONO or PING PONG; remote: SYSEX ENABLE ON; untested",
+   "remote": "`F0 00 00 0E 02 01 02 00 F7`",
+   "tag": "documented; code (remote: code)"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "program",
+    "compare",
+    "edit.*",
+    "tap.type",
+    "tap.input",
+    "tap.mix",
+    "tap.number",
+    "tap.master",
+    "midi.*",
+    "store.*",
+    "config",
+    "name",
+    "sampling.ready",
+    "sampling.looping"
+   ],
+   "do": "DELAY",
+   "to": "edit.delay-mix-stereo.type",
+   "when": "configuration 2, 6 or 7, type STEREO; remote: SYSEX ENABLE ON; untested",
+   "remote": "`F0 00 00 0E 02 01 02 00 F7`",
+   "tag": "documented; code (remote: code)"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "program",
+    "compare",
+    "edit.*",
+    "tap.type",
+    "tap.input",
+    "tap.mix",
+    "tap.number",
+    "tap.master",
+    "midi.*",
+    "store.*",
+    "config",
+    "name",
+    "sampling.ready",
+    "sampling.looping"
+   ],
+   "do": "DELAY",
+   "to": "edit.delay-graphic.type",
+   "when": "configuration 3, type MONO or PING PONG; remote: SYSEX ENABLE ON; untested",
+   "remote": "`F0 00 00 0E 02 01 02 00 F7`",
+   "tag": "documented; code (remote: code)"
+  },
+  {
+   "id": "M16",
+   "from": [
+    "program",
+    "compare",
+    "edit.*",
+    "tap.type",
+    "tap.input",
+    "tap.mix",
+    "tap.number",
+    "tap.master",
+    "midi.*",
+    "store.*",
+    "config",
+    "name",
+    "sampling.ready",
+    "sampling.looping"
+   ],
+   "do": "DELAY",
+   "to": "edit.delay-graphic-stereo.type",
+   "when": "configuration 3, type STEREO; remote: SYSEX ENABLE ON; untested",
+   "remote": "`F0 00 00 0E 02 01 02 00 F7`",
+   "tag": "documented; code (remote: code)"
+  },
+  {
+   "id": "M17",
+   "from": [
+    "program",
+    "compare",
+    "edit.*",
+    "tap.type",
+    "tap.input",
+    "tap.mix",
+    "tap.number",
+    "tap.master",
+    "midi.*",
+    "store.*",
+    "config",
+    "name",
+    "sampling.ready",
+    "sampling.looping"
+   ],
+   "do": "DELAY",
+   "to": "tap.type",
+   "when": "configuration 4, type MULTI TAP; remote: SYSEX ENABLE ON; untested",
+   "remote": "`F0 00 00 0E 02 01 02 00 F7`",
+   "tag": "documented; code (remote: code)"
+  },
+  {
+   "id": "M18",
+   "from": [
+    "program",
+    "compare",
+    "edit.*",
+    "tap.type",
+    "tap.input",
+    "tap.mix",
+    "tap.number",
+    "tap.master",
+    "midi.*",
+    "store.*",
+    "config",
+    "name",
+    "sampling.ready",
+    "sampling.looping"
+   ],
+   "do": "DELAY",
+   "to": "edit.sample.playback",
+   "when": "configuration 8; remote: SYSEX ENABLE ON; untested",
+   "remote": "`F0 00 00 0E 02 01 02 00 F7`",
+   "tag": "documented; code (remote: code)"
+  },
+  {
+   "id": "M19",
+   "from": [
+    "tap.time",
+    "tap.volume",
+    "tap.panning",
+    "tap.feedback"
+   ],
+   "do": "DELAY",
+   "to": "same",
+   "when": "the page stays; the next tap shows, after 8 tap 1 (the addendum counts `tap.number` in; the code doesn't)",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M20",
+   "from": [
+    "program",
+    "compare",
+    "edit.*",
+    "tap.*",
+    "midi.*",
+    "store.*",
+    "config",
+    "name",
+    "sampling.ready",
+    "sampling.looping"
+   ],
+   "do": "PITCH",
+   "to": "edit.chorus.mode",
+   "when": "configuration 1 or 4, a chorus mode; remote: SYSEX ENABLE ON; untested",
+   "remote": "`F0 00 00 0E 02 01 03 00 F7`",
+   "tag": "documented; code (remote: code)"
+  },
+  {
+   "id": "M21",
+   "from": [
+    "program",
+    "compare",
+    "edit.*",
+    "tap.*",
+    "midi.*",
+    "store.*",
+    "config",
+    "name",
+    "sampling.ready",
+    "sampling.looping"
+   ],
+   "do": "PITCH",
+   "to": "edit.flange.mode",
+   "when": "configuration 1 or 4, a flange mode; remote: SYSEX ENABLE ON; untested",
+   "remote": "`F0 00 00 0E 02 01 03 00 F7`",
+   "tag": "documented; code (remote: code)"
+  },
+  {
+   "id": "M22",
+   "from": [
+    "program",
+    "compare",
+    "edit.*",
+    "tap.*",
+    "midi.*",
+    "store.*",
+    "config",
+    "name",
+    "sampling.ready",
+    "sampling.looping"
+   ],
+   "do": "PITCH",
+   "to": "edit.detune.mode",
+   "when": "configuration 1 or 4, PITCH DETUNE; remote: SYSEX ENABLE ON; untested",
+   "remote": "`F0 00 00 0E 02 01 03 00 F7`",
+   "tag": "documented; code (remote: code)"
+  },
+  {
+   "id": "M23",
+   "from": [
+    "program",
+    "compare",
+    "edit.*",
+    "tap.*",
+    "midi.*",
+    "store.*",
+    "config",
+    "name",
+    "sampling.ready",
+    "sampling.looping"
+   ],
+   "do": "PITCH",
+   "to": "edit.phaser.mode",
+   "when": "configuration 1 or 4, PHASE SHIFTER; remote: SYSEX ENABLE ON; untested",
+   "remote": "`F0 00 00 0E 02 01 03 00 F7`",
+   "tag": "documented; code (remote: code)"
+  },
+  {
+   "id": "M24",
+   "from": [
+    "program",
+    "compare",
+    "edit.*",
+    "tap.*",
+    "midi.*",
+    "store.*",
+    "config",
+    "name",
+    "sampling.ready",
+    "sampling.looping"
+   ],
+   "do": "PITCH",
+   "to": "edit.lezlie.separation",
+   "when": "configuration 2; remote: SYSEX ENABLE ON; untested",
+   "remote": "`F0 00 00 0E 02 01 03 00 F7`",
+   "tag": "documented; code (remote: code)"
+  },
+  {
+   "id": "M25",
+   "from": [
+    "program",
+    "compare",
+    "edit.*",
+    "tap.*",
+    "midi.*",
+    "store.*",
+    "config",
+    "name",
+    "sampling.ready",
+    "sampling.looping"
+   ],
+   "do": "PITCH",
+   "to": "edit.reverb-chorus.switch",
+   "when": "configuration 5; remote: SYSEX ENABLE ON; untested",
+   "remote": "`F0 00 00 0E 02 01 03 00 F7`",
+   "tag": "documented; code (remote: code)"
+  },
+  {
+   "id": "M26",
+   "from": [
+    "program",
+    "compare",
+    "edit.*",
+    "tap.*",
+    "midi.*",
+    "store.*",
+    "config",
+    "name",
+    "sampling.ready",
+    "sampling.looping"
+   ],
+   "do": "PITCH",
+   "to": "edit.ring.shift",
+   "when": "configuration 6; remote: SYSEX ENABLE ON; untested",
+   "remote": "`F0 00 00 0E 02 01 03 00 F7`",
+   "tag": "documented; code (remote: code)"
+  },
+  {
+   "id": "M27",
+   "from": [
+    "program",
+    "compare",
+    "edit.*",
+    "tap.*",
+    "midi.*",
+    "store.*",
+    "config",
+    "name",
+    "sampling.ready",
+    "sampling.looping"
+   ],
+   "do": "PITCH",
+   "to": "edit.resonator.gate",
+   "when": "configuration 7; remote: SYSEX ENABLE ON; untested",
+   "remote": "`F0 00 00 0E 02 01 03 00 F7`",
+   "tag": "documented; code (remote: code)"
+  },
+  {
+   "id": "M28",
+   "from": [
+    "program",
+    "compare",
+    "edit.*",
+    "tap.*",
+    "midi.*",
+    "store.*",
+    "config",
+    "name",
+    "sampling.ready",
+    "sampling.looping"
+   ],
+   "do": "EQ",
+   "to": "edit.eq.low-freq",
+   "when": "configuration 1 or 5; remote: SYSEX ENABLE ON; untested",
+   "remote": "`F0 00 00 0E 02 01 04 00 F7`",
+   "tag": "documented; code (remote: code)"
+  },
+  {
+   "id": "M29",
+   "from": [
+    "program",
+    "compare",
+    "edit.*",
+    "tap.*",
+    "midi.*",
+    "store.*",
+    "config",
+    "name",
+    "sampling.ready",
+    "sampling.looping"
+   ],
+   "do": "EQ",
+   "to": "edit.eq-rotor",
+   "when": "configuration 2; remote: SYSEX ENABLE ON; untested",
+   "remote": "`F0 00 00 0E 02 01 04 00 F7`",
+   "tag": "documented; code (remote: code)"
+  },
+  {
+   "id": "M30",
+   "from": [
+    "program",
+    "compare",
+    "edit.*",
+    "tap.*",
+    "midi.*",
+    "store.*",
+    "config",
+    "name",
+    "sampling.ready",
+    "sampling.looping"
+   ],
+   "do": "EQ",
+   "to": "edit.eq-graphic.16hz",
+   "when": "configuration 3; remote: SYSEX ENABLE ON; untested",
+   "remote": "`F0 00 00 0E 02 01 04 00 F7`",
+   "tag": "documented; code (remote: code)"
+  },
+  {
+   "id": "M31",
+   "from": [
+    "program",
+    "compare",
+    "edit.*",
+    "tap.*",
+    "midi.*",
+    "store.*",
+    "config",
+    "name",
+    "sampling.ready",
+    "sampling.looping"
+   ],
+   "do": "EQ",
+   "to": "edit.eq-5.low-freq",
+   "when": "configuration 4; remote: SYSEX ENABLE ON; untested",
+   "remote": "`F0 00 00 0E 02 01 04 00 F7`",
+   "tag": "documented; code (remote: code)"
+  },
+  {
+   "id": "M32",
+   "from": [
+    "program",
+    "compare",
+    "edit.*",
+    "tap.*",
+    "midi.*",
+    "store.*",
+    "config",
+    "name",
+    "sampling.ready",
+    "sampling.looping"
+   ],
+   "do": "MIX",
+   "to": "edit.mix.signal",
+   "when": "configuration 1 or 4, DIRECT SIGNAL at PRE-EQ; remote: SYSEX ENABLE ON; untested",
+   "remote": "`F0 00 00 0E 02 01 08 00 F7`",
+   "tag": "documented; code (remote: code)"
+  },
+  {
+   "id": "M33",
+   "from": [
+    "program",
+    "compare",
+    "edit.*",
+    "tap.*",
+    "midi.*",
+    "store.*",
+    "config",
+    "name",
+    "sampling.ready",
+    "sampling.looping"
+   ],
+   "do": "MIX",
+   "to": "edit.mix-post.signal",
+   "when": "configuration 1 or 4, DIRECT SIGNAL at any POST-EQ; remote: SYSEX ENABLE ON; untested",
+   "remote": "`F0 00 00 0E 02 01 08 00 F7`",
+   "tag": "documented; code (remote: code)"
+  },
+  {
+   "id": "M34",
+   "from": [
+    "program",
+    "compare",
+    "edit.*",
+    "tap.*",
+    "midi.*",
+    "store.*",
+    "config",
+    "name",
+    "sampling.ready",
+    "sampling.looping"
+   ],
+   "do": "MIX",
+   "to": "edit.mix-5.signal",
+   "when": "configuration 5, PRE-EQ; remote: SYSEX ENABLE ON; untested",
+   "remote": "`F0 00 00 0E 02 01 08 00 F7`",
+   "tag": "documented; code (remote: code)"
+  },
+  {
+   "id": "M35",
+   "from": [
+    "program",
+    "compare",
+    "edit.*",
+    "tap.*",
+    "midi.*",
+    "store.*",
+    "config",
+    "name",
+    "sampling.ready",
+    "sampling.looping"
+   ],
+   "do": "MIX",
+   "to": "edit.mix-5-post.signal",
+   "when": "configuration 5, POST-EQ; remote: SYSEX ENABLE ON; untested",
+   "remote": "`F0 00 00 0E 02 01 08 00 F7`",
+   "tag": "documented; code (remote: code)"
+  },
+  {
+   "id": "M36",
+   "from": [
+    "program",
+    "compare",
+    "edit.*",
+    "tap.*",
+    "midi.*",
+    "store.*",
+    "config",
+    "name",
+    "sampling.ready",
+    "sampling.looping"
+   ],
+   "do": "MIX",
+   "to": "edit.mix-lezlie.master",
+   "when": "configuration 2; remote: SYSEX ENABLE ON; untested",
+   "remote": "`F0 00 00 0E 02 01 08 00 F7`",
+   "tag": "documented; code (remote: code)"
+  },
+  {
+   "id": "M37",
+   "from": [
+    "program",
+    "compare",
+    "edit.*",
+    "tap.*",
+    "midi.*",
+    "store.*",
+    "config",
+    "name",
+    "sampling.ready",
+    "sampling.looping"
+   ],
+   "do": "MIX",
+   "to": "edit.mix-graphic.master",
+   "when": "configuration 3; remote: SYSEX ENABLE ON; untested",
+   "remote": "`F0 00 00 0E 02 01 08 00 F7`",
+   "tag": "documented; code (remote: code)"
+  },
+  {
+   "id": "M38",
+   "from": [
+    "program",
+    "compare",
+    "edit.*",
+    "tap.*",
+    "midi.*",
+    "store.*",
+    "config",
+    "name",
+    "sampling.ready",
+    "sampling.looping"
+   ],
+   "do": "MIX",
+   "to": "edit.mix-ring.master",
+   "when": "configuration 6; remote: SYSEX ENABLE ON; untested",
+   "remote": "`F0 00 00 0E 02 01 08 00 F7`",
+   "tag": "documented; code (remote: code)"
+  },
+  {
+   "id": "M39",
+   "from": [
+    "program",
+    "compare",
+    "edit.*",
+    "tap.*",
+    "midi.*",
+    "store.*",
+    "config",
+    "name",
+    "sampling.ready",
+    "sampling.looping"
+   ],
+   "do": "MIX",
+   "to": "edit.mix-resonator.master",
+   "when": "configuration 7; remote: SYSEX ENABLE ON; untested",
+   "remote": "`F0 00 00 0E 02 01 08 00 F7`",
+   "tag": "documented; code (remote: code)"
+  },
+  {
+   "id": "M40",
+   "from": [
+    "program",
+    "compare",
+    "edit.*",
+    "tap.*",
+    "midi.*",
+    "store.*",
+    "config",
+    "name",
+    "sampling.ready",
+    "sampling.looping"
+   ],
+   "do": "MIX",
+   "to": "edit.mix-sampling.direct",
+   "when": "configuration 8; remote: SYSEX ENABLE ON; untested",
+   "remote": "`F0 00 00 0E 02 01 08 00 F7`",
+   "tag": "documented; code (remote: code)"
+  },
+  {
+   "id": "M41",
+   "from": [
+    "program",
+    "compare",
+    "edit.*",
+    "tap.*",
+    "midi.*",
+    "store.*",
+    "config",
+    "name",
+    "sampling.ready",
+    "sampling.looping"
+   ],
+   "do": "MOD",
+   "to": "edit.mod.source-1",
+   "when": "not in configuration 8; remote: SYSEX ENABLE ON; untested",
+   "remote": "`F0 00 00 0E 02 01 09 00 F7`",
+   "tag": "documented; code (remote: code)"
+  },
+  {
+   "id": "M42",
+   "from": [
+    "program",
+    "compare",
+    "edit.*",
+    "tap.*",
+    "midi.*",
+    "store.*",
+    "config",
+    "name",
+    "sampling.ready",
+    "sampling.looping"
+   ],
+   "do": "MIDI",
+   "to": "midi.channel",
+   "when": "remote: SYSEX ENABLE ON; untested",
+   "remote": "`F0 00 00 0E 02 01 05 00 F7`",
+   "tag": "documented; code (remote: code)"
+  },
+  {
+   "id": "M43",
+   "from": [
+    "program",
+    "compare",
+    "edit.*",
+    "tap.*",
+    "midi.channel",
+    "midi.program-change",
+    "midi.table-in",
+    "midi.table-out",
+    "midi.thru",
+    "midi.sysex",
+    "midi.foot-first",
+    "midi.foot-last",
+    "config",
+    "name",
+    "sampling.ready",
+    "sampling.looping"
+   ],
+   "do": "STORE",
+   "to": "store.program",
+   "when": "shows the last location used: the program loaded last, or what VALUE set on a STORE page since; remote: SYSEX ENABLE ON; untested",
+   "remote": "`F0 00 00 0E 02 01 06 00 F7`",
+   "tag": "documented; code (remote: code)"
+  },
+  {
+   "id": "M44",
+   "from": [
+    "program",
+    "compare",
+    "edit.*",
+    "tap.*",
+    "midi.*",
+    "store.*",
+    "config",
+    "name",
+    "sampling.ready",
+    "sampling.looping"
+   ],
+   "do": "CONFIG",
+   "to": "config",
+   "when": "remote: SYSEX ENABLE ON; untested",
+   "remote": "`F0 00 00 0E 02 01 07 00 F7`",
+   "tag": "documented; code (remote: code)"
+  },
+  {
+   "id": "M45",
+   "from": [
+    "program",
+    "compare",
+    "edit.*",
+    "tap.*",
+    "midi.*",
+    "store.*",
+    "config",
+    "name",
+    "sampling.ready",
+    "sampling.looping"
+   ],
+   "do": "NAME",
+   "to": "name",
+   "when": "remote: SYSEX ENABLE ON; untested",
+   "remote": "`F0 00 00 0E 02 01 0A 00 F7`",
+   "tag": "documented; code (remote: code)"
+  },
+  {
+   "id": "M46",
+   "from": [
+    "program",
+    "compare",
+    "edit.*",
+    "tap.*",
+    "midi.*",
+    "store.*",
+    "config",
+    "name",
+    "sampling.ready",
+    "sampling.looping"
+   ],
+   "do": "REVERB",
+   "to": "same",
+   "when": "configuration 3, 4 or 8: `NOT USED IN THIS` / `CONFIGURATION` for about 2 seconds, then the page before",
+   "remote": "none (the message is ignored)",
+   "tag": "code"
+  },
+  {
+   "id": "M47",
+   "from": [
+    "program",
+    "compare",
+    "edit.*",
+    "tap.*",
+    "midi.*",
+    "store.*",
+    "config",
+    "name",
+    "sampling.ready",
+    "sampling.looping"
+   ],
+   "do": "DELAY",
+   "to": "same",
+   "when": "configuration 5: `NOT USED IN THIS` / `CONFIGURATION` for about 2 seconds, then the page before",
+   "remote": "none (the message is ignored)",
+   "tag": "code"
+  },
+  {
+   "id": "M48",
+   "from": [
+    "program",
+    "compare",
+    "edit.*",
+    "tap.*",
+    "midi.*",
+    "store.*",
+    "config",
+    "name",
+    "sampling.ready",
+    "sampling.looping"
+   ],
+   "do": "PITCH",
+   "to": "same",
+   "when": "configuration 3 or 8: `NOT USED IN THIS` / `CONFIGURATION` for about 2 seconds, then the page before",
+   "remote": "none (the message is ignored)",
+   "tag": "code"
+  },
+  {
+   "id": "M49",
+   "from": [
+    "program",
+    "compare",
+    "edit.*",
+    "tap.*",
+    "midi.*",
+    "store.*",
+    "config",
+    "name",
+    "sampling.ready",
+    "sampling.looping"
+   ],
+   "do": "EQ",
+   "to": "same",
+   "when": "configuration 6 or 7: `NOT USED IN THIS` / `CONFIGURATION` for about 2 seconds, then the page before",
+   "remote": "none (the message is ignored)",
+   "tag": "code"
+  },
+  {
+   "id": "M50",
+   "from": [
+    "program",
+    "compare",
+    "edit.*",
+    "tap.*",
+    "midi.*",
+    "store.*",
+    "config",
+    "name",
+    "sampling.ready",
+    "sampling.looping"
+   ],
+   "do": "MOD",
+   "to": "same",
+   "when": "configuration 8: `NOT USED IN THIS` / `CONFIGURATION` for about 2 seconds, then the page before",
+   "remote": "none (the message is ignored)",
+   "tag": "code"
+  },
+  {
+   "id": "M51",
+   "from": [
+    "edit.reverb.*",
+    "edit.reverb-5.*"
+   ],
+   "do": "PAGE up",
+   "to": "next",
+   "when": "PLATE, ROOM, CHAMBER. HALL: one press less to any page after density. REVERSE: no gate pages",
+   "remote": "none (send the page's own message, see States)",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M52",
+   "from": [
+    "edit.mix-post.*"
+   ],
+   "do": "PAGE up",
+   "to": "next",
+   "when": "configuration 4 has no reverb page: one press less to depth and speed, which only PANNING and TREMOLO have",
+   "remote": "none (send the page's own message, see States)",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M53",
+   "from": [
+    "edit.delay.*",
+    "edit.delay-stereo.*",
+    "edit.delay-mix.*",
+    "edit.delay-mix-stereo.*",
+    "edit.delay-graphic.*",
+    "edit.delay-graphic-stereo.*",
+    "edit.sample.*",
+    "edit.chorus.*",
+    "edit.flange.*",
+    "edit.detune.*",
+    "edit.phaser.*",
+    "edit.lezlie.*",
+    "edit.reverb-chorus.*",
+    "edit.ring.*",
+    "edit.resonator.*",
+    "edit.eq.*",
+    "edit.eq-5.*",
+    "edit.eq-graphic.*",
+    "edit.mix.*",
+    "edit.mix-5.*",
+    "edit.mix-5-post.*",
+    "edit.mix-lezlie.*",
+    "edit.mix-graphic.*",
+    "edit.mix-ring.*",
+    "edit.mix-resonator.*",
+    "edit.mix-sampling.*",
+    "edit.mod.*",
+    "tap.*",
+    "midi.*",
+    "store.*"
+   ],
+   "do": "PAGE up",
+   "to": "next",
+   "when": "stops at the last page",
+   "remote": "none (send the page's own message, see States)",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M54",
+   "from": [
+    "edit.*",
+    "tap.*",
+    "midi.*",
+    "store.*"
+   ],
+   "do": "PAGE down",
+   "to": "prev",
+   "when": "stops at the first page",
+   "remote": "none (send the page's own message, see States)",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M55",
+   "from": [
+    "name"
+   ],
+   "do": "PAGE up",
+   "to": "same",
+   "when": "the cursor goes one character right; PAGE down: left",
+   "remote": "none (send the page's own message, see States)",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M56",
+   "from": [
+    "program"
+   ],
+   "do": "PAGE up",
+   "to": "compare",
+   "when": "the program is edited (`.` after the number); otherwise nothing happens, nor in configuration 8",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M57",
+   "from": [
+    "compare"
+   ],
+   "do": "PAGE up",
+   "to": "program",
+   "when": "back to the edits; PAGE down does it too",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M58",
+   "from": [
+    "compare"
+   ],
+   "do": "BYPASS",
+   "to": "same",
+   "when": "bypass on or off; still comparing",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M59",
+   "from": [
+    "program"
+   ],
+   "do": "PAGE up+PAGE down",
+   "to": "version",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M60",
+   "from": [
+    "program"
+   ],
+   "do": "PROGRAM+PAGE up",
+   "to": "credits",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M61",
+   "from": [
+    "version",
+    "credits"
+   ],
+   "do": "wait",
+   "to": "program",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M62",
+   "from": [
+    "edit.delay.type"
+   ],
+   "do": "VALUE up",
+   "to": "edit.delay-stereo.type",
+   "when": "from MONO (configuration 1, 4); changes the sound",
+   "remote": "none (N5 sets it)",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M63",
+   "from": [
+    "edit.delay-stereo.type"
+   ],
+   "do": "VALUE down",
+   "to": "edit.delay.type",
+   "when": "to MONO; VALUE up: to PING PONG; changes the sound",
+   "remote": "none (N5 sets it)",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M64",
+   "from": [
+    "edit.delay.type"
+   ],
+   "do": "VALUE up",
+   "to": "tap.type",
+   "when": "from PING PONG, configuration 4; changes the sound",
+   "remote": "none (N5 sets it)",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M65",
+   "from": [
+    "tap.type"
+   ],
+   "do": "VALUE down",
+   "to": "edit.delay.type",
+   "when": "to PING PONG; changes the sound",
+   "remote": "none (N5 sets it)",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M66",
+   "from": [
+    "edit.delay-mix.type"
+   ],
+   "do": "VALUE up",
+   "to": "edit.delay-mix-stereo.type",
+   "when": "from MONO; changes the sound",
+   "remote": "none (N5 sets it)",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M67",
+   "from": [
+    "edit.delay-mix-stereo.type"
+   ],
+   "do": "VALUE down",
+   "to": "edit.delay-mix.type",
+   "when": "to MONO; VALUE up: to PING PONG; changes the sound",
+   "remote": "none (N5 sets it)",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M68",
+   "from": [
+    "edit.delay-graphic.type"
+   ],
+   "do": "VALUE up",
+   "to": "edit.delay-graphic-stereo.type",
+   "when": "from MONO; changes the sound",
+   "remote": "none (N5 sets it)",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M69",
+   "from": [
+    "edit.delay-graphic-stereo.type"
+   ],
+   "do": "VALUE down",
+   "to": "edit.delay-graphic.type",
+   "when": "to MONO; VALUE up: to PING PONG; changes the sound",
+   "remote": "none (N5 sets it)",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M70",
+   "from": [
+    "edit.chorus.mode"
+   ],
+   "do": "VALUE up",
+   "to": "edit.flange.mode",
+   "when": "from STEREO CHORUS; changes the sound",
+   "remote": "none (N5 sets it)",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M71",
+   "from": [
+    "edit.flange.mode"
+   ],
+   "do": "VALUE up",
+   "to": "edit.detune.mode",
+   "when": "from STEREO FLANGE; changes the sound",
+   "remote": "none (N5 sets it)",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M72",
+   "from": [
+    "edit.detune.mode"
+   ],
+   "do": "VALUE up",
+   "to": "edit.phaser.mode",
+   "when": "changes the sound",
+   "remote": "none (N5 sets it)",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M73",
+   "from": [
+    "edit.phaser.mode"
+   ],
+   "do": "VALUE down",
+   "to": "edit.detune.mode",
+   "when": "changes the sound",
+   "remote": "none (N5 sets it)",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M74",
+   "from": [
+    "edit.detune.mode"
+   ],
+   "do": "VALUE down",
+   "to": "edit.flange.mode",
+   "when": "to STEREO FLANGE; changes the sound",
+   "remote": "none (N5 sets it)",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M75",
+   "from": [
+    "edit.flange.mode"
+   ],
+   "do": "VALUE down",
+   "to": "edit.chorus.mode",
+   "when": "from MONO FLANGE; changes the sound",
+   "remote": "none (N5 sets it)",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M76",
+   "from": [
+    "edit.mix.signal"
+   ],
+   "do": "VALUE up",
+   "to": "edit.mix-post.signal",
+   "when": "from PRE-EQ; changes the sound",
+   "remote": "none (N5 sets it)",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M77",
+   "from": [
+    "edit.mix-post.signal"
+   ],
+   "do": "VALUE down",
+   "to": "edit.mix.signal",
+   "when": "from POST-EQ; changes the sound",
+   "remote": "none (N5 sets it)",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M78",
+   "from": [
+    "edit.mix-5.signal"
+   ],
+   "do": "VALUE up",
+   "to": "edit.mix-5-post.signal",
+   "when": "changes the sound",
+   "remote": "none (N5 sets it)",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M79",
+   "from": [
+    "edit.mix-5-post.signal"
+   ],
+   "do": "VALUE down",
+   "to": "edit.mix-5.signal",
+   "when": "changes the sound",
+   "remote": "none (N5 sets it)",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M80",
+   "from": [
+    "config"
+   ],
+   "do": "VALUE up",
+   "to": "same",
+   "when": "the next configuration, at once, with its own pages; VALUE down: the one before. **Resets the EQ** (H6)",
+   "remote": "none (N6 sets it)",
+   "tag": "documented; code (the EQ: code)"
+  },
+  {
+   "id": "M81",
+   "from": [
+    "store.program"
+   ],
+   "do": "STORE",
+   "to": "back",
+   "when": "**writes the location at once**; `PROGRAM STORED`; then the page before STORE",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M82",
+   "from": [
+    "store.recall-from",
+    "store.recall-to"
+   ],
+   "do": "STORE",
+   "to": "same",
+   "when": "**writes the location at once** and loads it; `ALESIS PROGRAM STORED`",
+   "remote": "none",
+   "tag": "documented; code (loads it, stays: code)"
+  },
+  {
+   "id": "M83",
+   "from": [
+    "store.recall-all"
+   ],
+   "do": "STORE",
+   "to": "program",
+   "when": "**writes 00–89 at once**; then program 00",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M84",
+   "from": [
+    "midi.send",
+    "midi.send-to"
+   ],
+   "do": "STORE",
+   "to": "same",
+   "when": "sends the dump, `MIDI DATA DUMP` / `IN PROGRESS`; nothing is sent with SYSEX ENABLE OFF. The STORE pages don't open",
+   "remote": "none (N7 asks for any dump)",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M85",
+   "from": [
+    "edit.sample.*",
+    "edit.mix-sampling.*",
+    "program",
+    "midi.*",
+    "store.*",
+    "config",
+    "name",
+    "sampling.ready",
+    "sampling.looping"
+   ],
+   "do": "BYPASS",
+   "to": "sampling.recording",
+   "when": "configuration 8, AUDIO TRIGGER OFF; a sample already there is recorded over",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M86",
+   "from": [
+    "edit.sample.*",
+    "edit.mix-sampling.*",
+    "program",
+    "midi.*",
+    "store.*",
+    "config",
+    "name",
+    "sampling.ready",
+    "sampling.looping"
+   ],
+   "do": "BYPASS",
+   "to": "sampling.waiting",
+   "when": "configuration 8, AUDIO TRIGGER ON",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M87",
+   "from": [
+    "sampling.waiting"
+   ],
+   "do": "wait",
+   "to": "sampling.recording",
+   "when": "a sound lights the −18 dB LED",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M88",
+   "from": [
+    "sampling.waiting"
+   ],
+   "do": "BYPASS",
+   "to": "back",
+   "when": "`SAMPLING ABORTED`, which stays until a button redraws the page. Every other button ends the wait too, and then does its own job",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M89",
+   "from": [
+    "sampling.waiting"
+   ],
+   "do": "PROGRAM",
+   "to": "program",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M90",
+   "from": [
+    "sampling.recording"
+   ],
+   "do": "wait",
+   "to": "sampling.ready",
+   "when": "playback at ONE SHOT or AUDIO TRIGGER",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M91",
+   "from": [
+    "sampling.recording"
+   ],
+   "do": "wait",
+   "to": "sampling.looping",
+   "when": "playback at LOOPING: the loop starts at once",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M92",
+   "from": [
+    "edit.sample.*",
+    "edit.mix-sampling.*",
+    "program",
+    "midi.*",
+    "store.*",
+    "config",
+    "name",
+    "sampling.ready"
+   ],
+   "do": "EQ",
+   "to": "sampling.looping",
+   "when": "configuration 8, playback at LOOPING",
+   "remote": "none (a MIDI note can, see N9)",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M93",
+   "from": [
+    "edit.sample.*",
+    "edit.mix-sampling.*",
+    "program",
+    "midi.*",
+    "store.*",
+    "config",
+    "name",
+    "sampling.ready"
+   ],
+   "do": "EQ",
+   "to": "same",
+   "when": "configuration 8, playback at ONE SHOT or AUDIO TRIGGER: plays once, the screen doesn't change",
+   "remote": "none (a MIDI note can, see N9)",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M94",
+   "from": [
+    "sampling.looping"
+   ],
+   "do": "EQ",
+   "to": "sampling.ready",
+   "when": "the loop stops",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M95",
+   "from": [
+    "program",
+    "edit.*",
+    "tap.*",
+    "midi.*",
+    "store.*",
+    "config",
+    "name"
+   ],
+   "do": "BYPASS",
+   "to": "same",
+   "when": "configurations 1–7: bypass on or off, from every page",
+   "remote": "none",
+   "tag": "documented; code"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "H1",
+   "Where": "M81, M82",
+   "What happens": "the program in that location is overwritten at the first press of STORE on a STORE page. The location is normally the program loaded last: **STORE pressed twice overwrites it**. But a location changed earlier and not used is still there, and is then the one overwritten. This holds, from any page but the SEND MIDI PROG pair",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "H2",
+   "Where": "M83",
+   "What happens": "all 90 factory programs are written over locations 00–89. The manual says edited programs 00 to 99 go; the code leaves 90–99 alone: documented and code disagree",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "H3",
+   "Where": "`power.factory`",
+   "What happens": "the factory programs go to 00–89, `BLANK PROGRAM` (effects level 0) to 90–99, and the settings are reset as in H4. No user program is left **One button away from H4: PROGRAM here, STORE there**; nothing asks, and only the usual start-up screens show",
+   "Tag": "code"
+  },
+  {
+   "ID": "H4",
+   "Where": "`power.initialise`",
+   "What happens": "the edit buffer becomes BASIC PROGRAM and the MIDI settings their defaults, so SYSEX ENABLE is OFF. The 100 programs stay. The unit also does this by itself at power-on if it finds its memory invalid",
+   "Tag": "code"
+  },
+  {
+   "ID": "H5",
+   "Where": "`power.diagnostics`",
+   "What happens": "no sound and no MIDI control while it runs; then the unit restarts. The RAM test puts back what it found",
+   "Tag": "code"
+  },
+  {
+   "ID": "H6",
+   "Where": "any VALUE press on the CONFIG page",
+   "What happens": "the low, mid and high EQ (or all eleven bands) go back to flat and default frequencies, even if the configuration doesn't change. Only in the edit buffer. The multi-tap type becomes PING PONG if the new configuration has a delay without it Changing the configuration or DELAY TYPE also cuts delay times to the new limit; changing back doesn't restore them",
+   "Tag": "code"
+  },
+  {
+   "ID": "H7",
+   "Where": "a SysEx dump received while SYSEX ENABLE is ON",
+   "What happens": "one program is written straight into the location it names, all programs over all 100; **any number from `65` to `7F` counts as all**. Data is written as it arrives, so a dump cut short leaves a half-overwritten program and the LOADING screen. Nothing on the panel asks or prevents it; there is no checksum. SYSEX ENABLE OFF is the only guard",
+   "Tag": "code"
+  },
+  {
+   "ID": "H8",
+   "Where": "choosing another program: VALUE on the PROGRAM page, digits, MIDI program change, footswitch, SysEx",
+   "What happens": "unstored edits are lost without a question. Power-off keeps them, from the code: the edit buffer and the page are in the memory that is kept",
+   "Tag": "code; inferred"
+  },
+  {
+   "ID": "H9",
+   "Where": "VALUE while comparing",
+   "What happens": "the compare ends and the press then loads the next program, so the edits are lost. Leave with PAGE down",
+   "Tag": "code"
+  },
+  {
+   "ID": "H10",
+   "Where": "the advance footswitch, with edits",
+   "What happens": "as H8",
+   "Tag": "code"
+  },
+  {
+   "ID": "H11",
+   "Where": "BYPASS in configuration 8",
+   "What happens": "replaces the sample, from every page",
+   "Tag": "documented; code"
+  }
+ ],
+ "traps": [
+  {
+   "ID": "X1",
+   "Trap": "SYSEX ENABLE set to OFF",
+   "Why": "no SysEx is taken any more, so it can't be switched on again by SysEx",
+   "Can a script get in": "**yes**: a value sent to section `05` page `05`. Opening that page without a value is harmless",
+   "Way out": "the panel: `midi.sysex`, VALUE up",
+   "Tag": "reported; code"
+  },
+  {
+   "ID": "X2",
+   "Trap": "`sampling.waiting`",
+   "Why": "the wait for sound doesn't read MIDI",
+   "Can a script get in": "no: it takes BYPASS",
+   "Way out": "a sound above −18 dB, or any button",
+   "Tag": "code"
+  },
+  {
+   "ID": "X3",
+   "Trap": "`power.*`",
+   "Why": "these run before MIDI is read. On an error the diagnostics wait for STORE",
+   "Can a script get in": "no: buttons held at power-on",
+   "Way out": "wait; STORE after an error",
+   "Tag": "code"
+  },
+  {
+   "ID": "X4",
+   "Trap": "MIDI PROGRAM CHANGE at OFF, or another channel",
+   "Why": "program changes stop working",
+   "Can a script get in": "yes: section `05` pages `00` and `01`",
+   "Way out": "set them back by SysEx, which has no channel",
+   "Tag": "code"
+  },
+  {
+   "ID": "X5",
+   "Trap": "command 04 sent",
+   "Why": "the effect is unpredictable",
+   "Can a script get in": "yes",
+   "Way out": "load a program: program change or N4",
+   "Tag": "code"
+  }
+ ]
+}

@@ -1,0 +1,936 @@
+{
+ "device": "tb-303",
+ "home": [
+  "stopped.pattern-play"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "MODE",
+   "What it does": "from the top: TRACK WRITE, TRACK PLAY, PATTERN PLAY, PATTERN WRITE",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C2",
+   "Control": "TRACK / PATT. GROUP",
+   "What it does": "seven positions: track 1–7, or pattern group I (1, 2), II (3, 4), III (5, 6), IV (7)",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C3",
+   "Control": "RUN/STOP",
+   "What it does": "runs and stops. Its LED also warns of weak batteries, by flashing",
+   "Remote": "SYNC pin 1: high = run, low = stop",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C4",
+   "Control": "TEMPO",
+   "What it does": "speed; no effect on the state",
+   "Remote": "SYNC pin 3, the clock",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C5",
+   "Control": "FUNCTION",
+   "What it does": "BAR: back to NORMAL MODE; held: step count and triplets (PATTERN WRITE) or the bar number (TRACK)",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C6",
+   "Control": "PITCH MODE",
+   "What it does": "PATTERN WRITE, stopped: note entry. Elsewhere, held: transpose",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C7",
+   "Control": "TIME MODE",
+   "What it does": "PATTERN WRITE, stopped: entry of notes, ties and rests",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C8",
+   "Control": "1–8",
+   "What it does": "patterns 1–8, digits, or the notes C D E F G A B C",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C9",
+   "Control": "DEL, INS and the other black keys",
+   "What it does": "C#, D#, F#, G#, A#; DEL and INS with FUNCTION held",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C10",
+   "Control": "DOWN",
+   "What it does": "TRANSPOSE DOWN, note (●), STEP, digit 9",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C11",
+   "Control": "UP",
+   "What it does": "TRANSPOSE UP, tie (○), triplet, digit 0",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C12",
+   "Control": "ACCENT",
+   "What it does": "accent, rest (–), pattern section A, 100",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C13",
+   "Control": "SLIDE",
+   "What it does": "slide, pattern section B, 200",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C14",
+   "Control": "CLEAR",
+   "What it does": "PATTERN CLEAR, BAR RESET, D.C.: erases, returns to bar 1, starts tapped timing, or marks the last bar",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C15",
+   "Control": "BACK",
+   "What it does": "one note back; marks a track's repeat point (the segno sign)",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C16",
+   "Control": "TAP",
+   "What it does": "WRITE/NEXT, D.S.: next note or step, writes a track bar, taps timing, jumps to the repeat point",
+   "Remote": "SYNC pin 4",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "stopped.pattern-play": {
+   "ID": "S1",
+   "State": "`stopped.pattern-play`",
+   "You see": "the chosen pattern's LED (1–8) flashes, ACCENT (A) or SLIDE (B) is lit, RUN is dark. In a run of patterns the first flashes and the others are lit. After power-on: 1 and A",
+   "Path": "(home)",
+   "Set here": "group, pattern, section, a run of patterns",
+   "Tag": "documented; code; emulated (MAME 0.289: 1 and A)"
+  },
+  "stopped.pattern-write": {
+   "ID": "S2",
+   "State": "`stopped.pattern-write`",
+   "You see": "as `stopped.pattern-play`; only the MODE knob tells them apart",
+   "Path": "MODE=PATTERN WRITE",
+   "Set here": "which pattern is written; erasing; step count, triplets",
+   "Tag": "documented; code; emulated (MAME 0.289)"
+  },
+  "stopped.track-play": {
+   "ID": "S3",
+   "State": "`stopped.track-play`",
+   "You see": "the pattern of the track's current bar flashes, with its A or B",
+   "Path": "MODE=TRACK PLAY",
+   "Set here": "track; the bar to start from",
+   "Tag": "documented; code; emulated (MAME 0.289)"
+  },
+  "stopped.track-write": {
+   "ID": "S4",
+   "State": "`stopped.track-write`",
+   "You see": "as `stopped.track-play`; only the MODE knob tells them apart. **1–8 do nothing while stopped**",
+   "Path": "MODE=TRACK WRITE",
+   "Set here": "track; bar; delete or insert a bar",
+   "Tag": "documented; code; emulated (MAME 0.289: 1–8)"
+  },
+  "running.pattern-play": {
+   "ID": "S5",
+   "State": "`running.pattern-play`",
+   "You see": "RUN lit; the playing pattern flashes; the others of a run are lit",
+   "Path": "RUN/STOP",
+   "Set here": "the next pattern or run; transpose",
+   "Tag": "documented"
+  },
+  "running.pattern-write": {
+   "ID": "S6",
+   "State": "`running.pattern-write`",
+   "You see": "as `running.pattern-play`, but **buttons other than CLEAR and RUN/STOP do nothing**",
+   "Path": "MODE=PATTERN WRITE, RUN/STOP",
+   "Set here": "nothing until CLEAR; a TAP is remembered (H6)",
+   "Tag": "documented; code; emulated (MAME 0.289: other buttons)"
+  },
+  "running.track-play": {
+   "ID": "S7",
+   "State": "`running.track-play`",
+   "You see": "RUN lit; the bar's pattern flashes and changes as the track goes on",
+   "Path": "MODE=TRACK PLAY, RUN/STOP",
+   "Set here": "the next track; a jump to the repeat point",
+   "Tag": "documented"
+  },
+  "running.track-write": {
+   "ID": "S8",
+   "State": "`running.track-write`",
+   "You see": "RUN lit; the bar's pattern flashes. **The track stays on one bar**, repeating its pattern, until TAP",
+   "Path": "MODE=TRACK WRITE, RUN/STOP",
+   "Set here": "pattern and transpose for this bar; the last bar; the repeat point",
+   "Tag": "documented"
+  },
+  "running.tap-write": {
+   "ID": "S9",
+   "State": "`running.tap-write`",
+   "You see": "LEDs as `running.pattern-write`; a metronome in place of the pattern, in eighth notes (quarter notes in triplets), the first one lower",
+   "Path": "MODE=PATTERN WRITE, RUN/STOP, CLEAR",
+   "Set here": "the timing, by tapping TAP; with any of 1–8 held, the notes are sustained",
+   "Tag": "documented"
+  },
+  "write.pitch": {
+   "ID": "S10",
+   "State": "`write.pitch`",
+   "You see": "PITCH MODE lit, NORMAL MODE dark, all others dark until a key or TAP is pressed: then that note's key. With TAP held, also DOWN, UP, ACCENT and SLIDE as stored",
+   "Path": "MODE=PATTERN WRITE, PITCH MODE",
+   "Set here": "up to 16 notes, octave, accent, slide",
+   "Tag": "documented; code; emulated (MAME 0.289)"
+  },
+  "write.time": {
+   "ID": "S11",
+   "State": "`write.time`",
+   "You see": "TIME MODE lit, NORMAL MODE dark; no sound. While pressed, DOWN, UP or ACCENT shows the step as note, tie or rest",
+   "Path": "MODE=PATTERN WRITE, TIME MODE",
+   "Set here": "note, tie or rest, step by step",
+   "Tag": "documented"
+  },
+  "held.transpose": {
+   "ID": "S12",
+   "State": "`held.transpose`",
+   "You see": "PITCH MODE lit, NORMAL MODE dark, and one key: the transpose now set; the lower C = none",
+   "Path": "hold PITCH MODE",
+   "Set here": "transpose, 0–12 semitones up",
+   "Tag": "documented"
+  },
+  "held.bar-number": {
+   "ID": "S13",
+   "State": "`held.bar-number`",
+   "You see": "NORMAL MODE dark; the bar's number: hundreds (ACCENT = 100, SLIDE = 200) and tens lit, units flashing; 9 = DOWN, 0 = UP. Two equal digits share an LED that lights and flashes by turns",
+   "Path": "MODE=TRACK PLAY, hold FUNCTION",
+   "Set here": "the bar, by digits",
+   "Tag": "documented"
+  },
+  "held.function": {
+   "ID": "S14",
+   "State": "`held.function`",
+   "You see": "NORMAL MODE dark; the pattern's LED stops flashing, lit or dark; UP lit if the pattern is in triplets, DOWN once a step count has been started",
+   "Path": "MODE=PATTERN WRITE, hold FUNCTION",
+   "Set here": "step count, triplets",
+   "Tag": "documented (DOWN, UP); code; emulated (MAME 0.289)"
+  },
+  "service.memory-loader": {
+   "ID": "S15",
+   "State": "`service.memory-loader`",
+   "You see": "not known",
+   "Path": "unknown",
+   "Set here": "nothing; fills the memory from outside and ends by itself, see [boot-and-firmware.md](boot-and-firmware.md)",
+   "Tag": "code"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power-on",
+   "to": "stopped.pattern-play",
+   "when": "with MODE there; at another position, that mode stopped. Pattern 1, A, bar 1. No key held at power-on does anything",
+   "remote": "none",
+   "tag": "documented; code; emulated (MAME 0.289)"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "stopped.*"
+   ],
+   "do": "MODE=PATTERN PLAY",
+   "to": "stopped.pattern-play",
+   "when": "coming from a TRACK position, the bar's pattern is now the chosen one",
+   "remote": "none",
+   "tag": "documented; code; emulated (MAME 0.289: the choice)"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "stopped.*"
+   ],
+   "do": "MODE=PATTERN WRITE",
+   "to": "stopped.pattern-write",
+   "when": "coming from a TRACK position, the bar's pattern is now the chosen one",
+   "remote": "none",
+   "tag": "documented; code; emulated (MAME 0.289: the choice)"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "stopped.*"
+   ],
+   "do": "MODE=TRACK PLAY",
+   "to": "stopped.track-play",
+   "when": "at the bar it was on",
+   "remote": "none",
+   "tag": "documented; code; emulated (MAME 0.289: the bar)"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "stopped.*"
+   ],
+   "do": "MODE=TRACK WRITE",
+   "to": "stopped.track-write",
+   "when": "at the bar it was on",
+   "remote": "none",
+   "tag": "documented; code; emulated (MAME 0.289: the bar)"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "write.*"
+   ],
+   "do": "MODE=any other",
+   "to": "same",
+   "when": "not looked at until you leave by FUNCTION; then you are in the mode the knob points to. The edit is still stored in the right pattern",
+   "remote": "none",
+   "tag": "code; emulated (MAME 0.289)"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "stopped.*"
+   ],
+   "do": "RUN/STOP",
+   "to": "running.=",
+   "when": "a pattern starts at its first step, a track at its current bar. Nothing is written by starting",
+   "remote": "SYNC pin 1 high, then a clock on pin 3",
+   "tag": "documented; code; emulated (MAME 0.289)"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "write.*"
+   ],
+   "do": "RUN/STOP",
+   "to": "same",
+   "when": "RUN lights, nothing plays, entry goes on; the pattern starts when you leave by FUNCTION",
+   "remote": "SYNC pin 1, with the same effect",
+   "tag": "code; emulated (MAME 0.289)"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "running.pattern-play",
+    "running.pattern-write",
+    "running.track-play",
+    "running.track-write"
+   ],
+   "do": "RUN/STOP",
+   "to": "stopped.=",
+   "when": "with MODE where it was; else the mode it points to. At once. Clears the transpose, and a pattern chosen in TRACK WRITE but not written",
+   "remote": "SYNC pin 1 low",
+   "tag": "documented; code; emulated (MAME 0.289: what is cleared)"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "running.tap-write"
+   ],
+   "do": "RUN/STOP",
+   "to": "stopped.pattern-write",
+   "when": "the steps not yet passed keep their old timing",
+   "remote": "SYNC pin 1 low",
+   "tag": "code; emulated (MAME 0.289)"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "running.pattern-play"
+   ],
+   "do": "MODE=PATTERN WRITE",
+   "to": "same",
+   "when": "goes on as PATTERN PLAY, and CLEAR does nothing, until a stop and start. The manual says not to turn MODE while running",
+   "remote": "none",
+   "tag": "code; emulated (MAME 0.289)"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "running.pattern-play",
+    "running.pattern-write"
+   ],
+   "do": "MODE=TRACK PLAY",
+   "to": "running.track-play",
+   "when": "when the pattern ends; with the bar **after** the one last current. After a start in PATTERN WRITE, see H4",
+   "remote": "none",
+   "tag": "code; emulated (MAME 0.289)"
+  },
+  {
+   "id": "M16",
+   "from": [
+    "running.pattern-play",
+    "running.pattern-write"
+   ],
+   "do": "MODE=TRACK WRITE",
+   "to": "running.track-write",
+   "when": "at once, at the track's last current bar, still playing the pattern. **Nothing is written by the turn**, but a TAP pressed since the last start is, now. After a start in PATTERN WRITE, see H4",
+   "remote": "none",
+   "tag": "code; emulated (MAME 0.289)"
+  },
+  {
+   "id": "M17",
+   "from": [
+    "running.pattern-write"
+   ],
+   "do": "MODE=PATTERN PLAY",
+   "to": "same",
+   "when": "goes on as PATTERN WRITE: CLEAR still rests out the pattern (H4)",
+   "remote": "none",
+   "tag": "code; emulated (MAME 0.289)"
+  },
+  {
+   "id": "M18",
+   "from": [
+    "running.track-play"
+   ],
+   "do": "MODE=TRACK WRITE",
+   "to": "running.track-write",
+   "when": "at once; stays on the bar it has reached",
+   "remote": "none",
+   "tag": "code; emulated (MAME 0.289)"
+  },
+  {
+   "id": "M19",
+   "from": [
+    "running.track-write"
+   ],
+   "do": "MODE=TRACK PLAY",
+   "to": "running.track-play",
+   "when": "at once; goes on from that bar",
+   "remote": "none",
+   "tag": "code; emulated (MAME 0.289)"
+  },
+  {
+   "id": "M20",
+   "from": [
+    "running.track-play",
+    "running.track-write"
+   ],
+   "do": "MODE=PATTERN PLAY",
+   "to": "running.pattern-play",
+   "when": "at once; the bar's pattern repeats",
+   "remote": "none",
+   "tag": "code; emulated (MAME 0.289)"
+  },
+  {
+   "id": "M21",
+   "from": [
+    "running.track-play",
+    "running.track-write"
+   ],
+   "do": "MODE=PATTERN WRITE",
+   "to": "running.pattern-play",
+   "when": "the same: it acts as PATTERN PLAY until a stop and start",
+   "remote": "none",
+   "tag": "code; emulated (MAME 0.289)"
+  },
+  {
+   "id": "M22",
+   "from": [
+    "running.tap-write"
+   ],
+   "do": "MODE=any other",
+   "to": "same",
+   "when": "the metronome goes on and still rests out the pattern. **At TRACK WRITE** a TAP writes either a note or the current track bar, depending on the moment; CLEAR also sets the last bar and BACK the repeat point. Press RUN/STOP first",
+   "remote": "none",
+   "tag": "code; emulated (MAME 0.289)"
+  },
+  {
+   "id": "M23",
+   "from": [
+    "stopped.pattern-play",
+    "stopped.pattern-write",
+    "running.pattern-play",
+    "running.track-write"
+   ],
+   "do": "1–8",
+   "to": "same",
+   "when": "chooses the pattern; running: from the next measure, or when the whole run of patterns has played. Clears the transpose, so choose first, then transpose",
+   "remote": "none",
+   "tag": "documented; code; emulated (MAME 0.289: TRACK WRITE's order)"
+  },
+  {
+   "id": "M24",
+   "from": [
+    "stopped.pattern-play",
+    "stopped.pattern-write",
+    "running.pattern-play",
+    "running.track-write"
+   ],
+   "do": "ACCENT or SLIDE",
+   "to": "same",
+   "when": "section A or B; keeps a run and the transpose",
+   "remote": "none",
+   "tag": "documented; code; emulated (MAME 0.289: what it keeps)"
+  },
+  {
+   "id": "M25",
+   "from": [
+    "stopped.pattern-play",
+    "stopped.pattern-write",
+    "running.pattern-play",
+    "running.track-write"
+   ],
+   "do": "hold 1–8, press another",
+   "to": "same",
+   "when": "a run: both and all between, lowest first, if both are in 1–4 or both in 5–8; otherwise one is chosen",
+   "remote": "none",
+   "tag": "documented; code; emulated (MAME 0.289: PATTERN WRITE)"
+  },
+  {
+   "id": "M26",
+   "from": [
+    "stopped.*",
+    "running.*"
+   ],
+   "do": "TRACK/PATT. GROUP",
+   "to": "same",
+   "when": "see C34. The manual says the group can't be changed while playing; in the program it changes when the pattern ends",
+   "remote": "none",
+   "tag": "documented; code; emulated (MAME 0.289); documented and code disagree"
+  },
+  {
+   "id": "M27",
+   "from": [
+    "stopped.pattern-write"
+   ],
+   "do": "hold 1–8, press CLEAR",
+   "to": "same",
+   "when": "**erases** the pattern: 16 rests, straight steps. Either may go down first",
+   "remote": "none",
+   "tag": "documented; code; emulated (MAME 0.289: the order)"
+  },
+  {
+   "id": "M28",
+   "from": [
+    "stopped.pattern-write"
+   ],
+   "do": "FUNCTION+DOWN",
+   "to": "same",
+   "when": "the step count = the number of presses, 1–16, after which it starts again at 1. In triplets 1–15: the 16th press turns the pattern back to 16 straight steps. **Each press makes its step a rest** (H2)",
+   "remote": "none",
+   "tag": "documented; code; emulated (MAME 0.289: the rests, the 17th)"
+  },
+  {
+   "id": "M29",
+   "from": [
+    "stopped.pattern-write"
+   ],
+   "do": "FUNCTION+UP",
+   "to": "same",
+   "when": "triplets, 12 steps, or fewer if a shorter count was set before. Must come before DOWN while FUNCTION is held. Back to straight: erase the pattern, or press DOWN 16 times",
+   "remote": "none",
+   "tag": "documented; code; emulated (MAME 0.289: shorter, the order)"
+  },
+  {
+   "id": "M30",
+   "from": [
+    "running.pattern-write"
+   ],
+   "do": "CLEAR",
+   "to": "running.tap-write",
+   "when": "**turns each step into a rest as it goes by** (H3)",
+   "remote": "none",
+   "tag": "documented; code; emulated (MAME 0.289: step by step)"
+  },
+  {
+   "id": "M31",
+   "from": [
+    "running.tap-write"
+   ],
+   "do": "TAP",
+   "to": "same",
+   "when": "a note at this step, its pitch the next in the list; held, or with 1–8 held: sustained. At the end of the measure it goes back to `running.pattern-write` by itself; with no TAP the metronome goes on",
+   "remote": "SYNC pin 4",
+   "tag": "documented; code; emulated (MAME 0.289)"
+  },
+  {
+   "id": "M32",
+   "from": [
+    "stopped.pattern-write",
+    "write.time"
+   ],
+   "do": "PITCH MODE",
+   "to": "write.pitch",
+   "when": "at the first note. Stopped only",
+   "remote": "none",
+   "tag": "documented; code; emulated (MAME 0.289)"
+  },
+  {
+   "id": "M33",
+   "from": [
+    "write.pitch"
+   ],
+   "do": "PITCH MODE",
+   "to": "same",
+   "when": "back to the first note",
+   "remote": "none",
+   "tag": "documented; code; emulated (MAME 0.289)"
+  },
+  {
+   "id": "M34",
+   "from": [
+    "stopped.pattern-write",
+    "write.pitch"
+   ],
+   "do": "TIME MODE",
+   "to": "write.time",
+   "when": "at step 1. Stopped only",
+   "remote": "none",
+   "tag": "documented; code; emulated (MAME 0.289)"
+  },
+  {
+   "id": "M35",
+   "from": [
+    "write.time"
+   ],
+   "do": "TIME MODE",
+   "to": "same",
+   "when": "back to step 1",
+   "remote": "none",
+   "tag": "documented; code; emulated (MAME 0.289)"
+  },
+  {
+   "id": "M36",
+   "from": [
+    "write.*"
+   ],
+   "do": "FUNCTION",
+   "to": "stopped.pattern-write",
+   "when": "stores the edit, in under 0.1 s, also when only part was entered. CLEAR does the same, **but not with 1–8 held** (H1)",
+   "remote": "none",
+   "tag": "documented; code; emulated (MAME 0.289: CLEAR, the time)"
+  },
+  {
+   "id": "M37",
+   "from": [
+    "write.pitch"
+   ],
+   "do": "1–8 or a black key",
+   "to": "same",
+   "when": "stores the note **without accent and slide** and moves on; with DOWN or UP held, an octave lower or higher",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M38",
+   "from": [
+    "write.pitch"
+   ],
+   "do": "TAP",
+   "to": "same",
+   "when": "sounds the next note. While held: ACCENT, SLIDE, DOWN and UP switch on and off for that note. Past the last note, leftovers sound",
+   "remote": "SYNC pin 4",
+   "tag": "documented; code; emulated (MAME 0.289: DOWN, UP)"
+  },
+  {
+   "id": "M39",
+   "from": [
+    "write.pitch"
+   ],
+   "do": "BACK",
+   "to": "same",
+   "when": "one note back, **once only** after each key or TAP",
+   "remote": "none",
+   "tag": "documented; code; emulated (MAME 0.289: once)"
+  },
+  {
+   "id": "M40",
+   "from": [
+    "write.time"
+   ],
+   "do": "DOWN, UP or ACCENT",
+   "to": "same",
+   "when": "note, tie or rest, then the next step; after the last one `stopped.pattern-write`. No effect once TAP has been used: press TIME MODE again",
+   "remote": "none",
+   "tag": "documented; code; emulated (MAME 0.289: after TAP)"
+  },
+  {
+   "id": "M41",
+   "from": [
+    "write.time"
+   ],
+   "do": "TAP",
+   "to": "same",
+   "when": "shows the next step, changes nothing; after the last one `stopped.pattern-write`. No effect once a step has been entered",
+   "remote": "SYNC pin 4",
+   "tag": "documented; code; emulated (MAME 0.289: after an entry)"
+  },
+  {
+   "id": "M42",
+   "from": [
+    "stopped.pattern-play",
+    "running.pattern-play",
+    "stopped.track-play",
+    "running.track-play",
+    "stopped.track-write",
+    "running.track-write"
+   ],
+   "do": "hold PITCH MODE",
+   "to": "held.transpose",
+   "when": "release to return. In the two TRACK PLAY states and `stopped.track-write` it only shows the bar's transpose",
+   "remote": "none",
+   "tag": "documented (PATTERN PLAY, TRACK WRITE); code; emulated (MAME 0.289)"
+  },
+  {
+   "id": "M43",
+   "from": [
+    "held.transpose"
+   ],
+   "do": "NOTE KEY",
+   "to": "same",
+   "when": "any of the 13 keys; playing: from the next measure, or after the whole run of patterns. In TRACK WRITE stored with TAP. In PATTERN PLAY gone at STOP. The manual shows it for PATTERN PLAY, then says it can't be done there",
+   "remote": "none",
+   "tag": "documented; code; emulated (MAME 0.289: what keeps it)"
+  },
+  {
+   "id": "M44",
+   "from": [
+    "stopped.pattern-play"
+   ],
+   "do": "TAP",
+   "to": "same",
+   "when": "a tuning note: the transpose key, an octave up. With `held.transpose` at 6 it is A, 220 Hz. Pressed while playing, it sounds after STOP",
+   "remote": "SYNC pin 4",
+   "tag": "documented; code; emulated (MAME 0.289: after STOP)"
+  },
+  {
+   "id": "M45",
+   "from": [
+    "stopped.track-play",
+    "stopped.track-write"
+   ],
+   "do": "TAP",
+   "to": "same",
+   "when": "the next bar; nothing is written",
+   "remote": "SYNC pin 4",
+   "tag": "code; emulated (MAME 0.289)"
+  },
+  {
+   "id": "M46",
+   "from": [
+    "running.track-write"
+   ],
+   "do": "TAP",
+   "to": "same",
+   "when": "**writes** the pattern now playing, and its transpose, over this bar, at once, and goes on to the next when the pattern ends (H6)",
+   "remote": "SYNC pin 4",
+   "tag": "documented; code; emulated (MAME 0.289: at once)"
+  },
+  {
+   "id": "M47",
+   "from": [
+    "running.track-write"
+   ],
+   "do": "CLEAR",
+   "to": "same",
+   "when": "**makes this the last bar** (D.C.), at once; the manual follows it with TAP, which only writes the bar (H4)",
+   "remote": "none",
+   "tag": "documented; code; emulated (MAME 0.289: at once)"
+  },
+  {
+   "id": "M48",
+   "from": [
+    "running.track-write"
+   ],
+   "do": "BACK",
+   "to": "same",
+   "when": "marks this bar as the repeat point, at once",
+   "remote": "none",
+   "tag": "documented; code; emulated (MAME 0.289: at once)"
+  },
+  {
+   "id": "M49",
+   "from": [
+    "running.track-play"
+   ],
+   "do": "TAP",
+   "to": "same",
+   "when": "D.S.: after this bar, jumps to the repeat point. Don't use it after turning the track knob: the repeat point isn't read properly then. Stopping before the bar ends moves one bar on instead",
+   "remote": "SYNC pin 4",
+   "tag": "documented; code; emulated (MAME 0.289: stopping)"
+  },
+  {
+   "id": "M50",
+   "from": [
+    "stopped.track-play",
+    "stopped.track-write"
+   ],
+   "do": "CLEAR",
+   "to": "same",
+   "when": "back to bar 1",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M51",
+   "from": [
+    "stopped.track-play",
+    "stopped.track-write",
+    "running.track-play",
+    "running.track-write"
+   ],
+   "do": "hold FUNCTION",
+   "to": "held.bar-number",
+   "when": "release to return; the pattern of the chosen bar then flashes. Running: shows only, digits are ignored",
+   "remote": "none",
+   "tag": "documented; code; emulated (MAME 0.289: ignored)"
+  },
+  {
+   "id": "M52",
+   "from": [
+    "held.bar-number"
+   ],
+   "do": "1–8, DOWN, UP, ACCENT or SLIDE",
+   "to": "same",
+   "when": "stopped: types the bar, largest digit first. After two digits (not counting 100 or 200) more are ignored; let go of FUNCTION to start again",
+   "remote": "none",
+   "tag": "documented; code; emulated (MAME 0.289: two digits)"
+  },
+  {
+   "id": "M53",
+   "from": [
+    "held.bar-number"
+   ],
+   "do": "CLEAR",
+   "to": "same",
+   "when": "stopped, while held: the number of the last bar. **In `running.track-write` it sets the last bar** (H4)",
+   "remote": "none",
+   "tag": "documented (stopped); code; emulated (MAME 0.289: running)"
+  },
+  {
+   "id": "M54",
+   "from": [
+    "held.bar-number"
+   ],
+   "do": "BACK",
+   "to": "same",
+   "when": "stopped, while held: the repeat point. **In `running.track-write` it sets it** (H4)",
+   "remote": "none",
+   "tag": "documented (stopped); code; emulated (MAME 0.289: running)"
+  },
+  {
+   "id": "M55",
+   "from": [
+    "held.bar-number"
+   ],
+   "do": "DEL",
+   "to": "same",
+   "when": "`stopped.track-write` only: **deletes** this bar; the later ones move up, the last-bar mark too, the repeat point not (H5)",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M56",
+   "from": [
+    "held.bar-number"
+   ],
+   "do": "INS",
+   "to": "same",
+   "when": "`stopped.track-write` only: a new bar here, pattern 1A without transpose; the later ones move back, the last-bar mark too, the repeat point not (H5)",
+   "remote": "none",
+   "tag": "documented; code; emulated (MAME 0.289: 1A)"
+  },
+  {
+   "id": "M57",
+   "from": [
+    "stopped.pattern-write"
+   ],
+   "do": "hold FUNCTION",
+   "to": "held.function",
+   "when": "release to return",
+   "remote": "none",
+   "tag": "documented; code; emulated (MAME 0.289)"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "H1",
+   "Where": "M27",
+   "What happens": "erases at once, in about a quarter of a second, with no question. **CLEAR with any of 1–8 also held erases the pattern being edited in TIME MODE, in PITCH MODE if CLEAR goes down first, and with FUNCTION held** (there it isn't the one pressed)",
+   "Tag": "documented; code; emulated (MAME 0.289)"
+  },
+  {
+   "ID": "H2",
+   "Where": "M28",
+   "What happens": "setting the step count writes a rest into every counted step, so the pattern is silent until its timing is entered again; the manual sets the count first. **FUNCTION kept down after leaving PITCH or TIME MODE counts too.** Choosing another pattern in between loses the pitches too (H7)",
+   "Tag": "code; emulated (MAME 0.289)"
+  },
+  {
+   "ID": "H3",
+   "Where": "M30",
+   "What happens": "the timing is lost as the steps go by; RUN/STOP saves the steps not yet reached. The pitches last until another pattern is chosen (H7)",
+   "Tag": "documented; code; emulated (MAME 0.289)"
+  },
+  {
+   "ID": "H4",
+   "Where": "M47, M48, M53, M54",
+   "What happens": "looking up the last bar or the repeat point **while TRACK WRITE runs moves it to the bar playing**: stop first. And after a start in PATTERN WRITE, CLEAR rests out the pattern playing **wherever MODE has been turned to since**, until STOP; at TRACK WRITE it does both",
+   "Tag": "code; emulated (MAME 0.289)"
+  },
+  {
+   "ID": "H5",
+   "Where": "M55, M56",
+   "What happens": "at or past the last bar, DEL doesn't stop at the end: it shifts a stretch of this track and up to three after it by a bar, **including this track's bars before the one deleted**, and bar 1 is lost; INS past the last bar does the same the other way. On track 7 the whole track is scrambled. INS in a full 64-bar track overwrites bar 1 of the next track. The bar number stays when the track is changed, so it can already be past the end: press CLEAR or type the bar first",
+   "Tag": "documented (the warning); code; emulated (MAME 0.289)"
+  },
+  {
+   "ID": "H6",
+   "Where": "M46",
+   "What happens": "overwrites the bar at once, also from SYNC pin 4. Past the last bar it goes on writing, and after bar 64 into the next track. At the limit (256 bars from tracks 1–4, 192 from 5, 128 from 6, 64 from 7) it goes back and overwrites the first bars. A TAP pressed while a PATTERN position was running is kept, and writes as soon as MODE reaches TRACK WRITE",
+   "Tag": "documented (the next track); code; emulated (MAME 0.289)"
+  },
+  {
+   "ID": "H7",
+   "Where": "Pitches without timing",
+   "What happens": "the pitch list is a work area shared by all patterns: a pattern stores a pitch only for steps that hold a note. Enter the timing before choosing another pattern, before switching off, and before a visit to a TRACK position, or the pitches are lost. An empty pattern takes over leftover pitches from the one chosen before it",
+   "Tag": "code; emulated (MAME 0.289)"
+  },
+  {
+   "ID": "H8",
+   "Where": "A run of patterns in PATTERN WRITE",
+   "What happens": "PITCH MODE and TIME MODE treat the run as one pattern of up to 48 steps: adding or removing a note moves the pitches **in all the patterns after it**. Choose one pattern before editing",
+   "Tag": "code; emulated (MAME 0.289)"
+  },
+  {
+   "ID": "H9",
+   "Where": "A tie straight after a rest",
+   "What happens": "turns that rest into a note; a tie on step 1 is stored as a note",
+   "Tag": "code; emulated (MAME 0.289)"
+  },
+  {
+   "ID": "H10",
+   "Where": "`service.memory-loader`",
+   "What happens": "overwrites patterns and tracks from outside, one nibble per pulse; after 4096 pulses the unit starts normally. It starts only if SYNC pin 2, normally ground, is high at power-on",
+   "Tag": "code; documented (the pin)"
+  },
+  {
+   "ID": "H11",
+   "Where": "Batteries",
+   "What happens": "they keep the memory, also when an AC adaptor is used. Change them within one minute",
+   "Tag": "documented"
+  }
+ ],
+ "traps": []
+}

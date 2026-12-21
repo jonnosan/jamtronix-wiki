@@ -1,0 +1,1064 @@
+{
+ "device": "vf-1",
+ "home": [
+  "play"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "POWER (push the INPUT knob)",
+   "What it does": "on and off",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C2",
+   "Control": "INPUT L, INPUT R (the concentric knob, turned)",
+   "What it does": "analogue input levels; not stored",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C3",
+   "Control": "UTILITY",
+   "What it does": "opens the row of utility icons from Play mode; from inside a utility function, back to Play mode",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C4",
+   "Control": "WRITE",
+   "What it does": "opens the copy / write screen; pressed there, writes. On the PC MAP page, stores the map",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C5",
+   "Control": "EXIT",
+   "What it does": "back one level; a cancel",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C6",
+   "Control": "CATEGORY",
+   "What it does": "opens Category Search. Held while turning NUMBER/VALUE: fast. Held with WRITE on an effect page: Effect Copy",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C7",
+   "Control": "PARAMETER ◄, PARAMETER ►",
+   "What it does": "the next or previous field and page. **SKIP**: hold the one for the way you want and press the other, to jump to the first parameter of the next or previous effect",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C8",
+   "Control": "NUMBER/VALUE (turned)",
+   "What it does": "in Play mode the patch (order PA → PB → UA → UB → PA); elsewhere the value or choice under the cursor",
+   "Remote": "a program change, in Play mode only (M8)",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C9",
+   "Control": "EFFECTS/ENTER (the knob, pushed)",
+   "What it does": "in Play mode EFFECTS on or off; elsewhere ENTER; on the algorithm display and effect pages it switches the chosen effect on or off",
+   "Remote": "a CC, through an Assign with target Effects On/Off (M10)",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C10",
+   "Control": "CTL 1, CTL 2 (footswitches on the pedal jack)",
+   "What it does": "what SYSTEM page 3 says: EFFECTS ON/OFF, TUNER, NUMBER DOWN, NUMBER UP or ASSIGNABLE",
+   "Remote": "the same functions by CC through an Assign, where one exists",
+   "Tag": "documented; inferred (remote)"
+  },
+  {
+   "ID": "C11",
+   "Control": "EXP PEDAL",
+   "What it does": "a source for the Assigns (foot volume in many presets)",
+   "Remote": "a CC through an Assign",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "play": {
+   "ID": "S1",
+   "State": "`play`",
+   "You see": "the bank and number (PA, PB, UA, UB; underlined when edited and not stored), the patch name, the algorithm name, the category icon, `EFFECTS: On` or `OFF`, `CATEGORY: OFF`",
+   "Path": "(home)",
+   "Set here": "the patch (turn); EFFECTS on or off (push). Patch changes from the panel, the footswitches and MIDI work only here",
+   "Tag": "documented"
+  },
+  "play-category": {
+   "ID": "S2",
+   "State": "`play-category`",
+   "You see": "as `play`, with `CATEGORY: On` and the category's icon",
+   "Path": "CATEGORY, EFFECTS/ENTER, EFFECTS/ENTER",
+   "Set here": "turning steps only through that category's patches",
+   "Tag": "documented"
+  },
+  "version": {
+   "ID": "S3",
+   "State": "`version`",
+   "You see": "`VF-1 Ver x.xx`",
+   "Path": "power-on: EFFECTS/ENTER",
+   "Set here": "nothing; about five seconds",
+   "Tag": "documented"
+  },
+  "flash.update": {
+   "ID": "S4",
+   "State": "`flash.update`",
+   "You see": "`Flash Update`",
+   "Path": "power-on: WRITE+PARAMETER ◄",
+   "Set here": "nothing: it waits for the update files on MIDI IN",
+   "Tag": "documented"
+  },
+  "flash.receiving": {
+   "ID": "S5",
+   "State": "`flash.receiving`",
+   "You see": "a digit for each piece (`1` … `E`) and longer numbers; the MIDI indicator flickers",
+   "Path": "power-on: WRITE+PARAMETER ◄, send the first update file",
+   "Set here": "nothing",
+   "Tag": "documented (Roland Germany's readme); reported"
+  },
+  "flash.done": {
+   "ID": "S6",
+   "State": "`flash.done`",
+   "You see": "`NOW initializing! TURN OFF, After 40 seconds.`",
+   "Path": "power-on: WRITE+PARAMETER ◄, send the first update file, send the other update files",
+   "Set here": "nothing: wait 40 s and switch off",
+   "Tag": "documented"
+  },
+  "category.list": {
+   "ID": "S7",
+   "State": "`category.list`",
+   "You see": "eighteen categories on three screens of six, a marker at the right edge",
+   "Path": "CATEGORY",
+   "Set here": "the category: E.GUITAR, A.GUITAR, BASS, KEYBOARD, VOCAL, GROOVE, REVERB, RSS, STUDIO, MASTER, OTHERS1–3, ALL, PRESET-A, PRESET-B, USER-A, USER-B; PARAMETER changes the screen",
+   "Tag": "documented"
+  },
+  "category.patches": {
+   "ID": "S8",
+   "State": "`category.patches`",
+   "You see": "the patches of that category, with `SELECT: PUSH(ENT)`",
+   "Path": "CATEGORY, EFFECTS/ENTER",
+   "Set here": "the patch",
+   "Tag": "documented"
+  },
+  "edit.assign-1": {
+   "ID": "S9",
+   "State": "`edit.assign-1`",
+   "You see": "Assign 1 on four screens: on/off and TARGET; TARGET MIN and MAX; SOURCE TYPE and MODE; SOURCE MIN and MAX",
+   "Path": "PARAMETER ►, PARAMETER ◄ to page",
+   "Set here": "target (per algorithm), its range, source (EXP pedal, CONTROL 1/2, MIDI CC 1–31 and 64–95), mode (NORMAL, TOGGLE; NRM(TAP) from 1.12), source range. A push on any field switches the Assign on or off",
+   "Tag": "documented; reported (NRM(TAP))"
+  },
+  "edit.assign-2": {
+   "ID": "S10",
+   "State": "`edit.assign-2`",
+   "You see": "Assign 2, the same four screens",
+   "Path": "PARAMETER ►, PARAMETER ◄ to page",
+   "Set here": "as S9",
+   "Tag": "documented"
+  },
+  "edit.assign-3": {
+   "ID": "S11",
+   "State": "`edit.assign-3`",
+   "You see": "Assign 3",
+   "Path": "PARAMETER ►, PARAMETER ◄ to page",
+   "Set here": "as S9",
+   "Tag": "documented"
+  },
+  "edit.assign-4": {
+   "ID": "S12",
+   "State": "`edit.assign-4`",
+   "You see": "Assign 4",
+   "Path": "PARAMETER ►, PARAMETER ◄ to page",
+   "Set here": "as S9",
+   "Tag": "documented"
+  },
+  "edit.category": {
+   "ID": "S13",
+   "State": "`edit.category`",
+   "You see": "the patch's category",
+   "Path": "PARAMETER ►, PARAMETER ◄ x2",
+   "Set here": "E.GUITAR … OTHERS3 (not ALL, the bank groups or the presets)",
+   "Tag": "documented"
+  },
+  "edit.name": {
+   "ID": "S14",
+   "State": "`edit.name`",
+   "You see": "the name, 13 characters, with a cursor",
+   "Path": "PARAMETER ►, PARAMETER ◄",
+   "Set here": "PARAMETER moves the cursor, turning changes the character, a push changes its kind (capitals, small letters, digits and signs, space)",
+   "Tag": "documented"
+  },
+  "edit.algorithm": {
+   "ID": "S15",
+   "State": "`edit.algorithm`",
+   "You see": "the algorithm's blocks in signal order, ending in MASTER; the chosen block highlighted; off blocks marked",
+   "Path": "PARAMETER ►",
+   "Set here": "which block (turn); that block on or off (push; some blocks can't be switched)",
+   "Tag": "documented"
+  },
+  "edit.effect": {
+   "ID": "S16",
+   "State": "`edit.effect`",
+   "You see": "the pages of each block in turn. The first page of a block has its on/off and, where the block has them, SELECT (its type) and a list of ready settings past ON; MOD, SFX and PREAMP/speaker-simulator blocks of GUITAR MULTI 1, 2 and BASS MULTI have a POSITION page",
+   "Path": "PARAMETER ►, PARAMETER ►",
+   "Set here": "the parameters; a push switches the block on or off; POSITION moves the block in the chain (never after MASTER); a new SELECT resets that block's parameters",
+   "Tag": "documented"
+  },
+  "edit.master": {
+   "ID": "S17",
+   "State": "`edit.master`",
+   "You see": "MASTER LEVEL 0–100, MASTER BPM (40–250, MIDI, GLOBAL) where the algorithm has tempo-synced parameters, FOOT LEVEL; the meter shows the final output",
+   "Path": "PARAMETER ►, PARAMETER ► to page",
+   "Set here": "those",
+   "Tag": "documented"
+  },
+  "effect-copy": {
+   "ID": "S18",
+   "State": "`effect-copy`",
+   "You see": "the source patch for the effect on this page (patches with the same algorithm only)",
+   "Path": "PARAMETER ►, PARAMETER ►, CATEGORY+WRITE",
+   "Set here": "the source patch",
+   "Tag": "documented"
+  },
+  "write": {
+   "ID": "S19",
+   "State": "`write`",
+   "You see": "`WRITE TO EXECUTE`, the destination number and its name",
+   "Path": "WRITE",
+   "Set here": "the destination: user banks only (UA, UB); the current patch by default when editing",
+   "Tag": "documented"
+  },
+  "utility": {
+   "ID": "S20",
+   "State": "`utility`",
+   "You see": "five icons: TUNER, SYSTEM, GLOBAL, FACT RESET, MIDI",
+   "Path": "UTILITY",
+   "Set here": "which icon",
+   "Tag": "documented"
+  },
+  "tuner": {
+   "ID": "S21",
+   "State": "`tuner`",
+   "You see": "the note name and a ±50-cent guide; PITCH and LEVEL",
+   "Path": "UTILITY, EFFECTS/ENTER",
+   "Set here": "PITCH 435–445 Hz, LEVEL MUTE or 1–100 (output while tuning)",
+   "Tag": "documented"
+  },
+  "system.page-1": {
+   "ID": "S22",
+   "State": "`system.page-1`",
+   "You see": "CONTRAST, ASSIGN HOLD, EFFECTS OFF MD",
+   "Path": "UTILITY, EFFECTS/ENTER",
+   "Set here": "1–16; OFF, ON; DIRECT or MUTE (what EFFECTS off does)",
+   "Tag": "documented"
+  },
+  "system.page-2": {
+   "ID": "S23",
+   "State": "`system.page-2`",
+   "You see": "NUMBER U/D MIN, MAX",
+   "Path": "UTILITY, EFFECTS/ENTER, PARAMETER ► to page",
+   "Set here": "the range of patches the footswitches step through (they wrap at the ends)",
+   "Tag": "documented"
+  },
+  "system.page-3": {
+   "ID": "S24",
+   "State": "`system.page-3`",
+   "You see": "CONTROL1, CONTROL2",
+   "Path": "UTILITY, EFFECTS/ENTER, PARAMETER ► to page",
+   "Set here": "EFFECTS ON/OFF, TUNER, NUMBER DOWN, NUMBER UP, ASSIGNABLE",
+   "Tag": "documented"
+  },
+  "system.page-4": {
+   "ID": "S25",
+   "State": "`system.page-4`",
+   "You see": "USER SCALE: USER#, KEY, INPUT, OUTPUT",
+   "Path": "UTILITY, EFFECTS/ENTER, PARAMETER ► to page",
+   "Set here": "five user scales for the harmonist",
+   "Tag": "documented"
+  },
+  "global.page-1": {
+   "ID": "S26",
+   "State": "`global.page-1`",
+   "You see": "OUT LEVEL, OUTPUT SELECT",
+   "Path": "UTILITY, EFFECTS/ENTER",
+   "Set here": "0–200 %; guitar amp (combo, stack), power amp (combo, stack), line",
+   "Tag": "documented"
+  },
+  "global.page-2": {
+   "ID": "S27",
+   "State": "`global.page-2`",
+   "You see": "NS THRESHOLD, GLOBAL BPM",
+   "Path": "UTILITY, EFFECTS/ENTER, PARAMETER ► to page",
+   "Set here": "−20 to +20 dB; 40–250 or MIDI",
+   "Tag": "documented"
+  },
+  "global.page-3": {
+   "ID": "S28",
+   "State": "`global.page-3`",
+   "You see": "REVERB LEVEL, DIRECT MIX",
+   "Path": "UTILITY, EFFECTS/ENTER, PARAMETER ► to page",
+   "Set here": "0–200 %; OFF, PATCH",
+   "Tag": "documented"
+  },
+  "reset.select": {
+   "ID": "S29",
+   "State": "`reset.select`",
+   "You see": "`SELECT TYPE`, `[ENTER] TO EXECUTE`",
+   "Path": "UTILITY, EFFECTS/ENTER",
+   "Set here": "ALL, UTILITY or PATCH (the user banks)",
+   "Tag": "documented"
+  },
+  "reset.confirm": {
+   "ID": "S30",
+   "State": "`reset.confirm`",
+   "You see": "`Are you sure?`",
+   "Path": "UTILITY, EFFECTS/ENTER, EFFECTS/ENTER",
+   "Set here": "nothing: ENTER resets, EXIT stops",
+   "Tag": "documented"
+  },
+  "midi.channel": {
+   "ID": "S31",
+   "State": "`midi.channel`",
+   "You see": "CH, OMNI MODE, DEV. ID",
+   "Path": "UTILITY, EFFECTS/ENTER",
+   "Set here": "1–16 (default 1); OFF, ON (default ON); 1–32 (default 1)",
+   "Tag": "documented"
+  },
+  "midi.pc-map": {
+   "ID": "S32",
+   "State": "`midi.pc-map`",
+   "You see": "`PC#n:` and a bank and patch, three rows at a time",
+   "Path": "UTILITY, EFFECTS/ENTER, PARAMETER ► to page",
+   "Set here": "for each incoming program 1–128, the patch; **kept only if WRITE is pressed here**",
+   "Tag": "documented"
+  },
+  "midi.bulk-dump": {
+   "ID": "S33",
+   "State": "`midi.bulk-dump`",
+   "You see": "`SELECT TYPE`",
+   "Path": "UTILITY, EFFECTS/ENTER, PARAMETER ► to page",
+   "Set here": "ALL, UTILITY, PATCH, TEMP",
+   "Tag": "documented"
+  },
+  "midi.bulk-load": {
+   "ID": "S34",
+   "State": "`midi.bulk-load`",
+   "You see": "`NOW WAITING...`",
+   "Path": "UTILITY, EFFECTS/ENTER, PARAMETER ► to page",
+   "Set here": "nothing. Bulk data and data requests are taken only here",
+   "Tag": "documented"
+  },
+  "dumping": {
+   "ID": "S35",
+   "State": "`dumping`",
+   "You see": "`Bulk Dump...`, then `Complete!`",
+   "Path": "UTILITY, EFFECTS/ENTER, PARAMETER ► to page, EFFECTS/ENTER",
+   "Set here": "nothing; the panel is ignored",
+   "Tag": "documented"
+  },
+  "receiving": {
+   "ID": "S36",
+   "State": "`receiving`",
+   "You see": "`NOW RECEIVING...`, then `Complete !`",
+   "Path": "UTILITY, EFFECTS/ENTER, PARAMETER ► to page, a bulk dump arrives",
+   "Set here": "nothing; the panel is ignored",
+   "Tag": "documented"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "POWER",
+   "to": "play",
+   "when": "the last patch used; muted for a few seconds",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: EFFECTS/ENTER",
+   "to": "version",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "version"
+   ],
+   "do": "wait",
+   "to": "play",
+   "when": "after about five seconds",
+   "remote": "none",
+   "tag": "documented; inferred (then Play mode)"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: WRITE+PARAMETER ◄",
+   "to": "flash.update",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "flash.update"
+   ],
+   "do": "send the first update file",
+   "to": "flash.receiving",
+   "when": "",
+   "remote": "the update's DT1 messages, `F0 41 00 00 23 12 10 …`",
+   "tag": "documented; code (the messages)"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "flash.receiving"
+   ],
+   "do": "send the other update files",
+   "to": "flash.done",
+   "when": "all of them, in number order",
+   "remote": "the same",
+   "tag": "documented"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "flash.done"
+   ],
+   "do": "wait 40 s then POWER",
+   "to": "off",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "play"
+   ],
+   "do": "NUMBER/VALUE",
+   "to": "same",
+   "when": "the next or previous patch; edits are dropped",
+   "remote": "a program change on the unit's channel, through the PC MAP: `Cn pp`",
+   "tag": "documented"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "play-category"
+   ],
+   "do": "NUMBER/VALUE",
+   "to": "same",
+   "when": "the next or previous patch of the category",
+   "remote": "a program change, as M8",
+   "tag": "documented; inferred (remote)"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "play",
+    "play-category"
+   ],
+   "do": "EFFECTS/ENTER",
+   "to": "same",
+   "when": "EFFECTS on or off",
+   "remote": "a CC, through an Assign with target Effects On/Off: `Bn cc vv`",
+   "tag": "documented"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "play",
+    "play-category"
+   ],
+   "do": "CATEGORY",
+   "to": "category.list",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "category.list"
+   ],
+   "do": "EFFECTS/ENTER",
+   "to": "category.patches",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "category.list"
+   ],
+   "do": "EXIT",
+   "to": "play",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "category.patches"
+   ],
+   "do": "EXIT",
+   "to": "category.list",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "category.patches"
+   ],
+   "do": "EFFECTS/ENTER",
+   "to": "play-category",
+   "when": "a category other than ALL; the chosen patch is loaded",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M16",
+   "from": [
+    "category.patches"
+   ],
+   "do": "EFFECTS/ENTER",
+   "to": "play",
+   "when": "ALL; the chosen patch is loaded",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M17",
+   "from": [
+    "play-category"
+   ],
+   "do": "EXIT",
+   "to": "play",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M18",
+   "from": [
+    "play",
+    "play-category"
+   ],
+   "do": "PARAMETER ►",
+   "to": "edit.algorithm",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M19",
+   "from": [
+    "edit.*"
+   ],
+   "do": "PARAMETER ►",
+   "to": "next",
+   "when": "on a page with several fields the cursor crosses them first; from the algorithm display, to the highlighted block's first page",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M20",
+   "from": [
+    "edit.*"
+   ],
+   "do": "PARAMETER ◄",
+   "to": "prev",
+   "when": "as M19",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M21",
+   "from": [
+    "edit.assign-1",
+    "edit.assign-2",
+    "edit.assign-3",
+    "edit.assign-4",
+    "edit.category",
+    "edit.name",
+    "edit.effect",
+    "edit.master"
+   ],
+   "do": "EXIT",
+   "to": "edit.algorithm",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M22",
+   "from": [
+    "edit.algorithm"
+   ],
+   "do": "EXIT",
+   "to": "play",
+   "when": "the edits are kept in the edit buffer; the number shows underlined",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M23",
+   "from": [
+    "edit.algorithm"
+   ],
+   "do": "NUMBER/VALUE",
+   "to": "same",
+   "when": "highlights another block",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M24",
+   "from": [
+    "edit.algorithm",
+    "edit.effect"
+   ],
+   "do": "EFFECTS/ENTER",
+   "to": "same",
+   "when": "the block on or off",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M25",
+   "from": [
+    "edit.effect"
+   ],
+   "do": "PARAMETER ►+PARAMETER ◄",
+   "to": "same",
+   "when": "SKIP: the first parameter of the next block",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M26",
+   "from": [
+    "edit.effect"
+   ],
+   "do": "PARAMETER ◄+PARAMETER ►",
+   "to": "same",
+   "when": "SKIP: the first parameter of the previous block",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M27",
+   "from": [
+    "edit.effect"
+   ],
+   "do": "CATEGORY+WRITE",
+   "to": "effect-copy",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M28",
+   "from": [
+    "effect-copy"
+   ],
+   "do": "WRITE",
+   "to": "edit.effect",
+   "when": "copies the chosen patch's settings of this effect into the edit buffer, and returns to the page",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M29",
+   "from": [
+    "effect-copy"
+   ],
+   "do": "EXIT",
+   "to": "edit.effect",
+   "when": "cancels",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M30",
+   "from": [
+    "play",
+    "play-category"
+   ],
+   "do": "WRITE",
+   "to": "write",
+   "when": "the patch is not edited: copying it",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M31",
+   "from": [
+    "edit.*"
+   ],
+   "do": "WRITE",
+   "to": "write",
+   "when": "writing the edits",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M32",
+   "from": [
+    "write"
+   ],
+   "do": "WRITE",
+   "to": "play",
+   "when": "writes to the destination",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M33",
+   "from": [
+    "write"
+   ],
+   "do": "EXIT",
+   "to": "play",
+   "when": "cancels; edits stay in the edit buffer",
+   "remote": "none",
+   "tag": "documented; inferred (edits stay)"
+  },
+  {
+   "id": "M34",
+   "from": [
+    "play",
+    "play-category"
+   ],
+   "do": "UTILITY",
+   "to": "utility",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M35",
+   "from": [
+    "utility"
+   ],
+   "do": "UTILITY",
+   "to": "play",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M36",
+   "from": [
+    "utility"
+   ],
+   "do": "EXIT",
+   "to": "play",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M37",
+   "from": [
+    "utility"
+   ],
+   "do": "NUMBER/VALUE",
+   "to": "same",
+   "when": "chooses an icon",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M38",
+   "from": [
+    "utility"
+   ],
+   "do": "EFFECTS/ENTER",
+   "to": "tuner",
+   "when": "TUNER chosen",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M39",
+   "from": [
+    "utility"
+   ],
+   "do": "EFFECTS/ENTER",
+   "to": "system.page-1",
+   "when": "SYSTEM chosen",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M40",
+   "from": [
+    "utility"
+   ],
+   "do": "EFFECTS/ENTER",
+   "to": "global.page-1",
+   "when": "GLOBAL chosen",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M41",
+   "from": [
+    "utility"
+   ],
+   "do": "EFFECTS/ENTER",
+   "to": "reset.select",
+   "when": "FACT RESET chosen",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M42",
+   "from": [
+    "utility"
+   ],
+   "do": "EFFECTS/ENTER",
+   "to": "midi.channel",
+   "when": "MIDI chosen",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M43",
+   "from": [
+    "system.*",
+    "global.*",
+    "midi.*"
+   ],
+   "do": "PARAMETER ►",
+   "to": "next",
+   "when": "the cursor crosses the page's fields first",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M44",
+   "from": [
+    "system.*",
+    "global.*",
+    "midi.*"
+   ],
+   "do": "PARAMETER ◄",
+   "to": "prev",
+   "when": "as M43",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M45",
+   "from": [
+    "tuner",
+    "system.*",
+    "global.*",
+    "reset.select",
+    "midi.*"
+   ],
+   "do": "EXIT",
+   "to": "utility",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M46",
+   "from": [
+    "tuner",
+    "system.*",
+    "global.*",
+    "reset.select",
+    "midi.*"
+   ],
+   "do": "UTILITY",
+   "to": "play",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M47",
+   "from": [
+    "reset.select"
+   ],
+   "do": "EFFECTS/ENTER",
+   "to": "reset.confirm",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M48",
+   "from": [
+    "reset.confirm"
+   ],
+   "do": "EFFECTS/ENTER",
+   "to": "play",
+   "when": "resets what was chosen, then `Complete !`",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M49",
+   "from": [
+    "reset.confirm"
+   ],
+   "do": "EXIT",
+   "to": "reset.select",
+   "when": "stops without resetting",
+   "remote": "none",
+   "tag": "documented; inferred (where it returns)"
+  },
+  {
+   "id": "M50",
+   "from": [
+    "midi.pc-map"
+   ],
+   "do": "WRITE",
+   "to": "same",
+   "when": "stores the map",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M51",
+   "from": [
+    "midi.bulk-dump"
+   ],
+   "do": "EFFECTS/ENTER",
+   "to": "dumping",
+   "when": "sends the chosen type",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M52",
+   "from": [
+    "dumping"
+   ],
+   "do": "wait",
+   "to": "midi.bulk-dump",
+   "when": "when it has sent everything",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M53",
+   "from": [
+    "midi.bulk-load"
+   ],
+   "do": "a bulk dump arrives",
+   "to": "receiving",
+   "when": "SysEx with the unit's device ID",
+   "remote": "`F0 41 dd 00 23 12 aa bb cc … sum F7`",
+   "tag": "documented"
+  },
+  {
+   "id": "M54",
+   "from": [
+    "receiving"
+   ],
+   "do": "wait",
+   "to": "midi.bulk-load",
+   "when": "when the data stops",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M55",
+   "from": [
+    "play",
+    "play-category"
+   ],
+   "do": "CTL 1",
+   "to": "tuner",
+   "when": "CONTROL1 set to TUNER (CTL 2 likewise)",
+   "remote": "a CC, through an Assign with target Tuner On/Off",
+   "tag": "documented; inferred (that this page shows)"
+  },
+  {
+   "id": "M56",
+   "from": [
+    "tuner"
+   ],
+   "do": "CTL 1",
+   "to": "play",
+   "when": "as M55",
+   "remote": "as M55",
+   "tag": "documented; inferred"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "H1",
+   "Where": "M32",
+   "What happens": "the destination user patch is overwritten at once; nothing asks. Don't switch off while `Keep Power ON !` shows",
+   "Tag": "documented"
+  },
+  {
+   "ID": "H2",
+   "Where": "M48",
+   "What happens": "ALL: every setting and user patch back to the factory; UTILITY: the settings only; PATCH: the user banks. There is a question first (`reset.confirm`), and no undo",
+   "Tag": "documented"
+  },
+  {
+   "ID": "H3",
+   "Where": "`midi.bulk-load`",
+   "What happens": "anything that arrives with the unit's device ID is taken: the edit buffer is replaced at once, and user patches and the PC MAP once a write request (PWR) follows; a dump usually carries one. Nothing asks",
+   "Tag": "documented; inferred (a dump carries the PWR)"
+  },
+  {
+   "ID": "H4",
+   "Where": "`receiving`",
+   "What happens": "as H3; the panel is ignored until the data stops",
+   "Tag": "documented"
+  },
+  {
+   "ID": "H5",
+   "Where": "`flash.*`",
+   "What happens": "the update rewrites the system. Switched off midway or fed a bad file, the unit may not start again, and owners report that it can then need a new main board ([owners' group thread 1148](https://synth-diy.org/yg-archives2/group/BOSSVF1/thread/1148/)). Roland Germany's readme says the update initialises the unit",
+   "Tag": "documented; reported"
+  },
+  {
+   "ID": "H6",
+   "Where": "M8, M9",
+   "What happens": "a new patch drops unstored edits without a question; a program change or a footswitch does the same",
+   "Tag": "documented"
+  },
+  {
+   "ID": "H7",
+   "Where": "M50",
+   "What happens": "replaces the stored PC MAP",
+   "Tag": "documented"
+  }
+ ],
+ "traps": []
+}

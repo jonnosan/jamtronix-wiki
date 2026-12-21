@@ -1,0 +1,1324 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Audota (firmware by Mooer) AVE-100 · jamtronix wiki</title><meta name="description" content="AVE-100">
+<link rel="canonical" href="https://wiki.jamtronix.com/ave-100/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Audota (firmware by Mooer) AVE-100", "url": "https://wiki.jamtronix.com/ave-100/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-22", "description": "AVE-100"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/audota-firmware-by-mooer/">Audota (firmware by Mooer)</a> › AVE-100 · last changed 22 Dec 2026 (ec47d95) · <a id="report" data-title="AVE-100" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/tree/main/ave-100">GitHub</a> · <a href="/ave-100/index.md">Markdown</a> · <a href="/data/ave-100/menu-map.json">menu map JSON</a></p><p class="meta">Contents: <a href="#midi-documented">Documented MIDI</a> <a href="#midi-undocumented">Undocumented MIDI</a> <a href="#hardware">Hardware</a> <a href="#boot-and-firmware">Boot and firmware</a> <a href="#file-formats">File formats</a> <a href="#menu-map">Menu map</a> <a href="#sources">Sources</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="overview-ave-100">AVE-100</h1>
+<p>A desktop vocal processor: pitch correction, harmony, delay and reverb, a looper, Vocal Erase and a key detector.
+Sold by Shenzhen Audota Technology; the firmware is built by Mooer and shares its container and updater with Mooer's
+guitar pedals.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="overview-I1" href="#overview-I1">I1</a></td>
+<td>Maker</td>
+<td>Audota (Shenzhen Audota Technology Co., Ltd.); firmware by Mooer Audio</td>
+</tr>
+<tr>
+<td><a class="rid" id="overview-I2" href="#overview-I2">I2</a></td>
+<td>Model(s) covered</td>
+<td>AVE-100</td>
+</tr>
+<tr>
+<td><a class="rid" id="overview-I3" href="#overview-I3">I3</a></td>
+<td>Firmware studied</td>
+<td>V1.2.0, from Audota's updater V1.2.0 for macOS (<code>AVE_100.mr</code>); addresses in this folder are for V1.2.0</td>
+</tr>
+<tr>
+<td><a class="rid" id="overview-I4" href="#overview-I4">I4</a></td>
+<td>Units examined</td>
+<td>none: everything here is read from the firmware and the updater, some of it run in an emulator</td>
+</tr>
+<tr>
+<td><a class="rid" id="overview-I5" href="#overview-I5">I5</a></td>
+<td>Findings as of</td>
+<td>22 Dec 2026</td>
+</tr>
+</tbody>
+</table>
+<h2 id="overview-status">Status</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Part</th>
+<th>Status</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="overview-S1" href="#overview-S1">S1</a></td>
+<td>Documented MIDI</td>
+<td>none: the unit has no MIDI</td>
+<td><a href="/ave-100/#midi-documented">midi-documented.md</a></td>
+</tr>
+<tr>
+<td><a class="rid" id="overview-S2" href="#overview-S2">S2</a></td>
+<td>Undocumented MIDI</td>
+<td>none; no hidden control channel over USB either</td>
+<td><a href="/ave-100/#midi-undocumented">midi-undocumented.md</a></td>
+</tr>
+<tr>
+<td><a class="rid" id="overview-S3" href="#overview-S3">S3</a></td>
+<td>Hardware and memory map</td>
+<td>CPU family, memory map, audio path, pitch-correction chain (code)</td>
+<td><a href="/ave-100/#hardware">hardware.md</a></td>
+</tr>
+<tr>
+<td><a class="rid" id="overview-S4" href="#overview-S4">S4</a></td>
+<td>Boot and firmware update</td>
+<td>update file format, update protocol, a hidden power-on test mode</td>
+<td><a href="/ave-100/#boot-and-firmware">boot-and-firmware.md</a></td>
+</tr>
+<tr>
+<td><a class="rid" id="overview-S5" href="#overview-S5">S5</a></td>
+<td>File and filesystem formats</td>
+<td>settings slots located, not decoded</td>
+<td><a href="/ave-100/#file-formats">file-formats.md</a></td>
+</tr>
+<tr>
+<td><a class="rid" id="overview-S6" href="#overview-S6">S6</a></td>
+<td>Menu map</td>
+<td>complete from the manual and the code; no script can navigate it</td>
+<td><a href="/ave-100/#menu-map">menu-map.md</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="overview-main-findings">Main findings</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Finding</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="overview-H1" href="#overview-H1">H1</a></td>
+<td><strong>A hidden test mode</strong>: hold the C and B key buttons while powering on. All LEDs light in one colour, audio passes straight through, and it <strong>rewrites the two pads' calibration</strong> in flash. Details in <a href="/ave-100/#boot-and-firmware">boot-and-firmware.md</a></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="overview-H2" href="#overview-H2">H2</a></td>
+<td><strong>No remote control of any kind</strong> in normal running: USB is a class-compliant audio device only (44.1 kHz, 24-bit, stereo each way), with no MIDI, no HID and no vendor requests</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="overview-H3" href="#overview-H3">H3</a></td>
+<td><strong>Nine scales are in the firmware</strong>, the major and minor reachable from the panel and seven more (harmonic and melodic minor, and the dorian, phrygian, lydian, mixolydian and locrian modes) that no code path selects</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="overview-H4" href="#overview-H4">H4</a></td>
+<td><strong>The correction is limited to about ±1.15 semitones</strong> from the sung pitch, whatever the knob: a note further from the target is moved only that far</td>
+<td><span class="t t-code">code</span>; run in an emulator</td>
+</tr>
+<tr>
+<td><a class="rid" id="overview-H5" href="#overview-H5">H5</a></td>
+<td><strong>USB playback is mixed into both outputs and the headphones, and KeyLearn hears it</strong>, but it is left out of the USB recording; AUX is in all of them</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="overview-H6" href="#overview-H6">H6</a></td>
+<td><strong>No checksum or signature</strong> on the update image in the file, the updater or the application; the boot loader that receives it is not in the file and is unread</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="overview-H7" href="#overview-H7">H7</a></td>
+<td>The pitch detector updates every 21.8 ms from a 43.5 ms window and reads 73.5 to 919 Hz; above about 840 Hz it misreads</td>
+<td><span class="t t-code">code</span>; run in an emulator</td>
+</tr>
+</tbody>
+</table>
+<h2 id="overview-sources">Sources</h2>
+<p><a href="/ave-100/#sources">sources.md</a>. Provenance tags are explained in the <a href="/about/#provenance">top-level README</a>.</p><h2 id="midi-documented">Documented MIDI</h2><p class="meta">last changed 22 Dec 2026 · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ave-100/midi-documented.md">midi-documented.md</a></p><h3 id="midi-documented-sources">Sources</h3>
+<p>The user manual (English, V1.0.0) and the quick guide (Chinese/English, V1.0.0); details in <a href="/ave-100/#sources">sources.md</a>.</p>
+<h3 id="midi-documented-conventions">Conventions</h3>
+<p>None: the documents describe no MIDI, and the unit has no MIDI sockets.</p>
+<h3 id="midi-documented-messages">Messages</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Message</th>
+<th>Function</th>
+<th>Source</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="midi-documented-D1" href="#midi-documented-D1">D1</a></td>
+<td>none</td>
+<td>the documents mention no MIDI, Bluetooth or editor app</td>
+<td>manual, quick guide, Audota's product page</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="midi-documented-where-the-unit-differs-from-the-documents">Where the unit differs from the documents</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Point</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="midi-documented-X1" href="#midi-documented-X1">X1</a></td>
+<td>Its USB port is a class-compliant audio interface in normal running, not just the "OTG recording" link the manual describes: the computer or phone also plays into it (see <a href="/ave-100/#hardware">hardware.md</a>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-X2" href="#midi-documented-X2">X2</a></td>
+<td>The manual's KeyLearn listens to "AUX IN or the mic"; the code feeds it the mic, AUX and USB playback together, left side</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table><h2 id="midi-undocumented">Undocumented MIDI</h2><p class="meta">last changed 22 Dec 2026 · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ave-100/midi-undocumented.md">midi-undocumented.md</a></p><h3 id="midi-undocumented-summary">Summary</h3>
+<p>There is no MIDI, and <strong>no hidden control channel</strong>: in normal running the only link to a computer is USB audio.
+The firmware's USB device code accepts the standard and audio-class requests and nothing else. Mooer's own guitar
+pedals on the same platform add a HID control interface (described by
+<a href="https://github.com/maarthome/mooer-ge100pro">maarthome/mooer-ge100pro</a>); the AVE-100's firmware has none.</p>
+<h3 id="midi-undocumented-messages">Messages</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Message</th>
+<th>Function</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="midi-undocumented-U1" href="#midi-undocumented-U1">U1</a></td>
+<td>USB audio, host to unit</td>
+<td>44.1 kHz, 24-bit, stereo, into a speaker terminal; mixed into the outputs (see <a href="/ave-100/#hardware">hardware.md</a>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-undocumented-U2" href="#midi-undocumented-U2">U2</a></td>
+<td>USB audio, unit to host</td>
+<td>44.1 kHz, 24-bit, stereo, from a microphone terminal: processed voice plus AUX</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-undocumented-U3" href="#midi-undocumented-U3">U3</a></td>
+<td>USB audio-class feature units</td>
+<td>mute and volume, each way</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-undocumented-U4" href="#midi-undocumented-U4">U4</a></td>
+<td>Vendor requests</td>
+<td>none: the USB device callback (0x12528) has no vendor-request case</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="midi-undocumented-how-it-was-found">How it was found</h3>
+<p>The USB descriptors were read from the initialised data in the image (device "Mooer" / "AVE-100", VID 0x0483,
+PID 0x0001), and the USB device callback and audio path from the code. The update mode is a different USB device,
+run by the boot loader: see <a href="/ave-100/#boot-and-firmware">boot-and-firmware.md</a>.</p>
+<h3 id="midi-undocumented-open-questions">Open questions</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="midi-undocumented-Q1" href="#midi-undocumented-Q1">Q1</a></td>
+<td>How the unit enumerates on a real computer, in normal running and in update mode</td>
+</tr>
+</tbody>
+</table><h2 id="hardware">Hardware</h2><p class="meta">last changed 22 Dec 2026 · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ave-100/hardware.md">hardware.md</a></p><p>No schematic or service manual has been seen. Everything below is read from the V1.2.0 firmware image, unless tagged
+otherwise.</p>
+<h3 id="hardware-specifications">Specifications</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="hardware-H1" href="#hardware-H1">H1</a></td>
+<td>CPU</td>
+<td>NXP i.MX RT1050 / 1060 / 1064 class, Arm Cortex-M7. The start-up code is NXP's, and it configures 16 FlexRAM banks, which only those parts have</td>
+<td><span class="t t-code">code</span>; the part family <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-H2" href="#hardware-H2">H2</a></td>
+<td>Clock</td>
+<td>not set by the application (the boot loader does it)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-H3" href="#hardware-H3">H3</a></td>
+<td>On-chip RAM</td>
+<td>FlexRAM split as 224 KB ITCM, 256 KB DTCM, 32 KB OCRAM</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-H4" href="#hardware-H4">H4</a></td>
+<td>External memory</td>
+<td>SDRAM at 0x80000000, about 26 MB of it zeroed at start-up (probably the looper's buffer); FlexSPI flash at 0x60000000, probably 8 MB</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (looper, flash size)</td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-H5" href="#hardware-H5">H5</a></td>
+<td>Audio</td>
+<td>44.1 kHz, blocks of 16 frames, through SAI1: two stereo converter pairs in, one stereo pair out, plus USB playback</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-H6" href="#hardware-H6">H6</a></td>
+<td>Inputs and outputs</td>
+<td>XLR/6.35 mm combo (the 6.35 mm side bypasses the mic preamp), 48 V switch, two mono 6.35 mm outputs, 3.5 mm stereo headphones, 3.5 mm AUX IN, USB, 9 V DC centre-negative</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-H7" href="#hardware-H7">H7</a></td>
+<td>Load</td>
+<td>the vocal chain runs about 117 to 120 million instructions per second whatever the settings, as harmony and effects are computed even when turned down: about a fifth of a 528 to 600 MHz Cortex-M7 at one instruction per cycle. Cycles not measured</td>
+<td><span class="t t-code">code</span>; run in an emulator, 22 Dec 2026</td>
+</tr>
+</tbody>
+</table>
+<h3 id="hardware-chips">Chips</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Part</th>
+<th>Role</th>
+<th>Address</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="hardware-C1" href="#hardware-C1">C1</a></td>
+<td>i.MX RT10xx</td>
+<td>everything</td>
+<td></td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (exact part)</td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-C2" href="#hardware-C2">C2</a></td>
+<td>SDRAM</td>
+<td>looper and data tables</td>
+<td>0x80000000</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-C3" href="#hardware-C3">C3</a></td>
+<td>QSPI flash on FlexSPI</td>
+<td>boot loader, application, settings, pad calibration</td>
+<td>0x60000000</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="hardware-memory-map">Memory map</h3>
+<p>From the start-up code and the image's scatter-load table.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Address range</th>
+<th>Contents</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="hardware-M1" href="#hardware-M1">M1</a></td>
+<td>0x60000000–0x6000FFFF</td>
+<td>boot loader (update mode); not in the update file</td>
+<td><span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-M2" href="#hardware-M2">M2</a></td>
+<td>0x60010000</td>
+<td>the application: vector table first. Most code is copied to ITCM at 0x400 at start-up</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-M3" href="#hardware-M3">M3</a></td>
+<td>0x00000400</td>
+<td>ITCM: most of the code, stored uncompressed in the image</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-M4" href="#hardware-M4">M4</a></td>
+<td>0x20000000</td>
+<td>DTCM: initialised data (compressed in the image), including the USB descriptors and the scale table at 0x200021B0; zeroed RAM from 0x20002800</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-M5" href="#hardware-M5">M5</a></td>
+<td>0x80000000</td>
+<td>SDRAM: data tables, then about 26 MB zeroed</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-M6" href="#hardware-M6">M6</a></td>
+<td>flash 0x100000</td>
+<td>settings: 128 slots of 0x200 bytes, first byte 0xA5</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-M7" href="#hardware-M7">M7</a></td>
+<td>flash 0x111000</td>
+<td>the two pads' calibration values</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="hardware-audio-path">Audio path</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Point</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="hardware-A1" href="#hardware-A1">A1</a></td>
+<td>The SAI1 interrupt (0xE808) moves 16 frames at a time. Three stereo inputs reach the processing: AUX IN, the mic/line input (summed to mono), and USB playback</td>
+<td><span class="t t-code">code</span>; which converter pair is which <span class="t t-inferred">inferred</span> from the processing</td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-A2" href="#hardware-A2">A2</a></td>
+<td><strong>Everything is summed into one stereo output</strong>, sent to both output jacks and the headphones alike: processed voice, AUX and USB playback</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-A3" href="#hardware-A3">A3</a></td>
+<td>The USB recording carries processed voice plus AUX, <strong>not</strong> USB playback</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-A4" href="#hardware-A4">A4</a></td>
+<td>AUX and USB playback share a ducker that lowers them under the voice when it is enabled</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-A5" href="#hardware-A5">A5</a></td>
+<td>Vocal Erase works on AUX only: left minus right</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-A6" href="#hardware-A6">A6</a></td>
+<td>KeyLearn listens to the mic, AUX and USB playback summed, left side</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-A7" href="#hardware-A7">A7</a></td>
+<td>Just before the per-sample call at 0x15594 the inputs sit as floats: voice 0x20002D00, AUX left/right 0x20002D08 / 0x20002D0C, USB playback left/right 0x20002D10 / 0x20002D14</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="hardware-pitch-correction">Pitch correction</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Point</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="hardware-P1" href="#hardware-P1">P1</a></td>
+<td><strong>Detector</strong> (0x5308): the voice is filtered and taken every 8th sample (5512.5 Hz), in blocks of 120; each new pitch comes from two blocks (43.5 ms), every 21.8 ms. Lags 6 to 75, about 73.5 to 919 Hz; a YIN-like difference function. It runs in a low-priority timer interrupt (GPT1, 0x9740)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-P2" href="#hardware-P2">P2</a></td>
+<td>Above about 840 Hz the detector reads low (an 880 Hz tone reads about 848); within 82 to 350 Hz a steady tone reads within 3 cents</td>
+<td><span class="t t-code">code</span>; run in an emulator, 22 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-P3" href="#hardware-P3">P3</a></td>
+<td><strong>Target</strong> (0x98B0): the pitch in semitones from the key root (0–11); Natural snaps to the nearest of the mode's 7 degrees, Chromatic to the nearest semitone. The result is one ratio, target ÷ detected</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-P4" href="#hardware-P4">P4</a></td>
+<td><strong>Nine modes</strong> in a table at 0x200021B0: major, natural minor, harmonic minor, melodic minor, dorian, phrygian, lydian, mixolydian, locrian. Only major and natural minor can be selected</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-P5" href="#hardware-P5">P5</a></td>
+<td><strong>The ratio is clamped to 0.9357–1.0687</strong> (about ±1.15 semitones; constants at ITCM 0x2D10 / 0x2D14)</td>
+<td><span class="t t-code">code</span>; confirmed in an emulator, 22 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-P6" href="#hardware-P6">P6</a></td>
+<td>With the Auto-Tune knob full up the ratio changes within a fraction of a millisecond, but vibrato on a held note is not flattened: it comes out about as deep as it went in, because the detector lags the voice</td>
+<td><span class="t t-code">code</span>; run in an emulator, 22 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-P7" href="#hardware-P7">P7</a></td>
+<td>KeyLearn (0x16828) scores 24 keys (12 major, 12 minor), shows the best as a root and major/minor, then clears: a one-off key estimate, not a note follower</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-P8" href="#hardware-P8">P8</a></td>
+<td>Harmony (+3rd, unison, +6th) is computed all the time; its knob sets only its level</td>
+<td><span class="t t-code">code</span>; run in an emulator, 22 Dec 2026</td>
+</tr>
+</tbody>
+</table>
+<h3 id="hardware-sources">Sources</h3>
+<p>No schematic or service manual. The firmware build and the manual are listed in <a href="/ave-100/#sources">sources.md</a>.</p><h2 id="boot-and-firmware">Boot and firmware</h2><p class="meta">last changed 22 Dec 2026 · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ave-100/boot-and-firmware.md">boot-and-firmware.md</a></p><h3 id="boot-and-firmware-firmware-images">Firmware images</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Point</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="boot-and-firmware-F1" href="#boot-and-firmware-F1">F1</a></td>
+<td>Updates come inside Audota's updater (macOS and Windows), a Mooer program (Qt, hidapi, libusb). The firmware is a file <code>AVE_100.mr</code> in the application bundle</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="boot-and-firmware-F2" href="#boot-and-firmware-F2">F2</a></td>
+<td><strong>The <code>.mr</code> container</strong>: a 0x80-byte header (<code>Mooer_TAG</code>, then a model name, here Mooer's <code>GE200Pro</code>; the byte at 0x2F is the number of sections, 1), then a 0x200-byte section header per section (<code>Mooer_TAG</code> again, total length at +0x0D, data length at +0x11, a type byte at +0x15 and a word at +0x1B sent to the loader), the data at 0x280</td>
+<td><span class="t t-code">code</span> (updater)</td>
+</tr>
+<tr>
+<td><a class="rid" id="boot-and-firmware-F3" href="#boot-and-firmware-F3">F3</a></td>
+<td>The data is the application image, loaded at 0x60010000: a Cortex-M vector table, NXP start-up code, then an ARM-compiler scatter-load table at 0x60010614 that copies the code to ITCM, decompresses the DTCM data and zeroes the rest</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="boot-and-firmware-F4" href="#boot-and-firmware-F4">F4</a></td>
+<td><strong>No checksum or signature</strong>: the header holds names, lengths, a type and an address only; the updater checks only the <code>Mooer_TAG</code> text; the application never reads its own flash except to copy its vector table</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="boot-and-firmware-F5" href="#boot-and-firmware-F5">F5</a></td>
+<td>The image carries "Copyright 2016 Mooer Audio Corporation" and CmBacktrace fault reporting</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="boot-and-firmware-boot-sequence">Boot sequence</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Point</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="boot-and-firmware-B1" href="#boot-and-firmware-B1">B1</a></td>
+<td>The boot loader (0x60000000, not in the update file) starts the application at 0x60010000, which copies its code to ITCM and starts an RTOS with the tasks <code>start</code>, <code>main</code>, <code>audio</code>, <code>scan</code> and <code>test</code></td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (the loader)</td>
+</tr>
+<tr>
+<td><a class="rid" id="boot-and-firmware-B2" href="#boot-and-firmware-B2">B2</a></td>
+<td>For the first 500 ms the <code>start</code> task scans the panel and checks for held buttons (0x1AAB0)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="boot-and-firmware-B3" href="#boot-and-firmware-B3">B3</a></td>
+<td><strong>C + B held at power-on: test mode</strong> (<code>test task</code>, 0x1BD60). Not in the manual. It lights all 28 RGB LEDs in one colour, stepping red, green, blue on each button press or switch change; any knob or pad sets the brightness. Audio passes straight through, unprocessed. Power off to leave</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="boot-and-firmware-B4" href="#boot-and-firmware-B4">B4</a></td>
+<td><strong>Test mode rewrites the pad calibration</strong>: it tracks the highest reading of each of the two pressure pads and, about 2 s after the last new maximum, saves that minus 100 to flash 0x111000. It should do so even when the pads aren't touched, saving a resting value; so in test mode, press both pads firmly, then wait over 2 s</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="boot-and-firmware-B5" href="#boot-and-firmware-B5">B5</a></td>
+<td>At a normal start those two values are the pads' full-press thresholds; blank or out-of-range values fall back to 3500 of 4095. A pad past its threshold at power-on toggles the pads between latching and momentary (the documented combination)</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span> (the combination)</td>
+</tr>
+<tr>
+<td><a class="rid" id="boot-and-firmware-B6" href="#boot-and-firmware-B6">B6</a></td>
+<td>The application has no other power-on combination. The update mode's combination (Anti-Feedback + Recorder) belongs to the boot loader</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span> (the combination)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="boot-and-firmware-firmware-update">Firmware update</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Point</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="boot-and-firmware-U1" href="#boot-and-firmware-U1">U1</a></td>
+<td>Hold Anti-Feedback and Recorder while powering on: update mode, red LED flashing</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="boot-and-firmware-U2" href="#boot-and-firmware-U2">U2</a></td>
+<td>In update mode the unit is a USB HID device, 0x34DB:F000 (from the updater's configuration)</td>
+<td><span class="t t-code">code</span> (updater)</td>
+</tr>
+<tr>
+<td><a class="rid" id="boot-and-firmware-U3" href="#boot-and-firmware-U3">U3</a></td>
+<td>Messages are Mooer frames: <code>AA 55</code>, a 16-bit little-endian length, a command, the payload, then a CRC-16 (table-driven, inverted, sent big-endian) that the updater computes for each message</td>
+<td><span class="t t-code">code</span> (updater)</td>
+</tr>
+<tr>
+<td><a class="rid" id="boot-and-firmware-U4" href="#boot-and-firmware-U4">U4</a></td>
+<td>The data goes in 512-byte packets with their address; the update ends with a 9-byte record per section (a byte and two 32-bit words from the section header)</td>
+<td><span class="t t-code">code</span> (updater)</td>
+</tr>
+<tr>
+<td><a class="rid" id="boot-and-firmware-U5" href="#boot-and-firmware-U5">U5</a></td>
+<td>The boot loader is not overwritten by an update, so update mode should stay reachable after a failed one</td>
+<td><span class="t t-inferred">inferred</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="boot-and-firmware-open-questions">Open questions</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="boot-and-firmware-Q1" href="#boot-and-firmware-Q1">Q1</a></td>
+<td>Does the boot loader check the image it receives in any way of its own?</td>
+</tr>
+<tr>
+<td><a class="rid" id="boot-and-firmware-Q2" href="#boot-and-firmware-Q2">Q2</a></td>
+<td>The exact CPU part and its clock</td>
+</tr>
+</tbody>
+</table><h2 id="file-formats">File formats</h2><p class="meta">last changed 22 Dec 2026 · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ave-100/file-formats.md">file-formats.md</a></p><h3 id="file-formats-storage">Storage</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Medium</th>
+<th>Holds</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="file-formats-S1" href="#file-formats-S1">S1</a></td>
+<td>Internal flash from 0x100000</td>
+<td>panel settings: 128 slots of 0x200 bytes, a used slot starting with 0xA5</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="file-formats-S2" href="#file-formats-S2">S2</a></td>
+<td>Internal flash at 0x111000</td>
+<td>the two pads' calibration</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="file-formats-S3" href="#file-formats-S3">S3</a></td>
+<td>SDRAM</td>
+<td>the looper's recording; lost at power-off, and not reachable from outside except as USB audio</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="file-formats-formats">Formats</h3>
+<p>Not decoded: no stored item can be read or written from outside the unit, so nothing here has a byte table.</p><h2 id="menu-map">Menu map</h2><p class="meta">last changed 22 Dec 2026 · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ave-100/menu-map.md">menu-map.md</a></p><p>The AVE-100 has no screen: its states show on the lights of the seven key buttons, the Recorder and Anti-Feedback
+buttons and the two pads. Most of the panel is switches and knobs that set a value without changing what you see.
+This map covers firmware V1.2.0 and is complete as far as the manual and the code go; <strong>no row has been seen on a
+unit</strong>. Rows tagged <code>code</code> are read from the firmware.</p>
+<p>The format is explained in <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md">the template</a>.</p>
+<h3 id="menu-map-panel">Panel</h3>
+<p>Nothing on the panel can be worked remotely: USB carries audio only.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Control</th>
+<th>What it does</th>
+<th>Remote</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="menu-map-C1" href="#menu-map-C1">C1</a></td>
+<td>C, D, E, F, G, A, B</td>
+<td>key buttons: the key's root. In KeyLearn, any of them starts a detection. Their lights show the key: orange major, blue minor, two neighbours lit for a sharp or flat</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-C2" href="#menu-map-C2">C2</a></td>
+<td>Key switch</td>
+<td>three positions: MAJOR, KEYLEARN, MINOR</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-C3" href="#menu-map-C3">C3</a></td>
+<td>Sharp/flat switch</td>
+<td>three positions: sharp, natural, flat</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-C4" href="#menu-map-C4">C4</a></td>
+<td>Scale switch</td>
+<td>NATURAL (correct to the key's 7 notes) or CHROMATIC (to the nearest semitone)</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-C5" href="#menu-map-C5">C5</a></td>
+<td>Doubling switch</td>
+<td>the harmony interval: +3rd, unison, +6th</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-C6" href="#menu-map-C6">C6</a></td>
+<td>Vocal Erase switch</td>
+<td>on: AUX's left minus right, which removes a centred vocal from a backing track</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-C7" href="#menu-map-C7">C7</a></td>
+<td>PITCH pad</td>
+<td>pitch correction and harmony on or off (latching, or momentary if so set at power-on)</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-C8" href="#menu-map-C8">C8</a></td>
+<td>EFFECTS pad</td>
+<td>delay and reverb on or off, as C7</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-C9" href="#menu-map-C9">C9</a></td>
+<td>Anti-Feedback</td>
+<td>feedback suppression: each press steps through three strengths, shown by the button's colour, and off</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-C10" href="#menu-map-C10">C10</a></td>
+<td>Recorder</td>
+<td>the looper: record, play, overdub; two quick presses stop; a long press clears</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-C11" href="#menu-map-C11">C11</a></td>
+<td>Gain knob</td>
+<td>mic preamp gain (XLR only); the ring shows the level, red when clipping</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-C12" href="#menu-map-C12">C12</a></td>
+<td>Auto-Tune knob and the other effect knobs</td>
+<td>how strongly each effect works; no effect on the state</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-C13" href="#menu-map-C13">C13</a></td>
+<td>48 V switch</td>
+<td>phantom power for the XLR input</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="menu-map-overview">Overview</h3>
+<pre><code class="language-mermaid">stateDiagram-v2
+    off --&gt; normal: power on
+    off --&gt; test_mode: power on, C and B held
+    off --&gt; update_mode: power on, Anti-Feedback and Recorder held
+    normal --&gt; keylearn_waiting: Key switch to KEYLEARN
+    keylearn_waiting --&gt; keylearn_analysing: a key button
+    keylearn_analysing --&gt; keylearn_result: done
+    keylearn_result --&gt; normal: Key switch to MAJOR or MINOR
+    normal --&gt; recorder_recording: Recorder
+    recorder_recording --&gt; recorder_playing: Recorder
+    recorder_playing --&gt; recorder_overdubbing: Recorder
+    recorder_overdubbing --&gt; recorder_playing: Recorder
+    recorder_playing --&gt; recorder_stopped: Recorder twice
+</code></pre>
+<p>The looper runs alongside the key states: the two groups don't affect each other.</p>
+<h3 id="menu-map-states">States</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>State</th>
+<th>You see</th>
+<th>Path</th>
+<th>Set here</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="menu-map-S1" href="#menu-map-S1">S1</a></td>
+<td><code>off</code></td>
+<td>nothing</td>
+<td>unknown</td>
+<td></td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S2" href="#menu-map-S2">S2</a></td>
+<td><code>normal</code></td>
+<td>the key buttons show the chosen key: orange major, blue minor</td>
+<td>(home)</td>
+<td>every switch and knob; the key root with C1</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S3" href="#menu-map-S3">S3</a></td>
+<td><code>keylearn.waiting</code></td>
+<td>the key buttons flash</td>
+<td>Key=KEYLEARN</td>
+<td></td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S4" href="#menu-map-S4">S4</a></td>
+<td><code>keylearn.analysing</code></td>
+<td>the key buttons light up one by one as it listens</td>
+<td>Key=KEYLEARN, C</td>
+<td></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S5" href="#menu-map-S5">S5</a></td>
+<td><code>keylearn.result</code></td>
+<td>one button (or two, for a sharp or flat) lit steadily, orange major or blue minor: the key it found, now in use</td>
+<td>Key=KEYLEARN, C, wait</td>
+<td></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S6" href="#menu-map-S6">S6</a></td>
+<td><code>recorder.recording</code></td>
+<td>Recorder red</td>
+<td>Recorder</td>
+<td></td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S7" href="#menu-map-S7">S7</a></td>
+<td><code>recorder.playing</code></td>
+<td>not described</td>
+<td>Recorder, Recorder</td>
+<td></td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S8" href="#menu-map-S8">S8</a></td>
+<td><code>recorder.overdubbing</code></td>
+<td>not described</td>
+<td>Recorder, Recorder, Recorder</td>
+<td></td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S9" href="#menu-map-S9">S9</a></td>
+<td><code>recorder.stopped</code></td>
+<td>Recorder flashes blue</td>
+<td>Recorder, Recorder, Recorder x2</td>
+<td></td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S10" href="#menu-map-S10">S10</a></td>
+<td><code>test-mode</code></td>
+<td>all 28 LEDs in one colour; audio passes through unprocessed</td>
+<td>power-on: C+B</td>
+<td>the LED colour and brightness; <strong>the pads' calibration is saved</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S11" href="#menu-map-S11">S11</a></td>
+<td><code>update-mode</code></td>
+<td>red LED flashing; a USB HID device for the updater</td>
+<td>power-on: Anti-Feedback+Recorder</td>
+<td></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (updater)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="menu-map-moves">Moves</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>From</th>
+<th>Do</th>
+<th>To</th>
+<th>When</th>
+<th>Remote</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="menu-map-M1" href="#menu-map-M1">M1</a></td>
+<td><code>off</code></td>
+<td>power-on</td>
+<td><code>normal</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M2" href="#menu-map-M2">M2</a></td>
+<td><code>off</code></td>
+<td>power-on: C+B</td>
+<td><code>test-mode</code></td>
+<td>both held during the first 500 ms</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M3" href="#menu-map-M3">M3</a></td>
+<td><code>off</code></td>
+<td>power-on: Anti-Feedback+Recorder</td>
+<td><code>update-mode</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M4" href="#menu-map-M4">M4</a></td>
+<td><code>off</code></td>
+<td>power-on: PITCH</td>
+<td><code>normal</code></td>
+<td>toggles both pads between latching and momentary; the EFFECTS pad works too</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M5" href="#menu-map-M5">M5</a></td>
+<td><code>normal</code></td>
+<td>Key=KEYLEARN</td>
+<td><code>keylearn.waiting</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M6" href="#menu-map-M6">M6</a></td>
+<td><code>keylearn.waiting</code></td>
+<td>C</td>
+<td><code>keylearn.analysing</code></td>
+<td>any key button; play audio into AUX or the mic</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M7" href="#menu-map-M7">M7</a></td>
+<td><code>keylearn.analysing</code></td>
+<td>wait</td>
+<td><code>keylearn.result</code></td>
+<td>when the detection ends</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M8" href="#menu-map-M8">M8</a></td>
+<td><code>keylearn.result</code></td>
+<td>C</td>
+<td><code>keylearn.analysing</code></td>
+<td>any key button starts a new detection</td>
+<td>none</td>
+<td><span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M9" href="#menu-map-M9">M9</a></td>
+<td><code>keylearn.*</code></td>
+<td>Key=MAJOR</td>
+<td><code>normal</code></td>
+<td>the key buttons choose the key again</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M10" href="#menu-map-M10">M10</a></td>
+<td><code>keylearn.*</code></td>
+<td>Key=MINOR</td>
+<td><code>normal</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M11" href="#menu-map-M11">M11</a></td>
+<td><code>normal</code></td>
+<td>Recorder</td>
+<td><code>recorder.recording</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M12" href="#menu-map-M12">M12</a></td>
+<td><code>recorder.recording</code></td>
+<td>Recorder</td>
+<td><code>recorder.playing</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M13" href="#menu-map-M13">M13</a></td>
+<td><code>recorder.playing</code></td>
+<td>Recorder</td>
+<td><code>recorder.overdubbing</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M14" href="#menu-map-M14">M14</a></td>
+<td><code>recorder.overdubbing</code></td>
+<td>Recorder</td>
+<td><code>recorder.playing</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M15" href="#menu-map-M15">M15</a></td>
+<td><code>recorder.playing</code></td>
+<td>Recorder x2</td>
+<td><code>recorder.stopped</code></td>
+<td>two quick presses</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M16" href="#menu-map-M16">M16</a></td>
+<td><code>recorder.*</code></td>
+<td>hold Recorder</td>
+<td><code>normal</code></td>
+<td>clears the recording</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M17" href="#menu-map-M17">M17</a></td>
+<td><code>test-mode</code></td>
+<td>power off</td>
+<td><code>off</code></td>
+<td>the only way out</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M18" href="#menu-map-M18">M18</a></td>
+<td><code>normal</code></td>
+<td>Anti-Feedback</td>
+<td><code>same</code></td>
+<td>next strength, then off</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="menu-map-tasks">Tasks</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>To do this</th>
+<th>Go to</th>
+<th>Then</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="menu-map-T1" href="#menu-map-T1">T1</a></td>
+<td>Correct to a key</td>
+<td><code>normal</code></td>
+<td>Scale=NATURAL, Key=MAJOR or MINOR, the sharp/flat switch, press the root; turn up Auto-Tune</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-T2" href="#menu-map-T2">T2</a></td>
+<td>Correct to the nearest semitone</td>
+<td><code>normal</code></td>
+<td>Scale=CHROMATIC; the key doesn't matter</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-T3" href="#menu-map-T3">T3</a></td>
+<td>Find a song's key</td>
+<td><code>keylearn.waiting</code></td>
+<td>play the song into AUX, press a key button, wait for the steady light</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-T4" href="#menu-map-T4">T4</a></td>
+<td>Remove the vocal from a backing track</td>
+<td><code>normal</code></td>
+<td>backing track into AUX, Vocal Erase on</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-T5" href="#menu-map-T5">T5</a></td>
+<td>Make the pads momentary</td>
+<td><code>off</code></td>
+<td>hold a pad while switching on; again to go back</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-T6" href="#menu-map-T6">T6</a></td>
+<td>Install firmware</td>
+<td><code>update-mode</code></td>
+<td>run Audota's updater on a computer</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="menu-map-take-care">Take care</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Where</th>
+<th>What happens</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="menu-map-H1" href="#menu-map-H1">H1</a></td>
+<td><code>test-mode</code></td>
+<td><strong>rewrites the pads' calibration</strong> about 2 s after the highest pad reading it has seen; untouched pads save a resting value, which could leave the pads too sensitive. Press both pads firmly in it, then wait over 2 s</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (the effect of a resting value)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-H2" href="#menu-map-H2">H2</a></td>
+<td>M16</td>
+<td>clears the looper with no undo; it is lost at power-off anyway</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-H3" href="#menu-map-H3">H3</a></td>
+<td><code>update-mode</code></td>
+<td>replaces the application; what an interrupted update leaves is not known</td>
+<td><span class="t t-inferred">inferred</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="menu-map-remote-navigation">Remote navigation</h3>
+<p>No: there is no MIDI, and the USB link carries only audio (and, in <code>update-mode</code>, the updater's protocol). A script
+can neither press a control nor read a light.</p>
+<h3 id="menu-map-open-questions">Open questions</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="menu-map-Q1" href="#menu-map-Q1">Q1</a></td>
+<td>What the lights show while the looper plays and overdubs</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-Q2" href="#menu-map-Q2">Q2</a></td>
+<td>Whether a key button in <code>keylearn.result</code> starts a new detection (M8)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-Q3" href="#menu-map-Q3">Q3</a></td>
+<td>Everything here is from the manual and the code: none of it has been seen on a unit</td>
+</tr>
+</tbody>
+</table><h2 id="sources">Sources</h2><p class="meta">last changed 22 Dec 2026 · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ave-100/sources.md">sources.md</a></p><h3 id="sources-documents">Documents</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Title</th>
+<th>Version and date</th>
+<th>Where from</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="sources-D1" href="#sources-D1">D1</a></td>
+<td>AVE-100 user manual (English)</td>
+<td>V1.0.0</td>
+<td><a href="https://en.audota.com/downloads">Audota downloads</a></td>
+<td>panel, connections, specifications</td>
+</tr>
+<tr>
+<td><a class="rid" id="sources-D2" href="#sources-D2">D2</a></td>
+<td>AVE-100 quick guide (Chinese/English)</td>
+<td>V1.0.0</td>
+<td><a href="https://en.audota.com/downloads">Audota downloads</a></td>
+<td>panel</td>
+</tr>
+<tr>
+<td><a class="rid" id="sources-D3" href="#sources-D3">D3</a></td>
+<td>Firmware V1.2.0 notes (Chinese)</td>
+<td>29 May 2026</td>
+<td>inside the Windows updater package</td>
+<td>what V1.2.0 changed</td>
+</tr>
+<tr>
+<td><a class="rid" id="sources-D4" href="#sources-D4">D4</a></td>
+<td><a href="https://en.audota.com/products/ave-100">AVE-100 product page</a></td>
+<td></td>
+<td>Audota</td>
+<td>features; no MIDI or app mentioned</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sources-firmware-builds-read">Firmware builds read</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Build</th>
+<th>Size</th>
+<th>SHA-256</th>
+<th>Where from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="sources-B1" href="#sources-B1">B1</a></td>
+<td>Updater V1.2.0 for macOS (zip)</td>
+<td>11,305,493 B</td>
+<td><code>3375c389280201f7692ce32cf62b20c74dfaf97af4f934e49af1c50ee253ad93</code></td>
+<td><a href="https://en.audota.com/downloads">Audota downloads</a></td>
+</tr>
+<tr>
+<td><a class="rid" id="sources-B2" href="#sources-B2">B2</a></td>
+<td><code>AVE_100.mr</code> V1.2.0, from B1's application bundle</td>
+<td>467,072 B</td>
+<td><code>bb66c171519dc0026136fc1630ef0ce9bf934d41085769de4e67d899dad03687</code></td>
+<td>B1</td>
+</tr>
+<tr>
+<td><a class="rid" id="sources-B3" href="#sources-B3">B3</a></td>
+<td>The application image (B2 from 0x280)</td>
+<td>466,432 B</td>
+<td><code>eb998e2f8c145a9a014ca6ff711acc58c143bb29781d734e5d3f67e0f2290f5a</code></td>
+<td>B2</td>
+</tr>
+</tbody>
+</table>
+<p>Images are never in this repo.</p>
+<h3 id="sources-tools">Tools</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Tool</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="sources-T1" href="#sources-T1">T1</a></td>
+<td><a href="https://github.com/NationalSecurityAgency/ghidra">Ghidra</a> 12.2</td>
+<td>the application image and the macOS updater</td>
+</tr>
+<tr>
+<td><a class="rid" id="sources-T2" href="#sources-T2">T2</a></td>
+<td><a href="https://github.com/unicorn-engine/unicorn">Unicorn</a> 2.1</td>
+<td>running the stock vocal chain on recorded audio (Cortex-M7 model)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sources-prior-art">Prior art</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Project</th>
+<th>What it covers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="sources-A1" href="#sources-A1">A1</a></td>
+<td><a href="https://github.com/maarthome/mooer-ge100pro">maarthome/mooer-ge100pro</a></td>
+<td>the HID control protocol of Mooer's GE100 Pro, a guitar pedal on the same kind of platform; the AVE-100 has no such interface</td>
+</tr>
+</tbody>
+</table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 9095260</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

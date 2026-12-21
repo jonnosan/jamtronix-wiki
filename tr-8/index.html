@@ -1,0 +1,2595 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roland TR-8 · jamtronix wiki</title><meta name="description" content="the TR-8 (not the later TR-8S): modelled TR-808/909 drum voices (plus 606/707/727 with the 7X7-TR8 expansion), a 16-step sequencer, two assignable outs, USB audio and MIDI">
+<link rel="canonical" href="https://wiki.jamtronix.com/tr-8/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Roland TR-8", "url": "https://wiki.jamtronix.com/tr-8/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "the TR-8 (not the later TR-8S): modelled TR-808/909 drum voices (plus 606/707/727 with the 7X7-TR8 expansion), a 16-step sequencer, two assignable outs, USB audio and MIDI"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/roland/">Roland</a> › TR-8 · last changed 17 Dec 2026 (6c283e5) · <a id="report" data-title="TR-8" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/tree/main/tr-8">GitHub</a> · <a href="/tr-8/index.md">Markdown</a> · <a href="/data/tr-8/menu-map.json">menu map JSON</a></p><p class="meta">Contents: <a href="#midi-documented">Documented MIDI</a> <a href="#midi-undocumented">Undocumented MIDI</a> <a href="#hardware">Hardware</a> <a href="#boot-and-firmware">Boot and firmware</a> <a href="#file-formats">File formats</a> <a href="#menu-map">Menu map</a> <a href="#sources">Sources</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="overview-roland-tr-8-aira-rhythm-performer">Roland TR-8 (AIRA Rhythm Performer)</h1>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="overview-I1" href="#overview-I1">I1</a></td>
+<td>Maker</td>
+<td>Roland (2014)</td>
+</tr>
+<tr>
+<td><a class="rid" id="overview-I2" href="#overview-I2">I2</a></td>
+<td>Model(s) covered</td>
+<td>the TR-8 (not the later TR-8S): modelled TR-808/909 drum voices (plus 606/707/727 with the 7X7-TR8 expansion), a 16-step sequencer, two assignable outs, USB audio and MIDI</td>
+</tr>
+<tr>
+<td><a class="rid" id="overview-I3" href="#overview-I3">I3</a></td>
+<td>Firmware studied</td>
+<td><strong>system program v1.61</strong> (<code>TR8_UPD.BIN</code>, application built 26 Sep 2018). The update file is a raw 4 MiB flash image carrying four modules; the main application runs at <code>0x60000000</code>, and addresses in this folder are for that build</td>
+</tr>
+<tr>
+<td><a class="rid" id="overview-I4" href="#overview-I4">I4</a></td>
+<td>Units examined</td>
+<td><strong>one, for one fact</strong> (which kit a Program Change selects, 12 Dec 2026). Everything else is an off-line read of the v1.61 image and of maker documents. Findings tagged <em>reported</em> were established on real units by the prior-art projects below (chiefly <a href="https://github.com/yo1frenchtoast/tr8-re">yo1frenchtoast/tr8-re</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="overview-I5" href="#overview-I5">I5</a></td>
+<td>Findings as of</td>
+<td>17 Dec 2026</td>
+</tr>
+</tbody>
+</table>
+<h2 id="overview-this-device-is-already-well-documented-elsewhere">This device is already well documented elsewhere</h2>
+<p>Unusually, the TR-8's firmware has been reverse-engineered in depth by two public projects:
+<strong><a href="https://github.com/yo1frenchtoast/tr8-re">yo1frenchtoast/tr8-re</a></strong> (the v1.61 application — container, boot, memory
+map, sequencer, controls, display, and a feature patcher) and <strong><a href="https://github.com/enorrmann/roland-plugout-reveng">enorrmann/roland-plugout-reveng</a></strong> (the Roland
+ESC/"BMC" DSP used as the TR-8's audio processor, in the SYSTEM-1/8). This folder does not duplicate them: it is an
+<strong>independent read of the v1.61 image focused on the MIDI/SysEx surface</strong> — the part the maker's MIDI chart denies
+entirely — and on the panel's states and power-on modes. Where a fact rests on their work it is
+tagged <em>reported</em> and linked.</p>
+<h2 id="overview-status">Status</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Part</th>
+<th>Status</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="overview-S1" href="#overview-S1">S1</a></td>
+<td>Documented MIDI</td>
+<td>the maker's chart (notes, CCs, program change, clock) restated; the chart's claim of <strong>no SysEx</strong> is false</td>
+<td><a href="/tr-8/#midi-documented">midi-documented.md</a></td>
+</tr>
+<tr>
+<td><a class="rid" id="overview-S2" href="#overview-S2">S2</a></td>
+<td>Undocumented MIDI</td>
+<td>a SysEx receive path the chart denies: an <strong>Identity Reply</strong>, a stubbed Roland DT1/RQ1 with one live address range, and an undocumented <code>00 20 7F</code> control handler; read from the image, untested here</td>
+<td><a href="/tr-8/#midi-undocumented">midi-undocumented.md</a></td>
+</tr>
+<tr>
+<td><a class="rid" id="overview-S3" href="#overview-S3">S3</a></td>
+<td>Hardware and memory map</td>
+<td>two Roland ESC2 processors, SDRAM and SPI flash; summary only (the memory map is covered fully by <a href="https://github.com/yo1frenchtoast/tr8-re">yo1frenchtoast/tr8-re</a>)</td>
+<td><a href="/tr-8/#hardware">hardware.md</a></td>
+</tr>
+<tr>
+<td><a class="rid" id="overview-S4" href="#overview-S4">S4</a></td>
+<td>Boot and firmware update</td>
+<td>the four-module update container, LZSS, byte-sum, no signature; USB-mass-storage update; a factory test mode in the image</td>
+<td><a href="/tr-8/#boot-and-firmware">boot-and-firmware.md</a></td>
+</tr>
+<tr>
+<td><a class="rid" id="overview-S5" href="#overview-S5">S5</a></td>
+<td>File and filesystem formats</td>
+<td>kit/pattern backup over USB mass storage; on-chip layout not decoded here</td>
+<td><a href="/tr-8/#file-formats">file-formats.md</a></td>
+</tr>
+<tr>
+<td><a class="rid" id="overview-S6" href="#overview-S6">S6</a></td>
+<td>Menu map</td>
+<td>complete for the panel and the power-on modes, from the manual, the update notes and the code; no remote navigation</td>
+<td><a href="/tr-8/#menu-map">menu-map.md</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="overview-main-findings">Main findings</h2>
+<ol>
+<li><strong>The MIDI chart's "SysEx: not supported" is wrong.</strong> The v1.61 firmware has a full SysEx receive path: a
+   dispatcher tries three handlers in turn [code].</li>
+<li><strong>The TR-8 answers a Universal Identity Request.</strong> <code>F0 7E 7F 06 01 F7</code> → <code>F0 7E 10 06 02 41 7D 02 00 00 00 03
+   01 00 F7</code> (Roland <code>41</code>, family <code>7D 02</code>, model <code>00 00</code>, version <code>00 03 01 00</code>); the reply is built from a fixed
+   template in the image [code; confirmed on a unit by <a href="https://github.com/yo1frenchtoast/tr8-re">yo1frenchtoast/tr8-re</a>, <em>reported</em>].</li>
+<li><strong>A Roland DT1/RQ1 address protocol exists but is nearly empty</strong> — <code>F0 41 10 00 00 7D …</code> (model id <code>00 00 7D</code>), commands
+   <code>0x11</code> (RQ1) / <code>0x12</code> (DT1). Its parameter table holds only dummy entries. Messages to addresses <code>70 xx xx xx</code> go to a
+   handler tied to the individual unit, not a general memory write; don't send to it [code].</li>
+<li><strong>An undocumented <code>F0 00 20 7F cc … F7</code> handler</strong>: <code>cc</code> <code>00</code> turns sync on and sends Start or Stop, <code>01</code> sets a second
+   flag, <code>02</code> turns sync off. Not tried on a unit [code].</li>
+<li><strong>A factory test mode</strong>, not described by Roland: hold steps [14] + [16] at power-on. Nine pages; <strong>the ninth is a factory
+   reset that doesn't ask</strong>. See <a href="/tr-8/#menu-map">menu-map.md</a> [code].</li>
+<li><strong>Two Roland ESC2 processors</strong>: a main application (ARMv7-M / Cortex-M3 class) and a second processor (the audio
+   DSP, module strings <code>BSSESC2</code>), with SDRAM and a 4 MB SPI flash [reported: <a href="https://synth-diy.org/pipermail/synth-diy/2015-June/149151.html">2015 teardown</a>].</li>
+</ol>
+<h2 id="overview-sources">Sources</h2>
+<p><a href="/tr-8/#sources">sources.md</a>. Provenance tags are explained in the <a href="/about/#provenance">top-level README</a>.</p><h2 id="midi-documented">Documented MIDI</h2><p class="meta">last changed 17 Dec 2026 · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tr-8/midi-documented.md">midi-documented.md</a></p><p>What Roland documents for the TR-8, restated in our own words. The device's real behaviour that the documents get
+wrong or omit is in the last section and in <a href="/tr-8/#midi-undocumented">midi-undocumented.md</a>.</p>
+<h3 id="midi-documented-sources">Sources</h3>
+<p>Roland's TR-8 MIDI Implementation Chart (v1.11, 2014), the owner's manual (2014), and the firmware update notes
+covering v1.10–1.60 (details in <a href="/tr-8/#sources">sources.md</a>). Facts are paraphrased, not quoted.</p>
+<h3 id="midi-documented-conventions">Conventions</h3>
+<ul>
+<li>One MIDI channel for transmit and receive, set in the power-on setup (OFF, 1–16, or OMNI; OMNI transmits on 10).</li>
+<li>Ports: 5-pin DIN IN and OUT, and USB (MIDI + audio; a Roland driver is required for USB audio). If clock arrives
+  on both DIN and USB, USB wins.</li>
+<li>Note names follow the loaded kit; the note numbers below are for a unit with the 7X7-TR8 expansion.</li>
+</ul>
+<h3 id="midi-documented-messages">Messages</h3>
+<h4 id="midi-documented-notes">Notes</h4>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Instrument</th>
+<th>Note</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="midi-documented-N1" href="#midi-documented-N1">N1</a></td>
+<td>Bass drum</td>
+<td>36 (BD2 = 35)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-N2" href="#midi-documented-N2">N2</a></td>
+<td>Snare</td>
+<td>38 (SD2 = 40)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-N3" href="#midi-documented-N3">N3</a></td>
+<td>Low / mid / high tom</td>
+<td>43 / 47 / 50</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-N4" href="#midi-documented-N4">N4</a></td>
+<td>Rim shot (cowbell 56)</td>
+<td>37</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-N5" href="#midi-documented-N5">N5</a></td>
+<td>Hand clap (tambourine 54)</td>
+<td>39</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-N6" href="#midi-documented-N6">N6</a></td>
+<td>Closed / open hat</td>
+<td>42 / 46</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-N7" href="#midi-documented-N7">N7</a></td>
+<td>Crash / ride</td>
+<td>49 / 51</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<p>Note On is <code>9n</code>; Note Off is sent as <code>9n</code> with velocity 0. From v1.10 the firmware also maps the four effect
+switches and their mutes to low notes: C0, D0, E0, F0 switch the accent, reverb, delay and ext-in steps on and off, and G0,
+A0, B0, C1 mute them. The update notes give note names only, not numbers [documented].</p>
+<h4 id="midi-documented-control-change-sent-and-received-unless-noted">Control Change (sent and received unless noted)</h4>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>CC</th>
+<th>Function</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="midi-documented-CC1" href="#midi-documented-CC1">CC1</a></td>
+<td>9</td>
+<td>shuffle</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-CC2" href="#midi-documented-CC2">CC2</a></td>
+<td>12 / 13</td>
+<td>ext-in level / ext-in side-chain</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-CC3" href="#midi-documented-CC3">CC3</a></td>
+<td>16 / 17 / 18</td>
+<td>delay level / time / feedback</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-CC4" href="#midi-documented-CC4">CC4</a></td>
+<td>89 / 90 / 91</td>
+<td>reverb time / gate / level</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-CC5" href="#midi-documented-CC5">CC5</a></td>
+<td>20–24</td>
+<td>BD tune / attack / comp / decay / level</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-CC6" href="#midi-documented-CC6">CC6</a></td>
+<td>25–29</td>
+<td>SD tune / snappy / comp / decay / level</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-CC7" href="#midi-documented-CC7">CC7</a></td>
+<td>46–57</td>
+<td>LT, MT, HT, RS tune/decay/level (three each)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-CC8" href="#midi-documented-CC8">CC8</a></td>
+<td>58–63</td>
+<td>HC, CH tune/decay/level</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-CC9" href="#midi-documented-CC9">CC9</a></td>
+<td>80–88</td>
+<td>OH, CC, RC tune/decay/level</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-CC10" href="#midi-documented-CC10">CC10</a></td>
+<td>71</td>
+<td>accent</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-CC11" href="#midi-documented-CC11">CC11</a></td>
+<td>68 / 69 / 70</td>
+<td>scatter type / depth / on-off (<strong>received only</strong>)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h4 id="midi-documented-program-change-clock-and-transport">Program Change, clock and transport</h4>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Message</th>
+<th>Behaviour</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="midi-documented-P1" href="#midi-documented-P1">P1</a></td>
+<td>Program Change</td>
+<td>received (not sent); values 0–15 select kits 1–16. The kit being left is stored first</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-measured">measured</span> (12 Dec 2026, one unit)</td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-P2" href="#midi-documented-P2">P2</a></td>
+<td>Clock <code>F8</code></td>
+<td>sent; received for tempo (clock source AUTO follows DIN or USB)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-P3" href="#midi-documented-P3">P3</a></td>
+<td>Start <code>FA</code> / Stop <code>FC</code></td>
+<td>sent and received; from v1.10 a setup option can ignore received Start/Stop</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-P4" href="#midi-documented-P4">P4</a></td>
+<td>Continue <code>FB</code></td>
+<td>received, handled like Start (playback restarts, not resumes)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-P5" href="#midi-documented-P5">P5</a></td>
+<td>Song Position Pointer</td>
+<td><strong>not</strong> sent or received</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-P6" href="#midi-documented-P6">P6</a></td>
+<td>Active Sensing</td>
+<td>sent and received</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="midi-documented-where-the-unit-differs-from-the-documents">Where the unit differs from the documents</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Reality</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="midi-documented-X1" href="#midi-documented-X1">X1</a></td>
+<td>SysEx</td>
+<td>the chart marks SysEx <strong>not sent, not received</strong>. The firmware has a full SysEx receive path, answers an Identity Request, and accepts undocumented control SysEx — see <a href="/tr-8/#midi-undocumented">midi-undocumented.md</a></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-X2" href="#midi-documented-X2">X2</a></td>
+<td>MIDI echo</td>
+<td>Roland documents MIDI IN being passed on to MIDI OUT (a setup option, on from the factory). Not stated: it passes every channel, and SysEx</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-reported">reported</span> (<a href="https://github.com/yo1frenchtoast/tr8-re">yo1frenchtoast/tr8-re</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-X3" href="#midi-documented-X3">X3</a></td>
+<td>Program Change → kit</td>
+<td>the chart prints the range as 1–15; 0–15 works, and 0 is kit 1</td>
+<td><span class="t t-measured">measured</span> (12 Dec 2026, one unit)</td>
+</tr>
+</tbody>
+</table><h2 id="midi-undocumented">Undocumented MIDI</h2><p class="meta">last changed 17 Dec 2026 · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tr-8/midi-undocumented.md">midi-undocumented.md</a></p><p>The TR-8's MIDI implementation chart marks SysEx <strong>not transmitted and not received</strong>. The v1.61 firmware has SysEx
+paths all the same — on <strong>both</strong> of its processors. This file describes them as read from the v1.61 image.
+<strong>Nothing here was tried on a unit in this work</strong>; items confirmed on hardware by <a href="https://github.com/yo1frenchtoast/tr8-re">yo1frenchtoast/tr8-re</a> are tagged
+<em>reported</em>.</p>
+<h3 id="midi-undocumented-summary">Summary</h3>
+<p>The v1.61 firmware runs on two Roland ESC2 processors: a <strong>main application</strong> (panel, sequencer, UI) and a
+<strong>second processor</strong> that runs the audio DSP and owns the USB and MIDI I/O. The complete SysEx surface is:</p>
+<ul>
+<li><strong>Main application</strong> — a dispatcher (<code>FUN_60007FE6</code>) that tries three handlers in order [code]:
+  1. an undocumented <strong><code>F0 00 20 7F cc …</code></strong> host-sync / transport handler;
+  2. the <strong>Universal Identity Request</strong>, answered with an identity reply;
+  3. a <strong>Roland DT1/RQ1</strong> address protocol, present but nearly empty, with one live range, a handler tied to the individual unit.</li>
+<li><strong>Second processor</strong> — a separate <strong>Roland model-<code>3C</code> RQ1/DT1</strong> protocol that reaches the audio DSP's memory,
+  which the main application's dispatcher never sees [code].</li>
+</ul>
+<p>The second processor frames all incoming MIDI and relays everything except its own model-<code>3C</code> traffic to the main
+application. Between them, those are the whole SysEx surface: no other manufacturer, model or universal message is
+matched anywhere in the image. The device both <strong>answers</strong> SysEx (the identity reply, and model-<code>3C</code> dumps) and
+<strong>accepts</strong> undocumented control and memory SysEx — none of which the chart admits. The TR-8 also echoes what it
+receives back out of MIDI OUT [reported].</p>
+<h3 id="midi-undocumented-messages">Messages</h3>
+<h4 id="midi-undocumented-main-application-dispatch">Main-application dispatch</h4>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Incoming</th>
+<th>Handler</th>
+<th>What it is</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="midi-undocumented-U1" href="#midi-undocumented-U1">U1</a></td>
+<td><code>F0 00 20 7F cc …</code></td>
+<td><code>FUN_60007F62</code></td>
+<td>undocumented host-sync / transport handler (below)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-undocumented-U2" href="#midi-undocumented-U2">U2</a></td>
+<td><code>F0 7E 7F 06 01 F7</code> (device <code>7F</code> or <code>10</code>)</td>
+<td>identity</td>
+<td>Universal Identity Request → reply (below)</td>
+<td><span class="t t-code">code</span>; <span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-undocumented-U3" href="#midi-undocumented-U3">U3</a></td>
+<td><code>F0 41 10 00 00 7D cmd … sum F7</code></td>
+<td>Roland DT1/RQ1</td>
+<td>address get/set, nearly empty, with one live range (below)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h4 id="midi-undocumented-second-processor-dispatch">Second-processor dispatch</h4>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Incoming</th>
+<th>Handler</th>
+<th>What it is</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="midi-undocumented-U4" href="#midi-undocumented-U4">U4</a></td>
+<td><code>F0 41 10 3C cmd &lt;addr&gt; &lt;data&gt; sum F7</code></td>
+<td>DSP task</td>
+<td>Roland model-<code>3C</code> memory read/write into the audio DSP (below)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h4 id="midi-undocumented-the-identity-reply-u2">The identity reply (U2)</h4>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="midi-undocumented-E1" href="#midi-undocumented-E1">E1</a></td>
+<td>Request</td>
+<td><code>F0 7E 7F 06 01 F7</code> (the Universal Non-Realtime Identity Request; device id <code>7F</code> or <code>10</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-undocumented-E2" href="#midi-undocumented-E2">E2</a></td>
+<td>Reply</td>
+<td><code>F0 7E 10 06 02 41 7D 02 00 00 00 03 01 00 F7</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-undocumented-E3" href="#midi-undocumented-E3">E3</a></td>
+<td>Fields</td>
+<td>manufacturer <code>41</code> (Roland), device family <code>7D 02</code>, family member / model <code>00 00</code>, version <code>00 03 01 00</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-undocumented-E4" href="#midi-undocumented-E4">E4</a></td>
+<td>How built</td>
+<td>the reply is a fixed 15-byte template in the image, with one byte overwritten to <code>0x7D</code> before sending</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-undocumented-E5" href="#midi-undocumented-E5">E5</a></td>
+<td>Confirmed</td>
+<td>the same reply was observed on a real unit (stock v1.61) by <a href="https://github.com/yo1frenchtoast/tr8-re">yo1frenchtoast/tr8-re</a></td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+</tbody>
+</table>
+<p>So the TR-8 <strong>does</strong> respond to a standard Identity Request, despite the chart's "SysEx: ✕".</p>
+<h4 id="midi-undocumented-the-00-20-7f-host-sync-handler-u1">The <code>00 20 7F</code> host-sync handler (U1)</h4>
+<p>Frame: <code>F0 00 20 7F cc … F7</code>. Bytes 1–3 are the manufacturer id <code>00 20 7F</code>; <code>cc</code> (byte 4) is the command. The
+handler copies the body and dispatches on <code>cc</code> to three sub-handlers [code]:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th><code>cc</code></th>
+<th>Action</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="midi-undocumented-C1" href="#midi-undocumented-C1">C1</a></td>
+<td><code>00</code></td>
+<td><strong>sync on / transport</strong>: sets a sync-active flag, reads an internal parameter and echoes it, then <strong>transmits MIDI Start (<code>FA</code>) or Stop (<code>FC</code>)</strong> depending on a setup parameter</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-undocumented-C2" href="#midi-undocumented-C2">C2</a></td>
+<td><code>01</code></td>
+<td>sets a second internal flag (arm; purpose not separately named)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-undocumented-C3" href="#midi-undocumented-C3">C3</a></td>
+<td><code>02</code></td>
+<td><strong>sync off</strong>: clears the sync-active flag and runs the teardown</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-undocumented-C4" href="#midi-undocumented-C4">C4</a></td>
+<td>all</td>
+<td>each command then sets a status bit in the main app's MIDI state</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>So this is an undocumented way for a host to start/stop and sync the TR-8's own transport over SysEx. The per-value
+meaning of the parameters it reads on <code>cc=00</code> is not yet decoded, and the handler was not tried on a unit [open].
+The <a href="https://cdm.link/aira-secrets-get-midi-control-sequence-externally-download-free-ableton-m4l-patches/">public AIRA "control" work</a> (Max for Live devices) drives the TR-8 with ordinary <strong>CC</strong>, not this SysEx; this
+handler is not documented anywhere found [reported].</p>
+<h4 id="midi-undocumented-the-main-application-roland-dt1rq1-protocol-u3">The main-application Roland DT1/RQ1 protocol (U3)</h4>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="midi-undocumented-R1" href="#midi-undocumented-R1">R1</a></td>
+<td>Frame</td>
+<td><code>F0 41 10 00 00 7D cmd a3 a2 a1 a0 … sum F7</code>, Roland's model id <code>00 00 7D</code> and checksum</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-undocumented-R2" href="#midi-undocumented-R2">R2</a></td>
+<td>Commands</td>
+<td><code>cmd</code> <code>0x11</code> = RQ1 (request), <code>0x12</code> = DT1 (set)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-undocumented-R3" href="#midi-undocumented-R3">R3</a></td>
+<td>Parameter table</td>
+<td>the address→handler table holds only <strong>dummy entries</strong> (a getter that returns 0), so the normal address protocol does nothing</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-undocumented-R4" href="#midi-undocumented-R4">R4</a></td>
+<td>The live exception</td>
+<td>an address beginning <code>70</code> is passed, with up to <code>0x800</code> body bytes, to a separate handler (<code>0x0100923A</code>) that accepts a few fixed addresses only, tied to the individual unit; don't send to it. It is <strong>not</strong> a raw memory write</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-undocumented-R5" href="#midi-undocumented-R5">R5</a></td>
+<td>Risk</td>
+<td>the handler can change a flag stored in the unit's flash. <strong>Don't send to it</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h4 id="midi-undocumented-the-second-processor-model-3c-memory-channel-u4">The second-processor model-<code>3C</code> memory channel (U4)</h4>
+<p>A distinct Roland protocol on model <code>3C</code>, handled by the second processor's <strong>DSP task</strong> — not the main
+application — so the main dispatcher above never sees it. It is <strong>bidirectional</strong> and reaches the audio DSP's own
+memory [code].</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="midi-undocumented-D1" href="#midi-undocumented-D1">D1</a></td>
+<td>Frame</td>
+<td><code>F0 41 10 3C cmd &lt;addr&gt; &lt;body&gt; sum F7</code>; <code>cmd</code> <code>0x11</code> = RQ1 (read), <code>0x12</code> = DT1 (write)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-undocumented-D2" href="#midi-undocumented-D2">D2</a></td>
+<td>Data packing</td>
+<td>each data byte is sent as <strong>two 4-bit nibbles</strong> (high nibble first), two wire bytes per byte, with a trailing checksum</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-undocumented-D3" href="#midi-undocumented-D3">D3</a></td>
+<td>Read (RQ1)</td>
+<td>the handler reads memory at the requested address/length and <strong>transmits it back</strong> in the same <code>3C</code> frame — a genuine dump reply</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-undocumented-D4" href="#midi-undocumented-D4">D4</a></td>
+<td>Write (DT1)</td>
+<td>stages a DSP program image and commits it; a mode byte at a command address selects allocate / commit-to-DSP / free</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-undocumented-D5" href="#midi-undocumented-D5">D5</a></td>
+<td>Address space</td>
+<td>the address maps (via a word-index remap and a region classifier) only into the <strong>ESC2 audio-DSP program and coefficient memory</strong> (separate program and coefficient/delay regions for the two cores); addresses outside those regions are rejected, and reads come from the DSP's live memory aperture. It does <strong>not</strong> reach kit / pattern / sequencer state</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (that the aperture is the DSP's own RAM)</td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-undocumented-D6" href="#midi-undocumented-D6">D6</a></td>
+<td>When active</td>
+<td>the handler is registered in the normal running modes — it is up whenever the TR-8 is running, not only in an editor or update mode</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-undocumented-D7" href="#midi-undocumented-D7">D7</a></td>
+<td>What it is</td>
+<td>in effect a <strong>DSP program/coefficient loader with read-back</strong> — the same class of channel the SYSTEM-1/8 "plug-out" work (<a href="https://github.com/enorrmann/roland-plugout-reveng">enorrmann/roland-plugout-reveng</a>) documents for this DSP family</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-undocumented-D8" href="#midi-undocumented-D8">D8</a></td>
+<td>Reach</td>
+<td>whether this channel is reachable over 5-pin DIN or only over USB is not established from the image, and it was not tried on a unit</td>
+<td>open</td>
+</tr>
+</tbody>
+</table>
+<h3 id="midi-undocumented-how-it-was-found">How it was found</h3>
+<ul>
+<li>The v1.61 modules were extracted from <code>TR8_UPD.BIN</code> (LZSS, byte-sum verified) and disassembled as ARM Thumb-2 at
+  their run address <code>0x60000000</code> [code].</li>
+<li>Main app: the dispatcher <code>FUN_60007FE6</code> calls <code>FUN_60007F62</code> first, then the identity handler, then the Roland
+  handler. <code>FUN_60007F62</code> compares message bytes 1–3 against <code>00 20 7F</code> and dispatches <code>cc</code> to three sub-handlers;
+  the identity template and the Roland handler's model id <code>00 00 7D</code>, its dummy parameter table (terminated
+  <code>FF FF FF FF</code>) and the <code>0x70</code> special case were read from that code [code].</li>
+<li>Second processor: a transmit builder assembles the <code>F0 41 10 3C 12 …</code> frame and a nibble packer fills it; the
+  matching receive side is a streaming state machine in the DSP task that routes RQ1 to a dump reply and DT1 to a
+  staged DSP-memory write. The address classifier that bounds it to the DSP regions, and the live read aperture,
+  were read from the same code [code].</li>
+<li>The surface was confirmed complete by searching the whole image: the second processor frames all MIDI through one
+  generic parser and broadcasts it to a short list of consumers, of which the <code>3C</code> DSP channel is the only
+  SysEx-specific one; it builds exactly one SysEx reply (the <code>3C</code> dump) and contains no Identity, <code>00 00 7D</code> or
+  <code>00 20 7F</code> match — those exist only in the main application, to which it relays all other MIDI [code].</li>
+</ul>
+<h3 id="midi-undocumented-open-questions">Open questions</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="midi-undocumented-Q1" href="#midi-undocumented-Q1">Q1</a></td>
+<td>The <code>00 20 7F</code> sub-handlers: the exact parameters <code>cc=00</code> reads and the echo it emits</td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-undocumented-Q3" href="#midi-undocumented-Q3">Q3</a></td>
+<td>On a unit: confirm the Identity Reply, and read the installed firmware version (it may not be v1.61)</td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-undocumented-Q4" href="#midi-undocumented-Q4">Q4</a></td>
+<td>Whether the model-<code>3C</code> DSP channel answers over 5-pin DIN or only over USB, and the detail of its DSP region map</td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-undocumented-Q5" href="#midi-undocumented-Q5">Q5</a></td>
+<td>Whether any stock SysEx reads the display or injects a panel key (the <em>remote-panel</em> pair); none found — the TR-8 has no character display, and the only readable channel found is the <code>3C</code> DSP memory dump</td>
+</tr>
+</tbody>
+</table><h2 id="hardware">Hardware</h2><p class="meta">last changed 17 Dec 2026 · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tr-8/hardware.md">hardware.md</a></p><p>The full memory map of the v1.61 application is covered by <a href="https://github.com/yo1frenchtoast/tr8-re">yo1frenchtoast/tr8-re</a>; this file is a
+summary, since this folder's focus is the MIDI surface.</p>
+<h3 id="hardware-specifications">Specifications</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="hardware-H1" href="#hardware-H1">H1</a></td>
+<td>Main processor</td>
+<td>Roland <strong>ESC2</strong> custom chip, an ARMv7-M / Cortex-M3 class core; the main application runs from SDRAM at <code>0x60000000</code></td>
+<td><span class="t t-reported">reported</span>; <span class="t t-code">code</span> (run address)</td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-H2" href="#hardware-H2">H2</a></td>
+<td>Second processor</td>
+<td>a second <strong>ESC2</strong> running the audio DSP (its firmware module carries <code>BSSESC2</code> strings)</td>
+<td><span class="t t-reported">reported</span>; <span class="t t-code">code</span> (module name)</td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-H3" href="#hardware-H3">H3</a></td>
+<td>SDRAM</td>
+<td><code>IS42S16160D</code> (32 MB), the main application's working memory</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-H4" href="#hardware-H4">H4</a></td>
+<td>Program flash</td>
+<td><code>MX25L3206E</code> SPI NOR, 4 MB — holds the four firmware modules and the user kits/patterns</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-H5" href="#hardware-H5">H5</a></td>
+<td>Sound engine</td>
+<td>Roland ACB (Analog Circuit Behavior) modelling of the 808/909 (and 606/707/727 with the 7X7 expansion), run on the second ESC2</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-H6" href="#hardware-H6">H6</a></td>
+<td>I/O</td>
+<td>MIX OUT L/R, two assignable outs, external in, phones; USB (audio + MIDI); 5-pin DIN MIDI IN/OUT</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="hardware-how-the-two-processors-split-the-work">How the two processors split the work</h3>
+<p>From each module's own debug source-path strings [code]:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Processor</th>
+<th>Does</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="hardware-W1" href="#hardware-W1">W1</a></td>
+<td>Main application</td>
+<td>panel / UI (<code>hmi\…</code>), sequencer, control</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-W2" href="#hardware-W2">W2</a></td>
+<td>Second processor (<code>BSSESC2</code>)</td>
+<td><strong>USB device, the MIDI RX/TX drivers, and the audio DSP engine</strong> (<code>cmni\cmni_usb_dev_drv.cpp</code>, <code>midi\midi_drv.cpp</code>, <code>midi\task_midi_rx.cpp</code>, <code>driver\esc2_dsp_drv.cpp</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>So MIDI (DIN and USB) arrives on the <strong>second</strong> processor, which frames it and relays most of it to the main
+application; it handles the model-<code>3C</code> DSP SysEx itself (see <a href="/tr-8/#midi-undocumented">midi-undocumented.md</a>). The two
+processors share a small mailbox region at <code>0x01000000</code>.</p>
+<h3 id="hardware-chips">Chips</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Part</th>
+<th>Role</th>
+<th>Address</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="hardware-C1" href="#hardware-C1">C1</a></td>
+<td>Roland ESC2 (×2)</td>
+<td>main application CPU and audio-DSP CPU</td>
+<td>main app at <code>0x60000000</code></td>
+<td><span class="t t-reported">reported</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-C2" href="#hardware-C2">C2</a></td>
+<td>IS42S16160D</td>
+<td>SDRAM</td>
+<td>—</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-C3" href="#hardware-C3">C3</a></td>
+<td>MX25L3206E</td>
+<td>4 MB SPI NOR flash (firmware + user data)</td>
+<td>flash image mapped from <code>0x03000000</code></td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="hardware-memory-map">Memory map</h3>
+<p>The application's scatter layout (code at <code>0x60000000</code>, fast code copied to internal RAM, the RTOS pool in SDRAM) is
+mapped in detail by <a href="https://github.com/yo1frenchtoast/tr8-re">yo1frenchtoast/tr8-re</a>. The addresses used in this folder are from the v1.61 image:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Address</th>
+<th>Contents</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="hardware-M1" href="#hardware-M1">M1</a></td>
+<td><code>0x60000000</code></td>
+<td>run base of both the main application and the second-processor firmware (each in its own SDRAM)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-M2" href="#hardware-M2">M2</a></td>
+<td><code>0x60007FE6</code> / <code>0x60007F62</code></td>
+<td>main-app SysEx dispatcher / the <code>00 20 7F</code> handler</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-M3" href="#hardware-M3">M3</a></td>
+<td><code>0x600556A0</code></td>
+<td>Roland model id <code>00 00 7D</code> and the parameter-table terminator</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-M4" href="#hardware-M4">M4</a></td>
+<td><code>0x6007E02C</code></td>
+<td>the (stubbed) DT1/RQ1 parameter table</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-M5" href="#hardware-M5">M5</a></td>
+<td><code>0x0100923A</code></td>
+<td>the handler for main-app messages to a <code>70 xx xx xx</code> address; copied from the application image to on-chip RAM at start</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-M6" href="#hardware-M6">M6</a></td>
+<td><code>0x40100000</code></td>
+<td>second processor: the audio-DSP memory aperture the model-<code>3C</code> read channel dumps from</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (that it is the DSP's own RAM)</td>
+</tr>
+</tbody>
+</table>
+<h4 id="hardware-second-processor-dsp-memory-via-the-model-3c-channel">Second-processor DSP memory, via the model-<code>3C</code> channel</h4>
+<p>The model-<code>3C</code> SysEx channel maps its message addresses (a word-index remap, then a region classifier) into the
+audio DSP's own memory, and rejects anything outside these regions [code]:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Region (word address)</th>
+<th>Contents</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="hardware-G1" href="#hardware-G1">G1</a></td>
+<td><code>0x4E000</code> / <code>0x6E000</code></td>
+<td>the two DSP cores' <strong>program</strong> areas</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-G2" href="#hardware-G2">G2</a></td>
+<td><code>0x50000</code> / <code>0x70000</code></td>
+<td>the two DSP cores' <strong>coefficient / delay</strong> areas</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>A write stages an image of this memory (an <code>0x8198</code>-byte buffer) and commits it to the DSP through a mode byte at a
+command address; a read returns it live from <code>0x40100000</code>. The channel reaches <strong>only</strong> this DSP memory — not the
+kit / pattern / sequencer state, which lives in the main application and the USB backup files.</p>
+<h3 id="hardware-sources">Sources</h3>
+<p>Chip identities are from a <a href="https://synth-diy.org/pipermail/synth-diy/2015-June/149151.html">reported 2015 teardown</a>; the run addresses, the handler addresses and the DSP region map
+are read from the v1.61 image. See <a href="/tr-8/#sources">sources.md</a>. No schematic or service manual was used.</p><h2 id="boot-and-firmware">Boot and firmware</h2><p class="meta">last changed 17 Dec 2026 · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tr-8/boot-and-firmware.md">boot-and-firmware.md</a></p><h3 id="boot-and-firmware-firmware-images">Firmware images</h3>
+<p>Roland distributes the system program as a single file, <code>TR8_UPD.BIN</code>, inside a zip (<code>tr8_sys_vNNN.zip</code>). The file
+is a <strong>raw 4 MiB flash image</strong> (file offset = flash offset) followed by a 16-byte trailer. It carries four modules;
+there is <strong>no encryption and no signature</strong> [code].</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Flash offset</th>
+<th>Module</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="boot-and-firmware-F1" href="#boot-and-firmware-F1">F1</a></td>
+<td><code>0x8000</code></td>
+<td>updater</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="boot-and-firmware-F2" href="#boot-and-firmware-F2">F2</a></td>
+<td><code>0x30000</code></td>
+<td>main application (runs at <code>0x60000000</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="boot-and-firmware-F3" href="#boot-and-firmware-F3">F3</a></td>
+<td><code>0x280000</code></td>
+<td>second-processor firmware (audio DSP; <code>BSSESC2</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="boot-and-firmware-F4" href="#boot-and-firmware-F4">F4</a></td>
+<td>trailer (last 16 bytes)</td>
+<td><code>{0x30, 0x3DF, 0x1000, 0x400000}</code> = first block, last block, block size, image size</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>Each module has a 0x40-byte header (name, load address, compressed size, a <strong>32-bit byte-sum</strong> of the compressed
+payload, destination, decompressed size). The payload is <strong>Okumura LZSS</strong> (4096-byte ring, initial position
+<code>0xFEE</code>). The byte-sums verify, and the LZSS round-trips, for all three compressed modules in v1.61 [code]. A
+bootloader occupies the start of the flash below the updater.</p>
+<h3 id="boot-and-firmware-boot-sequence">Boot sequence</h3>
+<ul>
+<li>The bootloader selects which module to run: normally the application; if a specific power-on input is set it runs
+  the <strong>updater</strong> instead. Roland's update procedure has you hold <strong>step button [1]</strong> at power-on, which is that
+  input [reported].</li>
+<li>For a normal boot it first sends the second-processor module to the audio DSP over an internal link, then
+  decompresses the application to <code>0x60000000</code> and jumps to it [reported; code].</li>
+<li>The bootloader checks <strong>no checksum and no signature</strong> before running the application [code].</li>
+</ul>
+<h4 id="boot-and-firmware-power-on-modes-service-entries">Power-on modes (service entries)</h4>
+<p>Once running, the application's panel task starts in one of several <strong>boot modes</strong> chosen by the buttons held at
+power-on. The selector reads the 16 step buttons into a bitmap and matches a small table; modes numbered 4 and above
+lock the knobs [code]. The table has three entries, and the step buttons must match one exactly [code]:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Hold at power-on</th>
+<th>Mode</th>
+<th>What it is</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="boot-and-firmware-B1" href="#boot-and-firmware-B1">B1</a></td>
+<td>step <strong>[14] + [16]</strong></td>
+<td>4</td>
+<td>the <strong>factory test menu</strong>, pages M-1 to M-9. M-1 shows the firmware version; <strong>M-9 is a factory reset</strong></td>
+<td><span class="t t-code">code</span>; <span class="t t-reported">reported</span> (<a href="https://github.com/yo1frenchtoast/tr8-re">yo1frenchtoast/tr8-re</a>, as the version check)</td>
+</tr>
+<tr>
+<td><a class="rid" id="boot-and-firmware-B2" href="#boot-and-firmware-B2">B2</a></td>
+<td>step <strong>[2]</strong></td>
+<td>7</td>
+<td><strong>USB backup and restore</strong> of kits and patterns, from v1.10</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="boot-and-firmware-B3" href="#boot-and-firmware-B3">B3</a></td>
+<td>step <strong>[15]</strong></td>
+<td>9</td>
+<td>a <strong>version page</strong>: pads 1–5 show the application, updater and boot loader versions and the build numbers</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>If none of the three matches, the application also looks for PTN SELECT (setup), CLEAR (factory reset) and steps
+[2] + [4] (all pads lit) [documented (the first two); code]. The updater is a separate entry, step [1], and belongs to the
+bootloader. Every page these open is in <a href="/tr-8/#menu-map">menu-map.md</a>.</p>
+<h4 id="boot-and-firmware-factory--test-mode">Factory / test mode</h4>
+<p>The v1.61 image contains a factory <strong>test mode</strong> that Roland does not describe;
+<a href="https://github.com/yo1frenchtoast/tr8-re">yo1frenchtoast/tr8-re</a> uses its first page as the version check [code]:</p>
+<ul>
+<li>Holding <strong>[14] + [16]</strong> at power-on opens it (B1). Eight of its nine pages test the panel, memory, MIDI, USB and audio.
+  <strong>Page M-9 erases all patterns, kits and settings on one press of START/STOP, without asking</strong>, and any of pads 9–16 in
+  the menu jumps to it. See <a href="/tr-8/#menu-map">menu-map.md</a>.</li>
+<li>It has its own parameter database (source <code>hmi\parameter\hmi_prm_testmode.cpp</code>, strings <code>"HMI PrmDB Testmode"</code>,
+  <code>"Testmode"</code>) with about 33 parameters, the first five labelled <strong>"Debug Val 1"–"Debug Val 5"</strong>.</li>
+<li>A stepped self-test (<code>driver\dev_test.cpp</code>, four tests, the first an erase-and-program test of one spare flash sector)
+  runs only when the unit is started into the test menu or the version page, not on a normal power-on.
+  <code>dsp_firm\dsp_efx\dsp_test0.cpp</code> is a DSP self-test; when it runs was not read.</li>
+</ul>
+<h3 id="boot-and-firmware-firmware-update">Firmware update</h3>
+<ul>
+<li>The update is applied over <strong>USB mass storage</strong>: with the TR-8 held in update mode (step [1] at power-on) it
+  mounts as a drive; you copy <code>TR8_UPD.BIN</code> to it and start the update from the panel [documented].</li>
+<li>The updater writes <strong>only flash blocks <code>0x30</code>–<code>0x3DF</code></strong> (the application and second-processor modules), verifying each block
+  by read-back and each module by its byte-sum. It <strong>never rewrites the bootloader or the updater</strong> [code].</li>
+<li>Recovery: because the updater is never overwritten, step [1] at power-on always reaches it, so the original file
+  can be reflashed if a modified application fails to boot [code; reported]. The one unrecoverable case is a power
+  cut during the flash write, which Roland warns against.</li>
+</ul>
+<h3 id="boot-and-firmware-open-questions">Open questions</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="boot-and-firmware-Q1" href="#boot-and-firmware-Q1">Q1</a></td>
+<td>What the seven settings of the audio test page (M-8) play</td>
+</tr>
+<tr>
+<td><a class="rid" id="boot-and-firmware-Q2" href="#boot-and-firmware-Q2">Q2</a></td>
+<td>What the second-processor (<code>BSSESC2</code>) module is, in detail — the SYSTEM-1/8 ESC DSP is covered by <a href="https://github.com/enorrmann/roland-plugout-reveng">enorrmann/roland-plugout-reveng</a></td>
+</tr>
+</tbody>
+</table><h2 id="file-formats">File formats</h2><p class="meta">last changed 16 Dec 2026 · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tr-8/file-formats.md">file-formats.md</a></p><p>The firmware image format is in <a href="/tr-8/#boot-and-firmware">boot-and-firmware.md</a>; the SysEx surface is in the midi-*
+files. This file is about the user data the TR-8 stores.</p>
+<h3 id="file-formats-storage">Storage</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Medium</th>
+<th>Holds</th>
+<th>Reached by</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="file-formats-S1" href="#file-formats-S1">S1</a></td>
+<td>on-chip SPI NOR flash (4 MB)</td>
+<td>the 16 kits and 16 patterns (with variations), and the system settings</td>
+<td>the panel; and the backup/restore drive below</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+</tbody>
+</table>
+<p>The TR-8 has <strong>no removable card</strong>. User data lives in the program flash alongside the firmware.</p>
+<h3 id="file-formats-formats">Formats</h3>
+<h4 id="file-formats-kit-and-pattern-backup-usb-mass-storage">Kit and pattern backup (USB mass storage)</h4>
+<p>From firmware v1.10 the TR-8 can mount as a USB drive for backup and restore (power on holding <strong>[STEP2]</strong>). It then
+exposes the kit and pattern data as files [documented]:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Files</th>
+<th>Content</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="file-formats-B1" href="#file-formats-B1">B1</a></td>
+<td><code>TR8_KIT1.PRM</code> … <code>TR8_KIT16.PRM</code></td>
+<td>the 16 kits</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="file-formats-B2" href="#file-formats-B2">B2</a></td>
+<td><code>TR8_PTN1.PRM</code> … <code>TR8_PTN16.PRM</code></td>
+<td>the 16 patterns</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<p>Copy them out of the device's <code>BACKUP</code> folder to back up, or into its <code>RESTORE</code> folder to restore.</p>
+<h4 id="file-formats-byte-layout">Byte layout</h4>
+<p>The internal byte layout of the kit and pattern records (per-instrument parameters, the step data, per-pattern
+storage) is <strong>not decoded here</strong>. <a href="https://github.com/yo1frenchtoast/tr8-re">yo1frenchtoast/tr8-re</a> maps the in-flash pattern/kit structures as part of its
+feature patches.</p><h2 id="menu-map">Menu map</h2><p class="meta">last changed 17 Dec 2026 · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tr-8/menu-map.md">menu-map.md</a></p><p>The TR-8 has no menu screen: a mode button picks what the sixteen pads do, the LEDs show the mode, and a four-character
+display shows the tempo or the value being turned. Everything else (setup, reset, USB backup, test pages) is reached
+only by holding buttons at power-on.</p>
+<p>Firmware v1.61. From the owner's manual (2014), the update notes for v1.10–1.60 and a read of the v1.61 application.
+Only the Program Change in M35 was tried on a unit; <em>reported</em> rows come from
+<a href="https://github.com/yo1frenchtoast/tr8-re">yo1frenchtoast/tr8-re</a>.
+Complete for the modes, the power-on entries and the test pages; knobs that only change a sound are left out. The
+format is explained in <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md">the template</a>.</p>
+<p>Button names are as printed. <code>PAD 1</code>–<code>PAD 16</code> are the lit pads (Roland's update notes call them STEP 1–16).
+<code>INST SELECT</code> is any of the eleven buttons BD–RC. <code>INST</code> is the DRUM SELECT button, not one of those eleven.</p>
+<h3 id="menu-map-panel">Panel</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Control</th>
+<th>What it does</th>
+<th>Remote</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="menu-map-C1" href="#menu-map-C1">C1</a></td>
+<td>TR-REC, PTN SELECT, INST PLAY, INST REC</td>
+<td>the first four modes. They work the same stopped and playing, and don't stop playback</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-C2" href="#menu-map-C2">C2</a></td>
+<td>KIT, INST (DRUM SELECT)</td>
+<td>the other two modes: pick a kit, pick an instrument's tone</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-C3" href="#menu-map-C3">C3</a></td>
+<td>PAD 1–16</td>
+<td>what they do depends on the mode, see States</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-C4" href="#menu-map-C4">C4</a></td>
+<td>START/STOP</td>
+<td>plays and stops. With TAP held while playing: jumps back to the start of the pattern</td>
+<td><code>FA</code> starts, <code>FC</code> stops (see M8, M9)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-C5" href="#menu-map-C5">C5</a></td>
+<td>INST SELECT (BD SD LT MT HT RS HC CH OH CC RC)</td>
+<td>TR-REC: which instrument the pads write. Elsewhere: see States</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-C6" href="#menu-map-C6">C6</a></td>
+<td>STEP in ACCENT, REVERB, DELAY, EXTERNAL IN</td>
+<td>selects that row in place of an instrument: its steps in TR-REC, its effect type in INST (not ACCENT, which has none)</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-C7" href="#menu-map-C7">C7</a></td>
+<td>A, B</td>
+<td>the variation. Both together: A then B. TR-REC+A or TR-REC+B: edit that side while both play</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-C8" href="#menu-map-C8">C8</a></td>
+<td>LAST STEP</td>
+<td>held with a pad: the pattern's length, if only one pattern is selected. Held while stopped, with the SCATTER dial: local mode (T12)</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-C9" href="#menu-map-C9">C9</a></td>
+<td>SCALE</td>
+<td>steps through the four step lengths, one per press, in every mode</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span> (in TR-REC); <span class="t t-code">code</span> (every mode)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-C10" href="#menu-map-C10">C10</a></td>
+<td>CLEAR</td>
+<td>erases. With another control in most modes (H1, H2); <strong>on its own</strong> it erases the selected row while a pattern plays in TR-REC or INST REC (H3)</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (TR-REC)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-C11" href="#menu-map-C11">C11</a></td>
+<td>SCATTER dial, DEPTH, ON</td>
+<td>type, or depth while DEPTH is lit; on and off. DEPTH+ON: this cycle only</td>
+<td>CC 68, 69, 70: receive only, see <a href="/tr-8/#midi-documented">midi-documented.md</a></td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-C12" href="#menu-map-C12">C12</a></td>
+<td>TEMPO, FINE, SHUFFLE, TAP</td>
+<td>tempo and shuffle. TEMPO also turns the value of a held button: see States</td>
+<td>CC 9 for shuffle; clock <code>F8</code> for tempo</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-C13" href="#menu-map-C13">C13</a></td>
+<td>Display</td>
+<td>the tempo; a value for as long as it is being changed; <code>CLEA</code> while CLEAR is held; <code>----</code> while the tempo follows an outside clock</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span> (tempo); <span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="menu-map-overview">Overview</h3>
+<pre><code class="language-mermaid">stateDiagram-v2
+    off --&gt; stopped: power on
+    stopped --&gt; running: START
+    running --&gt; stopped: STOP
+    running --&gt; running_step_loop: TR-REC + INST PLAY
+    stopped --&gt; pattern_job: PTN SELECT held + a button
+    pattern_job --&gt; stopped: done or cancelled
+    stopped --&gt; screen_saver: wait
+    off --&gt; power_on_setup: PTN SELECT held
+    power_on_setup --&gt; stopped: START saves
+    off --&gt; power_on_reset_ask: CLEAR held
+    power_on_reset_ask --&gt; power_on_reset_done: START erases
+    off --&gt; power_on_updater: PAD 1 held
+    off --&gt; power_on_usb_backup: PAD 2 held
+    off --&gt; power_on_version: PAD 15 held
+    off --&gt; power_on_all_pads: PAD 2 + 4 held
+    off --&gt; test_menu: PAD 14 + 16 held
+    test_menu --&gt; test: START
+    test --&gt; test_menu: TAP + TEMPO
+</code></pre>
+<p><code>stopped</code> and <code>running</code> each hold the same six modes. Everything started at power-on ends only by switching off, except
+setup, which restarts the unit.</p>
+<h3 id="menu-map-states">States</h3>
+<p>The mode's own button is lit in all six modes. A light runs along the pads while a pattern plays, in every mode [code].</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>State</th>
+<th>You see</th>
+<th>Path</th>
+<th>Set here</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="menu-map-S1" href="#menu-map-S1">S1</a></td>
+<td><code>stopped.tr-rec</code></td>
+<td>TR-REC lit. With an instrument or STEP row selected: its steps. With none selected: the pads in four groups of four colours, and they do nothing</td>
+<td>(home)</td>
+<td>steps of the selected row (PAD); weak notes (INST SELECT+PAD); length; scale; variation</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the start mode, the colour groups)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S2" href="#menu-map-S2">S2</a></td>
+<td><code>stopped.ptn-select</code></td>
+<td>PTN SELECT lit; the selected pattern's pad blinks</td>
+<td>PTN SELECT</td>
+<td>the pattern (PAD), or a run of patterns (two pads together); the edit lock (PTN SELECT+TEMPO, display <code>Lock</code> or <code>OFF</code>)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (display text)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S3" href="#menu-map-S3">S3</a></td>
+<td><code>stopped.inst-play</code></td>
+<td>INST PLAY lit; pads 1–11 light as they are played, 12–15 show the chosen rolls, 16 shows mute</td>
+<td>INST PLAY</td>
+<td>nothing is stored. PAD 1–11 play; PAD 12–15 held: rolls; PAD 16: mute on or off, then pads 1–11 or INST SELECT mute and unmute; INST PLAY+PAD: hold</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (LEDs)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S4" href="#menu-map-S4">S4</a></td>
+<td><code>stopped.inst-rec</code></td>
+<td>INST REC lit; pads as in INST PLAY</td>
+<td>INST REC</td>
+<td>nothing until it is started</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-inferred">inferred</span> (from the <span class="t t-code">code</span>: playing the pads while stopped records nothing)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S5" href="#menu-map-S5">S5</a></td>
+<td><code>stopped.kit</code></td>
+<td>KIT lit; the selected kit's pad blinks</td>
+<td>KIT</td>
+<td>the kit (PAD); gain 0–200 (INST SELECT+TEMPO); reverb or delay on and off per instrument (REVERB STEP or DELAY STEP held, INST SELECT)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S6" href="#menu-map-S6">S6</a></td>
+<td><code>stopped.inst</code></td>
+<td>INST lit; the pads that have a tone are lit, the selected one blinks. 808 tones pink, 909 yellow. Pad 16: white = internal sound, blinking yellow = internal and an SP-404, blinking blue = SP-404 only</td>
+<td>INST</td>
+<td>the tone (INST SELECT, PAD); pan (INST SELECT+TEMPO); effect type (REVERB, DELAY or EXT IN STEP, then PAD); the SP-404 switch (PAD 16) and its bank (TEMPO)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S7" href="#menu-map-S7">S7</a></td>
+<td><code>stopped.step-loop</code></td>
+<td>INST PLAY blinks</td>
+<td>TR-REC, TR-REC+INST PLAY</td>
+<td>nothing to hear until it is started</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (Roland documents it only while playing)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S8" href="#menu-map-S8">S8</a></td>
+<td><code>running.tr-rec</code></td>
+<td>as stopped, START/STOP lit, the running light on the pads</td>
+<td>START/STOP</td>
+<td>as stopped; edits are heard at once</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S9" href="#menu-map-S9">S9</a></td>
+<td><code>running.ptn-select</code></td>
+<td>the playing pattern's pad is lit, the one chosen to come next blinks</td>
+<td>PTN SELECT, START/STOP</td>
+<td>the next pattern; a run of patterns; the lock. Copying doesn't work while playing</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (copy ignored)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S10" href="#menu-map-S10">S10</a></td>
+<td><code>running.inst-play</code></td>
+<td>as stopped, START/STOP lit</td>
+<td>INST PLAY, START/STOP</td>
+<td>as stopped: play, roll and mute over the pattern</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S11" href="#menu-map-S11">S11</a></td>
+<td><code>running.inst-rec</code></td>
+<td>as stopped, START/STOP lit</td>
+<td>INST REC, START/STOP</td>
+<td><strong>records</strong>: pads 1–11 are written into the pattern; ACCENT STEP+PAD writes an accent; CLEAR held erases the selected instrument as it plays</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S12" href="#menu-map-S12">S12</a></td>
+<td><code>running.kit</code></td>
+<td>as stopped, START/STOP lit</td>
+<td>KIT, START/STOP</td>
+<td>as stopped</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S13" href="#menu-map-S13">S13</a></td>
+<td><code>running.inst</code></td>
+<td>as stopped, START/STOP lit</td>
+<td>INST, START/STOP</td>
+<td>as stopped</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S14" href="#menu-map-S14">S14</a></td>
+<td><code>running.step-loop</code></td>
+<td>INST PLAY blinks</td>
+<td>START/STOP, TR-REC+INST PLAY</td>
+<td>nothing is stored. PAD held: that step repeats; INST SELECT+PAD: it goes on repeating after the pad is let go</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S15" href="#menu-map-S15">S15</a></td>
+<td><code>pattern-job.copy-pattern</code></td>
+<td>display <code>COPY</code></td>
+<td>PTN SELECT, PTN SELECT+PAD</td>
+<td>which pattern is written over (the next pad)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (display)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S16" href="#menu-map-S16">S16</a></td>
+<td><code>pattern-job.copy-instrument</code></td>
+<td>display <code>COPY</code></td>
+<td>PTN SELECT, PTN SELECT+INST SELECT</td>
+<td>more rows to copy (PTN SELECT+INST SELECT again); the STEP rows can be copied too</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (display, STEP rows)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S17" href="#menu-map-S17">S17</a></td>
+<td><code>pattern-job.random</code></td>
+<td>TR-REC blinks; a newly made pattern is loaded, not yet stored</td>
+<td>PTN SELECT+SCATTER ON</td>
+<td>PTN SELECT+SCATTER ON again makes another one; with DEPTH held too, it gets random accents</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (another one, accents)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S18" href="#menu-map-S18">S18</a></td>
+<td><code>screen-saver</code></td>
+<td>the panel LEDs run an animation</td>
+<td>wait</td>
+<td>nothing. It starts only while stopped, after the time set in setup (5 minutes from the factory)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (only while stopped); <span class="t t-inferred">inferred</span> (the animation)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S19" href="#menu-map-S19">S19</a></td>
+<td><code>power-on.updater</code></td>
+<td>INST SELECT buttons flash; BD and pad 1 flash once a computer is connected</td>
+<td>power-on: PAD 1</td>
+<td>the USB drive that takes a system update; see <a href="/tr-8/#boot-and-firmware">boot-and-firmware.md</a></td>
+<td><span class="t t-code">code</span>; <span class="t t-reported">reported</span> (<a href="https://github.com/yo1frenchtoast/tr8-re">yo1frenchtoast/tr8-re</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S20" href="#menu-map-S20">S20</a></td>
+<td><code>power-on.usb-backup</code></td>
+<td>SCATTER LEDs fade up and down; INST SELECT buttons and pads are lit or moving</td>
+<td>power-on: PAD 2</td>
+<td>nothing on the panel. A USB drive with the folders <code>BACKUP</code> and <code>RESTORE</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (LEDs)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S21" href="#menu-map-S21">S21</a></td>
+<td><code>power-on.version</code></td>
+<td>pads 1–5 lit, pad 1 blinks; the display shows a version number (<code>161</code>)</td>
+<td>power-on: PAD 15</td>
+<td>what is shown: PAD 1 application version, 2 its build number, 3 updater version, 4 its build number, 5 boot loader version. TAP only runs a light round the SCATTER LEDs</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S22" href="#menu-map-S22">S22</a></td>
+<td><code>power-on.all-pads</code></td>
+<td>all 16 pads lit in one colour</td>
+<td>power-on: PAD 2+PAD 4</td>
+<td>nothing: no control does anything</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S23" href="#menu-map-S23">S23</a></td>
+<td><code>power-on.setup</code></td>
+<td>START/STOP blinks; the display shows the MIDI channel; pads 1–8 show the settings</td>
+<td>power-on: PTN SELECT</td>
+<td>see the next table</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S24" href="#menu-map-S24">S24</a></td>
+<td><code>power-on.reset-ask</code></td>
+<td>display <code>rSt</code>, START/STOP blinks</td>
+<td>power-on: CLEAR</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S25" href="#menu-map-S25">S25</a></td>
+<td><code>power-on.reset-done</code></td>
+<td>display <code>CNP</code> (after <code>----</code> while it works); SCATTER LEDs blink</td>
+<td>power-on: CLEAR, START/STOP</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (<code>----</code>, LEDs)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S26" href="#menu-map-S26">S26</a></td>
+<td><code>test-menu.m-1</code></td>
+<td>display <code>M-1</code></td>
+<td>power-on: PAD 14+PAD 16</td>
+<td>which test page opens</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S27" href="#menu-map-S27">S27</a></td>
+<td><code>test-menu.m-2</code></td>
+<td>display <code>M-2</code></td>
+<td>power-on: PAD 14+PAD 16, TEMPO to page</td>
+<td></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S28" href="#menu-map-S28">S28</a></td>
+<td><code>test-menu.m-3</code></td>
+<td>display <code>M-3</code></td>
+<td>power-on: PAD 14+PAD 16, TEMPO to page</td>
+<td></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S29" href="#menu-map-S29">S29</a></td>
+<td><code>test-menu.m-4</code></td>
+<td>display <code>M-4</code></td>
+<td>power-on: PAD 14+PAD 16, TEMPO to page</td>
+<td></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S30" href="#menu-map-S30">S30</a></td>
+<td><code>test-menu.m-5</code></td>
+<td>display <code>M-5</code></td>
+<td>power-on: PAD 14+PAD 16, TEMPO to page</td>
+<td></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S31" href="#menu-map-S31">S31</a></td>
+<td><code>test-menu.m-6</code></td>
+<td>display <code>M-6</code></td>
+<td>power-on: PAD 14+PAD 16, TEMPO to page</td>
+<td></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S32" href="#menu-map-S32">S32</a></td>
+<td><code>test-menu.m-7</code></td>
+<td>display <code>M-7</code></td>
+<td>power-on: PAD 14+PAD 16, TEMPO to page</td>
+<td></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S33" href="#menu-map-S33">S33</a></td>
+<td><code>test-menu.m-8</code></td>
+<td>display <code>M-8</code></td>
+<td>power-on: PAD 14+PAD 16, TEMPO to page</td>
+<td></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S34" href="#menu-map-S34">S34</a></td>
+<td><code>test-menu.m-9</code></td>
+<td>display <code>M-9</code></td>
+<td>power-on: PAD 14+PAD 16, TEMPO to page</td>
+<td></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S35" href="#menu-map-S35">S35</a></td>
+<td><code>test.m-1</code></td>
+<td>display <code>161</code> (the version), START/STOP blinks</td>
+<td>power-on: PAD 14+PAD 16, START/STOP</td>
+<td>nothing</td>
+<td><span class="t t-code">code</span>; <span class="t t-reported">reported</span> (<a href="https://github.com/yo1frenchtoast/tr8-re">yo1frenchtoast/tr8-re</a>: the version and the blinking)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S36" href="#menu-map-S36">S36</a></td>
+<td><code>test.m-2</code></td>
+<td>self-test of memory, MIDI and USB: <code>o</code> marks as it goes, <code>Midi</code>, <code>USb</code>, then <code>OK</code> or <code>NG</code> and a number</td>
+<td>power-on: PAD 14+PAD 16, TEMPO to page, START/STOP</td>
+<td>nothing. The MIDI part needs a cable from MIDI OUT to MIDI IN</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S37" href="#menu-map-S37">S37</a></td>
+<td><code>test.m-3</code></td>
+<td>buttons and their LEDs: <code>SW1</code>, <code>SW2</code>, <code>SW3</code>, <code>SCAL</code>, then <code>OK</code> or <code>NG</code></td>
+<td>power-on: PAD 14+PAD 16, TEMPO to page, START/STOP</td>
+<td>START/STOP <strong>twice</strong> to begin, then each button as it lights; START/STOP, LAST STEP and SCALE are part of the test. It ends with CLEAR four times. A wrong button gives <code>NG</code>, and then only TAP+TEMPO leaves</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S38" href="#menu-map-S38">S38</a></td>
+<td><code>test.m-4</code></td>
+<td>pads: <code>16PD</code></td>
+<td>power-on: PAD 14+PAD 16, TEMPO to page, START/STOP</td>
+<td>START/STOP steps through the pad colours, then press each pad as it lights</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S39" href="#menu-map-S39">S39</a></td>
+<td><code>test.m-5</code></td>
+<td>the two dials: <code>SCAT</code>, then the TEMPO dial</td>
+<td>power-on: PAD 14+PAD 16, TEMPO to page, START/STOP</td>
+<td>turn the dial that is asked for</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S40" href="#menu-map-S40">S40</a></td>
+<td><code>test.m-6</code></td>
+<td>the 11 faders, each by a short name</td>
+<td>power-on: PAD 14+PAD 16, TEMPO to page, START/STOP</td>
+<td>have all faders down first (else <code>NG</code>), then push each one fully up</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S41" href="#menu-map-S41">S41</a></td>
+<td><code>test.m-7</code></td>
+<td>the knobs, each by a short name</td>
+<td>power-on: PAD 14+PAD 16, TEMPO to page, START/STOP</td>
+<td>have all knobs fully left first (else <code>NG</code>), then turn each of the 38 fully right; SHUFFLE and FINE go back to the centre afterwards</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S42" href="#menu-map-S42">S42</a></td>
+<td><code>test.m-8</code></td>
+<td><code>AUDO</code>, the audio test</td>
+<td>power-on: PAD 14+PAD 16, TEMPO to page, START/STOP</td>
+<td>PAD 1–4 and 14–16 pick one of seven test settings</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S43" href="#menu-map-S43">S43</a></td>
+<td><code>test.m-9</code></td>
+<td>display <code>rSt</code>: <strong>a second way to the factory reset</strong></td>
+<td>power-on: PAD 14+PAD 16, TEMPO to page, START/STOP</td>
+<td>nothing. START/STOP erases at once (H6); then <code>----</code>, then <code>End</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h4 id="menu-map-what-setup-holds">What setup holds</h4>
+<p>START/STOP stores all of it and restarts the unit; switching off instead drops it [documented].</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Control in <code>power-on.setup</code></th>
+<th>Sets</th>
+<th>Lit / unlit</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="menu-map-P1" href="#menu-map-P1">P1</a></td>
+<td>TEMPO</td>
+<td>MIDI channel: <code>OFF</code>, <code>C1</code>–<code>C16</code>, <code>ONn</code> (omni)</td>
+<td>from the factory <code>C10</code></td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-P2" href="#menu-map-P2">P2</a></td>
+<td>PAD 1</td>
+<td>clock source</td>
+<td>AUTO (factory) / internal</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-P3" href="#menu-map-P3">P3</a></td>
+<td>PAD 2</td>
+<td>MIDI IN passed on to MIDI OUT</td>
+<td>on (factory) / off</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-P4" href="#menu-map-P4">P4</a></td>
+<td>PAD 3</td>
+<td>output boost</td>
+<td>on (factory) / off</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the factory setting)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-P5" href="#menu-map-P5">P5</a></td>
+<td>PAD 4</td>
+<td>EXTERNAL IN</td>
+<td>stereo (factory) / two mono inputs</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-P6" href="#menu-map-P6">P6</a></td>
+<td>PAD 5</td>
+<td>SCATTER ON button</td>
+<td>only while held / latching (factory)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-P7" href="#menu-map-P7">P7</a></td>
+<td>PAD 6</td>
+<td>MIDI Start and Stop received</td>
+<td>ignored, clock only / obeyed (factory)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-P8" href="#menu-map-P8">P8</a></td>
+<td>PAD 7</td>
+<td>sequencer timing</td>
+<td>exact / like a TR-808 (factory)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-P9" href="#menu-map-P9">P9</a></td>
+<td>PAD 8</td>
+<td>CH controls also move OH</td>
+<td>on / off (factory)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-P10" href="#menu-map-P10">P10</a></td>
+<td>A+INST SELECT, B+INST SELECT (or EXT IN STEP)</td>
+<td>what goes to ASSIGNABLE OUT A and B</td>
+<td>lit = sent there, and no longer to MIX OUT</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-P11" href="#menu-map-P11">P11</a></td>
+<td>TAP+TEMPO</td>
+<td>screen saver time, <code>OFF</code> to 30 minutes</td>
+<td>from the factory 5</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the 30)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-P12" href="#menu-map-P12">P12</a></td>
+<td>TR-REC</td>
+<td>how TR-REC writes weak notes</td>
+<td>a pad steps strong, weak, off / INST SELECT+PAD (factory)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-P13" href="#menu-map-P13">P13</a></td>
+<td>KIT</td>
+<td>where the effect types are kept</td>
+<td>in each kit / one for all (factory)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-P14" href="#menu-map-P14">P14</a></td>
+<td>SCALE</td>
+<td>how SCALE works in normal use</td>
+<td>hold SCALE and turn TEMPO / press to step (factory); only with the 7X7-TR8 expansion (Q2)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-P15" href="#menu-map-P15">P15</a></td>
+<td>DEPTH, with the SCATTER dial</td>
+<td>the kind of screen saver animation</td>
+<td>shown on the SCATTER LEDs</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (that it is the animation)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-P16" href="#menu-map-P16">P16</a></td>
+<td>CLEAR+PAD 16</td>
+<td><strong>shop-demo reset: see H7</strong>. PAD 16 alone turns it off</td>
+<td>on / off</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="menu-map-moves">Moves</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>From</th>
+<th>Do</th>
+<th>To</th>
+<th>When</th>
+<th>Remote</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="menu-map-M1" href="#menu-map-M1">M1</a></td>
+<td><code>off</code></td>
+<td>power-on</td>
+<td><code>stopped.tr-rec</code></td>
+<td>nothing held. The last kit, pattern and tempo come back</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M2" href="#menu-map-M2">M2</a></td>
+<td><code>stopped.*</code></td>
+<td>TR-REC</td>
+<td><code>stopped.tr-rec</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M3" href="#menu-map-M3">M3</a></td>
+<td><code>stopped.*</code></td>
+<td>PTN SELECT</td>
+<td><code>stopped.ptn-select</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M4" href="#menu-map-M4">M4</a></td>
+<td><code>stopped.*</code></td>
+<td>INST PLAY</td>
+<td><code>stopped.inst-play</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M5" href="#menu-map-M5">M5</a></td>
+<td><code>stopped.*</code></td>
+<td>INST REC</td>
+<td><code>stopped.inst-rec</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M6" href="#menu-map-M6">M6</a></td>
+<td><code>stopped.*</code></td>
+<td>KIT</td>
+<td><code>stopped.kit</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M7" href="#menu-map-M7">M7</a></td>
+<td><code>stopped.*</code></td>
+<td>INST</td>
+<td><code>stopped.inst</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M8" href="#menu-map-M8">M8</a></td>
+<td><code>stopped.*</code></td>
+<td>START/STOP</td>
+<td><code>running.=</code></td>
+<td>MIDI Start only with setup's pad 6 unlit; Continue (<code>FB</code>) does the same</td>
+<td><code>FA</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the mode stays)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M9" href="#menu-map-M9">M9</a></td>
+<td><code>running.*</code></td>
+<td>START/STOP</td>
+<td><code>stopped.=</code></td>
+<td>the button also stores the edited pattern; whether <code>FC</code> does wasn't read</td>
+<td><code>FC</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the mode stays, the storing)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M10" href="#menu-map-M10">M10</a></td>
+<td><code>running.*</code></td>
+<td>TR-REC</td>
+<td><code>running.tr-rec</code></td>
+<td>keeps playing</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M11" href="#menu-map-M11">M11</a></td>
+<td><code>running.*</code></td>
+<td>PTN SELECT</td>
+<td><code>running.ptn-select</code></td>
+<td>keeps playing</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M12" href="#menu-map-M12">M12</a></td>
+<td><code>running.*</code></td>
+<td>INST PLAY</td>
+<td><code>running.inst-play</code></td>
+<td>keeps playing</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M13" href="#menu-map-M13">M13</a></td>
+<td><code>running.*</code></td>
+<td>INST REC</td>
+<td><code>running.inst-rec</code></td>
+<td>keeps playing and <strong>starts recording</strong></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M14" href="#menu-map-M14">M14</a></td>
+<td><code>running.*</code></td>
+<td>KIT</td>
+<td><code>running.kit</code></td>
+<td>keeps playing</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M15" href="#menu-map-M15">M15</a></td>
+<td><code>running.*</code></td>
+<td>INST</td>
+<td><code>running.inst</code></td>
+<td>keeps playing</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M16" href="#menu-map-M16">M16</a></td>
+<td><code>running.*</code></td>
+<td>TR-REC+INST PLAY</td>
+<td><code>running.step-loop</code></td>
+<td>hold TR-REC first; the other way round just selects TR-REC</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the order)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M17" href="#menu-map-M17">M17</a></td>
+<td><code>stopped.*</code></td>
+<td>TR-REC+INST PLAY</td>
+<td><code>stopped.step-loop</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M18" href="#menu-map-M18">M18</a></td>
+<td><code>stopped.ptn-select</code></td>
+<td>INST SELECT</td>
+<td><code>stopped.tr-rec</code></td>
+<td>the same for the STEP buttons. PTN SELECT not held</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M19" href="#menu-map-M19">M19</a></td>
+<td><code>running.ptn-select</code></td>
+<td>INST SELECT</td>
+<td><code>running.tr-rec</code></td>
+<td>the same</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M20" href="#menu-map-M20">M20</a></td>
+<td><code>stopped.tr-rec</code>, <code>running.tr-rec</code></td>
+<td>INST SELECT</td>
+<td>same</td>
+<td>selects it (the STEP buttons too); pressing the selected one again deselects it, and the pads stop writing</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (deselecting)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M21" href="#menu-map-M21">M21</a></td>
+<td><code>stopped.ptn-select</code></td>
+<td>PTN SELECT+PAD</td>
+<td><code>pattern-job.copy-pattern</code></td>
+<td>the pad is the pattern to copy; it also becomes the selected one</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (selected)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M22" href="#menu-map-M22">M22</a></td>
+<td><code>stopped.ptn-select</code></td>
+<td>PTN SELECT+INST SELECT</td>
+<td><code>pattern-job.copy-instrument</code></td>
+<td>select the source pattern first</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M23" href="#menu-map-M23">M23</a></td>
+<td><code>pattern-job.copy-pattern</code>, <code>pattern-job.copy-instrument</code></td>
+<td>PAD</td>
+<td><code>stopped.ptn-select</code></td>
+<td><strong>writes over</strong> that pattern, or those rows of it, and selects it</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (selects it)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M24" href="#menu-map-M24">M24</a></td>
+<td><code>pattern-job.copy-pattern</code>, <code>pattern-job.copy-instrument</code></td>
+<td>any other button</td>
+<td><code>stopped.ptn-select</code></td>
+<td>cancels. PTN SELECT alone does not (Roland has you press it before the pad; the code only ignores it)</td>
+<td>none</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span> (the press)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M25" href="#menu-map-M25">M25</a></td>
+<td><code>stopped.*</code></td>
+<td>PTN SELECT+SCATTER ON</td>
+<td><code>pattern-job.random</code></td>
+<td>DEPTH not held</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (DEPTH)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M26" href="#menu-map-M26">M26</a></td>
+<td><code>running.*</code></td>
+<td>PTN SELECT+SCATTER ON</td>
+<td><code>pattern-job.random</code></td>
+<td>keeps playing</td>
+<td>none</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (the manual doesn't say whether it must be stopped)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M27" href="#menu-map-M27">M27</a></td>
+<td><code>pattern-job.random</code></td>
+<td>TR-REC</td>
+<td><code>stopped.ptn-select</code></td>
+<td>or <code>running.ptn-select</code> if playing. <strong>Writes over</strong> the selected pattern</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (where it goes)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M28" href="#menu-map-M28">M28</a></td>
+<td><code>pattern-job.random</code></td>
+<td>PAD</td>
+<td><code>stopped.ptn-select</code></td>
+<td>or <code>running.ptn-select</code> if playing. Drops the random pattern; nearly any other button does the same</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M29" href="#menu-map-M29">M29</a></td>
+<td><code>pattern-job.random</code></td>
+<td>START/STOP</td>
+<td>same</td>
+<td>plays or stops it, to listen first</td>
+<td><code>FA</code> and <code>FC</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M30" href="#menu-map-M30">M30</a></td>
+<td><code>stopped.ptn-select</code>, <code>running.ptn-select</code></td>
+<td>CLEAR+PAD</td>
+<td>same</td>
+<td><strong>erases</strong> that pattern; the pad held first and then CLEAR does it too</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (either order)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M31" href="#menu-map-M31">M31</a></td>
+<td><code>stopped.tr-rec</code>, <code>stopped.inst-rec</code>, <code>running.tr-rec</code>, <code>running.inst-rec</code></td>
+<td>INST SELECT+CLEAR</td>
+<td>same</td>
+<td><strong>erases</strong> all steps of that instrument, in both variations</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span> (INST REC); <span class="t t-code">code</span> (TR-REC, both variations)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M32" href="#menu-map-M32">M32</a></td>
+<td><code>stopped.tr-rec</code>, <code>stopped.ptn-select</code>, <code>stopped.inst-play</code>, <code>stopped.inst-rec</code>, <code>stopped.step-loop</code>, <code>running.tr-rec</code>, <code>running.ptn-select</code>, <code>running.inst-play</code>, <code>running.inst-rec</code>, <code>running.step-loop</code></td>
+<td>CLEAR+INST SELECT</td>
+<td>same</td>
+<td><strong>erases</strong> that instrument or STEP row in both variations. From PTN SELECT it lands in TR-REC; with mute on it only mutes</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M33" href="#menu-map-M33">M33</a></td>
+<td><code>stopped.inst-play</code>, <code>stopped.inst-rec</code>, <code>running.inst-play</code>, <code>running.inst-rec</code></td>
+<td>CLEAR+PAD</td>
+<td>same</td>
+<td>pads 1–11: <strong>erases</strong> that instrument in both variations, with mute on as well</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M34" href="#menu-map-M34">M34</a></td>
+<td><code>running.tr-rec</code>, <code>running.inst-rec</code></td>
+<td>CLEAR</td>
+<td>same</td>
+<td>held: <strong>erases</strong> the selected instrument or STEP row in the part that plays meanwhile</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span> (INST REC); <span class="t t-code">code</span> (TR-REC, the STEP rows)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M35" href="#menu-map-M35">M35</a></td>
+<td><code>stopped.kit</code>, <code>running.kit</code></td>
+<td>PAD</td>
+<td>same</td>
+<td>loads that kit; the kit you leave is stored with its changes</td>
+<td><code>C9 00</code> (kit 1, channel 10; the second byte is the kit number less one, and it works in any mode)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-measured">measured</span> (12 Dec 2026, one unit: 0–15 = kits 1–16)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M36" href="#menu-map-M36">M36</a></td>
+<td><code>stopped.kit</code>, <code>running.kit</code></td>
+<td>KIT+TEMPO</td>
+<td>same</td>
+<td>shows a preset kit (<code>606</code>, <code>707</code>, <code>727</code>, <code>808</code>, <code>909</code>, or <code>1</code> to <code>16</code> between dashes). Pressing the <strong>selected</strong> kit's pad next writes the preset over that kit (H5); needs the 7X7-TR8 expansion (Q2)</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M58" href="#menu-map-M58">M58</a></td>
+<td><code>stopped.tr-rec</code>, <code>running.tr-rec</code></td>
+<td>TR-REC+TEMPO</td>
+<td>same</td>
+<td>the spacing of a flam's two hits, 0–8 (factory 1); 0 leaves out the second hit</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M37" href="#menu-map-M37">M37</a></td>
+<td><code>stopped.*</code></td>
+<td>wait</td>
+<td><code>screen-saver</code></td>
+<td>nothing touched for the time set in setup</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M38" href="#menu-map-M38">M38</a></td>
+<td><code>screen-saver</code></td>
+<td>any control</td>
+<td>back</td>
+<td>the first press only ends it, <strong>except START/STOP, which also acts at once</strong></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M39" href="#menu-map-M39">M39</a></td>
+<td><code>any</code></td>
+<td>POWER off</td>
+<td><code>off</code></td>
+<td>see H8 for what is lost</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M40" href="#menu-map-M40">M40</a></td>
+<td><code>off</code></td>
+<td>power-on: PAD 1</td>
+<td><code>power-on.updater</code></td>
+<td>pad 1 alone</td>
+<td>none</td>
+<td><span class="t t-code">code</span>; <span class="t t-reported">reported</span> (<a href="https://github.com/yo1frenchtoast/tr8-re">yo1frenchtoast/tr8-re</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M41" href="#menu-map-M41">M41</a></td>
+<td><code>off</code></td>
+<td>power-on: PAD 2</td>
+<td><code>power-on.usb-backup</code></td>
+<td>no other pad held</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M42" href="#menu-map-M42">M42</a></td>
+<td><code>off</code></td>
+<td>power-on: PAD 15</td>
+<td><code>power-on.version</code></td>
+<td>pad 15 alone</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M43" href="#menu-map-M43">M43</a></td>
+<td><code>off</code></td>
+<td>power-on: PAD 14+PAD 16</td>
+<td><code>test-menu.m-1</code></td>
+<td>exactly these two pads</td>
+<td>none</td>
+<td><span class="t t-code">code</span>; <span class="t t-reported">reported</span> (<a href="https://github.com/yo1frenchtoast/tr8-re">yo1frenchtoast/tr8-re</a>, as the version check)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M44" href="#menu-map-M44">M44</a></td>
+<td><code>off</code></td>
+<td>power-on: PAD 2+PAD 4</td>
+<td><code>power-on.all-pads</code></td>
+<td>without pad 3, PTN SELECT or CLEAR. Pad 2 with other pads that fit no row here seems to leave the unit on its start screen: switch off and on</td>
+<td>none</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (the start screen)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M45" href="#menu-map-M45">M45</a></td>
+<td><code>off</code></td>
+<td>power-on: PTN SELECT</td>
+<td><code>power-on.setup</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M46" href="#menu-map-M46">M46</a></td>
+<td><code>off</code></td>
+<td>power-on: CLEAR</td>
+<td><code>power-on.reset-ask</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M47" href="#menu-map-M47">M47</a></td>
+<td><code>power-on.setup</code></td>
+<td>START/STOP</td>
+<td><code>stopped.tr-rec</code></td>
+<td>stores the settings and restarts</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M48" href="#menu-map-M48">M48</a></td>
+<td><code>power-on.reset-ask</code></td>
+<td>START/STOP</td>
+<td><code>power-on.reset-done</code></td>
+<td><strong>erases</strong> everything</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M49" href="#menu-map-M49">M49</a></td>
+<td><code>power-on.version</code></td>
+<td>PAD</td>
+<td>same</td>
+<td>pads 1–5: another version number</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M50" href="#menu-map-M50">M50</a></td>
+<td><code>test-menu.*</code></td>
+<td>TEMPO</td>
+<td>next</td>
+<td>one step per click to the right; stops at <code>M-9</code></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M51" href="#menu-map-M51">M51</a></td>
+<td><code>test-menu.*</code></td>
+<td>TEMPO left</td>
+<td>prev</td>
+<td>stops at <code>M-1</code></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M52" href="#menu-map-M52">M52</a></td>
+<td><code>test-menu.*</code></td>
+<td>PAD</td>
+<td><code>test-menu.*</code></td>
+<td>pads 1–9 pick <code>M-1</code> to <code>M-9</code> directly; 10–16 pick <code>M-9</code></td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M53" href="#menu-map-M53">M53</a></td>
+<td><code>test-menu.*</code></td>
+<td>START/STOP</td>
+<td><code>test.=</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-code">code</span>; <span class="t t-reported">reported</span> (M-1)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M54" href="#menu-map-M54">M54</a></td>
+<td><code>test.*</code></td>
+<td>TAP+TEMPO</td>
+<td><code>test-menu.m-1</code></td>
+<td>always back to the first entry</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M55" href="#menu-map-M55">M55</a></td>
+<td><code>test.m-1</code>, <code>test.m-8</code></td>
+<td>START/STOP</td>
+<td>next</td>
+<td>at any time; from M-8 that is the reset page</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M56" href="#menu-map-M56">M56</a></td>
+<td><code>test.m-2</code>, <code>test.m-3</code>, <code>test.m-4</code>, <code>test.m-5</code>, <code>test.m-6</code>, <code>test.m-7</code></td>
+<td>START/STOP once it says OK</td>
+<td><code>test.*</code></td>
+<td>the next page. Before that it does nothing or is part of the test</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M57" href="#menu-map-M57">M57</a></td>
+<td><code>test.m-9</code></td>
+<td>START/STOP</td>
+<td>same</td>
+<td><strong>erases</strong> everything, the same routine as M48</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="menu-map-tasks">Tasks</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>To do this</th>
+<th>Go to</th>
+<th>Then</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="menu-map-T1" href="#menu-map-T1">T1</a></td>
+<td>Play a pattern</td>
+<td><code>stopped.ptn-select</code></td>
+<td>press its pad, A or B, START/STOP</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-T2" href="#menu-map-T2">T2</a></td>
+<td>Write a pattern in steps</td>
+<td><code>stopped.tr-rec</code></td>
+<td>A or B, SCALE, INST SELECT, pads; LAST STEP+PAD for the length</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-T3" href="#menu-map-T3">T3</a></td>
+<td>Accent, reverb, delay or side chain on some steps</td>
+<td><code>stopped.tr-rec</code></td>
+<td>press STEP in that section, then pads; the section's knobs set the amount</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-T4" href="#menu-map-T4">T4</a></td>
+<td>Record by playing</td>
+<td><code>stopped.inst-rec</code></td>
+<td>START/STOP, play pads 1–11</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-T5" href="#menu-map-T5">T5</a></td>
+<td>Chain patterns</td>
+<td><code>stopped.ptn-select</code></td>
+<td>press the first and last pad together; light A and B for both sides. LAST STEP can't be set while a run is selected</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-T6" href="#menu-map-T6">T6</a></td>
+<td>Copy a pattern</td>
+<td><code>pattern-job.copy-pattern</code></td>
+<td>press the pad to write over</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-T7" href="#menu-map-T7">T7</a></td>
+<td>Copy instruments to another pattern</td>
+<td><code>stopped.ptn-select</code></td>
+<td>press the source's pad, hold PTN SELECT and press the instruments, press PTN SELECT, press the destination's pad</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-T8" href="#menu-map-T8">T8</a></td>
+<td>Try changes without keeping them</td>
+<td><code>stopped.ptn-select</code></td>
+<td>hold PTN SELECT and turn TEMPO right until <code>Lock</code>; left unlocks. The first click only shows the setting. See H8 for what the lock doesn't stop</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (direction, first click)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-T9" href="#menu-map-T9">T9</a></td>
+<td>Mute an instrument</td>
+<td><code>running.inst-play</code></td>
+<td>press PAD 16, then the instrument's pad or button</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-T10" href="#menu-map-T10">T10</a></td>
+<td>Change a kit's sounds</td>
+<td><code>stopped.inst</code></td>
+<td>INST SELECT, a lit pad; INST SELECT+TEMPO for the pan</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-T11" href="#menu-map-T11">T11</a></td>
+<td>Repeat one step</td>
+<td><code>running.step-loop</code></td>
+<td>hold its pad; TR-REC, PTN SELECT, INST PLAY or INST REC ends the mode</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-T12" href="#menu-map-T12">T12</a></td>
+<td>Cut the panel off from the sound</td>
+<td><code>stopped.tr-rec</code></td>
+<td>hold LAST STEP and turn the SCATTER dial: local on, local off, or MIDI controller only (display <code>On</code>, <code>OFF</code>, <code>Ctrl</code>)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (display)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-T13" href="#menu-map-T13">T13</a></td>
+<td>Back up or restore</td>
+<td><code>power-on.usb-backup</code></td>
+<td>connect USB; copy files out of <code>BACKUP</code>, or into <code>RESTORE</code>; eject, unplug, switch off</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-T14" href="#menu-map-T14">T14</a></td>
+<td>Change the MIDI channel or clock source</td>
+<td><code>power-on.setup</code></td>
+<td>TEMPO, PAD 1; START/STOP to keep it</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-T15" href="#menu-map-T15">T15</a></td>
+<td>Read the firmware version</td>
+<td><code>power-on.version</code></td>
+<td>pads 1–5; switch off. It has nothing that can erase patterns, kits or settings, unlike the test pages</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="menu-map-take-care">Take care</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Where</th>
+<th>What happens</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="menu-map-H1" href="#menu-map-H1">H1</a></td>
+<td>M30</td>
+<td>the pattern is erased at once, with no question</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-H2" href="#menu-map-H2">H2</a></td>
+<td>M31, M32, M33</td>
+<td>the instrument's steps go at once, with no question, in variation A <strong>and</strong> B. M32 and M33 do it in INST PLAY too, where nothing is recorded. CLEAR pressed on its own in TR-REC or INST REC also drops the pattern's weak accents</td>
+<td><span class="t t-documented">documented</span> (M31 in INST REC); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-H3" href="#menu-map-H3">H3</a></td>
+<td>M34</td>
+<td>erases for as long as CLEAR is held, in TR-REC as well as INST REC</td>
+<td><span class="t t-documented">documented</span> (INST REC); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-H4" href="#menu-map-H4">H4</a></td>
+<td>M23, M27</td>
+<td>the old contents of the destination, or of the selected pattern, are gone</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-H5" href="#menu-map-H5">H5</a></td>
+<td>Preset kits (after KIT+TEMPO)</td>
+<td>the selected kit's pad, normally harmless, writes the preset over the kit. Any other pad just changes kit</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-H6" href="#menu-map-H6">H6</a></td>
+<td>M48, M57, <code>test-menu.m-9</code>, <code>test.m-9</code></td>
+<td><strong>factory reset: all patterns, kits and settings, with no question.</strong> In the test menu any of pads 9–16 jumps to <code>M-9</code>, and pads 14 and 16 are the two you held to get in; START/STOP then opens it and the next START/STOP erases. From M-8 too it is two presses. The display <code>rSt</code> is the only warning</td>
+<td><span class="t t-documented">documented</span> (M48); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-H7" href="#menu-map-H7">H7</a></td>
+<td>CLEAR+PAD 16 in setup, then START/STOP</td>
+<td>a hidden switch, meant for shop demos by the look of it. Once stored, <strong>each time the screen saver starts all patterns and kits are overwritten</strong> with the factory's, and kit 1 and pattern 1 selected; settings stay. It can't happen with the screen saver time at <code>OFF</code>. Off: in setup press PAD 16 and store. Pad 16 should be unlit</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (the purpose)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-H8" href="#menu-map-H8">H8</a></td>
+<td>Switching off, and the edit lock</td>
+<td>an edited pattern is stored when you press START/STOP to stop, leave TR-REC, INST REC, PTN SELECT or the step loop, or change pattern, and while recording in INST REC at the end of every pass; an edited kit when you change kit or leave KIT or INST. Switched off before that, the change is lost. <strong>Leaving INST PLAY stores nothing</strong>, so an erase made there waits for the next of these. With the lock on nothing is stored: copying and writing a random pattern silently do nothing. But CLEAR+PAD still erases a pattern that isn't the selected one</td>
+<td><span class="t t-documented">documented</span> (the lock); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-H9" href="#menu-map-H9">H9</a></td>
+<td>Changing kit, or a Program Change</td>
+<td>the kit you leave is stored with every change made to it; there is no way back to the old one</td>
+<td><span class="t t-code">code</span>; <span class="t t-reported">reported</span> (<a href="https://github.com/yo1frenchtoast/tr8-re">yo1frenchtoast/tr8-re</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-H10" href="#menu-map-H10">H10</a></td>
+<td>A restore over USB</td>
+<td>the files copied into <code>RESTORE</code> replace the kits and patterns of the same numbers</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-inferred">inferred</span> (the replacing)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-H11" href="#menu-map-H11">H11</a></td>
+<td>The updater (PAD 1 at power-on)</td>
+<td>harmless to open. Don't cut the power once it writes; see <a href="/tr-8/#boot-and-firmware">boot-and-firmware.md</a></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-reported">reported</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="menu-map-remote-navigation">Remote navigation</h3>
+<p><strong>No.</strong> No message presses a button, changes the mode or reads the display; none of the SysEx described in
+<a href="/tr-8/#midi-undocumented">midi-undocumented.md</a> does either [code].</p>
+<p>What a script can do, whatever mode the panel is in: start and stop (<code>FA</code>, <code>FC</code>), choose a kit (Program Change), switch
+scatter (CC 68–70) and turn the sound knobs (<a href="/tr-8/#midi-documented">midi-documented.md</a>). It can't choose a pattern: no
+message for it is documented. The unit sends its own <code>FA</code> and <code>FC</code>, so a script can follow playing and stopped, but
+not the mode [documented].</p>
+<p>When lost: press TR-REC. That leaves every normal mode without erasing anything, except the random pattern, where TR-REC
+stores it (M27); press a pad there instead. From anything started at power-on, switch off and on.</p>
+<h3 id="menu-map-open-questions">Open questions</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="menu-map-Q1" href="#menu-map-Q1">Q1</a></td>
+<td>None of this but the Program Change (M35) has been seen on a unit for this page. The rows tagged only <em>code</em> need it most: the version page, the test pages, the all-pads screen, P14–P16 and H7</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-Q2" href="#menu-map-Q2">Q2</a></td>
+<td>Four things work only with the 7X7-TR8 expansion activated: preset kits (M36), P14, a flam (TR-REC+PAD) and a weak accent (ACCENT STEP+PAD) [code; inferred (that the flag is the expansion's)]. Not seen on a unit with and without it</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-Q4" href="#menu-map-Q4">Q4</a></td>
+<td>On the USB backup page, holding TAP sets a flag. What for wasn't read</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-Q5" href="#menu-map-Q5">Q5</a></td>
+<td>Whether <code>FA</code> alone starts playback when no MIDI clock follows, with the clock source at AUTO</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-Q6" href="#menu-map-Q6">Q6</a></td>
+<td>The exact look of some LEDs: START/STOP while stopped, and the animation of the screen saver</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-Q7" href="#menu-map-Q7">Q7</a></td>
+<td>What the seven settings of the audio test (M-8) play, and what is measured</td>
+</tr>
+</tbody>
+</table><h2 id="sources">Sources</h2><p class="meta">last changed 16 Dec 2026 · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tr-8/sources.md">sources.md</a></p><h3 id="sources-documents">Documents</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Title</th>
+<th>Version, date</th>
+<th>Where from</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="sources-D1" href="#sources-D1">D1</a></td>
+<td>TR-8 MIDI Implementation Chart</td>
+<td>v1.11, 18 Nov 2014</td>
+<td>Roland's TR-8 support pages</td>
+<td>the documented notes, CCs, program change, clock/transport, and the SysEx "not supported" claim</td>
+</tr>
+<tr>
+<td><a class="rid" id="sources-D2" href="#sources-D2">D2</a></td>
+<td>TR-8 Owner's Manual</td>
+<td>2014</td>
+<td>Roland's TR-8 support pages</td>
+<td>ports, setup mode, the kit/pattern/sequencer behaviour, USB backup</td>
+</tr>
+<tr>
+<td><a class="rid" id="sources-D3" href="#sources-D3">D3</a></td>
+<td>TR-8 firmware update notes (v1.10–1.60)</td>
+<td>2014–2018</td>
+<td>Roland's TR-8 support pages</td>
+<td>the features each firmware added (USB backup, local/controller mode, kit-by-PC, scatter CCs, the receive-Start/Stop option)</td>
+</tr>
+</tbody>
+</table>
+<p>Facts are paraphrased from these documents, not quoted.</p>
+<h3 id="sources-firmware-builds-read">Firmware builds read</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Build</th>
+<th>Size (bytes)</th>
+<th>SHA-256</th>
+<th>Where from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="sources-B1" href="#sources-B1">B1</a></td>
+<td>TR-8 system program <strong>v1.61</strong> (<code>TR8_UPD.BIN</code>, application built 26 Sep 2018)</td>
+<td>4,194,320</td>
+<td><code>0245d365edea047306c86fd3aaafc5a660e6bdaf56c06e687508aaa647231401</code></td>
+<td>Roland's TR-8 "Updates &amp; Drivers" download page (maker-issued; the file is behind a licence-agreement click). Read off line only</td>
+</tr>
+</tbody>
+</table>
+<p>No firmware image, decoded image, dump or extracted sample is included in this repository.</p>
+<h3 id="sources-tools">Tools</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Tool</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="sources-T1" href="#sources-T1">T1</a></td>
+<td><code>objdump</code> (LLVM), forced ARM Thumb-2 triple</td>
+<td>disassembling the v1.61 application at its run address</td>
+</tr>
+<tr>
+<td><a class="rid" id="sources-T2" href="#sources-T2">T2</a></td>
+<td>the container tool in <a href="https://github.com/yo1frenchtoast/tr8-re">yo1frenchtoast/tr8-re</a> (R1 below)</td>
+<td>unwrapping <code>TR8_UPD.BIN</code> (verify byte-sums, LZSS-decompress the modules)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sources-prior-art">Prior art</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Project / write-up</th>
+<th>Relevance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="sources-R1" href="#sources-R1">R1</a></td>
+<td><a href="https://github.com/yo1frenchtoast/tr8-re"><code>yo1frenchtoast/tr8-re</code></a> (MIT)</td>
+<td>the deepest public reverse-engineering of the TR-8 v1.61 firmware: the update container, bootloader, updater and recovery, the full application memory map, sequencer, controls, buttons, sound parameters and display, a Ghidra pipeline, a MIDI monitor, and a feature patcher. The source of most <em>reported</em> facts here; our SysEx read is independent of it but consistent with its notes</td>
+</tr>
+<tr>
+<td><a class="rid" id="sources-R2" href="#sources-R2">R2</a></td>
+<td><a href="https://github.com/enorrmann/roland-plugout-reveng"><code>enorrmann/roland-plugout-reveng</code></a> (MIT)</td>
+<td>full RE of the Roland ESC / "BMC" DSP (microcode ISA, assembler, bit-exact emulator, a C→microcode compiler) for the SYSTEM-1/8 — the same DSP family as the TR-8's second processor (<code>BSSESC2</code>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="sources-R3" href="#sources-R3">R3</a></td>
+<td><a href="https://github.com/andrdobr666/tr8-samples"><code>andrdobr666/tr8-samples</code></a></td>
+<td>plays user WAV files as TR-8 instrument tones; identified which tone of each instrument is a PCM sample and the code that plays it on both processors</td>
+</tr>
+<tr>
+<td><a class="rid" id="sources-R4" href="#sources-R4">R4</a></td>
+<td><a href="https://synth-diy.org/pipermail/synth-diy/2015-June/149151.html">TR-8 teardown</a> (synth-diy mailing list, June 2015)</td>
+<td>the reported chip identities (two ESC2, <code>IS42S16160D</code> SDRAM, <code>MX25L3206E</code> SPI flash) — cited as reported</td>
+</tr>
+<tr>
+<td><a class="rid" id="sources-R5" href="#sources-R5">R5</a></td>
+<td><a href="https://cdm.link/aira-secrets-get-midi-control-sequence-externally-download-free-ableton-m4l-patches/">CDM, "AIRA Secrets"</a> + the community Max for Live devices</td>
+<td>establish that the public AIRA "control" is ordinary <strong>CC</strong>, and that Roland shipped the AIRA line without MIDI documentation — context for why the SysEx surface is undocumented</td>
+</tr>
+</tbody>
+</table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 9095260</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

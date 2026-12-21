@@ -1,0 +1,135 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TT-606 vs TR-606: the clone and the original · jamtronix wiki</title><meta name="description" content="TT-606 vs TR-606: the clone and the original">
+<link rel="canonical" href="https://wiki.jamtronix.com/tt606/compare-tt606-tr-606/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "TT-606 vs TR-606: the clone and the original", "url": "https://wiki.jamtronix.com/tt606/compare-tt606-tr-606/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "TT-606 vs TR-606: the clone and the original"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/tt606/">TT-606</a> › TT-606 vs TR-606: the clone and the original · last changed 17 Dec 2026 (8a9ff71) · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tt606/compare-tt606-tr-606.md">GitHub</a></p><h1 id="tt-606-vs-tr-606-the-clone-and-the-original">TT-606 vs TR-606: the clone and the original</h1>
+<p>The Cyclone Analogic TT-606 "Drum Drone" is a modern take on Roland's TR-606 Drumatix (1981). It keeps the
+606-style analogue drum voices and the step-programming feel, but the digital side is entirely its own. This page
+compares the two: the TT-606 as documented in this folder (from its MIDI traffic and editor; its firmware was not
+read) against the TR-606 as read from its mask ROM (see <a href="/tr-606/">tr-606/</a>).</p>
+<p>The short version: the TR-606 is a closed 4-bit mask-ROM machine with <strong>no MIDI</strong> — it talks only DIN sync and
+triggers, and its 32 patterns live in battery RAM reachable only by a bench fixture. The TT-606 is a MIDI
+instrument running updatable firmware (Cyclone's RezOSDrum), with more voices, far more memory, and a full MIDI
+backup/restore protocol. The homage is in the sound, not the firmware.</p>
+<h2 id="side-by-side">Side by side</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Dimension</th>
+<th>TR-606 (1981)</th>
+<th>TT-606 (Cyclone)</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="C1" href="#C1">C1</a></td>
+<td>Controller</td>
+<td>NEC <strong>µPD650C-128</strong>, 4-bit µCOM-43, 2 KB <strong>mask ROM</strong> (unchangeable)</td>
+<td>runs Cyclone's <strong>RezOSDrum v1.0</strong>, an updatable OS (the chip was not identified; firmware not read)</td>
+<td><span class="t t-code">code</span> / <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C2" href="#C2">C2</a></td>
+<td>Analogue voices</td>
+<td><strong>7</strong>: BD, SD, Low/High Tom, Cymbal, Open/Closed HH, + a shared Accent</td>
+<td><strong>9</strong>: the same seven plus <strong>Rim Shot (RS) and Clap (CP)</strong></td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C3" href="#C3">C3</a></td>
+<td>Pattern memory</td>
+<td><strong>32 patterns</strong>, 16 steps, and <strong>8 tracks</strong> of 64 bars (up to 256 by using the next tracks' memory), in two battery-backed SRAMs</td>
+<td><strong>64 patterns</strong> (4 pages × 16), <strong>1–64 steps each with a fill</strong>, <strong>9 tracks</strong> of up to 240 bars</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C4" href="#C4">C4</a></td>
+<td>Inter-device link</td>
+<td><strong>DIN sync in/out</strong> + trigger outputs; <strong>no MIDI</strong></td>
+<td><strong>DIN MIDI</strong> IN and OUT/THRU; per-voice outputs</td>
+<td><span class="t t-code">code</span> / <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C5" href="#C5">C5</a></td>
+<td>External access to patterns</td>
+<td><strong>none</strong> — the only non-panel path is a write-only factory loader needing a bench fixture (C7)</td>
+<td>a <strong>full MIDI SysEx backup/restore</strong> protocol: connect, TAP-held unlock, stream patterns; 597/597 packets, confirmed on a unit</td>
+<td><span class="t t-code">code</span> / <span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C6" href="#C6">C6</a></td>
+<td>Note numbering over MIDI</td>
+<td><strong>not applicable</strong> (no MIDI)</td>
+<td>triggered over MIDI; the manual has <strong>RS and CP swapped</strong> (note 37 = clap, 39 = rimshot)</td>
+<td><span class="t t-code">code</span> / <span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C7" href="#C7">C7</a></td>
+<td>Hidden / factory access</td>
+<td>a <strong>write-only loader</strong>, entered by a line held high at reset, fills pattern RAM from the input port under an external strobe (shared design with the TR-808/TB-303)</td>
+<td>the backup/restore protocol is serial-number-locked and refuses a restore unless TAP is held; the packet after the unlock is dropped</td>
+<td><span class="t t-code">code</span> / <span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C8" href="#C8">C8</a></td>
+<td>Updatability</td>
+<td><strong>mask ROM — not updatable</strong></td>
+<td>RezOSDrum is field-updatable (not studied here)</td>
+<td><span class="t t-code">code</span> / —</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-the-clone-kept">What the clone kept</h2>
+<ul>
+<li><strong>The 606 drum palette and the step-programming model</strong> — the same analogue-style kick, snare, toms, cymbal and
+  hats, programmed as 16-step patterns chained into songs/tracks. <strong>[documented]</strong></li>
+</ul>
+<h2 id="what-the-clone-changed">What the clone changed</h2>
+<ul>
+<li><strong>MIDI, where there was none.</strong> The TR-606's firmware has no MIDI code at all; the CPU only counts a sync/tempo
+  clock edge on one input line and raises trigger pulses — DIN sync and triggers are its whole external world.
+  The TT-606 is a MIDI instrument: it is played, clocked, backed up and restored over MIDI, with a decoded SysEx
+  protocol that runs without Cyclone's own editor. <strong>[code / measured]</strong></li>
+<li><strong>Two more voices and far more memory.</strong> RS and CP are added (C2), patterns double to 64 with variable length
+  and fills, and tracks grow to 240 bars (C3) — none of which the original's 2 KB program and two small SRAMs
+  could hold. <strong>[documented]</strong></li>
+<li><strong>Patterns you can get at.</strong> On the TR-606 the pattern RAM is battery-backed and reachable only from the front
+  panel or a write-only bench loader; there is no way to read a pattern out. The TT-606 streams patterns both ways
+  over MIDI (serial-locked), which is how its backups work. <strong>[code / measured]</strong></li>
+</ul>
+<h2 id="what-survives-of-the-original-firmware">What survives of the original firmware</h2>
+<p>Nothing at the code level: different processor, different memory, and a MIDI protocol the original never had. The
+TT-606 is a <strong>re-implementation of the TR-606's sound and workflow on a modern, MIDI-capable platform</strong>, the same
+relationship the Behringer TD-3 has to the TB-303 (<a href="/td-3/compare-td-3-tb-303/">that comparison</a>). For how the
+original's own firmware relates to its siblings, see the
+<a href="/topics/compare-upd650c-tr808-tr606-tb303/">µPD650C family comparison</a>.</p>
+<p>Full detail: <a href="/tr-606/">TR-606</a> (the original, read from its mask ROM) and the rest of this
+<a href="/tt606/">TT-606 folder</a>.</p></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 9095260</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

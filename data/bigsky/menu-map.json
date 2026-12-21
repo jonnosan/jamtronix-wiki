@@ -1,0 +1,524 @@
+{
+ "device": "bigsky",
+ "home": [
+  "play.bank"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "TYPE turn",
+   "What it does": "choose the reverb machine",
+   "Remote": "CC 19, 0–11",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C2",
+   "Control": "TYPE push",
+   "What it does": "step the display between bank, name and decay time",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C3",
+   "Control": "TYPE hold",
+   "What it does": "save the preset (opens the save page)",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C4",
+   "Control": "VALUE turn",
+   "What it does": "step through presets when the bank or name shows; fine-tune decay when the time shows; in menus, choose and change",
+   "Remote": "CC 20, 0–1 (what it does is not documented)",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C5",
+   "Control": "VALUE push",
+   "What it does": "open the PARAMS menu; in a menu, select or confirm; on the save page, cancel",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C6",
+   "Control": "VALUE hold",
+   "What it does": "open the Globals menu; held while turning PARAM 1 or 2, assign the selected parameter to that knob",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C7",
+   "Control": "DECAY, PRE-DELAY, MIX, TONE, MOD",
+   "What it does": "the preset's main controls (PRE-DELAY is feedback on Magneto and Nonlinear)",
+   "Remote": "CC 17, 18, 15, 3, 14",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C8",
+   "Control": "PARAM 1, PARAM 2",
+   "What it does": "each controls one assigned parameter of the current machine",
+   "Remote": "CC 9, 16",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C9",
+   "Control": "A, B, C",
+   "What it does": "engage or bypass that preset of the current bank; held, Infinite Sustain or Freeze while held",
+   "Remote": "CC 80, 82, 81; CC 97 for the hold",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C10",
+   "Control": "A+B, B+C",
+   "What it does": "previous bank, next bank",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C11",
+   "Control": "EXP jack",
+   "What it does": "expression pedal, tap or MultiSwitch, per the Globals EXP mode",
+   "Remote": "CC 100 (pedal), CC 93 (tap)",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "play.bank": {
+   "ID": "S1",
+   "State": "`play.bank`",
+   "You see": "the bank number (`BANKnn` when the Globals preset-name display is off), with the active preset's LED lit: green active, amber edited, off bypassed",
+   "Path": "(home)",
+   "Set here": "every knob; the machine (TYPE turn); the preset (VALUE turn, footswitches)",
+   "Tag": "documented; measured (`BANKnn`, 30 Nov 2026)"
+  },
+  "play.name": {
+   "ID": "S2",
+   "State": "`play.name`",
+   "You see": "the preset's name (6 characters, or scrolled, per the Globals setting)",
+   "Path": "TYPE push",
+   "Set here": "as `play.bank`",
+   "Tag": "documented"
+  },
+  "play.time": {
+   "ID": "S3",
+   "State": "`play.time`",
+   "You see": "the decay time",
+   "Path": "TYPE push x2",
+   "Set here": "as `play.bank`; VALUE turn fine-tunes the decay",
+   "Tag": "documented"
+  },
+  "params.list": {
+   "ID": "S4",
+   "State": "`params.list`",
+   "You see": "the name of a parameter",
+   "Path": "VALUE push",
+   "Set here": "which parameter (VALUE turn): the machine's own (for example `DIFUSN` on Cloud), then Boost, Persist, Hold (`INFNTE` / `FREEZE`), Name, Expression on/off, `EP SET`, `MIDI CL` (1.44 on); the order is not documented. VALUE hold + PARAM 1/2 assigns the shown parameter to that knob",
+   "Tag": "documented"
+  },
+  "params.edit": {
+   "ID": "S5",
+   "State": "`params.edit`",
+   "You see": "the value",
+   "Path": "VALUE push, VALUE push",
+   "Set here": "the value (VALUE turn)",
+   "Tag": "documented"
+  },
+  "params.name": {
+   "ID": "S6",
+   "State": "`params.name`",
+   "You see": "the name, one character selected",
+   "Path": "VALUE push, VALUE push",
+   "Set here": "the character (TYPE turn picks it, VALUE turn changes it); 16 characters",
+   "Tag": "documented"
+  },
+  "params.ep-heel": {
+   "ID": "S7",
+   "State": "`params.ep-heel`",
+   "You see": "`HEEL`",
+   "Path": "VALUE push, VALUE push",
+   "Set here": "the knob positions for the pedal's heel",
+   "Tag": "documented"
+  },
+  "params.ep-toe": {
+   "ID": "S8",
+   "State": "`params.ep-toe`",
+   "You see": "`TOE`",
+   "Path": "VALUE push, VALUE push, VALUE turn",
+   "Set here": "the knob positions for the pedal's toe",
+   "Tag": "documented"
+  },
+  "globals.list": {
+   "ID": "S9",
+   "State": "`globals.list`",
+   "You see": "the name of a global",
+   "Path": "VALUE hold",
+   "Set here": "which global (VALUE turn): bypass mode, MIDI channel, MIDI CCs (`MIDICT`), MIDI patch change (`MIDIPA`), MIDI through, bank scroll limit, EXP mode, dry signal, spillover, preset names (`NAMES`), preset dump, and last `MIDIST` (not in the manual)",
+   "Tag": "documented; measured (the quoted labels, 30 Nov 2026)"
+  },
+  "globals.edit": {
+   "ID": "S10",
+   "State": "`globals.edit`",
+   "You see": "the value",
+   "Path": "VALUE hold, VALUE push",
+   "Set here": "the value (VALUE turn): TRUE or BUFFERED bypass; CH 1–16; ON/OFF; THRU/MERGE/OFF; BNK 1–99; PEDAL/TAP/BANK/PRESET; NORMAL/KILL; OFF/ON; OFF/ON/SCROLL; preset dump EXIT, ALL or one preset 0A–99C (sends at once)",
+   "Tag": "documented; inferred (that a push opens the value, as in PARAMS)"
+  },
+  "save": {
+   "ID": "S11",
+   "State": "`save`",
+   "You see": "the save page, at the current location",
+   "Path": "TYPE hold",
+   "Set here": "the destination bank (VALUE turn)",
+   "Tag": "documented"
+  },
+  "reinit": {
+   "ID": "S12",
+   "State": "`reinit`",
+   "You see": "`REINIT`",
+   "Path": "power-on: A+C",
+   "Set here": "nothing: the 300 presets are replaced by the factory set",
+   "Tag": "documented"
+  },
+  "bootloader": {
+   "ID": "S13",
+   "State": "`bootloader`",
+   "You see": "not documented (Strymon's update instructions picture a loading message without giving its text)",
+   "Path": "remote: private reset then enable recovery",
+   "Set here": "nothing: the boot loader takes SysEx only",
+   "Tag": "code"
+  },
+  "test-mode": {
+   "ID": "S14",
+   "State": "`test-mode`",
+   "You see": "not documented",
+   "Path": "unknown",
+   "Set here": "a level test (1.15 release notes); the rest unknown",
+   "Tag": "documented"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power",
+   "to": "play.bank",
+   "when": "the last active bank",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: A+C",
+   "to": "reinit",
+   "when": "keep holding 5 s after start-up",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "reinit"
+   ],
+   "do": "wait",
+   "to": "play.bank",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: TYPE",
+   "to": "play.bank",
+   "when": "every global back to its default",
+   "remote": "none",
+   "tag": "documented ([Strymon FAQ](https://www.strymon.net/faq/how-to-perform-a-factory-reset-on-timeline-and-mobius/))"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "play.*"
+   ],
+   "do": "TYPE push",
+   "to": "next, wraps",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "play.*"
+   ],
+   "do": "VALUE turn",
+   "to": "same",
+   "when": "another preset (bank or name shown); finer decay (time shown)",
+   "remote": "program change; CC 0 for the MIDI bank",
+   "tag": "documented"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "play.*"
+   ],
+   "do": "A",
+   "to": "same",
+   "when": "engage or bypass preset A of the bank (B and C likewise)",
+   "remote": "CC 80 (B 82, C 81)",
+   "tag": "documented"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "play.*"
+   ],
+   "do": "A+B",
+   "to": "same",
+   "when": "previous bank (B+C: next bank)",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "play.*"
+   ],
+   "do": "TYPE turn",
+   "to": "same",
+   "when": "another machine",
+   "remote": "CC 19",
+   "tag": "documented"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "play.*"
+   ],
+   "do": "VALUE push",
+   "to": "params.list",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "params.list"
+   ],
+   "do": "VALUE push",
+   "to": "params.edit",
+   "when": "a value parameter is shown",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "params.edit"
+   ],
+   "do": "VALUE push",
+   "to": "params.list",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "params.list"
+   ],
+   "do": "VALUE push",
+   "to": "params.name",
+   "when": "Name is shown",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "params.name"
+   ],
+   "do": "VALUE push",
+   "to": "params.list",
+   "when": "then TYPE hold to keep the name",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "params.list"
+   ],
+   "do": "VALUE push",
+   "to": "params.ep-heel",
+   "when": "`EP SET` is shown",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M16",
+   "from": [
+    "params.ep-heel"
+   ],
+   "do": "VALUE turn",
+   "to": "params.ep-toe",
+   "when": "turned right",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M17",
+   "from": [
+    "params.list"
+   ],
+   "do": "VALUE+PARAM 1",
+   "to": "same",
+   "when": "the shown parameter goes on PARAM 1 (PARAM 2 likewise)",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M18",
+   "from": [
+    "play.*",
+    "params.*"
+   ],
+   "do": "TYPE hold",
+   "to": "save",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M19",
+   "from": [
+    "save"
+   ],
+   "do": "TYPE push",
+   "to": "play.bank",
+   "when": "saved to the location shown",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M20",
+   "from": [
+    "save"
+   ],
+   "do": "A",
+   "to": "play.bank",
+   "when": "saved to slot A of the chosen bank (B, C likewise)",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M21",
+   "from": [
+    "save"
+   ],
+   "do": "VALUE push",
+   "to": "back",
+   "when": "cancelled",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M22",
+   "from": [
+    "play.*"
+   ],
+   "do": "VALUE hold",
+   "to": "globals.list",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M23",
+   "from": [
+    "globals.list"
+   ],
+   "do": "VALUE push",
+   "to": "globals.edit",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M24",
+   "from": [
+    "globals.edit"
+   ],
+   "do": "VALUE push",
+   "to": "globals.list",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M25",
+   "from": [
+    "play.*"
+   ],
+   "do": "remote: private reset then enable recovery",
+   "to": "bootloader",
+   "when": "enable recovery within ~300 ms of the reset",
+   "remote": "`F0 00 01 55 12 03 1B F7`, then `F0 00 01 55 42 11 F7` repeated",
+   "tag": "code"
+  },
+  {
+   "id": "M26",
+   "from": [
+    "bootloader"
+   ],
+   "do": "remote: leave boot code",
+   "to": "play.bank",
+   "when": "",
+   "remote": "`F0 00 01 55 42 01 F7`",
+   "tag": "code"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "K1",
+   "Where": "`reinit`",
+   "What happens": "all user presets are replaced by the factory set",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K2",
+   "Where": "M4",
+   "What happens": "all Globals return to their defaults (MIDI channel included)",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K3",
+   "Where": "`save`, M19, M20",
+   "What happens": "overwrites the preset in the destination slot",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K4",
+   "Where": "`bootloader`",
+   "What happens": "a firmware update in progress; interrupted, the pedal is left to the boot loader's recovery",
+   "Tag": "code; inferred (the consequence)"
+  }
+ ],
+ "traps": [
+  {
+   "ID": "X1",
+   "Trap": "`bootloader`",
+   "Why": "the application isn't running: no CC, program change or preset SysEx is answered",
+   "Can a script get in": "yes (M25)",
+   "Way out": "`F0 00 01 55 42 01 F7` (M26); a power cycle presumably also restarts the active bank",
+   "Tag": "code; inferred (the power cycle)"
+  }
+ ]
+}

@@ -1,0 +1,282 @@
+{
+ "device": "sq-1",
+ "home": [
+  "edit.gate"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "power button",
+   "What it does": "on; held about 1 s, off; in `global`, save and restart",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C2",
+   "Control": "START/STOP",
+   "What it does": "start and stop the sequence; held at power-on, opens `global`; in `global`, the auto power-off setting (lit = on)",
+   "Remote": "`FA` / `FC` over USB, when SYNC IN is unplugged",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C3",
+   "Control": "16 step knobs (A 1–8, B 1–8)",
+   "What it does": "each step's value (pitch or other CV)",
+   "Remote": "none; notes over USB set the CV only while the sequence is stopped",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C4",
+   "Control": "16 step buttons",
+   "What it does": "edit the parameter chosen with MODE, step by step; with FUNCTION held, the CV settings; in `global`, the MIDI channel (one button per channel 1–16)",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C5",
+   "Control": "MODE/CLEAR",
+   "What it does": "step to the next edit page; FUNCTION+MODE clears the pattern's step settings; in `global`, the gate polarity (lit = +)",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C6",
+   "Control": "FUNCTION",
+   "What it does": "held, opens `cv-settings`; blinks when the batteries are low",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C7",
+   "Control": "SEQUENCER MODE selector (8 positions)",
+   "What it does": "how A and B run: alternate, in order A→B, in parallel back and forth, in parallel, A only with B as gate length, A only with B as slide, A at random with B as gate length, A and B at random; in `global`, the step resolution",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C8",
+   "Control": "SPEED knob",
+   "What it does": "tempo (ignored when SYNC IN has a cable, or when following USB clock)",
+   "Remote": "`F8` clock over USB",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C9",
+   "Control": "DUTY knob",
+   "What it does": "gate length (ignored in the two modes where channel B sets it)",
+   "Remote": "none",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "edit.gate": {
+   "ID": "S1",
+   "State": "`edit.gate`",
+   "You see": "MODE's GATE ON/OFF indicator; step buttons lit for steps whose gate is on",
+   "Path": "(home)",
+   "Set here": "each step's gate on or off",
+   "Tag": "documented; inferred (that this is the page at power-on)"
+  },
+  "edit.active-step": {
+   "ID": "S2",
+   "State": "`edit.active-step`",
+   "You see": "the ACTIVE STEP indicator; lit = the step is part of the sequence",
+   "Path": "MODE",
+   "Set here": "which steps play",
+   "Tag": "documented"
+  },
+  "edit.slide": {
+   "ID": "S3",
+   "State": "`edit.slide`",
+   "You see": "the SLIDE indicator; lit = slide into that step",
+   "Path": "MODE x2",
+   "Set here": "per-step slide (channel B's in the slide mode)",
+   "Tag": "documented"
+  },
+  "edit.step-jump": {
+   "ID": "S4",
+   "State": "`edit.step-jump`",
+   "You see": "the STEP JUMP indicator",
+   "Path": "MODE x3",
+   "Set here": "nothing stored: a step button jumps there (running) or starts from there (stopped)",
+   "Tag": "documented"
+  },
+  "cv-settings": {
+   "ID": "S5",
+   "State": "`cv-settings`",
+   "You see": "FUNCTION lit; the step buttons show each channel's CV range (1 V, 2 V, 5 V, 8 V) and behaviour (LINEAR, MINOR, MAJOR, CHROMA)",
+   "Path": "FUNCTION held",
+   "Set here": "CV A and B range and behaviour",
+   "Tag": "documented"
+  },
+  "global": {
+   "ID": "S6",
+   "State": "`global`",
+   "You see": "the buttons show the stored settings",
+   "Path": "power-on: START/STOP",
+   "Set here": "auto power-off (START/STOP), MIDI channel A (step buttons; B = A + 1), gate polarity (MODE/CLEAR), sync in/out polarity, step resolution (selector)",
+   "Tag": "documented"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power button",
+   "to": "edit.gate",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; inferred (the page)"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: START/STOP",
+   "to": "global",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "global"
+   ],
+   "do": "power button",
+   "to": "edit.gate",
+   "when": "saves the settings and restarts",
+   "remote": "none",
+   "tag": "documented; inferred (the page)"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "edit.gate"
+   ],
+   "do": "MODE",
+   "to": "edit.active-step",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "edit.active-step"
+   ],
+   "do": "MODE",
+   "to": "edit.slide",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "edit.slide"
+   ],
+   "do": "MODE",
+   "to": "edit.step-jump",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "edit.step-jump"
+   ],
+   "do": "MODE",
+   "to": "edit.gate",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; inferred (it wraps)"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "edit.*"
+   ],
+   "do": "FUNCTION held",
+   "to": "cv-settings",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "cv-settings"
+   ],
+   "do": "FUNCTION released",
+   "to": "back",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "edit.*"
+   ],
+   "do": "FUNCTION+MODE/CLEAR",
+   "to": "same",
+   "when": "all gates on, all steps active, all slides off",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "edit.*"
+   ],
+   "do": "START/STOP",
+   "to": "same",
+   "when": "starts or stops the sequence",
+   "remote": "`FA` / `FC`",
+   "tag": "documented"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "any"
+   ],
+   "do": "power button held about 1 s",
+   "to": "off",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "edit.*",
+    "cv-settings"
+   ],
+   "do": "no running for about 4 hours",
+   "to": "off",
+   "when": "auto power-off on",
+   "remote": "none",
+   "tag": "documented"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "K1",
+   "Where": "M10",
+   "What happens": "clears every step's gate, active and slide setting",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K2",
+   "Where": "`global`",
+   "What happens": "the power button saves *all* global settings, the step resolution included, from wherever the buttons and selector are",
+   "Tag": "documented"
+  }
+ ],
+ "traps": []
+}

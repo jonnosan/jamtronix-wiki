@@ -1,0 +1,1915 @@
+{
+ "device": "bass-station-2",
+ "home": [
+  "patch"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "PATCH <, PATCH >",
+   "What it does": "(PATCH/VALUE) previous and next patch; on a page, the value; in a save, the destination",
+   "Remote": "program change; the page's message",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C2",
+   "Control": "SAVE",
+   "What it does": "stores the patch, on the second press. On the pages `o` and `t` it stores overlays or tuning tables; on any other page it does nothing",
+   "Remote": "a patch dump sent with its number is stored there (N4)",
+   "Tag": "documented; code (the other pages)"
+  },
+  {
+   "ID": "C3",
+   "Control": "FUNCTION",
+   "What it does": "(FUNCTION/EXIT) held with a key: opens its page. Alone: leaves a page, aborts a save. Pressing it alone in `patch` shows nothing",
+   "Remote": "none",
+   "Tag": "documented; code (the last point)"
+  },
+  {
+   "ID": "C4",
+   "Control": "KEY 1 to KEY 25",
+   "What it does": "play; with FUNCTION, the pages; with TRANSPOSE, the shift. The key that opens a page makes no sound, and then the keyboard plays again",
+   "Remote": "notes play, but don't open pages",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C5",
+   "Control": "OCTAVE -, OCTAVE +",
+   "What it does": "keyboard up or down an octave",
+   "Remote": "CC 117",
+   "Tag": "documented; code (the CC)"
+  },
+  {
+   "ID": "C6",
+   "Control": "TRANSPOSE",
+   "What it does": "held with a key: shift in semitones",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C7",
+   "Control": "ARP ON",
+   "What it does": "arpeggiator or sequencer on and off; LEGATO while recording; with FUNCTION, MIDI Start and Stop",
+   "Remote": "CC 108",
+   "Tag": "documented; code (Start, Stop)"
+  },
+  {
+   "ID": "C8",
+   "Control": "LATCH",
+   "What it does": "holds the notes; REST while recording; with FUNCTION, arp MIDI routing",
+   "Remote": "CC 109",
+   "Tag": "documented; code (routing)"
+  },
+  {
+   "ID": "C9",
+   "Control": "ARP MODE",
+   "What it does": "8 positions: UP, DOWN, UPDN, UPDN2, PLAYED, RANDOM, RECORD, PLAY",
+   "Remote": "CC 118: 0 to 3; 4 PLAYED, 5 RANDOM, **6 PLAY, 7 RECORD**",
+   "Tag": "documented; code (the values)"
+  },
+  {
+   "ID": "C10",
+   "Control": "ARP OCTAVES",
+   "What it does": "4 positions: octaves, or (SEQ) which of the four sequences",
+   "Remote": "CC 111",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C11",
+   "Control": "TEMPO, RHYTHM",
+   "What it does": "40 to 240 BPM; 32 patterns. While an external clock runs, turning TEMPO shows the clock's BPM instead",
+   "Remote": "none; CC 119",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C12",
+   "Control": "COARSE, FINE",
+   "What it does": "oscillator tuning; with FUNCTION, the sub-oscillator's (v4.14)",
+   "Remote": "CC 27:59, 26:58 or 30:62, 29:61; NRPN 0:84, 0:77",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C13",
+   "Control": "OSC SELECT, LFO DELAY/SPEED, ENV SELECT, NOISE/RING/EXT, pulse width source",
+   "What it does": "switches that choose what the shared knobs edit. They change neither sound nor display",
+   "Remote": "none, but see N9",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C14",
+   "Control": "The other knobs, buttons and faders",
+   "What it does": "edit the sound directly",
+   "Remote": "their CC or NRPN, see [midi-documented.md](midi-documented.md)",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C15",
+   "Control": "ORG. VALUE",
+   "What it does": "two arrow LEDs: which way to turn to get back to the stored value",
+   "Remote": "none",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "patch": {
+   "ID": "S1",
+   "State": "`patch`",
+   "You see": "the patch number, `0` to `127`, steady",
+   "Path": "(home)",
+   "Set here": "every knob, switch and fader edits the sound at once",
+   "Set by MIDI": "program change",
+   "Since": "all",
+   "Tag": "documented"
+  },
+  "save": {
+   "ID": "S2",
+   "State": "`save`",
+   "You see": "a patch number, flashing",
+   "Path": "SAVE",
+   "Set here": "the place to save to, `0` to `127`",
+   "Set by MIDI": "none",
+   "Since": "all",
+   "Tag": "documented"
+  },
+  "arp.pattern": {
+   "ID": "S3",
+   "State": "`arp.pattern`",
+   "You see": "the patch number; ARP ON lit, ARP MODE at UP to RANDOM",
+   "Path": "ARP ON",
+   "Set here": "RHYTHM (`1` to `32`), ARP OCTAVES (`1` to `4`), TEMPO (`40` to `240`)",
+   "Set by MIDI": "CC 108 = 1 and CC 118 = 0 to 5; CC 119; CC 111; tempo has none",
+   "Since": "all",
+   "Tag": "documented; code"
+  },
+  "seq.play": {
+   "ID": "S4",
+   "State": "`seq.play`",
+   "You see": "the patch number; ARP ON lit, ARP MODE at PLAY",
+   "Path": "ARP ON, ARP MODE=PLAY",
+   "Set here": "SEQ picks the sequence (`1` to `4`), RHYTHM its timing",
+   "Set by MIDI": "CC 108 = 1 and CC 118 = 6; CC 111",
+   "Since": "all",
+   "Tag": "documented; code (that ARP ON must be lit)"
+  },
+  "seq.record": {
+   "ID": "S5",
+   "State": "`seq.record`",
+   "You see": "`rEC` (the guide: `rec`), then `S-1` to `S-4`, then the number of steps, `0` to `32`; a dash after it = that step is tied to the next; `rSt` for a moment after a rest. **ARP ON and LATCH blink together**",
+   "Path": "ARP MODE=RECORD",
+   "Set here": "notes, rests and ties of the sequence chosen with SEQ",
+   "Set by MIDI": "CC 118 = 7",
+   "Since": "all",
+   "Tag": "documented; code (`S-n`, `rSt`, the blinking)"
+  },
+  "onkey.mod-wheel-filter.amount": {
+   "ID": "S6",
+   "State": "`onkey.mod-wheel-filter.amount`",
+   "You see": "-64 to 63 (the guide: -63 to +63)",
+   "Path": "FUNCTION+KEY 1",
+   "Set here": "(C, Mod Wh: Filter Freq) how far the mod wheel moves the filter frequency",
+   "Set by MIDI": "NRPN 0:94",
+   "Since": "all",
+   "Tag": "documented; code (the NRPN)"
+  },
+  "onkey.mod-wheel-filter.tracking": {
+   "ID": "S7",
+   "State": "`onkey.mod-wheel-filter.tracking`",
+   "You see": "`F 0` to `F 7`",
+   "Path": "FUNCTION+KEY 1 x2",
+   "Set here": "filter key tracking: 0 full, 7 none",
+   "Set by MIDI": "NRPN 0:108",
+   "Since": "v2.5",
+   "Tag": "documented; code"
+  },
+  "onkey.mod-wheel-lfo1-pitch": {
+   "ID": "S8",
+   "State": "`onkey.mod-wheel-lfo1-pitch`",
+   "You see": "-64 to 63 (the guide: -63 to +63)",
+   "Path": "FUNCTION+KEY 2",
+   "Set here": "(C#, Mod Wh: LFO 1 to Osc Pitch) mod wheel to LFO 1 vibrato",
+   "Set by MIDI": "NRPN 0:70",
+   "Since": "all",
+   "Tag": "documented; code"
+  },
+  "onkey.mod-wheel-lfo2-filter": {
+   "ID": "S9",
+   "State": "`onkey.mod-wheel-lfo2-filter`",
+   "You see": "-64 to 63 (the guide: -63 to +63)",
+   "Path": "FUNCTION+KEY 3",
+   "Set here": "(D, Mod Wh: LFO 2 to Filter Freq) mod wheel to LFO 2 filter sweep",
+   "Set by MIDI": "NRPN 0:71",
+   "Since": "all",
+   "Tag": "documented; code"
+  },
+  "onkey.mod-wheel-osc2-pitch": {
+   "ID": "S10",
+   "State": "`onkey.mod-wheel-osc2-pitch`",
+   "You see": "-64 to 63 (the guide: -63 to +63)",
+   "Path": "FUNCTION+KEY 4",
+   "Set here": "(D#, Mod Wh: Osc 2 Pitch) mod wheel to oscillator 2 pitch",
+   "Set by MIDI": "NRPN 0:78",
+   "Since": "all",
+   "Tag": "documented; code"
+  },
+  "onkey.aftertouch-filter": {
+   "ID": "S11",
+   "State": "`onkey.aftertouch-filter`",
+   "You see": "-64 to 63 (the guide: -63 to +63)",
+   "Path": "FUNCTION+KEY 5",
+   "Set here": "(E, Aftertouch: Filter Freq) aftertouch to filter frequency",
+   "Set by MIDI": "NRPN 0:74",
+   "Since": "all",
+   "Tag": "documented; code"
+  },
+  "onkey.aftertouch-lfo1-pitch": {
+   "ID": "S12",
+   "State": "`onkey.aftertouch-lfo1-pitch`",
+   "You see": "-64 to 63 (the guide: -63 to +63)",
+   "Path": "FUNCTION+KEY 6",
+   "Set here": "(F, Aftertouch: LFO 1 to Osc Pitch) aftertouch to LFO 1 vibrato",
+   "Set by MIDI": "NRPN 0:75",
+   "Since": "all",
+   "Tag": "documented; code"
+  },
+  "onkey.aftertouch-lfo2-speed": {
+   "ID": "S13",
+   "State": "`onkey.aftertouch-lfo2-speed`",
+   "You see": "-64 to 63 (the guide: -63 to +63)",
+   "Path": "FUNCTION+KEY 7",
+   "Set here": "(F#, Aftertouch: LFO 2 Speed) aftertouch to LFO 2 speed",
+   "Set by MIDI": "NRPN 0:76",
+   "Since": "all",
+   "Tag": "documented; code"
+  },
+  "onkey.keysync-lfo1": {
+   "ID": "S14",
+   "State": "`onkey.keysync-lfo1`",
+   "You see": "`OFF` or `On`",
+   "Path": "FUNCTION+KEY 8",
+   "Set here": "(G, LFO: Keysync LFO 1) LFO 1 restarts with every key",
+   "Set by MIDI": "NRPN 0:89",
+   "Since": "all",
+   "Tag": "documented; code"
+  },
+  "onkey.keysync-lfo2": {
+   "ID": "S15",
+   "State": "`onkey.keysync-lfo2`",
+   "You see": "`OFF` or `On`",
+   "Path": "FUNCTION+KEY 9",
+   "Set here": "(G#, LFO: Keysync LFO 2) LFO 2 restarts with every key",
+   "Set by MIDI": "NRPN 0:93",
+   "Since": "all",
+   "Tag": "documented; code"
+  },
+  "onkey.speed-sync-lfo1": {
+   "ID": "S16",
+   "State": "`onkey.speed-sync-lfo1`",
+   "You see": "`SPd` or `SYc` (the guide: `Snc`)",
+   "Path": "FUNCTION+KEY 10",
+   "Set here": "(A, LFO: Speed/Sync LFO 1) whether the LFO 1 knob sets a free speed or a clock division",
+   "Set by MIDI": "NRPN 0:88 (the guide gives 0:87, which is the division itself)",
+   "Since": "all",
+   "Tag": "documented; code (`SYc`, the NRPN)"
+  },
+  "onkey.speed-sync-lfo2": {
+   "ID": "S17",
+   "State": "`onkey.speed-sync-lfo2`",
+   "You see": "`SPd` or `SYc` (the guide: `Snc`)",
+   "Path": "FUNCTION+KEY 11",
+   "Set here": "(A#, LFO: Speed/Sync LFO 2) the same for LFO 2",
+   "Set by MIDI": "NRPN 0:92 (the guide gives 0:91, the division itself)",
+   "Since": "all",
+   "Tag": "documented; code (`SYc`, the NRPN)"
+  },
+  "onkey.slew-lfo1": {
+   "ID": "S18",
+   "State": "`onkey.slew-lfo1`",
+   "You see": "`0` to `127`",
+   "Path": "FUNCTION+KEY 12",
+   "Set here": "(B, LFO: Slew LFO 1) rounds off the LFO 1 waveform",
+   "Set by MIDI": "NRPN 0:86",
+   "Since": "all",
+   "Tag": "documented; code"
+  },
+  "onkey.slew-lfo2": {
+   "ID": "S19",
+   "State": "`onkey.slew-lfo2`",
+   "You see": "`0` to `127`",
+   "Path": "FUNCTION+KEY 13",
+   "Set here": "(middle C, LFO: Slew LFO 2) the same for LFO 2",
+   "Set by MIDI": "NRPN 0:90",
+   "Since": "all",
+   "Tag": "documented; code"
+  },
+  "onkey.pitch-bend.range": {
+   "ID": "S20",
+   "State": "`onkey.pitch-bend.range`",
+   "You see": "`-24` to `24`",
+   "Path": "FUNCTION+KEY 14",
+   "Set here": "(C#, Oscillator: Pitch Bend Range) pitch wheel range in semitones; negative turns the wheel round. 12 in an init patch",
+   "Set by MIDI": "CC 107",
+   "Since": "all",
+   "Tag": "documented; code"
+  },
+  "onkey.pitch-bend.osc-error": {
+   "ID": "S21",
+   "State": "`onkey.pitch-bend.osc-error`",
+   "You see": "`E 0` to `E 7`",
+   "Path": "FUNCTION+KEY 14 x2",
+   "Set here": "random tuning error per note: 0 none, 7 most",
+   "Set by MIDI": "NRPN 0:111",
+   "Since": "v2.5",
+   "Tag": "documented; code"
+  },
+  "onkey.osc-sync.sync": {
+   "ID": "S22",
+   "State": "`onkey.osc-sync.sync`",
+   "You see": "`OFF` or `On`; the SYNC 1-2 LED follows",
+   "Path": "FUNCTION+KEY 15",
+   "Set here": "(D, Oscillator: Osc 1-2 Sync) oscillator 2 synced to oscillator 1",
+   "Set by MIDI": "CC 110",
+   "Since": "all",
+   "Tag": "documented; code"
+  },
+  "onkey.osc-sync.paraphonic": {
+   "ID": "S23",
+   "State": "`onkey.osc-sync.paraphonic`",
+   "You see": "`P 0` or `P 1`",
+   "Path": "FUNCTION+KEY 15 x2",
+   "Set here": "paraphonic mode: the two oscillators play two keys",
+   "Set by MIDI": "NRPN 0:107",
+   "Since": "v2.5",
+   "Tag": "documented; code"
+  },
+  "onkey.velocity-amp.amount": {
+   "ID": "S24",
+   "State": "`onkey.velocity-amp.amount`",
+   "You see": "`-63` to `63`",
+   "Path": "FUNCTION+KEY 16",
+   "Set here": "(D#, Velocity: Amp Env) velocity to amp envelope depth",
+   "Set by MIDI": "CC 112",
+   "Since": "all",
+   "Tag": "documented; code"
+  },
+  "onkey.velocity-amp.retrigger": {
+   "ID": "S25",
+   "State": "`onkey.velocity-amp.retrigger`",
+   "You see": "`r 0` or `r 1`",
+   "Path": "FUNCTION+KEY 16 x2",
+   "Set here": "the amp envelope starts again when its decay ends",
+   "Set by MIDI": "NRPN 0:109",
+   "Since": "v2.5",
+   "Tag": "documented; code"
+  },
+  "onkey.velocity-amp.count": {
+   "ID": "S26",
+   "State": "`onkey.velocity-amp.count`",
+   "You see": "`c 0` to `c16`",
+   "Path": "FUNCTION+KEY 16 x3",
+   "Set here": "how many times it repeats; 0 = for ever. Needs retrigger at 1",
+   "Set by MIDI": "NRPN 0:117",
+   "Since": "v4.14",
+   "Tag": "documented; code"
+  },
+  "onkey.velocity-amp.fixed": {
+   "ID": "S27",
+   "State": "`onkey.velocity-amp.fixed`",
+   "You see": "`d 0` or `d 1`",
+   "Path": "FUNCTION+KEY 16 x4",
+   "Set here": "fixed-length sustain, set by the decay fader; overrides retrigger",
+   "Set by MIDI": "NRPN 0:114",
+   "Since": "v4.14",
+   "Tag": "documented; code"
+  },
+  "onkey.velocity-mod.amount": {
+   "ID": "S28",
+   "State": "`onkey.velocity-mod.amount`",
+   "You see": "`-63` to `63`",
+   "Path": "FUNCTION+KEY 17",
+   "Set here": "(E, Velocity: Mod Env) velocity to mod envelope depth",
+   "Set by MIDI": "CC 113",
+   "Since": "all",
+   "Tag": "documented; code"
+  },
+  "onkey.velocity-mod.retrigger": {
+   "ID": "S29",
+   "State": "`onkey.velocity-mod.retrigger`",
+   "You see": "`r 0` or `r 1`",
+   "Path": "FUNCTION+KEY 17 x2",
+   "Set here": "the mod envelope starts again when its decay ends",
+   "Set by MIDI": "NRPN 0:110",
+   "Since": "v2.5",
+   "Tag": "documented; code"
+  },
+  "onkey.velocity-mod.count": {
+   "ID": "S30",
+   "State": "`onkey.velocity-mod.count`",
+   "You see": "`c 0` to `c16`",
+   "Path": "FUNCTION+KEY 17 x3",
+   "Set here": "how many times it repeats; 0 = for ever. Needs retrigger at 1",
+   "Set by MIDI": "NRPN 0:118",
+   "Since": "v4.14",
+   "Tag": "documented; code"
+  },
+  "onkey.velocity-mod.fixed": {
+   "ID": "S31",
+   "State": "`onkey.velocity-mod.fixed`",
+   "You see": "`d 0` or `d 1`",
+   "Path": "FUNCTION+KEY 17 x4",
+   "Set here": "fixed-length sustain, set by the decay fader; overrides retrigger",
+   "Set by MIDI": "NRPN 0:115",
+   "Since": "v4.14",
+   "Tag": "documented; code"
+  },
+  "onkey.vca-limiter": {
+   "ID": "S32",
+   "State": "`onkey.vca-limiter`",
+   "You see": "`0` to `127`",
+   "Path": "FUNCTION+KEY 18",
+   "Set here": "(F, VCA: Limiter) output limiter",
+   "Set by MIDI": "CC 95",
+   "Since": "all",
+   "Tag": "documented; code"
+  },
+  "onkey.arp-swing.swing": {
+   "ID": "S33",
+   "State": "`onkey.arp-swing.swing`",
+   "You see": "`3` to `97` (the guide: 1 to 99); 50 is straight",
+   "Path": "FUNCTION+KEY 19",
+   "Set here": "(F#, Arp: Swing) arpeggiator and sequencer swing",
+   "Set by MIDI": "CC 116",
+   "Since": "all",
+   "Tag": "documented; code; documented and code disagree on the range"
+  },
+  "onkey.arp-swing.overlay-bank": {
+   "ID": "S34",
+   "State": "`onkey.arp-swing.overlay-bank`",
+   "You see": "`o 0` to `o 8`",
+   "Path": "FUNCTION+KEY 19 x2",
+   "Set here": "the AFX overlay bank on top of this patch; 0 = none. SAVE here writes the bank",
+   "Set by MIDI": "NRPN 0:112",
+   "Since": "v4.14",
+   "Tag": "documented; code"
+  },
+  "onkey.arp-seq-retrig.retrig": {
+   "ID": "S35",
+   "State": "`onkey.arp-seq-retrig.retrig`",
+   "You see": "`OFF` or `On`",
+   "Path": "FUNCTION+KEY 20",
+   "Set here": "(G, Arp: Seq Retrig) the sequence starts again every two bars",
+   "Set by MIDI": "NRPN 0:106",
+   "Since": "all",
+   "Tag": "documented; code"
+  },
+  "onkey.arp-seq-retrig.overlay-protect": {
+   "ID": "S36",
+   "State": "`onkey.arp-seq-retrig.overlay-protect`",
+   "You see": "`r 0` or `r 1`",
+   "Path": "FUNCTION+KEY 20 x2",
+   "Set here": "1 = overlays can be played but not changed",
+   "Set by MIDI": "NRPN 0:116",
+   "Since": "v4.14",
+   "Tag": "documented; code"
+  },
+  "onkey.midi-channel": {
+   "ID": "S37",
+   "State": "`onkey.midi-channel`",
+   "You see": "`1` to `16`",
+   "Path": "FUNCTION+KEY 21",
+   "Set here": "(G#, Global: MIDI Channel) the one channel used for sending and receiving. **Global**, stored when you leave the page, if the last press changed it (H12)",
+   "Set by MIDI": "NRPN 64:4 (undocumented)",
+   "Since": "all",
+   "Tag": "documented; code (the NRPN, when it is stored)"
+  },
+  "onkey.local": {
+   "ID": "S38",
+   "State": "`onkey.local`",
+   "You see": "`On` or `OFF`",
+   "Path": "FUNCTION+KEY 22",
+   "Set here": "(A, Global: Local) whether keys and panel play the sound. Global, **never stored**: On at every power-on",
+   "Set by MIDI": "CC 122, value 99 = On, 33 = Off; other values ignored",
+   "Since": "all",
+   "Tag": "documented; code (the CC values)"
+  },
+  "onkey.tune.fine": {
+   "ID": "S39",
+   "State": "`onkey.tune.fine`",
+   "You see": "`-50` to `50`",
+   "Path": "FUNCTION+KEY 23",
+   "Set here": "(A#, Global: Tune) master tuning in cents. **Global**, stored when you leave the page, if the last press changed it (H12)",
+   "Set by MIDI": "NRPN 64:6, 0 to +50 only (undocumented)",
+   "Since": "all",
+   "Tag": "documented; code (the NRPN, when it is stored)"
+  },
+  "onkey.tune.table": {
+   "ID": "S40",
+   "State": "`onkey.tune.table`",
+   "You see": "`t 0` to `t 8`",
+   "Path": "FUNCTION+KEY 23 x2",
+   "Set here": "the tuning table used by this patch; 0 = normal. SAVE here stores the tables 1 to 8 (N8)",
+   "Set by MIDI": "RPN 3 (`t` number as the value)",
+   "Since": "v2.5",
+   "Tag": "documented; code"
+  },
+  "onkey.input-gain.gain": {
+   "ID": "S41",
+   "State": "`onkey.input-gain.gain`",
+   "You see": "the guide: `-10` to `60` dB, 0 = unity; the code shows `0` to `62` in steps of 2",
+   "Path": "FUNCTION+KEY 24",
+   "Set here": "(B, Global: Input Gain) gain of EXT IN. **Global**, stored when you leave the page, if the last press changed it (H12)",
+   "Set by MIDI": "NRPN 64:28 (undocumented)",
+   "Since": "all",
+   "Tag": "documented; code; documented and code disagree on the range"
+  },
+  "onkey.input-gain.glide-divergence": {
+   "ID": "S42",
+   "State": "`onkey.input-gain.glide-divergence`",
+   "You see": "`g 0` to `g15`",
+   "Path": "FUNCTION+KEY 24 x2",
+   "Set here": "how much slower oscillator 2 glides than oscillator 1",
+   "Set by MIDI": "NRPN 0:113",
+   "Since": "v4.14",
+   "Tag": "documented; code"
+  },
+  "dump.one": {
+   "ID": "S43",
+   "State": "`dump.one`",
+   "You see": "`onE`, flashing",
+   "Path": "FUNCTION+KEY 25",
+   "Set here": "(top C, Global: Dump) ready to send the patch being edited",
+   "Set by MIDI": "SysEx `40` (N4)",
+   "Since": "all",
+   "Tag": "documented; code"
+  },
+  "dump.all": {
+   "ID": "S44",
+   "State": "`dump.all`",
+   "You see": "`ALL`, flashing (the guide: `All`)",
+   "Path": "FUNCTION+KEY 25, PATCH >",
+   "Set here": "ready to send all 128 patches",
+   "Set by MIDI": "SysEx `41`, 128 times (N4)",
+   "Since": "all",
+   "Tag": "documented; code"
+  },
+  "overlay.copy": {
+   "ID": "S45",
+   "State": "`overlay.copy`",
+   "You see": "no text of its own: the display stays as it was",
+   "Path": "FUNCTION+KEY 19 x2, PATCH >, FUNCTION, FUNCTION+TRANSPOSE",
+   "Set here": "copy and paste of AFX overlays, while FUNCTION and then TRANSPOSE are held and a bank is selected",
+   "Set by MIDI": "none",
+   "Since": "v4.14",
+   "Tag": "documented; code"
+  },
+  "overlay.source": {
+   "ID": "S46",
+   "State": "`overlay.source`",
+   "You see": "`CPY`",
+   "Path": "FUNCTION+KEY 19 x2, PATCH >, FUNCTION, FUNCTION+TRANSPOSE, hold KEY",
+   "Set here": "the key held is the overlay to copy",
+   "Set by MIDI": "SysEx `4B` copies (N6)",
+   "Since": "v4.14",
+   "Tag": "documented; code"
+  },
+  "overlay.pasted": {
+   "ID": "S47",
+   "State": "`overlay.pasted`",
+   "You see": "`PSt` (the guide: `PST`)",
+   "Path": "FUNCTION+KEY 19 x2, PATCH >, FUNCTION, FUNCTION+TRANSPOSE, hold KEY, second KEY",
+   "Set here": "pasted to the key just pressed; more keys can follow",
+   "Set by MIDI": "SysEx `4B` copies (N6)",
+   "Since": "v4.14",
+   "Tag": "documented; code"
+  },
+  "bootloader.btl": {
+   "ID": "S48",
+   "State": "`bootloader.btl`",
+   "You see": "`btl`",
+   "Path": "power-on: SAVE+PATCH <+PATCH >",
+   "Set here": "nothing",
+   "Set by MIDI": "none",
+   "Since": "not known",
+   "Tag": "reported (maker support article)"
+  },
+  "bootloader.cal": {
+   "ID": "S49",
+   "State": "`bootloader.cal`",
+   "You see": "`cAL`",
+   "Path": "power-on: SAVE+PATCH <+PATCH >, PATCH > x3",
+   "Set here": "pitch and mod wheel calibration",
+   "Set by MIDI": "none",
+   "Since": "not known",
+   "Tag": "reported (maker support article)"
+  },
+  "bootloader.update": {
+   "ID": "S50",
+   "State": "`bootloader.update`",
+   "You see": "not known",
+   "Path": "remote: reboot into the updater",
+   "Set here": "waits for a firmware file",
+   "Set by MIDI": "SysEx class `71` (M87)",
+   "Since": "all",
+   "Tag": "code; inferred (that it waits)"
+  },
+  "calibration.running": {
+   "ID": "S51",
+   "State": "`calibration.running`",
+   "You see": "numbers, changing by themselves",
+   "Path": "power-on: LFO 1 WAVEFORM+LFO 2 WAVEFORM",
+   "Set here": "nothing: an automatic analogue calibration",
+   "Set by MIDI": "none; the unit sends `F2 step value` as it goes",
+   "Since": "all builds read",
+   "Tag": "code"
+  },
+  "calibration.result": {
+   "ID": "S52",
+   "State": "`calibration.result`",
+   "You see": "`End`, or `Err` taking turns with the number of the failed step",
+   "Path": "power-on: LFO 1 WAVEFORM+LFO 2 WAVEFORM, wait",
+   "Set here": "nothing; only the power switch leaves it",
+   "Set by MIDI": "none",
+   "Since": "all builds read",
+   "Tag": "code"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power-on",
+   "to": "patch",
+   "when": "patch 0 is loaded and its edit buffer is fresh. A greeting text scrolls first if one is stored (v2.5 on)",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "patch",
+    "arp.pattern",
+    "seq.play"
+   ],
+   "do": "PATCH >",
+   "to": "same",
+   "when": "next patch; stops at 127; held = faster. Drops unsaved edits",
+   "remote": "a program change picks any patch",
+   "tag": "documented; code (the stop)"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "patch",
+    "arp.pattern",
+    "seq.play"
+   ],
+   "do": "PATCH <",
+   "to": "same",
+   "when": "previous patch; stops at 0",
+   "remote": "a program change picks any patch",
+   "tag": "documented; code (the stop)"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "patch"
+   ],
+   "do": "remote: select patch 0",
+   "to": "same",
+   "when": "the last byte is the patch, `00` to `7F`; drops unsaved edits",
+   "remote": "`C0 00`",
+   "tag": "documented"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "patch",
+    "arp.pattern",
+    "seq.play"
+   ],
+   "do": "SAVE",
+   "to": "save",
+   "when": "not while ARP MODE is at RECORD",
+   "remote": "none",
+   "tag": "documented; code (the exception)"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "save"
+   ],
+   "do": "PATCH >",
+   "to": "same",
+   "when": "next destination; its patch can be played to hear what would be lost, and knobs do nothing",
+   "remote": "none",
+   "tag": "documented; code (the knobs)"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "save"
+   ],
+   "do": "PATCH <",
+   "to": "same",
+   "when": "previous destination",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "save"
+   ],
+   "do": "SAVE",
+   "to": "patch",
+   "when": "**writes** the sound to the number shown, then selects that patch; a short animation runs. No question",
+   "remote": "none",
+   "tag": "documented; code (what is selected)"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "save"
+   ],
+   "do": "FUNCTION",
+   "to": "patch",
+   "when": "nothing written; the edited sound is back",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "save"
+   ],
+   "do": "wait",
+   "to": "patch",
+   "when": "about 7 s without a press; as FUNCTION",
+   "remote": "none",
+   "tag": "code (1000 ticks); inferred (the seconds)"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "patch"
+   ],
+   "do": "ARP ON",
+   "to": "arp.pattern",
+   "when": "ARP MODE at UP to RANDOM",
+   "remote": "`B0 6C 01`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "patch"
+   ],
+   "do": "ARP ON",
+   "to": "seq.play",
+   "when": "ARP MODE at PLAY",
+   "remote": "`B0 6C 01 B0 76 06`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "arp.pattern",
+    "seq.play"
+   ],
+   "do": "ARP ON",
+   "to": "patch",
+   "when": "switches off; the LED goes out",
+   "remote": "`B0 6C 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "arp.pattern"
+   ],
+   "do": "ARP MODE=PLAY",
+   "to": "seq.play",
+   "when": "a key starts the sequence; the key of its first note gives the original pitch",
+   "remote": "`B0 76 06`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "seq.play"
+   ],
+   "do": "ARP MODE=UP",
+   "to": "arp.pattern",
+   "when": "any of UP, DOWN, UPDN, UPDN2, PLAYED, RANDOM; remote 0 to 5, PLAYED is 4",
+   "remote": "`B0 76 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M16",
+   "from": [
+    "patch",
+    "arp.pattern",
+    "seq.play",
+    "save",
+    "onkey.*",
+    "dump.*"
+   ],
+   "do": "ARP MODE=RECORD",
+   "to": "seq.record",
+   "when": "closes a page and cancels a save; the message starts Record but leaves the page or the save open. Nothing is erased yet",
+   "remote": "`B0 76 07`",
+   "tag": "documented; code (the closing, the erasing)"
+  },
+  {
+   "id": "M17",
+   "from": [
+    "seq.record"
+   ],
+   "do": "KEY",
+   "to": "same",
+   "when": "records a step, up to 32. **The first one after entering, or after turning SEQ, erases the old sequence**",
+   "remote": "a note, if arp routing is `In` and ARP ON is on (N7)",
+   "tag": "documented; code (the erasing)"
+  },
+  {
+   "id": "M18",
+   "from": [
+    "seq.record"
+   ],
+   "do": "LATCH",
+   "to": "same",
+   "when": "(marked REST) records a rest; the first one erases too",
+   "remote": "`B0 6D 01`, which also switches LATCH on in the patch",
+   "tag": "documented; code (the erasing, the message)"
+  },
+  {
+   "id": "M19",
+   "from": [
+    "seq.record"
+   ],
+   "do": "ARP ON",
+   "to": "same",
+   "when": "(marked LEGATO) ties the last step to the next, or unties it; needs a step",
+   "remote": "`B0 6C 01`, which also switches ARP ON on in the patch",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M20",
+   "from": [
+    "seq.record"
+   ],
+   "do": "ARP OCTAVES",
+   "to": "same",
+   "when": "(marked SEQ) another of the four sequences; the one just recorded is stored",
+   "remote": "`B0 6F 02` for sequence 2; the value is the number",
+   "tag": "documented; code (the storing); inferred (the value)"
+  },
+  {
+   "id": "M21",
+   "from": [
+    "seq.record"
+   ],
+   "do": "ARP MODE=PLAY",
+   "to": "patch",
+   "when": "ARP ON was off before; **this is when the recording is stored**. Any other position stores too",
+   "remote": "`B0 76 06`",
+   "tag": "documented; code (the storing)"
+  },
+  {
+   "id": "M22",
+   "from": [
+    "seq.record"
+   ],
+   "do": "ARP MODE=PLAY",
+   "to": "seq.play",
+   "when": "ARP ON was lit before",
+   "remote": "`B0 76 06`",
+   "tag": "documented; code (the storing)"
+  },
+  {
+   "id": "M23",
+   "from": [
+    "seq.record"
+   ],
+   "do": "PATCH >",
+   "to": "patch",
+   "when": "loads the next patch and leaves Record **without storing** the recording. PATCH < likewise",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M24",
+   "from": [
+    "patch",
+    "save",
+    "arp.pattern",
+    "seq.play",
+    "onkey.*"
+   ],
+   "do": "FUNCTION+KEY 1",
+   "to": "onkey.mod-wheel-filter.amount",
+   "when": "key C",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M25",
+   "from": [
+    "patch",
+    "save",
+    "arp.pattern",
+    "seq.play",
+    "onkey.*"
+   ],
+   "do": "FUNCTION+KEY 1 x2",
+   "to": "onkey.mod-wheel-filter.tracking",
+   "when": "key C; hold FUNCTION, press the key twice without letting go of FUNCTION; v2.5 on",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M26",
+   "from": [
+    "patch",
+    "save",
+    "arp.pattern",
+    "seq.play",
+    "onkey.*"
+   ],
+   "do": "FUNCTION+KEY 2",
+   "to": "onkey.mod-wheel-lfo1-pitch",
+   "when": "key C#",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M27",
+   "from": [
+    "patch",
+    "save",
+    "arp.pattern",
+    "seq.play",
+    "onkey.*"
+   ],
+   "do": "FUNCTION+KEY 3",
+   "to": "onkey.mod-wheel-lfo2-filter",
+   "when": "key D",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M28",
+   "from": [
+    "patch",
+    "save",
+    "arp.pattern",
+    "seq.play",
+    "onkey.*"
+   ],
+   "do": "FUNCTION+KEY 4",
+   "to": "onkey.mod-wheel-osc2-pitch",
+   "when": "key D#",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M29",
+   "from": [
+    "patch",
+    "save",
+    "arp.pattern",
+    "seq.play",
+    "onkey.*"
+   ],
+   "do": "FUNCTION+KEY 5",
+   "to": "onkey.aftertouch-filter",
+   "when": "key E",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M30",
+   "from": [
+    "patch",
+    "save",
+    "arp.pattern",
+    "seq.play",
+    "onkey.*"
+   ],
+   "do": "FUNCTION+KEY 6",
+   "to": "onkey.aftertouch-lfo1-pitch",
+   "when": "key F",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M31",
+   "from": [
+    "patch",
+    "save",
+    "arp.pattern",
+    "seq.play",
+    "onkey.*"
+   ],
+   "do": "FUNCTION+KEY 7",
+   "to": "onkey.aftertouch-lfo2-speed",
+   "when": "key F#",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M32",
+   "from": [
+    "patch",
+    "save",
+    "arp.pattern",
+    "seq.play",
+    "onkey.*"
+   ],
+   "do": "FUNCTION+KEY 8",
+   "to": "onkey.keysync-lfo1",
+   "when": "key G",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M33",
+   "from": [
+    "patch",
+    "save",
+    "arp.pattern",
+    "seq.play",
+    "onkey.*"
+   ],
+   "do": "FUNCTION+KEY 9",
+   "to": "onkey.keysync-lfo2",
+   "when": "key G#",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M34",
+   "from": [
+    "patch",
+    "save",
+    "arp.pattern",
+    "seq.play",
+    "onkey.*"
+   ],
+   "do": "FUNCTION+KEY 10",
+   "to": "onkey.speed-sync-lfo1",
+   "when": "key A",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M35",
+   "from": [
+    "patch",
+    "save",
+    "arp.pattern",
+    "seq.play",
+    "onkey.*"
+   ],
+   "do": "FUNCTION+KEY 11",
+   "to": "onkey.speed-sync-lfo2",
+   "when": "key A#",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M36",
+   "from": [
+    "patch",
+    "save",
+    "arp.pattern",
+    "seq.play",
+    "onkey.*"
+   ],
+   "do": "FUNCTION+KEY 12",
+   "to": "onkey.slew-lfo1",
+   "when": "key B",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M37",
+   "from": [
+    "patch",
+    "save",
+    "arp.pattern",
+    "seq.play",
+    "onkey.*"
+   ],
+   "do": "FUNCTION+KEY 13",
+   "to": "onkey.slew-lfo2",
+   "when": "key middle C",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M38",
+   "from": [
+    "patch",
+    "save",
+    "arp.pattern",
+    "seq.play",
+    "onkey.*"
+   ],
+   "do": "FUNCTION+KEY 14",
+   "to": "onkey.pitch-bend.range",
+   "when": "key C#",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M39",
+   "from": [
+    "patch",
+    "save",
+    "arp.pattern",
+    "seq.play",
+    "onkey.*"
+   ],
+   "do": "FUNCTION+KEY 14 x2",
+   "to": "onkey.pitch-bend.osc-error",
+   "when": "key C#; hold FUNCTION, press the key twice without letting go of FUNCTION; v2.5 on",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M40",
+   "from": [
+    "patch",
+    "save",
+    "arp.pattern",
+    "seq.play",
+    "onkey.*"
+   ],
+   "do": "FUNCTION+KEY 15",
+   "to": "onkey.osc-sync.sync",
+   "when": "key D",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M41",
+   "from": [
+    "patch",
+    "save",
+    "arp.pattern",
+    "seq.play",
+    "onkey.*"
+   ],
+   "do": "FUNCTION+KEY 15 x2",
+   "to": "onkey.osc-sync.paraphonic",
+   "when": "key D; hold FUNCTION, press the key twice without letting go of FUNCTION; v2.5 on",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M42",
+   "from": [
+    "patch",
+    "save",
+    "arp.pattern",
+    "seq.play",
+    "onkey.*"
+   ],
+   "do": "FUNCTION+KEY 16",
+   "to": "onkey.velocity-amp.amount",
+   "when": "key D#",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M43",
+   "from": [
+    "patch",
+    "save",
+    "arp.pattern",
+    "seq.play",
+    "onkey.*"
+   ],
+   "do": "FUNCTION+KEY 16 x2",
+   "to": "onkey.velocity-amp.retrigger",
+   "when": "key D#; hold FUNCTION, press the key twice without letting go of FUNCTION; v2.5 on",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M44",
+   "from": [
+    "patch",
+    "save",
+    "arp.pattern",
+    "seq.play",
+    "onkey.*"
+   ],
+   "do": "FUNCTION+KEY 16 x3",
+   "to": "onkey.velocity-amp.count",
+   "when": "key D#; hold FUNCTION, press the key three times without letting go of FUNCTION; v4.14 on",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M45",
+   "from": [
+    "patch",
+    "save",
+    "arp.pattern",
+    "seq.play",
+    "onkey.*"
+   ],
+   "do": "FUNCTION+KEY 16 x4",
+   "to": "onkey.velocity-amp.fixed",
+   "when": "key D#; hold FUNCTION, press the key four times without letting go of FUNCTION; v4.14 on",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M46",
+   "from": [
+    "patch",
+    "save",
+    "arp.pattern",
+    "seq.play",
+    "onkey.*"
+   ],
+   "do": "FUNCTION+KEY 17",
+   "to": "onkey.velocity-mod.amount",
+   "when": "key E",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M47",
+   "from": [
+    "patch",
+    "save",
+    "arp.pattern",
+    "seq.play",
+    "onkey.*"
+   ],
+   "do": "FUNCTION+KEY 17 x2",
+   "to": "onkey.velocity-mod.retrigger",
+   "when": "key E; hold FUNCTION, press the key twice without letting go of FUNCTION; v2.5 on",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M48",
+   "from": [
+    "patch",
+    "save",
+    "arp.pattern",
+    "seq.play",
+    "onkey.*"
+   ],
+   "do": "FUNCTION+KEY 17 x3",
+   "to": "onkey.velocity-mod.count",
+   "when": "key E; hold FUNCTION, press the key three times without letting go of FUNCTION; v4.14 on",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M49",
+   "from": [
+    "patch",
+    "save",
+    "arp.pattern",
+    "seq.play",
+    "onkey.*"
+   ],
+   "do": "FUNCTION+KEY 17 x4",
+   "to": "onkey.velocity-mod.fixed",
+   "when": "key E; hold FUNCTION, press the key four times without letting go of FUNCTION; v4.14 on",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M50",
+   "from": [
+    "patch",
+    "save",
+    "arp.pattern",
+    "seq.play",
+    "onkey.*"
+   ],
+   "do": "FUNCTION+KEY 18",
+   "to": "onkey.vca-limiter",
+   "when": "key F",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M51",
+   "from": [
+    "patch",
+    "save",
+    "arp.pattern",
+    "seq.play",
+    "onkey.*"
+   ],
+   "do": "FUNCTION+KEY 19",
+   "to": "onkey.arp-swing.swing",
+   "when": "key F#",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M52",
+   "from": [
+    "patch",
+    "save",
+    "arp.pattern",
+    "seq.play",
+    "onkey.*"
+   ],
+   "do": "FUNCTION+KEY 19 x2",
+   "to": "onkey.arp-swing.overlay-bank",
+   "when": "key F#; hold FUNCTION, press the key twice without letting go of FUNCTION; v4.14 on",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M53",
+   "from": [
+    "patch",
+    "save",
+    "arp.pattern",
+    "seq.play",
+    "onkey.*"
+   ],
+   "do": "FUNCTION+KEY 20",
+   "to": "onkey.arp-seq-retrig.retrig",
+   "when": "key G",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M54",
+   "from": [
+    "patch",
+    "save",
+    "arp.pattern",
+    "seq.play",
+    "onkey.*"
+   ],
+   "do": "FUNCTION+KEY 20 x2",
+   "to": "onkey.arp-seq-retrig.overlay-protect",
+   "when": "key G; hold FUNCTION, press the key twice without letting go of FUNCTION; v4.14 on",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M55",
+   "from": [
+    "patch",
+    "save",
+    "arp.pattern",
+    "seq.play",
+    "onkey.*"
+   ],
+   "do": "FUNCTION+KEY 21",
+   "to": "onkey.midi-channel",
+   "when": "key G#",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M56",
+   "from": [
+    "patch",
+    "save",
+    "arp.pattern",
+    "seq.play",
+    "onkey.*"
+   ],
+   "do": "FUNCTION+KEY 22",
+   "to": "onkey.local",
+   "when": "key A",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M57",
+   "from": [
+    "patch",
+    "save",
+    "arp.pattern",
+    "seq.play",
+    "onkey.*"
+   ],
+   "do": "FUNCTION+KEY 23",
+   "to": "onkey.tune.fine",
+   "when": "key A#",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M58",
+   "from": [
+    "patch",
+    "save",
+    "arp.pattern",
+    "seq.play",
+    "onkey.*"
+   ],
+   "do": "FUNCTION+KEY 23 x2",
+   "to": "onkey.tune.table",
+   "when": "key A#; hold FUNCTION, press the key twice without letting go of FUNCTION; v2.5 on",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M59",
+   "from": [
+    "patch",
+    "save",
+    "arp.pattern",
+    "seq.play",
+    "onkey.*"
+   ],
+   "do": "FUNCTION+KEY 24",
+   "to": "onkey.input-gain.gain",
+   "when": "key B",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M60",
+   "from": [
+    "patch",
+    "save",
+    "arp.pattern",
+    "seq.play",
+    "onkey.*"
+   ],
+   "do": "FUNCTION+KEY 24 x2",
+   "to": "onkey.input-gain.glide-divergence",
+   "when": "key B; hold FUNCTION, press the key twice without letting go of FUNCTION; v4.14 on",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M61",
+   "from": [
+    "onkey.mod-wheel-filter.*",
+    "onkey.pitch-bend.*",
+    "onkey.osc-sync.*",
+    "onkey.velocity-amp.*",
+    "onkey.velocity-mod.*",
+    "onkey.arp-swing.*",
+    "onkey.arp-seq-retrig.*",
+    "onkey.tune.*",
+    "onkey.input-gain.*"
+   ],
+   "do": "the same KEY again",
+   "to": "next, wraps",
+   "when": "FUNCTION still held from opening the page. A new press of FUNCTION starts at the first page. Before v4.14 the rows marked v4.14 are left out",
+   "remote": "none",
+   "tag": "documented; code (the wrap)"
+  },
+  {
+   "id": "M62",
+   "from": [
+    "onkey.*"
+   ],
+   "do": "PATCH >",
+   "to": "same",
+   "when": "value up; held = faster",
+   "remote": "the message of the page",
+   "tag": "documented; code (the repeat)"
+  },
+  {
+   "id": "M63",
+   "from": [
+    "onkey.*"
+   ],
+   "do": "PATCH <",
+   "to": "same",
+   "when": "value down",
+   "remote": "the message of the page",
+   "tag": "documented"
+  },
+  {
+   "id": "M64",
+   "from": [
+    "onkey.*"
+   ],
+   "do": "FUNCTION",
+   "to": "patch",
+   "when": "the value stays. Global pages store now, with the exception in H12",
+   "remote": "none",
+   "tag": "documented; code (the storing)"
+  },
+  {
+   "id": "M65",
+   "from": [
+    "onkey.*"
+   ],
+   "do": "wait",
+   "to": "patch",
+   "when": "10 s; every PATCH press and every key restarts it. The v2.5 notes say the tuning table page never times out; no exception was found in the code",
+   "remote": "none",
+   "tag": "documented; code; documented and code disagree (table page)"
+  },
+  {
+   "id": "M66",
+   "from": [
+    "onkey.tune.table"
+   ],
+   "do": "SAVE",
+   "to": "same",
+   "when": "stores tuning tables 1 to 8 if they were changed; nothing shows it",
+   "remote": "`F0 00 20 29 00 33 00 48 F7`",
+   "tag": "documented; code (nothing shows it)"
+  },
+  {
+   "id": "M67",
+   "from": [
+    "onkey.arp-swing.overlay-bank"
+   ],
+   "do": "SAVE",
+   "to": "patch",
+   "when": "writes all 25 overlays of the bank shown, if any were changed; same animation as a patch save",
+   "remote": "`F0 00 20 29 00 33 00 4A F7`",
+   "tag": "documented; code (leaves the page, the animation)"
+  },
+  {
+   "id": "M68",
+   "from": [
+    "patch",
+    "save",
+    "arp.pattern",
+    "seq.play",
+    "onkey.*"
+   ],
+   "do": "FUNCTION+KEY 25",
+   "to": "dump.one",
+   "when": "key top C",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M69",
+   "from": [
+    "dump.one"
+   ],
+   "do": "PATCH >",
+   "to": "dump.all",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M70",
+   "from": [
+    "dump.all"
+   ],
+   "do": "PATCH <",
+   "to": "dump.one",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code (which button)"
+  },
+  {
+   "id": "M71",
+   "from": [
+    "dump.one",
+    "dump.all"
+   ],
+   "do": "FUNCTION+KEY 25",
+   "to": "patch",
+   "when": "**sends**, from USB and MIDI OUT together, and leaves the page",
+   "remote": "none",
+   "tag": "documented; code (leaving)"
+  },
+  {
+   "id": "M72",
+   "from": [
+    "dump.one",
+    "dump.all"
+   ],
+   "do": "FUNCTION",
+   "to": "patch",
+   "when": "press and release it once more without the key",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M73",
+   "from": [
+    "dump.one",
+    "dump.all"
+   ],
+   "do": "wait",
+   "to": "patch",
+   "when": "10 s",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M74",
+   "from": [
+    "patch",
+    "arp.pattern",
+    "seq.play"
+   ],
+   "do": "FUNCTION+TRANSPOSE",
+   "to": "overlay.copy",
+   "when": "FUNCTION first, then TRANSPOSE, both held; an overlay bank must be selected",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M75",
+   "from": [
+    "overlay.copy"
+   ],
+   "do": "hold KEY",
+   "to": "overlay.source",
+   "when": "one of the 25 keys, at octave 0 without transposition",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M76",
+   "from": [
+    "overlay.source",
+    "overlay.pasted"
+   ],
+   "do": "second KEY",
+   "to": "overlay.pasted",
+   "when": "the first key still held. **Replaces** that key's overlay; refused when overlay-protect is 1",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M77",
+   "from": [
+    "overlay.source",
+    "overlay.pasted"
+   ],
+   "do": "release KEY",
+   "to": "overlay.copy",
+   "when": "the key to copy from",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M78",
+   "from": [
+    "overlay.copy",
+    "overlay.source",
+    "overlay.pasted"
+   ],
+   "do": "release TRANSPOSE",
+   "to": "patch",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M79",
+   "from": [
+    "patch"
+   ],
+   "do": "FUNCTION+ARP ON",
+   "to": "same",
+   "when": "`Srt`: sends MIDI Start and then MIDI clock at the TEMPO setting. Again, `StP`: sends Stop and ends the clock",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M80",
+   "from": [
+    "patch"
+   ],
+   "do": "FUNCTION+LATCH",
+   "to": "same",
+   "when": "`In` or `Out`: arp MIDI routing (N7)",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M81",
+   "from": [
+    "patch",
+    "arp.pattern",
+    "seq.play"
+   ],
+   "do": "LATCH",
+   "to": "same",
+   "when": "hold on or off: notes go on after the keys are released, with the arpeggiator off too",
+   "remote": "CC 109, 1 or 0",
+   "tag": "documented"
+  },
+  {
+   "id": "M82",
+   "from": [
+    "patch"
+   ],
+   "do": "FUNCTION+COARSE",
+   "to": "same",
+   "when": "turn: sub-oscillator coarse tuning; FUNCTION+FINE for fine. v4.14 on",
+   "remote": "NRPN 0:84, 0:77",
+   "tag": "documented"
+  },
+  {
+   "id": "M83",
+   "from": [
+    "patch",
+    "arp.pattern",
+    "seq.play"
+   ],
+   "do": "OCTAVE",
+   "to": "same",
+   "when": "+ or -: shows the shift, `-4` to `5`; both together = 0. Saved in the patch",
+   "remote": "CC 117",
+   "tag": "documented; code (the patch, the CC)"
+  },
+  {
+   "id": "M84",
+   "from": [
+    "patch",
+    "arp.pattern",
+    "seq.play"
+   ],
+   "do": "TRANSPOSE+KEY",
+   "to": "same",
+   "when": "shift = distance from middle C (KEY 13), up to 12 semitones; the code takes KEY 2 to KEY 24 only, so 11. TRANSPOSE alone shows it. Not saved",
+   "remote": "none",
+   "tag": "documented; code; documented and code disagree on the limit"
+  },
+  {
+   "id": "M85",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: SAVE+PATCH <+PATCH >",
+   "to": "bootloader.btl",
+   "when": "",
+   "remote": "none",
+   "tag": "reported"
+  },
+  {
+   "id": "M86",
+   "from": [
+    "bootloader.btl"
+   ],
+   "do": "PATCH > x3",
+   "to": "bootloader.cal",
+   "when": "what the pages between are is not known",
+   "remote": "none",
+   "tag": "reported"
+  },
+  {
+   "id": "M87",
+   "from": [
+    "patch",
+    "arp.pattern",
+    "seq.play",
+    "save",
+    "onkey.*",
+    "dump.*",
+    "seq.record"
+   ],
+   "do": "remote: reboot into the updater",
+   "to": "bootloader.update",
+   "when": "reboots at once",
+   "remote": "`F0 00 20 29 00 71 00 33 F7`",
+   "tag": "code"
+  },
+  {
+   "id": "M88",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: LFO 1 WAVEFORM+LFO 2 WAVEFORM",
+   "to": "calibration.running",
+   "when": "keep both held until the greeting text has run: they are read once, just after the start",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M89",
+   "from": [
+    "calibration.running"
+   ],
+   "do": "wait",
+   "to": "calibration.result",
+   "when": "flash is written only at the very end: switching off **before** `End` or `Err` keeps the old calibration",
+   "remote": "none",
+   "tag": "code"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "H1",
+   "Where": "M8",
+   "What happens": "overwrites the patch number shown, factory sounds included, with no question. While choosing the number you **hear the patch that would be lost**, not your own",
+   "Tag": "documented"
+  },
+  {
+   "ID": "H2",
+   "Where": "M17, M18",
+   "What happens": "the first note or rest after entering Record, or after turning SEQ there, erases the whole sequence in that slot. The stored copy goes only when ARP MODE or SEQ is turned, so switching off while still in Record keeps the old one. Entering and leaving erases nothing. The four sequences are shared by all patches",
+   "Tag": "code; documented (shared)"
+  },
+  {
+   "ID": "H3",
+   "Where": "M23, switching off, a program change or a patch dump received while in Record",
+   "What happens": "the recording isn't stored. Turn ARP MODE or SEQ first. After M23 it still plays, until power-off",
+   "Tag": "code"
+  },
+  {
+   "ID": "H4",
+   "Where": "M76",
+   "What happens": "replaces the other key's overlay. Until the bank is saved, selecting another bank throws the copy away",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "H5",
+   "Where": "Anything that loads a patch",
+   "What happens": "drops unsaved edits without asking: PATCH < and PATCH >, a program change over MIDI, a received patch dump without a number (one with a number is stored and leaves the edit alone). If the new patch uses another overlay bank, **unsaved overlays go too**",
+   "Tag": "documented"
+  },
+  {
+   "ID": "H6",
+   "Where": "`calibration.*`, M88",
+   "What happens": "sets the analogue calibration back to its middle, measures, and **writes the new one whether or not it succeeded**; what the factory stored is lost. Switching off before `End` or `Err` keeps it. It never returns to the synth. Don't hold the two LFO WAVEFORM buttons at power-on",
+   "Tag": "code"
+  },
+  {
+   "ID": "H7",
+   "Where": "`bootloader.*`, M85, M87",
+   "What happens": "the updater, outside the synth's own program. The SysEx reboots a playing unit without a question, and how to leave other than by a firmware file or the power switch is not known",
+   "Tag": "reported; code"
+  },
+  {
+   "ID": "H8",
+   "Where": "A complete patch library sent to the synth",
+   "What happens": "overwrites all 128 patches, without asking. One patch dump with a number overwrites that patch",
+   "Tag": "documented; code (one patch)"
+  },
+  {
+   "ID": "H9",
+   "Where": "SysEx classes 74 and 75, and 33 … 04 (hex)",
+   "What happens": "**not for tuning, and not for backups.** 74 changes the analogue calibration or the key velocity curve, at once; 75 makes the calibration change permanent. `04` overwrites the globals, which **include the pitch and mod wheel calibration**, and stores them without checking the length ([midi-undocumented.md](midi-undocumented.md))",
+   "Tag": "code"
+  },
+  {
+   "ID": "H10",
+   "Where": "A sustain pedal held down at power-on",
+   "What happens": "its type is sensed then, so it works the wrong way round until the next power-on",
+   "Tag": "documented; inferred (how long)"
+  },
+  {
+   "ID": "H11",
+   "Where": "Local off",
+   "What happens": "the keyboard makes no sound. It looks like a fault; switching off and on cures it",
+   "Tag": "documented"
+  },
+  {
+   "ID": "H12",
+   "Where": "MIDI channel, tune and input gain pages",
+   "What happens": "nothing is lost, but the setting may not be: it is stored only if the **last** press changed the value. One more press at the end of the range (channel 1 or 16, tune 50 either way) and it is forgotten at power-off",
+   "Tag": "code"
+  },
+  {
+   "ID": "H13",
+   "Where": "Overlay SysEx 4B to 4E (hex) with a slot above 24",
+   "What happens": "the number isn't checked, and the message writes past the bank in memory. Use 0 to 24",
+   "Tag": "code"
+  }
+ ],
+ "traps": [
+  {
+   "ID": "X1",
+   "Trap": "`bootloader.update`",
+   "Why": "the synth's program is no longer running; the updater waits for a firmware file",
+   "Can a script get in": "**yes**",
+   "Way out": "a firmware file, or the power switch (untried)",
+   "Tag": "code; inferred"
+  },
+  {
+   "ID": "X2",
+   "Trap": "`calibration.running`, `calibration.result`",
+   "Why": "it never returns to the synth",
+   "Can a script get in": "no: buttons held at power-on",
+   "Way out": "the power switch, before `End` or `Err` (H6)",
+   "Tag": "code"
+  },
+  {
+   "ID": "X3",
+   "Trap": "Panel reports on (N9)",
+   "Why": "SAVE does nothing on the unit meanwhile; a person may be puzzled",
+   "Can a script get in": "**yes**",
+   "Way out": "`45 01 00`",
+   "Tag": "code"
+  }
+ ]
+}

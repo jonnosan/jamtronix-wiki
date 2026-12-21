@@ -1,0 +1,554 @@
+{
+ "device": "tr-808",
+ "home": [
+  "stopped.manual-play"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "MODE",
+   "What it does": "six positions: PATTERN CLEAR, PATTERN WRITE 1st PART, 2nd PART, MANUAL PLAY, PLAY, COMPOSE",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C2",
+   "Control": "INSTRUMENT/TRACK",
+   "What it does": "writing: which instrument the step buttons write (AC, BD, SD … CH). PLAY and COMPOSE: track 1–12",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C3",
+   "Control": "START/STOP",
+   "What it does": "starts and stops",
+   "Remote": "pedal jack; or DIN SYNC pin 1, which is a level (high = run) and replaces the button",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C4",
+   "Control": "TAP",
+   "What it does": "playing: an intro (stopped) or a fill (running). Writing: enters the selected instrument in real time",
+   "Remote": "pedal jack; or DIN SYNC pin 5, which units from serial 010600 on may not accept at 5 V",
+   "Tag": "documented; code; inferred (the 5 V doubt, from a changed resistor)"
+  },
+  {
+   "ID": "C5",
+   "Control": "CLEAR",
+   "What it does": "PATTERN CLEAR: erases. Writing: stores the pre-scale and, with a step, the length. PLAY and COMPOSE, stopped: arms (M14, M15)",
+   "Remote": "none",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C6",
+   "Control": "STEP 1–16",
+   "What it does": "playing: pick BASIC RHYTHM 1–12 or INTRO/FILL IN 1–4. Writing and running: the 16 steps",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C7",
+   "Control": "BASIC VARIATION",
+   "What it does": "A, AB or B",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C8",
+   "Control": "I/F VARIATION",
+   "What it does": "A or B, for the intro and fill rhythms",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C9",
+   "Control": "AUTO FILL IN",
+   "What it does": "MANUAL, or a fill every 16, 12, 8, 4 or 2 measures",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C10",
+   "Control": "PRE SCALE",
+   "What it does": "positions 1–4: 3, 6, 4 or 8 steps to a beat, stored with the pattern by CLEAR",
+   "Remote": "none",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C11",
+   "Control": "TEMPO, FINE",
+   "What it does": "tempo; no effect on the state",
+   "Remote": "DIN SYNC pin 3 (the clock) replaces it",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "stopped.manual-play": {
+   "ID": "S1",
+   "State": "`stopped.manual-play`",
+   "You see": "knob at MANUAL PLAY. The rhythm that will start flashes at the tempo, the other one (basic or intro/fill) is lit. After power-on: BASIC 1 and INTRO/FILL IN 1",
+   "Path": "(home)",
+   "Set here": "the basic rhythm, the intro/fill rhythm, which of them starts (TAP)",
+   "Tag": "documented; code (power-on selection)"
+  },
+  "stopped.pattern-clear": {
+   "ID": "S2",
+   "State": "`stopped.pattern-clear`",
+   "You see": "knob at PATTERN CLEAR. The selected rhythm is lit **without flashing**",
+   "Path": "MODE=PATTERN CLEAR",
+   "Set here": "which rhythm CLEAR will erase",
+   "Tag": "documented; inferred (emulator run)"
+  },
+  "stopped.write-1": {
+   "ID": "S3",
+   "State": "`stopped.write-1`",
+   "You see": "knob at 1st PART. The selected rhythm flashes, nothing else is lit",
+   "Path": "MODE=1st PART",
+   "Set here": "which rhythm will be written",
+   "Tag": "documented; inferred (emulator run)"
+  },
+  "stopped.write-2": {
+   "ID": "S4",
+   "State": "`stopped.write-2`",
+   "You see": "knob at 2nd PART. Otherwise as 1st PART, the part lamp too: it shows the part being played, not written",
+   "Path": "MODE=2nd PART",
+   "Set here": "which rhythm will be written",
+   "Tag": "documented; inferred (emulator run)"
+  },
+  "stopped.play": {
+   "ID": "S5",
+   "State": "`stopped.play`",
+   "You see": "knob at PLAY. The first rhythm of the track flashes",
+   "Path": "MODE=PLAY",
+   "Set here": "the track; the variations",
+   "Tag": "documented; inferred (emulator run)"
+  },
+  "stopped.compose": {
+   "ID": "S6",
+   "State": "`stopped.compose`",
+   "You see": "knob at COMPOSE. The first rhythm of the stored track flashes",
+   "Path": "MODE=COMPOSE",
+   "Set here": "the track",
+   "Tag": "documented; inferred (emulator run)"
+  },
+  "stopped.compose-ready": {
+   "ID": "S7",
+   "State": "`stopped.compose-ready`",
+   "You see": "knob at COMPOSE. Looks like MANUAL PLAY: one rhythm flashes, one is lit",
+   "Path": "MODE=COMPOSE, CLEAR",
+   "Set here": "the rhythm the track begins with, or an intro first (TAP); the variations",
+   "Tag": "documented; inferred (emulator run)"
+  },
+  "running.manual-play": {
+   "ID": "S8",
+   "State": "`running.manual-play`",
+   "You see": "a light runs along the steps; the selected rhythms stay lit; the A or B lamp",
+   "Path": "START/STOP",
+   "Set here": "the next rhythm (takes over at the end of the measure, or at beat 2 if pressed in beat 1); fills (TAP)",
+   "Tag": "documented; code"
+  },
+  "running.write-1": {
+   "ID": "S9",
+   "State": "`running.write-1`",
+   "You see": "the written steps of the chosen instrument; a light runs along them while the 1st part plays, and turns a written step briefly **dark**",
+   "Path": "MODE=1st PART, START/STOP",
+   "Set here": "steps 1–16 of the 1st part; its length (CLEAR+STEP); the pre-scale (CLEAR)",
+   "Tag": "documented; code"
+  },
+  "running.write-2": {
+   "ID": "S10",
+   "State": "`running.write-2`",
+   "You see": "the same for the 2nd part. No running light until the part has a length",
+   "Path": "MODE=2nd PART, START/STOP",
+   "Set here": "steps 1–16 of the 2nd part; its length (CLEAR+STEP); the pre-scale (CLEAR)",
+   "Tag": "documented; code; inferred (emulator run)"
+  },
+  "running.play": {
+   "ID": "S11",
+   "State": "`running.play`",
+   "You see": "the running light, and which rhythm the track is playing",
+   "Path": "MODE=PLAY, START/STOP",
+   "Set here": "nothing is stored. A rhythm button replaces a measure this once; another TRACK position takes over when the track repeats",
+   "Tag": "documented; code; inferred (emulator run)"
+  },
+  "running.compose-edit": {
+   "ID": "S12",
+   "State": "`running.compose-edit`",
+   "You see": "as `running.play`",
+   "Path": "MODE=COMPOSE, START/STOP",
+   "Set here": "a rhythm button replaces a measure **in the stored track**; its length can't change",
+   "Tag": "documented; code"
+  },
+  "running.compose-record": {
+   "ID": "S13",
+   "State": "`running.compose-record`",
+   "You see": "as `running.manual-play`",
+   "Path": "MODE=COMPOSE, CLEAR, START/STOP",
+   "Set here": "the new track: every measure is recorded, automatic fills too",
+   "Tag": "documented; code"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power-on",
+   "to": "stopped.*",
+   "when": "whatever the MODE knob is at. No key held at power-on has a special function",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "stopped.*"
+   ],
+   "do": "MODE=MANUAL PLAY",
+   "to": "stopped.manual-play",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "stopped.*"
+   ],
+   "do": "MODE=PATTERN CLEAR",
+   "to": "stopped.pattern-clear",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "stopped.*"
+   ],
+   "do": "MODE=1st PART",
+   "to": "stopped.write-1",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "stopped.*"
+   ],
+   "do": "MODE=2nd PART",
+   "to": "stopped.write-2",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "stopped.*"
+   ],
+   "do": "MODE=PLAY",
+   "to": "stopped.play",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "stopped.*"
+   ],
+   "do": "MODE=COMPOSE",
+   "to": "stopped.compose",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "stopped.manual-play",
+    "stopped.write-1",
+    "stopped.write-2",
+    "stopped.play"
+   ],
+   "do": "START/STOP",
+   "to": "running.=",
+   "when": "",
+   "remote": "pedal; DIN pin 1",
+   "tag": "documented"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "stopped.compose"
+   ],
+   "do": "START/STOP",
+   "to": "running.compose-edit",
+   "when": "without pressing CLEAR first",
+   "remote": "pedal; DIN pin 1",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "stopped.compose-ready"
+   ],
+   "do": "START/STOP",
+   "to": "running.compose-record",
+   "when": "records over the old track from measure 1",
+   "remote": "pedal; DIN pin 1",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "stopped.pattern-clear"
+   ],
+   "do": "START/STOP",
+   "to": "same",
+   "when": "nothing plays, but the press is remembered: the unit **starts as soon as MODE is turned** to anything else",
+   "remote": "pedal; DIN pin 1",
+   "tag": "code (`0x37C`, `0x381`); documented (the latch); inferred (emulator run)"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "running.*"
+   ],
+   "do": "START/STOP",
+   "to": "stopped.*",
+   "when": "the state the MODE knob is now at",
+   "remote": "pedal; DIN pin 1",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "stopped.pattern-clear"
+   ],
+   "do": "CLEAR",
+   "to": "same",
+   "when": "**erases** the selected rhythm (see H1)",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "stopped.compose"
+   ],
+   "do": "CLEAR",
+   "to": "stopped.compose-ready",
+   "when": "turning MODE to anything but PLAY or COMPOSE cancels it",
+   "remote": "none",
+   "tag": "documented; code; inferred (emulator run)"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "stopped.play"
+   ],
+   "do": "CLEAR",
+   "to": "same",
+   "when": "the next START plays the rhythms you select, like MANUAL PLAY, instead of the track; nothing is stored",
+   "remote": "none",
+   "tag": "code; inferred (emulator run)"
+  },
+  {
+   "id": "M16",
+   "from": [
+    "running.write-1"
+   ],
+   "do": "MODE=2nd PART",
+   "to": "running.write-2",
+   "when": "keeps running",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M17",
+   "from": [
+    "running.write-2"
+   ],
+   "do": "MODE=1st PART",
+   "to": "running.write-1",
+   "when": "keeps running",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M18",
+   "from": [
+    "running.write-1"
+   ],
+   "do": "MODE=any other",
+   "to": "running.write-2",
+   "when": "the pattern plays on and the panel acts as 2nd PART until STOP. Steps are still stored at PATTERN CLEAR and COMPOSE, not at MANUAL PLAY and PLAY",
+   "remote": "none",
+   "tag": "code (`0x3C9`–`0x4FA`); inferred (emulator run)"
+  },
+  {
+   "id": "M19",
+   "from": [
+    "running.manual-play"
+   ],
+   "do": "MODE=PLAY",
+   "to": "running.play",
+   "when": "at the end of the measure; the track starts at measure 1",
+   "remote": "none",
+   "tag": "code (`0x1FB`); inferred (emulator run)"
+  },
+  {
+   "id": "M20",
+   "from": [
+    "running.manual-play"
+   ],
+   "do": "MODE=COMPOSE",
+   "to": "running.compose-edit",
+   "when": "the same at 1st and 2nd PART. **Overwrites memory on the way** (H3)",
+   "remote": "none",
+   "tag": "code (`0x280`); inferred (emulator run)"
+  },
+  {
+   "id": "M21",
+   "from": [
+    "running.play"
+   ],
+   "do": "MODE=COMPOSE",
+   "to": "running.compose-edit",
+   "when": "the same at 1st and 2nd PART: the track plays on, but changes are now stored",
+   "remote": "none",
+   "tag": "code; inferred (emulator run)"
+  },
+  {
+   "id": "M22",
+   "from": [
+    "running.compose-edit"
+   ],
+   "do": "MODE=PLAY",
+   "to": "running.play",
+   "when": "the track plays on, changes are no longer stored",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M23",
+   "from": [
+    "running.play",
+    "running.compose-edit"
+   ],
+   "do": "MODE=MANUAL PLAY",
+   "to": "running.manual-play",
+   "when": "from the next measure; the same at PATTERN CLEAR",
+   "remote": "none",
+   "tag": "code (`0x1FB`); inferred (emulator run)"
+  },
+  {
+   "id": "M24",
+   "from": [
+    "running.manual-play"
+   ],
+   "do": "MODE=PATTERN CLEAR",
+   "to": "same",
+   "when": "plays on; CLEAR does nothing, so nothing is erased",
+   "remote": "none",
+   "tag": "code; inferred (emulator run)"
+  },
+  {
+   "id": "M25",
+   "from": [
+    "stopped.manual-play",
+    "stopped.compose-ready"
+   ],
+   "do": "TAP",
+   "to": "same",
+   "when": "swaps which rhythm starts: the intro or the basic one",
+   "remote": "pedal; DIN pin 5",
+   "tag": "documented; inferred (emulator run)"
+  },
+  {
+   "id": "M26",
+   "from": [
+    "running.manual-play",
+    "running.compose-record"
+   ],
+   "do": "TAP",
+   "to": "same",
+   "when": "plays the fill once, from the end of the measure, or from beat 2 if pressed in beat 1",
+   "remote": "pedal; DIN pin 5",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M27",
+   "from": [
+    "running.play",
+    "running.compose-edit"
+   ],
+   "do": "TAP",
+   "to": "same",
+   "when": "a fill, but only if pressed in beat 1; later presses are lost",
+   "remote": "pedal; DIN pin 5",
+   "tag": "code; inferred (emulator run)"
+  },
+  {
+   "id": "M28",
+   "from": [
+    "running.write-1",
+    "running.write-2"
+   ],
+   "do": "CLEAR+STEP",
+   "to": "same",
+   "when": "sets the number of steps in that part and stores the pre-scale; written steps stay",
+   "remote": "none",
+   "tag": "documented; code (`0x448`–`0x49B`)"
+  },
+  {
+   "id": "M29",
+   "from": [
+    "running.write-1",
+    "running.write-2"
+   ],
+   "do": "CLEAR",
+   "to": "same",
+   "when": "stores the PRE SCALE setting with the pattern",
+   "remote": "none",
+   "tag": "documented; code (`0x448`–`0x49B`)"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "H1",
+   "Where": "M13",
+   "What happens": "erases both parts of the pattern at once, with no second question. **A and B share their length**: clearing only A also sets B back to 16 steps with no 2nd part",
+   "Tag": "documented; code; inferred (emulator run)"
+  },
+  {
+   "ID": "H2",
+   "Where": "M10",
+   "What happens": "records over the old track; past 64 measures it goes on into the **next** track",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "H3",
+   "Where": "M20",
+   "What happens": "stop before turning MODE from MANUAL PLAY to COMPOSE or a write position. While running, the number of the playing rhythm is written over measure 1 of the track last used; if no track was used since power-on, the model wrote it over the length of BASIC RHYTHM 1",
+   "Tag": "code (`0x280`); inferred (emulator run)"
+  },
+  {
+   "ID": "H4",
+   "Where": "Stopping a recording",
+   "What happens": "the measure you stop in becomes the last one. If MODE is turned to PLAY before STOP, the new length is **not stored**",
+   "Tag": "documented; code; inferred (emulator run)"
+  },
+  {
+   "ID": "H5",
+   "Where": "Switching the power",
+   "What happens": "only MANUAL PLAY and PLAY protect the memory; set the knob to one of them before switching off. Roland's service notes name switching on as a risk too, with more protection from serial 020800",
+   "Tag": "documented"
+  }
+ ],
+ "traps": []
+}

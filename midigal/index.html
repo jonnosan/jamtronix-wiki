@@ -1,0 +1,1199 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MidiSizer MidiGAL · jamtronix wiki</title><meta name="description" content="MidiGAL; the stock MIDIpal firmware it runs">
+<link rel="canonical" href="https://wiki.jamtronix.com/midigal/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "MidiSizer MidiGAL", "url": "https://wiki.jamtronix.com/midigal/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-20", "description": "MidiGAL; the stock MIDIpal firmware it runs"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/midisizer/">MidiSizer</a> › MidiGAL · last changed 20 Dec 2026 (38b5dc3) · <a id="report" data-title="MidiGAL" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/tree/main/midigal">GitHub</a> · <a href="/midigal/index.md">Markdown</a> · <a href="/data/midigal/menu-map.json">menu map JSON</a></p><p class="meta">Contents: <a href="#midi-documented">Documented MIDI</a> <a href="#midi-undocumented">Undocumented MIDI</a> <a href="#hardware">Hardware</a> <a href="#boot-and-firmware">Boot and firmware</a> <a href="#file-formats">File formats</a> <a href="#menu-map">Menu map</a> <a href="#sources">Sources</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="overview-midisizer-midigal">MidiSizer MidiGAL</h1>
+<p>A small MIDI processor box (one MIDI IN, one MIDI OUT, an 8×2 LCD, a clickable encoder and a switch) designed by
+MidiSizer as a hardware superset of the Mutable Instruments MIDIpal. It runs one firmware at a time: the stock
+MIDIpal firmware, or one of MidiSizer's own (MidiArp, MidiSeq, MidiDisp and others).</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="overview-I1" href="#overview-I1">I1</a></td>
+<td>Maker</td>
+<td>MidiSizer (designer Pete Kvitek, GitHub <a href="https://github.com/kvitekp">kvitekp</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="overview-I2" href="#overview-I2">I2</a></td>
+<td>Model(s) covered</td>
+<td>MidiGAL; the stock <a href="https://pichenettes.github.io/mutable-instruments-diy-archive/midipal/manual">MIDIpal</a> firmware it runs</td>
+</tr>
+<tr>
+<td><a class="rid" id="overview-I3" href="#overview-I3">I3</a></td>
+<td>Firmware studied</td>
+<td><strong>none read.</strong> Everything here comes from the designer's pages and the MIDIpal manual and source</td>
+</tr>
+<tr>
+<td><a class="rid" id="overview-I4" href="#overview-I4">I4</a></td>
+<td>Units examined</td>
+<td>none for this write-up: nothing was sent to a unit</td>
+</tr>
+<tr>
+<td><a class="rid" id="overview-I5" href="#overview-I5">I5</a></td>
+<td>Findings as of</td>
+<td>20 Dec 2026</td>
+</tr>
+</tbody>
+</table>
+<h2 id="overview-status">Status</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Part</th>
+<th>Status</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="overview-S1" href="#overview-S1">S1</a></td>
+<td>Documented MIDI</td>
+<td>the MIDIpal firmware's SysEx and clock handling, and MidiSizer's notes on its own firmwares, restated</td>
+<td><a href="/midigal/#midi-documented">midi-documented.md</a></td>
+</tr>
+<tr>
+<td><a class="rid" id="overview-S2" href="#overview-S2">S2</a></td>
+<td>Undocumented MIDI</td>
+<td>not yet studied; MidiSizer's own firmwares are closed and their SysEx (other than the update) is not described</td>
+<td><a href="/midigal/#midi-undocumented">midi-undocumented.md</a></td>
+</tr>
+<tr>
+<td><a class="rid" id="overview-S3" href="#overview-S3">S3</a></td>
+<td>Hardware and memory map</td>
+<td>the chips and fuses, from the designer; the schematic is published</td>
+<td><a href="/midigal/#hardware">hardware.md</a></td>
+</tr>
+<tr>
+<td><a class="rid" id="overview-S4" href="#overview-S4">S4</a></td>
+<td>Boot and firmware update</td>
+<td>update over MIDI with two boot loaders; firmware files published</td>
+<td><a href="/midigal/#boot-and-firmware">boot-and-firmware.md</a></td>
+</tr>
+<tr>
+<td><a class="rid" id="overview-S5" href="#overview-S5">S5</a></td>
+<td>File and filesystem formats</td>
+<td>MIDIpal settings in EEPROM, readable and writable by SysEx; MidiSizer's formats not described</td>
+<td><a href="/midigal/#file-formats">file-formats.md</a></td>
+</tr>
+<tr>
+<td><a class="rid" id="overview-S6" href="#overview-S6">S6</a></td>
+<td>Menu map</td>
+<td>the MIDIpal firmware's app list and in-app navigation, from its manual; MidiSizer's firmwares only in outline</td>
+<td><a href="/midigal/#menu-map">menu-map.md</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="overview-main-findings">Main findings</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Finding</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="overview-F1" href="#overview-F1">F1</a></td>
+<td><strong>Most of the device is public</strong>: an ATmega328P at 20 MHz, a published schematic, a published test-firmware source offered as a base for new firmware, and the unmodified MIDIpal v1.4 firmware runs on it (<a href="https://midisizer.com/midigal/">MidiGAL page</a>, <a href="https://midisizer.com/midigal/building-midigal/">build page</a>)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="overview-F2" href="#overview-F2">F2</a></td>
+<td><strong>Two boot loaders with different SysEx manufacturer IDs</strong>: the MIDIpal one and MidiSizer's own. A unit takes the update files for its own boot loader; MidiSizer ships <code>_pal</code> variants for MIDIpal-bootloader units</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="overview-F3" href="#overview-F3">F3</a></td>
+<td>Firmware is updated over MIDI IN with the encoder held at power-on, from a SysEx file or a <a href="https://www.kvitek.com/midisizer/midigal">Web MIDI updater</a>; owners leave 150–250 ms between packets</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-reported">reported</span> (timing)</td>
+</tr>
+<tr>
+<td><a class="rid" id="overview-F4" href="#overview-F4">F4</a></td>
+<td>The stock MIDIpal firmware has a <strong>documented SysEx settings protocol</strong>: read and write any EEPROM block, dump everything, and <strong>select the running app remotely</strong> (the unit reboots into it)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="overview-F5" href="#overview-F5">F5</a></td>
+<td>Alternative firmware is plentiful: <a href="https://github.com/pichenettes/midipal">pichenettes/midipal</a> and its forks (<a href="https://github.com/MachFour/midipal">MachFour/midipal</a>, <a href="https://github.com/Ixox/midipal">Ixox/midipal</a>, <a href="https://github.com/lauterzeit/midipal">lauterzeit/midipal</a>) and the designer's own <a href="https://github.com/kvitekp/midigrids">kvitekp/midigrids</a></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-reported">reported</span> (forks)</td>
+</tr>
+<tr>
+<td><a class="rid" id="overview-F6" href="#overview-F6">F6</a></td>
+<td>What stays closed: the source of MidiSizer's own apps (MidiDisp, MidiArp, MidiSeq, MidiClk, MidiSync, MidiScale, MidiLFO) and of its boot loader. They ship as SysEx update files, so they are AVR images readable off line</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-inferred">inferred</span> (readable)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="overview-sources">Sources</h2>
+<p><a href="/midigal/#sources">sources.md</a>. Provenance tags are explained in the <a href="/about/#provenance">top-level README</a>.</p><h2 id="midi-documented">Documented MIDI</h2><p class="meta">last changed 20 Dec 2026 · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/midigal/midi-documented.md">midi-documented.md</a></p><p>The MidiGAL has no MIDI implementation chart of its own. What is documented comes from two places: the
+<a href="https://pichenettes.github.io/mutable-instruments-diy-archive/midipal/manual">MIDIpal manual</a> for the stock
+firmware, and MidiSizer's pages for each of its own firmwares. Restated here in our own words.</p>
+<h3 id="midi-documented-sources">Sources</h3>
+<p>The MIDIpal manual (HTML, firmware v1.4 era); the <a href="https://midisizer.com/midigal/">MidiGAL page</a> and its comment
+thread; the per-firmware pages such as <a href="https://midisizer.com/midigal/mididisp/">MidiDisp</a> and
+<a href="https://midisizer.com/midigal/midiseq-sequencer/">MidiSeq</a>. Details in <a href="/midigal/#sources">sources.md</a>.</p>
+<h3 id="midi-documented-conventions">Conventions</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="midi-documented-C1" href="#midi-documented-C1">C1</a></td>
+<td>SysEx header (MIDIpal firmware)</td>
+<td><code>F0 00 21 02 00 03 &lt;command&gt; &lt;argument&gt; &lt;payload&gt; &lt;checksum&gt; F7</code>: Mutable Instruments' ID, product <code>00 03</code></td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-C2" href="#midi-documented-C2">C2</a></td>
+<td>Payload encoding</td>
+<td>each byte sent as two nibbles, high first</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-C3" href="#midi-documented-C3">C3</a></td>
+<td>Checksum</td>
+<td>the sum of the payload bytes, modulo 256, sent as two nibbles</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-C4" href="#midi-documented-C4">C4</a></td>
+<td>Channels</td>
+<td>each app has one output channel setting; some apps also listen on it</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="midi-documented-messages">Messages</h3>
+<h4 id="midi-documented-sysex-midipal-firmware">SysEx (MIDIpal firmware)</h4>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Message</th>
+<th>Function</th>
+<th>Source</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="midi-documented-M1" href="#midi-documented-M1">M1</a></td>
+<td>command <code>01</code>, argument = size (≤ 32)</td>
+<td>write a block into the settings EEPROM; the payload starts with the 2-byte address</td>
+<td>MIDIpal manual</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-M2" href="#midi-documented-M2">M2</a></td>
+<td>command <code>02</code>, argument = app number</td>
+<td>switch to that app; the unit reboots into it</td>
+<td>MIDIpal manual</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-M3" href="#midi-documented-M3">M3</a></td>
+<td>command <code>11</code>, argument = size</td>
+<td>request a block; payload = 2-byte address. Argument 0 dumps the whole EEPROM; sizes over 32 come back in 32-byte chunks about 150 ms apart</td>
+<td>MIDIpal manual</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-M4" href="#midi-documented-M4">M4</a></td>
+<td><code>sysxdump</code> (menu item)</td>
+<td>sends a SysEx backup of all settings</td>
+<td>MIDIpal manual</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h4 id="midi-documented-clock-and-transport-midipal-firmware">Clock and transport (MIDIpal firmware)</h4>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Message</th>
+<th>Function</th>
+<th>Source</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="midi-documented-M5" href="#midi-documented-M5">M5</a></td>
+<td>Clock, Start, Stop</td>
+<td>each clocked app has an internal or external clock setting; on external it needs Start, clock and Stop to run</td>
+<td>MIDIpal manual</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-M6" href="#midi-documented-M6">M6</a></td>
+<td>Continue, Song Position</td>
+<td>not mentioned</td>
+<td>MIDIpal manual</td>
+<td><span class="t t-documented">documented</span> (absence)</td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-M7" href="#midi-documented-M7">M7</a></td>
+<td>pass-through</td>
+<td>the monitor and BPM apps forward everything; the clock-source app forwards everything except clock; the generator apps' behaviour is not stated</td>
+<td>MIDIpal manual</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h4 id="midi-documented-midisizers-own-firmwares-outline">MidiSizer's own firmwares (outline)</h4>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Firmware</th>
+<th>MIDI it documents</th>
+<th>Source</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="midi-documented-M8" href="#midi-documented-M8">M8</a></td>
+<td>all</td>
+<td>every MidiSizer firmware syncs to MIDI clock or runs on its own clock; no audio or trigger sync</td>
+<td>MidiGAL page comments</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-M9" href="#midi-documented-M9">M9</a></td>
+<td>MidiDisp</td>
+<td>notes on one input channel spread over up to 8 output channels (cyclic, voice-stealing, random, by velocity, or stacked), other channels passed through; 100 programs, chosen by Program Change after Bank Select MSB/LSB = 7F</td>
+<td><a href="https://midisizer.com/midigal/mididisp/">MidiDisp page</a></td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-M10" href="#midi-documented-M10">M10</a></td>
+<td>MidiArp</td>
+<td>an arpeggiator; auto-start on a note, on MIDI Start (then also Stop and Continue), or both; learnable CC control of its parameters; Program Change selects one of 100 memories</td>
+<td>MidiArp page</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-M11" href="#midi-documented-M11">M11</a></td>
+<td>MidiSeq</td>
+<td>a polyphonic step sequencer; clock <code>int</code>, <code>ext</code>, <code>intOut</code>, <code>extOut</code> (the last two also pass Start/Stop on)</td>
+<td><a href="https://midisizer.com/midigal/midiseq-sequencer/">MidiSeq page</a></td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-M12" href="#midi-documented-M12">M12</a></td>
+<td>MidiGrids</td>
+<td>Mutable Grids as a MIDI drum generator; CCs 14–21 for fills, map X/Y, chaos and accent</td>
+<td>MidiGAL page comments</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="midi-documented-where-the-unit-differs-from-the-documents">Where the unit differs from the documents</h3>
+<p>Not studied: nothing has been tried on a unit for this write-up.</p><h2 id="midi-undocumented">Undocumented MIDI</h2><p class="meta">last changed 20 Dec 2026 · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/midigal/midi-undocumented.md">midi-undocumented.md</a></p><p><strong>No firmware has been read for this device</strong>, so nothing here comes from the code.</p>
+<h3 id="midi-undocumented-summary">Summary</h3>
+<ul>
+<li>The stock MIDIpal firmware is open source (<a href="https://github.com/pichenettes/midipal">pichenettes/midipal</a>), so for
+  that firmware there is nothing hidden to find: its source is the full description (<span class="t t-inferred">inferred</span>).</li>
+<li>MidiSizer's own firmwares are closed. Their pages describe the musical functions and some CCs, but not whether
+  they keep the MIDIpal SysEx protocol, or what else they accept (documented absence).</li>
+<li>Against the usual targets: <strong>test mode</strong>: MidiSizer publishes a test firmware (<code>midigal_112</code>) with its source,
+  a separate image rather than a mode (<span class="t t-documented">documented</span>); <strong>screen read</strong> and <strong>key press over MIDI</strong>: none known.</li>
+</ul>
+<h3 id="midi-undocumented-messages">Messages</h3>
+<p>None found: no MidiSizer firmware has been read.</p>
+<h3 id="midi-undocumented-how-it-was-found">How it was found</h3>
+<p>Desk research only (20 Dec 2026): the designer's pages, the MIDIpal manual and its source repository.</p>
+<h3 id="midi-undocumented-open-questions">Open questions</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="midi-undocumented-Q1" href="#midi-undocumented-Q1">Q1</a></td>
+<td>Do MidiSizer's firmwares answer the MIDIpal SysEx (<code>00 21 02 00 03</code>) settings and app-select commands, or a protocol of their own?</td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-undocumented-Q2" href="#midi-undocumented-Q2">Q2</a></td>
+<td>MidiSizer's boot-loader manufacturer ID and packet format (the update files carry it)</td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-undocumented-Q3" href="#midi-undocumented-Q3">Q3</a></td>
+<td>Does any MidiSizer firmware read the LCD or take key presses over MIDI?</td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-undocumented-Q4" href="#midi-undocumented-Q4">Q4</a></td>
+<td>What the published test firmware (<code>midigal_112</code>) exercises</td>
+</tr>
+</tbody>
+</table><h2 id="hardware">Hardware</h2><p class="meta">last changed 20 Dec 2026 · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/midigal/hardware.md">hardware.md</a></p><h3 id="hardware-specifications">Specifications</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="hardware-H1" href="#hardware-H1">H1</a></td>
+<td>CPU</td>
+<td>Microchip (Atmel) ATmega328P, 20 MHz crystal; a 16 MHz crystal is reported not to work with the published fuse values</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-reported">reported</span> (16 MHz)</td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-H2" href="#hardware-H2">H2</a></td>
+<td>Fuses</td>
+<td>low <code>FF</code>, high <code>D4</code>, extended <code>FD</code></td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-H3" href="#hardware-H3">H3</a></td>
+<td>Display and controls</td>
+<td>8×2 character LCD, clickable encoder, one push switch (the MIDIpal has an 8×1 LCD and no switch)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-H4" href="#hardware-H4">H4</a></td>
+<td>MIDI</td>
+<td>one IN (6N137 optocoupler), one OUT; red and green activity LEDs as on the MIDIpal</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-H5" href="#hardware-H5">H5</a></td>
+<td>Storage</td>
+<td>the CPU's internal EEPROM, plus an optional external I²C EEPROM (a 24LC128 was used)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-H6" href="#hardware-H6">H6</a></td>
+<td>Expansion</td>
+<td>4 I/O ports (the MIDIpal has 8)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-H7" href="#hardware-H7">H7</a></td>
+<td>Programming header</td>
+<td>optional 3×2 ISP header for an AVR programmer</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-H8" href="#hardware-H8">H8</a></td>
+<td>Power</td>
+<td>9 V DC, centre positive, 2.1 mm (the MIDIpal allows 5–9 V or a 9 V battery)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-H9" href="#hardware-H9">H9</a></td>
+<td>USB</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="hardware-chips">Chips</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Part</th>
+<th>Role</th>
+<th>Address</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="hardware-P1" href="#hardware-P1">P1</a></td>
+<td>ATmega328P</td>
+<td>CPU, flash, RAM, EEPROM</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-P2" href="#hardware-P2">P2</a></td>
+<td>24LC128 (optional)</td>
+<td>external EEPROM, I²C</td>
+<td>not stated</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-P3" href="#hardware-P3">P3</a></td>
+<td>6N137</td>
+<td>MIDI IN opto</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="hardware-memory-map">Memory map</h3>
+<p>The ATmega328P's own map (32 KB flash including the boot-loader section, 2 KB RAM, 1 KB EEPROM) applies; how
+MidiSizer divides the flash between its boot loader and the application is not published (inferred: the
+datasheet; not read from an image).</p>
+<h3 id="hardware-sources">Sources</h3>
+<p>The designer's <a href="https://midisizer.com/midigal/">MidiGAL page</a> and <a href="https://midisizer.com/midigal/building-midigal/">build page</a>,
+and the published <a href="https://midisizer.com/wp-content/uploads/2015/03/midigal_sch.pdf">schematic</a> (details in
+<a href="/midigal/#sources">sources.md</a>). Gerbers are not published.</p><h2 id="boot-and-firmware">Boot and firmware</h2><p class="meta">last changed 20 Dec 2026 · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/midigal/boot-and-firmware.md">boot-and-firmware.md</a></p><h3 id="boot-and-firmware-firmware-images">Firmware images</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Point</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="boot-and-firmware-B1" href="#boot-and-firmware-B1">B1</a></td>
+<td>Firmware ships as SysEx update files (zips) on midisizer.com: for example <a href="https://midisizer.com/wp-content/uploads/2026/04/midiarp_114.zip">midiarp_114</a>, <a href="https://midisizer.com/wp-content/uploads/2025/12/midiseq_116.zip">midiseq_116</a>, <a href="https://midisizer.com/wp-content/uploads/2025/11/midiclock_121.zip">midiclock_121</a>; the <a href="https://midisizer.com/midigal/">MidiGAL page</a> also lists mididsp_120, midisync_124, midiscale_110, midigrids_101, midilfo_101 and midigal_112 (a test firmware)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="boot-and-firmware-B2" href="#boot-and-firmware-B2">B2</a></td>
+<td>Each MidiSizer firmware also comes as a <code>_pal</code> file for units whose boot loader is the MIDIpal one</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="boot-and-firmware-B3" href="#boot-and-firmware-B3">B3</a></td>
+<td>Source published: the test firmware (<code>midigal_src.zip</code>, offered as a base for new firmware) and <a href="https://github.com/kvitekp/midigrids">kvitekp/midigrids</a>. The other MidiSizer apps are closed. No licence is stated</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="boot-and-firmware-B4" href="#boot-and-firmware-B4">B4</a></td>
+<td>The stock MIDIpal firmware and its source: <a href="https://github.com/pichenettes/midipal">pichenettes/midipal</a> (built on <a href="https://github.com/pichenettes/avril">pichenettes/avril</a>); custom builds are turned into update files with that repository's <code>tools/hex2sysex/hex2sysex.py</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-reported">reported</span> (use for the MidiGAL)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="boot-and-firmware-boot-sequence">Boot sequence</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Held at power-on</th>
+<th>What happens</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="boot-and-firmware-K1" href="#boot-and-firmware-K1">K1</a></td>
+<td>nothing</td>
+<td>the last firmware runs its last app</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="boot-and-firmware-K2" href="#boot-and-firmware-K2">K2</a></td>
+<td>the encoder</td>
+<td><strong>boot loader</strong>: the LEDs blink in turn, then MIDI IN waits for an update</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="boot-and-firmware-K3" href="#boot-and-firmware-K3">K3</a></td>
+<td>the switch</td>
+<td>MidiSizer firmware: settings back to their defaults</td>
+<td><span class="t t-documented">documented</span> (MidiSizer's update notes)</td>
+</tr>
+</tbody>
+</table>
+<p>On the MIDIpal firmware the version is shown at the end of the app list, and <code>!reset!</code> there restores factory
+settings (<span class="t t-documented">documented</span>, MIDIpal manual).</p>
+<h3 id="boot-and-firmware-firmware-update">Firmware update</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Point</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="boot-and-firmware-U1" href="#boot-and-firmware-U1">U1</a></td>
+<td>Enter K2, then send the SysEx update to MIDI IN (MIDIpal updates are up to 256 packets, about a minute; a broken transfer can be restarted; the unit boots the new firmware after the last packet)</td>
+<td><span class="t t-documented">documented</span> (MIDIpal manual)</td>
+</tr>
+<tr>
+<td><a class="rid" id="boot-and-firmware-U2" href="#boot-and-firmware-U2">U2</a></td>
+<td>Leave 150–250 ms between packets</td>
+<td><span class="t t-documented">documented</span> (MIDIpal manual: 250 ms or more); <span class="t t-reported">reported</span> (MidiGAL owners)</td>
+</tr>
+<tr>
+<td><a class="rid" id="boot-and-firmware-U3" href="#boot-and-firmware-U3">U3</a></td>
+<td>A <a href="https://www.kvitek.com/midisizer/midigal">Web MIDI updater</a> (Chrome, Edge, Firefox) sends the files</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="boot-and-firmware-U4" href="#boot-and-firmware-U4">U4</a></td>
+<td><strong>Two boot loaders</strong> with different manufacturer IDs; some units refuse stock MIDIpal files, and need the <code>_pal</code> or MidiGAL-patched images</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="boot-and-firmware-U5" href="#boot-and-firmware-U5">U5</a></td>
+<td>The boot loader sits in the AVR boot section and is not rewritten by an update, so a failed transfer is recovered by entering K2 again; an ISP header recovers anything else</td>
+<td><span class="t t-inferred">inferred</span> (AVR boot-section design; the ISP header is <span class="t t-documented">documented</span>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="boot-and-firmware-open-questions">Open questions</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="boot-and-firmware-Q1" href="#boot-and-firmware-Q1">Q1</a></td>
+<td>The MidiSizer boot loader's manufacturer ID, packet format and size</td>
+</tr>
+<tr>
+<td><a class="rid" id="boot-and-firmware-Q2" href="#boot-and-firmware-Q2">Q2</a></td>
+<td>Whether that boot loader can be replaced over MIDI, or only by ISP</td>
+</tr>
+<tr>
+<td><a class="rid" id="boot-and-firmware-Q3" href="#boot-and-firmware-Q3">Q3</a></td>
+<td>How MidiSizer's applications and boot loader divide the flash</td>
+</tr>
+</tbody>
+</table><h2 id="file-formats">File formats</h2><p class="meta">last changed 20 Dec 2026 · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/midigal/file-formats.md">file-formats.md</a></p><p>What user data the device stores and how. The firmware image format is in
+<a href="/midigal/#boot-and-firmware">boot-and-firmware.md</a>; how a dump travels over MIDI is in the midi-* files.</p>
+<h3 id="file-formats-storage">Storage</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Medium</th>
+<th>Holds</th>
+<th>Reached by</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="file-formats-T1" href="#file-formats-T1">T1</a></td>
+<td>ATmega328P EEPROM</td>
+<td>app settings; written as soon as a value is edited (no save step)</td>
+<td>MIDIpal SysEx block read/write (<a href="/midigal/#midi-documented">midi-documented.md</a>)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="file-formats-T2" href="#file-formats-T2">T2</a></td>
+<td>external I²C EEPROM (optional)</td>
+<td>MidiSizer firmwares' memories (for example 100 MidiArp memories, 64 MidiSeq sequences)</td>
+<td>not described</td>
+<td><span class="t t-inferred">inferred</span> (which firmware uses it)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="file-formats-formats">Formats</h3>
+<p><strong>MIDIpal firmware:</strong> the settings are raw EEPROM blocks, addressed by the SysEx block commands; their layout is
+the firmware's own source, <a href="https://github.com/pichenettes/midipal">pichenettes/midipal</a> (documented; not
+restated here). <strong>MidiSizer firmwares:</strong> not decoded.</p><h2 id="menu-map">Menu map</h2><p class="meta">last changed 20 Dec 2026 · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/midigal/menu-map.md">menu-map.md</a></p><p>The front panel with the stock MIDIpal firmware (v1.4 era): the app list and the way every app is edited, from the
+<a href="https://pichenettes.github.io/mutable-instruments-diy-archive/midipal/manual">MIDIpal manual</a>. Each app's own
+parameter pages are not listed: they are one scrolling list per app, all handled the same way. MidiSizer's own
+firmwares share the encoder-and-brackets editing, add the switch, and have their own lists (see their pages, linked
+from <a href="/midigal/#sources">sources.md</a>); only their power-on keys are mapped here. <strong>Nothing was watched on a unit and no
+firmware was read.</strong></p>
+<p>The format is explained in <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md">the template</a>; <code>python3 menumap.py route midigal STATE</code> prints
+a route.</p>
+<h3 id="menu-map-panel">Panel</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Control</th>
+<th>What it does</th>
+<th>Remote</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="menu-map-C1" href="#menu-map-C1">C1</a></td>
+<td>power (9 V DC jack)</td>
+<td>on and off; no switch documented</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-C2" href="#menu-map-C2">C2</a></td>
+<td>encoder (turn)</td>
+<td>scroll the current list; in brackets, change the value</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-C3" href="#menu-map-C3">C3</a></td>
+<td>encoder (click)</td>
+<td>put brackets round a value to edit it, click again to keep it (stored at once); in the app list, launch the app shown</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-C4" href="#menu-map-C4">C4</a></td>
+<td>encoder (held about 2 s)</td>
+<td>open the app list</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-C5" href="#menu-map-C5">C5</a></td>
+<td>switch</td>
+<td>MidiSizer firmwares only: functions per firmware; held at power-on, settings back to defaults</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-C6" href="#menu-map-C6">C6</a></td>
+<td>MIDI IN / OUT LEDs</td>
+<td>show traffic; blink in turn in the boot loader</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="menu-map-overview">Overview</h3>
+<pre><code class="language-mermaid">stateDiagram-v2
+    off --&gt; run: power on
+    off --&gt; boot: encoder held
+    boot --&gt; run: last update packet
+    run --&gt; menu: encoder held
+    menu --&gt; run: click an app
+</code></pre>
+<h3 id="menu-map-states">States</h3>
+<h4 id="menu-map-running-an-app">Running an app</h4>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>State</th>
+<th>You see</th>
+<th>Path</th>
+<th>Set here</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="menu-map-S1" href="#menu-map-S1">S1</a></td>
+<td><code>run.params</code></td>
+<td>the current app's parameter list, one parameter and its value (for example <code>bpm 123</code>)</td>
+<td>(home)</td>
+<td>nothing until a value is bracketed</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S2" href="#menu-map-S2">S2</a></td>
+<td><code>run.edit</code></td>
+<td>the value in brackets (<code>bpm[123]</code>)</td>
+<td>encoder click</td>
+<td>the value; kept in EEPROM as soon as the brackets close</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h4 id="menu-map-app-list">App list</h4>
+<p>The list holds the apps the firmware build contains (some builds leave apps out), then the special entries.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>State</th>
+<th>You see</th>
+<th>Path</th>
+<th>Set here</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="menu-map-S3" href="#menu-map-S3">S3</a></td>
+<td><code>menu.apps</code></td>
+<td>the name of an app (for example <code>sequencr</code>); turning moves through <code>monitor</code>, <code>bpm cntr</code>, <code>chnfiltr</code>, <code>splitter</code>, <code>dispatch</code>, <code>chnmergr</code>, <code>divider</code>, <code>syncltch</code>, <code>clock</code>, <code>cc knob</code>, <code>contrllr</code>, <code>drums</code>, <code>randomiz</code>, <code>chordmem</code>, <code>arpeggio</code>, <code>delay</code>, <code>scale</code>, <code>sequencr</code>, <code>polyseq</code>, <code>lfo</code>, <code>tanpura</code>, <code>user prg</code></td>
+<td>encoder held</td>
+<td>which app to launch</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S4" href="#menu-map-S4">S4</a></td>
+<td><code>menu.notenuke</code></td>
+<td><code>notenuke</code></td>
+<td>encoder held, turn encoder right to page</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S5" href="#menu-map-S5">S5</a></td>
+<td><code>menu.sysxdump</code></td>
+<td><code>sysxdump</code></td>
+<td>encoder held, turn encoder right to page</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S6" href="#menu-map-S6">S6</a></td>
+<td><code>menu.reset</code></td>
+<td><code>!reset!</code></td>
+<td>encoder held, turn encoder right to page</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S7" href="#menu-map-S7">S7</a></td>
+<td><code>menu.version</code></td>
+<td>the firmware version (v1.2 and later)</td>
+<td>encoder held, turn encoder right to page</td>
+<td>nothing</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-inferred">inferred</span> (that it follows <code>!reset!</code>)</td>
+</tr>
+</tbody>
+</table>
+<h4 id="menu-map-power-on">Power-on</h4>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>State</th>
+<th>You see</th>
+<th>Path</th>
+<th>Set here</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="menu-map-S8" href="#menu-map-S8">S8</a></td>
+<td><code>boot</code></td>
+<td>MIDI IN and OUT LEDs blink in turn, then MIDI IN stays lit; it blinks per packet received</td>
+<td>power-on: encoder</td>
+<td>nothing: waits for a firmware update on MIDI IN</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="menu-map-moves">Moves</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>From</th>
+<th>Do</th>
+<th>To</th>
+<th>When</th>
+<th>Remote</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="menu-map-M1" href="#menu-map-M1">M1</a></td>
+<td><code>off</code></td>
+<td>power on</td>
+<td><code>run.params</code></td>
+<td>the last app runs</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M2" href="#menu-map-M2">M2</a></td>
+<td><code>off</code></td>
+<td>power-on: encoder</td>
+<td><code>boot</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M3" href="#menu-map-M3">M3</a></td>
+<td><code>off</code></td>
+<td>power-on: switch</td>
+<td><code>run.params</code></td>
+<td>MidiSizer firmwares: settings back to defaults</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M4" href="#menu-map-M4">M4</a></td>
+<td><code>boot</code></td>
+<td>the last update packet arrives</td>
+<td><code>run.params</code></td>
+<td>boots the new firmware</td>
+<td>a firmware update file, packets 250 ms or more apart</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M5" href="#menu-map-M5">M5</a></td>
+<td><code>run.params</code></td>
+<td>turn encoder</td>
+<td>same</td>
+<td>next or previous parameter</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M6" href="#menu-map-M6">M6</a></td>
+<td><code>run.params</code></td>
+<td>encoder click</td>
+<td><code>run.edit</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M7" href="#menu-map-M7">M7</a></td>
+<td><code>run.edit</code></td>
+<td>turn encoder</td>
+<td>same</td>
+<td>changes the value</td>
+<td>the MIDIpal SysEx block write (command <code>01</code>) sets a stored value directly</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M8" href="#menu-map-M8">M8</a></td>
+<td><code>run.edit</code></td>
+<td>encoder click</td>
+<td><code>run.params</code></td>
+<td>the value is stored</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M9" href="#menu-map-M9">M9</a></td>
+<td><code>run.*</code></td>
+<td>encoder held</td>
+<td><code>menu.apps</code></td>
+<td>about 2 s</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M10" href="#menu-map-M10">M10</a></td>
+<td><code>menu.*</code></td>
+<td>turn encoder right</td>
+<td>next</td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M11" href="#menu-map-M11">M11</a></td>
+<td><code>menu.*</code></td>
+<td>turn encoder left</td>
+<td>prev</td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M12" href="#menu-map-M12">M12</a></td>
+<td><code>menu.apps</code></td>
+<td>encoder click</td>
+<td><code>run.params</code></td>
+<td>launches the app shown</td>
+<td>MIDIpal SysEx app select (command <code>02</code>, argument = app number): the unit reboots into the app</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M13" href="#menu-map-M13">M13</a></td>
+<td><code>menu.notenuke</code></td>
+<td>encoder click</td>
+<td>same</td>
+<td>sends Note Off for every note on every channel</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M14" href="#menu-map-M14">M14</a></td>
+<td><code>menu.sysxdump</code></td>
+<td>encoder click</td>
+<td>same</td>
+<td>sends a SysEx backup of all settings</td>
+<td>the SysEx block request (command <code>11</code>, argument 0) does the same</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M15" href="#menu-map-M15">M15</a></td>
+<td><code>menu.reset</code></td>
+<td>encoder click</td>
+<td><code>run.params</code></td>
+<td>every setting back to factory</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-inferred">inferred</span> (where it ends)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="menu-map-tasks">Tasks</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>To do this</th>
+<th>Go to</th>
+<th>Then</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="menu-map-T1" href="#menu-map-T1">T1</a></td>
+<td>Change app</td>
+<td><code>menu.apps</code></td>
+<td>turn to the app, click</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-T2" href="#menu-map-T2">T2</a></td>
+<td>Back up the settings</td>
+<td><code>menu.sysxdump</code></td>
+<td>click; record the SysEx</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-T3" href="#menu-map-T3">T3</a></td>
+<td>Find the firmware version</td>
+<td><code>menu.version</code></td>
+<td>read it</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-T4" href="#menu-map-T4">T4</a></td>
+<td>Update or change firmware</td>
+<td><code>boot</code></td>
+<td>send the update file</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="menu-map-take-care">Take care</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Where</th>
+<th>What happens</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="menu-map-K1" href="#menu-map-K1">K1</a></td>
+<td><code>menu.reset</code>, M15</td>
+<td>every setting lost, back to factory</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-K2" href="#menu-map-K2">K2</a></td>
+<td>M3</td>
+<td>MidiSizer firmwares: settings back to defaults</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-K3" href="#menu-map-K3">K3</a></td>
+<td><code>boot</code></td>
+<td>an update replaces the firmware; a unit with a MidiSizer boot loader may refuse stock MIDIpal files</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="menu-map-remote-navigation">Remote navigation</h3>
+<p>Partly, on the MIDIpal firmware: the documented SysEx selects the running app (M12), and reads and writes every
+stored setting (M7, M14), so a script can set up an app without touching the panel. It cannot press the encoder,
+read the display or learn which page is shown. On MidiSizer's own firmwares, whether the same SysEx works is not
+known.</p>
+<h3 id="menu-map-open-questions">Open questions</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="menu-map-Q1" href="#menu-map-Q1">Q1</a></td>
+<td>Where the version entry sits relative to <code>!reset!</code></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-Q2" href="#menu-map-Q2">Q2</a></td>
+<td>Do MidiSizer's firmwares keep the MIDIpal app-select and settings SysEx?</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-Q3" href="#menu-map-Q3">Q3</a></td>
+<td>The menu structure of each MidiSizer firmware (MidiArp, MidiSeq, MidiDisp, ...) and what the switch does in each</td>
+</tr>
+</tbody>
+</table><h2 id="sources">Sources</h2><p class="meta">last changed 20 Dec 2026 · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/midigal/sources.md">sources.md</a></p><h3 id="sources-documents">Documents</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Title</th>
+<th>Version, date</th>
+<th>Where from</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="sources-D1" href="#sources-D1">D1</a></td>
+<td>MidiGAL page, with the designer's answers in its comments</td>
+<td>read 2026</td>
+<td><a href="https://midisizer.com/midigal/">midisizer.com/midigal</a></td>
+<td>hardware, firmware list, boot loaders</td>
+</tr>
+<tr>
+<td><a class="rid" id="sources-D2" href="#sources-D2">D2</a></td>
+<td>Building MidiGAL</td>
+<td>read 2026</td>
+<td><a href="https://midisizer.com/midigal/building-midigal/">midisizer.com/midigal/building-midigal</a></td>
+<td>CPU, fuses, ISP header, update procedure</td>
+</tr>
+<tr>
+<td><a class="rid" id="sources-D3" href="#sources-D3">D3</a></td>
+<td>MidiGAL schematic</td>
+<td>2015</td>
+<td><a href="https://midisizer.com/wp-content/uploads/2015/03/midigal_sch.pdf">midigal_sch.pdf</a></td>
+<td>parts</td>
+</tr>
+<tr>
+<td><a class="rid" id="sources-D4" href="#sources-D4">D4</a></td>
+<td>Firmware pages: MidiDisp, MidiSeq, MidiArp</td>
+<td>read 2026</td>
+<td><a href="https://midisizer.com/midigal/mididisp/">MidiDisp</a>, <a href="https://midisizer.com/midigal/midiseq-sequencer/">MidiSeq</a>, <a href="https://midisizer.com/midiarp/">MidiArp</a></td>
+<td>firmware functions</td>
+</tr>
+<tr>
+<td><a class="rid" id="sources-D5" href="#sources-D5">D5</a></td>
+<td>MIDIpal manual (Mutable Instruments, HTML archive)</td>
+<td>firmware v1.4 era</td>
+<td><a href="https://pichenettes.github.io/mutable-instruments-diy-archive/midipal/manual">manual</a>, <a href="https://pichenettes.github.io/mutable-instruments-diy-archive/midipal/firmware">firmware archive</a></td>
+<td>SysEx, clock, apps, update</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sources-firmware-builds-read">Firmware builds read</h3>
+<p>None.</p>
+<h3 id="sources-tools">Tools</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Tool</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="sources-L1" href="#sources-L1">L1</a></td>
+<td><a href="https://www.kvitek.com/midisizer/midigal">Web MIDI updater</a></td>
+<td>sends MidiGAL firmware (the designer's)</td>
+</tr>
+<tr>
+<td><a class="rid" id="sources-L2" href="#sources-L2">L2</a></td>
+<td><code>tools/hex2sysex/hex2sysex.py</code> in <a href="https://github.com/pichenettes/midipal">pichenettes/midipal</a></td>
+<td>turns a build into an update file</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sources-prior-art">Prior art</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Project</th>
+<th>What it covers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="sources-A1" href="#sources-A1">A1</a></td>
+<td><a href="https://github.com/pichenettes/midipal">pichenettes/midipal</a></td>
+<td>the MIDIpal firmware source the MidiGAL runs (no licence detected)</td>
+</tr>
+<tr>
+<td><a class="rid" id="sources-A2" href="#sources-A2">A2</a></td>
+<td><a href="https://github.com/pichenettes/avril">pichenettes/avril</a></td>
+<td>the AVR library it is built on; the designer's fork <a href="https://github.com/kvitekp/avril">kvitekp/avril</a></td>
+</tr>
+<tr>
+<td><a class="rid" id="sources-A3" href="#sources-A3">A3</a></td>
+<td><a href="https://github.com/MachFour/midipal">MachFour/midipal</a></td>
+<td>a MIDIpal fork with changes of its own (9 commits ahead)</td>
+</tr>
+<tr>
+<td><a class="rid" id="sources-A4" href="#sources-A4">A4</a></td>
+<td><a href="https://github.com/Ixox/midipal">Ixox/midipal</a></td>
+<td>a MIDIpal fork ported to a 2×16 LCD</td>
+</tr>
+<tr>
+<td><a class="rid" id="sources-A5" href="#sources-A5">A5</a></td>
+<td><a href="https://github.com/lauterzeit/midipal">lauterzeit/midipal</a></td>
+<td>a MIDIpal fork with Song Position changes</td>
+</tr>
+<tr>
+<td><a class="rid" id="sources-A6" href="#sources-A6">A6</a></td>
+<td><a href="https://github.com/kvitekp/midigrids">kvitekp/midigrids</a></td>
+<td>MidiGrids for the MidiGAL, by the designer (source only)</td>
+</tr>
+<tr>
+<td><a class="rid" id="sources-A7" href="#sources-A7">A7</a></td>
+<td><a href="https://github.com/kvitekp/midi2trigger">kvitekp/midi2trigger</a></td>
+<td>the designer's ATmega328 MIDI-to-trigger firmware</td>
+</tr>
+<tr>
+<td><a class="rid" id="sources-A8" href="#sources-A8">A8</a></td>
+<td><a href="https://stage2.elektronauts.com/t/anybody-using-midigal/50068">elektronauts: "Anybody using MidiGAL?"</a></td>
+<td>owners' notes</td>
+</tr>
+</tbody>
+</table></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 9095260</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

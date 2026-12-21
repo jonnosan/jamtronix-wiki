@@ -1,0 +1,544 @@
+{
+ "device": "octatrack",
+ "home": [
+  "audio"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "FUNCTION",
+   "What it does": "held, gives another key its second function (printed in red); held at power-on, the startup menu",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C2",
+   "Control": "ENTER/YES, EXIT/NO",
+   "What it does": "enter or confirm; close any menu or window",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C3",
+   "Control": "Arrow keys",
+   "What it does": "move in menus; LEFT/RIGHT with no menu open nudge the tempo",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C4",
+   "Control": "TRACK 1–8",
+   "What it does": "focus a track; FUNCTION + TRACK mutes it; CUE + TRACK cues it",
+   "Remote": "CC 49 (mute), 51 (cue)",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C5",
+   "Control": "Track parameter keys (playback/SRC, AMP, LFO, FX1, FX2)",
+   "What it does": "the five MAIN pages of the active track; FUNCTION + key, or a double press, the SETUP page",
+   "Remote": "CCs 16–45 set the parameters",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C6",
+   "Control": "MIXER",
+   "What it does": "the mixer menu; FUNCTION + MIXER, the project menu",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C7",
+   "Control": "MIDI",
+   "What it does": "toggles MIDI mode (the MIDI sequencer); FUNCTION + MIDI, the parts menu",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C8",
+   "Control": "PATTERN, BANK + TRIG",
+   "What it does": "select pattern, bank; FUNCTION + PATTERN, arranger mode; FUNCTION + BANK, the context menu of the screen in view",
+   "Remote": "program change selects the pattern",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C9",
+   "Control": "TEMPO",
+   "What it does": "the tempo menu; FUNCTION held, tapped repeatedly, taps the tempo",
+   "Remote": "clock in",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C10",
+   "Control": "REC, PLAY, STOP",
+   "What it does": "grid record on/off, live record with PLAY, transport; with FUNCTION: copy, clear, paste",
+   "Remote": "notes 33–35, Start, Stop",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C11",
+   "Control": "SCENE A, SCENE B + TRIG; crossfader",
+   "What it does": "assign scenes and morph between them",
+   "Remote": "CC 55, 56, 48",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C12",
+   "Control": "AUDIO RECORD (AB, CD)",
+   "What it does": "sample into the active track's recorder",
+   "Remote": "CC 52–54, notes 60–71",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C13",
+   "Control": "PATTERN PAGE",
+   "What it does": "the page edited; FUNCTION + PATTERN PAGE, the scale setup menu",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C14",
+   "Control": "TRIG 1–16",
+   "What it does": "trigs, selections; in the startup menu, the choices",
+   "Remote": "notes (trig mode dependent)",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C15",
+   "Control": "DATA ENTRY knobs A–F, LEVEL",
+   "What it does": "parameter values; FUNCTION + LEVEL, main volume",
+   "Remote": "CCs",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "startup": {
+   "ID": "S1",
+   "State": "`startup`",
+   "You see": "the startup menu: a choice on each of TRIG 1–5",
+   "Path": "power-on: FUNCTION",
+   "Set here": "nothing",
+   "Tag": "documented"
+  },
+  "test-mode": {
+   "ID": "S2",
+   "State": "`test-mode`",
+   "You see": "the hardware self test",
+   "Path": "power-on: FUNCTION, TRIG 1",
+   "Set here": "nothing; checks the hardware",
+   "Tag": "documented"
+  },
+  "midi-upgrade": {
+   "ID": "S3",
+   "State": "`midi-upgrade`",
+   "You see": "READY TO RECEIVE MIDI UPGRADE, then progress on the TRIG LEDs",
+   "Path": "power-on: FUNCTION, TRIG 3",
+   "Set here": "waits for an OS over MIDI",
+   "Tag": "documented"
+  },
+  "send-upgrade": {
+   "ID": "S4",
+   "State": "`send-upgrade`",
+   "You see": "the OS being sent",
+   "Path": "power-on: FUNCTION, TRIG 4",
+   "Set here": "sends this unit's OS out of MIDI OUT",
+   "Tag": "documented"
+  },
+  "audio": {
+   "ID": "S5",
+   "State": "`audio`",
+   "You see": "the audio tracks: active track, part, pattern, machine",
+   "Path": "(home)",
+   "Set here": "the sequencer and the sound of the active track",
+   "Tag": "documented"
+  },
+  "midi": {
+   "ID": "S6",
+   "State": "`midi`",
+   "You see": "the MIDI tracks; the active track's channel under the part name",
+   "Path": "MIDI",
+   "Set here": "the MIDI sequencer",
+   "Tag": "documented"
+  },
+  "mixer": {
+   "ID": "S7",
+   "State": "`mixer`",
+   "You see": "inputs AB/CD, headphones mix",
+   "Path": "MIXER",
+   "Set here": "input levels and routing; mute and solo on the TRIG keys",
+   "Tag": "documented"
+  },
+  "tempo": {
+   "ID": "S8",
+   "State": "`tempo`",
+   "You see": "the BPM",
+   "Path": "TEMPO",
+   "Set here": "tempo, nudge",
+   "Tag": "documented"
+  },
+  "arranger": {
+   "ID": "S9",
+   "State": "`arranger`",
+   "You see": "the arrangement rows",
+   "Path": "FUNCTION+PATTERN",
+   "Set here": "arrangement play; FUNCTION + BANK opens its menu (edit, rename, change, chain, clear, save, reload)",
+   "Tag": "documented"
+  },
+  "parts": {
+   "ID": "S10",
+   "State": "`parts`",
+   "You see": "the four parts of the bank",
+   "Path": "FUNCTION+MIDI",
+   "Set here": "part select, edit, reload",
+   "Tag": "documented"
+  },
+  "track-params.page": {
+   "ID": "S11",
+   "State": "`track-params.page`",
+   "You see": "a track parameter MAIN or SETUP page",
+   "Path": "AMP",
+   "Set here": "the machine's playback, amp, LFOs, two effects",
+   "Tag": "documented"
+  },
+  "recording.page": {
+   "ID": "S12",
+   "State": "`recording.page`",
+   "You see": "RECORDING SETUP 1 or 2 of the active track",
+   "Path": "FUNCTION+AUDIO REC AB",
+   "Set here": "the recorder's sources and behaviour; recorder trigs; FUNCTION + AUDIO REC CD opens SETUP 2",
+   "Tag": "documented"
+  },
+  "project.project": {
+   "ID": "S13",
+   "State": "`project.project`",
+   "You see": "PROJECT",
+   "Path": "FUNCTION+MIXER",
+   "Set here": "load, save, change projects and sets",
+   "Tag": "documented"
+  },
+  "project.system": {
+   "ID": "S14",
+   "State": "`project.system`",
+   "You see": "SYSTEM",
+   "Path": "FUNCTION+MIXER, DOWN",
+   "Set here": "USB disk mode, OS upgrade, date and time, personalise, card tools, status",
+   "Tag": "documented"
+  },
+  "project.control": {
+   "ID": "S15",
+   "State": "`project.control`",
+   "You see": "CONTROL",
+   "Path": "FUNCTION+MIXER, DOWN x2",
+   "Set here": "audio, input, sequencer, MIDI sequencer, memory, metronome",
+   "Tag": "documented"
+  },
+  "project.midi": {
+   "ID": "S16",
+   "State": "`project.midi`",
+   "You see": "MIDI",
+   "Path": "FUNCTION+MIXER, DOWN x3",
+   "Set here": "control (CC and note maps), sync, channels, turbo",
+   "Tag": "documented"
+  },
+  "submenu": {
+   "ID": "S17",
+   "State": "`submenu`",
+   "You see": "the sub-pages of the menu chosen",
+   "Path": "FUNCTION+MIXER, ENTER/YES",
+   "Set here": "the settings listed above",
+   "Tag": "documented"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power",
+   "to": "audio",
+   "when": "the last project loads",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: FUNCTION",
+   "to": "startup",
+   "when": "held while powering up",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "startup"
+   ],
+   "do": "TRIG 1",
+   "to": "test-mode",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "startup"
+   ],
+   "do": "TRIG 2",
+   "to": "startup",
+   "when": "EMPTY RESET: clears the battery-backed RAM",
+   "remote": "none",
+   "tag": "documented; inferred (where it ends)"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "startup"
+   ],
+   "do": "TRIG 3",
+   "to": "midi-upgrade",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "startup"
+   ],
+   "do": "TRIG 4",
+   "to": "send-upgrade",
+   "when": "the receiving unit must already be in `midi-upgrade`",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "startup"
+   ],
+   "do": "TRIG 5",
+   "to": "audio",
+   "when": "EXIT: normal start",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "audio"
+   ],
+   "do": "MIDI",
+   "to": "midi",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "midi"
+   ],
+   "do": "MIDI",
+   "to": "audio",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "audio",
+    "midi"
+   ],
+   "do": "MIXER",
+   "to": "mixer",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "audio",
+    "midi"
+   ],
+   "do": "TEMPO",
+   "to": "tempo",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "audio",
+    "midi"
+   ],
+   "do": "FUNCTION+PATTERN",
+   "to": "arranger",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "audio",
+    "midi"
+   ],
+   "do": "FUNCTION+MIDI",
+   "to": "parts",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "audio",
+    "midi"
+   ],
+   "do": "AMP",
+   "to": "track-params.page",
+   "when": "any of the five keys; FUNCTION + key for SETUP",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "audio"
+   ],
+   "do": "FUNCTION+AUDIO REC AB",
+   "to": "recording.page",
+   "when": "SETUP 1 of the active track",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M16",
+   "from": [
+    "audio",
+    "midi"
+   ],
+   "do": "FUNCTION+MIXER",
+   "to": "project.project",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M17",
+   "from": [
+    "project.*"
+   ],
+   "do": "DOWN",
+   "to": "next",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M18",
+   "from": [
+    "project.*"
+   ],
+   "do": "UP",
+   "to": "prev",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M19",
+   "from": [
+    "project.*"
+   ],
+   "do": "ENTER/YES",
+   "to": "submenu",
+   "when": "RIGHT also enters",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M20",
+   "from": [
+    "submenu"
+   ],
+   "do": "EXIT/NO",
+   "to": "back",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M21",
+   "from": [
+    "project.*",
+    "mixer",
+    "tempo",
+    "parts",
+    "track-params.page",
+    "recording.page"
+   ],
+   "do": "EXIT/NO",
+   "to": "audio",
+   "when": "any window closes with EXIT/NO",
+   "remote": "none",
+   "tag": "documented; inferred (returns to the track view)"
+  },
+  {
+   "id": "M22",
+   "from": [
+    "arranger"
+   ],
+   "do": "FUNCTION+PATTERN",
+   "to": "audio",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M23",
+   "from": [
+    "audio"
+   ],
+   "do": "PATTERN+TRIG",
+   "to": "same",
+   "when": "selects the pattern",
+   "remote": "program change",
+   "tag": "documented"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "K1",
+   "Where": "M4",
+   "What happens": "EMPTY RESET clears every unsaved pattern and part in the battery-backed RAM; the card is untouched",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K2",
+   "Where": "`midi-upgrade`",
+   "What happens": "the OS is rewritten; after an upgrade the OS may update the boot loader too, so don't switch off until it has started",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K3",
+   "Where": "`project.system`",
+   "What happens": "OS UPGRADE rewrites the OS; card tools can erase the card",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K4",
+   "Where": "`test-mode`",
+   "What happens": "what the test does beyond checking is not documented",
+   "Tag": "inferred"
+  }
+ ],
+ "traps": []
+}

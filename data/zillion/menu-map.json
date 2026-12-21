@@ -1,0 +1,524 @@
+{
+ "device": "zillion",
+ "home": [
+  "playback"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "Power switch (rear)",
+   "What it does": "power",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C2",
+   "Control": "Touch pad, no soft key held",
+   "What it does": "choose a mode by position (16 around the circle)",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C3",
+   "Control": "Touch pad, a soft key held",
+   "What it does": "change that value fast (clockwise up, anticlockwise down; crossing 12 o'clock jumps about 50)",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C4",
+   "Control": "Soft keys 1–4",
+   "What it does": "choose a slot or source; held, edit it (the change takes effect on release); in Playback: Stop, Start, Hold, Step",
+   "Remote": "Start/Stop from the master's clock in External sync",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C5",
+   "Control": "+, −",
+   "What it does": "step the selected value; in Playback, open the save (+) or soft reset (−) prompt and answer it",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C6",
+   "Control": "LED",
+   "What it does": "blinks on quarter notes",
+   "Remote": "none",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "playback": {
+   "ID": "S1",
+   "State": "`playback`",
+   "You see": "top line: the playback state and the note being generated",
+   "Path": "(home)",
+   "Set here": "Stop, Start (restarts if playing), Hold (mutes notes, the algorithm keeps running), Step",
+   "Tag": "documented"
+  },
+  "save": {
+   "ID": "S2",
+   "State": "`save`",
+   "You see": "`Save Everything?`",
+   "Path": "+",
+   "Set here": "+ saves the setup and user scales; − cancels",
+   "Tag": "documented"
+  },
+  "soft-reset": {
+   "ID": "S3",
+   "State": "`soft-reset`",
+   "You see": "`Initialize Setup`",
+   "Path": "−",
+   "Set here": "+ loads the factory setup (user scales kept); − cancels",
+   "Tag": "documented"
+  },
+  "hard-reset": {
+   "ID": "S4",
+   "State": "`hard-reset`",
+   "You see": "the unit's serial number",
+   "Path": "power-on: −",
+   "Set here": "nothing: factory setup and every user-scale note to C2",
+   "Tag": "documented"
+  },
+  "mode.tempo": {
+   "ID": "S5",
+   "State": "`mode.tempo`",
+   "You see": "four tempos, a triangle on the active one; `Sync To External` instead when synced",
+   "Path": "Tempo",
+   "Set here": "25–250 BPM",
+   "Tag": "documented"
+  },
+  "mode.swing": {
+   "ID": "S6",
+   "State": "`mode.swing`",
+   "You see": "four swing values",
+   "Path": "Swing",
+   "Set here": "50–75 %",
+   "Tag": "documented"
+  },
+  "mode.direction": {
+   "ID": "S7",
+   "State": "`mode.direction`",
+   "You see": "four arrows, the playing one solid",
+   "Path": "Direction",
+   "Set here": "forward or back, taken in turn at each loop point",
+   "Tag": "documented"
+  },
+  "mode.loop": {
+   "ID": "S8",
+   "State": "`mode.loop`",
+   "You see": "four loop points (`b` beats, `B` bars)",
+   "Path": "Loop",
+   "Set here": "1–16 beats, 1–64 bars, or `FRE`",
+   "Tag": "documented"
+  },
+  "mode.transpose": {
+   "ID": "S9",
+   "State": "`mode.transpose`",
+   "You see": "four transpose values",
+   "Path": "Transpose",
+   "Set here": "up to 36 semitones, added to X",
+   "Tag": "documented"
+  },
+  "mode.scale": {
+   "ID": "S10",
+   "State": "`mode.scale`",
+   "You see": "the scale's name or user number",
+   "Path": "Scale",
+   "Set here": "four scale slots, 1–16 preset, 17–99 user",
+   "Tag": "documented"
+  },
+  "mode.program": {
+   "ID": "S11",
+   "State": "`mode.program`",
+   "You see": "Select, Note, Pitch, X",
+   "Path": "Program",
+   "Set here": "edit user scales 17–99 (pitch per note), the global transpose X; MIDI notes can enter Note, Pitch or X",
+   "Tag": "documented"
+  },
+  "mode.melody": {
+   "ID": "S12",
+   "State": "`mode.melody`",
+   "You see": "four sources (`C` counters, `S` register taps, OFF, ON, RND)",
+   "Path": "Melody",
+   "Set here": "3 bits pick the scale note, the 4th the octave",
+   "Tag": "documented"
+  },
+  "mode.rhythm": {
+   "ID": "S13",
+   "State": "`mode.rhythm`",
+   "You see": "two sources, density, gate type",
+   "Path": "Rhythm",
+   "Set here": "the rest/note/sustain states, density 0–255, GT1/GT2/S/H",
+   "Tag": "documented"
+  },
+  "mode.velocity": {
+   "ID": "S14",
+   "State": "`mode.velocity`",
+   "You see": "four sources",
+   "Path": "Velocity",
+   "Set here": "a 4-bit velocity",
+   "Tag": "documented"
+  },
+  "mode.theme": {
+   "ID": "S15",
+   "State": "`mode.theme`",
+   "You see": "four sources",
+   "Path": "Theme",
+   "Set here": "the bit fed into the shift register",
+   "Tag": "documented"
+  },
+  "mode.shift-register": {
+   "ID": "S16",
+   "State": "`mode.shift-register`",
+   "You see": "the register's state (blank while stopped), four parity types",
+   "Path": "Shift Register",
+   "Set here": "1–36 per soft key",
+   "Tag": "documented"
+  },
+  "mode.midi-out": {
+   "ID": "S17",
+   "State": "`mode.midi-out`",
+   "You see": "four MIDI OUT channels",
+   "Path": "MIDI Out",
+   "Set here": "1–16; with V1.02 also VL1, VL2, THM, RND",
+   "Tag": "documented"
+  },
+  "mode.midi-in": {
+   "ID": "S18",
+   "State": "`mode.midi-in`",
+   "You see": "four MIDI IN channels",
+   "Path": "MIDI In",
+   "Set here": "1–16",
+   "Tag": "documented"
+  },
+  "mode.sync": {
+   "ID": "S19",
+   "State": "`mode.sync`",
+   "You see": "top line internal or external; bottom line notes, or notes and clock",
+   "Path": "Sync",
+   "Set here": "the four combinations, with + and −",
+   "Tag": "documented"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power",
+   "to": "playback",
+   "when": "the saved setup is recalled",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: −",
+   "to": "hard-reset",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "hard-reset"
+   ],
+   "do": "− released",
+   "to": "playback",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "playback"
+   ],
+   "do": "+",
+   "to": "save",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "save"
+   ],
+   "do": "+",
+   "to": "playback",
+   "when": "saves",
+   "remote": "none",
+   "tag": "documented; inferred (where it returns)"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "save"
+   ],
+   "do": "−",
+   "to": "playback",
+   "when": "cancels",
+   "remote": "none",
+   "tag": "documented; inferred (where it returns)"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "playback"
+   ],
+   "do": "−",
+   "to": "soft-reset",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "soft-reset"
+   ],
+   "do": "+",
+   "to": "playback",
+   "when": "factory setup loaded",
+   "remote": "none",
+   "tag": "documented; inferred (where it returns)"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "soft-reset"
+   ],
+   "do": "−",
+   "to": "playback",
+   "when": "cancels",
+   "remote": "none",
+   "tag": "documented; inferred (where it returns)"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "any"
+   ],
+   "do": "Playback",
+   "to": "playback",
+   "when": "touch the pad's Playback position, no soft key held",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "any"
+   ],
+   "do": "Tempo",
+   "to": "mode.tempo",
+   "when": "touch the pad at that mode",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "any"
+   ],
+   "do": "Swing",
+   "to": "mode.swing",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "any"
+   ],
+   "do": "Direction",
+   "to": "mode.direction",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "any"
+   ],
+   "do": "Loop",
+   "to": "mode.loop",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "any"
+   ],
+   "do": "Transpose",
+   "to": "mode.transpose",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M16",
+   "from": [
+    "any"
+   ],
+   "do": "Scale",
+   "to": "mode.scale",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M17",
+   "from": [
+    "any"
+   ],
+   "do": "Program",
+   "to": "mode.program",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M18",
+   "from": [
+    "any"
+   ],
+   "do": "Melody",
+   "to": "mode.melody",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M19",
+   "from": [
+    "any"
+   ],
+   "do": "Rhythm",
+   "to": "mode.rhythm",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M20",
+   "from": [
+    "any"
+   ],
+   "do": "Velocity",
+   "to": "mode.velocity",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M21",
+   "from": [
+    "any"
+   ],
+   "do": "Theme",
+   "to": "mode.theme",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M22",
+   "from": [
+    "any"
+   ],
+   "do": "Shift Register",
+   "to": "mode.shift-register",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M23",
+   "from": [
+    "any"
+   ],
+   "do": "MIDI Out",
+   "to": "mode.midi-out",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M24",
+   "from": [
+    "any"
+   ],
+   "do": "MIDI In",
+   "to": "mode.midi-in",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M25",
+   "from": [
+    "any"
+   ],
+   "do": "Sync",
+   "to": "mode.sync",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M26",
+   "from": [
+    "playback"
+   ],
+   "do": "soft key 2",
+   "to": "same",
+   "when": "starts, or restarts from the top",
+   "remote": "Start, with External sync",
+   "tag": "documented"
+  },
+  {
+   "id": "M27",
+   "from": [
+    "playback"
+   ],
+   "do": "soft key 1",
+   "to": "same",
+   "when": "stops; counters reset",
+   "remote": "Stop, with External sync",
+   "tag": "documented"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "K1",
+   "Where": "`hard-reset`",
+   "What happens": "factory setup and every user scale's notes set to C2 (stored only when saved)",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K2",
+   "Where": "`soft-reset`",
+   "What happens": "the setup returns to factory (user scales kept), once + is pressed",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K3",
+   "Where": "`off`",
+   "What happens": "anything unsaved is lost at power-off",
+   "Tag": "documented"
+  }
+ ],
+ "traps": []
+}

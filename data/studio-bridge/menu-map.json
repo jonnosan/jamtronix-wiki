@@ -1,0 +1,4244 @@
+{
+ "device": "studio-bridge",
+ "home": [
+  "meter"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "MENU",
+   "What it does": "Meter to Home, Home to the MENU list, MENU list to Home. Inside the menus it depends on the page: see \"Going back\". Nothing on the recording screen",
+   "Remote": "`1C 04 01 00 00 00 00 00`",
+   "Tag": "documented; code; measured 15 Dec 2026"
+  },
+  {
+   "ID": "C2",
+   "Control": "F1–F4",
+   "What it does": "do what the label above them says. **F1 is `EXIT`, `NO`, `STOP` or `HOME`** on every page but Home, Meter and the recording screen; F4 is `YES` or `OK`",
+   "Remote": "`1C 04 1A 00 00 00 00 00`, `1C 04 1B 00 00 00 00 00`, `1C 04 1C 00 00 00 00 00`, `1C 04 1D 00 00 00 00 00`",
+   "Tag": "documented; code; measured 15 Dec 2026"
+  },
+  {
+   "ID": "C3",
+   "Control": "JOG",
+   "What it does": "the MULTI JOG dial. In a list: moves the highlight, stopping at both ends. On Home: the song position",
+   "Remote": "right `1C 04 0C 00 00 00 00 00`, left `1C 04 0B 00 00 00 00 00`, one step each",
+   "Tag": "documented; code. Measured 15 Dec 2026 on V1.00: `0C` then `0D` moved one step; `0C` and `0B` alone are not proven"
+  },
+  {
+   "ID": "C4",
+   "Control": "ENTER",
+   "What it does": "press the MULTI JOG dial: opens the highlighted item, stores the highlighted value, clears a message",
+   "Remote": "`1C 04 02 00 00 00 00 00`",
+   "Tag": "documented; code; measured 15 Dec 2026"
+  },
+  {
+   "ID": "C5",
+   "Control": "SHIFT",
+   "What it does": "turns the second functions on; its LED shows it. It can **stay on**, also from power-on: then F1–F4 on Home read `NEW` `ALL` `SOLO` `MONI`",
+   "Remote": "none",
+   "Tag": "documented; measured 15 Dec 2026"
+  },
+  {
+   "ID": "C6",
+   "Control": "▶/II (PLAY)",
+   "What it does": "plays or pauses. Works on Home, Meter, AUTO PUNCH, SOLO MONITOR and SD PLAY; **ignored in the other menus**",
+   "Remote": "`1C 04 06 00 00 00 00 00`",
+   "Tag": "documented; code; measured 15 Dec 2026 (Home)"
+  },
+  {
+   "ID": "C7",
+   "Control": "■ (STOP)",
+   "What it does": "pressed once while playing: pauses; twice: stops. Works on most pages; not while a message or question is up, on the Home position editor, or while a card job runs. In DAW control mode it goes to the DAW. Pressed when already stopped, it goes to the start",
+   "Remote": "`1C 04 07 00 00 00 00 00`",
+   "Tag": "documented; code; measured 15 Dec 2026 (pause, stop)"
+  },
+  {
+   "ID": "C8",
+   "Control": "● (REC)",
+   "What it does": "starts recording. Works only on Home and Meter. With nothing armed: the message `No Armed Track`",
+   "Remote": "`1C 04 0A 00 00 00 00 00`",
+   "Tag": "documented; code; measured 15 Dec 2026"
+  },
+  {
+   "ID": "C9",
+   "Control": "◀◀, ▶▶",
+   "What it does": "previous or next point: song start and end, punch points, marks. Held: search. With STOP held: where recording last started or stopped",
+   "Remote": "`1C 04 08 00 00 00 00 00`, `1C 04 09 00 00 00 00 00` (a press, not a hold)",
+   "Tag": "documented; code; measured 15 Dec 2026"
+  },
+  {
+   "ID": "C10",
+   "Control": "REC 1–24",
+   "What it does": "one per track: arms it. With SHIFT: solo monitoring. On SOLO MONITOR: solo on or off",
+   "Remote": "none",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C11",
+   "Control": "CLICK START/STOP",
+   "What it does": "starts and stops the metronome on any page; taps the tempo on the TEMPO page",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C12",
+   "Control": "POWER",
+   "What it does": "on the back. Switch off only when stopped: what is being recorded can be lost",
+   "Remote": "none",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "meter": {
+   "ID": "S1",
+   "State": "`meter`",
+   "Menu path": "",
+   "You see": "counter and level bars; F labels `SEL.` `1-8` `9-16` `17-24`. The four sources look alike but for a title: none (track levels), `ANALOG INPUT`, `USB RETURN`, `ANALOG OUTPUT`",
+   "Path": "(home)",
+   "Set here": "which source (F1) and which eight channels (F2–F4)",
+   "Tag": "documented; code; measured 15 Dec 2026"
+  },
+  "home": {
+   "ID": "S2",
+   "State": "`home`",
+   "Menu path": "",
+   "You see": "song name, big counter; F labels `METR` `RPT` `UNDO`/`REDO`/blank `MARK`; with SHIFT on: `NEW` `ALL` `SOLO` `MONI`",
+   "Path": "MENU",
+   "Set here": "the song position (JOG), repeat, record arming (with SHIFT)",
+   "Tag": "documented; code; measured 15 Dec 2026"
+  },
+  "home-locate": {
+   "ID": "S3",
+   "State": "`home-locate`",
+   "Menu path": "",
+   "You see": "Home with one field of the counter highlighted",
+   "Path": "MENU, ENTER",
+   "Set here": "the position: seconds, then minutes, then hours (bars and beats when `BAR DISP` is on)",
+   "Tag": "documented; code"
+  },
+  "undo": {
+   "ID": "S4",
+   "State": "`undo`",
+   "Menu path": "",
+   "You see": "box on Home: `UNDO last REC ?`, `UNDO TRACK CLEAR?`, `UNDO NORMALIZE?` or `REDO ?`; `NO` … `YES`",
+   "Path": "MENU, F3",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "mark-clear": {
+   "ID": "S5",
+   "State": "`mark-clear`",
+   "Menu path": "",
+   "You see": "box: `Mark Clear` / `Are you sure ?`; `NO` … `YES`",
+   "Path": "MENU, F4",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "recording": {
+   "ID": "S6",
+   "State": "`recording`",
+   "Menu path": "",
+   "You see": "like Home, transport icon ●, REC lit; F labels `METR` blank blank `MARK`",
+   "Path": "MENU, REC",
+   "Set here": "marks",
+   "Tag": "documented; code"
+  },
+  "message": {
+   "ID": "S7",
+   "State": "`message`",
+   "Menu path": "",
+   "You see": "box with an (i) icon and an `ENTER` label, for example `No Armed Track`",
+   "Path": "MENU, REC",
+   "Set here": "",
+   "Tag": "documented; code; measured 15 Dec 2026"
+  },
+  "value-list.menu": {
+   "ID": "S8",
+   "State": "`value-list.menu`",
+   "Menu path": "",
+   "You see": "a list of values, the present one highlighted; title = the setting; `EXIT` on F1. Opened from any list but the next two",
+   "Path": "MENU, MENU, JOG left x11, JOG right x3, ENTER, ENTER",
+   "Set here": "the setting named in the title",
+   "Tag": "documented; code"
+  },
+  "value-list.monitor": {
+   "ID": "S9",
+   "State": "`value-list.monitor`",
+   "Menu path": "",
+   "You see": "a list of values, the present one highlighted; title = the setting; `EXIT` on F1. Opened from PHONES/MONITOR or STEREO MONITOR",
+   "Path": "MENU, MENU, JOG left x11, JOG right x5, ENTER, JOG left x3, ENTER",
+   "Set here": "the setting named in the title",
+   "Tag": "documented; code"
+  },
+  "value-list.footsw": {
+   "ID": "S10",
+   "State": "`value-list.footsw`",
+   "Menu path": "",
+   "You see": "a list of values, the present one highlighted; title = the setting; `EXIT` on F1. Opened from FOOTSW1 or FOOTSW2",
+   "Path": "MENU, MENU, JOG right x11, ENTER, JOG right x8, JOG left x3, ENTER, ENTER, ENTER",
+   "Set here": "the setting named in the title",
+   "Tag": "documented; code"
+  },
+  "home-new": {
+   "ID": "S11",
+   "State": "`home-new`",
+   "Menu path": "",
+   "You see": "the NEW page, opened from Home",
+   "Path": "MENU, SHIFT+F1",
+   "Set here": "the same as `song.new`",
+   "Tag": "documented; code"
+  },
+  "home-new-name": {
+   "ID": "S12",
+   "State": "`home-new-name`",
+   "Menu path": "",
+   "You see": "the NAME EDIT page, opened from there",
+   "Path": "MENU, SHIFT+F1, F2",
+   "Set here": "the new song's name",
+   "Tag": "documented; code"
+  },
+  "menu.song": {
+   "ID": "S13",
+   "State": "`menu.song`",
+   "Menu path": "MENU > SONG",
+   "You see": "`MENU`; SONG highlighted; `HOME` on F1",
+   "Path": "MENU, MENU, JOG left x11",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "menu.click": {
+   "ID": "S14",
+   "State": "`menu.click`",
+   "Menu path": "MENU > CLICK",
+   "You see": "`MENU`; CLICK highlighted; `HOME` on F1",
+   "Path": "MENU, MENU, JOG left x11, JOG right",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "menu.mtr": {
+   "ID": "S15",
+   "State": "`menu.mtr`",
+   "Menu path": "MENU > MTR",
+   "You see": "`MENU`; MTR highlighted; `HOME` on F1",
+   "Path": "MENU, MENU, JOG left x11, JOG right x2",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "menu.midi": {
+   "ID": "S16",
+   "State": "`menu.midi`",
+   "Menu path": "MENU > MIDI",
+   "You see": "`MENU`; MIDI highlighted; `HOME` on F1",
+   "Path": "MENU, MENU, JOG left x11, JOG right x3",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "menu.auto-monitor": {
+   "ID": "S17",
+   "State": "`menu.auto-monitor`",
+   "Menu path": "MENU > AUTO MONITOR",
+   "You see": "`MENU`; AUTO MONITOR highlighted; `HOME` on F1",
+   "Path": "MENU, MENU, JOG left x11, JOG right x4",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "menu.phones-monitor": {
+   "ID": "S18",
+   "State": "`menu.phones-monitor`",
+   "Menu path": "MENU > PHONES/MONITOR",
+   "You see": "`MENU`; PHONES/MONITOR highlighted; `HOME` on F1",
+   "Path": "MENU, MENU, JOG left x11, JOG right x5",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "menu.input-output": {
+   "ID": "S19",
+   "State": "`menu.input-output`",
+   "Menu path": "MENU > INPUT OUTPUT",
+   "You see": "`MENU`; INPUT OUTPUT highlighted; `HOME` on F1",
+   "Path": "MENU, MENU, JOG right x11, JOG left x5",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "menu.stereo-mix-export": {
+   "ID": "S20",
+   "State": "`menu.stereo-mix-export`",
+   "Menu path": "MENU > STEREO MIX EXPORT",
+   "You see": "`MENU`; STEREO MIX EXPORT highlighted; `HOME` on F1",
+   "Path": "MENU, MENU, JOG right x11, JOG left x4",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "menu.sd-play": {
+   "ID": "S21",
+   "State": "`menu.sd-play`",
+   "Menu path": "MENU > SD PLAY",
+   "You see": "`MENU`; SD PLAY highlighted; `HOME` on F1",
+   "Path": "MENU, MENU, JOG right x11, JOG left x3",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "menu.storage": {
+   "ID": "S22",
+   "State": "`menu.storage`",
+   "Menu path": "MENU > STORAGE",
+   "You see": "`MENU`; STORAGE highlighted; `HOME` on F1",
+   "Path": "MENU, MENU, JOG right x11, JOG left x2",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "menu.daw-controller": {
+   "ID": "S23",
+   "State": "`menu.daw-controller`",
+   "Menu path": "MENU > DAW CONTROLLER",
+   "You see": "`MENU`; DAW CONTROLLER highlighted; `HOME` on F1",
+   "Path": "MENU, MENU, JOG right x11, JOG left",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "menu.system": {
+   "ID": "S24",
+   "State": "`menu.system`",
+   "Menu path": "MENU > SYSTEM",
+   "You see": "`MENU`; SYSTEM highlighted; `HOME` on F1",
+   "Path": "MENU, MENU, JOG right x11",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "song.list": {
+   "ID": "S25",
+   "State": "`song.list`",
+   "Menu path": "MENU > SONG",
+   "You see": "`SONG`: the songs on the card; `EXIT` `DATE` `SIZE` `NEW`",
+   "Path": "MENU, MENU, JOG left x11, ENTER",
+   "Set here": "list shows dates (F2) or sizes (F3)",
+   "Tag": "documented; code"
+  },
+  "song-actions.load": {
+   "ID": "S26",
+   "State": "`song-actions.load`",
+   "Menu path": "MENU > SONG > a song",
+   "You see": "pop-up list over the songs; `LOAD` (`SAVE` for the current song) highlighted",
+   "Path": "MENU, MENU, JOG left x11, ENTER, ENTER",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "song-actions.information": {
+   "ID": "S27",
+   "State": "`song-actions.information`",
+   "Menu path": "MENU > SONG > a song",
+   "You see": "pop-up list over the songs; `INFORMATION` highlighted",
+   "Path": "MENU, MENU, JOG left x11, ENTER, ENTER, JOG right",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "song-actions.clr-all-marks": {
+   "ID": "S28",
+   "State": "`song-actions.clr-all-marks`",
+   "Menu path": "MENU > SONG > a song",
+   "You see": "pop-up list over the songs; `CLR ALL MARKS` highlighted",
+   "Path": "MENU, MENU, JOG left x11, ENTER, ENTER, JOG right x2",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "song-actions.delete": {
+   "ID": "S29",
+   "State": "`song-actions.delete`",
+   "Menu path": "MENU > SONG > a song",
+   "You see": "pop-up list over the songs; `DELETE` highlighted",
+   "Path": "MENU, MENU, JOG left x11, ENTER, ENTER, JOG right x3",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "song-actions.protect": {
+   "ID": "S30",
+   "State": "`song-actions.protect`",
+   "Menu path": "MENU > SONG > a song",
+   "You see": "pop-up list over the songs; `PROTECT` highlighted",
+   "Path": "MENU, MENU, JOG left x11, ENTER, ENTER, JOG right x4",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "song-actions.unprotect": {
+   "ID": "S31",
+   "State": "`song-actions.unprotect`",
+   "Menu path": "MENU > SONG > a song",
+   "You see": "pop-up list over the songs; `UNPROTECT` highlighted",
+   "Path": "MENU, MENU, JOG left x11, ENTER, ENTER, JOG right x5",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "song-actions.rename": {
+   "ID": "S32",
+   "State": "`song-actions.rename`",
+   "Menu path": "MENU > SONG > a song",
+   "You see": "pop-up list over the songs; `RENAME` highlighted",
+   "Path": "MENU, MENU, JOG left x11, ENTER, ENTER, JOG right x6",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "song.information": {
+   "ID": "S33",
+   "State": "`song.information`",
+   "Menu path": "",
+   "You see": "`INFORMATION`: name, format, size, date; a turn further `Create: Model 24/16/12`",
+   "Path": "MENU, MENU, JOG left x11, ENTER, ENTER, JOG right, ENTER",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "song.clear-marks": {
+   "ID": "S34",
+   "State": "`song.clear-marks`",
+   "Menu path": "",
+   "You see": "`CLR ALL MARKS` / `Are you sure?`; `NO` … `YES`",
+   "Path": "MENU, MENU, JOG left x11, ENTER, ENTER, JOG right x2, ENTER",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "song.delete": {
+   "ID": "S35",
+   "State": "`song.delete`",
+   "Menu path": "",
+   "You see": "`DELETE` / `Are you sure?`; `NO` … `YES`",
+   "Path": "MENU, MENU, JOG left x11, ENTER, ENTER, JOG right x3, ENTER",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "song.protect": {
+   "ID": "S36",
+   "State": "`song.protect`",
+   "Menu path": "",
+   "You see": "`PROTECT` / `Are you sure?`",
+   "Path": "MENU, MENU, JOG left x11, ENTER, ENTER, JOG right x4, ENTER",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "song.unprotect": {
+   "ID": "S37",
+   "State": "`song.unprotect`",
+   "Menu path": "",
+   "You see": "`UNPROTECT` / `Are you sure?`",
+   "Path": "MENU, MENU, JOG left x11, ENTER, ENTER, JOG right x5, ENTER",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "song.rename": {
+   "ID": "S38",
+   "State": "`song.rename`",
+   "Menu path": "",
+   "You see": "`RENAME`: name and a row of characters; `EXIT` `←` `→` `OK`",
+   "Path": "MENU, MENU, JOG left x11, ENTER, ENTER, JOG right x6, ENTER",
+   "Set here": "the name, up to 11 characters",
+   "Tag": "documented; code"
+  },
+  "song.new": {
+   "ID": "S39",
+   "State": "`song.new`",
+   "Menu path": "MENU > SONG > F4 NEW",
+   "You see": "`NEW`: name and format; `EXIT` `NAME` blank `OK`",
+   "Path": "MENU, MENU, JOG left x11, ENTER, F4",
+   "Set here": "format: 44.1/48 kHz, 16/24 bit",
+   "Tag": "documented; code"
+  },
+  "song.new-name": {
+   "ID": "S40",
+   "State": "`song.new-name`",
+   "Menu path": "",
+   "You see": "`NAME EDIT`; `EXIT` `←` `→` `OK`",
+   "Path": "MENU, MENU, JOG left x11, ENTER, F4, F2",
+   "Set here": "the new song's name",
+   "Tag": "documented; code"
+  },
+  "click.setting": {
+   "ID": "S41",
+   "State": "`click.setting`",
+   "Menu path": "MENU > CLICK > SETTING",
+   "You see": "`CLICK`; SETTING highlighted",
+   "Path": "MENU, MENU, JOG left x11, JOG right, ENTER, JOG left x2",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "click.metronome": {
+   "ID": "S42",
+   "State": "`click.metronome`",
+   "Menu path": "MENU > CLICK > METRONOME",
+   "You see": "`CLICK`; METRONOME highlighted",
+   "Path": "MENU, MENU, JOG left x11, JOG right, ENTER, JOG left x2, JOG right",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "click.count-in": {
+   "ID": "S43",
+   "State": "`click.count-in`",
+   "Menu path": "MENU > CLICK > COUNT IN",
+   "You see": "`CLICK`; COUNT IN highlighted",
+   "Path": "MENU, MENU, JOG left x11, JOG right, ENTER, JOG right x2",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "click-setting": {
+   "ID": "S44",
+   "State": "`click-setting`",
+   "Menu path": "",
+   "You see": "`CLICK SETTING`; one item, `CLICK OUT`",
+   "Path": "MENU, MENU, JOG left x11, JOG right, ENTER, JOG left x2, ENTER",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "click-out": {
+   "ID": "S45",
+   "State": "`click-out`",
+   "Menu path": "",
+   "You see": "`CLICK OUT`: `MODE`, `VOLUME`",
+   "Path": "MENU, MENU, JOG left x11, JOG right, ENTER, JOG left x2, ENTER, ENTER",
+   "Set here": "via a value list: when the click sounds (OFF, COUNT IN+REC, REC, REC&PLAY); volume 0–50",
+   "Tag": "documented; code"
+  },
+  "metronome": {
+   "ID": "S46",
+   "State": "`metronome`",
+   "Menu path": "",
+   "You see": "`METRONOME`: `BAR DISP`, `TEMPO`, `SIGNATURE`, `SOUND`, `ACCENT`",
+   "Path": "MENU, MENU, JOG left x11, JOG right, ENTER, JOG left x2, JOG right, ENTER",
+   "Set here": "via a value list: all but the tempo",
+   "Tag": "documented; code"
+  },
+  "metronome-tempo": {
+   "ID": "S124",
+   "State": "`metronome-tempo`",
+   "Menu path": "",
+   "You see": "`METRONOME` with `TEMPO` highlighted",
+   "Path": "MENU, MENU, JOG left x11, JOG right, ENTER, JOG left x2, JOG right, ENTER, JOG right",
+   "Set here": "",
+   "Tag": "code"
+  },
+  "tempo": {
+   "ID": "S47",
+   "State": "`tempo`",
+   "Menu path": "",
+   "You see": "`TEMPO`: a number and `TAP`; `EXIT` … `CLIC`",
+   "Path": "MENU, MENU, JOG left x11, JOG right, ENTER, JOG left x2, JOG right, ENTER, JOG right, ENTER",
+   "Set here": "20–250 BPM by JOG or by tapping CLICK; the click sounds (F4)",
+   "Tag": "documented; code"
+  },
+  "mtr.track-edit": {
+   "ID": "S48",
+   "State": "`mtr.track-edit`",
+   "Menu path": "MENU > MTR > TRACK EDIT",
+   "You see": "`MTR`; TRACK EDIT highlighted",
+   "Path": "MENU, MENU, JOG left x11, JOG right x2, ENTER, JOG left x2",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "mtr.auto-punch": {
+   "ID": "S49",
+   "State": "`mtr.auto-punch`",
+   "Menu path": "MENU > MTR > AUTO PUNCH",
+   "You see": "`MTR`; AUTO PUNCH highlighted",
+   "Path": "MENU, MENU, JOG left x11, JOG right x2, ENTER, JOG left x2, JOG right",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "mtr.pre-roll": {
+   "ID": "S50",
+   "State": "`mtr.pre-roll`",
+   "Menu path": "MENU > MTR > A.PUNCH PRE ROLL",
+   "You see": "`MTR`; A.PUNCH PRE ROLL highlighted",
+   "Path": "MENU, MENU, JOG left x11, JOG right x2, ENTER, JOG right x2",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "auto-punch": {
+   "ID": "S51",
+   "State": "`auto-punch`",
+   "Menu path": "",
+   "You see": "`AUTO PUNCH`: counter, `IN:`, `OUT:`; `EXIT` `CLR` `I/O` `ON`/`OFF`",
+   "Path": "MENU, MENU, JOG left x11, JOG right x2, ENTER, JOG left x2, JOG right, ENTER",
+   "Set here": "punch points, punch on or off",
+   "Tag": "documented; code"
+  },
+  "pre-roll": {
+   "ID": "S52",
+   "State": "`pre-roll`",
+   "Menu path": "",
+   "You see": "`A.PUNCH PRE ROLL` / `AMOUNT:`",
+   "Path": "MENU, MENU, JOG left x11, JOG right x2, ENTER, JOG right x2, ENTER",
+   "Set here": "OFF or 1–10 s; takes effect at once",
+   "Tag": "documented; code"
+  },
+  "track-edit.track-clear": {
+   "ID": "S53",
+   "State": "`track-edit.track-clear`",
+   "Menu path": "MENU > MTR > TRACK EDIT > TRACK CLEAR",
+   "You see": "`TRACK EDIT`; TRACK CLEAR highlighted",
+   "Path": "MENU, MENU, JOG left x11, JOG right x2, ENTER, JOG left x2, ENTER, JOG left x3",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "track-edit.import": {
+   "ID": "S54",
+   "State": "`track-edit.import`",
+   "Menu path": "MENU > MTR > TRACK EDIT > IMPORT",
+   "You see": "`TRACK EDIT`; IMPORT highlighted",
+   "Path": "MENU, MENU, JOG left x11, JOG right x2, ENTER, JOG left x2, ENTER, JOG left x3, JOG right",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "track-edit.track-swap": {
+   "ID": "S55",
+   "State": "`track-edit.track-swap`",
+   "Menu path": "MENU > MTR > TRACK EDIT > TRACK SWAP",
+   "You see": "`TRACK EDIT`; TRACK SWAP highlighted",
+   "Path": "MENU, MENU, JOG left x11, JOG right x2, ENTER, JOG left x2, ENTER, JOG right x3, JOG left",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "track-edit.normalize": {
+   "ID": "S56",
+   "State": "`track-edit.normalize`",
+   "Menu path": "MENU > MTR > TRACK EDIT > NORMALIZE",
+   "You see": "`TRACK EDIT`; NORMALIZE highlighted",
+   "Path": "MENU, MENU, JOG left x11, JOG right x2, ENTER, JOG left x2, ENTER, JOG right x3",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "track-clear.pick": {
+   "ID": "S57",
+   "State": "`track-clear.pick`",
+   "Menu path": "",
+   "You see": "`TRACK CLEAR` / `TRACK(S):`; `EXIT` `ALL`",
+   "Path": "MENU, MENU, JOG left x11, JOG right x2, ENTER, JOG left x2, ENTER, JOG left x3, ENTER",
+   "Set here": "the track, or one of 23 neighbouring pairs, cleared together",
+   "Tag": "documented; code"
+  },
+  "track-clear.ask": {
+   "ID": "S58",
+   "State": "`track-clear.ask`",
+   "Menu path": "",
+   "You see": "`TRACK` n / `Are you sure?`; `NO` … `YES`",
+   "Path": "MENU, MENU, JOG left x11, JOG right x2, ENTER, JOG left x2, ENTER, JOG left x3, ENTER, ENTER",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "track-clear.ask-all": {
+   "ID": "S59",
+   "State": "`track-clear.ask-all`",
+   "Menu path": "",
+   "You see": "`ALL TRACKS CLEAR` / `Are you sure?`",
+   "Path": "MENU, MENU, JOG left x11, JOG right x2, ENTER, JOG left x2, ENTER, JOG left x3, ENTER, F2",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "import.files": {
+   "ID": "S60",
+   "State": "`import.files`",
+   "Menu path": "",
+   "You see": "`TRACK IMPORT`: files of the card's `MUSIC` folder; `EXIT` `←` blank `OK`",
+   "Path": "MENU, MENU, JOG left x11, JOG right x2, ENTER, JOG left x2, ENTER, JOG left x3, JOG right, ENTER",
+   "Set here": "which file",
+   "Tag": "documented; code"
+  },
+  "import.bit-depth": {
+   "ID": "S61",
+   "State": "`import.bit-depth`",
+   "Menu path": "",
+   "You see": "box `Conv. bitlength` / `Import 16bit file into 24bit song.` (or the reverse); `NO` … `YES`",
+   "Path": "MENU, MENU, JOG left x11, JOG right x2, ENTER, JOG left x2, ENTER, JOG left x3, JOG right, ENTER, F4",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "import.target": {
+   "ID": "S62",
+   "State": "`import.target`",
+   "Menu path": "",
+   "You see": "`TRACK IMPORT` / `TARGET` / `Are you sure ?`; `NO` … `YES`",
+   "Path": "MENU, MENU, JOG left x11, JOG right x2, ENTER, JOG left x2, ENTER, JOG left x3, JOG right, ENTER, F4",
+   "Set here": "the empty track or pair to fill",
+   "Tag": "documented; code"
+  },
+  "track-swap": {
+   "ID": "S63",
+   "State": "`track-swap`",
+   "Menu path": "",
+   "You see": "`TRACK SWAP`: `A :`, `B :`, `Are you sure ?`; `NO` … `YES`",
+   "Path": "MENU, MENU, JOG left x11, JOG right x2, ENTER, JOG left x2, ENTER, JOG right x3, JOG left, ENTER",
+   "Set here": "tracks A and B (ENTER moves between them)",
+   "Tag": "documented; code"
+  },
+  "normalize": {
+   "ID": "S64",
+   "State": "`normalize`",
+   "Menu path": "",
+   "You see": "`NORMALIZE`: `TRACK:`, `LEVEL:`, `Are you sure ?`; `NO` … `YES`; afterwards `Process done`",
+   "Path": "MENU, MENU, JOG left x11, JOG right x2, ENTER, JOG left x2, ENTER, JOG right x3, ENTER",
+   "Set here": "track; level 0 to −20 dB (ENTER moves between them)",
+   "Tag": "documented; code"
+  },
+  "midi": {
+   "ID": "S65",
+   "State": "`midi`",
+   "Menu path": "MENU > MIDI",
+   "You see": "`MIDI`: `MIDI TIMECODE`, `MIDI CLOCK/SPP`",
+   "Path": "MENU, MENU, JOG left x11, JOG right x3, ENTER",
+   "Set here": "via a value list: both OFF or ON",
+   "Tag": "documented; code"
+  },
+  "auto-monitor": {
+   "ID": "S66",
+   "State": "`auto-monitor`",
+   "Menu path": "MENU > AUTO MONITOR",
+   "You see": "`AUTO MONITOR`: `ON`, `OFF`",
+   "Path": "MENU, MENU, JOG left x11, JOG right x4, ENTER",
+   "Set here": "ON or OFF",
+   "Tag": "documented; code"
+  },
+  "phones.mix-mode": {
+   "ID": "S67",
+   "State": "`phones.mix-mode`",
+   "Menu path": "MENU > PHONES/MONITOR > MIX MODE",
+   "You see": "`PHONES/MONITOR`; MIX MODE highlighted",
+   "Path": "MENU, MENU, JOG left x11, JOG right x5, ENTER, JOG left x3",
+   "Set here": "via a value list",
+   "Tag": "documented; code"
+  },
+  "phones.mix-level-pad": {
+   "ID": "S68",
+   "State": "`phones.mix-level-pad`",
+   "Menu path": "MENU > PHONES/MONITOR > MIX LEVEL PAD",
+   "You see": "`PHONES/MONITOR`; MIX LEVEL PAD highlighted",
+   "Path": "MENU, MENU, JOG left x11, JOG right x5, ENTER, JOG left x3, JOG right",
+   "Set here": "via a value list",
+   "Tag": "documented; code"
+  },
+  "phones.stereo-monitor": {
+   "ID": "S69",
+   "State": "`phones.stereo-monitor`",
+   "Menu path": "MENU > PHONES/MONITOR > STEREO MONITOR",
+   "You see": "`PHONES/MONITOR`; STEREO MONITOR highlighted",
+   "Path": "MENU, MENU, JOG left x11, JOG right x5, ENTER, JOG right x3, JOG left",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "phones.solo-monitor": {
+   "ID": "S70",
+   "State": "`phones.solo-monitor`",
+   "Menu path": "MENU > PHONES/MONITOR > SOLO MONITOR",
+   "You see": "`PHONES/MONITOR`; SOLO MONITOR highlighted",
+   "Path": "MENU, MENU, JOG left x11, JOG right x5, ENTER, JOG right x3",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "stereo-monitor": {
+   "ID": "S71",
+   "State": "`stereo-monitor`",
+   "Menu path": "",
+   "You see": "`STEREO MONITOR`: `TRACK 1/2` and so on, 12 pairs",
+   "Path": "MENU, MENU, JOG left x11, JOG right x5, ENTER, JOG right x3, JOG left, ENTER",
+   "Set here": "via a value list: MONO or STEREO for each pair",
+   "Tag": "documented; code"
+  },
+  "solo-monitor": {
+   "ID": "S72",
+   "State": "`solo-monitor`",
+   "Menu path": "",
+   "You see": "`SOLO MONITOR`: 24 boxes and a level dial",
+   "Path": "MENU, SHIFT+F3",
+   "Set here": "solo level (JOG); tracks in solo (the REC buttons)",
+   "Tag": "documented; code"
+  },
+  "input-output.input-phase": {
+   "ID": "S73",
+   "State": "`input-output.input-phase`",
+   "Menu path": "MENU > INPUT OUTPUT > INPUT PHASE",
+   "You see": "`INPUT OUTPUT`; INPUT PHASE highlighted",
+   "Path": "MENU, MENU, JOG right x11, JOG left x5, ENTER, JOG left x2",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "input-output.gain-boost": {
+   "ID": "S74",
+   "State": "`input-output.gain-boost`",
+   "Menu path": "MENU > INPUT OUTPUT > INPUT GAIN BOOST",
+   "You see": "`INPUT OUTPUT`; INPUT GAIN BOOST highlighted",
+   "Path": "MENU, MENU, JOG right x11, JOG left x5, ENTER, JOG left x2, JOG right",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "input-output.output-pad": {
+   "ID": "S75",
+   "State": "`input-output.output-pad`",
+   "Menu path": "MENU > INPUT OUTPUT > OUTPUT PAD",
+   "You see": "`INPUT OUTPUT`; OUTPUT PAD highlighted",
+   "Path": "MENU, MENU, JOG right x11, JOG left x5, ENTER, JOG right x2",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "input-phase": {
+   "ID": "S76",
+   "State": "`input-phase`",
+   "Menu path": "",
+   "You see": "`INPUT PHASE`: a list of channels",
+   "Path": "MENU, MENU, JOG right x11, JOG left x5, ENTER, JOG left x2, ENTER",
+   "Set here": "via a value list: NORMAL or INVERT for each channel",
+   "Tag": "documented; code"
+  },
+  "gain-boost": {
+   "ID": "S77",
+   "State": "`gain-boost`",
+   "Menu path": "",
+   "You see": "`INPUT GAIN BOOST`: a list of channels",
+   "Path": "MENU, MENU, JOG right x11, JOG left x5, ENTER, JOG left x2, JOG right, ENTER",
+   "Set here": "via a value list: OFF to +12 dB, for ALL or one channel",
+   "Tag": "documented; code"
+  },
+  "output-pad": {
+   "ID": "S78",
+   "State": "`output-pad`",
+   "Menu path": "",
+   "You see": "`OUTPUT PAD`: a list of channels",
+   "Path": "MENU, MENU, JOG right x11, JOG left x5, ENTER, JOG right x2, ENTER",
+   "Set here": "via a value list: OFF to −24 dB, for ALL or one channel",
+   "Tag": "documented; code"
+  },
+  "mix-export.ask": {
+   "ID": "S79",
+   "State": "`mix-export.ask`",
+   "Menu path": "MENU > STEREO MIX EXPORT",
+   "You see": "`STEREO MIX EXPORT` / `Are you sure ?`; `NO` … `YES`",
+   "Path": "MENU, MENU, JOG right x11, JOG left x4, ENTER",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "mix-export.overwrite": {
+   "ID": "S80",
+   "State": "`mix-export.overwrite`",
+   "Menu path": "",
+   "You see": "box `OVERWRITE` / `File exists` / `Overwrite it?`; `NO` blank **`YES` on F3**",
+   "Path": "MENU, MENU, JOG right x11, JOG left x4, ENTER, F4",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "mix-export.working": {
+   "ID": "S81",
+   "State": "`mix-export.working`",
+   "Menu path": "",
+   "You see": "the same page with a progress box; `STOP` on F1",
+   "Path": "MENU, MENU, JOG right x11, JOG left x4, ENTER, F4",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "sd-play.files": {
+   "ID": "S82",
+   "State": "`sd-play.files`",
+   "Menu path": "MENU > SD PLAY",
+   "You see": "`SD PLAY`: files of the `MUSIC` folder; `EXIT` `←` blank `PLAY`",
+   "Path": "MENU, MENU, JOG right x11, JOG left x3, ENTER",
+   "Set here": "which file",
+   "Tag": "documented; code"
+  },
+  "sd-play.playing": {
+   "ID": "S83",
+   "State": "`sd-play.playing`",
+   "Menu path": "",
+   "You see": "`SD PLAY` on a Home-like page; `EXIT` `RPT` `<<` `>>`",
+   "Path": "MENU, MENU, JOG right x11, JOG left x3, ENTER, F4",
+   "Set here": "repeat mode, position. The first time after power-on a message comes up first and takes an ENTER (M78)",
+   "Tag": "documented; code"
+  },
+  "storage.ask": {
+   "ID": "S84",
+   "State": "`storage.ask`",
+   "Menu path": "MENU > STORAGE",
+   "You see": "`STORAGE` / `Switch to storage mode.` / `Are you sure ?`; `NO` … `YES`",
+   "Path": "MENU, MENU, JOG right x11, JOG left x2, ENTER",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "storage.connected": {
+   "ID": "S85",
+   "State": "`storage.connected`",
+   "Menu path": "",
+   "You see": "`STORAGE` / `USB` / `connected`; `EXIT` on F1",
+   "Path": "MENU, MENU, JOG right x11, JOG left x2, ENTER, F4",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "daw.modes": {
+   "ID": "S86",
+   "State": "`daw.modes`",
+   "Menu path": "MENU > DAW CONTROLLER",
+   "You see": "`MODE`: nine DAW names, such as `MCU - Live` and `HUI - Pro Tools`",
+   "Path": "MENU, MENU, JOG right x11, JOG left, ENTER",
+   "Set here": "which DAW",
+   "Tag": "documented; code"
+  },
+  "daw.ask": {
+   "ID": "S87",
+   "State": "`daw.ask`",
+   "Menu path": "",
+   "You see": "`DAW CONTROLLER` / `Are you sure ?`; `NO` … `YES`",
+   "Path": "MENU, MENU, JOG right x11, JOG left, ENTER, ENTER",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "daw.marker": {
+   "ID": "S88",
+   "State": "`daw.marker`",
+   "Menu path": "",
+   "You see": "`DAW CONTROLLER`, the DAW's name, `MARKER` over F2–F4",
+   "Path": "MENU, MENU, JOG right x11, JOG left, ENTER, ENTER, F4",
+   "Set here": "the DAW, not the unit",
+   "Tag": "documented; code"
+  },
+  "daw.track": {
+   "ID": "S89",
+   "State": "`daw.track`",
+   "Menu path": "",
+   "You see": "`DAW CONTROLLER`, the DAW's name, a repeat icon and `TRACK` over F2–F4",
+   "Path": "MENU, MENU, JOG right x11, JOG left, ENTER, ENTER, F4",
+   "Set here": "the DAW, not the unit",
+   "Tag": "documented; code"
+  },
+  "daw.exit": {
+   "ID": "S90",
+   "State": "`daw.exit`",
+   "Menu path": "",
+   "You see": "box `DAW CONTROLLER` / `Are you sure to exit?`; `NO` … `YES`",
+   "Path": "MENU, MENU, JOG right x11, JOG left, ENTER, ENTER, F4, F1",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "system.information": {
+   "ID": "S91",
+   "State": "`system.information`",
+   "Menu path": "MENU > SYSTEM > INFORMATION",
+   "You see": "`SYSTEM`; INFORMATION highlighted",
+   "Path": "MENU, MENU, JOG right x11, ENTER, JOG left x8",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "system.manuals": {
+   "ID": "S92",
+   "State": "`system.manuals`",
+   "Menu path": "MENU > SYSTEM > MANUALS",
+   "You see": "`SYSTEM`; MANUALS highlighted",
+   "Path": "MENU, MENU, JOG right x11, ENTER, JOG left x8, JOG right",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "system.date-time": {
+   "ID": "S93",
+   "State": "`system.date-time`",
+   "Menu path": "MENU > SYSTEM > DATE/TIME",
+   "You see": "`SYSTEM`; DATE/TIME highlighted",
+   "Path": "MENU, MENU, JOG right x11, ENTER, JOG left x8, JOG right x2",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "system.song-name": {
+   "ID": "S94",
+   "State": "`system.song-name`",
+   "Menu path": "MENU > SYSTEM > SONG NAME",
+   "You see": "`SYSTEM`; SONG NAME highlighted",
+   "Path": "MENU, MENU, JOG right x11, ENTER, JOG left x8, JOG right x3",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "system.display": {
+   "ID": "S95",
+   "State": "`system.display`",
+   "Menu path": "MENU > SYSTEM > DISPLAY",
+   "You see": "`SYSTEM`; DISPLAY highlighted",
+   "Path": "MENU, MENU, JOG right x11, ENTER, JOG left x8, JOG right x4",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "system.footsw": {
+   "ID": "S96",
+   "State": "`system.footsw`",
+   "Menu path": "MENU > SYSTEM > FOOTSW",
+   "You see": "`SYSTEM`; FOOTSW highlighted",
+   "Path": "MENU, MENU, JOG right x11, ENTER, JOG right x8, JOG left x3",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "system.usb-audio": {
+   "ID": "S97",
+   "State": "`system.usb-audio`",
+   "Menu path": "MENU > SYSTEM > USB AUDIO",
+   "You see": "`SYSTEM`; USB AUDIO highlighted",
+   "Path": "MENU, MENU, JOG right x11, ENTER, JOG right x8, JOG left x2",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "system.initialize": {
+   "ID": "S98",
+   "State": "`system.initialize`",
+   "Menu path": "MENU > SYSTEM > INITIALIZE",
+   "You see": "`SYSTEM`; INITIALIZE highlighted",
+   "Path": "MENU, MENU, JOG right x11, ENTER, JOG right x8, JOG left",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "system.media-format": {
+   "ID": "S99",
+   "State": "`system.media-format`",
+   "Menu path": "MENU > SYSTEM > MEDIA FORMAT",
+   "You see": "`SYSTEM`; MEDIA FORMAT highlighted",
+   "Path": "MENU, MENU, JOG right x11, ENTER, JOG right x8",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "information.card": {
+   "ID": "S100",
+   "State": "`information.card`",
+   "Menu path": "",
+   "You see": "`CARD`: total, used and remaining size",
+   "Path": "MENU, MENU, JOG right x11, ENTER, JOG left x8, ENTER",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "information.song": {
+   "ID": "S101",
+   "State": "`information.song`",
+   "Menu path": "",
+   "You see": "`SONG` / `TOTAL SONG`",
+   "Path": "MENU, MENU, JOG right x11, ENTER, JOG left x8, ENTER, JOG right",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "information.system": {
+   "ID": "S102",
+   "State": "`information.system`",
+   "Menu path": "",
+   "You see": "`SYSTEM`: `SERIAL No.`, `FIRMWARE`",
+   "Path": "MENU, MENU, JOG right x11, ENTER, JOG left x8, ENTER, JOG right x2",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "manuals": {
+   "ID": "S103",
+   "State": "`manuals`",
+   "Menu path": "",
+   "You see": "`DOCUMENT PAGE` and a 2D code; the backlight goes bright",
+   "Path": "MENU, MENU, JOG right x11, ENTER, JOG left x8, JOG right, ENTER",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "date-time": {
+   "ID": "S104",
+   "State": "`date-time`",
+   "Menu path": "",
+   "You see": "`DATE/TIME`; `EXIT` `←` `→` `SET`",
+   "Path": "MENU, MENU, JOG right x11, ENTER, JOG left x8, JOG right x2, ENTER",
+   "Set here": "date and time; the clock display stands still while you edit",
+   "Tag": "documented; code"
+  },
+  "song-name": {
+   "ID": "S105",
+   "State": "`song-name`",
+   "Menu path": "",
+   "You see": "`SONG NAME`: `TYPE`, and `EDIT` when the type is WORD",
+   "Path": "MENU, MENU, JOG right x11, ENTER, JOG left x8, JOG right x3, ENTER",
+   "Set here": "via a value list: DATE or WORD",
+   "Tag": "documented; code"
+  },
+  "song-name-edit": {
+   "ID": "S125",
+   "State": "`song-name-edit`",
+   "Menu path": "",
+   "You see": "`SONG NAME` with `EDIT` highlighted; there only when the type is WORD",
+   "Path": "MENU, MENU, JOG right x11, ENTER, JOG left x8, JOG right x3, ENTER, JOG right",
+   "Set here": "",
+   "Tag": "code"
+  },
+  "word-edit": {
+   "ID": "S106",
+   "State": "`word-edit`",
+   "Menu path": "",
+   "You see": "`WORD EDIT`; `EXIT` `←` `→` `OK`",
+   "Path": "MENU, MENU, JOG right x11, ENTER, JOG left x8, JOG right x3, ENTER, JOG right, ENTER",
+   "Set here": "the 6-character start of new song names",
+   "Tag": "documented; code"
+  },
+  "display": {
+   "ID": "S107",
+   "State": "`display`",
+   "Menu path": "",
+   "You see": "`DISPLAY`: `CONTRAST:`, `DIMMER :`",
+   "Path": "MENU, MENU, JOG right x11, ENTER, JOG left x8, JOG right x4, ENTER",
+   "Set here": "contrast 22–45, dimmer HIGH or LOW; take effect at once",
+   "Tag": "documented; code"
+  },
+  "footsw.pick": {
+   "ID": "S108",
+   "State": "`footsw.pick`",
+   "Menu path": "",
+   "You see": "`FOOTSW`: `FOOTSW1`, `FOOTSW2`",
+   "Path": "MENU, MENU, JOG right x11, ENTER, JOG right x8, JOG left x3, ENTER",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "footsw.settings": {
+   "ID": "S109",
+   "State": "`footsw.settings`",
+   "Menu path": "",
+   "You see": "`FOOTSW1` or `FOOTSW2`: `MODE`, `POLARITY`",
+   "Path": "MENU, MENU, JOG right x11, ENTER, JOG right x8, JOG left x3, ENTER, ENTER",
+   "Set here": "via a value list: function, polarity",
+   "Tag": "documented; code"
+  },
+  "usb-audio": {
+   "ID": "S110",
+   "State": "`usb-audio`",
+   "Menu path": "",
+   "You see": "`USB AUDIO` / `PC CH1/2`",
+   "Path": "MENU, MENU, JOG right x11, ENTER, JOG right x8, JOG left x2, ENTER",
+   "Set here": "via a value list: where the computer's channels 1/2 go (channels 1/2 or 23/24)",
+   "Tag": "documented; code"
+  },
+  "initialize": {
+   "ID": "S111",
+   "State": "`initialize`",
+   "Menu path": "",
+   "You see": "`INITIALIZE` / `Restore factory setup` / `Are you sure ?`; `NO` … `YES`",
+   "Path": "MENU, MENU, JOG right x11, ENTER, JOG right x8, JOG left, ENTER",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "format.method": {
+   "ID": "S112",
+   "State": "`format.method`",
+   "Menu path": "",
+   "You see": "`MEDIA FORMAT`: `QUICK`, `ERASE`",
+   "Path": "MENU, MENU, JOG right x11, ENTER, JOG right x8, ENTER",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "format.ask": {
+   "ID": "S113",
+   "State": "`format.ask`",
+   "Menu path": "",
+   "You see": "`QUICK` or `ERASE` / `All data erased` / `Are you sure ?`; `NO` … `YES`",
+   "Path": "MENU, MENU, JOG right x11, ENTER, JOG right x8, ENTER, ENTER",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "setup.language": {
+   "ID": "S114",
+   "State": "`setup.language`",
+   "Menu path": "",
+   "You see": "`LANGUAGE`: a list",
+   "Path": "power-on: nothing held",
+   "Set here": "the display language",
+   "Tag": "code"
+  },
+  "setup.date-time": {
+   "ID": "S115",
+   "State": "`setup.date-time`",
+   "Menu path": "",
+   "You see": "`DATE/TIME` before the start-up screen",
+   "Path": "power-on: nothing held",
+   "Set here": "date and time",
+   "Tag": "documented; code"
+  },
+  "card-dialog.system-file": {
+   "ID": "S116",
+   "State": "`card-dialog.system-file`",
+   "Menu path": "",
+   "You see": "box `No sys file` / `Make sys file` / `Are you sure ?`, or `Invalid sys file`; every key but ENTER is ignored; also when such a card is put in",
+   "Path": "power-on: nothing held",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "card-dialog.format": {
+   "ID": "S117",
+   "State": "`card-dialog.format`",
+   "Menu path": "",
+   "You see": "box `MBR error` / `Init card`, or `Format error` / `Are you sure ?`; every key but ENTER is ignored; also when such a card is put in. `Invalid card` and `Card protected`, with `Change card`, ignore ENTER too",
+   "Path": "power-on: nothing held",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "test.main": {
+   "ID": "S118",
+   "State": "`test.main`",
+   "Menu path": "",
+   "You see": "`TEST MODE`: `KEY [ ]`, `ENC`, `LED`, `CARD`, `DDR`",
+   "Path": "power-on: REC 1+REC 2",
+   "Set here": "",
+   "Tag": "code; measured 15 Dec 2026"
+  },
+  "test.menu": {
+   "ID": "S119",
+   "State": "`test.menu`",
+   "Menu path": "",
+   "You see": "`TEST MENU`: AUDIO1, AUDIO2, VOLUME, CARD, USB, LCD, RTC, ROM, SWITCH, BG, VERSION, MIDI",
+   "Path": "power-on: REC 1+REC 2, MENU",
+   "Set here": "",
+   "Tag": "code"
+  },
+  "test.running": {
+   "ID": "S120",
+   "State": "`test.running`",
+   "Menu path": "",
+   "You see": "one test's own page",
+   "Path": "power-on: REC 1+REC 2, MENU, ENTER",
+   "Set here": "",
+   "Tag": "code"
+  },
+  "firmware-update": {
+   "ID": "S121",
+   "State": "`firmware-update`",
+   "Menu path": "",
+   "You see": "`PROGRAM UPDATE`; `No Update File` if the card's `UTILITY` folder has none",
+   "Path": "power-on: STOP+◀◀",
+   "Set here": "",
+   "Tag": "code"
+  },
+  "firmware-downgrade": {
+   "ID": "S122",
+   "State": "`firmware-downgrade`",
+   "Menu path": "",
+   "You see": "`PROGRAM UPDATE`, the same page as `firmware-update`",
+   "Path": "power-on: STOP+REC+◀◀",
+   "Set here": "",
+   "Tag": "code"
+  },
+  "boot-mode": {
+   "ID": "S123",
+   "State": "`boot-mode`",
+   "Menu path": "",
+   "You see": "not known. The combinations stand in the table of power-on keys, but nothing in V1.01 was found to ask for them, so there they probably do nothing",
+   "Path": "power-on: PLAY+MENU",
+   "Set here": "",
+   "Tag": "code; inferred"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: nothing held",
+   "to": "meter",
+   "when": "normally",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: nothing held",
+   "to": "daw.marker",
+   "when": "if it was switched off in DAW control mode",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: nothing held",
+   "to": "daw.track",
+   "when": "the same, if that page was shown last",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: nothing held",
+   "to": "setup.language",
+   "when": "no language stored yet",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: nothing held",
+   "to": "setup.date-time",
+   "when": "first start, or the clock has lost its time",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: nothing held",
+   "to": "card-dialog.system-file",
+   "when": "the card has no system file, or a bad one",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: nothing held",
+   "to": "card-dialog.format",
+   "when": "the card can't be read",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: REC 1+REC 2",
+   "to": "test.main",
+   "when": "track REC buttons 1 and 2, no other key",
+   "remote": "none",
+   "tag": "code; measured 15 Dec 2026"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: STOP+◀◀",
+   "to": "firmware-update",
+   "when": "",
+   "remote": "none",
+   "tag": "code; documented for the Model 24"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: STOP+REC+◀◀",
+   "to": "firmware-downgrade",
+   "when": "",
+   "remote": "none",
+   "tag": "code; reported for the Model 12"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: PLAY+MENU",
+   "to": "boot-mode",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "card-dialog.system-file"
+   ],
+   "do": "ENTER",
+   "to": "meter",
+   "when": "writes a system file to the card. For a card put in while the unit is on: Home, or the Meter if that was showing",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "card-dialog.format"
+   ],
+   "do": "ENTER",
+   "to": "meter",
+   "when": "**formats the card**; then as M12",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "setup.language"
+   ],
+   "do": "ENTER",
+   "to": "meter",
+   "when": "takes the highlighted language; the start-up goes on",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "code; inferred (the next screen)"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "setup.date-time"
+   ],
+   "do": "F4",
+   "to": "meter",
+   "when": "start-up goes on. On V1.01 F1 or MENU do the same, keeping the date shown; **on V1.00 F1 can lock the keys** (H11)",
+   "remote": "`1C 04 1D 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M16",
+   "from": [
+    "meter"
+   ],
+   "do": "MENU",
+   "to": "home",
+   "when": "not recording",
+   "remote": "`1C 04 01 00 00 00 00 00`",
+   "tag": "documented; code; measured 15 Dec 2026"
+  },
+  {
+   "id": "M17",
+   "from": [
+    "meter"
+   ],
+   "do": "MENU",
+   "to": "back",
+   "when": "while recording: the recording screen",
+   "remote": "`1C 04 01 00 00 00 00 00`",
+   "tag": "code"
+  },
+  {
+   "id": "M18",
+   "from": [
+    "meter"
+   ],
+   "do": "F1",
+   "to": "same",
+   "when": "next of the four sources, going round",
+   "remote": "`1C 04 1A 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M19",
+   "from": [
+    "meter"
+   ],
+   "do": "F2",
+   "to": "same",
+   "when": "channels 1–8",
+   "remote": "`1C 04 1B 00 00 00 00 00`",
+   "tag": "documented; code; measured 15 Dec 2026"
+  },
+  {
+   "id": "M20",
+   "from": [
+    "meter"
+   ],
+   "do": "F3",
+   "to": "same",
+   "when": "channels 9–16",
+   "remote": "`1C 04 1C 00 00 00 00 00`",
+   "tag": "documented; code; measured 15 Dec 2026"
+  },
+  {
+   "id": "M21",
+   "from": [
+    "meter"
+   ],
+   "do": "F4",
+   "to": "same",
+   "when": "channels 17–24",
+   "remote": "`1C 04 1D 00 00 00 00 00`",
+   "tag": "documented; code; measured 15 Dec 2026"
+  },
+  {
+   "id": "M22",
+   "from": [
+    "meter"
+   ],
+   "do": "REC",
+   "to": "same",
+   "when": "starts recording if a track is armed; the Meter stays",
+   "remote": "`1C 04 0A 00 00 00 00 00`",
+   "tag": "code"
+  },
+  {
+   "id": "M23",
+   "from": [
+    "home"
+   ],
+   "do": "MENU",
+   "to": "menu.*",
+   "when": "also while playing; opens on the item last used",
+   "remote": "`1C 04 01 00 00 00 00 00`",
+   "tag": "documented; code; measured 15 Dec 2026"
+  },
+  {
+   "id": "M24",
+   "from": [
+    "home"
+   ],
+   "do": "F1",
+   "to": "meter",
+   "when": "SHIFT off",
+   "remote": "`1C 04 1A 00 00 00 00 00`",
+   "tag": "documented; code; measured 15 Dec 2026"
+  },
+  {
+   "id": "M25",
+   "from": [
+    "home"
+   ],
+   "do": "F2",
+   "to": "same",
+   "when": "repeat: off, play once, loop; nothing while auto punch is on",
+   "remote": "`1C 04 1B 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M26",
+   "from": [
+    "home"
+   ],
+   "do": "F3",
+   "to": "undo",
+   "when": "only when the label `UNDO` or `REDO` shows",
+   "remote": "`1C 04 1C 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M27",
+   "from": [
+    "home"
+   ],
+   "do": "F3",
+   "to": "message",
+   "when": "`UNDO not available`",
+   "remote": "`1C 04 1C 00 00 00 00 00`",
+   "tag": "code"
+  },
+  {
+   "id": "M28",
+   "from": [
+    "home"
+   ],
+   "do": "F4",
+   "to": "same",
+   "when": "playing: adds a mark",
+   "remote": "`1C 04 1D 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M29",
+   "from": [
+    "home"
+   ],
+   "do": "F4",
+   "to": "mark-clear",
+   "when": "stopped or paused exactly on a mark",
+   "remote": "`1C 04 1D 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M30",
+   "from": [
+    "home"
+   ],
+   "do": "ENTER",
+   "to": "home-locate",
+   "when": "stopped, with a song loaded",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M31",
+   "from": [
+    "home"
+   ],
+   "do": "JOG right",
+   "to": "same",
+   "when": "moves the position on",
+   "remote": "`1C 04 0C 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M32",
+   "from": [
+    "home"
+   ],
+   "do": "JOG left",
+   "to": "same",
+   "when": "moves the position back",
+   "remote": "`1C 04 0B 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M33",
+   "from": [
+    "home",
+    "meter"
+   ],
+   "do": "SHIFT+F3",
+   "to": "solo-monitor",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M34",
+   "from": [
+    "home",
+    "meter"
+   ],
+   "do": "SHIFT+F4",
+   "to": "phones.*",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M35",
+   "from": [
+    "home"
+   ],
+   "do": "SHIFT+F1",
+   "to": "home-new",
+   "when": "SHIFT can be latched: then F1 alone does this",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M36",
+   "from": [
+    "home"
+   ],
+   "do": "SHIFT+F2",
+   "to": "same",
+   "when": "arms or disarms all tracks",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M37",
+   "from": [
+    "home",
+    "meter"
+   ],
+   "do": "SHIFT+REC n",
+   "to": "solo-monitor",
+   "when": "puts track n in solo",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M38",
+   "from": [
+    "home"
+   ],
+   "do": "REC",
+   "to": "recording",
+   "when": "a track is armed and the song and card can be written",
+   "remote": "`1C 04 0A 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M39",
+   "from": [
+    "home",
+    "meter"
+   ],
+   "do": "REC",
+   "to": "message",
+   "when": "refused: `No Armed Track`, `Song is not loaded`, `Song protected` and others",
+   "remote": "`1C 04 0A 00 00 00 00 00`",
+   "tag": "documented; code; measured 15 Dec 2026"
+  },
+  {
+   "id": "M40",
+   "from": [
+    "home-locate"
+   ],
+   "do": "ENTER",
+   "to": "same",
+   "when": "next field",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M41",
+   "from": [
+    "home-locate"
+   ],
+   "do": "ENTER",
+   "to": "home",
+   "when": "after the last field",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M42",
+   "from": [
+    "home-locate"
+   ],
+   "do": "MENU",
+   "to": "home",
+   "when": "drops it",
+   "remote": "`1C 04 01 00 00 00 00 00`",
+   "tag": "code"
+  },
+  {
+   "id": "M43",
+   "from": [
+    "undo"
+   ],
+   "do": "F4",
+   "to": "home",
+   "when": "does it; the same button then offers the reverse",
+   "remote": "`1C 04 1D 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M44",
+   "from": [
+    "undo"
+   ],
+   "do": "F1",
+   "to": "home",
+   "when": "no",
+   "remote": "`1C 04 1A 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M45",
+   "from": [
+    "undo"
+   ],
+   "do": "MENU",
+   "to": "menu.*",
+   "when": "closes the box without undoing, and opens the MENU list",
+   "remote": "`1C 04 01 00 00 00 00 00`",
+   "tag": "code"
+  },
+  {
+   "id": "M46",
+   "from": [
+    "mark-clear"
+   ],
+   "do": "F4",
+   "to": "home",
+   "when": "clears the mark",
+   "remote": "`1C 04 1D 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M47",
+   "from": [
+    "mark-clear"
+   ],
+   "do": "F1",
+   "to": "home",
+   "when": "no; MENU and ENTER do nothing here",
+   "remote": "`1C 04 1A 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M48",
+   "from": [
+    "recording"
+   ],
+   "do": "F1",
+   "to": "meter",
+   "when": "recording goes on",
+   "remote": "`1C 04 1A 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M49",
+   "from": [
+    "recording"
+   ],
+   "do": "F4",
+   "to": "same",
+   "when": "adds a mark",
+   "remote": "`1C 04 1D 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M50",
+   "from": [
+    "recording"
+   ],
+   "do": "STOP",
+   "to": "home",
+   "when": "ends the recording",
+   "remote": "`1C 04 07 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M51",
+   "from": [
+    "recording"
+   ],
+   "do": "SHIFT+F3",
+   "to": "solo-monitor",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M52",
+   "from": [
+    "recording"
+   ],
+   "do": "SHIFT+F4",
+   "to": "phones.*",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M53",
+   "from": [
+    "message"
+   ],
+   "do": "ENTER",
+   "to": "back",
+   "when": "some messages also go by themselves",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code; measured 15 Dec 2026"
+  },
+  {
+   "id": "M54",
+   "from": [
+    "menu.*",
+    "song-actions.*",
+    "click.*",
+    "mtr.*",
+    "track-edit.*",
+    "phones.*",
+    "input-output.*",
+    "system.*",
+    "information.*"
+   ],
+   "do": "JOG right",
+   "to": "next",
+   "when": "a list stops at its ends",
+   "remote": "`1C 04 0C 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M55",
+   "from": [
+    "menu.*",
+    "song-actions.*",
+    "click.*",
+    "mtr.*",
+    "track-edit.*",
+    "phones.*",
+    "input-output.*",
+    "system.*",
+    "information.*"
+   ],
+   "do": "JOG left",
+   "to": "prev",
+   "when": "a list stops at its ends",
+   "remote": "`1C 04 0B 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M56",
+   "from": [
+    "menu.*"
+   ],
+   "do": "JOG left x11",
+   "to": "menu.song",
+   "when": "from whatever item it opened on",
+   "remote": "`1C 04 0B 00 00 00 00 00`",
+   "tag": "code"
+  },
+  {
+   "id": "M57",
+   "from": [
+    "menu.*"
+   ],
+   "do": "JOG right x11",
+   "to": "menu.system",
+   "when": "from whatever item it opened on",
+   "remote": "`1C 04 0C 00 00 00 00 00`",
+   "tag": "code"
+  },
+  {
+   "id": "M58",
+   "from": [
+    "click.*"
+   ],
+   "do": "JOG left x2",
+   "to": "click.setting",
+   "when": "from whatever item it opened on",
+   "remote": "`1C 04 0B 00 00 00 00 00`",
+   "tag": "code"
+  },
+  {
+   "id": "M59",
+   "from": [
+    "click.*"
+   ],
+   "do": "JOG right x2",
+   "to": "click.count-in",
+   "when": "from whatever item it opened on",
+   "remote": "`1C 04 0C 00 00 00 00 00`",
+   "tag": "code"
+  },
+  {
+   "id": "M60",
+   "from": [
+    "mtr.*"
+   ],
+   "do": "JOG left x2",
+   "to": "mtr.track-edit",
+   "when": "from whatever item it opened on",
+   "remote": "`1C 04 0B 00 00 00 00 00`",
+   "tag": "code"
+  },
+  {
+   "id": "M61",
+   "from": [
+    "mtr.*"
+   ],
+   "do": "JOG right x2",
+   "to": "mtr.pre-roll",
+   "when": "from whatever item it opened on",
+   "remote": "`1C 04 0C 00 00 00 00 00`",
+   "tag": "code"
+  },
+  {
+   "id": "M62",
+   "from": [
+    "input-output.*"
+   ],
+   "do": "JOG left x2",
+   "to": "input-output.input-phase",
+   "when": "from whatever item it opened on",
+   "remote": "`1C 04 0B 00 00 00 00 00`",
+   "tag": "code"
+  },
+  {
+   "id": "M63",
+   "from": [
+    "input-output.*"
+   ],
+   "do": "JOG right x2",
+   "to": "input-output.output-pad",
+   "when": "from whatever item it opened on",
+   "remote": "`1C 04 0C 00 00 00 00 00`",
+   "tag": "code"
+  },
+  {
+   "id": "M64",
+   "from": [
+    "track-edit.*"
+   ],
+   "do": "JOG left x3",
+   "to": "track-edit.track-clear",
+   "when": "from whatever item it opened on",
+   "remote": "`1C 04 0B 00 00 00 00 00`",
+   "tag": "code"
+  },
+  {
+   "id": "M65",
+   "from": [
+    "track-edit.*"
+   ],
+   "do": "JOG right x3",
+   "to": "track-edit.normalize",
+   "when": "from whatever item it opened on",
+   "remote": "`1C 04 0C 00 00 00 00 00`",
+   "tag": "code"
+  },
+  {
+   "id": "M66",
+   "from": [
+    "phones.*"
+   ],
+   "do": "JOG left x3",
+   "to": "phones.mix-mode",
+   "when": "from whatever item it opened on",
+   "remote": "`1C 04 0B 00 00 00 00 00`",
+   "tag": "code"
+  },
+  {
+   "id": "M67",
+   "from": [
+    "phones.*"
+   ],
+   "do": "JOG right x3",
+   "to": "phones.solo-monitor",
+   "when": "from whatever item it opened on",
+   "remote": "`1C 04 0C 00 00 00 00 00`",
+   "tag": "code"
+  },
+  {
+   "id": "M68",
+   "from": [
+    "system.*"
+   ],
+   "do": "JOG left x8",
+   "to": "system.information",
+   "when": "from whatever item it opened on",
+   "remote": "`1C 04 0B 00 00 00 00 00`",
+   "tag": "code"
+  },
+  {
+   "id": "M69",
+   "from": [
+    "system.*"
+   ],
+   "do": "JOG right x8",
+   "to": "system.media-format",
+   "when": "from whatever item it opened on",
+   "remote": "`1C 04 0C 00 00 00 00 00`",
+   "tag": "code"
+  },
+  {
+   "id": "M70",
+   "from": [
+    "menu.song"
+   ],
+   "do": "ENTER",
+   "to": "song.list",
+   "when": "",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M71",
+   "from": [
+    "menu.click"
+   ],
+   "do": "ENTER",
+   "to": "click.*",
+   "when": "opens on the item last used",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M72",
+   "from": [
+    "menu.mtr"
+   ],
+   "do": "ENTER",
+   "to": "mtr.*",
+   "when": "opens on the item last used",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M73",
+   "from": [
+    "menu.midi"
+   ],
+   "do": "ENTER",
+   "to": "midi",
+   "when": "",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M74",
+   "from": [
+    "menu.auto-monitor"
+   ],
+   "do": "ENTER",
+   "to": "auto-monitor",
+   "when": "",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M75",
+   "from": [
+    "menu.phones-monitor"
+   ],
+   "do": "ENTER",
+   "to": "phones.*",
+   "when": "opens on the item last used",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M76",
+   "from": [
+    "menu.input-output"
+   ],
+   "do": "ENTER",
+   "to": "input-output.*",
+   "when": "opens on the item last used",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M77",
+   "from": [
+    "menu.stereo-mix-export"
+   ],
+   "do": "ENTER",
+   "to": "mix-export.ask",
+   "when": "a song is loaded; otherwise a message",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M78",
+   "from": [
+    "menu.sd-play"
+   ],
+   "do": "ENTER",
+   "to": "sd-play.files",
+   "when": "first time since power-on: message `Plays on 23/24 channel`",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M79",
+   "from": [
+    "menu.storage"
+   ],
+   "do": "ENTER",
+   "to": "storage.ask",
+   "when": "",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M80",
+   "from": [
+    "menu.daw-controller"
+   ],
+   "do": "ENTER",
+   "to": "daw.modes",
+   "when": "",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M81",
+   "from": [
+    "menu.system"
+   ],
+   "do": "ENTER",
+   "to": "system.*",
+   "when": "opens on the item last used",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M82",
+   "from": [
+    "menu.*"
+   ],
+   "do": "F1",
+   "to": "home",
+   "when": "",
+   "remote": "`1C 04 1A 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M83",
+   "from": [
+    "menu.*"
+   ],
+   "do": "MENU",
+   "to": "home",
+   "when": "",
+   "remote": "`1C 04 01 00 00 00 00 00`",
+   "tag": "code"
+  },
+  {
+   "id": "M84",
+   "from": [
+    "song.list",
+    "click.*",
+    "mtr.*",
+    "midi",
+    "auto-monitor",
+    "input-output.*",
+    "mix-export.ask",
+    "mix-export.overwrite",
+    "sd-play.files",
+    "storage.ask",
+    "daw.modes",
+    "system.*"
+   ],
+   "do": "F1",
+   "to": "menu.*",
+   "when": "",
+   "remote": "`1C 04 1A 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M85",
+   "from": [
+    "click.*",
+    "click-setting",
+    "click-out",
+    "metronome",
+    "metronome-tempo",
+    "tempo",
+    "mtr.*",
+    "track-edit.*",
+    "track-clear.*",
+    "track-swap",
+    "normalize",
+    "auto-punch",
+    "pre-roll",
+    "midi",
+    "auto-monitor",
+    "input-output.*",
+    "input-phase",
+    "gain-boost",
+    "output-pad",
+    "mix-export.ask",
+    "mix-export.overwrite",
+    "storage.ask",
+    "daw.modes",
+    "daw.ask",
+    "system.*",
+    "information.*",
+    "manuals",
+    "song-name",
+    "song-name-edit",
+    "display",
+    "initialize",
+    "format.method",
+    "format.ask"
+   ],
+   "do": "MENU",
+   "to": "menu.*",
+   "when": "straight there, whatever the depth",
+   "remote": "`1C 04 01 00 00 00 00 00`",
+   "tag": "code"
+  },
+  {
+   "id": "M252",
+   "from": [
+    "usb-audio"
+   ],
+   "do": "MENU",
+   "to": "system.*",
+   "when": "one step back, as F1",
+   "remote": "`1C 04 01 00 00 00 00 00`",
+   "tag": "code"
+  },
+  {
+   "id": "M86",
+   "from": [
+    "song.list",
+    "song-actions.*",
+    "song.information",
+    "song.clear-marks",
+    "song.delete",
+    "song.protect",
+    "song.unprotect"
+   ],
+   "do": "MENU",
+   "to": "home",
+   "when": "the SONG pages go to Home, not to the menu",
+   "remote": "`1C 04 01 00 00 00 00 00`",
+   "tag": "code"
+  },
+  {
+   "id": "M87",
+   "from": [
+    "sd-play.files",
+    "sd-play.playing",
+    "import.files",
+    "import.bit-depth",
+    "import.target",
+    "storage.connected",
+    "daw.exit",
+    "message",
+    "mark-clear",
+    "recording"
+   ],
+   "do": "MENU",
+   "to": "same",
+   "when": "**MENU does nothing here**",
+   "remote": "`1C 04 01 00 00 00 00 00`",
+   "tag": "code"
+  },
+  {
+   "id": "M88",
+   "from": [
+    "value-list.*"
+   ],
+   "do": "ENTER",
+   "to": "back",
+   "when": "stores the highlighted value",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M89",
+   "from": [
+    "value-list.*"
+   ],
+   "do": "F1",
+   "to": "back",
+   "when": "leaves the old value, **but not for** METRONOME `SOUND` and `ACCENT`, CLICK OUT volume, INPUT GAIN BOOST and OUTPUT PAD: there the dial changes the value at once, and neither F1 nor MENU brings the old one back",
+   "remote": "`1C 04 1A 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M90",
+   "from": [
+    "value-list.menu"
+   ],
+   "do": "MENU",
+   "to": "menu.*",
+   "when": "",
+   "remote": "`1C 04 01 00 00 00 00 00`",
+   "tag": "code"
+  },
+  {
+   "id": "M91",
+   "from": [
+    "value-list.monitor"
+   ],
+   "do": "MENU",
+   "to": "phones.*",
+   "when": "from `STEREO MONITOR` it goes back to that list",
+   "remote": "`1C 04 01 00 00 00 00 00`",
+   "tag": "code"
+  },
+  {
+   "id": "M92",
+   "from": [
+    "value-list.footsw"
+   ],
+   "do": "MENU",
+   "to": "system.*",
+   "when": "",
+   "remote": "`1C 04 01 00 00 00 00 00`",
+   "tag": "code"
+  },
+  {
+   "id": "M93",
+   "from": [
+    "auto-monitor"
+   ],
+   "do": "ENTER",
+   "to": "menu.*",
+   "when": "stores the highlighted value",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M94",
+   "from": [
+    "song.list"
+   ],
+   "do": "ENTER",
+   "to": "song-actions.load",
+   "when": "on a song",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M95",
+   "from": [
+    "song.list"
+   ],
+   "do": "F2",
+   "to": "same",
+   "when": "show dates",
+   "remote": "`1C 04 1B 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M96",
+   "from": [
+    "song.list"
+   ],
+   "do": "F3",
+   "to": "same",
+   "when": "show sizes",
+   "remote": "`1C 04 1C 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M97",
+   "from": [
+    "song.list"
+   ],
+   "do": "F4",
+   "to": "song.new",
+   "when": "fewer than 100 songs, card writable",
+   "remote": "`1C 04 1D 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M98",
+   "from": [
+    "song-actions.*"
+   ],
+   "do": "F1",
+   "to": "song.list",
+   "when": "",
+   "remote": "`1C 04 1A 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M99",
+   "from": [
+    "song-actions.load"
+   ],
+   "do": "ENTER",
+   "to": "song.list",
+   "when": "loads the song (or saves the current one); the undo step is lost",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M100",
+   "from": [
+    "song-actions.information"
+   ],
+   "do": "ENTER",
+   "to": "song.information",
+   "when": "",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M101",
+   "from": [
+    "song-actions.clr-all-marks"
+   ],
+   "do": "ENTER",
+   "to": "song.clear-marks",
+   "when": "",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M102",
+   "from": [
+    "song-actions.delete"
+   ],
+   "do": "ENTER",
+   "to": "song.delete",
+   "when": "not for the current song",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M103",
+   "from": [
+    "song-actions.protect"
+   ],
+   "do": "ENTER",
+   "to": "song.protect",
+   "when": "",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M104",
+   "from": [
+    "song-actions.unprotect"
+   ],
+   "do": "ENTER",
+   "to": "song.unprotect",
+   "when": "",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M105",
+   "from": [
+    "song-actions.rename"
+   ],
+   "do": "ENTER",
+   "to": "song.rename",
+   "when": "",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M106",
+   "from": [
+    "song.information",
+    "song.clear-marks",
+    "song.delete",
+    "song.protect",
+    "song.unprotect",
+    "song.rename"
+   ],
+   "do": "F1",
+   "to": "song.list",
+   "when": "",
+   "remote": "`1C 04 1A 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M107",
+   "from": [
+    "song.rename"
+   ],
+   "do": "MENU",
+   "to": "song.list",
+   "when": "cancels",
+   "remote": "`1C 04 01 00 00 00 00 00`",
+   "tag": "code"
+  },
+  {
+   "id": "M108",
+   "from": [
+    "song.clear-marks"
+   ],
+   "do": "F4",
+   "to": "song.list",
+   "when": "clears all marks",
+   "remote": "`1C 04 1D 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M109",
+   "from": [
+    "song.delete"
+   ],
+   "do": "F4",
+   "to": "song.list",
+   "when": "deletes the song",
+   "remote": "`1C 04 1D 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M110",
+   "from": [
+    "song.protect",
+    "song.unprotect"
+   ],
+   "do": "F4",
+   "to": "song.list",
+   "when": "does it",
+   "remote": "`1C 04 1D 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M111",
+   "from": [
+    "song.rename"
+   ],
+   "do": "F4",
+   "to": "song.list",
+   "when": "stores the name",
+   "remote": "`1C 04 1D 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M112",
+   "from": [
+    "song.new"
+   ],
+   "do": "F1",
+   "to": "song.list",
+   "when": "the current song is loaded again",
+   "remote": "`1C 04 1A 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M113",
+   "from": [
+    "home-new"
+   ],
+   "do": "F1",
+   "to": "home",
+   "when": "",
+   "remote": "`1C 04 1A 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M114",
+   "from": [
+    "home-new"
+   ],
+   "do": "MENU",
+   "to": "home",
+   "when": "",
+   "remote": "`1C 04 01 00 00 00 00 00`",
+   "tag": "code"
+  },
+  {
+   "id": "M115",
+   "from": [
+    "home-new"
+   ],
+   "do": "F2",
+   "to": "home-new-name",
+   "when": "",
+   "remote": "`1C 04 1B 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M116",
+   "from": [
+    "home-new"
+   ],
+   "do": "F4",
+   "to": "home",
+   "when": "creates and loads the song",
+   "remote": "`1C 04 1D 00 00 00 00 00`",
+   "tag": "code"
+  },
+  {
+   "id": "M117",
+   "from": [
+    "home-new-name"
+   ],
+   "do": "F1",
+   "to": "home-new",
+   "when": "",
+   "remote": "`1C 04 1A 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M118",
+   "from": [
+    "home-new-name"
+   ],
+   "do": "MENU",
+   "to": "home-new",
+   "when": "",
+   "remote": "`1C 04 01 00 00 00 00 00`",
+   "tag": "code"
+  },
+  {
+   "id": "M119",
+   "from": [
+    "home-new-name"
+   ],
+   "do": "F4",
+   "to": "home-new",
+   "when": "stores the name",
+   "remote": "`1C 04 1D 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M120",
+   "from": [
+    "song.new"
+   ],
+   "do": "MENU",
+   "to": "song.list",
+   "when": "the same as F1",
+   "remote": "`1C 04 01 00 00 00 00 00`",
+   "tag": "code"
+  },
+  {
+   "id": "M121",
+   "from": [
+    "song.new"
+   ],
+   "do": "F2",
+   "to": "song.new-name",
+   "when": "",
+   "remote": "`1C 04 1B 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M122",
+   "from": [
+    "song.new"
+   ],
+   "do": "F4",
+   "to": "song.list",
+   "when": "creates and loads the song",
+   "remote": "`1C 04 1D 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M123",
+   "from": [
+    "song.new-name"
+   ],
+   "do": "F1",
+   "to": "song.new",
+   "when": "",
+   "remote": "`1C 04 1A 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M124",
+   "from": [
+    "song.new-name"
+   ],
+   "do": "MENU",
+   "to": "song.new",
+   "when": "",
+   "remote": "`1C 04 01 00 00 00 00 00`",
+   "tag": "code"
+  },
+  {
+   "id": "M125",
+   "from": [
+    "song.new-name"
+   ],
+   "do": "F4",
+   "to": "song.new",
+   "when": "stores the name",
+   "remote": "`1C 04 1D 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M126",
+   "from": [
+    "song.new-name",
+    "home-new-name",
+    "song.rename",
+    "word-edit"
+   ],
+   "do": "ENTER",
+   "to": "same",
+   "when": "next character",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M127",
+   "from": [
+    "song.new-name",
+    "home-new-name",
+    "song.rename",
+    "word-edit",
+    "date-time"
+   ],
+   "do": "F2",
+   "to": "same",
+   "when": "cursor left",
+   "remote": "`1C 04 1B 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M128",
+   "from": [
+    "song.new-name",
+    "home-new-name",
+    "song.rename",
+    "word-edit",
+    "date-time"
+   ],
+   "do": "F3",
+   "to": "same",
+   "when": "cursor right",
+   "remote": "`1C 04 1C 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M129",
+   "from": [
+    "click.setting"
+   ],
+   "do": "ENTER",
+   "to": "click-setting",
+   "when": "",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M130",
+   "from": [
+    "click.metronome"
+   ],
+   "do": "ENTER",
+   "to": "metronome",
+   "when": "",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M131",
+   "from": [
+    "click.count-in"
+   ],
+   "do": "ENTER",
+   "to": "value-list.menu",
+   "when": "",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M132",
+   "from": [
+    "click-setting",
+    "metronome",
+    "metronome-tempo"
+   ],
+   "do": "F1",
+   "to": "click.*",
+   "when": "",
+   "remote": "`1C 04 1A 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M133",
+   "from": [
+    "click-setting"
+   ],
+   "do": "ENTER",
+   "to": "click-out",
+   "when": "",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M134",
+   "from": [
+    "click-out"
+   ],
+   "do": "F1",
+   "to": "click-setting",
+   "when": "",
+   "remote": "`1C 04 1A 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M135",
+   "from": [
+    "click-out"
+   ],
+   "do": "ENTER",
+   "to": "value-list.menu",
+   "when": "`MODE` opens only when stopped; nothing opens when the song or card is protected",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M136",
+   "from": [
+    "metronome"
+   ],
+   "do": "JOG right",
+   "to": "metronome-tempo",
+   "when": "the second item; the list opens on the first",
+   "remote": "`1C 04 0C 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M137",
+   "from": [
+    "metronome-tempo"
+   ],
+   "do": "ENTER",
+   "to": "tempo",
+   "when": "only when stopped",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M138",
+   "from": [
+    "metronome"
+   ],
+   "do": "ENTER",
+   "to": "value-list.menu",
+   "when": "cursor on any other item; `SIGNATURE` only when stopped",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M139",
+   "from": [
+    "tempo"
+   ],
+   "do": "F1",
+   "to": "metronome",
+   "when": "the new tempo stays",
+   "remote": "`1C 04 1A 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M140",
+   "from": [
+    "tempo"
+   ],
+   "do": "ENTER",
+   "to": "metronome",
+   "when": "",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M141",
+   "from": [
+    "tempo"
+   ],
+   "do": "F4",
+   "to": "same",
+   "when": "click on or off",
+   "remote": "`1C 04 1D 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M142",
+   "from": [
+    "mtr.track-edit"
+   ],
+   "do": "ENTER",
+   "to": "track-edit.*",
+   "when": "a song is loaded and neither it nor the card is protected; otherwise a message",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M143",
+   "from": [
+    "mtr.auto-punch"
+   ],
+   "do": "ENTER",
+   "to": "auto-punch",
+   "when": "",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M144",
+   "from": [
+    "mtr.pre-roll"
+   ],
+   "do": "ENTER",
+   "to": "pre-roll",
+   "when": "",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M145",
+   "from": [
+    "track-edit.*"
+   ],
+   "do": "F1",
+   "to": "mtr.*",
+   "when": "",
+   "remote": "`1C 04 1A 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M146",
+   "from": [
+    "auto-punch",
+    "pre-roll"
+   ],
+   "do": "F1",
+   "to": "mtr.*",
+   "when": "",
+   "remote": "`1C 04 1A 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M147",
+   "from": [
+    "pre-roll"
+   ],
+   "do": "ENTER",
+   "to": "mtr.*",
+   "when": "",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "code"
+  },
+  {
+   "id": "M148",
+   "from": [
+    "auto-punch"
+   ],
+   "do": "ENTER",
+   "to": "same",
+   "when": "sets the point marked `*` to the present position",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M149",
+   "from": [
+    "auto-punch"
+   ],
+   "do": "F2",
+   "to": "same",
+   "when": "clears that point",
+   "remote": "`1C 04 1B 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M150",
+   "from": [
+    "auto-punch"
+   ],
+   "do": "F3",
+   "to": "same",
+   "when": "picks IN or OUT",
+   "remote": "`1C 04 1C 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M151",
+   "from": [
+    "auto-punch"
+   ],
+   "do": "F4",
+   "to": "same",
+   "when": "auto punch on or off",
+   "remote": "`1C 04 1D 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M152",
+   "from": [
+    "auto-punch"
+   ],
+   "do": "PLAY",
+   "to": "same",
+   "when": "plays or pauses",
+   "remote": "`1C 04 06 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M153",
+   "from": [
+    "track-edit.track-clear"
+   ],
+   "do": "ENTER",
+   "to": "track-clear.pick",
+   "when": "",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M154",
+   "from": [
+    "track-edit.import"
+   ],
+   "do": "ENTER",
+   "to": "import.files",
+   "when": "",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M155",
+   "from": [
+    "track-edit.track-swap"
+   ],
+   "do": "ENTER",
+   "to": "track-swap",
+   "when": "",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M156",
+   "from": [
+    "track-edit.normalize"
+   ],
+   "do": "ENTER",
+   "to": "normalize",
+   "when": "",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M157",
+   "from": [
+    "track-clear.pick",
+    "import.files",
+    "track-swap",
+    "normalize"
+   ],
+   "do": "F1",
+   "to": "track-edit.*",
+   "when": "",
+   "remote": "`1C 04 1A 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M158",
+   "from": [
+    "track-clear.pick"
+   ],
+   "do": "ENTER",
+   "to": "track-clear.ask",
+   "when": "",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M159",
+   "from": [
+    "track-clear.pick"
+   ],
+   "do": "F2",
+   "to": "track-clear.ask-all",
+   "when": "",
+   "remote": "`1C 04 1B 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M160",
+   "from": [
+    "track-clear.ask",
+    "track-clear.ask-all"
+   ],
+   "do": "F1",
+   "to": "track-clear.pick",
+   "when": "",
+   "remote": "`1C 04 1A 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M161",
+   "from": [
+    "track-clear.ask"
+   ],
+   "do": "F4",
+   "to": "track-clear.pick",
+   "when": "**clears** the track, or the pair",
+   "remote": "`1C 04 1D 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M162",
+   "from": [
+    "track-clear.ask-all"
+   ],
+   "do": "F4",
+   "to": "track-clear.pick",
+   "when": "clears all 24",
+   "remote": "`1C 04 1D 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M163",
+   "from": [
+    "import.files"
+   ],
+   "do": "ENTER",
+   "to": "same",
+   "when": "on a folder: opens it",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M164",
+   "from": [
+    "import.files"
+   ],
+   "do": "F2",
+   "to": "same",
+   "when": "up one folder",
+   "remote": "`1C 04 1B 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M165",
+   "from": [
+    "import.files"
+   ],
+   "do": "ENTER",
+   "to": "import.target",
+   "when": "on a file with the song's bit depth",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "code"
+  },
+  {
+   "id": "M166",
+   "from": [
+    "import.files"
+   ],
+   "do": "F4",
+   "to": "import.target",
+   "when": "same bit depth as the song",
+   "remote": "`1C 04 1D 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M167",
+   "from": [
+    "import.files"
+   ],
+   "do": "F4",
+   "to": "import.bit-depth",
+   "when": "another bit depth",
+   "remote": "`1C 04 1D 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M168",
+   "from": [
+    "import.bit-depth"
+   ],
+   "do": "F4",
+   "to": "import.target",
+   "when": "",
+   "remote": "`1C 04 1D 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M169",
+   "from": [
+    "import.bit-depth"
+   ],
+   "do": "F1",
+   "to": "import.files",
+   "when": "",
+   "remote": "`1C 04 1A 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M170",
+   "from": [
+    "import.target"
+   ],
+   "do": "F1",
+   "to": "import.files",
+   "when": "",
+   "remote": "`1C 04 1A 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M171",
+   "from": [
+    "import.target"
+   ],
+   "do": "F4",
+   "to": "import.files",
+   "when": "imports; `STOP` on F1 meanwhile, and what was copied stays",
+   "remote": "`1C 04 1D 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M172",
+   "from": [
+    "track-swap",
+    "normalize"
+   ],
+   "do": "ENTER",
+   "to": "same",
+   "when": "other field",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M173",
+   "from": [
+    "track-swap"
+   ],
+   "do": "F4",
+   "to": "same",
+   "when": "swaps the tracks",
+   "remote": "`1C 04 1D 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M174",
+   "from": [
+    "normalize"
+   ],
+   "do": "F4",
+   "to": "same",
+   "when": "normalises; `STOP` on F1 meanwhile",
+   "remote": "`1C 04 1D 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M175",
+   "from": [
+    "midi",
+    "input-phase",
+    "gain-boost",
+    "output-pad",
+    "usb-audio"
+   ],
+   "do": "ENTER",
+   "to": "value-list.menu",
+   "when": "",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M176",
+   "from": [
+    "stereo-monitor",
+    "phones.mix-mode",
+    "phones.mix-level-pad"
+   ],
+   "do": "ENTER",
+   "to": "value-list.monitor",
+   "when": "",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M177",
+   "from": [
+    "footsw.settings"
+   ],
+   "do": "ENTER",
+   "to": "value-list.footsw",
+   "when": "",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M178",
+   "from": [
+    "song-name"
+   ],
+   "do": "ENTER",
+   "to": "value-list.menu",
+   "when": "cursor on `TYPE`",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M179",
+   "from": [
+    "phones.*"
+   ],
+   "do": "F1",
+   "to": "back",
+   "when": "closes PHONES/MONITOR: to where it was opened",
+   "remote": "`1C 04 1A 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M180",
+   "from": [
+    "phones.*"
+   ],
+   "do": "MENU",
+   "to": "back",
+   "when": "the same as F1",
+   "remote": "`1C 04 01 00 00 00 00 00`",
+   "tag": "code"
+  },
+  {
+   "id": "M181",
+   "from": [
+    "phones.stereo-monitor"
+   ],
+   "do": "ENTER",
+   "to": "stereo-monitor",
+   "when": "",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M182",
+   "from": [
+    "phones.solo-monitor"
+   ],
+   "do": "ENTER",
+   "to": "solo-monitor",
+   "when": "",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M183",
+   "from": [
+    "stereo-monitor"
+   ],
+   "do": "F1",
+   "to": "phones.*",
+   "when": "",
+   "remote": "`1C 04 1A 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M184",
+   "from": [
+    "stereo-monitor"
+   ],
+   "do": "MENU",
+   "to": "phones.*",
+   "when": "",
+   "remote": "`1C 04 01 00 00 00 00 00`",
+   "tag": "code"
+  },
+  {
+   "id": "M185",
+   "from": [
+    "solo-monitor"
+   ],
+   "do": "F1",
+   "to": "back",
+   "when": "",
+   "remote": "`1C 04 1A 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M186",
+   "from": [
+    "solo-monitor"
+   ],
+   "do": "MENU",
+   "to": "back",
+   "when": "the same as F1",
+   "remote": "`1C 04 01 00 00 00 00 00`",
+   "tag": "code"
+  },
+  {
+   "id": "M187",
+   "from": [
+    "solo-monitor"
+   ],
+   "do": "REC n",
+   "to": "same",
+   "when": "adds or removes track n",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M188",
+   "from": [
+    "input-output.input-phase"
+   ],
+   "do": "ENTER",
+   "to": "input-phase",
+   "when": "",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M189",
+   "from": [
+    "input-output.gain-boost"
+   ],
+   "do": "ENTER",
+   "to": "gain-boost",
+   "when": "",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M190",
+   "from": [
+    "input-output.output-pad"
+   ],
+   "do": "ENTER",
+   "to": "output-pad",
+   "when": "",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M191",
+   "from": [
+    "input-phase",
+    "gain-boost",
+    "output-pad"
+   ],
+   "do": "F1",
+   "to": "input-output.*",
+   "when": "",
+   "remote": "`1C 04 1A 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M192",
+   "from": [
+    "mix-export.ask"
+   ],
+   "do": "F4",
+   "to": "mix-export.working",
+   "when": "the file is new",
+   "remote": "`1C 04 1D 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M193",
+   "from": [
+    "mix-export.ask"
+   ],
+   "do": "F4",
+   "to": "mix-export.overwrite",
+   "when": "the file exists",
+   "remote": "`1C 04 1D 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M194",
+   "from": [
+    "mix-export.overwrite"
+   ],
+   "do": "F3",
+   "to": "mix-export.working",
+   "when": "deletes the old file",
+   "remote": "`1C 04 1C 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M195",
+   "from": [
+    "mix-export.working"
+   ],
+   "do": "F1",
+   "to": "mix-export.ask",
+   "when": "a part file stays",
+   "remote": "`1C 04 1A 00 00 00 00 00`",
+   "tag": "documented; code (the next screen)"
+  },
+  {
+   "id": "M196",
+   "from": [
+    "sd-play.files"
+   ],
+   "do": "ENTER",
+   "to": "same",
+   "when": "on a folder: opens it",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M197",
+   "from": [
+    "sd-play.files"
+   ],
+   "do": "F2",
+   "to": "same",
+   "when": "up one folder",
+   "remote": "`1C 04 1B 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M198",
+   "from": [
+    "sd-play.files"
+   ],
+   "do": "F4",
+   "to": "sd-play.playing",
+   "when": "on a file",
+   "remote": "`1C 04 1D 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M199",
+   "from": [
+    "sd-play.files"
+   ],
+   "do": "PLAY",
+   "to": "sd-play.playing",
+   "when": "on a file",
+   "remote": "`1C 04 06 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M200",
+   "from": [
+    "sd-play.files"
+   ],
+   "do": "ENTER",
+   "to": "sd-play.playing",
+   "when": "on a file",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "code"
+  },
+  {
+   "id": "M201",
+   "from": [
+    "sd-play.playing"
+   ],
+   "do": "F1",
+   "to": "sd-play.files",
+   "when": "",
+   "remote": "`1C 04 1A 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M202",
+   "from": [
+    "sd-play.playing"
+   ],
+   "do": "F2",
+   "to": "same",
+   "when": "repeat: off, file, folder",
+   "remote": "`1C 04 1B 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M203",
+   "from": [
+    "sd-play.playing"
+   ],
+   "do": "F3",
+   "to": "same",
+   "when": "start of file, then the previous file",
+   "remote": "`1C 04 1C 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M204",
+   "from": [
+    "sd-play.playing"
+   ],
+   "do": "F4",
+   "to": "same",
+   "when": "next file",
+   "remote": "`1C 04 1D 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M205",
+   "from": [
+    "storage.ask"
+   ],
+   "do": "F4",
+   "to": "storage.connected",
+   "when": "the card is handed to the computer",
+   "remote": "`1C 04 1D 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M206",
+   "from": [
+    "storage.connected"
+   ],
+   "do": "F1",
+   "to": "home",
+   "when": "unmount it on the computer first",
+   "remote": "`1C 04 1A 00 00 00 00 00`",
+   "tag": "code; documented (two pages of the manual name different screens)"
+  },
+  {
+   "id": "M207",
+   "from": [
+    "daw.modes"
+   ],
+   "do": "ENTER",
+   "to": "daw.ask",
+   "when": "",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M208",
+   "from": [
+    "daw.ask"
+   ],
+   "do": "F1",
+   "to": "daw.modes",
+   "when": "",
+   "remote": "`1C 04 1A 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M209",
+   "from": [
+    "daw.ask"
+   ],
+   "do": "F4",
+   "to": "daw.marker",
+   "when": "if that page was shown last; the first time after power-on a message lies over it until ENTER; acts when F4 is let go",
+   "remote": "none: the key press alone isn't enough, see \"Remote navigation\"",
+   "tag": "documented; code (the release)"
+  },
+  {
+   "id": "M210",
+   "from": [
+    "daw.ask"
+   ],
+   "do": "F4",
+   "to": "daw.track",
+   "when": "if that page was shown last",
+   "remote": "none: the key press alone isn't enough, see \"Remote navigation\"",
+   "tag": "documented; code (the release)"
+  },
+  {
+   "id": "M211",
+   "from": [
+    "daw.marker"
+   ],
+   "do": "MENU",
+   "to": "daw.track",
+   "when": "",
+   "remote": "`1C 04 01 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M212",
+   "from": [
+    "daw.track"
+   ],
+   "do": "MENU",
+   "to": "daw.marker",
+   "when": "",
+   "remote": "`1C 04 01 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M213",
+   "from": [
+    "daw.marker",
+    "daw.track"
+   ],
+   "do": "F1",
+   "to": "daw.exit",
+   "when": "",
+   "remote": "`1C 04 1A 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M214",
+   "from": [
+    "daw.exit"
+   ],
+   "do": "F1",
+   "to": "daw.marker",
+   "when": "back to the page it came from",
+   "remote": "`1C 04 1A 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M215",
+   "from": [
+    "daw.exit"
+   ],
+   "do": "F1",
+   "to": "daw.track",
+   "when": "the same",
+   "remote": "`1C 04 1A 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M216",
+   "from": [
+    "daw.exit"
+   ],
+   "do": "F4",
+   "to": "daw.modes",
+   "when": "ends DAW control mode",
+   "remote": "`1C 04 1D 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M217",
+   "from": [
+    "daw.marker"
+   ],
+   "do": "F2",
+   "to": "same",
+   "when": "sets a marker in the DAW",
+   "remote": "none: by the code a remote press stays in the unit and isn't sent to the DAW",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M218",
+   "from": [
+    "daw.track"
+   ],
+   "do": "F2",
+   "to": "same",
+   "when": "the DAW's repeat",
+   "remote": "none: by the code a remote press stays in the unit and isn't sent to the DAW",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M219",
+   "from": [
+    "daw.marker"
+   ],
+   "do": "F3",
+   "to": "same",
+   "when": "previous marker",
+   "remote": "none: by the code a remote press stays in the unit and isn't sent to the DAW",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M220",
+   "from": [
+    "daw.marker"
+   ],
+   "do": "F4",
+   "to": "same",
+   "when": "next marker",
+   "remote": "none: by the code a remote press stays in the unit and isn't sent to the DAW",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M221",
+   "from": [
+    "daw.track"
+   ],
+   "do": "F3",
+   "to": "same",
+   "when": "previous track",
+   "remote": "none: by the code a remote press stays in the unit and isn't sent to the DAW",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M222",
+   "from": [
+    "daw.track"
+   ],
+   "do": "F4",
+   "to": "same",
+   "when": "next track",
+   "remote": "none: by the code a remote press stays in the unit and isn't sent to the DAW",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M223",
+   "from": [
+    "system.information"
+   ],
+   "do": "ENTER",
+   "to": "information.card",
+   "when": "",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M224",
+   "from": [
+    "system.manuals"
+   ],
+   "do": "ENTER",
+   "to": "manuals",
+   "when": "",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M225",
+   "from": [
+    "system.date-time"
+   ],
+   "do": "ENTER",
+   "to": "date-time",
+   "when": "",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M226",
+   "from": [
+    "system.song-name"
+   ],
+   "do": "ENTER",
+   "to": "song-name",
+   "when": "",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M227",
+   "from": [
+    "system.display"
+   ],
+   "do": "ENTER",
+   "to": "display",
+   "when": "",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M228",
+   "from": [
+    "system.footsw"
+   ],
+   "do": "ENTER",
+   "to": "footsw.pick",
+   "when": "",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M229",
+   "from": [
+    "system.usb-audio"
+   ],
+   "do": "ENTER",
+   "to": "usb-audio",
+   "when": "",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M230",
+   "from": [
+    "system.initialize"
+   ],
+   "do": "ENTER",
+   "to": "initialize",
+   "when": "",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M231",
+   "from": [
+    "system.media-format"
+   ],
+   "do": "ENTER",
+   "to": "format.method",
+   "when": "a card is in and not protected",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M232",
+   "from": [
+    "information.*",
+    "manuals",
+    "date-time",
+    "song-name",
+    "song-name-edit",
+    "display",
+    "footsw.pick",
+    "usb-audio",
+    "initialize",
+    "format.method"
+   ],
+   "do": "F1",
+   "to": "system.*",
+   "when": "",
+   "remote": "`1C 04 1A 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M233",
+   "from": [
+    "date-time",
+    "footsw.pick",
+    "footsw.settings"
+   ],
+   "do": "MENU",
+   "to": "system.*",
+   "when": "",
+   "remote": "`1C 04 01 00 00 00 00 00`",
+   "tag": "code"
+  },
+  {
+   "id": "M234",
+   "from": [
+    "system.*",
+    "song-name",
+    "song-name-edit",
+    "information.*",
+    "format.method"
+   ],
+   "do": "◀◀",
+   "to": "back",
+   "when": "acts as F1 does, with the button only",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M235",
+   "from": [
+    "date-time"
+   ],
+   "do": "ENTER",
+   "to": "same",
+   "when": "next field",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M236",
+   "from": [
+    "date-time"
+   ],
+   "do": "F4",
+   "to": "system.*",
+   "when": "sets the clock",
+   "remote": "`1C 04 1D 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M237",
+   "from": [
+    "song-name"
+   ],
+   "do": "JOG right",
+   "to": "song-name-edit",
+   "when": "when the type is WORD",
+   "remote": "`1C 04 0C 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M238",
+   "from": [
+    "song-name-edit"
+   ],
+   "do": "ENTER",
+   "to": "word-edit",
+   "when": "",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M239",
+   "from": [
+    "word-edit"
+   ],
+   "do": "F1",
+   "to": "song-name",
+   "when": "",
+   "remote": "`1C 04 1A 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M240",
+   "from": [
+    "word-edit"
+   ],
+   "do": "MENU",
+   "to": "song-name",
+   "when": "",
+   "remote": "`1C 04 01 00 00 00 00 00`",
+   "tag": "code"
+  },
+  {
+   "id": "M241",
+   "from": [
+    "word-edit"
+   ],
+   "do": "F4",
+   "to": "song-name",
+   "when": "stores the word",
+   "remote": "`1C 04 1D 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M242",
+   "from": [
+    "display"
+   ],
+   "do": "ENTER",
+   "to": "same",
+   "when": "other field",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M243",
+   "from": [
+    "footsw.pick"
+   ],
+   "do": "ENTER",
+   "to": "footsw.settings",
+   "when": "",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M244",
+   "from": [
+    "footsw.settings"
+   ],
+   "do": "F1",
+   "to": "footsw.pick",
+   "when": "",
+   "remote": "`1C 04 1A 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M245",
+   "from": [
+    "initialize"
+   ],
+   "do": "F4",
+   "to": "system.*",
+   "when": "resets every setting but the clock",
+   "remote": "`1C 04 1D 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M246",
+   "from": [
+    "format.method"
+   ],
+   "do": "ENTER",
+   "to": "format.ask",
+   "when": "",
+   "remote": "`1C 04 02 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M247",
+   "from": [
+    "format.ask"
+   ],
+   "do": "F1",
+   "to": "format.method",
+   "when": "",
+   "remote": "`1C 04 1A 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M248",
+   "from": [
+    "format.ask"
+   ],
+   "do": "F4",
+   "to": "system.*",
+   "when": "**formats the card**",
+   "remote": "`1C 04 1D 00 00 00 00 00`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M249",
+   "from": [
+    "test.main"
+   ],
+   "do": "MENU",
+   "to": "test.menu",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M250",
+   "from": [
+    "test.menu"
+   ],
+   "do": "MENU",
+   "to": "test.main",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M251",
+   "from": [
+    "test.menu"
+   ],
+   "do": "ENTER",
+   "to": "test.running",
+   "when": "runs the marked test",
+   "remote": "none",
+   "tag": "code"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "H1",
+   "Where": "`card-dialog.format`, M13",
+   "What happens": "**a plain ENTER formats the card.** The box appears at power-on or when a card can't be read; its wording differs between the manual and the code. Take the card out instead. No key says no",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "H2",
+   "Where": "M12",
+   "What happens": "ENTER here makes a new system file on the card; the code has the same box for a system file it finds invalid",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "H3",
+   "Where": "`format.ask`, M248",
+   "What happens": "F4 erases everything on the card. F1 while `ERASE` runs doesn't rescue it: the unit does a quick format instead, and the way home below starts with F1",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "H4",
+   "Where": "`initialize`, M245",
+   "What happens": "F4 puts every setting back to the factory's, without undo",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "H5",
+   "Where": "M109, M108, M194",
+   "What happens": "a deleted song, cleared marks and an overwritten export can't be brought back. The overwrite `YES` is on F3, not F4",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "H6",
+   "Where": "M162",
+   "What happens": "clears all 24 tracks; only the last clear can be undone, and not after loading or saving a song or switching off",
+   "Tag": "documented"
+  },
+  {
+   "ID": "H7",
+   "Where": "`test.running`, M251",
+   "What happens": "the ROM test writes the EEPROM and the CARD test can write the card",
+   "Tag": "code"
+  },
+  {
+   "ID": "H8",
+   "Where": "`firmware-update`, `firmware-downgrade`, M9, M10",
+   "What happens": "replace the firmware from a file on the card",
+   "Tag": "code; documented for the Model 24"
+  },
+  {
+   "ID": "H9",
+   "Where": "`boot-mode`, M11",
+   "What happens": "what these power-on combinations do is not known",
+   "Tag": "code"
+  },
+  {
+   "ID": "H10",
+   "Where": "the factory test mode as a whole",
+   "What happens": "no button leads out of it: switch the unit off. Looking at its two main pages is harmless",
+   "Tag": "code (no way out found); measured 15 Dec 2026 (entry)"
+  },
+  {
+   "ID": "H11",
+   "Where": "the DATE/TIME page at power-on, on **V1.00**",
+   "What happens": "leaving it with F1 (`EXIT`) without setting the date **can lock all the keys**, until the power is switched off. Set the date and press F4. Fixed in V1.01",
+   "Tag": "documented (release notes)"
+  },
+  {
+   "ID": "H12",
+   "Where": "the SHIFT light",
+   "What happens": "if it is on without your doing, F1 on Home opens the NEW page instead of the Meter; press SHIFT to clear it",
+   "Tag": "code; measured 15 Dec 2026 (the latch)"
+  },
+  {
+   "ID": "H13",
+   "Where": "switching off in the middle of recording, playing or writing",
+   "What happens": "recordings can be lost",
+   "Tag": "documented"
+  },
+  {
+   "ID": "H14",
+   "Where": "the USB control channel as a whole",
+   "What happens": "it has frozen a unit completely, and a MIDI Start went out just before: see below",
+   "Tag": "measured 14 Dec 2026"
+  },
+  {
+   "ID": "H15",
+   "Where": "One press without a question",
+   "What happens": "clears a mark (M46), a punch point (M149), a track or a pair of tracks (M161); swaps tracks (M173); normalises (M174); loads a song, which loses the undo step (M99). The route finder doesn't refuse these, since you are on their page by then",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "H16",
+   "Where": "Leaving METRONOME or CLICK OUT after a change, and AUTO PUNCH always",
+   "What happens": "the unit saves the song's settings to the card, and keys pressed meanwhile are lost",
+   "Tag": "code"
+  }
+ ],
+ "traps": [
+  {
+   "ID": "X1",
+   "Trap": "`setup.date-time`",
+   "Why": "on V1.00, F1 without setting the date can lock every key (H11)",
+   "Can a script get in": "it is there at power-on when the clock has lost its time",
+   "Way out": "power off and on, then set the date by hand",
+   "Tag": "documented (the lock-up)"
+  },
+  {
+   "ID": "X2",
+   "Trap": "The unit frozen",
+   "Why": "too many probe messages can hang it, and nothing answers",
+   "Can a script get in": "**yes**, a minute or two after the last good answer",
+   "Way out": "power cycle",
+   "Tag": "measured 14 Dec 2026"
+  },
+  {
+   "ID": "X3",
+   "Trap": "SHIFT latched",
+   "Why": "no message presses or clears SHIFT",
+   "Can a script get in": "no",
+   "Way out": "a hand on SHIFT",
+   "Tag": "code; measured 15 Dec 2026 (the latch)"
+  }
+ ]
+}

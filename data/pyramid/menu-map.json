@@ -1,0 +1,4322 @@
+{
+ "device": "pyramid",
+ "home": [
+  "live"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "DATA",
+   "What it does": "the menu encoder, turned (Squarp's guide calls it the data knob, the screen MENU ENCODER): moves a cursor or changes a value. Cursors stop at both ends",
+   "Remote": "none",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C2",
+   "Control": "CLICK",
+   "What it does": "the same encoder, pressed: chooses, or opens and closes a value. Held while turning, it gives the finer or second value (BPM decimals, length by steps, the output of a channel)",
+   "Remote": "none",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C3",
+   "Control": "LIVE",
+   "What it does": "LIVE mode, when **let go** and nothing else was pressed meanwhile. Held + DATA: the smartpad type",
+   "Remote": "none by itself; CC 66 and CC 70 also change to LIVE mode (N3)",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C4",
+   "Control": "STEP",
+   "What it does": "STEP mode, when let go after a short press. Held + DATA: the stepmode. Held + pad: the pattern",
+   "Remote": "none",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C5",
+   "Control": "TRACK",
+   "What it does": "TRACK mode, when let go after a short press. Held + pad: selects the track. Held + shortcut button: that quick setting",
+   "Remote": "none for the mode; CC 0 selects a track, and can close a page (N4)",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C6",
+   "Control": "SEQ",
+   "What it does": "SEQ mode, when let go after a short press. Held + pad: goes to that sequence at once",
+   "Remote": "none for the mode; CC 69 launches a sequence",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C7",
+   "Control": "2ND",
+   "What it does": "the second function of the next button. Pressing it alone closes SETTINGS, the track options' first page and SAVE/LOAD's first page",
+   "Remote": "none",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C8",
+   "Control": "FX",
+   "What it does": "the EFFECT MANAGER; on a deeper page, one level up. 2ND+FX: SETTINGS",
+   "Remote": "none",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C9",
+   "Control": "ASSIGN",
+   "What it does": "held while a control is moved: what that control does. Tapped in STEP mode: encoder step edit on or off",
+   "Remote": "none",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C10",
+   "Control": "DISP",
+   "What it does": "another view of the mode you are in, on and off",
+   "Remote": "none",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C11",
+   "Control": "BPM",
+   "What it does": "tapped: tempo. Held + DATA: tempo. **Pressed once: closes any page or view**, SAVE/LOAD too, but not the chain pages of SEQ mode",
+   "Remote": "none",
+   "Tag": "documented; code; emulated (what it closes)"
+  },
+  {
+   "ID": "C12",
+   "Control": "<",
+   "What it does": "octave, step page, bank or sequence page down, by mode",
+   "Remote": "none",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C13",
+   "Control": ">",
+   "What it does": "the same, up",
+   "Remote": "none",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C14",
+   "Control": "REC",
+   "What it does": "by mode: record, mono or poly edit, save mute states, loop a sequence",
+   "Remote": "CC 66, as in LIVE mode (N3)",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C15",
+   "Control": "PLAY",
+   "What it does": "play and pause, in every mode; PLAY PAD in SETTINGS changes it. Not while SAVE/LOAD is open",
+   "Remote": "`FB` or `FA` if START STOP is on, with their own meaning",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C16",
+   "Control": "STOP",
+   "What it does": "stops; again: to the start, and All Notes Off; a third time: All Sound Off and the tracks' program changes",
+   "Remote": "`FC`, if START STOP is on",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C17",
+   "Control": "SOLO, CHANNEL, ZOOM, LENGTH, TIME",
+   "What it does": "the five green shortcut buttons, named here by their TRACK use. The same buttons are the keypad's black keys (LIVE), velocity, note width and offset (STEP: ZOOM, LENGTH, TIME), and with 2ND COPY, PASTE, DELETE, UNDO and SAVE/LOAD",
+   "Remote": "CC 65 solos a track",
+   "Tag": "documented; code (which is which)"
+  },
+  {
+   "ID": "C18",
+   "Control": "pads 1–16",
+   "What it does": "by mode: keys and smartpads, steps, tracks, patterns, sequences",
+   "Remote": "track mutes: CC 1–64, or notes 36–99",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C19",
+   "Control": "ENC 1–5",
+   "What it does": "five assignable encoders, also pressed. They turn the parameters on an effect's page and PC, MSB and LSB on the track options",
+   "Remote": "none",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C20",
+   "Control": "touchpad",
+   "What it does": "X and Y, assignable; can play the smartpads",
+   "Remote": "none",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "live": {
+   "ID": "S1",
+   "State": "`live`",
+   "You see": "LIVE top left; the mode zone shows the smartpads",
+   "Path": "(home)",
+   "Set here": "pads and keypad play the current track. DATA: the smartpads' own value. `<` `>`: octave",
+   "Tag": "documented; code; measured, 17 Dec 2026"
+  },
+  "live-armed": {
+   "ID": "S2",
+   "State": "`live-armed`",
+   "You see": "as `live`, with REC lit",
+   "Path": "REC",
+   "Set here": "stopped: PLAY starts the countdown and then records; playing: records at once, notes as overdub, automation over what was there",
+   "Tag": "documented; code"
+  },
+  "live-view": {
+   "ID": "S3",
+   "State": "`live-view`",
+   "You see": "the chords, repeat speeds or custom pads behind the eight smartpads",
+   "Path": "DISP",
+   "Set here": "nothing new",
+   "Tag": "documented"
+  },
+  "step.note": {
+   "ID": "S4",
+   "State": "`step.note`",
+   "You see": "STEP; a note name, with velocity, width and offset",
+   "Path": "STEP+DATA left x4",
+   "Set here": "DATA: the note. pad: add or remove it. Hold a pad and turn ENC 1–5: that step's values",
+   "Tag": "documented; code; measured, 17 Dec 2026"
+  },
+  "step.chord": {
+   "ID": "S5",
+   "State": "`step.chord`",
+   "You see": "STEP; a chord degree and key",
+   "Path": "STEP+DATA left x4, STEP+DATA right",
+   "Set here": "DATA: the degree. pad: add or remove the chord",
+   "Tag": "documented; code (the order)"
+  },
+  "step.euclid": {
+   "ID": "S6",
+   "State": "`step.euclid`",
+   "You see": "STEP; steps and fills",
+   "Path": "STEP+DATA left x4, STEP+DATA right x2",
+   "Set here": "fills and steps with the shortcut buttons; 2ND+`<` or `>` rotates. **Replaces the NOTE and CHORD player of this track while it is chosen**, from the moment STEP is let go",
+   "Tag": "documented; code (the order)"
+  },
+  "step.effects": {
+   "ID": "S7",
+   "State": "`step.effects`",
+   "You see": "STEP; an effect and its parameter",
+   "Path": "STEP+DATA left x4, STEP+DATA right x3",
+   "Set here": "DATA: the parameter. pad: an automation point",
+   "Tag": "documented; code (the order)"
+  },
+  "step.cc": {
+   "ID": "S8",
+   "State": "`step.cc`",
+   "You see": "STEP; a CC number and name, also pitch bend, pressure, program change",
+   "Path": "STEP+DATA left x4, STEP+DATA right x4",
+   "Set here": "DATA: which message. pad: an automation point",
+   "Tag": "documented; code (the order)"
+  },
+  "step-view": {
+   "ID": "S9",
+   "State": "`step-view`",
+   "You see": "piano roll (NOTE, CHORD), circle (EUCLID) or the automation curve",
+   "Path": "STEP+DATA left x4, DISP",
+   "Set here": "the same as without it",
+   "Tag": "documented"
+  },
+  "track.mutes": {
+   "ID": "S10",
+   "State": "`track.mutes`",
+   "You see": "TRACK; lit pads are unmuted tracks of the bank",
+   "Path": "TRACK",
+   "Set here": "pad: mute or unmute, at the delay set by TRACKMUTE DELAY; 2ND+pad: at once. `<` `>`: bank A to D. An empty track can't be muted",
+   "Tag": "documented; code; measured, 17 Dec 2026"
+  },
+  "track.patterns": {
+   "ID": "S11",
+   "State": "`track.patterns`",
+   "You see": "TRACK; a 2 × 8 grid, PATTERN and 1-16 or 17-32. With PTRN off: `PRESS 2ND+TRACK TO ENABLE PATTERNS`",
+   "Path": "TRACK+DATA right",
+   "Set here": "pad: the pattern. `<` `>`: 1–16, 17–32",
+   "Tag": "documented; measured 5 Dec 2026 (the message)"
+  },
+  "track-view": {
+   "ID": "S12",
+   "State": "`track-view`",
+   "You see": "the progress of the bank's tracks",
+   "Path": "TRACK, DISP",
+   "Set here": "DATA: scrolls the banks. Pads flash when a track sends something",
+   "Tag": "documented"
+  },
+  "seq.perform": {
+   "ID": "S13",
+   "State": "`seq.perform`",
+   "You see": "SEQ; boxes PERFORM, PLAY and LOOP, the chosen one ticked; the chain along the bottom; cursor on PERFORM",
+   "Path": "SEQ, DATA left x4",
+   "Set here": "CLICK: the pads launch sequences (the start-up choice)",
+   "Tag": "documented; code; measured, 17 Dec 2026"
+  },
+  "seq.delay": {
+   "ID": "S14",
+   "State": "`seq.delay`",
+   "You see": "SEQ; boxes PERFORM, PLAY and LOOP, the chosen one ticked; the chain along the bottom; cursor on the value under PERFORM",
+   "Path": "SEQ, DATA left x4, DATA right",
+   "Set here": "when a launched sequence takes over",
+   "Tag": "documented; code"
+  },
+  "seq.play": {
+   "ID": "S15",
+   "State": "`seq.play`",
+   "You see": "SEQ; boxes PERFORM, PLAY and LOOP, the chosen one ticked; the chain along the bottom; cursor on PLAY",
+   "Path": "SEQ, DATA left x4, DATA right x2",
+   "Set here": "CLICK: play the chain once",
+   "Tag": "documented; code"
+  },
+  "seq.loop": {
+   "ID": "S16",
+   "State": "`seq.loop`",
+   "You see": "SEQ; boxes PERFORM, PLAY and LOOP, the chosen one ticked; the chain along the bottom; cursor on LOOP",
+   "Path": "SEQ, DATA left x4, DATA right x3",
+   "Set here": "CLICK: play the chain round and round",
+   "Tag": "documented; code"
+  },
+  "seq.chain-entry": {
+   "ID": "S17",
+   "State": "`seq.chain-entry`",
+   "You see": "SEQ; boxes PERFORM, PLAY and LOOP, the chosen one ticked; the chain along the bottom; cursor on an entry of the chain",
+   "Path": "SEQ, DATA left x4, DATA right x4",
+   "Set here": "only if the chain has one. One more turn for each further entry",
+   "Tag": "documented; code"
+  },
+  "seq-chain-add": {
+   "ID": "S18",
+   "State": "`seq-chain-add`",
+   "You see": "SEQ; boxes PERFORM, PLAY and LOOP, the chosen one ticked; the chain along the bottom; cursor on the last cell, `...`",
+   "Path": "SEQ, DATA right to the end",
+   "Set here": "with an empty chain, the only cell",
+   "Tag": "documented; code"
+  },
+  "seq-view": {
+   "ID": "S19",
+   "State": "`seq-view`",
+   "You see": "the tracks in use, by sequence",
+   "Path": "SEQ, DISP",
+   "Set here": "nothing",
+   "Tag": "documented"
+  },
+  "seq-delay": {
+   "ID": "S20",
+   "State": "`seq-delay`",
+   "You see": "the value under PERFORM highlighted",
+   "Path": "SEQ, DATA left x4, DATA right, CLICK",
+   "Set here": "INST, BEAT, 1 to 8 BAR, FULL",
+   "Tag": "documented; code"
+  },
+  "chain-new-number": {
+   "ID": "S21",
+   "State": "`chain-new-number`",
+   "You see": "SET SEQ NUMBER",
+   "Path": "SEQ, DATA right to the end, CLICK",
+   "Set here": "the sequence to add, 1–32",
+   "Tag": "documented; code"
+  },
+  "chain-new-length": {
+   "ID": "S22",
+   "State": "`chain-new-length`",
+   "You see": "SET SEQ LENGTH, and the sequence's full length in bars",
+   "Path": "SEQ, DATA right to the end, CLICK, CLICK",
+   "Set here": "1 to 64 bars, or 1/4, 2/4, 3/4 of one",
+   "Tag": "documented; code"
+  },
+  "chain-menu.move": {
+   "ID": "S23",
+   "State": "`chain-menu.move`",
+   "You see": "a list over the chain entry, MOVE... highlighted",
+   "Path": "SEQ, DATA left x4, DATA right x4, CLICK",
+   "Set here": "the chain needs an entry, and the cursor must be on it",
+   "Tag": "code; documented (that entries can be moved, deleted and changed)"
+  },
+  "chain-menu.delete": {
+   "ID": "S24",
+   "State": "`chain-menu.delete`",
+   "You see": "a list over the chain entry, DELETE... highlighted",
+   "Path": "SEQ, DATA left x4, DATA right x4, CLICK, DATA to page",
+   "Set here": "the chain needs an entry, and the cursor must be on it",
+   "Tag": "code; documented (that entries can be moved, deleted and changed)"
+  },
+  "chain-menu.number": {
+   "ID": "S25",
+   "State": "`chain-menu.number`",
+   "You see": "a list over the chain entry, SEQ NUMBER... highlighted",
+   "Path": "SEQ, DATA left x4, DATA right x4, CLICK, DATA to page",
+   "Set here": "the chain needs an entry, and the cursor must be on it",
+   "Tag": "code; documented (that entries can be moved, deleted and changed)"
+  },
+  "chain-menu.length": {
+   "ID": "S26",
+   "State": "`chain-menu.length`",
+   "You see": "a list over the chain entry, SEQ LENGTH... highlighted",
+   "Path": "SEQ, DATA left x4, DATA right x4, CLICK, DATA to page",
+   "Set here": "the chain needs an entry, and the cursor must be on it",
+   "Tag": "code; documented (that entries can be moved, deleted and changed)"
+  },
+  "chain-menu.exit": {
+   "ID": "S27",
+   "State": "`chain-menu.exit`",
+   "You see": "a list over the chain entry, EXIT... highlighted",
+   "Path": "SEQ, DATA left x4, DATA right x4, CLICK, DATA to page",
+   "Set here": "the chain needs an entry, and the cursor must be on it",
+   "Tag": "code; documented (that entries can be moved, deleted and changed)"
+  },
+  "chain-move": {
+   "ID": "S28",
+   "State": "`chain-move`",
+   "You see": "PLEASE SELECT A NEW POSITION FOR THE SEQ",
+   "Path": "SEQ, DATA left x4, DATA right x4, CLICK, CLICK",
+   "Set here": "DATA: moves the entry, at once",
+   "Tag": "code"
+  },
+  "chain-number": {
+   "ID": "S29",
+   "State": "`chain-number`",
+   "You see": "PLEASE SELECT A NEW SEQUENCE NUMBER",
+   "Path": "SEQ, DATA left x4, DATA right x4, CLICK, DATA to page, CLICK",
+   "Set here": "another sequence for this entry",
+   "Tag": "code"
+  },
+  "chain-length": {
+   "ID": "S30",
+   "State": "`chain-length`",
+   "You see": "PLEASE SELECT A NEW SEQUENCE LENGTH",
+   "Path": "SEQ, DATA left x4, DATA right x4, CLICK, DATA to page, CLICK",
+   "Set here": "another length for this entry",
+   "Tag": "code"
+  },
+  "quick.solo": {
+   "ID": "S31",
+   "State": "`quick.solo`",
+   "You see": "SOLO BANK A to D; only while held",
+   "Path": "TRACK+SOLO",
+   "Set here": "pad: solo that track; `<` `>`: bank",
+   "Tag": "documented; code"
+  },
+  "quick.channel": {
+   "ID": "S32",
+   "State": "`quick.channel`",
+   "You see": "the output (CV, MIDI A, MIDI B, USB, or the master transpose sign) and CHANNEL; only while held",
+   "Path": "TRACK+CHANNEL",
+   "Set here": "DATA: channel; CLICK held + DATA: output; ENC 1: CV, ENC 2: the MIDI A channel",
+   "Tag": "documented; code"
+  },
+  "quick.zoom": {
+   "ID": "S33",
+   "State": "`quick.zoom`",
+   "You see": "ZOOM and the number of steps; only while held",
+   "Path": "TRACK+ZOOM",
+   "Set here": "DATA, or pads 1–7: /4, /2, x1, x2, x4, x8, x16",
+   "Tag": "documented; code"
+  },
+  "quick.length": {
+   "ID": "S34",
+   "State": "`quick.length`",
+   "You see": "BARS and the number of steps; only while held",
+   "Path": "TRACK+LENGTH",
+   "Set here": "DATA, or pads 1–16: bars; CLICK held + DATA: by steps. In STEP mode `>` doubles the track and its notes, `<` halves it",
+   "Tag": "documented; code"
+  },
+  "quick.time": {
+   "ID": "S35",
+   "State": "`quick.time`",
+   "You see": "TIME SIG; only while held",
+   "Path": "TRACK+TIME",
+   "Set here": "DATA: the upper number; CLICK held + DATA: the lower",
+   "Tag": "documented; code"
+  },
+  "fx.slot-1": {
+   "ID": "S36",
+   "State": "`fx.slot-1`",
+   "You see": "EFFECT MANAGER: five boxes, the first highlighted",
+   "Path": "FX, DATA left x4",
+   "Set here": "always the quantizer",
+   "Tag": "documented; code; measured, 17 Dec 2026"
+  },
+  "fx.slot-2": {
+   "ID": "S37",
+   "State": "`fx.slot-2`",
+   "You see": "EFFECT MANAGER: five boxes, number 2 highlighted",
+   "Path": "FX, DATA left x4, DATA right",
+   "Set here": "empty, or one effect",
+   "Tag": "documented; code"
+  },
+  "fx.slot-3": {
+   "ID": "S38",
+   "State": "`fx.slot-3`",
+   "You see": "EFFECT MANAGER: five boxes, number 3 highlighted",
+   "Path": "FX, DATA left x4, DATA right x2",
+   "Set here": "empty, or one effect",
+   "Tag": "documented; code"
+  },
+  "fx.slot-4": {
+   "ID": "S39",
+   "State": "`fx.slot-4`",
+   "You see": "EFFECT MANAGER: five boxes, number 4 highlighted",
+   "Path": "FX, DATA left x4, DATA right x3",
+   "Set here": "empty, or one effect",
+   "Tag": "documented; code"
+  },
+  "fx.slot-5": {
+   "ID": "S40",
+   "State": "`fx.slot-5`",
+   "You see": "EFFECT MANAGER: five boxes, number 5 highlighted",
+   "Path": "FX, DATA left x4, DATA right x4",
+   "Set here": "empty, or one effect",
+   "Tag": "documented; code"
+  },
+  "fx-add": {
+   "ID": "S41",
+   "State": "`fx-add`",
+   "You see": "FX SELECTION, opened from an empty slot: one of the effects highlighted",
+   "Path": "FX, DATA left x4, DATA right, CLICK",
+   "Set here": "arpeggiator, harmonizer, swing, randomizer, delay, equalizer, scale, note2cc, bpm, chance, LFO (one row here for all)",
+   "Tag": "documented; code"
+  },
+  "fx-add-exit": {
+   "ID": "S42",
+   "State": "`fx-add-exit`",
+   "You see": "the same, the last line, EXIT...",
+   "Path": "FX, DATA left x4, DATA right, CLICK, DATA right to the end",
+   "Set here": "",
+   "Tag": "code"
+  },
+  "fx-list.edit": {
+   "ID": "S43",
+   "State": "`fx-list.edit`",
+   "You see": "FX SELECTION, opened from a slot that holds an effect: EDIT FX... highlighted",
+   "Path": "FX, DATA left x4, DATA right, CLICK",
+   "Set here": "",
+   "Tag": "code"
+  },
+  "fx-list.delete": {
+   "ID": "S44",
+   "State": "`fx-list.delete`",
+   "You see": "the same, DELETE FX highlighted",
+   "Path": "FX, DATA left x4, DATA right, CLICK, DATA to page",
+   "Set here": "",
+   "Tag": "code"
+  },
+  "fx-list.effects": {
+   "ID": "S45",
+   "State": "`fx-list.effects`",
+   "You see": "the same, one of the effects highlighted",
+   "Path": "FX, DATA left x4, DATA right, CLICK, DATA to page",
+   "Set here": "the same effects, to replace the one there",
+   "Tag": "code"
+  },
+  "fx-list-exit": {
+   "ID": "S46",
+   "State": "`fx-list-exit`",
+   "You see": "the same, the last line, EXIT...",
+   "Path": "FX, DATA left x4, DATA right, CLICK, DATA right to the end",
+   "Set here": "",
+   "Tag": "code"
+  },
+  "fx-edit": {
+   "ID": "S47",
+   "State": "`fx-edit`",
+   "You see": "the effect's name and EDIT, with two (BPM) to six parameters",
+   "Path": "FX, DATA left x4, CLICK",
+   "Set here": "ENC 1–5: the parameters. LFO has a sixth, OFFSET: DATA swaps it in; DATA does nothing on the other effects. An effect with ENABLE off is greyed",
+   "Tag": "documented; code; emulated (DATA)"
+  },
+  "assign.midi-cc": {
+   "ID": "S48",
+   "State": "`assign.midi-cc`",
+   "You see": "ASSIGN ENCODER 1 TO... (or the control you moved), MIDI CC highlighted",
+   "Path": "ASSIGN+ENC 1",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "assign.effect-param": {
+   "ID": "S49",
+   "State": "`assign.effect-param`",
+   "You see": "the same, EFFECT PARAM highlighted",
+   "Path": "ASSIGN+ENC 1, DATA to page",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "assign.effect-master": {
+   "ID": "S50",
+   "State": "`assign.effect-master`",
+   "You see": "the same, EFFECT MASTER highlighted",
+   "Path": "ASSIGN+ENC 1, DATA to page",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "assign.remove": {
+   "ID": "S51",
+   "State": "`assign.remove`",
+   "You see": "the same, REMOVE ASSIGN highlighted",
+   "Path": "ASSIGN+ENC 1, DATA to page",
+   "Set here": "listed only if the control has an assignment",
+   "Tag": "code"
+  },
+  "assign.cancel": {
+   "ID": "S52",
+   "State": "`assign.cancel`",
+   "You see": "the same, CANCEL... highlighted",
+   "Path": "ASSIGN+ENC 1, DATA to page",
+   "Set here": "the last line; one turn fewer if REMOVE ASSIGN isn't listed",
+   "Tag": "documented; code"
+  },
+  "assign-pad.midi-cc": {
+   "ID": "S53",
+   "State": "`assign-pad.midi-cc`",
+   "You see": "ASSIGN and the touchpad's axis, MIDI CC highlighted",
+   "Path": "ASSIGN+touchpad",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "assign-pad.effect-param": {
+   "ID": "S54",
+   "State": "`assign-pad.effect-param`",
+   "You see": "ASSIGN and the touchpad's axis, EFFECT PARAM highlighted",
+   "Path": "ASSIGN+touchpad, DATA to page",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "assign-pad.smartpads": {
+   "ID": "S55",
+   "State": "`assign-pad.smartpads`",
+   "You see": "ASSIGN and the touchpad's axis, SMARTPADS highlighted",
+   "Path": "ASSIGN+touchpad, DATA to page",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "assign-pad.remove": {
+   "ID": "S56",
+   "State": "`assign-pad.remove`",
+   "You see": "ASSIGN and the touchpad's axis, REMOVE ASSIGN highlighted",
+   "Path": "ASSIGN+touchpad, DATA to page",
+   "Set here": "listed only if the axis has an assignment",
+   "Tag": "code"
+  },
+  "assign-pad.cancel": {
+   "ID": "S57",
+   "State": "`assign-pad.cancel`",
+   "You see": "ASSIGN and the touchpad's axis, CANCEL... highlighted",
+   "Path": "ASSIGN+touchpad, DATA to page",
+   "Set here": "the last line; one turn fewer if REMOVE ASSIGN isn't listed",
+   "Tag": "documented; code"
+  },
+  "assign-cc": {
+   "ID": "S58",
+   "State": "`assign-cc`",
+   "You see": "SELECT A CC MESSAGE...",
+   "Path": "ASSIGN+ENC 1, CLICK",
+   "Set here": "CC 0–119, pitch bend, pressure, program change; 2ND+DATA is faster. Last line BACK...",
+   "Tag": "documented; code"
+  },
+  "assign-effect": {
+   "ID": "S60",
+   "State": "`assign-effect`",
+   "You see": "SELECT AN EFFECT..., the current track named on the left",
+   "Path": "ASSIGN+ENC 1, DATA to page, CLICK",
+   "Set here": "Last line BACK...",
+   "Tag": "documented; code; emulated"
+  },
+  "assign-param": {
+   "ID": "S61",
+   "State": "`assign-param`",
+   "You see": "SELECT A PARAMETER...",
+   "Path": "ASSIGN+ENC 1, DATA to page, CLICK, CLICK",
+   "Set here": "Last line BACK...",
+   "Tag": "documented; code; emulated"
+  },
+  "assign-master": {
+   "ID": "S62",
+   "State": "`assign-master`",
+   "You see": "SELECT AN EFFECT...",
+   "Path": "ASSIGN+ENC 1, DATA to page, CLICK",
+   "Set here": "quantizer, scale, scale key, chance, mute probability, swing, for all tracks at once. No BACK... line",
+   "Tag": "documented; code"
+  },
+  "assign-octave": {
+   "ID": "S63",
+   "State": "`assign-octave`",
+   "You see": "TOUCHPAD OCTAVE RANGE...",
+   "Path": "ASSIGN+touchpad, DATA to page, CLICK",
+   "Set here": "1 to 4 octaves",
+   "Tag": "documented; code"
+  },
+  "assign-y-axis": {
+   "ID": "S64",
+   "State": "`assign-y-axis`",
+   "You see": "Y AXIS ASSIGNATION...",
+   "Path": "ASSIGN+touchpad, DATA to page, CLICK, CLICK",
+   "Set here": "velocity, pressure, pitch, modulation",
+   "Tag": "documented; code"
+  },
+  "settings.midi-in": {
+   "ID": "S65",
+   "State": "`settings.midi-in`",
+   "You see": "GENERAL SETTINGS: six boxes, MIDI IN highlighted",
+   "Path": "2ND+FX, DATA left x5",
+   "Set here": "",
+   "Tag": "documented; code (the order); measured, 17 Dec 2026 (GENERAL SETTINGS reached)"
+  },
+  "settings.midi-out": {
+   "ID": "S66",
+   "State": "`settings.midi-out`",
+   "You see": "GENERAL SETTINGS: six boxes, MIDI OUT highlighted",
+   "Path": "2ND+FX, DATA left x5, DATA right",
+   "Set here": "",
+   "Tag": "documented; code (the order)"
+  },
+  "settings.cv-pedal": {
+   "ID": "S67",
+   "State": "`settings.cv-pedal`",
+   "You see": "GENERAL SETTINGS: six boxes, CV/PEDAL highlighted",
+   "Path": "2ND+FX, DATA left x5, DATA right x2",
+   "Set here": "",
+   "Tag": "documented; code (the order)"
+  },
+  "settings.misc": {
+   "ID": "S68",
+   "State": "`settings.misc`",
+   "You see": "GENERAL SETTINGS: six boxes, MISC highlighted",
+   "Path": "2ND+FX, DATA left x5, DATA right x3",
+   "Set here": "",
+   "Tag": "documented; code (the order)"
+  },
+  "settings.info": {
+   "ID": "S69",
+   "State": "`settings.info`",
+   "You see": "GENERAL SETTINGS: six boxes, INFO highlighted",
+   "Path": "2ND+FX, DATA left x5, DATA right x4",
+   "Set here": "",
+   "Tag": "documented; code (the order)"
+  },
+  "settings.save": {
+   "ID": "S70",
+   "State": "`settings.save`",
+   "You see": "GENERAL SETTINGS: six boxes, SAVE highlighted",
+   "Path": "2ND+FX, DATA left x5, DATA right x5",
+   "Set here": "",
+   "Tag": "documented; code (the order)"
+  },
+  "midi-in.pyramidi": {
+   "ID": "S71",
+   "State": "`midi-in.pyramidi`",
+   "You see": "MIDI IN SETTINGS: the first line, PYRAMIDI",
+   "Path": "2ND+FX, DATA left x5, CLICK",
+   "Set here": "channel 1–16, off: where remote control is listened for (N1)",
+   "Tag": "documented"
+  },
+  "midi-in.assign-note": {
+   "ID": "S72",
+   "State": "`midi-in.assign-note`",
+   "You see": "MIDI IN SETTINGS: ASSIGN NOTE TO",
+   "Path": "2ND+FX, DATA left x5, CLICK, DATA to page",
+   "Set here": "keypad, smartpad, smartpad white, master transpose, off: what received notes do",
+   "Tag": "documented; code"
+  },
+  "midi-in.transpose-note": {
+   "ID": "S73",
+   "State": "`midi-in.transpose-note`",
+   "You see": "MIDI IN SETTINGS: TRANSPOSE NOTE",
+   "Path": "2ND+FX, DATA left x5, CLICK, DATA to page",
+   "Set here": "C-1 to G9: the note for no transposition",
+   "Tag": "documented"
+  },
+  "midi-in.omni": {
+   "ID": "S74",
+   "State": "`midi-in.omni`",
+   "You see": "MIDI IN SETTINGS: OMNI MODE",
+   "Path": "2ND+FX, DATA left x5, CLICK, DATA to page",
+   "Set here": "multitrack off, bank A to D, or one channel only",
+   "Tag": "documented; code"
+  },
+  "midi-in.clock-sync": {
+   "ID": "S75",
+   "State": "`midi-in.clock-sync`",
+   "You see": "MIDI IN SETTINGS: CLOCK SYNC",
+   "Path": "2ND+FX, DATA left x5, CLICK, DATA to page",
+   "Set here": "--, ON",
+   "Tag": "documented; measured 29 Nov 2026 (ON follows a clock)"
+  },
+  "midi-in.start-stop": {
+   "ID": "S76",
+   "State": "`midi-in.start-stop`",
+   "You see": "MIDI IN SETTINGS: START/STOP",
+   "Path": "2ND+FX, DATA left x5, CLICK, DATA to page",
+   "Set here": "--, ON",
+   "Tag": "documented; measured 29 Nov 2026 (ON follows Start and Stop)"
+  },
+  "midi-in.usb-clock-sync": {
+   "ID": "S77",
+   "State": "`midi-in.usb-clock-sync`",
+   "You see": "MIDI IN SETTINGS: USB CLOCK SYNC",
+   "Path": "2ND+FX, DATA left x5, CLICK, DATA to page",
+   "Set here": "--, ON",
+   "Tag": "documented"
+  },
+  "midi-in.cc-messages": {
+   "ID": "S78",
+   "State": "`midi-in.cc-messages`",
+   "You see": "MIDI IN SETTINGS: CC MESSAGES",
+   "Path": "2ND+FX, DATA left x5, CLICK, DATA to page",
+   "Set here": "--, ON",
+   "Tag": "documented"
+  },
+  "midi-in.pitchbend": {
+   "ID": "S79",
+   "State": "`midi-in.pitchbend`",
+   "You see": "MIDI IN SETTINGS: PITCHBEND",
+   "Path": "2ND+FX, DATA left x5, CLICK, DATA to page",
+   "Set here": "--, ON",
+   "Tag": "documented"
+  },
+  "midi-in.pressure": {
+   "ID": "S80",
+   "State": "`midi-in.pressure`",
+   "You see": "MIDI IN SETTINGS: PRESSURE",
+   "Path": "2ND+FX, DATA left x5, CLICK, DATA to page",
+   "Set here": "--, ON",
+   "Tag": "documented"
+  },
+  "midi-in.prog-change": {
+   "ID": "S81",
+   "State": "`midi-in.prog-change`",
+   "You see": "MIDI IN SETTINGS: PROG CHANGE",
+   "Path": "2ND+FX, DATA left x5, CLICK, DATA to page",
+   "Set here": "--, ON",
+   "Tag": "documented"
+  },
+  "midi-in.transmit-sysex": {
+   "ID": "S82",
+   "State": "`midi-in.transmit-sysex`",
+   "You see": "MIDI IN SETTINGS: TRANSMIT SYSEX",
+   "Path": "2ND+FX, DATA left x5, CLICK, DATA to page",
+   "Set here": "off, MIDI A, MIDI B, MIDI AB",
+   "Tag": "documented"
+  },
+  "midi-in.midi-echo": {
+   "ID": "S83",
+   "State": "`midi-in.midi-echo`",
+   "You see": "MIDI IN SETTINGS: MIDI ECHO",
+   "Path": "2ND+FX, DATA left x5, CLICK, DATA to page",
+   "Set here": "allow echo, stop echo, auto MIDI A, auto MIDI B",
+   "Tag": "documented"
+  },
+  "midi-in.clock-timeout": {
+   "ID": "S84",
+   "State": "`midi-in.clock-timeout`",
+   "You see": "MIDI IN SETTINGS: CLOCK TIMEOUT",
+   "Path": "2ND+FX, DATA left x5, CLICK, DATA to page",
+   "Set here": "short (2 s), long (10 s)",
+   "Tag": "documented"
+  },
+  "midi-out.a-mode": {
+   "ID": "S85",
+   "State": "`midi-out.a-mode`",
+   "You see": "MIDI OUT SETTINGS: the first line, MIDI A MODE",
+   "Path": "2ND+FX, DATA left x5, DATA right, CLICK",
+   "Set here": "out, thru, out+thru, off, TURBO MIDI x2, x4, x5, x6.7",
+   "Tag": "documented"
+  },
+  "midi-out.a-sync": {
+   "ID": "S86",
+   "State": "`midi-out.a-sync`",
+   "You see": "MIDI OUT SETTINGS: MIDI A SYNC",
+   "Path": "2ND+FX, DATA left x5, DATA right, CLICK, DATA to page",
+   "Set here": "--, send",
+   "Tag": "documented"
+  },
+  "midi-out.a-start-stop": {
+   "ID": "S87",
+   "State": "`midi-out.a-start-stop`",
+   "You see": "MIDI OUT SETTINGS: MIDI A STRT/STOP",
+   "Path": "2ND+FX, DATA left x5, DATA right, CLICK, DATA to page",
+   "Set here": "--, send",
+   "Tag": "documented"
+  },
+  "midi-out.b-mode": {
+   "ID": "S88",
+   "State": "`midi-out.b-mode`",
+   "You see": "MIDI OUT SETTINGS: MIDI B MODE",
+   "Path": "2ND+FX, DATA left x5, DATA right, CLICK, DATA to page",
+   "Set here": "out, thru, out+thru, off",
+   "Tag": "documented"
+  },
+  "midi-out.b-sync": {
+   "ID": "S89",
+   "State": "`midi-out.b-sync`",
+   "You see": "MIDI OUT SETTINGS: MIDI B SYNC",
+   "Path": "2ND+FX, DATA left x5, DATA right, CLICK, DATA to page",
+   "Set here": "--, send",
+   "Tag": "documented"
+  },
+  "midi-out.b-start-stop": {
+   "ID": "S90",
+   "State": "`midi-out.b-start-stop`",
+   "You see": "MIDI OUT SETTINGS: MIDI B STRT/STOP",
+   "Path": "2ND+FX, DATA left x5, DATA right, CLICK, DATA to page",
+   "Set here": "--, send",
+   "Tag": "documented"
+  },
+  "midi-out.usb-sync": {
+   "ID": "S91",
+   "State": "`midi-out.usb-sync`",
+   "You see": "MIDI OUT SETTINGS: USB SYNC",
+   "Path": "2ND+FX, DATA left x5, DATA right, CLICK, DATA to page",
+   "Set here": "--, send",
+   "Tag": "documented"
+  },
+  "midi-out.usb-start-stop": {
+   "ID": "S92",
+   "State": "`midi-out.usb-start-stop`",
+   "You see": "MIDI OUT SETTINGS: USB STRT/STOP",
+   "Path": "2ND+FX, DATA left x5, DATA right, CLICK, DATA to page",
+   "Set here": "--, send",
+   "Tag": "documented"
+  },
+  "midi-out.sync-stop": {
+   "ID": "S93",
+   "State": "`midi-out.sync-stop`",
+   "You see": "MIDI OUT SETTINGS: SYNC STOP",
+   "Path": "2ND+FX, DATA left x5, DATA right, CLICK, DATA to page",
+   "Set here": "mute clock, send clock: while stopped",
+   "Tag": "documented; code"
+  },
+  "midi-out.sync-load": {
+   "ID": "S94",
+   "State": "`midi-out.sync-load`",
+   "You see": "MIDI OUT SETTINGS: SYNC LOAD",
+   "Path": "2ND+FX, DATA left x5, DATA right, CLICK, DATA to page",
+   "Set here": "mute clock, send clock: while a project loads",
+   "Tag": "documented; code"
+  },
+  "cv-pedal.cv-in-mode": {
+   "ID": "S95",
+   "State": "`cv-pedal.cv-in-mode`",
+   "You see": "CV/PEDAL SETTINGS: the first line, CV IN MODE",
+   "Path": "2ND+FX, DATA left x5, DATA right x2, CLICK",
+   "Set here": "off, CV/gate, mono assign, stereo assign, clock, clock+stop",
+   "Tag": "documented"
+  },
+  "cv-pedal.cv-in-note": {
+   "ID": "S96",
+   "State": "`cv-pedal.cv-in-note`",
+   "You see": "CV/PEDAL SETTINGS: CV IN 1V NOTE",
+   "Path": "2ND+FX, DATA left x5, DATA right x2, CLICK, DATA to page",
+   "Set here": "C0 to F3#; the v3.2 guide prints C1#",
+   "Tag": "documented; code; emulated (the range)"
+  },
+  "cv-pedal.cv-in-type": {
+   "ID": "S97",
+   "State": "`cv-pedal.cv-in-type`",
+   "You see": "CV/PEDAL SETTINGS: CV IN TYPE",
+   "Path": "2ND+FX, DATA left x5, DATA right x2, CLICK, DATA to page",
+   "Set here": "volt/octave, hertz/volt",
+   "Tag": "documented"
+  },
+  "cv-pedal.cv-in-fine": {
+   "ID": "S98",
+   "State": "`cv-pedal.cv-in-fine`",
+   "You see": "CV/PEDAL SETTINGS: CV IN FINE",
+   "Path": "2ND+FX, DATA left x5, DATA right x2, CLICK, DATA to page",
+   "Set here": "-100 to +100 mV",
+   "Tag": "documented"
+  },
+  "cv-pedal.follow-track": {
+   "ID": "S99",
+   "State": "`cv-pedal.follow-track`",
+   "You see": "CV/PEDAL SETTINGS: FOLLOW TRACK",
+   "Path": "2ND+FX, DATA left x5, DATA right x2, CLICK, DATA to page",
+   "Set here": "active track, TR01A to TR16A",
+   "Tag": "documented"
+  },
+  "cv-pedal.cv-out-note": {
+   "ID": "S100",
+   "State": "`cv-pedal.cv-out-note`",
+   "You see": "CV/PEDAL SETTINGS: CV OUT 1V NOTE",
+   "Path": "2ND+FX, DATA left x5, DATA right x2, CLICK, DATA to page",
+   "Set here": "C1 to F5#; the v3.2 guide prints C1#",
+   "Tag": "documented; code; emulated (the range)"
+  },
+  "cv-pedal.cv-out-type": {
+   "ID": "S101",
+   "State": "`cv-pedal.cv-out-type`",
+   "You see": "CV/PEDAL SETTINGS: CV OUT TYPE",
+   "Path": "2ND+FX, DATA left x5, DATA right x2, CLICK, DATA to page",
+   "Set here": "volt/octave, hertz/volt, 1.2, 0.32 or 0.5 V/octave",
+   "Tag": "documented"
+  },
+  "cv-pedal.cv-out-fine": {
+   "ID": "S102",
+   "State": "`cv-pedal.cv-out-fine`",
+   "You see": "CV/PEDAL SETTINGS: CV OUT FINE",
+   "Path": "2ND+FX, DATA left x5, DATA right x2, CLICK, DATA to page",
+   "Set here": "-100 to +100 mV",
+   "Tag": "documented"
+  },
+  "cv-pedal.gate-polarity": {
+   "ID": "S103",
+   "State": "`cv-pedal.gate-polarity`",
+   "You see": "CV/PEDAL SETTINGS: GATE POLARITY",
+   "Path": "2ND+FX, DATA left x5, DATA right x2, CLICK, DATA to page",
+   "Set here": "active 5V, active 0V",
+   "Tag": "documented"
+  },
+  "cv-pedal.env-out": {
+   "ID": "S104",
+   "State": "`cv-pedal.env-out`",
+   "You see": "CV/PEDAL SETTINGS: ASSIGN ENV OUT",
+   "Path": "2ND+FX, DATA left x5, DATA right x2, CLICK, DATA to page",
+   "Set here": "--, velocity, pitchbend, pressure, modulation, DIN sync, start, DIN sync/start, metronome",
+   "Tag": "documented"
+  },
+  "cv-pedal.din-sync": {
+   "ID": "S105",
+   "State": "`cv-pedal.din-sync`",
+   "You see": "CV/PEDAL SETTINGS: DIN SYNC",
+   "Path": "2ND+FX, DATA left x5, DATA right x2, CLICK, DATA to page",
+   "Set here": "--, sync 1, 2, 4, 8, 12, 16, 24, 48, 96",
+   "Tag": "documented"
+  },
+  "cv-pedal.send-din-sync": {
+   "ID": "S106",
+   "State": "`cv-pedal.send-din-sync`",
+   "You see": "CV/PEDAL SETTINGS: SEND DIN SYNC",
+   "Path": "2ND+FX, DATA left x5, DATA right x2, CLICK, DATA to page",
+   "Set here": "always, play only",
+   "Tag": "documented"
+  },
+  "cv-pedal.pedal-hot": {
+   "ID": "S107",
+   "State": "`cv-pedal.pedal-hot`",
+   "You see": "CV/PEDAL SETTINGS: PEDAL HOT",
+   "Path": "2ND+FX, DATA left x5, DATA right x2, CLICK, DATA to page",
+   "Set here": "rec, hard rec, play/pause, play/stop, previous or next track, previous or next seq, tap tempo, clock sync, freeze seq, undo/redo",
+   "Tag": "documented"
+  },
+  "cv-pedal.pedal-cold": {
+   "ID": "S108",
+   "State": "`cv-pedal.pedal-cold`",
+   "You see": "CV/PEDAL SETTINGS: PEDAL COLD",
+   "Path": "2ND+FX, DATA left x5, DATA right x2, CLICK, DATA to page",
+   "Set here": "the same list, for the second switch of a double pedal",
+   "Tag": "documented"
+  },
+  "cv-pedal.input-sync": {
+   "ID": "S109",
+   "State": "`cv-pedal.input-sync`",
+   "You see": "CV/PEDAL SETTINGS: INPUT SYNC",
+   "Path": "2ND+FX, DATA left x5, DATA right x2, CLICK, DATA to page",
+   "Set here": "1, 2, 4, 8, 12, 16, 24, 48 PPQN; 1–3 beat; 1–4 bar",
+   "Tag": "documented; code (12 PPQN)"
+  },
+  "misc.live-looper": {
+   "ID": "S110",
+   "State": "`misc.live-looper`",
+   "You see": "MISC SETTINGS: the first line, LIVE LOOPER",
+   "Path": "2ND+FX, DATA left x5, DATA right x3, CLICK",
+   "Set here": "--, beat, 1 to 8 bar: the second REC sets the track's length",
+   "Tag": "documented"
+  },
+  "misc.signature": {
+   "ID": "S111",
+   "State": "`misc.signature`",
+   "You see": "MISC SETTINGS: SIGNATURE",
+   "Path": "2ND+FX, DATA left x5, DATA right x3, CLICK, DATA to page",
+   "Set here": "polyrhythms, polymeters",
+   "Tag": "documented"
+  },
+  "misc.double-tap": {
+   "ID": "S112",
+   "State": "`misc.double-tap`",
+   "You see": "MISC SETTINGS: DOUBLE TAP MODE",
+   "Path": "2ND+FX, DATA left x5, DATA right x3, CLICK, DATA to page",
+   "Set here": "velocity, glide",
+   "Tag": "documented"
+  },
+  "misc.rec-countdown": {
+   "ID": "S113",
+   "State": "`misc.rec-countdown`",
+   "You see": "MISC SETTINGS: REC COUNTDOWN",
+   "Path": "2ND+FX, DATA left x5, DATA right x3, CLICK, DATA to page",
+   "Set here": "--, 1 to 4 bar",
+   "Tag": "documented"
+  },
+  "misc.metronome-ch": {
+   "ID": "S114",
+   "State": "`misc.metronome-ch`",
+   "You see": "MISC SETTINGS: METRONOME CH",
+   "Path": "2ND+FX, DATA left x5, DATA right x3, CLICK, DATA to page",
+   "Set here": "current track, or a channel of MIDI A, MIDI B or USB",
+   "Tag": "documented"
+  },
+  "misc.metronome-note": {
+   "ID": "S115",
+   "State": "`misc.metronome-note`",
+   "You see": "MISC SETTINGS: METRONOME NOTE",
+   "Path": "2ND+FX, DATA left x5, DATA right x3, CLICK, DATA to page",
+   "Set here": "C-1 to G9",
+   "Tag": "documented"
+  },
+  "misc.learn-notes": {
+   "ID": "S116",
+   "State": "`misc.learn-notes`",
+   "You see": "MISC SETTINGS: LEARN NOTES",
+   "Path": "2ND+FX, DATA left x5, DATA right x3, CLICK, DATA to page",
+   "Set here": "--, MIDI in, MIDI in+live",
+   "Tag": "documented"
+  },
+  "misc.cc-assign": {
+   "ID": "S117",
+   "State": "`misc.cc-assign`",
+   "You see": "MISC SETTINGS: CC ASSIGN",
+   "Path": "2ND+FX, DATA left x5, DATA right x3, CLICK, DATA to page",
+   "Set here": "--, autorec on: turning a newly assigned encoder writes a message into the track",
+   "Tag": "documented; code"
+  },
+  "misc.play-pad": {
+   "ID": "S118",
+   "State": "`misc.play-pad`",
+   "You see": "MISC SETTINGS: PLAY PAD",
+   "Path": "2ND+FX, DATA left x5, DATA right x3, CLICK, DATA to page",
+   "Set here": "play/pause, play/restart, play/mute, restart 1/16, 1/8, beat, bar",
+   "Tag": "documented"
+  },
+  "misc.trackmute-delay": {
+   "ID": "S119",
+   "State": "`misc.trackmute-delay`",
+   "You see": "MISC SETTINGS: TRACKMUTE DELAY",
+   "Path": "2ND+FX, DATA left x5, DATA right x3, CLICK, DATA to page",
+   "Set here": "seq perform, instant, beat, 1 to 8 bar",
+   "Tag": "documented"
+  },
+  "misc.pattern-delay": {
+   "ID": "S120",
+   "State": "`misc.pattern-delay`",
+   "You see": "MISC SETTINGS: PATTERN DELAY",
+   "Path": "2ND+FX, DATA left x5, DATA right x3, CLICK, DATA to page",
+   "Set here": "seq perform, instant, beat, 1 to 8 bar",
+   "Tag": "documented"
+  },
+  "misc.auto-pattern": {
+   "ID": "S121",
+   "State": "`misc.auto-pattern`",
+   "You see": "MISC SETTINGS: AUTO PATTERN",
+   "Path": "2ND+FX, DATA left x5, DATA right x3, CLICK, DATA to page",
+   "Set here": "--, at new seq",
+   "Tag": "documented"
+  },
+  "misc.default-step": {
+   "ID": "S122",
+   "State": "`misc.default-step`",
+   "You see": "MISC SETTINGS: DEFAULT STEP",
+   "Path": "2ND+FX, DATA left x5, DATA right x3, CLICK, DATA to page",
+   "Set here": "ASSIGN OFF, ASSIGN OFF+DISP, ASSIGN ON: how STEP mode opens",
+   "Tag": "documented; code (OFF+DISP)"
+  },
+  "misc.default-track": {
+   "ID": "S123",
+   "State": "`misc.default-track`",
+   "You see": "MISC SETTINGS: DEFAULT TRACK",
+   "Path": "2ND+FX, DATA left x5, DATA right x3, CLICK, DATA to page",
+   "Set here": "free, relatch, trig",
+   "Tag": "documented"
+  },
+  "misc.default-zoom": {
+   "ID": "S124",
+   "State": "`misc.default-zoom`",
+   "You see": "MISC SETTINGS: DEFAULT ZOOM",
+   "Path": "2ND+FX, DATA left x5, DATA right x3, CLICK, DATA to page",
+   "Set here": "/4 to x16",
+   "Tag": "documented"
+  },
+  "misc.default-length": {
+   "ID": "S125",
+   "State": "`misc.default-length`",
+   "You see": "MISC SETTINGS: DEFAULT LENGTH",
+   "Path": "2ND+FX, DATA left x5, DATA right x3, CLICK, DATA to page",
+   "Set here": "1 to 64 bar",
+   "Tag": "documented"
+  },
+  "misc.default-ts-l": {
+   "ID": "S126",
+   "State": "`misc.default-ts-l`",
+   "You see": "MISC SETTINGS: DEFAULT TS L",
+   "Path": "2ND+FX, DATA left x5, DATA right x3, CLICK, DATA to page",
+   "Set here": "1 to 24",
+   "Tag": "documented"
+  },
+  "misc.default-ts-r": {
+   "ID": "S127",
+   "State": "`misc.default-ts-r`",
+   "You see": "MISC SETTINGS: DEFAULT TS R",
+   "Path": "2ND+FX, DATA left x5, DATA right x3, CLICK, DATA to page",
+   "Set here": "/1, /2, /4, /8, /16",
+   "Tag": "documented"
+  },
+  "misc.default-perform": {
+   "ID": "S128",
+   "State": "`misc.default-perform`",
+   "You see": "MISC SETTINGS: DEFAULT PERFORM",
+   "Path": "2ND+FX, DATA left x5, DATA right x3, CLICK, DATA to page",
+   "Set here": "inst, beat, 1 to 8 bar",
+   "Tag": "documented"
+  },
+  "misc.default-quant": {
+   "ID": "S129",
+   "State": "`misc.default-quant`",
+   "You see": "MISC SETTINGS: DEFAULT QUANT",
+   "Path": "2ND+FX, DATA left x5, DATA right x3, CLICK, DATA to page",
+   "Set here": "off, 1/4 to 1/96",
+   "Tag": "documented"
+  },
+  "misc.play-at-startup": {
+   "ID": "S130",
+   "State": "`misc.play-at-startup`",
+   "You see": "MISC SETTINGS: PLAY AT STARTUP",
+   "Path": "2ND+FX, DATA left x5, DATA right x3, CLICK, DATA to page",
+   "Set here": "yes, no: **yes starts playback by itself**",
+   "Tag": "documented"
+  },
+  "misc.popup-assign": {
+   "ID": "S131",
+   "State": "`misc.popup-assign`",
+   "You see": "MISC SETTINGS: POPUP ASSIGN",
+   "Path": "2ND+FX, DATA left x5, DATA right x3, CLICK, DATA to page",
+   "Set here": "click, rotate+click",
+   "Tag": "documented"
+  },
+  "misc.assign-type": {
+   "ID": "S132",
+   "State": "`misc.assign-type`",
+   "You see": "MISC SETTINGS: ASSIGN TYPE",
+   "Path": "2ND+FX, DATA left x5, DATA right x3, CLICK, DATA to page",
+   "Set here": "per track, per project",
+   "Tag": "documented"
+  },
+  "misc.touchpad": {
+   "ID": "S133",
+   "State": "`misc.touchpad`",
+   "You see": "MISC SETTINGS: TOUCHPAD",
+   "Path": "2ND+FX, DATA left x5, DATA right x3, CLICK, DATA to page",
+   "Set here": "--, ON",
+   "Tag": "documented"
+  },
+  "misc.touchpad-relatch": {
+   "ID": "S134",
+   "State": "`misc.touchpad-relatch`",
+   "You see": "MISC SETTINGS: TOUCHPAD RLTCH",
+   "Path": "2ND+FX, DATA left x5, DATA right x3, CLICK, DATA to page",
+   "Set here": "no relatch, 0 to 127",
+   "Tag": "documented"
+  },
+  "misc.usb": {
+   "ID": "S135",
+   "State": "`misc.usb`",
+   "You see": "MISC SETTINGS: USB",
+   "Path": "2ND+FX, DATA left x5, DATA right x3, CLICK, DATA to page",
+   "Set here": "--, ON: the USB output",
+   "Tag": "documented"
+  },
+  "misc.autoload": {
+   "ID": "S136",
+   "State": "`misc.autoload`",
+   "You see": "MISC SETTINGS: AUTOLOAD",
+   "Path": "2ND+FX, DATA left x5, DATA right x3, CLICK, DATA to page",
+   "Set here": "--, last saved, last loaded project",
+   "Tag": "documented"
+  },
+  "misc.load-definition": {
+   "ID": "S137",
+   "State": "`misc.load-definition`",
+   "You see": "MISC SETTINGS: LOAD DEFINITION",
+   "Path": "2ND+FX, DATA left x5, DATA right x3, CLICK, DATA to page",
+   "Set here": "--, on, filter CC, filter CC+note, filter note",
+   "Tag": "documented; code"
+  },
+  "misc.sync-transpose": {
+   "ID": "S138",
+   "State": "`misc.sync-transpose`",
+   "You see": "MISC SETTINGS: SYNC TRANSPOSE",
+   "Path": "2ND+FX, DATA left x5, DATA right x3, CLICK, DATA to page",
+   "Set here": "--, 1 beat, 2 beat, 1 bar, 2 bar, 4 bar",
+   "Tag": "code"
+  },
+  "misc.led-brightness": {
+   "ID": "S139",
+   "State": "`misc.led-brightness`",
+   "You see": "MISC SETTINGS: LED BRIGHTNESS",
+   "Path": "2ND+FX, DATA left x5, DATA right x3, CLICK, DATA to page",
+   "Set here": "default, show led stop, night mode",
+   "Tag": "documented"
+  },
+  "misc.accelerometer": {
+   "ID": "S140",
+   "State": "`misc.accelerometer`",
+   "You see": "MISC SETTINGS: ACCELEROMETER",
+   "Path": "2ND+FX, DATA left x5, DATA right x3, CLICK, DATA to page",
+   "Set here": "--, ON; only listed if the unit's hardware version byte is below 0x85, the units with a tilt sensor",
+   "Tag": "code; emulated; inferred (the sensor)"
+  },
+  "info.versions": {
+   "ID": "S141",
+   "State": "`info.versions`",
+   "You see": "INFORMATIONS, or the monitor's name: the first line, HARDWARE, PYRAOS VERSION, USED MEMORY",
+   "Path": "2ND+FX, DATA left x5, DATA right x4, CLICK",
+   "Set here": "nothing",
+   "Tag": "documented; code (memory)"
+  },
+  "info.analog-in": {
+   "ID": "S142",
+   "State": "`info.analog-in`",
+   "You see": "INFORMATIONS, or the monitor's name: ANALOG IN",
+   "Path": "2ND+FX, DATA left x5, DATA right x4, CLICK, DATA to page",
+   "Set here": "nothing",
+   "Tag": "documented"
+  },
+  "info.analog-out": {
+   "ID": "S143",
+   "State": "`info.analog-out`",
+   "You see": "INFORMATIONS, or the monitor's name: ANALOG OUT",
+   "Path": "2ND+FX, DATA left x5, DATA right x4, CLICK, DATA to page",
+   "Set here": "nothing",
+   "Tag": "documented"
+  },
+  "info.midi-in": {
+   "ID": "S144",
+   "State": "`info.midi-in`",
+   "You see": "INFORMATIONS, or the monitor's name: MIDI IN",
+   "Path": "2ND+FX, DATA left x5, DATA right x4, CLICK, DATA to page",
+   "Set here": "nothing; lists what arrives",
+   "Tag": "documented"
+  },
+  "info.midi-out-a": {
+   "ID": "S145",
+   "State": "`info.midi-out-a`",
+   "You see": "INFORMATIONS, or the monitor's name: MIDI OUT A",
+   "Path": "2ND+FX, DATA left x5, DATA right x4, CLICK, DATA to page",
+   "Set here": "nothing; lists what leaves",
+   "Tag": "documented"
+  },
+  "info.midi-out-b": {
+   "ID": "S146",
+   "State": "`info.midi-out-b`",
+   "You see": "INFORMATIONS, or the monitor's name: MIDI OUT B",
+   "Path": "2ND+FX, DATA left x5, DATA right x4, CLICK, DATA to page",
+   "Set here": "nothing",
+   "Tag": "documented"
+  },
+  "info.midi-out-usb": {
+   "ID": "S147",
+   "State": "`info.midi-out-usb`",
+   "You see": "INFORMATIONS, or the monitor's name: MIDI OUT USB",
+   "Path": "2ND+FX, DATA left x5, DATA right x4, CLICK, DATA to page",
+   "Set here": "nothing",
+   "Tag": "documented"
+  },
+  "setting-edit": {
+   "ID": "S148",
+   "State": "`setting-edit`",
+   "You see": "the value highlighted instead of the line",
+   "Path": "2ND+FX, DATA left x5, CLICK, CLICK",
+   "Set here": "DATA changes the value, and it acts at once; kept after power-off only by SAVE SETTINGS",
+   "Tag": "code; measured 29 Nov 2026 (the loss at power-off)"
+  },
+  "settings-save.settings": {
+   "ID": "S149",
+   "State": "`settings-save.settings`",
+   "You see": "four boxes, SAVE SETTINGS highlighted (top left)",
+   "Path": "2ND+FX, DATA left x5, DATA right x5, CLICK",
+   "Set here": "CLICK does it **at once, with no question**, and closes SETTINGS",
+   "Tag": "code; documented (the functions)"
+  },
+  "settings-save.tracks": {
+   "ID": "S150",
+   "State": "`settings-save.tracks`",
+   "You see": "four boxes, SAVE TRACKS INFO highlighted (top right)",
+   "Path": "2ND+FX, DATA left x5, DATA right x5, CLICK, DATA to page",
+   "Set here": "CLICK does it **at once, with no question**, and closes SETTINGS",
+   "Tag": "code; documented (the functions)"
+  },
+  "settings-save.reset-tracks": {
+   "ID": "S151",
+   "State": "`settings-save.reset-tracks`",
+   "You see": "four boxes, RESET TRACKS INFO highlighted (bottom right)",
+   "Path": "2ND+FX, DATA left x5, DATA right x5, CLICK, DATA to page",
+   "Set here": "CLICK does it **at once, with no question**, and closes SETTINGS",
+   "Tag": "code; documented (the functions)"
+  },
+  "settings-save.reset-settings": {
+   "ID": "S152",
+   "State": "`settings-save.reset-settings`",
+   "You see": "four boxes, RESET SETTINGS highlighted (bottom left)",
+   "Path": "2ND+FX, DATA left x5, DATA right x5, CLICK, DATA to page",
+   "Set here": "CLICK does it **at once, with no question**, and closes SETTINGS",
+   "Tag": "code; documented (the functions)"
+  },
+  "track-opt.name": {
+   "ID": "S153",
+   "State": "`track-opt.name`",
+   "You see": "six small boxes in the mode zone, NAME highlighted; PC, MSB, LSB below",
+   "Path": "2ND+TRACK, DATA left x5",
+   "Set here": "opens the name editor",
+   "Tag": "documented; code"
+  },
+  "track-opt.call": {
+   "ID": "S154",
+   "State": "`track-opt.call`",
+   "You see": "six small boxes in the mode zone, CALL highlighted; PC, MSB, LSB below",
+   "Path": "2ND+TRACK, DATA left x5, DATA right",
+   "Set here": "takes name, channel and output from a definition file on the card; nothing happens without one",
+   "Tag": "documented; code"
+  },
+  "track-opt.cons": {
+   "ID": "S155",
+   "State": "`track-opt.cons`",
+   "You see": "six small boxes in the mode zone, CONS highlighted; PC, MSB, LSB below",
+   "Path": "2ND+TRACK, DATA left x5, DATA right x2",
+   "Set here": "writes the track's effects into its notes; not from a track whose time signature isn't 4/4",
+   "Tag": "documented; code (4/4)"
+  },
+  "track-opt.run": {
+   "ID": "S156",
+   "State": "`track-opt.run`",
+   "You see": "six small boxes in the mode zone, RUN highlighted; PC, MSB, LSB below",
+   "Path": "2ND+TRACK, DATA left x5, DATA right x3",
+   "Set here": "CLICK: free, trig, relatch",
+   "Tag": "documented; code (the order)"
+  },
+  "track-opt.trsp": {
+   "ID": "S157",
+   "State": "`track-opt.trsp`",
+   "You see": "six small boxes in the mode zone, TRSP highlighted; PC, MSB, LSB below",
+   "Path": "2ND+TRACK, DATA left x5, DATA right x4",
+   "Set here": "CLICK: follow the master transpose track, on or off",
+   "Tag": "documented; code"
+  },
+  "track-opt.ptrn": {
+   "ID": "S158",
+   "State": "`track-opt.ptrn`",
+   "You see": "six small boxes in the mode zone, PTRN highlighted; PC, MSB, LSB below",
+   "Path": "2ND+TRACK, DATA left x5, DATA right x5",
+   "Set here": "CLICK: patterns on or off",
+   "Tag": "documented; code"
+  },
+  "track-name": {
+   "ID": "S159",
+   "State": "`track-name`",
+   "You see": "TRACK NAME..., NAME: and an alphabet; SPACE CANCEL SAVE on the last row",
+   "Path": "2ND+TRACK, DATA left x5, CLICK",
+   "Set here": "DATA: along; 2ND+DATA: up and down; CLICK: types",
+   "Tag": "documented; measured 5 Dec 2026 (the way in)"
+  },
+  "track-call": {
+   "ID": "S160",
+   "State": "`track-call`",
+   "You see": "a list of up to 16 instruments, `...` for a free place",
+   "Path": "2ND+TRACK, DATA left x5, DATA right, CLICK",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "track-cons": {
+   "ID": "S161",
+   "State": "`track-cons`",
+   "You see": "CHOOSE A DESTINATION TRACK: a grid of tracks, the cursor on the current one",
+   "Path": "2ND+TRACK, DATA left x5, DATA right x2, CLICK",
+   "Set here": "the destination: an empty track or the current one; CLICK on any other does nothing",
+   "Tag": "documented; code; emulated"
+  },
+  "project.save": {
+   "ID": "S162",
+   "State": "`project.save`",
+   "You see": "SAVE/LOAD: the project's name, four boxes, SAVE highlighted",
+   "Path": "2ND+SAVE/LOAD",
+   "Set here": "the page always opens here. Saves under the name shown, after copying the old version to BACKUP; `:::` means no name yet",
+   "Tag": "documented; code (the order, the `:::`); measured, 17 Dec 2026 (SAVE/LOAD reached)"
+  },
+  "project.save-as": {
+   "ID": "S163",
+   "State": "`project.save-as`",
+   "You see": "SAVE/LOAD: the project's name, four boxes, SAVE AS highlighted",
+   "Path": "2ND+SAVE/LOAD, DATA right",
+   "Set here": "",
+   "Tag": "documented; code (the order, the `:::`)"
+  },
+  "project.new": {
+   "ID": "S164",
+   "State": "`project.new`",
+   "You see": "SAVE/LOAD: the project's name, four boxes, NEW highlighted",
+   "Path": "2ND+SAVE/LOAD, DATA right x2",
+   "Set here": "",
+   "Tag": "documented; code (the order, the `:::`)"
+  },
+  "project.load": {
+   "ID": "S165",
+   "State": "`project.load`",
+   "You see": "SAVE/LOAD: the project's name, four boxes, LOAD highlighted",
+   "Path": "2ND+SAVE/LOAD, DATA right x3",
+   "Set here": "",
+   "Tag": "documented; code (the order, the `:::`)"
+  },
+  "project-name": {
+   "ID": "S166",
+   "State": "`project-name`",
+   "You see": "SAVE AS..., NAME: and an alphabet; SPACE CANCEL SAVE on the last row",
+   "Path": "2ND+SAVE/LOAD, DATA right, CLICK",
+   "Set here": "as in `track-name`",
+   "Tag": "documented; code"
+  },
+  "project-new.no": {
+   "ID": "S167",
+   "State": "`project-new.no`",
+   "You see": "on the NEW box: DO IT!, NO highlighted",
+   "Path": "2ND+SAVE/LOAD, DATA right x2, CLICK",
+   "Set here": "",
+   "Tag": "code"
+  },
+  "project-new.yes": {
+   "ID": "S168",
+   "State": "`project-new.yes`",
+   "You see": "the same, YES highlighted",
+   "Path": "2ND+SAVE/LOAD, DATA right x2, CLICK, DATA right",
+   "Set here": "",
+   "Tag": "code"
+  },
+  "project-list": {
+   "ID": "S169",
+   "State": "`project-list`",
+   "You see": "LOAD A PROJECT: the card's projects, then BACK...",
+   "Path": "2ND+SAVE/LOAD, DATA right x3, CLICK",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "doodle": {
+   "ID": "S170",
+   "State": "`doodle`",
+   "You see": "whatever was there; a finger on the touchpad draws on it",
+   "Path": "LIVE+STEP+TRACK+SEQ",
+   "Set here": "nothing",
+   "Tag": "code"
+  },
+  "error-box": {
+   "ID": "S171",
+   "State": "`error-box`",
+   "You see": "SAVE FAILED, LOAD FAILED or DELETE FAIL, ERROR n, PRESS MENU ENCODER",
+   "Path": "unknown",
+   "Set here": "shows when the card can't be read or written",
+   "Tag": "code"
+  },
+  "crash": {
+   "ID": "S172",
+   "State": "`crash`",
+   "You see": "BUG REPORT PLEASE CONTACT US, LAST ACTIONS:, PRESS MENU ENCODER",
+   "Path": "unknown",
+   "Set here": "a check inside PyraOS failed, for instance on a damaged project file",
+   "Tag": "code"
+  },
+  "boot.update": {
+   "ID": "S173",
+   "State": "`boot.update`",
+   "You see": "the version, after a few seconds",
+   "Path": "power-on: CLICK",
+   "Set here": "needs `PyraOs.bin` on the card, see [boot and firmware](boot-and-firmware.md)",
+   "Tag": "documented"
+  },
+  "boot.calibration": {
+   "ID": "S174",
+   "State": "`boot.calibration`",
+   "You see": "CALIBRATION and the note for 1 to 5 V; at the end SAVED, PLEASE RESTART PYRAMID",
+   "Path": "power-on: ENC 5",
+   "Set here": "DATA: trim the voltage on CV OUT; CLICK: next",
+   "Tag": "documented; code"
+  },
+  "boot.self-test": {
+   "ID": "S175",
+   "State": "`boot.self-test`",
+   "You see": "one instruction after another",
+   "Path": "power-on: ENC 1",
+   "Set here": "the steps are in [boot and firmware](boot-and-firmware.md). ENC 2, 3 or 4 start further on",
+   "Tag": "code"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power-on",
+   "to": "live",
+   "when": "AUTOLOAD off. With it on, the last project loads, in **the mode it was saved in**; PLAY AT STARTUP may start it",
+   "remote": "none",
+   "tag": "code; documented (the settings)"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: FX",
+   "to": "live",
+   "when": "**erases the saved settings and the CV calibration at once, without asking**",
+   "remote": "none",
+   "tag": "documented (the defaults); code (`0x080693A4`)"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: CLICK",
+   "to": "boot.update",
+   "when": "held while switching on",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: ENC 5",
+   "to": "boot.calibration",
+   "when": "held while switching on",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: ENC 1",
+   "to": "boot.self-test",
+   "when": "from the beginning; ENC 2: from the touchpad, ENC 3: from MIDI, ENC 4: CV, gate and pedal only",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "live-armed",
+    "live-view",
+    "step.*",
+    "step-view",
+    "track.*",
+    "track-view",
+    "seq.*",
+    "seq-view",
+    "seq-chain-add",
+    "seq-delay",
+    "chain-new-number",
+    "chain-new-length",
+    "chain-menu.*",
+    "chain-move",
+    "chain-number",
+    "chain-length"
+   ],
+   "do": "LIVE",
+   "to": "live",
+   "when": "ends recording",
+   "remote": "none",
+   "tag": "documented; code (recording ends)"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "fx.*",
+    "fx-add",
+    "fx-add-exit",
+    "fx-list.*",
+    "fx-list-exit",
+    "fx-edit",
+    "assign.*",
+    "assign-pad.*",
+    "assign-cc",
+    "assign-effect",
+    "assign-param",
+    "assign-master",
+    "assign-octave",
+    "assign-y-axis",
+    "settings.*",
+    "midi-in.*",
+    "midi-out.*",
+    "cv-pedal.*",
+    "misc.*",
+    "info.*",
+    "settings-save.*",
+    "setting-edit",
+    "track-opt.*",
+    "track-name",
+    "track-call",
+    "track-cons"
+   ],
+   "do": "LIVE",
+   "to": "live",
+   "when": "a page of FX, ASSIGN, SETTINGS or the track options closes",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "live"
+   ],
+   "do": "LIVE",
+   "to": "same",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "live",
+    "live-armed",
+    "live-view",
+    "track.*",
+    "track-view",
+    "seq.*",
+    "seq-view",
+    "seq-chain-add",
+    "seq-delay",
+    "chain-new-number",
+    "chain-new-length",
+    "chain-menu.*",
+    "chain-move",
+    "chain-number",
+    "chain-length"
+   ],
+   "do": "STEP",
+   "to": "step.*",
+   "when": "the stepmode this track was left in. If STEP mode was left with DISP on, it opens in `step-view`. Ends recording",
+   "remote": "none",
+   "tag": "documented; code (what it opens in)"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "fx.*",
+    "fx-add",
+    "fx-add-exit",
+    "fx-list.*",
+    "fx-list-exit",
+    "fx-edit",
+    "assign.*",
+    "assign-pad.*",
+    "assign-cc",
+    "assign-effect",
+    "assign-param",
+    "assign-master",
+    "assign-octave",
+    "assign-y-axis",
+    "settings.*",
+    "midi-in.*",
+    "midi-out.*",
+    "cv-pedal.*",
+    "misc.*",
+    "info.*",
+    "settings-save.*",
+    "setting-edit",
+    "track-opt.*",
+    "track-name",
+    "track-call",
+    "track-cons"
+   ],
+   "do": "STEP",
+   "to": "step.*",
+   "when": "a page of FX, ASSIGN, SETTINGS or the track options closes",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "step.*",
+    "step-view"
+   ],
+   "do": "STEP",
+   "to": "same",
+   "when": "jumps to the next note or CC used in the track",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "live",
+    "live-armed",
+    "live-view",
+    "step.*",
+    "step-view",
+    "seq.*",
+    "seq-view",
+    "seq-chain-add",
+    "seq-delay",
+    "chain-new-number",
+    "chain-new-length",
+    "chain-menu.*",
+    "chain-move",
+    "chain-number",
+    "chain-length"
+   ],
+   "do": "TRACK",
+   "to": "track.mutes",
+   "when": "ends recording",
+   "remote": "none",
+   "tag": "documented; code (recording ends)"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "fx.*",
+    "fx-add",
+    "fx-add-exit",
+    "fx-list.*",
+    "fx-list-exit",
+    "fx-edit",
+    "assign.*",
+    "assign-pad.*",
+    "assign-cc",
+    "assign-effect",
+    "assign-param",
+    "assign-master",
+    "assign-octave",
+    "assign-y-axis",
+    "settings.*",
+    "midi-in.*",
+    "midi-out.*",
+    "cv-pedal.*",
+    "misc.*",
+    "info.*",
+    "settings-save.*",
+    "setting-edit",
+    "track-opt.*",
+    "track-name",
+    "track-call",
+    "track-cons"
+   ],
+   "do": "TRACK",
+   "to": "track.mutes",
+   "when": "a page of FX, ASSIGN, SETTINGS or the track options closes",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "track.patterns"
+   ],
+   "do": "TRACK",
+   "to": "track.mutes",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "track-view"
+   ],
+   "do": "TRACK",
+   "to": "track.mutes",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M17",
+   "from": [
+    "live",
+    "live-armed",
+    "live-view",
+    "step.*",
+    "step-view",
+    "track.*",
+    "track-view",
+    "seq.*",
+    "seq-view"
+   ],
+   "do": "TRACK+DATA right",
+   "to": "track.patterns",
+   "when": "needs PTRN on for this track. Keep TRACK down a moment: let go within about 160 ms, it falls back to MUTES",
+   "remote": "none",
+   "tag": "documented (TRACK mode); code; emulated (every mode)"
+  },
+  {
+   "id": "M18",
+   "from": [
+    "live",
+    "live-armed",
+    "live-view",
+    "step.*",
+    "step-view",
+    "track.*",
+    "track-view",
+    "seq.*",
+    "seq-view"
+   ],
+   "do": "TRACK+DATA left",
+   "to": "track.mutes",
+   "when": "the guide prints \"right\" for both directions; in the code left is MUTES",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M19",
+   "from": [
+    "live",
+    "live-armed",
+    "live-view",
+    "step.*",
+    "step-view",
+    "track.*",
+    "track-view",
+    "seq.*",
+    "seq-view"
+   ],
+   "do": "STEP+TRACK",
+   "to": "track.patterns",
+   "when": "either may go down first",
+   "remote": "none",
+   "tag": "code; emulated"
+  },
+  {
+   "id": "M20",
+   "from": [
+    "live",
+    "live-armed",
+    "live-view",
+    "step.*",
+    "step-view",
+    "track.*",
+    "track-view"
+   ],
+   "do": "SEQ",
+   "to": "seq.*",
+   "when": "the cursor is where it was left; but after leaving `chain-menu`, `chain-move` or `chain-number` for another page it is on one of the first cells. Ends recording",
+   "remote": "none",
+   "tag": "documented; code; emulated (cursor, recording)"
+  },
+  {
+   "id": "M21",
+   "from": [
+    "fx.*",
+    "fx-add",
+    "fx-add-exit",
+    "fx-list.*",
+    "fx-list-exit",
+    "fx-edit",
+    "assign.*",
+    "assign-pad.*",
+    "assign-cc",
+    "assign-effect",
+    "assign-param",
+    "assign-master",
+    "assign-octave",
+    "assign-y-axis",
+    "settings.*",
+    "midi-in.*",
+    "midi-out.*",
+    "cv-pedal.*",
+    "misc.*",
+    "info.*",
+    "settings-save.*",
+    "setting-edit",
+    "track-opt.*",
+    "track-name",
+    "track-call",
+    "track-cons"
+   ],
+   "do": "SEQ",
+   "to": "seq.*",
+   "when": "a page of FX, ASSIGN, SETTINGS or the track options closes",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M22",
+   "from": [
+    "step.*"
+   ],
+   "do": "STEP+DATA right",
+   "to": "next",
+   "when": "stops at CC MESSAGES",
+   "remote": "none",
+   "tag": "documented; code (the ends)"
+  },
+  {
+   "id": "M23",
+   "from": [
+    "step.*"
+   ],
+   "do": "STEP+DATA left",
+   "to": "prev",
+   "when": "stops at NOTE",
+   "remote": "none",
+   "tag": "documented; code (the ends)"
+  },
+  {
+   "id": "M24",
+   "from": [
+    "live",
+    "live-armed",
+    "live-view",
+    "step.*",
+    "step-view",
+    "track.*",
+    "track-view",
+    "seq.*",
+    "seq-view",
+    "fx.*",
+    "fx-add",
+    "fx-add-exit",
+    "fx-list.*",
+    "fx-list-exit",
+    "fx-edit",
+    "assign.*",
+    "assign-pad.*",
+    "assign-cc",
+    "assign-effect",
+    "assign-param",
+    "assign-master",
+    "assign-octave",
+    "assign-y-axis",
+    "settings.*",
+    "midi-in.*",
+    "midi-out.*",
+    "cv-pedal.*",
+    "misc.*",
+    "info.*",
+    "settings-save.*",
+    "setting-edit",
+    "track-opt.*",
+    "track-name",
+    "track-call",
+    "track-cons"
+   ],
+   "do": "STEP+DATA left x4",
+   "to": "step.note",
+   "when": "from any mode: the first turn goes to STEP mode and already changes the stepmode",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M25",
+   "from": [
+    "live",
+    "live-armed"
+   ],
+   "do": "LIVE+DATA right",
+   "to": "same",
+   "when": "the next type of smartpads",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M26",
+   "from": [
+    "step.*",
+    "step-view",
+    "track.*",
+    "track-view",
+    "seq.*",
+    "seq-view"
+   ],
+   "do": "LIVE+DATA right",
+   "to": "live",
+   "when": "and changes the type of smartpads",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M27",
+   "from": [
+    "live"
+   ],
+   "do": "REC",
+   "to": "live-armed",
+   "when": "stopped: armed, waits for PLAY. Refused on a EUCLID track and while HOLD or RELATCH is on",
+   "remote": "`B0 42 7F`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M28",
+   "from": [
+    "live-armed"
+   ],
+   "do": "REC",
+   "to": "live",
+   "when": "",
+   "remote": "`B0 42 7F`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M29",
+   "from": [
+    "live"
+   ],
+   "do": "2ND+REC",
+   "to": "live-armed",
+   "when": "hard record",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M30",
+   "from": [
+    "step.*",
+    "track.*",
+    "seq.*"
+   ],
+   "do": "remote: CC 66",
+   "to": "live-armed",
+   "when": "goes to LIVE mode **and turns record on**; not on if REC would be refused",
+   "remote": "`B0 42 7F`",
+   "tag": "code; emulated"
+  },
+  {
+   "id": "M31",
+   "from": [
+    "step.*",
+    "track.*",
+    "seq.*"
+   ],
+   "do": "remote: CC 66 twice",
+   "to": "live",
+   "when": "the second turns record off again. While playing, what comes in between is recorded",
+   "remote": "`B0 42 7F B0 42 7F`",
+   "tag": "code; emulated"
+  },
+  {
+   "id": "M32",
+   "from": [
+    "step.*",
+    "step-view"
+   ],
+   "do": "REC",
+   "to": "same",
+   "when": "mono or poly editing; REC lit: mono. Not in EUCLID, EFFECTS, CC",
+   "remote": "none",
+   "tag": "documented; code (the limits)"
+  },
+  {
+   "id": "M33",
+   "from": [
+    "track.mutes"
+   ],
+   "do": "REC",
+   "to": "same",
+   "when": "save mute states in the sequence; REC lit: on",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M34",
+   "from": [
+    "seq.*"
+   ],
+   "do": "REC",
+   "to": "same",
+   "when": "while a chain plays: loops the current sequence, until pressed again",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M35",
+   "from": [
+    "live"
+   ],
+   "do": "DISP",
+   "to": "live-view",
+   "when": "not with SCALE smartpads",
+   "remote": "none",
+   "tag": "documented; code (the limit)"
+  },
+  {
+   "id": "M36",
+   "from": [
+    "live-view"
+   ],
+   "do": "DISP",
+   "to": "live",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M37",
+   "from": [
+    "step.*"
+   ],
+   "do": "DISP",
+   "to": "step-view",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M38",
+   "from": [
+    "step-view"
+   ],
+   "do": "DISP",
+   "to": "step.*",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M39",
+   "from": [
+    "track.mutes"
+   ],
+   "do": "DISP",
+   "to": "track-view",
+   "when": "nothing in `track.patterns`",
+   "remote": "none",
+   "tag": "documented; code (the limit)"
+  },
+  {
+   "id": "M40",
+   "from": [
+    "track-view"
+   ],
+   "do": "DISP",
+   "to": "track.mutes",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M41",
+   "from": [
+    "seq.*",
+    "seq-chain-add"
+   ],
+   "do": "DISP",
+   "to": "seq-view",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M42",
+   "from": [
+    "seq-view"
+   ],
+   "do": "DISP",
+   "to": "seq.*",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M43",
+   "from": [
+    "live-view"
+   ],
+   "do": "BPM",
+   "to": "live",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M44",
+   "from": [
+    "step-view"
+   ],
+   "do": "BPM",
+   "to": "step.*",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M45",
+   "from": [
+    "track-view"
+   ],
+   "do": "BPM",
+   "to": "track.mutes",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M46",
+   "from": [
+    "seq-view"
+   ],
+   "do": "BPM",
+   "to": "seq.*",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M47",
+   "from": [
+    "fx.*",
+    "fx-add",
+    "fx-add-exit",
+    "fx-list.*",
+    "fx-list-exit",
+    "fx-edit",
+    "assign.*",
+    "assign-pad.*",
+    "assign-cc",
+    "assign-effect",
+    "assign-param",
+    "assign-master",
+    "assign-octave",
+    "assign-y-axis",
+    "settings.*",
+    "midi-in.*",
+    "midi-out.*",
+    "cv-pedal.*",
+    "misc.*",
+    "info.*",
+    "settings-save.*",
+    "setting-edit",
+    "track-opt.*",
+    "track-name",
+    "track-call",
+    "track-cons"
+   ],
+   "do": "BPM",
+   "to": "back",
+   "when": "to the mode, without its DISP view",
+   "remote": "none",
+   "tag": "documented (FX, ASSIGN, SETTINGS); code"
+  },
+  {
+   "id": "M48",
+   "from": [
+    "seq.*"
+   ],
+   "do": "DATA right",
+   "to": "next",
+   "when": "from an entry: to the next one first",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M49",
+   "from": [
+    "seq.*"
+   ],
+   "do": "DATA left",
+   "to": "prev",
+   "when": "through the entries one by one",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M50",
+   "from": [
+    "seq-chain-add"
+   ],
+   "do": "DATA left x4",
+   "to": "seq.perform",
+   "when": "with an empty chain; one more turn for each entry",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M51",
+   "from": [
+    "seq.*"
+   ],
+   "do": "DATA left x4",
+   "to": "seq.perform",
+   "when": "one more turn for each chain entry the cursor is past",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M52",
+   "from": [
+    "seq.*"
+   ],
+   "do": "DATA right to the end",
+   "to": "seq-chain-add",
+   "when": "turn until it stops",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M53",
+   "from": [
+    "seq.perform"
+   ],
+   "do": "CLICK",
+   "to": "same",
+   "when": "PERFORM",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M54",
+   "from": [
+    "seq.play"
+   ],
+   "do": "CLICK",
+   "to": "same",
+   "when": "PLAY: **stops the player**; PLAY then starts the chain. Nothing happens with an empty chain",
+   "remote": "none",
+   "tag": "documented; code (the empty chain)"
+  },
+  {
+   "id": "M55",
+   "from": [
+    "seq.loop"
+   ],
+   "do": "CLICK",
+   "to": "same",
+   "when": "LOOP; nothing happens with an empty chain",
+   "remote": "none",
+   "tag": "documented; code (the empty chain)"
+  },
+  {
+   "id": "M56",
+   "from": [
+    "seq.delay"
+   ],
+   "do": "CLICK",
+   "to": "seq-delay",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M57",
+   "from": [
+    "seq-delay"
+   ],
+   "do": "CLICK",
+   "to": "seq.delay",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M58",
+   "from": [
+    "seq-chain-add"
+   ],
+   "do": "CLICK",
+   "to": "chain-new-number",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M59",
+   "from": [
+    "chain-new-number"
+   ],
+   "do": "CLICK",
+   "to": "chain-new-length",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M60",
+   "from": [
+    "chain-new-length"
+   ],
+   "do": "CLICK",
+   "to": "seq.chain-entry",
+   "when": "the entry is added and the cursor is on it; one DATA right is `...` again",
+   "remote": "none",
+   "tag": "documented; code; emulated (the cursor)"
+  },
+  {
+   "id": "M61",
+   "from": [
+    "seq.chain-entry"
+   ],
+   "do": "CLICK",
+   "to": "chain-menu.move",
+   "when": "refused on the one that is playing",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M62",
+   "from": [
+    "chain-menu.*"
+   ],
+   "do": "DATA right",
+   "to": "next",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M63",
+   "from": [
+    "chain-menu.*"
+   ],
+   "do": "DATA left",
+   "to": "prev",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M64",
+   "from": [
+    "chain-menu.move"
+   ],
+   "do": "CLICK",
+   "to": "chain-move",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M65",
+   "from": [
+    "chain-menu.delete"
+   ],
+   "do": "CLICK",
+   "to": "seq.*",
+   "when": "removes the entry at once",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M66",
+   "from": [
+    "chain-menu.number"
+   ],
+   "do": "CLICK",
+   "to": "chain-number",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M67",
+   "from": [
+    "chain-menu.length"
+   ],
+   "do": "CLICK",
+   "to": "chain-length",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M68",
+   "from": [
+    "chain-menu.exit",
+    "chain-move",
+    "chain-number",
+    "chain-length"
+   ],
+   "do": "CLICK",
+   "to": "seq.chain-entry",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M69",
+   "from": [
+    "live",
+    "live-armed",
+    "live-view",
+    "step.*",
+    "step-view",
+    "track.*",
+    "track-view",
+    "seq.*",
+    "seq-view"
+   ],
+   "do": "TRACK+SOLO",
+   "to": "quick.solo",
+   "when": "keep both down",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M70",
+   "from": [
+    "track.mutes"
+   ],
+   "do": "SOLO",
+   "to": "quick.solo",
+   "when": "keep it down; in this mode it works without TRACK",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M71",
+   "from": [
+    "live",
+    "live-armed",
+    "live-view",
+    "step.*",
+    "step-view",
+    "track.*",
+    "track-view",
+    "seq.*",
+    "seq-view"
+   ],
+   "do": "TRACK+CHANNEL",
+   "to": "quick.channel",
+   "when": "keep both down",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M72",
+   "from": [
+    "track.mutes",
+    "track.patterns"
+   ],
+   "do": "CHANNEL",
+   "to": "quick.channel",
+   "when": "keep it down; in this mode it works without TRACK",
+   "remote": "none",
+   "tag": "documented; code; emulated (PATTERNS)"
+  },
+  {
+   "id": "M73",
+   "from": [
+    "live",
+    "live-armed",
+    "live-view",
+    "step.*",
+    "step-view",
+    "track.*",
+    "track-view",
+    "seq.*",
+    "seq-view"
+   ],
+   "do": "TRACK+ZOOM",
+   "to": "quick.zoom",
+   "when": "keep both down",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M74",
+   "from": [
+    "track.mutes",
+    "track.patterns"
+   ],
+   "do": "ZOOM",
+   "to": "quick.zoom",
+   "when": "keep it down; in this mode it works without TRACK",
+   "remote": "none",
+   "tag": "documented; code; emulated (PATTERNS)"
+  },
+  {
+   "id": "M75",
+   "from": [
+    "live",
+    "live-armed",
+    "live-view",
+    "step.*",
+    "step-view",
+    "track.*",
+    "track-view",
+    "seq.*",
+    "seq-view"
+   ],
+   "do": "TRACK+LENGTH",
+   "to": "quick.length",
+   "when": "keep both down",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M76",
+   "from": [
+    "track.mutes",
+    "track.patterns"
+   ],
+   "do": "LENGTH",
+   "to": "quick.length",
+   "when": "keep it down; in this mode it works without TRACK",
+   "remote": "none",
+   "tag": "documented; code; emulated (PATTERNS)"
+  },
+  {
+   "id": "M77",
+   "from": [
+    "live",
+    "live-armed",
+    "live-view",
+    "step.*",
+    "step-view",
+    "track.*",
+    "track-view",
+    "seq.*",
+    "seq-view"
+   ],
+   "do": "TRACK+TIME",
+   "to": "quick.time",
+   "when": "keep both down",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M78",
+   "from": [
+    "track.mutes",
+    "track.patterns"
+   ],
+   "do": "TIME",
+   "to": "quick.time",
+   "when": "keep it down; in this mode it works without TRACK",
+   "remote": "none",
+   "tag": "documented; code; emulated (PATTERNS)"
+  },
+  {
+   "id": "M79",
+   "from": [
+    "quick.*"
+   ],
+   "do": "let go",
+   "to": "back",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M80",
+   "from": [
+    "live",
+    "live-armed",
+    "live-view",
+    "step.*",
+    "step-view",
+    "track.*",
+    "track-view",
+    "seq.*",
+    "seq-view",
+    "seq-chain-add",
+    "seq-delay",
+    "chain-new-number",
+    "chain-new-length",
+    "chain-menu.*",
+    "chain-move",
+    "chain-number",
+    "chain-length"
+   ],
+   "do": "FX",
+   "to": "fx.*",
+   "when": "the cursor is where it was left. An open chain page is closed, and an entry half added is dropped",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M81",
+   "from": [
+    "assign.*",
+    "assign-pad.*",
+    "assign-cc",
+    "assign-effect",
+    "assign-param",
+    "assign-master",
+    "assign-octave",
+    "assign-y-axis",
+    "track-opt.*",
+    "track-name",
+    "track-call",
+    "track-cons"
+   ],
+   "do": "FX",
+   "to": "fx.*",
+   "when": "closes that page",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M82",
+   "from": [
+    "fx.*"
+   ],
+   "do": "FX",
+   "to": "back",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M83",
+   "from": [
+    "fx-add",
+    "fx-add-exit",
+    "fx-list.*",
+    "fx-list-exit",
+    "fx-edit"
+   ],
+   "do": "FX",
+   "to": "fx.*",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M84",
+   "from": [
+    "fx.*"
+   ],
+   "do": "DATA left x4",
+   "to": "fx.slot-1",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M85",
+   "from": [
+    "fx.*"
+   ],
+   "do": "DATA right",
+   "to": "next",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M86",
+   "from": [
+    "fx.*"
+   ],
+   "do": "DATA left",
+   "to": "prev",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M87",
+   "from": [
+    "fx.slot-1"
+   ],
+   "do": "CLICK",
+   "to": "fx-edit",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M88",
+   "from": [
+    "fx.slot-2",
+    "fx.slot-3",
+    "fx.slot-4",
+    "fx.slot-5"
+   ],
+   "do": "CLICK",
+   "to": "fx-add",
+   "when": "an empty slot",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M89",
+   "from": [
+    "fx.slot-2",
+    "fx.slot-3",
+    "fx.slot-4",
+    "fx.slot-5"
+   ],
+   "do": "CLICK",
+   "to": "fx-list.edit",
+   "when": "a slot that holds an effect",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M90",
+   "from": [
+    "fx-add"
+   ],
+   "do": "DATA right to the end",
+   "to": "fx-add-exit",
+   "when": "turn until it stops",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M91",
+   "from": [
+    "fx-list.*"
+   ],
+   "do": "DATA right to the end",
+   "to": "fx-list-exit",
+   "when": "turn until it stops",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M92",
+   "from": [
+    "fx-list.*"
+   ],
+   "do": "DATA right",
+   "to": "next",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M93",
+   "from": [
+    "fx-list.*"
+   ],
+   "do": "DATA left",
+   "to": "prev",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M94",
+   "from": [
+    "fx-list.edit"
+   ],
+   "do": "CLICK",
+   "to": "fx-edit",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M95",
+   "from": [
+    "fx-add"
+   ],
+   "do": "CLICK",
+   "to": "fx-edit",
+   "when": "adds it",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M96",
+   "from": [
+    "fx-list.effects"
+   ],
+   "do": "CLICK",
+   "to": "fx-edit",
+   "when": "puts it in place of the one there",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M97",
+   "from": [
+    "fx-list.delete"
+   ],
+   "do": "CLICK",
+   "to": "fx.*",
+   "when": "removes the effect and its settings",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M98",
+   "from": [
+    "fx-add-exit",
+    "fx-list-exit"
+   ],
+   "do": "CLICK",
+   "to": "fx.*",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M99",
+   "from": [
+    "fx-edit"
+   ],
+   "do": "CLICK",
+   "to": "fx.*",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M100",
+   "from": [
+    "fx.*"
+   ],
+   "do": "ENC 1",
+   "to": "fx-edit",
+   "when": "pressed: the first slot; ENC 2–5 the others, if they hold an effect; on an empty slot they only move the cursor there",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M101",
+   "from": [
+    "fx.*"
+   ],
+   "do": "2ND+ENC 1",
+   "to": "same",
+   "when": "switches the first effect off or on; ENC 2–5 the others",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M102",
+   "from": [
+    "fx.*"
+   ],
+   "do": "2ND+DATA right",
+   "to": "same",
+   "when": "moves the effect along the chain; slot 1 stays put",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M103",
+   "from": [
+    "live",
+    "live-armed",
+    "live-view",
+    "step.*",
+    "step-view",
+    "track.*",
+    "track-view",
+    "seq.*",
+    "seq-view",
+    "fx.*",
+    "fx-add",
+    "fx-add-exit",
+    "fx-list.*",
+    "fx-list-exit",
+    "fx-edit"
+   ],
+   "do": "ASSIGN+ENC 1",
+   "to": "assign.midi-cc",
+   "when": "turn it; any of ENC 1–5, a CV input, or with the player stopped a CC, pitch bend or pressure arriving at MIDI IN",
+   "remote": "none",
+   "tag": "documented; code (stopped)"
+  },
+  {
+   "id": "M104",
+   "from": [
+    "live",
+    "live-armed",
+    "live-view",
+    "step.*",
+    "step-view",
+    "track.*",
+    "track-view",
+    "seq.*",
+    "seq-view",
+    "fx.*",
+    "fx-add",
+    "fx-add-exit",
+    "fx-list.*",
+    "fx-list-exit",
+    "fx-edit"
+   ],
+   "do": "ASSIGN+touchpad",
+   "to": "assign-pad.midi-cc",
+   "when": "slide along X or Y",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M105",
+   "from": [
+    "assign.*",
+    "assign-pad.*"
+   ],
+   "do": "DATA right",
+   "to": "next",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M106",
+   "from": [
+    "assign.*",
+    "assign-pad.*"
+   ],
+   "do": "DATA left",
+   "to": "prev",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M107",
+   "from": [
+    "assign.midi-cc",
+    "assign-pad.midi-cc"
+   ],
+   "do": "CLICK",
+   "to": "assign-cc",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M108",
+   "from": [
+    "assign.effect-param",
+    "assign-pad.effect-param"
+   ],
+   "do": "CLICK",
+   "to": "assign-effect",
+   "when": "for the current track: choose the track first",
+   "remote": "none",
+   "tag": "code; emulated"
+  },
+  {
+   "id": "M110",
+   "from": [
+    "assign-effect"
+   ],
+   "do": "CLICK",
+   "to": "assign-param",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M111",
+   "from": [
+    "assign.effect-master"
+   ],
+   "do": "CLICK",
+   "to": "assign-master",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M112",
+   "from": [
+    "assign-pad.smartpads"
+   ],
+   "do": "CLICK",
+   "to": "assign-octave",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M113",
+   "from": [
+    "assign-octave"
+   ],
+   "do": "CLICK",
+   "to": "assign-y-axis",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M114",
+   "from": [
+    "assign-cc",
+    "assign-param",
+    "assign-master",
+    "assign-y-axis"
+   ],
+   "do": "CLICK",
+   "to": "back",
+   "when": "to the mode, assigned; on BACK..., where there is one, one list up",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M115",
+   "from": [
+    "assign.remove",
+    "assign.cancel",
+    "assign-pad.remove",
+    "assign-pad.cancel"
+   ],
+   "do": "CLICK",
+   "to": "back",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M116",
+   "from": [
+    "assign.*",
+    "assign-pad.*",
+    "assign-cc",
+    "assign-effect",
+    "assign-param",
+    "assign-master",
+    "assign-octave",
+    "assign-y-axis"
+   ],
+   "do": "ASSIGN",
+   "to": "back",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M117",
+   "from": [
+    "step.*"
+   ],
+   "do": "ASSIGN",
+   "to": "same",
+   "when": "encoder step edit on or off",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M118",
+   "from": [
+    "live",
+    "live-armed",
+    "live-view",
+    "step.*",
+    "step-view",
+    "track.*",
+    "track-view",
+    "seq.*",
+    "seq-view",
+    "seq-chain-add",
+    "seq-delay",
+    "chain-new-number",
+    "chain-new-length",
+    "chain-menu.*",
+    "chain-move",
+    "chain-number",
+    "chain-length",
+    "fx.*",
+    "fx-add",
+    "fx-add-exit",
+    "fx-list.*",
+    "fx-list-exit",
+    "fx-edit",
+    "assign.*",
+    "assign-pad.*",
+    "assign-cc",
+    "assign-effect",
+    "assign-param",
+    "assign-master",
+    "assign-octave",
+    "assign-y-axis",
+    "settings.*",
+    "track-opt.*"
+   ],
+   "do": "2ND+FX",
+   "to": "settings.*",
+   "when": "the cursor is where it was left",
+   "remote": "none",
+   "tag": "documented; code (the cursor, from other pages)"
+  },
+  {
+   "id": "M119",
+   "from": [
+    "settings.*"
+   ],
+   "do": "DATA left x5",
+   "to": "settings.midi-in",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code (stops there)"
+  },
+  {
+   "id": "M120",
+   "from": [
+    "settings.*"
+   ],
+   "do": "DATA right",
+   "to": "next",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code (the order)"
+  },
+  {
+   "id": "M121",
+   "from": [
+    "settings.*"
+   ],
+   "do": "DATA left",
+   "to": "prev",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code (the order)"
+  },
+  {
+   "id": "M122",
+   "from": [
+    "settings.midi-in"
+   ],
+   "do": "CLICK",
+   "to": "midi-in.pyramidi",
+   "when": "the first line, because turning DATA on GENERAL SETTINGS resets the line; without a turn, the line last used",
+   "remote": "none",
+   "tag": "documented; code (which line)"
+  },
+  {
+   "id": "M123",
+   "from": [
+    "settings.midi-out"
+   ],
+   "do": "CLICK",
+   "to": "midi-out.a-mode",
+   "when": "as for MIDI IN",
+   "remote": "none",
+   "tag": "documented; code (which line)"
+  },
+  {
+   "id": "M124",
+   "from": [
+    "settings.cv-pedal"
+   ],
+   "do": "CLICK",
+   "to": "cv-pedal.cv-in-mode",
+   "when": "as for MIDI IN",
+   "remote": "none",
+   "tag": "documented; code (which line)"
+  },
+  {
+   "id": "M125",
+   "from": [
+    "settings.misc"
+   ],
+   "do": "CLICK",
+   "to": "misc.live-looper",
+   "when": "as for MIDI IN",
+   "remote": "none",
+   "tag": "documented; code (which line)"
+  },
+  {
+   "id": "M126",
+   "from": [
+    "settings.info"
+   ],
+   "do": "CLICK",
+   "to": "info.versions",
+   "when": "as for MIDI IN",
+   "remote": "none",
+   "tag": "documented; code (which line)"
+  },
+  {
+   "id": "M127",
+   "from": [
+    "settings.save"
+   ],
+   "do": "CLICK",
+   "to": "settings-save.settings",
+   "when": "as for MIDI IN",
+   "remote": "none",
+   "tag": "documented; code (which box)"
+  },
+  {
+   "id": "M128",
+   "from": [
+    "midi-in.*",
+    "midi-out.*",
+    "cv-pedal.*",
+    "misc.*",
+    "info.*",
+    "settings-save.*"
+   ],
+   "do": "DATA right",
+   "to": "next",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M129",
+   "from": [
+    "midi-in.*",
+    "midi-out.*",
+    "cv-pedal.*",
+    "misc.*",
+    "info.*",
+    "settings-save.*"
+   ],
+   "do": "DATA left",
+   "to": "prev",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M130",
+   "from": [
+    "midi-in.*",
+    "midi-out.*",
+    "cv-pedal.*",
+    "misc.*"
+   ],
+   "do": "CLICK",
+   "to": "setting-edit",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M131",
+   "from": [
+    "info.*"
+   ],
+   "do": "CLICK",
+   "to": "same",
+   "when": "nothing",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M132",
+   "from": [
+    "setting-edit"
+   ],
+   "do": "DATA right",
+   "to": "same",
+   "when": "the next value, acting at once",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M133",
+   "from": [
+    "setting-edit"
+   ],
+   "do": "CLICK",
+   "to": "back",
+   "when": "to the line; the value stays",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M134",
+   "from": [
+    "midi-in.*",
+    "midi-out.*",
+    "cv-pedal.*",
+    "misc.*",
+    "info.*",
+    "settings-save.*",
+    "setting-edit"
+   ],
+   "do": "FX",
+   "to": "settings.*",
+   "when": "one level up, the cursor on the menu you were in",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M135",
+   "from": [
+    "settings.*"
+   ],
+   "do": "FX",
+   "to": "back",
+   "when": "to the mode",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M136",
+   "from": [
+    "settings.*",
+    "midi-in.*",
+    "midi-out.*",
+    "cv-pedal.*",
+    "misc.*",
+    "info.*",
+    "settings-save.*",
+    "setting-edit"
+   ],
+   "do": "2ND",
+   "to": "back",
+   "when": "to the mode, from any depth",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M137",
+   "from": [
+    "settings-save.settings"
+   ],
+   "do": "CLICK",
+   "to": "back",
+   "when": "by the guide it **erases track names not yet saved** (H4)",
+   "remote": "none",
+   "tag": "documented; code (no question)"
+  },
+  {
+   "id": "M138",
+   "from": [
+    "settings-save.tracks"
+   ],
+   "do": "CLICK",
+   "to": "back",
+   "when": "channels, names, PTRN and TRSP of the 64 tracks, for the next power-on",
+   "remote": "none",
+   "tag": "documented; code (no question)"
+  },
+  {
+   "id": "M139",
+   "from": [
+    "settings-save.reset-tracks"
+   ],
+   "do": "CLICK",
+   "to": "back",
+   "when": "the saved track table is erased",
+   "remote": "none",
+   "tag": "documented; code (no question)"
+  },
+  {
+   "id": "M140",
+   "from": [
+    "settings-save.reset-settings"
+   ],
+   "do": "CLICK",
+   "to": "back",
+   "when": "runs the same routine as FX at power-on: **the saved settings and the CV calibration are erased**",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M141",
+   "from": [
+    "live",
+    "live-armed",
+    "live-view",
+    "step.*",
+    "step-view",
+    "track.*",
+    "track-view",
+    "seq.*",
+    "seq-view",
+    "seq-chain-add",
+    "seq-delay",
+    "chain-new-number",
+    "chain-new-length",
+    "chain-menu.*",
+    "chain-move",
+    "chain-number",
+    "chain-length",
+    "fx.*",
+    "fx-add",
+    "fx-add-exit",
+    "fx-list.*",
+    "fx-list-exit",
+    "fx-edit",
+    "assign.*",
+    "assign-pad.*",
+    "assign-cc",
+    "assign-effect",
+    "assign-param",
+    "assign-master",
+    "assign-octave",
+    "assign-y-axis",
+    "settings.*",
+    "midi-in.*",
+    "midi-out.*",
+    "cv-pedal.*",
+    "misc.*",
+    "info.*",
+    "settings-save.*",
+    "setting-edit"
+   ],
+   "do": "2ND+TRACK",
+   "to": "track-opt.*",
+   "when": "the cursor is where it was left",
+   "remote": "none",
+   "tag": "documented; code (the cursor, from other pages)"
+  },
+  {
+   "id": "M142",
+   "from": [
+    "track-opt.*"
+   ],
+   "do": "DATA left x5",
+   "to": "track-opt.name",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code (stops there)"
+  },
+  {
+   "id": "M143",
+   "from": [
+    "track-opt.*"
+   ],
+   "do": "DATA right",
+   "to": "next",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M144",
+   "from": [
+    "track-opt.*"
+   ],
+   "do": "DATA left",
+   "to": "prev",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M145",
+   "from": [
+    "track-opt.*"
+   ],
+   "do": "2ND",
+   "to": "back",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M183",
+   "from": [
+    "track-name"
+   ],
+   "do": "DISP",
+   "to": "back",
+   "when": "with the mode's view switched on",
+   "remote": "none",
+   "tag": "code; emulated"
+  },
+  {
+   "id": "M146",
+   "from": [
+    "track-opt.*"
+   ],
+   "do": "DISP",
+   "to": "back",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M147",
+   "from": [
+    "track-name",
+    "track-call",
+    "track-cons"
+   ],
+   "do": "2ND+TRACK",
+   "to": "back",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M148",
+   "from": [
+    "track-opt.name"
+   ],
+   "do": "CLICK",
+   "to": "track-name",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; measured 5 Dec 2026"
+  },
+  {
+   "id": "M149",
+   "from": [
+    "track-name"
+   ],
+   "do": "CLICK",
+   "to": "track-opt.name",
+   "when": "on SAVE or CANCEL; on a letter it types",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M150",
+   "from": [
+    "track-opt.call"
+   ],
+   "do": "CLICK",
+   "to": "track-call",
+   "when": "only if a definition file was loaded",
+   "remote": "none",
+   "tag": "documented; code (the limit)"
+  },
+  {
+   "id": "M151",
+   "from": [
+    "track-call"
+   ],
+   "do": "CLICK",
+   "to": "track-opt.call",
+   "when": "on a defined instrument",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M152",
+   "from": [
+    "track-opt.cons"
+   ],
+   "do": "CLICK",
+   "to": "track-cons",
+   "when": "the track must have something in it",
+   "remote": "none",
+   "tag": "documented; code (the limit)"
+  },
+  {
+   "id": "M153",
+   "from": [
+    "track-cons"
+   ],
+   "do": "CLICK",
+   "to": "track-opt.cons",
+   "when": "**stops the player, goes to the start and plays**; writes the destination. On the current track the original is gone",
+   "remote": "none",
+   "tag": "documented (the replacement); code (the player)"
+  },
+  {
+   "id": "M154",
+   "from": [
+    "track-opt.run",
+    "track-opt.trsp",
+    "track-opt.ptrn"
+   ],
+   "do": "CLICK",
+   "to": "same",
+   "when": "changes it",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M155",
+   "from": [
+    "live",
+    "live-armed",
+    "live-view",
+    "step.*",
+    "step-view",
+    "track.*",
+    "track-view",
+    "seq.*",
+    "seq-view",
+    "seq-chain-add",
+    "seq-delay",
+    "chain-new-number",
+    "chain-new-length",
+    "chain-menu.*",
+    "chain-move",
+    "chain-number",
+    "chain-length",
+    "settings.*",
+    "midi-in.*",
+    "midi-out.*",
+    "cv-pedal.*",
+    "misc.*",
+    "info.*",
+    "settings-save.*",
+    "setting-edit",
+    "track-opt.*"
+   ],
+   "do": "2ND+SAVE/LOAD",
+   "to": "project.save",
+   "when": "always opens on SAVE. Needs an SD card, else a message",
+   "remote": "none",
+   "tag": "documented; code; emulated"
+  },
+  {
+   "id": "M184",
+   "from": [
+    "fx.*",
+    "fx-add",
+    "fx-add-exit",
+    "fx-list.*",
+    "fx-list-exit",
+    "fx-edit",
+    "assign.*",
+    "assign-pad.*",
+    "assign-cc",
+    "assign-effect",
+    "assign-param",
+    "assign-master",
+    "assign-octave",
+    "assign-y-axis",
+    "track-name",
+    "track-call",
+    "track-cons"
+   ],
+   "do": "2ND+SAVE/LOAD x2",
+   "to": "project.save",
+   "when": "the first only closes the page. `track-call` and `assign-pad.*` weren't tried",
+   "remote": "none",
+   "tag": "code; emulated"
+  },
+  {
+   "id": "M156",
+   "from": [
+    "project.*"
+   ],
+   "do": "DATA left x3",
+   "to": "project.save",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code (stops there)"
+  },
+  {
+   "id": "M157",
+   "from": [
+    "project.*"
+   ],
+   "do": "DATA right",
+   "to": "next",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M158",
+   "from": [
+    "project.*"
+   ],
+   "do": "DATA left",
+   "to": "prev",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M159",
+   "from": [
+    "project.save"
+   ],
+   "do": "CLICK",
+   "to": "back",
+   "when": "the project has a name. **Stops playback**",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M160",
+   "from": [
+    "project.save"
+   ],
+   "do": "CLICK",
+   "to": "project-name",
+   "when": "it has none yet",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M161",
+   "from": [
+    "project.save-as"
+   ],
+   "do": "CLICK",
+   "to": "project-name",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M162",
+   "from": [
+    "project-name"
+   ],
+   "do": "CLICK",
+   "to": "back",
+   "when": "on SAVE: saves and stops playback. A name that is on the card already is refused: NAME ALREADY EXISTS",
+   "remote": "none",
+   "tag": "documented; code (the refusal)"
+  },
+  {
+   "id": "M163",
+   "from": [
+    "project-name"
+   ],
+   "do": "CLICK",
+   "to": "project.*",
+   "when": "on CANCEL",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M164",
+   "from": [
+    "project.new"
+   ],
+   "do": "CLICK",
+   "to": "project-new.no",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M165",
+   "from": [
+    "project-new.no"
+   ],
+   "do": "DATA right",
+   "to": "project-new.yes",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M166",
+   "from": [
+    "project-new.yes"
+   ],
+   "do": "DATA left",
+   "to": "project-new.no",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M167",
+   "from": [
+    "project-new.no"
+   ],
+   "do": "CLICK",
+   "to": "project.new",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M168",
+   "from": [
+    "project-new.yes"
+   ],
+   "do": "CLICK",
+   "to": "live",
+   "when": "**everything in the project is gone**",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M169",
+   "from": [
+    "project.load"
+   ],
+   "do": "CLICK",
+   "to": "project-list",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M170",
+   "from": [
+    "project-list"
+   ],
+   "do": "DATA right",
+   "to": "same",
+   "when": "the next project",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M171",
+   "from": [
+    "project-list"
+   ],
+   "do": "CLICK",
+   "to": "live",
+   "when": "on a project: **loads at once; whatever wasn't saved is gone**, playback stops, and the unit goes to the mode that project was saved in, not always LIVE",
+   "remote": "none",
+   "tag": "documented; code (the mode)"
+  },
+  {
+   "id": "M172",
+   "from": [
+    "project-list"
+   ],
+   "do": "2ND+CLICK",
+   "to": "live",
+   "when": "the same, but keeps the present tempo",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M173",
+   "from": [
+    "project-list"
+   ],
+   "do": "CLICK",
+   "to": "project.*",
+   "when": "on BACK...",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M174",
+   "from": [
+    "project-list"
+   ],
+   "do": "2ND+DELETE",
+   "to": "same",
+   "when": "**deletes that project from the card at once**; its copy in BACKUP stays",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M175",
+   "from": [
+    "project.*",
+    "project-name",
+    "project-new.*",
+    "project-list"
+   ],
+   "do": "SAVE/LOAD",
+   "to": "back",
+   "when": "leaves without doing anything, from any of these pages",
+   "remote": "none",
+   "tag": "documented (the first page); code"
+  },
+  {
+   "id": "M176",
+   "from": [
+    "project.*"
+   ],
+   "do": "2ND",
+   "to": "back",
+   "when": "not in the NEW question, the name editor and the project list",
+   "remote": "none",
+   "tag": "documented; code; emulated"
+  },
+  {
+   "id": "M177",
+   "from": [
+    "project.*",
+    "project-name",
+    "project-new.*",
+    "project-list"
+   ],
+   "do": "LIVE x2",
+   "to": "live",
+   "when": "the first closes the page, the second goes to LIVE mode",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M178",
+   "from": [
+    "project.*",
+    "project-name",
+    "project-new.*",
+    "project-list"
+   ],
+   "do": "BPM",
+   "to": "back",
+   "when": "when let go. So do LIVE, STEP, TRACK, SEQ, FX, ASSIGN, DISP, PLAY, STOP, REC and `>`, without their own function",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M179",
+   "from": [
+    "live",
+    "live-armed",
+    "live-view",
+    "step.*",
+    "step-view",
+    "track.*",
+    "track-view",
+    "seq.*",
+    "seq-view"
+   ],
+   "do": "LIVE+STEP+TRACK+SEQ",
+   "to": "doodle",
+   "when": "hold them in any order with SEQ last. The modes behind the picture change as the buttons come up",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M180",
+   "from": [
+    "doodle"
+   ],
+   "do": "LIVE+STEP+TRACK+SEQ",
+   "to": "live",
+   "when": "if LIVE is let go last: you end in the mode of the last button let go",
+   "remote": "none",
+   "tag": "code; emulated"
+  },
+  {
+   "id": "M181",
+   "from": [
+    "doodle"
+   ],
+   "do": "BPM",
+   "to": "back",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M182",
+   "from": [
+    "error-box"
+   ],
+   "do": "CLICK",
+   "to": "back",
+   "when": "the program goes on; until then other buttons act behind the box, unseen",
+   "remote": "none",
+   "tag": "code; emulated"
+  },
+  {
+   "id": "M185",
+   "from": [
+    "crash"
+   ],
+   "do": "CLICK",
+   "to": "back",
+   "when": "only closes it and goes on",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M186",
+   "from": [
+    "step-view",
+    "track-view",
+    "seq-view"
+   ],
+   "do": "remote: CC 66",
+   "to": "live-view",
+   "when": "LIVE mode's view, with record on",
+   "remote": "`B0 42 7F`",
+   "tag": "code; emulated"
+  },
+  {
+   "id": "M187",
+   "from": [
+    "step-view",
+    "track-view",
+    "seq-view"
+   ],
+   "do": "remote: CC 66 twice",
+   "to": "live-view",
+   "when": "the same, with record off again",
+   "remote": "`B0 42 7F B0 42 7F`",
+   "tag": "code; emulated"
+  },
+  {
+   "id": "M188",
+   "from": [
+    "live-armed"
+   ],
+   "do": "remote: CC 0, another track",
+   "to": "live",
+   "when": "ends recording; nn = the track, 01–40 hex",
+   "remote": "`B0 00 nn`",
+   "tag": "code; emulated"
+  },
+  {
+   "id": "M189",
+   "from": [
+    "assign.*",
+    "assign-cc",
+    "assign-effect",
+    "assign-param"
+   ],
+   "do": "remote: CC 0",
+   "to": "back",
+   "when": "to the mode, for any track 1–64, the current one too; nothing is assigned",
+   "remote": "`B0 00 01`",
+   "tag": "code; emulated"
+  },
+  {
+   "id": "M190",
+   "from": [
+    "track-name"
+   ],
+   "do": "remote: CC 0, another track",
+   "to": "back",
+   "when": "to the mode; what was typed and not saved wasn't checked; nn = the track, 01–40 hex",
+   "remote": "`B0 00 nn`",
+   "tag": "code; emulated"
+  },
+  {
+   "id": "M191",
+   "from": [
+    "fx-add",
+    "fx-edit"
+   ],
+   "do": "remote: CC 0, another track",
+   "to": "fx.*",
+   "when": "the other track's effects; nn = the track, 01–40 hex",
+   "remote": "`B0 00 nn`",
+   "tag": "code; emulated"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "H1",
+   "Where": "M2",
+   "What happens": "FX held at power-on erases the saved settings and the CV calibration with no question. A saved project's own settings come back with the project; the calibration doesn't",
+   "Tag": "documented (the defaults); code; emulated; inferred (what comes back)"
+  },
+  {
+   "ID": "H2",
+   "Where": "M140",
+   "What happens": "RESET SETTINGS does the same from the menu, on one CLICK: the CV calibration is gone and has to be done again with a voltmeter. The other three boxes keep it. The box sits next to the harmless ones, at the far end of DATA",
+   "Tag": "code; emulated"
+  },
+  {
+   "ID": "H3",
+   "Where": "M139",
+   "What happens": "RESET TRACKS INFO erases the saved channels, names, PTRN and TRSP of all tracks, on one CLICK",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "H4",
+   "Where": "M137",
+   "What happens": "the guide says SAVE SETTINGS wipes track names that were not saved with SAVE TRACKS INFO. In 4.03 a typed name stayed when this was run, but save the tracks first all the same",
+   "Tag": "documented; emulated"
+  },
+  {
+   "ID": "H5",
+   "Where": "M168",
+   "What happens": "NEW empties the project. The question starts on NO",
+   "Tag": "documented; code (the question)"
+  },
+  {
+   "ID": "H6",
+   "Where": "M171, M172",
+   "What happens": "loading asks nothing: what wasn't saved is gone",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "H7",
+   "Where": "M174",
+   "What happens": "deletes a project from the card, asks nothing",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "H8",
+   "Where": "M153",
+   "What happens": "CONS onto the current track replaces it and its patterns for good and takes its effects off; on any track it starts the player",
+   "Tag": "documented; code (the player)"
+  },
+  {
+   "ID": "H9",
+   "Where": "M65",
+   "What happens": "removes a chain entry, asks nothing",
+   "Tag": "code"
+  },
+  {
+   "ID": "H10",
+   "Where": "`boot.update`",
+   "What happens": "starts a firmware update if the card holds one. Don't switch off during it",
+   "Tag": "documented; inferred (the warning)"
+  },
+  {
+   "ID": "H11",
+   "Where": "`boot.calibration`",
+   "What happens": "replaces the CV calibration; without a voltmeter the CV output ends up out of tune",
+   "Tag": "documented; inferred (the result)"
+  },
+  {
+   "ID": "H12",
+   "Where": "`boot.self-test`",
+   "What happens": "unplug everything first: puts 5 V on the CV, ENV and gate outputs and sends Start and Stop. Only switching off leaves it",
+   "Tag": "code (`0x0805F388`)"
+  },
+  {
+   "ID": "H13",
+   "Where": "`crash`",
+   "What happens": "CLICK closes the screen and the program goes on; what is lost isn't known. Save under another name and restart",
+   "Tag": "code; inferred (the advice)"
+  },
+  {
+   "ID": "H14",
+   "Where": "any page over a mode",
+   "What happens": "the pads still work on the mode behind: with SETTINGS open in STEP mode a pad writes a step, in TRACK mode it mutes a track, and a sequence remembers the mute",
+   "Tag": "documented (FX); code"
+  },
+  {
+   "ID": "H15",
+   "Where": "DELETE with 2ND in LIVE and STEP",
+   "What happens": "acts at once on the track's notes and automation, or on the page. 2ND+UNDO brings back the last change only",
+   "Tag": "documented; inferred (the undo)"
+  },
+  {
+   "ID": "H16",
+   "Where": "hold REC and slide the touchpad in EFFECTS or CC",
+   "What happens": "draws over the automation that was there",
+   "Tag": "documented"
+  },
+  {
+   "ID": "H17",
+   "Where": "REC left on in LIVE",
+   "What happens": "automation in the track is wiped as the loop passes, even if nothing is turned",
+   "Tag": "documented"
+  },
+  {
+   "ID": "H18",
+   "Where": "changing a setting",
+   "What happens": "acts at once but is gone at power-off unless SAVE SETTINGS is done",
+   "Tag": "measured 29 Nov 2026"
+  },
+  {
+   "ID": "H19",
+   "Where": "going through EUCLID with STEP+DATA",
+   "What happens": "only letting STEP go on EUCLID changes what plays, so turning past it is safe",
+   "Tag": "documented; code"
+  }
+ ],
+ "traps": [
+  {
+   "ID": "X1",
+   "Trap": "`fx.*`, `settings.*`, `track-opt.*`, `setting-edit`",
+   "Why": "no message presses a button. CC 66 closes these pages only when the mode behind isn't LIVE, and turns record on with it. The assign pages do close, with CC 0 (N4)",
+   "Can a script get in": "no",
+   "Way out": "by hand: BPM",
+   "Tag": "code; emulated"
+  },
+  {
+   "ID": "X2",
+   "Trap": "`project.*`, `project-name`, `project-list`, `project-new.*`",
+   "Why": "no message closes SAVE/LOAD; CC 66 changes the mode behind it unseen",
+   "Can a script get in": "no",
+   "Way out": "by hand: SAVE/LOAD",
+   "Tag": "code"
+  },
+  {
+   "ID": "X3",
+   "Trap": "`error-box`, `crash`",
+   "Why": "they wait for the menu encoder, while buttons and messages keep acting behind them",
+   "Can a script get in": "unknown",
+   "Way out": "by hand: CLICK",
+   "Tag": "code; emulated"
+  },
+  {
+   "ID": "X4",
+   "Trap": "`boot.*`",
+   "Why": "started only with a button held at power-on",
+   "Can a script get in": "no",
+   "Way out": "switch off and on",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "X5",
+   "Trap": "PYRAMIDI off, or another channel",
+   "Why": "nothing can be controlled. It is off unless someone set and saved it, and a loaded project brings its own value",
+   "Can a script get in": "no: no message changes it",
+   "Way out": "by hand: `midi-in.pyramidi`",
+   "Tag": "documented; code"
+  }
+ ]
+}

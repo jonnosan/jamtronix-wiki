@@ -1,0 +1,141 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TD-3 vs TB-303: the clone and the original · jamtronix wiki</title><meta name="description" content="TD-3 vs TB-303: the clone and the original">
+<link rel="canonical" href="https://wiki.jamtronix.com/td-3/compare-td-3-tb-303/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "TD-3 vs TB-303: the clone and the original", "url": "https://wiki.jamtronix.com/td-3/compare-td-3-tb-303/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "TD-3 vs TB-303: the clone and the original"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/td-3/">TD-3</a> › TD-3 vs TB-303: the clone and the original · last changed 17 Dec 2026 (8a9ff71) · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/td-3/compare-td-3-tb-303.md">GitHub</a></p><h1 id="td-3-vs-tb-303-the-clone-and-the-original">TD-3 vs TB-303: the clone and the original</h1>
+<p>The Behringer TD-3 (2019) is a reissue of Roland's TB-303 Bass Line (1982). The analogue signal path and the
+playing model are faithful; the brain behind them is a different century of engineering. This page compares the
+two <strong>firmwares and digital architectures</strong> — the TD-3 as documented in this folder, the TB-303 as read from its
+mask ROM (see <a href="/tb-303/">tb-303/</a>).</p>
+<p>The short version: the TD-3 keeps the 303's sound and its step/slide/accent feel, but replaces a closed 4-bit
+mask-ROM controller with only CV/GATE out and a DIN sync input with a 32-bit, flash-updatable, fully MIDI-native processor whose
+pattern memory you can read and write over the wire. Almost nothing of the original's firmware survives — only its
+musical behaviour was reproduced.</p>
+<h2 id="side-by-side">Side by side</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Dimension</th>
+<th>TB-303 (1982)</th>
+<th>TD-3 (2019)</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="C1" href="#C1">C1</a></td>
+<td>Processor</td>
+<td>NEC <strong>µPD650C-133</strong>, 4-bit µCOM-43, 2 KB internal <strong>mask ROM</strong> (unchangeable)</td>
+<td>GigaDevice <strong>GD32F350C8T6</strong>, 32-bit Arm Cortex-M4, 64 KB flash (45 KB app + a loader)</td>
+<td><span class="t t-code">code</span> / <span class="t t-reported">reported</span>+<span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C2" href="#C2">C2</a></td>
+<td>Pattern/track memory</td>
+<td>three <strong>µPD444C</strong> SRAMs, 3072 nibbles, <strong>battery-backed</strong></td>
+<td>an <strong>I2C serial EEPROM</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C3" href="#C3">C3</a></td>
+<td>Pitch generation</td>
+<td>a 6-bit <strong>CV DAC</strong> (on ports D/F, latched by a strobe) + a GATE line; slide is a capacitor switched into the CV path</td>
+<td>a <strong>timer PWM</strong> output filtered to a voltage; slides made in software</td>
+<td><span class="t t-code">code</span> / <span class="t t-reported">reported</span>+<span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C4" href="#C4">C4</a></td>
+<td>Note/transport interface</td>
+<td><strong>CV/GATE out, DIN sync in</strong> (run/stop, clock, tap); no MIDI, no USB</td>
+<td><strong>USB class-compliant MIDI + DIN MIDI</strong>, and a two-way USB↔DIN bridge</td>
+<td><span class="t t-code">code</span> / <span class="t t-code">code</span>+<span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C5" href="#C5">C5</a></td>
+<td>Programmability from outside</td>
+<td><strong>none</strong> — patterns live in battery RAM reachable only by a bench fixture (see C8)</td>
+<td>the whole pattern set is <strong>readable and writable over SysEx</strong>; all 64 patterns dump</td>
+<td><span class="t t-code">code</span> / <span class="t t-code">code</span>+<span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C6" href="#C6">C6</a></td>
+<td>Step encoding</td>
+<td>two parallel nibble <strong>planes</strong> per step (a pitch value + a per-step flag nibble); value <strong>15 = rest</strong></td>
+<td>16 pitches, accents and slides <strong>per note</strong>, plus a new-note mask and a rest mask <strong>per step</strong>; over MIDI, accent = velocity above a threshold and slide = overlapping notes</td>
+<td><span class="t t-code">code</span> / <span class="t t-code">code</span>+<span class="t t-measured">measured</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C7" href="#C7">C7</a></td>
+<td>Firmware updates</td>
+<td><strong>mask ROM — not updatable</strong></td>
+<td>flash, updated by a SysEx file; <code>03 30</code> reboots to the loader; the flash is <strong>read-protected</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C8" href="#C8">C8</a></td>
+<td>Hidden / factory access</td>
+<td>a <strong>write-only key-gated loader</strong> at reset fills pattern RAM from the sync input under an external strobe, then goes on to normal operation</td>
+<td>a rich undocumented SysEx surface: a <strong>pitch-CV calibration mode</strong>, an operation-mode query, test-mode LED patterns, a DIN loop-back test, and <code>58</code> which <strong>overwrites all 64 patterns with random ones</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-the-clone-kept">What the clone kept</h2>
+<ul>
+<li><strong>The sound and the controls.</strong> One analogue VCO (saw/square) → low-pass VCF → envelope → accent → distortion,
+  and the same step / pitch / time programming model with accent and slide. The TD-3's panel read (TEMPO, the
+  TRACK/PATTERN-GROUP and MODE switches, 24 keys) maps onto the same logical controls the TB-303 scans in its
+  interrupt. <strong>[documented / measured]</strong></li>
+<li><strong>The pattern idea</strong>: 16-step patterns with per-step pitch, octave, accent, slide/tie and rest, chained into
+  tracks. Both store a rest explicitly (the TB-303 as the reserved nibble value 15; the TD-3 in its EEPROM
+  pattern records). <strong>[code]</strong></li>
+</ul>
+<h2 id="what-the-clone-changed">What the clone changed</h2>
+<ul>
+<li><strong>A brain you can talk to.</strong> The TB-303 has no MIDI at all — its only outputs are CV and GATE, generated by a
+  4-bit MCU that latches a DAC and raises a gate line. The TD-3 is MIDI-native over both USB and DIN, follows MIDI
+  clock, and exposes its entire pattern memory to SysEx read/write. The original's sequencer can only be
+  programmed from its own front panel; the TD-3's can be driven and dumped by a host. <strong>[code]</strong></li>
+<li><strong>Different pitch hardware.</strong> Both end in a control voltage, but the TB-303 builds it with a resistor-ladder DAC
+  from latched nibbles, while the TD-3 makes it from a filtered timer-PWM output and computes slides in software.
+  <strong>[code / reported]</strong></li>
+<li><strong>Updatable, and introspectable.</strong> The TB-303's program is mask ROM — fixed for the life of the chip, with only
+  NEC's own chip-test block hiding in the top of the die (shared with the TR-606/TR-808; see the
+  <a href="/topics/compare-upd650c-tr808-tr606-tb303/">µPD650C family comparison</a>). The TD-3's firmware is flash,
+  carries a documented update path and a loader, and — once you read it — reveals ten undocumented SysEx commands
+  the TB-303 simply has no equivalent for. <strong>[code]</strong></li>
+</ul>
+<h2 id="what-survives-of-the-original-firmware">What survives of the original firmware</h2>
+<p>Essentially nothing at the code level. The two share no instruction set, no memory layout and no protocol; the
+TB-303 predates MIDI, so there was no wire format to reproduce. The TD-3 is a <strong>re-implementation of the 303's
+behaviour on modern silicon</strong>, not a port of its code — the same relationship the Cyclone TT-606 has to the
+TR-606 (<a href="/tt606/compare-tt606-tr-606/">that comparison</a>).</p>
+<p>Full detail: <a href="/tb-303/">TB-303</a> (the original, read from its mask ROM) and the rest of this
+<a href="/td-3/">TD-3 folder</a>.</p></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 9095260</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

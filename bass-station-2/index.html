@@ -1,0 +1,3158 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Novation Bass Station II · jamtronix wiki</title><meta name="description" content="Bass Station II (also sold as AFX Station and Bass Station II Swifty Edition — same hardware, variant firmware)">
+<link rel="canonical" href="https://wiki.jamtronix.com/bass-station-2/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Novation Bass Station II", "url": "https://wiki.jamtronix.com/bass-station-2/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "Bass Station II (also sold as AFX Station and Bass Station II Swifty Edition — same hardware, variant firmware)"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><p class="meta"><a href="/makers/novation/">Novation</a> › Bass Station II · last changed 17 Dec 2026 (6c283e5) · <a id="report" data-title="Bass Station II" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/tree/main/bass-station-2">GitHub</a> · <a href="/bass-station-2/index.md">Markdown</a> · <a href="/data/bass-station-2/menu-map.json">menu map JSON</a></p><p class="meta">Contents: <a href="#midi-documented">Documented MIDI</a> <a href="#midi-undocumented">Undocumented MIDI</a> <a href="#hardware">Hardware</a> <a href="#boot-and-firmware">Boot and firmware</a> <a href="#file-formats">File formats</a> <a href="#menu-map">Menu map</a> <a href="#sources">Sources</a></p><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button></p><h1 id="overview-bass-station-ii">Bass Station II</h1>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="overview-I1" href="#overview-I1">I1</a></td>
+<td>Maker</td>
+<td>Novation (Focusrite)</td>
+</tr>
+<tr>
+<td><a class="rid" id="overview-I2" href="#overview-I2">I2</a></td>
+<td>Model(s) covered</td>
+<td>Bass Station II (also sold as AFX Station and Bass Station II Swifty Edition — same hardware, variant firmware)</td>
+</tr>
+<tr>
+<td><a class="rid" id="overview-I3" href="#overview-I3">I3</a></td>
+<td>Firmware studied</td>
+<td>AFX-era build <strong>4.14.19 (675)</strong> read in full (the AFX feature set), with <strong>4.14 (673)</strong> and <strong>4.15 (696)</strong> compared, and a <strong>pre-AFX build (reports v1.605)</strong> as the baseline that shows what AFX added. Addresses are for build 675 unless noted</td>
+</tr>
+<tr>
+<td><a class="rid" id="overview-I4" href="#overview-I4">I4</a></td>
+<td>Units examined</td>
+<td>none — all read from the firmware images, nothing tried on hardware</td>
+</tr>
+<tr>
+<td><a class="rid" id="overview-I5" href="#overview-I5">I5</a></td>
+<td>Findings as of</td>
+<td>17 December 2026</td>
+</tr>
+</tbody>
+</table>
+<h2 id="overview-status">Status</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Part</th>
+<th>Status</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="overview-S1" href="#overview-S1">S1</a></td>
+<td>Documented MIDI</td>
+<td>complete (CC/NRPN, program change, patch &amp; AFX SysEx, tuning)</td>
+<td><a href="/bass-station-2/#midi-documented">midi-documented.md</a></td>
+</tr>
+<tr>
+<td><a class="rid" id="overview-S2" href="#overview-S2">S2</a></td>
+<td>Undocumented MIDI</td>
+<td>the SysEx message-class architecture, several undocumented commands, the Identity Reply, the AFX overlay body format — all code-read</td>
+<td><a href="/bass-station-2/#midi-undocumented">midi-undocumented.md</a></td>
+</tr>
+<tr>
+<td><a class="rid" id="overview-S3" href="#overview-S3">S3</a></td>
+<td>Hardware and memory map</td>
+<td>ARM Cortex-M3 / STM32F1-class, from the code (no schematic found)</td>
+<td><a href="/bass-station-2/#hardware">hardware.md</a></td>
+</tr>
+<tr>
+<td><a class="rid" id="overview-S4" href="#overview-S4">S4</a></td>
+<td>Boot and firmware update</td>
+<td>SysEx-streamed update into a separate bootloader; reboot-to-loader command found</td>
+<td><a href="/bass-station-2/#boot-and-firmware">boot-and-firmware.md</a></td>
+</tr>
+<tr>
+<td><a class="rid" id="overview-S5" href="#overview-S5">S5</a></td>
+<td>File and filesystem formats</td>
+<td>patch dump, AFX overlay slot/bank, tuning tables</td>
+<td><a href="/bass-station-2/#file-formats">file-formats.md</a></td>
+</tr>
+<tr>
+<td><a class="rid" id="overview-S6" href="#overview-S6">S6</a></td>
+<td>Menu map</td>
+<td>complete for the running synth, from the code and the guide: all 25 keys' pages, recording, overlays, the power-on calibration; the bootloader's menu is only reported; no remote navigation, but every page can be set by message</td>
+<td><a href="/bass-station-2/#menu-map">menu-map.md</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="overview-main-findings">Main findings</h2>
+<ul>
+<li><strong>Every BS2 SysEx message is <code>F0 00 20 29 00 &lt;class&gt; …</code></strong>, and the byte after the <code>00</code> protocol byte is a
+  <strong>message-class selector</strong> the maker never documents: <code>0x33</code> is the whole documented command set, but the
+  firmware also serves <code>0x70</code> (version query), <strong><code>0x71</code> (reboot into the firmware-update bootloader)</strong>, <code>0x74</code>
+  (<strong>analogue calibration and key-velocity tables</strong>, read and write) and <code>0x75</code> (<strong>write the analogue calibration to flash</strong>).
+  <strong>Do not send <code>0x74</code> or <code>0x75</code>: they are not tuning messages, and together they replace the factory calibration.</strong> [code]</li>
+<li><strong>A single SysEx reboots the synth into its update bootloader</strong>: <code>F0 00 20 29 00 71 00 33 F7</code> sets a
+  battery-backed flag and triggers a CPU reset. A firmware file starts with the same command, with a version field added. [code]</li>
+<li>Under class <code>0x33</code>, alongside the documented patch/AFX commands there are <strong>undocumented commands</strong>: a write of the
+  16-byte globals block, <strong>which includes the pitch and mod wheel calibration</strong>, and a partial read (<code>0x04</code>/<code>0x44</code>; <strong>do not
+  send <code>0x04</code></strong>), a panel-report mode (<code>0x45</code>), an LED and display lamp test (<code>0x46</code>), a SysEx bank-select (<code>0x50</code>, AFX), and
+  in 4.15 an <strong>eight-command overlay-editor block (<code>0x51</code>–<code>0x58</code>)</strong> with read-back of the 16-byte overlay records and the
+  MIDI channel. [code]</li>
+<li>The BS2 <strong>answers a Universal Device Identity Inquiry</strong> (<code>F0 7E … 06 01</code>) — undocumented — with manufacturer
+  <code>00 20 29</code>, family <code>0x0033</code>. [code]</li>
+<li>The <strong>AFX overlay format</strong> is byte-mapped here for the first time: each overlay is an 81-byte slot, 8 banks of
+  25 in flash, and the 106-byte export/import frame is standard MIDI 7-bit packing of that slot. [code]</li>
+<li>The AFX overlay commands <code>0x49</code>–<code>0x4F</code> were <strong>added in the v4.14 update</strong> (absent in the pre-AFX build); the
+  <code>0x51</code>–<code>0x58</code> editor commands were <strong>added in v4.15</strong> — both dated by comparing the images. [code]</li>
+<li><strong>No remote front panel</strong>: nothing reads the 7-segment display or injects a key press over MIDI. Pitch and
+  mod wheel calibration is in the separate bootloader's power-on menu; an <strong>automatic analogue calibration is in the
+  application</strong>, started by holding both LFO waveform buttons at power-on (<a href="/bass-station-2/#menu-map">menu-map.md</a>, H6). [code / reported]</li>
+</ul>
+<p>Provenance tags are explained in the <a href="/about/#provenance">top-level README</a>.</p>
+<h2 id="overview-sources">Sources</h2>
+<p><a href="/bass-station-2/#sources">sources.md</a>.</p><h2 id="midi-documented">Documented MIDI</h2><p class="meta">last changed 17 Dec 2026 · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/bass-station-2/midi-documented.md">midi-documented.md</a></p><p>What Novation documents, restated in our own words. The byte-level SysEx below is from Novation's own
+"New Features" guides (v2.5 and v4.14); the base synth CC/NRPN list is from the user guide. Where a documented
+message behaves differently in the code, that is under "Where the unit differs".</p>
+<h3 id="midi-documented-sources">Sources</h3>
+<p>User Guide v5.0; the v2.5 and v4.14 "New Features" guides (byte-level SysEx and the added NRPNs). Details and
+links in <a href="/bass-station-2/#sources">sources.md</a>.</p>
+<h3 id="midi-documented-conventions">Conventions</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="midi-documented-V1" href="#midi-documented-V1">V1</a></td>
+<td>Manufacturer ID</td>
+<td><code>00 20 29</code> (Novation / Focusrite)</td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-V2" href="#midi-documented-V2">V2</a></td>
+<td>Product SysEx frame</td>
+<td><code>F0 00 20 29 00 33 00 &lt;cmd&gt; … F7</code> — <code>00 33</code> = BS2 product id, the <code>00</code> after it = message-protocol version</td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-V3" href="#midi-documented-V3">V3</a></td>
+<td>Channel</td>
+<td>one channel 1–16 for both transmit and receive, stored</td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-V4" href="#midi-documented-V4">V4</a></td>
+<td>14-bit controllers</td>
+<td>MSB:LSB CC pairs for the finer parameters</td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-V5" href="#midi-documented-V5">V5</a></td>
+<td>Patch value encoding (in a patch dump)</td>
+<td>an 8-bit value splits across two 7-bit bytes: byte1 = value÷2, byte2 = 0 (even) or 0x40 (odd); decode value = byte1×2 + byte2÷64</td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-V6" href="#midi-documented-V6">V6</a></td>
+<td>Program change</td>
+<td>patches 0–127 (0–63 factory, 64–127 user); bank select not documented</td>
+</tr>
+</tbody>
+</table>
+<h3 id="midi-documented-messages">Messages</h3>
+<h4 id="midi-documented-cc-and-nrpn-base-synth">CC and NRPN (base synth)</h4>
+<p>Nearly every panel control has a CC or NRPN (full list: user guide pp. 71–74). The most useful:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>CC</th>
+<th>parameter</th>
+<th>ID</th>
+<th>CC</th>
+<th>parameter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="midi-documented-M1" href="#midi-documented-M1">M1</a></td>
+<td>5</td>
+<td>portamento time</td>
+<td>M2</td>
+<td>7</td>
+<td>patch volume</td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-M3" href="#midi-documented-M3">M3</a></td>
+<td>16:48</td>
+<td>filter frequency</td>
+<td>M4</td>
+<td>82</td>
+<td>filter resonance</td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-M5" href="#midi-documented-M5">M5</a></td>
+<td>83 / 84 / 106</td>
+<td>filter type / shape / slope</td>
+<td>M6</td>
+<td>85</td>
+<td>filter mod-env depth</td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-M7" href="#midi-documented-M7">M7</a></td>
+<td>20:52 / 21:53 / 22:54</td>
+<td>osc1 / osc2 / sub level</td>
+<td>M8</td>
+<td>23:55 / 24:56 / 25:57</td>
+<td>noise / ring / ext level</td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-M9" href="#midi-documented-M9">M9</a></td>
+<td>70 / 75</td>
+<td>osc1 / osc2 range</td>
+<td>M10</td>
+<td>27:59 / 30:62</td>
+<td>osc1 / osc2 coarse</td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-M11" href="#midi-documented-M11">M11</a></td>
+<td>90–93</td>
+<td>amp env A/D/S/R</td>
+<td>M12</td>
+<td>102–105</td>
+<td>mod env A/D/S/R</td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-M13" href="#midi-documented-M13">M13</a></td>
+<td>18:50 / 19:51</td>
+<td>LFO1 / LFO2 speed</td>
+<td>M14</td>
+<td>88 / 89</td>
+<td>LFO1 / LFO2 wave</td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-M15" href="#midi-documented-M15">M15</a></td>
+<td>108 / 109</td>
+<td>arp on / latch</td>
+<td>M16</td>
+<td>119 / 118 / 111</td>
+<td>arp rhythm / note mode / octaves</td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-M17" href="#midi-documented-M17">M17</a></td>
+<td>64</td>
+<td>sustain</td>
+<td>M18</td>
+<td>94 / 114</td>
+<td>distortion / filter overdrive</td>
+</tr>
+</tbody>
+</table>
+<p>Aftertouch (channel pressure) and pitch bend are both received and sent. Many further parameters are NRPNs
+(MSB 0): oscillator waveforms, LFO sync values, envelope triggering, mod-wheel/aftertouch routing, sequencer
+retrigger.</p>
+<h4 id="midi-documented-sysex-command-set-class-0x33">SysEx command set (class <code>0x33</code>)</h4>
+<p>Frame <code>F0 00 20 29 00 33 00 &lt;cmd&gt; … F7</code>. "Since" is the firmware the command was first documented/present in
+(see <a href="/bass-station-2/#midi-undocumented">midi-undocumented.md</a> for how the version was dated).</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>cmd</th>
+<th>message</th>
+<th>since</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="midi-documented-S1" href="#midi-documented-S1">S1</a></td>
+<td><code>40</code></td>
+<td>request current patch → device replies with the patch dump (<code>00</code>)</td>
+<td>v1.x</td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-S2" href="#midi-documented-S2">S2</a></td>
+<td><code>41 nn</code></td>
+<td>request patch nn → device replies with a patch dump (<code>01</code>)</td>
+<td>v1.x</td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-S3" href="#midi-documented-S3">S3</a></td>
+<td><code>47</code></td>
+<td>set greeting/splash text (<code>01</code> + ASCII) or disable (<code>00</code>)</td>
+<td>v2.5</td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-S4" href="#midi-documented-S4">S4</a></td>
+<td><code>48</code></td>
+<td>save the tuning tables</td>
+<td>v2.5</td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-S5" href="#midi-documented-S5">S5</a></td>
+<td><code>49</code></td>
+<td>AFX: clear current overlay bank</td>
+<td>v4.14</td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-S6" href="#midi-documented-S6">S6</a></td>
+<td><code>4A</code></td>
+<td>AFX: save current overlay bank</td>
+<td>v4.14</td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-S7" href="#midi-documented-S7">S7</a></td>
+<td><code>4B nn mm</code></td>
+<td>AFX: copy overlay (dest nn, src mm)</td>
+<td>v4.14</td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-S8" href="#midi-documented-S8">S8</a></td>
+<td><code>4C nn</code></td>
+<td>AFX: clear single overlay</td>
+<td>v4.14</td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-S9" href="#midi-documented-S9">S9</a></td>
+<td><code>4D nn mm</code></td>
+<td>AFX: move overlay (dest nn, src mm; source cleared)</td>
+<td>v4.14</td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-S10" href="#midi-documented-S10">S10</a></td>
+<td><code>4E nn &lt;data&gt;</code></td>
+<td>AFX: import overlay nn (106-byte frame)</td>
+<td>v4.14</td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-S11" href="#midi-documented-S11">S11</a></td>
+<td><code>4F nn</code></td>
+<td>AFX: export/dump overlay nn → 106-byte reply (import format)</td>
+<td>v4.14</td>
+</tr>
+</tbody>
+</table>
+<p>The patch dump itself (<code>00</code> current, <code>01 nn</code> for patch nn) is emitted by the On-Key Global Dump too. Novation does
+not publish the patch dump's byte layout; it is in <a href="/bass-station-2/#file-formats">file-formats.md</a> (from <a href="https://github.com/francoisgeorgy/BS2-SysEx">francoisgeorgy/BS2-SysEx</a> + the code).</p>
+<h4 id="midi-documented-tuning-midi-tuning-standard">Tuning (MIDI Tuning Standard)</h4>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>message</th>
+<th>function</th>
+<th>since</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="midi-documented-T1" href="#midi-documented-T1">T1</a></td>
+<td><code>F0 7F &lt;id&gt; 08 02 tt ll [kk xx yy zz] …</code></td>
+<td>real-time single-note retuning into table tt (0–8), ll notes</td>
+<td>v2.5</td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-T2" href="#midi-documented-T2">T2</a></td>
+<td><code>B0 64 03 65 00 06 tt …</code></td>
+<td>select the current tuning table by RPN (tt 0–8; 9 is taken as 8, though Novation's note says 0–9)</td>
+<td>v2.5</td>
+</tr>
+</tbody>
+</table>
+<p>9 tuning tables, the last 8 saveable. Scala-style retuning is possible.</p>
+<h4 id="midi-documented-nrpn-additions-by-version">NRPN additions by version</h4>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>NRPN (MSB 0)</th>
+<th>parameter</th>
+<th>since</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="midi-documented-N1" href="#midi-documented-N1">N1</a></td>
+<td>0:107 / 0:108 / 0:109 / 0:110 / 0:111</td>
+<td>paraphonic / filter tracking / amp-env retrigger / mod-env retrigger / osc tuning error</td>
+<td>v2.5</td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-N2" href="#midi-documented-N2">N2</a></td>
+<td>0:112 / 0:116</td>
+<td>AFX overlay bank select / overlay write-protect</td>
+<td>v4.14</td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-N3" href="#midi-documented-N3">N3</a></td>
+<td>0:113 / 0:114 / 0:115 / 0:117 / 0:118</td>
+<td>glide divergence / fixed-duration amp env / fixed-duration mod env / amp-env retrigger count / mod-env retrigger count</td>
+<td>v4.14</td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-N4" href="#midi-documented-N4">N4</a></td>
+<td>0:77 / 0:84</td>
+<td>sub-oscillator fine / coarse tune (extended sub)</td>
+<td>v4.14</td>
+</tr>
+</tbody>
+</table>
+<h3 id="midi-documented-where-the-unit-differs-from-the-documents">Where the unit differs from the documents</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Point</th>
+<th>Detail</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="midi-documented-W1" href="#midi-documented-W1">W1</a></td>
+<td>SysEx <code>48</code></td>
+<td>stores tuning tables 1–8, as documented; the panel's SAVE on the tuning page runs the same code</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-W2" href="#midi-documented-W2">W2</a></td>
+<td>The documented AFX overlay set stops at <code>0x4F</code></td>
+<td>The firmware has a further command <code>0x50</code> (SysEx bank-select) and, in v4.15, <code>0x51</code>–<code>0x58</code> — none documented (<a href="/bass-station-2/#midi-undocumented">midi-undocumented.md</a>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-W3" href="#midi-documented-W3">W3</a></td>
+<td>Transport</td>
+<td>The guide does not mention Start/Stop/Continue or Song Position; the arp/sequencer is started by notes, and neither transport nor SPP is acted on. The unit can send it: FUNCTION + ARP ON sends Start or Stop, and clock while started</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-documented-W4" href="#midi-documented-W4">W4</a></td>
+<td>Panel transmit</td>
+<td>Every panel edit is transmitted as the CC or NRPN that sets it (CC via <code>B0</code>, NRPN via CC 98 then 6), plus pitch bend and channel pressure</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table><h2 id="midi-undocumented">Undocumented MIDI</h2><p class="meta">last changed 17 Dec 2026 · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/bass-station-2/midi-undocumented.md">midi-undocumented.md</a></p><p>What the firmware does on MIDI beyond Novation's documents. <strong>All read from the firmware images; none tried on a
+unit.</strong> Anchored on the AFX build <strong>4.14.19 (675)</strong>, with the pre-AFX build (reports v1.605), <strong>4.14 (673)</strong> and
+<strong>4.15 (696)</strong> compared to date each feature. "Since (diff)" means the version was pinned by comparing those
+images; "Since (guide)" means the oldest image read already had it, so the date is Novation's, not ours.</p>
+<blockquote>
+<p><strong>Three of these messages can do lasting harm.</strong> Class <code>0x75</code> and command <code>04</code> overwrite the synth's calibration in flash
+at once, with no check, and class <code>0x74</code> changes what <code>0x75</code> stores. None of them is for tuning. Don't send them. [code]</p>
+</blockquote>
+<h3 id="midi-undocumented-summary">Summary</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Find</th>
+<th>Since</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="midi-undocumented-X1" href="#midi-undocumented-X1">X1</a></td>
+<td>The SysEx dispatcher reads <strong>byte[5] as a message-CLASS selector</strong>: <code>0x33</code>, <code>0x70</code>, <code>0x71</code>, <code>0x74</code>, <code>0x75</code> — the documents only ever show <code>0x33</code></td>
+<td>≤pre-AFX</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-undocumented-X2" href="#midi-undocumented-X2">X2</a></td>
+<td><strong><code>F0 00 20 29 00 71 00 33 F7</code> reboots the synth into its update bootloader</strong> (sets a battery-backed flag, then a CPU reset); a firmware file starts with the same command, with a version field added</td>
+<td>≤pre-AFX</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-undocumented-X3" href="#midi-undocumented-X3">X3</a></td>
+<td>Class <code>0x70</code> = a <strong>version query</strong>: the bootloader's and the application's version words, five nibbles each</td>
+<td>≤pre-AFX</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-undocumented-X4" href="#midi-undocumented-X4">X4</a></td>
+<td>Class <code>0x74</code> = <strong>analogue calibration and key-velocity tables</strong> (read, set one, load), class <code>0x75</code> = <strong>write the calibration to flash</strong>. Not tuning; <strong>do not send</strong></td>
+<td>≤pre-AFX</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-undocumented-X5" href="#midi-undocumented-X5">X5</a></td>
+<td>Undocumented class-<code>0x33</code> commands: <strong><code>04</code>/<code>44</code></strong> globals block write/read (<strong><code>04</code> overwrites the wheel calibration</strong>), <strong><code>45</code></strong> panel-report mode, <strong><code>46</code></strong> LED and display lamp test</td>
+<td>≤pre-AFX</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-undocumented-X6" href="#midi-undocumented-X6">X6</a></td>
+<td><strong><code>50</code></strong> = set the AFX overlay bank over SysEx (the SysEx twin of NRPN 0:112)</td>
+<td>v4.14 (diff)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-undocumented-X7" href="#midi-undocumented-X7">X7</a></td>
+<td>v4.15 adds an <strong>eight-command overlay-editor block <code>51</code>–<code>58</code></strong>, including <strong>read-back</strong> commands (<code>54</code> reads a 16-byte config slot, <code>58</code> reads the MIDI channel)</td>
+<td>v4.15 (diff)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-undocumented-X8" href="#midi-undocumented-X8">X8</a></td>
+<td>The BS2 <strong>answers a Universal Device Identity Inquiry</strong> (undocumented)</td>
+<td>≤pre-AFX</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-undocumented-X9" href="#midi-undocumented-X9">X9</a></td>
+<td>The AFX overlay commands <code>49</code>–<code>4F</code> were <strong>added in v4.14</strong> (absent in the pre-AFX image); their 106-byte body decodes to an 81-byte slot (<a href="/bass-station-2/#file-formats">file-formats.md</a>)</td>
+<td>v4.14 (diff)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-undocumented-X10" href="#midi-undocumented-X10">X10</a></td>
+<td><strong>No remote front panel</strong>: nothing reads the 7-segment display or injects a panel key over MIDI</td>
+<td>all</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="midi-undocumented-messages">Messages</h3>
+<h4 id="midi-undocumented-the-message-class-selector-byte5">The message-class selector (byte[5])</h4>
+<p>Every frame is <code>F0 00 20 29 00 &lt;class&gt; …</code>. After matching the 5-byte prefix <code>F0 00 20 29 00</code>, the dispatcher
+switches on byte[5]. The set is byte-identical across the pre-AFX and all AFX builds [code]:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>byte[5]</th>
+<th>what it does</th>
+<th>tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="midi-undocumented-C1" href="#midi-undocumented-C1">C1</a></td>
+<td><code>0x33</code> <code>'3'</code></td>
+<td>the documented patch/config/overlay command set (byte[6] = proto 0, byte[7] = command)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-undocumented-C2" href="#midi-undocumented-C2">C2</a></td>
+<td><code>0x70</code> <code>'p'</code></td>
+<td>version query → a <code>0x70</code> reply, 19 bytes: bootloader version word, then application version word (five nibbles each; build 675 = <code>00 00 06 07 05</code>), then <code>0C 01</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-undocumented-C3" href="#midi-undocumented-C3">C3</a></td>
+<td><code>0x71</code> <code>'q'</code></td>
+<td><strong>reboot into the bootloader</strong> (see X2 and <a href="/bass-station-2/#boot-and-firmware">boot-and-firmware.md</a>); gated on length ≥ 9, byte[6] = 0, byte[7] = <code>0x33</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-undocumented-C4" href="#midi-undocumented-C4">C4</a></td>
+<td><code>0x74</code> <code>'t'</code></td>
+<td><strong>analogue calibration.</strong> Length 7 = read (31-byte reply, 24 of the 32 calibration bytes); 9 = set one calibration byte (<code>nn</code> 0–31, <code>vv</code>), effective at once; 264 = load one of two 128-value tables that turn key speed into velocity (RAM only). <strong>Not tuning. Do not send the 9- or 264-byte form</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-undocumented-C5" href="#midi-undocumented-C5">C5</a></td>
+<td><code>0x75</code> <code>'u'</code></td>
+<td><strong>writes the 32-byte analogue calibration from RAM to flash</strong>, replacing what the factory stored. No arguments, no check. <strong>Do not send</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>Any other byte[5] value is dropped.</p>
+<h4 id="midi-undocumented-undocumented-class-0x33-commands-byte7">Undocumented class-<code>0x33</code> commands (byte[7])</h4>
+<p>Alongside the documented commands (<a href="/bass-station-2/#midi-documented">midi-documented.md</a>), these are present but undocumented
+[code]:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>cmd</th>
+<th>behaviour</th>
+<th>since</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="midi-undocumented-D1" href="#midi-undocumented-D1">D1</a></td>
+<td><code>04 00 &lt;16 bytes&gt;</code></td>
+<td>overwrites the <strong>globals block</strong> and stores it: MIDI channel, master tune, input gain, two settings not identified, and the <strong>pitch and mod wheel calibration</strong> (bytes 6–15). The length is not checked, so a short message stores leftovers from the receive buffer. The calibration needs bytes above <code>7F</code>, which SysEx cannot carry. <strong>Do not send</strong></td>
+<td>≤pre-AFX</td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-undocumented-D2" href="#midi-undocumented-D2">D2</a></td>
+<td><code>44</code></td>
+<td>reads the globals block; the 18-byte reply holds only the first 8 of its 16 bytes, so it is not a backup</td>
+<td>≤pre-AFX</td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-undocumented-D3" href="#midi-undocumented-D3">D3</a></td>
+<td><code>45 01 01</code> / <code>45 01 00</code></td>
+<td>panel-report mode on / off (RAM only). While on, controls that have no CC are sent as <code>F0 00 20 29 00 33 00 45 00 cc hh ll F7</code>, and SAVE does nothing on the unit</td>
+<td>≤pre-AFX</td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-undocumented-D4" href="#midi-undocumented-D4">D4</a></td>
+<td><code>46 01</code> / <code>46 02</code> / <code>46 00</code></td>
+<td>lamp test: every LED and display segment lit / a changing pattern / off</td>
+<td>≤pre-AFX</td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-undocumented-D5" href="#midi-undocumented-D5">D5</a></td>
+<td><code>50 nn</code></td>
+<td>set the AFX overlay bank (internal parameter 0x68 = NRPN 0:112 over SysEx)</td>
+<td>v4.14 (diff)</td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-undocumented-D6" href="#midi-undocumented-D6">D6</a></td>
+<td><code>51</code>–<code>58</code></td>
+<td>v4.15 overlay-editor block over a table of 16-byte records, numbered 1–25 and stored per bank by <code>4A</code>: <code>51</code> clear-all, <code>52</code> clear-one, <code>53</code> write-16, <strong><code>54</code> read-16 back</strong> (26-byte reply, sent as command <code>53</code>), <code>55</code>/<code>56</code> set one value each in the overlay in use, <code>57</code> select, <strong><code>58</code> returns the MIDI channel</strong> (10-byte reply)</td>
+<td>v4.15 (diff)</td>
+</tr>
+</tbody>
+</table>
+<p>The patch-dump commands also accept <strong>two body lengths</strong> — 122 bytes (<code>0x7a</code>) and 154 bytes (<code>0x9a</code>) — the longer
+being the current form; both are parsed [code]. Commands <code>0x42</code>/<code>0x43</code> are unimplemented in every build.</p>
+<h4 id="midi-undocumented-universal-sysex">Universal SysEx</h4>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>message</th>
+<th>behaviour</th>
+<th>tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="midi-undocumented-U1" href="#midi-undocumented-U1">U1</a></td>
+<td><strong>Device Identity Inquiry</strong> <code>F0 7E &lt;dev&gt; 06 01 F7</code> (dev <code>0x7F</code> = broadcast)</td>
+<td>the synth <strong>replies</strong> with a 17-byte Identity Reply <code>F0 7E 00 06 02 00 20 29 33 00 00 00 vv vv vv vv F7</code> — manufacturer <code>00 20 29</code>, <strong>family <code>0x0033</code></strong>, member <code>0x0000</code>, the last four bytes are the build number, one digit each (675 = <code>00 06 07 05</code>). Undocumented</td>
+<td><span class="t t-code">code</span> (template read directly)</td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-undocumented-U2" href="#midi-undocumented-U2">U2</a></td>
+<td><strong>MTS real-time single-note tuning</strong> <code>F0 7F &lt;id&gt; 08 02 …</code></td>
+<td>accepted into the 9 tuning tables (see midi-documented T1); <code>7F 7F 7F</code> = no-change is skipped, table ≥ 9 rejected</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-undocumented-U3" href="#midi-undocumented-U3">U3</a></td>
+<td>master volume (<code>7F … 04 01</code>), GM on/off, MMC, non-real-time tuning (<code>7E … 08 xx</code>)</td>
+<td><strong>not handled</strong> — only U1 and U2 on the universal path</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="midi-undocumented-how-it-was-found">How it was found</h3>
+<p>Four firmware images were decoded from their SysEx-stream distribution files and placed as ARM Cortex-M3 images
+at <code>0x08003020</code> (<a href="/bass-station-2/#boot-and-firmware">boot-and-firmware.md</a>), then disassembled and decompiled. The receive
+path was followed from the generic MIDI byte parser (which buffers <code>F0</code>…<code>F7</code> and hands each complete frame to a
+callback) to the SysEx dispatcher, and the class/command switches read off directly.</p>
+<p>Each feature's <strong>version</strong> was dated by comparing the images: the AFX overlay commands <code>49</code>–<code>4F</code> and the bank-
+select <code>50</code> are absent in the pre-AFX image and present from build 673 (v4.14); the editor block <code>51</code>–<code>58</code> is
+absent in 675 and present in 696 (v4.15). Features already in the oldest (pre-AFX) image — the message-class
+architecture, the Identity Reply, the config/settings commands — can only be dated to "≤ pre-AFX" from the images;
+where Novation's own guides name a version (greeting, microtuning, the v2.5 NRPNs) that is used instead.</p>
+<h3 id="midi-undocumented-open-questions">Open questions</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="midi-undocumented-Q1" href="#midi-undocumented-Q1">Q1</a></td>
+<td>Confirm the Identity Reply on a unit</td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-undocumented-Q3" href="#midi-undocumented-Q3">Q3</a></td>
+<td>What globals bytes 2 (NRPN 64:7, 0–12) and 4 (NRPN 64:20) do</td>
+</tr>
+<tr>
+<td><a class="rid" id="midi-undocumented-Q6" href="#midi-undocumented-Q6">Q6</a></td>
+<td>Whether sending <code>71</code> actually drops a unit into the loader (risky — recovery is the loader itself)</td>
+</tr>
+</tbody>
+</table><h2 id="hardware">Hardware</h2><p class="meta">last changed 17 Dec 2026 · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/bass-station-2/hardware.md">hardware.md</a></p><p>No service manual or schematic for the Bass Station II was found, and the MCU part number is in no primary source
+(the published teardown photos are too low-resolution to read the markings). The facts below are from the firmware
+image unless tagged otherwise.</p>
+<h3 id="hardware-specifications">Specifications</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="hardware-H1" href="#hardware-H1">H1</a></td>
+<td>Host CPU</td>
+<td><strong>ARM Cortex-M3</strong> (Thumb-2 throughout; the vector table and reset handler are textbook Cortex-M)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-H2" href="#hardware-H2">H2</a></td>
+<td>CPU class</td>
+<td><strong>STM32F1-class</strong>: 48 KB SRAM, flash at <code>0x08000000</code>, the F1 backup domain and peripheral layout</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (exact part)</td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-H3" href="#hardware-H3">H3</a></td>
+<td>Synth</td>
+<td>fully analogue monophonic (paraphonic mode) voice: 2 oscillators + sub, noise, ring mod, external in, multimode filter, amp/mod envelopes, 2 LFOs, distortion/overdrive</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-H4" href="#hardware-H4">H4</a></td>
+<td>Controls</td>
+<td>25-key velocity keyboard with aftertouch; arpeggiator; 32-step sequencer; near-complete CC/NRPN control surface</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-H5" href="#hardware-H5">H5</a></td>
+<td>Ports</td>
+<td>5-pin DIN MIDI In/Out (no Thru); class-compliant USB-B (MIDI + power, no USB audio; MIDI does not bridge USB↔DIN)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-H6" href="#hardware-H6">H6</a></td>
+<td>Variants</td>
+<td>Bass Station II, AFX Station, Bass Station II Swifty Edition — same hardware, variant firmware/panel graphics</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="hardware-chips">Chips</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Part</th>
+<th>Role</th>
+<th>Address</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="hardware-C1" href="#hardware-C1">C1</a></td>
+<td>STM32F1-class MCU</td>
+<td>host CPU, MIDI, panel, voice control</td>
+<td>flash <code>0x08000000</code>; SRAM <code>0x20000000</code> (48 KB; initial SP <code>0x2000C000</code>)</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (part)</td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-C2" href="#hardware-C2">C2</a></td>
+<td>Backup domain</td>
+<td>holds the bootloader-entry flag</td>
+<td>BKP_DR1 <code>0x40006C04</code>, PWR_CR <code>0x40007000</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-C3" href="#hardware-C3">C3</a></td>
+<td>Cortex-M system control</td>
+<td>the reset used by the reboot-to-loader command</td>
+<td>SCB AIRCR <code>0xE000ED0C</code> (key+SYSRESETREQ <code>0x05FA0004</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-C4" href="#hardware-C4">C4</a></td>
+<td>Analogue voice</td>
+<td>the oscillators, filter and VCAs are analogue, controlled by the MCU ("digital modulators" for the LFOs); no separate sound DSP in the image</td>
+<td>documented; code (no DSP code)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="hardware-memory-map">Memory map</h3>
+<p>The application starts at flash <code>0x08003000</code>, above the bootloader. Offsets below are offsets in the decoded file, whose
+first byte belongs at <code>0x08003020</code>; the file's last 32 bytes are the start of the vector table and belong at <code>0x08003000</code>.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Address</th>
+<th>Contents</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="hardware-A1" href="#hardware-A1">A1</a></td>
+<td><code>0x08003000</code>–<code>0x08010A9F</code></td>
+<td>the application (build 675; 673 ends at <code>0x08010A7F</code>, 696 at <code>0x0801077F</code>, the pre-AFX build at <code>0x0801015F</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-A2" href="#hardware-A2">A2</a></td>
+<td><code>0x08003020</code>–<code>0x0800312F</code> (image <code>+0x000</code>–<code>+0x10F</code>)</td>
+<td>the live vector table from entry 8 on. Entries 0 to 7, with the SP and reset vector, are the file's last block</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-A3" href="#hardware-A3">A3</a></td>
+<td><code>0x08003130</code> (image <code>+0x110</code>)</td>
+<td>the version word, which is the build number: 605 = <code>0x0605</code>, 673 = <code>0x0673</code>, 675 = <code>0x0675</code>, 696 = <code>0x0696</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-A4" href="#hardware-A4">A4</a></td>
+<td><code>0x08003134</code> (image <code>+0x114</code>)</td>
+<td>ASCII <code>"Main"</code> — the application-partition name</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-A5" href="#hardware-A5">A5</a></td>
+<td><code>0x08003138</code> (image <code>+0x118</code>)</td>
+<td>a second copy of the vector table: initial SP <code>0x2000C000</code>, reset handler (675 <code>0x080034C1</code>; 696 <code>0x080032C5</code>). In the live table at <code>0x08003000</code> the reset entry is <code>0x08003475</code> (696: <code>0x08003271</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-A6" href="#hardware-A6">A6</a></td>
+<td>SRAM <code>0x20000000</code></td>
+<td>48 KB; the stack top is <code>0x2000C000</code>; the MIDI parser keeps two per-port receive structs here</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-A7" href="#hardware-A7">A7</a></td>
+<td>flash above the app</td>
+<td>not part of the firmware file: <code>0x0801A800</code> analogue calibration; <code>0x0801B000</code> patches, 128 × 128 bytes; <code>0x0801F000</code> globals; <code>0x0801F800</code> the four sequences; <code>0x08020000</code> tuning tables 1–8; <code>0x08020800</code> greeting</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-A8" href="#hardware-A8">A8</a></td>
+<td>flash, AFX overlays</td>
+<td>8 banks at <code>(bank+0x41)*0x800</code>, bank 1–8, so <code>0x08021000</code>–<code>0x08024FFF</code>, 2,048 bytes each, 25 overlay slots of 81 bytes per bank (<a href="/bass-station-2/#file-formats">file-formats.md</a>); v4.15 adds a 400-byte table per bank at <code>(bank+0x49)*0x800</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>The SysEx header templates and the Identity-Reply template are constant data in flash (the Identity template reads
+directly in every build).</p>
+<h3 id="hardware-sources">Sources</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Source</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="hardware-Z1" href="#hardware-Z1">Z1</a></td>
+<td>The firmware images (pre-AFX v1.605, 4.14/673, 4.14.19/675, 4.15/696), decoded and disassembled</td>
+<td>every address</td>
+</tr>
+<tr>
+<td><a class="rid" id="hardware-Z2" href="#hardware-Z2">Z2</a></td>
+<td>Novation, Bass Station II User Guide and the v2.5 / v4.14 New-Features guides</td>
+<td>specifications, the documented surface</td>
+</tr>
+</tbody>
+</table>
+<p>Details in <a href="/bass-station-2/#sources">sources.md</a>.</p><h2 id="boot-and-firmware">Boot and firmware</h2><p class="meta">last changed 17 Dec 2026 · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/bass-station-2/boot-and-firmware.md">boot-and-firmware.md</a></p><p>Read from the firmware images; nothing tried on a unit. The <strong>application</strong> is here; a separate <strong>bootloader</strong>
+(not contained in the application image, so not read) receives updates and holds the service menu with the pitch and mod wheel
+calibration. The analogue calibration is in the application (B5).</p>
+<h3 id="boot-and-firmware-firmware-images">Firmware images</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Detail</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="boot-and-firmware-F1" href="#boot-and-firmware-F1">F1</a></td>
+<td>Distribution</td>
+<td>Firmware is <strong>not published as a standalone file</strong>. A pre-AFX build is bundled inside Novation's legacy "Librarian &amp; Firmware Updater" desktop app; the AFX builds are served by Novation Components, which downloads the image and streams it to the synth over MIDI SysEx</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="boot-and-firmware-F2" href="#boot-and-firmware-F2">F2</a></td>
+<td>Builds read</td>
+<td>pre-AFX (reports <strong>v1.605</strong>), <strong>v4.14 (673)</strong>, <strong>v4.14.19 (675)</strong>, <strong>v4.15 (696)</strong>. 4.14 and 4.14.19 are near-identical (first difference a few bytes into the vector area, same reset vector); 4.15 is a recompile. Sizes and SHA-256 in <a href="/bass-station-2/#sources">sources.md</a></td>
+<td><span class="t t-measured">measured</span>; <span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="boot-and-firmware-F3" href="#boot-and-firmware-F3">F3</a></td>
+<td>Container</td>
+<td>the distribution file is a <strong>stream of SysEx messages</strong>, <code>F0 00 20 29 00 &lt;type&gt; … F7</code>, addressed to <strong>bootloader</strong> function ids (not the running OS's <code>0x33</code>): <code>0x71</code> start (carries a per-build version field), <code>0x72</code> data, <code>0x73</code> final data (the first 32 bytes of the application: initial SP and reset vector), <code>0x76</code> end (ASCII <code>"Firmware"</code> + a 32-bit checksum/signature, nibble-packed)</td>
+<td><span class="t t-code">code</span> (from the files)</td>
+</tr>
+<tr>
+<td><a class="rid" id="boot-and-firmware-F4" href="#boot-and-firmware-F4">F4</a></td>
+<td>Packing</td>
+<td>each <code>0x72</code>/<code>0x73</code> message carries <strong>32 image bytes</strong> packed as a continuous <strong>MSB-first 7-bit bitstream</strong> (37 payload bytes = 259 bits; unpacked per message). The decode is validated by the ARM Cortex-M vector table it produces — a default handler address repeated across ~100 aligned slots</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="boot-and-firmware-F5" href="#boot-and-firmware-F5">F5</a></td>
+<td>Image format</td>
+<td>a flat ARM Cortex-M image for an application at <code>0x08003000</code>; the file's first byte belongs at <code>0x08003020</code>. Header at offset <code>0x110</code> (version word, ASCII <code>"Main"</code>), a second vector table at <code>0x118</code> (<a href="/bass-station-2/#hardware">hardware.md</a>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="boot-and-firmware-boot-sequence">Boot sequence</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Step</th>
+<th>Detail</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="boot-and-firmware-B1" href="#boot-and-firmware-B1">B1</a></td>
+<td>Loader first</td>
+<td>A bootloader (outside the application image) runs at reset, checks a battery-backed flag, and either stays in loader mode to receive an update stream or launches the application</td>
+<td><span class="t t-inferred">inferred</span> (from the flag + the reset handler); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="boot-and-firmware-B2" href="#boot-and-firmware-B2">B2</a></td>
+<td>Launch app</td>
+<td>the application's vector table is at <code>0x08003000</code> (SP <code>0x2000C000</code>, then the reset entry)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="boot-and-firmware-B3" href="#boot-and-firmware-B3">B3</a></td>
+<td>Power-on service menu</td>
+<td>Holding <strong>Save + Patch-Value-Left + Patch-Value-Right at power-on</strong> shows <code>btl</code> (bootloader); pressing the right arrow three times reaches <code>cAL</code>, a pitch/mod-wheel calibration routine</td>
+<td><span class="t t-reported">reported</span> (maker support article)</td>
+</tr>
+<tr>
+<td><a class="rid" id="boot-and-firmware-B4" href="#boot-and-firmware-B4">B4</a></td>
+<td>Service menu not in the app</td>
+<td>The application contains no <code>btl</code>/<code>cAL</code> strings, so B3 is inferred to live in the bootloader. The application reads the wheel calibration from its globals block, and SysEx <code>04</code> overwrites it (<a href="/bass-station-2/#midi-undocumented">midi-undocumented.md</a>)</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="boot-and-firmware-B5" href="#boot-and-firmware-B5">B5</a></td>
+<td>Analogue calibration</td>
+<td>holding <strong>both LFO waveform buttons at power-on</strong> runs an automatic calibration in the application. <strong>It replaces the stored calibration even if it fails</strong>, and ends only at the power switch. Flash is written only at the end, so switching off before <code>End</code> or <code>Err</code> shows keeps the old one</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="boot-and-firmware-firmware-update">Firmware update</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Topic</th>
+<th>Detail</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="boot-and-firmware-U1" href="#boot-and-firmware-U1">U1</a></td>
+<td>Entry</td>
+<td>The <strong>only</strong> path into update mode in the application is a single SysEx, <strong><code>F0 00 20 29 00 71 00 33 F7</code></strong> (message class <code>0x71</code>, gated on length ≥ 9, byte[6] = 0, byte[7] = <code>0x33</code>). It sets bit 0 of the battery-backed register BKP_DR1 (after unlocking it via PWR_CR), runs a short transmit-drain delay, then performs an ARM <code>SYSRESETREQ</code> (<code>0x05FA0004</code> → SCB AIRCR) and spins</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="boot-and-firmware-U2" href="#boot-and-firmware-U2">U2</a></td>
+<td>Then</td>
+<td>the reboot hands control to the bootloader, which reads the flag, stays in loader mode and consumes the <code>0x72</code>/<code>0x73</code>/<code>0x76</code> stream (F3). There is no power-on key combo for this in the application</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="boot-and-firmware-U3" href="#boot-and-firmware-U3">U3</a></td>
+<td>Stream</td>
+<td>the update is sent as the SysEx container in F3; the end message carries a 32-bit checksum/signature over the transfer (not identified)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="boot-and-firmware-U4" href="#boot-and-firmware-U4">U4</a></td>
+<td>Clearing the flag</td>
+<td>the application sets the flag but no caller clears it, implying the bootloader clears it after a successful update (so a failed update does not trap the unit)</td>
+<td><span class="t t-inferred">inferred</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="boot-and-firmware-custom-firmware-feasibility">Custom firmware feasibility</h3>
+<p>The application image is understood to the point of judging feasibility, and no further (checksums are not solved).
+The image format, load base and vector layout are known; the update <strong>checksum/signature in the end message is not
+identified</strong> and was not pursued. The bootloader itself was not dumped, so the loader's acceptance checks are
+unknown. Building and flashing a modified image is therefore <strong>not established</strong> — it would need the bootloader's
+image and its verification logic.</p>
+<h3 id="boot-and-firmware-open-questions">Open questions</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="boot-and-firmware-Q1" href="#boot-and-firmware-Q1">Q1</a></td>
+<td>The bootloader image: the <code>btl</code>/<code>cAL</code> menu and the end-message checksum — needs a chip or boot dump</td>
+</tr>
+<tr>
+<td><a class="rid" id="boot-and-firmware-Q2" href="#boot-and-firmware-Q2">Q2</a></td>
+<td>Whether sending the <code>71</code> SysEx actually reboots a unit into the loader (recovery is the loader itself)</td>
+</tr>
+<tr>
+<td><a class="rid" id="boot-and-firmware-Q3" href="#boot-and-firmware-Q3">Q3</a></td>
+<td>Whether <code>0x73</code> is sent last so that an interrupted update leaves no valid start (inferred), and what the loader does then</td>
+</tr>
+</tbody>
+</table><h2 id="file-formats">File formats</h2><p class="meta">last changed 17 Dec 2026 · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/bass-station-2/file-formats.md">file-formats.md</a></p><p>The user data the synth stores and how. The firmware container is in
+<a href="/bass-station-2/#boot-and-firmware">boot-and-firmware.md</a>; the SysEx that carries these over the wire is in the midi-* files.</p>
+<h3 id="file-formats-storage">Storage</h3>
+<p>All user data lives in the MCU's on-chip flash (there is no removable media and no USB mass storage). The firmware
+update rewrites only the lower application region; the pages above it hold persistent user data and survive an
+update [code].</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Where</th>
+<th>Reached by</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="file-formats-S1" href="#file-formats-S1">S1</a></td>
+<td>Patches</td>
+<td>flash patch store, 128 patches (0–63 factory, 64–127 user)</td>
+<td>Program Change; On-Key Dump; SysEx <code>40</code>/<code>41</code>/<code>00</code>/<code>01</code></td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="file-formats-S2" href="#file-formats-S2">S2</a></td>
+<td>AFX overlays</td>
+<td>8 banks in flash at <code>(bank+0x41)*0x800</code>, 2,048 bytes/bank</td>
+<td>AFX SysEx <code>49</code>–<code>4F</code>; key recall; NRPN 0:112 bank-select</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="file-formats-S3" href="#file-formats-S3">S3</a></td>
+<td>Tuning tables</td>
+<td>9 tables in RAM, 1–8 stored in flash</td>
+<td>MTS SysEx; saved by <code>48</code> or SAVE on the tuning page</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="file-formats-S4" href="#file-formats-S4">S4</a></td>
+<td>Globals: MIDI channel, tune, input gain, wheel calibration</td>
+<td>16-byte records at <code>0x0801F000</code></td>
+<td>the On-Key global pages, NRPN 64:n, SysEx <code>04</code>/<code>44</code> (<strong>don't send <code>04</code></strong>, <a href="/bass-station-2/#midi-undocumented">midi-undocumented.md</a>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="file-formats-S5" href="#file-formats-S5">S5</a></td>
+<td>Greeting</td>
+<td><code>0x08020800</code></td>
+<td>SysEx <code>47</code></td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="file-formats-S6" href="#file-formats-S6">S6</a></td>
+<td>Analogue calibration</td>
+<td>32 bytes at <code>0x0801A800</code></td>
+<td>the power-on calibration; SysEx classes <code>0x74</code>/<code>0x75</code> (<strong>do not send</strong>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="file-formats-formats">Formats</h3>
+<h4 id="file-formats-patch-dump">Patch dump</h4>
+<p>The patch SysEx is <code>F0 00 20 29 00 33 00 &lt;00|01&gt; … F7</code>. The firmware accepts <strong>two body lengths — 122 and 154
+bytes</strong> — the 154-byte form being the current one; the current-patch dump the synth emits is 154 bytes [code].
+Novation does not document the byte layout. The <strong>byte-by-byte parameter offset table is prior art</strong>
+(<a href="https://github.com/francoisgeorgy/BS2-SysEx">francoisgeorgy/BS2-SysEx</a>): a fixed-offset bitfield map (not CC/NRPN-indexed), a 16-byte
+ASCII patch name near the end, and the two-byte value encoding (byte1 = value÷2, byte2 = 0 or 0x40) confirmed in
+the dump builder here [reported; code (the two lengths and the encoding)].</p>
+<h4 id="file-formats-afx-overlay-slot">AFX overlay slot</h4>
+<p>New here — Novation's documents give the <code>4E</code>/<code>4F</code> SysEx frame (<a href="/bass-station-2/#midi-documented">midi-documented.md</a>, S10 and S11) but not the body. Read from the code [code; the per-field
+parameter names are inferred]:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Field</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="file-formats-O1" href="#file-formats-O1">O1</a></td>
+<td>Slot size</td>
+<td><strong>81 bytes</strong> (<code>0x51</code>): byte[0] = occupied flag (<code>0x00</code> written, <code>0xFF</code> empty), then 80 bytes of patch-parameter image</td>
+</tr>
+<tr>
+<td><a class="rid" id="file-formats-O2" href="#file-formats-O2">O2</a></td>
+<td>Payload grouping</td>
+<td>the 80 bytes are blitted from three contiguous live-patch RAM regions (52 + 20 + 8 bytes); the groups correspond to the guide's "overlay parameter list" (osc sync/waves/ranges/tunings, mixer, filter, envelopes, LFOs, arp, fx) but are not named field-by-field in the code</td>
+</tr>
+<tr>
+<td><a class="rid" id="file-formats-O3" href="#file-formats-O3">O3</a></td>
+<td>SysEx body</td>
+<td>the <code>4E</code>/<code>4F</code> frame is <strong>106 bytes</strong>: 8-byte header + <strong>96 bytes of standard MIDI 7-bit packing</strong> (12 blocks of [1 high-bits byte + 7 data bytes]) + <code>F7</code>, decoding to the 81-byte slot</td>
+</tr>
+<tr>
+<td><a class="rid" id="file-formats-O4" href="#file-formats-O4">O4</a></td>
+<td>Bank layout</td>
+<td>8 banks, 25 slots each (25 × 81 = 2,041 ≤ 2,048); current bank in RAM, loaded on bank change; bank select = NRPN 0:112 / SysEx <code>50</code>, write-protect = NRPN 0:116</td>
+</tr>
+<tr>
+<td><a class="rid" id="file-formats-O5" href="#file-formats-O5">O5</a></td>
+<td>Key recall</td>
+<td>MIDI notes 48–72 (C2–C4, 25 keys) map to overlay 0–24; an empty slot is initialised from the current patch</td>
+</tr>
+<tr>
+<td><a class="rid" id="file-formats-O6" href="#file-formats-O6">O6</a></td>
+<td>Index quirk</td>
+<td>export accepts slots 0–25; import, copy, move and clear do <strong>not check</strong> the number, and above 24 they write past the bank in RAM. Use 0–24 only</td>
+</tr>
+</tbody>
+</table>
+<h4 id="file-formats-v415-overlay-config-table">v4.15 overlay-config table</h4>
+<p>v4.15 adds a separate <strong>25 × 16-byte overlay-config table</strong> (400 bytes) managed by SysEx <code>51</code>–<code>58</code>: clear-all,
+clear-one, write-16, read-16-back, set one value, select, read the MIDI channel (see <a href="/bass-station-2/#midi-undocumented">midi-undocumented.md</a>,
+D6) [code].</p>
+<h4 id="file-formats-tuning-tables">Tuning tables</h4>
+<p>9 tables of per-note retuning, written by MTS real-time SysEx; tables 1–8 are saved to flash by <code>48</code> or by SAVE on the
+tuning page. Table 0 is reset at every power-on [code; documented].</p><h2 id="menu-map">Menu map</h2><p class="meta">last changed 17 Dec 2026 · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/bass-station-2/menu-map.md">menu-map.md</a></p><p>How to reach every page and mode of the front panel, for the AFX firmware <strong>v4.14</strong> (build 675). The pages and their
+order were read from the firmware and compared with the user guide and the v2.5 and v4.14 feature notes; builds 673
+(v4.14) and 696 (v4.15) have the same pages, and a pre-AFX build has all but the ones marked v4.14. The map is complete
+for the running synth. The bootloader's own menu is known only from a support article. <strong>Nothing here has been tried on
+a unit.</strong></p>
+<p>There are no menus: the 25 keys are the menu. <strong>Hold FUNCTION and press a key to open its page</strong>, and press the same key
+again, with FUNCTION still held, for the second, third and fourth page that some keys have. Only one thing is printed
+above each key; the extra pages are not. The format is explained in <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md">the template</a>;
+<code>python3 menumap.py route bass-station-2 STATE</code> prints a route.</p>
+<h3 id="menu-map-panel">Panel</h3>
+<p>The display has three seven-segment characters. Keys are numbered from the left, black keys included: KEY 1 is the
+lowest C, KEY 13 middle C, KEY 25 the top C.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Control</th>
+<th>What it does</th>
+<th>Remote</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="menu-map-C1" href="#menu-map-C1">C1</a></td>
+<td>PATCH &lt;, PATCH &gt;</td>
+<td>(PATCH/VALUE) previous and next patch; on a page, the value; in a save, the destination</td>
+<td>program change; the page's message</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-C2" href="#menu-map-C2">C2</a></td>
+<td>SAVE</td>
+<td>stores the patch, on the second press. On the pages <code>o</code> and <code>t</code> it stores overlays or tuning tables; on any other page it does nothing</td>
+<td>a patch dump sent with its number is stored there (N4)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the other pages)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-C3" href="#menu-map-C3">C3</a></td>
+<td>FUNCTION</td>
+<td>(FUNCTION/EXIT) held with a key: opens its page. Alone: leaves a page, aborts a save. Pressing it alone in <code>patch</code> shows nothing</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the last point)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-C4" href="#menu-map-C4">C4</a></td>
+<td>KEY 1 to KEY 25</td>
+<td>play; with FUNCTION, the pages; with TRANSPOSE, the shift. The key that opens a page makes no sound, and then the keyboard plays again</td>
+<td>notes play, but don't open pages</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-C5" href="#menu-map-C5">C5</a></td>
+<td>OCTAVE -, OCTAVE +</td>
+<td>keyboard up or down an octave</td>
+<td>CC 117</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the CC)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-C6" href="#menu-map-C6">C6</a></td>
+<td>TRANSPOSE</td>
+<td>held with a key: shift in semitones</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-C7" href="#menu-map-C7">C7</a></td>
+<td>ARP ON</td>
+<td>arpeggiator or sequencer on and off; LEGATO while recording; with FUNCTION, MIDI Start and Stop</td>
+<td>CC 108</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (Start, Stop)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-C8" href="#menu-map-C8">C8</a></td>
+<td>LATCH</td>
+<td>holds the notes; REST while recording; with FUNCTION, arp MIDI routing</td>
+<td>CC 109</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (routing)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-C9" href="#menu-map-C9">C9</a></td>
+<td>ARP MODE</td>
+<td>8 positions: UP, DOWN, UPDN, UPDN2, PLAYED, RANDOM, RECORD, PLAY</td>
+<td>CC 118: 0 to 3; 4 PLAYED, 5 RANDOM, <strong>6 PLAY, 7 RECORD</strong></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the values)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-C10" href="#menu-map-C10">C10</a></td>
+<td>ARP OCTAVES</td>
+<td>4 positions: octaves, or (SEQ) which of the four sequences</td>
+<td>CC 111</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-C11" href="#menu-map-C11">C11</a></td>
+<td>TEMPO, RHYTHM</td>
+<td>40 to 240 BPM; 32 patterns. While an external clock runs, turning TEMPO shows the clock's BPM instead</td>
+<td>none; CC 119</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-C12" href="#menu-map-C12">C12</a></td>
+<td>COARSE, FINE</td>
+<td>oscillator tuning; with FUNCTION, the sub-oscillator's (v4.14)</td>
+<td>CC 27:59, 26:58 or 30:62, 29:61; NRPN 0:84, 0:77</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-C13" href="#menu-map-C13">C13</a></td>
+<td>OSC SELECT, LFO DELAY/SPEED, ENV SELECT, NOISE/RING/EXT, pulse width source</td>
+<td>switches that choose what the shared knobs edit. They change neither sound nor display</td>
+<td>none, but see N9</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-C14" href="#menu-map-C14">C14</a></td>
+<td>The other knobs, buttons and faders</td>
+<td>edit the sound directly</td>
+<td>their CC or NRPN, see <a href="/bass-station-2/#midi-documented">midi-documented.md</a></td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-C15" href="#menu-map-C15">C15</a></td>
+<td>ORG. VALUE</td>
+<td>two arrow LEDs: which way to turn to get back to the stored value</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="menu-map-overview">Overview</h3>
+<pre><code class="language-mermaid">stateDiagram-v2
+    off --&gt; patch: power-on
+    patch --&gt; save: SAVE
+    save --&gt; patch: SAVE writes, FUNCTION aborts
+    patch --&gt; onkey: FUNCTION + a key
+    onkey --&gt; patch: FUNCTION, or 10 s
+    onkey --&gt; onkey: the same key again
+    patch --&gt; dump: FUNCTION + top C
+    dump --&gt; patch: FUNCTION
+    patch --&gt; arp_pattern: ARP ON
+    arp_pattern --&gt; patch: ARP ON
+    arp_pattern --&gt; seq_play: ARP MODE to PLAY
+    seq_play --&gt; arp_pattern: ARP MODE to UP
+    patch --&gt; seq_record: ARP MODE to RECORD
+    seq_record --&gt; seq_play: ARP MODE to PLAY, stores
+    patch --&gt; overlay: FUNCTION + TRANSPOSE
+    overlay --&gt; patch: release
+    off --&gt; bootloader: SAVE and both PATCH buttons held
+    patch --&gt; bootloader: SysEx
+    off --&gt; calibration: both LFO WAVEFORM buttons held
+</code></pre>
+<p>The pages, saving, dumping and the overlay copy work the same from <code>arp_pattern</code> and <code>seq_play</code>, and the arpeggiator
+keeps running under them. From <code>seq_record</code> none of them opens.</p>
+<h3 id="menu-map-states">States</h3>
+<p>"You see": a page <strong>flashes its value</strong>; only the later pages of a key start with a letter. The letter and a one-digit
+value stand apart with a blank between (<code>P 0</code>), where the documents print a dash (<code>P-0</code>): documented and code disagree.
+Other things that show for a moment are in N10.</p>
+<p>In "Path", <code>FUNCTION+KEY 16 x3</code> means: hold FUNCTION, press KEY 16 three times, then let go of both. "Since" is the
+firmware that brought the page. A setting is stored with the patch when you save the patch, unless the row says global.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>State</th>
+<th>You see</th>
+<th>Path</th>
+<th>Set here</th>
+<th>Set by MIDI</th>
+<th>Since</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="menu-map-S1" href="#menu-map-S1">S1</a></td>
+<td><code>patch</code></td>
+<td>the patch number, <code>0</code> to <code>127</code>, steady</td>
+<td>(home)</td>
+<td>every knob, switch and fader edits the sound at once</td>
+<td>program change</td>
+<td>all</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S2" href="#menu-map-S2">S2</a></td>
+<td><code>save</code></td>
+<td>a patch number, flashing</td>
+<td>SAVE</td>
+<td>the place to save to, <code>0</code> to <code>127</code></td>
+<td>none</td>
+<td>all</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S3" href="#menu-map-S3">S3</a></td>
+<td><code>arp.pattern</code></td>
+<td>the patch number; ARP ON lit, ARP MODE at UP to RANDOM</td>
+<td>ARP ON</td>
+<td>RHYTHM (<code>1</code> to <code>32</code>), ARP OCTAVES (<code>1</code> to <code>4</code>), TEMPO (<code>40</code> to <code>240</code>)</td>
+<td>CC 108 = 1 and CC 118 = 0 to 5; CC 119; CC 111; tempo has none</td>
+<td>all</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S4" href="#menu-map-S4">S4</a></td>
+<td><code>seq.play</code></td>
+<td>the patch number; ARP ON lit, ARP MODE at PLAY</td>
+<td>ARP ON, ARP MODE=PLAY</td>
+<td>SEQ picks the sequence (<code>1</code> to <code>4</code>), RHYTHM its timing</td>
+<td>CC 108 = 1 and CC 118 = 6; CC 111</td>
+<td>all</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (that ARP ON must be lit)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S5" href="#menu-map-S5">S5</a></td>
+<td><code>seq.record</code></td>
+<td><code>rEC</code> (the guide: <code>rec</code>), then <code>S-1</code> to <code>S-4</code>, then the number of steps, <code>0</code> to <code>32</code>; a dash after it = that step is tied to the next; <code>rSt</code> for a moment after a rest. <strong>ARP ON and LATCH blink together</strong></td>
+<td>ARP MODE=RECORD</td>
+<td>notes, rests and ties of the sequence chosen with SEQ</td>
+<td>CC 118 = 7</td>
+<td>all</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (<code>S-n</code>, <code>rSt</code>, the blinking)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S6" href="#menu-map-S6">S6</a></td>
+<td><code>onkey.mod-wheel-filter.amount</code></td>
+<td>-64 to 63 (the guide: -63 to +63)</td>
+<td>FUNCTION+KEY 1</td>
+<td>(C, Mod Wh: Filter Freq) how far the mod wheel moves the filter frequency</td>
+<td>NRPN 0:94</td>
+<td>all</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the NRPN)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S7" href="#menu-map-S7">S7</a></td>
+<td><code>onkey.mod-wheel-filter.tracking</code></td>
+<td><code>F 0</code> to <code>F 7</code></td>
+<td>FUNCTION+KEY 1 x2</td>
+<td>filter key tracking: 0 full, 7 none</td>
+<td>NRPN 0:108</td>
+<td>v2.5</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S8" href="#menu-map-S8">S8</a></td>
+<td><code>onkey.mod-wheel-lfo1-pitch</code></td>
+<td>-64 to 63 (the guide: -63 to +63)</td>
+<td>FUNCTION+KEY 2</td>
+<td>(C#, Mod Wh: LFO 1 to Osc Pitch) mod wheel to LFO 1 vibrato</td>
+<td>NRPN 0:70</td>
+<td>all</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S9" href="#menu-map-S9">S9</a></td>
+<td><code>onkey.mod-wheel-lfo2-filter</code></td>
+<td>-64 to 63 (the guide: -63 to +63)</td>
+<td>FUNCTION+KEY 3</td>
+<td>(D, Mod Wh: LFO 2 to Filter Freq) mod wheel to LFO 2 filter sweep</td>
+<td>NRPN 0:71</td>
+<td>all</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S10" href="#menu-map-S10">S10</a></td>
+<td><code>onkey.mod-wheel-osc2-pitch</code></td>
+<td>-64 to 63 (the guide: -63 to +63)</td>
+<td>FUNCTION+KEY 4</td>
+<td>(D#, Mod Wh: Osc 2 Pitch) mod wheel to oscillator 2 pitch</td>
+<td>NRPN 0:78</td>
+<td>all</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S11" href="#menu-map-S11">S11</a></td>
+<td><code>onkey.aftertouch-filter</code></td>
+<td>-64 to 63 (the guide: -63 to +63)</td>
+<td>FUNCTION+KEY 5</td>
+<td>(E, Aftertouch: Filter Freq) aftertouch to filter frequency</td>
+<td>NRPN 0:74</td>
+<td>all</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S12" href="#menu-map-S12">S12</a></td>
+<td><code>onkey.aftertouch-lfo1-pitch</code></td>
+<td>-64 to 63 (the guide: -63 to +63)</td>
+<td>FUNCTION+KEY 6</td>
+<td>(F, Aftertouch: LFO 1 to Osc Pitch) aftertouch to LFO 1 vibrato</td>
+<td>NRPN 0:75</td>
+<td>all</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S13" href="#menu-map-S13">S13</a></td>
+<td><code>onkey.aftertouch-lfo2-speed</code></td>
+<td>-64 to 63 (the guide: -63 to +63)</td>
+<td>FUNCTION+KEY 7</td>
+<td>(F#, Aftertouch: LFO 2 Speed) aftertouch to LFO 2 speed</td>
+<td>NRPN 0:76</td>
+<td>all</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S14" href="#menu-map-S14">S14</a></td>
+<td><code>onkey.keysync-lfo1</code></td>
+<td><code>OFF</code> or <code>On</code></td>
+<td>FUNCTION+KEY 8</td>
+<td>(G, LFO: Keysync LFO 1) LFO 1 restarts with every key</td>
+<td>NRPN 0:89</td>
+<td>all</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S15" href="#menu-map-S15">S15</a></td>
+<td><code>onkey.keysync-lfo2</code></td>
+<td><code>OFF</code> or <code>On</code></td>
+<td>FUNCTION+KEY 9</td>
+<td>(G#, LFO: Keysync LFO 2) LFO 2 restarts with every key</td>
+<td>NRPN 0:93</td>
+<td>all</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S16" href="#menu-map-S16">S16</a></td>
+<td><code>onkey.speed-sync-lfo1</code></td>
+<td><code>SPd</code> or <code>SYc</code> (the guide: <code>Snc</code>)</td>
+<td>FUNCTION+KEY 10</td>
+<td>(A, LFO: Speed/Sync LFO 1) whether the LFO 1 knob sets a free speed or a clock division</td>
+<td>NRPN 0:88 (the guide gives 0:87, which is the division itself)</td>
+<td>all</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (<code>SYc</code>, the NRPN)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S17" href="#menu-map-S17">S17</a></td>
+<td><code>onkey.speed-sync-lfo2</code></td>
+<td><code>SPd</code> or <code>SYc</code> (the guide: <code>Snc</code>)</td>
+<td>FUNCTION+KEY 11</td>
+<td>(A#, LFO: Speed/Sync LFO 2) the same for LFO 2</td>
+<td>NRPN 0:92 (the guide gives 0:91, the division itself)</td>
+<td>all</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (<code>SYc</code>, the NRPN)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S18" href="#menu-map-S18">S18</a></td>
+<td><code>onkey.slew-lfo1</code></td>
+<td><code>0</code> to <code>127</code></td>
+<td>FUNCTION+KEY 12</td>
+<td>(B, LFO: Slew LFO 1) rounds off the LFO 1 waveform</td>
+<td>NRPN 0:86</td>
+<td>all</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S19" href="#menu-map-S19">S19</a></td>
+<td><code>onkey.slew-lfo2</code></td>
+<td><code>0</code> to <code>127</code></td>
+<td>FUNCTION+KEY 13</td>
+<td>(middle C, LFO: Slew LFO 2) the same for LFO 2</td>
+<td>NRPN 0:90</td>
+<td>all</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S20" href="#menu-map-S20">S20</a></td>
+<td><code>onkey.pitch-bend.range</code></td>
+<td><code>-24</code> to <code>24</code></td>
+<td>FUNCTION+KEY 14</td>
+<td>(C#, Oscillator: Pitch Bend Range) pitch wheel range in semitones; negative turns the wheel round. 12 in an init patch</td>
+<td>CC 107</td>
+<td>all</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S21" href="#menu-map-S21">S21</a></td>
+<td><code>onkey.pitch-bend.osc-error</code></td>
+<td><code>E 0</code> to <code>E 7</code></td>
+<td>FUNCTION+KEY 14 x2</td>
+<td>random tuning error per note: 0 none, 7 most</td>
+<td>NRPN 0:111</td>
+<td>v2.5</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S22" href="#menu-map-S22">S22</a></td>
+<td><code>onkey.osc-sync.sync</code></td>
+<td><code>OFF</code> or <code>On</code>; the SYNC 1-2 LED follows</td>
+<td>FUNCTION+KEY 15</td>
+<td>(D, Oscillator: Osc 1-2 Sync) oscillator 2 synced to oscillator 1</td>
+<td>CC 110</td>
+<td>all</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S23" href="#menu-map-S23">S23</a></td>
+<td><code>onkey.osc-sync.paraphonic</code></td>
+<td><code>P 0</code> or <code>P 1</code></td>
+<td>FUNCTION+KEY 15 x2</td>
+<td>paraphonic mode: the two oscillators play two keys</td>
+<td>NRPN 0:107</td>
+<td>v2.5</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S24" href="#menu-map-S24">S24</a></td>
+<td><code>onkey.velocity-amp.amount</code></td>
+<td><code>-63</code> to <code>63</code></td>
+<td>FUNCTION+KEY 16</td>
+<td>(D#, Velocity: Amp Env) velocity to amp envelope depth</td>
+<td>CC 112</td>
+<td>all</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S25" href="#menu-map-S25">S25</a></td>
+<td><code>onkey.velocity-amp.retrigger</code></td>
+<td><code>r 0</code> or <code>r 1</code></td>
+<td>FUNCTION+KEY 16 x2</td>
+<td>the amp envelope starts again when its decay ends</td>
+<td>NRPN 0:109</td>
+<td>v2.5</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S26" href="#menu-map-S26">S26</a></td>
+<td><code>onkey.velocity-amp.count</code></td>
+<td><code>c 0</code> to <code>c16</code></td>
+<td>FUNCTION+KEY 16 x3</td>
+<td>how many times it repeats; 0 = for ever. Needs retrigger at 1</td>
+<td>NRPN 0:117</td>
+<td>v4.14</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S27" href="#menu-map-S27">S27</a></td>
+<td><code>onkey.velocity-amp.fixed</code></td>
+<td><code>d 0</code> or <code>d 1</code></td>
+<td>FUNCTION+KEY 16 x4</td>
+<td>fixed-length sustain, set by the decay fader; overrides retrigger</td>
+<td>NRPN 0:114</td>
+<td>v4.14</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S28" href="#menu-map-S28">S28</a></td>
+<td><code>onkey.velocity-mod.amount</code></td>
+<td><code>-63</code> to <code>63</code></td>
+<td>FUNCTION+KEY 17</td>
+<td>(E, Velocity: Mod Env) velocity to mod envelope depth</td>
+<td>CC 113</td>
+<td>all</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S29" href="#menu-map-S29">S29</a></td>
+<td><code>onkey.velocity-mod.retrigger</code></td>
+<td><code>r 0</code> or <code>r 1</code></td>
+<td>FUNCTION+KEY 17 x2</td>
+<td>the mod envelope starts again when its decay ends</td>
+<td>NRPN 0:110</td>
+<td>v2.5</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S30" href="#menu-map-S30">S30</a></td>
+<td><code>onkey.velocity-mod.count</code></td>
+<td><code>c 0</code> to <code>c16</code></td>
+<td>FUNCTION+KEY 17 x3</td>
+<td>how many times it repeats; 0 = for ever. Needs retrigger at 1</td>
+<td>NRPN 0:118</td>
+<td>v4.14</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S31" href="#menu-map-S31">S31</a></td>
+<td><code>onkey.velocity-mod.fixed</code></td>
+<td><code>d 0</code> or <code>d 1</code></td>
+<td>FUNCTION+KEY 17 x4</td>
+<td>fixed-length sustain, set by the decay fader; overrides retrigger</td>
+<td>NRPN 0:115</td>
+<td>v4.14</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S32" href="#menu-map-S32">S32</a></td>
+<td><code>onkey.vca-limiter</code></td>
+<td><code>0</code> to <code>127</code></td>
+<td>FUNCTION+KEY 18</td>
+<td>(F, VCA: Limiter) output limiter</td>
+<td>CC 95</td>
+<td>all</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S33" href="#menu-map-S33">S33</a></td>
+<td><code>onkey.arp-swing.swing</code></td>
+<td><code>3</code> to <code>97</code> (the guide: 1 to 99); 50 is straight</td>
+<td>FUNCTION+KEY 19</td>
+<td>(F#, Arp: Swing) arpeggiator and sequencer swing</td>
+<td>CC 116</td>
+<td>all</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-documented">documented</span> and <span class="t t-code">code</span> disagree on the range</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S34" href="#menu-map-S34">S34</a></td>
+<td><code>onkey.arp-swing.overlay-bank</code></td>
+<td><code>o 0</code> to <code>o 8</code></td>
+<td>FUNCTION+KEY 19 x2</td>
+<td>the AFX overlay bank on top of this patch; 0 = none. SAVE here writes the bank</td>
+<td>NRPN 0:112</td>
+<td>v4.14</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S35" href="#menu-map-S35">S35</a></td>
+<td><code>onkey.arp-seq-retrig.retrig</code></td>
+<td><code>OFF</code> or <code>On</code></td>
+<td>FUNCTION+KEY 20</td>
+<td>(G, Arp: Seq Retrig) the sequence starts again every two bars</td>
+<td>NRPN 0:106</td>
+<td>all</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S36" href="#menu-map-S36">S36</a></td>
+<td><code>onkey.arp-seq-retrig.overlay-protect</code></td>
+<td><code>r 0</code> or <code>r 1</code></td>
+<td>FUNCTION+KEY 20 x2</td>
+<td>1 = overlays can be played but not changed</td>
+<td>NRPN 0:116</td>
+<td>v4.14</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S37" href="#menu-map-S37">S37</a></td>
+<td><code>onkey.midi-channel</code></td>
+<td><code>1</code> to <code>16</code></td>
+<td>FUNCTION+KEY 21</td>
+<td>(G#, Global: MIDI Channel) the one channel used for sending and receiving. <strong>Global</strong>, stored when you leave the page, if the last press changed it (H12)</td>
+<td>NRPN 64:4 (undocumented)</td>
+<td>all</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the NRPN, when it is stored)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S38" href="#menu-map-S38">S38</a></td>
+<td><code>onkey.local</code></td>
+<td><code>On</code> or <code>OFF</code></td>
+<td>FUNCTION+KEY 22</td>
+<td>(A, Global: Local) whether keys and panel play the sound. Global, <strong>never stored</strong>: On at every power-on</td>
+<td>CC 122, value 99 = On, 33 = Off; other values ignored</td>
+<td>all</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the CC values)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S39" href="#menu-map-S39">S39</a></td>
+<td><code>onkey.tune.fine</code></td>
+<td><code>-50</code> to <code>50</code></td>
+<td>FUNCTION+KEY 23</td>
+<td>(A#, Global: Tune) master tuning in cents. <strong>Global</strong>, stored when you leave the page, if the last press changed it (H12)</td>
+<td>NRPN 64:6, 0 to +50 only (undocumented)</td>
+<td>all</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the NRPN, when it is stored)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S40" href="#menu-map-S40">S40</a></td>
+<td><code>onkey.tune.table</code></td>
+<td><code>t 0</code> to <code>t 8</code></td>
+<td>FUNCTION+KEY 23 x2</td>
+<td>the tuning table used by this patch; 0 = normal. SAVE here stores the tables 1 to 8 (N8)</td>
+<td>RPN 3 (<code>t</code> number as the value)</td>
+<td>v2.5</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S41" href="#menu-map-S41">S41</a></td>
+<td><code>onkey.input-gain.gain</code></td>
+<td>the guide: <code>-10</code> to <code>60</code> dB, 0 = unity; the code shows <code>0</code> to <code>62</code> in steps of 2</td>
+<td>FUNCTION+KEY 24</td>
+<td>(B, Global: Input Gain) gain of EXT IN. <strong>Global</strong>, stored when you leave the page, if the last press changed it (H12)</td>
+<td>NRPN 64:28 (undocumented)</td>
+<td>all</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-documented">documented</span> and <span class="t t-code">code</span> disagree on the range</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S42" href="#menu-map-S42">S42</a></td>
+<td><code>onkey.input-gain.glide-divergence</code></td>
+<td><code>g 0</code> to <code>g15</code></td>
+<td>FUNCTION+KEY 24 x2</td>
+<td>how much slower oscillator 2 glides than oscillator 1</td>
+<td>NRPN 0:113</td>
+<td>v4.14</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S43" href="#menu-map-S43">S43</a></td>
+<td><code>dump.one</code></td>
+<td><code>onE</code>, flashing</td>
+<td>FUNCTION+KEY 25</td>
+<td>(top C, Global: Dump) ready to send the patch being edited</td>
+<td>SysEx <code>40</code> (N4)</td>
+<td>all</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S44" href="#menu-map-S44">S44</a></td>
+<td><code>dump.all</code></td>
+<td><code>ALL</code>, flashing (the guide: <code>All</code>)</td>
+<td>FUNCTION+KEY 25, PATCH &gt;</td>
+<td>ready to send all 128 patches</td>
+<td>SysEx <code>41</code>, 128 times (N4)</td>
+<td>all</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S45" href="#menu-map-S45">S45</a></td>
+<td><code>overlay.copy</code></td>
+<td>no text of its own: the display stays as it was</td>
+<td>FUNCTION+KEY 19 x2, PATCH &gt;, FUNCTION, FUNCTION+TRANSPOSE</td>
+<td>copy and paste of AFX overlays, while FUNCTION and then TRANSPOSE are held and a bank is selected</td>
+<td>none</td>
+<td>v4.14</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S46" href="#menu-map-S46">S46</a></td>
+<td><code>overlay.source</code></td>
+<td><code>CPY</code></td>
+<td>FUNCTION+KEY 19 x2, PATCH &gt;, FUNCTION, FUNCTION+TRANSPOSE, hold KEY</td>
+<td>the key held is the overlay to copy</td>
+<td>SysEx <code>4B</code> copies (N6)</td>
+<td>v4.14</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S47" href="#menu-map-S47">S47</a></td>
+<td><code>overlay.pasted</code></td>
+<td><code>PSt</code> (the guide: <code>PST</code>)</td>
+<td>FUNCTION+KEY 19 x2, PATCH &gt;, FUNCTION, FUNCTION+TRANSPOSE, hold KEY, second KEY</td>
+<td>pasted to the key just pressed; more keys can follow</td>
+<td>SysEx <code>4B</code> copies (N6)</td>
+<td>v4.14</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S48" href="#menu-map-S48">S48</a></td>
+<td><code>bootloader.btl</code></td>
+<td><code>btl</code></td>
+<td>power-on: SAVE+PATCH &lt;+PATCH &gt;</td>
+<td>nothing</td>
+<td>none</td>
+<td>not known</td>
+<td><span class="t t-reported">reported</span> (maker support article)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S49" href="#menu-map-S49">S49</a></td>
+<td><code>bootloader.cal</code></td>
+<td><code>cAL</code></td>
+<td>power-on: SAVE+PATCH &lt;+PATCH &gt;, PATCH &gt; x3</td>
+<td>pitch and mod wheel calibration</td>
+<td>none</td>
+<td>not known</td>
+<td><span class="t t-reported">reported</span> (maker support article)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S50" href="#menu-map-S50">S50</a></td>
+<td><code>bootloader.update</code></td>
+<td>not known</td>
+<td>remote: reboot into the updater</td>
+<td>waits for a firmware file</td>
+<td>SysEx class <code>71</code> (M87)</td>
+<td>all</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (that it waits)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S51" href="#menu-map-S51">S51</a></td>
+<td><code>calibration.running</code></td>
+<td>numbers, changing by themselves</td>
+<td>power-on: LFO 1 WAVEFORM+LFO 2 WAVEFORM</td>
+<td>nothing: an automatic analogue calibration</td>
+<td>none; the unit sends <code>F2 step value</code> as it goes</td>
+<td>all builds read</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-S52" href="#menu-map-S52">S52</a></td>
+<td><code>calibration.result</code></td>
+<td><code>End</code>, or <code>Err</code> taking turns with the number of the failed step</td>
+<td>power-on: LFO 1 WAVEFORM+LFO 2 WAVEFORM, wait</td>
+<td>nothing; only the power switch leaves it</td>
+<td>none</td>
+<td>all builds read</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>There is no page for factory reset, for an init patch or for the firmware version [code]. Patches 64 to 127 leave the
+factory as copies of the init patch, and the factory sounds come back from Novation Components [documented].</p>
+<h3 id="menu-map-moves">Moves</h3>
+<p>"Remote" is for MIDI channel 1. Messages can set any value, but none opens a page.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>From</th>
+<th>Do</th>
+<th>To</th>
+<th>When</th>
+<th>Remote</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="menu-map-M1" href="#menu-map-M1">M1</a></td>
+<td>off</td>
+<td>power-on</td>
+<td><code>patch</code></td>
+<td>patch 0 is loaded and its edit buffer is fresh. A greeting text scrolls first if one is stored (v2.5 on)</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M2" href="#menu-map-M2">M2</a></td>
+<td><code>patch</code>, <code>arp.pattern</code>, <code>seq.play</code></td>
+<td>PATCH &gt;</td>
+<td>same</td>
+<td>next patch; stops at 127; held = faster. Drops unsaved edits</td>
+<td>a program change picks any patch</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the stop)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M3" href="#menu-map-M3">M3</a></td>
+<td><code>patch</code>, <code>arp.pattern</code>, <code>seq.play</code></td>
+<td>PATCH &lt;</td>
+<td>same</td>
+<td>previous patch; stops at 0</td>
+<td>a program change picks any patch</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the stop)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M4" href="#menu-map-M4">M4</a></td>
+<td><code>patch</code></td>
+<td>remote: select patch 0</td>
+<td>same</td>
+<td>the last byte is the patch, <code>00</code> to <code>7F</code>; drops unsaved edits</td>
+<td><code>C0 00</code></td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M5" href="#menu-map-M5">M5</a></td>
+<td><code>patch</code>, <code>arp.pattern</code>, <code>seq.play</code></td>
+<td>SAVE</td>
+<td><code>save</code></td>
+<td>not while ARP MODE is at RECORD</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the exception)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M6" href="#menu-map-M6">M6</a></td>
+<td><code>save</code></td>
+<td>PATCH &gt;</td>
+<td>same</td>
+<td>next destination; its patch can be played to hear what would be lost, and knobs do nothing</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the knobs)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M7" href="#menu-map-M7">M7</a></td>
+<td><code>save</code></td>
+<td>PATCH &lt;</td>
+<td>same</td>
+<td>previous destination</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M8" href="#menu-map-M8">M8</a></td>
+<td><code>save</code></td>
+<td>SAVE</td>
+<td><code>patch</code></td>
+<td><strong>writes</strong> the sound to the number shown, then selects that patch; a short animation runs. No question</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (what is selected)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M9" href="#menu-map-M9">M9</a></td>
+<td><code>save</code></td>
+<td>FUNCTION</td>
+<td><code>patch</code></td>
+<td>nothing written; the edited sound is back</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M10" href="#menu-map-M10">M10</a></td>
+<td><code>save</code></td>
+<td>wait</td>
+<td><code>patch</code></td>
+<td>about 7 s without a press; as FUNCTION</td>
+<td>none</td>
+<td><span class="t t-code">code</span> (1000 ticks); <span class="t t-inferred">inferred</span> (the seconds)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M11" href="#menu-map-M11">M11</a></td>
+<td><code>patch</code></td>
+<td>ARP ON</td>
+<td><code>arp.pattern</code></td>
+<td>ARP MODE at UP to RANDOM</td>
+<td><code>B0 6C 01</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M12" href="#menu-map-M12">M12</a></td>
+<td><code>patch</code></td>
+<td>ARP ON</td>
+<td><code>seq.play</code></td>
+<td>ARP MODE at PLAY</td>
+<td><code>B0 6C 01 B0 76 06</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M13" href="#menu-map-M13">M13</a></td>
+<td><code>arp.pattern</code>, <code>seq.play</code></td>
+<td>ARP ON</td>
+<td><code>patch</code></td>
+<td>switches off; the LED goes out</td>
+<td><code>B0 6C 00</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M14" href="#menu-map-M14">M14</a></td>
+<td><code>arp.pattern</code></td>
+<td>ARP MODE=PLAY</td>
+<td><code>seq.play</code></td>
+<td>a key starts the sequence; the key of its first note gives the original pitch</td>
+<td><code>B0 76 06</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M15" href="#menu-map-M15">M15</a></td>
+<td><code>seq.play</code></td>
+<td>ARP MODE=UP</td>
+<td><code>arp.pattern</code></td>
+<td>any of UP, DOWN, UPDN, UPDN2, PLAYED, RANDOM; remote 0 to 5, PLAYED is 4</td>
+<td><code>B0 76 00</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M16" href="#menu-map-M16">M16</a></td>
+<td><code>patch</code>, <code>arp.pattern</code>, <code>seq.play</code>, <code>save</code>, <code>onkey.*</code>, <code>dump.*</code></td>
+<td>ARP MODE=RECORD</td>
+<td><code>seq.record</code></td>
+<td>closes a page and cancels a save; the message starts Record but leaves the page or the save open. Nothing is erased yet</td>
+<td><code>B0 76 07</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the closing, the erasing)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M17" href="#menu-map-M17">M17</a></td>
+<td><code>seq.record</code></td>
+<td>KEY</td>
+<td>same</td>
+<td>records a step, up to 32. <strong>The first one after entering, or after turning SEQ, erases the old sequence</strong></td>
+<td>a note, if arp routing is <code>In</code> and ARP ON is on (N7)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the erasing)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M18" href="#menu-map-M18">M18</a></td>
+<td><code>seq.record</code></td>
+<td>LATCH</td>
+<td>same</td>
+<td>(marked REST) records a rest; the first one erases too</td>
+<td><code>B0 6D 01</code>, which also switches LATCH on in the patch</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the erasing, the message)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M19" href="#menu-map-M19">M19</a></td>
+<td><code>seq.record</code></td>
+<td>ARP ON</td>
+<td>same</td>
+<td>(marked LEGATO) ties the last step to the next, or unties it; needs a step</td>
+<td><code>B0 6C 01</code>, which also switches ARP ON on in the patch</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M20" href="#menu-map-M20">M20</a></td>
+<td><code>seq.record</code></td>
+<td>ARP OCTAVES</td>
+<td>same</td>
+<td>(marked SEQ) another of the four sequences; the one just recorded is stored</td>
+<td><code>B0 6F 02</code> for sequence 2; the value is the number</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the storing); <span class="t t-inferred">inferred</span> (the value)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M21" href="#menu-map-M21">M21</a></td>
+<td><code>seq.record</code></td>
+<td>ARP MODE=PLAY</td>
+<td><code>patch</code></td>
+<td>ARP ON was off before; <strong>this is when the recording is stored</strong>. Any other position stores too</td>
+<td><code>B0 76 06</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the storing)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M22" href="#menu-map-M22">M22</a></td>
+<td><code>seq.record</code></td>
+<td>ARP MODE=PLAY</td>
+<td><code>seq.play</code></td>
+<td>ARP ON was lit before</td>
+<td><code>B0 76 06</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the storing)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M23" href="#menu-map-M23">M23</a></td>
+<td><code>seq.record</code></td>
+<td>PATCH &gt;</td>
+<td><code>patch</code></td>
+<td>loads the next patch and leaves Record <strong>without storing</strong> the recording. PATCH &lt; likewise</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M24" href="#menu-map-M24">M24</a></td>
+<td><code>patch</code>, <code>save</code>, <code>arp.pattern</code>, <code>seq.play</code>, <code>onkey.*</code></td>
+<td>FUNCTION+KEY 1</td>
+<td><code>onkey.mod-wheel-filter.amount</code></td>
+<td>key C</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M25" href="#menu-map-M25">M25</a></td>
+<td><code>patch</code>, <code>save</code>, <code>arp.pattern</code>, <code>seq.play</code>, <code>onkey.*</code></td>
+<td>FUNCTION+KEY 1 x2</td>
+<td><code>onkey.mod-wheel-filter.tracking</code></td>
+<td>key C; hold FUNCTION, press the key twice without letting go of FUNCTION; v2.5 on</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M26" href="#menu-map-M26">M26</a></td>
+<td><code>patch</code>, <code>save</code>, <code>arp.pattern</code>, <code>seq.play</code>, <code>onkey.*</code></td>
+<td>FUNCTION+KEY 2</td>
+<td><code>onkey.mod-wheel-lfo1-pitch</code></td>
+<td>key C#</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M27" href="#menu-map-M27">M27</a></td>
+<td><code>patch</code>, <code>save</code>, <code>arp.pattern</code>, <code>seq.play</code>, <code>onkey.*</code></td>
+<td>FUNCTION+KEY 3</td>
+<td><code>onkey.mod-wheel-lfo2-filter</code></td>
+<td>key D</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M28" href="#menu-map-M28">M28</a></td>
+<td><code>patch</code>, <code>save</code>, <code>arp.pattern</code>, <code>seq.play</code>, <code>onkey.*</code></td>
+<td>FUNCTION+KEY 4</td>
+<td><code>onkey.mod-wheel-osc2-pitch</code></td>
+<td>key D#</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M29" href="#menu-map-M29">M29</a></td>
+<td><code>patch</code>, <code>save</code>, <code>arp.pattern</code>, <code>seq.play</code>, <code>onkey.*</code></td>
+<td>FUNCTION+KEY 5</td>
+<td><code>onkey.aftertouch-filter</code></td>
+<td>key E</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M30" href="#menu-map-M30">M30</a></td>
+<td><code>patch</code>, <code>save</code>, <code>arp.pattern</code>, <code>seq.play</code>, <code>onkey.*</code></td>
+<td>FUNCTION+KEY 6</td>
+<td><code>onkey.aftertouch-lfo1-pitch</code></td>
+<td>key F</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M31" href="#menu-map-M31">M31</a></td>
+<td><code>patch</code>, <code>save</code>, <code>arp.pattern</code>, <code>seq.play</code>, <code>onkey.*</code></td>
+<td>FUNCTION+KEY 7</td>
+<td><code>onkey.aftertouch-lfo2-speed</code></td>
+<td>key F#</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M32" href="#menu-map-M32">M32</a></td>
+<td><code>patch</code>, <code>save</code>, <code>arp.pattern</code>, <code>seq.play</code>, <code>onkey.*</code></td>
+<td>FUNCTION+KEY 8</td>
+<td><code>onkey.keysync-lfo1</code></td>
+<td>key G</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M33" href="#menu-map-M33">M33</a></td>
+<td><code>patch</code>, <code>save</code>, <code>arp.pattern</code>, <code>seq.play</code>, <code>onkey.*</code></td>
+<td>FUNCTION+KEY 9</td>
+<td><code>onkey.keysync-lfo2</code></td>
+<td>key G#</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M34" href="#menu-map-M34">M34</a></td>
+<td><code>patch</code>, <code>save</code>, <code>arp.pattern</code>, <code>seq.play</code>, <code>onkey.*</code></td>
+<td>FUNCTION+KEY 10</td>
+<td><code>onkey.speed-sync-lfo1</code></td>
+<td>key A</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M35" href="#menu-map-M35">M35</a></td>
+<td><code>patch</code>, <code>save</code>, <code>arp.pattern</code>, <code>seq.play</code>, <code>onkey.*</code></td>
+<td>FUNCTION+KEY 11</td>
+<td><code>onkey.speed-sync-lfo2</code></td>
+<td>key A#</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M36" href="#menu-map-M36">M36</a></td>
+<td><code>patch</code>, <code>save</code>, <code>arp.pattern</code>, <code>seq.play</code>, <code>onkey.*</code></td>
+<td>FUNCTION+KEY 12</td>
+<td><code>onkey.slew-lfo1</code></td>
+<td>key B</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M37" href="#menu-map-M37">M37</a></td>
+<td><code>patch</code>, <code>save</code>, <code>arp.pattern</code>, <code>seq.play</code>, <code>onkey.*</code></td>
+<td>FUNCTION+KEY 13</td>
+<td><code>onkey.slew-lfo2</code></td>
+<td>key middle C</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M38" href="#menu-map-M38">M38</a></td>
+<td><code>patch</code>, <code>save</code>, <code>arp.pattern</code>, <code>seq.play</code>, <code>onkey.*</code></td>
+<td>FUNCTION+KEY 14</td>
+<td><code>onkey.pitch-bend.range</code></td>
+<td>key C#</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M39" href="#menu-map-M39">M39</a></td>
+<td><code>patch</code>, <code>save</code>, <code>arp.pattern</code>, <code>seq.play</code>, <code>onkey.*</code></td>
+<td>FUNCTION+KEY 14 x2</td>
+<td><code>onkey.pitch-bend.osc-error</code></td>
+<td>key C#; hold FUNCTION, press the key twice without letting go of FUNCTION; v2.5 on</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M40" href="#menu-map-M40">M40</a></td>
+<td><code>patch</code>, <code>save</code>, <code>arp.pattern</code>, <code>seq.play</code>, <code>onkey.*</code></td>
+<td>FUNCTION+KEY 15</td>
+<td><code>onkey.osc-sync.sync</code></td>
+<td>key D</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M41" href="#menu-map-M41">M41</a></td>
+<td><code>patch</code>, <code>save</code>, <code>arp.pattern</code>, <code>seq.play</code>, <code>onkey.*</code></td>
+<td>FUNCTION+KEY 15 x2</td>
+<td><code>onkey.osc-sync.paraphonic</code></td>
+<td>key D; hold FUNCTION, press the key twice without letting go of FUNCTION; v2.5 on</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M42" href="#menu-map-M42">M42</a></td>
+<td><code>patch</code>, <code>save</code>, <code>arp.pattern</code>, <code>seq.play</code>, <code>onkey.*</code></td>
+<td>FUNCTION+KEY 16</td>
+<td><code>onkey.velocity-amp.amount</code></td>
+<td>key D#</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M43" href="#menu-map-M43">M43</a></td>
+<td><code>patch</code>, <code>save</code>, <code>arp.pattern</code>, <code>seq.play</code>, <code>onkey.*</code></td>
+<td>FUNCTION+KEY 16 x2</td>
+<td><code>onkey.velocity-amp.retrigger</code></td>
+<td>key D#; hold FUNCTION, press the key twice without letting go of FUNCTION; v2.5 on</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M44" href="#menu-map-M44">M44</a></td>
+<td><code>patch</code>, <code>save</code>, <code>arp.pattern</code>, <code>seq.play</code>, <code>onkey.*</code></td>
+<td>FUNCTION+KEY 16 x3</td>
+<td><code>onkey.velocity-amp.count</code></td>
+<td>key D#; hold FUNCTION, press the key three times without letting go of FUNCTION; v4.14 on</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M45" href="#menu-map-M45">M45</a></td>
+<td><code>patch</code>, <code>save</code>, <code>arp.pattern</code>, <code>seq.play</code>, <code>onkey.*</code></td>
+<td>FUNCTION+KEY 16 x4</td>
+<td><code>onkey.velocity-amp.fixed</code></td>
+<td>key D#; hold FUNCTION, press the key four times without letting go of FUNCTION; v4.14 on</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M46" href="#menu-map-M46">M46</a></td>
+<td><code>patch</code>, <code>save</code>, <code>arp.pattern</code>, <code>seq.play</code>, <code>onkey.*</code></td>
+<td>FUNCTION+KEY 17</td>
+<td><code>onkey.velocity-mod.amount</code></td>
+<td>key E</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M47" href="#menu-map-M47">M47</a></td>
+<td><code>patch</code>, <code>save</code>, <code>arp.pattern</code>, <code>seq.play</code>, <code>onkey.*</code></td>
+<td>FUNCTION+KEY 17 x2</td>
+<td><code>onkey.velocity-mod.retrigger</code></td>
+<td>key E; hold FUNCTION, press the key twice without letting go of FUNCTION; v2.5 on</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M48" href="#menu-map-M48">M48</a></td>
+<td><code>patch</code>, <code>save</code>, <code>arp.pattern</code>, <code>seq.play</code>, <code>onkey.*</code></td>
+<td>FUNCTION+KEY 17 x3</td>
+<td><code>onkey.velocity-mod.count</code></td>
+<td>key E; hold FUNCTION, press the key three times without letting go of FUNCTION; v4.14 on</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M49" href="#menu-map-M49">M49</a></td>
+<td><code>patch</code>, <code>save</code>, <code>arp.pattern</code>, <code>seq.play</code>, <code>onkey.*</code></td>
+<td>FUNCTION+KEY 17 x4</td>
+<td><code>onkey.velocity-mod.fixed</code></td>
+<td>key E; hold FUNCTION, press the key four times without letting go of FUNCTION; v4.14 on</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M50" href="#menu-map-M50">M50</a></td>
+<td><code>patch</code>, <code>save</code>, <code>arp.pattern</code>, <code>seq.play</code>, <code>onkey.*</code></td>
+<td>FUNCTION+KEY 18</td>
+<td><code>onkey.vca-limiter</code></td>
+<td>key F</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M51" href="#menu-map-M51">M51</a></td>
+<td><code>patch</code>, <code>save</code>, <code>arp.pattern</code>, <code>seq.play</code>, <code>onkey.*</code></td>
+<td>FUNCTION+KEY 19</td>
+<td><code>onkey.arp-swing.swing</code></td>
+<td>key F#</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M52" href="#menu-map-M52">M52</a></td>
+<td><code>patch</code>, <code>save</code>, <code>arp.pattern</code>, <code>seq.play</code>, <code>onkey.*</code></td>
+<td>FUNCTION+KEY 19 x2</td>
+<td><code>onkey.arp-swing.overlay-bank</code></td>
+<td>key F#; hold FUNCTION, press the key twice without letting go of FUNCTION; v4.14 on</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M53" href="#menu-map-M53">M53</a></td>
+<td><code>patch</code>, <code>save</code>, <code>arp.pattern</code>, <code>seq.play</code>, <code>onkey.*</code></td>
+<td>FUNCTION+KEY 20</td>
+<td><code>onkey.arp-seq-retrig.retrig</code></td>
+<td>key G</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M54" href="#menu-map-M54">M54</a></td>
+<td><code>patch</code>, <code>save</code>, <code>arp.pattern</code>, <code>seq.play</code>, <code>onkey.*</code></td>
+<td>FUNCTION+KEY 20 x2</td>
+<td><code>onkey.arp-seq-retrig.overlay-protect</code></td>
+<td>key G; hold FUNCTION, press the key twice without letting go of FUNCTION; v4.14 on</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M55" href="#menu-map-M55">M55</a></td>
+<td><code>patch</code>, <code>save</code>, <code>arp.pattern</code>, <code>seq.play</code>, <code>onkey.*</code></td>
+<td>FUNCTION+KEY 21</td>
+<td><code>onkey.midi-channel</code></td>
+<td>key G#</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M56" href="#menu-map-M56">M56</a></td>
+<td><code>patch</code>, <code>save</code>, <code>arp.pattern</code>, <code>seq.play</code>, <code>onkey.*</code></td>
+<td>FUNCTION+KEY 22</td>
+<td><code>onkey.local</code></td>
+<td>key A</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M57" href="#menu-map-M57">M57</a></td>
+<td><code>patch</code>, <code>save</code>, <code>arp.pattern</code>, <code>seq.play</code>, <code>onkey.*</code></td>
+<td>FUNCTION+KEY 23</td>
+<td><code>onkey.tune.fine</code></td>
+<td>key A#</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M58" href="#menu-map-M58">M58</a></td>
+<td><code>patch</code>, <code>save</code>, <code>arp.pattern</code>, <code>seq.play</code>, <code>onkey.*</code></td>
+<td>FUNCTION+KEY 23 x2</td>
+<td><code>onkey.tune.table</code></td>
+<td>key A#; hold FUNCTION, press the key twice without letting go of FUNCTION; v2.5 on</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M59" href="#menu-map-M59">M59</a></td>
+<td><code>patch</code>, <code>save</code>, <code>arp.pattern</code>, <code>seq.play</code>, <code>onkey.*</code></td>
+<td>FUNCTION+KEY 24</td>
+<td><code>onkey.input-gain.gain</code></td>
+<td>key B</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M60" href="#menu-map-M60">M60</a></td>
+<td><code>patch</code>, <code>save</code>, <code>arp.pattern</code>, <code>seq.play</code>, <code>onkey.*</code></td>
+<td>FUNCTION+KEY 24 x2</td>
+<td><code>onkey.input-gain.glide-divergence</code></td>
+<td>key B; hold FUNCTION, press the key twice without letting go of FUNCTION; v4.14 on</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M61" href="#menu-map-M61">M61</a></td>
+<td><code>onkey.mod-wheel-filter.*</code>, <code>onkey.pitch-bend.*</code>, <code>onkey.osc-sync.*</code>, <code>onkey.velocity-amp.*</code>, <code>onkey.velocity-mod.*</code>, <code>onkey.arp-swing.*</code>, <code>onkey.arp-seq-retrig.*</code>, <code>onkey.tune.*</code>, <code>onkey.input-gain.*</code></td>
+<td>the same KEY again</td>
+<td>next, wraps</td>
+<td>FUNCTION still held from opening the page. A new press of FUNCTION starts at the first page. Before v4.14 the rows marked v4.14 are left out</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the wrap)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M62" href="#menu-map-M62">M62</a></td>
+<td><code>onkey.*</code></td>
+<td>PATCH &gt;</td>
+<td>same</td>
+<td>value up; held = faster</td>
+<td>the message of the page</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the repeat)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M63" href="#menu-map-M63">M63</a></td>
+<td><code>onkey.*</code></td>
+<td>PATCH &lt;</td>
+<td>same</td>
+<td>value down</td>
+<td>the message of the page</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M64" href="#menu-map-M64">M64</a></td>
+<td><code>onkey.*</code></td>
+<td>FUNCTION</td>
+<td><code>patch</code></td>
+<td>the value stays. Global pages store now, with the exception in H12</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the storing)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M65" href="#menu-map-M65">M65</a></td>
+<td><code>onkey.*</code></td>
+<td>wait</td>
+<td><code>patch</code></td>
+<td>10 s; every PATCH press and every key restarts it. The v2.5 notes say the tuning table page never times out; no exception was found in the code</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-documented">documented</span> and <span class="t t-code">code</span> disagree (table page)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M66" href="#menu-map-M66">M66</a></td>
+<td><code>onkey.tune.table</code></td>
+<td>SAVE</td>
+<td>same</td>
+<td>stores tuning tables 1 to 8 if they were changed; nothing shows it</td>
+<td><code>F0 00 20 29 00 33 00 48 F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (nothing shows it)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M67" href="#menu-map-M67">M67</a></td>
+<td><code>onkey.arp-swing.overlay-bank</code></td>
+<td>SAVE</td>
+<td><code>patch</code></td>
+<td>writes all 25 overlays of the bank shown, if any were changed; same animation as a patch save</td>
+<td><code>F0 00 20 29 00 33 00 4A F7</code></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (leaves the page, the animation)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M68" href="#menu-map-M68">M68</a></td>
+<td><code>patch</code>, <code>save</code>, <code>arp.pattern</code>, <code>seq.play</code>, <code>onkey.*</code></td>
+<td>FUNCTION+KEY 25</td>
+<td><code>dump.one</code></td>
+<td>key top C</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M69" href="#menu-map-M69">M69</a></td>
+<td><code>dump.one</code></td>
+<td>PATCH &gt;</td>
+<td><code>dump.all</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M70" href="#menu-map-M70">M70</a></td>
+<td><code>dump.all</code></td>
+<td>PATCH &lt;</td>
+<td><code>dump.one</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (which button)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M71" href="#menu-map-M71">M71</a></td>
+<td><code>dump.one</code>, <code>dump.all</code></td>
+<td>FUNCTION+KEY 25</td>
+<td><code>patch</code></td>
+<td><strong>sends</strong>, from USB and MIDI OUT together, and leaves the page</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (leaving)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M72" href="#menu-map-M72">M72</a></td>
+<td><code>dump.one</code>, <code>dump.all</code></td>
+<td>FUNCTION</td>
+<td><code>patch</code></td>
+<td>press and release it once more without the key</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M73" href="#menu-map-M73">M73</a></td>
+<td><code>dump.one</code>, <code>dump.all</code></td>
+<td>wait</td>
+<td><code>patch</code></td>
+<td>10 s</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M74" href="#menu-map-M74">M74</a></td>
+<td><code>patch</code>, <code>arp.pattern</code>, <code>seq.play</code></td>
+<td>FUNCTION+TRANSPOSE</td>
+<td><code>overlay.copy</code></td>
+<td>FUNCTION first, then TRANSPOSE, both held; an overlay bank must be selected</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M75" href="#menu-map-M75">M75</a></td>
+<td><code>overlay.copy</code></td>
+<td>hold KEY</td>
+<td><code>overlay.source</code></td>
+<td>one of the 25 keys, at octave 0 without transposition</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M76" href="#menu-map-M76">M76</a></td>
+<td><code>overlay.source</code>, <code>overlay.pasted</code></td>
+<td>second KEY</td>
+<td><code>overlay.pasted</code></td>
+<td>the first key still held. <strong>Replaces</strong> that key's overlay; refused when overlay-protect is 1</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M77" href="#menu-map-M77">M77</a></td>
+<td><code>overlay.source</code>, <code>overlay.pasted</code></td>
+<td>release KEY</td>
+<td><code>overlay.copy</code></td>
+<td>the key to copy from</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M78" href="#menu-map-M78">M78</a></td>
+<td><code>overlay.copy</code>, <code>overlay.source</code>, <code>overlay.pasted</code></td>
+<td>release TRANSPOSE</td>
+<td><code>patch</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M79" href="#menu-map-M79">M79</a></td>
+<td><code>patch</code></td>
+<td>FUNCTION+ARP ON</td>
+<td>same</td>
+<td><code>Srt</code>: sends MIDI Start and then MIDI clock at the TEMPO setting. Again, <code>StP</code>: sends Stop and ends the clock</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M80" href="#menu-map-M80">M80</a></td>
+<td><code>patch</code></td>
+<td>FUNCTION+LATCH</td>
+<td>same</td>
+<td><code>In</code> or <code>Out</code>: arp MIDI routing (N7)</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M81" href="#menu-map-M81">M81</a></td>
+<td><code>patch</code>, <code>arp.pattern</code>, <code>seq.play</code></td>
+<td>LATCH</td>
+<td>same</td>
+<td>hold on or off: notes go on after the keys are released, with the arpeggiator off too</td>
+<td>CC 109, 1 or 0</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M82" href="#menu-map-M82">M82</a></td>
+<td><code>patch</code></td>
+<td>FUNCTION+COARSE</td>
+<td>same</td>
+<td>turn: sub-oscillator coarse tuning; FUNCTION+FINE for fine. v4.14 on</td>
+<td>NRPN 0:84, 0:77</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M83" href="#menu-map-M83">M83</a></td>
+<td><code>patch</code>, <code>arp.pattern</code>, <code>seq.play</code></td>
+<td>OCTAVE</td>
+<td>same</td>
+<td>+ or -: shows the shift, <code>-4</code> to <code>5</code>; both together = 0. Saved in the patch</td>
+<td>CC 117</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the patch, the CC)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M84" href="#menu-map-M84">M84</a></td>
+<td><code>patch</code>, <code>arp.pattern</code>, <code>seq.play</code></td>
+<td>TRANSPOSE+KEY</td>
+<td>same</td>
+<td>shift = distance from middle C (KEY 13), up to 12 semitones; the code takes KEY 2 to KEY 24 only, so 11. TRANSPOSE alone shows it. Not saved</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span>; <span class="t t-documented">documented</span> and <span class="t t-code">code</span> disagree on the limit</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M85" href="#menu-map-M85">M85</a></td>
+<td>off</td>
+<td>power-on: SAVE+PATCH &lt;+PATCH &gt;</td>
+<td><code>bootloader.btl</code></td>
+<td></td>
+<td>none</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M86" href="#menu-map-M86">M86</a></td>
+<td><code>bootloader.btl</code></td>
+<td>PATCH &gt; x3</td>
+<td><code>bootloader.cal</code></td>
+<td>what the pages between are is not known</td>
+<td>none</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M87" href="#menu-map-M87">M87</a></td>
+<td><code>patch</code>, <code>arp.pattern</code>, <code>seq.play</code>, <code>save</code>, <code>onkey.*</code>, <code>dump.*</code>, <code>seq.record</code></td>
+<td>remote: reboot into the updater</td>
+<td><code>bootloader.update</code></td>
+<td>reboots at once</td>
+<td><code>F0 00 20 29 00 71 00 33 F7</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M88" href="#menu-map-M88">M88</a></td>
+<td>off</td>
+<td>power-on: LFO 1 WAVEFORM+LFO 2 WAVEFORM</td>
+<td><code>calibration.running</code></td>
+<td>keep both held until the greeting text has run: they are read once, just after the start</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-M89" href="#menu-map-M89">M89</a></td>
+<td><code>calibration.running</code></td>
+<td>wait</td>
+<td><code>calibration.result</code></td>
+<td>flash is written only at the very end: switching off <strong>before</strong> <code>End</code> or <code>Err</code> keeps the old calibration</td>
+<td>none</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="menu-map-tasks">Tasks</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>To do this</th>
+<th>Go to</th>
+<th>Then</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="menu-map-T1" href="#menu-map-T1">T1</a></td>
+<td>Store the sound you made</td>
+<td><code>save</code></td>
+<td>choose the number with PATCH &lt; and PATCH &gt;, play a key to hear what is there now, SAVE</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-T2" href="#menu-map-T2">T2</a></td>
+<td>Start from a blank sound</td>
+<td><code>patch</code></td>
+<td>pick a number from 64 up that was never overwritten; copy it with T1</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-T3" href="#menu-map-T3">T3</a></td>
+<td>Set the MIDI channel</td>
+<td><code>onkey.midi-channel</code></td>
+<td>PATCH &lt; and PATCH &gt;, then FUNCTION (that stores it)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the storing)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-T4" href="#menu-map-T4">T4</a></td>
+<td>Play the synth from another keyboard or a computer only</td>
+<td><code>onkey.local</code></td>
+<td><code>OFF</code>. It is On again after every power-on</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-T5" href="#menu-map-T5">T5</a></td>
+<td>Tune to other instruments</td>
+<td><code>onkey.tune.fine</code></td>
+<td>cents, then FUNCTION</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-T6" href="#menu-map-T6">T6</a></td>
+<td>Play two notes at once</td>
+<td><code>onkey.osc-sync.paraphonic</code></td>
+<td><code>P 1</code>; save the patch to keep it</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-T7" href="#menu-map-T7">T7</a></td>
+<td>Make an envelope loop, or play a set number of times</td>
+<td><code>onkey.velocity-amp.retrigger</code></td>
+<td><code>r 1</code>; the number on <code>onkey.velocity-amp.count</code>. KEY 17 for the mod envelope</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-T8" href="#menu-map-T8">T8</a></td>
+<td>Lock an LFO to the clock</td>
+<td><code>onkey.speed-sync-lfo1</code></td>
+<td><code>SYc</code>, then the LFO 1 knob picks the division, with LFO DELAY/SPEED at SPEED</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-T9" href="#menu-map-T9">T9</a></td>
+<td>Record a sequence</td>
+<td><code>seq.record</code></td>
+<td>choose SEQ first, play up to 32 notes, REST and LEGATO as needed, then <strong>ARP MODE to PLAY to store it</strong></td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (the storing)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-T10" href="#menu-map-T10">T10</a></td>
+<td>Play it</td>
+<td><code>seq.play</code></td>
+<td>hold a key, or LATCH; the key sets the pitch, RHYTHM the timing</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-T11" href="#menu-map-T11">T11</a></td>
+<td>Give one key its own sound</td>
+<td><code>onkey.arp-swing.overlay-bank</code></td>
+<td>a bank, 1 to 8; FUNCTION; hold the key and turn the controls; then back to this page and SAVE</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-T12" href="#menu-map-T12">T12</a></td>
+<td>Copy that sound to another key</td>
+<td><code>overlay.source</code></td>
+<td>press the other key while the first is held; SAVE the bank afterwards</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-T13" href="#menu-map-T13">T13</a></td>
+<td>Use another tuning</td>
+<td><code>onkey.tune.table</code></td>
+<td>a table, 1 to 8; save the patch. Tables are changed over MIDI (<a href="/bass-station-2/#midi-documented">midi-documented.md</a>, T1), and SAVE on this page keeps them</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-T14" href="#menu-map-T14">T14</a></td>
+<td>Back up over MIDI</td>
+<td><code>dump.all</code></td>
+<td>record on the computer, then FUNCTION held and KEY 25 again; the display goes back to the patch number. This doesn't include overlays, tunings or sequences</td>
+<td><span class="t t-documented">documented</span> (the dump); <span class="t t-code">code</span> (what it leaves out)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-T15" href="#menu-map-T15">T15</a></td>
+<td>Run other gear from the synth's clock</td>
+<td><code>patch</code></td>
+<td>FUNCTION+ARP ON: <code>Srt</code>. The same again stops it</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="menu-map-take-care">Take care</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Where</th>
+<th>What happens</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="menu-map-H1" href="#menu-map-H1">H1</a></td>
+<td>M8</td>
+<td>overwrites the patch number shown, factory sounds included, with no question. While choosing the number you <strong>hear the patch that would be lost</strong>, not your own</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-H2" href="#menu-map-H2">H2</a></td>
+<td>M17, M18</td>
+<td>the first note or rest after entering Record, or after turning SEQ there, erases the whole sequence in that slot. The stored copy goes only when ARP MODE or SEQ is turned, so switching off while still in Record keeps the old one. Entering and leaving erases nothing. The four sequences are shared by all patches</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span> (shared)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-H3" href="#menu-map-H3">H3</a></td>
+<td>M23, switching off, a program change or a patch dump received while in Record</td>
+<td>the recording isn't stored. Turn ARP MODE or SEQ first. After M23 it still plays, until power-off</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-H4" href="#menu-map-H4">H4</a></td>
+<td>M76</td>
+<td>replaces the other key's overlay. Until the bank is saved, selecting another bank throws the copy away</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-H5" href="#menu-map-H5">H5</a></td>
+<td>Anything that loads a patch</td>
+<td>drops unsaved edits without asking: PATCH &lt; and PATCH &gt;, a program change over MIDI, a received patch dump without a number (one with a number is stored and leaves the edit alone). If the new patch uses another overlay bank, <strong>unsaved overlays go too</strong></td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-H6" href="#menu-map-H6">H6</a></td>
+<td><code>calibration.*</code>, M88</td>
+<td>sets the analogue calibration back to its middle, measures, and <strong>writes the new one whether or not it succeeded</strong>; what the factory stored is lost. Switching off before <code>End</code> or <code>Err</code> keeps it. It never returns to the synth. Don't hold the two LFO WAVEFORM buttons at power-on</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-H7" href="#menu-map-H7">H7</a></td>
+<td><code>bootloader.*</code>, M85, M87</td>
+<td>the updater, outside the synth's own program. The SysEx reboots a playing unit without a question, and how to leave other than by a firmware file or the power switch is not known</td>
+<td><span class="t t-reported">reported</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-H8" href="#menu-map-H8">H8</a></td>
+<td>A complete patch library sent to the synth</td>
+<td>overwrites all 128 patches, without asking. One patch dump with a number overwrites that patch</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span> (one patch)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-H9" href="#menu-map-H9">H9</a></td>
+<td>SysEx classes 74 and 75, and 33 … 04 (hex)</td>
+<td><strong>not for tuning, and not for backups.</strong> 74 changes the analogue calibration or the key velocity curve, at once; 75 makes the calibration change permanent. <code>04</code> overwrites the globals, which <strong>include the pitch and mod wheel calibration</strong>, and stores them without checking the length (<a href="/bass-station-2/#midi-undocumented">midi-undocumented.md</a>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-H10" href="#menu-map-H10">H10</a></td>
+<td>A sustain pedal held down at power-on</td>
+<td>its type is sensed then, so it works the wrong way round until the next power-on</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-inferred">inferred</span> (how long)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-H11" href="#menu-map-H11">H11</a></td>
+<td>Local off</td>
+<td>the keyboard makes no sound. It looks like a fault; switching off and on cures it</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-H12" href="#menu-map-H12">H12</a></td>
+<td>MIDI channel, tune and input gain pages</td>
+<td>nothing is lost, but the setting may not be: it is stored only if the <strong>last</strong> press changed the value. One more press at the end of the range (channel 1 or 16, tune 50 either way) and it is forgotten at power-off</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-H13" href="#menu-map-H13">H13</a></td>
+<td>Overlay SysEx 4B to 4E (hex) with a slot above 24</td>
+<td>the number isn't checked, and the message writes past the bank in memory. Use 0 to 24</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="menu-map-remote-navigation">Remote navigation</h3>
+<p><strong>No.</strong> No message presses a button or opens a page, and nothing reads the display back [code]. <strong>It is hardly needed</strong>:
+every page has a message that sets it ("Set by MIDI"), the current sound can be read back, and patches, overlays and
+tuning tables can be stored by message too. Only the tempo, TRANSPOSE and the arp MIDI routing need a hand.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Rule</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="menu-map-N1" href="#menu-map-N1">N1</a></td>
+<td><strong>Set a page without opening it</strong> with its CC or NRPN. NRPN 0:112 = 3 on channel 1 is <code>B0 63 00 62 70 06 03</code></td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-N2" href="#menu-map-N2">N2</a></td>
+<td>NRPN 64:n are the globals, with 64 (hex <code>40</code>) as the first number: <code>B0 63 40 62 04 06 vv</code> is the MIDI channel. They are stored when any On-Key or dump page is left or times out, and lost at power-off without that; sending the same value twice also loses it. <strong>Don't use SysEx <code>04</code> for this: it also overwrites the wheel calibration</strong> (H9)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-N3" href="#menu-map-N3">N3</a></td>
+<td><strong>Local over MIDI is odd</strong>: CC 122 works with exactly 99 (On) and 33 (Off), so the standard 0 and 127 do nothing</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-N4" href="#menu-map-N4">N4</a></td>
+<td><strong>Read the sound back</strong>: <code>F0 00 20 29 00 33 00 40 F7</code> returns the sound being edited, <code>F0 00 20 29 00 33 00 41 nn F7</code> patch nn. <strong>To store it</strong>, send it back with the bytes after <code>00 33 00</code> changed from <code>00 00</code> to <code>01 nn</code>: that writes patch nn at once. Layout in <a href="/bass-station-2/#file-formats">file-formats.md</a></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-N5" href="#menu-map-N5">N5</a></td>
+<td><strong>Know which patch is selected</strong>: choosing one on the panel sends a program change. The number itself can't be asked for; send one to be sure. After power-on it is 0</td>
+<td><span class="t t-documented">documented</span> (0 at power-on); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-N6" href="#menu-map-N6">N6</a></td>
+<td><strong>Overlays</strong>: choose the bank with NRPN 0:112, then SysEx <code>4B</code> copies, <code>4E</code> and <code>4F</code> load and read one, <code>4A</code> saves the bank (<a href="/bass-station-2/#midi-documented">midi-documented.md</a>)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-N7" href="#menu-map-N7">N7</a></td>
+<td><strong>Arp MIDI routing</strong> (FUNCTION+LATCH): at <code>Out</code> the arpeggiator's notes are sent and incoming notes bypass it; at <code>In</code> incoming notes go through it, and can be recorded while ARP ON is on; the keys' own notes are sent, and bypass the sequencer. <code>Out</code> after power-on</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (after power-on)</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-N8" href="#menu-map-N8">N8</a></td>
+<td>Table 0 is set to normal tuning at every power-on and can't be stored; the other eight can</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-N9" href="#menu-map-N9">N9</a></td>
+<td><strong>Watch the panel</strong>: <code>F0 00 20 29 00 33 00 45 01 01 F7</code> makes the unit report the controls that have no CC (SAVE, FUNCTION, TRANSPOSE, TEMPO, the select switches) as SysEx; <code>45 01 00</code> ends it. <code>46 01</code> instead lights every LED and segment, <code>46 02</code> runs a changing pattern and <code>46 00</code> ends that lamp test. <strong>While it is on, SAVE does nothing on the unit itself</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-N10" href="#menu-map-N10">N10</a></td>
+<td>Seen in passing: a knob's value; <code>uP</code> <code>dn</code> <code>ud1</code> <code>ud2</code> <code>PLd</code> <code>rnd</code> <code>PLy</code> for ARP MODE; <code>---</code> when a patch arrives; a running pattern of segments while a patch or overlay bank is stored; <code>Srt</code>, <code>StP</code>, <code>In</code>, <code>Out</code> (FUNCTION with ARP ON or LATCH)</td>
+<td><span class="t t-documented">documented</span> (values); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-N11" href="#menu-map-N11">N11</a></td>
+<td><strong>One sign, two meanings</strong>: <code>r 0</code> and <code>r 1</code> are envelope retrigger (KEY 16, KEY 17) or overlay protect (KEY 20); <code>OFF</code> and <code>On</code> belong to five pages. The display never says which page it is; only the key pressed does</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-N12" href="#menu-map-N12">N12</a></td>
+<td><strong>Switches that lie</strong>: ARP ON, LATCH, ARP MODE, OCTAVES, RHYTHM and OCTAVE are part of the patch. After loading a patch the sound follows the patch, not the position of the switch. A patch holding Record, which only a patch dump can make, comes back as Play</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-N13" href="#menu-map-N13">N13</a></td>
+<td><strong>In Record the ARP ON and LATCH LEDs blink</strong> whatever their setting, and get their old state back afterwards</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-N14" href="#menu-map-N14">N14</a></td>
+<td><strong>KEY 15 and KEY 24 get mixed up</strong> when pressed one after the other with FUNCTION held: KEY 24 after KEY 15 opens <code>g</code> instead of the input gain, KEY 15 after KEY 24 opens <code>P</code>. Let go of FUNCTION between them</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-N15" href="#menu-map-N15">N15</a></td>
+<td><strong>When lost</strong>: take ARP MODE off RECORD, then press and release FUNCTION. The display then shows the patch number, steady</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table>
+<h4 id="menu-map-traps-for-a-script">Traps for a script</h4>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Trap</th>
+<th>Why</th>
+<th>Can a script get in</th>
+<th>Way out</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="menu-map-X1" href="#menu-map-X1">X1</a></td>
+<td><code>bootloader.update</code></td>
+<td>the synth's program is no longer running; the updater waits for a firmware file</td>
+<td><strong>yes</strong></td>
+<td>a firmware file, or the power switch (untried)</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-X2" href="#menu-map-X2">X2</a></td>
+<td><code>calibration.running</code>, <code>calibration.result</code></td>
+<td>it never returns to the synth</td>
+<td>no: buttons held at power-on</td>
+<td>the power switch, before <code>End</code> or <code>Err</code> (H6)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-X3" href="#menu-map-X3">X3</a></td>
+<td>Panel reports on (N9)</td>
+<td>SAVE does nothing on the unit meanwhile; a person may be puzzled</td>
+<td><strong>yes</strong></td>
+<td><code>45 01 00</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="menu-map-open-questions">Open questions</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="menu-map-Q1" href="#menu-map-Q1">Q1</a></td>
+<td>Nothing has been tried on a unit. Most worth a look, and harmless: <code>P 0</code> or <code>P-0</code>, the input gain's range, the swing range, whether the tuning table page times out, FUNCTION+ARP ON and FUNCTION+LATCH</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-Q2" href="#menu-map-Q2">Q2</a></td>
+<td>The two pages between <code>btl</code> and <code>cAL</code>, and how to leave the bootloader</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-Q4" href="#menu-map-Q4">Q4</a></td>
+<td>Whether FUNCTION with the oscillator WAVEFORM or RANGE button does anything audible: the code has settings for the sub-oscillator there (NRPN 0:85, 0:81) that no document mentions</td>
+</tr>
+<tr>
+<td><a class="rid" id="menu-map-Q5" href="#menu-map-Q5">Q5</a></td>
+<td>At power-on only the select switches are read; the first readings of ARP MODE and ARP OCTAVES are thrown away, so those follow patch 0 [code]. Not seen on a unit</td>
+</tr>
+</tbody>
+</table><h2 id="sources">Sources</h2><p class="meta">last changed 17 Dec 2026 · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/bass-station-2/sources.md">sources.md</a></p><h3 id="sources-documents">Documents</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Document</th>
+<th>Version / date</th>
+<th>From</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="sources-Z1" href="#sources-Z1">Z1</a></td>
+<td>Novation Bass Station II User Guide</td>
+<td>v5.0, 2025</td>
+<td>Novation/Focusrite download site</td>
+<td>the base CC/NRPN list, controls, sync behaviour</td>
+</tr>
+<tr>
+<td><a class="rid" id="sources-Z2" href="#sources-Z2">Z2</a></td>
+<td>Bass Station II "New Features" guide</td>
+<td>v2.5 (25th anniversary, 2018)</td>
+<td>Novation/Focusrite download site</td>
+<td>byte-level greeting (<code>47</code>) and MTS tuning SysEx; NRPN 0:107–0:111</td>
+</tr>
+<tr>
+<td><a class="rid" id="sources-Z3" href="#sources-Z3">Z3</a></td>
+<td>Bass Station II "New Features" guide</td>
+<td>v4.14 "AFX Mode" (2019)</td>
+<td>Novation/Focusrite download site</td>
+<td>the AFX overlay SysEx block <code>49</code>–<code>4F</code>; NRPN 0:112–0:118, 0:77, 0:84</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sources-firmware-builds-read">Firmware builds read</h3>
+<p>Images are never in this repo (the firmware is the maker's). Listed for identification only.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Build / version</th>
+<th>Size</th>
+<th>SHA-256</th>
+<th>From</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="sources-B1" href="#sources-B1">B1</a></td>
+<td>pre-AFX, reports <strong>v1.605</strong></td>
+<td>73,783 B</td>
+<td><code>99bed0913afdd59fcd92c635c134c5f762ff507a3890135ce60e95adc6c97a73</code></td>
+<td>bundled in Novation's legacy "Librarian &amp; Firmware Updater" desktop app</td>
+</tr>
+<tr>
+<td><a class="rid" id="sources-B2" href="#sources-B2">B2</a></td>
+<td><strong>v4.14</strong> (build 673)</td>
+<td>76,951 B</td>
+<td><code>0a3425f4688a4e44e1013c45b783e1e29bc92ed3a9c82ff7185257594d93dec4</code></td>
+<td>Novation Components firmware catalog</td>
+</tr>
+<tr>
+<td><a class="rid" id="sources-B3" href="#sources-B3">B3</a></td>
+<td><strong>v4.14.19</strong> (build 675)</td>
+<td>76,995 B</td>
+<td><code>b7483b4c891ba52baede548072d667cf1113efcf61ddb317482d353f55a185e7</code></td>
+<td>Novation Components firmware catalog</td>
+</tr>
+<tr>
+<td><a class="rid" id="sources-B4" href="#sources-B4">B4</a></td>
+<td><strong>v4.15</strong> (build 696)</td>
+<td>75,895 B</td>
+<td><code>d192776e3869ebe2cb52dd4641292540d1d97c31801ab38916a4f017fe873910</code></td>
+<td>Novation Components firmware catalog</td>
+</tr>
+</tbody>
+</table>
+<p>The distribution files are SysEx streams (see <a href="/bass-station-2/#boot-and-firmware">boot-and-firmware.md</a>); each decodes to a flat
+ARM Cortex-M image at <code>0x08003020</code>. Novation Components exposes a public firmware catalogue over HTTPS that lists
+every build and a per-build download; no account is needed to read it.</p>
+<h3 id="sources-tools">Tools</h3>
+<p>Standard reverse-engineering tools only: a headless ARM:Cortex disassembler/decompiler for the placed image, and a
+short script to split the SysEx stream and unpack the 7-bit payload per message.</p>
+<h3 id="sources-prior-art">Prior art</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Project</th>
+<th>What it covers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="sources-P1" href="#sources-P1">P1</a></td>
+<td><a href="https://github.com/francoisgeorgy/BS2-SysEx">francoisgeorgy/BS2-SysEx</a></td>
+<td>the reverse-engineered <strong>patch dump</strong> format: the request <code>F0 00 20 29 00 33 00 40 F7</code>, a byte-by-byte parameter offset table (154-byte default dump), the two-byte value encoding, the constant bytes</td>
+</tr>
+<tr>
+<td><a class="rid" id="sources-P2" href="#sources-P2">P2</a></td>
+<td><a href="https://github.com/francoisgeorgy/BS2-Web">francoisgeorgy/BS2-Web</a></td>
+<td>a browser patch editor built on P1's format</td>
+</tr>
+<tr>
+<td><a class="rid" id="sources-P3" href="#sources-P3">P3</a></td>
+<td><a href="https://github.com/eclab/edisyn">eclab/edisyn</a> (Novation Bass Station II)</td>
+<td>request/dump opcodes (<code>40</code>/<code>41</code>/<code>00</code>/<code>01</code>), the single 0–127 patch bank</td>
+</tr>
+</tbody>
+</table>
+<p>None of the prior art covers the firmware, the message-class architecture, the bootloader-entry command, the
+Identity Reply, the undocumented class-<code>0x33</code> commands, or the AFX overlay body — those are from the firmware read
+recorded here. The A-Station (a different Novation synth, in this repo) shares the <code>00 20 29</code> manufacturer ID but
+<strong>not</strong> this SysEx format or CPU (it is an H8/300H; the BS2 is ARM Cortex-M3).</p></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 9095260</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

@@ -1,0 +1,911 @@
+{
+ "device": "su200",
+ "home": [
+  "play"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "STANDBY/ON (rear)",
+   "What it does": "power",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C2",
+   "Control": "BANK A, BANK B, BANK C",
+   "What it does": "choose the bank the pads play; in the pad-choice pages, choose the bank first",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C3",
+   "Control": "pads 1–8",
+   "What it does": "play the pad's sample; in the pad-choice pages, choose a pad; in Job mode, the function printed under it: 1 SCALE, 2 TIME STRETCH, 3 COPY, 4 PAD VOL, 5 SAVE, 6 LOAD, 7 DELETE (card), 8 MIDI",
+   "Remote": "a note on the receive channel, 36–76 white keys (pad play only)",
+   "Tag": "documented; inferred (that notes act only in pad play)"
+  },
+  {
+   "ID": "C4",
+   "Control": "JOB",
+   "What it does": "into Job mode (all pads off first); again, out",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C5",
+   "Control": "EXIT",
+   "What it does": "back; pressed repeatedly, always ends in Pad-Play mode",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C6",
+   "Control": "-1/NO, +1/YES",
+   "What it does": "change the value shown; answer a question; tapped 3–4 times in Pad-Play mode, set the loop-track tempo",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C7",
+   "Control": "REC",
+   "What it does": "Sampling mode; pressed again there, toggles AUTO and MANUAL start",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C8",
+   "Control": "RESMPL",
+   "What it does": "Resampling mode",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C9",
+   "Control": "START/STOP",
+   "What it does": "arm, start and stop a recording",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C10",
+   "Control": "LOOP TR PLAY",
+   "What it does": "start and stop Loop-Track Play",
+   "Remote": "Start / Stop with MIDI Sync = EXT",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C11",
+   "Control": "HOLD",
+   "What it does": "hold an effect on a pad; HOLD + pad moves it",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C12",
+   "Control": "GATE/TRIGGER, ONE SHOT/LOOP, NORMAL/REVERSE",
+   "What it does": "per-pad play settings, on the last pad played",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C13",
+   "Control": "START POINT, END POINT, POINT CLEAR",
+   "What it does": "set or clear the pad's start and end points, with knob 1 or -1/NO, +1/YES",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C14",
+   "Control": "DELETE/EXTRACT",
+   "What it does": "Delete mode; pressed again, Extract mode",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C15",
+   "Control": "TIME, TAP",
+   "What it does": "change one pad's tempo live, by tapping or knob 1; TIME again cancels",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C16",
+   "Control": "AUDIO IN",
+   "What it does": "pass the line input through the effects; in Job mode, the memory-protect page",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C17",
+   "Control": "LOOP REMIX, SLICE, TECH MOD, DIST/LO-FI, DELAY, FILTER, SCRATCH",
+   "What it does": "effects, one at a time; the ribbon scrubs with SCRATCH on",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C18",
+   "Control": "EFFECT CONTROL 1, 2; ribbon; VOLUME",
+   "What it does": "effect amounts, data entry (knob 1), level",
+   "Remote": "none",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "play": {
+   "ID": "S1",
+   "State": "`play`",
+   "You see": "the Pad-Play display (the manual doesn't show its text)",
+   "Path": "(home)",
+   "Set here": "pad play, effects, per-pad settings (C12, C13), loop-track tempo; with protection on, setting changes are lost at power-off",
+   "Tag": "documented"
+  },
+  "loop-track": {
+   "ID": "S2",
+   "State": "`loop-track`",
+   "You see": "as `play`, the loop pads running at one tempo",
+   "Path": "LOOP TR PLAY",
+   "Set here": "loop pads now act as mutes; one-shot pads play normally",
+   "Tag": "documented"
+  },
+  "init": {
+   "ID": "S3",
+   "State": "`init`",
+   "You see": "`Init`",
+   "Path": "power-on: BANK A+BANK B+BANK C",
+   "Set here": "nothing: the internal memory is initialised",
+   "Tag": "documented (a diagram only)"
+  },
+  "sampling.which-pad": {
+   "ID": "S4",
+   "State": "`sampling.which-pad`",
+   "You see": "`Which Pad?`",
+   "Path": "REC",
+   "Set here": "AUTO or MANUAL start (REC again); STEREO/MONO and GRADE",
+   "Tag": "documented"
+  },
+  "sampling.overwrite": {
+   "ID": "S5",
+   "State": "`sampling.overwrite`",
+   "You see": "`Delete B-1?` (bank and pad)",
+   "Path": "REC, a pad",
+   "Set here": "+1/YES overwrites, -1/NO keeps it",
+   "Tag": "documented"
+  },
+  "sampling.ready": {
+   "ID": "S6",
+   "State": "`sampling.ready`",
+   "You see": "`Press Start`",
+   "Path": "REC, a pad",
+   "Set here": "the trigger level (knob 2, AUTO)",
+   "Tag": "documented"
+  },
+  "sampling.waiting": {
+   "ID": "S7",
+   "State": "`sampling.waiting`",
+   "You see": "`Waiting` and the time left",
+   "Path": "REC, a pad, START/STOP",
+   "Set here": "nothing: AUTO start waits for sound",
+   "Tag": "documented"
+  },
+  "sampling.recording": {
+   "ID": "S8",
+   "State": "`sampling.recording`",
+   "You see": "`Recording` and the time left",
+   "Path": "REC, a pad, START/STOP, sound above the trigger level",
+   "Set here": "nothing",
+   "Tag": "documented"
+  },
+  "resample.which-pad": {
+   "ID": "S9",
+   "State": "`resample.which-pad`",
+   "You see": "`Which Pad?`",
+   "Path": "RESMPL",
+   "Set here": "nothing: resampling is always mono, STD grade",
+   "Tag": "documented"
+  },
+  "resample.ready": {
+   "ID": "S10",
+   "State": "`resample.ready`",
+   "You see": "not shown in the manual",
+   "Path": "RESMPL, a pad",
+   "Set here": "nothing",
+   "Tag": "documented; inferred (a separate page)"
+  },
+  "resample.recording": {
+   "ID": "S11",
+   "State": "`resample.recording`",
+   "You see": "not shown in the manual",
+   "Path": "RESMPL, a pad, START/STOP",
+   "Set here": "nothing: play the pads to record them",
+   "Tag": "documented"
+  },
+  "delete.which-pad": {
+   "ID": "S12",
+   "State": "`delete.which-pad`",
+   "You see": "not shown in the manual",
+   "Path": "DELETE/EXTRACT",
+   "Set here": "the pad (bank first)",
+   "Tag": "documented"
+  },
+  "delete.confirm": {
+   "ID": "S13",
+   "State": "`delete.confirm`",
+   "You see": "`Delete C-1?` (bank and pad)",
+   "Path": "DELETE/EXTRACT, a pad",
+   "Set here": "+1/YES deletes",
+   "Tag": "documented"
+  },
+  "extract.which-pad": {
+   "ID": "S14",
+   "State": "`extract.which-pad`",
+   "You see": "not shown in the manual",
+   "Path": "DELETE/EXTRACT x2",
+   "Set here": "the pad",
+   "Tag": "documented"
+  },
+  "extract.confirm": {
+   "ID": "S15",
+   "State": "`extract.confirm`",
+   "You see": "`Extrct B-1?` (bank and pad)",
+   "Path": "DELETE/EXTRACT x2, a pad",
+   "Set here": "+1/YES trims the sample to its start and end points",
+   "Tag": "documented"
+  },
+  "job.menu": {
+   "ID": "S16",
+   "State": "`job.menu`",
+   "You see": "not shown in the manual",
+   "Path": "JOB",
+   "Set here": "nothing: the pads choose a job",
+   "Tag": "documented"
+  },
+  "job.scale": {
+   "ID": "S17",
+   "State": "`job.scale`",
+   "You see": "not shown in the manual",
+   "Path": "JOB, SCALE",
+   "Set here": "the sample to spread over the 8 pads at the steps of a major scale (not HI grade)",
+   "Tag": "documented"
+  },
+  "job.time-stretch": {
+   "ID": "S18",
+   "State": "`job.time-stretch`",
+   "You see": "not shown in the manual",
+   "Path": "JOB, TIME STRETCH",
+   "Set here": "the master pad, then the slave pad rebuilt to the master's tempo",
+   "Tag": "documented"
+  },
+  "job.copy": {
+   "ID": "S19",
+   "State": "`job.copy`",
+   "You see": "not shown in the manual",
+   "Path": "JOB, COPY",
+   "Set here": "the source pad, then the destination (bank first)",
+   "Tag": "documented"
+  },
+  "job.pad-vol": {
+   "ID": "S20",
+   "State": "`job.pad-vol`",
+   "You see": "`Vol Pad?`, then `PadVol` and the value",
+   "Path": "JOB, PAD VOL",
+   "Set here": "the pad, then its volume (-1/NO, +1/YES or knob 1)",
+   "Tag": "documented"
+  },
+  "job.save": {
+   "ID": "S21",
+   "State": "`job.save`",
+   "You see": "not shown in the manual",
+   "Path": "JOB, SAVE",
+   "Set here": "volume save or wave export (SAVE again changes the type), the sample, the file number",
+   "Tag": "documented"
+  },
+  "job.load": {
+   "ID": "S22",
+   "State": "`job.load`",
+   "You see": "not shown in the manual",
+   "Path": "JOB, LOAD",
+   "Set here": "volume load or sample load, the volume, the pad",
+   "Tag": "documented"
+  },
+  "job.card-delete": {
+   "ID": "S23",
+   "State": "`job.card-delete`",
+   "You see": "not shown in the manual",
+   "Path": "JOB, DELETE",
+   "Set here": "the file to delete from the card",
+   "Tag": "documented"
+  },
+  "job.card-format": {
+   "ID": "S24",
+   "State": "`job.card-format`",
+   "You see": "`Format Card`",
+   "Path": "JOB, DELETE, +1/YES x2",
+   "Set here": "nothing: formats the card",
+   "Tag": "documented"
+  },
+  "job.midi-sync": {
+   "ID": "S25",
+   "State": "`job.midi-sync`",
+   "You see": "`Sync` and `INT` or `EXT`",
+   "Path": "JOB, MIDI",
+   "Set here": "INT or EXT",
+   "Tag": "documented"
+  },
+  "job.midi-channel": {
+   "ID": "S26",
+   "State": "`job.midi-channel`",
+   "You see": "`MIDICh` and the channel or `Off`",
+   "Path": "JOB, MIDI, MIDI",
+   "Set here": "1–16 or Off",
+   "Tag": "documented; inferred (how it is reached from the Sync page)"
+  },
+  "job.protect": {
+   "ID": "S27",
+   "State": "`job.protect`",
+   "You see": "`Prtct` and `on` or `off`",
+   "Path": "JOB, AUDIO IN",
+   "Set here": "memory protection",
+   "Tag": "documented"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "STANDBY/ON",
+   "to": "play",
+   "when": "shows `YAMAHA SU200` first",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: BANK A+BANK B+BANK C",
+   "to": "init",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "init"
+   ],
+   "do": "wait",
+   "to": "play",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "play"
+   ],
+   "do": "a pad",
+   "to": "same",
+   "when": "plays it",
+   "remote": "a Note On, notes 36–76 (white keys) on the receive channel",
+   "tag": "documented"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "play"
+   ],
+   "do": "LOOP TR PLAY",
+   "to": "loop-track",
+   "when": "",
+   "remote": "`FA` (Start) with MIDI Sync = EXT",
+   "tag": "documented"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "loop-track"
+   ],
+   "do": "LOOP TR PLAY",
+   "to": "play",
+   "when": "",
+   "remote": "`FC` (Stop) with MIDI Sync = EXT",
+   "tag": "documented"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "play"
+   ],
+   "do": "REC",
+   "to": "sampling.which-pad",
+   "when": "all pads off",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "sampling.which-pad"
+   ],
+   "do": "REC",
+   "to": "same",
+   "when": "toggles AUTO and MANUAL start",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "sampling.which-pad"
+   ],
+   "do": "a pad",
+   "to": "sampling.overwrite",
+   "when": "the pad holds a sample",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "sampling.which-pad"
+   ],
+   "do": "a pad",
+   "to": "sampling.ready",
+   "when": "the pad is empty",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "sampling.overwrite"
+   ],
+   "do": "+1/YES",
+   "to": "sampling.ready",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "sampling.overwrite"
+   ],
+   "do": "-1/NO",
+   "to": "sampling.which-pad",
+   "when": "keeps the sample",
+   "remote": "none",
+   "tag": "documented; inferred (where it returns)"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "sampling.ready"
+   ],
+   "do": "START/STOP",
+   "to": "sampling.waiting",
+   "when": "AUTO start",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "sampling.ready"
+   ],
+   "do": "START/STOP",
+   "to": "sampling.recording",
+   "when": "MANUAL start",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "sampling.waiting"
+   ],
+   "do": "sound above the trigger level",
+   "to": "sampling.recording",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M16",
+   "from": [
+    "sampling.recording"
+   ],
+   "do": "START/STOP",
+   "to": "play",
+   "when": "the sample is kept on the pad",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M17",
+   "from": [
+    "sampling.*"
+   ],
+   "do": "EXIT",
+   "to": "play",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M18",
+   "from": [
+    "play"
+   ],
+   "do": "RESMPL",
+   "to": "resample.which-pad",
+   "when": "all pads off",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M19",
+   "from": [
+    "resample.which-pad"
+   ],
+   "do": "a pad",
+   "to": "resample.ready",
+   "when": "an empty pad, or a full one after +1/YES to `Delete C-1?`",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M20",
+   "from": [
+    "resample.ready"
+   ],
+   "do": "START/STOP",
+   "to": "resample.recording",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M21",
+   "from": [
+    "resample.recording"
+   ],
+   "do": "START/STOP",
+   "to": "play",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M22",
+   "from": [
+    "resample.*"
+   ],
+   "do": "EXIT",
+   "to": "play",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M23",
+   "from": [
+    "play"
+   ],
+   "do": "DELETE/EXTRACT",
+   "to": "delete.which-pad",
+   "when": "all pads off",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M24",
+   "from": [
+    "delete.which-pad"
+   ],
+   "do": "DELETE/EXTRACT",
+   "to": "extract.which-pad",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M25",
+   "from": [
+    "extract.which-pad"
+   ],
+   "do": "DELETE/EXTRACT",
+   "to": "delete.which-pad",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M26",
+   "from": [
+    "delete.which-pad"
+   ],
+   "do": "a pad",
+   "to": "delete.confirm",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M27",
+   "from": [
+    "delete.confirm"
+   ],
+   "do": "+1/YES",
+   "to": "play",
+   "when": "deletes the sample",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M28",
+   "from": [
+    "extract.which-pad"
+   ],
+   "do": "a pad",
+   "to": "extract.confirm",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M29",
+   "from": [
+    "extract.confirm"
+   ],
+   "do": "+1/YES",
+   "to": "play",
+   "when": "trims the sample",
+   "remote": "none",
+   "tag": "documented; inferred (where it ends)"
+  },
+  {
+   "id": "M30",
+   "from": [
+    "delete.*",
+    "extract.*"
+   ],
+   "do": "EXIT",
+   "to": "play",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M31",
+   "from": [
+    "play"
+   ],
+   "do": "JOB",
+   "to": "job.menu",
+   "when": "all pads off; refused while `Battry Low!`",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M32",
+   "from": [
+    "job.menu"
+   ],
+   "do": "SCALE",
+   "to": "job.scale",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M33",
+   "from": [
+    "job.menu"
+   ],
+   "do": "TIME STRETCH",
+   "to": "job.time-stretch",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M34",
+   "from": [
+    "job.menu"
+   ],
+   "do": "COPY",
+   "to": "job.copy",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M35",
+   "from": [
+    "job.menu"
+   ],
+   "do": "PAD VOL",
+   "to": "job.pad-vol",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M36",
+   "from": [
+    "job.menu"
+   ],
+   "do": "SAVE",
+   "to": "job.save",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M37",
+   "from": [
+    "job.menu"
+   ],
+   "do": "LOAD",
+   "to": "job.load",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M38",
+   "from": [
+    "job.menu"
+   ],
+   "do": "DELETE",
+   "to": "job.card-delete",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M39",
+   "from": [
+    "job.card-delete"
+   ],
+   "do": "+1/YES x2",
+   "to": "job.card-format",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M40",
+   "from": [
+    "job.menu"
+   ],
+   "do": "MIDI",
+   "to": "job.midi-sync",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M41",
+   "from": [
+    "job.midi-sync"
+   ],
+   "do": "MIDI",
+   "to": "job.midi-channel",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M42",
+   "from": [
+    "job.menu"
+   ],
+   "do": "AUDIO IN",
+   "to": "job.protect",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M43",
+   "from": [
+    "job.*"
+   ],
+   "do": "JOB",
+   "to": "play",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M44",
+   "from": [
+    "job.*"
+   ],
+   "do": "EXIT",
+   "to": "play",
+   "when": "from a job's first page; deeper pages go back one step",
+   "remote": "none",
+   "tag": "documented; inferred (the levels)"
+  },
+  {
+   "id": "M45",
+   "from": [
+    "job.time-stretch",
+    "job.copy",
+    "job.save",
+    "job.load",
+    "job.card-delete",
+    "job.card-format"
+   ],
+   "do": "finish the job",
+   "to": "play",
+   "when": "the job runs, then the unit leaves Job mode",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M46",
+   "from": [
+    "job.scale"
+   ],
+   "do": "choose the sample",
+   "to": "play",
+   "when": "the pads now play it as a scale",
+   "remote": "none",
+   "tag": "documented; inferred (where it ends)"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "K1",
+   "Where": "`init`",
+   "What happens": "the internal memory is initialised; without a card backup the factory samples are gone",
+   "Tag": "documented; inferred (what is lost)"
+  },
+  {
+   "ID": "K2",
+   "Where": "`job.card-format`",
+   "What happens": "formats the card",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K3",
+   "Where": "`delete.confirm`, M27",
+   "What happens": "deletes a pad's sample from internal memory",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K4",
+   "Where": "`extract.confirm`, M29",
+   "What happens": "cuts the sample permanently",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K5",
+   "Where": "`sampling.overwrite`, M11",
+   "What happens": "the old sample is deleted",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K6",
+   "Where": "`job.card-delete`",
+   "What happens": "deletes a file from the card",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K7",
+   "Where": "`job.time-stretch`, `job.copy`, `job.load`",
+   "What happens": "overwrite a pad's sample",
+   "Tag": "documented"
+  }
+ ],
+ "traps": []
+}

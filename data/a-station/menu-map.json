@@ -1,0 +1,2164 @@
+{
+ "device": "a-station",
+ "home": [
+  "program"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "FUNCTION",
+   "What it does": "a slide switch, NORMAL or SHIFT. Its LED shows SHIFT, **but in Save and Utility it shows that memory protect is off**",
+   "Remote": "none; it is not sent either",
+   "Tag": "documented; code (0x38BC, 0x392E)"
+  },
+  {
+   "ID": "C2",
+   "Control": "MODE SELECT",
+   "What it does": "(marked MODE and SELECT) next mode: Program, Save, Utility, MIDI TX CH, MIDI RX CH, Program. There is no step back",
+   "Remote": "none",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C3",
+   "Control": "KEY 0 to KEY 9",
+   "What it does": "digits; with SHIFT the menus printed under the keys; in Utility the dumps and two menus",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C4",
+   "Control": "`+`, `-`",
+   "What it does": "next or previous program. Save: write, compare. Utility: memory protect off, on; confirm a restore",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C5",
+   "Control": "DEMO",
+   "What it does": "(marked AUDITION and DEMO) plays a note. In a menu: **previous page**. In Utility: the demo",
+   "Remote": "a note",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C6",
+   "Control": "PORTA/DATA",
+   "What it does": "portamento; on a menu page or a channel mode, the value",
+   "Remote": "CC 5; or the page's message",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C7",
+   "Control": "VOLUME",
+   "What it does": "output volume; with SHIFT the program's level",
+   "Remote": "CC 7; CC 119",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C8",
+   "Control": "FREQUENCY, RESONANCE",
+   "What it does": "with SHIFT: filter overdrive, resonance normalise",
+   "Remote": "CC 105, 106; CC 104, 103",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C9",
+   "Control": "PULSE WIDTH",
+   "What it does": "width, or LFO 2 or (with SHIFT) mod envelope depth when PWM SOURCE is at LFO 2",
+   "Remote": "CC 45; CC 46, 47 for osc 1",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C10",
+   "Control": "WAVEFORM",
+   "What it does": "with SHIFT: sine and triangle instead of saw and square",
+   "Remote": "in CC 70",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C11",
+   "Control": "OSC SELECT, LFO SELECT, mixer SOURCE, PWM SOURCE",
+   "What it does": "which oscillator, LFO, source and PWM depth the shared knobs edit. They don't change the sound or the display",
+   "Remote": "sent as NRPN 26, all four in one value; receiving it doesn't move them",
+   "Tag": "documented; code (0x4906, 0x4484)"
+  },
+  {
+   "ID": "C12",
+   "Control": "The other knobs and switches",
+   "What it does": "edit the sound directly; they have no second function",
+   "Remote": "their CC, see [midi-documented.md](midi-documented.md), N5",
+   "Tag": "documented; code"
+  }
+ ],
+ "states": {
+  "program": {
+   "ID": "S1",
+   "State": "`program`",
+   "You see": "the last two digits of the program number; only the PROGRAM LED is lit, and it goes dark once, twice, three or four times a cycle for bank 1–4; FUNCTION LED off; left dot = edited",
+   "Path": "(home)",
+   "Set here": "the program (three digits, 100–499, or `+`/`-`)",
+   "Set by MIDI": "CC 32 (1–4), then program change",
+   "Tag": "documented; code"
+  },
+  "menu.vel-trig-sync.vel-amp": {
+   "ID": "S2",
+   "State": "`menu.vel-trig-sync.vel-amp`",
+   "You see": "`uA` ↔ `64.` to `63`",
+   "Path": "FUNCTION=SHIFT",
+   "Set here": "velocity to amp envelope level",
+   "Set by MIDI": "CC 112",
+   "Tag": "documented; code"
+  },
+  "menu.vel-trig-sync.vel-mod": {
+   "ID": "S3",
+   "State": "`menu.vel-trig-sync.vel-mod`",
+   "You see": "`uE` ↔ `64.` to `63`",
+   "Path": "FUNCTION=SHIFT, KEY 0 to page",
+   "Set here": "velocity to mod envelope level",
+   "Set by MIDI": "CC 118",
+   "Tag": "documented; code"
+  },
+  "menu.vel-trig-sync.vel-fm": {
+   "ID": "S4",
+   "State": "`menu.vel-trig-sync.vel-fm`",
+   "You see": "`uF` ↔ `64.` to `63`",
+   "Path": "FUNCTION=SHIFT, KEY 0 to page",
+   "Set here": "velocity to FM envelope level",
+   "Set by MIDI": "NRPN 2",
+   "Tag": "documented; code"
+  },
+  "menu.vel-trig-sync.voice-mode": {
+   "ID": "S5",
+   "State": "`menu.vel-trig-sync.voice-mode`",
+   "You see": "`nn` ↔ `nA` `Ag` `P1` `P2`",
+   "Path": "FUNCTION=SHIFT, KEY 0 to page",
+   "Set here": "voice mode: mono, mono with autoglide, poly 1, poly 2",
+   "Set by MIDI": "in CC 67",
+   "Tag": "documented; code"
+  },
+  "menu.vel-trig-sync.porta-type": {
+   "ID": "S6",
+   "State": "`menu.vel-trig-sync.porta-type`",
+   "You see": "`Pt` ↔ `E` `L`",
+   "Path": "FUNCTION=SHIFT, KEY 0 to page",
+   "Set here": "portamento curve: exponential or linear",
+   "Set by MIDI": "in CC 70",
+   "Tag": "documented; code"
+  },
+  "menu.vel-trig-sync.env-trig": {
+   "ID": "S7",
+   "State": "`menu.vel-trig-sync.env-trig`",
+   "You see": "`Et` ↔ `nE` `AE` `FE` `bE`",
+   "Path": "FUNCTION=SHIFT, KEY 0 to page",
+   "Set here": "which envelopes restart on legato notes (mono modes): none, amp, mod + FM, all",
+   "Set by MIDI": "in CC 65",
+   "Tag": "documented; code"
+  },
+  "menu.vel-trig-sync.ext-trig": {
+   "ID": "S8",
+   "State": "`menu.vel-trig-sync.ext-trig`",
+   "You see": "`EE` ↔ `oF` `tr` `Fd` `td`",
+   "Path": "FUNCTION=SHIFT, KEY 0 to page",
+   "Set here": "what the audio input does: nothing, triggers the envelopes, goes straight to the effects; `td` = both (the menu pages of the manual leave `td` out; its packed-parameter table has the two as separate bits)",
+   "Set by MIDI": "in NRPN 23",
+   "Tag": "documented; code"
+  },
+  "menu.vel-trig-sync.lfo-delay-trig": {
+   "ID": "S9",
+   "State": "`menu.vel-trig-sync.lfo-delay-trig`",
+   "You see": "`Ld` ↔ `nL` `1L` `2L` `bL`",
+   "Path": "FUNCTION=SHIFT, KEY 0 to page",
+   "Set here": "which LFO delays restart on legato notes: none, 1, 2, both",
+   "Set by MIDI": "in CC 78",
+   "Tag": "documented; code"
+  },
+  "menu.vel-trig-sync.lfo1-lock": {
+   "ID": "S10",
+   "State": "`menu.vel-trig-sync.lfo1-lock`",
+   "You see": "`L1` ↔ `--` `k-` `ko` `-L` `kL` `k0`",
+   "Path": "FUNCTION=SHIFT, KEY 0 to page",
+   "Set here": "LFO 1 key sync (`k-`), with offset (`ko`), lock of all voices (`-L`, `kL`, `k0`)",
+   "Set by MIDI": "in CC 79",
+   "Tag": "documented; code"
+  },
+  "menu.vel-trig-sync.lfo2-lock": {
+   "ID": "S11",
+   "State": "`menu.vel-trig-sync.lfo2-lock`",
+   "You see": "`L2` ↔ the same six",
+   "Path": "FUNCTION=SHIFT, KEY 0 to page",
+   "Set here": "the same for LFO 2",
+   "Set by MIDI": "in CC 79",
+   "Tag": "documented; code"
+  },
+  "menu.vel-trig-sync.lfo1-sync": {
+   "ID": "S12",
+   "State": "`menu.vel-trig-sync.lfo1-sync`",
+   "You see": "`y1` ↔ `oF`, then `3t` (32nd triplet) to `12` (12 bars)",
+   "Path": "FUNCTION=SHIFT, KEY 0 to page",
+   "Set here": "LFO 1 clock sync",
+   "Set by MIDI": "CC 81",
+   "Tag": "documented; code"
+  },
+  "menu.vel-trig-sync.lfo2-sync": {
+   "ID": "S13",
+   "State": "`menu.vel-trig-sync.lfo2-sync`",
+   "You see": "`y2` ↔ the same",
+   "Path": "FUNCTION=SHIFT, KEY 0 to page",
+   "Set here": "LFO 2 clock sync",
+   "Set by MIDI": "CC 84",
+   "Tag": "documented; code"
+  },
+  "menu.delay.level": {
+   "ID": "S14",
+   "State": "`menu.delay.level`",
+   "You see": "`dL` ↔ `0` to `27.`",
+   "Path": "FUNCTION=SHIFT, KEY 1",
+   "Set here": "delay level",
+   "Set by MIDI": "CC 92",
+   "Tag": "documented; code"
+  },
+  "menu.delay.time": {
+   "ID": "S15",
+   "State": "`menu.delay.time`",
+   "You see": "`dt` ↔ `0` to `27.`",
+   "Path": "FUNCTION=SHIFT, KEY 1, KEY 1 to page",
+   "Set here": "delay time",
+   "Set by MIDI": "CC 19",
+   "Tag": "documented; code"
+  },
+  "menu.delay.feedback": {
+   "ID": "S16",
+   "State": "`menu.delay.feedback`",
+   "You see": "`dF` ↔ `0` to `27.`",
+   "Path": "FUNCTION=SHIFT, KEY 1, KEY 1 to page",
+   "Set here": "delay feedback (the manual's table: 64.–63)",
+   "Set by MIDI": "CC 21",
+   "Tag": "documented; code"
+  },
+  "menu.delay.sync": {
+   "ID": "S17",
+   "State": "`menu.delay.sync`",
+   "You see": "`dy` ↔ `oF`, then `3t` to `2b` (2 bars)",
+   "Path": "FUNCTION=SHIFT, KEY 1, KEY 1 to page",
+   "Set here": "delay clock sync",
+   "Set by MIDI": "CC 20",
+   "Tag": "documented; code"
+  },
+  "menu.delay.width": {
+   "ID": "S18",
+   "State": "`menu.delay.width`",
+   "You see": "`dS` ↔ `0` to `27.`",
+   "Path": "FUNCTION=SHIFT, KEY 1, KEY 1 to page",
+   "Set here": "stereo width",
+   "Set by MIDI": "CC 22",
+   "Tag": "documented; code"
+  },
+  "menu.delay.ratio": {
+   "ID": "S19",
+   "State": "`menu.delay.ratio`",
+   "You see": "`dr` ↔ `11` (1:1) to `01` (0:1)",
+   "Path": "FUNCTION=SHIFT, KEY 1, KEY 1 to page",
+   "Set here": "left to right time ratio, 13 choices",
+   "Set by MIDI": "CC 23",
+   "Tag": "documented; code"
+  },
+  "menu.delay.wheel": {
+   "ID": "S20",
+   "State": "`menu.delay.wheel`",
+   "You see": "`du` ↔ `64.` to `63`",
+   "Path": "FUNCTION=SHIFT, KEY 1, KEY 1 to page",
+   "Set here": "mod wheel to delay level (the manual's tables disagree with each other: 0–27 here, ± in the CC list)",
+   "Set by MIDI": "CC 18",
+   "Tag": "documented; code"
+  },
+  "menu.reverb.level": {
+   "ID": "S21",
+   "State": "`menu.reverb.level`",
+   "You see": "`rL` ↔ `0` to `27.`",
+   "Path": "FUNCTION=SHIFT, KEY 2",
+   "Set here": "reverb level",
+   "Set by MIDI": "CC 91",
+   "Tag": "documented; code"
+  },
+  "menu.reverb.type": {
+   "ID": "S22",
+   "State": "`menu.reverb.type`",
+   "You see": "`rt` ↔ `Ec` `Sr` `Sh` `Lr` `Lh` `gh`",
+   "Path": "FUNCTION=SHIFT, KEY 2, KEY 2 to page",
+   "Set here": "echo chamber, small room, small hall, large room, large hall, grand hall",
+   "Set by MIDI": "in NRPN 21",
+   "Tag": "documented; code"
+  },
+  "menu.reverb.decay": {
+   "ID": "S23",
+   "State": "`menu.reverb.decay`",
+   "You see": "`rd` ↔ `0` to `27.`",
+   "Path": "FUNCTION=SHIFT, KEY 2, KEY 2 to page",
+   "Set here": "decay time",
+   "Set by MIDI": "CC 25",
+   "Tag": "documented; code"
+  },
+  "menu.reverb.wheel": {
+   "ID": "S24",
+   "State": "`menu.reverb.wheel`",
+   "You see": "`ru` ↔ `64.` to `63`",
+   "Path": "FUNCTION=SHIFT, KEY 2, KEY 2 to page",
+   "Set here": "mod wheel to reverb level (the manual's tables disagree with each other: 0–27 here, ± in the CC list)",
+   "Set by MIDI": "CC 24",
+   "Tag": "documented; code"
+  },
+  "menu.chorus.level": {
+   "ID": "S25",
+   "State": "`menu.chorus.level`",
+   "You see": "`cL` ↔ `0` to `27.`",
+   "Path": "FUNCTION=SHIFT, KEY 3",
+   "Set here": "chorus or phaser level",
+   "Set by MIDI": "CC 93",
+   "Tag": "documented; code"
+  },
+  "menu.chorus.type": {
+   "ID": "S26",
+   "State": "`menu.chorus.type`",
+   "You see": "`ct` ↔ `ch` `Ph`",
+   "Path": "FUNCTION=SHIFT, KEY 3, KEY 3 to page",
+   "Set here": "chorus or phaser",
+   "Set by MIDI": "in NRPN 21",
+   "Tag": "documented; code"
+  },
+  "menu.chorus.rate": {
+   "ID": "S27",
+   "State": "`menu.chorus.rate`",
+   "You see": "`cr` ↔ `0` to `27.`",
+   "Path": "FUNCTION=SHIFT, KEY 3, KEY 3 to page",
+   "Set here": "LFO rate",
+   "Set by MIDI": "CC 27",
+   "Tag": "documented; code"
+  },
+  "menu.chorus.sync": {
+   "ID": "S28",
+   "State": "`menu.chorus.sync`",
+   "You see": "`cy` ↔ `oF`, then `3t` (32nd triplet) to `12` (12 bars)",
+   "Path": "FUNCTION=SHIFT, KEY 3, KEY 3 to page",
+   "Set here": "LFO clock sync",
+   "Set by MIDI": "CC 28",
+   "Tag": "documented; code"
+  },
+  "menu.chorus.depth": {
+   "ID": "S29",
+   "State": "`menu.chorus.depth`",
+   "You see": "`cd` ↔ `0` to `27.`",
+   "Path": "FUNCTION=SHIFT, KEY 3, KEY 3 to page",
+   "Set here": "mod depth",
+   "Set by MIDI": "CC 30",
+   "Tag": "documented; code"
+  },
+  "menu.chorus.centre": {
+   "ID": "S30",
+   "State": "`menu.chorus.centre`",
+   "You see": "`cc` ↔ `64.` to `63`",
+   "Path": "FUNCTION=SHIFT, KEY 3, KEY 3 to page",
+   "Set here": "mod centre",
+   "Set by MIDI": "CC 31",
+   "Tag": "documented; code"
+  },
+  "menu.chorus.feedback": {
+   "ID": "S31",
+   "State": "`menu.chorus.feedback`",
+   "You see": "`cF` ↔ `64.` to `63`",
+   "Path": "FUNCTION=SHIFT, KEY 3, KEY 3 to page",
+   "Set here": "feedback",
+   "Set by MIDI": "CC 29",
+   "Tag": "documented; code"
+  },
+  "menu.chorus.lfo-start": {
+   "ID": "S32",
+   "State": "`menu.chorus.lfo-start`",
+   "You see": "`ck` ↔ `oF` `Lt` `ct` `rt`",
+   "Path": "FUNCTION=SHIFT, KEY 3, KEY 3 to page",
+   "Set here": "where the LFO starts after a sync event: off, left, centre, right",
+   "Set by MIDI": "in NRPN 22",
+   "Tag": "documented; code"
+  },
+  "menu.chorus.wheel": {
+   "ID": "S33",
+   "State": "`menu.chorus.wheel`",
+   "You see": "`cu` ↔ `64.` to `63`",
+   "Path": "FUNCTION=SHIFT, KEY 3, KEY 3 to page",
+   "Set here": "mod wheel to chorus level (the manual's tables disagree with each other: 0–27 here, ± in the CC list)",
+   "Set by MIDI": "CC 26",
+   "Tag": "documented; code"
+  },
+  "menu.distort-pan-eq.dist-level": {
+   "ID": "S34",
+   "State": "`menu.distort-pan-eq.dist-level`",
+   "You see": "`dd` ↔ `0` to `27.`",
+   "Path": "FUNCTION=SHIFT, KEY 4",
+   "Set here": "distortion drive",
+   "Set by MIDI": "CC 90",
+   "Tag": "documented; code"
+  },
+  "menu.distort-pan-eq.dist-comp": {
+   "ID": "S35",
+   "State": "`menu.distort-pan-eq.dist-comp`",
+   "You see": "`dc` ↔ `0` to `27.`",
+   "Path": "FUNCTION=SHIFT, KEY 4, KEY 4 to page",
+   "Set here": "distortion compensation",
+   "Set by MIDI": "CC 17",
+   "Tag": "documented; code"
+  },
+  "menu.distort-pan-eq.dist-wheel": {
+   "ID": "S36",
+   "State": "`menu.distort-pan-eq.dist-wheel`",
+   "You see": "`du` ↔ `64.` to `63`",
+   "Path": "FUNCTION=SHIFT, KEY 4, KEY 4 to page",
+   "Set here": "mod wheel to distortion (the manual's tables disagree with each other: 0–27 here, ± in the CC list)",
+   "Set by MIDI": "CC 16",
+   "Tag": "documented; code"
+  },
+  "menu.distort-pan-eq.pan-position": {
+   "ID": "S37",
+   "State": "`menu.distort-pan-eq.pan-position`",
+   "You see": "`PP` ↔ `64.` to `63`",
+   "Path": "FUNCTION=SHIFT, KEY 4, KEY 4 to page",
+   "Set here": "pan position",
+   "Set by MIDI": "CC 10",
+   "Tag": "documented; code"
+  },
+  "menu.distort-pan-eq.pan-depth": {
+   "ID": "S38",
+   "State": "`menu.distort-pan-eq.pan-depth`",
+   "You see": "`Pd` ↔ `0` to `27.`",
+   "Path": "FUNCTION=SHIFT, KEY 4, KEY 4 to page",
+   "Set here": "auto-pan depth",
+   "Set by MIDI": "CC 94",
+   "Tag": "documented; code"
+  },
+  "menu.distort-pan-eq.pan-rate": {
+   "ID": "S39",
+   "State": "`menu.distort-pan-eq.pan-rate`",
+   "You see": "`Pr` ↔ `0` to `27.`",
+   "Path": "FUNCTION=SHIFT, KEY 4, KEY 4 to page",
+   "Set here": "auto-pan rate",
+   "Set by MIDI": "CC 12",
+   "Tag": "documented; code"
+  },
+  "menu.distort-pan-eq.pan-sync": {
+   "ID": "S40",
+   "State": "`menu.distort-pan-eq.pan-sync`",
+   "You see": "`Py` ↔ `oF`, then `3t` (32nd triplet) to `12` (12 bars)",
+   "Path": "FUNCTION=SHIFT, KEY 4, KEY 4 to page",
+   "Set here": "auto-pan clock sync",
+   "Set by MIDI": "CC 13",
+   "Tag": "documented; code"
+  },
+  "menu.distort-pan-eq.pan-start": {
+   "ID": "S41",
+   "State": "`menu.distort-pan-eq.pan-start`",
+   "You see": "`Pk` ↔ `oF` `Lt` `ct` `rt`",
+   "Path": "FUNCTION=SHIFT, KEY 4, KEY 4 to page",
+   "Set here": "where the pan LFO starts after a sync event",
+   "Set by MIDI": "in NRPN 22",
+   "Tag": "documented; code"
+  },
+  "menu.distort-pan-eq.eq-amount": {
+   "ID": "S42",
+   "State": "`menu.distort-pan-eq.eq-amount`",
+   "You see": "`EA` ↔ `64.` to `63`",
+   "Path": "FUNCTION=SHIFT, KEY 4, KEY 4 to page",
+   "Set here": "output EQ filter: low-pass, flat, high-pass",
+   "Set by MIDI": "CC 33",
+   "Tag": "documented; code"
+  },
+  "menu.distort-pan-eq.eq-freq": {
+   "ID": "S43",
+   "State": "`menu.distort-pan-eq.eq-freq`",
+   "You see": "`EF` ↔ `0` to `27.`",
+   "Path": "FUNCTION=SHIFT, KEY 4, KEY 4 to page",
+   "Set here": "its frequency",
+   "Set by MIDI": "CC 34",
+   "Tag": "documented; code"
+  },
+  "menu.distort-pan-eq.eq-depth": {
+   "ID": "S44",
+   "State": "`menu.distort-pan-eq.eq-depth`",
+   "You see": "`Ed` ↔ `0` to `27.`",
+   "Path": "FUNCTION=SHIFT, KEY 4, KEY 4 to page",
+   "Set here": "its LFO depth",
+   "Set by MIDI": "CC 37",
+   "Tag": "documented; code"
+  },
+  "menu.distort-pan-eq.eq-rate": {
+   "ID": "S45",
+   "State": "`menu.distort-pan-eq.eq-rate`",
+   "You see": "`Er` ↔ `0` to `27.`",
+   "Path": "FUNCTION=SHIFT, KEY 4, KEY 4 to page",
+   "Set here": "its LFO rate",
+   "Set by MIDI": "CC 35",
+   "Tag": "documented; code"
+  },
+  "menu.distort-pan-eq.eq-sync": {
+   "ID": "S46",
+   "State": "`menu.distort-pan-eq.eq-sync`",
+   "You see": "`Ey` ↔ `oF`, then `3t` (32nd triplet) to `12` (12 bars)",
+   "Path": "FUNCTION=SHIFT, KEY 4, KEY 4 to page",
+   "Set here": "its LFO clock sync",
+   "Set by MIDI": "CC 36",
+   "Tag": "documented; code"
+  },
+  "menu.distort-pan-eq.eq-start": {
+   "ID": "S47",
+   "State": "`menu.distort-pan-eq.eq-start`",
+   "You see": "`Ek` ↔ `oF` `LF` `cF` `hF`",
+   "Path": "FUNCTION=SHIFT, KEY 4, KEY 4 to page",
+   "Set here": "where its LFO starts after a sync event: off, low, centre, high (the manual prints Lo, CE, Hi)",
+   "Set by MIDI": "in NRPN 22",
+   "Tag": "documented; code"
+  },
+  "menu.vocoder.balance": {
+   "ID": "S48",
+   "State": "`menu.vocoder.balance`",
+   "You see": "`ub` ↔ `oF`, `1` to `27.`",
+   "Path": "FUNCTION=SHIFT, KEY 5",
+   "Set here": "balance: off (the manual prints 0), vocoder (64), modulator only",
+   "Set by MIDI": "CC 95",
+   "Tag": "documented; code"
+  },
+  "menu.vocoder.sib-level": {
+   "ID": "S49",
+   "State": "`menu.vocoder.sib-level`",
+   "You see": "`uL` ↔ `0` to `27.`",
+   "Path": "FUNCTION=SHIFT, KEY 5, KEY 5 to page",
+   "Set here": "sibilance level",
+   "Set by MIDI": "CC 15",
+   "Tag": "documented; code"
+  },
+  "menu.vocoder.sib-type": {
+   "ID": "S50",
+   "State": "`menu.vocoder.sib-type`",
+   "You see": "`ut` ↔ `hP` `no`",
+   "Path": "FUNCTION=SHIFT, KEY 5, KEY 5 to page",
+   "Set here": "sibilance from a high-pass or from noise",
+   "Set by MIDI": "in NRPN 23",
+   "Tag": "documented; code"
+  },
+  "menu.vocoder.width": {
+   "ID": "S51",
+   "State": "`menu.vocoder.width`",
+   "You see": "`uS` ↔ `0` to `27.`",
+   "Path": "FUNCTION=SHIFT, KEY 5, KEY 5 to page",
+   "Set here": "stereo width",
+   "Set by MIDI": "CC 14",
+   "Tag": "documented; code"
+  },
+  "menu.arpeggiator.condition": {
+   "ID": "S52",
+   "State": "`menu.arpeggiator.condition`",
+   "You see": "`Ac` ↔ `oF` `on` `ok` `oL` `ob`",
+   "Path": "FUNCTION=SHIFT, KEY 6",
+   "Set here": "off; on; on + key sync; latched; latched + key sync",
+   "Set by MIDI": "in CC 89",
+   "Tag": "documented; code"
+  },
+  "menu.arpeggiator.rate": {
+   "ID": "S53",
+   "State": "`menu.arpeggiator.rate`",
+   "You see": "`Ar` ↔ `64` to `91.`",
+   "Path": "FUNCTION=SHIFT, KEY 6, KEY 6 to page",
+   "Set here": "arp rate, which is also the internal tempo: 64–191 BPM",
+   "Set by MIDI": "CC 9",
+   "Tag": "documented; code"
+  },
+  "menu.arpeggiator.octaves": {
+   "ID": "S54",
+   "State": "`menu.arpeggiator.octaves`",
+   "You see": "`Ao` ↔ `1` to `4`",
+   "Path": "FUNCTION=SHIFT, KEY 6, KEY 6 to page",
+   "Set here": "range in octaves",
+   "Set by MIDI": "in CC 89",
+   "Tag": "documented; code"
+  },
+  "menu.arpeggiator.gate": {
+   "ID": "S55",
+   "State": "`menu.arpeggiator.gate`",
+   "You see": "`Ag` ↔ `0` to `27.`",
+   "Path": "FUNCTION=SHIFT, KEY 6, KEY 6 to page",
+   "Set here": "gate time",
+   "Set by MIDI": "CC 88",
+   "Tag": "documented; code"
+  },
+  "menu.arpeggiator.pattern": {
+   "ID": "S56",
+   "State": "`menu.arpeggiator.pattern`",
+   "You see": "`AP` ↔ `uP` `dn` `Ud` `ud` `LP` `rd`",
+   "Path": "FUNCTION=SHIFT, KEY 6, KEY 6 to page",
+   "Set here": "up, down, up/down, up/down with the ends repeated, as played, random",
+   "Set by MIDI": "CC 3",
+   "Tag": "documented; code"
+  },
+  "menu.arpeggiator.sync": {
+   "ID": "S57",
+   "State": "`menu.arpeggiator.sync`",
+   "You see": "`Ay` ↔ `3t` to `1b`",
+   "Path": "FUNCTION=SHIFT, KEY 6, KEY 6 to page",
+   "Set here": "step length: 32nd triplet to 1 bar. There is no `oF` in this OS; the manual's menu page has one, its CC list doesn't",
+   "Set by MIDI": "CC 87",
+   "Tag": "documented; code"
+  },
+  "menu.arpeggiator.destination": {
+   "ID": "S58",
+   "State": "`menu.arpeggiator.destination`",
+   "You see": "`Ad` ↔ `1` `E` `1E` `EP`",
+   "Path": "FUNCTION=SHIFT, KEY 6, KEY 6 to page",
+   "Set here": "where the notes go: internal, MIDI OUT, both, MIDI OUT + the held notes inside",
+   "Set by MIDI": "in CC 89",
+   "Tag": "documented; code"
+  },
+  "menu.oscillators.unison": {
+   "ID": "S59",
+   "State": "`menu.oscillators.unison`",
+   "You see": "`un` ↔ `oF`, `2` to `8`",
+   "Path": "FUNCTION=SHIFT, KEY 7",
+   "Set here": "voices per note",
+   "Set by MIDI": "in CC 67",
+   "Tag": "documented; code"
+  },
+  "menu.oscillators.detune": {
+   "ID": "S60",
+   "State": "`menu.oscillators.detune`",
+   "You see": "`ud` ↔ `0` to `27.`",
+   "Path": "FUNCTION=SHIFT, KEY 7, KEY 7 to page",
+   "Set here": "unison detune",
+   "Set by MIDI": "CC 68",
+   "Tag": "documented; code"
+  },
+  "menu.oscillators.drift": {
+   "ID": "S61",
+   "State": "`menu.oscillators.drift`",
+   "You see": "`dr` ↔ `0` to `27.`",
+   "Path": "FUNCTION=SHIFT, KEY 7, KEY 7 to page",
+   "Set here": "oscillator drift",
+   "Set by MIDI": "CC 69",
+   "Tag": "documented; code"
+  },
+  "menu.oscillators.preglide": {
+   "ID": "S62",
+   "State": "`menu.oscillators.preglide`",
+   "You see": "`Pg` ↔ `12.` to `12`",
+   "Path": "FUNCTION=SHIFT, KEY 7, KEY 7 to page",
+   "Set here": "preglide, ±12 semitones",
+   "Set by MIDI": "CC 8",
+   "Tag": "documented; code"
+  },
+  "menu.oscillators.start-phase": {
+   "ID": "S63",
+   "State": "`menu.oscillators.start-phase`",
+   "You see": "`oP` ↔ `oF`, `1` to `15`",
+   "Path": "FUNCTION=SHIFT, KEY 7, KEY 7 to page",
+   "Set here": "start phase: free, or 15 fixed ones (24° apart; the manual's menu page has 14, its parameter table 15)",
+   "Set by MIDI": "in CC 65",
+   "Tag": "documented; code"
+  },
+  "menu.oscillators.fm-level": {
+   "ID": "S64",
+   "State": "`menu.oscillators.fm-level`",
+   "You see": "`FL` ↔ `0` to `27.`",
+   "Path": "FUNCTION=SHIFT, KEY 7, KEY 7 to page",
+   "Set here": "osc 2 to 3 FM, fixed amount",
+   "Set by MIDI": "NRPN 0",
+   "Tag": "documented; code"
+  },
+  "menu.oscillators.fm-env": {
+   "ID": "S65",
+   "State": "`menu.oscillators.fm-env`",
+   "You see": "`FE` ↔ `64.` to `63`",
+   "Path": "FUNCTION=SHIFT, KEY 7, KEY 7 to page",
+   "Set here": "osc 2 to 3 FM, envelope amount",
+   "Set by MIDI": "NRPN 1",
+   "Tag": "documented; code"
+  },
+  "menu.oscillators.fm-attack": {
+   "ID": "S66",
+   "State": "`menu.oscillators.fm-attack`",
+   "You see": "`FA` ↔ `0` to `27.`",
+   "Path": "FUNCTION=SHIFT, KEY 7, KEY 7 to page",
+   "Set here": "FM envelope attack",
+   "Set by MIDI": "NRPN 3",
+   "Tag": "documented; code"
+  },
+  "menu.oscillators.fm-decay": {
+   "ID": "S67",
+   "State": "`menu.oscillators.fm-decay`",
+   "You see": "`Fd` ↔ `0` to `27.`",
+   "Path": "FUNCTION=SHIFT, KEY 7, KEY 7 to page",
+   "Set here": "FM envelope decay",
+   "Set by MIDI": "NRPN 4",
+   "Tag": "documented; code"
+  },
+  "menu.wheels.bend-osc1": {
+   "ID": "S68",
+   "State": "`menu.wheels.bend-osc1`",
+   "You see": "`b1` ↔ `12.` to `12`",
+   "Path": "FUNCTION=SHIFT, KEY 8",
+   "Set here": "pitch bend range of osc 1, ±12 semitones",
+   "Set by MIDI": "CC 42",
+   "Tag": "documented; code"
+  },
+  "menu.wheels.bend-osc2": {
+   "ID": "S69",
+   "State": "`menu.wheels.bend-osc2`",
+   "You see": "`b2` ↔ `12.` to `12`",
+   "Path": "FUNCTION=SHIFT, KEY 8, KEY 8 to page",
+   "Set here": "the same for osc 2",
+   "Set by MIDI": "CC 50",
+   "Tag": "documented; code"
+  },
+  "menu.wheels.bend-osc3": {
+   "ID": "S70",
+   "State": "`menu.wheels.bend-osc3`",
+   "You see": "`b3` ↔ `12.` to `12`",
+   "Path": "FUNCTION=SHIFT, KEY 8, KEY 8 to page",
+   "Set here": "the same for osc 3",
+   "Set by MIDI": "CC 58",
+   "Tag": "documented; code"
+  },
+  "menu.wheels.pitch": {
+   "ID": "S71",
+   "State": "`menu.wheels.pitch`",
+   "You see": "`PA` ↔ `64.` to `63`",
+   "Path": "FUNCTION=SHIFT, KEY 8, KEY 8 to page",
+   "Set here": "mod wheel to pitch",
+   "Set by MIDI": "NRPN 5",
+   "Tag": "documented; code"
+  },
+  "menu.wheels.vibrato": {
+   "ID": "S72",
+   "State": "`menu.wheels.vibrato`",
+   "You see": "`PL` ↔ `64.` to `63`",
+   "Path": "FUNCTION=SHIFT, KEY 8, KEY 8 to page",
+   "Set here": "mod wheel to LFO 1 on pitch",
+   "Set by MIDI": "NRPN 8",
+   "Tag": "documented; code"
+  },
+  "menu.wheels.filter": {
+   "ID": "S73",
+   "State": "`menu.wheels.filter`",
+   "You see": "`FA` ↔ `64.` to `63`",
+   "Path": "FUNCTION=SHIFT, KEY 8, KEY 8 to page",
+   "Set here": "mod wheel to cutoff",
+   "Set by MIDI": "NRPN 12",
+   "Tag": "documented; code"
+  },
+  "menu.wheels.wah": {
+   "ID": "S74",
+   "State": "`menu.wheels.wah`",
+   "You see": "`FL` ↔ `64.` to `63`",
+   "Path": "FUNCTION=SHIFT, KEY 8, KEY 8 to page",
+   "Set here": "mod wheel to LFO 2 on cutoff",
+   "Set by MIDI": "NRPN 15",
+   "Tag": "documented; code"
+  },
+  "menu.wheels.amp": {
+   "ID": "S75",
+   "State": "`menu.wheels.amp`",
+   "You see": "`AL` ↔ `64.` to `63`",
+   "Path": "FUNCTION=SHIFT, KEY 8, KEY 8 to page",
+   "Set here": "mod wheel to level",
+   "Set by MIDI": "NRPN 18",
+   "Tag": "documented; code"
+  },
+  "menu.touch-breath.touch-pitch": {
+   "ID": "S76",
+   "State": "`menu.touch-breath.touch-pitch`",
+   "You see": "`AP` ↔ `64.` to `63`",
+   "Path": "FUNCTION=SHIFT, KEY 9",
+   "Set here": "aftertouch to pitch",
+   "Set by MIDI": "NRPN 6",
+   "Tag": "documented; code"
+  },
+  "menu.touch-breath.touch-vibrato": {
+   "ID": "S77",
+   "State": "`menu.touch-breath.touch-vibrato`",
+   "You see": "`AL` ↔ `64.` to `63`",
+   "Path": "FUNCTION=SHIFT, KEY 9, KEY 9 to page",
+   "Set here": "aftertouch to LFO 1 on pitch",
+   "Set by MIDI": "NRPN 9",
+   "Tag": "documented; code"
+  },
+  "menu.touch-breath.touch-filter": {
+   "ID": "S78",
+   "State": "`menu.touch-breath.touch-filter`",
+   "You see": "`AF` ↔ `64.` to `63`",
+   "Path": "FUNCTION=SHIFT, KEY 9, KEY 9 to page",
+   "Set here": "aftertouch to cutoff",
+   "Set by MIDI": "NRPN 13",
+   "Tag": "documented; code"
+  },
+  "menu.touch-breath.touch-wah": {
+   "ID": "S79",
+   "State": "`menu.touch-breath.touch-wah`",
+   "You see": "`An` ↔ `64.` to `63`",
+   "Path": "FUNCTION=SHIFT, KEY 9, KEY 9 to page",
+   "Set here": "aftertouch to LFO 2 on cutoff",
+   "Set by MIDI": "NRPN 16",
+   "Tag": "documented; code"
+  },
+  "menu.touch-breath.touch-amp": {
+   "ID": "S80",
+   "State": "`menu.touch-breath.touch-amp`",
+   "You see": "`AA` ↔ `64.` to `63`",
+   "Path": "FUNCTION=SHIFT, KEY 9, KEY 9 to page",
+   "Set here": "aftertouch to level",
+   "Set by MIDI": "NRPN 19",
+   "Tag": "documented; code"
+  },
+  "menu.touch-breath.breath-pitch": {
+   "ID": "S81",
+   "State": "`menu.touch-breath.breath-pitch`",
+   "You see": "`bP` ↔ `64.` to `63`",
+   "Path": "FUNCTION=SHIFT, KEY 9, KEY 9 to page",
+   "Set here": "breath to pitch",
+   "Set by MIDI": "NRPN 7",
+   "Tag": "documented; code"
+  },
+  "menu.touch-breath.breath-vibrato": {
+   "ID": "S82",
+   "State": "`menu.touch-breath.breath-vibrato`",
+   "You see": "`bL` ↔ `64.` to `63`",
+   "Path": "FUNCTION=SHIFT, KEY 9, KEY 9 to page",
+   "Set here": "breath to LFO 1 on pitch",
+   "Set by MIDI": "NRPN 10",
+   "Tag": "documented; code"
+  },
+  "menu.touch-breath.breath-filter": {
+   "ID": "S83",
+   "State": "`menu.touch-breath.breath-filter`",
+   "You see": "`bF` ↔ `64.` to `63`",
+   "Path": "FUNCTION=SHIFT, KEY 9, KEY 9 to page",
+   "Set here": "breath to cutoff",
+   "Set by MIDI": "NRPN 14",
+   "Tag": "documented; code"
+  },
+  "menu.touch-breath.breath-wah": {
+   "ID": "S84",
+   "State": "`menu.touch-breath.breath-wah`",
+   "You see": "`bn` ↔ `64.` to `63`",
+   "Path": "FUNCTION=SHIFT, KEY 9, KEY 9 to page",
+   "Set here": "breath to LFO 2 on cutoff",
+   "Set by MIDI": "NRPN 17",
+   "Tag": "documented; code"
+  },
+  "menu.touch-breath.breath-amp": {
+   "ID": "S85",
+   "State": "`menu.touch-breath.breath-amp`",
+   "You see": "`bA` ↔ `64.` to `63`",
+   "Path": "FUNCTION=SHIFT, KEY 9, KEY 9 to page",
+   "Set here": "breath to level",
+   "Set by MIDI": "NRPN 20",
+   "Tag": "documented; code"
+  },
+  "save": {
+   "ID": "S86",
+   "State": "`save`",
+   "You see": "the program number (the destination); SAVE LED lit as well as PROGRAM; FUNCTION LED lit = memory unprotected",
+   "Path": "MODE SELECT",
+   "Set here": "the destination, three digits; `+` writes, `-` compares",
+   "Set by MIDI": "none",
+   "Tag": "documented; code"
+  },
+  "utility": {
+   "ID": "S87",
+   "State": "`utility`",
+   "You see": "the program number; UTILITY LED lit as well as PROGRAM; FUNCTION LED lit = memory unprotected",
+   "Path": "MODE SELECT, MODE SELECT",
+   "Set here": "`+` memory protect off, `-` on; keys 1–4, 6, 7 and 8 send dumps",
+   "Set by MIDI": "none",
+   "Tag": "documented; code"
+  },
+  "global.tuning": {
+   "ID": "S88",
+   "State": "`global.tuning`",
+   "You see": "`tu` ↔ `64.` to `63`",
+   "Path": "MODE SELECT, MODE SELECT, KEY 0",
+   "Set here": "master tuning in cents (the manual says ±50)",
+   "Set by MIDI": "NRPN 40",
+   "Tag": "documented; code; measured 14 Dec 2026"
+  },
+  "global.local": {
+   "ID": "S89",
+   "State": "`global.local`",
+   "You see": "`Lo` ↔ `oF` `on`",
+   "Path": "MODE SELECT, MODE SELECT, KEY 0, KEY 0 to page",
+   "Set here": "Local Control",
+   "Set by MIDI": "CC 122",
+   "Tag": "documented; code"
+  },
+  "global.clock-source": {
+   "ID": "S90",
+   "State": "`global.clock-source`",
+   "You see": "`cS` ↔ `A` `1` `E` `1S` `ES`",
+   "Path": "MODE SELECT, MODE SELECT, KEY 0, KEY 0 to page",
+   "Set here": "auto, internal, external; `1S` and `ES` also send clock. Seen on a unit 10 Dec 2026",
+   "Set by MIDI": "NRPN 38",
+   "Tag": "documented; code; measured 10 Dec 2026"
+  },
+  "global.clock-inspector": {
+   "ID": "S91",
+   "State": "`global.clock-inspector`",
+   "You see": "`ci`: the name shows for an instant only, then the source (`1` internal, `E` external, `F` external but the clock has stopped) alternates with the tempo; one dot = +100, two dots = +200. The manual says it shows `--` when no clock arrives; the code never does",
+   "Path": "MODE SELECT, MODE SELECT, KEY 0, KEY 0 to page",
+   "Set here": "nothing: it shows the tempo",
+   "Set by MIDI": "none",
+   "Tag": "documented; code (what it shows)"
+  },
+  "global.clock-sync-type": {
+   "ID": "S92",
+   "State": "`global.clock-sync-type`",
+   "You see": "`St` ↔ `nk` `Pc` `SS`",
+   "Path": "MODE SELECT, MODE SELECT, KEY 0, KEY 0 to page",
+   "Set here": "what restarts the chorus, pan and EQ LFOs: first note after all keys are up (in the manual's parameter lists, not on its menu page), first note after a program change, MIDI Start",
+   "Set by MIDI": "NRPN 45",
+   "Tag": "documented; code"
+  },
+  "global.pot-persistence": {
+   "ID": "S93",
+   "State": "`global.pot-persistence`",
+   "You see": "`PP` ↔ `0` to `27.`",
+   "Path": "MODE SELECT, MODE SELECT, KEY 0, KEY 0 to page",
+   "Set here": "how long a knob value stays on the display: about 8 ms a step plus 0.2 s; `0` = never",
+   "Set by MIDI": "NRPN 46",
+   "Tag": "documented; code"
+  },
+  "global.velocity-curve": {
+   "ID": "S94",
+   "State": "`global.velocity-curve`",
+   "You see": "`uc` ↔ `St` `hd`",
+   "Path": "MODE SELECT, MODE SELECT, KEY 0, KEY 0 to page",
+   "Set here": "soft or hard",
+   "Set by MIDI": "NRPN 41",
+   "Tag": "documented; code"
+  },
+  "global.menu-initial": {
+   "ID": "S95",
+   "State": "`global.menu-initial`",
+   "You see": "`id` ↔ `oF` `on`",
+   "Path": "MODE SELECT, MODE SELECT, KEY 0, KEY 0 to page",
+   "Set here": "what a menu key opens: the first page (`oF`) or the page last used (`on`)",
+   "Set by MIDI": "NRPN 47",
+   "Tag": "documented; code"
+  },
+  "global.input-sensitivity": {
+   "ID": "S96",
+   "State": "`global.input-sensitivity`",
+   "You see": "`iS` ↔ `Lo` `hi`",
+   "Path": "MODE SELECT, MODE SELECT, KEY 0, KEY 0 to page",
+   "Set here": "audio input gain; **the mode LEDs become its level meter**",
+   "Set by MIDI": "NRPN 42",
+   "Tag": "documented; code"
+  },
+  "global.input-trim": {
+   "ID": "S97",
+   "State": "`global.input-trim`",
+   "You see": "`it` ↔ `10.` to `20`",
+   "Path": "MODE SELECT, MODE SELECT, KEY 0, KEY 0 to page",
+   "Set here": "input trim in dB; **the mode LEDs become its level meter**",
+   "Set by MIDI": "NRPN 43",
+   "Tag": "documented; code"
+  },
+  "global.input-trigger": {
+   "ID": "S98",
+   "State": "`global.input-trigger`",
+   "You see": "`iL` ↔ `0` to `127` (over 99 the hundreds are not marked)",
+   "Path": "MODE SELECT, MODE SELECT, KEY 0, KEY 0 to page",
+   "Set here": "input level that triggers the envelopes",
+   "Set by MIDI": "NRPN 44",
+   "Tag": "documented; code"
+  },
+  "restore.one-program": {
+   "ID": "S99",
+   "State": "`restore.one-program`",
+   "You see": "`1P`, steady",
+   "Path": "MODE SELECT, MODE SELECT, KEY 9",
+   "Set here": "nothing yet. Would overwrite the selected program, from the factory program with the same last two digits (banks 3 and 4 use factory banks 1 and 2)",
+   "Set by MIDI": "none",
+   "Tag": "documented; code"
+  },
+  "restore.bank-1": {
+   "ID": "S100",
+   "State": "`restore.bank-1`",
+   "You see": "`b1`, steady",
+   "Path": "MODE SELECT, MODE SELECT, KEY 9, KEY 9 to page",
+   "Set here": "nothing yet. Would overwrite the whole bank of the selected program, from factory bank 1",
+   "Set by MIDI": "none",
+   "Tag": "documented; code"
+  },
+  "restore.bank-2": {
+   "ID": "S101",
+   "State": "`restore.bank-2`",
+   "You see": "`b2`, steady",
+   "Path": "MODE SELECT, MODE SELECT, KEY 9, KEY 9 to page",
+   "Set here": "nothing yet. Would overwrite the whole bank of the selected program, from factory bank 2",
+   "Set by MIDI": "none",
+   "Tag": "documented; code"
+  },
+  "restore.globals": {
+   "ID": "S102",
+   "State": "`restore.globals`",
+   "You see": "`gL`, steady",
+   "Path": "MODE SELECT, MODE SELECT, KEY 9, KEY 9 to page",
+   "Set here": "nothing yet. Would overwrite all global settings, to their defaults",
+   "Set by MIDI": "none",
+   "Tag": "code (undocumented)"
+  },
+  "confirm.one-program": {
+   "ID": "S103",
+   "State": "`confirm.one-program`",
+   "You see": "`1P` flashing on and off",
+   "Path": "MODE SELECT, MODE SELECT, KEY 9, +",
+   "Set here": "`+` does it",
+   "Set by MIDI": "none",
+   "Tag": "documented; code"
+  },
+  "confirm.bank-1": {
+   "ID": "S104",
+   "State": "`confirm.bank-1`",
+   "You see": "`b1` flashing on and off",
+   "Path": "MODE SELECT, MODE SELECT, KEY 9, KEY 9 to page, +",
+   "Set here": "`+` asks once more",
+   "Set by MIDI": "none",
+   "Tag": "documented; code"
+  },
+  "confirm.bank-2": {
+   "ID": "S105",
+   "State": "`confirm.bank-2`",
+   "You see": "`b2` flashing on and off",
+   "Path": "MODE SELECT, MODE SELECT, KEY 9, KEY 9 to page, +",
+   "Set here": "`+` asks once more",
+   "Set by MIDI": "none",
+   "Tag": "documented; code"
+  },
+  "confirm.globals": {
+   "ID": "S106",
+   "State": "`confirm.globals`",
+   "You see": "`gL` flashing on and off",
+   "Path": "MODE SELECT, MODE SELECT, KEY 9, KEY 9 to page, +",
+   "Set here": "`+` does it",
+   "Set by MIDI": "none",
+   "Tag": "code (undocumented)"
+  },
+  "confirm-2.bank-1": {
+   "ID": "S107",
+   "State": "`confirm-2.bank-1`",
+   "You see": "`b1` alternating with both dots",
+   "Path": "MODE SELECT, MODE SELECT, KEY 9, KEY 9 to page, +, +",
+   "Set here": "`+` overwrites the bank",
+   "Set by MIDI": "none",
+   "Tag": "documented; code"
+  },
+  "confirm-2.bank-2": {
+   "ID": "S108",
+   "State": "`confirm-2.bank-2`",
+   "You see": "`b2` alternating with both dots",
+   "Path": "MODE SELECT, MODE SELECT, KEY 9, KEY 9 to page, +, +",
+   "Set here": "`+` overwrites the bank",
+   "Set by MIDI": "none",
+   "Tag": "documented; code"
+  },
+  "demo": {
+   "ID": "S109",
+   "State": "`demo`",
+   "You see": "the program number, presumably following the factory programs the demo picks; the demo plays; UTILITY LED lit",
+   "Path": "MODE SELECT, MODE SELECT, DEMO",
+   "Set here": "VOLUME; nothing else works",
+   "Set by MIDI": "none",
+   "Tag": "documented; code; inferred (the number)"
+  },
+  "tx-channel": {
+   "ID": "S110",
+   "State": "`tx-channel`",
+   "You see": "the channel, `1` to `16`; MIDI TX CH LED lit as well as PROGRAM",
+   "Path": "MODE SELECT x3",
+   "Set here": "MIDI transmit channel, with PORTA/DATA",
+   "Set by MIDI": "NRPN 33",
+   "Tag": "documented; code"
+  },
+  "rx-channel": {
+   "ID": "S111",
+   "State": "`rx-channel`",
+   "You see": "the channel, `1` to `16`; MIDI RX CH LED lit as well as PROGRAM",
+   "Path": "MODE SELECT x4",
+   "Set here": "MIDI receive channel, with PORTA/DATA",
+   "Set by MIDI": "NRPN 32",
+   "Tag": "documented; code"
+  },
+  "os-update.new-os": {
+   "ID": "S112",
+   "State": "`os-update.new-os`",
+   "You see": "`nu` ↔ `oS`",
+   "Path": "power-on: MODE SELECT",
+   "Set here": "nothing yet",
+   "Set by MIDI": "none",
+   "Tag": "documented; code"
+  },
+  "os-update.send": {
+   "ID": "S113",
+   "State": "`os-update.send`",
+   "You see": "`SE` ↔ `nd`",
+   "Path": "power-on: MODE SELECT, DEMO",
+   "Set here": "waits for an OS file on MIDI IN",
+   "Set by MIDI": "none",
+   "Tag": "documented; code"
+  },
+  "os-update.receiving": {
+   "ID": "S114",
+   "State": "`os-update.receiving`",
+   "You see": "a rising percentage of the blocks received, then of the pages written",
+   "Path": "power-on: MODE SELECT, DEMO, send the file",
+   "Set here": "nothing",
+   "Set by MIDI": "none",
+   "Tag": "documented; code"
+  },
+  "os-update.done": {
+   "ID": "S115",
+   "State": "`os-update.done`",
+   "You see": "`tn` ↔ `oF`",
+   "Path": "power-on: MODE SELECT, DEMO, send the file, wait",
+   "Set here": "nothing: switch off and on",
+   "Set by MIDI": "none",
+   "Tag": "documented; code; measured 5 Dec 2026"
+  },
+  "os-update.block-error": {
+   "ID": "S116",
+   "State": "`os-update.block-error`",
+   "You see": "`PA` ↔ `Er`",
+   "Path": "power-on: MODE SELECT, DEMO, send the file, a bad block",
+   "Set here": "nothing; the installed OS is untouched. Switch off",
+   "Set by MIDI": "none",
+   "Tag": "code"
+  },
+  "os-update.sum-error": {
+   "ID": "S117",
+   "State": "`os-update.sum-error`",
+   "You see": "`cS` ↔ `Er`",
+   "Path": "power-on: MODE SELECT, DEMO, send the file, a bad total",
+   "Set here": "the same",
+   "Set by MIDI": "none",
+   "Tag": "code"
+  },
+  "os-restore.factory-os": {
+   "ID": "S118",
+   "State": "`os-restore.factory-os`",
+   "You see": "`FA` ↔ `oS`, staying on while DEMO is held",
+   "Path": "power-on: DEMO",
+   "Set here": "nothing yet",
+   "Set by MIDI": "none",
+   "Tag": "code (undocumented)"
+  },
+  "os-restore.sure": {
+   "ID": "S119",
+   "State": "`os-restore.sure`",
+   "You see": "`Su` ↔ `rE`",
+   "Path": "power-on: DEMO, DEMO+MODE SELECT",
+   "Set here": "nothing yet; MODE SELECT alone goes ahead",
+   "Set by MIDI": "none",
+   "Tag": "code (undocumented)"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power-on",
+   "to": "program",
+   "when": "the stored power-up program (H8; the manual says the last one selected). It first shows the OS version for 0.4 s (`2.1`). FUNCTION at NORMAL; at SHIFT it starts on the first page of KEY 0",
+   "remote": "none",
+   "tag": "documented (the mode); code (0x17D2)"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: KEY 3",
+   "to": "program",
+   "when": "also shows the last part of the version (`02.`); the code takes any of keys 1–4",
+   "remote": "none",
+   "tag": "documented; code (0x17D2)"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "program"
+   ],
+   "do": "three digits",
+   "to": "same",
+   "when": "selects a program: 1–4 for the bank, then two more. The digits typed so far show; here, an unfinished number is dropped by `+`, `-` or FUNCTION; MODE SELECT carries it over into Save (H11)",
+   "remote": "CC 32, then program change",
+   "tag": "documented; code (0x409C)"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "program",
+    "menu.*"
+   ],
+   "do": "+",
+   "to": "same",
+   "when": "next program, 499 to 100; held 0.4 s: nine further, then ten more every 0.3 s",
+   "remote": "none",
+   "tag": "documented; code (0x3E78)"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "program",
+    "menu.*"
+   ],
+   "do": "-",
+   "to": "same",
+   "when": "the same downwards. On a menu page the number shows for 0.4 s, then the page comes back",
+   "remote": "none",
+   "tag": "documented; code (0x3E78)"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "program",
+    "tx-channel",
+    "rx-channel"
+   ],
+   "do": "DEMO",
+   "to": "same",
+   "when": "plays a note while held, six semitones higher each time",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "program"
+   ],
+   "do": "FUNCTION=SHIFT",
+   "to": "menu.vel-trig-sync.vel-amp",
+   "when": "the first time after power-on; later **the page last open**",
+   "remote": "none",
+   "tag": "code (0x38BC)"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "menu.*"
+   ],
+   "do": "FUNCTION=NORMAL",
+   "to": "program",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code (0x38BC)"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "menu.delay.*",
+    "menu.reverb.*",
+    "menu.chorus.*",
+    "menu.distort-pan-eq.*",
+    "menu.vocoder.*",
+    "menu.arpeggiator.*",
+    "menu.oscillators.*",
+    "menu.wheels.*",
+    "menu.touch-breath.*"
+   ],
+   "do": "KEY 0",
+   "to": "menu.vel-trig-sync.vel-amp",
+   "when": "from another menu. With page `id` at `on`: the page last used in this menu",
+   "remote": "none",
+   "tag": "documented; code (0x3A84)"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "menu.vel-trig-sync.*",
+    "menu.reverb.*",
+    "menu.chorus.*",
+    "menu.distort-pan-eq.*",
+    "menu.vocoder.*",
+    "menu.arpeggiator.*",
+    "menu.oscillators.*",
+    "menu.wheels.*",
+    "menu.touch-breath.*"
+   ],
+   "do": "KEY 1",
+   "to": "menu.delay.level",
+   "when": "from another menu. With page `id` at `on`: the page last used in this menu",
+   "remote": "none",
+   "tag": "documented; code (0x3A84)"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "menu.vel-trig-sync.*",
+    "menu.delay.*",
+    "menu.chorus.*",
+    "menu.distort-pan-eq.*",
+    "menu.vocoder.*",
+    "menu.arpeggiator.*",
+    "menu.oscillators.*",
+    "menu.wheels.*",
+    "menu.touch-breath.*"
+   ],
+   "do": "KEY 2",
+   "to": "menu.reverb.level",
+   "when": "from another menu. With page `id` at `on`: the page last used in this menu",
+   "remote": "none",
+   "tag": "documented; code (0x3A84)"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "menu.vel-trig-sync.*",
+    "menu.delay.*",
+    "menu.reverb.*",
+    "menu.distort-pan-eq.*",
+    "menu.vocoder.*",
+    "menu.arpeggiator.*",
+    "menu.oscillators.*",
+    "menu.wheels.*",
+    "menu.touch-breath.*"
+   ],
+   "do": "KEY 3",
+   "to": "menu.chorus.level",
+   "when": "from another menu. With page `id` at `on`: the page last used in this menu",
+   "remote": "none",
+   "tag": "documented; code (0x3A84)"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "menu.vel-trig-sync.*",
+    "menu.delay.*",
+    "menu.reverb.*",
+    "menu.chorus.*",
+    "menu.vocoder.*",
+    "menu.arpeggiator.*",
+    "menu.oscillators.*",
+    "menu.wheels.*",
+    "menu.touch-breath.*"
+   ],
+   "do": "KEY 4",
+   "to": "menu.distort-pan-eq.dist-level",
+   "when": "from another menu. With page `id` at `on`: the page last used in this menu",
+   "remote": "none",
+   "tag": "documented; code (0x3A84)"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "menu.vel-trig-sync.*",
+    "menu.delay.*",
+    "menu.reverb.*",
+    "menu.chorus.*",
+    "menu.distort-pan-eq.*",
+    "menu.arpeggiator.*",
+    "menu.oscillators.*",
+    "menu.wheels.*",
+    "menu.touch-breath.*"
+   ],
+   "do": "KEY 5",
+   "to": "menu.vocoder.balance",
+   "when": "from another menu. With page `id` at `on`: the page last used in this menu",
+   "remote": "none",
+   "tag": "documented; code (0x3A84)"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "menu.vel-trig-sync.*",
+    "menu.delay.*",
+    "menu.reverb.*",
+    "menu.chorus.*",
+    "menu.distort-pan-eq.*",
+    "menu.vocoder.*",
+    "menu.oscillators.*",
+    "menu.wheels.*",
+    "menu.touch-breath.*"
+   ],
+   "do": "KEY 6",
+   "to": "menu.arpeggiator.condition",
+   "when": "from another menu. With page `id` at `on`: the page last used in this menu",
+   "remote": "none",
+   "tag": "documented; code (0x3A84)"
+  },
+  {
+   "id": "M16",
+   "from": [
+    "menu.vel-trig-sync.*",
+    "menu.delay.*",
+    "menu.reverb.*",
+    "menu.chorus.*",
+    "menu.distort-pan-eq.*",
+    "menu.vocoder.*",
+    "menu.arpeggiator.*",
+    "menu.wheels.*",
+    "menu.touch-breath.*"
+   ],
+   "do": "KEY 7",
+   "to": "menu.oscillators.unison",
+   "when": "from another menu. With page `id` at `on`: the page last used in this menu",
+   "remote": "none",
+   "tag": "documented; code (0x3A84)"
+  },
+  {
+   "id": "M17",
+   "from": [
+    "menu.vel-trig-sync.*",
+    "menu.delay.*",
+    "menu.reverb.*",
+    "menu.chorus.*",
+    "menu.distort-pan-eq.*",
+    "menu.vocoder.*",
+    "menu.arpeggiator.*",
+    "menu.oscillators.*",
+    "menu.touch-breath.*"
+   ],
+   "do": "KEY 8",
+   "to": "menu.wheels.bend-osc1",
+   "when": "from another menu. With page `id` at `on`: the page last used in this menu",
+   "remote": "none",
+   "tag": "documented; code (0x3A84)"
+  },
+  {
+   "id": "M18",
+   "from": [
+    "menu.vel-trig-sync.*",
+    "menu.delay.*",
+    "menu.reverb.*",
+    "menu.chorus.*",
+    "menu.distort-pan-eq.*",
+    "menu.vocoder.*",
+    "menu.arpeggiator.*",
+    "menu.oscillators.*",
+    "menu.wheels.*"
+   ],
+   "do": "KEY 9",
+   "to": "menu.touch-breath.touch-pitch",
+   "when": "from another menu. With page `id` at `on`: the page last used in this menu",
+   "remote": "none",
+   "tag": "documented; code (0x3A84)"
+  },
+  {
+   "id": "M19",
+   "from": [
+    "menu.vel-trig-sync.*"
+   ],
+   "do": "KEY 0",
+   "to": "next, wraps",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code (0x3A84)"
+  },
+  {
+   "id": "M20",
+   "from": [
+    "menu.delay.*"
+   ],
+   "do": "KEY 1",
+   "to": "next, wraps",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code (0x3A84)"
+  },
+  {
+   "id": "M21",
+   "from": [
+    "menu.reverb.*"
+   ],
+   "do": "KEY 2",
+   "to": "next, wraps",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code (0x3A84)"
+  },
+  {
+   "id": "M22",
+   "from": [
+    "menu.chorus.*"
+   ],
+   "do": "KEY 3",
+   "to": "next, wraps",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code (0x3A84)"
+  },
+  {
+   "id": "M23",
+   "from": [
+    "menu.distort-pan-eq.*"
+   ],
+   "do": "KEY 4",
+   "to": "next, wraps",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code (0x3A84)"
+  },
+  {
+   "id": "M24",
+   "from": [
+    "menu.vocoder.*"
+   ],
+   "do": "KEY 5",
+   "to": "next, wraps",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code (0x3A84)"
+  },
+  {
+   "id": "M25",
+   "from": [
+    "menu.arpeggiator.*"
+   ],
+   "do": "KEY 6",
+   "to": "next, wraps",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code (0x3A84)"
+  },
+  {
+   "id": "M26",
+   "from": [
+    "menu.oscillators.*"
+   ],
+   "do": "KEY 7",
+   "to": "next, wraps",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code (0x3A84)"
+  },
+  {
+   "id": "M27",
+   "from": [
+    "menu.wheels.*"
+   ],
+   "do": "KEY 8",
+   "to": "next, wraps",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code (0x3A84)"
+  },
+  {
+   "id": "M28",
+   "from": [
+    "menu.touch-breath.*"
+   ],
+   "do": "KEY 9",
+   "to": "next, wraps",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code (0x3A84)"
+  },
+  {
+   "id": "M29",
+   "from": [
+    "menu.*"
+   ],
+   "do": "DEMO",
+   "to": "prev, wraps",
+   "when": "FUNCTION at SHIFT: the key steps back instead of playing a note",
+   "remote": "none",
+   "tag": "documented; code (0x3A5A)"
+  },
+  {
+   "id": "M30",
+   "from": [
+    "menu.*"
+   ],
+   "do": "PORTA/DATA",
+   "to": "same",
+   "when": "sets the value of the page",
+   "remote": "none",
+   "tag": "documented; code (0x3B34)"
+  },
+  {
+   "id": "M31",
+   "from": [
+    "program",
+    "menu.*",
+    "save",
+    "utility",
+    "global.*",
+    "restore.*",
+    "confirm.*",
+    "confirm-2.*",
+    "tx-channel",
+    "rx-channel"
+   ],
+   "do": "any other knob",
+   "to": "same",
+   "when": "changes the sound and shows its value for about 0.7 s (page `PP`), then what was there before",
+   "remote": "none",
+   "tag": "documented; code (0x364C)"
+  },
+  {
+   "id": "M32",
+   "from": [
+    "program",
+    "menu.*"
+   ],
+   "do": "MODE SELECT",
+   "to": "save",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code (0x34F0)"
+  },
+  {
+   "id": "M33",
+   "from": [
+    "save"
+   ],
+   "do": "MODE SELECT",
+   "to": "utility",
+   "when": "nothing is saved",
+   "remote": "none",
+   "tag": "documented; code (0x34F0)"
+  },
+  {
+   "id": "M34",
+   "from": [
+    "utility",
+    "global.*",
+    "restore.*",
+    "confirm.*",
+    "confirm-2.*"
+   ],
+   "do": "MODE SELECT",
+   "to": "tx-channel",
+   "when": "closes any menu, abandons a restore; stores the globals",
+   "remote": "none",
+   "tag": "documented; code (0x34F0, 0x4976)"
+  },
+  {
+   "id": "M35",
+   "from": [
+    "tx-channel"
+   ],
+   "do": "MODE SELECT",
+   "to": "rx-channel",
+   "when": "stores the globals",
+   "remote": "none",
+   "tag": "documented; code (0x34F0, 0x4976)"
+  },
+  {
+   "id": "M36",
+   "from": [
+    "rx-channel"
+   ],
+   "do": "MODE SELECT",
+   "to": "program",
+   "when": "stores the globals. FUNCTION at SHIFT: the menu page last open",
+   "remote": "none",
+   "tag": "documented; code (0x34F0, 0x4976)"
+  },
+  {
+   "id": "M37",
+   "from": [
+    "save"
+   ],
+   "do": "three digits",
+   "to": "same",
+   "when": "sets the destination",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M38",
+   "from": [
+    "save"
+   ],
+   "do": "+",
+   "to": "program",
+   "when": "**overwrites the destination program**; let go of `-` first and finish the number (H11, H12). With FUNCTION at SHIFT you land on the menu page last open. Both dots flash (the right one alone if nothing had changed). Memory protected: the FUNCTION LED flashes for a second, nothing is stored, and the mode goes back to Program all the same",
+   "remote": "none",
+   "tag": "documented; code (0x423C, 0x4328: protected)"
+  },
+  {
+   "id": "M39",
+   "from": [
+    "save"
+   ],
+   "do": "hold -",
+   "to": "same",
+   "when": "while held: the stored program at the **destination number**, so it also previews what would be overwritten",
+   "remote": "none",
+   "tag": "documented; code (0x3FDA: the destination)"
+  },
+  {
+   "id": "M40",
+   "from": [
+    "save"
+   ],
+   "do": "DEMO",
+   "to": "same",
+   "when": "while held: plays a note with that stored program",
+   "remote": "none",
+   "tag": "code (0x4056)"
+  },
+  {
+   "id": "M41",
+   "from": [
+    "utility",
+    "global.*"
+   ],
+   "do": "+",
+   "to": "same",
+   "when": "memory protect off (FUNCTION LED on). Works with the Global menu open too",
+   "remote": "none",
+   "tag": "documented; code (0x3EEA)"
+  },
+  {
+   "id": "M42",
+   "from": [
+    "utility",
+    "global.*"
+   ],
+   "do": "-",
+   "to": "same",
+   "when": "memory protect on (FUNCTION LED off)",
+   "remote": "none",
+   "tag": "documented; code (0x3EEA)"
+  },
+  {
+   "id": "M43",
+   "from": [
+    "utility"
+   ],
+   "do": "KEY 1–4, 6, 7 or 8",
+   "to": "same",
+   "when": "sends a dump: a bank, all banks, the current sound, the globals. By the code the display counts programs (the manual: the bank number flashes); keys and knobs wait. KEY 5 does nothing",
+   "remote": "none",
+   "tag": "documented; code (0x2C72)"
+  },
+  {
+   "id": "M44",
+   "from": [
+    "utility"
+   ],
+   "do": "DEMO",
+   "to": "demo",
+   "when": "only with no menu open. **Drops unsaved edits**: the program is loaded again afterwards",
+   "remote": "none",
+   "tag": "documented; code (0x4C10)"
+  },
+  {
+   "id": "M45",
+   "from": [
+    "demo"
+   ],
+   "do": "DEMO",
+   "to": "utility",
+   "when": "or when the demo ends. MODE SELECT does nothing in the code, though the manual says it stops the demo too",
+   "remote": "none",
+   "tag": "documented; code (0x4C10)"
+  },
+  {
+   "id": "M46",
+   "from": [
+    "utility"
+   ],
+   "do": "KEY 0",
+   "to": "global.tuning",
+   "when": "with page `id` at `on`: the page last used. **If this menu was closed with M51 since Utility was entered: the page after that one**",
+   "remote": "none",
+   "tag": "documented; code (0x3F38)"
+  },
+  {
+   "id": "M47",
+   "from": [
+    "global.*"
+   ],
+   "do": "KEY 0",
+   "to": "next, wraps",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M48",
+   "from": [
+    "global.*",
+    "restore.*"
+   ],
+   "do": "DEMO",
+   "to": "prev, wraps",
+   "when": "",
+   "remote": "none",
+   "tag": "documented (backwards in menus); code (0x3A5A, 0x3F12)"
+  },
+  {
+   "id": "M49",
+   "from": [
+    "confirm.*"
+   ],
+   "do": "DEMO",
+   "to": "prev, wraps",
+   "when": "**still armed**, now for the page it steps to",
+   "remote": "none",
+   "tag": "code (0x3A5A, 0x3F12)"
+  },
+  {
+   "id": "M50",
+   "from": [
+    "restore.*",
+    "confirm.*",
+    "confirm-2.*"
+   ],
+   "do": "KEY 0",
+   "to": "global.tuning",
+   "when": "with page `id` at `on`: the page last used",
+   "remote": "none",
+   "tag": "code (0x3F38)"
+  },
+  {
+   "id": "M51",
+   "from": [
+    "global.*",
+    "restore.*",
+    "confirm.*",
+    "confirm-2.*"
+   ],
+   "do": "KEY 5",
+   "to": "utility",
+   "when": "any of keys 1–8 closes the menu without sending anything; a second press sends. KEY 5 never sends. Closed from `ci`, the display keeps showing the tempo, and from `iS` or `it` the LEDs stay an input meter, until MODE SELECT or another page",
+   "remote": "none",
+   "tag": "code (0x3F20)"
+  },
+  {
+   "id": "M52",
+   "from": [
+    "utility",
+    "global.*"
+   ],
+   "do": "KEY 9",
+   "to": "restore.one-program",
+   "when": "with page `id` at `on`: the page last used. After closing with M51: as in M46",
+   "remote": "none",
+   "tag": "documented; code (0x3F48)"
+  },
+  {
+   "id": "M53",
+   "from": [
+    "restore.*"
+   ],
+   "do": "KEY 9",
+   "to": "next, wraps",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code (0x3F48)"
+  },
+  {
+   "id": "M54",
+   "from": [
+    "confirm.*",
+    "confirm-2.*"
+   ],
+   "do": "KEY 9",
+   "to": "restore.*",
+   "when": "the next page, no longer armed",
+   "remote": "none",
+   "tag": "code (0x3F48)"
+  },
+  {
+   "id": "M55",
+   "from": [
+    "restore.*"
+   ],
+   "do": "+",
+   "to": "confirm.=",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code (0x3F5E)"
+  },
+  {
+   "id": "M56",
+   "from": [
+    "confirm.bank-1",
+    "confirm.bank-2"
+   ],
+   "do": "+",
+   "to": "confirm-2.=",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code (0x3F72)"
+  },
+  {
+   "id": "M57",
+   "from": [
+    "confirm.one-program"
+   ],
+   "do": "+",
+   "to": "program",
+   "when": "**overwrites the selected program** with the factory one, and loads it",
+   "remote": "none",
+   "tag": "documented; code (0x43AC)"
+  },
+  {
+   "id": "M58",
+   "from": [
+    "confirm.globals"
+   ],
+   "do": "+",
+   "to": "program",
+   "when": "**resets every global setting**: both channels 1, memory protect on",
+   "remote": "none",
+   "tag": "code (0x4440, 0xA326)"
+  },
+  {
+   "id": "M59",
+   "from": [
+    "confirm-2.*"
+   ],
+   "do": "+",
+   "to": "program",
+   "when": "**overwrites 100 programs**. The old sound stays in use until you select a program, and saving it would write the old sound back",
+   "remote": "none",
+   "tag": "documented; code (0x43E4)"
+  },
+  {
+   "id": "M60",
+   "from": [
+    "tx-channel"
+   ],
+   "do": "KEY 4+KEY 6",
+   "to": "same",
+   "when": "held together, KEY 5 up: sends the factory OS from MIDI OUT (X6 in [midi-undocumented.md](midi-undocumented.md)); only sends",
+   "remote": "none",
+   "tag": "code (0x3432)"
+  },
+  {
+   "id": "M61",
+   "from": [
+    "tx-channel",
+    "rx-channel"
+   ],
+   "do": "PORTA/DATA",
+   "to": "same",
+   "when": "sets the channel. The number keys, `+` and `-` do nothing here",
+   "remote": "none",
+   "tag": "documented; code (0x35D0, 0xA240)"
+  },
+  {
+   "id": "M62",
+   "from": [
+    "save",
+    "utility",
+    "global.*",
+    "restore.*",
+    "confirm.*",
+    "confirm-2.*",
+    "tx-channel",
+    "rx-channel"
+   ],
+   "do": "FUNCTION=SHIFT",
+   "to": "same",
+   "when": "only changes the second functions of the knobs; also drops an unfinished number",
+   "remote": "none",
+   "tag": "code (0x3888)"
+  },
+  {
+   "id": "M63",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: MODE SELECT",
+   "to": "os-update.new-os",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code (0x12F8)"
+  },
+  {
+   "id": "M64",
+   "from": [
+    "os-update.new-os"
+   ],
+   "do": "DEMO",
+   "to": "os-update.send",
+   "when": "after releasing MODE SELECT; any other key starts the unit normally",
+   "remote": "none",
+   "tag": "documented; code (0x1372)"
+  },
+  {
+   "id": "M65",
+   "from": [
+    "os-update.send"
+   ],
+   "do": "send the file",
+   "to": "os-update.receiving",
+   "when": "Novation's `.syx`",
+   "remote": "the update file",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M66",
+   "from": [
+    "os-update.receiving"
+   ],
+   "do": "wait",
+   "to": "os-update.done",
+   "when": "every check passed, and the OS is written",
+   "remote": "none",
+   "tag": "documented; code (0x1440)"
+  },
+  {
+   "id": "M67",
+   "from": [
+    "os-update.receiving"
+   ],
+   "do": "a bad block",
+   "to": "os-update.block-error",
+   "when": "it stops there; nothing has been written",
+   "remote": "none",
+   "tag": "code (0x1794)"
+  },
+  {
+   "id": "M68",
+   "from": [
+    "os-update.receiving"
+   ],
+   "do": "a bad total",
+   "to": "os-update.sum-error",
+   "when": "the same",
+   "remote": "none",
+   "tag": "code (0x17A6)"
+  },
+  {
+   "id": "M69",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: DEMO",
+   "to": "os-restore.factory-os",
+   "when": "",
+   "remote": "none",
+   "tag": "code (0x12F8)"
+  },
+  {
+   "id": "M70",
+   "from": [
+    "os-restore.factory-os"
+   ],
+   "do": "DEMO+MODE SELECT",
+   "to": "os-restore.sure",
+   "when": "DEMO still held; letting go of it starts the unit normally",
+   "remote": "none",
+   "tag": "code (0x133A)"
+  },
+  {
+   "id": "M71",
+   "from": [
+    "os-restore.sure"
+   ],
+   "do": "MODE SELECT",
+   "to": "os-update.done",
+   "when": "after releasing both: **writes the factory OS over the installed one**; any other key starts the unit normally",
+   "remote": "none",
+   "tag": "code (0x1358)"
+  },
+  {
+   "id": "M72",
+   "from": [
+    "os-update.*",
+    "os-restore.*"
+   ],
+   "do": "switch off",
+   "to": "off",
+   "when": "not while a percentage is counting after the file has arrived: the OS is being written then",
+   "remote": "none",
+   "tag": "documented (the end); code"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "H1",
+   "Where": "M38",
+   "What happens": "overwrites the destination program, with no second question, once memory protect is off",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "H2",
+   "Where": "M57, M58, M59",
+   "What happens": "the last `+` of a restore: overwrites one program, all global settings, or 100 programs. With memory protect on nothing is written, but the program or the stored globals are still loaded again, so unsaved changes go",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "H3",
+   "Where": "M49, and DEMO at the second confirmation",
+   "What happens": "steps to another page but leaves the confirmation armed, so the next `+` acts on the page now shown. At the second one the source is then wrong: from `b1`, `1P` copies whatever lies outside the sound memory over the whole bank, `gL` copies your bank 1 over it, and from `b2` you get `b1`. Memory protect blocks it. **Use KEY 9 or MODE SELECT, never DEMO**",
+   "Tag": "code (0x3F8A, 0x43E4); inferred (what `1P` copies)"
+  },
+  {
+   "ID": "H4",
+   "Where": "`os-update.*`, `os-restore.*`, M71",
+   "What happens": "replace the installed OS. The restore puts back the OS the unit was made with, which may be older and store things differently ([boot-and-firmware.md](boot-and-firmware.md), K1 and K2)",
+   "Tag": "documented (update); code"
+  },
+  {
+   "ID": "H5",
+   "Where": "Anything that loads a program",
+   "What happens": "unsaved edits go without a question: a digit entry, `+` and `-`, a program change over MIDI, **and the demo**",
+   "Tag": "code (0x41D8, 0x4D00)"
+  },
+  {
+   "ID": "H6",
+   "Where": "Save mode, while MIDI is arriving",
+   "What happens": "a program change received there loads a program **and changes the destination**",
+   "Tag": "code (0x4196)"
+  },
+  {
+   "ID": "H7",
+   "Where": "Utility and its Global menu",
+   "What happens": "`+` and `-` switch memory protect even when a menu page is showing; that is where a stray press unprotects the memory",
+   "Tag": "code (0x3EEA)"
+  },
+  {
+   "ID": "H8",
+   "Where": "Leaving Utility, MIDI TX CH or MIDI RX CH",
+   "What happens": "stores all the globals at once, whatever memory protect says. With protect off, the selected program also becomes the one that loads at power-on",
+   "Tag": "documented (channels); code (0x4976)"
+  },
+  {
+   "ID": "H9",
+   "Where": "Local Control off",
+   "What happens": "panel edits are sent but not heard, and on most pages the value shown doesn't move either. A program chosen on the panel is sent but not loaded",
+   "Tag": "code (0x4A98)"
+  },
+  {
+   "ID": "H10",
+   "Where": "The demo",
+   "What happens": "reads no MIDI while it plays",
+   "Tag": "code (0x4C78)"
+  },
+  {
+   "ID": "H11",
+   "Where": "The + key in Save with one or two digits typed",
+   "What happens": "writes to the **previous** destination, not to the number on the display. Digits typed in Program and left unfinished carry over into Save. Type all three",
+   "Tag": "code (0x423C)"
+  },
+  {
+   "ID": "H12",
+   "Where": "The + key in Save while - is still held",
+   "What happens": "writes the stored program over itself, and your edit is lost: the preview and the save share one buffer",
+   "Tag": "code (0x3FDA, 0x423C); inferred (that both keys register)"
+  },
+  {
+   "ID": "H13",
+   "Where": "Sounds and globals arriving over MIDI",
+   "What happens": "with memory protect off, program, bank and globals dumps overwrite the memory **without asking**; a received current sound replaces the one being edited",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "H14",
+   "Where": "A sequence of moving segments instead of the display",
+   "What happens": "a panel switch stands between two positions, and the keys are ignored. Push the switches fully over",
+   "Tag": "documented; code"
+  }
+ ],
+ "traps": []
+}

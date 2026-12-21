@@ -1,0 +1,3952 @@
+{
+ "device": "qy70",
+ "home": [
+  "song.play"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "SONG",
+   "What it does": "song play, then `SONG VOICE`, then `SONG EFFECT`, going round; from pattern mode: song play",
+   "Remote": "none",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C2",
+   "Control": "PATT",
+   "What it does": "the same for pattern mode",
+   "Remote": "none",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C3",
+   "Control": "SHIFT",
+   "What it does": "held: SHIFT+SONG and SHIFT+PATT go round backwards; SHIFT+black key types a number, SHIFT+leftmost key (E) its sign; SHIFT+−1 or +1 on a voice jumps a category; SHIFT+F1, F2, F4: see M83 to M86",
+   "Remote": "none",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C4",
+   "Control": "MENU",
+   "What it does": "opens a list of up to four names over the right of the screen, one per F key; again: closes it",
+   "Remote": "none",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C5",
+   "Control": "F1 F2 F3 F4",
+   "What it does": "right of the display, top to bottom: pick from the open menu, or work the label beside them (`cler`, `del`, `ers`, `set all`…)",
+   "Remote": "none",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C6",
+   "Control": "EXIT",
+   "What it does": "closes a menu; otherwise one level up; also answers NO",
+   "Remote": "none",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C7",
+   "Control": "LEFT RIGHT UP DOWN",
+   "What it does": "move the cursor (highlighted item). The unit remembers the place in song play, pattern play and the job lists",
+   "Remote": "none",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C8",
+   "Control": "−1/NO, +1/YES",
+   "What it does": "change the item at the cursor; held: repeats, faster with the other one held too; answer a question",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C9",
+   "Control": "ENTER",
+   "What it does": "takes a number typed with SHIFT (it flashes until then); opens a job; runs a job; inserts an event; takes a changed event",
+   "Remote": "none",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C10",
+   "Control": "REC (●)",
+   "What it does": "arms recording, again: disarms. Red LED",
+   "Remote": "none",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C11",
+   "Control": "PLAY (▶)",
+   "What it does": "plays; records when armed. Green LED flashes at the tempo. SHIFT+PLAY: repeat play",
+   "Remote": "FB, see N3",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C12",
+   "Control": "STOP (■)",
+   "What it does": "stops; the only way out of step recording. SHIFT+STOP: jump to where you stopped from",
+   "Remote": "FC, see N3",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C13",
+   "Control": "TOP, BWD, FWD",
+   "What it does": "to the top (SHIFT: jump to the top), measure back, measure on (SHIFT: jump off)",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C14",
+   "Control": "OCT DOWN, OCT UP",
+   "What it does": "octave of the micro keyboard; both: back to 0; while a note is held: pitch bend, modulation",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C15",
+   "Control": "micro keyboard, 25 keys",
+   "What it does": "plays the track at the cursor. White keys from the left: INTRO, MAIN A, MAIN B, FILL AB, FILL BA, ENDING, BLANK (pick the section when the cursor is on the style or section); black keys 1 to 0; the rest pick chord roots and types when the cursor is on the chord",
+   "Remote": "section keys: N1",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C16",
+   "Control": "POWER",
+   "What it does": "slide switch, left side. User data is kept by a battery",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C17",
+   "Control": "VOLUME, CONTRAST, HOST SELECT",
+   "What it does": "sound level (left); display contrast (rear); MIDI or the computer port (side)",
+   "Remote": "none",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "song.play": {
+   "ID": "S1",
+   "State": "`song.play`",
+   "You see": "`SONG`, song number and name, measure, tempo; tracks `Pt Cd Tm 1`…; style, section and chord below",
+   "Path": "(home)",
+   "Set here": "song 01–20 (demos 21–23), measure, tempo 25–300, time signature, velocity `VELO`, transpose `TRNS` ±24, fingered chord `FNGR`, `JUMP`, track, style (000 off, 001–128, U01–U64, 129 end), section, chord",
+   "Tag": "documented; code"
+  },
+  "song.playing": {
+   "ID": "S2",
+   "State": "`song.playing`",
+   "You see": "the same, green LED flashing at the tempo",
+   "Path": "PLAY",
+   "Set here": "the same, live: mute, tempo, style, section, chord",
+   "Tag": "documented; code"
+  },
+  "song.demo": {
+   "ID": "S3",
+   "State": "`song.demo`",
+   "You see": "the same with song 21, 22 or 23. **Most keys are dead** (H12)",
+   "Path": "+1/YES to song 21",
+   "Set here": "song number; PLAY, STOP",
+   "Tag": "documented; code"
+  },
+  "song.voice": {
+   "ID": "S4",
+   "State": "`song.voice`",
+   "You see": "mixer: `Mute/Solo`, a column per track: `M/S`, `VOICE`, `PAN`, `VOLUME`; plus `mst` and `pat`",
+   "Path": "SONG",
+   "Set here": "mute, solo, voice, pan, volume of each track; master and pattern volume",
+   "Tag": "documented; code"
+  },
+  "song.effect-send": {
+   "ID": "S5",
+   "State": "`song.effect-send`",
+   "You see": "a column per track: `REVERB`, `CHORUS`, `VARI.`, `DRY`",
+   "Path": "SONG, MENU, F1",
+   "Set here": "the sends; with the variation as insertion: on or off, and no `DRY`",
+   "Tag": "documented; code"
+  },
+  "song.voice-edit": {
+   "ID": "S6",
+   "State": "`song.voice-edit`",
+   "You see": "a column per track: `PB`, `CUT`, `RES`, `A`, `D`, `R`",
+   "Path": "SONG, MENU, F2",
+   "Set here": "bend range, cutoff, resonance, attack, decay, release",
+   "Tag": "documented; code"
+  },
+  "song.drum-edit": {
+   "ID": "S7",
+   "State": "`song.drum-edit`",
+   "You see": "one drum instrument: `PICH REV VAR PAN LVL CUT RES DECAY`",
+   "Path": "SONG, MENU, F3",
+   "Set here": "per instrument of `Ds1` or `Ds2`; a key of the micro keyboard picks the instrument",
+   "Tag": "documented; code"
+  },
+  "song.effect": {
+   "ID": "S8",
+   "State": "`song.effect`",
+   "You see": "connection picture: `REVERB`, `CHORUS`, `VARIATION`, `INSERTION`/`SYSTEM`",
+   "Path": "SONG, SONG",
+   "Set here": "the three types, the sends between them, variation as insertion or system. **Not heard while Pt has data**: then the pattern’s variation is used",
+   "Tag": "documented; code"
+  },
+  "song.reverb-edit": {
+   "ID": "S9",
+   "State": "`song.reverb-edit`",
+   "You see": "`REVERB EDIT`, `Type`",
+   "Path": "SONG, SONG, MENU, F1",
+   "Set here": "type and its main parameters",
+   "Tag": "documented; code"
+  },
+  "song.chorus-edit": {
+   "ID": "S10",
+   "State": "`song.chorus-edit`",
+   "You see": "`CHORUS EDIT`, `Type`",
+   "Path": "SONG, SONG, MENU, F2",
+   "Set here": "type and its main parameters",
+   "Tag": "documented; code"
+  },
+  "song.vari-edit": {
+   "ID": "S11",
+   "State": "`song.vari-edit`",
+   "You see": "`VARIATION EDIT`, `Type`",
+   "Path": "SONG, SONG, MENU, F3",
+   "Set here": "type and its main parameters",
+   "Tag": "documented; code"
+  },
+  "song.groove": {
+   "ID": "S12",
+   "State": "`song.groove`",
+   "You see": "`M/S`, `FX THRU`, `GROOVE TEMPLT`, `TIMING`, `VELOC`",
+   "Path": "MENU, F1, MENU, F1",
+   "Set here": "per track: bypass, template, timing 0–200, velocity 0–200; kept with the song, not written into the notes",
+   "Tag": "documented; code"
+  },
+  "song.drum-table": {
+   "ID": "S13",
+   "State": "`song.drum-table`",
+   "You see": "`M/S`, `FX THRU`, `DRUM TABLE`",
+   "Path": "MENU, F1, MENU, F2",
+   "Set here": "per track: which drum is swapped for which",
+   "Tag": "documented; code"
+  },
+  "pattern.play": {
+   "ID": "S14",
+   "State": "`pattern.play`",
+   "You see": "`PATT`, style, section, `1/2M`, `VEL`, tempo, chord, `FNGR`, `cler`; four of the tracks `D1 D2 PC BA C1 C2 C3 C4`",
+   "Path": "PATT",
+   "Set here": "style 001–128 or U01–U64, section, length 1–8 measures, tempo, time signature, chord; per track a preset or user phrase",
+   "Tag": "documented; code"
+  },
+  "pattern.playing": {
+   "ID": "S15",
+   "State": "`pattern.playing`",
+   "You see": "the same, green LED flashing",
+   "Path": "PATT, PLAY",
+   "Set here": "the same, live",
+   "Tag": "documented; code"
+  },
+  "pattern.voice": {
+   "ID": "S16",
+   "State": "`pattern.voice`",
+   "You see": "mixer of the 8 tracks; `--` = the phrase’s own voice; no `mst`, `pat`",
+   "Path": "PATT, PATT",
+   "Set here": "mute, solo, voice, pan, volume",
+   "Tag": "documented; code"
+  },
+  "pattern.effect-send": {
+   "ID": "S17",
+   "State": "`pattern.effect-send`",
+   "You see": "as in song mode",
+   "Path": "PATT, PATT, MENU, F1",
+   "Set here": "the sends",
+   "Tag": "documented; code"
+  },
+  "pattern.voice-edit": {
+   "ID": "S18",
+   "State": "`pattern.voice-edit`",
+   "You see": "as in song mode",
+   "Path": "PATT, PATT, MENU, F2",
+   "Set here": "as in song mode",
+   "Tag": "documented; code"
+  },
+  "pattern.drum-edit": {
+   "ID": "S19",
+   "State": "`pattern.drum-edit`",
+   "You see": "as in song mode, for `Ds3`",
+   "Path": "PATT, PATT, MENU, F3",
+   "Set here": "as in song mode",
+   "Tag": "documented; code"
+  },
+  "pattern.effect": {
+   "ID": "S20",
+   "State": "`pattern.effect`",
+   "You see": "connection picture; only `VARIATION` is lit",
+   "Path": "PATT, PATT, PATT",
+   "Set here": "variation type, its sends. Reverb is always `HALL 1`, chorus `CHORUS 1`",
+   "Tag": "documented; code"
+  },
+  "pattern.vari-edit": {
+   "ID": "S21",
+   "State": "`pattern.vari-edit`",
+   "You see": "`VARIATION EDIT`, `Type`",
+   "Path": "PATT, PATT, PATT, MENU, F3",
+   "Set here": "type and its main parameters",
+   "Tag": "documented; code"
+  },
+  "pattern.groove": {
+   "ID": "S22",
+   "State": "`pattern.groove`",
+   "You see": "as in song mode",
+   "Path": "PATT, MENU, F1, MENU, F1",
+   "Set here": "as in song mode; kept with a user style",
+   "Tag": "documented; code"
+  },
+  "pattern.drum-table": {
+   "ID": "S23",
+   "State": "`pattern.drum-table`",
+   "You see": "as in song mode",
+   "Path": "PATT, MENU, F1, MENU, F2",
+   "Set here": "as in song mode",
+   "Tag": "documented; code"
+  },
+  "song-rec.standby": {
+   "ID": "S24",
+   "State": "`song-rec.standby`",
+   "You see": "red LED; `REC REPLACE`, `REC OVERDUB`, `REC STEP` or multi, and the selectors `REPL OVER STEP MULTI`",
+   "Path": "REC",
+   "Set here": "track (cursor on Pt, Cd, Tm or 1–16), kind of recording (+1 or ENTER on a selector). Pt and Cd: replace or step; Tm: replace only",
+   "Tag": "documented; code (ENTER)"
+  },
+  "song-rec.running": {
+   "ID": "S25",
+   "State": "`song-rec.running`",
+   "You see": "red LED, count-in from −01, then the measure",
+   "Path": "REC, PLAY",
+   "Set here": "what you play; Pt: style and section, Cd: chord, Tm: tempo",
+   "Tag": "documented; code"
+  },
+  "song-rec.step": {
+   "ID": "S26",
+   "State": "`song-rec.step`",
+   "You see": "`REC STEP TR=01`, `MEAS`, `STEP`, `VELO`, `GATE`; F1 `del`, F2 `Bdl`, F3 `rst`, F4 `tie`",
+   "Path": "REC, PLAY",
+   "Set here": "step length, velocity, gate; notes on the keys. F1 to F4: delete, back delete, rest, tie",
+   "Tag": "documented; code"
+  },
+  "song-rec.step-pattern": {
+   "ID": "S27",
+   "State": "`song-rec.step-pattern`",
+   "You see": "`REC STEP TR=Pt`; per measure `METER`, `STYLE`, `SECTION`; F1 `ers`",
+   "Path": "REC, PLAY",
+   "Set here": "the three per measure; F1 erases the one at the cursor",
+   "Tag": "documented; code"
+  },
+  "song-rec.step-chord": {
+   "ID": "S28",
+   "State": "`song-rec.step-chord`",
+   "You see": "`REC STEP TR=Cd`; a grid of chords; F1 `ers`",
+   "Path": "REC, PLAY",
+   "Set here": "chords on the keys, OCT UP: syncopation, OCT DOWN: bass; F1 erases",
+   "Tag": "documented; code"
+  },
+  "song-rec.chord-sound": {
+   "ID": "S29",
+   "State": "`song-rec.chord-sound`",
+   "You see": "a box `Sound`, on or off",
+   "Path": "REC, PLAY, MENU, F3",
+   "Set here": "whether chords sound while entered",
+   "Tag": "documented; code"
+  },
+  "song-rec.voice-armed": {
+   "ID": "S30",
+   "State": "`song-rec.voice-armed`",
+   "You see": "the voice page you were on; only the red LED shows it",
+   "Path": "SONG, REC",
+   "Set here": "the voice page",
+   "Tag": "code"
+  },
+  "song-rec.voice-running": {
+   "ID": "S31",
+   "State": "`song-rec.voice-running`",
+   "You see": "the voice page, red LED, green LED flashing",
+   "Path": "SONG, REC, PLAY",
+   "Set here": "the voice page: changes can be made while recording",
+   "Tag": "code"
+  },
+  "patt-rec.standby": {
+   "ID": "S32",
+   "State": "`patt-rec.standby`",
+   "You see": "red LED; `REC OVERDUB` or `REC STEP`; `OVER`, `STEP`, `TYPE`, voice",
+   "Path": "PATT, REC",
+   "Set here": "kind of recording, phrase type (`Bypass`, `Bass`, `Chord 1`, `Chord 2`, `Parallel`), phrase voice",
+   "Tag": "documented; code"
+  },
+  "patt-rec.running": {
+   "ID": "S33",
+   "State": "`patt-rec.running`",
+   "You see": "red LED; the pattern goes round",
+   "Path": "PATT, REC, PLAY",
+   "Set here": "notes, added on each round; SHIFT+key erases that note while held",
+   "Tag": "documented; code"
+  },
+  "patt-rec.step": {
+   "ID": "S34",
+   "State": "`patt-rec.step`",
+   "You see": "`REC STEP` for the phrase; F1 to F4 as in song mode",
+   "Path": "PATT, REC, PLAY",
+   "Set here": "as `song-rec.step`",
+   "Tag": "documented; code"
+  },
+  "song-edit.notes": {
+   "ID": "S35",
+   "State": "`song-edit.notes`",
+   "You see": "`SONG EDIT`, `TR=01`; one event per line from `=== Top ===` to `=== End ===`; F1 `del`",
+   "Path": "MENU, F3",
+   "Set here": "place, pitch, gate, velocity or data of the event. A changed line **flashes until ENTER**; moving to another line drops the change",
+   "Tag": "documented; code"
+  },
+  "song-edit.pattern": {
+   "ID": "S36",
+   "State": "`song-edit.pattern`",
+   "You see": "the step display of Pt; `ers`",
+   "Path": "MENU, F3",
+   "Set here": "as `song-rec.step-pattern`",
+   "Tag": "documented; code"
+  },
+  "song-edit.chord": {
+   "ID": "S37",
+   "State": "`song-edit.chord`",
+   "You see": "the step display of Cd; `ers`",
+   "Path": "MENU, F3",
+   "Set here": "as `song-rec.step-chord`",
+   "Tag": "documented; code"
+  },
+  "song-edit.chord-sound": {
+   "ID": "S38",
+   "State": "`song-edit.chord-sound`",
+   "You see": "a box `Sound`, on or off",
+   "Path": "MENU, F3, MENU, F3",
+   "Set here": "as `song-rec.chord-sound`",
+   "Tag": "documented; code"
+  },
+  "song-edit.insert": {
+   "ID": "S39",
+   "State": "`song-edit.insert`",
+   "You see": "`EDIT Insert`; the new event above, the neighbour below",
+   "Path": "MENU, F3, MENU, F1",
+   "Set here": "−1 and +1 choose the kind: note, `PB`, `PC`, `CC`, `CAT`, `PAT`, `RPN`, `NRPN`, `Exc`, then six `XG` kinds (Tm: tempo only); its place and data; ENTER inserts",
+   "Tag": "documented; code"
+  },
+  "song-edit.xg-view": {
+   "ID": "S40",
+   "State": "`song-edit.xg-view`",
+   "You see": "`EDIT XG View`, one tick box",
+   "Path": "MENU, F3, MENU, F2",
+   "Set here": "+1 ticks: XG events shown by name",
+   "Tag": "documented; code"
+  },
+  "song-edit.view-filter": {
+   "ID": "S41",
+   "State": "`song-edit.view-filter`",
+   "You see": "`EDIT ViewFilter`, nine tick boxes; `set all`, `clear all`",
+   "Path": "MENU, F3, MENU, F3",
+   "Set here": "which kinds of event the list shows; hidden events are still there",
+   "Tag": "documented; code"
+  },
+  "patt-edit.notes": {
+   "ID": "S42",
+   "State": "`patt-edit.notes`",
+   "You see": "`PATT EDIT`, the phrase as a list; `del`",
+   "Path": "PATT, MENU, F3",
+   "Set here": "as `song-edit.notes`. A preset phrase can be looked at, not changed",
+   "Tag": "documented; code"
+  },
+  "patt-edit.insert": {
+   "ID": "S43",
+   "State": "`patt-edit.insert`",
+   "You see": "`EDIT Insert`",
+   "Path": "PATT, MENU, F3, MENU, F1",
+   "Set here": "as in song mode",
+   "Tag": "documented; code"
+  },
+  "patt-edit.xg-view": {
+   "ID": "S44",
+   "State": "`patt-edit.xg-view`",
+   "You see": "`EDIT XG View`",
+   "Path": "PATT, MENU, F3, MENU, F2",
+   "Set here": "as in song mode",
+   "Tag": "documented; code"
+  },
+  "patt-edit.view-filter": {
+   "ID": "S45",
+   "State": "`patt-edit.view-filter`",
+   "You see": "`EDIT ViewFilter`",
+   "Path": "PATT, MENU, F3, MENU, F3",
+   "Set here": "as in song mode",
+   "Tag": "documented; code"
+  },
+  "patt-edit.phrase-table": {
+   "ID": "S46",
+   "State": "`patt-edit.phrase-table`",
+   "You see": "`EDIT PhraseTable`",
+   "Path": "PATT, MENU, F3, MENU, F4",
+   "Set here": "`TYPE`, `PHRASE VOICE`, `SOURCE CHORD`, `LO LIMIT`, `HI LIMIT`, `CURRENT CHORD`, `FNGR`, `HI KEY`; on a preset phrase only current chord and `FNGR`",
+   "Tag": "documented; code"
+  },
+  "utility.system": {
+   "ID": "S47",
+   "State": "`utility.system`",
+   "You see": "`(UTILITY)System`",
+   "Path": "MENU, F4, MENU, F1",
+   "Set here": "`CLICK MODE`, `CLICK BEAT`, `REC COUNT` (off, 1–8), `MASTER TUNE`, `SYSTEM EXCLUSIVE INTERVAL TIME`",
+   "Tag": "documented; code"
+  },
+  "utility.midi": {
+   "ID": "S48",
+   "State": "`utility.midi`",
+   "You see": "`(UTILITY)MIDI`",
+   "Path": "MENU, F4, MENU, F2",
+   "Set here": "`MIDI SYNC`, `MIDI CONTROL` (off, in, out, in/out), `ECHO BACK`, `LOCAL ON/OFF`, `MIDI FILTER`, `PATT OUT CH`, `XG PARM OUT`",
+   "Tag": "documented; code"
+  },
+  "utility.bulk-dump": {
+   "ID": "S49",
+   "State": "`utility.bulk-dump`",
+   "You see": "`(UTILITY)Bulk Dump`, `BULK DATA`",
+   "Path": "MENU, F4, MENU, F3",
+   "Set here": "song, style or all; which number. Opens on the song or style you came from",
+   "Tag": "documented; code"
+  },
+  "utility.fingered-zone": {
+   "ID": "S50",
+   "State": "`utility.fingered-zone`",
+   "You see": "`(UTILITY)FingeredZone`, a keyboard",
+   "Path": "MENU, F4, MENU, F4",
+   "Set here": "`FINGERED`, `MIDI CHANNEL`, `LOW`, `HIGH`",
+   "Tag": "documented; code"
+  },
+  "menu.song": {
+   "ID": "S51",
+   "State": "`menu.song`",
+   "You see": "`Play Fx`, `Job`, `Edit`, `Utility`",
+   "Path": "MENU",
+   "Set here": "nothing",
+   "Tag": "documented; code"
+  },
+  "menu.pattern": {
+   "ID": "S52",
+   "State": "`menu.pattern`",
+   "You see": "the same four",
+   "Path": "PATT, MENU",
+   "Set here": "nothing",
+   "Tag": "documented; code"
+  },
+  "menu.song-playing": {
+   "ID": "S53",
+   "State": "`menu.song-playing`",
+   "You see": "the same four; only F1 works",
+   "Path": "PLAY, MENU",
+   "Set here": "nothing",
+   "Tag": "code"
+  },
+  "menu.pattern-playing": {
+   "ID": "S54",
+   "State": "`menu.pattern-playing`",
+   "You see": "the same four; only F1 works",
+   "Path": "PATT, PLAY, MENU",
+   "Set here": "nothing",
+   "Tag": "code"
+  },
+  "menu.song-voice": {
+   "ID": "S55",
+   "State": "`menu.song-voice`",
+   "You see": "`Effect Send`, `Voice Edit`, and `Drum Edit` if the track has a `Ds1` or `Ds2` voice",
+   "Path": "SONG, MENU",
+   "Set here": "nothing",
+   "Tag": "documented; code"
+  },
+  "menu.pattern-voice": {
+   "ID": "S56",
+   "State": "`menu.pattern-voice`",
+   "You see": "the same; `Drum Edit` for `Ds3`",
+   "Path": "PATT, PATT, MENU",
+   "Set here": "nothing",
+   "Tag": "documented; code"
+  },
+  "menu.song-effect": {
+   "ID": "S57",
+   "State": "`menu.song-effect`",
+   "You see": "`Reverb Edit`, `Chorus Edit`, `Vari. Edit`",
+   "Path": "SONG, SONG, MENU",
+   "Set here": "nothing",
+   "Tag": "documented; code"
+  },
+  "menu.pattern-effect": {
+   "ID": "S58",
+   "State": "`menu.pattern-effect`",
+   "You see": "`Vari. Edit` on F3, the rest dashes",
+   "Path": "PATT, PATT, PATT, MENU",
+   "Set here": "nothing",
+   "Tag": "documented; code"
+  },
+  "menu.song-fx": {
+   "ID": "S59",
+   "State": "`menu.song-fx`",
+   "You see": "`Groove`, `Drum Table`",
+   "Path": "MENU, F1, MENU",
+   "Set here": "nothing",
+   "Tag": "documented; code"
+  },
+  "menu.pattern-fx": {
+   "ID": "S60",
+   "State": "`menu.pattern-fx`",
+   "You see": "`Groove`, `Drum Table`",
+   "Path": "PATT, MENU, F1, MENU",
+   "Set here": "nothing",
+   "Tag": "documented; code"
+  },
+  "menu.utility": {
+   "ID": "S61",
+   "State": "`menu.utility`",
+   "You see": "`System`, `MIDI`, `Bulk Dump`, `Fingered Zone`",
+   "Path": "MENU, F4, MENU",
+   "Set here": "nothing",
+   "Tag": "documented; code"
+  },
+  "menu.song-edit": {
+   "ID": "S62",
+   "State": "`menu.song-edit`",
+   "You see": "`Insert`, `XG View`, `View Filter`",
+   "Path": "MENU, F3, MENU",
+   "Set here": "nothing",
+   "Tag": "documented; code"
+  },
+  "menu.pattern-edit": {
+   "ID": "S63",
+   "State": "`menu.pattern-edit`",
+   "You see": "`Insert`, `XG View`, `View Filter`, `Phrase Table`",
+   "Path": "PATT, MENU, F3, MENU",
+   "Set here": "nothing",
+   "Tag": "documented; code"
+  },
+  "menu.edit-pattern": {
+   "ID": "S64",
+   "State": "`menu.edit-pattern`",
+   "You see": "`Pattern`, `Chord`: while Pt is edited",
+   "Path": "MENU, F3, MENU",
+   "Set here": "nothing",
+   "Tag": "documented; code"
+  },
+  "menu.edit-chord": {
+   "ID": "S65",
+   "State": "`menu.edit-chord`",
+   "You see": "`Pattern`, `Chord`, `Sound`: while Cd is edited",
+   "Path": "MENU, F3, MENU",
+   "Set here": "nothing",
+   "Tag": "documented; code"
+  },
+  "menu.step-pattern": {
+   "ID": "S66",
+   "State": "`menu.step-pattern`",
+   "You see": "`Pattern`, `Chord`: in step recording of Pt",
+   "Path": "REC, PLAY, MENU",
+   "Set here": "nothing",
+   "Tag": "documented; code"
+  },
+  "menu.step-chord": {
+   "ID": "S67",
+   "State": "`menu.step-chord`",
+   "You see": "`Pattern`, `Chord`, `Sound`: in step recording of Cd",
+   "Path": "REC, PLAY, MENU",
+   "Set here": "nothing",
+   "Tag": "documented; code"
+  },
+  "menu.song-list": {
+   "ID": "S68",
+   "State": "`menu.song-list`",
+   "You see": "`Event`, `Measure`, `Track`, `Song`",
+   "Path": "MENU, F2, MENU",
+   "Set here": "nothing",
+   "Tag": "documented; code"
+  },
+  "menu.pattern-list": {
+   "ID": "S69",
+   "State": "`menu.pattern-list`",
+   "You see": "`Event`, `Phrase`, `Track`, `Pattern`",
+   "Path": "PATT, MENU, F2, MENU",
+   "Set here": "nothing",
+   "Tag": "documented; code"
+  },
+  "show.drum-keys": {
+   "ID": "S70",
+   "State": "`show.drum-keys`",
+   "You see": "which drum sits on which key",
+   "Path": "SHIFT+F1",
+   "Set here": "nothing; gone when you let go",
+   "Tag": "documented; code"
+  },
+  "show.memory": {
+   "ID": "S71",
+   "State": "`show.memory`",
+   "You see": "`USED MEMORY`, a bar from 0% to 100%",
+   "Path": "SHIFT+F2",
+   "Set here": "nothing; gone when you let go",
+   "Tag": "documented; code"
+  },
+  "msg.message": {
+   "ID": "S72",
+   "State": "`msg.message`",
+   "You see": "a box over the screen: `Completed !`, `No Data`, `Illegal Input`, `Memory Full`, `Preset Phrase`, `Preset Pattern`, `Preset Chord`, `Now Running`, `MIDI Buffer Full`, `HOST is OffLine`, `Checksum Error`, `Backup Batt.Low`, `Power Batt.Low`, `Factory Set`…",
+   "Path": "MENU, F2, MENU, F1, ENTER, ENTER",
+   "Set here": "nothing",
+   "Tag": "documented; code"
+  },
+  "msg.sending": {
+   "ID": "S73",
+   "State": "`msg.sending`",
+   "You see": "`Transmitting..`",
+   "Path": "MENU, F4, MENU, F3, ENTER, +1/YES",
+   "Set here": "nothing; keys are ignored until it is done",
+   "Tag": "documented; code"
+  },
+  "msg.bulk-mode": {
+   "ID": "S74",
+   "State": "`msg.bulk-mode`",
+   "You see": "the page you were on; any key: `Now Bulk Mode`",
+   "Path": "bulk mode on by SysEx",
+   "Set here": "nothing",
+   "Tag": "code"
+  },
+  "ask.cant-undo": {
+   "ID": "S75",
+   "State": "`ask.cant-undo`",
+   "You see": "`Can’t Undo Ok?` `(Yes/No)`",
+   "Path": "MENU, F2, MENU, F4, DOWN, ENTER, ENTER",
+   "Set here": "nothing",
+   "Tag": "documented; code"
+  },
+  "ask.are-you-sure": {
+   "ID": "S76",
+   "State": "`ask.are-you-sure`",
+   "You see": "`Are You Sure?` `(Yes/No)`",
+   "Path": "MENU, F4, MENU, F3, ENTER",
+   "Set here": "nothing",
+   "Tag": "documented; code"
+  },
+  "song-job.00-undo": {
+   "ID": "S78",
+   "State": "`song-job.00-undo`",
+   "You see": "`Undo/Redo`",
+   "Path": "MENU, F2, MENU, F1, UP, ENTER",
+   "Set here": "nothing; shows the name of the last operation",
+   "Writes over": "–",
+   "Undo": "runs back and forth",
+   "Tag": "documented; code"
+  },
+  "song-job.01-quantize": {
+   "ID": "S80",
+   "State": "`song-job.01-quantize`",
+   "You see": "`Quantize`",
+   "Path": "MENU, F2, MENU, F1, ENTER",
+   "Set here": "`TR`, `M`, `Quantize`, `Strength`, `Swing Rate`, `Gate Time`",
+   "Writes over": "–",
+   "Undo": "yes",
+   "Tag": "documented; code"
+  },
+  "song-job.02-modify-velocity": {
+   "ID": "S82",
+   "State": "`song-job.02-modify-velocity`",
+   "You see": "`Modify Velocity`",
+   "Path": "MENU, F2, MENU, F1, DOWN, ENTER",
+   "Set here": "`TR`, `M`, `SetAll`, `Rate`, `Offset`",
+   "Writes over": "–",
+   "Undo": "yes",
+   "Tag": "documented; code"
+  },
+  "song-job.03-modify-gate-time": {
+   "ID": "S84",
+   "State": "`song-job.03-modify-gate-time`",
+   "You see": "`Modify GateTime`",
+   "Path": "MENU, F2, MENU, F1, DOWN x2, ENTER",
+   "Set here": "`TR`, `M`, `SetAll`, `Rate`, `Offset`",
+   "Writes over": "–",
+   "Undo": "yes",
+   "Tag": "documented; code"
+  },
+  "song-job.04-crescendo": {
+   "ID": "S86",
+   "State": "`song-job.04-crescendo`",
+   "You see": "`Crescendo`",
+   "Path": "MENU, F2, MENU, F1, DOWN x3, ENTER",
+   "Set here": "`TR`, `M`, `Range`",
+   "Writes over": "–",
+   "Undo": "yes",
+   "Tag": "documented; code"
+  },
+  "song-job.05-transpose": {
+   "ID": "S88",
+   "State": "`song-job.05-transpose`",
+   "You see": "`Transpose`",
+   "Path": "MENU, F2, MENU, F1, DOWN x4, ENTER",
+   "Set here": "`TR`, `M`, `Note`, `Transpose`",
+   "Writes over": "–",
+   "Undo": "yes",
+   "Tag": "documented; code"
+  },
+  "song-job.06-shift-clock": {
+   "ID": "S90",
+   "State": "`song-job.06-shift-clock`",
+   "You see": "`Shift Clock`",
+   "Path": "MENU, F2, MENU, F1, DOWN x5, ENTER",
+   "Set here": "`TR`, `M`, `Clock`",
+   "Writes over": "–",
+   "Undo": "yes",
+   "Tag": "documented; code"
+  },
+  "song-job.07-chord-sort": {
+   "ID": "S92",
+   "State": "`song-job.07-chord-sort`",
+   "You see": "`Chord Sort`",
+   "Path": "MENU, F2, MENU, F1, DOWN x6, ENTER",
+   "Set here": "`TR`, `M`, `Type`",
+   "Writes over": "–",
+   "Undo": "yes",
+   "Tag": "documented; code"
+  },
+  "song-job.08-chord-separate": {
+   "ID": "S94",
+   "State": "`song-job.08-chord-separate`",
+   "You see": "`Chord Separate`",
+   "Path": "MENU, F2, MENU, F1, DOWN x7, ENTER",
+   "Set here": "`TR`, `M`, `Clock`",
+   "Writes over": "–",
+   "Undo": "yes",
+   "Tag": "documented; code"
+  },
+  "song-job.09-copy-event": {
+   "ID": "S96",
+   "State": "`song-job.09-copy-event`",
+   "You see": "`Copy Event`",
+   "Path": "MENU, F2, MENU, F1, DOWN x8, ENTER",
+   "Set here": "source `TR` and `M`, number of times, destination `TR` and `M`, `Transpose`",
+   "Writes over": "the destination measures",
+   "Undo": "yes",
+   "Tag": "documented; code"
+  },
+  "song-job.10-erase-event": {
+   "ID": "S98",
+   "State": "`song-job.10-erase-event`",
+   "You see": "`Erase Event`",
+   "Path": "MENU, F2, MENU, F1, DOWN x9, ENTER",
+   "Set here": "`TR`, `M`",
+   "Writes over": "the measures stay, empty",
+   "Undo": "yes",
+   "Tag": "documented; code"
+  },
+  "song-job.11-extract-event": {
+   "ID": "S100",
+   "State": "`song-job.11-extract-event`",
+   "You see": "`Extract Event`",
+   "Path": "MENU, F2, MENU, F1, DOWN x10, ENTER",
+   "Set here": "source `TR` and `M`, kind of event, destination `TR` or off",
+   "Writes over": "the events leave the source; destination off: they are thrown away",
+   "Undo": "yes",
+   "Tag": "documented; code"
+  },
+  "song-job.12-create-continuous": {
+   "ID": "S102",
+   "State": "`song-job.12-create-continuous`",
+   "You see": "`CreateContinuous Data`",
+   "Path": "MENU, F2, MENU, F1, DOWN x11, ENTER",
+   "Set here": "`TR`, `M`, kind of event, `Data`, `Clock`, `Curve`, number of times",
+   "Writes over": "–",
+   "Undo": "yes",
+   "Tag": "documented; code"
+  },
+  "song-job.13-thin-out": {
+   "ID": "S104",
+   "State": "`song-job.13-thin-out`",
+   "You see": "`Thin Out`",
+   "Path": "MENU, F2, MENU, F1, DOWN x12, ENTER",
+   "Set here": "`TR`, `M`, kind of event",
+   "Writes over": "–",
+   "Undo": "yes",
+   "Tag": "documented; code"
+  },
+  "song-job.14-time-stretch": {
+   "ID": "S106",
+   "State": "`song-job.14-time-stretch`",
+   "You see": "`Time Stretch`",
+   "Path": "MENU, F2, MENU, F1, DOWN x13, ENTER",
+   "Set here": "`TR`, `M`, `Time`",
+   "Writes over": "–",
+   "Undo": "yes",
+   "Tag": "documented; code"
+  },
+  "song-job.15-create-measure": {
+   "ID": "S108",
+   "State": "`song-job.15-create-measure`",
+   "You see": "`Create Measure`",
+   "Path": "MENU, F2, MENU, F2, ENTER",
+   "Set here": "where, how many, time signature",
+   "Writes over": "nothing; later measures move on",
+   "Undo": "yes",
+   "Tag": "documented; code"
+  },
+  "song-job.16-delete-measure": {
+   "ID": "S110",
+   "State": "`song-job.16-delete-measure`",
+   "You see": "`Delete Measure`",
+   "Path": "MENU, F2, MENU, F2, DOWN, ENTER",
+   "Set here": "`M`",
+   "Writes over": "the measures **in all tracks**; later ones move up",
+   "Undo": "yes",
+   "Tag": "documented; code"
+  },
+  "song-job.17-copy-track": {
+   "ID": "S112",
+   "State": "`song-job.17-copy-track`",
+   "You see": "`Copy Track`",
+   "Path": "MENU, F2, MENU, F3, ENTER",
+   "Set here": "two `TR`; tick `Event`, `Play Effect`, `Voice`",
+   "Writes over": "the destination track",
+   "Undo": "yes",
+   "Tag": "documented; code"
+  },
+  "song-job.18-mix-track": {
+   "ID": "S114",
+   "State": "`song-job.18-mix-track`",
+   "You see": "`Mix Track`",
+   "Path": "MENU, F2, MENU, F3, DOWN, ENTER",
+   "Set here": "two source `TR`, destination `TR`",
+   "Writes over": "the destination track",
+   "Undo": "yes",
+   "Tag": "documented; code"
+  },
+  "song-job.19-clear-track": {
+   "ID": "S116",
+   "State": "`song-job.19-clear-track`",
+   "You see": "`Clear Track`",
+   "Path": "MENU, F2, MENU, F3, DOWN x2, ENTER",
+   "Set here": "`TR` (1–16, Pt, Cd, Tm, `Al`); tick `Event`, `Play Effect`, `Voice`",
+   "Writes over": "what is ticked",
+   "Undo": "yes",
+   "Tag": "documented; code"
+  },
+  "song-job.20-expand-backing": {
+   "ID": "S118",
+   "State": "`song-job.20-expand-backing`",
+   "You see": "`Expand Backing`",
+   "Path": "MENU, F2, MENU, F3, DOWN x3, ENTER",
+   "Set here": "nothing; writes Pt and Cd out as notes",
+   "Writes over": "**tracks 9–16**; `Ds2` if the pattern uses `Ds3`",
+   "Undo": "yes",
+   "Tag": "documented; code"
+  },
+  "song-job.21-normalize": {
+   "ID": "S120",
+   "State": "`song-job.21-normalize`",
+   "You see": "`Normalize`",
+   "Path": "MENU, F2, MENU, F3, DOWN x4, ENTER",
+   "Set here": "`TR`; writes the play effects into the notes",
+   "Writes over": "the play-effect settings go back to their start values",
+   "Undo": "yes",
+   "Tag": "documented; code"
+  },
+  "song-job.22-copy-song": {
+   "ID": "S122",
+   "State": "`song-job.22-copy-song`",
+   "You see": "`Copy Song`",
+   "Path": "MENU, F2, MENU, F4, ENTER",
+   "Set here": "source and destination song",
+   "Writes over": "the destination song",
+   "Undo": "yes",
+   "Tag": "documented; code"
+  },
+  "song-job.23-clear-song": {
+   "ID": "S124",
+   "State": "`song-job.23-clear-song`",
+   "You see": "`Clear Song`",
+   "Path": "MENU, F2, MENU, F4, DOWN, ENTER",
+   "Set here": "song 01–20 or `Al`",
+   "Writes over": "the song; `Al`: **all 20**",
+   "Undo": "one song: yes; `Al`: **no**",
+   "Tag": "documented; code"
+  },
+  "song-job.24-song-name": {
+   "ID": "S126",
+   "State": "`song-job.24-song-name`",
+   "You see": "`Song Name`",
+   "Path": "MENU, F2, MENU, F4, DOWN x2, ENTER",
+   "Set here": "8 characters: cursor, then ENTER types; F1 moves on, F4 deletes",
+   "Writes over": "the name, at once: EXIT keeps it",
+   "Undo": "**no**",
+   "Tag": "documented; code"
+  },
+  "patt-job.00-undo": {
+   "ID": "S128",
+   "State": "`patt-job.00-undo`",
+   "You see": "`Undo/Redo`",
+   "Path": "PATT, MENU, F2, MENU, F1, UP, ENTER",
+   "Set here": "nothing; shows the name of the last operation",
+   "Writes over": "–",
+   "Undo": "runs back and forth",
+   "Tag": "documented; code"
+  },
+  "patt-job.01-quantize": {
+   "ID": "S130",
+   "State": "`patt-job.01-quantize`",
+   "You see": "`Quantize`",
+   "Path": "PATT, MENU, F2, MENU, F1, ENTER",
+   "Set here": "`TR`, `M`, `Quantize`, `Strength`, `Swing Rate`, `Gate Time`",
+   "Writes over": "–",
+   "Undo": "yes",
+   "Tag": "documented; code"
+  },
+  "patt-job.02-modify-velocity": {
+   "ID": "S132",
+   "State": "`patt-job.02-modify-velocity`",
+   "You see": "`Modify Velocity`",
+   "Path": "PATT, MENU, F2, MENU, F1, DOWN, ENTER",
+   "Set here": "`TR`, `M`, `SetAll`, `Rate`, `Offset`",
+   "Writes over": "–",
+   "Undo": "yes",
+   "Tag": "documented; code"
+  },
+  "patt-job.03-modify-gate-time": {
+   "ID": "S134",
+   "State": "`patt-job.03-modify-gate-time`",
+   "You see": "`Modify GateTime`",
+   "Path": "PATT, MENU, F2, MENU, F1, DOWN x2, ENTER",
+   "Set here": "`TR`, `M`, `SetAll`, `Rate`, `Offset`",
+   "Writes over": "–",
+   "Undo": "yes",
+   "Tag": "documented; code"
+  },
+  "patt-job.04-crescendo": {
+   "ID": "S136",
+   "State": "`patt-job.04-crescendo`",
+   "You see": "`Crescendo`",
+   "Path": "PATT, MENU, F2, MENU, F1, DOWN x3, ENTER",
+   "Set here": "`TR`, `M`, `Range`",
+   "Writes over": "–",
+   "Undo": "yes",
+   "Tag": "documented; code"
+  },
+  "patt-job.05-transpose": {
+   "ID": "S138",
+   "State": "`patt-job.05-transpose`",
+   "You see": "`Transpose`",
+   "Path": "PATT, MENU, F2, MENU, F1, DOWN x4, ENTER",
+   "Set here": "`TR`, `M`, `Note`, `Transpose`",
+   "Writes over": "–",
+   "Undo": "yes",
+   "Tag": "documented; code"
+  },
+  "patt-job.06-shift-clock": {
+   "ID": "S140",
+   "State": "`patt-job.06-shift-clock`",
+   "You see": "`Shift Clock`",
+   "Path": "PATT, MENU, F2, MENU, F1, DOWN x5, ENTER",
+   "Set here": "`TR`, `M`, `Clock`",
+   "Writes over": "–",
+   "Undo": "yes",
+   "Tag": "documented; code"
+  },
+  "patt-job.07-chord-sort": {
+   "ID": "S142",
+   "State": "`patt-job.07-chord-sort`",
+   "You see": "`Chord Sort`",
+   "Path": "PATT, MENU, F2, MENU, F1, DOWN x6, ENTER",
+   "Set here": "`TR`, `M`, `Type`",
+   "Writes over": "–",
+   "Undo": "yes",
+   "Tag": "documented; code"
+  },
+  "patt-job.08-chord-separate": {
+   "ID": "S144",
+   "State": "`patt-job.08-chord-separate`",
+   "You see": "`Chord Separate`",
+   "Path": "PATT, MENU, F2, MENU, F1, DOWN x7, ENTER",
+   "Set here": "`TR`, `M`, `Clock`",
+   "Writes over": "–",
+   "Undo": "yes",
+   "Tag": "documented; code"
+  },
+  "patt-job.09-copy-event": {
+   "ID": "S146",
+   "State": "`patt-job.09-copy-event`",
+   "You see": "`Copy Event`",
+   "Path": "PATT, MENU, F2, MENU, F1, DOWN x8, ENTER",
+   "Set here": "source `TR` and `M`, number of times, destination `TR` and `M`, `Transpose`",
+   "Writes over": "the destination measures",
+   "Undo": "yes",
+   "Tag": "documented; code"
+  },
+  "patt-job.10-erase-event": {
+   "ID": "S148",
+   "State": "`patt-job.10-erase-event`",
+   "You see": "`Erase Event`",
+   "Path": "PATT, MENU, F2, MENU, F1, DOWN x9, ENTER",
+   "Set here": "`TR`, `M`",
+   "Writes over": "the measures stay, empty",
+   "Undo": "yes",
+   "Tag": "documented; code"
+  },
+  "patt-job.11-extract-event": {
+   "ID": "S150",
+   "State": "`patt-job.11-extract-event`",
+   "You see": "`Extract Event`",
+   "Path": "PATT, MENU, F2, MENU, F1, DOWN x10, ENTER",
+   "Set here": "source `TR` and `M`, kind of event, destination `TR` or off",
+   "Writes over": "the events leave the source; destination off: they are thrown away",
+   "Undo": "yes",
+   "Tag": "documented; code"
+  },
+  "patt-job.12-create-continuous": {
+   "ID": "S152",
+   "State": "`patt-job.12-create-continuous`",
+   "You see": "`CreateContinuous Data`",
+   "Path": "PATT, MENU, F2, MENU, F1, DOWN x11, ENTER",
+   "Set here": "`TR`, `M`, kind of event, `Data`, `Clock`, `Curve`, number of times",
+   "Writes over": "–",
+   "Undo": "yes",
+   "Tag": "documented; code"
+  },
+  "patt-job.13-thin-out": {
+   "ID": "S154",
+   "State": "`patt-job.13-thin-out`",
+   "You see": "`Thin Out`",
+   "Path": "PATT, MENU, F2, MENU, F1, DOWN x12, ENTER",
+   "Set here": "`TR`, `M`, kind of event",
+   "Writes over": "–",
+   "Undo": "yes",
+   "Tag": "documented; code"
+  },
+  "patt-job.14-time-stretch": {
+   "ID": "S156",
+   "State": "`patt-job.14-time-stretch`",
+   "You see": "`Time Stretch`",
+   "Path": "PATT, MENU, F2, MENU, F1, DOWN x13, ENTER",
+   "Set here": "`TR`, `M`, `Time`",
+   "Writes over": "lengthened: what is past the end of the pattern is cut off",
+   "Undo": "yes",
+   "Tag": "documented; code"
+  },
+  "patt-job.15-copy-phrase": {
+   "ID": "S158",
+   "State": "`patt-job.15-copy-phrase`",
+   "You see": "`Copy Phrase`",
+   "Path": "PATT, MENU, F2, MENU, F2, ENTER",
+   "Set here": "source phrase (preset or user), destination `TR`",
+   "Writes over": "the destination track; a phrase longer than the pattern is cut",
+   "Undo": "yes",
+   "Tag": "documented; code"
+  },
+  "patt-job.16-get-phrase": {
+   "ID": "S160",
+   "State": "`patt-job.16-get-phrase`",
+   "You see": "`Get Phrase`",
+   "Path": "PATT, MENU, F2, MENU, F2, DOWN, ENTER",
+   "Set here": "source song, `TR`, `M`; destination `TR`",
+   "Writes over": "the destination track",
+   "Undo": "yes",
+   "Tag": "documented; code"
+  },
+  "patt-job.17-put-phrase": {
+   "ID": "S162",
+   "State": "`patt-job.17-put-phrase`",
+   "You see": "`Put Phrase`",
+   "Path": "PATT, MENU, F2, MENU, F2, DOWN x2, ENTER",
+   "Set here": "source `TR`; destination song, `TR`, `M`",
+   "Writes over": "**the song’s** data at the destination",
+   "Undo": "yes",
+   "Tag": "documented; code"
+  },
+  "patt-job.18-copy-track": {
+   "ID": "S164",
+   "State": "`patt-job.18-copy-track`",
+   "You see": "`Copy Track`",
+   "Path": "PATT, MENU, F2, MENU, F3, ENTER",
+   "Set here": "style, section, `TR`, twice; the same three tick boxes",
+   "Writes over": "the destination track",
+   "Undo": "yes",
+   "Tag": "documented; code"
+  },
+  "patt-job.19-mix-track": {
+   "ID": "S166",
+   "State": "`patt-job.19-mix-track`",
+   "You see": "`Mix Track`",
+   "Path": "PATT, MENU, F2, MENU, F3, DOWN, ENTER",
+   "Set here": "two source `TR`, destination `TR`",
+   "Writes over": "the destination track",
+   "Undo": "yes",
+   "Tag": "documented; code"
+  },
+  "patt-job.20-clear-track": {
+   "ID": "S168",
+   "State": "`patt-job.20-clear-track`",
+   "You see": "`Clear Track`",
+   "Path": "PATT, MENU, F2, MENU, F3, DOWN x2, ENTER",
+   "Set here": "`Section`, `TR`; tick `Event & Patch`, `Play Effect`, `Voice`",
+   "Writes over": "what is ticked",
+   "Undo": "yes",
+   "Tag": "documented; code"
+  },
+  "patt-job.21-copy-pattern": {
+   "ID": "S170",
+   "State": "`patt-job.21-copy-pattern`",
+   "You see": "`Copy Pattern`",
+   "Path": "PATT, MENU, F2, MENU, F4, ENTER",
+   "Set here": "style and section, twice",
+   "Writes over": "the destination section or style",
+   "Undo": "yes",
+   "Tag": "documented; code"
+  },
+  "patt-job.22-clear-pattern": {
+   "ID": "S172",
+   "State": "`patt-job.22-clear-pattern`",
+   "You see": "`Clear Pattern`",
+   "Path": "PATT, MENU, F2, MENU, F4, DOWN, ENTER",
+   "Set here": "style U01–U64 or `All`, section or `All`",
+   "Writes over": "the sections; style `All`: **all 64**",
+   "Undo": "some: yes; style `All`: **no**",
+   "Tag": "documented; code"
+  },
+  "patt-job.23-style-name": {
+   "ID": "S174",
+   "State": "`patt-job.23-style-name`",
+   "You see": "`Style Name`",
+   "Path": "PATT, MENU, F2, MENU, F4, DOWN x2, ENTER",
+   "Set here": "as `Song Name`",
+   "Writes over": "the name, at once; on a preset style it is lost with the next style",
+   "Undo": "**no**",
+   "Tag": "documented; code"
+  },
+  "song-list.00-undo": {
+   "ID": "S77",
+   "State": "`song-list.00-undo`",
+   "You see": "`00 Undo/Redo` highlighted",
+   "Path": "MENU, F2, MENU, F1, UP",
+   "Set here": "nothing; ENTER opens it",
+   "Tag": "documented; code"
+  },
+  "song-list.01-quantize": {
+   "ID": "S79",
+   "State": "`song-list.01-quantize`",
+   "You see": "`01 Quantize` highlighted",
+   "Path": "MENU, F2, MENU, F1",
+   "Set here": "nothing; ENTER opens it",
+   "Tag": "documented; code"
+  },
+  "song-list.02-modify-velocity": {
+   "ID": "S81",
+   "State": "`song-list.02-modify-velocity`",
+   "You see": "`02 Modify Velocity` highlighted",
+   "Path": "MENU, F2, MENU, F1, DOWN",
+   "Set here": "nothing; ENTER opens it",
+   "Tag": "documented; code"
+  },
+  "song-list.03-modify-gate-time": {
+   "ID": "S83",
+   "State": "`song-list.03-modify-gate-time`",
+   "You see": "`03 Modify Gate Time` highlighted",
+   "Path": "MENU, F2, MENU, F1, DOWN x2",
+   "Set here": "nothing; ENTER opens it",
+   "Tag": "documented; code"
+  },
+  "song-list.04-crescendo": {
+   "ID": "S85",
+   "State": "`song-list.04-crescendo`",
+   "You see": "`04 Crescendo` highlighted",
+   "Path": "MENU, F2, MENU, F1, DOWN x3",
+   "Set here": "nothing; ENTER opens it",
+   "Tag": "documented; code"
+  },
+  "song-list.05-transpose": {
+   "ID": "S87",
+   "State": "`song-list.05-transpose`",
+   "You see": "`05 Transpose` highlighted",
+   "Path": "MENU, F2, MENU, F1, DOWN x4",
+   "Set here": "nothing; ENTER opens it",
+   "Tag": "documented; code"
+  },
+  "song-list.06-shift-clock": {
+   "ID": "S89",
+   "State": "`song-list.06-shift-clock`",
+   "You see": "`06 Shift Clock` highlighted",
+   "Path": "MENU, F2, MENU, F1, DOWN x5",
+   "Set here": "nothing; ENTER opens it",
+   "Tag": "documented; code"
+  },
+  "song-list.07-chord-sort": {
+   "ID": "S91",
+   "State": "`song-list.07-chord-sort`",
+   "You see": "`07 Chord Sort` highlighted",
+   "Path": "MENU, F2, MENU, F1, DOWN x6",
+   "Set here": "nothing; ENTER opens it",
+   "Tag": "documented; code"
+  },
+  "song-list.08-chord-separate": {
+   "ID": "S93",
+   "State": "`song-list.08-chord-separate`",
+   "You see": "`08 Chord Separate` highlighted",
+   "Path": "MENU, F2, MENU, F1, DOWN x7",
+   "Set here": "nothing; ENTER opens it",
+   "Tag": "documented; code"
+  },
+  "song-list.09-copy-event": {
+   "ID": "S95",
+   "State": "`song-list.09-copy-event`",
+   "You see": "`09 Copy Event` highlighted",
+   "Path": "MENU, F2, MENU, F1, DOWN x8",
+   "Set here": "nothing; ENTER opens it",
+   "Tag": "documented; code"
+  },
+  "song-list.10-erase-event": {
+   "ID": "S97",
+   "State": "`song-list.10-erase-event`",
+   "You see": "`10 Erase Event` highlighted",
+   "Path": "MENU, F2, MENU, F1, DOWN x9",
+   "Set here": "nothing; ENTER opens it",
+   "Tag": "documented; code"
+  },
+  "song-list.11-extract-event": {
+   "ID": "S99",
+   "State": "`song-list.11-extract-event`",
+   "You see": "`11 Extract Event` highlighted",
+   "Path": "MENU, F2, MENU, F1, DOWN x10",
+   "Set here": "nothing; ENTER opens it",
+   "Tag": "documented; code"
+  },
+  "song-list.12-create-continuous": {
+   "ID": "S101",
+   "State": "`song-list.12-create-continuous`",
+   "You see": "`12 CreateContinuous Data` highlighted",
+   "Path": "MENU, F2, MENU, F1, DOWN x11",
+   "Set here": "nothing; ENTER opens it",
+   "Tag": "documented; code"
+  },
+  "song-list.13-thin-out": {
+   "ID": "S103",
+   "State": "`song-list.13-thin-out`",
+   "You see": "`13 Thin Out` highlighted",
+   "Path": "MENU, F2, MENU, F1, DOWN x12",
+   "Set here": "nothing; ENTER opens it",
+   "Tag": "documented; code"
+  },
+  "song-list.14-time-stretch": {
+   "ID": "S105",
+   "State": "`song-list.14-time-stretch`",
+   "You see": "`14 Time Stretch` highlighted",
+   "Path": "MENU, F2, MENU, F1, DOWN x13",
+   "Set here": "nothing; ENTER opens it",
+   "Tag": "documented; code"
+  },
+  "song-list.15-create-measure": {
+   "ID": "S107",
+   "State": "`song-list.15-create-measure`",
+   "You see": "`15 Create Measure` highlighted",
+   "Path": "MENU, F2, MENU, F2",
+   "Set here": "nothing; ENTER opens it",
+   "Tag": "documented; code"
+  },
+  "song-list.16-delete-measure": {
+   "ID": "S109",
+   "State": "`song-list.16-delete-measure`",
+   "You see": "`16 Delete Measure` highlighted",
+   "Path": "MENU, F2, MENU, F2, DOWN",
+   "Set here": "nothing; ENTER opens it",
+   "Tag": "documented; code"
+  },
+  "song-list.17-copy-track": {
+   "ID": "S111",
+   "State": "`song-list.17-copy-track`",
+   "You see": "`17 Copy Track` highlighted",
+   "Path": "MENU, F2, MENU, F3",
+   "Set here": "nothing; ENTER opens it",
+   "Tag": "documented; code"
+  },
+  "song-list.18-mix-track": {
+   "ID": "S113",
+   "State": "`song-list.18-mix-track`",
+   "You see": "`18 Mix Track` highlighted",
+   "Path": "MENU, F2, MENU, F3, DOWN",
+   "Set here": "nothing; ENTER opens it",
+   "Tag": "documented; code"
+  },
+  "song-list.19-clear-track": {
+   "ID": "S115",
+   "State": "`song-list.19-clear-track`",
+   "You see": "`19 Clear Track` highlighted",
+   "Path": "MENU, F2, MENU, F3, DOWN x2",
+   "Set here": "nothing; ENTER opens it",
+   "Tag": "documented; code"
+  },
+  "song-list.20-expand-backing": {
+   "ID": "S117",
+   "State": "`song-list.20-expand-backing`",
+   "You see": "`20 Expand Backing` highlighted",
+   "Path": "MENU, F2, MENU, F3, DOWN x3",
+   "Set here": "nothing; ENTER opens it",
+   "Tag": "documented; code"
+  },
+  "song-list.21-normalize": {
+   "ID": "S119",
+   "State": "`song-list.21-normalize`",
+   "You see": "`21 Normalize` highlighted",
+   "Path": "MENU, F2, MENU, F3, DOWN x4",
+   "Set here": "nothing; ENTER opens it",
+   "Tag": "documented; code"
+  },
+  "song-list.22-copy-song": {
+   "ID": "S121",
+   "State": "`song-list.22-copy-song`",
+   "You see": "`22 Copy Song` highlighted",
+   "Path": "MENU, F2, MENU, F4",
+   "Set here": "nothing; ENTER opens it",
+   "Tag": "documented; code"
+  },
+  "song-list.23-clear-song": {
+   "ID": "S123",
+   "State": "`song-list.23-clear-song`",
+   "You see": "`23 Clear Song` highlighted",
+   "Path": "MENU, F2, MENU, F4, DOWN",
+   "Set here": "nothing; ENTER opens it",
+   "Tag": "documented; code"
+  },
+  "song-list.24-song-name": {
+   "ID": "S125",
+   "State": "`song-list.24-song-name`",
+   "You see": "`24 Song Name` highlighted",
+   "Path": "MENU, F2, MENU, F4, DOWN x2",
+   "Set here": "nothing; ENTER opens it",
+   "Tag": "documented; code"
+  },
+  "patt-list.00-undo": {
+   "ID": "S127",
+   "State": "`patt-list.00-undo`",
+   "You see": "`00 Undo/Redo` highlighted",
+   "Path": "PATT, MENU, F2, MENU, F1, UP",
+   "Set here": "nothing; ENTER opens it",
+   "Tag": "documented; code"
+  },
+  "patt-list.01-quantize": {
+   "ID": "S129",
+   "State": "`patt-list.01-quantize`",
+   "You see": "`01 Quantize` highlighted",
+   "Path": "PATT, MENU, F2, MENU, F1",
+   "Set here": "nothing; ENTER opens it",
+   "Tag": "documented; code"
+  },
+  "patt-list.02-modify-velocity": {
+   "ID": "S131",
+   "State": "`patt-list.02-modify-velocity`",
+   "You see": "`02 Modify Velocity` highlighted",
+   "Path": "PATT, MENU, F2, MENU, F1, DOWN",
+   "Set here": "nothing; ENTER opens it",
+   "Tag": "documented; code"
+  },
+  "patt-list.03-modify-gate-time": {
+   "ID": "S133",
+   "State": "`patt-list.03-modify-gate-time`",
+   "You see": "`03 Modify Gate Time` highlighted",
+   "Path": "PATT, MENU, F2, MENU, F1, DOWN x2",
+   "Set here": "nothing; ENTER opens it",
+   "Tag": "documented; code"
+  },
+  "patt-list.04-crescendo": {
+   "ID": "S135",
+   "State": "`patt-list.04-crescendo`",
+   "You see": "`04 Crescendo` highlighted",
+   "Path": "PATT, MENU, F2, MENU, F1, DOWN x3",
+   "Set here": "nothing; ENTER opens it",
+   "Tag": "documented; code"
+  },
+  "patt-list.05-transpose": {
+   "ID": "S137",
+   "State": "`patt-list.05-transpose`",
+   "You see": "`05 Transpose` highlighted",
+   "Path": "PATT, MENU, F2, MENU, F1, DOWN x4",
+   "Set here": "nothing; ENTER opens it",
+   "Tag": "documented; code"
+  },
+  "patt-list.06-shift-clock": {
+   "ID": "S139",
+   "State": "`patt-list.06-shift-clock`",
+   "You see": "`06 Shift Clock` highlighted",
+   "Path": "PATT, MENU, F2, MENU, F1, DOWN x5",
+   "Set here": "nothing; ENTER opens it",
+   "Tag": "documented; code"
+  },
+  "patt-list.07-chord-sort": {
+   "ID": "S141",
+   "State": "`patt-list.07-chord-sort`",
+   "You see": "`07 Chord Sort` highlighted",
+   "Path": "PATT, MENU, F2, MENU, F1, DOWN x6",
+   "Set here": "nothing; ENTER opens it",
+   "Tag": "documented; code"
+  },
+  "patt-list.08-chord-separate": {
+   "ID": "S143",
+   "State": "`patt-list.08-chord-separate`",
+   "You see": "`08 Chord Separate` highlighted",
+   "Path": "PATT, MENU, F2, MENU, F1, DOWN x7",
+   "Set here": "nothing; ENTER opens it",
+   "Tag": "documented; code"
+  },
+  "patt-list.09-copy-event": {
+   "ID": "S145",
+   "State": "`patt-list.09-copy-event`",
+   "You see": "`09 Copy Event` highlighted",
+   "Path": "PATT, MENU, F2, MENU, F1, DOWN x8",
+   "Set here": "nothing; ENTER opens it",
+   "Tag": "documented; code"
+  },
+  "patt-list.10-erase-event": {
+   "ID": "S147",
+   "State": "`patt-list.10-erase-event`",
+   "You see": "`10 Erase Event` highlighted",
+   "Path": "PATT, MENU, F2, MENU, F1, DOWN x9",
+   "Set here": "nothing; ENTER opens it",
+   "Tag": "documented; code"
+  },
+  "patt-list.11-extract-event": {
+   "ID": "S149",
+   "State": "`patt-list.11-extract-event`",
+   "You see": "`11 Extract Event` highlighted",
+   "Path": "PATT, MENU, F2, MENU, F1, DOWN x10",
+   "Set here": "nothing; ENTER opens it",
+   "Tag": "documented; code"
+  },
+  "patt-list.12-create-continuous": {
+   "ID": "S151",
+   "State": "`patt-list.12-create-continuous`",
+   "You see": "`12 CreateContinuous Data` highlighted",
+   "Path": "PATT, MENU, F2, MENU, F1, DOWN x11",
+   "Set here": "nothing; ENTER opens it",
+   "Tag": "documented; code"
+  },
+  "patt-list.13-thin-out": {
+   "ID": "S153",
+   "State": "`patt-list.13-thin-out`",
+   "You see": "`13 Thin Out` highlighted",
+   "Path": "PATT, MENU, F2, MENU, F1, DOWN x12",
+   "Set here": "nothing; ENTER opens it",
+   "Tag": "documented; code"
+  },
+  "patt-list.14-time-stretch": {
+   "ID": "S155",
+   "State": "`patt-list.14-time-stretch`",
+   "You see": "`14 Time Stretch` highlighted",
+   "Path": "PATT, MENU, F2, MENU, F1, DOWN x13",
+   "Set here": "nothing; ENTER opens it",
+   "Tag": "documented; code"
+  },
+  "patt-list.15-copy-phrase": {
+   "ID": "S157",
+   "State": "`patt-list.15-copy-phrase`",
+   "You see": "`15 Copy Phrase` highlighted",
+   "Path": "PATT, MENU, F2, MENU, F2",
+   "Set here": "nothing; ENTER opens it",
+   "Tag": "documented; code"
+  },
+  "patt-list.16-get-phrase": {
+   "ID": "S159",
+   "State": "`patt-list.16-get-phrase`",
+   "You see": "`16 Get Phrase` highlighted",
+   "Path": "PATT, MENU, F2, MENU, F2, DOWN",
+   "Set here": "nothing; ENTER opens it",
+   "Tag": "documented; code"
+  },
+  "patt-list.17-put-phrase": {
+   "ID": "S161",
+   "State": "`patt-list.17-put-phrase`",
+   "You see": "`17 Put Phrase` highlighted",
+   "Path": "PATT, MENU, F2, MENU, F2, DOWN x2",
+   "Set here": "nothing; ENTER opens it",
+   "Tag": "documented; code"
+  },
+  "patt-list.18-copy-track": {
+   "ID": "S163",
+   "State": "`patt-list.18-copy-track`",
+   "You see": "`18 Copy Track` highlighted",
+   "Path": "PATT, MENU, F2, MENU, F3",
+   "Set here": "nothing; ENTER opens it",
+   "Tag": "documented; code"
+  },
+  "patt-list.19-mix-track": {
+   "ID": "S165",
+   "State": "`patt-list.19-mix-track`",
+   "You see": "`19 Mix Track` highlighted",
+   "Path": "PATT, MENU, F2, MENU, F3, DOWN",
+   "Set here": "nothing; ENTER opens it",
+   "Tag": "documented; code"
+  },
+  "patt-list.20-clear-track": {
+   "ID": "S167",
+   "State": "`patt-list.20-clear-track`",
+   "You see": "`20 Clear Track` highlighted",
+   "Path": "PATT, MENU, F2, MENU, F3, DOWN x2",
+   "Set here": "nothing; ENTER opens it",
+   "Tag": "documented; code"
+  },
+  "patt-list.21-copy-pattern": {
+   "ID": "S169",
+   "State": "`patt-list.21-copy-pattern`",
+   "You see": "`21 Copy Pattern` highlighted",
+   "Path": "PATT, MENU, F2, MENU, F4",
+   "Set here": "nothing; ENTER opens it",
+   "Tag": "documented; code"
+  },
+  "patt-list.22-clear-pattern": {
+   "ID": "S171",
+   "State": "`patt-list.22-clear-pattern`",
+   "You see": "`22 Clear Pattern` highlighted",
+   "Path": "PATT, MENU, F2, MENU, F4, DOWN",
+   "Set here": "nothing; ENTER opens it",
+   "Tag": "documented; code"
+  },
+  "patt-list.23-style-name": {
+   "ID": "S173",
+   "State": "`patt-list.23-style-name`",
+   "You see": "`23 Style Name` highlighted",
+   "Path": "PATT, MENU, F2, MENU, F4, DOWN x2",
+   "Set here": "nothing; ENTER opens it",
+   "Tag": "documented; code"
+  },
+  "test.main": {
+   "ID": "S175",
+   "State": "`test.main`",
+   "You see": "`**QY70 TEST**`; `[F1]:AUTO`, `[F2]:MANUAL`, `[F3]:Factory Set`, `[F4]:Exit`",
+   "Path": "power-on: SONG+PATT+FWD",
+   "Set here": "nothing",
+   "Tag": "code; reported (the keys)"
+  },
+  "test.auto": {
+   "ID": "S176",
+   "State": "`test.auto`",
+   "You see": "`**QY70 TEST** AUTO`; the 14 tests one after the other",
+   "Path": "power-on: SONG+PATT+FWD, F1",
+   "Set here": "−1 and +1: the test to start from; ENTER starts",
+   "Tag": "code"
+  },
+  "test.manual": {
+   "ID": "S177",
+   "State": "`test.manual`",
+   "You see": "`**QY70 TEST** MANUAL`",
+   "Path": "power-on: SONG+PATT+FWD, F2",
+   "Set here": "−1 and +1: which of the 14 tests (listed in [boot-and-firmware.md](boot-and-firmware.md)); ENTER runs it",
+   "Tag": "code"
+  },
+  "test.factory-set": {
+   "ID": "S178",
+   "State": "`test.factory-set`",
+   "You see": "`13: Factory Set`, then the unit restarts by itself",
+   "Path": "power-on: SONG+PATT+FWD, F3",
+   "Set here": "nothing",
+   "Tag": "code; reported"
+  },
+  "test.exit": {
+   "ID": "S179",
+   "State": "`test.exit`",
+   "You see": "`14: Exit`, `[NO] or [YES] ?`",
+   "Path": "power-on: SONG+PATT+FWD, F4",
+   "Set here": "nothing",
+   "Tag": "code"
+  },
+  "test.midi": {
+   "ID": "S180",
+   "State": "`test.midi`",
+   "You see": "`**QY70 TEST** MIDI`, `[F4]:Exit`",
+   "Path": "test entry by SysEx",
+   "Set here": "nothing; MIDI messages choose the test",
+   "Tag": "code"
+  },
+  "power.factory-reset": {
+   "ID": "S181",
+   "State": "`power.factory-reset`",
+   "You see": "nothing special, then song play with everything empty",
+   "Path": "power-on: OCT DOWN+OCT UP+first black key",
+   "Set here": "nothing",
+   "Tag": "code; reported"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power on",
+   "to": "song.play",
+   "when": "whatever was shown at switch-off",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "song.play"
+   ],
+   "do": "SONG",
+   "to": "song.voice",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "song.playing"
+   ],
+   "do": "SONG",
+   "to": "song.voice",
+   "when": "still playing",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "song.voice"
+   ],
+   "do": "SONG",
+   "to": "song.effect",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "song.effect"
+   ],
+   "do": "SONG",
+   "to": "song.play",
+   "when": "`song.playing` if it plays",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "song.effect-send",
+    "song.voice-edit",
+    "song.drum-edit"
+   ],
+   "do": "SONG",
+   "to": "song.voice",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "song.reverb-edit",
+    "song.chorus-edit",
+    "song.vari-edit"
+   ],
+   "do": "SONG",
+   "to": "song.effect",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "song.play"
+   ],
+   "do": "SHIFT+SONG",
+   "to": "song.effect",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "song.effect"
+   ],
+   "do": "SHIFT+SONG",
+   "to": "song.voice",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "song.voice"
+   ],
+   "do": "SHIFT+SONG",
+   "to": "song.play",
+   "when": "`song.playing` if it plays",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "song.groove",
+    "song.drum-table",
+    "song-edit.*",
+    "song-list.*",
+    "song-job.*",
+    "utility.*"
+   ],
+   "do": "SONG",
+   "to": "song.play",
+   "when": "not while an edit list plays",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "pattern.play",
+    "pattern.voice",
+    "pattern.effect",
+    "pattern.effect-send",
+    "pattern.voice-edit",
+    "pattern.drum-edit",
+    "pattern.vari-edit",
+    "pattern.groove",
+    "pattern.drum-table",
+    "patt-edit.*",
+    "patt-list.*",
+    "patt-job.*",
+    "patt-rec.standby",
+    "menu.pattern"
+   ],
+   "do": "SONG",
+   "to": "song.play",
+   "when": "stopped only",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "song.play",
+    "song.voice",
+    "song.effect",
+    "song.effect-send",
+    "song.voice-edit",
+    "song.drum-edit",
+    "song.reverb-edit",
+    "song.chorus-edit",
+    "song.vari-edit",
+    "song.groove",
+    "song.drum-table",
+    "song-edit.*",
+    "song-list.*",
+    "song-job.*",
+    "utility.*",
+    "song-rec.standby",
+    "song-rec.voice-armed",
+    "menu.song"
+   ],
+   "do": "PATT",
+   "to": "pattern.play",
+   "when": "stopped only",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "pattern.play"
+   ],
+   "do": "PATT",
+   "to": "pattern.voice",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "pattern.playing"
+   ],
+   "do": "PATT",
+   "to": "pattern.voice",
+   "when": "still playing",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M16",
+   "from": [
+    "pattern.voice"
+   ],
+   "do": "PATT",
+   "to": "pattern.effect",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M17",
+   "from": [
+    "pattern.effect"
+   ],
+   "do": "PATT",
+   "to": "pattern.play",
+   "when": "`pattern.playing` if it plays",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M18",
+   "from": [
+    "pattern.effect-send",
+    "pattern.voice-edit",
+    "pattern.drum-edit"
+   ],
+   "do": "PATT",
+   "to": "pattern.voice",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M19",
+   "from": [
+    "pattern.vari-edit"
+   ],
+   "do": "PATT",
+   "to": "pattern.effect",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M20",
+   "from": [
+    "pattern.play"
+   ],
+   "do": "SHIFT+PATT",
+   "to": "pattern.effect",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M21",
+   "from": [
+    "pattern.effect"
+   ],
+   "do": "SHIFT+PATT",
+   "to": "pattern.voice",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M22",
+   "from": [
+    "pattern.voice"
+   ],
+   "do": "SHIFT+PATT",
+   "to": "pattern.play",
+   "when": "`pattern.playing` if it plays",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M23",
+   "from": [
+    "pattern.groove",
+    "pattern.drum-table",
+    "patt-edit.*",
+    "patt-list.*",
+    "patt-job.*"
+   ],
+   "do": "PATT",
+   "to": "pattern.play",
+   "when": "not while an edit list plays",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M24",
+   "from": [
+    "song.play"
+   ],
+   "do": "PLAY",
+   "to": "song.playing",
+   "when": "the song has data; `MIDI SYNC` is internal",
+   "remote": "FB, see N3",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M25",
+   "from": [
+    "song.playing"
+   ],
+   "do": "STOP",
+   "to": "song.play",
+   "when": "",
+   "remote": "FC, see N3",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M26",
+   "from": [
+    "song.demo"
+   ],
+   "do": "STOP",
+   "to": "same",
+   "when": "stops; the keys stay dead",
+   "remote": "FC, see N3",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M27",
+   "from": [
+    "song.demo"
+   ],
+   "do": "PLAY",
+   "to": "same",
+   "when": "plays on the same screen",
+   "remote": "FB, see N3",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M28",
+   "from": [
+    "pattern.play"
+   ],
+   "do": "PLAY",
+   "to": "pattern.playing",
+   "when": "",
+   "remote": "FB, see N3",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M29",
+   "from": [
+    "pattern.playing"
+   ],
+   "do": "STOP",
+   "to": "pattern.play",
+   "when": "",
+   "remote": "FC, see N3",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M30",
+   "from": [
+    "song.voice",
+    "song.effect",
+    "song.groove",
+    "pattern.voice",
+    "pattern.effect",
+    "pattern.groove",
+    "song-edit.notes",
+    "patt-edit.notes"
+   ],
+   "do": "PLAY",
+   "to": "same",
+   "when": "plays on the same page; STOP stops. The sub-pages, drum tables and phrase table do the same",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M31",
+   "from": [
+    "song.play"
+   ],
+   "do": "+1/YES to song 21",
+   "to": "song.demo",
+   "when": "cursor on the song number",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M32",
+   "from": [
+    "song.demo"
+   ],
+   "do": "−1/NO to song 20",
+   "to": "song.play",
+   "when": "or, once the demo is stopped, a song select message, N2",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M33",
+   "from": [
+    "song.play"
+   ],
+   "do": "MENU",
+   "to": "menu.song",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M34",
+   "from": [
+    "song.playing"
+   ],
+   "do": "MENU",
+   "to": "menu.song-playing",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M35",
+   "from": [
+    "pattern.play"
+   ],
+   "do": "MENU",
+   "to": "menu.pattern",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M36",
+   "from": [
+    "pattern.playing"
+   ],
+   "do": "MENU",
+   "to": "menu.pattern-playing",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M37",
+   "from": [
+    "song.voice",
+    "song.effect-send",
+    "song.voice-edit",
+    "song.drum-edit"
+   ],
+   "do": "MENU",
+   "to": "menu.song-voice",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M38",
+   "from": [
+    "pattern.voice",
+    "pattern.effect-send",
+    "pattern.voice-edit",
+    "pattern.drum-edit"
+   ],
+   "do": "MENU",
+   "to": "menu.pattern-voice",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M39",
+   "from": [
+    "song.effect",
+    "song.reverb-edit",
+    "song.chorus-edit",
+    "song.vari-edit"
+   ],
+   "do": "MENU",
+   "to": "menu.song-effect",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M40",
+   "from": [
+    "pattern.effect",
+    "pattern.vari-edit"
+   ],
+   "do": "MENU",
+   "to": "menu.pattern-effect",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M41",
+   "from": [
+    "song.groove",
+    "song.drum-table"
+   ],
+   "do": "MENU",
+   "to": "menu.song-fx",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M42",
+   "from": [
+    "pattern.groove",
+    "pattern.drum-table"
+   ],
+   "do": "MENU",
+   "to": "menu.pattern-fx",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M43",
+   "from": [
+    "utility.*"
+   ],
+   "do": "MENU",
+   "to": "menu.utility",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M44",
+   "from": [
+    "menu.*"
+   ],
+   "do": "MENU",
+   "to": "back",
+   "when": "closes the menu",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M45",
+   "from": [
+    "menu.*"
+   ],
+   "do": "EXIT",
+   "to": "back",
+   "when": "closes the menu",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M46",
+   "from": [
+    "menu.song",
+    "menu.song-playing"
+   ],
+   "do": "F1",
+   "to": "song.groove",
+   "when": "if it was the page last used",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M47",
+   "from": [
+    "menu.song",
+    "menu.song-playing"
+   ],
+   "do": "F1",
+   "to": "song.drum-table",
+   "when": "if it was the page last used",
+   "remote": "none",
+   "tag": "code; documented (in part)"
+  },
+  {
+   "id": "M48",
+   "from": [
+    "menu.song"
+   ],
+   "do": "F2",
+   "to": "song-list.*",
+   "when": "the job last highlighted",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M49",
+   "from": [
+    "menu.song"
+   ],
+   "do": "F3",
+   "to": "song-edit.notes",
+   "when": "cursor on track 1–16 or Tm",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M50",
+   "from": [
+    "menu.song"
+   ],
+   "do": "F3",
+   "to": "song-edit.pattern",
+   "when": "cursor on Pt",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M51",
+   "from": [
+    "menu.song"
+   ],
+   "do": "F3",
+   "to": "song-edit.chord",
+   "when": "cursor on Cd",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M52",
+   "from": [
+    "menu.song",
+    "menu.pattern"
+   ],
+   "do": "F4",
+   "to": "utility.*",
+   "when": "the page last used",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M53",
+   "from": [
+    "menu.pattern",
+    "menu.pattern-playing"
+   ],
+   "do": "F1",
+   "to": "pattern.groove",
+   "when": "if it was the page last used",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M54",
+   "from": [
+    "menu.pattern",
+    "menu.pattern-playing"
+   ],
+   "do": "F1",
+   "to": "pattern.drum-table",
+   "when": "if it was the page last used",
+   "remote": "none",
+   "tag": "code; documented (in part)"
+  },
+  {
+   "id": "M55",
+   "from": [
+    "menu.pattern"
+   ],
+   "do": "F2",
+   "to": "patt-list.*",
+   "when": "the job last highlighted",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M56",
+   "from": [
+    "menu.pattern"
+   ],
+   "do": "F3",
+   "to": "patt-edit.notes",
+   "when": "in a preset style an empty or user phrase is refused: `Preset Pattern`",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M57",
+   "from": [
+    "menu.song-voice"
+   ],
+   "do": "F1",
+   "to": "song.effect-send",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M58",
+   "from": [
+    "menu.song-voice"
+   ],
+   "do": "F2",
+   "to": "song.voice-edit",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M59",
+   "from": [
+    "menu.song-voice"
+   ],
+   "do": "F3",
+   "to": "song.drum-edit",
+   "when": "the track has a `Ds1` or `Ds2` voice; otherwise nothing",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M60",
+   "from": [
+    "menu.pattern-voice"
+   ],
+   "do": "F1",
+   "to": "pattern.effect-send",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M61",
+   "from": [
+    "menu.pattern-voice"
+   ],
+   "do": "F2",
+   "to": "pattern.voice-edit",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M62",
+   "from": [
+    "menu.pattern-voice"
+   ],
+   "do": "F3",
+   "to": "pattern.drum-edit",
+   "when": "the track has a `Ds3` voice; otherwise nothing",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M63",
+   "from": [
+    "menu.song-effect"
+   ],
+   "do": "F1",
+   "to": "song.reverb-edit",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M64",
+   "from": [
+    "menu.song-effect"
+   ],
+   "do": "F2",
+   "to": "song.chorus-edit",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M65",
+   "from": [
+    "menu.song-effect"
+   ],
+   "do": "F3",
+   "to": "song.vari-edit",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M66",
+   "from": [
+    "menu.pattern-effect"
+   ],
+   "do": "F3",
+   "to": "pattern.vari-edit",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M67",
+   "from": [
+    "menu.song-fx"
+   ],
+   "do": "F1",
+   "to": "song.groove",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M68",
+   "from": [
+    "menu.song-fx"
+   ],
+   "do": "F2",
+   "to": "song.drum-table",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M69",
+   "from": [
+    "menu.pattern-fx"
+   ],
+   "do": "F1",
+   "to": "pattern.groove",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M70",
+   "from": [
+    "menu.pattern-fx"
+   ],
+   "do": "F2",
+   "to": "pattern.drum-table",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M71",
+   "from": [
+    "menu.utility"
+   ],
+   "do": "F1",
+   "to": "utility.system",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M72",
+   "from": [
+    "menu.utility"
+   ],
+   "do": "F2",
+   "to": "utility.midi",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M73",
+   "from": [
+    "menu.utility"
+   ],
+   "do": "F3",
+   "to": "utility.bulk-dump",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M74",
+   "from": [
+    "menu.utility"
+   ],
+   "do": "F4",
+   "to": "utility.fingered-zone",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M75",
+   "from": [
+    "song.voice",
+    "song.effect"
+   ],
+   "do": "EXIT",
+   "to": "song.play",
+   "when": "`song.playing` if it plays",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M76",
+   "from": [
+    "song.effect-send",
+    "song.voice-edit",
+    "song.drum-edit"
+   ],
+   "do": "EXIT",
+   "to": "song.voice",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M77",
+   "from": [
+    "song.reverb-edit",
+    "song.chorus-edit",
+    "song.vari-edit"
+   ],
+   "do": "EXIT",
+   "to": "song.effect",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M78",
+   "from": [
+    "song.groove",
+    "song.drum-table"
+   ],
+   "do": "EXIT",
+   "to": "song.play",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M79",
+   "from": [
+    "pattern.voice",
+    "pattern.effect",
+    "pattern.groove",
+    "pattern.drum-table"
+   ],
+   "do": "EXIT",
+   "to": "pattern.play",
+   "when": "`pattern.playing` if it plays",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M80",
+   "from": [
+    "pattern.effect-send",
+    "pattern.voice-edit",
+    "pattern.drum-edit"
+   ],
+   "do": "EXIT",
+   "to": "pattern.voice",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M81",
+   "from": [
+    "pattern.vari-edit"
+   ],
+   "do": "EXIT",
+   "to": "pattern.effect",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M82",
+   "from": [
+    "utility.*"
+   ],
+   "do": "EXIT",
+   "to": "back",
+   "when": "to song or pattern play, whichever you came from",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M83",
+   "from": [
+    "song.play",
+    "song.voice",
+    "song.effect",
+    "pattern.play",
+    "pattern.voice",
+    "pattern.effect",
+    "song-list.*",
+    "patt-list.*",
+    "song-job.*",
+    "patt-job.*"
+   ],
+   "do": "SHIFT+F1",
+   "to": "show.drum-keys",
+   "when": "stopped, not armed, no menu open. Any other page too, edit and utility included",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M84",
+   "from": [
+    "song.play",
+    "song.voice",
+    "song.effect",
+    "pattern.play",
+    "pattern.voice",
+    "pattern.effect",
+    "song-list.*",
+    "patt-list.*",
+    "song-job.*",
+    "patt-job.*"
+   ],
+   "do": "SHIFT+F2",
+   "to": "show.memory",
+   "when": "stopped, not armed, no menu open. Any other page too, edit and utility included",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M85",
+   "from": [
+    "show.*"
+   ],
+   "do": "let go",
+   "to": "back",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M86",
+   "from": [
+    "song.play",
+    "song.voice",
+    "song.effect",
+    "pattern.play",
+    "pattern.voice",
+    "pattern.effect",
+    "song-list.*",
+    "patt-list.*",
+    "song-job.*",
+    "patt-job.*"
+   ],
+   "do": "SHIFT+F4",
+   "to": "same",
+   "when": "undo or redo, at once; from sub-pages and the play effects too; not in edit or utility, while armed, nor while it plays",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M87",
+   "from": [
+    "song.play"
+   ],
+   "do": "REC",
+   "to": "song-rec.standby",
+   "when": "stopped, song 01–20",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M88",
+   "from": [
+    "song-rec.standby"
+   ],
+   "do": "REC",
+   "to": "song.play",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M89",
+   "from": [
+    "song-rec.standby"
+   ],
+   "do": "EXIT",
+   "to": "song.play",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M90",
+   "from": [
+    "song-rec.standby"
+   ],
+   "do": "STOP",
+   "to": "song.play",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M91",
+   "from": [
+    "song-rec.standby"
+   ],
+   "do": "SONG",
+   "to": "song.voice",
+   "when": "recording is disarmed",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M92",
+   "from": [
+    "song-rec.standby"
+   ],
+   "do": "PLAY",
+   "to": "song-rec.running",
+   "when": "`REPL`, `OVER` or `MULTI`; multi needs an external clock",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M93",
+   "from": [
+    "song-rec.standby"
+   ],
+   "do": "PLAY",
+   "to": "song-rec.step",
+   "when": "`STEP`, cursor on track 1–16",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M94",
+   "from": [
+    "song-rec.standby"
+   ],
+   "do": "PLAY",
+   "to": "song-rec.step-pattern",
+   "when": "`STEP`, cursor on Pt",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M95",
+   "from": [
+    "song-rec.standby"
+   ],
+   "do": "PLAY",
+   "to": "song-rec.step-chord",
+   "when": "`STEP`, cursor on Cd",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M96",
+   "from": [
+    "song-rec.running",
+    "song-rec.step",
+    "song-rec.step-pattern",
+    "song-rec.step-chord"
+   ],
+   "do": "STOP",
+   "to": "song.play",
+   "when": "the only way out",
+   "remote": "FC, see N3 (running)",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M97",
+   "from": [
+    "song-rec.step-pattern"
+   ],
+   "do": "MENU",
+   "to": "menu.step-pattern",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M98",
+   "from": [
+    "song-rec.step-chord"
+   ],
+   "do": "MENU",
+   "to": "menu.step-chord",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M99",
+   "from": [
+    "menu.step-pattern"
+   ],
+   "do": "F2",
+   "to": "song-rec.step-chord",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M100",
+   "from": [
+    "menu.step-chord"
+   ],
+   "do": "F1",
+   "to": "song-rec.step-pattern",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M101",
+   "from": [
+    "menu.step-chord"
+   ],
+   "do": "F3",
+   "to": "song-rec.chord-sound",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M102",
+   "from": [
+    "song-rec.chord-sound"
+   ],
+   "do": "EXIT",
+   "to": "song-rec.step-chord",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M103",
+   "from": [
+    "song.voice",
+    "song.effect-send",
+    "song.voice-edit",
+    "song.drum-edit"
+   ],
+   "do": "REC",
+   "to": "song-rec.voice-armed",
+   "when": "stopped",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M104",
+   "from": [
+    "song-rec.voice-armed"
+   ],
+   "do": "REC",
+   "to": "song.voice",
+   "when": "the same voice page",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M105",
+   "from": [
+    "song-rec.voice-armed"
+   ],
+   "do": "EXIT",
+   "to": "song.voice",
+   "when": "the same voice page",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M106",
+   "from": [
+    "song-rec.voice-armed"
+   ],
+   "do": "STOP",
+   "to": "song.voice",
+   "when": "the same voice page",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M107",
+   "from": [
+    "song-rec.voice-armed"
+   ],
+   "do": "PLAY",
+   "to": "song-rec.voice-running",
+   "when": "not when the kind of recording is step",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M108",
+   "from": [
+    "song-rec.voice-running"
+   ],
+   "do": "STOP",
+   "to": "song.voice",
+   "when": "the same voice page",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M109",
+   "from": [
+    "pattern.play"
+   ],
+   "do": "REC",
+   "to": "patt-rec.standby",
+   "when": "stopped; user style, track with a user phrase or empty; otherwise `Preset Pattern` or `Preset Phrase`",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M110",
+   "from": [
+    "patt-rec.standby"
+   ],
+   "do": "REC",
+   "to": "pattern.play",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M111",
+   "from": [
+    "patt-rec.standby"
+   ],
+   "do": "EXIT",
+   "to": "pattern.play",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M112",
+   "from": [
+    "patt-rec.standby"
+   ],
+   "do": "STOP",
+   "to": "pattern.play",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M113",
+   "from": [
+    "patt-rec.standby"
+   ],
+   "do": "PATT",
+   "to": "pattern.voice",
+   "when": "recording is disarmed",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M114",
+   "from": [
+    "patt-rec.standby"
+   ],
+   "do": "PLAY",
+   "to": "patt-rec.running",
+   "when": "`OVER`",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M115",
+   "from": [
+    "patt-rec.standby"
+   ],
+   "do": "PLAY",
+   "to": "patt-rec.step",
+   "when": "`STEP`",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M116",
+   "from": [
+    "patt-rec.running",
+    "patt-rec.step"
+   ],
+   "do": "STOP",
+   "to": "pattern.play",
+   "when": "the only way out",
+   "remote": "FC, see N3 (running)",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M117",
+   "from": [
+    "song-edit.notes"
+   ],
+   "do": "MENU",
+   "to": "menu.song-edit",
+   "when": "not while it plays",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M118",
+   "from": [
+    "song-edit.pattern"
+   ],
+   "do": "MENU",
+   "to": "menu.edit-pattern",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M119",
+   "from": [
+    "song-edit.chord"
+   ],
+   "do": "MENU",
+   "to": "menu.edit-chord",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M120",
+   "from": [
+    "patt-edit.notes"
+   ],
+   "do": "MENU",
+   "to": "menu.pattern-edit",
+   "when": "not while it plays",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M121",
+   "from": [
+    "menu.song-edit"
+   ],
+   "do": "F1",
+   "to": "song-edit.insert",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M122",
+   "from": [
+    "menu.song-edit"
+   ],
+   "do": "F2",
+   "to": "song-edit.xg-view",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M123",
+   "from": [
+    "menu.song-edit"
+   ],
+   "do": "F3",
+   "to": "song-edit.view-filter",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M124",
+   "from": [
+    "menu.edit-pattern"
+   ],
+   "do": "F2",
+   "to": "song-edit.chord",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M125",
+   "from": [
+    "menu.edit-chord"
+   ],
+   "do": "F1",
+   "to": "song-edit.pattern",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M126",
+   "from": [
+    "menu.edit-chord"
+   ],
+   "do": "F3",
+   "to": "song-edit.chord-sound",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M127",
+   "from": [
+    "song-edit.chord-sound"
+   ],
+   "do": "EXIT",
+   "to": "song-edit.chord",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M128",
+   "from": [
+    "menu.pattern-edit"
+   ],
+   "do": "F1",
+   "to": "patt-edit.insert",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M129",
+   "from": [
+    "menu.pattern-edit"
+   ],
+   "do": "F2",
+   "to": "patt-edit.xg-view",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M130",
+   "from": [
+    "menu.pattern-edit"
+   ],
+   "do": "F3",
+   "to": "patt-edit.view-filter",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M131",
+   "from": [
+    "menu.pattern-edit"
+   ],
+   "do": "F4",
+   "to": "patt-edit.phrase-table",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M132",
+   "from": [
+    "song-edit.insert",
+    "song-edit.xg-view",
+    "song-edit.view-filter"
+   ],
+   "do": "EXIT",
+   "to": "song-edit.notes",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M133",
+   "from": [
+    "patt-edit.insert",
+    "patt-edit.xg-view",
+    "patt-edit.view-filter",
+    "patt-edit.phrase-table"
+   ],
+   "do": "EXIT",
+   "to": "patt-edit.notes",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M134",
+   "from": [
+    "song-edit.notes",
+    "song-edit.pattern",
+    "song-edit.chord"
+   ],
+   "do": "EXIT",
+   "to": "song.play",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M135",
+   "from": [
+    "patt-edit.notes"
+   ],
+   "do": "EXIT",
+   "to": "pattern.play",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M136",
+   "from": [
+    "song-edit.notes",
+    "patt-edit.notes"
+   ],
+   "do": "ENTER",
+   "to": "same",
+   "when": "takes the flashing change",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M137",
+   "from": [
+    "song-edit.notes",
+    "patt-edit.notes"
+   ],
+   "do": "F1",
+   "to": "same",
+   "when": "deletes the event at the cursor, at once",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M138",
+   "from": [
+    "song-edit.insert",
+    "patt-edit.insert"
+   ],
+   "do": "ENTER",
+   "to": "same",
+   "when": "inserts the event",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M139",
+   "from": [
+    "song-list.*",
+    "patt-list.*"
+   ],
+   "do": "DOWN",
+   "to": "next",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M140",
+   "from": [
+    "song-list.*",
+    "patt-list.*"
+   ],
+   "do": "UP",
+   "to": "prev",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M141",
+   "from": [
+    "song-list.*"
+   ],
+   "do": "MENU",
+   "to": "menu.song-list",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M142",
+   "from": [
+    "patt-list.*"
+   ],
+   "do": "MENU",
+   "to": "menu.pattern-list",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M143",
+   "from": [
+    "menu.song-list"
+   ],
+   "do": "F1",
+   "to": "song-list.01-quantize",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M144",
+   "from": [
+    "menu.song-list"
+   ],
+   "do": "F2",
+   "to": "song-list.15-create-measure",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M145",
+   "from": [
+    "menu.song-list"
+   ],
+   "do": "F3",
+   "to": "song-list.17-copy-track",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M146",
+   "from": [
+    "menu.song-list"
+   ],
+   "do": "F4",
+   "to": "song-list.22-copy-song",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M147",
+   "from": [
+    "menu.pattern-list"
+   ],
+   "do": "F1",
+   "to": "patt-list.01-quantize",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M148",
+   "from": [
+    "menu.pattern-list"
+   ],
+   "do": "F2",
+   "to": "patt-list.15-copy-phrase",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M149",
+   "from": [
+    "menu.pattern-list"
+   ],
+   "do": "F3",
+   "to": "patt-list.18-copy-track",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M150",
+   "from": [
+    "menu.pattern-list"
+   ],
+   "do": "F4",
+   "to": "patt-list.21-copy-pattern",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M151",
+   "from": [
+    "song-list.*"
+   ],
+   "do": "ENTER",
+   "to": "song-job.=",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M152",
+   "from": [
+    "patt-list.*"
+   ],
+   "do": "ENTER",
+   "to": "patt-job.=",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M153",
+   "from": [
+    "song-job.*"
+   ],
+   "do": "EXIT",
+   "to": "song-list.=",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M154",
+   "from": [
+    "patt-job.*"
+   ],
+   "do": "EXIT",
+   "to": "patt-list.=",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M155",
+   "from": [
+    "song-list.*"
+   ],
+   "do": "EXIT",
+   "to": "song.play",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M156",
+   "from": [
+    "patt-list.*"
+   ],
+   "do": "EXIT",
+   "to": "pattern.play",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M157",
+   "from": [
+    "song-job.*",
+    "patt-job.*"
+   ],
+   "do": "ENTER",
+   "to": "msg.message",
+   "when": "**runs the job, no question asked**; then `Completed !` or why not. When there is no room to keep an undo copy, song jobs 02, 04, 05, 07, 10, 13, 16 and 19 and pattern jobs 02, 04, 05, 07, 10, 13, 20 and 22 ask `Can’t Undo Ok?` first; the other jobs refuse with `Memory Full`. In the two name jobs it types a character instead",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M158",
+   "from": [
+    "song-job.23-clear-song"
+   ],
+   "do": "ENTER",
+   "to": "ask.cant-undo",
+   "when": "`Al` chosen and at least one song has data; otherwise `No Data`",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M159",
+   "from": [
+    "patt-job.22-clear-pattern"
+   ],
+   "do": "ENTER",
+   "to": "ask.cant-undo",
+   "when": "style `All` chosen",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M160",
+   "from": [
+    "ask.cant-undo"
+   ],
+   "do": "+1/YES",
+   "to": "msg.message",
+   "when": "runs the job; it can’t be undone",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M161",
+   "from": [
+    "ask.cant-undo",
+    "ask.are-you-sure"
+   ],
+   "do": "−1/NO",
+   "to": "back",
+   "when": "the job isn't run, but **the previous undo is already gone**",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M162",
+   "from": [
+    "ask.cant-undo",
+    "ask.are-you-sure"
+   ],
+   "do": "EXIT",
+   "to": "back",
+   "when": "the job isn't run, but **the previous undo is already gone**",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M163",
+   "from": [
+    "utility.bulk-dump"
+   ],
+   "do": "ENTER",
+   "to": "ask.are-you-sure",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M164",
+   "from": [
+    "ask.are-you-sure"
+   ],
+   "do": "+1/YES",
+   "to": "msg.sending",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M165",
+   "from": [
+    "msg.sending"
+   ],
+   "do": "wait",
+   "to": "msg.message",
+   "when": "`Completed !`",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M166",
+   "from": [
+    "msg.message"
+   ],
+   "do": "any key",
+   "to": "back",
+   "when": "the key does nothing else",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M167",
+   "from": [
+    "song.play",
+    "song.voice",
+    "song.effect",
+    "pattern.play",
+    "pattern.voice",
+    "pattern.effect"
+   ],
+   "do": "bulk mode on by SysEx",
+   "to": "msg.bulk-mode",
+   "when": "stopped, not in a demo song",
+   "remote": "`F0 43 10 5F 00 00 00 01 F7`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M168",
+   "from": [
+    "msg.bulk-mode"
+   ],
+   "do": "bulk mode off by SysEx",
+   "to": "back",
+   "when": "or switch off and on",
+   "remote": "`F0 43 10 5F 00 00 00 00 F7`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M169",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: SONG+PATT+FWD",
+   "to": "test.main",
+   "when": "exactly these keys",
+   "remote": "none",
+   "tag": "code; reported ([Yamaha](https://faq.yamaha.com/usa/s/article/U0003450))"
+  },
+  {
+   "id": "M170",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: OCT DOWN+OCT UP+first black key",
+   "to": "power.factory-reset",
+   "when": "OCT keys and the leftmost F#, exactly these",
+   "remote": "none",
+   "tag": "code; reported ([QY-70 FAQ](https://www.emmerling.it/xp-30/downloads/The_Yamaha_QY-70_FAQ.pdf))"
+  },
+  {
+   "id": "M171",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: OCT DOWN+OCT UP+leftmost white key",
+   "to": "song.play",
+   "when": "starts as usual, but the unit now answers the screen request (N5) until switched off. **Can damage stored songs: H16**",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M172",
+   "from": [
+    "any"
+   ],
+   "do": "test entry by SysEx",
+   "to": "test.midi",
+   "when": "restarts the unit",
+   "remote": "`F0 43 10 18 5A 00 F7`",
+   "tag": "code"
+  },
+  {
+   "id": "M173",
+   "from": [
+    "test.main"
+   ],
+   "do": "F1",
+   "to": "test.auto",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M174",
+   "from": [
+    "test.main"
+   ],
+   "do": "F2",
+   "to": "test.manual",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M175",
+   "from": [
+    "test.main"
+   ],
+   "do": "F3",
+   "to": "test.factory-set",
+   "when": "**no question asked**",
+   "remote": "none",
+   "tag": "code; reported ([Yamaha](https://faq.yamaha.com/usa/s/article/U0003450))"
+  },
+  {
+   "id": "M176",
+   "from": [
+    "test.main"
+   ],
+   "do": "F4",
+   "to": "test.exit",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M177",
+   "from": [
+    "test.auto",
+    "test.manual"
+   ],
+   "do": "F4",
+   "to": "test.exit",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M178",
+   "from": [
+    "test.exit"
+   ],
+   "do": "−1/NO",
+   "to": "test.main",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M179",
+   "from": [
+    "test.exit"
+   ],
+   "do": "+1/YES",
+   "to": "song.play",
+   "when": "restarts the unit",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M180",
+   "from": [
+    "test.midi"
+   ],
+   "do": "F4",
+   "to": "song.play",
+   "when": "restarts the unit; with a result showing, the first F4 only clears it. By message: `A0 31 00`, which is meant to do the same [code, untried]",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M181",
+   "from": [
+    "test.factory-set",
+    "power.factory-reset"
+   ],
+   "do": "wait",
+   "to": "song.play",
+   "when": "empty memory",
+   "remote": "none",
+   "tag": "code"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "H1",
+   "Where": "`power.factory-reset`",
+   "What happens": "**erases all songs, styles and settings without a word.** One key away from the combination of M171: the leftmost black key here, the leftmost white one there",
+   "Tag": "code; reported"
+  },
+  {
+   "ID": "H2",
+   "Where": "`test.factory-set`, `test.auto`",
+   "What happens": "F3 in the test menu erases everything at the restart, no question. Auto runs all tests in a row and so arrives at test 13, Factory Set. Test 13 marks the memory for erasing **when it opens**; answering NO doesn’t take the mark away, and the next start erases [code]. In the manual list, don’t run 13",
+   "Tag": "code"
+  },
+  {
+   "ID": "H3",
+   "Where": "`test.midi`, M172",
+   "What happens": "restarts the unit at once, and unsaved recording is lost. There, polyphonic aftertouch on channel 1 starts the tests: **`A0 30 00` erases everything with no question**",
+   "Tag": "code; inferred (what is lost)"
+  },
+  {
+   "ID": "H4",
+   "Where": "M160",
+   "What happens": "the only warning before Clear Song `Al`, Clear Pattern `All` styles, and some jobs when there is no room for an undo copy (M157)",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "H5",
+   "Where": "every job page",
+   "What happens": "ENTER runs the job at once. Copy, get, put and expand jobs replace what is at the destination (see \"Writes over\")",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "H6",
+   "Where": "undo",
+   "What happens": "**one step only**, shared by songs and patterns: any later job, edit or recording replaces it, even a job that is then answered NO or refused; switching off loses it too. Song Name and Style Name are never undone. Bulk mode also drops it [code]",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "H7",
+   "Where": "recording",
+   "What happens": "replace recording wipes the track from where it starts; overdub and step change it. Undo takes it back if it is the next thing you do",
+   "Tag": "documented"
+  },
+  {
+   "ID": "H8",
+   "Where": "receiving a dump",
+   "What happens": "there is no protection and no question: a song or style dump replaces the one with its number, or the **current** one if it is addressed that way; \"all\" data replaces every song, every style and the settings. It is taken only after the bulk-mode message, which a dump from a QY70 sends first; that is accepted only in the main play, voice and effect pages, stopped",
+   "Tag": "documented; code (what it takes)"
+  },
+  {
+   "ID": "H9",
+   "Where": "SysEx clear commands",
+   "What happens": "in bulk mode, address `08 00 00` clears a song and `08 01 00` a style (`7F` = all). Address `08 02 00`, not in the List Book, **clears all songs, all styles and the settings**. No question, no undo",
+   "Tag": "documented (first two); code"
+  },
+  {
+   "ID": "H10",
+   "Where": "a changed preset pattern",
+   "What happens": "a phrase swap, voice, or name on a preset style is lost as soon as the style number changes. `cler` on pattern play only takes the phrase off the track",
+   "Tag": "documented"
+  },
+  {
+   "ID": "H11",
+   "Where": "a flashing line or number",
+   "What happens": "a changed event in the edit list is dropped by moving to another line; a typed number isn’t taken until ENTER",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "H12",
+   "Where": "a demo song",
+   "What happens": "with song 21–23 selected, SONG, PATT, MENU, EXIT, REC, TOP, BWD, FWD, the F keys, the cursor, the OCT keys and the white keys do nothing. Press −1/NO down to song 20. The manual says a demo stops at its end; the code goes on to the next one, for ever",
+   "Tag": "code; documented (they disagree on the end)"
+  },
+  {
+   "ID": "H13",
+   "Where": "switching off",
+   "What happens": "songs, styles and settings stay (battery). A recording still running is not safe. `Backup Batt.Low`: save everything by bulk dump before the battery is changed. If the unit finds its memory marker gone at the start it shows `Factory Set` and everything is empty",
+   "Tag": "documented; code; inferred (recording)"
+  },
+  {
+   "ID": "H14",
+   "Where": "External sync",
+   "What happens": "PLAY then does nothing without an incoming clock",
+   "Tag": "documented"
+  },
+  {
+   "ID": "H15",
+   "Where": "choosing a song",
+   "What happens": "loads its voices and effects into the sound generator; the manual asks for a second’s wait before PLAY. With `XG PARM OUT` on, they are also sent out",
+   "Tag": "documented"
+  },
+  {
+   "ID": "H16",
+   "Where": "M171, the start for the screen dump",
+   "What happens": "while it is on, the firmware uses part of the **song memory** as its screen buffer, at every screen request and also without one, so stored songs and styles can be overwritten without a sign. Save everything by bulk dump first, and switch off and on afterwards",
+   "Tag": "code"
+  }
+ ],
+ "traps": [
+  {
+   "ID": "X1",
+   "Trap": "`msg.bulk-mode`",
+   "Why": "the panel and song select are refused until bulk mode is turned off; an interrupted script leaves the unit like that",
+   "Can a script get in": "yes",
+   "Way out": "send `F0 43 10 5F 00 00 00 00 F7`, or switch off and on",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "X2",
+   "Trap": "`test.midi`",
+   "Why": "song and pattern mode are gone; one kind of message starts tests",
+   "Can a script get in": "yes",
+   "Way out": "`A0 31 00` on the DIN MIDI IN (untried), F4 at the panel, or switch off and on",
+   "Tag": "code"
+  },
+  {
+   "ID": "X3",
+   "Trap": "`song.demo`",
+   "Why": "no section, record or menu key works",
+   "Can a script get in": "no: song select stops at song 20",
+   "Way out": "`FC`, then `F3 nn`, with `MIDI CONTROL` in; or −1/NO",
+   "Tag": "code"
+  },
+  {
+   "ID": "X4",
+   "Trap": "bulk mode refused",
+   "Why": "the unit is on another page, playing, recording or in a demo song: the message and the dump after it are dropped without an answer. Ask for the state (N4) before sending data",
+   "Can a script get in": "yes",
+   "Way out": "a hand: STOP, then the song or pattern play page",
+   "Tag": "code"
+  },
+  {
+   "ID": "X5",
+   "Trap": "MIDI control off",
+   "Why": "start, stop and song select are ignored",
+   "Can a script get in": "the setting is in the settings dump",
+   "Way out": "a settings dump in bulk mode can turn it on; or a hand, in `(UTILITY)MIDI`",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "X6",
+   "Trap": "MIDI filter on exclusive",
+   "Why": "not a trap: it only stops SysEx from being recorded or echoed; the messages above still work",
+   "Can a script get in": "no",
+   "Way out": "–",
+   "Tag": "documented; code"
+  }
+ ]
+}

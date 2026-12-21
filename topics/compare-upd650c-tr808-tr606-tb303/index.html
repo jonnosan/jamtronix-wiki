@@ -1,0 +1,286 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Roland µPD650C family: TR-808, TR-606 and TB-303 firmware compared · jamtronix wiki</title><meta name="description" content="The Roland µPD650C family: TR-808, TR-606 and TB-303 firmware compared">
+<link rel="canonical" href="https://wiki.jamtronix.com/topics/compare-upd650c-tr808-tr606-tb303/"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
+.hide{display:none}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "The Roland µPD650C family: TR-808, TR-606 and TB-303 firmware compared", "url": "https://wiki.jamtronix.com/topics/compare-upd650c-tr808-tr606-tb303/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "The Roland µPD650C family: TR-808, TR-606 and TB-303 firmware compared"}</script></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<main data-pagefind-body><h1 id="the-roland-µpd650c-family-tr-808-tr-606-and-tb-303-firmware-compared">The Roland µPD650C family: TR-808, TR-606 and TB-303 firmware compared</h1>
+<p>Three early-1980s Roland instruments share one microcontroller: the NEC <strong>µPD650C</strong>, a 4-bit mask-ROM MCU of the
+NEC µCOM-43 family, 2 KB of internal program ROM, no external address bus.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Machine</th>
+<th>Year</th>
+<th>ROM part</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="M1" href="#M1">M1</a></td>
+<td><a href="/tr-808/">TR-808</a></td>
+<td>1980</td>
+<td>µPD650C-085</td>
+<td>11-voice analogue drum machine</td>
+</tr>
+<tr>
+<td><a class="rid" id="M2" href="#M2">M2</a></td>
+<td><a href="/tr-606/">TR-606</a></td>
+<td>1981</td>
+<td>µPD650C-128</td>
+<td>7-voice analogue drum machine</td>
+</tr>
+<tr>
+<td><a class="rid" id="M3" href="#M3">M3</a></td>
+<td><a href="/tb-303/">TB-303</a></td>
+<td>1982</td>
+<td>µPD650C-133</td>
+<td>monophonic bass synth / sequencer</td>
+</tr>
+</tbody>
+</table>
+<p>All three programs were read from the mask-ROM images in the MAME 0.289 ROM set and cross-compared byte-for-byte
+and instruction-for-instruction (the mnemonic stream, ignoring operand bytes). The surprising headline: <strong>Roland
+shared almost no actual code between the three firmwares.</strong> They share the <em>silicon</em>, the <em>programming idioms</em> and
+the <em>hardware conventions</em> of the µPD650C, but each program was written bespoke for its instrument.</p>
+<h2 id="how-much-byte-identical-code-very-little">How much byte-identical code? Very little</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Comparison</th>
+<th>Bytes identical (of 2048)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="B1" href="#B1">B1</a></td>
+<td>all three</td>
+<td>56 (2.7 %)</td>
+</tr>
+<tr>
+<td><a class="rid" id="B2" href="#B2">B2</a></td>
+<td>TR-808 vs TR-606</td>
+<td>98 (4.8 %)</td>
+</tr>
+<tr>
+<td><a class="rid" id="B3" href="#B3">B3</a></td>
+<td>TR-808 vs TB-303</td>
+<td>94 (4.6 %)</td>
+</tr>
+<tr>
+<td><a class="rid" id="B4" href="#B4">B4</a></td>
+<td>TR-606 vs TB-303</td>
+<td>85 (4.2 %)</td>
+</tr>
+</tbody>
+</table>
+<p>Those few per cent are not scattered noise; they cluster in two places. <strong>[code]</strong></p>
+<h3 id="the-one-sizeable-shared-block-is-necs-not-rolands">The one sizeable shared block is NEC's, not Roland's</h3>
+<p>The only run of ≥ 6 byte-identical bytes at the <strong>same address</strong> across machines is the 49-byte tail at
+<code>0x7CF–0x7FF</code>. It is byte-identical between the TR-808 and TR-606, and identical on the TB-303 <strong>except the very
+first byte</strong> (<code>0x7CF</code> is <code>00</code>/<code>NOP</code> on the 808 and 606, <code>48</code>/<code>RT</code> on the 303). On every machine the last
+<em>reachable</em> instruction is a jump at <code>0x7CD</code>, and nothing branches past it — the tail is never executed. It
+decodes as coherent code (port reads and adds, fixed <code>0101</code>/<code>1010</code> patterns written to ports, a three-deep
+call chain, a <code>JPA</code>/<code>CZP</code> pair) and sits past the µPD650C's rated 2000 program bytes. The most likely explanation
+is that it is <strong>NEC's own mask-ROM chip-test routine</strong>, placed by NEC in the top of every µPD650C die, rather than
+anything Roland wrote. <strong>[code; purpose inferred]</strong> (The related NEC µPD553/D553 is reported to expose a factory
+TEST mode that streams ROM bytes out of the ports, consistent with such a block — see the TR-808 notes and
+<a href="https://github.com/lmiori92/ucom43-tools">lmiori92/ucom43-tools</a>. <strong>[reported]</strong>)</p>
+<p>So the single biggest "shared firmware" between these machines is almost certainly a property of the chip, not
+evidence that Roland reused a drum-machine routine in the bass synth.</p>
+<h2 id="what-roland-genuinely-reused-idioms-re-assembled-per-machine">What Roland genuinely reused: idioms, re-assembled per machine</h2>
+<p>The real family resemblance is at the level of <em>technique</em>. The same code patterns appear in all three, but at
+different addresses and with different operands — i.e. the same idea re-assembled for each instrument, not a
+copied binary block. (No run of ≥ 16 bytes is byte-identical at a <em>different</em> address in any pair, but many
+instruction-sequence matches are. <strong>[code]</strong>)</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Shared idiom</th>
+<th>Where it shows</th>
+<th>Provenance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="I1" href="#I1">I1</a></td>
+<td><strong>Interrupt context save <code>XHR; XLS; XAZ</code></strong> — swap DP-high↔R, DP-low↔S, ACC↔Z into shadow registers at the interrupt vector <code>0x03C</code>. Identical three-instruction prologue on all three; restored symmetrically before <code>EI; RT</code>.</td>
+<td><code>0x03C</code> on all three</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="I2" href="#I2">I2</a></td>
+<td><strong>"Open the scan gate, read the input port"</strong> — after the save, the 808 and TB-303 continue byte-identically (<code>LI 15; LDZ 7; OP</code> to drive the mux port high, then <code>IA</code>); the TR-606 inserts its common-trigger pulse <em>first</em> and reaches the same gate-open read a few instructions later.</td>
+<td><code>0x03F–0x042</code> (808/303 identical)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="I3" href="#I3">I3</a></td>
+<td><strong>16-way computed jump (<code>JPA</code>) with 4-byte dispatch slots</strong> — a scan-slot counter in internal RAM indexes <code>JPA</code> into a page of slots; the slot table uses the <code>TPB n; JCP; JCP; NOP</code> cell pattern to test one port bit per slot. The same construct drives the panel scan on every machine (and a second <code>JPA</code> page elsewhere).</td>
+<td>808, 606, 303</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="I4" href="#I4">I4</a></td>
+<td><strong>Zero-page call table (<code>CZP</code>)</strong> — short calls into a table of routines at <code>0x000+4n</code>. All three use the mechanism; the <em>vectors</em> differ completely (the first ROM bytes are unique per machine).</td>
+<td><code>0x000</code> region</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="I5" href="#I5">I5</a></td>
+<td><strong>Table-driven bit-test decode (<code>… TMB; JCP; TMB; LI; LI …</code>)</strong> — a chain that tests RAM bits and loads small constants to pick a branch/mode. One such sequence of ten instructions appears in <strong>all three</strong> images (at different addresses).</td>
+<td>808, 606, 303</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="I6" href="#I6">I6</a></td>
+<td><strong>External-SRAM nibble access</strong> — no address bus, so a 10/12-bit address is latched one nibble at a time onto output ports, data moves through port C, and port I carries the write strobe (and the chip enable on the 808 and 606; the 303 selects chips with port E through a 4556). The same primitive routines (<code>read = strobe + IP</code>, <code>write = OP + strobe</code>) appear on all three.</td>
+<td>808, 606, 303</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="I7" href="#I7">I7</a></td>
+<td><strong>Status-gate input multiplexing</strong> — driving all scan-select bits to one state reads a separate STATUS/sync group on the input port; the firmware edge-detects transport/clock lines there against a stored snapshot.</td>
+<td>808, 606, 303</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table>
+<p>These are the fingerprints of one engineering team (and one CPU's idiom set) rather than shared source files.</p>
+<h2 id="where-the-three-diverge-bespoke-per-instrument">Where the three diverge: bespoke per instrument</h2>
+<p>Everything that defines the instrument is written fresh. The two drum machines share the address order but fill the memory
+differently: the 808 step is 12 bits over three chips, with parts and variations; the 606 step is 8 bits in two halves of one
+chip.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Dimension</th>
+<th>TR-808</th>
+<th>TR-606</th>
+<th>TB-303</th>
+<th>Prov</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="D1" href="#D1">D1</a></td>
+<td>Voices / output</td>
+<td>11 analogue voices; <strong>common trigger</strong> pulsed from the <strong>main loop</strong></td>
+<td>7 analogue voices; common trigger raised <strong>inside the ~1.8 ms interrupt</strong> (every hit quantised to the scan grid)</td>
+<td>monophonic; <strong>pitch-CV DAC</strong> (6 bits on ports D/F, latched by port I bit 1) + <strong>GATE</strong> (port I bit 2)</td>
+<td>code</td>
+</tr>
+<tr>
+<td><a class="rid" id="D2" href="#D2">D2</a></td>
+<td>External RAM</td>
+<td>4 × µPD444 (4096 nibbles)</td>
+<td>2 × µPD444C (2048 nibbles)</td>
+<td>3 × µPD444C (3072 nibbles) behind a 4556 chip-select</td>
+<td>reported (MAME) / code</td>
+</tr>
+<tr>
+<td><a class="rid" id="D3" href="#D3">D3</a></td>
+<td>Pattern address layout</td>
+<td>pattern in A3–A0, step in A7–A4</td>
+<td>the same: pattern in A3–A0, step in A7–A4</td>
+<td>12-bit: step in A3–A0, pattern in A6–A4, A7 = note or flags, section, group and chip on port E</td>
+<td>documented / code</td>
+</tr>
+<tr>
+<td><a class="rid" id="D4" href="#D4">D4</a></td>
+<td>Step encoding</td>
+<td>instrument bits packed per step</td>
+<td>2 nibbles = 7 voices + accent; instrument code picks the bit (b0, b1) and the half of the chip (b2)</td>
+<td><strong>two parallel planes</strong> selected by port F bit 3: the note (value <code>15</code> = rest) and the flags DOWN, UP, ACCENT, SLIDE</td>
+<td>code</td>
+</tr>
+<tr>
+<td><a class="rid" id="D5" href="#D5">D5</a></td>
+<td>Mode handling</td>
+<td>MODE from a column selector</td>
+<td>MODE read as a 2-bit code from a panel column: bit 0 = write, bit 1 = track</td>
+<td>the MODE knob is read directly; the mode LEDs are a RAM cell sent out on port C</td>
+<td>code</td>
+</tr>
+<tr>
+<td><a class="rid" id="D6" href="#D6">D6</a></td>
+<td>Reset factory loader</td>
+<td>present; <strong>halts</strong> in a one-instruction loop after the fill</td>
+<td>present; <strong>rejoins</strong> normal operation after the fill</td>
+<td>present; <strong>goes on</strong> to normal operation after 4096 strobes</td>
+<td>code</td>
+</tr>
+<tr>
+<td><a class="rid" id="D7" href="#D7">D7</a></td>
+<td>Inter-device sync</td>
+<td>DIN sync in/out + triggers</td>
+<td>DIN sync in/out + triggers</td>
+<td><strong>DIN sync in</strong> (run/stop, clock, tap) + CV/GATE out; no sync output</td>
+<td>documented / code</td>
+</tr>
+</tbody>
+</table>
+<p>Even the shared factory-loader idea (D6) — hold a test pin high at reset, then write-only-fill the whole pattern
+RAM from the input port under an external strobe — is coded three different ways. All three are write-only with
+no read-back and need a bench fixture; none is reachable from the panel. <strong>[code; its use as the factory pattern
+loader inferred]</strong></p>
+<h2 id="what-this-says-about-the-lineage">What this says about the lineage</h2>
+<ul>
+<li>The µPD650C gave Roland a fixed toolkit — the interrupt save sequence, the <code>JPA</code>/<code>CZP</code> dispatch style, the
+  port-latched external-RAM access — and all three teams built on that toolkit. That is the real inheritance.</li>
+<li>But the <strong>TB-303 is not a "606 with a different voice board" in firmware terms.</strong> Its sequencer data model
+  (two-plane steps with an explicit rest marker, a pitch-CV path) is its own design, and it shares <em>less</em> code
+  with either drum machine than the two drum machines share with each other.</li>
+<li>The two drum machines are closer to each other than to the 303 and number their pattern memory the same way (D3), but the
+  programs agree in only 98 of 2,048 bytes, so 808→606 was still a re-write, not a port.</li>
+<li>The one thing that is byte-identical across all three is the part Roland did not write.</li>
+</ul>
+<h2 id="method-and-reproducibility">Method and reproducibility</h2>
+<p>The comparison is a byte-for-byte and mnemonic-for-mnemonic diff of the three mask-ROM images (per-address
+agreement, maximal same-address identical runs, relocated identical blocks, and shared instruction-mnemonic runs
+with operands ignored). The disassembler it relies on was independently checked against MAME's own µCOM-4
+disassembler on all 65,536 (opcode, next-byte) pairs. The TB-303 findings were additionally cross-checked by
+running its ROM in MAME 0.289 (whose <code>roland_tb303.cpp</code> models part of the hardware). No ROM image is
+redistributed here; each is identified only by size and hash in the per-machine <code>sources.md</code>.</p>
+<h2 id="prior-art">Prior art</h2>
+<ul>
+<li>MAME drivers: <a href="https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr808.cpp">roland_tr808.cpp</a>,
+  <a href="https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr606.cpp">roland_tr606.cpp</a>,
+  <a href="https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tb303.cpp">roland_tb303.cpp</a> (the 303 driver
+  models the CPU, matrix, RAM decode and interrupt, but not the clock, pitch latch or gate; the 606 and 808 drivers are
+  CPU-only skeletons).</li>
+<li>TB-303 reverse engineering: <a href="https://github.com/furrtek/GB303">furrtek/GB303</a>.</li>
+<li>µPD650C-socket replacement firmwares, whose scan-matrix maps corroborate the port assignments:
+  <a href="https://github.com/djphazer/OS-303">djphazer/OS-303</a>, <a href="https://github.com/bjornlustic/SuperOS-808">bjornlustic/SuperOS-808</a>.</li>
+<li>µCOM-4 tooling and the µPD553 TEST-mode report: <a href="https://github.com/lmiori92/ucom43-tools">lmiori92/ucom43-tools</a>.</li>
+</ul>
+<p>Per-machine detail: <a href="/tr-808/">TR-808</a> · <a href="/tr-606/">TR-606</a> · <a href="/tb-303/">TB-303</a>.</p></main>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 9095260</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
+f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
+document.querySelectorAll('main table tbody tr').forEach(r=>{r.classList.toggle('hide',!!t&&!r.querySelector('.t-'+t))});});}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

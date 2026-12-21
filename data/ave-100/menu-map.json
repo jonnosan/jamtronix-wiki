@@ -1,0 +1,410 @@
+{
+ "device": "ave-100",
+ "home": [
+  "normal"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "C, D, E, F, G, A, B",
+   "What it does": "key buttons: the key's root. In KeyLearn, any of them starts a detection. Their lights show the key: orange major, blue minor, two neighbours lit for a sharp or flat",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C2",
+   "Control": "Key switch",
+   "What it does": "three positions: MAJOR, KEYLEARN, MINOR",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C3",
+   "Control": "Sharp/flat switch",
+   "What it does": "three positions: sharp, natural, flat",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C4",
+   "Control": "Scale switch",
+   "What it does": "NATURAL (correct to the key's 7 notes) or CHROMATIC (to the nearest semitone)",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C5",
+   "Control": "Doubling switch",
+   "What it does": "the harmony interval: +3rd, unison, +6th",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C6",
+   "Control": "Vocal Erase switch",
+   "What it does": "on: AUX's left minus right, which removes a centred vocal from a backing track",
+   "Remote": "none",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C7",
+   "Control": "PITCH pad",
+   "What it does": "pitch correction and harmony on or off (latching, or momentary if so set at power-on)",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C8",
+   "Control": "EFFECTS pad",
+   "What it does": "delay and reverb on or off, as C7",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C9",
+   "Control": "Anti-Feedback",
+   "What it does": "feedback suppression: each press steps through three strengths, shown by the button's colour, and off",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C10",
+   "Control": "Recorder",
+   "What it does": "the looper: record, play, overdub; two quick presses stop; a long press clears",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C11",
+   "Control": "Gain knob",
+   "What it does": "mic preamp gain (XLR only); the ring shows the level, red when clipping",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C12",
+   "Control": "Auto-Tune knob and the other effect knobs",
+   "What it does": "how strongly each effect works; no effect on the state",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C13",
+   "Control": "48 V switch",
+   "What it does": "phantom power for the XLR input",
+   "Remote": "none",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "off": {
+   "ID": "S1",
+   "State": "`off`",
+   "You see": "nothing",
+   "Path": "unknown",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "normal": {
+   "ID": "S2",
+   "State": "`normal`",
+   "You see": "the key buttons show the chosen key: orange major, blue minor",
+   "Path": "(home)",
+   "Set here": "every switch and knob; the key root with C1",
+   "Tag": "documented"
+  },
+  "keylearn.waiting": {
+   "ID": "S3",
+   "State": "`keylearn.waiting`",
+   "You see": "the key buttons flash",
+   "Path": "Key=KEYLEARN",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "keylearn.analysing": {
+   "ID": "S4",
+   "State": "`keylearn.analysing`",
+   "You see": "the key buttons light up one by one as it listens",
+   "Path": "Key=KEYLEARN, C",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "keylearn.result": {
+   "ID": "S5",
+   "State": "`keylearn.result`",
+   "You see": "one button (or two, for a sharp or flat) lit steadily, orange major or blue minor: the key it found, now in use",
+   "Path": "Key=KEYLEARN, C, wait",
+   "Set here": "",
+   "Tag": "documented; code"
+  },
+  "recorder.recording": {
+   "ID": "S6",
+   "State": "`recorder.recording`",
+   "You see": "Recorder red",
+   "Path": "Recorder",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "recorder.playing": {
+   "ID": "S7",
+   "State": "`recorder.playing`",
+   "You see": "not described",
+   "Path": "Recorder, Recorder",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "recorder.overdubbing": {
+   "ID": "S8",
+   "State": "`recorder.overdubbing`",
+   "You see": "not described",
+   "Path": "Recorder, Recorder, Recorder",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "recorder.stopped": {
+   "ID": "S9",
+   "State": "`recorder.stopped`",
+   "You see": "Recorder flashes blue",
+   "Path": "Recorder, Recorder, Recorder x2",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "test-mode": {
+   "ID": "S10",
+   "State": "`test-mode`",
+   "You see": "all 28 LEDs in one colour; audio passes through unprocessed",
+   "Path": "power-on: C+B",
+   "Set here": "the LED colour and brightness; **the pads' calibration is saved**",
+   "Tag": "code"
+  },
+  "update-mode": {
+   "ID": "S11",
+   "State": "`update-mode`",
+   "You see": "red LED flashing; a USB HID device for the updater",
+   "Path": "power-on: Anti-Feedback+Recorder",
+   "Set here": "",
+   "Tag": "documented; code (updater)"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power-on",
+   "to": "normal",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: C+B",
+   "to": "test-mode",
+   "when": "both held during the first 500 ms",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: Anti-Feedback+Recorder",
+   "to": "update-mode",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: PITCH",
+   "to": "normal",
+   "when": "toggles both pads between latching and momentary; the EFFECTS pad works too",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "normal"
+   ],
+   "do": "Key=KEYLEARN",
+   "to": "keylearn.waiting",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "keylearn.waiting"
+   ],
+   "do": "C",
+   "to": "keylearn.analysing",
+   "when": "any key button; play audio into AUX or the mic",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "keylearn.analysing"
+   ],
+   "do": "wait",
+   "to": "keylearn.result",
+   "when": "when the detection ends",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "keylearn.result"
+   ],
+   "do": "C",
+   "to": "keylearn.analysing",
+   "when": "any key button starts a new detection",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "keylearn.*"
+   ],
+   "do": "Key=MAJOR",
+   "to": "normal",
+   "when": "the key buttons choose the key again",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "keylearn.*"
+   ],
+   "do": "Key=MINOR",
+   "to": "normal",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "normal"
+   ],
+   "do": "Recorder",
+   "to": "recorder.recording",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "recorder.recording"
+   ],
+   "do": "Recorder",
+   "to": "recorder.playing",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "recorder.playing"
+   ],
+   "do": "Recorder",
+   "to": "recorder.overdubbing",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "recorder.overdubbing"
+   ],
+   "do": "Recorder",
+   "to": "recorder.playing",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "recorder.playing"
+   ],
+   "do": "Recorder x2",
+   "to": "recorder.stopped",
+   "when": "two quick presses",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M16",
+   "from": [
+    "recorder.*"
+   ],
+   "do": "hold Recorder",
+   "to": "normal",
+   "when": "clears the recording",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M17",
+   "from": [
+    "test-mode"
+   ],
+   "do": "power off",
+   "to": "off",
+   "when": "the only way out",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M18",
+   "from": [
+    "normal"
+   ],
+   "do": "Anti-Feedback",
+   "to": "same",
+   "when": "next strength, then off",
+   "remote": "none",
+   "tag": "documented"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "H1",
+   "Where": "`test-mode`",
+   "What happens": "**rewrites the pads' calibration** about 2 s after the highest pad reading it has seen; untouched pads save a resting value, which could leave the pads too sensitive. Press both pads firmly in it, then wait over 2 s",
+   "Tag": "code; inferred (the effect of a resting value)"
+  },
+  {
+   "ID": "H2",
+   "Where": "M16",
+   "What happens": "clears the looper with no undo; it is lost at power-off anyway",
+   "Tag": "documented"
+  },
+  {
+   "ID": "H3",
+   "Where": "`update-mode`",
+   "What happens": "replaces the application; what an interrupted update leaves is not known",
+   "Tag": "inferred"
+  }
+ ],
+ "traps": []
+}

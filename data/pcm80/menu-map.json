@@ -1,0 +1,1434 @@
+{
+ "device": "pcm80",
+ "home": [
+  "bank.program"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "SELECT",
+   "What it does": "moves along the row, stopping at both ends; picks the position or character in naming and assigning",
+   "Remote": "`F0 06 07 00 14 00 01 00 00 00 F7` (one step right)",
+   "Tag": "documented; code (the ends, remote)"
+  },
+  {
+   "ID": "C2",
+   "Control": "ADJUST",
+   "What it does": "changes the value shown. In the two bank modes it works the effect's own soft knob",
+   "Remote": "`F0 06 07 00 14 01 01 00 00 00 F7` (one step up); as soft knob also the controller set at Control 3.5",
+   "Tag": "documented; code (remote)"
+  },
+  {
+   "ID": "C3",
+   "Control": "Up",
+   "What it does": "one row up (in the bank modes: 10 effects back)",
+   "Remote": "`F0 06 07 00 0C 00 F7`",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C4",
+   "Control": "Down",
+   "What it does": "one row down (in the bank modes: 10 effects on)",
+   "Remote": "`F0 06 07 00 0C 01 F7`",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C5",
+   "Control": "Up+Down",
+   "What it does": "to 0.0 of the matrix; in a name: clears from the cursor to the end",
+   "Remote": "`F0 06 07 00 0C 00 F7 F0 06 07 00 0C 01 F7` (N4)",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C6",
+   "Control": "Program Banks",
+   "What it does": "the preset banks; again: next bank. LED lit in this mode",
+   "Remote": "`F0 06 07 00 0C 02 F7`",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C7",
+   "Control": "Register Banks",
+   "What it does": "the user banks, then the card's; again: next bank. LED lit in this mode",
+   "Remote": "`F0 06 07 00 0C 04 F7`",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C8",
+   "Control": "Edit",
+   "What it does": "the running effect's parameters. LED lit in this mode, flashing while soft-row positions are assigned",
+   "Remote": "`F0 06 07 00 0C 06 F7`",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C9",
+   "Control": "Control",
+   "What it does": "the system settings. LED lit in this mode",
+   "Remote": "`F0 06 07 00 0C 08 F7`",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C10",
+   "Control": "Tempo",
+   "What it does": "tempo settings. The LED flashes at the tempo **in every mode** (off at Tempo 1.3), so it doesn't show this mode: there, none of the four mode LEDs is lit",
+   "Remote": "`F0 06 07 00 0C 0A F7`",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C11",
+   "Control": "Load/✱",
+   "What it does": "loads the effect shown; where the display has a `✱`, steps through the sub-parameters. LED lit when there is a `✱`",
+   "Remote": "`F0 06 07 00 0C 03 F7`",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C12",
+   "Control": "Store",
+   "What it does": "stores the running effect; on some Control items it does that item's job instead",
+   "Remote": "`F0 06 07 00 0C 05 F7`",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C13",
+   "Control": "Compare",
+   "What it does": "swaps between the edited and the stored effect. LED lit: there are edits; flashing: the stored effect is heard",
+   "Remote": "`F0 06 07 00 0C 07 F7`",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C14",
+   "Control": "Bypass",
+   "What it does": "bypass on or off, from any page. LED lit: bypassed. What it mutes is set at Control 1.3",
+   "Remote": "`F0 06 07 00 0C 09 F7`",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C15",
+   "Control": "Tap",
+   "What it does": "twice: sets the tempo, from any page; once: restarts the LFO and the effect's switches",
+   "Remote": "`F0 06 07 00 0C 0B F7`",
+   "Tag": "documented; code (remote)"
+  },
+  {
+   "ID": "C16",
+   "Control": "INPUT",
+   "What it does": "analogue input level",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C17",
+   "Control": "HEADROOM LEDs",
+   "What it does": "input level, two columns; during the power-on tests, the number of the test in binary",
+   "Remote": "can be reported, N6",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C18",
+   "Control": "Memory Card slot",
+   "What it does": "effects and setups on a card, as extra register banks",
+   "Remote": "none",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "bank.program": {
+   "ID": "S1",
+   "State": "`bank.program`",
+   "You see": "Program LED; algorithm name above, `P0 0.0 Prime Blue` below; a `✱` before the name = shown, **not loaded**; `■` = the soft knob has a job",
+   "Path": "(home)",
+   "Set here": "which preset (banks P0–P3, 50 each); ADJUST = soft knob",
+   "Tag": "documented; code"
+  },
+  "bank.register": {
+   "ID": "S2",
+   "State": "`bank.register`",
+   "You see": "Register LED; the same with the register bank, or `C0`… for a card; `available` = empty",
+   "Path": "Register Banks",
+   "Set here": "which register or card effect; ADJUST = soft knob",
+   "Tag": "documented; code"
+  },
+  "edit.soft-row": {
+   "ID": "S3",
+   "State": "`edit.soft-row`",
+   "You see": "Edit LED; in Pro, place `S.0`–`S.9`. `■` top left: the parameter drives a patch; top right: a patch drives it",
+   "Path": "Edit, Up to page",
+   "Set here": "up to 10 chosen parameters. **In Go mode, the factory setting, this is all that Edit has**",
+   "Tag": "documented; code"
+  },
+  "edit.controls": {
+   "ID": "S4",
+   "State": "`edit.controls`",
+   "You see": "Edit LED; `0.n`",
+   "Path": "Edit, Down to page",
+   "Set here": "mix, FX adjust, ✱input level and pan, FX mix, FX width, ✱soft knob; see R13",
+   "Tag": "documented; code"
+  },
+  "edit.reverb-time": {
+   "ID": "S5",
+   "State": "`edit.reverb-time`",
+   "You see": "`1.n`",
+   "Path": "Edit, Down to page",
+   "Set here": "low and mid decay, crossover, high cut, pre-delay, ✱reflections; see R14",
+   "Tag": "documented; code"
+  },
+  "edit.reverb-design": {
+   "ID": "S6",
+   "State": "`edit.reverb-design`",
+   "You see": "`2.n`",
+   "Path": "Edit, Down to page",
+   "Set here": "size, diffusion, shape, spin, link, ✱reverb in and out (Inverse: in only; Chorus+Rvb and M-Band+Rvb: out only); see R15",
+   "Tag": "documented; code"
+  },
+  "edit.glide-fx": {
+   "ID": "S7",
+   "State": "`edit.glide-fx`",
+   "You see": "`3.n`, Glide>Hall only",
+   "Path": "Edit, Down to page",
+   "Set here": "glide level, ✱A and B left and right, ✱feedback, ✱cross-feedback",
+   "Tag": "documented; code"
+  },
+  "edit.levels": {
+   "ID": "S8",
+   "State": "`edit.levels`",
+   "You see": "row number in R4",
+   "Path": "Edit, Down to page",
+   "Set here": "master, then each voice (4 or 6). In Res1>Plate and Res2>Plate each has a ✱: level, then feedback",
+   "Tag": "documented; code"
+  },
+  "edit.delay-time": {
+   "ID": "S9",
+   "State": "`edit.delay-time`",
+   "You see": "row number in R5",
+   "Path": "Edit, Down to page",
+   "Set here": "✱master (with clear; with glide in the 4-voice algorithms and Chorus+Rvb), then each voice",
+   "Tag": "documented; code"
+  },
+  "edit.chorus": {
+   "ID": "S10",
+   "State": "`edit.chorus`",
+   "You see": "`5.n`, Chorus+Rvb only",
+   "Path": "Edit, Down to page",
+   "Set here": "✱master and ✱each voice: depth, rate",
+   "Tag": "documented; code"
+  },
+  "edit.filters": {
+   "ID": "S11",
+   "State": "`edit.filters`",
+   "You see": "`5.n`, M-Band+Rvb only",
+   "Path": "Edit, Down to page",
+   "Set here": "✱master and ✱each voice: high cut, low cut",
+   "Tag": "documented; code"
+  },
+  "edit.resonance": {
+   "ID": "S12",
+   "State": "`edit.resonance`",
+   "You see": "`5.n`, Res1>Plate and Res2>Plate only",
+   "Path": "Edit, Down to page",
+   "Set here": "✱master resonance and high cut, then ✱each voice",
+   "Tag": "documented; code"
+  },
+  "edit.feedback": {
+   "ID": "S13",
+   "State": "`edit.feedback`",
+   "You see": "row number in R9; in Res1>Plate and Res2>Plate it is under `edit.levels`",
+   "Path": "Edit, Down to page",
+   "Set here": "master and each voice; in Glide>Hall each has a ✱: feedback, cross-feedback",
+   "Tag": "documented; code"
+  },
+  "edit.pitch": {
+   "ID": "S14",
+   "State": "`edit.pitch`",
+   "You see": "`6.n`, Res1>Plate and Res2>Plate only",
+   "Path": "Edit, Down to page",
+   "Set here": "Res1: assign, tuning, active, unison. Res2: ✱master (also key, scale, root, rule), then each voice",
+   "Tag": "documented; code"
+  },
+  "edit.panning": {
+   "ID": "S15",
+   "State": "`edit.panning`",
+   "You see": "row number in R11",
+   "Path": "Edit, Down to page",
+   "Set here": "master and each voice",
+   "Tag": "documented; code"
+  },
+  "edit.modulation": {
+   "ID": "S16",
+   "State": "`edit.modulation`",
+   "You see": "row number in R12",
+   "Path": "Edit, Down to page",
+   "Set here": "✱LFO, ✱AR envelope, envelopes left and right (release), ✱latch, ✱switches 1 and 2",
+   "Tag": "documented; code"
+  },
+  "edit.patches": {
+   "ID": "S17",
+   "State": "`edit.patches`",
+   "You see": "last row; `Patch 0` with `✱Src`, `✱Dst` or `Values`",
+   "Path": "Edit, Down to page",
+   "Set here": "patches 0–9: Load/✱ goes through source, destination, source values, destination values",
+   "Tag": "documented; code"
+  },
+  "soft-row-assign": {
+   "ID": "S18",
+   "State": "`soft-row-assign`",
+   "You see": "`Entering Soft Row assign`, then `Soft Row param:` and the position; Edit LED flashes",
+   "Path": "Edit, Up to page, hold Edit",
+   "Set here": "SELECT: the position 0–9; ADJUST: the parameter that sits there",
+   "Tag": "documented; code"
+  },
+  "control.audio": {
+   "ID": "S19",
+   "State": "`control.audio`",
+   "You see": "Control LED; `0.n`",
+   "Path": "Control, Down to page",
+   "Set here": "✱word clock (with status and error log), analogue and digital input level, auto lock, SCMS, emphasis, output level",
+   "Tag": "documented; code"
+  },
+  "control.system": {
+   "ID": "S20",
+   "State": "`control.system`",
+   "You see": "`1.n`",
+   "Path": "Control, Down to page",
+   "Set here": "1.0 **edit mode (Go, Pro)**, 1.1 mix mode (✱ when global), 1.2 tempo mode (✱ when global), 1.3 ✱bypass mode, 1.4 what is muted while an effect loads, 1.5 **memory protect**, 1.6 auto load, 1.7 patch update, 1.8 `Initialize`",
+   "Tag": "documented; code"
+  },
+  "control.card": {
+   "ID": "S21",
+   "State": "`control.card`",
+   "You see": "`2.n`",
+   "Path": "Control, Down to page",
+   "Set here": "2.0 `Bank Copy`, 2.1 `Load` (an extension from a card), 2.2 `Format`",
+   "Tag": "documented; code"
+  },
+  "control.midi": {
+   "ID": "S22",
+   "State": "`control.midi`",
+   "You see": "`3.n`",
+   "Path": "Control, Down to page",
+   "Set here": "3.0 `Reset`, 3.1 receive, 3.2 transmit, 3.3 ✱program change, 3.4 automation (✱ when on), 3.5 ✱pedal, switches and ADJUST, 3.6 clock out, 3.7 **SysEx**, ✱device ID when on, 3.8 `Dump`, 3.9 dump speed (and sample dump size, with an extension loaded)",
+   "Tag": "documented; code"
+  },
+  "control.setup": {
+   "ID": "S23",
+   "State": "`control.setup`",
+   "You see": "`4.n`",
+   "Path": "Control, Down to page",
+   "Set here": "4.0 `Store`, 4.1 `Load`",
+   "Tag": "documented; code"
+  },
+  "control.maps": {
+   "ID": "S24",
+   "State": "`control.maps`",
+   "You see": "`5.0`",
+   "Path": "Control, Down to page",
+   "Set here": "which effect each MIDI program number loads; SELECT runs along the numbers",
+   "Tag": "documented; code"
+  },
+  "control.chain": {
+   "ID": "S25",
+   "State": "`control.chain`",
+   "You see": "`6.0`",
+   "Path": "Control, Down to page",
+   "Set here": "chains 0–9 of effects",
+   "Tag": "documented; code"
+  },
+  "tempo.tempo": {
+   "ID": "S26",
+   "State": "`tempo.tempo`",
+   "You see": "**no mode LED lit**; `0.n`",
+   "Path": "Tempo, Down to page",
+   "Set here": "rate (40–400 BPM), beat value, source (internal, MIDI)",
+   "Tag": "documented; code"
+  },
+  "tempo.tap": {
+   "ID": "S27",
+   "State": "`tempo.tap`",
+   "You see": "no mode LED lit; `1.n`",
+   "Path": "Tempo, Down to page",
+   "Set here": "tap duration, ✱tap source and level, average, tempo LED on or off",
+   "Tag": "documented; code"
+  },
+  "compare": {
+   "ID": "S28",
+   "State": "`compare`",
+   "You see": "`Compare is on`, then the page you were on with the stored effect's values; Compare LED flashes",
+   "Path": "Compare",
+   "Set here": "nothing: look and listen only",
+   "Tag": "documented; code"
+  },
+  "info": {
+   "ID": "S29",
+   "State": "`info`",
+   "You see": "a line of help, or the state of the thing: the running effect, the tempo, why a button won't work",
+   "Path": "hold any button",
+   "Set here": "nothing",
+   "Tag": "documented; code"
+  },
+  "store-effect": {
+   "ID": "S30",
+   "State": "`store-effect`",
+   "You see": "`Name:` above, the target location and what is in it below; `✱` marks the field",
+   "Path": "Store",
+   "Set here": "Load/✱ steps name, ADJUST name, bank, location. In a name SELECT moves, ADJUST picks the character, Up and Down its kind",
+   "Tag": "documented; code"
+  },
+  "bank-copy": {
+   "ID": "S31",
+   "State": "`bank-copy`",
+   "You see": "`Card Bank copy`, `Src:` and `Dst:`; `✱` marks the field",
+   "Path": "Control, Down to page, Store",
+   "Set here": "source and destination bank; Load/✱ moves between them",
+   "Tag": "documented; code"
+  },
+  "format-card": {
+   "ID": "S32",
+   "State": "`format-card`",
+   "You see": "`Card Name`",
+   "Path": "Control, Down to page, Store",
+   "Set here": "the name: ADJUST character, SELECT position",
+   "Tag": "documented; code"
+  },
+  "store-setup": {
+   "ID": "S33",
+   "State": "`store-setup`",
+   "You see": "the setup to store into",
+   "Path": "Control, Down to page, Store",
+   "Set here": "ADJUST: one of 5 in the unit, or on the card",
+   "Tag": "documented; code"
+  },
+  "confirm.store-effect": {
+   "ID": "S34",
+   "State": "`confirm.store-effect`",
+   "You see": "`Are you sure?` `(Press STORE)`",
+   "Path": "Store, Store",
+   "Set here": "nothing",
+   "Tag": "documented; code"
+  },
+  "confirm.initialize": {
+   "ID": "S35",
+   "State": "`confirm.initialize`",
+   "You see": "`Are you sure?` `(Press STORE)`",
+   "Path": "Control, Down to page, Store",
+   "Set here": "nothing",
+   "Tag": "documented; code"
+  },
+  "confirm.bank-copy": {
+   "ID": "S36",
+   "State": "`confirm.bank-copy`",
+   "You see": "`Are you sure?`",
+   "Path": "Control, Down to page, Store, Store",
+   "Set here": "nothing",
+   "Tag": "documented; code"
+  },
+  "confirm.format-card": {
+   "ID": "S37",
+   "State": "`confirm.format-card`",
+   "You see": "`Are you sure?`",
+   "Path": "Control, Down to page, Store, Store",
+   "Set here": "nothing",
+   "Tag": "documented; code"
+  },
+  "confirm.store-setup": {
+   "ID": "S38",
+   "State": "`confirm.store-setup`",
+   "You see": "`Are you sure?` `(Press STORE)`",
+   "Path": "Control, Down to page, Store, Store",
+   "Set here": "nothing",
+   "Tag": "code"
+  },
+  "power.diagnostic-card": {
+   "ID": "S39",
+   "State": "`power.diagnostic-card`",
+   "You see": "`Insert Diagnostic Card`, or the card's tests if one is in",
+   "Path": "power-on: Control+Tempo",
+   "Set here": "nothing",
+   "Tag": "documented: service manual; code"
+  },
+  "power.error-log": {
+   "ID": "S40",
+   "State": "`power.error-log`",
+   "You see": "entry number and codes in hex, newest first",
+   "Path": "power-on: Control+Tempo, Control+Tempo",
+   "Set here": "nothing; Up and Down scroll",
+   "Tag": "documented: service manual; code"
+  },
+  "power.extended-test": {
+   "ID": "S41",
+   "State": "`power.extended-test`",
+   "You see": "`Extended DRAM Test`, up to two minutes",
+   "Path": "power-on: Compare",
+   "Set here": "nothing",
+   "Tag": "documented: service manual; code"
+  },
+  "power.test-loop": {
+   "ID": "S42",
+   "State": "`power.test-loop`",
+   "You see": "the power-on tests again and again",
+   "Path": "power-on: Up+Control",
+   "Set here": "nothing",
+   "Tag": "documented: service manual; code"
+  },
+  "power.failure": {
+   "ID": "S43",
+   "State": "`power.failure`",
+   "You see": "top red HEADROOM LEDs lit with the test number in binary; `E` and a number",
+   "Path": "power-on: a test fails",
+   "Set here": "nothing; only Load/✱ is read",
+   "Tag": "documented: service manual; code"
+  },
+  "power.failure-stop": {
+   "ID": "S43a",
+   "State": "`power.failure-stop`",
+   "You see": "`DIAGNOSTIC FAILURE OCCURRED`",
+   "Path": "power-on: a test fails, Load/✱",
+   "Set here": "nothing; the unit doesn't start by itself",
+   "Tag": "documented: service manual; code"
+  },
+  "power.failure-warning": {
+   "ID": "S44",
+   "State": "`power.failure-warning`",
+   "You see": "`WARNING! DO NOT CONTINUE`",
+   "Path": "power-on: a test fails, Load/✱, Up+Tempo",
+   "Set here": "nothing",
+   "Tag": "documented: service manual; code"
+  },
+  "power.clear-memory": {
+   "ID": "S45",
+   "State": "`power.clear-memory`",
+   "You see": "`WARNING!` and a request to press Store to clear the SRAM",
+   "Path": "power-on: Down+Tap",
+   "Set here": "nothing",
+   "Tag": "documented: service manual; code"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power-on",
+   "to": "bank.program",
+   "when": "the last running effect is loaded, and by the code the last mode and place come back too, unless the effect is missing",
+   "remote": "none",
+   "tag": "documented; code (the mode)"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "bank.*"
+   ],
+   "do": "SELECT",
+   "to": "same",
+   "when": "one effect along",
+   "remote": "`F0 06 07 00 14 00 01 00 00 00 F7`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "bank.*"
+   ],
+   "do": "Up",
+   "to": "same",
+   "when": "10 effects back",
+   "remote": "`F0 06 07 00 0C 00 F7`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "bank.*"
+   ],
+   "do": "Down",
+   "to": "same",
+   "when": "10 effects on",
+   "remote": "`F0 06 07 00 0C 01 F7`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "bank.*"
+   ],
+   "do": "Up+Down",
+   "to": "same",
+   "when": "to 0.0 of the bank",
+   "remote": "`F0 06 07 00 0C 00 F7 F0 06 07 00 0C 01 F7` (N4)",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M5a",
+   "from": [
+    "edit.*"
+   ],
+   "do": "Up+Down",
+   "to": "edit.controls",
+   "when": "to 0.0; Pro only",
+   "remote": "`F0 06 07 00 0C 00 F7 F0 06 07 00 0C 01 F7` (N4)",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M5b",
+   "from": [
+    "control.*"
+   ],
+   "do": "Up+Down",
+   "to": "control.audio",
+   "when": "to 0.0",
+   "remote": "`F0 06 07 00 0C 00 F7 F0 06 07 00 0C 01 F7` (N4)",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M5c",
+   "from": [
+    "tempo.*"
+   ],
+   "do": "Up+Down",
+   "to": "tempo.tempo",
+   "when": "to 0.0",
+   "remote": "`F0 06 07 00 0C 00 F7 F0 06 07 00 0C 01 F7` (N4)",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "bank.*"
+   ],
+   "do": "Load/✱",
+   "to": "same",
+   "when": "loads the effect shown; needless if Control 1.6 auto load is on",
+   "remote": "`F0 06 07 00 0C 03 F7`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "bank.program"
+   ],
+   "do": "Program Banks",
+   "to": "same",
+   "when": "next bank, going round",
+   "remote": "`F0 06 07 00 0C 02 F7`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "bank.program"
+   ],
+   "do": "Up+Program Banks",
+   "to": "same",
+   "when": "bank before; Down+Program Banks does the same",
+   "remote": "`F0 06 07 00 0C 00 F7 F0 06 07 00 0C 02 F7` (N4)",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "bank.register"
+   ],
+   "do": "Register Banks",
+   "to": "same",
+   "when": "next register or card bank, going round",
+   "remote": "`F0 06 07 00 0C 04 F7`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "bank.register"
+   ],
+   "do": "Up+Register Banks",
+   "to": "same",
+   "when": "bank before; Down+Register Banks does the same",
+   "remote": "`F0 06 07 00 0C 00 F7 F0 06 07 00 0C 04 F7` (N4)",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "bank.register",
+    "edit.*",
+    "control.*",
+    "tempo.*",
+    "soft-row-assign"
+   ],
+   "do": "Program Banks",
+   "to": "bank.program",
+   "when": "–",
+   "remote": "`F0 06 07 00 0C 02 F7`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "bank.program",
+    "edit.*",
+    "control.*",
+    "tempo.*",
+    "soft-row-assign"
+   ],
+   "do": "Register Banks",
+   "to": "bank.register",
+   "when": "–",
+   "remote": "`F0 06 07 00 0C 04 F7`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "bank.*",
+    "control.*",
+    "tempo.*"
+   ],
+   "do": "Edit",
+   "to": "edit.*",
+   "when": "in Go mode always the soft row",
+   "remote": "`F0 06 07 00 0C 06 F7`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "bank.*",
+    "edit.*",
+    "tempo.*",
+    "soft-row-assign"
+   ],
+   "do": "Control",
+   "to": "control.*",
+   "when": "not while comparing",
+   "remote": "`F0 06 07 00 0C 08 F7`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "bank.*",
+    "edit.*",
+    "control.*",
+    "soft-row-assign"
+   ],
+   "do": "Tempo",
+   "to": "tempo.*",
+   "when": "–",
+   "remote": "`F0 06 07 00 0C 0A F7`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M16",
+   "from": [
+    "edit.*"
+   ],
+   "do": "Down",
+   "to": "next, wraps",
+   "when": "Pro only. Rows the algorithm hasn't got are skipped",
+   "remote": "`F0 06 07 00 0C 01 F7`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M17",
+   "from": [
+    "edit.*"
+   ],
+   "do": "Up",
+   "to": "prev, wraps",
+   "when": "Pro only",
+   "remote": "`F0 06 07 00 0C 00 F7`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M18",
+   "from": [
+    "control.*",
+    "tempo.*"
+   ],
+   "do": "Down",
+   "to": "next, wraps",
+   "when": "–",
+   "remote": "`F0 06 07 00 0C 01 F7`",
+   "tag": "documented; code (wraps)"
+  },
+  {
+   "id": "M19",
+   "from": [
+    "control.*",
+    "tempo.*"
+   ],
+   "do": "Up",
+   "to": "prev, wraps",
+   "when": "–",
+   "remote": "`F0 06 07 00 0C 00 F7`",
+   "tag": "documented; code (wraps)"
+  },
+  {
+   "id": "M20",
+   "from": [
+    "edit.*",
+    "control.*",
+    "tempo.*"
+   ],
+   "do": "Load/✱",
+   "to": "same",
+   "when": "next sub-parameter, where there is a `✱`. At Control 2.1 and 4.1 it loads instead",
+   "remote": "`F0 06 07 00 0C 03 F7`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M21",
+   "from": [
+    "edit.controls"
+   ],
+   "do": "Edit",
+   "to": "control.*",
+   "when": "to 1.1, from 0.0 mix, when the mix mode at Control 1.1 is global",
+   "remote": "`F0 06 07 00 0C 06 F7`",
+   "tag": "code"
+  },
+  {
+   "id": "M22",
+   "from": [
+    "edit.patches"
+   ],
+   "do": "Edit",
+   "to": "edit.*",
+   "when": "on a source: to what that source is (the ADJUST or modulation parameter); on a destination: to that parameter; on values: to the next pair",
+   "remote": "`F0 06 07 00 0C 06 F7`",
+   "tag": "documented"
+  },
+  {
+   "id": "M23",
+   "from": [
+    "edit.*"
+   ],
+   "do": "Edit",
+   "to": "back",
+   "when": "to the patch, after M22, and nothing else used since",
+   "remote": "`F0 06 07 00 0C 06 F7`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M24",
+   "from": [
+    "edit.*"
+   ],
+   "do": "Up+Tempo",
+   "to": "same",
+   "when": "shows a time or rate as a tempo ratio, or back; only where the parameter can. Down+Tempo does the same",
+   "remote": "`F0 06 07 00 0C 00 F7 F0 06 07 00 0C 0A F7` (N4)",
+   "tag": "documented; code (Down+Tempo)"
+  },
+  {
+   "id": "M25",
+   "from": [
+    "tempo.tempo"
+   ],
+   "do": "Tempo",
+   "to": "control.*",
+   "when": "to 1.2, from 0.0 rate, when the tempo mode at Control 1.2 is global; otherwise nothing",
+   "remote": "`F0 06 07 00 0C 0A F7`",
+   "tag": "code"
+  },
+  {
+   "id": "M26",
+   "from": [
+    "edit.soft-row"
+   ],
+   "do": "hold Edit",
+   "to": "soft-row-assign",
+   "when": "Pro only",
+   "remote": "repeated, N4",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M27",
+   "from": [
+    "soft-row-assign"
+   ],
+   "do": "Edit",
+   "to": "edit.soft-row",
+   "when": "Up, Down and Load/✱ also leave. If the position holds the mix and Control 1.1 is global, Edit goes to Control 1.1 instead",
+   "remote": "`F0 06 07 00 0C 06 F7`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M28",
+   "from": [
+    "bank.*",
+    "edit.*",
+    "tempo.*"
+   ],
+   "do": "Compare",
+   "to": "compare",
+   "when": "only after an edit from the panel (LED lit); never in Control",
+   "remote": "`F0 06 07 00 0C 07 F7`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M29",
+   "from": [
+    "compare"
+   ],
+   "do": "Compare",
+   "to": "back",
+   "when": "the edits are heard again. Meanwhile Program Banks, Register Banks, Edit and Tempo still open their modes; Up and Down in the banks, Store and Control are refused: `Not active when Compare is on`",
+   "remote": "`F0 06 07 00 0C 07 F7`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M30",
+   "from": [
+    "any"
+   ],
+   "do": "Bypass",
+   "to": "same",
+   "when": "on or off",
+   "remote": "`F0 06 07 00 0C 09 F7`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M31",
+   "from": [
+    "any"
+   ],
+   "do": "Tap",
+   "to": "same",
+   "when": "–",
+   "remote": "`F0 06 07 00 0C 0B F7`",
+   "tag": "documented; code (remote)"
+  },
+  {
+   "id": "M32",
+   "from": [
+    "bank.*",
+    "edit.*",
+    "control.*",
+    "tempo.*"
+   ],
+   "do": "hold any button",
+   "to": "info",
+   "when": "–",
+   "remote": "repeated, N4",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M33",
+   "from": [
+    "info"
+   ],
+   "do": "let go",
+   "to": "back",
+   "when": "–",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M34",
+   "from": [
+    "bank.*",
+    "edit.*",
+    "control.*",
+    "tempo.*",
+    "soft-row-assign"
+   ],
+   "do": "Store",
+   "to": "store-effect",
+   "when": "memory protect off, not comparing, and in Control not on an item of M36–M41",
+   "remote": "`F0 06 07 00 0C 05 F7`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M35",
+   "from": [
+    "store-effect"
+   ],
+   "do": "Store",
+   "to": "confirm.store-effect",
+   "when": "–",
+   "remote": "`F0 06 07 00 0C 05 F7`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M36",
+   "from": [
+    "control.system"
+   ],
+   "do": "Store",
+   "to": "confirm.initialize",
+   "when": "on 1.8",
+   "remote": "`F0 06 07 00 0C 05 F7`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M37",
+   "from": [
+    "control.card"
+   ],
+   "do": "Store",
+   "to": "bank-copy",
+   "when": "on 2.0; memory protect off",
+   "remote": "`F0 06 07 00 0C 05 F7`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M38",
+   "from": [
+    "control.card"
+   ],
+   "do": "Store",
+   "to": "format-card",
+   "when": "on 2.2; memory protect off, a card in",
+   "remote": "`F0 06 07 00 0C 05 F7`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M39",
+   "from": [
+    "control.setup"
+   ],
+   "do": "Store",
+   "to": "store-setup",
+   "when": "on 4.0",
+   "remote": "`F0 06 07 00 0C 05 F7`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M40",
+   "from": [
+    "control.midi"
+   ],
+   "do": "Store",
+   "to": "same",
+   "when": "on 3.0: resets the MIDI controllers, at once",
+   "remote": "`F0 06 07 00 0C 05 F7`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M41",
+   "from": [
+    "control.midi"
+   ],
+   "do": "Store",
+   "to": "same",
+   "when": "on 3.8: sends the dump chosen with ADJUST, at once",
+   "remote": "`F0 06 07 00 0C 05 F7`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M42",
+   "from": [
+    "bank-copy"
+   ],
+   "do": "Store",
+   "to": "confirm.bank-copy",
+   "when": "refused if source and destination are the same bank",
+   "remote": "`F0 06 07 00 0C 05 F7`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M43",
+   "from": [
+    "format-card"
+   ],
+   "do": "Store",
+   "to": "confirm.format-card",
+   "when": "–",
+   "remote": "`F0 06 07 00 0C 05 F7`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M44",
+   "from": [
+    "store-setup"
+   ],
+   "do": "Store",
+   "to": "confirm.store-setup",
+   "when": "–",
+   "remote": "`F0 06 07 00 0C 05 F7`",
+   "tag": "code"
+  },
+  {
+   "id": "M45",
+   "from": [
+    "confirm.store-effect"
+   ],
+   "do": "Store",
+   "to": "back",
+   "when": "**writes**, and loads the new effect",
+   "remote": "`F0 06 07 00 0C 05 F7`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M46",
+   "from": [
+    "confirm.initialize"
+   ],
+   "do": "Store",
+   "to": "bank.program",
+   "when": "**wipes** the registers and setups, then starts afresh at P0 0.0",
+   "remote": "`F0 06 07 00 0C 05 F7`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M47",
+   "from": [
+    "confirm.bank-copy"
+   ],
+   "do": "Store",
+   "to": "control.card",
+   "when": "**overwrites** the destination bank",
+   "remote": "`F0 06 07 00 0C 05 F7`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M48",
+   "from": [
+    "confirm.format-card"
+   ],
+   "do": "Store",
+   "to": "control.card",
+   "when": "**wipes** the card",
+   "remote": "`F0 06 07 00 0C 05 F7`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M49",
+   "from": [
+    "confirm.store-setup"
+   ],
+   "do": "Store",
+   "to": "control.setup",
+   "when": "**writes** the setup, `Setup Saved`",
+   "remote": "`F0 06 07 00 0C 05 F7`",
+   "tag": "code"
+  },
+  {
+   "id": "M50",
+   "from": [
+    "confirm.*"
+   ],
+   "do": "any button but Store",
+   "to": "back",
+   "when": "cancels; the button does **not** do its own job as well",
+   "remote": "`F0 06 07 00 0C 01 F7` (Down)",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M51",
+   "from": [
+    "store-effect"
+   ],
+   "do": "Program Banks",
+   "to": "bank.program",
+   "when": "`Store cancelled`. Register Banks, Edit, Control and Tempo cancel too, each to its own mode",
+   "remote": "`F0 06 07 00 0C 02 F7`",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M52",
+   "from": [
+    "bank-copy",
+    "format-card",
+    "store-setup"
+   ],
+   "do": "Control",
+   "to": "control.*",
+   "when": "nothing written. Program Banks, Register Banks, Edit and Tempo leave too, each to its own mode; from the bank copy also Up and Down",
+   "remote": "`F0 06 07 00 0C 08 F7`",
+   "tag": "code"
+  },
+  {
+   "id": "M53",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: Control+Tempo",
+   "to": "power.diagnostic-card",
+   "when": "hold until the display's dots go out; so for all of M53–M57",
+   "remote": "none",
+   "tag": "documented: service manual; code"
+  },
+  {
+   "id": "M53a",
+   "from": [
+    "power.failure",
+    "power.failure-stop"
+   ],
+   "do": "Control+Tempo",
+   "to": "power.diagnostic-card",
+   "when": "at `power.failure` only for the ROM and SRAM tests",
+   "remote": "none",
+   "tag": "documented: service manual; code"
+  },
+  {
+   "id": "M54",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: Compare",
+   "to": "power.extended-test",
+   "when": "–",
+   "remote": "none",
+   "tag": "documented: service manual; code"
+  },
+  {
+   "id": "M55",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: Up+Control",
+   "to": "power.test-loop",
+   "when": "–",
+   "remote": "none",
+   "tag": "documented: service manual; code"
+  },
+  {
+   "id": "M56",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: Down+Tap",
+   "to": "power.clear-memory",
+   "when": "–",
+   "remote": "none",
+   "tag": "documented: service manual; code"
+  },
+  {
+   "id": "M57",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: Up+Bypass",
+   "to": "bank.program",
+   "when": "a quicker start: some tests are skipped",
+   "remote": "none",
+   "tag": "documented: service manual; code"
+  },
+  {
+   "id": "M58",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: a test fails",
+   "to": "power.failure",
+   "when": "–",
+   "remote": "none",
+   "tag": "documented: service manual; code"
+  },
+  {
+   "id": "M59",
+   "from": [
+    "power.diagnostic-card"
+   ],
+   "do": "Control+Tempo",
+   "to": "power.error-log",
+   "when": "–",
+   "remote": "none",
+   "tag": "documented: service manual; code"
+  },
+  {
+   "id": "M60",
+   "from": [
+    "power.error-log"
+   ],
+   "do": "Load/✱",
+   "to": "power.diagnostic-card",
+   "when": "–",
+   "remote": "none",
+   "tag": "documented: service manual; code"
+  },
+  {
+   "id": "M60a",
+   "from": [
+    "power.diagnostic-card"
+   ],
+   "do": "Load/✱",
+   "to": "bank.program",
+   "when": "the unit restarts",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M61",
+   "from": [
+    "power.extended-test"
+   ],
+   "do": "wait",
+   "to": "bank.program",
+   "when": "the test passes",
+   "remote": "none",
+   "tag": "documented: service manual; code"
+  },
+  {
+   "id": "M62",
+   "from": [
+    "power.clear-memory"
+   ],
+   "do": "Store",
+   "to": "bank.program",
+   "when": "**wipes** every register and setup and the error log; press any button, and it restarts, with up to two minutes of the extended test",
+   "remote": "none",
+   "tag": "documented: service manual; code"
+  },
+  {
+   "id": "M63",
+   "from": [
+    "power.clear-memory"
+   ],
+   "do": "any button but Store",
+   "to": "bank.program",
+   "when": "cancelled",
+   "remote": "none",
+   "tag": "documented: service manual; code"
+  },
+  {
+   "id": "M64",
+   "from": [
+    "power.failure"
+   ],
+   "do": "Load/✱",
+   "to": "power.failure-stop",
+   "when": "runs the remaining tests first; not after a processor fault",
+   "remote": "none",
+   "tag": "documented: service manual; code"
+  },
+  {
+   "id": "M65",
+   "from": [
+    "power.failure-stop"
+   ],
+   "do": "Up+Tempo",
+   "to": "power.failure-warning",
+   "when": "–",
+   "remote": "none",
+   "tag": "documented: service manual; code"
+  },
+  {
+   "id": "M66",
+   "from": [
+    "power.failure-warning"
+   ],
+   "do": "Down+Tap",
+   "to": "bank.program",
+   "when": "starts in spite of the fault",
+   "remote": "none",
+   "tag": "documented: service manual; code"
+  },
+  {
+   "id": "M67",
+   "from": [
+    "power.failure"
+   ],
+   "do": "Down",
+   "to": "same",
+   "when": "processor, ROM or SRAM faults only: an endless bus test that only the power switch ends",
+   "remote": "none",
+   "tag": "documented: service manual; code"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "H1",
+   "Where": "`confirm.initialize`, M36, M46",
+   "What happens": "all registers and stored setups are lost. **Memory protect doesn't stop it** in the code",
+   "Tag": "documented; code (the last)"
+  },
+  {
+   "ID": "H2",
+   "Where": "M62",
+   "What happens": "the same from power-on, and the error log goes too",
+   "Tag": "documented: service manual"
+  },
+  {
+   "ID": "H3",
+   "Where": "`confirm.bank-copy`, M47",
+   "What happens": "the whole destination bank is replaced",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "H4",
+   "Where": "`confirm.format-card`, M48",
+   "What happens": "the card is emptied",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "H5",
+   "Where": "M45",
+   "What happens": "a register in use can be overwritten; only its name on the display warns you",
+   "Tag": "documented"
+  },
+  {
+   "ID": "H6",
+   "Where": "M49",
+   "What happens": "a stored setup is replaced, whether or not memory protect is on",
+   "Tag": "code"
+  },
+  {
+   "ID": "H7",
+   "Where": "M66",
+   "What happens": "a faulty unit is started: registers, and loudspeakers, are at risk",
+   "Tag": "documented: service manual"
+  },
+  {
+   "ID": "H8",
+   "Where": "M67, `power.test-loop`",
+   "What happens": "only the power switch gets you out",
+   "Tag": "documented: service manual"
+  },
+  {
+   "ID": "H9",
+   "Where": "loading an effect, by panel or MIDI",
+   "What happens": "the edits to the last one are lost, with no question",
+   "Tag": "documented"
+  },
+  {
+   "ID": "H10",
+   "Where": "the soft knob in the bank modes",
+   "What happens": "turning ADJUST there changes the running effect, so it counts as an edit of its value, not a choice of effect",
+   "Tag": "documented"
+  },
+  {
+   "ID": "H11",
+   "Where": "output level, Control 0.6",
+   "What happens": "its two settings differ by 14 dB",
+   "Tag": "documented"
+  },
+  {
+   "ID": "H12",
+   "Where": "Control settings",
+   "What happens": "they act at once and stay after power-off, without storing a setup",
+   "Tag": "measured 29 Nov 2026 (1.1 and 3.1)"
+  },
+  {
+   "ID": "H13",
+   "Where": "Anything that receives SysEx",
+   "What happens": "**received dumps overwrite or delete registers, banks, maps, chains and setups even with memory protect on.** Protect guards the panel's Store only. See [midi-undocumented.md](midi-undocumented.md)",
+   "Tag": "code"
+  },
+  {
+   "ID": "H14",
+   "Where": "Control 3.7",
+   "What happens": "switching SysEx off or changing the device ID from a script ends its own control",
+   "Tag": "code"
+  }
+ ],
+ "traps": [
+  {
+   "ID": "X1",
+   "Trap": "SysEx switched off, or the device ID changed (Control 3.7)",
+   "Why": "the unit no longer answers",
+   "Can a script get in": "**yes**",
+   "Way out": "the panel; for a changed ID also messages to device `7F`",
+   "Tag": "code"
+  },
+  {
+   "ID": "X2",
+   "Trap": "`power.*`",
+   "Why": "these run before the SysEx reader",
+   "Can a script get in": "no: buttons held at power-on",
+   "Way out": "the panel, or the power switch",
+   "Tag": "code; inferred"
+  }
+ ]
+}

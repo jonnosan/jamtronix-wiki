@@ -1,0 +1,1291 @@
+{
+ "device": "td-3",
+ "home": [
+  "stopped.pattern-play"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "MODE",
+   "What it does": "TRACK WRITE, TRACK PLAY, PATTERN PLAY, PATTERN WRITE, clockwise. Not read while a pattern plays in the two PATTERN modes",
+   "Remote": "none",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C2",
+   "Control": "TRACK/PATTERN GROUP",
+   "What it does": "seven positions: track 1–7, or group I (1, 2), II (3, 4), III (5, 6), IV (7)",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C3",
+   "Control": "START/STOP",
+   "What it does": "runs and stops. Does nothing in PITCH MODE and TIME MODE",
+   "Remote": "Start, Stop and Continue, if the clock comes from that port (M17–M19)",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C4",
+   "Control": "FUNCTION",
+   "What it does": "pressed: back to normal mode. Held: the second function of another button; in the TRACK modes the step number (BAR)",
+   "Remote": "none",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C5",
+   "Control": "PITCH MODE",
+   "What it does": "PATTERN WRITE, stopped: note entry. Elsewhere, held: transpose",
+   "Remote": "none",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C6",
+   "Control": "TIME MODE",
+   "What it does": "PATTERN WRITE, stopped: entry of notes, ties and rests",
+   "Remote": "none",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C7",
+   "Control": "1–8",
+   "What it does": "PATTERN 1–8, SELECTOR 1–8, or the notes C D E F G A B C",
+   "Remote": "none. No message selects a pattern; `77` and `78` read and write them",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C8",
+   "Control": "DEL, INS, CH, COPY, PASTE",
+   "What it does": "the black keys C#, D#, F#, G#, A#; the printed functions work with FUNCTION held",
+   "Remote": "none",
+   "Tag": "documented (DEL, INS); documented (label); code"
+  },
+  {
+   "ID": "C9",
+   "Control": "DOWN",
+   "What it does": "TRANSPOSE DOWN in PITCH MODE, NOTE in TIME MODE, STEP with FUNCTION, digit 9",
+   "Remote": "none",
+   "Tag": "documented; code (the digit)"
+  },
+  {
+   "ID": "C10",
+   "Control": "UP",
+   "What it does": "TRANSPOSE UP in PITCH MODE, TIE in TIME MODE, triplet with FUNCTION, digit 0",
+   "Remote": "none",
+   "Tag": "documented; code (the digit)"
+  },
+  {
+   "ID": "C11",
+   "Control": "ACCENT",
+   "What it does": "accent in PITCH MODE, REST in TIME MODE, pattern section A, 100 in a number",
+   "Remote": "none",
+   "Tag": "documented; code (the number)"
+  },
+  {
+   "ID": "C12",
+   "Control": "SLIDE",
+   "What it does": "slide in PITCH MODE, pattern section B, 200 in a number",
+   "Remote": "none",
+   "Tag": "documented; code (the number)"
+  },
+  {
+   "ID": "C13",
+   "Control": "CLEAR",
+   "What it does": "D.C., BAR RESET: erases, starts tapped timing, returns a track to step 1, or marks its last step",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C14",
+   "Control": "BACK",
+   "What it does": "one note back in PITCH MODE; marks a track's repeat point (the segno sign)",
+   "Remote": "none",
+   "Tag": "documented (PITCH MODE); code"
+  },
+  {
+   "ID": "C15",
+   "Control": "WRITE/NEXT",
+   "What it does": "TAP, D.S.: next note or step, writes a track step, taps timing, jumps to the repeat point",
+   "Remote": "none",
+   "Tag": "documented; code (D.S.)"
+  },
+  {
+   "ID": "C16",
+   "Control": "TEMPO",
+   "What it does": "speed, with the clock source at INT. No effect on the state",
+   "Remote": "none; a MIDI clock replaces it",
+   "Tag": "documented; code"
+  }
+ ],
+ "states": {
+  "stopped.pattern-play": {
+   "ID": "S1",
+   "State": "`stopped.pattern-play`",
+   "You see": "the selected pattern's LED flashes; ACCENT (A) or SLIDE (B) lit; START/STOP dark. After power-on: pattern 1",
+   "Path": "(home)",
+   "Set here": "group, pattern 1–8, A or B, a run of patterns",
+   "Tag": "documented; code (pattern 1)"
+  },
+  "stopped.pattern-write": {
+   "ID": "S2",
+   "State": "`stopped.pattern-write`",
+   "You see": "the same; only MODE tells them apart",
+   "Path": "MODE=PATTERN WRITE",
+   "Set here": "which pattern is written; step count; triplet; copy, paste, clear, random",
+   "Tag": "documented; code"
+  },
+  "stopped.track-play": {
+   "ID": "S3",
+   "State": "`stopped.track-play`",
+   "You see": "the pattern of the track's current step flashes, with its A or B",
+   "Path": "MODE=TRACK PLAY",
+   "Set here": "track; step to start from",
+   "Tag": "documented; code"
+  },
+  "stopped.track-write": {
+   "ID": "S4",
+   "State": "`stopped.track-write`",
+   "You see": "the same; but a step typed with FUNCTION shows the old pattern until START or CLEAR",
+   "Path": "MODE=TRACK WRITE",
+   "Set here": "track; step; delete and insert a step. **Patterns can't be chosen while stopped**",
+   "Tag": "documented; code"
+  },
+  "running.pattern-play": {
+   "ID": "S5",
+   "State": "`running.pattern-play`",
+   "You see": "START/STOP lit; the playing pattern's LED flashes, the rest of a run is lit. No step lights",
+   "Path": "START/STOP",
+   "Set here": "the next pattern or run; transpose (held)",
+   "Tag": "documented; code"
+  },
+  "running.pattern-write": {
+   "ID": "S6",
+   "State": "`running.pattern-write`",
+   "You see": "the same",
+   "Path": "MODE=PATTERN WRITE, START/STOP",
+   "Set here": "as `running.pattern-play`, without the transpose; step count, triplet, paste, random",
+   "Tag": "documented; code"
+  },
+  "running.track-play": {
+   "ID": "S7",
+   "State": "`running.track-play`",
+   "You see": "START/STOP lit; the step's pattern flashes and changes as the track goes on",
+   "Path": "MODE=TRACK PLAY, START/STOP",
+   "Set here": "the next track; jump to the repeat point",
+   "Tag": "documented; code"
+  },
+  "running.track-write": {
+   "ID": "S8",
+   "State": "`running.track-write`",
+   "You see": "the same, but **the track stays on one step** and repeats it",
+   "Path": "MODE=TRACK WRITE, START/STOP",
+   "Set here": "pattern and transpose for this step; the last step; the repeat point",
+   "Tag": "documented; code"
+  },
+  "running.tap-write": {
+   "ID": "S9",
+   "State": "`running.tap-write`",
+   "You see": "START/STOP lit and a metronome in place of the pattern, the first beat an octave lower than the others",
+   "Path": "MODE=PATTERN WRITE, START/STOP, CLEAR",
+   "Set here": "the timing, by tapping WRITE/NEXT; held = the note is sustained",
+   "Tag": "documented; code"
+  },
+  "write.pitch": {
+   "ID": "S10",
+   "State": "`write.pitch`",
+   "You see": "PITCH MODE lit, NORMAL MODE dark; the key LED of a note while it sounds; DOWN or UP lit for an octave down or up. Stepping through: ACCENT and SLIDE show that note's",
+   "Path": "MODE=PATTERN WRITE, PITCH MODE",
+   "Set here": "up to 16 notes with octave; accent and slide",
+   "Tag": "documented; code"
+  },
+  "write.time": {
+   "ID": "S11",
+   "State": "`write.time`",
+   "You see": "TIME MODE lit, NORMAL MODE dark; no sound. DOWN, UP or ACCENT shows the step as note, tie or rest",
+   "Path": "MODE=PATTERN WRITE, TIME MODE",
+   "Set here": "note, tie or rest for each step",
+   "Tag": "documented; code"
+  },
+  "held.transpose": {
+   "ID": "S12",
+   "State": "`held.transpose`",
+   "You see": "PITCH MODE lit, NORMAL MODE dark, and the key LED of the transpose now set (the lower C = none)",
+   "Path": "hold PITCH MODE",
+   "Set here": "transpose, 0–12 semitones up (1.2.6 doesn't keep 12 in a track, H12); gone again at STOP",
+   "Tag": "documented; code"
+  },
+  "held.step-number": {
+   "ID": "S13",
+   "State": "`held.step-number`",
+   "You see": "the track's step as a number: tens lit, units blinking; 9 = DOWN, 0 = UP, 100 = ACCENT, 200 = SLIDE",
+   "Path": "MODE=TRACK PLAY, hold FUNCTION",
+   "Set here": "the step, 1–250, by digits",
+   "Tag": "documented (choosing one of 1–8); code"
+  },
+  "held.function": {
+   "ID": "S14",
+   "State": "`held.function`",
+   "You see": "PATTERN WRITE with FUNCTION held: PITCH MODE lit; in a triplet pattern TIME MODE and UP too; while a step count is being entered only DOWN, and UP in a triplet pattern",
+   "Path": "MODE=PATTERN WRITE, hold FUNCTION",
+   "Set here": "step count, triplet, copy, paste",
+   "Tag": "code; documented (what it sets)"
+  },
+  "settings.sync": {
+   "ID": "S15",
+   "State": "`settings.sync`",
+   "You see": "1–8 all lit; the clock source (1–4) and clock rate (5–8) flash. Closes after 3 s",
+   "Path": "BACK+WRITE/NEXT",
+   "Set here": "1 INT, 2 MIDI (DIN), 3 USB, 4 TRIG; 5 1PPs, 6 2PPQ, 7 24PPQ, 8 48PPQ",
+   "Tag": "documented; code"
+  },
+  "settings.channel-out": {
+   "ID": "S16",
+   "State": "`settings.channel-out`",
+   "You see": "CH and ACCENT lit, and the MIDI **out** channel as a number, shown as in `held.step-number`. Closes after 3 s, or 5 s from the last digit",
+   "Path": "FUNCTION+CH",
+   "Set here": "out-channel 1–16",
+   "Tag": "code; documented (label)"
+  },
+  "settings.channel-in": {
+   "ID": "S17",
+   "State": "`settings.channel-in`",
+   "You see": "the same with SLIDE lit: the MIDI **in** channel",
+   "Path": "FUNCTION+CH, SLIDE",
+   "Set here": "in-channel 1–16; 17 = omni",
+   "Tag": "code"
+  },
+  "service.tuning-tone": {
+   "ID": "S18",
+   "State": "`service.tuning-tone`",
+   "You see": "no sweep of lights; POWER green, 6 and ACCENT lit; a repeating A",
+   "Path": "power-on: FUNCTION+6",
+   "Set here": "DOWN or UP: an octave lower or higher; 6: back; ACCENT: repeat on or off; SLIDE: a steady note",
+   "Tag": "code"
+  },
+  "service.panel-test": {
+   "ID": "S19",
+   "State": "`service.panel-test`",
+   "You see": "no sweep of lights; every LED lit",
+   "Path": "power-on: FUNCTION+COPY",
+   "Set here": "each button's LED goes dark once it has been pressed; POWER blinks off when TEMPO has been to both ends, and when all positions of MODE, or of TRACK/PATTERN GROUP, have been seen",
+   "Tag": "code"
+  },
+  "service.remote-test": {
+   "ID": "S20",
+   "State": "`service.remote-test`",
+   "You see": "all dark but POWER, which steps through its three colours; after a button press, only that button's LED. CLEAR, BACK and WRITE/NEXT turn POWER green, red and amber",
+   "Path": "remote: test mode on",
+   "Set here": "nothing; buttons only report over USB",
+   "Tag": "code; measured 15 Dec 2026 (the reports); reported ([303patterns.com](https://303patterns.com/td3-midi.html), POWER)"
+  },
+  "service.calibration": {
+   "ID": "S21",
+   "State": "`service.calibration`",
+   "You see": "nothing changes, but no button works and notes are ignored",
+   "Path": "remote: calibration on",
+   "Set here": "the five CV points, by message only",
+   "Tag": "code; measured 15 Dec 2026 (entered and left)"
+  },
+  "service.poly-chain": {
+   "ID": "S22",
+   "State": "`service.poly-chain`",
+   "You see": "POWER red, green while a note plays (amber = normal)",
+   "Path": "remote: Poly Chain master",
+   "Set here": "nothing on the panel; set up by messages. Back to normal by itself after about 10 s if the set-up isn't finished; a finished chain comes back after power-off",
+   "Tag": "documented; code (kept after power-off)"
+  },
+  "service.firmware-loader": {
+   "ID": "S23",
+   "State": "`service.firmware-loader`",
+   "You see": "all LEDs lit",
+   "Path": "remote: firmware loader",
+   "Set here": "nothing",
+   "Tag": "reported ([303patterns.com](https://303patterns.com/td3-midi.html))"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power-on",
+   "to": "stopped.pattern-play",
+   "when": "with MODE there; at another position, that mode stopped. First a sweep of lights, about 4 s, in which buttons are ignored",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: FUNCTION+6",
+   "to": "service.tuning-tone",
+   "when": "both held before switching on; leave by switching off",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: FUNCTION+COPY",
+   "to": "service.panel-test",
+   "when": "both held before switching on; leave by switching off",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "stopped.*",
+    "write.*"
+   ],
+   "do": "MODE=PATTERN PLAY",
+   "to": "stopped.pattern-play",
+   "when": "leaves PITCH MODE and TIME MODE and keeps the edits, but see H8",
+   "remote": "none",
+   "tag": "documented; code (from `write.*`)"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "stopped.*"
+   ],
+   "do": "MODE=PATTERN WRITE",
+   "to": "stopped.pattern-write",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "stopped.*",
+    "write.*"
+   ],
+   "do": "MODE=TRACK PLAY",
+   "to": "stopped.track-play",
+   "when": "keeps the track step it was on. From `write.*`: press FUNCTION first (H8)",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "stopped.*",
+    "write.*"
+   ],
+   "do": "MODE=TRACK WRITE",
+   "to": "stopped.track-write",
+   "when": "keeps the track step it was on. From `write.*`: press FUNCTION first (H8)",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "running.track-play"
+   ],
+   "do": "MODE=TRACK WRITE",
+   "to": "running.track-write",
+   "when": "at once, without stopping: the track stays on the step it has reached, and WRITE/NEXT now writes. Turning MODE clears the transpose",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "running.track-write"
+   ],
+   "do": "MODE=TRACK PLAY",
+   "to": "running.track-play",
+   "when": "at once; the track goes on from that step",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "running.track-play",
+    "running.track-write"
+   ],
+   "do": "MODE=PATTERN PLAY",
+   "to": "running.pattern-play",
+   "when": "at once; after that MODE isn't read until STOP",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "running.pattern-play",
+    "running.pattern-write",
+    "running.tap-write"
+   ],
+   "do": "START/STOP after turning MODE",
+   "to": "stopped.*",
+   "when": "the mode that MODE points to now",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "running.pattern-play",
+    "running.pattern-write",
+    "running.tap-write"
+   ],
+   "do": "MODE=any other",
+   "to": "same",
+   "when": "**not read until STOP**, and then it takes effect",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "stopped.*"
+   ],
+   "do": "START/STOP",
+   "to": "running.=",
+   "when": "a pattern starts at its first step, a track at the step it was left on. Clock source MIDI, USB or TRIG: the LED lights, but nothing plays until a clock arrives",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "write.*"
+   ],
+   "do": "START/STOP",
+   "to": "same",
+   "when": "ignored; press FUNCTION first. MIDI Start is ignored too",
+   "remote": "none",
+   "tag": "documented (the step before); code"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "running.pattern-play",
+    "running.pattern-write",
+    "running.track-play",
+    "running.track-write"
+   ],
+   "do": "START/STOP",
+   "to": "stopped.=",
+   "when": "if MODE hasn't moved. Clears the transpose",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M16",
+   "from": [
+    "running.tap-write"
+   ],
+   "do": "START/STOP",
+   "to": "stopped.pattern-write",
+   "when": "stores the timing as it is, with rests where nothing was tapped",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M17",
+   "from": [
+    "stopped.*"
+   ],
+   "do": "remote: start",
+   "to": "running.=",
+   "when": "clock source MIDI: on DIN only; USB: on USB only; INT and TRIG: ignored. It starts on the first `F8`, and needs them all the time",
+   "remote": "`FA F8`",
+   "tag": "code; measured 15 Dec 2026 (DIN); documented (the messages)"
+  },
+  {
+   "id": "M18",
+   "from": [
+    "running.pattern-play",
+    "running.pattern-write",
+    "running.track-play",
+    "running.track-write"
+   ],
+   "do": "remote: stop",
+   "to": "stopped.=",
+   "when": "the same ports. In `running.tap-write`, 1.3.7 stores the timing as M16 does",
+   "remote": "`FC`",
+   "tag": "code; measured 15 Dec 2026 (DIN)"
+  },
+  {
+   "id": "M19",
+   "from": [
+    "stopped.*"
+   ],
+   "do": "remote: continue",
+   "to": "running.=",
+   "when": "the same ports; goes on from where `FC` stopped it. After START/STOP it begins at the first step",
+   "remote": "`FB`",
+   "tag": "code"
+  },
+  {
+   "id": "M20",
+   "from": [
+    "stopped.pattern-play",
+    "stopped.pattern-write"
+   ],
+   "do": "1–8",
+   "to": "same",
+   "when": "selects the pattern. Not in the TRACK modes",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M21",
+   "from": [
+    "stopped.pattern-play",
+    "stopped.pattern-write"
+   ],
+   "do": "ACCENT or SLIDE",
+   "to": "same",
+   "when": "section A or B, for a whole run of patterns. **Press 1–8 again before editing (H10)**",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M22",
+   "from": [
+    "running.pattern-play",
+    "running.pattern-write",
+    "running.track-write"
+   ],
+   "do": "1–8, ACCENT or SLIDE",
+   "to": "same",
+   "when": "takes over when the playing pattern or run ends. Ignored in `running.track-play`",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M23",
+   "from": [
+    "stopped.pattern-play",
+    "stopped.pattern-write",
+    "running.pattern-play",
+    "running.pattern-write",
+    "running.track-write"
+   ],
+   "do": "hold 1–8, press another",
+   "to": "same",
+   "when": "a run: both patterns and all between, in order, repeating. `running.track-write`: one WRITE/NEXT then writes a step for each",
+   "remote": "none",
+   "tag": "documented; code (TRACK WRITE)"
+  },
+  {
+   "id": "M24",
+   "from": [
+    "stopped.*",
+    "running.*"
+   ],
+   "do": "TRACK/PATTERN GROUP",
+   "to": "same",
+   "when": "playing a pattern: the new group from the next pattern on, and the transpose is cleared; `running.track-play`: the new track when this one has ended; `running.track-write`: ignored until STOP; `running.tap-write`: another group stores the timing and stops. In `write.*` the pattern being edited is swapped at once and unsaved edits are lost. **The step number stays when the track changes**",
+   "remote": "none",
+   "tag": "documented (stopped); code"
+  },
+  {
+   "id": "M25",
+   "from": [
+    "stopped.pattern-write",
+    "write.time"
+   ],
+   "do": "PITCH MODE",
+   "to": "write.pitch",
+   "when": "stopped only. Starts at the first note",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M26",
+   "from": [
+    "write.pitch"
+   ],
+   "do": "PITCH MODE",
+   "to": "same",
+   "when": "back to the first note; drops an octave lock",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M27",
+   "from": [
+    "stopped.pattern-write",
+    "write.pitch"
+   ],
+   "do": "TIME MODE",
+   "to": "write.time",
+   "when": "stopped only. Starts at step 1",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M28",
+   "from": [
+    "write.time"
+   ],
+   "do": "TIME MODE",
+   "to": "same",
+   "when": "back to step 1",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M29",
+   "from": [
+    "write.*"
+   ],
+   "do": "FUNCTION",
+   "to": "stopped.pattern-write",
+   "when": "on release. **The edits are stored up to half a second later** (H8). Not while a note key is held, nor if it was used for M36",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M30",
+   "from": [
+    "stopped.pattern-play",
+    "running.pattern-play",
+    "running.track-write"
+   ],
+   "do": "hold PITCH MODE",
+   "to": "held.transpose",
+   "when": "release to return. `running.pattern-write`: nothing",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M31",
+   "from": [
+    "stopped.track-play",
+    "running.track-play"
+   ],
+   "do": "hold PITCH MODE",
+   "to": "held.transpose",
+   "when": "only shows the transpose stored in the step; 1.3.7 only",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M32",
+   "from": [
+    "held.transpose"
+   ],
+   "do": "NOTE KEY",
+   "to": "same",
+   "when": "any of the 13 keys; from the next start of the pattern",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M33",
+   "from": [
+    "stopped.pattern-write",
+    "running.pattern-write"
+   ],
+   "do": "FUNCTION+DOWN",
+   "to": "same",
+   "when": "the number of steps = the number of presses, up to 16 (15 in triplets), when FUNCTION is let go. **Turns every step into a rest** (H2)",
+   "remote": "none",
+   "tag": "documented; code (the rests, the limits, playing)"
+  },
+  {
+   "id": "M34",
+   "from": [
+    "stopped.pattern-write",
+    "running.pattern-write"
+   ],
+   "do": "FUNCTION+UP",
+   "to": "same",
+   "when": "triplets, 12 steps. No button turns it off again; clearing the pattern does",
+   "remote": "none",
+   "tag": "documented; code (12 steps, not off)"
+  },
+  {
+   "id": "M35",
+   "from": [
+    "write.pitch"
+   ],
+   "do": "NOTE KEY",
+   "to": "same",
+   "when": "stores the note without accent or slide and moves on; holding DOWN or UP shifts it an octave. After WRITE/NEXT or another note it is **inserted**: the later notes move up one, their accents and slides don't. Straight after BACK it replaces. The first note after PITCH MODE can do either. Past the step count it only sounds",
+   "remote": "a note on the in-channel does the same, see N5",
+   "tag": "documented; code (inserting)"
+  },
+  {
+   "id": "M36",
+   "from": [
+    "write.pitch"
+   ],
+   "do": "FUNCTION+DOWN",
+   "to": "same",
+   "when": "locks the lower octave, FUNCTION+UP the higher one, until DOWN, UP or PITCH MODE is pressed",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M37",
+   "from": [
+    "write.pitch"
+   ],
+   "do": "WRITE/NEXT",
+   "to": "same",
+   "when": "sounds the next note; stops at the step count, so it also passes unused entries. While held: ACCENT and SLIDE switch on or off, DOWN and UP move the note an octave",
+   "remote": "none",
+   "tag": "documented (accent, slide); code"
+  },
+  {
+   "id": "M38",
+   "from": [
+    "write.pitch"
+   ],
+   "do": "BACK",
+   "to": "same",
+   "when": "one note back, **once only** after each WRITE/NEXT or note",
+   "remote": "none",
+   "tag": "documented; code (once)"
+  },
+  {
+   "id": "M39",
+   "from": [
+    "stopped.pattern-write"
+   ],
+   "do": "hold 1–8, press CLEAR",
+   "to": "same",
+   "when": "**erases** that pattern at once (H1); also CLEAR held, then 1–8",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M40",
+   "from": [
+    "running.pattern-write"
+   ],
+   "do": "CLEAR",
+   "to": "running.tap-write",
+   "when": "**wipes the timing** (H3). 1.2.6: clock source INT only. 1.3.7: any but TRIG at 1PPs or 2PPQ. Not with FUNCTION or 1–8 held",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M41",
+   "from": [
+    "running.tap-write"
+   ],
+   "do": "WRITE/NEXT",
+   "to": "same",
+   "when": "a note at this step; held: sustained. All other buttons but START/STOP are ignored. When the pattern comes round after the first tap, it stores the timing and goes on as `running.pattern-write` by itself",
+   "remote": "none",
+   "tag": "documented; code (the end)"
+  },
+  {
+   "id": "M42",
+   "from": [
+    "write.time"
+   ],
+   "do": "DOWN, UP or ACCENT",
+   "to": "same",
+   "when": "note, tie or rest, then the next step (UP on step 1 gives a note); after the last step `stopped.pattern-write`. No effect once WRITE/NEXT has been used: press TIME MODE again",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M43",
+   "from": [
+    "write.time"
+   ],
+   "do": "WRITE/NEXT",
+   "to": "same",
+   "when": "shows the next step, changes nothing; after the last step `stopped.pattern-write`. No effect once a step has been entered",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M44",
+   "from": [
+    "stopped.pattern-write",
+    "running.pattern-write"
+   ],
+   "do": "hold FUNCTION",
+   "to": "held.function",
+   "when": "release to return",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M45",
+   "from": [
+    "stopped.*",
+    "running.pattern-play",
+    "running.pattern-write",
+    "running.track-play",
+    "running.track-write"
+   ],
+   "do": "FUNCTION+COPY",
+   "to": "same",
+   "when": "copies the current pattern to a buffer that is lost at power-off",
+   "remote": "none",
+   "tag": "documented (label); code"
+  },
+  {
+   "id": "M46",
+   "from": [
+    "stopped.pattern-write",
+    "running.pattern-write"
+   ],
+   "do": "FUNCTION+PASTE",
+   "to": "same",
+   "when": "**overwrites** the selected pattern at once (H4). Nothing happens without a COPY before it",
+   "remote": "none",
+   "tag": "documented (label); code"
+  },
+  {
+   "id": "M47",
+   "from": [
+    "stopped.pattern-write",
+    "running.pattern-write"
+   ],
+   "do": "CLEAR+START/STOP",
+   "to": "same",
+   "when": "RAND: **overwrites** the selected pattern with a random one (H4). The four groups use four different recipes",
+   "remote": "none",
+   "tag": "documented (label); code"
+  },
+  {
+   "id": "M48",
+   "from": [
+    "stopped.pattern-write",
+    "running.pattern-write"
+   ],
+   "do": "FUNCTION+CLEAR+START/STOP",
+   "to": "same",
+   "when": "shuffles the order of the pattern's notes, stored at once; timing, accents and slides stay (H4)",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M49",
+   "from": [
+    "stopped.pattern-play"
+   ],
+   "do": "WRITE/NEXT",
+   "to": "same",
+   "when": "a tuning note for about 6 s: the transpose key, an octave up. With `held.transpose` at 6 it is A, 220 Hz",
+   "remote": "none",
+   "tag": "documented; code (6 s)"
+  },
+  {
+   "id": "M50",
+   "from": [
+    "stopped.track-play",
+    "stopped.track-write"
+   ],
+   "do": "CLEAR",
+   "to": "same",
+   "when": "back to step 1. 1.2.6 in TRACK WRITE: neither the LEDs nor the selected pattern follow until START",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M51",
+   "from": [
+    "stopped.track-play",
+    "stopped.track-write",
+    "running.track-play",
+    "running.track-write"
+   ],
+   "do": "hold FUNCTION",
+   "to": "held.step-number",
+   "when": "release to return",
+   "remote": "none",
+   "tag": "documented (stopped); code"
+  },
+  {
+   "id": "M52",
+   "from": [
+    "held.step-number"
+   ],
+   "do": "1–8, DOWN, UP, ACCENT or SLIDE",
+   "to": "same",
+   "when": "types the step, each digit on release with FUNCTION still held. While playing it moves the track there: play goes on at the step after it. DOWN = 9, UP = 0; ACCENT first = 100, SLIDE first = 200. A 0 straight after ACCENT ends at 250; type 105 as ACCENT, 5",
+   "remote": "none",
+   "tag": "documented (1–8); code"
+  },
+  {
+   "id": "M53",
+   "from": [
+    "held.step-number"
+   ],
+   "do": "CLEAR",
+   "to": "same",
+   "when": "stopped, while held: the number of the track's last step",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M54",
+   "from": [
+    "held.step-number"
+   ],
+   "do": "BACK",
+   "to": "same",
+   "when": "stopped, while held: the step marked for D.S.",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M55",
+   "from": [
+    "stopped.track-write"
+   ],
+   "do": "FUNCTION+DEL",
+   "to": "same",
+   "when": "**deletes** the current step (H5). Deleting the last one doesn't shorten the track: old data moves in",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M56",
+   "from": [
+    "stopped.track-write"
+   ],
+   "do": "FUNCTION+INS",
+   "to": "same",
+   "when": "inserts a step here: pattern 1A, no transpose. Replace it with M57",
+   "remote": "none",
+   "tag": "documented; code (1A)"
+  },
+  {
+   "id": "M57",
+   "from": [
+    "running.track-write"
+   ],
+   "do": "WRITE/NEXT",
+   "to": "same",
+   "when": "writes the pattern and transpose over the current step (12 is lost on 1.2.6) and moves to the next (H5)",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M58",
+   "from": [
+    "stopped.track-write"
+   ],
+   "do": "WRITE/NEXT",
+   "to": "same",
+   "when": "writes the **selected** pattern and the transpose now set, and moves on. That isn't always what the step holds (H11)",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M59",
+   "from": [
+    "running.track-write"
+   ],
+   "do": "CLEAR",
+   "to": "same",
+   "when": "the next WRITE/NEXT becomes the last step, now or after a stop. Nothing shows it, and it can't be taken back",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M60",
+   "from": [
+    "running.track-write"
+   ],
+   "do": "BACK",
+   "to": "same",
+   "when": "marks the current step as the repeat point (segno), stored at once",
+   "remote": "none",
+   "tag": "documented (label); code"
+  },
+  {
+   "id": "M61",
+   "from": [
+    "running.track-play"
+   ],
+   "do": "WRITE/NEXT",
+   "to": "same",
+   "when": "D.S.: after this pattern the track jumps to the repeat point, if that lies before the last step",
+   "remote": "none",
+   "tag": "documented (label); code"
+  },
+  {
+   "id": "M62",
+   "from": [
+    "stopped.*"
+   ],
+   "do": "BACK+WRITE/NEXT",
+   "to": "settings.sync",
+   "when": "in any MODE",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M63",
+   "from": [
+    "settings.sync"
+   ],
+   "do": "1–8",
+   "to": "same",
+   "when": "stored at once; restarts the 3 s",
+   "remote": "`1B` and `1A`, see N3",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M64",
+   "from": [
+    "settings.*"
+   ],
+   "do": "wait",
+   "to": "back",
+   "when": "3 s; 5 s after a channel digit. Most other buttons close it too, **and also do their own job**",
+   "remote": "none",
+   "tag": "documented (sync); code"
+  },
+  {
+   "id": "M65",
+   "from": [
+    "stopped.*"
+   ],
+   "do": "FUNCTION+CH",
+   "to": "settings.channel-out",
+   "when": "in any MODE; then let go of FUNCTION, or the digits also go to the track step in the TRACK modes, and in PATTERN WRITE to the step count and triplet (H2)",
+   "remote": "none",
+   "tag": "documented (label); code"
+  },
+  {
+   "id": "M66",
+   "from": [
+    "settings.channel-out"
+   ],
+   "do": "SLIDE",
+   "to": "settings.channel-in",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M67",
+   "from": [
+    "settings.channel-in"
+   ],
+   "do": "ACCENT",
+   "to": "settings.channel-out",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M68",
+   "from": [
+    "settings.channel-out",
+    "settings.channel-in"
+   ],
+   "do": "1–8, DOWN or UP",
+   "to": "same",
+   "when": "channel 1–8, DOWN = 9; 10–16: press 1, then UP (0) or 1–6; omni, in-channel only: 1, then 7. Stored at once",
+   "remote": "`0E`, see N3",
+   "tag": "code"
+  },
+  {
+   "id": "M69",
+   "from": [
+    "settings.channel-out",
+    "settings.channel-in"
+   ],
+   "do": "FUNCTION+CH",
+   "to": "back",
+   "when": "START/STOP closes it too, and starts",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M70",
+   "from": [
+    "stopped.*",
+    "running.*",
+    "write.*"
+   ],
+   "do": "remote: test mode on",
+   "to": "service.remote-test",
+   "when": "stops the sequencer (H7). While running: over USB only",
+   "remote": "`F0 00 20 32 00 01 0A 50 01 F7`",
+   "tag": "code; measured 15 Dec 2026"
+  },
+  {
+   "id": "M71",
+   "from": [
+    "service.remote-test"
+   ],
+   "do": "remote: test mode off",
+   "to": "stopped.*",
+   "when": "",
+   "remote": "`F0 00 20 32 00 01 0A 50 00 F7`",
+   "tag": "code; measured 15 Dec 2026"
+  },
+  {
+   "id": "M72",
+   "from": [
+    "stopped.*",
+    "running.*"
+   ],
+   "do": "remote: calibration on",
+   "to": "service.calibration",
+   "when": "stops the sequencer (H7). While running: over USB only",
+   "remote": "`F0 00 20 32 00 01 0A 03 10 F7`",
+   "tag": "code; measured 15 Dec 2026"
+  },
+  {
+   "id": "M73",
+   "from": [
+    "service.calibration"
+   ],
+   "do": "remote: normal mode",
+   "to": "stopped.*",
+   "when": "no button leaves it, and only USB works: in calibration DIN is ignored",
+   "remote": "`F0 00 20 32 00 01 0A 03 00 F7`",
+   "tag": "code; measured 15 Dec 2026"
+  },
+  {
+   "id": "M74",
+   "from": [
+    "stopped.*"
+   ],
+   "do": "remote: Poly Chain master",
+   "to": "service.poly-chain",
+   "when": "only the first step of the set-up, which lapses after about 10 s; see T18 in [midi-undocumented.md](midi-undocumented.md)",
+   "remote": "`F0 00 20 32 00 01 0A 03 20 F7`",
+   "tag": "code"
+  },
+  {
+   "id": "M75",
+   "from": [
+    "service.poly-chain"
+   ],
+   "do": "remote: normal mode",
+   "to": "stopped.*",
+   "when": "",
+   "remote": "`F0 00 20 32 00 01 0A 03 00 F7`",
+   "tag": "code"
+  },
+  {
+   "id": "M76",
+   "from": [
+    "stopped.*"
+   ],
+   "do": "remote: firmware loader",
+   "to": "service.firmware-loader",
+   "when": "H6",
+   "remote": "`F0 00 20 32 00 01 0A 03 30 F7`",
+   "tag": "code; reported"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "H1",
+   "Where": "M39",
+   "What happens": "erases the pattern with no question: 16 rests, triplets off. **In PITCH MODE and TIME MODE, CLEAR held with any of 1–8 does the same to the pattern being edited**",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "H2",
+   "Where": "M33",
+   "What happens": "setting the step count makes every step a rest, so the pattern is silent until its timing is entered again. The guide sets the count first but doesn't say why. The same happens on the channel page in PATTERN WRITE if FUNCTION is still held: DOWN for digit 9 sets **one step, all rests**; UP for 0 sets triplets",
+   "Tag": "code"
+  },
+  {
+   "ID": "H3",
+   "Where": "M40",
+   "What happens": "one press of CLEAR while playing in PATTERN WRITE empties the timing, and START/STOP stores what has been tapped. Only switching off before the pattern has come round after a tap keeps the old timing. The guide advises playing in PATTERN PLAY for this reason",
+   "Tag": "code; documented (the advice)"
+  },
+  {
+   "ID": "H4",
+   "Where": "M46, M47, M48",
+   "What happens": "the selected pattern is overwritten at once, also while playing. RAND is CLEAR and START/STOP pressed together in PATTERN WRITE",
+   "Tag": "code"
+  },
+  {
+   "ID": "H5",
+   "Where": "M55, M57",
+   "What happens": "the track is changed at once. After M59, the next WRITE/NEXT, even in a later run, cuts the track there",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "H6",
+   "Where": "`service.firmware-loader`",
+   "What happens": "the unit restarts in its update mode. It accepts this under **any** Behringer model number; see [boot-and-firmware.md](boot-and-firmware.md)",
+   "Tag": "code; reported"
+  },
+  {
+   "ID": "H7",
+   "Where": "`service.remote-test`, `service.calibration`",
+   "What happens": "after a session using both, the sequencer wouldn't start from its button or from MIDI until the unit was switched off and on",
+   "Tag": "measured 15 Dec 2026"
+  },
+  {
+   "ID": "H8",
+   "Where": "Edits not stored yet",
+   "What happens": "changes made in PITCH MODE and TIME MODE, and the step count, are stored up to half a second after normal mode is back. Switching off, another group, or another of 1–8 before that loses them. ACCENT or SLIDE before that stores them **over the other section**, and turning MODE to a TRACK mode **over the pattern of the track's step**",
+   "Tag": "code"
+  },
+  {
+   "ID": "H9",
+   "Where": "SysEx 58, 7D, 0D 40 and 70",
+   "What happens": "overwrite all 64 patterns with random ones; reset the settings; save the CV calibration; put the pitch CV at full scale and ignore MIDI until power-off (the last is inferred). No question asked; see [midi-undocumented.md](midi-undocumented.md)",
+   "Tag": "code"
+  },
+  {
+   "ID": "H10",
+   "Where": "ACCENT or SLIDE to choose A or B, then an edit",
+   "What happens": "**edits the wrong pattern.** The button changes where edits are stored but doesn't load that pattern: with 1A chosen, SLIDE and then PITCH MODE, TIME MODE, a step count, triplets or a shuffle works on 1A's data and **stores it over 1B**. The same after a visit to a TRACK mode. Press 1–8 again first. Erasing and PASTE are safe",
+   "Tag": "code"
+  },
+  {
+   "ID": "H11",
+   "Where": "M58",
+   "What happens": "overwrites the step with the selected pattern and transpose. Right after turning MODE or after STOP the transpose is none, and after typing a step, DEL or INS the pattern is the old step's. To step through without changes use FUNCTION and the digits",
+   "Tag": "code"
+  },
+  {
+   "ID": "H12",
+   "Where": "Tracks on firmware 1.2.6",
+   "What happens": "a transpose of 12 (the top C) isn't kept in a track step; on loading, such a step becomes pattern 1A. 1.3.7 keeps it",
+   "Tag": "code"
+  }
+ ],
+ "traps": [
+  {
+   "ID": "X1",
+   "Trap": "`service.remote-test`, `service.calibration`",
+   "Why": "the message out works, but the sequencer can stay dead afterwards (H7); in calibration DIN is ignored",
+   "Can a script get in": "**yes**",
+   "Way out": "M71 or M73 over USB, then power off and on",
+   "Tag": "code; measured 15 Dec 2026"
+  },
+  {
+   "ID": "X2",
+   "Trap": "`service.firmware-loader`",
+   "Why": "the unit waits for an update",
+   "Can a script get in": "**yes**",
+   "Way out": "unknown; power off and on is untried",
+   "Tag": "reported ([303patterns.com](https://303patterns.com/td3-midi.html))"
+  },
+  {
+   "ID": "X3",
+   "Trap": "`service.tuning-tone`, `service.panel-test`",
+   "Why": "endless loops that read no MIDI",
+   "Can a script get in": "no: buttons held at power-on",
+   "Way out": "switch off",
+   "Tag": "code"
+  }
+ ]
+}

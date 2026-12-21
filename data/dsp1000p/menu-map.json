@@ -1,0 +1,350 @@
+{
+ "device": "dsp1000p",
+ "home": [
+  "preset"
+ ],
+ "panel": [
+  {
+   "ID": "P1",
+   "Control": "WHEEL",
+   "What it does": "in `preset`, scrolls the preset 1–100; in a menu page, sets that page's value",
+   "Remote": "program change",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "P2",
+   "Control": "EFFECT",
+   "What it does": "selects the effect algorithm; also \"any other key\" that leaves the MIDI or Mix menu",
+   "Remote": "CC 20",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "P3",
+   "Control": "EDIT A",
+   "What it does": "sets the first editable parameter of the preset (the delay time on the delay presets)",
+   "Remote": "CC 23",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "P4",
+   "Control": "EDIT B",
+   "What it does": "sets the second editable parameter (feedback on the delay presets)",
+   "Remote": "CC 24",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "P5",
+   "Control": "EQ LO / EQ HI",
+   "What it does": "set the low / high EQ of the preset; **pressed together, enter Mix mode** (the mix itself is CC 27)",
+   "Remote": "CC 25 / CC 26",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "P6",
+   "Control": "ENGINE L / ENGINE R",
+   "What it does": "pick which channel EDIT A/B change; both together = COUPLE",
+   "Remote": "CC 22",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "P7",
+   "Control": "IN/OUT",
+   "What it does": "bypass or mute; steps the pages inside the MIDI menu",
+   "Remote": "CC 29",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "P8",
+   "Control": "STORE",
+   "What it does": "save to a preset (press, pick a location with the wheel, press again); starts a dump send or receive on the MIDI `d` page",
+   "Remote": "CC 28 (store-enable on)",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "P10",
+   "Control": "VARIATION",
+   "What it does": "picks a variation of the effect (1–32; on the delays, the range the delay time sits in)",
+   "Remote": "CC 21",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "P9",
+   "Control": "POWER",
+   "What it does": "on/off; held key combinations at power-on select the modes below",
+   "Remote": "none",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "preset": {
+   "ID": "S1",
+   "State": "`preset`",
+   "You see": "the preset number 1–100 (a dot while a new one loads)",
+   "Path": "(home)",
+   "Set here": "the preset (wheel); the algorithm (EFFECT); EDIT A/B, EQ LO/HI values; the engine side (ENGINE L/R/both); IN/OUT bypass",
+   "Tag": "documented; code"
+  },
+  "store": {
+   "ID": "S2",
+   "State": "`store`",
+   "You see": "the memory location to store to",
+   "Path": "`STORE`",
+   "Set here": "the destination slot (wheel)",
+   "Tag": "documented; code"
+  },
+  "mix": {
+   "ID": "S3",
+   "State": "`mix`",
+   "You see": "two dashes (External Mix) or a number 0–100 (Internal Mix)",
+   "Path": "`EQ LO+EQ HI`",
+   "Set here": "the effect intensity (wheel, Internal Mix); hold both EQ keys ~2 s to toggle External/Internal",
+   "Tag": "documented; code"
+  },
+  "midi.channel": {
+   "ID": "S4",
+   "State": "`midi.channel`",
+   "You see": "a small `c` and the channel 1–16 (`-` = MIDI off)",
+   "Path": "`IN/OUT+STORE`",
+   "Set here": "the MIDI channel (wheel)",
+   "Tag": "documented; code"
+  },
+  "midi.omni": {
+   "ID": "S5",
+   "State": "`midi.omni`",
+   "You see": "`O` and 0/1",
+   "Path": "`IN/OUT+STORE, IN/OUT`",
+   "Set here": "Omni on/off (wheel)",
+   "Tag": "documented; code"
+  },
+  "midi.controller": {
+   "ID": "S6",
+   "State": "`midi.controller`",
+   "You see": "`C` and 0–3",
+   "Path": "`IN/OUT+STORE, IN/OUT x2`",
+   "Set here": "controller mode (wheel)",
+   "Tag": "documented; code"
+  },
+  "midi.program": {
+   "ID": "S7",
+   "State": "`midi.program`",
+   "You see": "`P` and 0–3",
+   "Path": "`IN/OUT+STORE, IN/OUT x3`",
+   "Set here": "program-change mode (wheel)",
+   "Tag": "documented; code"
+  },
+  "midi.store-enable": {
+   "ID": "S8",
+   "State": "`midi.store-enable`",
+   "You see": "`S` and 0/1",
+   "Path": "`IN/OUT+STORE, IN/OUT x4`",
+   "Set here": "whether CC 28 may overwrite a preset (wheel)",
+   "Tag": "documented; code"
+  },
+  "midi.dump": {
+   "ID": "S9",
+   "State": "`midi.dump`",
+   "You see": "`d` and 0/1/2",
+   "Path": "`IN/OUT+STORE, IN/OUT x5`",
+   "Set here": "the SysEx mode: 0 off, 1 receive, 2 send (wheel)",
+   "Tag": "documented; code"
+  },
+  "receive": {
+   "ID": "S10",
+   "State": "`receive`",
+   "You see": "flashing dots, both level ladders lit",
+   "Path": "`IN/OUT+STORE, IN/OUT x5, STORE`",
+   "Set here": "— (waits for a whole-unit dump; on its end the unit writes it and restarts)",
+   "Tag": "documented; code"
+  },
+  "sending": {
+   "ID": "S11",
+   "State": "`sending`",
+   "You see": "audio muted while it transmits",
+   "Path": "`IN/OUT+STORE, IN/OUT x5, STORE`",
+   "Set here": "— (sends the whole-unit dump)",
+   "Tag": "documented; code"
+  },
+  "version": {
+   "ID": "S12",
+   "State": "`version`",
+   "You see": "`1.0`",
+   "Path": "`power-on: EFFECT`",
+   "Set here": "— (held until the key is released)",
+   "Tag": "code"
+  },
+  "factory-reset": {
+   "ID": "S13",
+   "State": "`factory-reset`",
+   "You see": "the preset numbers counting up",
+   "Path": "`power-on: EFFECT+STORE`",
+   "Set here": "— (rewrites all 100 presets to defaults)",
+   "Tag": "documented; code"
+  }
+ },
+ "moves": [
+  {
+   "id": "MV1",
+   "from": [
+    "preset"
+   ],
+   "do": "STORE",
+   "to": "store",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "MV2",
+   "from": [
+    "store"
+   ],
+   "do": "STORE",
+   "to": "preset",
+   "when": "a location is shown",
+   "remote": "CC 28 (store-enable on) stores without the panel",
+   "tag": "documented; code"
+  },
+  {
+   "id": "MV3",
+   "from": [
+    "preset"
+   ],
+   "do": "EQ LO+EQ HI",
+   "to": "mix",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "MV4",
+   "from": [
+    "mix"
+   ],
+   "do": "EFFECT",
+   "to": "preset",
+   "when": "any other key leaves Mix mode",
+   "remote": "none",
+   "tag": "documented; inferred (the exact leave key)"
+  },
+  {
+   "id": "MV5",
+   "from": [
+    "preset"
+   ],
+   "do": "IN/OUT+STORE",
+   "to": "midi.channel",
+   "when": "held ~2 s",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "MV6",
+   "from": [
+    "midi.*"
+   ],
+   "do": "IN/OUT",
+   "to": "next",
+   "when": "steps to the next page",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "MV7",
+   "from": [
+    "midi.*"
+   ],
+   "do": "EFFECT",
+   "to": "preset",
+   "when": "any other key leaves the MIDI menu",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "MV8",
+   "from": [
+    "midi.dump"
+   ],
+   "do": "STORE",
+   "to": "receive",
+   "when": "the page shows 1",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "MV12",
+   "from": [
+    "receive"
+   ],
+   "do": "any key",
+   "to": "off",
+   "when": "while waiting: the unit restarts, nothing written",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "MV13",
+   "from": [
+    "receive"
+   ],
+   "do": "(a complete dump arrives)",
+   "to": "off",
+   "when": "the unit writes the dump and restarts",
+   "remote": "the dump itself",
+   "tag": "code"
+  },
+  {
+   "id": "MV9",
+   "from": [
+    "midi.dump"
+   ],
+   "do": "STORE",
+   "to": "sending",
+   "when": "the page shows 2",
+   "remote": "SysEx `4F` sends the same dump without the panel",
+   "tag": "documented; code"
+  },
+  {
+   "id": "MV10",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: EFFECT",
+   "to": "version",
+   "when": "held at switch-on",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "MV11",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: EFFECT+STORE",
+   "to": "factory-reset",
+   "when": "held ~2 s at switch-on",
+   "remote": "none",
+   "tag": "documented; code"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "TC1",
+   "Where": "`factory-reset`",
+   "What happens": "rewrites all 100 user presets with the factory defaults — every stored preset is lost",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "TC2",
+   "Where": "`receive`",
+   "What happens": "a completed dump overwrites **all** presets and the MIDI settings, with no checksum and no device check: a dump from another unit, or a damaged one that still ends in `F7`, is written as it stands",
+   "Tag": "code"
+  },
+  {
+   "ID": "TC3",
+   "Where": "`sending`",
+   "What happens": "audio is muted for the whole transmission",
+   "Tag": "documented"
+  }
+ ],
+ "traps": []
+}

@@ -1,0 +1,219 @@
+{
+ "device": "iconnectivity",
+ "home": [
+  "running"
+ ],
+ "panel": [
+  {
+   "ID": "P1",
+   "Control": "POWER (button)",
+   "What it does": "held 2 s: sleep; a touch: wake; held 4 s: boot loader; held 7 s: hard reset; iConnectMIDI4+: held while power comes on: boot loader",
+   "Remote": "SysEx Reset `0x10` (ID 1 application, ID 2 boot loader); no sleep command known",
+   "Tag": "documented"
+  },
+  {
+   "ID": "P2",
+   "Control": "Power LED",
+   "What it does": "green: running; red: about to enter the boot loader; iConnectMIDI4+: off in the boot loader",
+   "Remote": "the operating mode is read with GetDevice (`0x01`)",
+   "Tag": "documented"
+  },
+  {
+   "ID": "P3",
+   "Control": "MIDI 1–4, USB host, USB device, network LEDs",
+   "What it does": "traffic on those ports; all light together at start-up and before a hard reset; MIDI 1 and 2 (iConnectMIDI4+: 1–4 and USB device) flash in the boot loader",
+   "Remote": "MIDI monitor `0x70` reports port activity",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "running": {
+   "ID": "S1",
+   "State": "`running`",
+   "You see": "power LED green; port LEDs show traffic",
+   "Path": "(home)",
+   "Set here": "everything, by the protocol",
+   "Tag": "documented"
+  },
+  "sleep": {
+   "ID": "S2",
+   "State": "`sleep`",
+   "You see": "power LED off",
+   "Path": "`POWER hold 2 s`",
+   "Set here": "nothing",
+   "Tag": "documented"
+  },
+  "bootloader": {
+   "ID": "S3",
+   "State": "`bootloader`",
+   "You see": "power LED red, then mio4: MIDI 1 and 2 alternate; iConnectMIDI4+: power LED off, MIDI 1–4 and USB device LEDs flash",
+   "Path": "`POWER hold 4 s`",
+   "Set here": "nothing but a firmware load (update command `0x3FF`)",
+   "Tag": "documented"
+  },
+  "hard-reset": {
+   "ID": "S4",
+   "State": "`hard-reset`",
+   "You see": "all LEDs light, then a restart",
+   "Path": "`POWER hold 7 s`",
+   "Set here": "— (what it clears is not stated)",
+   "Tag": "documented"
+  },
+  "test-mode": {
+   "ID": "S5",
+   "State": "`test-mode`",
+   "You see": "not described",
+   "Path": "unknown",
+   "Set here": "not described",
+   "Tag": "documented (exists as operating mode 3)"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power-on",
+   "to": "running",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: POWER",
+   "to": "bootloader",
+   "when": "iConnectMIDI4+ only: held until the LEDs flash",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "running"
+   ],
+   "do": "POWER hold 2 s",
+   "to": "sleep",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "sleep"
+   ],
+   "do": "POWER",
+   "to": "running",
+   "when": "a touch",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "sleep"
+   ],
+   "do": "POWER hold at wake",
+   "to": "bootloader",
+   "when": "iConnectMIDI4+ only",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "running"
+   ],
+   "do": "POWER hold 4 s",
+   "to": "bootloader",
+   "when": "release when the power LED turns red",
+   "remote": "`F0 00 01 73 7E pp pp ss ss ss ss ss 00 00 40 10 00 01 02 cs F7` (Reset, ID 2)",
+   "tag": "documented"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "bootloader"
+   ],
+   "do": "POWER hold",
+   "to": "running",
+   "when": "mio4: press and hold to leave",
+   "remote": "`F0 00 01 73 7E pp pp ss ss ss ss ss 00 00 40 10 00 01 01 cs F7` (Reset, ID 1)",
+   "tag": "documented"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "bootloader"
+   ],
+   "do": "POWER hold 2 s",
+   "to": "sleep",
+   "when": "iConnectMIDI4+: sleep, then wake, to leave",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "running"
+   ],
+   "do": "POWER hold 7 s",
+   "to": "hard-reset",
+   "when": "release when all LEDs light",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "hard-reset"
+   ],
+   "do": "wait",
+   "to": "running",
+   "when": "it restarts by itself",
+   "remote": "none",
+   "tag": "inferred"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "TC1",
+   "Where": "`bootloader`",
+   "What happens": "MIDI routing stops until the unit is back in the application",
+   "Tag": "inferred"
+  },
+  {
+   "ID": "TC2",
+   "Where": "`hard-reset`",
+   "What happens": "what it clears is not stated; assume the stored setup may be lost",
+   "Tag": "inferred"
+  },
+  {
+   "ID": "TC3",
+   "Where": "`test-mode`",
+   "What happens": "undescribed; may change settings or need a power cycle to leave",
+   "Tag": "inferred"
+  }
+ ],
+ "traps": [
+  {
+   "ID": "TR1",
+   "Trap": "`sleep`",
+   "Why": "no wake command is known; a sleeping unit may not answer MIDI",
+   "Way out": "a touch of the power button",
+   "Tag": "inferred"
+  },
+  {
+   "ID": "TR2",
+   "Trap": "`test-mode`",
+   "Why": "undescribed",
+   "Way out": "unknown",
+   "Tag": "inferred"
+  }
+ ]
+}

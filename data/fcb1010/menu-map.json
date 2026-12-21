@@ -1,0 +1,776 @@
+{
+ "device": "fcb1010",
+ "home": [
+  "play"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "POWER (rear)",
+   "What it does": "power",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C2",
+   "Control": "footswitches 1–10 (10 is marked 10/0)",
+   "What it does": "choose a preset; in the setup pages, choose a function or enter digits",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C3",
+   "Control": "UP (UP/ENTER)",
+   "What it does": "next bank; in setup, next page or confirm; with DIRECT SELECT on, may toggle SWITCH 1",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C4",
+   "Control": "DOWN (DOWN/ESCAPE)",
+   "What it does": "previous bank; in setup, previous page or cancel; a long press enters preset programming, or saves and leaves setup; with DIRECT SELECT on, may toggle SWITCH 2",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C5",
+   "Control": "EXPRESSION PEDAL A, B",
+   "What it does": "send their controllers; in setup, pedal A enters values",
+   "Remote": "none",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "play": {
+   "ID": "S1",
+   "State": "`play`",
+   "You see": "the bank and preset number (e.g. `31` = bank 3, preset 1); with DIRECT SELECT on, `00` at first",
+   "Path": "(home)",
+   "Set here": "nothing: footswitches choose presets, UP/DOWN banks",
+   "Tag": "documented"
+  },
+  "selftest": {
+   "ID": "S2",
+   "State": "`selftest`",
+   "You see": "every LED lit, then `A1` (MIDI OUT looped to IN) or `F1` (not)",
+   "Path": "power-on: 1+3",
+   "Set here": "nothing: press every switch to clear its LED; the relays click four times",
+   "Tag": "documented"
+  },
+  "calibrate": {
+   "ID": "S3",
+   "State": "`calibrate`",
+   "You see": "VALUE 1, then VALUE 2 LEDs, per pedal",
+   "Path": "power-on: 1+5",
+   "Set here": "the end points of pedal A, then pedal B",
+   "Tag": "documented (versions 1.4 and later)"
+  },
+  "reset": {
+   "ID": "S4",
+   "State": "`reset`",
+   "You see": "`09` counting to `00`, points flashing",
+   "Path": "power-on: 1+6",
+   "Set here": "nothing: all presets overwritten with a factory set",
+   "Tag": "documented"
+  },
+  "global.direct-select": {
+   "ID": "S5",
+   "State": "`global.direct-select`",
+   "You see": "DIRECT SELECT LED",
+   "Path": "power-on: DOWN",
+   "Set here": "DIRECT SELECT on or off (switch 10)",
+   "Tag": "documented"
+  },
+  "global.midi-function": {
+   "ID": "S6",
+   "State": "`global.midi-function`",
+   "You see": "MIDI FUNCTION LED",
+   "Path": "power-on: DOWN, UP",
+   "Set here": "the function to set a channel for (switches 1–10: PRG CHG 1–5, CNT 1, CNT 2, EXP A, EXP B, NOTE)",
+   "Tag": "documented"
+  },
+  "global.function-chosen": {
+   "ID": "S6a",
+   "State": "`global.function-chosen`",
+   "You see": "MIDI FUNCTION LED; the chosen footswitch's LED flashing",
+   "Path": "power-on: DOWN, UP, 1",
+   "Set here": "nothing: UP confirms the function",
+   "Tag": "documented"
+  },
+  "global.midi-channel": {
+   "ID": "S7",
+   "State": "`global.midi-channel`",
+   "You see": "MIDI CHAN LED and the channel",
+   "Path": "power-on: DOWN, UP, 1, UP",
+   "Set here": "that function's channel (switches or pedal A)",
+   "Tag": "documented"
+  },
+  "global.config": {
+   "ID": "S8",
+   "State": "`global.config`",
+   "You see": "CONFIG LED",
+   "Path": "power-on: DOWN, UP, UP",
+   "Set here": "switch 1/2: UP/DOWN toggle the relays with DIRECT SELECT on; 8 MERGE; 9 RUNNING STATUS; 5, 6, 7 are actions",
+   "Tag": "documented"
+  },
+  "global.copy-from": {
+   "ID": "S9",
+   "State": "`global.copy-from`",
+   "You see": "VALUE 1 LED, the number flashing",
+   "Path": "power-on: DOWN, UP, UP, 5",
+   "Set here": "the preset to copy",
+   "Tag": "documented"
+  },
+  "global.copy-to": {
+   "ID": "S10",
+   "State": "`global.copy-to`",
+   "You see": "VALUE 2 LED, the number flashing",
+   "Path": "power-on: DOWN, UP, UP, 5, UP",
+   "Set here": "the preset to copy it to",
+   "Tag": "documented"
+  },
+  "global.sysex-wait": {
+   "ID": "S11",
+   "State": "`global.sysex-wait`",
+   "You see": "switch 7 LED lit, flashing while data arrives",
+   "Path": "power-on: DOWN, UP, UP, 7",
+   "Set here": "nothing: waits for a dump",
+   "Tag": "documented"
+  },
+  "program.switch": {
+   "ID": "S12",
+   "State": "`program.switch`",
+   "You see": "number gone, SWITCH 1/2 LEDs flashing",
+   "Path": "hold DOWN",
+   "Set here": "the two relays for this preset (switches 1, 2)",
+   "Tag": "documented"
+  },
+  "program.select": {
+   "ID": "S13",
+   "State": "`program.select`",
+   "You see": "SELECT LED",
+   "Path": "hold DOWN, UP",
+   "Set here": "which functions are on (long press), which to edit (short press)",
+   "Tag": "documented"
+  },
+  "program.chosen-pc": {
+   "ID": "S13c",
+   "State": "`program.chosen-pc`",
+   "You see": "SELECT LED; the chosen footswitch's LED flashing",
+   "Path": "hold DOWN, UP, 1",
+   "Set here": "nothing: UP starts editing it",
+   "Tag": "documented"
+  },
+  "program.chosen-note": {
+   "ID": "S13d",
+   "State": "`program.chosen-note`",
+   "You see": "SELECT LED; footswitch 10's LED flashing",
+   "Path": "hold DOWN, UP, 10",
+   "Set here": "nothing",
+   "Tag": "documented"
+  },
+  "program.chosen-cc": {
+   "ID": "S13e",
+   "State": "`program.chosen-cc`",
+   "You see": "SELECT LED; footswitch 6 or 7 flashing",
+   "Path": "hold DOWN, UP, 6",
+   "Set here": "nothing",
+   "Tag": "documented"
+  },
+  "program.chosen-exp": {
+   "ID": "S13f",
+   "State": "`program.chosen-exp`",
+   "You see": "SELECT LED; footswitch 8 or 9 flashing",
+   "Path": "hold DOWN, UP, 8",
+   "Set here": "nothing",
+   "Tag": "documented"
+  },
+  "program.pc": {
+   "ID": "S13a",
+   "State": "`program.pc`",
+   "You see": "NUMBER LED",
+   "Path": "hold DOWN, UP, 1, UP",
+   "Set here": "a program change number, 1–128 (switches 1–5 = PRG CHG 1–5)",
+   "Tag": "documented"
+  },
+  "program.note": {
+   "ID": "S13b",
+   "State": "`program.note`",
+   "You see": "NUMBER LED",
+   "Path": "hold DOWN, UP, 10, UP",
+   "Set here": "the note, 0–127",
+   "Tag": "documented"
+  },
+  "program.cc-number": {
+   "ID": "S14",
+   "State": "`program.cc-number`",
+   "You see": "NUMBER LED",
+   "Path": "hold DOWN, UP, 6, UP",
+   "Set here": "the controller number (6 = CNT 1, 7 = CNT 2)",
+   "Tag": "documented"
+  },
+  "program.cc-value": {
+   "ID": "S15",
+   "State": "`program.cc-value`",
+   "You see": "VALUE 1 LED",
+   "Path": "hold DOWN, UP, 6, UP, UP",
+   "Set here": "the controller value",
+   "Tag": "documented"
+  },
+  "program.exp-number": {
+   "ID": "S16",
+   "State": "`program.exp-number`",
+   "You see": "NUMBER LED",
+   "Path": "hold DOWN, UP, 8, UP",
+   "Set here": "the pedal's controller number (8 = EXP A, 9 = EXP B)",
+   "Tag": "documented"
+  },
+  "program.exp-low": {
+   "ID": "S17",
+   "State": "`program.exp-low`",
+   "You see": "VALUE 1 LED",
+   "Path": "hold DOWN, UP, 8, UP, UP",
+   "Set here": "the value with the pedal up",
+   "Tag": "documented"
+  },
+  "program.exp-high": {
+   "ID": "S18",
+   "State": "`program.exp-high`",
+   "You see": "VALUE 2 LED",
+   "Path": "hold DOWN, UP, 8, UP, UP, UP",
+   "Set here": "the value with the pedal down; must be above the low value",
+   "Tag": "documented"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "POWER",
+   "to": "play",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: DOWN",
+   "to": "global.direct-select",
+   "when": "held about 2.5 s",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: 1+3",
+   "to": "selftest",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: 1+5",
+   "to": "calibrate",
+   "when": "versions 1.4 and later; earlier ones start normally",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: 1+6",
+   "to": "reset",
+   "when": "1+7 and 1+8 load the other two factory sets",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "play"
+   ],
+   "do": "1",
+   "to": "same",
+   "when": "chooses a preset (or, with DIRECT SELECT on, the bank digit then the preset digit)",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "play"
+   ],
+   "do": "UP",
+   "to": "same",
+   "when": "next bank (DIRECT SELECT off)",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "play"
+   ],
+   "do": "DOWN",
+   "to": "same",
+   "when": "previous bank (DIRECT SELECT off)",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "play"
+   ],
+   "do": "hold DOWN",
+   "to": "program.switch",
+   "when": "edits the preset last chosen",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "selftest"
+   ],
+   "do": "DOWN",
+   "to": "calibrate",
+   "when": "after every switch has been pressed and the MIDI test shown",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "calibrate"
+   ],
+   "do": "UP x4",
+   "to": "play",
+   "when": "each press confirms one end point",
+   "remote": "none",
+   "tag": "documented; inferred (where it ends)"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "reset"
+   ],
+   "do": "wait",
+   "to": "play",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "global.direct-select"
+   ],
+   "do": "UP",
+   "to": "global.midi-function",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "global.midi-function"
+   ],
+   "do": "UP",
+   "to": "global.config",
+   "when": "without a function chosen",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "global.midi-function"
+   ],
+   "do": "DOWN",
+   "to": "global.direct-select",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M16",
+   "from": [
+    "global.config"
+   ],
+   "do": "DOWN",
+   "to": "global.midi-function",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M17",
+   "from": [
+    "global.midi-function"
+   ],
+   "do": "1",
+   "to": "global.function-chosen",
+   "when": "1–10 choose the function",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M18",
+   "from": [
+    "global.function-chosen"
+   ],
+   "do": "UP",
+   "to": "global.midi-channel",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M19",
+   "from": [
+    "global.midi-channel"
+   ],
+   "do": "UP",
+   "to": "global.midi-function",
+   "when": "confirms",
+   "remote": "none",
+   "tag": "documented; inferred (where it returns)"
+  },
+  {
+   "id": "M20",
+   "from": [
+    "global.config"
+   ],
+   "do": "5",
+   "to": "global.copy-from",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M21",
+   "from": [
+    "global.copy-from"
+   ],
+   "do": "UP",
+   "to": "global.copy-to",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M22",
+   "from": [
+    "global.copy-to"
+   ],
+   "do": "UP",
+   "to": "global.config",
+   "when": "copies the preset",
+   "remote": "none",
+   "tag": "documented; inferred (where it returns)"
+  },
+  {
+   "id": "M23",
+   "from": [
+    "global.copy-from",
+    "global.copy-to"
+   ],
+   "do": "DOWN",
+   "to": "global.config",
+   "when": "cancels",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M24",
+   "from": [
+    "global.config"
+   ],
+   "do": "6",
+   "to": "same",
+   "when": "sends the whole memory as a SysEx dump; its LED goes out when done",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M25",
+   "from": [
+    "global.config"
+   ],
+   "do": "7",
+   "to": "global.sysex-wait",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M26",
+   "from": [
+    "global.sysex-wait"
+   ],
+   "do": "a SysEx dump arriving",
+   "to": "global.config",
+   "when": "the LED goes out when it has been taken",
+   "remote": "a dump (`F0 00 20 32 … 0C …`)",
+   "tag": "documented"
+  },
+  {
+   "id": "M27",
+   "from": [
+    "global.*"
+   ],
+   "do": "hold DOWN",
+   "to": "play",
+   "when": "**saves** the settings; the only way to keep them",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M28",
+   "from": [
+    "program.switch"
+   ],
+   "do": "UP",
+   "to": "program.select",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M29",
+   "from": [
+    "program.select"
+   ],
+   "do": "1",
+   "to": "program.chosen-pc",
+   "when": "1–5 choose a program change (its LED flashes); held instead, they switch it on or off",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M30",
+   "from": [
+    "program.select"
+   ],
+   "do": "10",
+   "to": "program.chosen-note",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M31",
+   "from": [
+    "program.select"
+   ],
+   "do": "6",
+   "to": "program.chosen-cc",
+   "when": "7 for CNT 2",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M32",
+   "from": [
+    "program.select"
+   ],
+   "do": "8",
+   "to": "program.chosen-exp",
+   "when": "9 for EXP B",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M33",
+   "from": [
+    "program.chosen-pc"
+   ],
+   "do": "UP",
+   "to": "program.pc",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M34",
+   "from": [
+    "program.chosen-note"
+   ],
+   "do": "UP",
+   "to": "program.note",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M35",
+   "from": [
+    "program.chosen-cc"
+   ],
+   "do": "UP",
+   "to": "program.cc-number",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M36",
+   "from": [
+    "program.chosen-exp"
+   ],
+   "do": "UP",
+   "to": "program.exp-number",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M37",
+   "from": [
+    "program.pc",
+    "program.note",
+    "program.cc-value",
+    "program.exp-high"
+   ],
+   "do": "UP",
+   "to": "program.select",
+   "when": "confirms",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M38",
+   "from": [
+    "program.cc-number"
+   ],
+   "do": "UP",
+   "to": "program.cc-value",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M39",
+   "from": [
+    "program.exp-number"
+   ],
+   "do": "UP",
+   "to": "program.exp-low",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M40",
+   "from": [
+    "program.exp-low"
+   ],
+   "do": "UP",
+   "to": "program.exp-high",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M41",
+   "from": [
+    "program.cc-value"
+   ],
+   "do": "DOWN",
+   "to": "program.cc-number",
+   "when": "one step back, the entry not kept",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M42",
+   "from": [
+    "program.exp-low"
+   ],
+   "do": "DOWN",
+   "to": "program.exp-number",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M43",
+   "from": [
+    "program.exp-high"
+   ],
+   "do": "DOWN",
+   "to": "program.exp-low",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M44",
+   "from": [
+    "program.pc",
+    "program.note",
+    "program.cc-number",
+    "program.exp-number"
+   ],
+   "do": "DOWN",
+   "to": "program.select",
+   "when": "cancels",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M45",
+   "from": [
+    "program.*"
+   ],
+   "do": "hold DOWN",
+   "to": "play",
+   "when": "confirmed entries are kept with the preset",
+   "remote": "none",
+   "tag": "documented"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "K1",
+   "Where": "`reset`",
+   "What happens": "every preset is overwritten with a factory set",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K2",
+   "Where": "`global.sysex-wait`, M26",
+   "What happens": "the received dump replaces the whole memory",
+   "Tag": "documented; inferred (the whole)"
+  },
+  {
+   "ID": "K3",
+   "Where": "`calibrate`",
+   "What happens": "on Behringer firmware it also clears the global settings",
+   "Tag": "reported ([UnO changelog](https://www.fcb1010.eu/downloads/uno_changelog.txt))"
+  },
+  {
+   "ID": "K4",
+   "Where": "power-off during global configuration",
+   "What happens": "settings changed in global configuration are lost unless DOWN is held to leave",
+   "Tag": "documented"
+  }
+ ],
+ "traps": []
+}

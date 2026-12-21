@@ -1,0 +1,304 @@
+{
+ "device": "midigal",
+ "home": [
+  "run.params"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "power (9 V DC jack)",
+   "What it does": "on and off; no switch documented",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C2",
+   "Control": "encoder (turn)",
+   "What it does": "scroll the current list; in brackets, change the value",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C3",
+   "Control": "encoder (click)",
+   "What it does": "put brackets round a value to edit it, click again to keep it (stored at once); in the app list, launch the app shown",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C4",
+   "Control": "encoder (held about 2 s)",
+   "What it does": "open the app list",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C5",
+   "Control": "switch",
+   "What it does": "MidiSizer firmwares only: functions per firmware; held at power-on, settings back to defaults",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C6",
+   "Control": "MIDI IN / OUT LEDs",
+   "What it does": "show traffic; blink in turn in the boot loader",
+   "Remote": "none",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "run.params": {
+   "ID": "S1",
+   "State": "`run.params`",
+   "You see": "the current app's parameter list, one parameter and its value (for example `bpm 123`)",
+   "Path": "(home)",
+   "Set here": "nothing until a value is bracketed",
+   "Tag": "documented"
+  },
+  "run.edit": {
+   "ID": "S2",
+   "State": "`run.edit`",
+   "You see": "the value in brackets (`bpm[123]`)",
+   "Path": "encoder click",
+   "Set here": "the value; kept in EEPROM as soon as the brackets close",
+   "Tag": "documented"
+  },
+  "menu.apps": {
+   "ID": "S3",
+   "State": "`menu.apps`",
+   "You see": "the name of an app (for example `sequencr`); turning moves through `monitor`, `bpm cntr`, `chnfiltr`, `splitter`, `dispatch`, `chnmergr`, `divider`, `syncltch`, `clock`, `cc knob`, `contrllr`, `drums`, `randomiz`, `chordmem`, `arpeggio`, `delay`, `scale`, `sequencr`, `polyseq`, `lfo`, `tanpura`, `user prg`",
+   "Path": "encoder held",
+   "Set here": "which app to launch",
+   "Tag": "documented"
+  },
+  "menu.notenuke": {
+   "ID": "S4",
+   "State": "`menu.notenuke`",
+   "You see": "`notenuke`",
+   "Path": "encoder held, turn encoder right to page",
+   "Set here": "nothing",
+   "Tag": "documented"
+  },
+  "menu.sysxdump": {
+   "ID": "S5",
+   "State": "`menu.sysxdump`",
+   "You see": "`sysxdump`",
+   "Path": "encoder held, turn encoder right to page",
+   "Set here": "nothing",
+   "Tag": "documented"
+  },
+  "menu.reset": {
+   "ID": "S6",
+   "State": "`menu.reset`",
+   "You see": "`!reset!`",
+   "Path": "encoder held, turn encoder right to page",
+   "Set here": "nothing",
+   "Tag": "documented"
+  },
+  "menu.version": {
+   "ID": "S7",
+   "State": "`menu.version`",
+   "You see": "the firmware version (v1.2 and later)",
+   "Path": "encoder held, turn encoder right to page",
+   "Set here": "nothing",
+   "Tag": "documented; inferred (that it follows `!reset!`)"
+  },
+  "boot": {
+   "ID": "S8",
+   "State": "`boot`",
+   "You see": "MIDI IN and OUT LEDs blink in turn, then MIDI IN stays lit; it blinks per packet received",
+   "Path": "power-on: encoder",
+   "Set here": "nothing: waits for a firmware update on MIDI IN",
+   "Tag": "documented"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power on",
+   "to": "run.params",
+   "when": "the last app runs",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: encoder",
+   "to": "boot",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: switch",
+   "to": "run.params",
+   "when": "MidiSizer firmwares: settings back to defaults",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "boot"
+   ],
+   "do": "the last update packet arrives",
+   "to": "run.params",
+   "when": "boots the new firmware",
+   "remote": "a firmware update file, packets 250 ms or more apart",
+   "tag": "documented"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "run.params"
+   ],
+   "do": "turn encoder",
+   "to": "same",
+   "when": "next or previous parameter",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "run.params"
+   ],
+   "do": "encoder click",
+   "to": "run.edit",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "run.edit"
+   ],
+   "do": "turn encoder",
+   "to": "same",
+   "when": "changes the value",
+   "remote": "the MIDIpal SysEx block write (command `01`) sets a stored value directly",
+   "tag": "documented"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "run.edit"
+   ],
+   "do": "encoder click",
+   "to": "run.params",
+   "when": "the value is stored",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "run.*"
+   ],
+   "do": "encoder held",
+   "to": "menu.apps",
+   "when": "about 2 s",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "menu.*"
+   ],
+   "do": "turn encoder right",
+   "to": "next",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "menu.*"
+   ],
+   "do": "turn encoder left",
+   "to": "prev",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "menu.apps"
+   ],
+   "do": "encoder click",
+   "to": "run.params",
+   "when": "launches the app shown",
+   "remote": "MIDIpal SysEx app select (command `02`, argument = app number): the unit reboots into the app",
+   "tag": "documented"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "menu.notenuke"
+   ],
+   "do": "encoder click",
+   "to": "same",
+   "when": "sends Note Off for every note on every channel",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "menu.sysxdump"
+   ],
+   "do": "encoder click",
+   "to": "same",
+   "when": "sends a SysEx backup of all settings",
+   "remote": "the SysEx block request (command `11`, argument 0) does the same",
+   "tag": "documented"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "menu.reset"
+   ],
+   "do": "encoder click",
+   "to": "run.params",
+   "when": "every setting back to factory",
+   "remote": "none",
+   "tag": "documented; inferred (where it ends)"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "K1",
+   "Where": "`menu.reset`, M15",
+   "What happens": "every setting lost, back to factory",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K2",
+   "Where": "M3",
+   "What happens": "MidiSizer firmwares: settings back to defaults",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K3",
+   "Where": "`boot`",
+   "What happens": "an update replaces the firmware; a unit with a MidiSizer boot loader may refuse stock MIDIpal files",
+   "Tag": "documented"
+  }
+ ],
+ "traps": []
+}

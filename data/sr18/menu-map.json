@@ -1,0 +1,2474 @@
+{
+ "device": "sr18",
+ "home": [
+  "pattern.stopped"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "PATTERN/SONG",
+   "What it does": "on a mode's main screen: changes between Pattern and Song mode. **From a menu it first goes to a main screen** (M27–M30)",
+   "Remote": "none",
+   "Tag": "documented (the first); code (the second)"
+  },
+  {
+   "ID": "C2",
+   "Control": "PTN PLAY",
+   "What it does": "Pattern Play mode. It opens the mode but doesn't close it: PATTERN/SONG does",
+   "Remote": "none",
+   "Tag": "documented (opening); code (leaving)"
+  },
+  {
+   "ID": "C3",
+   "Control": "STEP EDIT",
+   "What it does": "step edit of the pattern, or of the Song in Song mode; again to leave",
+   "Remote": "none",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C4",
+   "Control": "RECORD SETUP",
+   "What it does": "opens and closes its menu; in Song mode, the Song name page instead",
+   "Remote": "none",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C5",
+   "Control": "DRUM SET, SYSTEM SETUP, EFFECTS",
+   "What it does": "each opens and closes its menu, in every mode. A menu opens on **the page last used since power-on**. The manual offers EFFECTS in Pattern Mode only",
+   "Remote": "none",
+   "Tag": "code; documented (apart from EFFECTS elsewhere)"
+  },
+  {
+   "ID": "C6",
+   "Control": "PAGE UP / PAGE DOWN",
+   "What it does": "next / previous page, **stopping at both ends**. On a name page they move the letter cursor; in step edit, the step; while playing, see M44 and M74",
+   "Remote": "none",
+   "Tag": "documented; code (the ends)"
+  },
+  {
+   "ID": "C7",
+   "Control": "VALUE, INC / DEC",
+   "What it does": "change the value shown; on the main screens, the pattern or Song",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C8",
+   "Control": "Numbers 0–9",
+   "What it does": "enter a value; a number not finished within 2 s is dropped",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C9",
+   "Control": "REC",
+   "What it does": "**also the \"yes\" or ENTER button**. Its LED is lit while recording, and blinks while a question waits for it or in Practice mode",
+   "Remote": "none",
+   "Tag": "documented; code (Practice)"
+  },
+  {
+   "ID": "C10",
+   "Control": "PLAY",
+   "What it does": "starts, pauses, carries on. Its LED blinks when Practice is about to turn into recording",
+   "Remote": "none",
+   "Tag": "documented; code (the LED)"
+  },
+  {
+   "ID": "C11",
+   "Control": "STOP",
+   "What it does": "stops and goes back to the start. Pressed again at the start: MIDI panic",
+   "Remote": "none",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C12",
+   "Control": "A, B, FILL",
+   "What it does": "choose the part. While playing, A or B is queued and its LED blinks until it comes in; FILL comes in at once (M131)",
+   "Remote": "none",
+   "Tag": "documented; code (the LED)"
+  },
+  {
+   "ID": "C13",
+   "Control": "PRESET/USER",
+   "What it does": "changes between preset and user patterns, or kits on any Drum Set or Effects page. The screen shows `USER` for user",
+   "Remote": "none",
+   "Tag": "documented; code (kits)"
+  },
+  {
+   "ID": "C14",
+   "Control": "ERASE",
+   "What it does": "held: asks what to erase",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C15",
+   "Control": "SAVE/COPY",
+   "What it does": "held: asks where to save",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C16",
+   "Control": "DRUMS, PERC, BASS",
+   "What it does": "choose the layer that the pads play and that the menu pages edit. MUTE+layer mutes it. BASS held: transpose",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C17",
+   "Control": "TAP TEMPO",
+   "What it does": "tapped: sets the tempo. Held with VALUE, INC/DEC or a number: the same, **only on screens that show the tempo** (not in menus or pattern step edit)",
+   "Remote": "none",
+   "Tag": "documented; code (where it works)"
+  },
+  {
+   "ID": "C18",
+   "Control": "PAD 1–12",
+   "What it does": "play; on a page with a pad number, also choose the pad; in Pattern Play, start patterns",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C19",
+   "Control": "ROLL",
+   "What it does": "held with a pad: a roll",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C20",
+   "Control": "START/STOP footswitch",
+   "What it does": "starts when stopped, stops when playing",
+   "Remote": "none",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "C21",
+   "Control": "COUNT/A/B/FILL footswitch",
+   "What it does": "FILL while playing, TAP TEMPO while stopped",
+   "Remote": "none",
+   "Tag": "documented; code"
+  }
+ ],
+ "states": {
+  "pattern.stopped": {
+   "ID": "S1",
+   "State": "`pattern.stopped`",
+   "You see": "the pattern's name, or `EMPTY PATT`, or `NO NAME`; its number; the tempo",
+   "Path": "(home)",
+   "Set here": "**at power-on always preset pattern 00, part A**, so press PRESET/USER before recording or erasing. Pattern 00–99, A, B, FILL, PRESET/USER, layer, tempo",
+   "Tag": "code; documented"
+  },
+  "pattern.playing": {
+   "ID": "S2",
+   "State": "`pattern.playing`",
+   "You see": "`BEAT ###` / the pattern. With a pattern queued: `### NEXT` / `PATT##`. PLAY LED lit",
+   "Path": "PLAY",
+   "Set here": "the next pattern or part (queued); tempo",
+   "Tag": "code; documented"
+  },
+  "pattern.practice": {
+   "ID": "S3",
+   "State": "`pattern.practice`",
+   "You see": "as stopped, with the metronome running and the **REC LED blinking**. The pads play but nothing is recorded",
+   "Path": "PRESET/USER, REC",
+   "Set here": "",
+   "Tag": "documented; code (the LED)"
+  },
+  "pattern.recording": {
+   "ID": "S4",
+   "State": "`pattern.recording`",
+   "You see": "as playing, with the REC LED lit",
+   "Path": "PRESET/USER, REC+PLAY",
+   "Set here": "pads record; ROLL; quantize, swing and the rest from Record Setup",
+   "Tag": "documented; code"
+  },
+  "refused.record": {
+   "ID": "S5",
+   "State": "`refused.record`",
+   "You see": "`CANT REC` / `PRESET`",
+   "Path": "REC",
+   "Set here": "a preset pattern can't be recorded",
+   "Tag": "code"
+  },
+  "refused.erase": {
+   "ID": "S6",
+   "State": "`refused.erase`",
+   "You see": "`NO ERASE` / `PRESET`",
+   "Path": "hold ERASE",
+   "Set here": "a preset pattern can't be erased",
+   "Tag": "code"
+  },
+  "transpose.octave": {
+   "ID": "S7",
+   "State": "`transpose.octave`",
+   "You see": "`TRANSPOS` / `## OCT`",
+   "Path": "hold BASS",
+   "Set here": "octave of the bass pads, −1 to +1",
+   "Tag": "code; documented"
+  },
+  "transpose.pattern": {
+   "ID": "S8",
+   "State": "`transpose.pattern`",
+   "You see": "`PATTRANS` / `###`",
+   "Path": "hold BASS, PAGE UP",
+   "Set here": "transpose the pattern's bass part, −12 to +12 semitones; stored with the pattern when saved",
+   "Tag": "code; documented"
+  },
+  "save-pattern.save": {
+   "ID": "S9",
+   "State": "`save-pattern.save`",
+   "You see": "`SAVE TO` / `PATT##`",
+   "Path": "hold SAVE/COPY",
+   "Set here": "destination: a user pattern; it offers the **same number**, so a preset saved straight away overwrites the user pattern of that number. Saves all its parts",
+   "Tag": "code; documented"
+  },
+  "save-pattern.copy": {
+   "ID": "S10",
+   "State": "`save-pattern.copy`",
+   "You see": "`COPY TO` / `PATT##`",
+   "Path": "hold SAVE/COPY, PAGE UP",
+   "Set here": "destination pattern and its part (A, B, FILL). Copies the part shown only, **in working memory**: save the destination too (H5)",
+   "Tag": "code; documented"
+  },
+  "save-pattern.append": {
+   "ID": "S11",
+   "State": "`save-pattern.append`",
+   "You see": "`APPND TO` / `PATT##`",
+   "Path": "hold SAVE/COPY, PAGE UP x2",
+   "Set here": "destination pattern; it must have the same time signature; in working memory, as COPY TO",
+   "Tag": "code; documented"
+  },
+  "erase-pattern.main": {
+   "ID": "S12",
+   "State": "`erase-pattern.main`",
+   "You see": "`PATTERN` / `ERASE?`",
+   "Path": "PRESET/USER, hold ERASE",
+   "Set here": "",
+   "Tag": "code; documented"
+  },
+  "erase-pattern.fill": {
+   "ID": "S13",
+   "State": "`erase-pattern.fill`",
+   "You see": "`FILL` / `ERASE?`",
+   "Path": "PRESET/USER, FILL, hold ERASE",
+   "Set here": "shown first if a Fill is selected; otherwise it follows `PATTERN ERASED`",
+   "Tag": "code; documented (the second)"
+  },
+  "erase-pattern.layer": {
+   "ID": "S14",
+   "State": "`erase-pattern.layer`",
+   "You see": "`DRUMS`, `PERC` or `BASS` / `ERASE?`",
+   "Path": "PRESET/USER, hold ERASE, DRUMS",
+   "Set here": "the layer whose notes to erase in this part",
+   "Tag": "code; documented"
+  },
+  "step-edit": {
+   "ID": "S15",
+   "State": "`step-edit`",
+   "You see": "`###/##` (beat / sub-beat) and the pad / `VOL #`, or a note name for the bass, or `EMPTY`",
+   "Path": "STEP EDIT",
+   "Set here": "add a note with a pad; volume 1–8",
+   "Tag": "code; documented"
+  },
+  "erase-step": {
+   "ID": "S16",
+   "State": "`erase-step`",
+   "You see": "`ERASE` / `STEP?`",
+   "Path": "STEP EDIT, hold ERASE",
+   "Set here": "one note (pattern) or one step (Song)",
+   "Tag": "code; documented"
+  },
+  "pattern-play.stopped": {
+   "ID": "S17",
+   "State": "`pattern-play.stopped`",
+   "You see": "`PATTERN` / `PLAY`",
+   "Path": "PTN PLAY",
+   "Set here": "",
+   "Tag": "code; documented"
+  },
+  "pattern-play.playing": {
+   "ID": "S18",
+   "State": "`pattern-play.playing`",
+   "You see": "the beat, or the next pattern as in S2. The code lights an LED for the pad that plays and blinks the queued one's; the manuals mention no pad LEDs",
+   "Path": "PTN PLAY, PAD",
+   "Set here": "pad, A, B, FILL, PRESET/USER: what plays next",
+   "Tag": "code; documented"
+  },
+  "pattern-play.recording": {
+   "ID": "S19",
+   "State": "`pattern-play.recording`",
+   "You see": "as playing, with the REC LED lit",
+   "Path": "PTN PLAY, PAD, REC",
+   "Set here": "what you play goes into the current Song, which the manual says must be empty",
+   "Tag": "documented; code"
+  },
+  "pattern-play.armed": {
+   "ID": "S86",
+   "State": "`pattern-play.armed`",
+   "You see": "`PATTERN` / `PLAY`, with the REC LED lit; nothing plays yet",
+   "Path": "PTN PLAY, REC+PLAY",
+   "Set here": "the first pad starts the recording",
+   "Tag": "code; documented"
+  },
+  "pattern-play-assign": {
+   "ID": "S20",
+   "State": "`pattern-play-assign`",
+   "You see": "`PAD## TO` / `PATT##`",
+   "Path": "PTN PLAY, PAGE UP",
+   "Set here": "the pad; its pattern, A or B, PRESET/USER",
+   "Tag": "code; documented"
+  },
+  "save-setup": {
+   "ID": "S21",
+   "State": "`save-setup`",
+   "You see": "`SAVE` / `SETUP?`",
+   "Path": "SYSTEM SETUP, hold SAVE/COPY",
+   "Set here": "saves System Setup, Record Setup (pages 1–6) and the Pattern Play pads together",
+   "Tag": "code; documented (System Setup)"
+  },
+  "song.stopped": {
+   "ID": "S22",
+   "State": "`song.stopped`",
+   "You see": "the Song's name, or `EMPTY SONG`, or `NO NAME`; its number",
+   "Path": "PATTERN/SONG",
+   "Set here": "Song 00–99; tempo",
+   "Tag": "code; documented"
+  },
+  "song.playing": {
+   "ID": "S23",
+   "State": "`song.playing`",
+   "You see": "`###: ###` (step: beat) / `PATT##`; `NEXT ###` / `PATT##` when the next step is near or chosen",
+   "Path": "PATTERN/SONG, PLAY",
+   "Set here": "FILL; tempo",
+   "Tag": "code; documented"
+  },
+  "song.step": {
+   "ID": "S24",
+   "State": "`song.step`",
+   "You see": "`STEP ##` / `PATT##`; `END` after the last step. **REC LED lit, though nothing is being recorded**",
+   "Path": "PATTERN/SONG, STEP EDIT",
+   "Set here": "the step's pattern, A, B, FILL, PRESET/USER",
+   "Tag": "code; documented (the LED too)"
+  },
+  "song.recording": {
+   "ID": "S25",
+   "State": "`song.recording`",
+   "You see": "as playing, with the REC LED lit",
+   "Path": "PATTERN/SONG, REC, PLAY",
+   "Set here": "patterns chosen after the last step are added as steps; FILLs are recorded anywhere",
+   "Tag": "documented; code"
+  },
+  "save-song.save": {
+   "ID": "S26",
+   "State": "`save-song.save`",
+   "You see": "`SAVE TO` / `SONG##`",
+   "Path": "PATTERN/SONG, hold SAVE/COPY",
+   "Set here": "destination Song",
+   "Tag": "code; documented"
+  },
+  "save-song.append": {
+   "ID": "S27",
+   "State": "`save-song.append`",
+   "You see": "`APPND TO` / `SONG##`",
+   "Path": "PATTERN/SONG, hold SAVE/COPY, PAGE UP",
+   "Set here": "destination Song; 254 steps at most; in working memory, as COPY TO",
+   "Tag": "code; documented"
+  },
+  "erase-song": {
+   "ID": "S28",
+   "State": "`erase-song`",
+   "You see": "`SONG` / `ERASE?`",
+   "Path": "PATTERN/SONG, hold ERASE",
+   "Set here": "",
+   "Tag": "code; documented"
+  },
+  "insert-step": {
+   "ID": "S29",
+   "State": "`insert-step`",
+   "You see": "`INSERT` / `PATT##`",
+   "Path": "PATTERN/SONG, STEP EDIT, hold SAVE/COPY",
+   "Set here": "the pattern to insert before this step",
+   "Tag": "code; documented"
+  },
+  "fill-start": {
+   "ID": "S30",
+   "State": "`fill-start`",
+   "You see": "`START AT` / `###/##`",
+   "Path": "PATTERN/SONG, STEP EDIT, hold FILL",
+   "Set here": "where in the step the Fill starts: beats with the numbers, sub-beats with INC/DEC or VALUE",
+   "Tag": "code; documented"
+  },
+  "step-tempo": {
+   "ID": "S31",
+   "State": "`step-tempo`",
+   "You see": "`BEAT ###` / `###BPM`",
+   "Path": "PATTERN/SONG, STEP EDIT, TAP TEMPO+PAGE UP",
+   "Set here": "a tempo change at a beat of the step",
+   "Tag": "code; documented"
+  },
+  "song-setup": {
+   "ID": "S32",
+   "State": "`song-setup`",
+   "You see": "`########` / `NAME`",
+   "Path": "PATTERN/SONG, RECORD SETUP",
+   "Set here": "the Song's name",
+   "Tag": "code; documented"
+  },
+  "demo": {
+   "ID": "S33",
+   "State": "`demo`",
+   "You see": "`PLAYING` / `DEMO`",
+   "Path": "PATTERN/SONG+PLAY",
+   "Set here": "",
+   "Tag": "code; documented"
+  },
+  "record-setup.quantize": {
+   "ID": "S34",
+   "State": "`record-setup.quantize`",
+   "You see": "`QUANTIZE` / `SELECT`",
+   "Path": "RECORD SETUP",
+   "Set here": "recording grid; also the step size in step edit",
+   "Tag": "code; documented"
+  },
+  "record-setup.gate": {
+   "ID": "S35",
+   "State": "`record-setup.gate`",
+   "You see": "`GATE` / `##`",
+   "Path": "RECORD SETUP, PAGE UP to page",
+   "Set here": "length of recorded notes",
+   "Tag": "code; documented"
+  },
+  "record-setup.swing": {
+   "ID": "S36",
+   "State": "`record-setup.swing`",
+   "You see": "`SWING` / `SELECT`",
+   "Path": "RECORD SETUP, PAGE UP to page",
+   "Set here": "OFF, 54, 58, 62 %",
+   "Tag": "code; documented"
+  },
+  "record-setup.click": {
+   "ID": "S37",
+   "State": "`record-setup.click`",
+   "You see": "`CLICK` / `SELECT`",
+   "Path": "RECORD SETUP, PAGE UP to page",
+   "Set here": "metronome OFF or one of six rhythms",
+   "Tag": "code; documented"
+  },
+  "record-setup.click-volume": {
+   "ID": "S38",
+   "State": "`record-setup.click-volume`",
+   "You see": "`CLICK` / `VOL ##`",
+   "Path": "RECORD SETUP, PAGE UP to page",
+   "Set here": "metronome volume",
+   "Tag": "code; documented"
+  },
+  "record-setup.velocity": {
+   "ID": "S39",
+   "State": "`record-setup.velocity`",
+   "You see": "`VELOCITY` / `######`",
+   "Path": "RECORD SETUP, PAGE UP to page",
+   "Set here": "pad response: `SOFT`, `MEDIUM`, `LOUD`, `FIXED1`–`FIXED8`",
+   "Tag": "code; documented"
+  },
+  "record-setup.beats": {
+   "ID": "S40",
+   "State": "`record-setup.beats`",
+   "You see": "`BEAT` / `##`",
+   "Path": "RECORD SETUP, PAGE UP to page",
+   "Set here": "this pattern's beats in a bar; REC to accept. A user pattern only, stopped",
+   "Tag": "code; documented"
+  },
+  "record-setup.note-value": {
+   "ID": "S41",
+   "State": "`record-setup.note-value`",
+   "You see": "`NOTE VAL` / `##`",
+   "Path": "RECORD SETUP, PAGE UP to page",
+   "Set here": "this pattern's beat: 4, 8 or 16; REC to accept. A user pattern only, stopped",
+   "Tag": "code; documented"
+  },
+  "record-setup.length": {
+   "ID": "S42",
+   "State": "`record-setup.length`",
+   "You see": "`PATT LENGTH` / `###`",
+   "Path": "RECORD SETUP, PAGE UP to page",
+   "Set here": "this pattern's length in **bars** (at most 128 beats in all); REC to accept. A user pattern only, stopped",
+   "Tag": "code; documented"
+  },
+  "record-setup.offset": {
+   "ID": "S43",
+   "State": "`record-setup.offset`",
+   "You see": "`###/384` / `OFFSET`",
+   "Path": "RECORD SETUP, PAGE UP to page",
+   "Set here": "shift the pattern, or one pad's notes after pressing that pad; REC to do it. A user pattern only, stopped",
+   "Tag": "code; documented"
+  },
+  "record-setup.name": {
+   "ID": "S44",
+   "State": "`record-setup.name`",
+   "You see": "`########` / `NAME`",
+   "Path": "RECORD SETUP, PAGE UP to page",
+   "Set here": "this pattern's name. A user pattern only, stopped",
+   "Tag": "code; documented"
+  },
+  "drum-set.kit": {
+   "ID": "S45",
+   "State": "`drum-set.kit`",
+   "You see": "the kit's name / `DRM###`, or `BAS###` with BASS",
+   "Path": "DRUM SET",
+   "Set here": "kit; PRESET/USER; with BASS, the bass program",
+   "Tag": "code; documented"
+  },
+  "drum-set.layer-volume": {
+   "ID": "S46",
+   "State": "`drum-set.layer-volume`",
+   "You see": "`VOLUME` / `##`",
+   "Path": "DRUM SET, PAGE UP to page",
+   "Set here": "volume of the layer, 0–99",
+   "Tag": "code; documented"
+  },
+  "drum-set.sound": {
+   "ID": "S47",
+   "State": "`drum-set.sound`",
+   "You see": "the sound's name / its number",
+   "Path": "DRUM SET, PAGE UP to page",
+   "Set here": "the pad's sound (bass: the one sound for all pads). The quick start guide calls this page 2; it is page 3",
+   "Tag": "code; documented (reference manual)"
+  },
+  "drum-set.pad-volume": {
+   "ID": "S48",
+   "State": "`drum-set.pad-volume`",
+   "You see": "`PAD VOL` / `##`; `N/A` for BASS",
+   "Path": "DRUM SET, PAGE UP to page",
+   "Set here": "pad volume, 0–99",
+   "Tag": "code; documented"
+  },
+  "drum-set.pan": {
+   "ID": "S49",
+   "State": "`drum-set.pan`",
+   "You see": "`PANNING` / a `<` or `>` mark",
+   "Path": "DRUM SET, PAGE UP to page",
+   "Set here": "seven positions; `<>` is the centre",
+   "Tag": "code; documented"
+  },
+  "drum-set.tuning": {
+   "ID": "S50",
+   "State": "`drum-set.tuning`",
+   "You see": "`TUNING` / `###`",
+   "Path": "DRUM SET, PAGE UP to page",
+   "Set here": "−12 to +12 semitones",
+   "Tag": "code; documented"
+  },
+  "drum-set.attack": {
+   "ID": "S51",
+   "State": "`drum-set.attack`",
+   "You see": "`ENV ATTK` / `##`; `N/A` unless BASS",
+   "Path": "DRUM SET, PAGE UP to page",
+   "Set here": "bass attack",
+   "Tag": "code; documented"
+  },
+  "drum-set.decay": {
+   "ID": "S52",
+   "State": "`drum-set.decay`",
+   "You see": "`ENV DEC` / `##`",
+   "Path": "DRUM SET, PAGE UP to page",
+   "Set here": "decay; 0 holds the sound while the pad is down",
+   "Tag": "code; documented"
+  },
+  "drum-set.release": {
+   "ID": "S53",
+   "State": "`drum-set.release`",
+   "You see": "`ENV REL` / `##`; `N/A` unless BASS",
+   "Path": "DRUM SET, PAGE UP to page",
+   "Set here": "bass release",
+   "Tag": "code; documented"
+  },
+  "drum-set.filter": {
+   "ID": "S54",
+   "State": "`drum-set.filter`",
+   "You see": "`FILTER` / `##`",
+   "Path": "DRUM SET, PAGE UP to page",
+   "Set here": "low-pass; lower is duller",
+   "Tag": "code; documented"
+  },
+  "drum-set.assign-mode": {
+   "ID": "S55",
+   "State": "`drum-set.assign-mode`",
+   "You see": "`ASN MODE` / `######`",
+   "Path": "DRUM SET, PAGE UP to page",
+   "Set here": "`MULTI`, `SINGLE`, `GROUP1`–`GROUP8`",
+   "Tag": "code; documented"
+  },
+  "drum-set.output": {
+   "ID": "S56",
+   "State": "`drum-set.output`",
+   "You see": "`OUTPUT` / `MAIN` or `AUX` (number buttons 1 and 2)",
+   "Path": "DRUM SET, PAGE UP to page",
+   "Set here": "the pad's output pair; the bass goes as a whole",
+   "Tag": "code; documented"
+  },
+  "drum-set.name": {
+   "ID": "S57",
+   "State": "`drum-set.name`",
+   "You see": "`########` / `NAME`",
+   "Path": "DRUM SET, PAGE UP to page",
+   "Set here": "the name, user kits only",
+   "Tag": "code; documented"
+  },
+  "save-set": {
+   "ID": "S58",
+   "State": "`save-set`",
+   "You see": "`SAVE SET` / `##`",
+   "Path": "DRUM SET, hold SAVE/COPY",
+   "Set here": "destination: a user kit",
+   "Tag": "code; documented"
+  },
+  "effects.reverb": {
+   "ID": "S59",
+   "State": "`effects.reverb`",
+   "You see": "the type's name / `REVERB`",
+   "Path": "EFFECTS",
+   "Set here": "reverb type. The manual allows Effects changes on user patterns only; the code has no such check here",
+   "Tag": "code; documented"
+  },
+  "effects.send": {
+   "ID": "S60",
+   "State": "`effects.send`",
+   "You see": "`SEND AMT` / `##`",
+   "Path": "EFFECTS, PAGE UP to page",
+   "Set here": "the pad's reverb amount",
+   "Tag": "code; documented"
+  },
+  "effects.eq-comp": {
+   "ID": "S61",
+   "State": "`effects.eq-comp`",
+   "You see": "the type's name / `EQ&CMP`",
+   "Path": "EFFECTS, PAGE UP to page",
+   "Set here": "EQ and compression type. The manual allows Effects changes on user patterns only; the code has no such check here",
+   "Tag": "code; documented"
+  },
+  "effects.eq-comp-on": {
+   "ID": "S62",
+   "State": "`effects.eq-comp-on`",
+   "You see": "`EQ&COMP` / `ON` or `OFF`",
+   "Path": "EFFECTS, PAGE UP to page",
+   "Set here": "whether the pad goes through it",
+   "Tag": "code; documented"
+  },
+  "system-setup.midi-channel": {
+   "ID": "S63",
+   "State": "`system-setup.midi-channel`",
+   "You see": "`MIDI CH` / `##`",
+   "Path": "SYSTEM SETUP",
+   "Set here": "the layer's MIDI channel",
+   "Tag": "code; documented"
+  },
+  "system-setup.notes-in": {
+   "ID": "S64",
+   "State": "`system-setup.notes-in`",
+   "You see": "`DRUM IN`, `PERC IN` or `BASS IN` / `#####`",
+   "Path": "SYSTEM SETUP, PAGE UP to page",
+   "Set here": "the layer's notes from MIDI: `OFF`, `ON V1`, `ON V2` (velocity curve)",
+   "Tag": "code; documented"
+  },
+  "system-setup.notes-out": {
+   "ID": "S65",
+   "State": "`system-setup.notes-out`",
+   "You see": "`DRUM OUT` (or the other layers) / `ON` or `OFF`",
+   "Path": "SYSTEM SETUP, PAGE UP to page",
+   "Set here": "the layer's notes to MIDI",
+   "Tag": "code; documented"
+  },
+  "system-setup.pad-note": {
+   "ID": "S66",
+   "State": "`system-setup.pad-note`",
+   "You see": "`NOTE` and the note / its number",
+   "Path": "SYSTEM SETUP, PAGE UP to page",
+   "Set here": "the pad's MIDI note",
+   "Tag": "code; documented"
+  },
+  "system-setup.clock-in": {
+   "ID": "S67",
+   "State": "`system-setup.clock-in`",
+   "You see": "`CLOCK IN` / `ON` or `OFF`",
+   "Path": "SYSTEM SETUP, PAGE UP to page",
+   "Set here": "follow MIDI clock, and obey Start, Continue, Stop and SPP",
+   "Tag": "code; documented (clock)"
+  },
+  "system-setup.clock-out": {
+   "ID": "S68",
+   "State": "`system-setup.clock-out`",
+   "You see": "`CLOCKOUT` / `ON` or `OFF`",
+   "Path": "SYSTEM SETUP, PAGE UP to page",
+   "Set here": "send MIDI clock",
+   "Tag": "code; documented"
+  },
+  "system-setup.thru": {
+   "ID": "S69",
+   "State": "`system-setup.thru`",
+   "You see": "`MIDITHRU` / `ON` or `OFF`",
+   "Path": "SYSTEM SETUP, PAGE UP to page",
+   "Set here": "merge MIDI IN into MIDI OUT",
+   "Tag": "code; documented"
+  },
+  "system-setup.program-change": {
+   "ID": "S70",
+   "State": "`system-setup.program-change`",
+   "You see": "`PRG CHNG` / `ON` or `OFF`",
+   "Path": "SYSTEM SETUP, PAGE UP to page",
+   "Set here": "let Program Change select kits",
+   "Tag": "code; documented"
+  },
+  "system-setup.tempo-mode": {
+   "ID": "S71",
+   "State": "`system-setup.tempo-mode`",
+   "You see": "`TEMPO` / `PERPATT` or `GLOBAL`",
+   "Path": "SYSTEM SETUP, PAGE UP to page",
+   "Set here": "each pattern's own tempo, or one for all",
+   "Tag": "code; documented"
+  },
+  "system-setup.note-map": {
+   "ID": "S72",
+   "State": "`system-setup.note-map`",
+   "You see": "`NOTE MAP` / `NORMAL`, or `D##-##` (drums), `P##-##` (percussion); not for BASS",
+   "Path": "SYSTEM SETUP, PAGE UP to page",
+   "Set here": "the layer's: normal, or ten kits at once across the MIDI notes, `00-09` to `90-99`. The manual counts five groups, the firmware has ten",
+   "Tag": "code; documented (as noted)"
+  },
+  "system-setup.set-mode": {
+   "ID": "S73",
+   "State": "`system-setup.set-mode`",
+   "You see": "`SET MODE` / `MANUAL` or `PATT`",
+   "Path": "SYSTEM SETUP, PAGE UP to page",
+   "Set here": "keep the current kit, or take each pattern's own",
+   "Tag": "code; documented"
+  },
+  "system-setup.leds": {
+   "ID": "S74",
+   "State": "`system-setup.leds`",
+   "You see": "`LEDS` / `ON` or `OFF`",
+   "Path": "SYSTEM SETUP, PAGE UP to page",
+   "Set here": "panel LEDs; with them off, modes told by an LED can't be told apart",
+   "Tag": "code; documented"
+  },
+  "system-setup.backlight": {
+   "ID": "S75",
+   "State": "`system-setup.backlight`",
+   "You see": "`BACKLITE` / `####`",
+   "Path": "SYSTEM SETUP, PAGE UP to page",
+   "Set here": "OFF, 1–9, FULL",
+   "Tag": "code; documented"
+  },
+  "system-setup.battery-level": {
+   "ID": "S76",
+   "State": "`system-setup.battery-level`",
+   "You see": "`BATT LVL` / volts, or `DC IN` on the adapter",
+   "Path": "SYSTEM SETUP, PAGE UP to page",
+   "Set here": "read only",
+   "Tag": "code; documented"
+  },
+  "system-setup.battery-warning": {
+   "ID": "S77",
+   "State": "`system-setup.battery-warning`",
+   "You see": "`LO BATT` / `@ #.#V`",
+   "Path": "SYSTEM SETUP, PAGE UP to page",
+   "Set here": "level for the low-battery warning: the page text reads as volts, the manual says per cent",
+   "Tag": "code; documented (as noted)"
+  },
+  "system-setup.memory": {
+   "ID": "S78",
+   "State": "`system-setup.memory`",
+   "You see": "`MEM FREE` / `###%`",
+   "Path": "SYSTEM SETUP, PAGE UP to page",
+   "Set here": "read only",
+   "Tag": "code; documented"
+  },
+  "system-setup.send-out": {
+   "ID": "S79",
+   "State": "`system-setup.send-out`",
+   "You see": "`SEND OUT` / `MIDI?`",
+   "Path": "SYSTEM SETUP, PAGE UP to page",
+   "Set here": "back up the user memory over MIDI",
+   "Tag": "code; documented"
+  },
+  "sending": {
+   "ID": "S80",
+   "State": "`sending`",
+   "You see": "`SENDING` / `MIDI`",
+   "Path": "SYSTEM SETUP, PAGE UP to page, REC",
+   "Set here": "every button is ignored until it ends",
+   "Tag": "code; documented (the screen)"
+  },
+  "version.application": {
+   "ID": "S81",
+   "State": "`version.application`",
+   "You see": "`VERSION` / `V#.##`",
+   "Path": "power-on: SYSTEM SETUP",
+   "Set here": "read only; not in the manual",
+   "Tag": "code; reported"
+  },
+  "version.soundrom": {
+   "ID": "S82",
+   "State": "`version.soundrom`",
+   "You see": "`SOUNDROM` / a version",
+   "Path": "power-on: SYSTEM SETUP, PAGE UP",
+   "Set here": "read only; not in the manual",
+   "Tag": "code"
+  },
+  "restore": {
+   "ID": "S83",
+   "State": "`restore`",
+   "You see": "`RESTORE` / `MIDI`; then counts `RESTORE #` and `CLEANUP #` as data arrives",
+   "Path": "power-on: SAVE/COPY",
+   "Set here": "waits for a backup; every button is ignored",
+   "Tag": "code; documented; measured 15 Dec 2026"
+  },
+  "reinit": {
+   "ID": "S84",
+   "State": "`reinit`",
+   "You see": "`SYSTEM` / `REINIT`",
+   "Path": "power-on: SAVE/COPY+ERASE",
+   "Set here": "wipes the user memory, then starts as usual",
+   "Tag": "code; documented; measured 15 Dec 2026 (that it resets)"
+  },
+  "download": {
+   "ID": "S85",
+   "State": "`download`",
+   "You see": "`Download Ready`",
+   "Path": "power-on: REC",
+   "Set here": "the boot loader, waiting for a firmware file",
+   "Tag": "reported"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power-on",
+   "to": "pattern.stopped",
+   "when": "always Pattern mode, whatever was open before",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: SYSTEM SETUP",
+   "to": "version.application",
+   "when": "",
+   "remote": "none",
+   "tag": "code; reported"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: SAVE/COPY",
+   "to": "restore",
+   "when": "after a few seconds",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: SAVE/COPY+ERASE",
+   "to": "reinit",
+   "when": "**no question is asked**",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: REC",
+   "to": "download",
+   "when": "",
+   "remote": "none",
+   "tag": "reported"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "any"
+   ],
+   "do": "power-off",
+   "to": "off",
+   "when": "**loses every unsaved edit** (H6)",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "reinit"
+   ],
+   "do": "(wait)",
+   "to": "pattern.stopped",
+   "when": "when the wipe is done",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "version.*"
+   ],
+   "do": "PATTERN/SONG",
+   "to": "pattern.stopped",
+   "when": "the menu buttons also work from here",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "pattern.*",
+    "pattern-play.*",
+    "pattern-play-assign",
+    "step-edit",
+    "drum-set.*",
+    "effects.*",
+    "system-setup.*"
+   ],
+   "do": "RECORD SETUP",
+   "to": "record-setup.*",
+   "when": "opens the page last used; from a menu, unless that was opened in Song mode",
+   "remote": "none",
+   "tag": "code; documented (from Pattern mode)"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "song.*"
+   ],
+   "do": "RECORD SETUP",
+   "to": "song-setup",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "pattern.*",
+    "pattern-play.*",
+    "pattern-play-assign",
+    "song.*",
+    "step-edit",
+    "record-setup.*",
+    "song-setup",
+    "effects.*",
+    "system-setup.*"
+   ],
+   "do": "DRUM SET",
+   "to": "drum-set.*",
+   "when": "opens the page last used; playing goes on",
+   "remote": "none",
+   "tag": "code; documented (from Pattern mode)"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "pattern.*",
+    "pattern-play.*",
+    "pattern-play-assign",
+    "song.*",
+    "step-edit",
+    "record-setup.*",
+    "song-setup",
+    "drum-set.*",
+    "system-setup.*"
+   ],
+   "do": "EFFECTS",
+   "to": "effects.*",
+   "when": "opens the page last used; the manual has it in Pattern Mode only",
+   "remote": "none",
+   "tag": "code; documented (from Pattern mode)"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "pattern.*",
+    "pattern-play.*",
+    "pattern-play-assign",
+    "song.*",
+    "step-edit",
+    "record-setup.*",
+    "song-setup",
+    "drum-set.*",
+    "effects.*"
+   ],
+   "do": "SYSTEM SETUP",
+   "to": "system-setup.*",
+   "when": "opens the page last used",
+   "remote": "none",
+   "tag": "code; documented (from Pattern mode)"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "record-setup.*",
+    "song-setup"
+   ],
+   "do": "RECORD SETUP",
+   "to": "back",
+   "when": "to the main screen of the mode it was opened from, or the step in pattern step edit",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "drum-set.*"
+   ],
+   "do": "DRUM SET",
+   "to": "back",
+   "when": "as M14",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M16",
+   "from": [
+    "effects.*"
+   ],
+   "do": "EFFECTS",
+   "to": "back",
+   "when": "as M14",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M17",
+   "from": [
+    "system-setup.*"
+   ],
+   "do": "SYSTEM SETUP",
+   "to": "back",
+   "when": "as M14",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M18",
+   "from": [
+    "record-setup.*",
+    "drum-set.*",
+    "effects.*",
+    "system-setup.*",
+    "version.*"
+   ],
+   "do": "PAGE UP",
+   "to": "next",
+   "when": "stops at the last page; on a name page, moves the letter cursor on and round",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M19",
+   "from": [
+    "record-setup.*",
+    "drum-set.*",
+    "effects.*",
+    "system-setup.*",
+    "version.*"
+   ],
+   "do": "PAGE DOWN",
+   "to": "prev",
+   "when": "stops at the first page; on a name page, only from the first letter",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M20",
+   "from": [
+    "record-setup.*"
+   ],
+   "do": "PAGE DOWN x17",
+   "to": "record-setup.quantize",
+   "when": "from any page: 10 pages, and up to 7 letters on the name page",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M21",
+   "from": [
+    "drum-set.*"
+   ],
+   "do": "PAGE DOWN x19",
+   "to": "drum-set.kit",
+   "when": "from any page, as M20",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M22",
+   "from": [
+    "effects.*"
+   ],
+   "do": "PAGE DOWN x3",
+   "to": "effects.reverb",
+   "when": "from any page",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M23",
+   "from": [
+    "system-setup.*"
+   ],
+   "do": "PAGE DOWN x16",
+   "to": "system-setup.midi-channel",
+   "when": "from any page",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M24",
+   "from": [
+    "record-setup.beats",
+    "record-setup.note-value",
+    "record-setup.length"
+   ],
+   "do": "REC",
+   "to": "same",
+   "when": "accepts the new value. **Notes past a shorter end are deleted for good**, in every part and layer (a larger NOTE VAL shortens the pattern too). Until then the REC LED blinks, and changing page or leaving drops it",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M25",
+   "from": [
+    "record-setup.offset"
+   ],
+   "do": "REC",
+   "to": "same",
+   "when": "stopped only; shows `OFFSET DONE` and goes back to 0",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M26",
+   "from": [
+    "system-setup.send-out"
+   ],
+   "do": "REC",
+   "to": "sending",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M27",
+   "from": [
+    "record-setup.*",
+    "drum-set.*",
+    "effects.*",
+    "system-setup.*"
+   ],
+   "do": "PATTERN/SONG",
+   "to": "pattern.stopped",
+   "when": "menu opened in Pattern mode (a playing pattern plays on); opened from Pattern Play or pattern step edit, it leaves that mode as M29 does",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M28",
+   "from": [
+    "drum-set.*",
+    "effects.*",
+    "system-setup.*",
+    "song-setup"
+   ],
+   "do": "PATTERN/SONG",
+   "to": "song.stopped",
+   "when": "menu opened in Song mode (a playing Song plays on)",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M29",
+   "from": [
+    "pattern-play.*",
+    "pattern-play-assign",
+    "step-edit"
+   ],
+   "do": "PATTERN/SONG",
+   "to": "pattern.stopped",
+   "when": "**goes to whichever of Pattern or Song mode was used last**, and stops playing",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M30",
+   "from": [
+    "pattern.*"
+   ],
+   "do": "PATTERN/SONG",
+   "to": "song.stopped",
+   "when": "stops a playing pattern",
+   "remote": "none",
+   "tag": "documented; code (the stop)"
+  },
+  {
+   "id": "M31",
+   "from": [
+    "song.stopped",
+    "song.playing"
+   ],
+   "do": "PATTERN/SONG",
+   "to": "pattern.stopped",
+   "when": "stops a playing Song",
+   "remote": "none",
+   "tag": "documented; code (the stop)"
+  },
+  {
+   "id": "M32",
+   "from": [
+    "song.step",
+    "song.recording"
+   ],
+   "do": "PATTERN/SONG",
+   "to": "song.stopped",
+   "when": "ends recording first; a second press goes to Pattern mode",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M33",
+   "from": [
+    "pattern.*",
+    "song.*"
+   ],
+   "do": "PATTERN/SONG+PLAY",
+   "to": "demo",
+   "when": "PATTERN/SONG first, and kept down",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M34",
+   "from": [
+    "demo"
+   ],
+   "do": "STOP",
+   "to": "pattern.stopped",
+   "when": "the only button that leaves, apart from the layer buttons, which work; Pattern mode even if it began in Song mode",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M35",
+   "from": [
+    "demo"
+   ],
+   "do": "(wait)",
+   "to": "pattern.stopped",
+   "when": "at the end of the demo",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M36",
+   "from": [
+    "pattern.stopped"
+   ],
+   "do": "PRESET/USER",
+   "to": "same",
+   "when": "changes between preset and user patterns",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M37",
+   "from": [
+    "pattern.stopped"
+   ],
+   "do": "FILL",
+   "to": "same",
+   "when": "selects or leaves the part's Fill",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M38",
+   "from": [
+    "pattern.stopped"
+   ],
+   "do": "PLAY",
+   "to": "pattern.playing",
+   "when": "from where it was paused",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M39",
+   "from": [
+    "pattern.playing"
+   ],
+   "do": "PLAY",
+   "to": "pattern.stopped",
+   "when": "pause: stays where it is",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M40",
+   "from": [
+    "pattern.playing",
+    "pattern.recording",
+    "pattern.practice"
+   ],
+   "do": "STOP",
+   "to": "pattern.stopped",
+   "when": "and back to the first beat",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M41",
+   "from": [
+    "pattern.stopped"
+   ],
+   "do": "STOP",
+   "to": "same",
+   "when": "at the start already: MIDI panic",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M42",
+   "from": [
+    "pattern.stopped"
+   ],
+   "do": "REC+PLAY",
+   "to": "pattern.recording",
+   "when": "user pattern (PRESET/USER until `USER` shows)",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M43",
+   "from": [
+    "pattern.playing"
+   ],
+   "do": "REC+PLAY",
+   "to": "pattern.recording",
+   "when": "user pattern (PRESET/USER until `USER` shows); recording starts where it is, without a restart",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M44",
+   "from": [
+    "pattern.playing"
+   ],
+   "do": "PAGE UP",
+   "to": "same",
+   "when": "jumps to the queued pattern at once, or restarts with nothing queued; PAGE DOWN restarts the pattern. Stopped, both do nothing",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M45",
+   "from": [
+    "pattern.recording"
+   ],
+   "do": "REC",
+   "to": "pattern.playing",
+   "when": "stops recording; the pattern plays on",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M46",
+   "from": [
+    "pattern.stopped"
+   ],
+   "do": "REC",
+   "to": "pattern.practice",
+   "when": "user pattern (PRESET/USER until `USER` shows)",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M47",
+   "from": [
+    "pattern.practice"
+   ],
+   "do": "REC",
+   "to": "pattern.stopped",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M48",
+   "from": [
+    "pattern.practice"
+   ],
+   "do": "PLAY",
+   "to": "pattern.recording",
+   "when": "**it does record**: from the metronome's next first beat, the PLAY LED blinking until then",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M49",
+   "from": [
+    "pattern.stopped",
+    "pattern.playing"
+   ],
+   "do": "REC",
+   "to": "refused.record",
+   "when": "preset pattern",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M50",
+   "from": [
+    "refused.record"
+   ],
+   "do": "release REC",
+   "to": "back",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M51",
+   "from": [
+    "pattern.stopped",
+    "step-edit"
+   ],
+   "do": "hold ERASE",
+   "to": "refused.erase",
+   "when": "preset pattern",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M52",
+   "from": [
+    "refused.erase"
+   ],
+   "do": "release ERASE",
+   "to": "back",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M53",
+   "from": [
+    "pattern.recording"
+   ],
+   "do": "ERASE+PAD",
+   "to": "same",
+   "when": "erases that pad's notes as they go by, while both are held",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M54",
+   "from": [
+    "pattern.*",
+    "pattern-play.*",
+    "song.*",
+    "step-edit",
+    "record-setup.*",
+    "drum-set.*",
+    "effects.*",
+    "system-setup.*"
+   ],
+   "do": "hold BASS",
+   "to": "transpose.octave",
+   "when": "also selects the bass layer",
+   "remote": "none",
+   "tag": "code; documented"
+  },
+  {
+   "id": "M55",
+   "from": [
+    "transpose.octave"
+   ],
+   "do": "PAGE UP",
+   "to": "transpose.pattern",
+   "when": "only in Pattern mode and pattern step edit",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M56",
+   "from": [
+    "transpose.pattern"
+   ],
+   "do": "PAGE DOWN",
+   "to": "transpose.octave",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M57",
+   "from": [
+    "transpose.*"
+   ],
+   "do": "release BASS",
+   "to": "back",
+   "when": "keeps the value",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M58",
+   "from": [
+    "pattern.stopped"
+   ],
+   "do": "hold SAVE/COPY",
+   "to": "save-pattern.save",
+   "when": "stopped only, and not while a menu is open",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M59",
+   "from": [
+    "save-pattern.*"
+   ],
+   "do": "PAGE UP",
+   "to": "next, wraps",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code (that it goes round)"
+  },
+  {
+   "id": "M60",
+   "from": [
+    "save-pattern.*"
+   ],
+   "do": "PAGE DOWN",
+   "to": "prev, wraps",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M61",
+   "from": [
+    "save-pattern.*"
+   ],
+   "do": "REC",
+   "to": "same",
+   "when": "**overwrites the destination at once**: `SAVE DONE`, `COPY DONE` or `APPEND DONE`, or an error text. Only SAVE TO writes to permanent memory",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M62",
+   "from": [
+    "save-pattern.*"
+   ],
+   "do": "release SAVE/COPY",
+   "to": "pattern.stopped",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M63",
+   "from": [
+    "pattern.stopped"
+   ],
+   "do": "hold ERASE",
+   "to": "erase-pattern.main",
+   "when": "stopped, user pattern, A or B selected",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M64",
+   "from": [
+    "pattern.stopped"
+   ],
+   "do": "hold ERASE",
+   "to": "erase-pattern.fill",
+   "when": "stopped, user pattern, a Fill selected",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M65",
+   "from": [
+    "erase-pattern.main"
+   ],
+   "do": "REC",
+   "to": "erase-pattern.fill",
+   "when": "erases the part (`PATTERN ERASED`), then **goes straight on to ask about its Fill**",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M66",
+   "from": [
+    "erase-pattern.fill"
+   ],
+   "do": "REC",
+   "to": "same",
+   "when": "erases the Fill: `FILL ERASED`",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M67",
+   "from": [
+    "erase-pattern.*"
+   ],
+   "do": "DRUMS",
+   "to": "erase-pattern.layer",
+   "when": "or PERC, or BASS",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M68",
+   "from": [
+    "erase-pattern.layer"
+   ],
+   "do": "REC",
+   "to": "same",
+   "when": "erases the layer's notes in this part",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M69",
+   "from": [
+    "erase-pattern.*"
+   ],
+   "do": "PAD",
+   "to": "same",
+   "when": "**erases that pad's notes at once, without REC**",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M70",
+   "from": [
+    "erase-pattern.*"
+   ],
+   "do": "release ERASE",
+   "to": "pattern.stopped",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M71",
+   "from": [
+    "song.stopped"
+   ],
+   "do": "PLAY",
+   "to": "song.playing",
+   "when": "the manual says an empty Song doesn't play",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M72",
+   "from": [
+    "song.playing"
+   ],
+   "do": "STOP",
+   "to": "song.stopped",
+   "when": "and back to the first step; PLAY pauses instead",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M73",
+   "from": [
+    "song.playing"
+   ],
+   "do": "(wait)",
+   "to": "song.stopped",
+   "when": "at the end of the Song",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M74",
+   "from": [
+    "song.playing"
+   ],
+   "do": "PAGE UP",
+   "to": "same",
+   "when": "on to the next step; PAGE DOWN restarts this one",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M75",
+   "from": [
+    "song.stopped"
+   ],
+   "do": "STEP EDIT",
+   "to": "song.step",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M76",
+   "from": [
+    "song.stopped"
+   ],
+   "do": "REC",
+   "to": "song.step",
+   "when": "the same screen as STEP EDIT",
+   "remote": "none",
+   "tag": "code; documented"
+  },
+  {
+   "id": "M77",
+   "from": [
+    "song.step"
+   ],
+   "do": "STEP EDIT",
+   "to": "song.stopped",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M78",
+   "from": [
+    "song.step"
+   ],
+   "do": "REC",
+   "to": "song.stopped",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M79",
+   "from": [
+    "song.step"
+   ],
+   "do": "PLAY",
+   "to": "song.recording",
+   "when": "**starts from the step shown, with recording on**; REC then makes it plain playing",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M80",
+   "from": [
+    "song.stopped"
+   ],
+   "do": "REC+PLAY",
+   "to": "song.recording",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M81",
+   "from": [
+    "song.playing"
+   ],
+   "do": "REC",
+   "to": "song.recording",
+   "when": "Fills are recorded",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M82",
+   "from": [
+    "song.playing"
+   ],
+   "do": "STEP EDIT",
+   "to": "song.recording",
+   "when": "while playing it turns recording on; it doesn't open step edit",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M83",
+   "from": [
+    "song.recording"
+   ],
+   "do": "REC",
+   "to": "song.playing",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M84",
+   "from": [
+    "song.recording"
+   ],
+   "do": "STOP",
+   "to": "song.step",
+   "when": "recording stays on, so you land in step edit",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M85",
+   "from": [
+    "song.step"
+   ],
+   "do": "PAGE UP",
+   "to": "same",
+   "when": "next step; PAGE DOWN the one before",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M86",
+   "from": [
+    "song.step"
+   ],
+   "do": "hold FILL",
+   "to": "fill-start",
+   "when": "not at `END`. Puts a Fill on the step, or opens the one it has; to remove it, ERASE (M87) or the step's own A or B button",
+   "remote": "none",
+   "tag": "code; documented"
+  },
+  {
+   "id": "M87",
+   "from": [
+    "fill-start"
+   ],
+   "do": "ERASE",
+   "to": "same",
+   "when": "removes the Fill",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M88",
+   "from": [
+    "fill-start"
+   ],
+   "do": "release FILL",
+   "to": "song.step",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M89",
+   "from": [
+    "song.step"
+   ],
+   "do": "TAP TEMPO+PAGE UP",
+   "to": "step-tempo",
+   "when": "keep TAP TEMPO down",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M90",
+   "from": [
+    "step-tempo"
+   ],
+   "do": "PAGE UP",
+   "to": "same",
+   "when": "next beat; PAGE DOWN the one before; ERASE removes the tempo change",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M91",
+   "from": [
+    "step-tempo"
+   ],
+   "do": "release TAP TEMPO",
+   "to": "song.step",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M92",
+   "from": [
+    "song.step"
+   ],
+   "do": "hold SAVE/COPY",
+   "to": "insert-step",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M93",
+   "from": [
+    "insert-step"
+   ],
+   "do": "REC",
+   "to": "same",
+   "when": "inserts the step: `INSERT DONE`, or `SONG TOO LONG`",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M94",
+   "from": [
+    "insert-step"
+   ],
+   "do": "release SAVE/COPY",
+   "to": "song.step",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M95",
+   "from": [
+    "song.step",
+    "step-edit"
+   ],
+   "do": "hold ERASE",
+   "to": "erase-step",
+   "when": "a Song step, or a user pattern's note",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M96",
+   "from": [
+    "erase-step"
+   ],
+   "do": "REC",
+   "to": "same",
+   "when": "erases what was shown: `STEP ERASED`",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M97",
+   "from": [
+    "erase-step"
+   ],
+   "do": "release ERASE",
+   "to": "back",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M98",
+   "from": [
+    "song.stopped"
+   ],
+   "do": "hold SAVE/COPY",
+   "to": "save-song.save",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M99",
+   "from": [
+    "save-song.*"
+   ],
+   "do": "PAGE UP",
+   "to": "next, wraps",
+   "when": "PAGE DOWN does the same, there being two",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M100",
+   "from": [
+    "save-song.*"
+   ],
+   "do": "REC",
+   "to": "same",
+   "when": "**overwrites or lengthens the destination at once**: `SAVE DONE` or `APPEND DONE`. Only SAVE TO writes to permanent memory",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M101",
+   "from": [
+    "save-song.*"
+   ],
+   "do": "release SAVE/COPY",
+   "to": "song.stopped",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M102",
+   "from": [
+    "song.stopped"
+   ],
+   "do": "hold ERASE",
+   "to": "erase-song",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M103",
+   "from": [
+    "erase-song"
+   ],
+   "do": "REC",
+   "to": "same",
+   "when": "erases the Song: `SONG ERASED`",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M104",
+   "from": [
+    "erase-song"
+   ],
+   "do": "release ERASE",
+   "to": "song.stopped",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M105",
+   "from": [
+    "pattern.*",
+    "record-setup.*",
+    "drum-set.*",
+    "effects.*",
+    "system-setup.*"
+   ],
+   "do": "STEP EDIT",
+   "to": "step-edit",
+   "when": "in Pattern mode or Pattern Play; stops a playing pattern. In Song mode it is M75",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M106",
+   "from": [
+    "pattern-play.*",
+    "pattern-play-assign"
+   ],
+   "do": "STEP EDIT",
+   "to": "step-edit",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M107",
+   "from": [
+    "step-edit"
+   ],
+   "do": "PAGE UP",
+   "to": "same",
+   "when": "on by one quantize step, or to the next note on the same one; PAGE DOWN back",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M108",
+   "from": [
+    "step-edit"
+   ],
+   "do": "STEP EDIT",
+   "to": "pattern.stopped",
+   "when": "STOP does the same",
+   "remote": "none",
+   "tag": "code; documented (STOP)"
+  },
+  {
+   "id": "M109",
+   "from": [
+    "step-edit"
+   ],
+   "do": "STOP",
+   "to": "pattern.stopped",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M110",
+   "from": [
+    "step-edit"
+   ],
+   "do": "PLAY",
+   "to": "pattern.playing",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M111",
+   "from": [
+    "pattern.*",
+    "song.*",
+    "step-edit"
+   ],
+   "do": "PTN PLAY",
+   "to": "pattern-play.stopped",
+   "when": "stops what is playing",
+   "remote": "none",
+   "tag": "documented; code (the stop)"
+  },
+  {
+   "id": "M112",
+   "from": [
+    "drum-set.*",
+    "effects.*",
+    "system-setup.*",
+    "record-setup.*",
+    "song-setup"
+   ],
+   "do": "PTN PLAY",
+   "to": "pattern-play.stopped",
+   "when": "or back to it, if the menu was opened there",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M113",
+   "from": [
+    "pattern-play.stopped"
+   ],
+   "do": "PAD",
+   "to": "pattern-play.playing",
+   "when": "PLAY starts the pad used last",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M114",
+   "from": [
+    "pattern-play.playing"
+   ],
+   "do": "PAD",
+   "to": "same",
+   "when": "queues that pad's pattern",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M115",
+   "from": [
+    "pattern-play.playing",
+    "pattern-play.recording"
+   ],
+   "do": "STOP",
+   "to": "pattern-play.stopped",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M116",
+   "from": [
+    "pattern-play.stopped"
+   ],
+   "do": "REC+PLAY",
+   "to": "pattern-play.armed",
+   "when": "into the current Song, so choose an empty one in Song mode first",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M131",
+   "from": [
+    "pattern.playing"
+   ],
+   "do": "FILL",
+   "to": "same",
+   "when": "the Fill comes in **at once**, then the other main part follows; held past the first beat of the next bar, the same part comes back. While recording, the Fill is queued instead",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M132",
+   "from": [
+    "pattern.recording"
+   ],
+   "do": "PLAY",
+   "to": "pattern.stopped",
+   "when": "pauses **and ends the recording**",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M133",
+   "from": [
+    "pattern.recording"
+   ],
+   "do": "remote: Stop",
+   "to": "pattern.stopped",
+   "when": "CLOCK IN `ON`; as M132",
+   "remote": "`FC`",
+   "tag": "code"
+  },
+  {
+   "id": "M134",
+   "from": [
+    "pattern-play.armed"
+   ],
+   "do": "PAD",
+   "to": "pattern-play.recording",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M135",
+   "from": [
+    "pattern-play.playing"
+   ],
+   "do": "REC",
+   "to": "pattern-play.recording",
+   "when": "from PLAY first, then REC",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M117",
+   "from": [
+    "pattern-play.*"
+   ],
+   "do": "PAGE UP",
+   "to": "pattern-play-assign",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M118",
+   "from": [
+    "pattern-play-assign"
+   ],
+   "do": "PAGE DOWN",
+   "to": "pattern-play.stopped",
+   "when": "or the playing screen",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M119",
+   "from": [
+    "pattern-play-assign"
+   ],
+   "do": "PTN PLAY",
+   "to": "pattern-play.stopped",
+   "when": "or the playing screen. On that screen PTN PLAY does nothing more: PATTERN/SONG leaves the mode (M29)",
+   "remote": "none",
+   "tag": "documented; code (the last part)"
+  },
+  {
+   "id": "M120",
+   "from": [
+    "pattern-play.stopped",
+    "pattern-play-assign",
+    "system-setup.*"
+   ],
+   "do": "hold SAVE/COPY",
+   "to": "save-setup",
+   "when": "in Pattern Play, stopped only",
+   "remote": "none",
+   "tag": "documented (System Setup); code"
+  },
+  {
+   "id": "M121",
+   "from": [
+    "save-setup"
+   ],
+   "do": "REC",
+   "to": "same",
+   "when": "saves: `SETUP SAVED`",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M122",
+   "from": [
+    "save-setup"
+   ],
+   "do": "release SAVE/COPY",
+   "to": "back",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M123",
+   "from": [
+    "drum-set.*",
+    "effects.*"
+   ],
+   "do": "hold SAVE/COPY",
+   "to": "save-set",
+   "when": "stopped only; while playing nothing happens",
+   "remote": "none",
+   "tag": "documented; code (stopped only)"
+  },
+  {
+   "id": "M124",
+   "from": [
+    "save-set"
+   ],
+   "do": "REC",
+   "to": "same",
+   "when": "**writes at once**: `SET SAVED`",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M125",
+   "from": [
+    "save-set"
+   ],
+   "do": "release SAVE/COPY",
+   "to": "back",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; code"
+  },
+  {
+   "id": "M126",
+   "from": [
+    "sending"
+   ],
+   "do": "(wait)",
+   "to": "system-setup.send-out",
+   "when": "when the backup has gone out",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M127",
+   "from": [
+    "pattern.stopped"
+   ],
+   "do": "remote: Start",
+   "to": "pattern.playing",
+   "when": "CLOCK IN `ON`; it then moves only as clock (`F8`) arrives",
+   "remote": "`FA`",
+   "tag": "code; measured 26 Nov 2026 (Start is received)"
+  },
+  {
+   "id": "M128",
+   "from": [
+    "pattern.playing"
+   ],
+   "do": "remote: Stop",
+   "to": "pattern.stopped",
+   "when": "CLOCK IN `ON`",
+   "remote": "`FC`",
+   "tag": "code"
+  },
+  {
+   "id": "M129",
+   "from": [
+    "song.stopped"
+   ],
+   "do": "remote: Start",
+   "to": "song.playing",
+   "when": "as M127",
+   "remote": "`FA`",
+   "tag": "code"
+  },
+  {
+   "id": "M130",
+   "from": [
+    "song.playing"
+   ],
+   "do": "remote: Stop",
+   "to": "song.stopped",
+   "when": "as M128",
+   "remote": "`FC`",
+   "tag": "code"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "H1",
+   "Where": "`reinit`",
+   "What happens": "**wipes all user patterns, Songs, kits and the setup**, with no question: the keys held at power-on are the only check",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "H2",
+   "Where": "`restore`",
+   "What happens": "no button works, so the only way out is power-off. Data sent to it **replaces the whole user memory**",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "H3",
+   "Where": "`download`",
+   "What happens": "the boot loader, waiting to rewrite the firmware; owners report units left dead after an update ([boot-and-firmware.md](boot-and-firmware.md), U4)",
+   "Tag": "reported"
+  },
+  {
+   "ID": "H4",
+   "Where": "M24, M53, M65, M66, M68, M69, M87, M96, M103",
+   "What happens": "erase, with no undo; so does ERASE in M90. For patterns and Songs, switching off without saving should bring the saved version back. **REC twice on the pattern question erases the Fill as well, and a pad needs no REC at all**",
+   "Tag": "documented; code; inferred (switching off)"
+  },
+  {
+   "ID": "H5",
+   "Where": "M61, M100, M121, M124",
+   "What happens": "overwrite the destination, with no second question. SAVE TO offers the number you are on. **Copied and appended patterns and Songs aren't permanent** until the destination is chosen and saved",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "H6",
+   "Where": "M6",
+   "What happens": "patterns, Songs, kits and setup that weren't saved are lost. An unsaved pattern does survive choosing another",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "H7",
+   "Where": "Choosing another pattern with an edited kit",
+   "What happens": "loses the kit's edits by the manual; by the code only a preset kit's, while an edited user kit waits until power-off. With SET MODE `MANUAL` the kit stays. The screen's DRUMSET EDITED sign is the only warning",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "H8",
+   "Where": "Practice (REC alone), then PLAY",
+   "What happens": "it starts recording into the pattern",
+   "Tag": "code"
+  },
+  {
+   "ID": "H9",
+   "Where": "Song steps",
+   "What happens": "on the STEP screen a turn of VALUE or a number replaces the step shown, without REC",
+   "Tag": "documented; code"
+  },
+  {
+   "ID": "H10",
+   "Where": "The demo",
+   "What happens": "while it plays, CLOCK IN, CLOCKOUT and PRG CHNG are off, so MIDI transport can't stop it; it puts them back after",
+   "Tag": "code"
+  }
+ ],
+ "traps": []
+}
