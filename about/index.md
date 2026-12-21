@@ -47,12 +47,13 @@ see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Contributors
 
-People whose pull requests are in this repo, with the devices they worked on. Each device's `sources.md` credits them
-too.
+Everyone who has worked on this repo, with the devices they worked on. Contributors from pull requests are credited in
+each device's `sources.md` too.
 
 | ID | Contributor | Devices |
 |---|---|---|
-| K1 | none yet | |
+| K1 | Jonno ([jonnosan](https://github.com/jonnosan)) | all: owns the units, runs the tests on them, directs the research |
+| K2 | Claude (Anthropic's AI model), in Claude Code sessions | all: firmware reading, the write-ups and the tools (see [How this is made](#how-this-is-made)) |
 
 ## License
 
