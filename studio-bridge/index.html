@@ -73,37 +73,37 @@ was de-substituted and disassembled, so its USB control channel, power-on servic
 <td><a class="rid" id="overview-S1" href="#overview-S1">S1</a></td>
 <td>Documented MIDI</td>
 <td>complete from the owner's and DAW-control manuals; the chart is wrong about Start/Stop</td>
-<td><a href="/studio-bridge/#midi-documented">midi-documented.md</a></td>
+<td><a href="/studio-bridge/#midi-documented">Documented MIDI</a></td>
 </tr>
 <tr>
 <td><a class="rid" id="overview-S2" href="#overview-S2">S2</a></td>
 <td>Undocumented MIDI / USB control</td>
 <td>the USB vendor channel's command dispatch mapped from the firmware; the virtual key press proven on a unit; no record-arm setter exists</td>
-<td><a href="/studio-bridge/#midi-undocumented">midi-undocumented.md</a></td>
+<td><a href="/studio-bridge/#midi-undocumented">Undocumented MIDI</a></td>
 </tr>
 <tr>
 <td><a class="rid" id="overview-S3" href="#overview-S3">S3</a></td>
 <td>Hardware and memory map</td>
 <td>CPU is a Blackfin; USB identity and interfaces measured; memory map from the image</td>
-<td><a href="/studio-bridge/#hardware">hardware.md</a></td>
+<td><a href="/studio-bridge/#hardware">Hardware</a></td>
 </tr>
 <tr>
 <td><a class="rid" id="overview-S4" href="#overview-S4">S4</a></td>
 <td>Boot and firmware</td>
 <td>image format (Blackfin LDR, byte-substituted), memory map, <strong>power-on service combos</strong> and the factory test mode</td>
-<td><a href="/studio-bridge/#boot-and-firmware">boot-and-firmware.md</a></td>
+<td><a href="/studio-bridge/#boot-and-firmware">Boot and firmware</a></td>
 </tr>
 <tr>
 <td><a class="rid" id="overview-S5" href="#overview-S5">S5</a></td>
 <td>File and filesystem formats</td>
 <td>the files the unit writes to the card: system file, song file, track WAVs</td>
-<td><a href="/studio-bridge/#file-formats">file-formats.md</a></td>
+<td><a href="/studio-bridge/#file-formats">File formats</a></td>
 </tr>
 <tr>
 <td><a class="rid" id="overview-S6" href="#overview-S6">S6</a></td>
 <td>Menu map</td>
 <td>complete except the factory test's own pages, from the code and the manual; <strong>a script can press the keys but can't read the screen</strong></td>
-<td><a href="/studio-bridge/#menu-map">menu-map.md</a></td>
+<td><a href="/studio-bridge/#menu-map">Menu map</a></td>
 </tr>
 </tbody>
 </table>
@@ -118,7 +118,7 @@ was de-substituted and disassembled, so its USB control channel, power-on servic
    per-track arming over USB is impossible [code].</li>
 <li><strong>The channel can freeze the unit.</strong> Probing beyond the safe reads hung it completely, and a MIDI Start left its
    MIDI OUT shortly before; a power cycle restored it unharmed [measured 14 Dec 2026]. Read the hazard note in
-   <a href="/studio-bridge/#midi-undocumented">midi-undocumented.md</a> first.</li>
+   <a href="/studio-bridge/#midi-undocumented">Undocumented MIDI</a> first.</li>
 <li><strong>The firmware image is obfuscated by a fixed byte-substitution table</strong> (not encryption, not a character set):
    de-substituted it is an ordinary Blackfin LDR boot stream, which disassembles whole and gives the memory map,
    the command handler and the service modes [code].</li>
@@ -130,7 +130,7 @@ was de-substituted and disassembled, so its USB control channel, power-on servic
 <li>Command <code>3A</code> <strong>sets the serial number</strong>, gated by a <code>TEAC</code> magic, and writes flash [code].</li>
 </ol>
 <h2 id="overview-sources">Sources</h2>
-<p><a href="/studio-bridge/#sources">sources.md</a>. Provenance tags are explained in the <a href="/about/#provenance">top-level README</a>.</p><h2 id="midi-documented">Documented MIDI</h2><p class="meta">last changed 15 Dec 2026 · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/studio-bridge/midi-documented.md">midi-documented.md</a></p><p>What TASCAM document, restated in our own words, and where the unit differs.</p>
+<p><a href="/studio-bridge/#sources">Sources</a>. Provenance tags are explained in the <a href="/about/#provenance">top-level README</a>.</p><h2 id="midi-documented">Documented MIDI</h2><p class="meta">last changed 15 Dec 2026 · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/studio-bridge/midi-documented.md">midi-documented.md</a></p><p>What TASCAM document, restated in our own words, and where the unit differs.</p>
 <h3 id="midi-documented-sources">Sources</h3>
 <table>
 <thead>
@@ -153,7 +153,7 @@ was de-substituted and disassembled, so its USB control channel, power-on servic
 </tr>
 </tbody>
 </table>
-<p>Details and links in <a href="/studio-bridge/#sources">sources.md</a>.</p>
+<p>Details and links in <a href="/studio-bridge/#sources">Sources</a>.</p>
 <h3 id="midi-documented-conventions">Conventions</h3>
 <table>
 <thead>
@@ -560,7 +560,7 @@ exist in the panel scanner (the factory key test reads all 24 track-REC, 24 INPU
 <code>1C</code> table never emits them. Combined with there being no <code>3B</code> setter, <strong>per-track record-arming from a computer
 is not possible over this channel</strong> [code]. The ready-made remote-transport route is instead the footswitch jack.</p>
 <p><strong>Driving menus:</strong> because <code>1C</code> reaches MENU, ENTER, F-keys and the dial, a computer can navigate the menus, not
-just the transport: <a href="/studio-bridge/#menu-map">menu-map.md</a> has every page and the messages that lead there. It is open-loop,
+just the transport: <a href="/studio-bridge/#menu-map">Menu map</a> has every page and the messages that lead there. It is open-loop,
 since the screen cannot be read back over this channel. <strong>DAW control mode can be left this way (F1, then F4) but
 probably not started</strong>: its last question acts when F4 is let go, and <code>1C</code> sends only a press [code; not tried].</p>
 <h4 id="midi-undocumented-3a-set-the-serial-number"><code>3A</code>: set the serial number</h4>
@@ -662,7 +662,7 @@ got <strong>no reply</strong> anywhere [measured 14 Dec 2026]. So <strong>USB is
 ports do not carry it.</p>
 <h4 id="midi-undocumented-midi-is-transmit-only">MIDI is transmit-only</h4>
 <p>Over MIDI the Studio Bridge sends sync and transport from its own clock and never follows: no clock/SPP/MTC/MMC
-input, no CC or note handling [code; documented — see <a href="/studio-bridge/#midi-documented">midi-documented.md</a>]. The one receive
+input, no CC or note handling [code; documented — see <a href="/studio-bridge/#midi-documented">Documented MIDI</a>]. The one receive
 path is <strong>DAW control mode</strong>, where per TASCAM's DAW manual it recognises MCU/HUI <strong>LED, switch and display
 feedback</strong> (lighting its buttons and updating its display from the DAW) — documented, not a hidden feature, and it
 still takes no transport or sync even then.</p>
@@ -798,7 +798,7 @@ known comes from the manual, the USB descriptors and the firmware image (disasse
 </table>
 <h3 id="hardware-memory-map">Memory map</h3>
 <p>From the firmware image's LDR load addresses and the disassembly [code]. Full table in
-<a href="/studio-bridge/#boot-and-firmware-memory-map-from-the-ldr-block-targets">boot-and-firmware.md</a>:</p>
+<a href="/studio-bridge/#boot-and-firmware-memory-map-from-the-ldr-block-targets">Boot and firmware</a>:</p>
 <table>
 <thead>
 <tr>
@@ -867,7 +867,7 @@ known comes from the manual, the USB descriptors and the firmware image (disasse
 </tr>
 </tbody>
 </table>
-<p>Details in <a href="/studio-bridge/#sources">sources.md</a>.</p><h2 id="boot-and-firmware">Boot and firmware</h2><p class="meta">last changed 17 Dec 2026 · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/studio-bridge/boot-and-firmware.md">boot-and-firmware.md</a></p><h3 id="boot-and-firmware-firmware-images">Firmware images</h3>
+<p>Details in <a href="/studio-bridge/#sources">Sources</a>.</p><h2 id="boot-and-firmware">Boot and firmware</h2><p class="meta">last changed 17 Dec 2026 · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/studio-bridge/boot-and-firmware.md">boot-and-firmware.md</a></p><h3 id="boot-and-firmware-firmware-images">Firmware images</h3>
 <table>
 <thead>
 <tr>
@@ -1151,8 +1151,8 @@ viewing the menus is harmless, running those two is not.</p>
 </tbody>
 </table><h2 id="file-formats">File formats</h2><p class="meta">last changed 17 Dec 2026 · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/studio-bridge/file-formats.md">file-formats.md</a></p><p>The unit records to an SD card as ordinary WAV files, one per track, next to a small song file of its own. This page
 gives both, as read from songs a V1.00 unit recorded. The firmware image is in
-<a href="/studio-bridge/#boot-and-firmware">boot-and-firmware.md</a>; the USB control channel is in
-<a href="/studio-bridge/#midi-undocumented">midi-undocumented.md</a>.</p>
+<a href="/studio-bridge/#boot-and-firmware">Boot and firmware</a>; the USB control channel is in
+<a href="/studio-bridge/#midi-undocumented">Undocumented MIDI</a>.</p>
 <h3 id="file-formats-storage">Storage</h3>
 <table>
 <thead>
@@ -1366,7 +1366,7 @@ out. The unit that was measured runs V1.00, so a row tagged <code>code</code> al
 complete for the recorder, the menus, SD PLAY, storage and DAW control mode. The factory test pages are entered but
 not walked, and two power-on combinations are not resolved.</p>
 <p>The format is explained in <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md">the template</a>; <code>python3 menumap.py route studio-bridge STATE</code>
-prints a route. Remote messages are from <a href="/studio-bridge/#midi-undocumented">midi-undocumented.md</a>: read its hazard note and
+prints a route. Remote messages are from <a href="/studio-bridge/#midi-undocumented">Undocumented MIDI</a>: read its hazard note and
 "Remote navigation" below before sending any.</p>
 <h3 id="menu-map-panel">Panel</h3>
 <p>The messages go to the <strong>USB vendor control channel</strong> (OUT, <code>bmRequestType 0x40</code>, <code>bRequest 0x1D</code>, value 0, index 0),
@@ -5511,7 +5511,7 @@ step right and <code>0B</code> one step left; on a V1.00 unit only the pair <cod
 </tr>
 <tr>
 <td><a class="rid" id="menu-map-Q10" href="#menu-map-Q10">Q10</a></td>
-<td>The test pages and, on V1.00, what PLAY+MENU and REC 13 at power-on do (see <a href="/studio-bridge/#boot-and-firmware">boot-and-firmware.md</a>)</td>
+<td>The test pages and, on V1.00, what PLAY+MENU and REC 13 at power-on do (see <a href="/studio-bridge/#boot-and-firmware">Boot and firmware</a>)</td>
 </tr>
 </tbody>
 </table><h2 id="sources">Sources</h2><p class="meta">last changed 16 Dec 2026 · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/studio-bridge/sources.md">sources.md</a></p><h3 id="sources-documents">Documents</h3>
@@ -5680,7 +5680,7 @@ step right and <code>0B</code> one step left; on a V1.00 unit only the pair <cod
 </tr>
 </tbody>
 </table></main>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 3f5b089</footer>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 892c0f5</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
 f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));

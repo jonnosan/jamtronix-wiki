@@ -139,7 +139,7 @@ dormant until used. The monitor does not write flash.</p>
 flash (<code>0xFF</code>) there and answers nothing. [code; measured, 17 Dec 2026]</p>
 <h2 id="installing">Installing</h2>
 <ol>
-<li>Get your own stock Squarp <strong>PyraOS 4.03</strong> <code>PyraOs.bin</code> (567,504 bytes, SHA-256 in <a href="/pyramid/#sources">sources.md</a> B1;
+<li>Get your own stock Squarp <strong>PyraOS 4.03</strong> <code>PyraOs.bin</code> (567,504 bytes, SHA-256 in <a href="/pyramid/#sources">Sources</a> B1;
    Squarp's <a href="https://squarp.net/legacy/pyramid/firmware/">firmware page</a>).</li>
 <li>Save the <a href="#the-patcher">script below</a> as <code>pyraos-4.03-m1-patch.py</code> and run
    <code>python3 pyraos-4.03-m1-patch.py PyraOs.bin PyraOs-4.03-M1.bin</code>. It refuses any image that isn't byte-for-byte
@@ -148,7 +148,7 @@ flash (<code>0xFF</code>) there and answers nothing. [code; measured, 17 Dec 202
 <li>Power on holding the menu encoder and wait a few seconds, as for any PyraOS update.</li>
 <li>Check it took: PEEK <code>0x0809B000</code> answers (above).</li>
 </ol>
-<p><strong>Recovery.</strong> The SD updater runs in the boot loader, before the app (T2, T10; <a href="/pyramid/#boot-and-firmware">boot-and-firmware.md</a>),
+<p><strong>Recovery.</strong> The SD updater runs in the boot loader, before the app (T2, T10; <a href="/pyramid/#boot-and-firmware">Boot and firmware</a>),
 so a dead app is always re-flashable: put your stock <code>PyraOs.bin</code> back on the card and flash it the same way. Keep
 that stock file.</p>
 <h2 id="the-sysex-protocol">The SysEx protocol</h2>
@@ -229,7 +229,7 @@ results, tee payloads) travel as <strong>two 7-bit bytes each, high nibble first
 <p>Notes:</p>
 <ul>
 <li><strong>KEY_INJECT is CALL.</strong> There is no separate inject op: inject a panel key by CALL-ing the panel-key dispatcher
-  <code>0x0802C7E8</code> with <code>arg0 = type</code>, <code>arg1 = code</code> (the codes are in <a href="/pyramid/#midi-undocumented">midi-undocumented.md</a>,
+  <code>0x0802C7E8</code> with <code>arg0 = type</code>, <code>arg1 = code</code> (the codes are in <a href="/pyramid/#midi-undocumented">Undocumented MIDI</a>,
   "Panel key codes"). A press then a release is a tap; hold a modifier (press with no release), tap a pad, then
   release the modifier for a chord. [measured]</li>
 <li><strong>Screen-read is PEEK.</strong> PEEK the 1 KB framebuffer at <strong><code>0x1000C7DC</code></strong> (128×64, one bit per pixel, column-major:
@@ -265,7 +265,7 @@ def decode_bytes(msg):                  # a 0x51 / 0x55 / 0x21 / 0x41 payload -&
     return bytes((nib[i] &lt;&lt; 4) | nib[i + 1] for i in range(0, len(nib) - len(nib) % 2, 2))
 </code></pre>
 <h2 id="how-it-is-spliced-in">How it is spliced in</h2>
-<p>The image is a plain app with <strong>no checksum or signature field</strong> (<a href="/pyramid/#boot-and-firmware">boot-and-firmware.md</a> F2),
+<p>The image is a plain app with <strong>no checksum or signature field</strong> (<a href="/pyramid/#boot-and-firmware">Boot and firmware</a> F2),
 and stock leaves flash from <code>0x0809A8D0</code> to the end of the sector erased, so there is room to append code. 4.03-M1
 adds a <strong>position-independent block at <code>0x0809B000</code></strong> (the stock image padded to there with <code>0xFF</code>, then the block)
 and redirects four sites into it with one <code>b.w</code> each:</p>
@@ -326,7 +326,7 @@ normal thread context. Replies and tee messages are emitted through the stock MI
 <h2 id="the-two-tees-and-the-one-that-isnt-safe-yet">The two tees, and the one that isn't safe yet</h2>
 <p><strong>KEY_DUP</strong> mirrors each panel event (the <code>type</code>/<code>code</code> pair the scanner dispatches) as <code>0x21</code>. Turn it on, press a
 control, read its code: the key map documents itself (it is tabulated in
-<a href="/pyramid/#midi-undocumented">midi-undocumented.md</a>). Bounded and safe.</p>
+<a href="/pyramid/#midi-undocumented">Undocumented MIDI</a>). Bounded and safe.</p>
 <p><strong>SD_DUP</strong> mirrors each SD write as <code>0x41</code>, one burst per <code>f_write</code>, so a normal SAVE streams the project out over
 MIDI. <strong>It is not usable as built</strong> (T11): a multi-KB save overflows the 128-byte MIDI-A emit ring, which <strong>clears
 mid-frame and emits an <code>F0 …</code> with no <code>F7</code></strong>. A MIDI host or interface waiting for a complete SysEx can stall on
@@ -884,7 +884,7 @@ def main(argv):
 if __name__ == &quot;__main__&quot;:
     raise SystemExit(main(sys.argv[1:]))
 </code></pre></main>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 3f5b089</footer>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 892c0f5</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
 f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));

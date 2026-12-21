@@ -31,7 +31,7 @@ panel which build is running. Everything else is byte-for-byte stock. The monito
 <li><strong>call</strong> — run the routine at any address and read back its result.</li>
 </ul>
 <p>A stock SR-18 has <strong>no read command of any kind</strong> — nothing in its MIDI surface ever replies with memory or
-parameters (<a href="/sr18/#midi-undocumented">midi-undocumented.md</a>). The monitor is what turns that into a yes, and it is
+parameters (<a href="/sr18/#midi-undocumented">Undocumented MIDI</a>). The monitor is what turns that into a yes, and it is
 the first custom firmware for this platform (the LD32 board, shared by the SR-18 and the Akai XR20). With peek,
 poke and call you can read the whole device, set things the panel-only menus never exposed to MIDI (e.g. a layer's
 receive channel, below), and even <strong>reflash the application over MIDI from normal running mode</strong> (see
@@ -48,7 +48,7 @@ copying the sound ROM, writing samples and user data, and the remote panel. The 
 self-contained reference.</p>
 <blockquote>
 <p><strong>Flashing anything here can brick the unit.</strong> Alesis' <em>own</em> V1.02 update bricked units mid-transfer for
-several owners (<a href="/sr18/#boot-and-firmware">boot-and-firmware.md</a>, U4). Use a shelved / spare unit, never one in
+several owners (<a href="/sr18/#boot-and-firmware">Boot and firmware</a>, U4). Use a shelved / spare unit, never one in
 service; flash over a clean USB-MIDI link; keep your stock <code>ld32-app-1.02.syx</code> — resending it is the way back.
 poke writes any address and call runs any code, so both can crash or corrupt a running unit. The monitor itself
 does not write flash; the <a href="#reflashing-over-midi-f7">reflash path</a> does, and is the sharpest edge here.</p>
@@ -143,7 +143,7 @@ is unrelated to the <code>V2.07</code> version string. [measured]</p>
 <h2 id="installing">Installing</h2>
 <ol>
 <li>Get your own stock Alesis <strong>V1.02</strong> update file, <code>ld32-app-1.02.syx</code> (407,845 bytes, SHA-256 in
-   <a href="/sr18/#sources">sources.md</a> R2). It was distributed behind a name-and-email form; an owner's copy is the usual
+   <a href="/sr18/#sources">Sources</a> R2). It was distributed behind a name-and-email form; an owner's copy is the usual
    source (sources.md R1).</li>
 <li>Save the <a href="#the-patcher">patcher</a> as <code>sr18-v2.07-patch.py</code> and run
    <code>python3 sr18-v2.07-patch.py ld32-app-1.02.syx ld32-app-v2.07.syx</code>. It refuses any file that isn't byte-for-byte
@@ -158,7 +158,7 @@ is unrelated to the <code>V2.07</code> version string. [measured]</p>
 line); the same pacing has flashed a unit over DIN interfaces as well as over USB.</p>
 <p><strong>Recovery.</strong> The update runs in the <strong>boot loader</strong>, below the application and untouched by V2.07, so a bad app is
 always re-flashable: put stock <code>ld32-app-1.02.syx</code> back on and flash it the same way. If the user filesystem is
-also wrong, the <strong>SAVE/COPY + ERASE at power-on</strong> factory reset remounts it (<a href="/sr18/#boot-and-firmware">boot-and-firmware.md</a>,
+also wrong, the <strong>SAVE/COPY + ERASE at power-on</strong> factory reset remounts it (<a href="/sr18/#boot-and-firmware">Boot and firmware</a>,
 B2). V2.07 writes only the application region of flash; the boot loader and the factory sample ROM are left alone.</p>
 <h2 id="the-sysex-monitor-protocol">The SysEx monitor protocol</h2>
 <p>Every message carries the SR-18 header <code>F0 00 00 0E 2D</code> (the Akai XR20 header <code>F0 47 6E</code> reaches the same code;
@@ -262,7 +262,7 @@ def read_peek(reply):       # a 0x41 reply -&gt; bytes (strip F0..header..08 41 
 </code></pre>
 <h2 id="how-it-is-spliced-in">How it is spliced in</h2>
 <p>The decoded image is a <strong>Blackfin boot stream</strong> that loads the application to SDRAM and L1
-(<a href="/sr18/#boot-and-firmware">boot-and-firmware.md</a>, F7). Instruction protection is off in this firmware (it never
+(<a href="/sr18/#boot-and-firmware">Boot and firmware</a>, F7). Instruction protection is off in this firmware (it never
 programs the instruction CPLBs), so <strong>any loaded SDRAM address is executable</strong> — which lets the monitor live
 <em>inside</em> the existing image rather than as an appended block the boot loader wouldn't scatter in. V2.07 makes three
 changes to the flat image and nothing else:</p>
@@ -308,11 +308,11 @@ changes to the flat image and nothing else:</p>
 firmware only ever prints on a crash — so the image stays <strong>exactly stock length</strong> (it still ends at flash
 <code>0x6FFD0</code>) and flashes like stock. The patcher checks that region really is string bytes before overwriting it.
 The one further change is the five version-string bytes at image <code>0x42AF4</code> (<code>V1.02</code> → <code>V2.07</code>); there is <strong>no
-firmware-version gate</strong> in the boot loader (<a href="/sr18/#boot-and-firmware">boot-and-firmware.md</a>), so this is cosmetic —
+firmware-version gate</strong> in the boot loader (<a href="/sr18/#boot-and-firmware">Boot and firmware</a>), so this is cosmetic —
 a visible marker, not a requirement.</p>
 <h2 id="setting-a-layers-midi-channel-over-midi">Setting a layer's MIDI channel over MIDI</h2>
 <p>A stock SR-18 has no MIDI way to set a layer's receive channel — there is no channel property in the
-set-parameter surface, so it is panel-only (<a href="/sr18/#midi-undocumented">midi-undocumented.md</a>). The monitor does it
+set-parameter surface, so it is panel-only (<a href="/sr18/#midi-undocumented">Undocumented MIDI</a>). The monitor does it
 host-side over poke, with nobody at the panel:</p>
 <ol>
 <li><strong>peek</strong> the <code>Setup</code> struct (runtime <code>0x42EE90</code>) to read the current per-layer channels. The layer headers tile
@@ -373,7 +373,7 @@ programming flash is the single most dangerous thing here; do it only on a spare
 <p>With the monitor and the flash writer above (ops 3-8), a unit can be loaded and played with nobody at it. Every
 fact here is from the firmware and was checked on one unit on 19-20 Dec 2026 unless its tag says otherwise.</p>
 <p><strong>RAM to use, and to avoid.</strong> The SDRAM is 2 MB in each 4 MB bank, and the upper half of each bank repeats the
-lower (<a href="/sr18/#hardware">hardware.md</a>) [code; measured 21 Dec 2026]. So <code>0x200000</code> is the app's own code: 11 pokes in
+lower (<a href="/sr18/#hardware">Hardware</a>) [code; measured 21 Dec 2026]. So <code>0x200000</code> is the app's own code: 11 pokes in
 a row from <code>0x200000</code> were stored and confirmed, and the 12th, at <code>0x200210</code>, never replied and left the monitor
 dead until a power-cycle [measured] — it had overwritten the battery-message handler at <code>0x212</code>, which the main
 loop runs every 10 ticks, while the first eleven had only overwritten backup code that doesn't run while idle
@@ -381,7 +381,7 @@ loop runs every 10 ticks, while the first eleven had only overwritten backup cod
 SDRAM nothing uses is <code>0x1F35B8</code>-<code>0x1FFFFF</code>, about 48 KB [code]: stage there, 32 KB at a time
 (<code>0x1F4000</code>-<code>0x1FBFFF</code>). A quick read-only check of the mirror: <code>0x62EB30</code> and <code>0x42EB30</code> both hold the screen
 text.</p>
-<p><strong>The sound ROM, one 128 KB sector at a time</strong> (<a href="/sr18/sound-rom/">sound-rom.md</a>): check the sector's hash (op 5) is the
+<p><strong>The sound ROM, one 128 KB sector at a time</strong> (<a href="/sr18/sound-rom/">SR18: the factory sound ROM</a>): check the sector's hash (op 5) is the
 one expected for what is there (else nothing is erased), erase it (op 0), then for each 32 KB piece stage the new
 bytes in RAM (poking only the 48-byte chunks that differ from what the buffer already holds), check the buffer's
 hash, program the piece (op 3) and check its hash in the flash; finally check the whole sector. A stop after the
@@ -474,7 +474,7 @@ held; with an injected press it isn't.</p>
 <p><strong>Transport by direct call.</strong> Locate <code>0x153A0(0, ticks)</code> (only while stopped), start <code>0x15276(0)</code>, stop
 <code>0x1530E(0)</code>, continue <code>0x1534E(0)</code>, each through op 8. Argument 0 is the panel's own path, so it skips the CLOCK IN
 check and the song runs on the unit's own tempo; locate 0 then start plays the current song or pattern from the top.
-(A MIDI Start instead needs CLOCK IN on and then waits for clock: <a href="/sr18/#midi-documented">midi-documented.md</a>, R8.)
+(A MIDI Start instead needs CLOCK IN on and then waits for clock: <a href="/sr18/#midi-documented">Documented MIDI</a>, R8.)
 [measured]</p>
 <h2 id="source-of-the-added-code">Source of the added code</h2>
 <p>Blackfin assembly, assembled with GNU binutils' <code>bfin-elf-as</code> / <code>-ld</code> / <code>-objcopy</code>. The monitor is the 512-byte
@@ -1113,7 +1113,7 @@ def main(argv):
 if __name__ == &quot;__main__&quot;:
     raise SystemExit(main(sys.argv[1:]))
 </code></pre></main>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 3f5b089</footer>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 892c0f5</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
 f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));

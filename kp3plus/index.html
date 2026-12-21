@@ -71,37 +71,37 @@ th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{back
 <td><a class="rid" id="overview-S1" href="#overview-S1">S1</a></td>
 <td>Documented MIDI</td>
 <td>complete: the dump/request/status set and the CC/note control map; the firmware's own validation table confirms the documented receive set is the whole of it</td>
-<td><a href="/kp3plus/#midi-documented">midi-documented.md</a></td>
+<td><a href="/kp3plus/#midi-documented">Documented MIDI</a></td>
 </tr>
 <tr>
 <td><a class="rid" id="overview-S2" href="#overview-S2">S2</a></td>
 <td>Undocumented MIDI</td>
 <td>a channel-independent <code>F0 42 21 … 7F</code> service protocol — a DSP load/reset channel and a two-stage effect-parameter editor — write-only over MIDI; and the reports the factory test program sends; all code-read</td>
-<td><a href="/kp3plus/#midi-undocumented">midi-undocumented.md</a></td>
+<td><a href="/kp3plus/#midi-undocumented">Undocumented MIDI</a></td>
 </tr>
 <tr>
 <td><a class="rid" id="overview-S3" href="#overview-S3">S3</a></td>
 <td>Hardware and memory map</td>
 <td>H8S/2215 control CPU + a TMS320VC5501 DSP, from the code (no schematic)</td>
-<td><a href="/kp3plus/#hardware">hardware.md</a></td>
+<td><a href="/kp3plus/#hardware">Hardware</a></td>
 </tr>
 <tr>
 <td><a class="rid" id="overview-S4" href="#overview-S4">S4</a></td>
 <td>Boot and firmware update</td>
 <td>the <code>KORG SYSTEM FILE</code> VSB container, a plain public updater, the DSP program streamed from the H8S flash at boot, 17 power-on button combinations</td>
-<td><a href="/kp3plus/#boot-and-firmware">boot-and-firmware.md</a></td>
+<td><a href="/kp3plus/#boot-and-firmware">Boot and firmware</a></td>
 </tr>
 <tr>
 <td><a class="rid" id="overview-S5" href="#overview-S5">S5</a></td>
 <td>File and filesystem formats</td>
 <td>the <code>.p3a</code> all-data file and the SysEx dump-payload maps</td>
-<td><a href="/kp3plus/#file-formats">file-formats.md</a></td>
+<td><a href="/kp3plus/#file-formats">File formats</a></td>
 </tr>
 <tr>
 <td><a class="rid" id="overview-S6" href="#overview-S6">S6</a></td>
 <td>Menu map</td>
 <td>complete: every menu, page and power-on combination in the code, with the factory test program; nothing watched on a unit</td>
-<td><a href="/kp3plus/#menu-map">menu-map.md</a></td>
+<td><a href="/kp3plus/#menu-map">Menu map</a></td>
 </tr>
 </tbody>
 </table>
@@ -128,10 +128,10 @@ th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{back
 </ul>
 <p>Provenance tags are explained in the <a href="/about/#provenance">top-level README</a>.</p>
 <h2 id="overview-sources">Sources</h2>
-<p><a href="/kp3plus/#sources">sources.md</a>.</p><h2 id="midi-documented">Documented MIDI</h2><p class="meta">last changed 17 Dec 2026 · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/kp3plus/midi-documented.md">midi-documented.md</a></p><p>What the maker documents, restated in our own words. The last section records where the firmware was found to
+<p><a href="/kp3plus/#sources">Sources</a>.</p><h2 id="midi-documented">Documented MIDI</h2><p class="meta">last changed 17 Dec 2026 · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/kp3plus/midi-documented.md">midi-documented.md</a></p><p>What the maker documents, restated in our own words. The last section records where the firmware was found to
 differ from or complete the documents.</p>
 <h3 id="midi-documented-sources">Sources</h3>
-<p>Korg's KP3+ owner's manual and the separate KP3+ MIDI implementation document (both linked in <a href="/kp3plus/#sources">sources.md</a>).</p>
+<p>Korg's KP3+ owner's manual and the separate KP3+ MIDI implementation document (both linked in <a href="/kp3plus/#sources">Sources</a>).</p>
 <h3 id="midi-documented-conventions">Conventions</h3>
 <table>
 <thead>
@@ -265,7 +265,7 @@ differ from or complete the documents.</p>
 <p>Eight codes are recognised on receive (<code>0E 1C 1E 27 4C 4E 4F 51</code>); nine are transmitted (<code>21 22 28 29 27 4C 4E 4F 51</code>).
 The whole surface is request-a-dump / send-a-dump plus status replies — there is <strong>no documented parameter-change
 message</strong>. Samples move in both directions (<code>1E</code> request → <code>4E</code> header + <code>4F</code> data, with <code>27</code> as the handshake);
-the dump payload layouts are in <a href="/kp3plus/#file-formats">file-formats.md</a>.</p>
+the dump payload layouts are in <a href="/kp3plus/#file-formats">File formats</a>.</p>
 <p><strong>Control Change and notes</strong> (normal mode; sent and received, editable in the panel's MESSAGE menu):</p>
 <table>
 <thead>
@@ -459,7 +459,7 @@ bytes combine to a 14-bit value <code>(DATA_MSB &lt;&lt; 7) | DATA_LSB</code>.</
 dispatch targeting the DSP. What each item and value <em>mean</em> as a named effect parameter is <strong>inferred</strong>, not read.</p>
 <p><strong>The DSP host port.</strong> <code>0x71</code> and the <code>0x59</code> mailbox writers drive a small window of 16-bit register pairs at
 external <code>0x200000</code>–<code>0x200006</code> as address / data (with autoincrement) / control, with a reset line and a ready
-flag — the signature of a host-port interface to the TMS320VC5501 DSP (see <a href="/kp3plus/#hardware">hardware.md</a>). The
+flag — the signature of a host-port interface to the TMS320VC5501 DSP (see <a href="/kp3plus/#hardware">Hardware</a>). The
 firmware <em>can</em> read that window back internally (<code>0x20000A</code>), but no code on the <code>0x21</code> service path transmits, so
 the read-back is not exposed over MIDI.</p>
 <p><strong>What the factory test program sends.</strong> With the <a href="/kp3plus/#menu-map-the-factory-test-program">test program</a> running, the unit reports on its serial MIDI port (the MIDI OUT
@@ -570,7 +570,7 @@ with no channel check; a wrong address is not a wrong parameter. Nothing here ha
 </tbody>
 </table>
 <p>The division of labour: the H8S is the <strong>control</strong> processor (panel, MIDI, SD, USB); the audio runs on the DSP,
-whose program the H8S loads over the host port (see <a href="/kp3plus/#boot-and-firmware">boot-and-firmware.md</a>).</p>
+whose program the H8S loads over the host port (see <a href="/kp3plus/#boot-and-firmware">Boot and firmware</a>).</p>
 <h3 id="hardware-chips">Chips</h3>
 <table>
 <thead>
@@ -692,7 +692,7 @@ function writes its payload to the on-chip flash.</p>
 the wait-control register <code>0xFFFED2</code>), and clears on-chip RAM from <code>0xFFB000</code> to <code>0xFFEFC0</code> — a <code>0x3FC0</code> span that
 matches the part's 16 KB of RAM. [code]</p>
 <p><strong>The DSP program lives in this H8S flash and is streamed to the DSP over the host port at boot</strong> — not from a
-separate flash or the SD card. The <code>0x71</code> MIDI service command (see <a href="/kp3plus/#midi-undocumented">midi-undocumented.md</a>)
+separate flash or the SD card. The <code>0x71</code> MIDI service command (see <a href="/kp3plus/#midi-undocumented">Undocumented MIDI</a>)
 exposes the same host-port load mechanism. [code; the host-port identity inferred]</p>
 <h3 id="boot-and-firmware-buttons-held-at-power-on">Buttons held at power-on</h3>
 <p>Early in the start-up (<code>0x0E40</code>) the firmware reads all the buttons and looks the pattern up in a table at <code>0x1E7A</code>: a tag
@@ -776,7 +776,7 @@ switch are left out. With no match the unit starts normally. [code]</p>
 </tr>
 </tbody>
 </table>
-<p>What each page shows, its keys and the list of tests are in <a href="/kp3plus/#menu-map">menu-map.md</a>. Korg's
+<p>What each page shows, its keys and the list of tests are in <a href="/kp3plus/#menu-map">Menu map</a>. Korg's
 <a href="https://www.manualslib.com/manual/1061558/Korg-Kp3.html?page=7">KP3 service manual</a> lists P1, P3, P4, P5 and P7 for the older KP3.</p>
 <h3 id="boot-and-firmware-firmware-update">Firmware update</h3>
 <p>The update is a plain public download from the maker (no form, no login); the Windows updater sends the <code>.VSB</code>
@@ -787,8 +787,8 @@ test program checks that. [code / documented]</p>
 <li>What the power-on combinations look like on a unit; none has been tried.</li>
 <li>The exact SD-card interface and its command path.</li>
 </ul><h2 id="file-formats">File formats</h2><p class="meta">last changed 17 Dec 2026 · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/kp3plus/file-formats.md">file-formats.md</a></p><p>What user data the device stores and how. The firmware image format is in
-<a href="/kp3plus/#boot-and-firmware">boot-and-firmware.md</a>; the SysEx dump payloads are in
-<a href="/kp3plus/#midi-documented">midi-documented.md</a>. This file is the data once it is off the card.</p>
+<a href="/kp3plus/#boot-and-firmware">Boot and firmware</a>; the SysEx dump payloads are in
+<a href="/kp3plus/#midi-documented">Documented MIDI</a>. This file is the data once it is off the card.</p>
 <h3 id="file-formats-storage">Storage</h3>
 <table>
 <thead>
@@ -816,7 +816,7 @@ therefore nothing factory to read out of a KP3+ over MIDI.</p>
 <a href="https://github.com/JoseJX/KaossPad">JoseJX/KaossPad</a>: 512-byte blocks padded with <code>0xFF</code>, a <code>KP3F</code> magic, then
 <code>GLOB</code>, <code>PROG</code> and <code>SMPL</code> chunks, with sample audio as raw 48 kHz 16-bit stereo big-endian PCM. [reported]</p>
 <p>The maker's MIDI implementation document gives the matching field maps, which tie the <code>.p3a</code> chunks to the SysEx
-dump payloads (full tables: <a href="/kp3plus/#midi-documented">midi-documented.md</a>):</p>
+dump payloads (full tables: <a href="/kp3plus/#midi-documented">Documented MIDI</a>):</p>
 <table>
 <thead>
 <tr>
@@ -2492,7 +2492,7 @@ other way round from the KP3+'s code.</p>
 <tr>
 <td><a class="rid" id="menu-map-N3" href="#menu-map-N3">N3</a></td>
 <td>Read and write the settings of the menus 4, 5 and 6 without opening them</td>
-<td>the global data dump, see <a href="/kp3plus/#midi-documented">midi-documented.md</a></td>
+<td>the global data dump, see <a href="/kp3plus/#midi-documented">Documented MIDI</a></td>
 <td><span class="t t-documented">documented</span>; <span class="t t-measured">measured</span> 15 Dec 2026 (reading)</td>
 </tr>
 <tr>
@@ -2504,7 +2504,7 @@ other way round from the KP3+'s code.</p>
 <tr>
 <td><a class="rid" id="menu-map-N5" href="#menu-map-N5">N5</a></td>
 <td>Follow the factory tests</td>
-<td>in <code>service.tests</code> the unit reports each test and result on MIDI OUT, see <a href="/kp3plus/#midi-undocumented">midi-undocumented.md</a></td>
+<td>in <code>service.tests</code> the unit reports each test and result on MIDI OUT, see <a href="/kp3plus/#midi-undocumented">Undocumented MIDI</a></td>
 <td><span class="t t-code">code</span></td>
 </tr>
 <tr>
@@ -2624,7 +2624,7 @@ image is <strong>never</strong> stored in this repo.</p>
 </tr>
 </tbody>
 </table></main>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 3f5b089</footer>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 892c0f5</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
 f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));

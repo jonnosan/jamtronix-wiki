@@ -21,9 +21,9 @@ th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{back
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
 <main data-pagefind-body><p class="meta"><a href="/sr18/">SR18</a> › SR18: the factory sound ROM · last changed 21 Dec 2026 (dd6c09e) · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/sr18/sound-rom.md">GitHub</a></p><h1 id="sr18-the-factory-sound-rom">SR18: the factory sound ROM</h1>
 <p>The factory sounds live in the upper banks of the same banked parallel NOR as the boot loader and app
-(<a href="/sr18/#boot-and-firmware">boot-and-firmware.md</a>, D1–D2): <strong>32 MB in 32 × 1 MB banks</strong>, mapped into the Blackfin
+(<a href="/sr18/#boot-and-firmware">Boot and firmware</a>, D1–D2): <strong>32 MB in 32 × 1 MB banks</strong>, mapped into the Blackfin
 async bank at <code>0x20000000</code> in a 1 MB window, with the visible bank chosen by a latch at <code>0x20100000</code>. All of the
-layout below was read with the unofficial monitor's <strong>peek</strong> (<a href="/sr18/firmware-v2.07/">firmware-v2.07.md</a>) and
+layout below was read with the unofficial monitor's <strong>peek</strong> (<a href="/sr18/firmware-v2.07/">SR-18 / XR20 &quot;V2.07&quot;: an unofficial firmware with a SysEx monitor</a>) and
 cross-checked against the firmware's own loader (<code>tables/tbl.c</code>). It is our own reverse engineering — not a service
 manual, and <strong>no sample data or image is published here</strong>; the tools below read your own unit.</p>
 <h2 id="downloading-a-bank">Downloading a bank</h2>
@@ -197,7 +197,7 @@ to samples by this ID.</p>
 <tr>
 <td><a class="rid" id="X3" href="#X3">X3</a></td>
 <td><strong>Program</strong> (<code>AUX/BAS/DRM PGMS</code>)</td>
-<td>a 504-byte body: header (<code>MonoPoly</code>, <code>MidiPgmNumber</code>, <code>PercSynth</code>, <code>NPads</code>≤24) then 20-byte pads; a pad holds an 8-byte sound (multisample) name at offset +2 plus mix/amp/filter params (the same fields the <code>PROGRAM_*</code> control-batch SysEx sets, <a href="/sr18/#midi-undocumented">midi-undocumented.md</a>)</td>
+<td>a 504-byte body: header (<code>MonoPoly</code>, <code>MidiPgmNumber</code>, <code>PercSynth</code>, <code>NPads</code>≤24) then 20-byte pads; a pad holds an 8-byte sound (multisample) name at offset +2 plus mix/amp/filter params (the same fields the <code>PROGRAM_*</code> control-batch SysEx sets, <a href="/sr18/#midi-undocumented">Undocumented MIDI</a>)</td>
 </tr>
 </tbody>
 </table>
@@ -294,7 +294,7 @@ the dump]. Fine tune is limited to ±3600, cents by its use [inferred].</p>
   is and other keys transpose it; with 0 the voice never computes that, and every key plays the sample at its own
   pitch.</li>
 <li><strong>Envelope:</strong> with 1 the pad's attack, decay and release apply as a full envelope; with 0 it is the drum
-  envelope, one-shot unless DECAY is 0 (<a href="/sr18/#file-formats">file-formats.md</a>).</li>
+  envelope, one-shot unless DECAY is 0 (<a href="/sr18/#file-formats">File formats</a>).</li>
 <li><strong>Where it can be picked:</strong> the firmware sorts the sound table by the flag and the Drum Set page offers the
   flag-0 sounds on the drum and perc layers and the flag-1 sounds on the bass. Programs name their sounds, so the
   order never breaks a kit.</li>
@@ -325,7 +325,7 @@ poke only the bytes that change, check a hash of the result, then erase and prog
 check its hash. That needs no full read-back over MIDI (about 110 s a sector) and took 73 s for a heavily changed
 sector, against about 8.5 minutes page by page; a whole bank of 106 samples and 88 keymaps (57 sectors) went in
 81 minutes [measured 19 Dec 2026]. The routine and the hash are in
-<a href="/sr18/firmware-v2.07/#operating-a-unit-remotely">firmware-v2.07.md</a>.</p>
+<a href="/sr18/firmware-v2.07/#operating-a-unit-remotely">SR-18 / XR20 &quot;V2.07&quot;: an unofficial firmware with a SysEx monitor</a>.</p>
 <p><strong>Samples are shared between sounds.</strong> A factory sample is used by every sound (multisample) that lists it, so
 overwriting it changes all of them: a 61-sample bank changed what 88 factory sounds play. A later bank that uses
 one of those sounds plays the earlier bank's sample unless that sector is first put back from the dump
@@ -335,7 +335,7 @@ RAM (<code>tables/cache.c</code>), so a sound-ROM write is invisible to playback
 <strong>reselecting the kit or power-cycling</strong>. Verified: a full-scale tone written to a current-kit sample, confirmed on
 the NOR by readback, was silent on every pad until a reload; the cached original kept playing [measured 19 Dec
 2026]. So a custom-sample install is: write the sample(s), then reload (kit/pattern reselect, or a power cycle).</p></main>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 3f5b089</footer>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 892c0f5</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const t=e.target.dataset.tag;if(t===undefined)return;
 f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));
