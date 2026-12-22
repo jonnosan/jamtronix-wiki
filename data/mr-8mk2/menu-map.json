@@ -1,0 +1,212 @@
+{
+ "device": "mr-8mk2",
+ "home": [
+  "main"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "transport (PLAY, STOP, REC, FF, REW)",
+   "What it does": "tape-style transport; drives the MIDI sync sent out",
+   "Remote": "none",
+   "Tag": "code; inferred"
+  },
+  {
+   "ID": "C2",
+   "Control": "record-select / bounce / mastering",
+   "What it does": "arm tracks, bounce, mastering preset",
+   "Remote": "none",
+   "Tag": "code; inferred"
+  },
+  {
+   "ID": "C3",
+   "Control": "MENU",
+   "What it does": "open the setup menu",
+   "Remote": "none",
+   "Tag": "inferred"
+  }
+ ],
+ "states": {
+  "main": {
+   "ID": "S1",
+   "State": "`main`",
+   "You see": "the normal record/playback home screen",
+   "Path": "(home)",
+   "Set here": "the transport and mixer act from here",
+   "Tag": "code; inferred"
+  },
+  "setup.midi-sync": {
+   "ID": "S2",
+   "State": "`setup.midi-sync`",
+   "You see": "`Midi Sync Out` = Off / On / MTC",
+   "Path": "unknown",
+   "Set here": "what the MIDI OUT sends for sync",
+   "Tag": "code"
+  },
+  "setup.mtc-framerate": {
+   "ID": "S3",
+   "State": "`setup.mtc-framerate`",
+   "You see": "`MTC Frame Rate`",
+   "Path": "unknown",
+   "Set here": "the MTC frame rate",
+   "Tag": "code"
+  },
+  "setup.bar-offset": {
+   "ID": "S4",
+   "State": "`setup.bar-offset`",
+   "You see": "`Bar Offset`",
+   "Path": "unknown",
+   "Set here": "the bar number assigned to the song start",
+   "Tag": "code"
+  },
+  "setup.tempo-map": {
+   "ID": "S5",
+   "State": "`setup.tempo-map`",
+   "You see": "`Tempo` / `Tempo Map`",
+   "Path": "unknown",
+   "Set here": "the tempo map",
+   "Tag": "code"
+  },
+  "setup.rhythm-guide": {
+   "ID": "S6",
+   "State": "`setup.rhythm-guide`",
+   "You see": "`Rhythm Guide`",
+   "Path": "unknown",
+   "Set here": "the metronome / rhythm guide",
+   "Tag": "code"
+  },
+  "setup.card-format": {
+   "ID": "S7",
+   "State": "`setup.card-format`",
+   "You see": "`Card Format`",
+   "Path": "unknown",
+   "Set here": "formats the CompactFlash card",
+   "Tag": "code"
+  },
+  "setup.disk-format": {
+   "ID": "S8",
+   "State": "`setup.disk-format`",
+   "You see": "`Disk Format` / `Advanced Format`",
+   "Path": "unknown",
+   "Set here": "formats the hard disk (HD)",
+   "Tag": "code"
+  },
+  "setup.usb": {
+   "ID": "S9",
+   "State": "`setup.usb`",
+   "You see": "`USB` (`USB HOST` / `USB Device Mode`)",
+   "Path": "unknown",
+   "Set here": "USB host or device mode",
+   "Tag": "code"
+  },
+  "service.service-mode": {
+   "ID": "S10",
+   "State": "`service.service-mode`",
+   "You see": "`Service Mode` / `Service(1/1)`",
+   "Path": "unknown",
+   "Set here": "the service UI (entry not known)",
+   "Tag": "code"
+  },
+  "service.fader-test": {
+   "ID": "S11",
+   "State": "`service.fader-test`",
+   "You see": "`Fader Test`",
+   "Path": "unknown",
+   "Set here": "a factory fader test",
+   "Tag": "code"
+  },
+  "service.led-test": {
+   "ID": "S12",
+   "State": "`service.led-test`",
+   "You see": "`LED Test` (`RED LED` / `GREEN LED`)",
+   "Path": "unknown",
+   "Set here": "a factory LED test",
+   "Tag": "code"
+  },
+  "service.display-test": {
+   "ID": "S13",
+   "State": "`service.display-test`",
+   "You see": "`Display Test`",
+   "Path": "unknown",
+   "Set here": "a factory display test",
+   "Tag": "code"
+  },
+  "service.key-sw-test": {
+   "ID": "S14",
+   "State": "`service.key-sw-test`",
+   "You see": "`Key sw test`",
+   "Path": "unknown",
+   "Set here": "a factory key-matrix test",
+   "Tag": "code"
+  },
+  "service.bus-check": {
+   "ID": "S15",
+   "State": "`service.bus-check`",
+   "You see": "`Bus Check`",
+   "Path": "unknown",
+   "Set here": "a factory bus check",
+   "Tag": "code"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power on",
+   "to": "main",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "main"
+   ],
+   "do": "MENU",
+   "to": "setup.*",
+   "when": "opens the setup menu; which page shows first is not known",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "main"
+   ],
+   "do": "PLAY",
+   "to": "same",
+   "when": "plays; sends MIDI sync (as on the original MR-8)",
+   "remote": "none",
+   "tag": "code; inferred"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "main"
+   ],
+   "do": "STOP",
+   "to": "same",
+   "when": "stops",
+   "remote": "none",
+   "tag": "code; inferred"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "K1",
+   "Where": "`setup.card-format`",
+   "What happens": "formats the CompactFlash card: every song on it is erased",
+   "Tag": "code"
+  },
+  {
+   "ID": "K2",
+   "Where": "`setup.disk-format`",
+   "What happens": "formats the hard disk (HD): every song on it is erased",
+   "Tag": "code"
+  }
+ ],
+ "traps": []
+}
