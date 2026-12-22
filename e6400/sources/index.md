@@ -63,3 +63,6 @@ None of these files are in this repo. Check your own copy against the SHA-256.
 | Y15 | [bmxcode/samplerdisc](https://github.com/bmxcode/samplerdisc) (`docs/formats/emu3.md`) | EMU3 CD images in depth |
 | Y16 | [midimachines, "Talking SysEx with E-MU Ultra" (30 Apr 2016)](https://midimachines.wordpress.com/2016/04/30/arduino-midi-and-sampler-ultra-series/) | the first public capture of the remote panel's session handshake and key messages, on an Ultra |
 | Y17 | [chrispurusha/EmuUtility](https://github.com/chrispurusha/EmuUtility) | a macOS front-panel app over the remote panel (session, keys, wheel, full and delta screen reads); notes from an E5000 |
+| Y18 | [uweseimet/scsi2pi](https://github.com/uweseimet/scsi2pi) | SCSI2Pi, the successor to PiSCSI: a SCSI target daemon, `s2pctl`, and the `s2pexec` initiator that sends any SCSI command (FULLSPEC boards) |
+| Y19 | [PiSCSI/piscsi](https://github.com/PiSCSI/piscsi) and [PiSCSI/piscsi-hw](https://github.com/PiSCSI/piscsi-hw) | the Raspberry Pi SCSI interface boards, their schematics (including the termination power) and the original target software |
+| Y20 | [rdmark/OpenSMDI](https://github.com/rdmark/OpenSMDI) | an open implementation of SMDI, the message layouts the sample transfers follow |
