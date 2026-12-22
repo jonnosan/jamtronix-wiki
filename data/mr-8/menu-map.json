@@ -1,0 +1,234 @@
+{
+ "device": "mr-8",
+ "home": [
+  "main"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "transport (PLAY, STOP, REC, FF, REW)",
+   "What it does": "tape-style transport; drives the MIDI sent out (see [undocumented MIDI](midi-undocumented.md))",
+   "Remote": "none",
+   "Tag": "code"
+  },
+  {
+   "ID": "C2",
+   "Control": "input A select",
+   "What it does": "mic simulation (dynamic / condenser / tube) or amp simulation (Brit stack / US metal / 60s combo) on input A",
+   "Remote": "none",
+   "Tag": "measured 22 Dec 2026"
+  },
+  {
+   "ID": "C3",
+   "Control": "record-select 1–4, 5/6, 7/8",
+   "What it does": "arm a track or stereo pair for recording",
+   "Remote": "none",
+   "Tag": "measured 22 Dec 2026"
+  },
+  {
+   "ID": "C4",
+   "Control": "effect-type keys",
+   "What it does": "choose the one effect (room, plate, hall, delay) and its send",
+   "Remote": "none",
+   "Tag": "measured 22 Dec 2026"
+  },
+  {
+   "ID": "C5",
+   "Control": "bounce",
+   "What it does": "1–4 → 5/6, 1–6 → 7/8, or 7/8 → a stereo WAV file",
+   "Remote": "none",
+   "Tag": "measured 22 Dec 2026"
+  },
+  {
+   "ID": "C6",
+   "Control": "mastering",
+   "What it does": "mastering preset (powerful / natural / bright)",
+   "Remote": "none",
+   "Tag": "measured 22 Dec 2026"
+  },
+  {
+   "ID": "C7",
+   "Control": "locate A/B, auto punch, undo/redo",
+   "What it does": "set and jump to locate points, auto punch-in/out, undo/redo",
+   "Remote": "none",
+   "Tag": "measured 22 Dec 2026"
+  },
+  {
+   "ID": "C8",
+   "Control": "MENU",
+   "What it does": "open the setup menu",
+   "Remote": "none",
+   "Tag": "measured 22 Dec 2026"
+  }
+ ],
+ "states": {
+  "main": {
+   "ID": "S1",
+   "State": "`main`",
+   "You see": "the normal record/playback home screen (level meters and the song position)",
+   "Path": "(home)",
+   "Set here": "nothing stored: the transport and mixer act from here",
+   "Tag": "code; inferred"
+  },
+  "setup.card-format": {
+   "ID": "S2",
+   "State": "`setup.card-format`",
+   "You see": "`Card Format`",
+   "Path": "unknown",
+   "Set here": "formats the CompactFlash card",
+   "Tag": "code"
+  },
+  "setup.midi-sync": {
+   "ID": "S3",
+   "State": "`setup.midi-sync`",
+   "You see": "`Midi Sync Out` = Off / On / MTC",
+   "Path": "unknown",
+   "Set here": "what the MIDI OUT sends for sync",
+   "Tag": "code"
+  },
+  "setup.mtc-framerate": {
+   "ID": "S4",
+   "State": "`setup.mtc-framerate`",
+   "You see": "`MTC FrameRate`",
+   "Path": "unknown",
+   "Set here": "the MTC frame rate",
+   "Tag": "code"
+  },
+  "setup.bar-offset": {
+   "ID": "S5",
+   "State": "`setup.bar-offset`",
+   "You see": "`Bar Offset`",
+   "Path": "unknown",
+   "Set here": "the bar number assigned to the song start (offsets the transmitted/displayed bar)",
+   "Tag": "code"
+  },
+  "setup.init-memory": {
+   "ID": "S6",
+   "State": "`setup.init-memory`",
+   "You see": "`Init Memory`",
+   "Path": "unknown",
+   "Set here": "reinitialises the unit's memory",
+   "Tag": "code"
+  },
+  "setup.version": {
+   "ID": "S7",
+   "State": "`setup.version`",
+   "You see": "`Version`",
+   "Path": "unknown",
+   "Set here": "shows the software version (read-only)",
+   "Tag": "code"
+  },
+  "setup.card-info": {
+   "ID": "S8",
+   "State": "`setup.card-info`",
+   "You see": "`Card Info`",
+   "Path": "unknown",
+   "Set here": "shows card information (read-only)",
+   "Tag": "code"
+  },
+  "setup.usb-mode": {
+   "ID": "S9",
+   "State": "`setup.usb-mode`",
+   "You see": "`USB Mode`",
+   "Path": "unknown",
+   "Set here": "enters USB card-access mode",
+   "Tag": "code"
+  },
+  "setup.song-mode": {
+   "ID": "S10",
+   "State": "`setup.song-mode`",
+   "You see": "`Song Mode`",
+   "Path": "unknown",
+   "Set here": "normal / long-record song mode",
+   "Tag": "code"
+  },
+  "test.key-pcb-test": {
+   "ID": "S11",
+   "State": "`test.key-pcb-test`",
+   "You see": "`RED LED` / `GREEN LED` / `KEY:` / `OK` / `NG`",
+   "Path": "unknown",
+   "Set here": "a factory LED-and-key test; unreachable in v1.21 (see [boot-and-firmware.md](boot-and-firmware.md))",
+   "Tag": "code"
+  },
+  "test.mode-1": {
+   "ID": "S12",
+   "State": "`test.mode-1`",
+   "You see": "`Test Mode 1`",
+   "Path": "unknown",
+   "Set here": "a factory test screen; unreachable in v1.21",
+   "Tag": "code"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power on",
+   "to": "main",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "main"
+   ],
+   "do": "MENU",
+   "to": "setup.*",
+   "when": "opens the setup menu; which page shows first is not known",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "main"
+   ],
+   "do": "PLAY",
+   "to": "same",
+   "when": "plays; sends Start from the top, or Song Position Pointer then Continue from a locate point",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "main"
+   ],
+   "do": "STOP",
+   "to": "same",
+   "when": "stops; sends Stop",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "main"
+   ],
+   "do": "LOCATE A/B",
+   "to": "same",
+   "when": "jumps to a locate point; sends an MTC Full Message and Song Position Pointer",
+   "remote": "none",
+   "tag": "code"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "K1",
+   "Where": "`setup.card-format`",
+   "What happens": "formats the CompactFlash card: every song on it is erased",
+   "Tag": "code"
+  },
+  {
+   "ID": "K2",
+   "Where": "`setup.init-memory`",
+   "What happens": "reinitialises the unit's memory",
+   "Tag": "code"
+  }
+ ],
+ "traps": []
+}
