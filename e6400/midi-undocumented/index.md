@@ -13,7 +13,7 @@ for EOS 4.62 (Classic). The E-mu manufacturer ID is `18`; `dd` is the unit's dev
 | X4 | Open-loop preset dump (`55 0F`) and a fifth dump subcommand (`55 0D 05`) | preset dumps over a one-way cable | code |
 | X5 | `55 77` | re-selects the current sequence when stopped | code |
 | X6 | Product `21` commands `00`–`03` | three empty hooks and a level setting | code |
-| X7 | MIDI over SCSI (SMDI `0200`, E-mu `F202`) | all of the above from a SCSI host | code |
+| X7 | MIDI over SCSI (SMDI `0200`, E-mu `F202`) | all of the above from a SCSI host | code; measured 23 Dec 2026 (`F202`: the remote panel) |
 | X8 | **Sent** on preset select for each external MIDI link: CC 7, CC 10 and controllers A–D | an external module's level, pan and controllers set from the preset | code |
 
 With X1 and the documented editor protocol, stock EOS 4.62 can be operated entirely from a computer: every screen
@@ -201,17 +201,17 @@ Replies [code]:
 
 EOS is an SMDI target only: it never starts a SCSI conversation with anything but a disk. A host on the bus sends
 SCSI SEND/RECEIVE carrying an `SMDI` header, a message ID and a 3-byte length (entry 0xB1AA2, table at 0x139FE0)
-[code; untried].
+[code]. What was tried on a unit is in [scsi-smdi.md](scsi-smdi.md).
 
 | ID | SMDI message | Handler | Function |
 |---|---|---|---|
 | S1 | `0000` Master Identify | 0xB0D46 | replies Slave Identify |
 | S2 | `0103`, `0105`, `0110`, `0120`, `0121`, `0122` | 0xAFAE6 | sample transfer state machine (next packet, abort, data packet, header request, header, begin) |
 | S3 | `0123` | 0xB0D9A | send a sample to the host |
-| S4 | `0124`, `0125` | 0xB0EFC, 0xB10CE | receive a sample |
+| S4 | `0124`, `0125` | 0xB0EFC, 0xB10CE | `0124` deletes a sample (measured 22 Dec 2026); `0125` not tried |
 | S5 | **`0200` MIDI message** | 0xB1464 | up to 512 bytes of raw MIDI fed into the MIDI input ring as if from a port; E-mu `18 7F` and `18 21` SysEx gets the unit's own device ID patched in. So notes, CCs and every message in these files work over SCSI |
 | S6 | `F200`, `F204` | 0xB158E, 0xB1A04 | E-mu extensions (not decoded) |
-| S7 | **`F202`** | 0xB16B8 | E-mu SysEx over SCSI **with the replies returned over SCSI** (explicit cases for Identity and the panel's `51`, `60`, `62`) |
+| S7 | **`F202`** | 0xB16B8 | E-mu SysEx over SCSI **with the replies returned over SCSI** (explicit cases for Identity and the panel's `51`, `60`, `62`); measured 23 Dec 2026, [scsi-smdi.md](scsi-smdi.md) (E1–E7) |
 
 ### Sent on preset select: external links
 

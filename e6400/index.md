@@ -47,8 +47,9 @@
 6. **Holding Disk at power-on skips the SCSI mount and the auto-load bank** (not in the manual) [code].
 7. **SMDI over SCSI works from a SCSI2Pi board as initiator**: identify, sample headers, and sending and receiving a
    sample, byte-identical; with packets of up to 120,000 bytes, sending reached 333 KB/s and receiving 157 KB/s
-   ([scsi-smdi.md](scsi-smdi.md)) [measured 22 Dec 2026]. SMDI message `0200` carries raw MIDI and `F202`
-   carries E-mu SysEx with replies, so everything here should also work from a SCSI initiator [code; untried].
+   ([scsi-smdi.md](scsi-smdi.md)) [measured 22 Dec 2026]. **The remote front panel works over SCSI too**, through
+   SMDI message `F202`: keys, screen reads (raw, 0.2 s each) and drawing, with no MIDI cable
+   ([scsi-smdi.md](scsi-smdi.md)) [measured 23 Dec 2026]. Message `0200` carries raw MIDI [code; untried].
 8. **Sample data is big-endian on floppies and little-endian on SCSI disks**: the bank code is byte-order blind and
    only the floppy transfer leaves words unswapped, so a bank copied unchanged between the two plays noise. Also
    from the code: a bank's `TOC1` is trusted on load, the master setup (`EMSt`/`EMS0`) is ignored by 4.62, all 24

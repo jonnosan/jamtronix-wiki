@@ -70,13 +70,27 @@ which first showed SMDI working on an E6400 [reported]. What this unit did with 
 | D12 | Speed of receiving, 120,000-byte packets | 1.76 MB in 11.2 s (**157 KB/s**); 176 KB in 3.9 s at 12,000 and 59.5 s at 512 bytes per packet; the audio read back byte-identical every time | measured 22 Dec 2026 |
 | D13 | **`s2pexec` must be given `-l 131072` (or a limit past the reply) when a reply goes to a binary `-F` file**: the file is written as long as the *formatted log text* of the reply, and that text is cut at the log limit (default 128 bytes, which is 640 characters) | without it a reply of any length arrives as 640 bytes; the bus transfer itself is complete (`s2pexec` reports all 4,110 bytes received, and a logic trace of the bus pins shows the sampler moving on to STATUS after the last byte). `-l 0`, documented as "no limit", gave an empty reply. The file also carries a junk tail after the reply: **62 bytes for every 16 bytes received, or part of 16**. With `-L debug`, `s2pexec` prints `Received N data byte(s)`, the true length: cut the file there, and compare N with the SMDI length field to catch a reply that was cut short (the tail would otherwise fill it up) | measured 22 and 23 Dec 2026 (replies of 5 to 120,014 bytes; N up to 30,014); the file length from the [SCSI2Pi source](https://github.com/uweseimet/scsi2pi/blob/scsi2pi_6_5_3/cpp/s2pexec/s2pexec_core.cpp) (`WriteData`) [code] |
 | D14 | The BlueSCSI-based editor needed a "loose phase" mode to receive from this sampler | the sampler's phase lines were not seen to misbehave here: with the stock SCSI2Pi bus code every byte of a 4,110-byte reply arrived | reported ([Mistahbrock/EMU3-Editor](https://github.com/Mistahbrock/EMU3-Editor/blob/main/docs/SMDI.md)); not reproduced on this board |
-| D15 | **After every sample transfer tried, the sampler shows "SMDI Xfer Timeout"** and waits for OK (F6) | it comes up roughly 15 to 25 s after the last message, after sends and receives alike, although the sample is complete and reads back identical. Following the last message with End Of Procedure (answered by Reject, code `00020002`), an Abort, or nothing makes no difference. A tool should not take it for a failure, but it does cover the page a remote-panel script expects | measured 23 Dec 2026 |
+| D15 | **"SMDI Xfer Timeout" on the sampler's screen** means a transfer was left open for 20 s | a Sample Header, or a Header Request for a sample that **exists**, opens a transfer; every message that leaves it open restarts a 20,000 ms timer, and when that runs out the sampler aborts the transfer and shows the box until OK (F6). So a tool that checks its work with a Header Request after a good transfer gets the box although the sample is complete. **Send an Abort `01050000` after the last Header Request**: no box. A finished send or receive, and a Header Request for a missing sample, close by themselves | code (state table at 0xF025A2, timer 0xAFC1E, box 0xAFBC8; the text is in 4.10a too); measured 23 Dec 2026 (six cases) |
+
+## The remote panel over SMDI
+
+SMDI message `F2020000` carries one E-mu SysEx message (F0 to F7, up to 512 bytes), so the
+[remote front panel](midi-undocumented.md) works over SCSI with no MIDI cable:
+
+| ID | Sent in `F2020000` | Answer | Tag |
+|---|---|---|---|
+| E1 | Identity request | `F2030000` with the usual SysEx reply | measured 23 Dec 2026 |
+| E2 | Screen dump `51` | `F2030000` with the screen as **1,920 raw bytes**: 240×64, 30 bytes a row, MSB first, 1 = dark, no SysEx framing or 7-bit packing. No panel session is needed. The picture was identical to a read over MIDI | code; measured 23 Dec 2026 |
+| E3 | Read LEDs `60`, read level `62` | `F2030000` with the SysEx reply | measured 23 Dec 2026 |
+| E4 | Anything else | fed into the MIDI input as if from a port and acknowledged by an empty `F2020001`; a reply, if there is one, does not come back in the acknowledgement | code; measured 23 Dec 2026 |
+| E5 | Through E4: open and close a session, keys `40`, message box `7F 0B` and `7F 0C` | work as over MIDI. End the message box text with a `00`, or stray characters follow it | measured 23 Dec 2026 |
+| E6 | Through E4: drawing `30` | a filled and an outlined rectangle, a text and a 32×32 bitmap appeared on the live screen | measured 23 Dec 2026 |
+| E7 | Speed, one `s2pexec` process per SCSI command | 0.22 s a screen, 0.17 s for a key press or release, nearly all of it process start-up. A page that is still being redrawn reads back part-drawn or blank | measured 23 Dec 2026 |
 
 ## Open questions
 
 | ID | Question |
 |---|---|
 | Q1 | Does the BlueSCSI-based editor's "loose phase" problem (D14) occur with other hosts or other EOS versions, or only with that host's bus code? |
-| Q2 | Raw MIDI in SMDI message `0200` and E-mu SysEx in `F202` ([midi-undocumented.md](midi-undocumented.md)) have not been tried from the board |
+| Q2 | Raw MIDI in SMDI message `0200`, and collecting queued editor replies with `F204` ([midi-undocumented.md](midi-undocumented.md)), have not been tried from the board |
 | Q3 | The larger send packets (D5) were tried on mono samples of 22 KB to 1.76 MB; stereo and 24-bit were not tried |
-| Q4 | Is there a message that ends a transfer without the timeout box (D15)? |
