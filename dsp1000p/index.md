@@ -5,8 +5,8 @@
 | I1 | Maker | Behringer (Music Tribe) |
 | I2 | Model(s) covered | the DSP1000P Virtualizer Pro (dual-engine multi-effects, 1998). Its sibling the DSP2024P shares the data-line scramble and the 8051 + DSP design |
 | I3 | Firmware studied | the program EPROM labelled **REV 1.0a** (the only build seen), read in full. All addresses in this folder are for that build |
-| I4 | Units examined | one unit, over MIDI and audio (19–22 Dec 2026), running our [firmware 2.0](firmware-2.0.md), which handles the stock messages unchanged, and then test firmware of our own for the panel and the DSP. Findings tagged **measured** were confirmed on it; the rest are read from the firmware. The program EPROM was dumped off the chip and read off line (18 Dec 2026) |
-| I5 | Findings as of | 22 December 2026 |
+| I4 | Units examined | one unit, over MIDI and audio (19–23 Dec 2026), running our [firmware 2.0](firmware-2.0.md), which handles the stock messages unchanged, and then test firmware of our own for the panel and the DSP. Findings tagged **measured** were confirmed on it; the rest are read from the firmware. The program EPROM was dumped off the chip and read off line (18 Dec 2026) |
+| I5 | Findings as of | 23 December 2026 |
 
 ## Status
 
@@ -19,6 +19,7 @@
 | S5 | File and filesystem formats | the 1 KB serial EEPROM holds all 100 presets and the settings; that is what the dump transmits | [file-formats.md](file-formats.md) |
 | S6 | Menu map | the whole front panel from the code and the manual; stock firmware exposes no panel command, so **no script can drive a stock unit**; on 2.0 the monitor reads the display and presses keys | [menu-map.md](menu-map.md) |
 | S7 | Custom firmware | **2.0**: tempo sync of every delay and LFO to MIDI clock, freeze, tap tempo, half / double time, a SysEx monitor (memory, EEPROM and DSP read/write, a remote panel) and a meter stream; source and a patcher for your own chip; tested on a unit | [firmware-2.0.md](firmware-2.0.md) |
+| S8 | Custom firmware, from scratch | **3.03** turns the unit into a bassline synth and drum machine; nothing of the original firmware is left. In a repository of its own | [virtualizer-303](https://github.com/jonnosan/virtualizer-303) |
 
 ## Main findings
 
@@ -69,6 +70,12 @@
    rate, freeze on CC 64, tempo by CC 31 and by tapping, half / double time, a SysEx monitor and a meter stream,
    in that free space and in zero words the DSP-program loaders can make instead of read. Burned and tested on a
    unit [measured 19 Dec 2026].
+12. **The hardware runs firmware written from scratch**: [virtualizer-303](https://github.com/jonnosan/virtualizer-303) (version 3.03) has its own
+   8051 firmware and its own programs for the TMS57002. A 303-style bass voice with a second oscillator, 606- and 808-style
+   drum kits, a step sequencer with MIDI clock, two LFOs, 8 saved setups, and room for one DSP program of your own sent over
+   MIDI. It has no effects, and saving a setup overwrites presets. The repository has the manual with the full MIDI chart, the
+   image to burn, both sources and tests; its web editor, with a demo unit that needs no hardware, is at
+   [vp303.jamtronix.com](https://vp303.jamtronix.com). Burned and tested on a unit [measured 23 Dec 2026].
 
 ## Sources
 

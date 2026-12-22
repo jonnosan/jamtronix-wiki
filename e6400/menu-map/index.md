@@ -18,7 +18,7 @@ pressed by SysEx; nothing in stock EOS stops a remote key from doing what the re
 
 | ID | Control | What it does | Remote | Tag |
 |---|---|---|---|---|
-| C1 | Preset Manage, Sample Manage, Preset Edit, Sample Edit, Master, Disk | the six modules. The key lights; the same key again leaves | codes 88, 89, 90, 91, 92, 93 | measured 17 Dec 2026 (leaving: Master only); documented |
+| C1 | Preset Manage, Sample Manage, Preset Edit, Sample Edit, Master, Disk | the six modules. The key lights; the same key again leaves | codes 88, 89, 90, 91, 92, 93 | measured 17 and 23 Dec 2026 (leaving: Master and Disk only); documented |
 | C2 | F1–F6 | the soft keys: what the bottom line of the screen says. They **change when a ▲ key is pressed**. On a settings page with no labels they jump to its fields | codes 98, 100, 102, 104, 106, 108 | measured 17 Dec 2026; documented (the fields) |
 | C3 | Exit | back one level, or out of a dialog without acting. On the main screen it does nothing | `F0 18 7F 00 00 40 5E 00 01 F7 F0 18 7F 00 00 40 5E 00 00 F7` | measured 17 Dec 2026; documented |
 | C4 | Enter | in the disk browser one level down; confirms a typed number; held while turning the wheel: fine steps on waveform pages | `F0 18 7F 00 00 40 6D 00 01 F7 F0 18 7F 00 00 40 6D 00 00 F7` | documented |

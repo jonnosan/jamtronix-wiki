@@ -3,7 +3,7 @@
 What an E-mu E6400 does when its SCSI port is connected to a [SCSI2Pi](https://github.com/uweseimet/scsi2pi) /
 [PiSCSI](https://github.com/PiSCSI/piscsi) board (a Raspberry Pi with a SCSI interface board), both as a **target**
 (the board serves a hard disk and a CD-ROM to the sampler) and as an **initiator** (the board talks SMDI to the
-sampler). Everything marked *measured* was done on one unit on 22 Dec 2026. Provenance tags are explained in the
+sampler). Everything marked *measured* was done on one unit on 22 and 23 Dec 2026. Provenance tags are explained in the
 [top-level README](../README.md#provenance).
 
 | ID | Item | Value |
@@ -11,7 +11,7 @@ sampler). Everything marked *measured* was done on one unit on 22 Dec 2026. Prov
 | I1 | Unit | one E6400 Classic running our [EOS 4.63](eos-4.63.md) (SCSI behaviour as in 4.62; only the INQUIRY revision text differs) |
 | I2 | Board | a PiSCSI **FULLSPEC** board, version 2.7, with a Raspberry Pi Zero W |
 | I3 | Software | SCSI2Pi 6.5.3 (Raspberry Pi OS Trixie, 32-bit) |
-| I4 | Findings as of | 22 Dec 2026 |
+| I4 | Findings as of | 23 Dec 2026 |
 
 ## Setup that worked
 
@@ -23,6 +23,8 @@ sampler). Everything marked *measured* was done on one unit on 22 Dec 2026. Prov
 | A4 | The E6400's SCSI cable did **not** power the board | the Pi stayed dark; the board's own USB power port worked | measured 22 Dec 2026 |
 | A5 | E6400 setting: **Avoid Host on ID** = the initiator's ID (7); the E6400 itself stayed on ID 6 | | measured 22 Dec 2026 |
 | A6 | After connecting, **Disk → Utils → Mount** lists the board's disk and CD-ROM as `Scsi2pi` drives (D1, D2) | the first Mount attempts found nothing; after the cable was reseated and the board restarted it found both (which of the two fixed it was not separated) | measured 22 Dec 2026 |
+| A7 | Mount takes about 9 s with these two devices | the sampler selects IDs 0 to 5 in turn within about 1.5 s, goes back to the devices that answered, and lists the drives once the bus is quiet; it can be slow to answer over MIDI meanwhile | measured 23 Dec 2026 (bus lines logged on the board) |
+| A8 | Mounting from a script over the [remote panel](midi-undocumented.md): read the screen before pressing keys | the Disk key is a toggle, so Disk, F1, F1 sent blind reaches Mount only when another page is showing; from the Disk page it leaves it. F1 is a Utils menu on many other pages too, so look for the DISK banner at the left edge as well | measured 23 Dec 2026 |
 
 ## Disk and CD-ROM (the board as target)
 
@@ -41,6 +43,7 @@ sampler). Everything marked *measured* was done on one unit on 22 Dec 2026. Prov
 | C1 | INQUIRY to ID 6 | vendor `E-mu`, product `Emulator IV`, revision `4.63` | measured 22 Dec 2026 |
 | C2 | TEST UNIT READY | reported as an error by `s2pexec` | measured 22 Dec 2026 |
 | C3 | The target daemon and `s2pexec` can't run on the board at the same time | `s2pexec` refuses to start while the daemon is up | measured 22 Dec 2026 |
+| C5 | A daemon started while `s2pexec` is using the bus ends with an error | after 0.1 to 3.4 s, although `systemctl start s2p` reports success; systemd then starts it again. `s2pctl -l` tells the truth: it lists the attached drives once they are served (about 0.3 s after a good start) and fails while the daemon is down | measured 23 Dec 2026 |
 | C4 | `s2pexec`'s interactive mode (one process, many commands) did the first command and timed out on every later one | one process per command works | measured 22 Dec 2026 |
 
 ## SMDI over SCSI
@@ -65,8 +68,9 @@ which first showed SMDI working on an E6400 [reported]. What this unit did with 
 | D10 | Header of an existing sample | Sample Header `01210000` with the layout of D3; the name and rate read back correctly | measured 22 Dec 2026 |
 | D11 | Receive a sample | Begin Transfer, then Send Next `01030000` (packet number) answered by Data Packets | works, and the audio read back **byte-identical** to what was sent | measured 22 Dec 2026 |
 | D12 | Speed of receiving, 120,000-byte packets | 1.76 MB in 11.2 s (**157 KB/s**); 176 KB in 3.9 s at 12,000 and 59.5 s at 512 bytes per packet; the audio read back byte-identical every time | measured 22 Dec 2026 |
-| D13 | **`s2pexec` must be given `-l 131072` (or a limit past the reply) when a reply goes to a binary `-F` file**: the file is written as long as the *formatted log text* of the reply, and that text is cut at the log limit (default 128 bytes, which is 640 characters) | without it a reply of any length arrives as 640 bytes; the bus transfer itself is complete (`s2pexec` reports all 4,110 bytes received, and a logic trace of the bus pins shows the sampler moving on to STATUS after the last byte). `-l 0`, documented as "no limit", gave an empty reply. The file also carries a junk tail after the reply, so use the SMDI length field | measured 22 Dec 2026; the file length from the [SCSI2Pi source](https://github.com/uweseimet/scsi2pi/blob/scsi2pi_6_5_3/cpp/s2pexec/s2pexec_core.cpp) (`WriteData`) [code] |
+| D13 | **`s2pexec` must be given `-l 131072` (or a limit past the reply) when a reply goes to a binary `-F` file**: the file is written as long as the *formatted log text* of the reply, and that text is cut at the log limit (default 128 bytes, which is 640 characters) | without it a reply of any length arrives as 640 bytes; the bus transfer itself is complete (`s2pexec` reports all 4,110 bytes received, and a logic trace of the bus pins shows the sampler moving on to STATUS after the last byte). `-l 0`, documented as "no limit", gave an empty reply. The file also carries a junk tail after the reply: **62 bytes for every 16 bytes received, or part of 16**. With `-L debug`, `s2pexec` prints `Received N data byte(s)`, the true length: cut the file there, and compare N with the SMDI length field to catch a reply that was cut short (the tail would otherwise fill it up) | measured 22 and 23 Dec 2026 (replies of 5 to 120,014 bytes; N up to 30,014); the file length from the [SCSI2Pi source](https://github.com/uweseimet/scsi2pi/blob/scsi2pi_6_5_3/cpp/s2pexec/s2pexec_core.cpp) (`WriteData`) [code] |
 | D14 | The BlueSCSI-based editor needed a "loose phase" mode to receive from this sampler | the sampler's phase lines were not seen to misbehave here: with the stock SCSI2Pi bus code every byte of a 4,110-byte reply arrived | reported ([Mistahbrock/EMU3-Editor](https://github.com/Mistahbrock/EMU3-Editor/blob/main/docs/SMDI.md)); not reproduced on this board |
+| D15 | **After every sample transfer tried, the sampler shows "SMDI Xfer Timeout"** and waits for OK (F6) | it comes up roughly 15 to 25 s after the last message, after sends and receives alike, although the sample is complete and reads back identical. Following the last message with End Of Procedure (answered by Reject, code `00020002`), an Abort, or nothing makes no difference. A tool should not take it for a failure, but it does cover the page a remote-panel script expects | measured 23 Dec 2026 |
 
 ## Open questions
 
@@ -75,3 +79,4 @@ which first showed SMDI working on an E6400 [reported]. What this unit did with 
 | Q1 | Does the BlueSCSI-based editor's "loose phase" problem (D14) occur with other hosts or other EOS versions, or only with that host's bus code? |
 | Q2 | Raw MIDI in SMDI message `0200` and E-mu SysEx in `F202` ([midi-undocumented.md](midi-undocumented.md)) have not been tried from the board |
 | Q3 | The larger send packets (D5) were tried on mono samples of 22 KB to 1.76 MB; stereo and 24-bit were not tried |
+| Q4 | Is there a message that ends a transfer without the timeout box (D15)? |
