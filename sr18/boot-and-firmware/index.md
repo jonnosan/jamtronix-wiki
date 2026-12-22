@@ -127,6 +127,7 @@ never replies to any of these three commands — and the display's packet count 
 | U3 | Safety | the running application ignores command `03`, so only the boot loader can take update blocks | code |
 | U4 | **Risk** | owners on three separate forums (among them [talkbass.com](https://www.talkbass.com/threads/alesis-sr-18-firmware-update-1-02-problem.973524/), [homerecording.com](https://homerecording.com/bbs/threads/sr-18-firmware-update-unit-is-dead.360106/)) report units left stuck or dead after this update, including one who sent it as a rescue to a blank-screen unit, saw every expected message, and stayed bricked | reported |
 | U5 | **Reflash from running mode** | the stock application has no update path, but an **unofficial build with a SysEx monitor can reprogram the application flash over MIDI from normal running mode, and reboot itself** by the watchdog — proven on a unit, writing the app region only ([firmware-v2.07.md](firmware-v2.07.md)) | measured 18 Dec 2026 |
+| U6 | **Akai XR20** | **no XR20-specific update file was ever released**: the only image is the SR18's `ld32-app-1.02.syx`, and since the XR20 is the same board running the same image, that file is also an XR20's update. An XR20 owner reports the same power-on key combos as the SR18 — hold REC → download, hold the version key → version number ([mpc-forums](https://www.mpc-forums.com/viewtopic.php?p=1196324)) | reported ([mpc-forums](https://www.mpc-forums.com/viewtopic.php?p=1196324)) |
 
 ## The flash and the boot loader (read off the unit)
 
@@ -227,7 +228,7 @@ and firmware builds.
 | ID | Question |
 |---|---|
 | Q1 | The factory **sample ROM** (the other NOR banks, D2) is read out and its layout decoded, and the **write path is proven** — a 128 KB sound-ROM sector was erased, reprogrammed over MIDI and verified against the unit's own contents ([sound-rom.md](sound-rom.md), "Writing a sample"). Open is installing a **different** sample ≤ its slot and confirming it plays correctly |
-| Q3 | Whether the XR20's release is the same image (no second image is known to exist) |
+| Q3 | Whether the XR20's release is the same image (no second image is known to exist). An XR20 owner reports the same power-on combos and a version of V1.02 ([mpc-forums](https://www.mpc-forums.com/viewtopic.php?p=1196324)), but that version is extrapolated from the SR18, not read off an XR20; a reading taken off an XR20's own version page would settle it |
 | Q4 | Whether a pattern, song or kit built off line restores and plays as built; the layouts are proven only on files the unit wrote |
 | Q5 | The range of bass notes the pattern player accepts: the firmware checks a bass note plus transpose against bounds not yet read |
 | Q6 | Which serial-flash size a unit has (1 MB inferred, [hardware.md](hardware.md)); the MEM FREE page after a restore of known size would tell |
