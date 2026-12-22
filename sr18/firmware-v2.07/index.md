@@ -21,9 +21,8 @@ without a new flash for every experiment.
 Like our [EOS 4.63](../e6400/eos-4.63.md) for the E-mu E6400 and [PyraOS 4.03-M1](pyraos-4.03-m1.md) for the
 Squarp Pyramid, V2.07 is distributed as a **patch you apply to your own stock image, never as an image**: the
 [patcher](#the-patcher) below holds only our added bytes, the addresses they go to, and SHA-256 hashes, and it
-needs your own copy of Alesis' stock `ld32-app-1.02.syx`. The approach of shipping a patch for owners to apply
-themselves follows [rfidmusic/EOS-4.71-beta](https://github.com/rfidmusic/EOS-4.71-beta), an unofficial EOS for
-the E-mu Ultra samplers. A ready host CLI that talks to the monitor is [jonnosan/jtx-remote](https://github.com/jonnosan/jtx-remote)'s
+needs your own copy of Alesis' stock `ld32-app-1.02.syx`.
+A ready host CLI that talks to the monitor is [jonnosan/jtx-remote](https://github.com/jonnosan/jtx-remote)'s
 `sr18` plugin: ping/peek/poke/call and the channel-set, building and sending this firmware from your stock file,
 copying the sound ROM, writing samples and user data, and the remote panel. The patcher below is the
 self-contained reference.

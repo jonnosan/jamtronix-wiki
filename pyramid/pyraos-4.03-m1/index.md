@@ -18,8 +18,7 @@ image. **No Squarp code is published here**: the script holds only our bytes, th
 SHA-256 hashes.
 
 Like our [EOS 4.63](../e6400/eos-4.63.md) patch for the E-mu E6400, this is distributed as a delta you apply to
-your own stock image, never as an image. The approach of shipping a patch for owners to apply themselves follows
-[rfidmusic/EOS-4.71-beta](https://github.com/rfidmusic/EOS-4.71-beta), an unofficial EOS for the E-mu Ultra models.
+your own stock image, never as an image.
 
 A ready host CLI that builds and flashes this patch and then drives the unit (press keys, read the screen, peek
 memory) is [jonnosan/jtx-remote](https://github.com/jonnosan/jtx-remote) — its `pyramid` plugin. The patcher below

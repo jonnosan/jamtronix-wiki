@@ -25,8 +25,7 @@ Like our [EOS 4.63](../e6400/eos-4.63.md) for the E-mu E6400, [PyraOS 4.03-M1](.
 the Squarp Pyramid and [V2.07](../sr18/firmware-v2.07.md) for the Alesis SR-18, 2.0 is distributed as a **patch
 you apply to a read of your own chip, never as an image**: the [patcher](#the-patcher) holds only our added bytes
 and the addresses they go to, refuses anything that isn't REV 1.0a, and checks its own result against a SHA-256.
-The approach follows [rfidmusic/EOS-4.71-beta](https://github.com/rfidmusic/EOS-4.71-beta), an unofficial EOS
-shipped as a patch for owners to apply. A host CLI that talks to the monitor, and builds the image, is
+A host CLI that talks to the monitor, and builds the image, is
 [jonnosan/jtx-remote](https://github.com/jonnosan/jtx-remote)'s `dsp1000p` plugin.
 
 ## Status

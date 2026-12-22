@@ -14,10 +14,6 @@ This page describes the additions, lists the source of the added code, and gives
 copy of the 4.62 OS floppy image into a 4.63 installer floppy. No E-mu code is published here: the script holds only
 our bytes, the addresses they go to, and SHA-256 hashes.
 
-The approach of distributing a patch for owners to apply to their own image follows
-[rfidmusic/EOS-4.71-beta](https://github.com/rfidmusic/EOS-4.71-beta), an unofficial EOS 4.71 for the Ultra models
-(a different CPU, not compatible with this one).
-
 ## Status
 
 | ID | Item | Result | Tag |
