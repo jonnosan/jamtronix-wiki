@@ -31,10 +31,15 @@ which waits for the transmit-ready bit (`0xA4000158 & 0x20`) and writes each byt
 | U4 | Song Position Pointer `0xF2 lsb msb` | before a Continue, and on locate | `FUN_8c420c2e`; the position is a bar:beat:tick → MIDI-clock count over the tempo map (`FUN_8c412754`) | code |
 | U5 | MTC quarter-frame `0xF1` ×8 | running timecode while playing; the frame-rate bits ride in the last frame | `FUN_8c420818` | code |
 | U6 | MTC Full Message `F0 7F 7F 01 01 <hr> <mn> <sc> <fr> F7` | on locate (a jump to a new position) | `FUN_8c420d10` | code |
-| U7 | MIDI Machine Control `F0 7F 7F 06 <cmd> F7` | transport commands as MMC | `FUN_8c42074c` | code |
+| U7 | MIDI Machine Control `F0 7F 7F 06 <cmd> F7` | the builder takes the command byte as its argument and is called from exactly two sites, so the only MMC commands emitted are **STOP (`01`)** and **PLAY (`02`)** | `FUN_8c42074c` | code |
 
 U6 and U7 are **Universal Real-Time SysEx** (`F0 7F 7F …`): sub-ID `01` is MTC (`01` = Full Message, the hours byte
-carrying the frame-rate bits), sub-ID `06` is MIDI Machine Control.
+carrying the frame-rate bits), sub-ID `06` is MIDI Machine Control. The MR-8 is the transport master, so it sends
+only MMC STOP and PLAY — it never emits a locate, record or other MMC command.
+
+The **MTC frame rate** (the `MTC FrameRate` setup item) selects among the four standard rates (24 / 25 / 29.97-drop /
+30 fps). The chosen rate's bits are held in a table indexed by the setting and OR'd into the hours byte of the last
+quarter-frame and of the Full Message, in the standard MTC positions (bits 5–6).
 
 ## How it was found
 

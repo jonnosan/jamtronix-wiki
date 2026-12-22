@@ -144,7 +144,7 @@ replacement firmware:
 | Q3 | the delay memory needs **about 14 instruction slots** between a `wre` and a `rde`, and between the `rde` and the `srbd`; with 2–4, the read returns all ones. Other instructions can run in those slots. Stock's boot test waits 14 | measured 21 Dec 2026 |
 | Q4 | the delay memory keeps 16 bits of a word, and read addresses up to 234,375 samples (5 s) work | measured 21 Dec 2026 |
 | Q5 | a 32-bit coefficient-memory `add` wraps in the overflow mode stock sets at the start of a program | measured 21 Dec 2026 |
-| Q6 | a parameter write (`0xEA`) is stored **when the running program reads that address**. Written to an address the program never reads, it is lost, and it does not hold up the writes after it | measured 22 Dec 2026 |
+| Q6 | a parameter write (`0xEA`) is stored **when the running program reads that address**. A write to an address the program never reads stays stuck, and **the next write is stored with its data, wholly or in part**. So write only addresses that the running program reads, or read the address back over the host port after such a write: that clears it (60 of 60 following writes right) | measured 22 Dec 2026 |
 | Q7 | for programs built from saturating stores, multiply-accumulates over the rotating data memory, `lirk`, `abs`, `smhc` and `sfmo` shifts, MAME's instruction semantics give the chip's output: average level within 1 dB and the same spectrum | measured 22 Dec 2026 |
 | Q8 | with the rear switch at +4 dBu, an input reads about 5.3 dB above the same unit's output: a full-scale output clips the input | measured 21 Dec 2026 |
 

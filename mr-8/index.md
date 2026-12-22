@@ -27,6 +27,8 @@
 - **A factory test mode is in the image but unreachable.** `KEY PCB TEST` (LED test, key-matrix scan, `OK`/`NG`), a `Test Mode 1` screen and a `Service` item are all present, but the test loop is orphaned in v1.21 — nothing in the image creates or branches to it (code; inferred). See [boot-and-firmware.md](boot-and-firmware.md).
 - **The image relocates itself.** Stored in flash at `0x80000000`, it is copied to SDRAM and runs at `0x8C400000` under a small multitasking kernel; every internal pointer is a `0x8C4xxxxx` address (code).
 - **Owner-updatable from the card.** v1.21 installs from a CompactFlash card (`mr08_mv*`, confirmed with RECORD + YES), writing flash (code).
+- **The MR-8mkII and MR-8HD are a different platform** — their shared v1.05 update is an **ARM** image, not SuperH, with the same feature surface (code). See [boot-and-firmware.md](boot-and-firmware.md#related-models).
+- **Custom-firmware feasibility:** the most useful thing a custom build could add is **MIDI Clock out** (which the stock unit never sends), using machinery already in the image; a remote panel or sync-slave would need a MIDI-input hardware change (inferred). See [boot-and-firmware.md](boot-and-firmware.md#custom-firmware-feasibility-only).
 
 ## Sources
 
