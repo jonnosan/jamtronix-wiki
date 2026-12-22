@@ -20,4 +20,4 @@ MR-8 — `Midi Sync Out` (Off / On / MTC), `MTC Frame Rate`, `Bar Offset` — pl
 
 | ID | Difference | Tag |
 |---|---|---|
-| X1 | The transmit surface was not fully traced on this image (the app is largely Thumb and a Thumb-aware re-analysis is pending). What **is** confirmed, and the strong inference that it mirrors the original MR-8, is in [undocumented MIDI](midi-undocumented.md) | code |
+| X1 | The transmit surface is fully traced and mirrors the original MR-8 — transport, Song Position Pointer, MTC quarter-frame, 24-PPQN MIDI clock, an MTC Full Message and a MIDI Machine Control builder. `Midi Sync Out = On` is a MIDI-clock master; `= MTC` an MTC master. Details and firmware addresses in [undocumented MIDI](midi-undocumented.md) | code |

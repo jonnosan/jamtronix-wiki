@@ -7,9 +7,12 @@ this is all outbound: there is no received-message surface to document.
 
 The MR-8's MIDI OUT is a sync-master port, and it does more than the retail "MTC / MIDI clock sync" line says:
 
-- It transmits **transport** (Start, Continue, Stop), **Song Position Pointer**, **MTC quarter-frame**, and two
-  **Universal Real-Time SysEx** messages — **MIDI Machine Control** and an **MTC Full Message**.
-- It sends **no MIDI clock (`0xF8`)** — the sync is by timecode and song position, not 24-PPQN clock.
+- It transmits **transport** (Start, Continue, Stop), **Song Position Pointer**, **MTC quarter-frame**,
+  **24-PPQN MIDI clock (`0xF8`)**, and two **Universal Real-Time SysEx** messages — **MIDI Machine Control** and an
+  **MTC Full Message**.
+- The `Midi Sync Out` setting (Off / On / MTC) picks the mode: **On** makes the MR-8 a 24-PPQN **MIDI-clock master**
+  (clock + transport + Song Position Pointer); **MTC** makes it an MTC master (quarter-frame + Full Message). So the
+  maker's "MTC / MIDI clock sync out" line is accurate.
 - There is **no proprietary Fostex SysEx**: the only two SysEx builders in the image are the two Universal
   Real-Time ones below.
 
@@ -29,7 +32,8 @@ which waits for the transmit-ready bit (`0xA4000158 & 0x20`) and writes each byt
 | U2 | Continue `0xFB` | play started from a locate point (after an SPP) | `FUN_8c4206e8` | code |
 | U3 | Stop `0xFC` | transport stopped | `FUN_8c4206e8`, via the stop handlers (e.g. `FUN_8c40d80c`) | code |
 | U4 | Song Position Pointer `0xF2 lsb msb` | before a Continue, and on locate | `FUN_8c420c2e`; the position is a bar:beat:tick → MIDI-clock count over the tempo map (`FUN_8c412754`) | code |
-| U5 | MTC quarter-frame `0xF1` ×8 | running timecode while playing; the frame-rate bits ride in the last frame | `FUN_8c420818` | code |
+| U5 | MTC quarter-frame `0xF1` ×8 | running timecode while playing (MTC mode); the frame-rate bits ride in the last frame | `FUN_8c420818` | code |
+| U5b | MIDI Clock `0xF8` | 24 PPQN while playing, when `Midi Sync Out = On` (clock mode) | `FUN_8c420b9a`, called from the sync tick `FUN_8c41345c`; it writes `0xF8` straight to the transmit data register (`0xA4000156`) rather than through the send primitive | code |
 | U6 | MTC Full Message `F0 7F 7F 01 01 <hr> <mn> <sc> <fr> F7` | on locate (a jump to a new position) | `FUN_8c420d10` | code |
 | U7 | MIDI Machine Control `F0 7F 7F 06 <cmd> F7` | the builder takes the command byte as its argument and is called from exactly two sites, so the only MMC commands emitted are **STOP (`01`)** and **PLAY (`02`)** | `FUN_8c42074c` | code |
 
@@ -47,9 +51,11 @@ Read from the v1.21 image in Ghidra 12.2 (SuperH, little-endian), with the image
 `0x8C400000` so that the internal pointers resolve. The serial transmit primitive and the sender pointer table were
 followed to every caller:
 
-- The single real-time byte sender (`FUN_8c4206e8`) is only ever called with `0xFA`, `0xFB` or `0xFC` across the whole
-  image, so `0xF8` MIDI clock is never produced. `FUN_8c4205de` is the tempo divider that schedules the MTC rate, not
-  a clock emitter.
+- The transmit surface was enumerated from both the send primitive's callers *and* the transmit data register: the
+  sync tick `FUN_8c41345c` has two branches — a clock branch (`FUN_8c420b9a`, which writes `0xF8` directly to the
+  data register) and an MTC branch (`FUN_8c420818`) — so the clock and the MTC quarter-frame are alternatives chosen
+  by the `Midi Sync Out` setting. Enumerating senders only through the shared send helper would miss the clock
+  branch, which writes the register itself.
 - The only two functions that build a SysEx frame feeding the serial port are `FUN_8c420d10` (MTC Full) and
   `FUN_8c42074c` (MMC); there is no manufacturer SysEx.
 - No MIDI-receive state machine exists (consistent with the hardware having no MIDI IN): the byte-compare sites that

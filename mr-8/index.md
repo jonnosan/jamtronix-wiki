@@ -22,13 +22,13 @@
 ## Main findings
 
 - **MIDI is out only.** There is one 5-pin DIN MIDI OUT and no MIDI IN; no inbound USB command surface was found either. Nothing can drive the MR-8 remotely (code).
-- **It transmits more than the maker states.** Beyond the retail "MTC / MIDI clock sync" line, the firmware sends transport (Start, Continue, Stop), Song Position Pointer, MTC quarter-frame, and **two Universal Real-Time SysEx messages** — MIDI Machine Control and an MTC Full Message. There is no proprietary Fostex SysEx (code).
-- **It sends no MIDI clock.** Despite the "MIDI clock" wording in the spec, `0xF8` is never transmitted; a slave is synced by timecode, transport and song position instead (code).
+- **It transmits more than the maker states.** The firmware sends transport (Start, Continue, Stop), Song Position Pointer, MTC quarter-frame, 24-PPQN MIDI clock, and **two Universal Real-Time SysEx messages** — MIDI Machine Control and an MTC Full Message. There is no proprietary Fostex SysEx (code).
+- **The `Midi Sync Out` setting picks the mode.** `On` makes it a 24-PPQN **MIDI-clock master** (clock + transport + song position); `MTC` makes it an **MTC master** (quarter-frame + Full Message). The maker's "MTC / MIDI clock sync out" line is accurate (code).
 - **A factory test mode is in the image but unreachable.** `KEY PCB TEST` (LED test, key-matrix scan, `OK`/`NG`), a `Test Mode 1` screen and a `Service` item are all present, but the test loop is orphaned in v1.21 — nothing in the image creates or branches to it (code; inferred). See [boot-and-firmware.md](boot-and-firmware.md).
 - **The image relocates itself.** Stored in flash at `0x80000000`, it is copied to SDRAM and runs at `0x8C400000` under a small multitasking kernel; every internal pointer is a `0x8C4xxxxx` address (code).
 - **Owner-updatable from the card.** v1.21 installs from a CompactFlash card (`mr08_mv*`, confirmed with RECORD + YES), writing flash (code).
 - **The MR-8mkII and MR-8HD are a different platform** — their shared v1.05 update is an **ARM** image, not SuperH, with the same feature surface (code). See [boot-and-firmware.md](boot-and-firmware.md#related-models).
-- **Custom-firmware feasibility:** the most useful thing a custom build could add is **MIDI Clock out** (which the stock unit never sends), using machinery already in the image; a remote panel or sync-slave would need a MIDI-input hardware change (inferred). See [boot-and-firmware.md](boot-and-firmware.md#custom-firmware-feasibility-only).
+- **Custom-firmware feasibility:** with MIDI clock already in the stock firmware, the remaining ideas a custom build could add are re-enabling the unreachable factory test mode (software only) and, with a MIDI-input hardware change, a remote panel or sync-slave (inferred). See [boot-and-firmware.md](boot-and-firmware.md#custom-firmware-feasibility-only).
 
 ## Sources
 

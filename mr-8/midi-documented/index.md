@@ -23,6 +23,6 @@ MIDI sync; it never follows an external clock or timecode.
 
 | ID | Difference | Tag |
 |---|---|---|
-| X1 | Despite the "MIDI clock" wording, the firmware sends **no MIDI clock (`0xF8`)** at all. It syncs a slave by MTC, transport (Start/Continue/Stop) and Song Position Pointer. What it actually transmits, with the firmware addresses, is in [undocumented MIDI](midi-undocumented.md) | code |
+| X1 | The "MTC / MIDI clock" wording is accurate: `Midi Sync Out = On` sends 24-PPQN **MIDI clock** (with transport and Song Position Pointer), and `= MTC` sends **MTC** (quarter-frame and Full Message). The document doesn't spell out that the On mode also sends transport and SPP, that the MTC mode also sends an MTC Full Message and MMC, or the message details — all in [undocumented MIDI](midi-undocumented.md) | code |
 | X2 | There is **no MIDI IN**. The MR-8 receives nothing over MIDI, so none of the usual remote controls (program change, notes, clock) reach it | code |
 | X3 | The sync is richer than "MTC": the MR-8 also transmits MIDI Machine Control and an MTC Full Message as [Universal Real-Time SysEx](midi-undocumented.md), which the spec does not mention | code |

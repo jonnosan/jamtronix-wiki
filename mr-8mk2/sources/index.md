@@ -19,8 +19,8 @@ Images are never kept in this repo; the sizes and hashes let you check your own 
 
 ## Tools
 
-- Ghidra 12.2, processor `ARM:LE:32:v5t`, image based at `0x60000000`. (The app is largely Thumb; a Thumb-aware
-  re-analysis is pending — see [undocumented MIDI](midi-undocumented.md).)
+- Ghidra 12.2, processor `ARM:LE:32:v5t`, image based at `0x60000000`. The application is largely Thumb, so it was
+  disassembled with the Aggressive Instruction Finder and seeded Thumb entry points.
 
 ## Prior art
 

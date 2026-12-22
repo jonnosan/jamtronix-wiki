@@ -6,14 +6,14 @@
 | I2 | Model(s) covered | MR-8mkII (CompactFlash) and MR-8HD (hard disk) — one firmware serves both |
 | I3 | Firmware studied | v1.05 (`MR8MV105.MOT`, build `07/11/01 V1.05`, 1 Nov 2007). Addresses are for the image as loaded/run at `0x60000000` |
 | I4 | Units examined | none — a firmware-only read of the public update image |
-| I5 | Findings as of | 22 Dec 2026 (first/second pass; parts not yet traced, see below) |
+| I5 | Findings as of | 22 Dec 2026 (firmware read; the MIDI surface is traced, the service-mode entry is not — see below) |
 
 ## Status
 
 | ID | Part | Status | File |
 |---|---|---|---|
 | S1 | Documented MIDI | partial: no maker chart; a sync-master port, as on the original MR-8 | [midi-documented.md](midi-documented.md) |
-| S2 | Undocumented MIDI | partial: the MMC builder is confirmed; the full transmit set is not yet traced | [midi-undocumented.md](midi-undocumented.md) |
+| S2 | Undocumented MIDI | the full transmit set, traced: transport, SPP, MTC, MIDI clock, MTC Full, MMC builder | [midi-undocumented.md](midi-undocumented.md) |
 | S3 | Hardware and memory map | ARM core, MMU map and I/O read from the image; exact chips need the board | [hardware.md](hardware.md) |
 | S4 | Boot and firmware update | boot, MMU, the `DEBUGMODE` config enable and the card update path | [boot-and-firmware.md](boot-and-firmware.md) |
 | S5 | File and filesystem formats | CompactFlash / ATA disk; tagged project files (not decoded) | [file-formats.md](file-formats.md) |
@@ -26,7 +26,7 @@
 - **An undocumented `DEBUGMODE` enable** read from a config file on the card: a boot routine reads a `DEBUGMODE` key and sets a debug flag when its value is ≥ 1 (code).
 - **A full service/test suite** — Fader Test, LED Test, Display Test, Key-sw test, Bus Check, a `Service Mode` / `Service(1/1)` UI and a CSV card-access test. This is new in the mkII; the original MR-8 had only a red/green-LED + key-matrix test (code). The power-on entry is not yet traced.
 - **USB Host *and* Device modes**, and an **ATA hard disk** (the HD variant), neither present on the original MR-8 (code).
-- **MIDI**: the same sync-master surface as the original MR-8 (same menu), and the MMC builder is identical. The full transmit set is **not yet traced** — a Thumb-aware re-analysis is needed (see [midi-undocumented.md](midi-undocumented.md)).
+- **MIDI**: the same sync-master surface as the original MR-8, now fully traced — transport, Song Position Pointer, MTC quarter-frame, **24-PPQN MIDI clock**, an MTC Full Message, and a MIDI Machine Control builder (byte-identical to the original's, but with no live caller on this build). `Midi Sync Out = On` is a MIDI-clock master; `= MTC` an MTC master. Out only, no receive path found (code). See [midi-undocumented.md](midi-undocumented.md).
 
 ## Sources
 

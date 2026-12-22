@@ -27,7 +27,7 @@ format (see [file-formats.md](file-formats.md)); the expanded service/test suite
 |---|---|---|
 | B1 | Boots execute-in-place from flash at `0x60000000`. The first instructions write `0xaa55` to `0x80940000` (a watchdog/unlock kick, inferred), then set up the ARM CP15 MMU and caches from a page table at physical `0x60004000` (a flat identity map; see [hardware.md](hardware.md)) and run the application | code |
 | B2 | **`DEBUGMODE` — a config-file debug enable.** A boot routine reads a `DEBUGMODE` key through the image's config/CSV token reader and sets a debug flag when its value is ≥ 1. So a setting on the card switches on a debug mode. What the flag gates is not yet traced | code |
-| B3 | **Service / test suite.** The image carries `Fader Test`, `LED Test`, `Display Test`, `Key sw test`, `Bus Check`, a `Service Mode` / `Service(1/1)` UI, and a CSV card-access test (`a:\acc_test.csv`). This is far richer than the original MR-8, which had only a red/green-LED + key-matrix test. The power-on entry is not yet traced (the test code is in the not-yet-disassembled Thumb regions) | code |
+| B3 | **Service / test suite.** The image carries `Fader Test`, `LED Test`, `Display Test`, `Key sw test`, `Bus Check`, a `Service Mode` / `Service(1/1)` UI, and a CSV card-access test (`a:\acc_test.csv`). This is far richer than the original MR-8, which had only a red/green-LED + key-matrix test. The power-on entry is not yet found (its strings sit in disassembled code with no resolved caller — likely a key-combo check or RAM dispatch) | code |
 
 ## Firmware update
 

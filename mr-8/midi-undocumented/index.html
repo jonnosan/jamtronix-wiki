@@ -28,15 +28,18 @@ th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{back
 <header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#summary">Summary</a></li><li><a href="#messages">Messages</a></li><li><a href="#how-it-was-found">How it was found</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">Fostex MR-8 (red) pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/fostex/">Fostex</a> › <a href="/mr-8/">Fostex MR-8 (red)</a> › Undocumented MIDI · last changed 22 Dec 2026 (8e599f4) · <a id="report" data-title="Fostex MR-8 (red) Undocumented MIDI" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/mr-8/midi-undocumented.md">GitHub</a> · <a href="/mr-8/midi-undocumented/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Fostex MR-8 (red): Undocumented MIDI. jamtronix wiki, https://wiki.jamtronix.com/mr-8/midi-undocumented/ (last changed 22 Dec 2026, 8e599f4). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/mr-8/" >Overview</a><a href="/mr-8/midi-documented/" >Documented MIDI</a><a href="/mr-8/midi-undocumented/" class="on">Undocumented MIDI</a><a href="/mr-8/hardware/" >Hardware</a><a href="/mr-8/boot-and-firmware/" >Boot and firmware</a><a href="/mr-8/file-formats/" >File formats</a><a href="/mr-8/menu-map/" >Menu map</a><a href="/mr-8/sources/" >Sources</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="fostex-mr-8-undocumented-midi">Fostex MR-8: undocumented MIDI</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#summary">Summary</a></li><li><a href="#messages">Messages</a></li><li><a href="#how-it-was-found">How it was found</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">Fostex MR-8 (red) pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/fostex/">Fostex</a> › <a href="/mr-8/">Fostex MR-8 (red)</a> › Undocumented MIDI · last changed 22 Dec 2026 (2dafff2) · <a id="report" data-title="Fostex MR-8 (red) Undocumented MIDI" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/mr-8/midi-undocumented.md">GitHub</a> · <a href="/mr-8/midi-undocumented/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Fostex MR-8 (red): Undocumented MIDI. jamtronix wiki, https://wiki.jamtronix.com/mr-8/midi-undocumented/ (last changed 22 Dec 2026, 2dafff2). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/mr-8/" >Overview</a><a href="/mr-8/midi-documented/" >Documented MIDI</a><a href="/mr-8/midi-undocumented/" class="on">Undocumented MIDI</a><a href="/mr-8/hardware/" >Hardware</a><a href="/mr-8/boot-and-firmware/" >Boot and firmware</a><a href="/mr-8/file-formats/" >File formats</a><a href="/mr-8/menu-map/" >Menu map</a><a href="/mr-8/sources/" >Sources</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="fostex-mr-8-undocumented-midi">Fostex MR-8: undocumented MIDI</h1>
 <p>Everything the firmware sends that no maker's document for this device describes. The MR-8 is <strong>transmit only</strong>, so
 this is all outbound: there is no received-message surface to document.</p>
 <h2 id="summary">Summary</h2>
 <p>The MR-8's MIDI OUT is a sync-master port, and it does more than the retail "MTC / MIDI clock sync" line says:</p>
 <ul>
-<li>It transmits <strong>transport</strong> (Start, Continue, Stop), <strong>Song Position Pointer</strong>, <strong>MTC quarter-frame</strong>, and two
-  <strong>Universal Real-Time SysEx</strong> messages — <strong>MIDI Machine Control</strong> and an <strong>MTC Full Message</strong>.</li>
-<li>It sends <strong>no MIDI clock (<code>0xF8</code>)</strong> — the sync is by timecode and song position, not 24-PPQN clock.</li>
+<li>It transmits <strong>transport</strong> (Start, Continue, Stop), <strong>Song Position Pointer</strong>, <strong>MTC quarter-frame</strong>,
+  <strong>24-PPQN MIDI clock (<code>0xF8</code>)</strong>, and two <strong>Universal Real-Time SysEx</strong> messages — <strong>MIDI Machine Control</strong> and an
+  <strong>MTC Full Message</strong>.</li>
+<li>The <code>Midi Sync Out</code> setting (Off / On / MTC) picks the mode: <strong>On</strong> makes the MR-8 a 24-PPQN <strong>MIDI-clock master</strong>
+  (clock + transport + Song Position Pointer); <strong>MTC</strong> makes it an MTC master (quarter-frame + Full Message). So the
+  maker's "MTC / MIDI clock sync out" line is accurate.</li>
 <li>There is <strong>no proprietary Fostex SysEx</strong>: the only two SysEx builders in the image are the two Universal
   Real-Time ones below.</li>
 </ul>
@@ -89,8 +92,15 @@ which waits for the transmit-ready bit (<code>0xA4000158 &amp; 0x20</code>) and 
 <tr>
 <td><a class="rid" id="U5" href="#U5">U5</a></td>
 <td>MTC quarter-frame <code>0xF1</code> ×8</td>
-<td>running timecode while playing; the frame-rate bits ride in the last frame</td>
+<td>running timecode while playing (MTC mode); the frame-rate bits ride in the last frame</td>
 <td><code>FUN_8c420818</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U5b" href="#U5b">U5b</a></td>
+<td>MIDI Clock <code>0xF8</code></td>
+<td>24 PPQN while playing, when <code>Midi Sync Out = On</code> (clock mode)</td>
+<td><code>FUN_8c420b9a</code>, called from the sync tick <code>FUN_8c41345c</code>; it writes <code>0xF8</code> straight to the transmit data register (<code>0xA4000156</code>) rather than through the send primitive</td>
 <td><span class="t t-code">code</span></td>
 </tr>
 <tr>
@@ -120,9 +130,11 @@ quarter-frame and of the Full Message, in the standard MTC positions (bits 5–6
 <code>0x8C400000</code> so that the internal pointers resolve. The serial transmit primitive and the sender pointer table were
 followed to every caller:</p>
 <ul>
-<li>The single real-time byte sender (<code>FUN_8c4206e8</code>) is only ever called with <code>0xFA</code>, <code>0xFB</code> or <code>0xFC</code> across the whole
-  image, so <code>0xF8</code> MIDI clock is never produced. <code>FUN_8c4205de</code> is the tempo divider that schedules the MTC rate, not
-  a clock emitter.</li>
+<li>The transmit surface was enumerated from both the send primitive's callers <em>and</em> the transmit data register: the
+  sync tick <code>FUN_8c41345c</code> has two branches — a clock branch (<code>FUN_8c420b9a</code>, which writes <code>0xF8</code> directly to the
+  data register) and an MTC branch (<code>FUN_8c420818</code>) — so the clock and the MTC quarter-frame are alternatives chosen
+  by the <code>Midi Sync Out</code> setting. Enumerating senders only through the shared send helper would miss the clock
+  branch, which writes the register itself.</li>
 <li>The only two functions that build a SysEx frame feeding the serial port are <code>FUN_8c420d10</code> (MTC Full) and
   <code>FUN_8c42074c</code> (MMC); there is no manufacturer SysEx.</li>
 <li>No MIDI-receive state machine exists (consistent with the hardware having no MIDI IN): the byte-compare sites that
@@ -147,7 +159,7 @@ followed to every caller:</p>
 </tr>
 </tbody>
 </table></div><div data-pagefind-ignore><h2 id="pages">Fostex MR-8 (red) pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/mr-8/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/mr-8/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><b>Undocumented MIDI</b></td><td>what the firmware accepts or sends beyond the documents</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/mr-8/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/mr-8/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/mr-8/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/mr-8/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/mr-8/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>22 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 5f5d144</footer>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 2dafff2</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

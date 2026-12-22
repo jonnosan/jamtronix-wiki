@@ -72,8 +72,8 @@ stateDiagram-v2
 
 ## Remote navigation
 
-No. Like the original MR-8, the MIDI OUT is a sync-master port; no inbound command surface was found that presses a
-key, changes a page or reads the screen (and the receive path is not yet traced — see
+No. Like the original MR-8, the MIDI OUT is a sync-master port; the transmit trace found no inbound command surface
+that presses a key, changes a page or reads the screen, and no MIDI receive path (see
 [undocumented MIDI](midi-undocumented.md)).
 
 ## Open questions
