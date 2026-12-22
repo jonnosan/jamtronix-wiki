@@ -57,8 +57,33 @@ The addresses the code uses once booted. Which chip-select drives which device i
 | M10 | 0x226400 | flash: the **four user banks** (programs 100–499), 128 bytes per program | code |
 | M11 | 0x239000 | flash: demo data (read when the demo starts) | code |
 | M12 | 0x400000– | RAM: the boot's copy of the OS; an incoming OS is received at 0x410000 | code |
-| M13 | 0x800000– | a few accesses, not traced | code |
+| M13 | 0x800000– | the **sound DSP's host interface** (the DSP56300 HDI08 register layout): control, status and a 24-bit data word, used to boot the DSP and stream it parameters ("The sound DSP's program") | code |
 | M14 | 0xFFFFD3 | port: front-panel keys at power-on (bit 3 MODE SELECT, bit 4 DEMO) | code; inferred (which keys) |
+
+### Panel scan and A/D
+
+A timer-driven scanner reads the keypad, the discrete switches and the knobs. The port addresses are the
+H8/3003's; which pin carries which signal is from the code's use, not a schematic.
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| S1 | Power-on wiring check | before scanning, the scanner (0x464) drives a fixed sequence on the key-scan port lines, reads them back, masks and requires a fixed result. **On a pass it scans; on a fail it does not** — it cycles a 32-word fallback table (0x78C4) instead, so the unit boots but the panel is inert | code |
+| S2 | Key matrix | a table at 0x786E of (drive pattern, key code) is walked, the return byte debounced against a stored state, and each change queued into a **64-entry event ring at 0xA7EC** | code |
+| S3 | Discrete inputs | ten switches/rotaries are read into a **10-byte state array at 0xA870** (with its previous copy), debounced and queued the same way | code |
+| S4 | A/D (knobs) | the A/D interrupt (0x78E → 0x8D2) indexes a **32-byte map at 0x7904** by the converter channel and stores valid readings into a 256-entry ring at 0xA88A; a high bit in the map byte masks that channel off | code |
+
+### The sound DSP's program
+
+The CPU downloads the DSP56362's whole program at boot (C3). Read from that program, with the register
+identities confirmed against the DSP56362 user manual (code, 23 Dec 2026):
+
+| ID | Fact | Tag |
+|---|---|---|
+| G1 | The program runs from P:0 with only the reset vector set (P:1–0xFF are zero): **no interrupts**, a polling main loop with DMA running in the background | code |
+| G2 | Init configures the **HDI08 host interface** (HCR 0xFFFFC2, HPCR 0xFFFFC4, host GPIO 0xFFFFC8/C9) — the link back to the CPU — and the **ESAI** serial-audio port (SAICR 0xFFFFB4, transmit/receive control 0xFFFFB5/B7) for the codec, plus the PLL (0xFFFFFD) | code |
+| G3 | **Parameters arrive by DMA, not polling**: one DMA channel copies the host receive register (HORX 0xFFFFC6) into DSP memory in a 1000-word window; two more carry audio between memory and the ESAI (RX0 0xFFFFA8 in, TX4 0xFFFFA4 out). So nothing in the program reads the host port directly | code |
+| G4 | The engine zeroes its state RAM, seeds defaults (full-scale level, delay-line base pointers), then per audio block polls a go-flag, **de-zippers** the incoming parameters, and runs an oscillator (a squaring waveshaper) and MAC filter loops over a working buffer, with modulo circular buffers for the delay lines | code |
+| G5 | The DSP has **no MIDI, USB or SysEx interface of its own and no factory/test mode**: it is reached only through the CPU's internal host-port protocol | code |
 
 ### MIDI input path
 
@@ -82,5 +107,6 @@ The addresses the code uses once booted. Which chip-select drives which device i
 | Z1 | OS 2.1.02, decoded, disassembled and decompiled | every address |
 | Z2 | [polynominal.com's A-Station chip photos](https://www.polynominal.com/novation-a-station/index.html) | CPU and DSP parts |
 | Z3 | Novation, A-Station User Guide, specifications | H4–H6 |
+| Z4 | [NXP/Freescale DSP56362 User Manual](https://www.nxp.jp/docs/en/user-guide/DSP56362UM.pdf) (Rev. 3) | the DSP's register identities (G1–G5) |
 
 Details in [sources.md](sources.md).

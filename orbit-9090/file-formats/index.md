@@ -30,3 +30,12 @@ Each stored record is only ever seen as a SysEx dump payload; the full byte tabl
 
 The contents of the 28 factory Songs are summarised in [boot-and-firmware.md](boot-and-firmware.md) (factory
 values). The checksum byte in a preset dump is read but not checked [code].
+
+## Preset records the firmware never reaches
+
+The ROM holds its preset records at image `0x26AA0`, 132 bytes each: the numbered ROM presets, then **48 records
+no code path addresses**, then a 256-record factory bank the firmware copies over the user presets when Initialize
+runs. Of the 48 unreachable records, **19 are byte-for-byte copies** of records in that factory bank; the other
+**29 are unique, named presets the firmware never plays** — among them `org:QpidsOrg`, `syn:Vapor`, `led:OrbiTar`,
+`LFOrgy`, `lfo:Rondo`, `LFOrever 2`, `pad:Birds`, `Liquid Dream` and `syn:Dagger` — evidently orphans left in the
+ROM from development [code, 23 Dec 2026].

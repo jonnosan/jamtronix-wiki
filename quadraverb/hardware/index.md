@@ -36,7 +36,7 @@ and RAM). Addresses are for 2.03 with the address lines in the right order.
 | A4 | code | `0x35E1` | page table by configuration | code |
 | A5 | code | `0xB91E` | MIDI dispatcher; Note On at `0xB9B8`, SysEx at `0xBC34` | code |
 | A6 | code | `0xC0EF` | diagnostics | code |
-| A7 | code | `0xD021` | resonator pitch table | code |
+| A7 | code | `0xD021` | resonator pitch table (61 × 2 bytes; [midi-undocumented.md](midi-undocumented.md) N4) | code |
 | A8 | code | `0xD2FE`–`0xFFFD` | 90 factory programs; checksum at `0xFFFE` | code |
 | A9 | external | `0x0000`–`0x0181` | effects chip | code |
 | A10 | external | `0x0200`, `0x0201` | LCD command, data | code |
@@ -48,6 +48,8 @@ and RAM). Addresses are for 2.03 with the address lines in the right order.
 | A16 | external | `0x8500`–`0x8589` | MIDI settings and program table | code |
 | A17 | external | `0x8900` | edits kept during compare | code |
 | A18 | external | `0xCE00`–`0xFFFF` | the 100 programs | code |
+
+The resonator pitch table at `0xD021` is described in [midi-undocumented.md](midi-undocumented.md) (N4).
 
 ## Sources
 

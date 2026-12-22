@@ -27,9 +27,23 @@ From the Plus OS EPROM read off line. **Nothing here has been tried on a unit.**
 |---|---|---|---|
 | K1 | BYPASS + STORE | edit buffer and MIDI settings to their defaults (`0x01E0`); the 100 programs stay | code; untried |
 | K2 | **BYPASS + PROGRAM** | **overwrites all 100 programs** (`0x0198`): 00–89 factory, 90–99 `BLANK PROGRAM`; also resets the settings. Nothing asks, and nothing on the display says so. PROGRAM is right next to STORE | code; untried |
-| K3 | BYPASS + CONFIG | diagnostics (`0xC0EF`): RAM, EPROM checksum, LEDs, MIDI (needs a cable from OUT to IN), clip LED. The programs stay | code; untried |
+| K3 | BYPASS + CONFIG | diagnostics / self-test (`0xC0EF`); the programs stay ("The self-test") | code; untried |
 
 A footswitch that is closed in the BYPASS jack at power-on counts as BYPASS, so STORE or PROGRAM alone is then enough [code; untried].
+
+### The self-test
+
+BYPASS + CONFIG runs the factory diagnostic (`0xC0EF`). It is the only self-test — the normal boot runs no
+RAM or ROM check, only the marker-byte check (B4) and program defaulting. It is non-destructive (the 100 programs
+stay) and names each step on the display (code, 23 Dec 2026):
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| T1 | RAM test | walk the external RAM `0x8000`–`0xFFFF`, write a stepping pattern, read it back, restore; a mismatch stops with a failure message | code |
+| T2 | EPROM checksum | sum the bytes `0x0000`–`0xFFFD` and compare against the stored word at `0xFFFE`/`0xFFFF` | code |
+| T3 | LED test | cycle 13 three-byte patterns (table at `0xC34D`) to the output latches `0x0800`/`0x0600`/`0x0400` | code |
+| T4 | MIDI loopback | send `0x55` and require it back — **needs a cable from MIDI OUT to IN** — then a pass/fail message | code |
+| T5 | Clip LED | the test continues to the clip-LED check | code |
 
 ## Firmware update
 
