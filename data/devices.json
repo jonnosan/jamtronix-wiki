@@ -12,7 +12,7 @@
   "study": [
    "unit",
    "2026-12-11",
-   "2026-12-19"
+   "2026-12-20"
   ],
   "aliases": [
    "E-6400",
@@ -30,7 +30,7 @@
    "alternative-firmware"
   ],
   "last_changed": "2026-12-22",
-  "commit": "6f8cfa6",
+  "commit": "acbf68c",
   "url": "https://wiki.jamtronix.com/e6400/",
   "pages": [
    {
@@ -621,13 +621,13 @@
   "cpu": "Raspberry Pi Compute Module 3 (BCM2837, Linux) + 3 × STM32F0",
   "firmware": "OS 3.1.2 (the synth program and its three panel MCU images)",
   "documented": "yes: owner's manual chart; MIDI-CI Property Exchange files",
-  "undocumented": "a network API over the USB port (TCP 50000, protobuf RPC over ZeroMQ): any parameter by path, notes, files, sound library; schema rebuilt from the program; a factory-test SysEx. From the code, untried",
+  "undocumented": "a network API over the USB port (TCP 50000, protobuf RPC over ZeroMQ): any parameter by path, notes, files, sound library; schema rebuilt from the program; a factory-test SysEx. From the code, untried; a unit answers the identity request (OS read as 1.0.2), MIDI-CI silent",
   "memory_map": "program and panel-MCU addresses; eMMC partitions; no schematic",
   "boot": "update file (md5s, no signature), power-on keys by button (USB Boot Mode, service tests), sound-file container",
   "study": [
-   "firmware",
-   null,
-   null
+   "unit",
+   "2026-12-17",
+   "2026-12-17"
   ],
   "aliases": [
    "op6",
@@ -641,8 +641,8 @@
    "field-update",
    "recoverable"
   ],
-  "last_changed": "2026-12-17",
-  "commit": "6c283e5",
+  "last_changed": "2026-12-22",
+  "commit": "acbf68c",
   "url": "https://wiki.jamtronix.com/opsix/",
   "pages": [
    {
@@ -910,13 +910,13 @@
   "cpu": "two Roland ESC2 (ARMv7-M / Cortex-M3 class): main application + audio DSP + USB/MIDI",
   "firmware": "system program v1.61 (both the main application and the audio-DSP/second processor)",
   "documented": "yes: MIDI chart v1.11 (notes, CCs, program change, clock) — the chart's \"no SysEx\" is false",
-  "undocumented": "the SysEx surface the chart denies, now fully enumerated: on the main app an Identity Reply, an undocumented F0 00 20 7F cc host-sync/transport handler, and a stubbed Roland DT1/RQ1 with one live 70 xx range (unit identification and activation); on the second processor a bidirectional Roland model-3C channel that reads and writes the audio-DSP memory. Plus a factory test mode and every power-on entry. From the v1.61 image, untested here; otherwise reverse-engineered in depth by yo1frenchtoast/tr8-re",
+  "undocumented": "the SysEx surface the chart denies, now fully enumerated: on the main app an Identity Reply, an undocumented F0 00 20 7F cc host-sync/transport handler, and a stubbed Roland DT1/RQ1 with one live 70 xx range (unit identification and activation); on the second processor a bidirectional Roland model-3C channel that reads and writes the audio-DSP memory. Plus a factory test mode and every power-on entry. From the v1.61 image; on a unit the Identity Reply matches, the 3C channel is silent over 5-pin DIN (USB not tried); otherwise reverse-engineered in depth by yo1frenchtoast/tr8-re",
   "memory_map": "summary (two ESC2, SDRAM, SPI flash) + the app/DSP work-split and the model-3C DSP memory map; full application map in prior art",
   "boot": "four-module update container (LZSS, byte-sum, no signature), USB-mass-storage update, power-on updater/service entries, a test mode",
   "study": [
    "unit",
    "2026-12-12",
-   "2026-12-12"
+   "2026-12-17"
   ],
   "aliases": [
    "TR8",
@@ -929,7 +929,7 @@
    "field-update"
   ],
   "last_changed": "2026-12-22",
-  "commit": "6f8cfa6",
+  "commit": "acbf68c",
   "url": "https://wiki.jamtronix.com/tr-8/",
   "pages": [
    {
@@ -1133,13 +1133,13 @@
   "cpu": "STM32F1-class (Arm Cortex-M3)",
   "firmware": "AFX build 4.14.19 (675) read in full; 4.14 (673) and 4.15 (696) compared; a pre-AFX build (reports v1.605) as baseline (one firmware serves BS2 / AFX Station / Swifty)",
   "documented": "yes: user guide v5 + the v2.5 / v4.14 \"New Features\" guides (CC/NRPN, patch & AFX SysEx, MTS tuning)",
-  "undocumented": "every SysEx is F0 00 20 29 00 <class>, where byte[5] is a message-CLASS selector the maker never shows: 0x33 the documented set, 0x71 reboots into the update bootloader (…71 00 33), 0x70 version query, 0x74 analogue calibration, 0x75 writes it to flash (neither is for tuning; don't send them). Undocumented class-0x33 commands (04/44 globals and wheel calibration (don't send 04), 45 panel reports, 46 lamp test, 50 bank-select, and a v4.15 editor block 51–58 with read-back); a Universal Identity Reply (family 0x0033); the AFX overlay body byte-mapped (81-byte slot, 106-byte frame, 8×25 banks). No remote panel. All from the images, untested",
+  "undocumented": "every SysEx is F0 00 20 29 00 <class>, where byte[5] is a message-CLASS selector the maker never shows: 0x33 the documented set, 0x71 reboots into the update bootloader (…71 00 33), 0x70 version query, 0x74 analogue calibration, 0x75 writes it to flash (neither is for tuning; don't send them). Undocumented class-0x33 commands (04/44 globals and wheel calibration (don't send 04), 45 panel reports, 46 lamp test, 50 bank-select, and a v4.15 editor block 51–58 with read-back); a Universal Identity Reply (family 0x0033); the AFX overlay body byte-mapped (81-byte slot, 106-byte frame, 8×25 banks). No remote panel. From the images; on a unit (build 696) the identity, version and 54/58 read-back replies, the 50 bank-select, and ten NRPNs not in the guide (0:81, 83, 85, 88, 92, 94, 95, 102–104); overlay move/clear leave slots reading as used",
   "memory_map": "from the code: flash 0x08000000, 48 KB SRAM, backup domain, the AFX overlay bank flash; no schematic",
   "boot": "SysEx-streamed update (71/72/73/76) into a separate bootloader that holds the btl/cAL service menu (wheel calibration); reboot-to-loader is one SysEx; end-message checksum not solved",
   "study": [
-   "firmware",
-   null,
-   null
+   "unit",
+   "2026-12-17",
+   "2026-12-17"
   ],
   "aliases": [
    "Bass Station 2",
@@ -1155,7 +1155,7 @@
    "recoverable"
   ],
   "last_changed": "2026-12-22",
-  "commit": "6f8cfa6",
+  "commit": "acbf68c",
   "url": "https://wiki.jamtronix.com/bass-station-2/",
   "pages": [
    {
@@ -1868,12 +1868,12 @@
   "firmware": "the program EPROM REV 1.0a (the only build), read in full",
   "documented": "yes: the manual's chart (program change + CC 20–30); it marks SysEx and clock ✕",
   "undocumented": "an undocumented SysEx set F0 00 20 32 dd 07 cc F7 (model 07): 40 identify, 44 read the two level meters (the L/R ladder values; they meter the inputs), 45 read the state flags, 4F dump the whole unit on request (the 1 KB EEPROM, 147 packed blocks, ends AllOK). The dump loads back through the panel's receive mode (page d = 1; any unit's dump, no checksum); presets also go back in as CCs, one at a time (a received program change makes the unit send that preset as CCs ending in CC 28 = its slot; replayed with store enable on, each lands back in place; the manual's wheel-based recipe sends nothing). No remote panel in stock. From the code; the four replies confirmed on a unit (19 Dec 2026), and channel - silences all SysEx",
-  "memory_map": "from the code: the 8051 part, the DSP host port and what its six effect programs do, every key code, the DSP address and value encoding behind each panel parameter (delay time = samples at 46.875 kHz; reverb times, EQ, mix), a power-on delay-RAM test with an undocumented \"rr\" fault display, the 1 KB I²C EEPROM, ~1.9 KB of unused EPROM; the board crosses EPROM data lines D3/D4",
+  "memory_map": "from the code: the 8051 part, the DSP host port and what its six effect programs do, every key code and which bit lights which LED (both measured on a unit), how the DSP chip itself behaves (measured with small programs of our own), the DSP address and value encoding behind each panel parameter (delay time = samples at 46.875 kHz; reverb times, EQ, mix), a power-on delay-RAM test with an undocumented \"rr\" fault display, the 1 KB I²C EEPROM, ~1.9 KB of unused EPROM; the board crosses EPROM data lines D3/D4",
   "boot": "socketed EPROM, no in-field update; two power-on keys (EFFECT+STORE = factory reset; EFFECT alone = an undocumented version display); no test mode; firmware 2.0, our EPROM swap, adds MIDI-clock sync of every delay and LFO, freeze on CC 64, tempo by CC 31 and tapping, half / double time, a SysEx monitor (memory, EEPROM and DSP read/write, so a remote panel) and a meter stream; source and a patcher for your own chip, burned and tested on a unit",
   "study": [
    "unit",
    "2026-12-19",
-   "2026-12-19"
+   "2026-12-22"
   ],
   "aliases": [
    "DSP 1000P",
@@ -1885,7 +1885,7 @@
    "rom-only"
   ],
   "last_changed": "2026-12-22",
-  "commit": "6f8cfa6",
+  "commit": "a69a2ce",
   "url": "https://wiki.jamtronix.com/dsp1000p/",
   "pages": [
    {
@@ -2941,5 +2941,151 @@
    }
   ],
   "source": "https://github.com/jonnosan/jtx-undocumented-midi-details/tree/main/sq-1"
+ },
+ {
+  "slug": "bcr32",
+  "name": "BCR32",
+  "maker": "Behringer",
+  "cpu": "GigaDevice GD32F405RE (Arm Cortex-M4F, 120 MHz) (documented)",
+  "firmware": "none read: official firmware installed through the Control Tribe app; hardware and boot loader layout from the maker's open-source repo",
+  "documented": "partial: controller message types and sequencer outputs in the manual; no chart; transport and SPP not stated; host protocol and dump named only",
+  "undocumented": "none found; no firmware read",
+  "memory_map": "yes: flash layout from the maker's demo firmware",
+  "boot": "Control Tribe app over USB; protected boot loader, power-on encoder hold to stay in it",
+  "study": [
+   "documents",
+   null,
+   null
+  ],
+  "aliases": [
+   "BCR-32",
+   "BCR 32",
+   "Zaquencer",
+   "BE 0715-AAW"
+  ],
+  "cpu_family": "Arm Cortex-M",
+  "capabilities": [
+   "field-update",
+   "recoverable",
+   "alternative-firmware",
+   "not-yet-studied"
+  ],
+  "last_changed": "2026-12-22",
+  "commit": "acbf68c",
+  "url": "https://wiki.jamtronix.com/bcr32/",
+  "pages": [
+   {
+    "title": "Overview",
+    "url": "https://wiki.jamtronix.com/bcr32/",
+    "markdown": "https://wiki.jamtronix.com/bcr32/index.md"
+   },
+   {
+    "title": "Documented MIDI",
+    "url": "https://wiki.jamtronix.com/bcr32/midi-documented/",
+    "markdown": "https://wiki.jamtronix.com/bcr32/midi-documented/index.md"
+   },
+   {
+    "title": "Undocumented MIDI",
+    "url": "https://wiki.jamtronix.com/bcr32/midi-undocumented/",
+    "markdown": "https://wiki.jamtronix.com/bcr32/midi-undocumented/index.md"
+   },
+   {
+    "title": "Hardware",
+    "url": "https://wiki.jamtronix.com/bcr32/hardware/",
+    "markdown": "https://wiki.jamtronix.com/bcr32/hardware/index.md"
+   },
+   {
+    "title": "Boot and firmware",
+    "url": "https://wiki.jamtronix.com/bcr32/boot-and-firmware/",
+    "markdown": "https://wiki.jamtronix.com/bcr32/boot-and-firmware/index.md"
+   },
+   {
+    "title": "File formats",
+    "url": "https://wiki.jamtronix.com/bcr32/file-formats/",
+    "markdown": "https://wiki.jamtronix.com/bcr32/file-formats/index.md"
+   },
+   {
+    "title": "Menu map",
+    "url": "https://wiki.jamtronix.com/bcr32/menu-map/",
+    "markdown": "https://wiki.jamtronix.com/bcr32/menu-map/index.md"
+   },
+   {
+    "title": "Sources",
+    "url": "https://wiki.jamtronix.com/bcr32/sources/",
+    "markdown": "https://wiki.jamtronix.com/bcr32/sources/index.md"
+   }
+  ],
+  "source": "https://github.com/jonnosan/jtx-undocumented-midi-details/tree/main/bcr32"
+ },
+ {
+  "slug": "fbq2496",
+  "name": "FBQ2496 (Feedback Destroyer Pro)",
+  "maker": "Behringer",
+  "cpu": "Analog Devices ADSP-21261 SHARC (from a repair video)",
+  "firmware": "none: no image or update file found",
+  "documented": "yes: the user manual's controller table (14 CCs); no SysEx or chart",
+  "undocumented": "not yet studied",
+  "memory_map": "no; chips from the top of the board only",
+  "boot": "how the DSP boots, from Analog Devices' documents; no update file or procedure found",
+  "study": [
+   "firmware",
+   null,
+   null
+  ],
+  "aliases": [
+   "Feedback Destroyer Pro",
+   "FBQ 2496",
+   "FBQ-2496"
+  ],
+  "cpu_family": "Analog Devices SHARC",
+  "capabilities": [
+   "not-yet-studied"
+  ],
+  "last_changed": "2026-12-22",
+  "commit": "acbf68c",
+  "url": "https://wiki.jamtronix.com/fbq2496/",
+  "pages": [
+   {
+    "title": "Overview",
+    "url": "https://wiki.jamtronix.com/fbq2496/",
+    "markdown": "https://wiki.jamtronix.com/fbq2496/index.md"
+   },
+   {
+    "title": "Documented MIDI",
+    "url": "https://wiki.jamtronix.com/fbq2496/midi-documented/",
+    "markdown": "https://wiki.jamtronix.com/fbq2496/midi-documented/index.md"
+   },
+   {
+    "title": "Undocumented MIDI",
+    "url": "https://wiki.jamtronix.com/fbq2496/midi-undocumented/",
+    "markdown": "https://wiki.jamtronix.com/fbq2496/midi-undocumented/index.md"
+   },
+   {
+    "title": "Hardware",
+    "url": "https://wiki.jamtronix.com/fbq2496/hardware/",
+    "markdown": "https://wiki.jamtronix.com/fbq2496/hardware/index.md"
+   },
+   {
+    "title": "Boot and firmware",
+    "url": "https://wiki.jamtronix.com/fbq2496/boot-and-firmware/",
+    "markdown": "https://wiki.jamtronix.com/fbq2496/boot-and-firmware/index.md"
+   },
+   {
+    "title": "File formats",
+    "url": "https://wiki.jamtronix.com/fbq2496/file-formats/",
+    "markdown": "https://wiki.jamtronix.com/fbq2496/file-formats/index.md"
+   },
+   {
+    "title": "Menu map",
+    "url": "https://wiki.jamtronix.com/fbq2496/menu-map/",
+    "markdown": "https://wiki.jamtronix.com/fbq2496/menu-map/index.md"
+   },
+   {
+    "title": "Sources",
+    "url": "https://wiki.jamtronix.com/fbq2496/sources/",
+    "markdown": "https://wiki.jamtronix.com/fbq2496/sources/index.md"
+   }
+  ],
+  "source": "https://github.com/jonnosan/jtx-undocumented-midi-details/tree/main/fbq2496"
  }
 ]

@@ -27,7 +27,8 @@ bytes** — the 154-byte form being the current one; the current-patch dump the 
 Novation does not document the byte layout. The **byte-by-byte parameter offset table is prior art**
 ([francoisgeorgy/BS2-SysEx](https://github.com/francoisgeorgy/BS2-SysEx)): a fixed-offset bitfield map (not CC/NRPN-indexed), a 16-byte
 ASCII patch name near the end, and the two-byte value encoding (byte1 = value÷2, byte2 = 0 or 0x40) confirmed in
-the dump builder here [reported; code (the two lengths and the encoding)].
+the dump builder here [reported; code (the two lengths and the encoding)]. Byte 125 of the 154-byte dump holds the
+patch's AFX overlay bank as bank × 8 [measured 17 Dec 2026].
 
 ### AFX overlay slot
 
@@ -39,7 +40,7 @@ parameter names are inferred]:
 | O1 | Slot size | **81 bytes** (`0x51`): byte[0] = occupied flag (`0x00` written, `0xFF` empty), then 80 bytes of patch-parameter image |
 | O2 | Payload grouping | the 80 bytes are blitted from three contiguous live-patch RAM regions (52 + 20 + 8 bytes); the groups correspond to the guide's "overlay parameter list" (osc sync/waves/ranges/tunings, mixer, filter, envelopes, LFOs, arp, fx) but are not named field-by-field in the code |
 | O3 | SysEx body | the `4E`/`4F` frame is **106 bytes**: 8-byte header + **96 bytes of standard MIDI 7-bit packing** (12 blocks of [1 high-bits byte + 7 data bytes]) + `F7`, decoding to the 81-byte slot |
-| O4 | Bank layout | 8 banks, 25 slots each (25 × 81 = 2,041 ≤ 2,048); current bank in RAM, loaded on bank change; bank select = NRPN 0:112 / SysEx `50`, write-protect = NRPN 0:116 |
+| O4 | Bank layout | 8 banks, 25 slots each (25 × 81 = 2,041 ≤ 2,048); current bank in RAM, loaded on bank change; bank select = NRPN 0:112 / SysEx `50`, write-protect = NRPN 0:116. On a unit, banks 1–4 held 25 used overlays and 5–8 were blank, the guide's defaults (measured 17 Dec 2026) |
 | O5 | Key recall | MIDI notes 48–72 (C2–C4, 25 keys) map to overlay 0–24; an empty slot is initialised from the current patch |
 | O6 | Index quirk | export accepts slots 0–25; import, copy, move and clear do **not check** the number, and above 24 they write past the bank in RAM. Use 0–24 only |
 
@@ -47,7 +48,8 @@ parameter names are inferred]:
 
 v4.15 adds a separate **25 × 16-byte overlay-config table** (400 bytes) managed by SysEx `51`–`58`: clear-all,
 clear-one, write-16, read-16-back, set one value, select, read the MIDI channel (see [midi-undocumented.md](midi-undocumented.md),
-D6) [code].
+D6) [code]. On a unit, `54` answered for records 0 to 25, and the table read the same in every bank compared
+([midi-undocumented.md](midi-undocumented.md), T4) [measured 17 Dec 2026].
 
 ### Tuning tables
 

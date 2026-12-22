@@ -7,14 +7,14 @@ firmware drives them.
 
 | ID | Item | Value | Tag |
 |---|---|---|---|
-| H1 | Host processor | an 8051-family MCU, **8032-class** (256 bytes on-chip RAM, runs from the external program EPROM; it has the 8032's Timer2, which stock leaves unused) | code (the SFR use, the 256-byte RAM use, external code fetch); measured 19 Dec 2026 (Timer2 counts) |
+| H1 | Host processor | an 8051-family MCU, **8032-class** (256 bytes on-chip RAM, runs from the external program EPROM; it has the 8032's Timer2, which stock leaves unused) | code (the SFR use, the 256-byte RAM use, external code fetch); measured 19 Dec 2026 (Timer2 counts); measured 21 Dec 2026 (the RAM above `0x7F` is there up to `0xFF`) |
 | H2 | Clock | 12 MHz (Timer 1 reload `0xFF` gives the 31250-baud MIDI rate; Timer 0 ≈ a 1 ms tick) | code |
 | H3 | Program memory | a 32 KB EPROM, socketed, 28-pin DIP, labelled "DSP1000P REV 1.0a" | code (the image); the socket observed |
 | H4 | CPU RAM | 256 bytes on-chip; **no external RAM** (every `MOVX` is memory-mapped I/O, never a RAM) | code |
 | H5 | Non-volatile store | a 1 KB I²C serial EEPROM, bit-banged, holding all 100 presets and the settings (0x000–0x3FF) | code |
-| H6 | Audio engine | a **TI TMS57002** audio DSP, driven over a host port on the CPU's external bus; identified from the code (the tests under [DSP programs](#dsp-programs)), not read off the chip. The sibling DSP2024P's chip is a TMS57002 too | code (the part identified from the code, not seen) |
-| H7 | Display | a 2½-digit 7-segment LED readout plus two 8-LED L/R level ladders and per-button LEDs, all multiplexed from one segment buffer | code |
-| H8 | Panel input | a 10-button key matrix on port P1 and a quadrature data wheel on the two external-interrupt pins | code |
+| H6 | Audio engine | a **TI TMS57002** audio DSP, driven over a host port on the CPU's external bus; identified from the code (the tests under [DSP programs](#dsp-programs)), not read off the chip; it runs TMS57002 programs of our own ([on the chip](#the-dsp-chip-measured)). The sibling DSP2024P's chip is a TMS57002 too | code (the part identified from the code, not seen); measured 21 Dec 2026 (runs new TMS57002 programs) |
+| H7 | Display | a 2½-digit 7-segment LED readout plus two 8-LED L/R level ladders and per-button LEDs, all multiplexed from one segment buffer ([which bit is which LED](#leds)) | code; measured 22 Dec 2026 |
+| H8 | Panel input | a 10-button key matrix on port P1 and a quadrature data wheel on the two external-interrupt pins | code; measured 22 Dec 2026 |
 | H9 | MIDI | DIN in/out/thru on a small opto-isolated interface board, on the CPU's UART | code; the board observed |
 
 ## The data-line scramble
@@ -51,7 +51,8 @@ is not an address line into the 32 KB EPROM [code; inferred].
 
 The ten keys are a matrix: a key's code is its row bit (high nibble) plus its column bit (low nibble), latched in
 internal RAM `0x12` (current) / `0x13` (new press). Two keys in one row read as the OR of their codes, which is
-how the combinations arise [code]:
+how the combinations arise [code]. The ten single-key codes K1–K10 were each read on a unit as the key was pressed
+[measured 22 Dec 2026]:
 
 | ID | Code | Key | ID | Code | Key or combination |
 |---|---|---|---|---|---|
@@ -65,6 +66,32 @@ how the combinations arise [code]:
 
 The keys were named from what each one's handler changes (the effect number, the variation, each Edit and EQ
 value, the engine side) and from the combinations the manual documents [code].
+
+Where they sit, to the right of the wheel [documented]:
+
+| ID | Row | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|---|
+| R1 | top | EFFECT | ENGINE L | EDIT A | EQ HI | IN/OUT |
+| R2 | bottom | VARIATION | ENGINE R | EDIT B | EQ LO | STORE |
+
+Turning the wheel clockwise reads as P3.3 (external interrupt 1's pin) high at the step on P3.2, and counts up
+[measured 21 Dec 2026].
+
+## LEDs
+
+Every key has an LED. The display buffer in internal RAM is one byte per strobe, and **a 0 bit lights**. Found by
+lighting one bit at a time on a unit:
+
+| ID | Byte | Bits | Lights | Tag |
+|---|---|---|---|---|
+| L1 | `0x45`, `0x46` | 0–6 = segments a–g, 7 = the point | the left and right digit; `0x44` is the half digit (1 and the minus) | code; measured 21 Dec 2026 (the digits and letters come out right) |
+| L2 | `0x47` | — | no key LED | measured 22 Dec 2026 |
+| L3 | `0x48` | 0, 1, 2, 3 | EQ HI, EQ LO, EDIT B, EDIT A | measured 22 Dec 2026 |
+| L4 | `0x49` | 0, 1, 2, 3, 4, 5 | STORE, IN/OUT, VARIATION, EFFECT, ENGINE R, ENGINE L | measured 22 Dec 2026 |
+| L5 | `0x4A` | 0 (bottom) to 7 (top) | the **right** level ladder | measured 22 Dec 2026 |
+| L6 | `0x4B` | 0 (bottom) to 7 (top) | the **left** level ladder | measured 22 Dec 2026 |
+
+`0x49` bit 1, the IN/OUT LED, is the one the firmware blinks when MIDI arrives [code].
 
 ## DSP programs
 
@@ -103,6 +130,23 @@ The chip was not read by eye. The programs and the traffic identify it as a **TI
 | W5 | cross-check | 148 of the 151 coefficient slots the CPU writes as parameters are read by the matching program (the other three sit behind a computed coefficient pointer), each by the expected instruction: the delay times by `rde` (read delay memory at that address), the feedback amounts by `mac` (multiply-accumulate) | code |
 
 So the parameter addresses below are TMS57002 coefficient-memory slots.
+
+### The DSP chip, measured
+
+From small TMS57002 programs of our own, assembled from the instruction table in
+[MAME's TMS57002 core](https://github.com/mamedev/mame/tree/master/src/devices/cpu/tms57002) and run on a unit through
+replacement firmware:
+
+| ID | Finding | Tag |
+|---|---|---|
+| Q1 | one pass per sample at **46,875 samples a second** | measured 21 Dec 2026 |
+| Q2 | a taken `bioz` is a real branch: with no host read waiting it jumps to its target, which has to be the program's `idle`. Aimed at an earlier word, the program loops there and runs many passes per sample. The stock programs all aim it at `idle` | measured 21 Dec 2026 |
+| Q3 | the delay memory needs **about 14 instruction slots** between a `wre` and a `rde`, and between the `rde` and the `srbd`; with 2–4, the read returns all ones. Other instructions can run in those slots. Stock's boot test waits 14 | measured 21 Dec 2026 |
+| Q4 | the delay memory keeps 16 bits of a word, and read addresses up to 234,375 samples (5 s) work | measured 21 Dec 2026 |
+| Q5 | a 32-bit coefficient-memory `add` wraps in the overflow mode stock sets at the start of a program | measured 21 Dec 2026 |
+| Q6 | a parameter write (`0xEA`) is stored **when the running program reads that address**. Written to an address the program never reads, it is lost, and it does not hold up the writes after it | measured 22 Dec 2026 |
+| Q7 | for programs built from saturating stores, multiply-accumulates over the rotating data memory, `lirk`, `abs`, `smhc` and `sfmo` shifts, MAME's instruction semantics give the chip's output: average level within 1 dB and the same spectrum | measured 22 Dec 2026 |
+| Q8 | with the rear switch at +4 dBu, an input reads about 5.3 dB above the same unit's output: a full-scale output clips the input | measured 21 Dec 2026 |
 
 ## What the DSP programs do
 

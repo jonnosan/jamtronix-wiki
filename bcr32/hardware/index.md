@@ -1,0 +1,66 @@
+# Behringer BCR32: hardware
+
+Everything here is from the maker's documents: the user manual (D1) and the open-source hardware documents in
+[MusicTribeOpenSource/0715-AAW](https://github.com/MusicTribeOpenSource/0715-AAW) (D3). No unit was examined.
+
+## Specifications
+
+| ID | Item | Value | Tag |
+|---|---|---|---|
+| H1 | CPU | GigaDevice GD32F405RE, Arm Cortex-M4F, LQFP64 (pin-compatible with the STM32F405Rx); 8 MHz crystal, PLL to 120 MHz | documented (D3) |
+| H2 | Program memory | 512 KB on-chip flash | documented (D3) |
+| H3 | RAM | 128 KB SRAM plus 64 KB core-coupled (TCM) SRAM | documented (D3) |
+| H4 | Data flash | 512 KB SPI NOR flash (W25X40CL), on the same SPI bus as the display | documented (D3) |
+| H5 | Display | 128 × 32 monochrome OLED, SSD1306 controller, 4-wire SPI | documented (D3) |
+| H6 | Controls | 32 push-encoders with 15-LED rings, 16 RGB keys plus single-colour keys, a SELECT encoder with push | documented (D1 p.16–17, D3) |
+| H7 | MIDI | 5-pin DIN IN, OUT A, OUT B/THRU (B can mirror MIDI IN and USB) | documented (D1 p.24) |
+| H8 | USB | two USB-C sockets: one power only, one power and data. Class-compliant USB-MIDI device with two ports, `BCR-32 CTRL` and `BCR-32 ZAQ`; USB full speed; no USB host | documented (D1 p.24, D3) |
+| H9 | CV OUT 1–4 | 3.5 mm TS; 1 V/oct, 0 to +10 V | documented (D1 p.18, p.24) |
+| H10 | GATE OUT 1–4 | 3.5 mm TS; 5 V or 10 V, chosen in the ZAQ settings | documented (D1 p.17, p.24) |
+| H11 | SYNC IN | 3.5 mm TRS: clock on the tip, start/stop on the ring; 1, 2, 4, 24 or 48 PPQN | documented (D1 p.17, p.24) |
+| H12 | SYNC OUT | 3.5 mm TRS: clock on the tip, start/stop on the ring; 1, 2, 4, 24 or 48 PPQN | documented (D1 p.17, p.24; D3 for the contacts) |
+| H13 | FOOTSWITCH 1, 2 | 6.35 mm TS; polarity not stated | documented |
+| H14 | Power | USB-C only, from either socket. Voltage and current draw are not stated | documented |
+| H15 | Inputs | no CV or gate inputs: besides MIDI and USB, only SYNC IN and the two footswitches | documented (D1 p.24, D3) |
+
+Sync input threshold, impedance and shortest pulse, and the sync output's level and pulse width, are not stated.
+
+## Chips
+
+| ID | Part | What it does | Address | Tag |
+|---|---|---|---|---|
+| C1 | GD32F405RE | everything: sequencer, controller, MIDI, USB | — | documented (D3) |
+| C2 | SPI NOR flash, 512 KB, 4 KB erase sectors | device data and the factory CV calibration (see the memory map) | SPI1, chip select PC7 | documented (D3) |
+| C3 | SSD1306 | display controller | SPI1, chip select PC12 | documented (D3) |
+| C4 | 5 × HT16K33 | LED drivers: one for the keys, four for the encoder rings (one per row of eight) | I2C 0x70, 0x72–0x75 | documented (D3) |
+| C5 | 16 × 74HC165 | shift-register chain reading every key, encoder push and encoder phase (128 inputs) | GPIO PA5–PA7 | documented (D3) |
+| C6 | one SPI DAC and a 4-way demultiplexer with sample-and-hold | the four CV outputs, 0–10 V | SPI2; select PC0–PC1, enable PB10 | documented (D3) |
+| C7 | gate output stages | three select lines per gate set 0 V, 5 V or 10 V | GPIO | documented (D3) |
+| C8 | SWD debug connector | SWDIO PA13, SWCLK PA14. The SWO pin is shorted to another pin on the board, so trace output is not available | — | documented (D3) |
+
+The MIDI ports are UARTs at 31,250 baud: IN and OUT A on one, OUT B on a transmit-only second; SYNC IN's tip is a
+timer capture input and its ring an interrupt pin (D3) (documented).
+
+## Memory map
+
+From the maker's demo firmware: its linker files and README (D3). They describe the layout that the demo firmware
+must respect, so they also describe the boot loader and the areas the official firmware keeps (documented). How the
+official application uses sectors 4 and 5 is not stated.
+
+| ID | Range | Contents | Tag |
+|---|---|---|---|
+| M1 | `0x08000000`–`0x0800FFFF` (internal flash sectors 0–3, 64 KB) | boot loader; never written by a firmware update. Its last word points to a block naming its entry point | documented |
+| M2 | `0x08010000`– (sector 4 on) | the application. It starts with a pointer and a 16-byte software information block that the boot loader checks before jumping to it | documented |
+| M3 | `0x08020000`–`0x0803FFFF` (sector 5, 128 KB) | free in the demo layout; the demo's linker file allows the application 192 KB (sectors 4–5) | documented; inferred (that the official application occupies part of it) |
+| M4 | `0x08040000`–`0x0807FFFF` (sectors 6–7, 256 KB) | device presets and settings (the demo's linker file calls it the EEPROM emulation area) | documented |
+| M5 | `0x20000000`–`0x2001FFFF` | SRAM, 128 KB | documented |
+| M6 | SPI flash `0x000000`–`0x04FFFF` (sectors 0–79, 320 KB) | device data including the factory CV calibration | documented |
+| M7 | SPI flash `0x050000`–`0x07FFFF` (sectors 80–127, 192 KB) | free in the demo layout; what the official firmware keeps there is not stated | documented |
+
+Where the 192 Zaquencer patterns and 64 controller presets are stored (M4 or M6) is not stated.
+
+## Sources
+
+[sources.md](sources.md): the user manual D1 for the specifications; the maker's
+[MusicTribeOpenSource/0715-AAW](https://github.com/MusicTribeOpenSource/0715-AAW) (D3: README, MCU interface document,
+schematic and demo firmware) for the chips and memory map.

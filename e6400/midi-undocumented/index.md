@@ -97,7 +97,10 @@ soft keys, ENTER, EXIT, cursors and Inc/Dec measured 11–14 Dec 2026]:
 
 The buttons are read by E-mu's keyboard scanner chip as key numbers 80–127 of a keyboard matrix (see
 [hardware.md](hardware.md)). Transport, Sequencer and Controls/FX events exist for the keyboard models but have no
-button on the rack [code].
+button on the rack [code]. [Ray Bellis's doc (W14)](sources.md) gives the transport buttons as codes 0x51–0x57
+(81–87; Play 0x55, Stop 0x54). On our rack unit, with a sequence in RAM and the Memory screen showing, a remote
+`40` press of 0x55 did not start the sequence, while MIDI Start (`FA`) started it from the same screen
+[measured 20 Dec 2026, by recording the outputs]: to start the sequencer remotely, send MIDI Start.
 
 #### Graphics commands (`30`)
 
@@ -117,7 +120,7 @@ pattern, 1 = outline with the pen pattern, 2 = fill with the fill pattern) and c
 | `04` | line (mode, x0, y0, x1, y1) | Ray's doc (W14) |
 | `05` | ellipse (mode, cx, cy, w, h) | Ray's doc (W14) |
 | `06` | pixel line (packed 1-bit-per-pixel data) | Ray's doc (W14) |
-| `07` / `16` | 32×32 / 16×16 bitmap (inline, or a firmware bitmap by index) | **confirmed** (inline) |
+| `07` / `16` | 32×32 / 16×16 bitmap (canvas, x, y, first-pixel): the bitmap inline, or, when the first value is 0x100 or more, a stored bitmap by index. **Index 0x100 + id draws the user bitmap with that id** (below) | **confirmed** (inline and by index) |
 | `08` / `09` / `0A` | set the fill / pen / background pattern (8-byte tile) | Ray's doc (W14) |
 | `0B` | set the canvas font | Ray's doc (W14) |
 | `0C` | draw a string (canvas, x, y, text) | **confirmed** — with the default font; setting font 0 (`0B`) blanks it |
@@ -128,14 +131,24 @@ pattern, 1 = outline with the pen pattern, 2 = fill with the fill pattern) and c
 | `11` | create a canvas (screen, canvas ID, rectangle) | Ray's doc (W14) |
 | `12` | set the canvas clip rectangle | Ray's doc (W14) |
 | `13` | rounded rectangle (mode, rectangle, corner radii) | Ray's doc (W14) |
-| `17` / `18` | define a 32×32 / 16×16 user bitmap | Ray's doc (W14) |
+| `17` / `18` | define a 32×32 / 16×16 user bitmap (layout below) | **confirmed** |
 
 On our unit the visible 240×64 screen is **canvas 1**: a fill drawn there appears and reads back, while the same
 draw on canvas 0, canvas 2–4 or a freshly created canvas changed nothing. A scribble stays until a screen change
 repaints the whole LCD (a cursor key only repaints the region it touches). Confirmed on our unit: rectangles (fill
-and outline), the string (`0C`, with the default font — setting font 0 blanks it), and the 16×16 and 32×32 bitmaps;
-the lock/unlock (`10`) is not needed for a single draw. Not yet checked: the `17`/`18` user-bitmap definitions, and
-whether `30` behaves the same on stock EOS 4.62 (ours ran 4.63).
+and outline), the string (`0C`, with the default font — setting font 0 blanks it), the 16×16 and 32×32 bitmaps
+inline and by index, and the user bitmaps; the lock/unlock (`10`) is not needed for a single draw. Not yet checked:
+whether `30` behaves the same on stock EOS 4.62 (ours ran 4.63, whose changes don't touch the drawing code [code]).
+
+**User bitmaps.** A bitmap defined with `18` or `17` is drawn by `16` or `07` with first-pixel **0x100 + id**
+[measured 20 Dec 2026]. Every value below is a 14-bit pair, LSB first, as in the rest of `30`:
+
+| ID | Message (after `F0 18 7F dd ss 30`) | Meaning | Tag |
+|---|---|---|---|
+| B1 | `18 id <32 data values>` | define 16×16 user bitmap id 0–15: 32 data bytes, one bit per pixel; a 1 bit is a dark pixel | measured 20 Dec 2026 (ids 0 and 5); id range Ray's doc (W14) |
+| B2 | `17 id 0 0 0 <128 data values>` | define 32×32 user bitmap id 0–7: three zero values after the id, so the data starts at byte 8 of the arguments; 128 data bytes, one bit per pixel | measured 20 Dec 2026 (id 0); id range Ray's doc (W14) |
+| B3 | `16 canvas x y 0x100+id` / `07 canvas x y 0x100+id` | draw 16×16 / 32×32 user bitmap id at (x, y). Defining id 0 (and id 5) all blank made its index draw nothing; defining a corner block made the index draw exactly that block (32 of 256 pixels, and 128 of 1,024 for the 32×32) | measured 20 Dec 2026 |
+| B4 | indices past the user ids | `16` drew something for every index tried, 0x100–0x117, and `07` for 0x100–0x113: the draw-by-index path works on our unit, although [Ray Bellis's doc (W14)](sources.md) wonders whether it works only on 4.62. Past 0x10F (`16`) it draws whatever lies beyond the user-bitmap store | measured 20 Dec 2026; inferred (what lies beyond) |
 
 ### Remote disk: product `21`, commands `05`–`07` (`F0 18 21 dd cc sub …`)
 
@@ -247,10 +260,11 @@ stubs, 0xB37DC/E4/EC) looks like the sending half of P5, removed from release bu
 
 | ID | Question |
 |---|---|
-| Q4 | The `30` user-bitmap definitions (`17`/`18`), not yet drawn on our unit, and whether `30` behaves the same on stock EOS 4.62 (confirmed on 4.63) |
+| Q4 | Whether `30`, user bitmaps included, behaves the same on stock EOS 4.62 (confirmed on 4.63) |
 | Q5 | Which LED each P9 bit drives, and whether 0 or 1 lights it |
 | Q6 | What P8/H3's level is (master volume is the likely answer) |
 | Q7 | The remote disk commands (X2) and the SCSI path (X7) have not been tried on a unit |
 | Q8 | What `55 77` and `55 0D 05` are for |
 | Q9 | The panel mirror (Q1, Q2) with keys pressed on the unit has not been observed |
 | Q10 | The SMDI extensions `F200` and `F204` |
+| Q11 | Whether the transport key codes 0x51–0x57 do anything on the rack, for example from the sequencer's own pages (only tried from the Memory screen) |

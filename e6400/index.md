@@ -5,8 +5,8 @@
 | I1 | Maker | E-mu Systems (1997–) |
 | I2 | Model(s) covered | the E6400 rack. The E4XT and E-Synth Rack share its main board (AP524) and parts list, and the E4X is the same board with 4 MB of CPU RAM; all run the same Classic EOS, so most of this should apply to them [documented: parts list, schematic; inferred for behaviour]. The Ultra models (E4 Ultra, E6400 Ultra…) are a different board and CPU (ColdFire) and are **not** covered, except where compared |
 | I3 | Firmware studied | **EOS 4.62 for Classic units** (the last Classic OS) and **boot block v2.0a**. All firmware addresses in this folder are for these two builds. EOS 4.10a (Classic) and 4.61 (Ultra) were compared for the SysEx surface |
-| I4 | Units examined | one E6400 Classic: EOS 4.62 (read over MIDI), boot v2.0a (seen at power-on), 64 voices, 1 MB CPU RAM, 2 MB CPU flash, no effects card, no digital I/O or option cards. Messages were sent to it over MIDI on 11–17 Dec 2026; everything tagged "measured" was tried on it. The menu walk of 17 Dec ran on the same unit with our patched [EOS 4.63](eos-4.63.md) |
-| I5 | Findings as of | 17 Dec 2026 |
+| I4 | Units examined | one E6400 Classic: EOS 4.62 (read over MIDI), boot v2.0a (seen at power-on), 64 voices, 1 MB CPU RAM, 2 MB CPU flash, no effects card, no digital I/O or option cards. Messages were sent to it over MIDI on 11–20 Dec 2026; everything tagged "measured" was tried on it. The menu walk of 17 Dec and the tests of 19–20 Dec ran on the same unit with our patched [EOS 4.63](eos-4.63.md) |
+| I5 | Findings as of | 20 Dec 2026 |
 
 ## Status
 
@@ -32,8 +32,8 @@
    protocol are reported by [lentferj/eosed](https://github.com/lentferj/eosed) [reported]. **What this folder adds**
    is the receive side read from the 4.62 firmware: every command the handler accepts, including those no published
    client uses (set LEDs, lock out the local panel, pop up message boxes, draw soft-key labels, draw on the LCD,
-   play notes), the session rules, and timing and lockout notes from driving a Classic unit
-   [code; measured 11–14 Dec 2026]. It is very probably also what E-mu's "EOS Link" software sent over SCSI [inferred].
+   define and draw your own bitmaps, play notes), the session rules, and timing and lockout notes from driving a Classic unit
+   [code; measured 11–20 Dec 2026]. It is very probably also what E-mu's "EOS Link" software sent over SCSI [inferred].
 2. **Remote disk commands** on E-mu command bytes `05`–`07` (`F0 18 21 dd 05|06|07 …`): list drives, folders, banks
    and their contents; load a bank, preset, sample or sequence; **save the RAM bank** to disk; audition from disk
    [code; also present in 4.10a].

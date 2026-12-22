@@ -5,8 +5,8 @@
 | I1 | Maker | Behringer (Music Tribe) |
 | I2 | Model(s) covered | the DSP1000P Virtualizer Pro (dual-engine multi-effects, 1998). Its sibling the DSP2024P shares the data-line scramble and the 8051 + DSP design |
 | I3 | Firmware studied | the program EPROM labelled **REV 1.0a** (the only build seen), read in full. All addresses in this folder are for that build |
-| I4 | Units examined | one unit, over MIDI and audio (19 Dec 2026), running our [firmware 2.0](firmware-2.0.md), which handles the stock messages unchanged. Findings tagged **measured** were confirmed on it; the rest are read from the firmware. The program EPROM was dumped off the chip and read off line (18 Dec 2026) |
-| I5 | Findings as of | 19 December 2026 |
+| I4 | Units examined | one unit, over MIDI and audio (19–22 Dec 2026), running our [firmware 2.0](firmware-2.0.md), which handles the stock messages unchanged, and then test firmware of our own for the panel and the DSP. Findings tagged **measured** were confirmed on it; the rest are read from the firmware. The program EPROM was dumped off the chip and read off line (18 Dec 2026) |
+| I5 | Findings as of | 22 December 2026 |
 
 ## Status
 
@@ -14,7 +14,7 @@
 |---|---|---|---|
 | S1 | Documented MIDI | the manual's chart (program change + 11 CCs; it marks SysEx and clock ✕), restated and checked against the code | [midi-documented.md](midi-documented.md) |
 | S2 | Undocumented MIDI | **an undocumented SysEx set** `F0 00 20 32 dd 07 cc F7` — identify, a live read of the two level meters, a state read, and a **whole-unit dump on request**, which the panel's receive mode loads back; read from the code, the four replies confirmed on a unit | [midi-undocumented.md](midi-undocumented.md) |
-| S3 | Hardware and memory map | the 8051 family part, the **DSP (a TI TMS57002, identified from the code)**, its host port, **what each of its six programs does**, the **DSP address and value encoding behind every panel parameter** (ranges, EQ, mix, reverb times), the key codes, the display and the serial EEPROM, and ~1.9 KB of unused EPROM; from the code | [hardware.md](hardware.md) |
+| S3 | Hardware and memory map | the 8051 family part, the **DSP (a TI TMS57002, identified from the code)**, its host port, **what each of its six programs does**, the **DSP address and value encoding behind every panel parameter** (ranges, EQ, mix, reverb times), the key codes, **which bit lights which LED**, the display and the serial EEPROM, and ~1.9 KB of unused EPROM; from the code, with the keys, the LEDs and how the DSP chip behaves measured on a unit | [hardware.md](hardware.md) |
 | S4 | Boot and firmware | the EPROM, the boot sequence and **two power-on key combinations** (a factory reset and an undocumented version display), a **power-on delay-RAM test with an undocumented "rr" fault display**; no in-field update, but a socketed EPROM: our **[firmware 2.0](firmware-2.0.md)** is built and running | [boot-and-firmware.md](boot-and-firmware.md) |
 | S5 | File and filesystem formats | the 1 KB serial EEPROM holds all 100 presets and the settings; that is what the dump transmits | [file-formats.md](file-formats.md) |
 | S6 | Menu map | the whole front panel from the code and the manual; stock firmware exposes no panel command, so **no script can drive a stock unit**; on 2.0 the monitor reads the display and presses keys | [menu-map.md](menu-map.md) |
@@ -48,7 +48,8 @@
    manual doesn't mention. There is no user-reachable test or service mode [code].
 7. **No remote panel in stock firmware** — no SysEx reads the panel or injects a key — but both halves exist in
    RAM: the full panel state (the 2½-digit number, both L/R ladders and the button LEDs) is a 16-byte buffer,
-   and the key state is a 2-byte latch (every key code is in [hardware.md](hardware.md#keys)). Reaching them
+   and the key state is a 2-byte latch (every key code is in [hardware.md](hardware.md#keys), every LED's bit in
+   [hardware.md](hardware.md#leds)). Reaching them
    needs custom firmware [code; inferred]: on [firmware 2.0](firmware-2.0.md#a-remote-panel-through-the-monitor) the
    monitor reads the display and presses keys through them [measured 19 Dec 2026].
 8. **Every panel parameter's DSP address is in the firmware's tables**, for all 32 effects: one routine per

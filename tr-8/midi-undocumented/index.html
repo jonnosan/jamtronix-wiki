@@ -24,15 +24,15 @@ th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{back
 #toc summary{cursor:pointer;color:var(--mut)}select{font:inherit;max-width:13em}.filters{margin:.4rem 0}.filters label{margin-right:.8em}
 .copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Roland TR-8: Undocumented MIDI", "url": "https://wiki.jamtronix.com/tr-8/midi-undocumented/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "Roland TR-8: what the firmware accepts or sends beyond the documents"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Roland TR-8: Undocumented MIDI"><meta property="og:url" content="https://wiki.jamtronix.com/tr-8/midi-undocumented/"><meta property="og:description" content="Roland TR-8: what the firmware accepts or sends beyond the documents"><meta property="og:image" content="https://wiki.jamtronix.com/og/tr-8.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Roland TR-8: Undocumented MIDI", "url": "https://wiki.jamtronix.com/tr-8/midi-undocumented/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-22", "description": "Roland TR-8: what the firmware accepts or sends beyond the documents"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Roland TR-8: Undocumented MIDI"><meta property="og:url" content="https://wiki.jamtronix.com/tr-8/midi-undocumented/"><meta property="og:description" content="Roland TR-8: what the firmware accepts or sends beyond the documents"><meta property="og:image" content="https://wiki.jamtronix.com/og/tr-8.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
 <header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#summary">Summary</a></li><li><a href="#messages">Messages</a></li><ul><li><a href="#main-application-dispatch">Main-application dispatch</a></li><li><a href="#second-processor-dispatch">Second-processor dispatch</a></li><li><a href="#the-identity-reply-u2">The identity reply (U2)</a></li><li><a href="#the-00-20-7f-host-sync-handler-u1">The 00 20 7F host-sync handler (U1)</a></li><li><a href="#the-main-application-roland-dt1rq1-protocol-u3">The main-application Roland DT1/RQ1 protocol (U3)</a></li><li><a href="#the-second-processor-model-3c-memory-channel-u4">The second-processor model-3C memory channel (U4)</a></li></ul><li><a href="#how-it-was-found">How it was found</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">TR-8 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/roland/">Roland</a> › <a href="/tr-8/">TR-8</a> › Undocumented MIDI · last changed 17 Dec 2026 (6c283e5) · <a id="report" data-title="TR-8 Undocumented MIDI" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tr-8/midi-undocumented.md">GitHub</a> · <a href="/tr-8/midi-undocumented/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Roland TR-8: Undocumented MIDI. jamtronix wiki, https://wiki.jamtronix.com/tr-8/midi-undocumented/ (last changed 17 Dec 2026, 6c283e5). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/tr-8/" >Overview</a><a href="/tr-8/midi-documented/" >Documented MIDI</a><a href="/tr-8/midi-undocumented/" class="on">Undocumented MIDI</a><a href="/tr-8/hardware/" >Hardware</a><a href="/tr-8/boot-and-firmware/" >Boot and firmware</a><a href="/tr-8/file-formats/" >File formats</a><a href="/tr-8/menu-map/" >Menu map</a><a href="/tr-8/sources/" >Sources</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="roland-tr-8-undocumented-midi">Roland TR-8: undocumented MIDI</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#summary">Summary</a></li><li><a href="#messages">Messages</a></li><ul><li><a href="#main-application-dispatch">Main-application dispatch</a></li><li><a href="#second-processor-dispatch">Second-processor dispatch</a></li><li><a href="#the-identity-reply-u2">The identity reply (U2)</a></li><li><a href="#the-00-20-7f-host-sync-handler-u1">The 00 20 7F host-sync handler (U1)</a></li><li><a href="#the-main-application-roland-dt1rq1-protocol-u3">The main-application Roland DT1/RQ1 protocol (U3)</a></li><li><a href="#the-second-processor-model-3c-memory-channel-u4">The second-processor model-3C memory channel (U4)</a></li></ul><li><a href="#how-it-was-found">How it was found</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">TR-8 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/roland/">Roland</a> › <a href="/tr-8/">TR-8</a> › Undocumented MIDI · last changed 22 Dec 2026 (acbf68c) · <a id="report" data-title="TR-8 Undocumented MIDI" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tr-8/midi-undocumented.md">GitHub</a> · <a href="/tr-8/midi-undocumented/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Roland TR-8: Undocumented MIDI. jamtronix wiki, https://wiki.jamtronix.com/tr-8/midi-undocumented/ (last changed 22 Dec 2026, acbf68c). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/tr-8/" >Overview</a><a href="/tr-8/midi-documented/" >Documented MIDI</a><a href="/tr-8/midi-undocumented/" class="on">Undocumented MIDI</a><a href="/tr-8/hardware/" >Hardware</a><a href="/tr-8/boot-and-firmware/" >Boot and firmware</a><a href="/tr-8/file-formats/" >File formats</a><a href="/tr-8/menu-map/" >Menu map</a><a href="/tr-8/sources/" >Sources</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="roland-tr-8-undocumented-midi">Roland TR-8: undocumented MIDI</h1>
 <p>The TR-8's MIDI implementation chart marks SysEx <strong>not transmitted and not received</strong>. The v1.61 firmware has SysEx
 paths all the same — on <strong>both</strong> of its processors. This file describes them as read from the v1.61 image.
-<strong>Nothing here was tried on a unit in this work</strong>; items confirmed on hardware by <a href="https://github.com/yo1frenchtoast/tr8-re">yo1frenchtoast/tr8-re</a> are tagged
-<em>reported</em>.</p>
+Rows tagged <em>measured</em> were tried on one unit over 5-pin DIN; nothing was tried over USB. Items confirmed on hardware by
+<a href="https://github.com/yo1frenchtoast/tr8-re">yo1frenchtoast/tr8-re</a> are tagged <em>reported</em>.</p>
 <h2 id="summary">Summary</h2>
 <p>The v1.61 firmware runs on two Roland ESC2 processors: a <strong>main application</strong> (panel, sequencer, UI) and a
 <strong>second processor</strong> that runs the audio DSP and owns the USB and MIDI I/O. The complete SysEx surface is:</p>
@@ -74,7 +74,7 @@ receives back out of MIDI OUT [reported].</p>
 <td><code>F0 7E 7F 06 01 F7</code> (device <code>7F</code> or <code>10</code>)</td>
 <td>identity</td>
 <td>Universal Identity Request → reply (below)</td>
-<td><span class="t t-code">code</span>; <span class="t t-reported">reported</span></td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 17 Dec 2026; <span class="t t-reported">reported</span></td>
 </tr>
 <tr>
 <td><a class="rid" id="U3" href="#U3">U3</a></td>
@@ -127,7 +127,7 @@ receives back out of MIDI OUT [reported].</p>
 <td><a class="rid" id="E2" href="#E2">E2</a></td>
 <td>Reply</td>
 <td><code>F0 7E 10 06 02 41 7D 02 00 00 00 03 01 00 F7</code></td>
-<td><span class="t t-code">code</span></td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 17 Dec 2026 (over 5-pin DIN, byte for byte)</td>
 </tr>
 <tr>
 <td><a class="rid" id="E3" href="#E3">E3</a></td>
@@ -138,7 +138,7 @@ receives back out of MIDI OUT [reported].</p>
 <tr>
 <td><a class="rid" id="E4" href="#E4">E4</a></td>
 <td>How built</td>
-<td>the reply is a fixed 15-byte template in the image, with one byte overwritten to <code>0x7D</code> before sending</td>
+<td>the reply is a fixed 15-byte template in the image, with one byte overwritten to <code>0x7D</code> before sending, so it does not tell which firmware a unit runs</td>
 <td><span class="t t-code">code</span></td>
 </tr>
 <tr>
@@ -187,10 +187,16 @@ handler copies the body and dispatches on <code>cc</code> to three sub-handlers 
 <td>each command then sets a status bit in the main app's MIDI state</td>
 <td><span class="t t-code">code</span></td>
 </tr>
+<tr>
+<td><a class="rid" id="C5" href="#C5">C5</a></td>
+<td>on a unit</td>
+<td><code>cc</code> <code>00</code>, <code>01</code> and <code>02</code>, sent while stopped and again after <code>FA</code>, over 5-pin DIN: no reply and no change in the unit's own clock (121 BPM). The unit did not follow plain MIDI clock at 90 BPM either, so its clock source was probably not AUTO; no result either way. Whether <code>FA</code> started it was not watched; it sent no notes</td>
+<td><span class="t t-measured">measured</span> 17 Dec 2026</td>
+</tr>
 </tbody>
 </table></div>
 <p>So this is an undocumented way for a host to start/stop and sync the TR-8's own transport over SysEx. The per-value
-meaning of the parameters it reads on <code>cc=00</code> is not yet decoded, and the handler was not tried on a unit [open].
+meaning of the parameters it reads on <code>cc=00</code> is not yet decoded, and the one try on a unit (C5) gave no result [open].
 The <a href="https://cdm.link/aira-secrets-get-midi-control-sequence-externally-download-free-ableton-m4l-patches/">public AIRA "control" work</a> (Max for Live devices) drives the TR-8 with ordinary <strong>CC</strong>, not this SysEx; this
 handler is not documented anywhere found [reported].</p>
 <h3 id="the-main-application-roland-dt1rq1-protocol-u3">The main-application Roland DT1/RQ1 protocol (U3)</h3>
@@ -257,6 +263,18 @@ memory [code].</p>
 <td><span class="t t-code">code</span></td>
 </tr>
 <tr>
+<td><a class="rid" id="D1a" href="#D1a">D1a</a></td>
+<td>Read request</td>
+<td><code>F0 41 10 3C 11 &lt;address: 4 bytes of 7 bits&gt; &lt;size: 4 bytes of 7 bits&gt; &lt;sum&gt; F7</code>, sum = <code>0x80 −</code> (the address and size bytes added, <code>&amp; 0x7F</code>). <strong>Address and size count nibbles</strong> (two per byte); the address must be a multiple of 8 and the size is 8 to 64 (more is cut to 64, so 32 bytes a reply)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D1b" href="#D1b">D1b</a></td>
+<td>Addresses accepted</td>
+<td>byte offsets 0–<code>0x9FF</code>, <code>0x1000</code>–<code>0x9FFF</code>, and from the bases <code>0x40000</code> and <code>0x60000</code> (the second not at its first byte): +0–<code>0xFFF</code>, +<code>0x4000</code>–<code>0x8BFF</code>, +<code>0x9000</code>–<code>0x9BFF</code>, +<code>0xC000</code>–<code>0xCFFF</code>, +<code>0xE000</code>–<code>0xF7FF</code>, +<code>0x10000</code>–<code>0x17FFF</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
 <td><a class="rid" id="D2" href="#D2">D2</a></td>
 <td>Data packing</td>
 <td>each data byte is sent as <strong>two 4-bit nibbles</strong> (high nibble first), two wire bytes per byte, with a trailing checksum</td>
@@ -295,8 +313,8 @@ memory [code].</p>
 <tr>
 <td><a class="rid" id="D8" href="#D8">D8</a></td>
 <td>Reach</td>
-<td>whether this channel is reachable over 5-pin DIN or only over USB is not established from the image, and it was not tried on a unit</td>
-<td>open</td>
+<td><strong>no reply over 5-pin DIN</strong> on a unit: <code>F0 41 10 3C 11 00 22 00 00 00 00 00 08 56 F7</code> three times, then 16 addresses across every range in D1b with device ids <code>10</code> and <code>7F</code>, all silent, while the Identity Request answered on the same port before and after. Not tried over USB; whether it answers there, or is gated some other way, is open</td>
+<td><span class="t t-measured">measured</span> 17 Dec 2026</td>
 </tr>
 </tbody>
 </table></div>
@@ -328,23 +346,23 @@ memory [code].</p>
 <tbody>
 <tr>
 <td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
-<td>The <code>00 20 7F</code> sub-handlers: the exact parameters <code>cc=00</code> reads and the echo it emits</td>
+<td>The <code>00 20 7F</code> sub-handlers: the exact parameters <code>cc=00</code> reads and the echo it emits; on a unit, a try with the clock source set to AUTO (C5)</td>
 </tr>
 <tr>
 <td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
-<td>On a unit: confirm the Identity Reply, and read the installed firmware version (it may not be v1.61)</td>
+<td>On a unit: read the installed firmware version (it may not be v1.61; the identity reply can't tell, E4)</td>
 </tr>
 <tr>
 <td><a class="rid" id="Q4" href="#Q4">Q4</a></td>
-<td>Whether the model-<code>3C</code> DSP channel answers over 5-pin DIN or only over USB, and the detail of its DSP region map</td>
+<td>Whether the model-<code>3C</code> DSP channel answers over USB (it is silent on 5-pin DIN, D8), and the detail of its DSP region map</td>
 </tr>
 <tr>
 <td><a class="rid" id="Q5" href="#Q5">Q5</a></td>
 <td>Whether any stock SysEx reads the display or injects a panel key (the <em>remote-panel</em> pair); none found — the TR-8 has no character display, and the only readable channel found is the <code>3C</code> DSP memory dump</td>
 </tr>
 </tbody>
-</table></div><div data-pagefind-ignore><h2 id="pages">TR-8 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/tr-8/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/tr-8/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><b>Undocumented MIDI</b></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/tr-8/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/tr-8/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/tr-8/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>16 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/tr-8/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/tr-8/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>16 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from 64ae052</footer>
+</table></div><div data-pagefind-ignore><h2 id="pages">TR-8 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/tr-8/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/tr-8/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><b>Undocumented MIDI</b></td><td>what the firmware accepts or sends beyond the documents</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/tr-8/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/tr-8/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/tr-8/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>16 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/tr-8/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/tr-8/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>16 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 22 Dec 2026 from acbf68c</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

@@ -1,0 +1,1137 @@
+{
+ "device": "bcr32",
+ "home": [
+  "zaq.note-pitch"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "ZAQ/CTRL (1)",
+   "What it does": "switch between CTRL (keys amber) and ZAQ (keys pink); held 3 s, the global settings (keys blue); in the settings or CV calibration, leave them",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C2",
+   "Control": "keys 5–20: NOTE PITCH, NOTE VELOCITY, NOTE MUTE, NOTE DELAY, NOTE LENGTH, MIDI CTRL α, MIDI CTRL β, WAVE GEN, CHORD, STEP SKIP, SEQ START, SEQ LENGTH, SEQ OFFSET, CLOCK DIVIDER, SHUFFLE, DIRECTION",
+   "What it does": "ZAQ: choose what the step encoders edit for the selected track; with INST SEL, drum voices 1–16 and a 13-note keyboard; in the global settings, keys 5–12 choose DEVICE MODE, DEVICE ID, OPERATION MODE, CV1 MEASURE, FOOTSWITCH 1, FOOTSWITCH 2, FIRMWARE VERSION, FACTORY RESTORE; in the ZAQ settings, keys 5–8 choose GATE OUT (DRUM VEL from 1.0.5), SYNC IN CLOCK, SYNC OUT CLOCK, SYNC IN START; in the CTRL settings, keys 5–6 choose OUTPUT ROUTING and MIDI THROUGH; in STORE and LOAD, the 16 slots of a page; CTRL: assignable",
+   "Remote": "none (CTRL: each sends what it is assigned)",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C3",
+   "Control": "TRACK SELECT T1–T4 (21–24)",
+   "What it does": "choose the track to edit (it flashes); green playing, red muted; held, copy a track onto another; in the mixer, mute; CTRL: assignable",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C4",
+   "Control": "encoders 25–56 (turn and push)",
+   "What it does": "ZAQ: one per step 1–32; in ZAQ GLOBAL, settings 25–56; CTRL: assignable (turn continuous, push on/off)",
+   "Remote": "none (CTRL: each sends what it is assigned)",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C5",
+   "Control": "SELECT encoder (58), with push",
+   "What it does": "change and confirm a value; held, with STORE, writes permanently; held, with an encoder after STORE, opens erase, export and import",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C6",
+   "Control": "GLOBAL/EDIT (59)",
+   "What it does": "ZAQ: ZAQ GLOBAL; held while turning an encoder, every step at once; held with STORE, the ZAQ or CTRL settings; CTRL: held with a control, assign it",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C7",
+   "Control": "EXIT (60)",
+   "What it does": "leave STORE, LOAD, GLOBAL, EDIT and the settings",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C8",
+   "Control": "STORE (61)",
+   "What it does": "store the pattern or preset (temporary until SELECT+STORE); first step of erase, export and import",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C9",
+   "Control": "LOAD (62) / LEARN in CTRL",
+   "What it does": "ZAQ: load a pattern; CTRL: held with a control, learn it from incoming MIDI",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C10",
+   "Control": "TAP DELETE / < (63), TAP WRITE / > (64)",
+   "What it does": "page down and up in STORE and LOAD, and in CTRL step through presets (each loads as it is reached); while recording, delete and change the record mode; in the mixer, 64 is note repeat",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C11",
+   "Control": "INST SEL (65)",
+   "What it does": "recording and step entry (drum voices); with WAVE GEN, scatter the selected drum voice on random steps",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C12",
+   "Control": "MIXER (66)",
+   "What it does": "the mixer, with the sequencer stopped; from 1.0.5, MIXER then T1–T4 mutes that track directly",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C13",
+   "Control": "RESET (67)",
+   "What it does": "back to step 1",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C14",
+   "Control": "PLAY/STOP (68)",
+   "What it does": "start and stop the sequencer",
+   "Remote": "not stated (see [midi-documented.md](midi-documented.md) G1)",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C15",
+   "Control": "FOOTSWITCH 1, 2",
+   "What it does": "ZAQ: start/stop and next pattern; CTRL: assignable",
+   "Remote": "none",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "zaq.note-pitch": {
+   "ID": "S1",
+   "State": "`zaq.note-pitch`",
+   "You see": "ZAQ: keys pink; each encoder's ring shows its step's pitch, the display the last step edited",
+   "Path": "(home)",
+   "Set here": "each step's note (MIDI C2–G8; CV 0–10 V)",
+   "Tag": "documented; inferred (that the unit starts on this page)"
+  },
+  "zaq.note-velocity": {
+   "ID": "S2",
+   "State": "`zaq.note-velocity`",
+   "You see": "as S1, velocity",
+   "Path": "NOTE VELOCITY",
+   "Set here": "each step's velocity 0–127",
+   "Tag": "documented"
+  },
+  "zaq.note-mute": {
+   "ID": "S3",
+   "State": "`zaq.note-mute`",
+   "You see": "step LEDs lit for steps that play",
+   "Path": "NOTE MUTE",
+   "Set here": "each step played or muted",
+   "Tag": "documented"
+  },
+  "zaq.note-delay": {
+   "ID": "S4",
+   "State": "`zaq.note-delay`",
+   "You see": "ring centred at no delay",
+   "Path": "NOTE DELAY",
+   "Set here": "each step's timing, −5 (early) to +5 (late)",
+   "Tag": "documented"
+  },
+  "zaq.note-length": {
+   "ID": "S5",
+   "State": "`zaq.note-length`",
+   "You see": "the display shows the step's length",
+   "Path": "NOTE LENGTH",
+   "Set here": "each step's length, a 96th to four beats",
+   "Tag": "documented"
+  },
+  "zaq.ctrl-alpha": {
+   "ID": "S6",
+   "State": "`zaq.ctrl-alpha`",
+   "You see": "the display names the controller",
+   "Path": "MIDI CTRL α",
+   "Set here": "each step's α value, off or 1–127",
+   "Tag": "documented"
+  },
+  "zaq.ctrl-beta": {
+   "ID": "S7",
+   "State": "`zaq.ctrl-beta`",
+   "You see": "as S6",
+   "Path": "MIDI CTRL β",
+   "Set here": "each step's β value",
+   "Tag": "documented"
+  },
+  "zaq.wave-gen": {
+   "ID": "S8",
+   "State": "`zaq.wave-gen`",
+   "You see": "the display shows the generator's settings",
+   "Path": "WAVE GEN held",
+   "Set here": "waveform, gain, rate, offset (encoders 33–36), and the targets (pitch, velocity, mute, delay, length, α, β keys) it is written onto",
+   "Tag": "documented"
+  },
+  "zaq.chord": {
+   "ID": "S9",
+   "State": "`zaq.chord`",
+   "You see": "",
+   "Path": "CHORD",
+   "Set here": "each step's chord or interval (MIDI only)",
+   "Tag": "documented"
+  },
+  "zaq.step-skip": {
+   "ID": "S10",
+   "State": "`zaq.step-skip`",
+   "You see": "step LEDs lit for steps that play",
+   "Path": "STEP SKIP",
+   "Set here": "each step played or skipped",
+   "Tag": "documented"
+  },
+  "zaq.seq-start": {
+   "ID": "S11",
+   "State": "`zaq.seq-start`",
+   "You see": "",
+   "Path": "SEQ START",
+   "Set here": "the track's first step",
+   "Tag": "documented"
+  },
+  "zaq.seq-length": {
+   "ID": "S12",
+   "State": "`zaq.seq-length`",
+   "You see": "",
+   "Path": "SEQ LENGTH",
+   "Set here": "the track's length, 1–32",
+   "Tag": "documented"
+  },
+  "zaq.seq-offset": {
+   "ID": "S13",
+   "State": "`zaq.seq-offset`",
+   "You see": "the display shows the offset",
+   "Path": "SEQ OFFSET",
+   "Set here": "offset 0–31 steps",
+   "Tag": "documented"
+  },
+  "zaq.clock-divider": {
+   "ID": "S14",
+   "State": "`zaq.clock-divider`",
+   "You see": "",
+   "Path": "CLOCK DIVIDER",
+   "Set here": "the track's clock division (1, 2, 4, 8, 16, 32, 24, 12, 6, 3)",
+   "Tag": "documented"
+  },
+  "zaq.shuffle": {
+   "ID": "S15",
+   "State": "`zaq.shuffle`",
+   "You see": "`E` or `O` and the amount",
+   "Path": "SHUFFLE",
+   "Set here": "even-step and odd-step shuffle (encoders 30, 31)",
+   "Tag": "documented"
+  },
+  "zaq.direction": {
+   "ID": "S16",
+   "State": "`zaq.direction`",
+   "You see": "",
+   "Path": "DIRECTION",
+   "Set here": "forward, backward, two pendulums, random (SELECT encoder)",
+   "Tag": "documented"
+  },
+  "zaq-global": {
+   "ID": "S17",
+   "State": "`zaq-global`",
+   "You see": "encoders 25–56 are settings",
+   "Path": "GLOBAL/EDIT",
+   "Set here": "25 BPM (30–300), 26 clock source, 27 clock out, 28 MIDI thru, 29 note display, 30 scale, 31 scale root, 32 transpose, 33–34 pattern-switch CC, 35 quantise, 36 quantise on/off, 37–40 track mode (Chord/Drum), 41–48 each track's outputs and channel, 49–56 each track's α and β destinations; with T1–T4 held, encoders 25–40 set a drum track's 16 voice notes",
+   "Tag": "documented"
+  },
+  "zaq-settings": {
+   "ID": "S18",
+   "State": "`zaq-settings`",
+   "You see": "keys 5–8 blue",
+   "Path": "GLOBAL/EDIT+STORE",
+   "Set here": "gate level 5 or 10 V (DRUM VEL on key 5 from 1.0.5), sync in and out PPQN, how sync in starts (gate on the ring, or clock)",
+   "Tag": "documented"
+  },
+  "zaq-store": {
+   "ID": "S19",
+   "State": "`zaq-store`",
+   "You see": "page and slot keys; stored slots green, the current one flashing",
+   "Path": "STORE",
+   "Set here": "where to store (pages 1–12 with < >, slots with keys 5–20); stored only until power-off",
+   "Tag": "documented"
+  },
+  "zaq-load": {
+   "ID": "S20",
+   "State": "`zaq-load`",
+   "You see": "as S19",
+   "Path": "LOAD",
+   "Set here": "which pattern to load; it takes over at the end of the current one. Holding one slot and pressing another makes a chain",
+   "Tag": "documented"
+  },
+  "zaq-memory.export": {
+   "ID": "S21",
+   "State": "`zaq-memory.export`",
+   "You see": "export choices",
+   "Path": "STORE, SELECT+encoder 25",
+   "Set here": "encoder 29 all memory, 30 the twelve pages, 31 the current page, 32 the current pattern",
+   "Tag": "documented"
+  },
+  "zaq-memory.erase": {
+   "ID": "S22",
+   "State": "`zaq-memory.erase`",
+   "You see": "erase choices",
+   "Path": "STORE, SELECT+encoder 50",
+   "Set here": "encoder 31 the global settings to factory values, 32 every pattern (each pressed twice)",
+   "Tag": "documented"
+  },
+  "zaq-memory.import": {
+   "ID": "S23",
+   "State": "`zaq-memory.import`",
+   "You see": "waiting for SysEx",
+   "Path": "STORE, SELECT+encoder 33",
+   "Set here": "nothing: incoming dumps are stored to their own slots",
+   "Tag": "documented"
+  },
+  "zaq-mixer": {
+   "ID": "S24",
+   "State": "`zaq-mixer`",
+   "You see": "track and voice keys green (playing) or red (muted)",
+   "Path": "MIXER",
+   "Set here": "mutes of T1–T4 and of the 16 drum voices; note repeat (key 64 held with an encoder)",
+   "Tag": "documented"
+  },
+  "zaq-rec.note": {
+   "ID": "S25",
+   "State": "`zaq-rec.note`",
+   "You see": "`NOTE`",
+   "Path": "INST SEL",
+   "Set here": "nothing recorded: play the keyboard or voices; on a drum track, pick a voice and set its steps with the encoders",
+   "Tag": "documented"
+  },
+  "zaq-rec.monitor": {
+   "ID": "S26",
+   "State": "`zaq-rec.monitor`",
+   "You see": "`MONITOR`",
+   "Path": "INST SEL, TAP WRITE",
+   "Set here": "nothing recorded: play along with the running pattern",
+   "Tag": "documented"
+  },
+  "zaq-rec.record": {
+   "ID": "S27",
+   "State": "`zaq-rec.record`",
+   "You see": "`RECORD`",
+   "Path": "INST SEL, TAP WRITE x2",
+   "Set here": "presses and incoming notes land on the nearest step; TAP DELETE with a note erases it",
+   "Tag": "documented"
+  },
+  "ctrl.play": {
+   "ID": "S28",
+   "State": "`ctrl.play`",
+   "You see": "CTRL: keys amber; the controls send their assignments",
+   "Path": "ZAQ/CTRL",
+   "Set here": "the preset (< > step through 64, each loading as reached)",
+   "Tag": "documented"
+  },
+  "ctrl.edit": {
+   "ID": "S29",
+   "State": "`ctrl.edit`",
+   "You see": "the control's type and fields",
+   "Path": "ZAQ/CTRL, GLOBAL/EDIT+a control",
+   "Set here": "the control's message type (SELECT), then its fields with < >",
+   "Tag": "documented"
+  },
+  "ctrl.learn": {
+   "ID": "S30",
+   "State": "`ctrl.learn`",
+   "You see": "",
+   "Path": "ZAQ/CTRL, LEARN+a control",
+   "Set here": "the control takes the next incoming message",
+   "Tag": "documented"
+  },
+  "ctrl.settings": {
+   "ID": "S31",
+   "State": "`ctrl.settings`",
+   "You see": "keys 5–6 blue",
+   "Path": "ZAQ/CTRL, GLOBAL/EDIT+STORE",
+   "Set here": "output routing; MIDI thru source and destinations",
+   "Tag": "documented"
+  },
+  "ctrl.store": {
+   "ID": "S32",
+   "State": "`ctrl.store`",
+   "You see": "preset slots",
+   "Path": "ZAQ/CTRL, STORE",
+   "Set here": "where to store (< >); STORE again to confirm, a third time to write until power-off",
+   "Tag": "documented"
+  },
+  "ctrl-memory.export": {
+   "ID": "S33",
+   "State": "`ctrl-memory.export`",
+   "You see": "export choices",
+   "Path": "ZAQ/CTRL, STORE, SELECT+encoder 25",
+   "Set here": "encoder 31 all 64 presets, 32 the current preset",
+   "Tag": "documented"
+  },
+  "ctrl-memory.erase": {
+   "ID": "S34",
+   "State": "`ctrl-memory.erase`",
+   "You see": "erase choices",
+   "Path": "ZAQ/CTRL, STORE, SELECT+encoder 50",
+   "Set here": "encoder 32 every preset (pressed twice)",
+   "Tag": "documented"
+  },
+  "ctrl-memory.import": {
+   "ID": "S35",
+   "State": "`ctrl-memory.import`",
+   "You see": "waiting for SysEx",
+   "Path": "ZAQ/CTRL, STORE, SELECT+encoder 33",
+   "Set here": "nothing: incoming dumps are stored to their own slots",
+   "Tag": "documented"
+  },
+  "settings": {
+   "ID": "S36",
+   "State": "`settings`",
+   "You see": "ZAQ/CTRL and keys 5–12 blue",
+   "Path": "ZAQ/CTRL held 3 s",
+   "Set here": "DEVICE MODE (NOTE PITCH), DEVICE ID 1–255 (NOTE VELOCITY), OPERATION MODE (NOTE MUTE), FOOTSWITCH 1 and 2 (NOTE LENGTH, MIDI CTRL α), FIRMWARE VERSION shown (MIDI CTRL β), FACTORY RESTORE (WAVE GEN)",
+   "Tag": "documented"
+  },
+  "cv-calibration": {
+   "ID": "S37",
+   "State": "`cv-calibration`",
+   "You see": "`MIN`; keys 5–14 amber as a number pad",
+   "Path": "ZAQ/CTRL held 3 s, NOTE DELAY",
+   "Set here": "for each CV output, the voltmeter's low and high readings, then a 0 V and +10 V check",
+   "Tag": "documented"
+  },
+  "bootloader": {
+   "ID": "S38",
+   "State": "`bootloader`",
+   "You see": "not described",
+   "Path": "power-on: encoders 17+18+25+26",
+   "Set here": "nothing: waits for a firmware install over USB",
+   "Tag": "documented ([MusicTribeOpenSource/0715-AAW](https://github.com/MusicTribeOpenSource/0715-AAW)); inferred (what it shows)"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power on",
+   "to": "zaq.note-pitch",
+   "when": "DEVICE MODE = ZQR",
+   "remote": "none",
+   "tag": "documented; inferred (the page)"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "off"
+   ],
+   "do": "power on",
+   "to": "ctrl.play",
+   "when": "DEVICE MODE = CTRL",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: encoders 17+18+25+26",
+   "to": "bootloader",
+   "when": "official firmware 1.0.5 or later",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "any"
+   ],
+   "do": "power removed",
+   "to": "off",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred (no power switch is described)"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "zaq.*"
+   ],
+   "do": "NOTE PITCH",
+   "to": "zaq.note-pitch",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "zaq.*"
+   ],
+   "do": "NOTE VELOCITY",
+   "to": "zaq.note-velocity",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "zaq.*"
+   ],
+   "do": "NOTE MUTE",
+   "to": "zaq.note-mute",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "zaq.*"
+   ],
+   "do": "NOTE DELAY",
+   "to": "zaq.note-delay",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "zaq.*"
+   ],
+   "do": "NOTE LENGTH",
+   "to": "zaq.note-length",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "zaq.*"
+   ],
+   "do": "MIDI CTRL α",
+   "to": "zaq.ctrl-alpha",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "zaq.*"
+   ],
+   "do": "MIDI CTRL β",
+   "to": "zaq.ctrl-beta",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "zaq.*"
+   ],
+   "do": "WAVE GEN held",
+   "to": "zaq.wave-gen",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "zaq.wave-gen"
+   ],
+   "do": "WAVE GEN released",
+   "to": "back",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "zaq.*"
+   ],
+   "do": "CHORD",
+   "to": "zaq.chord",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "zaq.*"
+   ],
+   "do": "STEP SKIP",
+   "to": "zaq.step-skip",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M16",
+   "from": [
+    "zaq.*"
+   ],
+   "do": "SEQ START",
+   "to": "zaq.seq-start",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M17",
+   "from": [
+    "zaq.*"
+   ],
+   "do": "SEQ LENGTH",
+   "to": "zaq.seq-length",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M18",
+   "from": [
+    "zaq.*"
+   ],
+   "do": "SEQ OFFSET",
+   "to": "zaq.seq-offset",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M19",
+   "from": [
+    "zaq.*"
+   ],
+   "do": "CLOCK DIVIDER",
+   "to": "zaq.clock-divider",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M20",
+   "from": [
+    "zaq.*"
+   ],
+   "do": "SHUFFLE",
+   "to": "zaq.shuffle",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M21",
+   "from": [
+    "zaq.*"
+   ],
+   "do": "DIRECTION",
+   "to": "zaq.direction",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M22",
+   "from": [
+    "zaq.*"
+   ],
+   "do": "T1, T2, T3 or T4",
+   "to": "same",
+   "when": "selects the track the pages edit",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M23",
+   "from": [
+    "zaq.*"
+   ],
+   "do": "GLOBAL/EDIT+an encoder",
+   "to": "same",
+   "when": "moves every step of the page at once to its maximum or minimum",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M24",
+   "from": [
+    "zaq.*",
+    "zaq-rec.*"
+   ],
+   "do": "PLAY/STOP",
+   "to": "same",
+   "when": "starts or stops the sequencer",
+   "remote": "not stated",
+   "tag": "documented"
+  },
+  {
+   "id": "M25",
+   "from": [
+    "zaq.*"
+   ],
+   "do": "GLOBAL/EDIT",
+   "to": "zaq-global",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M26",
+   "from": [
+    "zaq-global"
+   ],
+   "do": "EXIT",
+   "to": "zaq.*",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M27",
+   "from": [
+    "zaq-global"
+   ],
+   "do": "MIDI CTRL α+MIDI CTRL β",
+   "to": "same",
+   "when": "with a scale chosen: rewrites the pattern's notes into it, for good",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M28",
+   "from": [
+    "zaq.*",
+    "zaq-global"
+   ],
+   "do": "GLOBAL/EDIT+STORE",
+   "to": "zaq-settings",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M29",
+   "from": [
+    "zaq-settings"
+   ],
+   "do": "EXIT",
+   "to": "zaq-global",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M30",
+   "from": [
+    "zaq.*"
+   ],
+   "do": "STORE",
+   "to": "zaq-store",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M31",
+   "from": [
+    "zaq.*"
+   ],
+   "do": "LOAD",
+   "to": "zaq-load",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M32",
+   "from": [
+    "zaq-store",
+    "zaq-load"
+   ],
+   "do": "EXIT",
+   "to": "zaq.*",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M33",
+   "from": [
+    "zaq.*"
+   ],
+   "do": "SELECT+STORE",
+   "to": "same",
+   "when": "after a store and EXIT: makes the stored pattern permanent",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M34",
+   "from": [
+    "zaq-store"
+   ],
+   "do": "SELECT+encoder 25",
+   "to": "zaq-memory.export",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M35",
+   "from": [
+    "zaq-store"
+   ],
+   "do": "SELECT+encoder 50",
+   "to": "zaq-memory.erase",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M36",
+   "from": [
+    "zaq-store"
+   ],
+   "do": "SELECT+encoder 33",
+   "to": "zaq-memory.import",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M37",
+   "from": [
+    "zaq-memory.*"
+   ],
+   "do": "EXIT",
+   "to": "zaq.*",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M38",
+   "from": [
+    "zaq.*"
+   ],
+   "do": "MIXER",
+   "to": "zaq-mixer",
+   "when": "sequencer stopped",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M39",
+   "from": [
+    "zaq-mixer"
+   ],
+   "do": "MIXER",
+   "to": "zaq.*",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M40",
+   "from": [
+    "zaq.*"
+   ],
+   "do": "INST SEL",
+   "to": "zaq-rec.note",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M41",
+   "from": [
+    "zaq-rec.*"
+   ],
+   "do": "TAP WRITE",
+   "to": "next, wraps",
+   "when": "NOTE, MONITOR, RECORD",
+   "remote": "none",
+   "tag": "documented; inferred (it wraps)"
+  },
+  {
+   "id": "M42",
+   "from": [
+    "zaq-rec.*"
+   ],
+   "do": "INST SEL",
+   "to": "zaq.*",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M43",
+   "from": [
+    "zaq.*"
+   ],
+   "do": "ZAQ/CTRL",
+   "to": "ctrl.play",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M44",
+   "from": [
+    "ctrl.play"
+   ],
+   "do": "ZAQ/CTRL",
+   "to": "zaq.*",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M45",
+   "from": [
+    "ctrl.play"
+   ],
+   "do": "GLOBAL/EDIT+a control",
+   "to": "ctrl.edit",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M46",
+   "from": [
+    "ctrl.play"
+   ],
+   "do": "LEARN+a control",
+   "to": "ctrl.learn",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M47",
+   "from": [
+    "ctrl.learn"
+   ],
+   "do": "LEARN released",
+   "to": "ctrl.play",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M48",
+   "from": [
+    "ctrl.play"
+   ],
+   "do": "GLOBAL/EDIT+STORE",
+   "to": "ctrl.settings",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M49",
+   "from": [
+    "ctrl.play"
+   ],
+   "do": "STORE",
+   "to": "ctrl.store",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M50",
+   "from": [
+    "ctrl.edit",
+    "ctrl.settings",
+    "ctrl.store"
+   ],
+   "do": "EXIT",
+   "to": "ctrl.play",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M51",
+   "from": [
+    "ctrl.play"
+   ],
+   "do": "SELECT+STORE",
+   "to": "same",
+   "when": "after a store: makes the stored preset permanent",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M52",
+   "from": [
+    "ctrl.play"
+   ],
+   "do": "< or >",
+   "to": "same",
+   "when": "loads the previous or next preset",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M53",
+   "from": [
+    "ctrl.store"
+   ],
+   "do": "SELECT+encoder 25",
+   "to": "ctrl-memory.export",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M54",
+   "from": [
+    "ctrl.store"
+   ],
+   "do": "SELECT+encoder 50",
+   "to": "ctrl-memory.erase",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M55",
+   "from": [
+    "ctrl.store"
+   ],
+   "do": "SELECT+encoder 33",
+   "to": "ctrl-memory.import",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M56",
+   "from": [
+    "ctrl-memory.*"
+   ],
+   "do": "EXIT",
+   "to": "ctrl.play",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M57",
+   "from": [
+    "zaq.*",
+    "ctrl.play"
+   ],
+   "do": "ZAQ/CTRL held 3 s",
+   "to": "settings",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M58",
+   "from": [
+    "settings"
+   ],
+   "do": "ZAQ/CTRL",
+   "to": "back",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M59",
+   "from": [
+    "settings"
+   ],
+   "do": "WAVE GEN",
+   "to": "same",
+   "when": "then SELECT to OK and pressed: factory restore, over a minute, back to the settings",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M60",
+   "from": [
+    "settings"
+   ],
+   "do": "NOTE DELAY",
+   "to": "cv-calibration",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M61",
+   "from": [
+    "cv-calibration"
+   ],
+   "do": "ZAQ/CTRL",
+   "to": "back",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "K1",
+   "Where": "`zaq-memory.erase`",
+   "What happens": "resets the global settings or erases every pattern",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K2",
+   "Where": "`ctrl-memory.erase`",
+   "What happens": "erases every controller preset",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K3",
+   "Where": "`zaq-memory.import`, `ctrl-memory.import`",
+   "What happens": "incoming dumps overwrite the slots they came from",
+   "Tag": "documented; inferred (overwrite)"
+  },
+  {
+   "ID": "K4",
+   "Where": "M59",
+   "What happens": "factory restore: every setting back to factory values",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K5",
+   "Where": "M27",
+   "What happens": "rewrites the notes into the scale; it cannot be undone",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K6",
+   "Where": "`bootloader`",
+   "What happens": "the application is not running; leaving it needs a firmware install or a power cycle",
+   "Tag": "documented (D3); inferred (the power cycle)"
+  }
+ ],
+ "traps": []
+}

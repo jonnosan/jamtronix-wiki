@@ -3,8 +3,8 @@
 How to reach every page and mode of the front panel, for the AFX firmware **v4.14** (build 675). The pages and their
 order were read from the firmware and compared with the user guide and the v2.5 and v4.14 feature notes; builds 673
 (v4.14) and 696 (v4.15) have the same pages, and a pre-AFX build has all but the ones marked v4.14. The map is complete
-for the running synth. The bootloader's own menu is known only from a support article. **Nothing here has been tried on
-a unit.**
+for the running synth. The bootloader's own menu is known only from a support article. **No page has been seen on a
+unit**; only H4's overlay behaviour was tried there, by MIDI.
 
 There are no menus: the 25 keys are the menu. **Hold FUNCTION and press a key to open its page**, and press the same key
 again, with FUNCTION still held, for the second, third and fourth page that some keys have. Only one thing is printed
@@ -252,7 +252,7 @@ factory as copies of the init patch, and the factory sounds come back from Novat
 | H1 | M8 | overwrites the patch number shown, factory sounds included, with no question. While choosing the number you **hear the patch that would be lost**, not your own | documented |
 | H2 | M17, M18 | the first note or rest after entering Record, or after turning SEQ there, erases the whole sequence in that slot. The stored copy goes only when ARP MODE or SEQ is turned, so switching off while still in Record keeps the old one. Entering and leaving erases nothing. The four sequences are shared by all patches | code; documented (shared) |
 | H3 | M23, switching off, a program change or a patch dump received while in Record | the recording isn't stored. Turn ARP MODE or SEQ first. After M23 it still plays, until power-off | code |
-| H4 | M76 | replaces the other key's overlay. Until the bank is saved, selecting another bank throws the copy away | documented; code |
+| H4 | M76 | replaces the other key's overlay. Until the bank is saved, selecting another bank 1–8 throws the copy away; going to bank 0 and back keeps it | documented; code; measured 17 Dec 2026 (edits made by SysEx) |
 | H5 | Anything that loads a patch | drops unsaved edits without asking: PATCH < and PATCH >, a program change over MIDI, a received patch dump without a number (one with a number is stored and leaves the edit alone). If the new patch uses another overlay bank, **unsaved overlays go too** | documented |
 | H6 | `calibration.*`, M88 | sets the analogue calibration back to its middle, measures, and **writes the new one whether or not it succeeded**; what the factory stored is lost. Switching off before `End` or `Err` keeps it. It never returns to the synth. Don't hold the two LFO WAVEFORM buttons at power-on | code |
 | H7 | `bootloader.*`, M85, M87 | the updater, outside the synth's own program. The SysEx reboots a playing unit without a question, and how to leave other than by a firmware file or the power switch is not known | reported; code |
@@ -299,7 +299,7 @@ tuning tables can be stored by message too. Only the tempo, TRANSPOSE and the ar
 
 | ID | Question |
 |---|---|
-| Q1 | Nothing has been tried on a unit. Most worth a look, and harmless: `P 0` or `P-0`, the input gain's range, the swing range, whether the tuning table page times out, FUNCTION+ARP ON and FUNCTION+LATCH |
+| Q1 | No page has been seen on a unit (only the MIDI side was tried, [midi-undocumented.md](midi-undocumented.md)). Most worth a look, and harmless: `P 0` or `P-0`, the input gain's range, the swing range, whether the tuning table page times out, FUNCTION+ARP ON and FUNCTION+LATCH |
 | Q2 | The two pages between `btl` and `cAL`, and how to leave the bootloader |
 | Q4 | Whether FUNCTION with the oscillator WAVEFORM or RANGE button does anything audible: the code has settings for the sub-oscillator there (NRPN 0:85, 0:81) that no document mentions |
 | Q5 | At power-on only the select switches are read; the first readings of ARP MODE and ARP OCTAVES are thrown away, so those follow patch 0 [code]. Not seen on a unit |

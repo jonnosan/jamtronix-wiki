@@ -1,0 +1,603 @@
+{
+ "device": "fbq2496",
+ "home": [
+  "run"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "POWER",
+   "What it does": "on and off",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C2",
+   "Control": "LEARN",
+   "What it does": "brief: Single-Shot learning on or off; held over 1 s: AUTOLEARN",
+   "Remote": "CC 20",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C3",
+   "Control": "PANIC",
+   "What it does": "held (up to 1 s): a fast search for feedback",
+   "Remote": "CC 22",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C4",
+   "Control": "SPEECH",
+   "What it does": "more sensitive detection, for speech only (on or off)",
+   "Remote": "CC 17",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C5",
+   "Control": "FREEZE",
+   "What it does": "hold the Single-Shot and automatic filters as they are (on or off)",
+   "Remote": "CC 21",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C6",
+   "Control": "FILTER LIFT",
+   "What it does": "open or close the filter lifting time setting",
+   "Remote": "CC 18 sets the value",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C7",
+   "Control": "RESET",
+   "What it does": "brief: clear the automatic filters; held: the Single-Shot filters too. In PEQ: brief clears the selected filter, held clears all parametric filters",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C8",
+   "Control": "GAIN",
+   "What it does": "in PEQ: the selected filter's gain",
+   "Remote": "CC 16 sets the value",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C9",
+   "Control": "PEQ",
+   "What it does": "brief: parametric edit (select a filter); held: set the number of parametric filters; brief again: done",
+   "Remote": "CC 11 selects, CC 13 sets the count",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C10",
+   "Control": "FREQUENCY",
+   "What it does": "in PEQ: the selected filter's centre frequency",
+   "Remote": "CC 14 and CC 46 set the value",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C11",
+   "Control": "LEFT-RIGHT",
+   "What it does": "brief: the other channel (when unlinked); held: link or unlink the channels",
+   "Remote": "CC 10",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C12",
+   "Control": "BANDWIDTH",
+   "What it does": "in PEQ: the selected filter's bandwidth; in the MIDI menu: the next MIDI setting",
+   "Remote": "CC 15 sets the bandwidth",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C13",
+   "Control": "BYPASS",
+   "What it does": "held: hard bypass",
+   "Remote": "CC 19",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C14",
+   "Control": "BANDWIDTH+BYPASS",
+   "What it does": "the MIDI menu",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C15",
+   "Control": "wheel",
+   "What it does": "changes the value being shown",
+   "Remote": "none",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "run": {
+   "ID": "S1",
+   "State": "`run`",
+   "You see": "`run`; filter-status LEDs lit for filters in use",
+   "Path": "(home)",
+   "Set here": "nothing; SPEECH, PANIC, RESET and LEFT-RIGHT act from here",
+   "Tag": "documented"
+  },
+  "learn": {
+   "ID": "S2",
+   "State": "`learn`",
+   "You see": "LEARN lit, PANIC blinking; `S 0` … `S20`, the number of Single-Shot filters",
+   "Path": "LEARN",
+   "Set here": "the number of Single-Shot filters (wheel); the unit adds more as it finds feedback",
+   "Tag": "documented"
+  },
+  "autolearn": {
+   "ID": "S3",
+   "State": "`autolearn`",
+   "You see": "LEARN blinking; a countdown `L16` … `L 0`",
+   "Path": "LEARN held over 1 s",
+   "Set here": "nothing: the unit plays rising test pulses and sets Single-Shot filters",
+   "Tag": "documented"
+  },
+  "frozen": {
+   "ID": "S4",
+   "State": "`frozen`",
+   "You see": "`-`",
+   "Path": "FREEZE",
+   "Set here": "nothing: the Single-Shot and automatic filters are held",
+   "Tag": "documented"
+  },
+  "peq.count": {
+   "ID": "S5",
+   "State": "`peq.count`",
+   "You see": "PEQ blinking; `p 0` … `P20`, the number of parametric filters; the Single-Shot filters' LEDs lit",
+   "Path": "PEQ held",
+   "Set here": "the number of parametric filters (wheel)",
+   "Tag": "documented"
+  },
+  "peq.select": {
+   "ID": "S6",
+   "State": "`peq.select`",
+   "You see": "PEQ lit; the selected filter's number; its LED blinking",
+   "Path": "PEQ",
+   "Set here": "which filter (wheel); any filter can be shown, only parametric ones changed",
+   "Tag": "documented"
+  },
+  "peq.frequency": {
+   "ID": "S7",
+   "State": "`peq.frequency`",
+   "You see": "FREQUENCY blinking; the frequency, with the Hz or kHz LED",
+   "Path": "PEQ, FREQUENCY",
+   "Set here": "the selected filter's centre frequency, 20 Hz–20 kHz",
+   "Tag": "documented"
+  },
+  "peq.bandwidth": {
+   "ID": "S8",
+   "State": "`peq.bandwidth`",
+   "You see": "BANDWIDTH lit; `1/60` LED with 1–5, or 0.1–10.0 octaves",
+   "Path": "PEQ, BANDWIDTH",
+   "Set here": "the selected filter's bandwidth",
+   "Tag": "documented"
+  },
+  "peq.gain": {
+   "ID": "S9",
+   "State": "`peq.gain`",
+   "You see": "GAIN lit, dB LED lit; the gain",
+   "Path": "PEQ, GAIN",
+   "Set here": "the selected filter's gain, +15 to −36 dB",
+   "Tag": "documented"
+  },
+  "filter-lift": {
+   "ID": "S10",
+   "State": "`filter-lift`",
+   "You see": "FILTER LIFT blinking; `off` or the time, min LED lit",
+   "Path": "FILTER LIFT",
+   "Set here": "how long an automatic filter may stay unused before it is cleared: off, 1, 5, 10, 30, 60 min",
+   "Tag": "documented"
+  },
+  "midi.menu": {
+   "ID": "S11",
+   "State": "`midi.menu`",
+   "You see": "BANDWIDTH, BYPASS and the MIDI LED blinking",
+   "Path": "BANDWIDTH+BYPASS",
+   "Set here": "nothing",
+   "Tag": "documented"
+  },
+  "midi.enable": {
+   "ID": "S12",
+   "State": "`midi.enable`",
+   "You see": "`on` or `off`",
+   "Path": "BANDWIDTH+BYPASS, BANDWIDTH",
+   "Set here": "MIDI on or off (wheel)",
+   "Tag": "documented"
+  },
+  "midi.channel": {
+   "ID": "S13",
+   "State": "`midi.channel`",
+   "You see": "`c 1` … `c16`",
+   "Path": "BANDWIDTH+BYPASS, BANDWIDTH x2",
+   "Set here": "the MIDI channel (wheel)",
+   "Tag": "documented; inferred (that the second BANDWIDTH press brings the channel)"
+  },
+  "bypass": {
+   "ID": "S14",
+   "State": "`bypass`",
+   "You see": "BYPASS lit",
+   "Path": "BYPASS held",
+   "Set here": "nothing: the inputs are wired straight to the outputs by relay",
+   "Tag": "documented; inferred (BYPASS lit)"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "POWER",
+   "to": "run",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "any"
+   ],
+   "do": "POWER",
+   "to": "off",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "run"
+   ],
+   "do": "LEARN",
+   "to": "learn",
+   "when": "",
+   "remote": "CC 20 = 1",
+   "tag": "documented"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "learn"
+   ],
+   "do": "LEARN",
+   "to": "run",
+   "when": "",
+   "remote": "CC 20 = 0",
+   "tag": "documented"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "run"
+   ],
+   "do": "LEARN held over 1 s",
+   "to": "autolearn",
+   "when": "clears the Single-Shot and automatic filters first",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "autolearn"
+   ],
+   "do": "wait 16 s",
+   "to": "run",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "run"
+   ],
+   "do": "FREEZE",
+   "to": "frozen",
+   "when": "",
+   "remote": "CC 21 = 1",
+   "tag": "documented"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "frozen"
+   ],
+   "do": "FREEZE",
+   "to": "run",
+   "when": "",
+   "remote": "CC 21 = 0",
+   "tag": "documented"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "run"
+   ],
+   "do": "PEQ held",
+   "to": "peq.count",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "peq.count"
+   ],
+   "do": "PEQ",
+   "to": "run",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; inferred (that it returns to `run`)"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "run"
+   ],
+   "do": "PEQ",
+   "to": "peq.select",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "peq.select",
+    "peq.bandwidth",
+    "peq.gain"
+   ],
+   "do": "FREQUENCY",
+   "to": "peq.frequency",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "peq.select",
+    "peq.frequency",
+    "peq.gain"
+   ],
+   "do": "BANDWIDTH",
+   "to": "peq.bandwidth",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "peq.select",
+    "peq.frequency",
+    "peq.bandwidth"
+   ],
+   "do": "GAIN",
+   "to": "peq.gain",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "peq.*"
+   ],
+   "do": "PEQ",
+   "to": "run",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; inferred (that it returns to `run`)"
+  },
+  {
+   "id": "M16",
+   "from": [
+    "peq.*"
+   ],
+   "do": "RESET",
+   "to": "same",
+   "when": "clears the selected parametric filter",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M17",
+   "from": [
+    "peq.*"
+   ],
+   "do": "RESET held",
+   "to": "same",
+   "when": "clears every parametric filter",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M18",
+   "from": [
+    "run"
+   ],
+   "do": "FILTER LIFT",
+   "to": "filter-lift",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M19",
+   "from": [
+    "filter-lift"
+   ],
+   "do": "FILTER LIFT",
+   "to": "run",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M20",
+   "from": [
+    "run"
+   ],
+   "do": "BANDWIDTH+BYPASS",
+   "to": "midi.menu",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M21",
+   "from": [
+    "midi.menu"
+   ],
+   "do": "BANDWIDTH",
+   "to": "midi.enable",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M22",
+   "from": [
+    "midi.enable"
+   ],
+   "do": "BANDWIDTH",
+   "to": "midi.channel",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; inferred (the order)"
+  },
+  {
+   "id": "M23",
+   "from": [
+    "midi.*"
+   ],
+   "do": "any other button",
+   "to": "run",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; inferred (that it returns to `run`)"
+  },
+  {
+   "id": "M24",
+   "from": [
+    "run"
+   ],
+   "do": "BYPASS held",
+   "to": "bypass",
+   "when": "",
+   "remote": "CC 19 = 1",
+   "tag": "documented"
+  },
+  {
+   "id": "M25",
+   "from": [
+    "bypass"
+   ],
+   "do": "BYPASS held",
+   "to": "run",
+   "when": "",
+   "remote": "CC 19 = 0",
+   "tag": "inferred"
+  },
+  {
+   "id": "M26",
+   "from": [
+    "run"
+   ],
+   "do": "SPEECH",
+   "to": "same",
+   "when": "speech mode on or off",
+   "remote": "CC 17",
+   "tag": "documented"
+  },
+  {
+   "id": "M27",
+   "from": [
+    "run"
+   ],
+   "do": "PANIC held (up to 1 s)",
+   "to": "same",
+   "when": "a fast search for feedback",
+   "remote": "CC 22",
+   "tag": "documented"
+  },
+  {
+   "id": "M28",
+   "from": [
+    "run"
+   ],
+   "do": "RESET",
+   "to": "same",
+   "when": "clears the automatic filters",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M29",
+   "from": [
+    "run"
+   ],
+   "do": "RESET held",
+   "to": "same",
+   "when": "clears the automatic and Single-Shot filters",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M30",
+   "from": [
+    "run"
+   ],
+   "do": "LEFT-RIGHT held",
+   "to": "same",
+   "when": "links or unlinks the two channels; on linking, the active channel's settings are copied to the other",
+   "remote": "CC 10",
+   "tag": "documented"
+  },
+  {
+   "id": "M31",
+   "from": [
+    "run"
+   ],
+   "do": "LEFT-RIGHT",
+   "to": "same",
+   "when": "when unlinked, edits the other channel",
+   "remote": "CC 10",
+   "tag": "documented"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "K1",
+   "Where": "`autolearn`",
+   "What happens": "plays test pulses through the PA, raising the unit's gain to +15 dB to provoke feedback; clears the Single-Shot and automatic filters on entry (M5)",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K2",
+   "Where": "`bypass`",
+   "What happens": "every filter is out of circuit: feedback is no longer suppressed",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K3",
+   "Where": "M17, M29",
+   "What happens": "clear all parametric filters, or all Single-Shot and automatic filters",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K4",
+   "Where": "M30",
+   "What happens": "linking the channels copies one channel's settings over the other's",
+   "Tag": "documented"
+  }
+ ],
+ "traps": []
+}

@@ -5,14 +5,14 @@
 | I1 | Maker | Korg (2020) |
 | I2 | Model(s) covered | the original opsix (37 keys). The opsix SE, mk II and module run a separate OS file from the same code base, so much of this probably applies to them too [inferred] |
 | I3 | Firmware studied | **OS 3.1.2**, Korg's own update file. Its synth program (`Operator6`, AArch64) was read in Ghidra, and the three panel microcontroller images it carries were decompiled. Addresses in this folder are for that build: `Operator6` addresses as Ghidra shows them, MCU addresses at runtime (flash at `0x08000000`) |
-| I4 | Units examined | **none yet**. Everything here is from Korg's files and documents, read off line. **Nothing below has been tried on a unit** |
-| I5 | Findings as of | 17 Dec 2026 |
+| I4 | Units examined | **one, for its identity only** (17 Dec 2026, USB-MIDI): it answers the Identity Request, its version bytes read as **OS 1.0.2** (inferred; not the OS studied here), and MIDI-CI Discovery got no reply. Everything else is from Korg's files and documents, read off line, and **has not been tried on a unit**, the network API included |
+| I5 | Findings as of | 22 Dec 2026 |
 
 ## Status
 
 | ID | Part | Status | File |
 |---|---|---|---|
-| S1 | Documented MIDI | complete from the owner's manual chart and Korg's two Property Exchange files | [midi-documented.md](midi-documented.md) |
+| S1 | Documented MIDI | complete from the owner's manual chart and Korg's two Property Exchange files; the identity reply checked on a unit | [midi-documented.md](midi-documented.md) |
 | S2 | Undocumented MIDI | the SysEx handlers read from the code (one undocumented factory-test message); **an undocumented network API over the USB port**, its whole schema rebuilt from the program | [midi-undocumented.md](midi-undocumented.md) |
 | S3 | Hardware and memory map | platform (Raspberry Pi Compute Module 3, Linux), eMMC partitions, the USB gadget, the three STM32F0 panel MCUs; no schematic | [hardware.md](hardware.md) |
 | S4 | Boot and firmware update | update file format, the start-up modes and the **power-on key combinations** (by button), USB Boot Mode, the sound-file container | [boot-and-firmware.md](boot-and-firmware.md) |

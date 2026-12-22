@@ -5,15 +5,15 @@
 | I1 | Maker | Novation (Focusrite) |
 | I2 | Model(s) covered | Bass Station II (also sold as AFX Station and Bass Station II Swifty Edition — same hardware, variant firmware) |
 | I3 | Firmware studied | AFX-era build **4.14.19 (675)** read in full (the AFX feature set), with **4.14 (673)** and **4.15 (696)** compared, and a **pre-AFX build (reports v1.605)** as the baseline that shows what AFX added. Addresses are for build 675 unless noted |
-| I4 | Units examined | none — all read from the firmware images, nothing tried on hardware |
-| I5 | Findings as of | 17 December 2026 |
+| I4 | Units examined | **one**, running build **696 (v4.15)**, over USB on 17 Dec 2026: the identity and version replies, all 128 patches, the 8 overlay banks, the overlay commands, the undocumented `44`, `46`, `50`, `54` and `58`, and every CC and NRPN checked against the patch dump. Rows tried there are tagged *measured*; everything else is read from the firmware images |
+| I5 | Findings as of | 22 Dec 2026 |
 
 ## Status
 
 | ID | Part | Status | File |
 |---|---|---|---|
 | S1 | Documented MIDI | complete (CC/NRPN, program change, patch & AFX SysEx, tuning) | [midi-documented.md](midi-documented.md) |
-| S2 | Undocumented MIDI | the SysEx message-class architecture, several undocumented commands, the Identity Reply, the AFX overlay body format — all code-read | [midi-undocumented.md](midi-undocumented.md) |
+| S2 | Undocumented MIDI | the SysEx message-class architecture, several undocumented commands, the Identity Reply, the AFX overlay body format, from the code; the identity, version and read-back replies, the bank-select and ten NRPNs not in the guide, tried on a unit | [midi-undocumented.md](midi-undocumented.md) |
 | S3 | Hardware and memory map | ARM Cortex-M3 / STM32F1-class, from the code (no schematic found) | [hardware.md](hardware.md) |
 | S4 | Boot and firmware update | SysEx-streamed update into a separate bootloader; reboot-to-loader command found | [boot-and-firmware.md](boot-and-firmware.md) |
 | S5 | File and filesystem formats | patch dump, AFX overlay slot/bank, tuning tables | [file-formats.md](file-formats.md) |
@@ -34,7 +34,11 @@
   in 4.15 an **eight-command overlay-editor block (`0x51`–`0x58`)** with read-back of the 16-byte overlay records and the
   MIDI channel. [code]
 - The BS2 **answers a Universal Device Identity Inquiry** (`F0 7E … 06 01`) — undocumented — with manufacturer
-  `00 20 29`, family `0x0033`. [code]
+  `00 20 29`, family `0x0033` and the build number. [code; measured 17 Dec 2026]
+- **Ten NRPNs not in the guide change the patch**: 0:81, 83, 85, 88, 92, 94, 95, 102, 103 and 104. On a unit,
+  sending every CC and NRPN and reading the patch back found 78 CCs and 41 NRPNs that change it. [measured 17 Dec 2026]
+- **The overlay move and clear commands don't empty the slot they should**: after `4D` the source, and after `4C` the
+  cleared slot, still read as used. [measured 17 Dec 2026]
 - The **AFX overlay format** is byte-mapped here for the first time: each overlay is an 81-byte slot, 8 banks of
   25 in flash, and the 106-byte export/import frame is standard MIDI 7-bit packing of that slot. [code]
 - The AFX overlay commands `0x49`–`0x4F` were **added in the v4.14 update** (absent in the pre-AFX build); the

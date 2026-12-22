@@ -2,7 +2,7 @@
 
 What Novation documents, restated in our own words. The byte-level SysEx below is from Novation's own
 "New Features" guides (v2.5 and v4.14); the base synth CC/NRPN list is from the user guide. Where a documented
-message behaves differently in the code, that is under "Where the unit differs".
+message behaves differently in the code or on a unit, that is under "Where the unit differs".
 
 ## Sources
 
@@ -90,3 +90,7 @@ not publish the patch dump's byte layout; it is in [file-formats.md](file-format
 | W2 | The documented AFX overlay set stops at `0x4F` | The firmware has a further command `0x50` (SysEx bank-select) and, in v4.15, `0x51`–`0x58` — none documented ([midi-undocumented.md](midi-undocumented.md)) | code |
 | W3 | Transport | The guide does not mention Start/Stop/Continue or Song Position; the arp/sequencer is started by notes, and neither transport nor SPP is acted on. The unit can send it: FUNCTION + ARP ON sends Start or Stop, and clock while started | documented; code |
 | W4 | Panel transmit | Every panel edit is transmitted as the CC or NRPN that sets it (CC via `B0`, NRPN via CC 98 then 6), plus pitch bend and channel pressure | code |
+| W5 | Overlay move and clear (`4D`, `4C`) | The guide says a move empties its source and `4C` empties its slot. On a unit, after `4D 07 05` the target was used **and the source still read as used**, and after `4C` the slot still read as used (read back with `4F`). Copy (`4B 05 02`) did what the guide says. Why is not known | documented; measured 17 Dec 2026 (build 696) |
+| W6 | Overlay bank 0 | With bank 0 (no bank) selected, `4F` returns every overlay as zeros and the undocumented `54` does not answer: select a bank 1–8 first, with NRPN 0:112 or `50` | measured 17 Dec 2026 (build 696) |
+| W7 | Unsaved overlay edits | Edits made by SysEx survive a change to bank 0 and back, but are lost on a change to another bank 1–8 and back. `4A` keeps them; `49` then `4A` leaves the bank blank | measured 17 Dec 2026 (build 696) |
+| W8 | CC and NRPN coverage | Sending every CC 0–119 (except 6, 38 and 96–101) and every NRPN 0:0–127, at values 0, 1, 64 and 127, and reading the patch dump after each: **78 CCs and 41 NRPNs change the patch**. Ten of those NRPNs are not in the guide ([midi-undocumented.md](midi-undocumented.md), T8); no NRPN with MSB 1–7 changes it | measured 17 Dec 2026 (build 696) |
