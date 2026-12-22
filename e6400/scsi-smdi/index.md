@@ -57,21 +57,21 @@ which first showed SMDI working on an E6400 [reported]. What this unit did with 
 | D2 | Header of a sample that doesn't exist | Header Request `01200000`, body = sample number (24 bits) | Reject `00020000`, code `00200002` (no such sample) | measured 22 Dec 2026 |
 | D3 | Send a sample: header | Sample Header `01210000`: number (3 bytes), bits (1), channels (1), sample period in ns (3), length in frames (4), loop start (4), loop end (4), loop control (1, 127 = no loop), pitch (2) and two bytes, name length (1), name (up to 16) | Transfer Ack `01220001`: number and the packet length the sampler wants (**512**) | measured 22 Dec 2026 |
 | D4 | Send a sample: data | Begin Transfer `01220000` (number, packet length), then Data Packets `01100000` (packet number, big-endian 16-bit words) | each answered Send Next `01030000`; the last by End Of Procedure `01040000` | measured 22 Dec 2026 |
-| D5 | The sampler takes **bigger packets than the 512 it asks for** | 2,048, 4,096 and 12,000 bytes per packet all stored correctly (read back identical) | measured 22 Dec 2026 |
-| D6 | Speed of sending, one `s2pexec` process per message (about 170 ms each) | 512 bytes: 2.7 KB/s; 4,096: 13.8 KB/s; 12,000: **55 KB/s** (176,400 bytes in 3.2 s) | measured 22 Dec 2026 |
+| D5 | The sampler takes **bigger packets than the 512 it asks for**, in both directions | 2,048 up to 120,000 bytes per packet all stored and read back identical; in a receive it sends the packet size asked for in Begin Transfer | measured 22 Dec 2026 |
+| D6 | Speed of sending, one `s2pexec` process per message (170 to 300 ms each) | 512 bytes: 2.7 KB/s; 4,096: 13.8 KB/s; 12,000: 55 KB/s; 120,000: **333 KB/s** (1.76 MB in 5.3 s) | measured 22 Dec 2026 |
 | D7 | A transfer left half done makes the sampler Reject every new Sample Header (code `00020002`) | an Abort `01050000` clears it | measured 22 Dec 2026 |
 | D8 | After a send with no loop, the sampler reports different loop points from those sent (we sent 0 and length−1) | a read-back header showed start 4, end length−3 | measured 22 Dec 2026 |
 | D9 | Sample numbers are 1 to 999; 0 is the sampler's clipboard and is refused | | reported ([Mistahbrock/EMU3-Editor](https://github.com/Mistahbrock/EMU3-Editor/blob/main/docs/SMDI.md)) |
 | D10 | Header of an existing sample | Sample Header `01210000` with the layout of D3; the name and rate read back correctly | measured 22 Dec 2026 |
 | D11 | Receive a sample | Begin Transfer, then Send Next `01030000` (packet number) answered by Data Packets | works, and the audio read back **byte-identical** to what was sent | measured 22 Dec 2026 |
-| D12 | **Reads from the sampler are cut at 640 bytes** with stock `s2pexec` | a 4,099-byte Data Packet arrives as 629 body bytes, and a second RECEIVE doesn't continue it (the sampler counts the first read as the whole reply), so receiving works only with packets under about 620 bytes: **3 KB/s** | measured 22 Dec 2026 |
-| D13 | Why: the stock initiator's DATA IN loop ends the transfer as soon as the bus phase lines (C/D, I/O, MSG) differ from the ones at the start, checked after each byte's REQ | read in the [SCSI2Pi source](https://github.com/uweseimet/scsi2pi/blob/scsi2pi_6_5_3/cpp/buses/bus.cpp) (`InitiatorReceiveHandShake`) | code |
-| D14 | The sampler glitches those lines between bytes, which is why the BlueSCSI-based transfer needed a "loose phase" mode | | reported ([Mistahbrock/EMU3-Editor](https://github.com/Mistahbrock/EMU3-Editor/blob/main/docs/SMDI.md)); that this is the cause on this board is inferred |
+| D12 | Speed of receiving, 120,000-byte packets | 1.76 MB in 11.2 s (**157 KB/s**); 176 KB in 3.9 s at 12,000 and 59.5 s at 512 bytes per packet; the audio read back byte-identical every time | measured 22 Dec 2026 |
+| D13 | **`s2pexec` must be given `-l 131072` (or a limit past the reply) when a reply goes to a binary `-F` file**: the file is written as long as the *formatted log text* of the reply, and that text is cut at the log limit (default 128 bytes, which is 640 characters) | without it a reply of any length arrives as 640 bytes; the bus transfer itself is complete (`s2pexec` reports all 4,110 bytes received, and a logic trace of the bus pins shows the sampler moving on to STATUS after the last byte). `-l 0`, documented as "no limit", gave an empty reply. The file also carries a junk tail after the reply, so use the SMDI length field | measured 22 Dec 2026; the file length from the [SCSI2Pi source](https://github.com/uweseimet/scsi2pi/blob/scsi2pi_6_5_3/cpp/s2pexec/s2pexec_core.cpp) (`WriteData`) [code] |
+| D14 | The BlueSCSI-based editor needed a "loose phase" mode to receive from this sampler | the sampler's phase lines were not seen to misbehave here: with the stock SCSI2Pi bus code every byte of a 4,110-byte reply arrived | reported ([Mistahbrock/EMU3-Editor](https://github.com/Mistahbrock/EMU3-Editor/blob/main/docs/SMDI.md)); not reproduced on this board |
 
 ## Open questions
 
 | ID | Question |
 |---|---|
-| Q1 | Does a debounced phase check in `InitiatorReceiveHandShake` remove the 640-byte cut? (D12 to D14 say it should) |
+| Q1 | Does the BlueSCSI-based editor's "loose phase" problem (D14) occur with other hosts or other EOS versions, or only with that host's bus code? |
 | Q2 | Raw MIDI in SMDI message `0200` and E-mu SysEx in `F202` ([midi-undocumented.md](midi-undocumented.md)) have not been tried from the board |
-| Q3 | The 4,096 and 12,000-byte send packets (D5) were tried on a 22 KB and a 176 KB mono sample; stereo and 24-bit were not tried |
+| Q3 | The larger send packets (D5) were tried on mono samples of 22 KB to 1.76 MB; stereo and 24-bit were not tried |

@@ -20,7 +20,7 @@
 | S6 | Our patched OS, **EOS 4.63** | built and running on one unit: a SysEx monitor (peek, poke, call), four RAM hooks and a reserved RAM block, with the source and a script that turns your own 4.62 OS floppy image into an installer | [eos-4.63.md](eos-4.63.md) |
 | S7 | Menu map | every screen, soft-key row and dialog known; the first two levels walked on the unit, the rest from the manual and the code. A script can press every key and read the screen | [menu-map.md](menu-map.md) |
 | S8 | A tool | [jonnosan/e6400-remote](https://github.com/jonnosan/e6400-remote): a remote front panel and toolkit in Python with no dependencies (screen, keys, parameters, samples to and from WAV; on 4.63 the monitor and a fast sample read) | [e6400-remote](https://github.com/jonnosan/e6400-remote) |
-| S9 | SCSI: disks, CD-ROM and SMDI with a SCSI2Pi board | the sampler mounts a board's disk and CD-ROM; SMDI identify, header, send and receive of a sample work from the board as initiator, sending at 55 KB/s | [scsi-smdi.md](scsi-smdi.md) |
+| S9 | SCSI: disks, CD-ROM and SMDI with a SCSI2Pi board | the sampler mounts a board's disk and CD-ROM; SMDI identify, header, send and receive of a sample work from the board as initiator, sending at 333 KB/s and receiving at 157 KB/s | [scsi-smdi.md](scsi-smdi.md) |
 
 ## Main findings
 
@@ -46,8 +46,8 @@
    production unit it should just hang [code; not tried].
 6. **Holding Disk at power-on skips the SCSI mount and the auto-load bank** (not in the manual) [code].
 7. **SMDI over SCSI works from a SCSI2Pi board as initiator**: identify, sample headers, and sending and receiving a
-   sample, byte-identical; sending reached 55 KB/s with large packets, reading is held to 3 KB/s by the stock
-   initiator ([scsi-smdi.md](scsi-smdi.md)) [measured 22 Dec 2026]. SMDI message `0200` carries raw MIDI and `F202`
+   sample, byte-identical; with packets of up to 120,000 bytes, sending reached 333 KB/s and receiving 157 KB/s
+   ([scsi-smdi.md](scsi-smdi.md)) [measured 22 Dec 2026]. SMDI message `0200` carries raw MIDI and `F202`
    carries E-mu SysEx with replies, so everything here should also work from a SCSI initiator [code; untried].
 8. **Sample data is big-endian on floppies and little-endian on SCSI disks**: the bank code is byte-order blind and
    only the floppy transfer leaves words unswapped, so a bank copied unchanged between the two plays noise. Also
