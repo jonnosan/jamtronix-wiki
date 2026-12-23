@@ -5,6 +5,7 @@
 | ID | Title | Version and date | Where from | Used for |
 |---|---|---|---|---|
 | D1 | Virtualizer Pro DSP1000P User's Manual (English) | Version 1.0, October 1998 | Behringer's product page lists it as legacy with no download; an archived copy at [archive.org](https://archive.org/download/manualzilla-id-7351810/7351810.pdf) | the MIDI chart and controller table, the key combinations, the MIDI menu pages, the effect algorithms |
+| D2 | Modulizer Pro DSP1200P User's Manual | Version 1.0, November 1998 | a copy at [deepsonic.ch](https://www.deepsonic.ch/deep/docs_manuals/behringer_dsp1200p_rev_d_manual.pdf) | comparing its specifications with the DSP1000P's |
 
 ## Firmware builds read
 
@@ -33,4 +34,7 @@ repo.
 
 | ID | Project | What it covers |
 |---|---|---|
-| P1 | none found | no public reverse-engineering of the DSP1000P firmware or its SysEx was located; its sibling the DSP2024P appears in Behringer EPROM-dump collections such as [dbwbp.com](https://dbwbp.com/index.php/9-misc/37-synth-eprom-dumps), which confirmed the shared data-line scramble |
+| P1 | [dbwbp.com's EPROM dumps](https://dbwbp.com/index.php/9-misc/37-synth-eprom-dumps) | a dump of the sibling DSP2024P, which confirmed the shared data-line scramble |
+| P2 | [Circuitbenders' Behringulizer 2000](https://www.circuitbenders.co.uk/newsarchive/behringulizer.html) | a hardware modification: the DSP1000P's and DSP1200P's programs on one switched EPROM, and a variable system clock; the source for how the [related models](https://wiki.jamtronix.com/dsp1000p/hardware/index.md#related-models) differ |
+
+No public reverse-engineering of the DSP1000P's firmware or its SysEx was found.

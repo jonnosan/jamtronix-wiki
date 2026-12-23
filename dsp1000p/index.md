@@ -3,7 +3,7 @@
 | ID | Item | Value |
 |---|---|---|
 | I1 | Maker | Behringer (Music Tribe) |
-| I2 | Model(s) covered | the DSP1000P Virtualizer Pro (dual-engine multi-effects, 1998). Its sibling the DSP2024P shares the data-line scramble, the 8051 + DSP design and part of the firmware ([compared](https://wiki.jamtronix.com/topics/compare-virtualizer-dsp1000p-dsp2024p/index.md)) |
+| I2 | Model(s) covered | the DSP1000P Virtualizer Pro (dual-engine multi-effects, 1998). Its sibling the DSP2024P shares the data-line scramble, the 8051 + DSP design and part of the firmware ([compared](https://wiki.jamtronix.com/topics/compare-virtualizer-dsp1000p-dsp2024p/index.md)). The DSP1200P Modulizer Pro is reported to be the same hardware with a different EPROM ([Circuitbenders](https://www.circuitbenders.co.uk/newsarchive/behringulizer.html)); it was not examined ([related models](https://wiki.jamtronix.com/dsp1000p/hardware/index.md#related-models)) |
 | I3 | Firmware studied | the program EPROM labelled **REV 1.0a** (the only build seen), read in full. All addresses in this folder are for that build |
 | I4 | Units examined | one unit, over MIDI and audio (19–23 Dec 2026), running our [firmware 2.0](https://wiki.jamtronix.com/dsp1000p/firmware-2.0/index.md), which handles the stock messages unchanged, and then test firmware of our own for the panel and the DSP. Findings tagged **measured** were confirmed on it; the rest are read from the firmware. The program EPROM was dumped off the chip and read off line (18 Dec 2026) |
 | I5 | Findings as of | 23 December 2026 |

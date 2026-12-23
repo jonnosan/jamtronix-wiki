@@ -251,6 +251,22 @@ starts at 25, not 30.
 | I3 | timer 0 (~1 ms) | multiplexes the 8 display banks and scans the key matrix every ~8 ms | code |
 | I4 | serial (UART) | MIDI: transmit from a 4-byte ring, receive with status parsing, channel/message filtering and real-time drop, into the 16-byte ring | code |
 
+## Related models
+
+The **DSP1200P Modulizer Pro is the same machine with a different program EPROM**, according to people who have opened and
+modified both. No DSP1200P was examined for this page.
+
+| ID | Model | How it relates to the DSP1000P | Tag |
+|---|---|---|---|
+| V1 | DSP1200P (Modulizer Pro) | identical inside apart from the program EPROM. A modification kit puts both programs on one EPROM of twice the size, with a switch, and runs either in either unit; the switch may only be moved with the power off | reported ([Circuitbenders](https://www.circuitbenders.co.uk/newsarchive/behringulizer.html), [their kit](https://www.circuitbenders.co.uk/forsale/behringulizer/B2000.html)) |
+| V2 | DSP1200P (Modulizer Pro) | the two manuals' specification tables agree on every item: 20-bit converters, 46.875 kHz, inputs and outputs, display, 10 W, size and weight | documented ([DSP1200P manual](https://www.deepsonic.ch/deep/docs_manuals/behringer_dsp1200p_rev_d_manual.pdf), November 1998, against the DSP1000P's, October 1998) |
+| V3 | DSP1000 (without the P) | not quite the same: it runs the DSP1000P's and DSP1200P's programs, but the reverbs crackle | reported ([Circuitbenders](https://www.circuitbenders.co.uk/newsarchive/behringulizer.html)) |
+| V4 | DSP1024P and DSP1224P | the later pair, related to each other in the same way; their programs differ from the DSP1000P's and DSP1200P's, and the kit for them is a separate one | reported ([Circuitbenders](https://www.circuitbenders.co.uk/newsarchive/behringulizer.html), [their kit](https://www.circuitbenders.co.uk/forsale/behringulizer/B2000.html)) |
+| V5 | [DSP2024P](https://wiki.jamtronix.com/dsp2024p/index.md) | a later design with about 15 % of the DSP1000P's 8051 code ([compared](https://wiki.jamtronix.com/topics/compare-virtualizer-dsp1000p-dsp2024p/index.md)) | code |
+
+If V1 holds, a DSP1200P's EPROM has the same crossed data lines, and custom firmware for the DSP1000P, such as
+[virtualizer-303](https://github.com/jonnosan/virtualizer-303), would run in a DSP1200P [inferred; not tried].
+
 ## Sources
 
 No schematic or service manual was used; everything here is from the firmware and the board (details in
