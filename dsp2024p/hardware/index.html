@@ -31,7 +31,7 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#specifications">Specifications</a></li><li><a href="#the-data-line-scramble">The data-line scramble</a></li><li><a href="#chips">Chips</a></li><li><a href="#memory-map">Memory map</a></li><li><a href="#interrupts">Interrupts</a></li><li><a href="#sources">Sources</a></li><li><a href="#pages">DSP2024P (Virtualizer Pro) pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/behringer/">Behringer</a> › <a href="/dsp2024p/">DSP2024P (Virtualizer Pro)</a> › Hardware · last changed 23 Dec 2026 (877d58b) · <a id="report" data-title="DSP2024P (Virtualizer Pro) Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/dsp2024p/hardware.md">GitHub</a> · <a href="/dsp2024p/hardware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Behringer DSP2024P (Virtualizer Pro): Hardware. jamtronix wiki, https://wiki.jamtronix.com/dsp2024p/hardware/ (last changed 23 Dec 2026, 877d58b). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/dsp2024p/" >Overview</a><a href="/dsp2024p/midi-documented/" >Documented MIDI</a><a href="/dsp2024p/midi-undocumented/" >Undocumented MIDI</a><a href="/dsp2024p/hardware/" class="on">Hardware</a><a href="/dsp2024p/boot-and-firmware/" >Boot and firmware</a><a href="/dsp2024p/file-formats/" >File formats</a><a href="/dsp2024p/menu-map/" >Menu map</a><a href="/dsp2024p/sources/" >Sources</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="behringer-dsp2024p-hardware">Behringer DSP2024P: hardware</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#specifications">Specifications</a></li><li><a href="#the-data-line-scramble">The data-line scramble</a></li><li><a href="#chips">Chips</a></li><li><a href="#memory-map">Memory map</a></li><li><a href="#interrupts">Interrupts</a></li><li><a href="#bank-1">Bank 1</a></li><li><a href="#dsp-programs">DSP programs</a></li><li><a href="#sources">Sources</a></li><li><a href="#pages">DSP2024P (Virtualizer Pro) pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/behringer/">Behringer</a> › <a href="/dsp2024p/">DSP2024P (Virtualizer Pro)</a> › Hardware · last changed 23 Dec 2026 (cc08543) · <a id="report" data-title="DSP2024P (Virtualizer Pro) Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/dsp2024p/hardware.md">GitHub</a> · <a href="/dsp2024p/hardware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Behringer DSP2024P (Virtualizer Pro): Hardware. jamtronix wiki, https://wiki.jamtronix.com/dsp2024p/hardware/ (last changed 23 Dec 2026, cc08543). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/dsp2024p/" >Overview</a><a href="/dsp2024p/midi-documented/" >Documented MIDI</a><a href="/dsp2024p/midi-undocumented/" >Undocumented MIDI</a><a href="/dsp2024p/hardware/" class="on">Hardware</a><a href="/dsp2024p/boot-and-firmware/" >Boot and firmware</a><a href="/dsp2024p/file-formats/" >File formats</a><a href="/dsp2024p/menu-map/" >Menu map</a><a href="/dsp2024p/sources/" >Sources</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="behringer-dsp2024p-hardware">Behringer DSP2024P: hardware</h1>
 <p>From the firmware (the version 1.01 program EPROM) and the board photos in the dump. There is no schematic; chip
 roles come from how the firmware drives them and from the photos. The DSP2024P shares its design with the
 <a href="/dsp1000p/hardware/">DSP1000P</a>; differences are noted.</p>
@@ -61,8 +61,8 @@ roles come from how the firmware drives them and from the photos. The DSP2024P s
 <tr>
 <td><a class="rid" id="H3" href="#H3">H3</a></td>
 <td>Program memory</td>
-<td>a <strong>128 KB EPROM, Holtek HT27C010</strong>, socketed; two 64 KB 8051 banks</td>
-<td><span class="t t-code">code</span> (the image is two banks); <span class="t t-reported">reported</span> (the part)</td>
+<td>a <strong>128 KB EPROM, Holtek HT27C010</strong>, socketed; two 64 KB banks: 8051 code in bank 0, data in bank 1</td>
+<td><span class="t t-code">code</span>; <span class="t t-reported">reported</span> (the part)</td>
 </tr>
 <tr>
 <td><a class="rid" id="H4" href="#H4">H4</a></td>
@@ -79,25 +79,25 @@ roles come from how the firmware drives them and from the photos. The DSP2024P s
 <tr>
 <td><a class="rid" id="H6" href="#H6">H6</a></td>
 <td>Non-volatile store</td>
-<td>an I²C serial EEPROM for the presets and settings (as on the DSP1000P)</td>
-<td><span class="t t-inferred">inferred</span> (the DSP1000P uses one; not separately confirmed here)</td>
+<td>a 1 KB I²C serial EEPROM on port pins P3.4 (data) and P3.5 (clock), written 16 bytes at a time, as on the DSP1000P</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (that it is a 24C08 type)</td>
 </tr>
 <tr>
 <td><a class="rid" id="H7" href="#H7">H7</a></td>
 <td>Display</td>
-<td>a <strong>4-character alphanumeric display</strong>, driven from XDATA <code>0x3f0</code></td>
+<td>a <strong>4-character alphanumeric display</strong>, multiplexed by the CPU: XDATA <code>0x30</code> and <code>0x31</code>, with the columns on port P1; its buffer is internal RAM <code>0x45</code>–<code>0x4C</code></td>
 <td><span class="t t-code">code</span></td>
 </tr>
 <tr>
 <td><a class="rid" id="H8" href="#H8">H8</a></td>
 <td>Panel input</td>
-<td>a key matrix and a data wheel (as on the DSP1000P)</td>
-<td><span class="t t-inferred">inferred</span></td>
+<td>six keys and six rotary encoders (the wheel, EDIT 1–4 and mix), polled through XDATA <code>0x32</code> and <code>0x33</code>; the encoders step faster when turned faster</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (which encoder is which)</td>
 </tr>
 <tr>
 <td><a class="rid" id="H9" href="#H9">H9</a></td>
 <td>MIDI</td>
-<td>DIN in/out/thru on the MCU's UART; MIDI is handled on the serial interrupt</td>
+<td>DIN in/out/thru on the MCU's UART; received on the serial interrupt into a 32-byte buffer</td>
 <td><span class="t t-code">code</span></td>
 </tr>
 </tbody>
@@ -162,15 +162,15 @@ the Virtualizer family [<span class="t t-code">code</span>].</p>
 <tr>
 <td><a class="rid" id="M1" href="#M1">M1</a></td>
 <td>code</td>
-<td><code>0x0000</code>–<code>0xFFFF</code>, banked</td>
-<td>8051 code; the reset vector at <code>0x0000</code> jumps to the initialiser at <code>0x179d</code>; two 64 KB banks, bank-switched</td>
+<td><code>0x0000</code>–<code>0xFFFF</code>, two banks</td>
+<td><strong>port pin P3.2 selects the bank.</strong> Bank 0 holds all the 8051 code (about 46 KB) and its tables; the reset vector jumps to <code>0x0044</code>, which selects bank 0, and on to the initialiser at <code>0x179D</code>. Bank 1 is read one byte at a time by the routine at <code>0x032E</code> and holds only data. <code>0x0000</code>–<code>0x03FF</code> is the same in both, so interrupts work in either</td>
 <td><span class="t t-code">code</span></td>
 </tr>
 <tr>
 <td><a class="rid" id="M2" href="#M2">M2</a></td>
 <td>internal RAM</td>
 <td><code>0x00</code>–<code>0xFF</code></td>
-<td>the only CPU RAM: stack near <code>0xCE</code>, bit-addressable mode/status flags (e.g. the DSP-ready bit <code>0x19</code>), working buffers</td>
+<td>the only CPU RAM: stack near <code>0xCE</code>, the display buffer at <code>0x45</code>–<code>0x4C</code>, the level ladders at <code>0x41</code> and <code>0x43</code>, bit-addressable flags, working buffers</td>
 <td><span class="t t-code">code</span></td>
 </tr>
 <tr>
@@ -183,16 +183,16 @@ the Virtualizer family [<span class="t t-code">code</span>].</p>
 <tr>
 <td><a class="rid" id="M4" href="#M4">M4</a></td>
 <td>external (MOVX)</td>
-<td>XDATA <code>0x3f0</code>–<code>0x3f5</code></td>
-<td>the 4-character display controller</td>
+<td>XDATA <code>0x30</code>–<code>0x33</code></td>
+<td>the display (<code>0x30</code>, <code>0x31</code>) and the keys and encoders (<code>0x32</code>, <code>0x33</code>)</td>
 <td><span class="t t-code">code</span></td>
 </tr>
 <tr>
 <td><a class="rid" id="M5" href="#M5">M5</a></td>
 <td>I²C</td>
-<td>a serial EEPROM</td>
-<td>presets and settings</td>
-<td><span class="t t-inferred">inferred</span></td>
+<td><code>0x000</code>–<code>0x3FF</code></td>
+<td>the 1 KB EEPROM: 100 presets and the settings (<a href="/dsp2024p/file-formats/">File formats</a>)</td>
+<td><span class="t t-code">code</span></td>
 </tr>
 </tbody>
 </table></div>
@@ -212,7 +212,7 @@ the DSP1000P [<span class="t t-code">code</span>].</p>
 <tr>
 <td><a class="rid" id="I1" href="#I1">I1</a></td>
 <td>reset (<code>0x0000</code>)</td>
-<td>jumps to the initialiser at <code>0x179d</code>: stack, ports, DSP boot, then the main loop at <code>0x0400</code></td>
+<td>through <code>0x0044</code> to the initialiser at <code>0x179D</code>: stack, ports, DSP start and delay-memory test, then the main loop at <code>0x0426</code></td>
 <td><span class="t t-code">code</span></td>
 </tr>
 <tr>
@@ -223,16 +223,286 @@ the DSP1000P [<span class="t t-code">code</span>].</p>
 </tr>
 <tr>
 <td><a class="rid" id="I3" href="#I3">I3</a></td>
-<td>timers / PCA</td>
-<td>display multiplex and panel scan (as on the DSP1000P)</td>
-<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span></td>
+<td>timer 0</td>
+<td>the 1 ms tick: display multiplex, keys and encoders (<code>0x0049</code>). Timer 1 makes the MIDI baud rate; no other timer is used</td>
+<td><span class="t t-code">code</span></td>
 </tr>
 </tbody>
 </table></div>
+<h2 id="bank-1">Bank 1</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Range in bank 1</th>
+<th>Contents</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="B1" href="#B1">B1</a></td>
+<td><code>0x0000</code>–<code>0x03FF</code></td>
+<td>the copy of bank 0's first 1 KB: the vectors and interrupt routines</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B2" href="#B2">B2</a></td>
+<td><code>0x0400</code>–<code>0x0BCF</code></td>
+<td>two preset tables of 100 records of 10 bytes: the factory bank at <code>0x0400</code>, the user bank's defaults at <code>0x07E8</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B3" href="#B3">B3</a></td>
+<td><code>0x0BD0</code>–<code>0x5F49</code></td>
+<td>tables of 16-bit parameter values</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B4" href="#B4">B4</a></td>
+<td><code>0x5F4A</code>–<code>0x8DF3</code></td>
+<td>26 DSP coefficient images</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B5" href="#B5">B5</a></td>
+<td><code>0x8DF4</code>–<code>0xB189</code></td>
+<td>floating-point tables and DSP setup lists; not mapped in detail</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B6" href="#B6">B6</a></td>
+<td><code>0xB18A</code>–<code>0xFBFF</code></td>
+<td>28 DSP programs, one after the other</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B7" href="#B7">B7</a></td>
+<td><code>0xFC00</code>–<code>0xFFFF</code></td>
+<td>a table of 2 to the power <em>n</em>/256, used to turn decibels into gains</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="dsp-programs">DSP programs</h2>
+<p>The TMS57002 is loaded as on the <a href="/dsp1000p/hardware/#dsp-programs">DSP1000P</a>, at the same 46.875 kHz. A table at
+<code>0x2CFC</code> gives each of the 71 effects its loader and parameter routines (30 bytes an effect). Programs are stored at their
+real length, up to 256 words. The effect names are the unit's own four-letter labels, written out as in the FX2000
+manual, whose list has the same order [<span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (the full names)].</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Start in bank 1</th>
+<th>Words</th>
+<th>Effects</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="X1" href="#X1">X1</a></td>
+<td><code>0xF855</code></td>
+<td>253</td>
+<td>1 Cathedral, 4 Room</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X2" href="#X2">X2</a></td>
+<td><code>0xF555</code></td>
+<td>254</td>
+<td>2 Gold Plate, 9 Ambience, 11 Gated, 12 Reverse</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X3" href="#X3">X3</a></td>
+<td><code>0xF252</code></td>
+<td>255</td>
+<td>3 Small Hall, 5 Concert, 6 Studio</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X4" href="#X4">X4</a></td>
+<td><code>0xEF4C</code></td>
+<td>256</td>
+<td>7 Stage, 8 Spring</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X5" href="#X5">X5</a></td>
+<td><code>0xEC4F</code></td>
+<td>253</td>
+<td>10 Early Reflections, 33 Gate, 36 Denoiser, 42 Stereo Imager, 59 Voice Canceler</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X6" href="#X6">X6</a></td>
+<td><code>0xE9A9</code></td>
+<td>224</td>
+<td>13 Stereo Delay, 14 Tape Echo, 15 Ping Pong, 57 Sampler</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X7" href="#X7">X7</a></td>
+<td><code>0xE6A9</code></td>
+<td>254</td>
+<td>16–18 choruses, 20–22 flangers</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X8" href="#X8">X8</a></td>
+<td><code>0xE3BB</code></td>
+<td>248</td>
+<td>19 Ultra Chorus</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X9" href="#X9">X9</a></td>
+<td><code>0xE0D6</code></td>
+<td>245</td>
+<td>23–25 phasers (two coefficient images)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X10" href="#X10">X10</a></td>
+<td><code>0xDDDF</code></td>
+<td>251</td>
+<td>26 Leslie</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X11" href="#X11">X11</a></td>
+<td><code>0xDADF</code></td>
+<td>254</td>
+<td>27 Pitch Shifter, 70 Pitch &amp; Delay</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X12" href="#X12">X12</a></td>
+<td><code>0xD7D9</code></td>
+<td>256</td>
+<td>28 Vibrato, 29 Tremolo, 30 Panning, 47 Parametric EQ, 48 Graphic EQ, 68, 69 and 71 (chorus, flanger or tremolo &amp; delay)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X13" href="#X13">X13</a></td>
+<td><code>0xD4D6</code></td>
+<td>255</td>
+<td>31 Compressor, 32 Expander, 54 Ring Modulator, 60 Resonator</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X14" href="#X14">X14</a></td>
+<td><code>0xD1D3</code></td>
+<td>255</td>
+<td>34 Analog Compressor, 35 Ultramizer, 37 De-Esser</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X15" href="#X15">X15</a></td>
+<td><code>0xB18A</code></td>
+<td>253</td>
+<td>38 Wave Designer</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X16" href="#X16">X16</a></td>
+<td><code>0xCED9</code></td>
+<td>252</td>
+<td>39 Exciter, 40 Enhancer, 45 Auto Filter, 46 LFO Filter</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X17" href="#X17">X17</a></td>
+<td><code>0xCBD3</code></td>
+<td>256</td>
+<td>41 Ultra Bass</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X18" href="#X18">X18</a></td>
+<td><code>0xC95D</code></td>
+<td>208</td>
+<td>43 Ultra Wide, 44 Binauralizer</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X19" href="#X19">X19</a></td>
+<td><code>0xC693</code></td>
+<td>236</td>
+<td>49 Vocal Distortion, 50 Tube Distortion</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X20" href="#X20">X20</a></td>
+<td><code>0xC38D</code></td>
+<td>256</td>
+<td>51 Guitar Amp, 52 Tri Fuzz, 53 Speaker Simulator</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X21" href="#X21">X21</a></td>
+<td><code>0xC096</code></td>
+<td>251</td>
+<td>55 LoFi, 56 Vinylizer</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X22" href="#X22">X22</a></td>
+<td><code>0xBD99</code></td>
+<td>253</td>
+<td>58 Vocoder</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X23" href="#X23">X23</a></td>
+<td><code>0xBA93</code></td>
+<td>256</td>
+<td>61 Chorus, 62 Flanger, 64 Pitch, 65 Delay, each with reverb</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X24" href="#X24">X24</a></td>
+<td><code>0xB78D</code></td>
+<td>256</td>
+<td>63 Leslie &amp; Reverb, 66 Tremolo &amp; Reverb</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X25" href="#X25">X25</a></td>
+<td><code>0xB487</code></td>
+<td>256</td>
+<td>67 Phaser &amp; Reverb</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X26" href="#X26">X26</a></td>
+<td><code>0xFB97</code></td>
+<td>33</td>
+<td>power-on test of the delay memory</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X27" href="#X27">X27</a></td>
+<td><code>0xFB70</code></td>
+<td>11</td>
+<td>clears the delay memory between effects</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X28" href="#X28">X28</a></td>
+<td><code>0xFB52</code></td>
+<td>8</td>
+<td>holds an incoming dump</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>What these share with the DSP1000P's programs is in <a href="/topics/compare-virtualizer-dsp1000p-dsp2024p/">the comparison with the DSP1000P</a>.</p>
 <h2 id="sources">Sources</h2>
 <p>No schematic or service manual. The MCU facts are from the firmware; the chip identities are from the board
-photos in the community dump (details in <a href="/dsp2024p/sources/">Sources</a>).</p><div data-pagefind-ignore><h2 id="pages">DSP2024P (Virtualizer Pro) pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/dsp2024p/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>23 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/dsp2024p/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/dsp2024p/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>23 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>23 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/dsp2024p/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/dsp2024p/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>23 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/dsp2024p/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/dsp2024p/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>18 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 23 Dec 2026 from 877d58b</footer>
+photos in the community dump (details in <a href="/dsp2024p/sources/">Sources</a>).</p><div data-pagefind-ignore><h2 id="pages">DSP2024P (Virtualizer Pro) pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/dsp2024p/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>23 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/dsp2024p/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>23 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/dsp2024p/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>23 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>23 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/dsp2024p/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>23 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/dsp2024p/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>23 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/dsp2024p/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>23 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/dsp2024p/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>18 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 23 Dec 2026 from cc08543</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

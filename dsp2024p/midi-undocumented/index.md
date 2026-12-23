@@ -27,14 +27,16 @@ byte `7F` addresses any unit [code].
 
 | ID | Cmd | Name | Does | Reply | Tag |
 |---|---|---|---|---|---|
-| X1 | `40` | identify | asks what the unit is | `.. 10 00 00 00` (the model byte then a version/zero field) | code |
-| X2 | `44` | read meters/state | returns a live reading, as the DSP1000P's `44` returns the two input meters | a data reply | code |
-| X3 | `45` | read settings | returns the global/MIDI settings flags | a data reply | code |
-| X4 | `4F` | whole-unit dump | sends the entire store (all presets and settings) on request, without touching the panel | the packed dump | code |
+| X1 | `40` | identify | asks what the unit is | `F0 00 20 32 ch 10 00 00 00 F7`; the DSP1000P has `00 01 01` in the last three places. What they mean is not known | code |
+| X2 | `44` | read meters | the two level meters, read live from the DSP | the two meter words and three zero bytes, packed 7 into 8, as on the DSP1000P | code |
+| X3 | `45` | read settings | the settings as bits | two bytes. First: bit 0 effect in, bit 1 internal mix, bits 2–3 `SER1` / `SER2` / `PARA`, bit 4 stereo in. Second: bits 0–1 program-change mode, 2–3 controller mode (the DSP1000P has these two the other way round), bit 4 Omni, bit 5 store enabled, bit 6 the bank for incoming program changes (1 = user) | code |
+| X4 | `4F` | whole-unit dump | sends the entire store (all presets and settings) on request, without touching the panel | 1,184 bytes, ending in `AllOK` | code |
 
-The field-by-field meaning of `44` and `45` was decoded in detail on the DSP1000P
-([../dsp1000p/midi-undocumented.md](https://wiki.jamtronix.com/dsp1000p/midi-undocumented/index.md)); the DSP2024P's replies have the same shape
-but their individual bytes were not separately mapped here.
+A model byte of `7F` is accepted for any model, on the DSP1000P too, so by the code `F0 00 20 32 7F 7F 40 F7` is answered by
+both [code].
+
+There is no fifth command, and a dump can only be received after starting it on the panel (the DREN page). The unit then
+checks the header but no checksum, writes the whole store and restarts [code].
 
 ## How it was found
 
@@ -45,7 +47,5 @@ more depth.
 
 ## Open questions
 
-- Whether a dump **receive over SysEx** (as opposed to the panel's DREN) is implemented — on the DSP1000P the
-  incoming-dump path appears absent, and the same looks likely here, but it was not confirmed in this image.
-- The exact bytes of the `44`/`45` replies for this model.
-- Whether it exposes anything the DSP1000P does not.
+- What the last three bytes of the `40` reply stand for.
+- Everything here is read from the code; none of it was tried on a unit.

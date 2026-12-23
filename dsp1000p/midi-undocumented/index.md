@@ -51,7 +51,7 @@ The receive half is not a SysEx command: it is started on the panel, MIDI page `
 | ID | Step | What the firmware does | Tag |
 |---|---|---|---|
 | R1 | arm | mutes the audio, lights both level ladders and animates the display while it waits; a key press now restarts the unit and writes nothing | code |
-| R2 | header | waits for `F0 00 20 32 dd 07 0F` — the `4F` reply's header. **`dd` is not checked**, so a dump made on another unit (or on another channel) is accepted | code |
+| R2 | header | waits for `F0 00 20 32 dd 07 0F` — the `4F` reply's header. A dump whose `dd` names another MIDI channel is ignored, unless Omni is on or `dd` has bit 5 set. **So change `dd` to `7F` and a dump from any DSP1000P loads** | code; run in an emulator, 23 Dec 2026 |
 | R3 | data | takes the 147 packed blocks, unpacks each 8 bytes back into 7 and parks the data in the DSP's memory (the CPU has only 256 bytes of RAM; the DSP is given a small buffer program for the purpose) | code |
 | R4 | errors | a status byte inside a block: `F0` starts the receive again, anything else shows an error and waits for a new dump | code |
 | R5 | end | on `F7`, writes all 1 KB to the EEPROM and restarts the unit. **No checksum** is checked, and the `AllOK` marker is not looked at | code |

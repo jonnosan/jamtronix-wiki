@@ -3,7 +3,7 @@
 | ID | Item | Value |
 |---|---|---|
 | I1 | Maker | Behringer (Music Tribe) |
-| I2 | Model(s) covered | the DSP1000P Virtualizer Pro (dual-engine multi-effects, 1998). Its sibling the DSP2024P shares the data-line scramble and the 8051 + DSP design |
+| I2 | Model(s) covered | the DSP1000P Virtualizer Pro (dual-engine multi-effects, 1998). Its sibling the DSP2024P shares the data-line scramble, the 8051 + DSP design and part of the firmware ([compared](https://wiki.jamtronix.com/topics/compare-virtualizer-dsp1000p-dsp2024p/index.md)) |
 | I3 | Firmware studied | the program EPROM labelled **REV 1.0a** (the only build seen), read in full. All addresses in this folder are for that build |
 | I4 | Units examined | one unit, over MIDI and audio (19–23 Dec 2026), running our [firmware 2.0](https://wiki.jamtronix.com/dsp1000p/firmware-2.0/index.md), which handles the stock messages unchanged, and then test firmware of our own for the panel and the DSP. Findings tagged **measured** were confirmed on it; the rest are read from the firmware. The program EPROM was dumped off the chip and read off line (18 Dec 2026) |
 | I5 | Findings as of | 23 December 2026 |
@@ -39,11 +39,12 @@
    its outputs [code].
 4. **A `4F` dump loads back, but only from the panel**: no SysEx command writes anything, yet the manual's dump
    **receive** mode (MIDI page `d` = 1, then STORE) is a full receiver for exactly the `4F` stream. It unpacks
-   it, writes the whole 1 KB EEPROM and restarts. It **ignores the device byte** (a dump from one unit loads into
-   another) and checks no checksum or end marker [code]. A second way back in is **per-preset CCs**: the unit
-   answers a received program change with that preset as CCs ending in CC 28 = its own slot, and with store
-   enable on, playing them back stores each preset where it came from. The manual's own archive recipe (choose
-   presets with the wheel) does not send the CCs in this build [code].
+   it, writes the whole 1 KB EEPROM and restarts. It checks no checksum or end marker, but ignores a dump made on
+   another MIDI channel unless Omni is on; with the dump's device byte changed to `7F` it always loads [code; run in an
+   emulator, 23 Dec 2026]. A second way back in is **per-preset CCs**: the unit sends a preset as CCs ending in
+   CC 28 = its own slot, either when the preset is chosen with the wheel (the manual's archive recipe) or in answer to a
+   received program change. With store enable on, playing them back stores each preset where it came from [code; the wheel
+   recipe run in an emulator, 23 Dec 2026].
 5. **No undocumented channel-voice messages**: only control change (CC 20–30 exactly) and program change
    (0–99 exactly) are acted on; real-time bytes, including clock, are dropped in the UART interrupt [code].
 6. **Two power-on key combinations**: EFFECT + STORE held ~2 s is the documented factory reset; **EFFECT alone

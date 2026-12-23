@@ -4,33 +4,33 @@
 
 | ID | Item | Value | Tag |
 |---|---|---|---|
-| F1 | Where it lives | a socketed 28-pin EPROM (Holtek HT27C010, 128 KB) on the board | reported (the dump's photo) |
+| F1 | Where it lives | a socketed 32-pin EPROM (Holtek HT27C010, 128 KB) on the board | reported (the dump's photo); inferred (the pin count, from the part type) |
 | F2 | Distribution | **none** — no in-field update: no flash, no loader, no update file. Behringer never shipped DSP2024P firmware. A new program means burning a chip | code; inferred |
-| F3 | Size / banks | 128 KB = **two 64 KB 8051 code banks**, bank-switched; the two banks differ | code |
+| F3 | Size / banks | 128 KB = two 64 KB banks chosen by port pin P3.2: **8051 code in bank 0, data in bank 1** ([hardware.md](https://wiki.jamtronix.com/dsp2024p/hardware/index.md#bank-1)) | code |
 | F4 | On-chip format | plain 8051 code **once data bits 3 and 4 are un-crossed** (the board swaps them; see [hardware.md](https://wiki.jamtronix.com/dsp2024p/hardware/index.md)); no checksum, header or compression | code |
-| F5 | Version | 1.01 (from the dump's labelling; not a readable string in the image, which is not a debug build) | reported |
+| F5 | Version | 1.01 by the dump's label; the unit itself shows `V 1.0` (B2 below) | reported; code |
 
 ## Boot sequence
 
-From reset at `0x0000` the MCU jumps to the initialiser at `0x179d`, which [code]:
+Reset goes through `0x0044`, which selects EPROM bank 0, to the initialiser at `0x179D`, which [code]:
 
-1. sets the stack pointer (`0xCE`), drives the ports (P1 = `0xFF` inputs, P2 = `0x80` to select the peripherals),
-   and clears internal RAM;
-2. writes `0x7f` to the DSP host-port command register (XDATA `0x20`) and boots the TMS57002;
-3. runs several init routines (display, panel, store);
-4. **tests the DSP-ready flag (bit `0x19`)**: if set, it finishes init and jumps to the main loop at `0x0400`; if
-   **not** set, it runs an error routine and then **stops in a tight loop** (`SJMP $`) — the unit hangs rather
-   than run with a DSP that did not come up.
-
-The main loop at `0x0400` initialises the display, loads the current preset into the DSP, and enters the panel/MIDI
-service loop at `0x0d95` [code].
+1. sets the stack pointer (`0xCE`) and the ports (P1 = `0xFF`, P2 = `0x80` to select the peripherals), and clears internal
+   RAM;
+2. stops the TMS57002, and sets up the interrupts and MIDI;
+3. loads a small test program into the TMS57002;
+4. **tests the DSP's delay memory**: a pattern is written, read back and compared. If it fails, the display shows **`ERR9`**
+   and the unit stops there (`0x17C3`);
+5. looks at the keys held, first for the version and then for the factory reset (below), then loads the current preset and enters the main loop at `0x0426`.
 
 ### Power-on key combinations
 
-**Not yet traced in this image.** The sibling FX2000 has a documented factory restore, and the DSP1000P has a
-power-on factory reset and an undocumented version display ([../dsp1000p/boot-and-firmware.md](https://wiki.jamtronix.com/dsp1000p/boot-and-firmware/index.md)),
-so the DSP2024P very likely has at least a factory restore — but the specific keys were not confirmed here, so
-none is asserted (see Open questions).
+| ID | Keys held at power-on | What happens | Tag |
+|---|---|---|---|
+| B1 | PRESET + STORE | **factory reset**: shows `INIT`, then `R` and a number while it rewrites all 100 user presets from the EPROM. It also puts the settings back: MIDI off, Omni on, program change and controllers off, stereo in, internal mix, `SER1`. The keys are looked at once and need no long hold | code (`0x105D`); inferred (the key names) |
+| B2 | STORE + COMPARE | **shows the version, `V 1.0`**, until the keys are released | code (`0x1C41`); inferred (the key names) |
+
+These are the only two. The key names follow from what each key does and agree with the FX2000 manual, which gives the
+same reset keys; they are not printed in the ROM [code; inferred].
 
 ## Firmware update
 
@@ -42,6 +42,4 @@ none is asserted (see Open questions).
 
 ## Open questions
 
-- The power-on key combinations (factory restore, and whether there is a version display).
-- Whether the second 64 KB bank is a second algorithm set, DSP microcode, or both.
-- Whether the store is an I²C EEPROM as on the DSP1000P (very likely, not separately confirmed here).
+- Both key combinations are read from the code and not tried on a unit.

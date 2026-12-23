@@ -94,21 +94,21 @@
    "Set here": "Omni (wheel)",
    "Tag": "code (label); documented (nav)"
   },
-  "midi.prgm": {
+  "midi.cont": {
    "ID": "S6",
+   "State": "`midi.cont`",
+   "You see": "`CONT` and `BOTH`/`RECV`/`SEND`/`OFF`",
+   "Path": "`SETUP, EDIT1 x3`",
+   "Set here": "controller mode (wheel)",
+   "Tag": "code (label, order); documented (nav)"
+  },
+  "midi.prgm": {
+   "ID": "S7",
    "State": "`midi.prgm`",
    "You see": "`PRGM` and `BOTH`/`RECV`/`SEND`/`OFF`",
-   "Path": "`SETUP, EDIT1 x3`",
-   "Set here": "program-change mode (wheel)",
-   "Tag": "code (label); documented (nav)"
-  },
-  "midi.cont": {
-   "ID": "S7",
-   "State": "`midi.cont`",
-   "You see": "`CONT` and `BOTH`/`RECV`/`SEND`",
    "Path": "`SETUP, EDIT1 x4`",
-   "Set here": "controller mode (wheel)",
-   "Tag": "code (label); documented (nav)"
+   "Set here": "program-change mode (wheel)",
+   "Tag": "code (label, order); documented (nav)"
   },
   "midi.store-enable": {
    "ID": "S8",
@@ -123,8 +123,16 @@
    "State": "`midi.dump`",
    "You see": "`DUMP`",
    "Path": "`SETUP, EDIT1 x6`",
-   "Set here": "the dump sub-mode (wheel picks `GO` send or `DREN` receive)",
-   "Tag": "code (label); documented (nav)"
+   "Set here": "— (turning the wheel sends the dump)",
+   "Tag": "code"
+  },
+  "midi.dump-receive-enable": {
+   "ID": "S15",
+   "State": "`midi.dump-receive-enable`",
+   "You see": "`DREN`",
+   "Path": "`SETUP, EDIT1 x7`",
+   "Set here": "— (turning the wheel starts waiting for a dump)",
+   "Tag": "code"
   },
   "input": {
    "ID": "S10",
@@ -154,17 +162,17 @@
    "ID": "S13",
    "State": "`dump-send`",
    "You see": "`GO`, then `DONE`",
-   "Path": "`SETUP, EDIT1 x6, GO`",
+   "Path": "`SETUP, EDIT1 x6, WHEEL`",
    "Set here": "— (transmits the whole unit)",
-   "Tag": "documented; code (labels)"
+   "Tag": "code; documented"
   },
   "dump-receive": {
    "ID": "S14",
    "State": "`dump-receive`",
-   "You see": "`DREN`",
-   "Path": "`SETUP, EDIT1 x6, DREN`",
-   "Set here": "— (waits for an incoming dump; audio muted)",
-   "Tag": "documented; code (label)"
+   "You see": "the unit waits, muted",
+   "Path": "`SETUP, EDIT1 x7, WHEEL`",
+   "Set here": "— (waits for an incoming dump)",
+   "Tag": "code; documented"
   }
  },
  "moves": [
@@ -272,25 +280,31 @@
    "from": [
     "midi.dump"
    ],
-   "do": "GO",
+   "do": "WHEEL",
    "to": "dump-send",
-   "when": "wheel set to `GO`",
+   "when": "",
    "remote": "none",
-   "tag": "documented; code (label)"
+   "tag": "code"
   },
   {
    "id": "MV11",
    "from": [
-    "midi.dump"
+    "midi.dump-receive-enable"
    ],
-   "do": "DREN",
+   "do": "WHEEL",
    "to": "dump-receive",
-   "when": "wheel set to `DREN`",
+   "when": "",
    "remote": "none",
-   "tag": "documented; code (label)"
+   "tag": "code"
   }
  ],
  "take_care": [
+  {
+   "ID": "TC2",
+   "Where": "power-on",
+   "What happens": "PRESET + STORE held at power-on overwrites all 100 user presets and resets the settings ([boot and firmware](boot-and-firmware.md#power-on-key-combinations))",
+   "Tag": "code; inferred (the key names)"
+  },
   {
    "ID": "TC1",
    "Where": "`dump-receive`",

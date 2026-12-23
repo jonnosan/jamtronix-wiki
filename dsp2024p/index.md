@@ -15,7 +15,7 @@ DSP2024P's own manual was not in hand. Nothing here was tried on a unit.
 | I2 | Model(s) covered | the DSP2024P Virtualizer Pro, a 1U dual-engine multi-effects processor (reverb, delay, modulation, pitch, dynamics, filters, lo-fi, combinations) | reported |
 | I3 | Firmware studied | the program EPROM **version 1.01** (128 KB, two 8051 banks), read off line. Addresses in this folder are for that build | code |
 | I4 | Units examined | none: nothing was sent to a unit | |
-| I5 | Findings as of | 18 December 2026 | |
+| I5 | Findings as of | 23 December 2026 | |
 | I6 | Study level | firmware read | |
 | I7 | Released | not found | |
 | I8 | Latest official firmware | none issued (inferred) | |
@@ -27,10 +27,10 @@ DSP2024P's own manual was not in hand. Nothing here was tried on a unit.
 
 | ID | Area | State |
 |---|---|---|
-| S1 | Firmware image | **read** — version 1.01, 128 KB, descrambled and disassembled (8051); 258 functions recovered in bank 0 |
-| S2 | Documented MIDI | from the FX2000 sibling manual (the DSP2024P's own was not in hand); the family's SysEx frame confirmed in the DSP2024P image |
+| S1 | Firmware image | **read** — version 1.01, 128 KB, descrambled and disassembled: the 8051 code in bank 0, the 28 DSP programs and the preset tables in bank 1; compared with the DSP1000P's in [the comparison with the DSP1000P](https://wiki.jamtronix.com/topics/compare-virtualizer-dsp1000p-dsp2024p/index.md) |
+| S2 | Documented MIDI | from the FX2000 sibling manual (the DSP2024P's own was not in hand); the controllers, program change and SysEx frame confirmed in the DSP2024P image |
 | S3 | Undocumented MIDI | the same undocumented SysEx set as the [DSP1000P](https://wiki.jamtronix.com/dsp1000p/midi-undocumented/index.md), confirmed present in this image: `40` identify, `44`/`45` read, `4F` whole-unit dump |
-| S4 | Panel / display | the 4-character alphanumeric display and its SETUP page labels are read from the ROM; the key-by-key navigation is from the sibling manual, not traced in this image |
+| S4 | Panel / display | the 4-character alphanumeric display and its SETUP page labels, their order and the power-on keys are read from the ROM; the rest of the navigation is from the sibling manual |
 | S5 | Hardware | MCU from the code, the DSP/RAM/EPROM from the dump's board photos |
 | S6 | Tried on a unit | no — all off line |
 
@@ -42,15 +42,15 @@ DSP2024P's own manual was not in hand. Nothing here was tried on a unit.
 2. **An undocumented SysEx command set the maker's chart does not list**, identical in shape to the DSP1000P's:
    frame `F0 00 20 32 dd 10 cc F7` (model `10`), with `40` identify, `44`/`45` read, and `4F` = dump the whole
    unit ([midi-undocumented.md](https://wiki.jamtronix.com/dsp2024p/midi-undocumented/index.md)) — `code`.
-3. **A readable 4-character alphanumeric display** driven from XDATA `0x3f0`, with the SETUP menu labels
-   (`CHAN`, `OMNI`, `PRGM`, `CONT`, `STOR`, `DUMP`, `DREN`, `STER`/`MONO`, `EXTN`/`INTN`, `SER1`/`SER2`/`PARA`)
-   present as plain text in the ROM — so the menu structure is code-read even though its navigation is not
-   ([menu-map.md](https://wiki.jamtronix.com/dsp2024p/menu-map/index.md)) — `code`.
-4. **A DSP-ready gate at boot**: the MCU boots the TMS57002 and will not enter the main loop unless a ready flag
-   is set, otherwise it stops ([boot-and-firmware.md](https://wiki.jamtronix.com/dsp2024p/boot-and-firmware/index.md)) — `code`.
+3. **Two power-on key combinations**: PRESET + STORE is a factory reset, STORE + COMPARE shows the version, `V 1.0`
+   ([boot-and-firmware.md](https://wiki.jamtronix.com/dsp2024p/boot-and-firmware/index.md#power-on-key-combinations)) — `code`; the key names `inferred`.
+4. **The second EPROM bank holds data only**: 28 DSP programs (25 of them effects), their coefficients, and two sets of
+   100 presets ([hardware.md](https://wiki.jamtronix.com/dsp2024p/hardware/index.md#dsp-programs)) — `code`.
 5. **No firmware-update path over MIDI.** The SysEx carries preset/settings data only; the program is in a
    socketed EPROM — `code`.
-6. **The DSP2024P stands in for the FX2000, which could not be obtained.** No FX2000 image is published anywhere,
+6. **71 effects, two of whose DSP programs are reworked from the DSP1000P's**, on a bottom layer of 8051 code taken over
+   from it: [the comparison with the DSP1000P](https://wiki.jamtronix.com/topics/compare-virtualizer-dsp1000p-dsp2024p/index.md) — `code`.
+7. **The DSP2024P stands in for the FX2000, which could not be obtained.** No FX2000 image is published anywhere,
    and the FX2000 is not MIDI-loadable; the two are siblings but not proven identical — `inferred`.
 
 ## Files

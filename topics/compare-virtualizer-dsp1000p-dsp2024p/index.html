@@ -1,0 +1,502 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Behringer Virtualizer Pro: DSP1000P and DSP2024P firmware compared · jamtronix wiki</title><meta name="description" content="The Behringer Virtualizer Pro: DSP1000P and DSP2024P firmware compared">
+<link rel="canonical" href="https://wiki.jamtronix.com/topics/compare-virtualizer-dsp1000p-dsp2024p/"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2215%22%20fill%3D%22%23222%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2212%22%20fill%3D%22none%22%20stroke%3D%22%23ddd%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2223.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2220.9%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2216.0%22%20cy%3D%229.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2211.1%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%229.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3C/svg%3E"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+footer{overflow-wrap:anywhere}header b a{text-decoration:none}nav a{margin-right:.8em;display:inline-block}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:has(:target){background:#ff03}[id]{scroll-margin-top:4.5rem}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{white-space:nowrap;text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em;padding:.1rem .4rem;border:1px solid var(--line);border-radius:.3rem;background:var(--bg);color:var(--fg);cursor:pointer}#filter button.on{outline:2px solid var(--fg)}#filter{position:sticky;top:0;background:var(--bg);padding:.3rem 0;z-index:1}
+.hide{display:none}.tw{overflow-x:auto}
+.tabs{display:flex;flex-wrap:wrap;gap:.2rem;margin:.5rem 0;border-bottom:1px solid var(--line)}
+.tabs a{padding:.2rem .55rem;text-decoration:none;border:1px solid transparent;border-bottom:none;border-radius:.3rem .3rem 0 0}
+.tabs a.on{border-color:var(--line);background:var(--hi);font-weight:600}.tabs a:hover{background:var(--hi)}
+.box{border:1px solid var(--line);border-radius:.4rem;padding:.4rem .8rem;margin:.6rem 0;background:var(--hi)}
+.hl{opacity:0;text-decoration:none;margin-left:.3em;font-weight:normal}h2:hover .hl,h3:hover .hl,h4:hover .hl{opacity:.6}
+.grid{display:block}@media(min-width:1150px){body.wide{max-width:90rem}.grid{display:grid;grid-template-columns:minmax(0,1fr) 15rem;gap:2rem}
+#toc{position:sticky;top:.5rem;max-height:96vh;overflow:auto;order:2}}#toc{font-size:.88em}#toc ul{padding-left:1em;margin:.2rem 0}
+#toc summary{cursor:pointer;color:var(--mut)}select{font:inherit;max-width:13em}.filters{margin:.4rem 0}.filters label{margin-right:.8em;display:inline-block}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:block;border:1px solid var(--line);margin:.4rem 0;padding:.2rem .4rem}.stack td{display:block;border:0;padding:.05rem 0}.stack td[data-h]:before{content:attr(data-h) ": ";color:var(--mut)}.stack td:empty{display:none}}
+th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}th[aria-sort=ascending] button:after{content:" ▲"}th[aria-sort=descending] button:after{content:" ▼"}
+.grid>main:only-child{grid-column:1/-1}
+.copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "The Behringer Virtualizer Pro: DSP1000P and DSP2024P firmware compared", "url": "https://wiki.jamtronix.com/topics/compare-virtualizer-dsp1000p-dsp2024p/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-23", "description": "The Behringer Virtualizer Pro: DSP1000P and DSP2024P firmware compared"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="The Behringer Virtualizer Pro: DSP1000P and DSP2024P firmware compared"><meta property="og:url" content="https://wiki.jamtronix.com/topics/compare-virtualizer-dsp1000p-dsp2024p/"><meta property="og:description" content="The Behringer Virtualizer Pro: DSP1000P and DSP2024P firmware compared"><meta property="og:image" content="https://wiki.jamtronix.com/og/site.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#how-much-8051-code-is-shared">How much 8051 code is shared</a></li><li><a href="#what-was-carried-over">What was carried over</a></li><li><a href="#what-was-rewritten">What was rewritten</a></li><li><a href="#the-dsp-programs">The DSP programs</a></li><ul><li><a href="#slips-old-and-new">Slips, old and new</a></li></ul><li><a href="#what-this-says-about-the-lineage">What this says about the lineage</a></li><li><a href="#method">Method</a></li></ul></details><main data-pagefind-body><h1 id="the-behringer-virtualizer-pro-dsp1000p-and-dsp2024p-firmware-compared">The Behringer Virtualizer Pro: DSP1000P and DSP2024P firmware compared</h1>
+<p>Two Behringer effects units share a name, a processor family and a circuit idea: an 8051-family microcontroller that runs
+the panel and loads programs into a Texas Instruments TMS57002 audio DSP.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Unit</th>
+<th>Program read</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="M1" href="#M1">M1</a></td>
+<td><a href="/dsp1000p/">DSP1000P</a></td>
+<td>REV 1.0a, 32 KB</td>
+<td>32 effects, a numeric display, one data wheel</td>
+</tr>
+<tr>
+<td><a class="rid" id="M2" href="#M2">M2</a></td>
+<td><a href="/dsp2024p/">DSP2024P</a></td>
+<td>version 1.01, 128 KB</td>
+<td>71 effects, a four-letter display, six encoders</td>
+</tr>
+</tbody>
+</table></div>
+<p>Both programs were read from EPROM images, routine by routine and DSP program by DSP program. The result: <strong>the
+DSP2024P keeps the DSP1000P's bottom layer and replaces almost everything the user meets.</strong> About 15 % of the DSP1000P's
+8051 code has a direct counterpart in the DSP2024P, where it makes up about 5 % of a program three times the size. Of the
+DSP2024P's 25 effect programs, two are clearly reworked DSP1000P programs. [<span class="t t-code">code</span>]</p>
+<p>Everything here is read from the code; none of it was tried on a unit.</p>
+<h2 id="how-much-8051-code-is-shared">How much 8051 code is shared</h2>
+<p>The measure is runs of equal instructions, with RAM addresses, code addresses and table addresses left out, so a routine
+that only moved still counts. The control is an unrelated 8051 program, the <a href="/quadraverb/">QuadraVerb Plus</a>'s.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Runs of at least</th>
+<th>Share of DSP1000P code</th>
+<th>Share of DSP2024P code</th>
+<th>DSP1000P against the control</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="B1" href="#B1">B1</a></td>
+<td>12 instructions</td>
+<td>15.3 %</td>
+<td>5.0 %</td>
+<td>0.5 %</td>
+</tr>
+<tr>
+<td><a class="rid" id="B2" href="#B2">B2</a></td>
+<td>16 instructions</td>
+<td>13.5 %</td>
+<td>4.4 %</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>The DSP1000P has about 15.3 KB of 8051 code, the DSP2024P about 46 KB. The longest stretch of identical bytes is 153, in
+the floating-point library. [<span class="t t-code">code</span>]</p>
+<h2 id="what-was-carried-over">What was carried over</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Routine</th>
+<th>DSP1000P</th>
+<th>DSP2024P</th>
+<th>How close</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="R1" href="#R1">R1</a></td>
+<td>8-to-7-bit packing for SysEx, and back</td>
+<td><code>0x1B7A</code>, <code>0x1B91</code></td>
+<td><code>0x1862</code>, <code>0x1879</code></td>
+<td>identical bytes</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R2" href="#R2">R2</a></td>
+<td>integer arithmetic and table look-up</td>
+<td><code>0x1BB0</code>–<code>0x1C5E</code></td>
+<td><code>0x1E97</code>–<code>0x1FC9</code></td>
+<td>every instruction</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R3" href="#R3">R3</a></td>
+<td>floating point: compare, add, subtract, multiply, divide</td>
+<td><code>0x2882</code>–<code>0x2C1A</code></td>
+<td><code>0x2239</code>–<code>0x25E3</code></td>
+<td>502 of 529 instructions</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R4" href="#R4">R4</a></td>
+<td>DSP host port: load a program, load coefficients, write a parameter</td>
+<td><code>0x1E0A</code>, <code>0x2864</code>, <code>0x1E4D</code></td>
+<td><code>0x2029</code>, <code>0x221B</code>, <code>0x20A7</code></td>
+<td>every instruction</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R5" href="#R5">R5</a></td>
+<td>DSP host port: read a word</td>
+<td><code>0x1E9F</code></td>
+<td><code>0x20F3</code></td>
+<td>91 %: the ready signal moved from the bus to a port pin</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R6" href="#R6">R6</a></td>
+<td>serial EEPROM driver</td>
+<td><code>0x2D3F</code></td>
+<td><code>0x270D</code></td>
+<td>95 %, on the same two pins</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R7" href="#R7">R7</a></td>
+<td>SysEx reply sender</td>
+<td><code>0x1533</code></td>
+<td><code>0x142A</code></td>
+<td>every instruction</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R8" href="#R8">R8</a></td>
+<td>whole-unit dump, send and receive</td>
+<td><code>0x1726</code>, <code>0x1619</code></td>
+<td><code>0x1449</code>, <code>0x150E</code></td>
+<td>87 % each, with the same <code>AllOK</code> end marker</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R9" href="#R9">R9</a></td>
+<td>MIDI interrupt</td>
+<td><code>0x19CD</code></td>
+<td><code>0x01EF</code></td>
+<td>87 %; the receive buffer grew from 16 to 32 bytes</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R10" href="#R10">R10</a></td>
+<td>level-meter thresholds</td>
+<td><code>0x1D98</code></td>
+<td><code>0x168B</code></td>
+<td>identical bytes</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R11" href="#R11">R11</a></td>
+<td>power-on test of the DSP's delay memory</td>
+<td><code>0x193A</code></td>
+<td><code>0x175F</code></td>
+<td>the same test and pattern (<code>A5 5A</code>); only the message differs</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="what-was-rewritten">What was rewritten</h2>
+<p>The timer interrupt that runs the display and keys aligns in only 16 % of its instructions. The panel, the controller
+handling, the preset store and the code for each effect's parameters have no counterpart to speak of. [<span class="t t-code">code</span>]</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Point</th>
+<th>DSP1000P</th>
+<th>DSP2024P</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="D1" href="#D1">D1</a></td>
+<td>Program memory</td>
+<td>32 KB, one bank</td>
+<td>two 64 KB banks: code in bank 0, only data in bank 1</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D2" href="#D2">D2</a></td>
+<td>Effects, and the DSP programs behind them</td>
+<td>32, on 6 programs</td>
+<td>71, on 25 programs</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D3" href="#D3">D3</a></td>
+<td>Parameters of an effect</td>
+<td>a variation number, two edits, two EQ bands and mix</td>
+<td>four to six edits, two EQ bands and mix; no variation</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D4" href="#D4">D4</a></td>
+<td>Two engines</td>
+<td>set for each effect, left and right</td>
+<td>one global setting: series, series reversed or parallel</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D5" href="#D5">D5</a></td>
+<td>Display</td>
+<td>digits</td>
+<td>four letters</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D6" href="#D6">D6</a></td>
+<td>Wheel and encoders</td>
+<td>one wheel, by interrupt</td>
+<td>six encoders, polled</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D7" href="#D7">D7</a></td>
+<td>Factory presets</td>
+<td>only written by a factory reset</td>
+<td>100 fixed ones in the EPROM, plus 100 defaults for the user bank</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D8" href="#D8">D8</a></td>
+<td>Preset record</td>
+<td>10 bytes, bit-packed and kept in two places</td>
+<td>10 plain bytes together</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D9" href="#D9">D9</a></td>
+<td>Preset memory</td>
+<td>1 KB serial EEPROM</td>
+<td>the same</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D10" href="#D10">D10</a></td>
+<td>Controllers</td>
+<td>CC 20–30</td>
+<td>CC 0 and 102–116</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D11" href="#D11">D11</a></td>
+<td>SysEx commands</td>
+<td><code>40</code>, <code>44</code>, <code>45</code>, <code>4F</code>, model byte <code>07</code></td>
+<td>the same four, model byte <code>10</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D12" href="#D12">D12</a></td>
+<td>Reply to <code>40</code></td>
+<td><code>00 01 01</code></td>
+<td><code>00 00 00</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D13" href="#D13">D13</a></td>
+<td>Version display at power-on</td>
+<td>hold EFFECT: <code>1.0</code></td>
+<td>hold STORE + COMPARE: <code>V 1.0</code></td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (the DSP2024P's key names)</td>
+</tr>
+<tr>
+<td><a class="rid" id="D14" href="#D14">D14</a></td>
+<td>Factory reset at power-on</td>
+<td>hold EFFECT + STORE</td>
+<td>hold PRESET + STORE: <code>INIT</code></td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (the DSP2024P's key names)</td>
+</tr>
+<tr>
+<td><a class="rid" id="D15" href="#D15">D15</a></td>
+<td>Delay-memory test fails</td>
+<td><code>rr</code>, and stops</td>
+<td><code>ERR9</code>, and stops</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>A DSP1000P dump will not load into a DSP2024P.</strong> The model byte is refused, and the two store a preset differently (D8).
+[<span class="t t-code">code</span>]</p>
+<h2 id="the-dsp-programs">The DSP programs</h2>
+<p>Both units run the TMS57002 at 46.875 kHz with the same host protocol and the same coefficient format. Two of the three
+short utility programs are word for word the same: the one that clears the delay memory between effects and the one that
+holds an incoming dump. The third, the power-on test, matches in 26 of 33 words. [<span class="t t-code">code</span>]</p>
+<p>The effect programs were compared by their operations, addresses left out. That needs care, because any two effect
+programs for this chip look somewhat alike: unrelated pairs align in up to about 60 %. Only pairs that also share long runs
+and the same constants are called related here.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>DSP2024P program</th>
+<th>Comes from</th>
+<th>Kept</th>
+<th>Changed</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="E1" href="#E1">E1</a></td>
+<td>Vocoder</td>
+<td>the DSP1000P's vocoder</td>
+<td>the design and its ten band centres, within about 1 %</td>
+<td>16 bands instead of 10: added at about 410, 680, 970, 1270, 1560 and 2240 Hz</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E2" href="#E2">E2</a></td>
+<td>Vocal and Tube Distortion</td>
+<td>the DSP1000P's Vocal Distortion</td>
+<td>a dozen filter and sweep constants, the envelope gate</td>
+<td>two full chains, left and right, where the DSP1000P sums to mono; a new wave shaper</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E3" href="#E3">E3</a></td>
+<td>Stage and Spring reverbs</td>
+<td>in part, the DSP1000P's reverb</td>
+<td>the four output allpasses, equal in length to the sample (1124, 794, 1099 and 776 samples)</td>
+<td>6 long combs (55.9–110.6 ms) instead of 14 short ones (25.9–48.5 ms)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E4" href="#E4">E4</a></td>
+<td>Gold Plate, Ambience, Gated and Reverse</td>
+<td>only the gate</td>
+<td>the gate's structure</td>
+<td>a different reverb around it, without parallel combs</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E5" href="#E5">E5</a></td>
+<td>Early Reflections, Gate and three others</td>
+<td>only the gate</td>
+<td>the gate with the same three constants</td>
+<td>everything else</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>No copied code was found from the DSP1000P's delay, rotary or effect-and-reverb programs. That those effects were written
+afresh is likely but [<span class="t t-inferred">inferred</span>].</p>
+<p>Three habits changed across the board [<span class="t t-code">code</span>]:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Habit</th>
+<th>DSP1000P</th>
+<th>DSP2024P</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="H1" href="#H1">H1</a></td>
+<td>Smoothing a turned parameter</td>
+<td>no smoother in any DSP program; the 8051 ramps some values</td>
+<td>a smoother inside 24 of the 25 programs</td>
+</tr>
+<tr>
+<td><a class="rid" id="H2" href="#H2">H2</a></td>
+<td>Rounding of products</td>
+<td>never</td>
+<td>in 23 of the 25</td>
+</tr>
+<tr>
+<td><a class="rid" id="H3" href="#H3">H3</a></td>
+<td>Delay memory word</td>
+<td>16 bits throughout</td>
+<td>24 bits in ten programs, among them the choruses, flangers and pitch shifter</td>
+</tr>
+</tbody>
+</table></div>
+<p>The effect names are the DSP2024P's own four-letter labels, read out as the full names in the FX2000 manual, whose list
+has the same order. [<span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (the full names)]</p>
+<h3 id="slips-old-and-new">Slips, old and new</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Where</th>
+<th>What</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="S1" href="#S1">S1</a></td>
+<td>DSP1000P, effect-and-reverb program</td>
+<td>one of its reverb combs is worked out and never heard</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S2" href="#S2">S2</a></td>
+<td>DSP2024P</td>
+<td>S1 is gone with the comb bank it was in</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S3" href="#S3">S3</a></td>
+<td>DSP2024P, Stage and Spring</td>
+<td>three of the six right-channel comb taps are fetched and never used; the right side reads the left side's taps in their place</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (that it is a slip)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S4" href="#S4">S4</a></td>
+<td>DSP2024P, Room</td>
+<td>the sixth parameter starts at 50, though its highest setting is 19</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>How any of these sounds has not been checked.</p>
+<h2 id="what-this-says-about-the-lineage">What this says about the lineage</h2>
+<ul>
+<li>The DSP2024P's source holds lines that only make sense in the DSP1000P's design. It still sets up an interrupt input that
+  the DSP1000P uses for its wheel, though the DSP2024P uses that pin to switch EPROM banks. It also still jumps over an
+  EEPROM check that is no longer there, so the jump goes to the next instruction. [<span class="t t-code">code</span>]</li>
+<li>That makes the DSP2024P's program a descendant of the DSP1000P's, or of a common ancestor. [<span class="t t-inferred">inferred</span>]</li>
+<li>The DSP1000P carries, unused, the decibel conversion that the DSP2024P uses, without the table it needs. So the shared
+  layer may be a library older than both, or code may have travelled back; the images don't tell. [<span class="t t-code">code</span>; <span class="t t-inferred">inferred</span>]</li>
+<li>Custom 8051 code for one unit can't be moved to the other as it is: the addresses, the panel and the memory layout all
+  differ. DSP programs are a better prospect, since the chip, the sample rate and the loading protocol are the same.
+  [<span class="t t-inferred">inferred</span>]</li>
+</ul>
+<h2 id="method">Method</h2>
+<p>The two images were descrambled (both boards cross data lines D3 and D4), split into code and data by following every
+jump, call and jump table from the reset and interrupt vectors, and compared after removing addresses. The DSP programs
+were found through the 8051 code that loads them, and disassembled with the instruction table from
+<a href="https://github.com/mamedev/mame/tree/master/src/devices/cpu/tms57002">MAME's TMS57002 core</a>; every word decodes. The
+figures and the matches above were worked out a second time from the bytes, by a separate method, and only what both agree on is given. No
+image is redistributed here; sizes and hashes are in each unit's <code>sources.md</code>.</p>
+<p>Per-unit detail: <a href="/dsp1000p/">DSP1000P</a> · <a href="/dsp2024p/">DSP2024P</a>.</p></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 23 Dec 2026 from cc08543</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+let shown=0,tagged=0,other=0;document.querySelectorAll('main table').forEach(tb=>{const rs=tb.querySelectorAll('tbody tr');
+if(!tb.querySelector('tbody .t')){other+=rs.length;return;}rs.forEach(r=>{const ok=!t||!!r.querySelector('.t-'+t);
+r.classList.toggle('hide',!ok);tagged++;shown+=ok;});});const n=document.getElementById('fcount');
+n.textContent=t?`showing ${shown} of ${tagged} tagged rows`+(other?` (${other} rows in tables without tags are left as they are)`:''):'';
+if(t){const first=[...document.querySelectorAll('main tbody tr')].find(r=>!r.classList.contains('hide')&&r.querySelector('.t-'+t));
+if(first)first.scrollIntoView({block:'center'});}});}
+document.querySelectorAll('main h2[id],main h3[id],main h4[id]').forEach(h=>{const a=document.createElement('a');
+a.className='hl';a.href='#'+h.id;a.textContent='¶';a.title='Copy a link to this section';h.appendChild(a);});
+document.addEventListener('click',e=>{const a=e.target.closest('a.hl,a.rid,#cite');if(!a)return;e.preventDefault();
+const txt=a.id==='cite'?a.dataset.cite:location.origin+location.pathname+a.getAttribute('href');
+if(a.id!=='cite')history.replaceState(null,'',a.getAttribute('href'));navigator.clipboard.writeText(txt).then(()=>{
+const t=document.createElement('div');t.className='copied';t.textContent=a.id==='cite'?'Citation copied':'Link copied';
+document.body.appendChild(t);setTimeout(()=>t.remove(),1500);});});
+const toc=document.getElementById('toc');if(toc&&matchMedia('(max-width:1149px)').matches)toc.open=false;
+const fl=document.querySelectorAll('.filters select');if(fl.length){const run=()=>{const want={};fl.forEach(x=>want[x.name]=x.value);let n=0;
+document.querySelectorAll('#devtable tbody tr').forEach(r=>{const ok=Object.entries(want).every(([k,v])=>!v||(' '+r.dataset[k]+' ').includes(' '+v+' '));
+r.classList.toggle('hide',!ok);n+=ok;});document.getElementById('devcount').textContent=n;};fl.forEach(x=>x.addEventListener('change',run));}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>
