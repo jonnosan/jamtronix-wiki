@@ -29,4 +29,4 @@ this repo.
 
 | ID | Project | What it covers |
 |---|---|---|
-| P1 | none found | no public reverse-engineering of the DSP2024P firmware or its SysEx was located; the [DBWBP synth EPROM dumps](https://dbwbp.com/index.php/9-misc/37-synth-eprom-dumps) archive is the only public source of the image, and confirmed the shared data-line scramble with the [DSP1000P](../dsp1000p/) read here |
+| P1 | none found | no public reverse-engineering of the DSP2024P firmware or its SysEx was located; the [DBWBP synth EPROM dumps](https://dbwbp.com/index.php/9-misc/37-synth-eprom-dumps) archive is the only public source of the image, and confirmed the shared data-line scramble with the [DSP1000P](https://wiki.jamtronix.com/dsp1000p/index.md) read here |

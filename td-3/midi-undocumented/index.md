@@ -35,7 +35,7 @@ same command bytes.
 
 ### SysEx commands
 
-"Published before" marks commands already in the community write-ups ([303patterns.com](https://303patterns.com/td3-midi.html), [utajum/SynthHUB](https://github.com/utajum/SynthHUB) and the editors listed in [sources.md](sources.md)); the rest are first described here.
+"Published before" marks commands already in the community write-ups ([303patterns.com](https://303patterns.com/td3-midi.html), [utajum/SynthHUB](https://github.com/utajum/SynthHUB) and the editors listed in [sources.md](https://wiki.jamtronix.com/td-3/sources/index.md)); the rest are first described here.
 
 | ID | Send | What it does | Kind | Published before | Tag |
 |---|---|---|---|---|---|
@@ -75,7 +75,7 @@ Offsets are into the message (the nibble pairs start at 0x0A).
 | Q6 | 0x72–0x75, 0x76–0x79 | two 16-bit masks, low byte first, bit 0 = step 1: the first has **1 where a new note starts** (0 = tie), the second **1 where the step is a rest**, which wins | code |
 
 The layout is from the code; all 64 patterns of the unit examined decode with it, every field in range [code].
-[file-formats.md](file-formats.md) has it by memory offset, and the tracks.
+[file-formats.md](https://wiki.jamtronix.com/td-3/file-formats/index.md) has it by memory offset, and the tracks.
 
 ### MIDI received
 
@@ -105,7 +105,7 @@ polyphonic-aftertouch messages. Measured on a unit, 15 Dec 2026.
 
 ## How it was found
 
-The 1.3.7 update file was unpacked (see [boot-and-firmware.md](boot-and-firmware.md)) and loaded into Ghidra as a
+The 1.3.7 update file was unpacked (see [boot-and-firmware.md](https://wiki.jamtronix.com/td-3/boot-and-firmware/index.md)) and loaded into Ghidra as a
 Cortex-M image at 0x08002800. The SysEx dispatch is the function at **0x0800A148** (1.3.7; 0x08009DA4 in 1.2.6),
 called with the message and its port; each comparison of the command byte was read off the code, and each
 handler followed to what it writes and sends. The MIDI receive handler is at 0x080061F0, the DIN byte parser at
@@ -116,7 +116,7 @@ read-back, calibration and test mode entered and left, notes and accent by ear, 
 
 | ID | Question |
 |---|---|
-| O1 | Does it follow a **USB** clock? A test with the clock source on USB did nothing, but it was run while the sequencer was stuck (see [README](README.md), finding 8), so it proves nothing. By the code, clock source USB accepts a USB clock |
+| O1 | Does it follow a **USB** clock? A test with the clock source on USB did nothing, but it was run while the sequencer was stuck (see [README](https://wiki.jamtronix.com/td-3/index.md), finding 8), so it proves nothing. By the code, clock source USB accepts a USB clock |
 | O2 | DIN OUT: the THRU, the USB→DIN pass-through and the sequencer's own notes on DIN are read from the code but untested |
 | O3 | CC 74 (1.3.7): which units have the strap set, and what the second PWM drives. CC 124/125 untried |
 | O4 | Which of test mode and calibration mode left the sequencer stuck, and why. The code shows no cause |

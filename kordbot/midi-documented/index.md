@@ -6,7 +6,7 @@ SysEx document; everything here is from the manual's MIDI, sequencer and setup s
 ## Sources
 
 The KordBot+ user manual (firmware build of 30 Sep 2026), and the first-generation user guide (2017) where it
-differs. Details in [sources.md](sources.md).
+differs. Details in [sources.md](https://wiki.jamtronix.com/kordbot/sources/index.md).
 
 ## Conventions
 

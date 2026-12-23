@@ -40,5 +40,5 @@ repository** — only the size and hashes above, so a copy can be checked. No im
 | R7 | [notebook.zoeblade.com, µPD650](https://notebook.zoeblade.com/UPD650.html) | the µPD650 mask codes of the TR-606, TR-808 and TB-303, with technical notes |
 | R8 | [Robin Whittle, Devil Fish](http://www.firstpr.com.au/rwi/dfish/) | a long-standing technical analysis of the TB-303's circuit and sequencer design |
 
-See also the sibling [TR-808](../tr-808/) and the µPD650C family comparison,
-[compare-upd650c-tr808-tr606-tb303.md](../compare-upd650c-tr808-tr606-tb303.md).
+See also the sibling [TR-808](https://wiki.jamtronix.com/tr-808/index.md) and the µPD650C family comparison,
+[compare-upd650c-tr808-tr606-tb303.md](https://wiki.jamtronix.com/topics/compare-upd650c-tr808-tr606-tb303/index.md).

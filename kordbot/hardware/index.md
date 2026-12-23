@@ -30,4 +30,4 @@ From the maker's updater script, which checks a file before writing it (code), a
 
 ## Sources
 
-The maker's manual and updater page, and an owner report (details in [sources.md](sources.md)). No schematic.
+The maker's manual and updater page, and an owner report (details in [sources.md](https://wiki.jamtronix.com/kordbot/sources/index.md)). No schematic.

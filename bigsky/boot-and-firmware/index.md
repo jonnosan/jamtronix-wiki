@@ -3,7 +3,7 @@
 ## Firmware images
 
 Firmware is distributed as a SysEx file and installed over MIDI IN. Strymon issued these builds; all are still
-downloadable (sizes and SHA-256 in [sources.md](sources.md)):
+downloadable (sizes and SHA-256 in [sources.md](https://wiki.jamtronix.com/bigsky/sources/index.md)):
 
 | ID | Build | Date | What changed (from Strymon's release notes) | Tag |
 |---|---|---|---|---|
@@ -19,7 +19,7 @@ Dates and changes from Strymon's [release notes](https://www.strymon.net/faq/big
 ### The update file at message level
 
 Each file is a fixed recording of the boot-loader protocol (the opcodes are in
-[midi-undocumented.md](midi-undocumented.md)). For 1.49:
+[midi-undocumented.md](https://wiki.jamtronix.com/bigsky/midi-undocumented/index.md)). For 1.49:
 
 | ID | Messages | What | Tag |
 |---|---|---|---|

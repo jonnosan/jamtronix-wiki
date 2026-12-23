@@ -105,7 +105,7 @@ prints the clock and time constant, moves the vector base to 0xFFC000, and runs 
 | U8 | Backing up the installed OS | a stock soft key **CpySys** on a disk screen ("Saving System to Floppy") writes the flash from 0x10000 (header + payload) to a floppy **in the update-disk format**, offering to format it first. It gave no error on a disk with bad sectors, so read the disk back on a computer before relying on it | code; measured 17 Dec 2026 (the bad disk) |
 | U9 | Over MIDI | **not on the Classic.** Boot v2.0a has no MIDI download, and EOS 4.62 drops MIDI File Dump. E-mu's E-Loader manual describes OS-over-MIDI for "EOS samplers" (hold ENTER at power-on, MIDI File Dump of a `.dli`), but the code for it ("Download OS from MIDI?", "Searching for OS…", File Dump of type `CEXE`/`EXE`) exists only in the **Ultra** loader that Ultra Flash Prep installs | code; documented (E-Loader manual) |
 | U10 | **A disk with bad sectors** | leaves the unit without a working OS: the boot block found the OS on it, erased the flash, then hit a read error during "Updating FLASH…" and asked "Try to boot from FLASH?" (not taken). Updating again from a good 4.62 disk restored the unit. Use only a disk that reads back without errors, and have a second good one ready | measured 17 Dec 2026 |
-| U10 | Size limit | the OS region ends where Resident Flash starts (0x140000); 4.62 is about 1.24 MB | code |
+| U11 | Size limit | the OS region ends where Resident Flash starts (0x140000); 4.62 is about 1.24 MB | code |
 
 ## Open questions
 

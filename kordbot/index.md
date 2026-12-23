@@ -7,17 +7,20 @@
 | I3 | Firmware studied | **none read.** KordBot+ (manual build of 30 Sep 2026) as documented, and the maker's web firmware updater, whose JavaScript was read. The firmware file was not downloaded |
 | I4 | Units examined | none for this write-up: nothing was sent to a unit |
 | I5 | Findings as of | 20 Dec 2026 |
+| I6 | Study level | documents only |
+| I7 | Released | 2017 (reported) |
+| I8 | Latest official firmware | KordBot+ build of 5 Oct 2026 (documented: [islaelectronics.com](https://islaelectronics.com/support/kordbot-firmware-updater)) |
 
 ## Status
 
 | ID | Part | Status | File |
 |---|---|---|---|
-| S1 | Documented MIDI | the KordBot+ manual's MIDI pages restated; no chart or SysEx document is published | [midi-documented.md](midi-documented.md) |
-| S2 | Undocumented MIDI | not yet studied (no firmware read) | [midi-undocumented.md](midi-undocumented.md) |
-| S3 | Hardware and memory map | the chip family from the updater (an STM32) and an owner report (STM32F4); flash and RAM ranges from the updater's file check | [hardware.md](hardware.md) |
-| S4 | Boot and firmware update | **the update method read from the maker's updater**: WebUSB to the STM32's ROM DFU loader, a raw image written at `0x08000000`, a file check that expects two vector tables | [boot-and-firmware.md](boot-and-firmware.md) |
-| S5 | File and filesystem formats | the SD card's folders and file types; no layout decoded | [file-formats.md](file-formats.md) |
-| S6 | Menu map | the top-level pages, Setup rows and sequencer views, from the manual; no script can navigate it | [menu-map.md](menu-map.md) |
+| S1 | Documented MIDI | the KordBot+ manual's MIDI pages restated; no chart or SysEx document is published | [midi-documented.md](https://wiki.jamtronix.com/kordbot/midi-documented/index.md) |
+| S2 | Undocumented MIDI | not yet studied (no firmware read) | [midi-undocumented.md](https://wiki.jamtronix.com/kordbot/midi-undocumented/index.md) |
+| S3 | Hardware and memory map | the chip family from the updater (an STM32) and an owner report (STM32F4); flash and RAM ranges from the updater's file check | [hardware.md](https://wiki.jamtronix.com/kordbot/hardware/index.md) |
+| S4 | Boot and firmware update | **the update method read from the maker's updater**: WebUSB to the STM32's ROM DFU loader, a raw image written at `0x08000000`, a file check that expects two vector tables | [boot-and-firmware.md](https://wiki.jamtronix.com/kordbot/boot-and-firmware/index.md) |
+| S5 | File and filesystem formats | the SD card's folders and file types; no layout decoded | [file-formats.md](https://wiki.jamtronix.com/kordbot/file-formats/index.md) |
+| S6 | Menu map | the top-level pages, Setup rows and sequencer views, from the manual; no script can navigate it | [menu-map.md](https://wiki.jamtronix.com/kordbot/menu-map/index.md) |
 
 ## Main findings
 
@@ -32,4 +35,4 @@
 
 ## Sources
 
-[sources.md](sources.md). Provenance tags are explained in the [top-level README](../README.md#provenance).
+[sources.md](https://wiki.jamtronix.com/kordbot/sources/index.md). Provenance tags are explained in the [top-level README](https://wiki.jamtronix.com/about/index.md#provenance).

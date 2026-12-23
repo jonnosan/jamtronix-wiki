@@ -39,4 +39,4 @@ From the MMU first-level page table (physical `0x60004000`), 4096 × 1 MB sectio
 ## Sources
 
 No schematic or service manual was obtained; everything here is from the v1.05 image. The exact ARM SoC and the
-flash/DRAM/disk chips are an open question — see [sources.md](sources.md).
+flash/DRAM/disk chips are an open question — see [sources.md](https://wiki.jamtronix.com/mr-8mk2/sources/index.md).

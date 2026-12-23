@@ -26,4 +26,4 @@ Not determined.
 |---|---|---|
 | Z1 | Cyclone Analogic, TT-606 / TT-78 manual | H1–H4 |
 
-Details in [sources.md](sources.md).
+Details in [sources.md](https://wiki.jamtronix.com/tt606/sources/index.md).

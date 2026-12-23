@@ -1,6 +1,6 @@
 # ISLA KordBot: file and filesystem formats
 
-What user data the device stores. The firmware image is in [boot-and-firmware.md](boot-and-firmware.md).
+What user data the device stores. The firmware image is in [boot-and-firmware.md](https://wiki.jamtronix.com/kordbot/boot-and-firmware/index.md).
 
 ## Storage
 

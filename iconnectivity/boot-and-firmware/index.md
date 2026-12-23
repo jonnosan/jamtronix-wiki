@@ -9,7 +9,7 @@ both ([iConnectivity firmware page](https://www.iconnectivity.com/firmware)).
 |---|---|---|---|
 | B1 | Container | an SMF, format 0, one track, 96 ticks per quarter note | code (the maker's update files) |
 | B2 | Track start | a sequencer-specific meta event `FF 7F 14 00 01 73 00` + a 16-byte **MD5 of all the SysEx events** (each with its SMF length byte), then a text event naming the file: `mio4 Firmware Update 2.2.1 2021-01-20` / `iConnectMIDI4+ Firmware Update 2.2.1 2021-01-20` | code (the files); documented (maker's source: the app checks the MD5) |
-| B3 | Messages | every SysEx event is one update command `0x3FF` ([midi-undocumented.md](midi-undocumented.md)); the app strips the SMF length byte and sends each in turn | code (the files); documented (maker's source) |
+| B3 | Messages | every SysEx event is one update command `0x3FF` ([midi-undocumented.md](https://wiki.jamtronix.com/iconnectivity/midi-undocumented/index.md)); the app strips the SMF length byte and sends each in turn | code (the files); documented (maker's source) |
 | B4 | Size | mio4: 4,481 messages, 302,166 payload bytes. iConnectMIDI4+: 5,258 messages, 356,004 payload bytes | code (the files) |
 | B5 | Payload | 7-bit bytes; 112 of the 128 values occur, very unevenly (seven values each make up about 3.4 %), so not the flat distribution of packed random or enciphered data. **Not decoded**: whether it is packed, compressed or scrambled is open | code (the counts); inferred (the reading) |
 

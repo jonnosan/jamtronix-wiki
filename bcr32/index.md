@@ -7,17 +7,20 @@
 | I3 | Firmware studied | **none read.** Facts are for the official firmware as the user manual (Rev1, 6 Apr 2026) and the 1.0.5 release notes (27 Nov 2026) describe it; the hardware and the boot loader's memory layout come from the maker's open-source hardware documents and demo firmware. This folder has no addresses of the official firmware |
 | I4 | Units examined | none: no unit was examined, and nothing has been sent to one |
 | I5 | Findings as of | 22 Dec 2026 |
+| I6 | Study level | documents only |
+| I7 | Released | 2026 (reported) |
+| I8 | Latest official firmware | 1.0.5 (27 Nov 2026) (documented: [behringer.com](https://www.behringer.com/en/products/0715-AAW)) |
 
 ## Status
 
 | ID | Part | Status | File |
 |---|---|---|---|
-| S1 | Documented MIDI | partial: the manual gives the controller's message types and the sequencer's outputs but no MIDI implementation chart; transport (Start/Stop/Continue) and Song Position Pointer are not stated; the SysEx dump and host protocol are named but not specified | [midi-documented.md](midi-documented.md) |
-| S2 | Undocumented MIDI | none found; none looked for in code (no firmware read) | [midi-undocumented.md](midi-undocumented.md) |
-| S3 | Hardware and memory map | the CPU, pinout, peripherals and flash layout from the maker's open-source documents; nothing seen on a unit | [hardware.md](hardware.md) |
-| S4 | Boot and firmware update | updates through the maker's app; a boot loader that updates don't overwrite, with a power-on key hold to stay in it; the boot loader's entry SysEx as the maker documents it for the demo firmware | [boot-and-firmware.md](boot-and-firmware.md) |
-| S5 | File and filesystem formats | internal flash only; SysEx dumps exist but their layout is not documented | [file-formats.md](file-formats.md) |
-| S6 | Menu map | complete at the level of modes and key pages, from the manual; no message presses a key or reads the screen | [menu-map.md](menu-map.md) |
+| S1 | Documented MIDI | partial: the manual gives the controller's message types and the sequencer's outputs but no MIDI implementation chart; transport (Start/Stop/Continue) and Song Position Pointer are not stated; the SysEx dump and host protocol are named but not specified | [midi-documented.md](https://wiki.jamtronix.com/bcr32/midi-documented/index.md) |
+| S2 | Undocumented MIDI | none found; none looked for in code (no firmware read) | [midi-undocumented.md](https://wiki.jamtronix.com/bcr32/midi-undocumented/index.md) |
+| S3 | Hardware and memory map | the CPU, pinout, peripherals and flash layout from the maker's open-source documents; nothing seen on a unit | [hardware.md](https://wiki.jamtronix.com/bcr32/hardware/index.md) |
+| S4 | Boot and firmware update | updates through the maker's app; a boot loader that updates don't overwrite, with a power-on key hold to stay in it; the boot loader's entry SysEx as the maker documents it for the demo firmware | [boot-and-firmware.md](https://wiki.jamtronix.com/bcr32/boot-and-firmware/index.md) |
+| S5 | File and filesystem formats | internal flash only; SysEx dumps exist but their layout is not documented | [file-formats.md](https://wiki.jamtronix.com/bcr32/file-formats/index.md) |
+| S6 | Menu map | complete at the level of modes and key pages, from the manual; no message presses a key or reads the screen | [menu-map.md](https://wiki.jamtronix.com/bcr32/menu-map/index.md) |
 
 ## Main findings
 
@@ -33,4 +36,4 @@
 
 ## Sources
 
-[sources.md](sources.md). Provenance tags are explained in the [top-level README](../README.md#provenance).
+[sources.md](https://wiki.jamtronix.com/bcr32/sources/index.md). Provenance tags are explained in the [top-level README](https://wiki.jamtronix.com/about/index.md#provenance).

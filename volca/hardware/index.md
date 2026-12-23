@@ -53,4 +53,4 @@ Key routines, for anyone reading the same builds:
 
 ## Sources
 
-The two firmware images and the volca bass service manual. See [sources.md](sources.md).
+The two firmware images and the volca bass service manual. See [sources.md](https://wiki.jamtronix.com/volca/sources/index.md).

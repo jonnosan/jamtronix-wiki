@@ -54,4 +54,4 @@ values — 31250 or roughly 38400 — chosen by the HOST SELECT position [code; 
 ## Sources
 
 No schematic held. The chip list is reported from [Paul Drongowski's service-manual write-up](http://sandsoftwaresound.net/yamaha-qy-70-anatomy/); the port roles are
-cross-checked against [MAME's QY70 driver](https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymqy70.cpp). Details in [sources.md](sources.md).
+cross-checked against [MAME's QY70 driver](https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymqy70.cpp). Details in [sources.md](https://wiki.jamtronix.com/qy70/sources/index.md).

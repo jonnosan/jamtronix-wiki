@@ -3,7 +3,7 @@
 The Cyclone Analogic TT-606 "Drum Drone" is a modern take on Roland's TR-606 Drumatix (1981). It keeps the
 606-style analogue drum voices and the step-programming feel, but the digital side is entirely its own. This page
 compares the two: the TT-606 as documented in this folder (from its MIDI traffic and editor; its firmware was not
-read) against the TR-606 as read from its mask ROM (see [tr-606/](../tr-606/)).
+read) against the TR-606 as read from its mask ROM (see [tr-606/](https://wiki.jamtronix.com/tr-606/index.md)).
 
 The short version: the TR-606 is a closed 4-bit mask-ROM machine with **no MIDI** — it talks only DIN sync and
 triggers, and its 32 patterns live in battery RAM reachable only by a bench fixture. The TT-606 is a MIDI
@@ -45,9 +45,9 @@ backup/restore protocol. The homage is in the sound, not the firmware.
 
 Nothing at the code level: different processor, different memory, and a MIDI protocol the original never had. The
 TT-606 is a **re-implementation of the TR-606's sound and workflow on a modern, MIDI-capable platform**, the same
-relationship the Behringer TD-3 has to the TB-303 ([that comparison](../td-3/compare-td-3-tb-303.md)). For how the
+relationship the Behringer TD-3 has to the TB-303 ([that comparison](https://wiki.jamtronix.com/td-3/compare-td-3-tb-303/index.md)). For how the
 original's own firmware relates to its siblings, see the
-[µPD650C family comparison](../compare-upd650c-tr808-tr606-tb303.md).
+[µPD650C family comparison](https://wiki.jamtronix.com/topics/compare-upd650c-tr808-tr606-tb303/index.md).
 
-Full detail: [TR-606](../tr-606/README.md) (the original, read from its mask ROM) and the rest of this
-[TT-606 folder](README.md).
+Full detail: [TR-606](https://wiki.jamtronix.com/tr-606/index.md) (the original, read from its mask ROM) and the rest of this
+[TT-606 folder](https://wiki.jamtronix.com/tt606/index.md).

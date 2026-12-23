@@ -11,10 +11,10 @@ From [Roland's owner's manual](https://static.roland.com/assets/media/pdf/TB-303
 CPU's program. No unit was examined. **emulated (MAME 0.289)** marks what the stock program did when run in MAME 0.289
 and in a second model of the board, which agreed except where a row says the result depends on timing. MAME's TB-303 driver has no tempo clock and, going by the Service
 Notes' diagram, has the memory's write line the wrong way round, so a script supplied the clock and the pattern memory,
-and read the four LEDs that the driver leaves out. The other tags are the [usual ones](../README.md#provenance). The
+and read the four LEDs that the driver leaves out. The other tags are the [usual ones](https://wiki.jamtronix.com/about/index.md#provenance). The
 sound controls (TUNING to ACCENT, WAVEFORM) and VOLUME don't change the state and are left out. The
-[TD-3](../td-3/menu-map.md) has nearly the same panel but not the same behaviour. The format is explained in [the
-template](../TEMPLATE/menu-map.md).
+[TD-3](https://wiki.jamtronix.com/td-3/menu-map/index.md) has nearly the same panel but not the same behaviour. The format is explained in [the
+template](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md).
 
 ## Panel
 
@@ -109,7 +109,7 @@ in SYNC and nothing sent) the LED stands still, lit or dark.
 | S12 | `held.transpose` | PITCH MODE lit, NORMAL MODE dark, and one key: the transpose now set; the lower C = none | hold PITCH MODE | transpose, 0–12 semitones up | documented |
 | S13 | `held.bar-number` | NORMAL MODE dark; the bar's number: hundreds (ACCENT = 100, SLIDE = 200) and tens lit, units flashing; 9 = DOWN, 0 = UP. Two equal digits share an LED that lights and flashes by turns | MODE=TRACK PLAY, hold FUNCTION | the bar, by digits | documented |
 | S14 | `held.function` | NORMAL MODE dark; the pattern's LED stops flashing, lit or dark; UP lit if the pattern is in triplets, DOWN once a step count has been started | MODE=PATTERN WRITE, hold FUNCTION | step count, triplets | documented (DOWN, UP); code; emulated (MAME 0.289) |
-| S15 | `service.memory-loader` | not known | unknown | nothing; fills the memory from outside and ends by itself, see [boot-and-firmware.md](boot-and-firmware.md) | code |
+| S15 | `service.memory-loader` | not known | unknown | nothing; fills the memory from outside and ends by itself, see [boot-and-firmware.md](https://wiki.jamtronix.com/tb-303/boot-and-firmware/index.md) | code |
 
 ## Moves
 

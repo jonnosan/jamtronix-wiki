@@ -12,7 +12,7 @@
 | D6 | volca beats MIDI implementation chart and text | v1.00 / rev 0.01, 2013 | korg.com support | notes per part, CC numbers, the "nothing transmitted / no SysEx" rows |
 | D7 | [volca sample2 MIDI implementation](https://www.korg.com/us/support/download/manual/0/867/4951/) | Korg | korg.com support | status replies and the 7-bit packing (its own function bytes differ) |
 | D8 | [volca fm2 MIDI implementation](https://www.korg.com/us/support/download/manual/0/892/4952/) | Korg | korg.com support | the same four function bytes as these two models, documented |
-| D9 | [volca fm MIDI implementation](https://www.korg.com/us/support/download/manual/0/558/2963) (text) and [chart](https://www.korg.com/us/support/download/manual/0/558/2974) | 8 Apr 2016 | korg.com support | the fm's receive set ([volca-fm.md](volca-fm.md)) |
+| D9 | [volca fm MIDI implementation](https://www.korg.com/us/support/download/manual/0/558/2963) (text) and [chart](https://www.korg.com/us/support/download/manual/0/558/2974) | 8 Apr 2016 | korg.com support | the fm's receive set ([volca-fm.md](https://wiki.jamtronix.com/volca/volca-fm/index.md)) |
 | D10 | volca fm owner's manual ([third-party copy](https://www.manualslib.com/manual/1423127/Korg-Volca-Fm.html)) | 2016 | korg.com support | the fm's power-on keys |
 | D11 | [volca fm System Updater 1.07](https://www.korg.com/us/support/download/software/0/558/3012/) | 10 Sep 2019 | korg.com support | the maker's latest fm firmware (not read) |
 
@@ -27,7 +27,7 @@
 
 These are maker-issued update files; the hashes are of the WAVs so you can check your own download. The decoded
 flash images are **never** stored in this repo. Decoding is: demodulate the audio to bits, strip the packet
-framing, expand the fill packets, drop the CRC footer (see [boot-and-firmware.md](boot-and-firmware.md)). A
+framing, expand the fill packets, drop the CRC footer (see [boot-and-firmware.md](https://wiki.jamtronix.com/volca/boot-and-firmware/index.md)). A
 correct decode gives 65,536 bytes for the bass and 32,768 for the beats, with every block CRC matching.
 
 ## Tools

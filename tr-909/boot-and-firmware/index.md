@@ -14,7 +14,7 @@ The program is one 8 KB ROM at IC609: an M5M2764 EPROM or an M5M2364 mask ROM, m
 | E1 | group A, "Revision 0" | a 2764 EPROM with no version on the label, early serial numbers. Has a bug in track 4 that needs a key sequence to clear (K3) | documented (SN p.7) |
 | E2 | group B, "Ver. 1" | a 2764 labelled Ver. 1, or the 2364 mask ROM, in later units; the same program in both | documented (SN p.7) |
 | E3 | "Ver. 2" | SN p.7 describes a software revision 2 that cures falling behind after STOP then CONTINUE on MIDI clock, available from the factory. **No Ver. 2 image is known.** The SN's table calls group B "Ver. 1" while its text calls the fix Ver. 2 | documented (SN p.7) |
-| E4 | **v1.0** | the image read here (8,192 bytes; hashes in [sources.md](sources.md)). Holds the factory-pattern loader and its data | code |
+| E4 | **v1.0** | the image read here (8,192 bytes; hashes in [sources.md](https://wiki.jamtronix.com/tr-909/sources/index.md)). Holds the factory-pattern loader and its data | code |
 | E5 | **v4.0** | Roland Service Information **No. 100236** (6 Feb 1985): PROM Ver 1.0 → Ver 4.0, because the 909 occasionally misread an F8 arriving about 1 ms after Start (as an MPU-401 sends it). The image read here; two independent dumps are byte-identical | documented (bulletin 100236); code |
 | E6 | "v5" (aftermarket) | the Revolution 909 replacement board (2024) carries new firmware and keeps v1/v4 selectable | reported ([Addictive Instruments](https://addictiveinstruments.fr/en/kits/1-revolution909.html)) |
 

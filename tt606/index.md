@@ -7,17 +7,20 @@
 | I3 | Firmware studied | RezOSDrum v1.0 as running on the unit. **The firmware itself was not read**: everything here comes from the unit's MIDI traffic, Cyclone's editor app (Cyclone Studio 2.0) and its captured sessions |
 | I4 | Units examined | one TT-606, 22–23 Nov 2026 and after: backups taken and restored over MIDI, notes checked by ear |
 | I5 | Findings as of | 15 Dec 2026 |
+| I6 | Study level | tried on a unit |
+| I7 | Released | 2016 (reported: [factmag.com](https://factmag.com/2016/12/01/cyclone-analogic-tt-606-tt-78-drum-machines)) |
+| I8 | Latest official firmware | not found |
 
 ## Status
 
 | ID | Part | Status | File |
 |---|---|---|---|
-| S1 | Documented MIDI | complete from the manual's RezOSDrum v1.0 chart, with one measured correction (RS/CP notes) | [midi-documented.md](midi-documented.md) |
-| S2 | Undocumented MIDI | the backup/restore SysEx protocol decoded and working without Cyclone's app: framing, packing, checksum, connect, TAP unlock, the pattern and track formats | [midi-undocumented.md](midi-undocumented.md) |
-| S3 | Hardware and memory map | **not studied** | [hardware.md](hardware.md) |
-| S4 | Boot and firmware update | **not studied** beyond what the manual says | [boot-and-firmware.md](boot-and-firmware.md) |
-| S5 | File and filesystem formats | patterns and tracks decoded; kits and settings passed through | [file-formats.md](file-formats.md) |
-| S6 | Menu map | complete for the panel, from the manual; what can be worked over MIDI instead; no remote navigation | [menu-map.md](menu-map.md) |
+| S1 | Documented MIDI | complete from the manual's RezOSDrum v1.0 chart, with one measured correction (RS/CP notes) | [midi-documented.md](https://wiki.jamtronix.com/tt606/midi-documented/index.md) |
+| S2 | Undocumented MIDI | the backup/restore SysEx protocol decoded and working without Cyclone's app: framing, packing, checksum, connect, TAP unlock, the pattern and track formats | [midi-undocumented.md](https://wiki.jamtronix.com/tt606/midi-undocumented/index.md) |
+| S3 | Hardware and memory map | **not studied** | [hardware.md](https://wiki.jamtronix.com/tt606/hardware/index.md) |
+| S4 | Boot and firmware update | **not studied** beyond what the manual says | [boot-and-firmware.md](https://wiki.jamtronix.com/tt606/boot-and-firmware/index.md) |
+| S5 | File and filesystem formats | patterns and tracks decoded; kits and settings passed through | [file-formats.md](https://wiki.jamtronix.com/tt606/file-formats/index.md) |
+| S6 | Menu map | complete for the panel, from the manual; what can be worked over MIDI instead; no remote navigation | [menu-map.md](https://wiki.jamtronix.com/tt606/menu-map/index.md) |
 
 ## Main findings
 
@@ -38,4 +41,4 @@ sequence, the restore behaviour, the track format and the corrections, each conf
 
 ## Sources
 
-[sources.md](sources.md). Provenance tags are explained in the [top-level README](../README.md#provenance).
+[sources.md](https://wiki.jamtronix.com/tt606/sources/index.md). Provenance tags are explained in the [top-level README](https://wiki.jamtronix.com/about/index.md#provenance).

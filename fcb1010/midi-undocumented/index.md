@@ -5,7 +5,7 @@ Everything the firmware accepts or sends that no maker's document for this devic
 ## Summary
 
 **Not yet studied: no firmware image has been read**, stock or replacement. Behringer's documents already cover
-the dump format in detail ([midi-documented.md](midi-documented.md)); what the stock firmware might do beyond them
+the dump format in detail ([midi-documented.md](https://wiki.jamtronix.com/fcb1010/midi-documented/index.md)); what the stock firmware might do beyond them
 is unknown.
 
 ## Messages
@@ -15,7 +15,7 @@ None found yet.
 ## How it was found
 
 Nothing was looked for in code. The program sits in a socketed one-time PROM (an EPROM-type part,
-[boot-and-firmware.md](boot-and-firmware.md)), so the stock image could be read with an ordinary programmer from a
+[boot-and-firmware.md](https://wiki.jamtronix.com/fcb1010/boot-and-firmware/index.md)), so the stock image could be read with an ordinary programmer from a
 unit that still has its Behringer chip (inferred).
 
 ## Open questions

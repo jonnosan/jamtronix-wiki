@@ -2,7 +2,7 @@
 
 Everything firmware V1.02 accepts over MIDI beyond the documented dump and restore, and what it does not. The
 SysEx parser and command addresses are **image offsets** in V1.02; the rest say **runtime**. SDRAM code runs at
-image offset − 0x14 below image 0x10016 and − 0x1E above it ([hardware.md](hardware.md)).
+image offset − 0x14 below image 0x10016 and − 0x1E above it ([hardware.md](https://wiki.jamtronix.com/sr18/hardware/index.md)).
 
 Facts read from code and then confirmed on a unit are tagged `measured`; the rest say `code`.
 
@@ -29,7 +29,7 @@ Facts read from code and then confirmed on a unit are tagged `measured`; the res
 
 Everything above is the **stock** surface. An unofficial build adds a command `0x08` **monitor** that gives the
 read path X6 lacks (peek/poke/call) and, host-side over it, the remote key injection X9 rules out and a reflash
-X7 rules out — see [firmware-v2.07.md](firmware-v2.07.md). [measured 18 Dec 2026]
+X7 rules out — see [firmware-v2.07.md](https://wiki.jamtronix.com/sr18/firmware-v2.07/index.md). [measured 18 Dec 2026]
 
 ## Messages
 
@@ -59,7 +59,7 @@ The backup commands go through a dispatcher at image 0x0D8EE, and `04`'s handler
 filesystem to be in **RESTORE mode**; the two property commands are gated on nothing [code]. The dispatcher
 branches `< 5` to 0xD934, `== 5` to 0x0D864 and `== 6` to a `CALL` of 0x0D790, an ordinary function that decodes
 the block count, so **all six commands are consumed, and none of them requests anything** [code]. The backup format
-is in [boot-and-firmware.md](boot-and-firmware.md).
+is in [boot-and-firmware.md](https://wiki.jamtronix.com/sr18/boot-and-firmware/index.md).
 
 ### `SYX_CMD_CONTROL_BATCH` (`07`) — verified on a unit
 
@@ -111,9 +111,9 @@ told apart by the handler field, a real function address for a property and a sm
 |---|---|---|
 | S1 | **`PROGRAM_MIXDEST` (`0x30`) is the Main/Aux output routing**, and the stored values are **0-based: 0 = Main, 1 = Aux**, where the panel uses the number buttons 1 and 2 (the page shows `MAIN` or `AUX`) | **measured 15 Dec 2026** |
 | S2 | `PROGRAM_PAD` (`0x26`) selects which pad the other `PROGRAM_*` writes apply to | **measured 15 Dec 2026** |
-| S3 | **Each `PROGRAM_*` handler writes one byte of the current pad's voice record**: MIXLVL `+0x9`, MIXPAN `+0xA`, AMPLATK `+0xB`, AMPLDCY `+0xC`, AMPLREL `+0xD`, TUNE `+0xE`, FILTFREQ `+0xF`, ASNMODE `+0x10`, MIXDEST `+0x11`, MIXEQ `+0x12`, MIXFXLVL `+0x13`. These are the fields the drum-kit file stores, so its value ranges apply ([boot-and-firmware.md](boot-and-firmware.md)) | code |
+| S3 | **Each `PROGRAM_*` handler writes one byte of the current pad's voice record**: MIXLVL `+0x9`, MIXPAN `+0xA`, AMPLATK `+0xB`, AMPLDCY `+0xC`, AMPLREL `+0xD`, TUNE `+0xE`, FILTFREQ `+0xF`, ASNMODE `+0x10`, MIXDEST `+0x11`, MIXEQ `+0x12`, MIXFXLVL `+0x13`. These are the fields the drum-kit file stores, so its value ranges apply ([file-formats.md](https://wiki.jamtronix.com/sr18/file-formats/index.md)) | code |
 | S4 | `PROGRAM_TUNE`'s handler clamps to −12…+12 semitones; `PROGRAM_MIXDEST`'s (runtime 0xC0DE) stores the value as a raw byte with **no range check** | code |
-| S5 | **There is no MIDI-channel property.** `SETUP_MIDI_*` is exactly CLOCKIN, CLOCKOUT, THRU and PGMCHANGE, and no channel property exists anywhere in the image, so the per-layer channels **cannot be set this way** — only from the panel, or through a restore of a built setup ([boot-and-firmware.md](boot-and-firmware.md)) | code |
+| S5 | **There is no MIDI-channel property.** `SETUP_MIDI_*` is exactly CLOCKIN, CLOCKOUT, THRU and PGMCHANGE, and no channel property exists anywhere in the image, so the per-layer channels **cannot be set this way** — only from the panel, or through a restore of a built setup ([boot-and-firmware.md](https://wiki.jamtronix.com/sr18/boot-and-firmware/index.md)) | code |
 | S6 | Each `SETUP_*` property is a get/set pair on one field of the saved setup (bus message 0x40000F get, 0x400010 set): e.g. THRU is setup byte `0x03`, BACKLIGHT `0x53` (0 off … 10 full) | code |
 
 ### The hidden effect-edit pages
@@ -134,7 +134,7 @@ exists [inferred].
 | N3 | Start a firmware update from the running app | no: `03` is not in the dispatch, so only the boot loader takes update blocks | code |
 | N4 | **Trigger the backup dump remotely** | **no.** `BackupStart` (runtime 0x04) and `BackupSend` (0xCE) each have exactly one caller, the System Setup page's message handler (`ui\uisysset.c`, runtime 0x1A46E). On a key-down message with key code 0x29 — REC by the manual's page 17, inferred — and no backup running, it starts the backup, then sends one packet per periodic message until the end, showing `SENDING` / `MIDI`. Key messages come only from the panel (N5) | code |
 | N5 | **Press a key remotely** (half of a remote panel) | no. The panel is a 6-row key matrix scanned by a timer interrupt (runtime 0xFFA0B388) into RAM that nothing else writes; the main loop turns changes into key-down, key-up and dial messages on the message bus, and **that loop is the only place in the image that posts them** (all 79 broadcast call sites checked). No MIDI path writes the key state or posts a key message | code |
-| N6 | **Read the screen remotely** (the other half) | no: no transmit path carries display text ([midi-documented.md](midi-documented.md), "What it transmits") | code |
+| N6 | **Read the screen remotely** (the other half) | no: no transmit path carries display text ([midi-documented.md](https://wiki.jamtronix.com/sr18/midi-documented/index.md), "What it transmits") | code |
 | N7 | **Select a pattern or a song** | no MIDI path at all: not Song Select (ignored), not a CC, not a note, not a property. Program Change selects kits only | code |
 
 What remote control there is: notes, bass bend, Program Change for kits (with PROG CHANGE on),
@@ -144,7 +144,7 @@ all user memory.
 
 ## How it was found
 
-The V1.02 update file was unpacked (see [boot-and-firmware.md](boot-and-firmware.md)); the image turned out to be a
+The V1.02 update file was unpacked (see [boot-and-firmware.md](https://wiki.jamtronix.com/sr18/boot-and-firmware/index.md)); the image turned out to be a
 Blackfin boot stream, so it was loaded into Ghidra (with a Blackfin module) block by block at the runtime address
 each block header gives, and decompiled; GNU binutils built for `bfin-elf` served for spot disassembly. The strings
 came first: this is a debug build, so asserts carry file, line and the expression itself, and they named
@@ -186,5 +186,5 @@ panel. Captures were taken before and after each change and diffed.
 |---|---|
 | Q1 | Which pad index is the kick (a test deliberately set all twelve at once, so the index was never isolated) |
 | Q2 | The value range of each effect property; the pad properties' ranges follow from the kit file and `MIXDEST` is measured |
-| Q3 | SPP past the end of a pattern (the wrap modulo its length), and SPP in Song mode, are read from code only ([midi-documented.md](midi-documented.md), D2) |
+| Q3 | SPP past the end of a pattern (the wrap modulo its length), and SPP in Song mode, are read from code only ([midi-documented.md](https://wiki.jamtronix.com/sr18/midi-documented/index.md), D2) |
 | Q4 | The remote-panel negative rests on the message bus being the only route from the parser to the UI. The parser's own actions call nothing but the bus, the SysEx parser and the transmit routine, so the gap (a direct call from L1 code the disassembly did not follow) is small |

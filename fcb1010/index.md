@@ -7,17 +7,20 @@
 | I3 | Firmware studied | **none read.** The facts here come from Behringer's manual and SysEx-structure document, from a from-scratch firmware project, [jspyve/FCB1010-lib](https://github.com/jspyve/FCB1010-lib), and from the documents of the replacement firmwares. This folder has no firmware addresses; the addresses given are the 8051's external data space and the dump's memory image |
 | I4 | Units examined | none |
 | I5 | Findings as of | 20 Dec 2026 |
+| I6 | Study level | documents only |
+| I7 | Released | 2001 (reported: [Thomann](https://www.thomann.co.uk/behringer_fcb_1010.htm)) |
+| I8 | Latest official firmware | not found |
 
 ## Status
 
 | ID | Part | Status | File |
 |---|---|---|---|
-| S1 | Documented MIDI | complete: the manual's chart and functions, and Behringer's SysEx dump format, restated | [midi-documented.md](midi-documented.md) |
-| S2 | Undocumented MIDI | not yet studied (no firmware read); what to look for is listed | [midi-undocumented.md](midi-undocumented.md) |
-| S3 | Hardware and memory map | the 8051 board's peripheral map, as reported by [jspyve/FCB1010-lib](https://github.com/jspyve/FCB1010-lib); no schematic | [hardware.md](hardware.md) |
-| S4 | Boot and firmware update | firmware on a one-time PROM; every documented power-on key combination, including a self-test; the replacement firmwares | [boot-and-firmware.md](boot-and-firmware.md) |
-| S5 | File and filesystem formats | the stored memory image (presets, channels) from Behringer's document | [file-formats.md](file-formats.md) |
-| S6 | Menu map | complete for the stock firmware, from the manual; no script can navigate it on stock firmware | [menu-map.md](menu-map.md) |
+| S1 | Documented MIDI | complete: the manual's chart and functions, and Behringer's SysEx dump format, restated | [midi-documented.md](https://wiki.jamtronix.com/fcb1010/midi-documented/index.md) |
+| S2 | Undocumented MIDI | not yet studied (no firmware read); what to look for is listed | [midi-undocumented.md](https://wiki.jamtronix.com/fcb1010/midi-undocumented/index.md) |
+| S3 | Hardware and memory map | the 8051 board's peripheral map, as reported by [jspyve/FCB1010-lib](https://github.com/jspyve/FCB1010-lib); no schematic | [hardware.md](https://wiki.jamtronix.com/fcb1010/hardware/index.md) |
+| S4 | Boot and firmware update | firmware on a one-time PROM; every documented power-on key combination, including a self-test; the replacement firmwares | [boot-and-firmware.md](https://wiki.jamtronix.com/fcb1010/boot-and-firmware/index.md) |
+| S5 | File and filesystem formats | the stored memory image (presets, channels) from Behringer's document | [file-formats.md](https://wiki.jamtronix.com/fcb1010/file-formats/index.md) |
+| S6 | Menu map | complete for the stock firmware, from the manual; no script can navigate it on stock firmware | [menu-map.md](https://wiki.jamtronix.com/fcb1010/menu-map/index.md) |
 
 ## Main findings
 
@@ -33,4 +36,4 @@
 
 ## Sources
 
-[sources.md](sources.md). Provenance tags are explained in the [top-level README](../README.md#provenance).
+[sources.md](https://wiki.jamtronix.com/fcb1010/sources/index.md). Provenance tags are explained in the [top-level README](https://wiki.jamtronix.com/about/index.md#provenance).

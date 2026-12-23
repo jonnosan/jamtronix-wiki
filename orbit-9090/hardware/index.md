@@ -90,4 +90,4 @@ code writes as 0xFFFFxxxx.
 | Z3 | E-mu, Proteus 1 schematics (rev D, 1989) | the family pattern only |
 | Z4 | OS V2.00, read as 68000 code (a linear disassembly, then Ghidra) | every address |
 
-Details in [sources.md](sources.md).
+Details in [sources.md](https://wiki.jamtronix.com/orbit-9090/sources/index.md).

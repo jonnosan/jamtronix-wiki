@@ -7,17 +7,20 @@
 | I3 | Firmware studied | **none read.** The firmware is inside the microcontroller's own flash, and Korg has never published an SQ-1 update; this folder has no addresses |
 | I4 | Units examined | none yet: everything here comes from Korg's documents and other people's findings. Nothing has been sent to a unit |
 | I5 | Findings as of | 22 Dec 2026 |
+| I6 | Study level | documents only |
+| I7 | Released | 2015 (documented: [Korg](https://www.korg.com/jp/news/2015/0122/)) |
+| I8 | Latest official firmware | none issued (documented: [Korg](https://www.korg.com/us/support/download/product/0/436/)) |
 
 ## Status
 
 | ID | Part | Status | File |
 |---|---|---|---|
-| S1 | Documented MIDI | complete: Korg's MIDI implementation (rev 1.00), chart and FAQ, restated | [midi-documented.md](midi-documented.md) |
-| S2 | Undocumented MIDI | none found; none looked for in code (no firmware read) | [midi-undocumented.md](midi-undocumented.md) |
-| S3 | Hardware and memory map | the CPU family and the boards from a published teardown; no memory map | [hardware.md](hardware.md) |
-| S4 | Boot and firmware update | where the firmware lives, the update path the manual names, why no image exists, how the chip could be read | [boot-and-firmware.md](boot-and-firmware.md) |
-| S5 | File and filesystem formats | none: patterns live on the knobs, settings in internal memory, nothing is stored or dumped | [file-formats.md](file-formats.md) |
-| S6 | Menu map | complete at the level of LED pages, from the manual and FAQ; a script can start and stop it and play its CV outputs, but not change pages | [menu-map.md](menu-map.md) |
+| S1 | Documented MIDI | complete: Korg's MIDI implementation (rev 1.00), chart and FAQ, restated | [midi-documented.md](https://wiki.jamtronix.com/sq-1/midi-documented/index.md) |
+| S2 | Undocumented MIDI | none found; none looked for in code (no firmware read) | [midi-undocumented.md](https://wiki.jamtronix.com/sq-1/midi-undocumented/index.md) |
+| S3 | Hardware and memory map | the CPU family and the boards from a published teardown; no memory map | [hardware.md](https://wiki.jamtronix.com/sq-1/hardware/index.md) |
+| S4 | Boot and firmware update | where the firmware lives, the update path the manual names, why no image exists, how the chip could be read | [boot-and-firmware.md](https://wiki.jamtronix.com/sq-1/boot-and-firmware/index.md) |
+| S5 | File and filesystem formats | none: patterns live on the knobs, settings in internal memory, nothing is stored or dumped | [file-formats.md](https://wiki.jamtronix.com/sq-1/file-formats/index.md) |
+| S6 | Menu map | complete at the level of LED pages, from the manual and FAQ; a script can start and stop it and play its CV outputs, but not change pages | [menu-map.md](https://wiki.jamtronix.com/sq-1/menu-map/index.md) |
 
 ## Main findings
 
@@ -33,4 +36,4 @@
 
 ## Sources
 
-[sources.md](sources.md). Provenance tags are explained in the [top-level README](../README.md#provenance).
+[sources.md](https://wiki.jamtronix.com/sq-1/sources/index.md). Provenance tags are explained in the [top-level README](https://wiki.jamtronix.com/about/index.md#provenance).

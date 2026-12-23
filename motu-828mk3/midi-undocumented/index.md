@@ -12,7 +12,7 @@ None found.
 ## How it was found
 
 Not applicable. The FireWire control protocol (not MIDI) is described by the open-source drivers listed in
-[sources.md](sources.md): register reads and writes for clock and optical modes, and a command-DSP message
+[sources.md](https://wiki.jamtronix.com/motu-828mk3/sources/index.md): register reads and writes for clock and optical modes, and a command-DSP message
 stream for the mixer.
 
 ## Open questions

@@ -7,7 +7,7 @@ not mapped. Keys are named by their printed ZAQ labels and numbers as in the man
 the global settings the same keys pick other settings, as the Panel table says. The sequencer can run on any ZAQ
 page, so running is not a state of its own here.
 
-The format is explained in [the template](../TEMPLATE/menu-map.md); `python3 menumap.py route bcr32 STATE` prints a
+The format is explained in [the template](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md); `python3 menumap.py route bcr32 STATE` prints a
 route.
 
 ## Panel
@@ -27,7 +27,7 @@ route.
 | C11 | INST SEL (65) | recording and step entry (drum voices); with WAVE GEN, scatter the selected drum voice on random steps | none | documented |
 | C12 | MIXER (66) | the mixer, with the sequencer stopped; from 1.0.5, MIXER then T1–T4 mutes that track directly | none | documented |
 | C13 | RESET (67) | back to step 1 | none | documented |
-| C14 | PLAY/STOP (68) | start and stop the sequencer | not stated (see [midi-documented.md](midi-documented.md) G1) | documented |
+| C14 | PLAY/STOP (68) | start and stop the sequencer | not stated (see [midi-documented.md](https://wiki.jamtronix.com/bcr32/midi-documented/index.md) G1) | documented |
 | C15 | FOOTSWITCH 1, 2 | ZAQ: start/stop and next pattern; CTRL: assignable | none | documented |
 
 ## Overview
@@ -193,7 +193,7 @@ stateDiagram-v2
 No. In CTRL mode the controls send what they are assigned, and the sequencer follows clock and switches patterns on a
 chosen CC, but no documented message presses a key or changes a page, and nothing reports which page is showing. The
 maker's Control Tribe app edits many functions over USB in a protocol that is not published
-([midi-undocumented.md](midi-undocumented.md), X1–X2).
+([midi-undocumented.md](https://wiki.jamtronix.com/bcr32/midi-undocumented/index.md), X1–X2).
 
 ## Open questions
 
@@ -206,4 +206,4 @@ maker's Control Tribe app edits many functions over USB in a protocol that is no
 | Q5 | Chains: range or list, longest chain, whether it is saved, whether it crosses pages |
 | Q6 | Whether the mixer can be opened with the sequencer running (the manual says stopped) |
 | Q7 | Where GATE OUT went when 1.0.5 put DRUM VEL on key 5 of the ZAQ settings |
-| Q8 | Which encoders the boot loader hold means (see [boot-and-firmware.md](boot-and-firmware.md) Q4), and what the display shows there |
+| Q8 | Which encoders the boot loader hold means (see [boot-and-firmware.md](https://wiki.jamtronix.com/bcr32/boot-and-firmware/index.md) Q4), and what the display shows there |

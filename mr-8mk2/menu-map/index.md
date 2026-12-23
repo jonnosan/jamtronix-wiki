@@ -6,7 +6,7 @@ exist*; the stepping between them is not known (those states carry the path `unk
 in not-yet-disassembled code, so their entry is unknown. A script cannot navigate the unit (its MIDI is sync-out,
 like the original MR-8); see Remote navigation.
 
-The format is explained in [the template](../TEMPLATE/menu-map.md).
+The format is explained in [the template](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md).
 
 ## Panel
 
@@ -74,7 +74,7 @@ stateDiagram-v2
 
 No. Like the original MR-8, the MIDI OUT is a sync-master port; the transmit trace found no inbound command surface
 that presses a key, changes a page or reads the screen, and no MIDI receive path (see
-[undocumented MIDI](midi-undocumented.md)).
+[undocumented MIDI](https://wiki.jamtronix.com/mr-8mk2/midi-undocumented/index.md)).
 
 ## Open questions
 

@@ -11,16 +11,16 @@ format as [reverse-engineered by Bob Page in 1989](https://discmaster.textfiles.
 | D2 | Alesis QuadraVerb Plus users manual addendum | the Plus-only configurations (resonators, ring modulator, sampling, multi-tap delay, auto-pan/tremolo) and their parameters |
 | D3 | [Bob Page, QuadraVerb SysEx / program format notes](https://discmaster.textfiles.com/view/5646/audioversion4.94knowledgemediaresourcelibraryoctober1994.iso/unix/midi_doc/qdrvrbsy) (1989) | the SysEx program dump format and the 7-to-8 bit packing |
 
-Details and links in [sources.md](sources.md).
+Details and links in [sources.md](https://wiki.jamtronix.com/quadraverb/sources/index.md).
 
 ## Conventions
 
 | ID | Item | Value | Tag |
 |---|---|---|---|
-| C1 | Ports | MIDI IN and one shared THRU/OUT jack. With MIDI THRU on it echoes everything received except SysEx; the same jack is the output for program changes and dumps (exactly which messages: [midi-undocumented.md](midi-undocumented.md) N9) | documented |
+| C1 | Ports | MIDI IN and one shared THRU/OUT jack. With MIDI THRU on it echoes everything received except SysEx; the same jack is the output for program changes and dumps (exactly which messages: [midi-undocumented.md](https://wiki.jamtronix.com/quadraverb/midi-undocumented/index.md) N9) | documented |
 | C2 | Channels | receive on 1–16, or Omni. In Omni it responds on every channel and transmits on channel 1. MIDI settings are global, not stored per program | documented |
 | C3 | SysEx program | a program is **128 bytes**; packed for MIDI it is 147 bytes (see Packing below), and a complete single-program message is 155 | documented (D3); code |
-| C4 | Packing | the 128-byte program is treated as one continuous bitstream and sent MSB first. Because a MIDI data byte carries 7 usable bits (bit 7 is always 0), every 7 bits of program data become one MIDI data byte: 7 payload bytes (56 bits) map onto 8 MIDI bytes (8 × 7 = 56 bits) In an all-programs dump (100 × 147 bytes) the packing starts again at each program | documented (D3); code |
+| C4 | Packing | the 128-byte program is treated as one continuous bitstream and sent MSB first. Because a MIDI data byte carries 7 usable bits (bit 7 is always 0), every 7 bits of program data become one MIDI data byte: 7 payload bytes (56 bits) map onto 8 MIDI bytes (8 × 7 = 56 bits). In an all-programs dump (100 × 147 bytes) the packing starts again at each program | documented (D3); code |
 
 ## Messages
 
@@ -30,7 +30,7 @@ Details and links in [sources.md](sources.md).
 |---|---|---|---|---|
 | M1 | Program change | selects a program (00–99). Mode OFF / ON / TABLE: ON follows incoming program changes; TABLE is a 128-entry map from incoming program numbers (0–127) to its programs (00–99). It also *sends* a program change when a program is chosen from the front panel | D1 | documented |
 | M2 | Control change | used as modulation sources (see M4). The manual gives a general CC-number list, not a per-CC behaviour chart | D1 | documented |
-| M3 | Note on / note off | documented for the Plus: up to five notes set the five resonators' pitches, the gate can follow the note, and notes play the sample within a low and a high limit (details from the code: [midi-undocumented.md](midi-undocumented.md)) | D2 | documented |
+| M3 | Note on / note off | documented for the Plus: up to five notes set the five resonators' pitches, the gate can follow the note, and notes play the sample within a low and a high limit (details from the code: [midi-undocumented.md](https://wiki.jamtronix.com/quadraverb/midi-undocumented/index.md)) | D2 | documented |
 
 ### Modulation (the MOD button)
 
@@ -45,8 +45,8 @@ Details and links in [sources.md](sources.md).
 
 | ID | Message | Function | Tag |
 |---|---|---|---|
-| Y1 | SysEx | an enable page; Send MIDI Program dumps one program, all programs, or the edit buffer to a MIDI recorder or another QuadraVerb, in the D3 packed format Nothing is sent or received with SYSEX ENABLE OFF | documented; code |
-| Y2 | MIDI clock / tap tempo | **none**: no tempo, BPM, tap or clock feature anywhere in the manual, and no MIDI implementation chart (only the general CC list). Start/Stop and Song Position are not mentioned. Delay time is set in milliseconds The code only passes clock, start, stop and Song Position on to THRU | documented; code |
+| Y1 | SysEx | an enable page; Send MIDI Program dumps one program, all programs, or the edit buffer to a MIDI recorder or another QuadraVerb, in the D3 packed format. Nothing is sent or received with SYSEX ENABLE OFF | documented; code |
+| Y2 | MIDI clock / tap tempo | **none**: no tempo, BPM, tap or clock feature anywhere in the manual, and no MIDI implementation chart (only the general CC list). Start/Stop and Song Position are not mentioned. Delay time is set in milliseconds. The code only passes clock, start, stop and Song Position on to THRU | documented; code |
 
 ### Plus configurations (documented in the addendum)
 

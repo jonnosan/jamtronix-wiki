@@ -1,8 +1,8 @@
 # Roland TR-707: file and filesystem formats
 
-What user data the TR-707 stores and how. The firmware image is in [boot-and-firmware.md](boot-and-firmware.md);
-the handshake that carries a dump over MIDI is in [midi-documented.md](midi-documented.md) and
-[midi-undocumented.md](midi-undocumented.md). Addresses are for MAME's dump (see [README.md](README.md)).
+What user data the TR-707 stores and how. The firmware image is in [boot-and-firmware.md](https://wiki.jamtronix.com/tr-707/boot-and-firmware/index.md);
+the handshake that carries a dump over MIDI is in [midi-documented.md](https://wiki.jamtronix.com/tr-707/midi-documented/index.md) and
+[midi-undocumented.md](https://wiki.jamtronix.com/tr-707/midi-undocumented/index.md). Addresses are for MAME's dump (see [README.md](https://wiki.jamtronix.com/tr-707/index.md)).
 
 Everything here is read from the code. The decoders written for this read have been run only on the ROM's own
 factory demo data and on their own encoders: **no dump, tape or cartridge from a real unit has been decoded yet.**
@@ -81,7 +81,7 @@ map to step bits through the table at `$FEC9`. How a flam is stored (both planes
 | X5 | Whole dump | 15 blocks, 3,840 bytes of RAM, `$2000-$2EFF`; no MIDI settings | code |
 
 How the handshake and the receiver behave (blocks in any order, written before the checksum is tested, no
-timeouts) is in [midi-undocumented.md](midi-undocumented.md#sysex-how-the-bulk-dump-really-behaves).
+timeouts) is in [midi-undocumented.md](https://wiki.jamtronix.com/tr-707/midi-undocumented/index.md#sysex-how-the-bulk-dump-really-behaves).
 
 ### Tape
 
@@ -111,10 +111,10 @@ than 100 µs late is not classified (`$ED2B-$ED47`, `$E78C-$E799`, `$E7A2-$E80D`
 | M6 | Cartridge hardware | the M-64C is **8 KB = four 2K×8 static RAMs selected by a 3-to-8 decoder**: on the cartridge A0–A10 address within a chip and **A11/A12 are the bank/chip selects**, so cartridge A10 is an ordinary address line, not a bank line. The host's two bank bits (A10, A11) therefore map onto the cartridge's single bank line (A12) through the main board — a mapping the M-64C schematic does not show | documented (M-64C owner's manual schematic); the host→cartridge mapping inferred |
 | M3 | Copy | SHIFT + COPY + key 1/2/3 + ENTER in Track Play: the destination is the selected bank, the source is the key's bank; `$F00` bytes; no validity check after loading into internal RAM (`$CF6F-$D03E`) | code |
 | M4 | Pulling the cartridge | while a cartridge bank is selected: stops, returns to bank 1 (`$EB6A`) | code |
-| M5 | Selecting a bad bank | the memory check runs on a bank change; bad track ends there reset the **internal** MIDI settings ([boot-and-firmware.md](boot-and-firmware.md#the-memory-check)) | code |
+| M5 | Selecting a bad bank | the memory check runs on a bank change; bad track ends there reset the **internal** MIDI settings ([boot-and-firmware.md](https://wiki.jamtronix.com/tr-707/boot-and-firmware/index.md#the-memory-check)) | code |
 
 A TR-909 uses the same M-64C, but its bank layout (4,096 bytes) differs, so a cartridge written by one model is not
-usable on the other (inferred; see [the comparison](compare-tr-707-808-909.md)).
+usable on the other (inferred; see [the comparison](https://wiki.jamtronix.com/tr-707/compare-tr-707-808-909/index.md)).
 
 ### Voice ROMs
 

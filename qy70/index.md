@@ -7,17 +7,20 @@
 | I3 | Firmware studied | **main-CPU mask ROM, Ver 1.10 (29 May 1997)**, 2 MB, read in Ghidra with the H8/300H module. Addresses in this folder are for that build. The firmware's own strings also name **SUB CPU Ver 1.00**, but the sub-CPU ROM was not available to read |
 | I4 | Units examined | **none**. Everything here is an off-line read of a ROM image and of maker documents. **Nothing below has been tried on a unit**, and the version on any particular unit may differ from the 1.10 studied |
 | I5 | Findings as of | 17 Dec 2026 |
+| I6 | Study level | firmware read |
+| I7 | Released | 1997 (reported) |
+| I8 | Latest official firmware | not found |
 
 ## Status
 
 | ID | Part | Status | File |
 |---|---|---|---|
-| S1 | Documented MIDI | the XG tone-generator surface, the native sequencer SysEx and the identity reply, from the List Book | [midi-documented.md](midi-documented.md) |
-| S2 | Undocumented MIDI | a factory **test-mode entry over SysEx**, a **screen dump** that answers only after a three-key start, and a clear-everything command; untested on hardware | [midi-undocumented.md](midi-undocumented.md) |
-| S3 | Hardware and memory map | two H8/3002 CPUs, the Yamaha SWP00 tone generator, the main-CPU memory map; from the code and a [reported service-manual chip list](http://sandsoftwaresound.net/yamaha-qy-70-anatomy/); no schematic held | [hardware.md](hardware.md) |
-| S4 | Boot and firmware update | a mask ROM with no in-field loader; the factory test mode and its two entry paths | [boot-and-firmware.md](boot-and-firmware.md) |
-| S5 | File and filesystem formats | storage mapped; in-SRAM layout not read | [file-formats.md](file-formats.md) |
-| S6 | Menu map | complete: 181 screens, jobs and dialogs, from the manual and the code; which jobs ask first and which can be undone; no remote navigation, but a gated screen dump | [menu-map.md](menu-map.md) |
+| S1 | Documented MIDI | the XG tone-generator surface, the native sequencer SysEx and the identity reply, from the List Book | [midi-documented.md](https://wiki.jamtronix.com/qy70/midi-documented/index.md) |
+| S2 | Undocumented MIDI | a factory **test-mode entry over SysEx**, a **screen dump** that answers only after a three-key start, and a clear-everything command; untested on hardware | [midi-undocumented.md](https://wiki.jamtronix.com/qy70/midi-undocumented/index.md) |
+| S3 | Hardware and memory map | two H8/3002 CPUs, the Yamaha SWP00 tone generator, the main-CPU memory map; from the code and a [reported service-manual chip list](http://sandsoftwaresound.net/yamaha-qy-70-anatomy/); no schematic held | [hardware.md](https://wiki.jamtronix.com/qy70/hardware/index.md) |
+| S4 | Boot and firmware update | a mask ROM with no in-field loader; the factory test mode and its two entry paths | [boot-and-firmware.md](https://wiki.jamtronix.com/qy70/boot-and-firmware/index.md) |
+| S5 | File and filesystem formats | storage mapped; in-SRAM layout not read | [file-formats.md](https://wiki.jamtronix.com/qy70/file-formats/index.md) |
+| S6 | Menu map | complete: 181 screens, jobs and dialogs, from the manual and the code; which jobs ask first and which can be undone; no remote navigation, but a gated screen dump | [menu-map.md](https://wiki.jamtronix.com/qy70/menu-map/index.md) |
 
 ## Main findings
 
@@ -42,4 +45,4 @@
 
 ## Sources
 
-[sources.md](sources.md). Provenance tags are explained in the [top-level README](../README.md#provenance).
+[sources.md](https://wiki.jamtronix.com/qy70/sources/index.md). Provenance tags are explained in the [top-level README](https://wiki.jamtronix.com/about/index.md#provenance).

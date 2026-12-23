@@ -7,17 +7,20 @@
 | I3 | Firmware studied | the **1.2** update (a SysEx file) and the 512 KB flash image of a 1.2 unit. Only their container was read: how the update is packed and where it lands in flash. **No code has been disassembled.** Addresses in this folder are flash offsets |
 | I4 | Units examined | none. Everything here comes from Behringer's documents and schematics, owners' reports, and the two files above |
 | I5 | Findings as of | 18 Dec 2026 |
+| I6 | Study level | documents only |
+| I7 | Released | 2003 (reported) |
+| I8 | Latest official firmware | 1.2 (reported) |
 
 ## Status
 
 | ID | Part | Status | File |
 |---|---|---|---|
-| S1 | Documented MIDI | complete from Behringer's user manual (2003) and its separate MIDI implementation (Rev A, 2004): channels, bank and program change, every NRPN, the SysEx command set, a remote panel and a screen dump | [midi-documented.md](midi-documented.md) |
-| S2 | Undocumented MIDI | not yet studied (no code read). The documents already cover a remote panel and a screen read | [midi-undocumented.md](midi-undocumented.md) |
-| S3 | Hardware and memory map | the chips, from Behringer's schematics and an owner's photos: ADSP-21161N SHARC, Triscend A7S (ARM7) controller, socketed 512 KB flash, CS4272 codec. The flash map is Behringer's; no runtime map yet | [hardware.md](hardware.md) |
-| S4 | Boot and firmware update | the update format decoded (it is the DEQ2496 V1's, with its own key); what it writes and what it never touches; the two known power-on keys | [boot-and-firmware.md](boot-and-firmware.md) |
-| S5 | File and filesystem formats | where presets, combinations and buffers live in flash; the preset records not decoded | [file-formats.md](file-formats.md) |
-| S6 | Menu map | pages and moves from the manual; **a script can press every key, turn every encoder and read the screen back**, by Behringer's document (untried) | [menu-map.md](menu-map.md) |
+| S1 | Documented MIDI | complete from Behringer's user manual (2003) and its separate MIDI implementation (Rev A, 2004): channels, bank and program change, every NRPN, the SysEx command set, a remote panel and a screen dump | [midi-documented.md](https://wiki.jamtronix.com/rev2496/midi-documented/index.md) |
+| S2 | Undocumented MIDI | not yet studied (no code read). The documents already cover a remote panel and a screen read | [midi-undocumented.md](https://wiki.jamtronix.com/rev2496/midi-undocumented/index.md) |
+| S3 | Hardware and memory map | the chips, from Behringer's schematics and an owner's photos: ADSP-21161N SHARC, Triscend A7S (ARM7) controller, socketed 512 KB flash, CS4272 codec. The flash map is Behringer's; no runtime map yet | [hardware.md](https://wiki.jamtronix.com/rev2496/hardware/index.md) |
+| S4 | Boot and firmware update | the update format decoded (it is the DEQ2496 V1's, with its own key); what it writes and what it never touches; the two known power-on keys | [boot-and-firmware.md](https://wiki.jamtronix.com/rev2496/boot-and-firmware/index.md) |
+| S5 | File and filesystem formats | where presets, combinations and buffers live in flash; the preset records not decoded | [file-formats.md](https://wiki.jamtronix.com/rev2496/file-formats/index.md) |
+| S6 | Menu map | pages and moves from the manual; **a script can press every key, turn every encoder and read the screen back**, by Behringer's document (untried) | [menu-map.md](https://wiki.jamtronix.com/rev2496/menu-map/index.md) |
 
 ## Main findings
 
@@ -39,4 +42,4 @@
 
 ## Sources
 
-[sources.md](sources.md). Provenance tags are explained in the [top-level README](../README.md#provenance).
+[sources.md](https://wiki.jamtronix.com/rev2496/sources/index.md). Provenance tags are explained in the [top-level README](https://wiki.jamtronix.com/about/index.md#provenance).

@@ -29,4 +29,4 @@ Not known: no firmware has been decoded and no schematic is published.
 
 ## Sources
 
-The two owner's manuals (details in [sources.md](sources.md)).
+The two owner's manuals (details in [sources.md](https://wiki.jamtronix.com/iconnectivity/sources/index.md)).

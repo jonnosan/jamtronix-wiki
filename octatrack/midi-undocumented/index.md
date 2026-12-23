@@ -6,7 +6,7 @@ others have added comes from mods, not from the stock OS.
 ## Summary
 
 - Stock OS: nothing undocumented is reported by the projects we found.
-- Against the usual targets, stock: **test mode**: present, by keys at power-on (documented, [boot-and-firmware.md](boot-and-firmware.md)); **screen read** and **button press** over MIDI: none known.
+- Against the usual targets, stock: **test mode**: present, by keys at power-on (documented, [boot-and-firmware.md](https://wiki.jamtronix.com/octatrack/boot-and-firmware/index.md)); **screen read** and **button press** over MIDI: none known.
 - Mods add MIDI features: USB MIDI and audio ([sambanks/octabam](https://github.com/sambanks/octabam), [timhastie/octatrick](https://github.com/timhastie/octatrick)), MIDI scene locks ([bkkbrls-del/midisc](https://github.com/bkkbrls-del/midisc)), MIDI-track scales ([theremoteviewer/octa-passos](https://github.com/theremoteviewer/octa-passos)) (reported).
 
 ## Messages

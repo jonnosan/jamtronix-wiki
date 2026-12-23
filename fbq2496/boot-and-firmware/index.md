@@ -21,7 +21,7 @@ documents, and what is known of the sibling DEQ2496.
 | B3 | At power-on the display shows `run`, and the unit comes up in the mono or stereo mode it had at power-off | documented |
 | B4 | Power-on keys: one owner's page gives a factory reset for the DSP1124P, FBQ1000 and FBQ2496 by holding FILTER SELECT and STORE at power-on ([seventrumpet.com](https://seventrumpet.com/resetting-behringer-feedback-destroyer-pro-dsp-1124p/)). The FBQ2496's panel, by its manual, has no buttons of those names, so how (or whether) this applies to it is not known | reported ([seventrumpet.com](https://seventrumpet.com/resetting-behringer-feedback-destroyer-pro-dsp-1124p/)); documented (the panel's buttons) |
 
-The unpopulated 2 × 4 pads beside the DSP may be its JTAG emulator header ([hardware.md](hardware.md) C7), which
+The unpopulated 2 × 4 pads beside the DSP may be its JTAG emulator header ([hardware.md](https://wiki.jamtronix.com/fbq2496/hardware/index.md) C7), which
 would give a debugger access to a board with no working firmware [inferred].
 
 ## Firmware update
@@ -29,7 +29,7 @@ would give a debugger access to a board with no working firmware [inferred].
 | ID | Item | Value | Tag |
 |---|---|---|---|
 | U1 | Path | the manual credits the "open MIDI architecture" with allowing future software updates, but gives no procedure | documented |
-| U2 | The DEQ2496's path | the [DEQ2496](../deq2496/boot-and-firmware.md) updates over MIDI: SysEx `34` blocks, 7/8-coded and XOR'd, written by a boot loader that updates never touch. [Malvineous/behringerctl](https://github.com/Malvineous/behringerctl) uploads firmware this way | reported ([Malvineous/behringerctl](https://github.com/Malvineous/behringerctl)); code (our [DEQ2496](../deq2496/boot-and-firmware.md) work) |
+| U2 | The DEQ2496's path | the [DEQ2496](https://wiki.jamtronix.com/deq2496/boot-and-firmware/index.md) updates over MIDI: SysEx `34` blocks, 7/8-coded and XOR'd, written by a boot loader that updates never touch. [Malvineous/behringerctl](https://github.com/Malvineous/behringerctl) uploads firmware this way | reported ([Malvineous/behringerctl](https://github.com/Malvineous/behringerctl)); code (our [DEQ2496](https://wiki.jamtronix.com/deq2496/boot-and-firmware/index.md) work) |
 | U3 | The FBQ1000 | [Malvineous/behringerctl](https://github.com/Malvineous/behringerctl) handles the FBQ1000's firmware with the same keys as the DEQ2496, and gives it model byte `0x1F`; the FBQ2496 is not listed | reported ([Malvineous/behringerctl](https://github.com/Malvineous/behringerctl)) |
 | U4 | Whether the FBQ2496 has a SysEx boot loader | not known. It is a different DSP generation from the DEQ2496 (ADSP-21261 against ADSP-21065L) with no host processor seen, so the protocol may well differ even if the idea carries over | inferred |
 | U5 | Reading the stored image | not done; without an update file, the way to get one is to read the boot memory off the board | inferred |

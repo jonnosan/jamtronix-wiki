@@ -1,8 +1,8 @@
 # KP3+: file and filesystem formats
 
 What user data the device stores and how. The firmware image format is in
-[boot-and-firmware.md](boot-and-firmware.md); the SysEx dump payloads are in
-[midi-documented.md](midi-documented.md). This file is the data once it is off the card.
+[boot-and-firmware.md](https://wiki.jamtronix.com/kp3plus/boot-and-firmware/index.md); the SysEx dump payloads are in
+[midi-documented.md](https://wiki.jamtronix.com/kp3plus/midi-documented/index.md). This file is the data once it is off the card.
 
 ## Storage
 
@@ -21,7 +21,7 @@ therefore nothing factory to read out of a KP3+ over MIDI.
 `GLOB`, `PROG` and `SMPL` chunks, with sample audio as raw 48 kHz 16-bit stereo big-endian PCM. [reported]
 
 The maker's MIDI implementation document gives the matching field maps, which tie the `.p3a` chunks to the SysEx
-dump payloads (full tables: [midi-documented.md](midi-documented.md)):
+dump payloads (full tables: [midi-documented.md](https://wiki.jamtronix.com/kp3plus/midi-documented/index.md)):
 
 | ID | Chunk / dump | Map | Size | Tag |
 |---|---|---|---|---|

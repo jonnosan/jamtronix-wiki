@@ -6,7 +6,7 @@ chart.
 ## Sources
 
 The user manual's MIDI implementation chart and controller table, and its "MIDI control" section (details in
-[sources.md](sources.md)). There is no separate SysEx document for the DSP1000P.
+[sources.md](https://wiki.jamtronix.com/dsp1000p/sources/index.md)). There is no separate SysEx document for the DSP1000P.
 
 ## Conventions
 
@@ -32,7 +32,7 @@ The user manual's MIDI implementation chart and controller table, and its "MIDI 
 | M8 | CC 29 | the IN/OUT (bypass) state | controller table | documented; code |
 | M9 | CC 30 | the Mix-mode state | controller table | documented; code |
 | M10 | Clock, transport, SPP, notes, bend, pressure | not used | chart | documented; code (real-time bytes dropped in the UART ISR) |
-| M11 | SysEx | the chart marks it ✕ both ways | chart | documented; **but the firmware has an undocumented set — see [midi-undocumented.md](midi-undocumented.md)** |
+| M11 | SysEx | the chart marks it ✕ both ways | chart | documented; **but the firmware has an undocumented set — see [midi-undocumented.md](https://wiki.jamtronix.com/dsp1000p/midi-undocumented/index.md)** |
 
 Exactly CC 20 through CC 30 are acted on (eleven controllers); the firmware's control-change handler rejects any
 other controller number [code]. Bit 0 of the controller and program-change modes is receive and bit 1 is send: the
@@ -44,7 +44,7 @@ is 1 or 3 [code].
 The manual describes archiving presets by recording the CCs the unit sends for a preset, and restoring them by
 playing those CCs back, then storing on the panel or letting CC 28 store them [documented]. The firmware has this
 path, one preset at a time. (A whole-unit dump can also be loaded back, through the panel's receive mode: see
-[midi-undocumented.md](midi-undocumented.md#loading-a-dump-back).) All read from the code, untested on a unit.
+[midi-undocumented.md](https://wiki.jamtronix.com/dsp1000p/midi-undocumented/index.md#loading-a-dump-back).) All read from the code, untested on a unit.
 
 | ID | Step | Settings | What happens | Tag |
 |---|---|---|---|---|
@@ -63,8 +63,8 @@ path, one preset at a time. (A whole-unit dump can also be loaded back, through 
 
 | ID | The document | The firmware | Tag |
 |---|---|---|---|
-| D1 | the chart marks SysEx ✕ sent and received | the firmware answers four undocumented SysEx commands and can transmit a whole-unit dump ([midi-undocumented.md](midi-undocumented.md)) | code |
+| D1 | the chart marks SysEx ✕ sent and received | the firmware answers four undocumented SysEx commands and can transmit a whole-unit dump ([midi-undocumented.md](https://wiki.jamtronix.com/dsp1000p/midi-undocumented/index.md)) | code |
 | D2 | the "MIDI menu" has five pages | there are **six**: the manual itself describes a sixth page `d` for the SysEx dump after saying there are five | documented (the sixth page is described); code |
-| D3 | page `d` = 1 receives a SysEx dump | it does, and more than the manual says: it accepts a dump made on **any** unit (the device byte is not checked), writes all 1 KB (every preset and the MIDI settings), checks no checksum, and restarts the unit when done ([midi-undocumented.md](midi-undocumented.md#loading-a-dump-back)) | code |
+| D3 | page `d` = 1 receives a SysEx dump | it does, and more than the manual says: it accepts a dump made on **any** unit (the device byte is not checked), writes all 1 KB (every preset and the MIDI settings), checks no checksum, and restarts the unit when done ([midi-undocumented.md](https://wiki.jamtronix.com/dsp1000p/midi-undocumented/index.md#loading-a-dump-back)) | code |
 | D4 | to archive presets, set program-change mode 0 and controller mode 3, then choose each preset with the wheel: it sends its parameters as CCs | choosing a preset on the panel sends at most a program change, and changing the effect on the panel a lone CC 20; the full CC set is sent **only in reply to a received program change**, with program-change mode 1 and controller mode 2 or 3 (B1). With program-change mode 0 a program change is never received, so the manual's recipe sends no CCs | code |
 | D5 | pitch semitones (CC 24) run 0–24 | CC 24 accepts **25** (the panel stops at 24): +13 semitones, and with positive cents it reads past the end of the semitone table, giving a garbage pitch | code |

@@ -24,7 +24,7 @@ From each module's own debug source-path strings [code]:
 | W2 | Second processor (`BSSESC2`) | **USB device, the MIDI RX/TX drivers, and the audio DSP engine** (`cmni\cmni_usb_dev_drv.cpp`, `midi\midi_drv.cpp`, `midi\task_midi_rx.cpp`, `driver\esc2_dsp_drv.cpp`) | code |
 
 So MIDI (DIN and USB) arrives on the **second** processor, which frames it and relays most of it to the main
-application; it handles the model-`3C` DSP SysEx itself (see [midi-undocumented.md](midi-undocumented.md)). The two
+application; it handles the model-`3C` DSP SysEx itself (see [midi-undocumented.md](https://wiki.jamtronix.com/tr-8/midi-undocumented/index.md)). The two
 processors share a small mailbox region at `0x01000000`.
 
 ## Chips
@@ -66,4 +66,4 @@ kit / pattern / sequencer state, which lives in the main application and the USB
 ## Sources
 
 Chip identities are from a [reported 2015 teardown](https://synth-diy.org/pipermail/synth-diy/2015-June/149151.html); the run addresses, the handler addresses and the DSP region map
-are read from the v1.61 image. See [sources.md](sources.md). No schematic or service manual was used.
+are read from the v1.61 image. See [sources.md](https://wiki.jamtronix.com/tr-8/sources/index.md). No schematic or service manual was used.

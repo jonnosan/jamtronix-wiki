@@ -20,7 +20,7 @@
 The fifteen files of the **1.13** update, from an archived copy of Roland Germany's 1.13 package, shared in a firmware
 archive. Roland issued them, but no Roland download page for them survives, so no link is given; the hashes are
 here so you can check a copy you obtain yourself. Only their container format was read (no disassembly). There is no
-`vf1-15.mid` (see [boot-and-firmware.md](boot-and-firmware.md)). The 1.10 and 1.12 sets were not read.
+`vf1-15.mid` (see [boot-and-firmware.md](https://wiki.jamtronix.com/vf-1/boot-and-firmware/index.md)). The 1.10 and 1.12 sets were not read.
 
 | ID | Build | Size | SHA-256 | Where from |
 |---|---|---|---|---|

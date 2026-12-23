@@ -7,17 +7,20 @@
 | I3 | Firmware studied | AFX-era build **4.14.19 (675)** read in full (the AFX feature set), with **4.14 (673)** and **4.15 (696)** compared, and a **pre-AFX build (reports v1.605)** as the baseline that shows what AFX added. Addresses are for build 675 unless noted |
 | I4 | Units examined | **one**, running build **696 (v4.15)**, over USB on 17 Dec 2026: the identity and version replies, all 128 patches, the 8 overlay banks, the overlay commands, the undocumented `44`, `46`, `50`, `54` and `58`, and every CC and NRPN checked against the patch dump. Rows tried there are tagged *measured*; everything else is read from the firmware images |
 | I5 | Findings as of | 22 Dec 2026 |
+| I6 | Study level | tried on a unit |
+| I7 | Released | 2013 (reported: [Wikipedia](https://en.wikipedia.org/wiki/Novation_Digital_Music_Systems)) |
+| I8 | Latest official firmware | 4.15 (build 696); date not found (reported) |
 
 ## Status
 
 | ID | Part | Status | File |
 |---|---|---|---|
-| S1 | Documented MIDI | complete (CC/NRPN, program change, patch & AFX SysEx, tuning) | [midi-documented.md](midi-documented.md) |
-| S2 | Undocumented MIDI | the SysEx message-class architecture, several undocumented commands, the Identity Reply, the AFX overlay body format, from the code; the identity, version and read-back replies, the bank-select and ten NRPNs not in the guide, tried on a unit | [midi-undocumented.md](midi-undocumented.md) |
-| S3 | Hardware and memory map | ARM Cortex-M3 / STM32F1-class, from the code (no schematic found) | [hardware.md](hardware.md) |
-| S4 | Boot and firmware update | SysEx-streamed update into a separate bootloader; reboot-to-loader command found | [boot-and-firmware.md](boot-and-firmware.md) |
-| S5 | File and filesystem formats | patch dump, AFX overlay slot/bank, tuning tables | [file-formats.md](file-formats.md) |
-| S6 | Menu map | complete for the running synth, from the code and the guide: all 25 keys' pages, recording, overlays, the power-on calibration; the bootloader's menu is only reported; no remote navigation, but every page can be set by message | [menu-map.md](menu-map.md) |
+| S1 | Documented MIDI | complete (CC/NRPN, program change, patch & AFX SysEx, tuning) | [midi-documented.md](https://wiki.jamtronix.com/bass-station-2/midi-documented/index.md) |
+| S2 | Undocumented MIDI | the SysEx message-class architecture, several undocumented commands, the Identity Reply, the AFX overlay body format, from the code; the identity, version and read-back replies, the bank-select and ten NRPNs not in the guide, tried on a unit | [midi-undocumented.md](https://wiki.jamtronix.com/bass-station-2/midi-undocumented/index.md) |
+| S3 | Hardware and memory map | ARM Cortex-M3 / STM32F1-class, from the code (no schematic found) | [hardware.md](https://wiki.jamtronix.com/bass-station-2/hardware/index.md) |
+| S4 | Boot and firmware update | SysEx-streamed update into a separate bootloader; reboot-to-loader command found | [boot-and-firmware.md](https://wiki.jamtronix.com/bass-station-2/boot-and-firmware/index.md) |
+| S5 | File and filesystem formats | patch dump, AFX overlay slot/bank, tuning tables | [file-formats.md](https://wiki.jamtronix.com/bass-station-2/file-formats/index.md) |
+| S6 | Menu map | complete for the running synth, from the code and the guide: all 25 keys' pages, recording, overlays, the power-on calibration; the bootloader's menu is only reported; no remote navigation, but every page can be set by message | [menu-map.md](https://wiki.jamtronix.com/bass-station-2/menu-map/index.md) |
 
 ## Main findings
 
@@ -45,10 +48,10 @@
   `0x51`–`0x58` editor commands were **added in v4.15** — both dated by comparing the images. [code]
 - **No remote front panel**: nothing reads the 7-segment display or injects a key press over MIDI. Pitch and
   mod wheel calibration is in the separate bootloader's power-on menu; an **automatic analogue calibration is in the
-  application**, started by holding both LFO waveform buttons at power-on ([menu-map.md](menu-map.md), H6). [code / reported]
+  application**, started by holding both LFO waveform buttons at power-on ([menu-map.md](https://wiki.jamtronix.com/bass-station-2/menu-map/index.md), H6). [code / reported]
 
-Provenance tags are explained in the [top-level README](../README.md#provenance).
+Provenance tags are explained in the [top-level README](https://wiki.jamtronix.com/about/index.md#provenance).
 
 ## Sources
 
-[sources.md](sources.md).
+[sources.md](https://wiki.jamtronix.com/bass-station-2/sources/index.md).

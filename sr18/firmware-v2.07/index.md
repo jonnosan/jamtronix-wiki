@@ -11,14 +11,14 @@ panel which build is running. Everything else is byte-for-byte stock. The monito
 - **call** — run the routine at any address and read back its result.
 
 A stock SR-18 has **no read command of any kind** — nothing in its MIDI surface ever replies with memory or
-parameters ([midi-undocumented.md](midi-undocumented.md)). The monitor is what turns that into a yes, and it is
+parameters ([midi-undocumented.md](https://wiki.jamtronix.com/sr18/midi-undocumented/index.md)). The monitor is what turns that into a yes, and it is
 the first custom firmware for this platform (the LD32 board, shared by the SR-18 and the Akai XR20). With peek,
 poke and call you can read the whole device, set things the panel-only menus never exposed to MIDI (e.g. a layer's
 receive channel, below), and even **reflash the application over MIDI from normal running mode** (see
 [Reflashing over MIDI](#reflashing-over-midi-f7)). The point is to explore and operate a running unit over MIDI
 without a new flash for every experiment.
 
-Like our [EOS 4.63](../e6400/eos-4.63.md) for the E-mu E6400 and [PyraOS 4.03-M1](pyraos-4.03-m1.md) for the
+Like our [EOS 4.63](https://wiki.jamtronix.com/e6400/eos-4.63/index.md) for the E-mu E6400 and [PyraOS 4.03-M1](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/sr18/pyraos-4.03-m1.md) for the
 Squarp Pyramid, V2.07 is distributed as a **patch you apply to your own stock image, never as an image**: the
 [patcher](#the-patcher) below holds only our added bytes, the addresses they go to, and SHA-256 hashes, and it
 needs your own copy of Alesis' stock `ld32-app-1.02.syx`.
@@ -28,7 +28,7 @@ copying the sound ROM, writing samples and user data, and the remote panel. The 
 self-contained reference.
 
 > **Flashing anything here can brick the unit.** Alesis' *own* V1.02 update bricked units mid-transfer for
-> several owners ([boot-and-firmware.md](boot-and-firmware.md), U4). Use a shelved / spare unit, never one in
+> several owners ([boot-and-firmware.md](https://wiki.jamtronix.com/sr18/boot-and-firmware/index.md), U4). Use a shelved / spare unit, never one in
 > service; flash over a clean USB-MIDI link; keep your stock `ld32-app-1.02.syx` — resending it is the way back.
 > poke writes any address and call runs any code, so both can crash or corrupt a running unit. The monitor itself
 > does not write flash; the [reflash path](#reflashing-over-midi-f7) does, and is the sharpest edge here.
@@ -63,7 +63,7 @@ is unrelated to the `V2.07` version string. [measured 18 Dec 2026]
 ## Installing
 
 1. Get your own stock Alesis **V1.02** update file, `ld32-app-1.02.syx` (407,845 bytes, SHA-256 in
-   [sources.md](sources.md) R2). It was distributed behind a name-and-email form; an owner's copy is the usual
+   [sources.md](https://wiki.jamtronix.com/sr18/sources/index.md) R2). It was distributed behind a name-and-email form; an owner's copy is the usual
    source (sources.md R1).
 2. Save the [patcher](#the-patcher) as `sr18-v2.07-patch.py` and run
    `python3 sr18-v2.07-patch.py ld32-app-1.02.syx ld32-app-v2.07.syx`. It refuses any file that isn't byte-for-byte
@@ -79,7 +79,7 @@ line); the same pacing has flashed a unit over DIN interfaces as well as over US
 
 **Recovery.** The update runs in the **boot loader**, below the application and untouched by V2.07, so a bad app is
 always re-flashable: put stock `ld32-app-1.02.syx` back on and flash it the same way. If the user filesystem is
-also wrong, the **SAVE/COPY + ERASE at power-on** factory reset remounts it ([boot-and-firmware.md](boot-and-firmware.md),
+also wrong, the **SAVE/COPY + ERASE at power-on** factory reset remounts it ([boot-and-firmware.md](https://wiki.jamtronix.com/sr18/boot-and-firmware/index.md),
 B2). V2.07 writes only the application region of flash; the boot loader and the factory sample ROM are left alone.
 
 ## The SysEx monitor protocol
@@ -137,7 +137,7 @@ def read_peek(reply):       # a 0x41 reply -> bytes (strip F0..header..08 41 a0.
 ## How it is spliced in
 
 The decoded image is a **Blackfin boot stream** that loads the application to SDRAM and L1
-([boot-and-firmware.md](boot-and-firmware.md), F7). Instruction protection is off in this firmware (it never
+([boot-and-firmware.md](https://wiki.jamtronix.com/sr18/boot-and-firmware/index.md), F7). Instruction protection is off in this firmware (it never
 programs the instruction CPLBs), so **any loaded SDRAM address is executable** — which lets the monitor live
 *inside* the existing image rather than as an appended block the boot loader wouldn't scatter in. V2.07 makes three
 changes to the flat image and nothing else:
@@ -152,13 +152,13 @@ The monitor is placed over **expendable assert-string rodata** — a loaded SDRA
 firmware only ever prints on a crash — so the image stays **exactly stock length** (it still ends at flash
 `0x6FFD0`) and flashes like stock. The patcher checks that region really is string bytes before overwriting it.
 The one further change is the five version-string bytes at image `0x42AF4` (`V1.02` → `V2.07`); there is **no
-firmware-version gate** in the boot loader ([boot-and-firmware.md](boot-and-firmware.md)), so this is cosmetic —
+firmware-version gate** in the boot loader ([boot-and-firmware.md](https://wiki.jamtronix.com/sr18/boot-and-firmware/index.md)), so this is cosmetic —
 a visible marker, not a requirement.
 
 ## Setting a layer's MIDI channel over MIDI
 
 A stock SR-18 has no MIDI way to set a layer's receive channel — there is no channel property in the
-set-parameter surface, so it is panel-only ([midi-undocumented.md](midi-undocumented.md)). The monitor does it
+set-parameter surface, so it is panel-only ([midi-undocumented.md](https://wiki.jamtronix.com/sr18/midi-undocumented/index.md)). The monitor does it
 host-side over poke, with nobody at the panel:
 
 1. **peek** the `Setup` struct (runtime `0x42EE90`) to read the current per-layer channels. The layer headers tile
@@ -228,7 +228,7 @@ With the monitor and the flash writer above (ops 3-8), a unit can be loaded and 
 fact here is from the firmware and was checked on one unit on 19-20 Dec 2026 unless its tag says otherwise.
 
 **RAM to use, and to avoid.** The SDRAM is 2 MB in each 4 MB bank, and the upper half of each bank repeats the
-lower ([hardware.md](hardware.md)) [code; measured 21 Dec 2026]. So `0x200000` is the app's own code: 11 pokes in
+lower ([hardware.md](https://wiki.jamtronix.com/sr18/hardware/index.md)) [code; measured 21 Dec 2026]. So `0x200000` is the app's own code: 11 pokes in
 a row from `0x200000` were stored and confirmed, and the 12th, at `0x200210`, never replied and left the monitor
 dead until a power-cycle [measured 19 Dec 2026] — it had overwritten the battery-message handler at `0x212`, which the main
 loop runs every 10 ticks, while the first eleven had only overwritten backup code that doesn't run while idle
@@ -237,7 +237,7 @@ SDRAM nothing uses is `0x1F35B8`-`0x1FFFFF`, about 48 KB [code]: stage there, 32
 (`0x1F4000`-`0x1FBFFF`). A quick read-only check of the mirror: `0x62EB30` and `0x42EB30` both hold the screen
 text.
 
-**The sound ROM, one 128 KB sector at a time** ([sound-rom.md](sound-rom.md)): check the sector's hash (op 5) is the
+**The sound ROM, one 128 KB sector at a time** ([sound-rom.md](https://wiki.jamtronix.com/sr18/sound-rom/index.md)): check the sector's hash (op 5) is the
 one expected for what is there (else nothing is erased), erase it (op 0), then for each 32 KB piece stage the new
 bytes in RAM (poking only the 48-byte chunks that differ from what the buffer already holds), check the buffer's
 hash, program the piece (op 3) and check its hash in the flash; finally check the whole sector. A stop after the
@@ -283,7 +283,7 @@ held; with an injected press it isn't.
 **Transport by direct call.** Locate `0x153A0(0, ticks)` (only while stopped), start `0x15276(0)`, stop
 `0x1530E(0)`, continue `0x1534E(0)`, each through op 8. Argument 0 is the panel's own path, so it skips the CLOCK IN
 check and the song runs on the unit's own tempo; locate 0 then start plays the current song or pattern from the top.
-(A MIDI Start instead needs CLOCK IN on and then waits for clock: [midi-documented.md](midi-documented.md), R8.)
+(A MIDI Start instead needs CLOCK IN on and then waits for clock: [midi-documented.md](https://wiki.jamtronix.com/sr18/midi-documented/index.md), R8.)
 [measured 19 Dec 2026]
 
 ## Source of the added code

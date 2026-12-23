@@ -5,13 +5,13 @@ the firmware; names and order agree with the V2 manual, which doesn't give curso
 Master and Edit pages were then walked on a unit over SysEx, and agreed. The map is complete for the main screen, the Master and Edit menus and the Beats screen. The diagnostics menu
 and the hidden credits are entered here but not walked. The V1 firmware has fewer Master pages and was not read.
 
-The format is explained in [the template](../TEMPLATE/menu-map.md); `python3 menumap.py route orbit-9090 STATE`
+The format is explained in [the template](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md); `python3 menumap.py route orbit-9090 STATE`
 prints a route.
 
 ## Panel
 
 Remote messages are complete, with device ID 0 (`dd` = `00`); see
-[midi-undocumented.md](midi-undocumented.md), R1 and R2.
+[midi-undocumented.md](https://wiki.jamtronix.com/orbit-9090/midi-undocumented/index.md), R1 and R2.
 
 | ID | Control | What it does | Remote | Tag |
 |---|---|---|---|---|
@@ -133,7 +133,7 @@ the last-but-one byte of a screen dump reports them. Every Master and Edit page 
 | S80 | `beats.song` | `S:   T:    X:` / `E:` and the Song event | MASTER+EDIT | Song 00–27; tempo; X-Factor; event number, what it does, how often | 2, 7, 14, 18, 24, 29 | code; documented |
 | S81 | `demo` | `DEMO SEQ  1  2` / `ENTER=Stop >=Nxt` | MASTER, WHEEL to page, ENTER | which of the two demos plays (CURSOR < and >) | 10, 13 | documented; code |
 | S82 | `credits` | `ORBIT V2` / `Development Team`, then one name or line to a screen, 23 in all; menu LEDs off, ENTER lit | MASTER+CURSOR >+EDIT | nothing | 0 | code |
-| S83 | `diagnostics` | `DIAGNOSTICS` / a numbered test | power-on: CURSOR <+CURSOR > | the 13 tests, listed in [boot-and-firmware.md](boot-and-firmware.md) | 16 | code |
+| S83 | `diagnostics` | `DIAGNOSTICS` / a numbered test | power-on: CURSOR <+CURSOR > | the 13 tests, listed in [boot-and-firmware.md](https://wiki.jamtronix.com/orbit-9090/boot-and-firmware/index.md) | 16 | code |
 
 ## Moves
 

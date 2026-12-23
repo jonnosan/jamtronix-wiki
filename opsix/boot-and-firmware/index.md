@@ -12,7 +12,7 @@ combinations.
 | F3 | `rootfs.tgz` | an **overlay** unpacked over the installed system, not a whole root file system: the synth program, its data and waveforms, the three panel MCU images with their own md5 list, the USB gadget scripts, kernel modules, `e2fsck` | code |
 | F4 | Panel MCU images | Cortex-M images at `0x08000000` (key scanner 18,776 bytes, panel 0 62,280, panel 1 19,568). Panel 0 checks for the ASCII marker `KORG` at its first and last words and halts if either is missing | code |
 
-The synth's **sound-file formats** (`.op6All`, `.op6lib`, `.op6favs`) and the factory sound bundle are in [file-formats.md](file-formats.md).
+The synth's **sound-file formats** (`.op6All`, `.op6lib`, `.op6favs`) and the factory sound bundle are in [file-formats.md](https://wiki.jamtronix.com/opsix/file-formats/index.md).
 
 ## Boot sequence
 
@@ -34,7 +34,7 @@ manual.
 | ID | Keys held (matrix positions) | Mode | Result | Tag |
 |---|---|---|---|---|
 | K1 | `33` + `40` + `31` (REC + DUP. + SEQUENCER/FAVORITES) | 6 | **USB Boot Mode**: panel 0 first drives a GPIO line high (port F pin 5, by the clock-enable bit it sets), very likely the CM3's USB-boot select | code; the pin's purpose inferred |
-| K2 | `33` + `40` + `41` (REC + DUP. + STEP 1) | 1 | **Factory Test** | code |
+| K2 | `33` + `40` + `41` (REC + DUP. + STEP 1) | 1 | **Factory Test**; its calibration page stores new wheel and aftertouch calibration ([menu map](https://wiki.jamtronix.com/opsix/menu-map/index.md), H7) | code; inferred (that it is stored) |
 | K3 | `33` + `40` + `42` (REC + DUP. + STEP 2) | 2 | **KIS Test**, a separate four-page test; the only mode that accepts the `03 11` / `07` test SysEx | code |
 | K4 | `33` + `40` + `43` (REC + DUP. + STEP 3) | 3 | **Service Validation** | code |
 | K5 | `00` + `03` (PAGE < + OP SELECT +) | 5 | **OLED Test**: panel 0 writes the text on the display; the synth program adds no test pages | code |
@@ -45,7 +45,7 @@ Factory Test steps through: entry, all LEDs, switches and LEDs, knobs, rotary en
 end. Service Validation: entry, MIDI loop-back, all LEDs, switches and LEDs, knobs, rotary encoder, wheels, OLED, pedal,
 keyboard, aftertouch, audio. Pages for parts a model lacks are left out [code]. Separately, four **UTILITY** pages
 (Diagnostics, Test Signal, Stats, Build Info) open from the home page by holding both PAGE buttons and pressing ALGO
-[code]; [menu-map.md](menu-map.md) has them all.
+[code]; [menu-map.md](https://wiki.jamtronix.com/opsix/menu-map/index.md) has them all.
 
 ## Firmware update
 

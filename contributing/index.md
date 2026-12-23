@@ -9,7 +9,7 @@ Pull requests are welcome for:
 
 | ID | Kind | What it is |
 |---|---|---|
-| W1 | **A new device** | a folder for a device that isn't here yet, laid out like [`TEMPLATE/`](TEMPLATE/) |
+| W1 | **A new device** | a folder for a device that isn't here yet, laid out like [`TEMPLATE/`](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/README.md) |
 | W2 | **Additions** | new findings for a device that is here: another firmware version, an undocumented message, a memory map, more of its menu map |
 | W3 | **Corrections** | a fact here that is wrong, with the evidence that shows it |
 
@@ -20,7 +20,7 @@ An [issue](https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new)
 | ID | Item | Detail |
 |---|---|---|
 | N1 | **The template's shape** | a new device folder has the template's files, with the template's headings in its order, a `menu-map.md` included. A row for it in the top-level README's device table and menu-map table |
-| N2 | **A provenance tag on every fact** | documented / code / measured / reported / inferred, as defined in the [README](README.md#provenance). A folder of documented facts only is a fine start; tag what you have and leave the rest as open questions |
+| N2 | **A provenance tag on every fact** | documented / code / measured / reported / inferred, as defined in the [README](https://wiki.jamtronix.com/about/index.md#provenance). A folder of documented facts only is a fine start; tag what you have and leave the rest as open questions |
 | N3 | **Measured means tried on a real unit** | give the date right after the tag (`measured 3 Jan 2027`, or a range `measured 3–5 Jan 2027`; `check.py` refuses an undated one), and say in the device's README which firmware version the unit reported and what was tried on it (rows I3 and I4). Put the exact bytes sent and the reply seen in the page's message tables |
 | N4 | **Code means read from an image you can name** | the device README's I3 row names the build, and `sources.md` gives its size and SHA-256 so others can check their copy. Addresses are for that build |
 | N5 | **Reported means linked** | every mention of someone else's work links straight to it (repo, article, forum post), on every page where it comes up, not only in `sources.md` |
@@ -45,13 +45,13 @@ helped, and stand behind every tag: a fact tagged `measured` must have been trie
 
 ## Credit
 
-Contributors are listed in the top-level [README](README.md#contributors), and in the `sources.md` of each device
+Contributors are listed in the top-level [README](https://wiki.jamtronix.com/about/index.md#contributors), and in the `sources.md` of each device
 they worked on, by GitHub handle with a link to their profile. Say in the pull request if you'd rather not be
 listed.
 
 ## License
 
-Everything here is [CC0 1.0](LICENSE). By opening a pull request you agree that your contribution is released under
+Everything here is [CC0 1.0](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/LICENSE). By opening a pull request you agree that your contribution is released under
 CC0 as well.
 
 ## Checklist

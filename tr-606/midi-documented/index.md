@@ -5,7 +5,7 @@ no serial routine (documented: no MIDI in the owner's manual's specifications; c
 what Roland documents for the 606's external control — the **DIN SYNC** socket, the trigger outputs and the pedal
 start — then where the program differs from those documents.
 
-Facts are paraphrased, not quoted. See [sources.md](sources.md).
+Facts are paraphrased, not quoted. See [sources.md](https://wiki.jamtronix.com/tr-606/sources/index.md).
 
 ## Sources
 

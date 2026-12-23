@@ -4,7 +4,7 @@
 
 Each model's owner's manual, Korg's MIDI implementation chart and Korg's MIDI implementation text. All describe
 **receive only**: they state that nothing is transmitted and that there is no MIDI OUT jack. Details in
-[sources.md](sources.md).
+[sources.md](https://wiki.jamtronix.com/volca/sources/index.md).
 
 ## Conventions
 
@@ -54,7 +54,7 @@ Both charts mark **every Transmitted column ✕** and **System Exclusive ✕ / �
 | ID | Document says | The firmware | Tag |
 |---|---|---|---|
 | X1 | nothing is transmitted | a transmit queue drives the MIDI UART with clock, Start, Stop, Song Position and Active Sensing; the bass also sends a Note On per sounding step and CC 40–48 from its knobs. The output goes to an unpopulated MIDI OUT, so a stock unit shows none of it | code |
-| X2 | no System Exclusive | Identity Request and Korg Search Device are answered, and four pattern functions are handled; see [midi-undocumented.md](midi-undocumented.md) | code |
+| X2 | no System Exclusive | Identity Request and Korg Search Device are answered, and four pattern functions are handled; see [midi-undocumented.md](https://wiki.jamtronix.com/volca/midi-undocumented/index.md) | code |
 | X3 | bass: velocity 1–127 received | the note-on velocity is also **recorded per step** when recording from MIDI and played back, scaling the envelope level | code |
 | X4 | bass: slide time CC 5 | recorded per step as 0–72, but playback only tests it for zero; a live CC 5 value of 0 suppresses every glide | code |
 | X5 | the channel is memorised | a unit that has never saved its global settings starts on channel 1 (bass) or channel 10 (beats) | code |

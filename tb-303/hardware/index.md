@@ -1,9 +1,9 @@
 # Roland TB-303: hardware
 
 The hardware model is taken from the TB-303 Service Notes and from MAME 0.289's TB-303 driver ([`roland_tb303.cpp`](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tb303.cpp)), and checked
-against the ROM where noted ([sources.md](sources.md)). The driver models the CPU, the key and LED matrix, the RAM decode and
+against the ROM where noted ([sources.md](https://wiki.jamtronix.com/tb-303/sources/index.md)). The driver models the CPU, the key and LED matrix, the RAM decode and
 the interrupt; in 0.289 pattern memory never reads back, and the tempo clock, the pitch latch, the gate, four panel LEDs and
-the battery LED are not modelled. "emulated (MAME 0.289)" is explained in the [README](README.md). The CPU has **no
+the battery LED are not modelled. "emulated (MAME 0.289)" is explained in the [README](https://wiki.jamtronix.com/tb-303/index.md). The CPU has **no
 external address bus**: the SRAM and the panel both hang off the nine ports, so the "address" of everything is a set of port
 lines.
 
@@ -97,4 +97,4 @@ watched in a MAME run (the machine lands in the `$04E`/`$050` scan page and the 
 MAME's TB-303 driver (the port map, the three uPD444C + 4556, the 4×4 matrix, the interrupt and the ROM hashes), the TB-303
 Service Notes (the schematic's port, SYNC, accent and slide lines, the chip list including IC8/IC2, the R-2R CV D/A, the
 +12 V gate, the 2.2 µs clock and 1.8 ms interrupt, and the SYNC-jack pinout), NEC's µCOM-43 data for the CPU, and
-the owner's manual for the panel. No board was examined. See [sources.md](sources.md).
+the owner's manual for the panel. No board was examined. See [sources.md](https://wiki.jamtronix.com/tb-303/sources/index.md).

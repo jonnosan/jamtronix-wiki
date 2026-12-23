@@ -45,4 +45,4 @@ accesses give the rest.
 ## Sources
 
 Chip list from [Malvineous' write-up and photo](https://github.com/Malvineous/behringerctl/blob/master/doc/behringer-deq2496.md) of the main board; everything else from the 2.5 code
-([sources.md](sources.md)).
+([sources.md](https://wiki.jamtronix.com/deq2496/sources/index.md)).

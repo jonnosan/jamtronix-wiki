@@ -1,7 +1,7 @@
 # Roland TR-808: boot and firmware
 
-"inferred (emulator run)" is explained in the [README](README.md); SN page references are to the service notes
-([sources.md](sources.md)).
+"inferred (emulator run)" is explained in the [README](https://wiki.jamtronix.com/tr-808/index.md); SN page references are to the service notes
+([sources.md](https://wiki.jamtronix.com/tr-808/sources/index.md)).
 
 ## Firmware images
 
@@ -12,13 +12,13 @@ book).
 | ID | Item | Detail | Tag |
 |---|---|---|---|
 | V1 | Mask code | uPD650C-**085** in every document read; none of the production changes listed in the service notes touches the CPU or its program | documented (SN p.3, p.15, p.16) |
-| V2 | Image | 2,048 bytes. MAME's ROM set lists it as `d650c-085.ic4` (CRC32 `06f0c405`, SHA-1 `eddac7af6396c3f220914d9cad2c9e398872b034`), in [MAME's TR-808 driver](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr808.cpp) since 0.238 (2021). The copy read here matches those hashes; its SHA-256 is in [sources.md](sources.md) | code ([MAME's TR-808 driver](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr808.cpp)); hashes computed |
+| V2 | Image | 2,048 bytes. MAME's ROM set lists it as `d650c-085.ic4` (CRC32 `06f0c405`, SHA-1 `eddac7af6396c3f220914d9cad2c9e398872b034`), in [MAME's TR-808 driver](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr808.cpp) since 0.238 (2021). The copy read here matches those hashes; its SHA-256 is in [sources.md](https://wiki.jamtronix.com/tr-808/sources/index.md) | code ([MAME's TR-808 driver](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr808.cpp)); hashes computed |
 | V3 | Siblings | TR-606 = uPD650C-128 (read here for comparison), TB-303 = uPD650C-133 (not read) | reported ([notebook.zoeblade.com, uPD650](https://notebook.zoeblade.com/UPD650.html)); the 606 image code |
 | V4 | Did the mask program ever change? | unknown: only one dump is known, and no document names a second mask code | — |
 
 The image has no header, checksum or version string; it is the uCOM-43 program from address `0x000`. Beyond the
 2,000 bytes NEC rates the part for sits an unreached 49-byte tail (`0x7CF`–`0x7FF`) shared with the TR-606, see
-[midi-undocumented.md](midi-undocumented.md) K1–K4. Padding (NOP / `00`) fills many short gaps (`0x134`–`0x13E`,
+[midi-undocumented.md](https://wiki.jamtronix.com/tr-808/midi-undocumented/index.md) K1–K4. Padding (NOP / `00`) fills many short gaps (`0x134`–`0x13E`,
 `0x2F3`–`0x2F6`, `0x26F`–`0x27F`, `0x5FB`–`0x5FF` and more) (code).
 
 ## Boot sequence
@@ -32,7 +32,7 @@ From `0x000` to `0x0B6`–`0x0F2`, read twice independently (code):
 | R1 | Write line | /WE (PI0) high | code |
 | R2 | Clear | internal RAM `$00`–`$1F` and the flags cleared | code |
 | R3 | Defaults | INTRO/FILL IN selection = rhythm 13 (`$15` = 12); interrupt slot = 3; PH = 1111 (status gate open) | code |
-| R4 | **Factory-loader test** | PB0 read at `0x0CF`; if high, the factory RAM loader runs and the sequencer never starts ([midi-undocumented.md](midi-undocumented.md) L1–L8) | code; inferred (emulator run) |
+| R4 | **Factory-loader test** | PB0 read at `0x0CF`; if high, the factory RAM loader runs and the sequencer never starts ([midi-undocumented.md](https://wiki.jamtronix.com/tr-808/midi-undocumented/index.md) L1–L8) | code; inferred (emulator run) |
 | R5 | Parameter copy | the 48 per-rhythm parameter nibbles of RAM chip 3 (step counts and pre-scale) are copied into internal RAM `$20`–`$4F` (sub_72F, called only from here) | code |
 | R6 | Start | interrupts enabled (`0x0EE`); a wait of about 10.6 ms | code |
 | R7 | No RAM test | none at reset (see below) | code |
@@ -51,7 +51,7 @@ frequencies, then a voice table and a troubleshooting order (supplies, switch sc
 (documented SN p.14).
 
 The two hidden paths are not user-reachable: the factory RAM loader (a fixture on PB0 at reset) and the unreached
-tail (no entry at all). Both are in [midi-undocumented.md](midi-undocumented.md).
+tail (no entry at all). Both are in [midi-undocumented.md](https://wiki.jamtronix.com/tr-808/midi-undocumented/index.md).
 
 ### Compared with the TR-606
 

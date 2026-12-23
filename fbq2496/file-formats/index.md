@@ -1,7 +1,7 @@
 # Behringer FBQ2496: file and filesystem formats
 
 What user data the device stores and how. The firmware image format is in
-[boot-and-firmware.md](boot-and-firmware.md); how a dump travels over MIDI is in the midi-* files. This
+[boot-and-firmware.md](https://wiki.jamtronix.com/fbq2496/boot-and-firmware/index.md); how a dump travels over MIDI is in the midi-* files. This
 file is the data once it is off the wire or off the disk.
 
 ## Storage

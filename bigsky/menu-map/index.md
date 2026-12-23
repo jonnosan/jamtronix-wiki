@@ -6,7 +6,7 @@ quoted in `code font` were seen on a unit (30 Nov 2026). Complete at the level o
 menus are left is not documented and has not been watched, so no move leaves them; the test mode exists but its
 way in is unknown.
 
-The format is explained in [the template](../TEMPLATE/menu-map.md); `python3 menumap.py route bigsky STATE` prints a
+The format is explained in [the template](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md); `python3 menumap.py route bigsky STATE` prints a
 route.
 
 ## Panel
@@ -137,7 +137,7 @@ stateDiagram-v2
 Partly. No screen read and no key press are known, so a script can't move between menu pages or see where the unit
 is. It doesn't need to for most things: program change and CC 0 choose any preset, CCs set every knob, machine and
 machine parameter and the footswitches, and SysEx reads and writes whole presets (see
-[midi-undocumented.md](midi-undocumented.md)). Globals have no remote control except by the private commands,
+[midi-undocumented.md](https://wiki.jamtronix.com/bigsky/midi-undocumented/index.md)). Globals have no remote control except by the private commands,
 whose data is not known.
 
 ### Traps for a script

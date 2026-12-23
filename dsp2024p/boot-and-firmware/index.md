@@ -7,7 +7,7 @@
 | F1 | Where it lives | a socketed 28-pin EPROM (Holtek HT27C010, 128 KB) on the board | reported (the dump's photo) |
 | F2 | Distribution | **none** — no in-field update: no flash, no loader, no update file. Behringer never shipped DSP2024P firmware. A new program means burning a chip | code; inferred |
 | F3 | Size / banks | 128 KB = **two 64 KB 8051 code banks**, bank-switched; the two banks differ | code |
-| F4 | On-chip format | plain 8051 code **once data bits 3 and 4 are un-crossed** (the board swaps them; see [hardware.md](hardware.md)); no checksum, header or compression | code |
+| F4 | On-chip format | plain 8051 code **once data bits 3 and 4 are un-crossed** (the board swaps them; see [hardware.md](https://wiki.jamtronix.com/dsp2024p/hardware/index.md)); no checksum, header or compression | code |
 | F5 | Version | 1.01 (from the dump's labelling; not a readable string in the image, which is not a debug build) | reported |
 
 ## Boot sequence
@@ -28,7 +28,7 @@ service loop at `0x0d95` [code].
 ### Power-on key combinations
 
 **Not yet traced in this image.** The sibling FX2000 has a documented factory restore, and the DSP1000P has a
-power-on factory reset and an undocumented version display ([../dsp1000p/boot-and-firmware.md](../dsp1000p/boot-and-firmware.md)),
+power-on factory reset and an undocumented version display ([../dsp1000p/boot-and-firmware.md](https://wiki.jamtronix.com/dsp1000p/boot-and-firmware/index.md)),
 so the DSP2024P very likely has at least a factory restore — but the specific keys were not confirmed here, so
 none is asserted (see Open questions).
 

@@ -9,7 +9,7 @@ From Behringer's Quick Start Guide (V5.0) and the panel code of firmware **1.3.7
 compared, and differences are named. The guide covers the everyday path; RAND, COPY, PASTE, CH, D.S. and the step
 number are printed on the panel but not explained in it. `documented (label)` marks those. **Almost nothing here has
 been checked by hand on a unit**; what has is tagged `measured`. The sound and distortion controls are left out: the
-processor doesn't read them. The format is explained in [the template](../TEMPLATE/menu-map.md).
+processor doesn't read them. The format is explained in [the template](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md).
 
 ## Panel
 
@@ -170,7 +170,7 @@ on MIDI or USB and no clock arriving, the LEDs that would flash stay lit instead
 | M71 | `service.remote-test` | remote: test mode off | `stopped.*` | | `F0 00 20 32 00 01 0A 50 00 F7` | code; measured 15 Dec 2026 |
 | M72 | `stopped.*`, `running.*` | remote: calibration on | `service.calibration` | stops the sequencer (H7). While running: over USB only | `F0 00 20 32 00 01 0A 03 10 F7` | code; measured 15 Dec 2026 |
 | M73 | `service.calibration` | remote: normal mode | `stopped.*` | no button leaves it, and only USB works: in calibration DIN is ignored | `F0 00 20 32 00 01 0A 03 00 F7` | code; measured 15 Dec 2026 |
-| M74 | `stopped.*` | remote: Poly Chain master | `service.poly-chain` | only the first step of the set-up, which lapses after about 10 s; see T18 in [midi-undocumented.md](midi-undocumented.md) | `F0 00 20 32 00 01 0A 03 20 F7` | code |
+| M74 | `stopped.*` | remote: Poly Chain master | `service.poly-chain` | only the first step of the set-up, which lapses after about 10 s; see T18 in [midi-undocumented.md](https://wiki.jamtronix.com/td-3/midi-undocumented/index.md) | `F0 00 20 32 00 01 0A 03 20 F7` | code |
 | M75 | `service.poly-chain` | remote: normal mode | `stopped.*` | | `F0 00 20 32 00 01 0A 03 00 F7` | code |
 | M76 | `stopped.*` | remote: firmware loader | `service.firmware-loader` | H6 | `F0 00 20 32 00 01 0A 03 30 F7` | code; reported |
 
@@ -204,10 +204,10 @@ Patterns and tracks are written to permanent memory, mostly at once; there is no
 | H3 | M40 | one press of CLEAR while playing in PATTERN WRITE empties the timing, and START/STOP stores what has been tapped. Only switching off before the pattern has come round after a tap keeps the old timing. The guide advises playing in PATTERN PLAY for this reason | code; documented (the advice) |
 | H4 | M46, M47, M48 | the selected pattern is overwritten at once, also while playing. RAND is CLEAR and START/STOP pressed together in PATTERN WRITE | code |
 | H5 | M55, M57 | the track is changed at once. After M59, the next WRITE/NEXT, even in a later run, cuts the track there | documented; code |
-| H6 | `service.firmware-loader` | the unit restarts in its update mode. It accepts this under **any** Behringer model number; see [boot-and-firmware.md](boot-and-firmware.md) | code; reported |
+| H6 | `service.firmware-loader` | the unit restarts in its update mode. It accepts this under **any** Behringer model number; see [boot-and-firmware.md](https://wiki.jamtronix.com/td-3/boot-and-firmware/index.md) | code; reported |
 | H7 | `service.remote-test`, `service.calibration` | after a session using both, the sequencer wouldn't start from its button or from MIDI until the unit was switched off and on | measured 15 Dec 2026 |
 | H8 | Edits not stored yet | changes made in PITCH MODE and TIME MODE, and the step count, are stored up to half a second after normal mode is back. Switching off, another group, or another of 1–8 before that loses them. ACCENT or SLIDE before that stores them **over the other section**, and turning MODE to a TRACK mode **over the pattern of the track's step** | code |
-| H9 | SysEx 58, 7D, 0D 40 and 70 | overwrite all 64 patterns with random ones; reset the settings; save the CV calibration; put the pitch CV at full scale and ignore MIDI until power-off (the last is inferred). No question asked; see [midi-undocumented.md](midi-undocumented.md) | code |
+| H9 | SysEx 58, 7D, 0D 40 and 70 | overwrite all 64 patterns with random ones; reset the settings; save the CV calibration; put the pitch CV at full scale and ignore MIDI until power-off (the last is inferred). No question asked; see [midi-undocumented.md](https://wiki.jamtronix.com/td-3/midi-undocumented/index.md) | code |
 | H10 | ACCENT or SLIDE to choose A or B, then an edit | **edits the wrong pattern.** The button changes where edits are stored but doesn't load that pattern: with 1A chosen, SLIDE and then PITCH MODE, TIME MODE, a step count, triplets or a shuffle works on 1A's data and **stores it over 1B**. The same after a visit to a TRACK mode. Press 1–8 again first. Erasing and PASTE are safe | code |
 | H11 | M58 | overwrites the step with the selected pattern and transpose. Right after turning MODE or after STOP the transpose is none, and after typing a step, DEL or INS the pattern is the old step's. To step through without changes use FUNCTION and the digits | code |
 | H12 | Tracks on firmware 1.2.6 | a transpose of 12 (the top C) isn't kept in a track step; on loading, such a step becomes pattern 1A. 1.3.7 keeps it | code |
@@ -220,7 +220,7 @@ started past its last step plays on through old steps up to 250 [code].
 **Not between modes.** No message turns MODE, presses a button, or selects a pattern or a track [code]. A script can
 start and stop whatever is selected, change the settings and rewrite the patterns. In normal use it can't read the
 LEDs, the switches or the selected pattern. The messages are explained in
-[midi-undocumented.md](midi-undocumented.md).
+[midi-undocumented.md](https://wiki.jamtronix.com/td-3/midi-undocumented/index.md).
 
 | ID | What | How | Tag |
 |---|---|---|---|

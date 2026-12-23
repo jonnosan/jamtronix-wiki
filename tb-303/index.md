@@ -1,10 +1,10 @@
 # Roland TB-303 Bass Line
 
-The original 1982 Roland TB-303 Bass Line, a monophonic analogue bass synth and step sequencer. This is the
+The original Roland TB-303 Bass Line, a monophonic analogue bass synth and step sequencer. This is the
 original, not the Behringer **TD-3** clone, which is its modern reinterpretation and has its own folder at
-[`../td-3/`](../td-3/). The TB-303 **has no MIDI** — its external control surface is **CV/GATE** plus a rear
+[`../td-3/`](https://wiki.jamtronix.com/td-3/index.md). The TB-303 **has no MIDI** — its external control surface is **CV/GATE** plus a rear
 **SYNC jack** for transport and clock. It is here as the youngest of the three NEC µPD650C machines (the
-[TR-808](../tr-808/), the TR-606 and this), read so the three programs can be compared, and because its firmware
+[TR-808](https://wiki.jamtronix.com/tr-808/index.md), the TR-606 and this), read so the three programs can be compared, and because its firmware
 carries the same hidden factory loader the others do.
 
 The program was read **off line** from the mask-ROM image and **cross-checked in MAME 0.289**, a public emulator
@@ -14,13 +14,16 @@ Notes. **No unit is owned and nothing was sent to any device.**
 
 | ID | Item | Value |
 |---|---|---|
-| I1 | Maker | Roland (1982) |
+| I1 | Maker | Roland (1981) |
 | I2 | Model(s) covered | the stock TB-303 (CPU NEC µPD650C-133). Socket-replacement CPUs are listed for comparison only |
 | I3 | Firmware studied | the **µPD650C-133** mask program, 2 KB, read in full. Addresses in this folder are byte addresses in that image; `sub_xxx` / `loc_xxx` is the routine at `$xxx`, and `RAM $nn` a cell of the CPU's internal 4-bit RAM |
 | I4 | Units examined | **none**: the program was read off line and run in **MAME 0.289** (a public emulator whose TB-303 driver models part of the board) and in a model of the board built from the Service Notes. Nothing here was sent to or measured on a real TB-303 |
 | I5 | Findings as of | 17 Dec 2026 |
+| I6 | Study level | firmware read |
+| I7 | Released | 1981 (documented: [Roland](https://www.roland.com/global/promos/303day/)) |
+| I8 | Latest official firmware | not found |
 
-Provenance tags are the repo's usual ones ([documented / code / inferred / reported](../README.md#provenance)),
+Provenance tags are the repo's usual ones ([documented / code / inferred / reported](https://wiki.jamtronix.com/about/index.md#provenance)),
 plus one form used throughout this folder: **emulated (MAME 0.289)** means the stock program was seen running in
 MAME 0.289, whose [`roland_tb303.cpp`](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tb303.cpp)
 driver models the CPU, the SRAM decode, the key/LED matrix and the interrupt. Pattern memory never reads back in it, and it has
@@ -31,12 +34,12 @@ the driver are **reported (MAME)**; most are also **documented** in the Service 
 
 | ID | Part | Status | File |
 |---|---|---|---|
-| S1 | Documented MIDI | **none: the TB-303 has no MIDI.** Its CV/GATE interface and its transport (Run/Stop, Tap, clock) on the rear SYNC jack are restated instead | [midi-documented.md](midi-documented.md) |
-| S2 | Undocumented MIDI | no MIDI surface. Undocumented, from the firmware: a **key-gated service loader** at reset, the **LED map**, the **pattern and track memory map**, the **pitch-CV + GATE output**, the **tempo/step clock on a STATUS line**, and an unreached ROM tail | [midi-undocumented.md](midi-undocumented.md) |
-| S3 | Hardware and memory map | complete (from the Service Notes and MAME's driver, confirmed in code where noted): the CPU, the three uPD444C SRAMs and the 4556, the nine ports, the interrupt, the internal RAM | [hardware.md](hardware.md) |
-| S4 | Boot and firmware update | complete: the reset sequence, the service-loader entry, no user power-on keys, no update path (mask ROM) | [boot-and-firmware.md](boot-and-firmware.md) |
-| S5 | File and filesystem formats | **the battery-RAM pattern/track store in full**: the address, the step and its flags, the rest and length markers, the track bars, the last-bar and repeat marks, the pitch work area | [file-formats.md](file-formats.md) |
-| S6 | Menu map | complete: every mode and button, stopped and running, from the manual, the program and the emulator; nothing seen on a unit | [menu-map.md](menu-map.md) |
+| S1 | Documented MIDI | **none: the TB-303 has no MIDI.** Its CV/GATE interface and its transport (Run/Stop, Tap, clock) on the rear SYNC jack are restated instead | [midi-documented.md](https://wiki.jamtronix.com/tb-303/midi-documented/index.md) |
+| S2 | Undocumented MIDI | no MIDI surface. Undocumented, from the firmware: a **key-gated service loader** at reset, the **LED map**, the **pattern and track memory map**, the **pitch-CV + GATE output**, the **tempo/step clock on a STATUS line**, and an unreached ROM tail | [midi-undocumented.md](https://wiki.jamtronix.com/tb-303/midi-undocumented/index.md) |
+| S3 | Hardware and memory map | complete (from the Service Notes and MAME's driver, confirmed in code where noted): the CPU, the three uPD444C SRAMs and the 4556, the nine ports, the interrupt, the internal RAM | [hardware.md](https://wiki.jamtronix.com/tb-303/hardware/index.md) |
+| S4 | Boot and firmware update | complete: the reset sequence, the service-loader entry, no user power-on keys, no update path (mask ROM) | [boot-and-firmware.md](https://wiki.jamtronix.com/tb-303/boot-and-firmware/index.md) |
+| S5 | File and filesystem formats | **the battery-RAM pattern/track store in full**: the address, the step and its flags, the rest and length markers, the track bars, the last-bar and repeat marks, the pitch work area | [file-formats.md](https://wiki.jamtronix.com/tb-303/file-formats/index.md) |
+| S6 | Menu map | complete: every mode and button, stopped and running, from the manual, the program and the emulator; nothing seen on a unit | [menu-map.md](https://wiki.jamtronix.com/tb-303/menu-map/index.md) |
 
 ## Main findings
 
@@ -48,7 +51,7 @@ the driver are **reported (MAME)**; most are also **documented** in the Service 
 2. **A hidden key-gated service loader at reset.** With SYNC pin 2 (port B bit 0) high at power-on, the CPU enters a
    **write-only** loader (`$0AE`) that fills all pattern and track memory from the STATUS lines, one nibble per strobe, and
    after 4096 strobes goes on to normal operation. It needs a fixture: the unit ties that pin to ground and no panel key can
-   raise it. The [TR-808](../tr-808/) and TR-606 have the same kind of loader. It **overwrites the stored patterns**. (code;
+   raise it. The [TR-808](https://wiki.jamtronix.com/tr-808/index.md) and TR-606 have the same kind of loader. It **overwrites the stored patterns**. (code;
    documented (the line))
 3. **The mode LEDs have a port of their own.** NORMAL, PITCH and TIME MODE (and the A# key) are driven from port C, which is
    also the SRAM data port; the other LEDs are a 4×4 matrix on ports G and H. (code; documented)
@@ -58,7 +61,7 @@ the driver are **reported (MAME)**; most are also **documented** in the Service 
    (code; documented)
 5. **A step is two nibbles in two planes** selected by port F bit 3 (A7): the note (0–12 = C to C', **15 a rest**) and the
    flags (bit 0 DOWN, 1 UP, 2 ACCENT, 3 SLIDE). 14 ends a short pattern, 13 in step 16 marks triplets. The whole map is in
-   [file-formats.md](file-formats.md). (code; documented step contents)
+   [file-formats.md](https://wiki.jamtronix.com/tb-303/file-formats/index.md). (code; documented step contents)
 6. **The pitch-CV + GATE note output**: a **6-bit** pitch, bits 0–3 on port D and 4–5 on port F, latched into an R-2R ladder
    D/A, with the **GATE on port I bit 2** (ON = +12 V). **ACCENT** leaves on port E bit 0, latched with the pitch; **SLIDE**
    holds port I bit 1 high, which switches a capacitor into the CV path so that the pitch glides. (code; documented)
@@ -76,14 +79,14 @@ the driver are **reported (MAME)**; most are also **documented** in the Service 
 
 ## Sources
 
-[sources.md](sources.md). Provenance tags are explained in the [top-level README](../README.md#provenance).
+[sources.md](https://wiki.jamtronix.com/tb-303/sources/index.md). Provenance tags are explained in the [top-level README](https://wiki.jamtronix.com/about/index.md#provenance).
 
 ## Compared with the TR-808 and TR-606
 
 The TB-303 shares its CPU family, the port-addressed external SRAM (no address bus), the slot-dispatched scan
-interrupt, the RAM strobe conventions and the reset service loader with the [TR-808](../tr-808/) and the TR-606;
+interrupt, the RAM strobe conventions and the reset service loader with the [TR-808](https://wiki.jamtronix.com/tr-808/index.md) and the TR-606;
 its unreached ROM tail is byte-identical to theirs but for the first byte. Where it differs is that it is a
 **monophonic pitch machine, not a drum machine**: the step engine drives a pitch-CV D/A and a gate instead of a
 common trigger, and it carries per-step pitch, accent and slide rather than one accent level per step. The three
 programs are compared in the µPD650C family page,
-[compare-upd650c-tr808-tr606-tb303.md](../compare-upd650c-tr808-tr606-tb303.md).
+[compare-upd650c-tr808-tr606-tb303.md](https://wiki.jamtronix.com/topics/compare-upd650c-tr808-tr606-tb303/index.md).

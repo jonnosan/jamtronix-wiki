@@ -7,17 +7,20 @@
 | I3 | Firmware studied | **OS V2.00** ("1997 E-mu v2.00"). All firmware addresses in this folder are for that build |
 | I4 | Units examined | one Orbit running V2.00 (version reply read over MIDI). Its documented SysEx was used on 5 Dec 2026 and later; the undocumented remote panel was tried on 10 Dec 2026 |
 | I5 | Findings as of | 15 Dec 2026 |
+| I6 | Study level | tried on a unit |
+| I7 | Released | V1 1996, V2 1997 (documented) |
+| I8 | Latest official firmware | V2.00 (1997) (documented) |
 
 ## Status
 
 | ID | Part | Status | File |
 |---|---|---|---|
-| S1 | Documented MIDI | complete: E-mu's own MIDI specification in the V2 manual, plus every documented message's handler read in the code | [midi-documented.md](midi-documented.md) |
-| S2 | Undocumented MIDI | the whole image read: three undocumented commands (the screen dump and switch press tried on a unit); no hidden parameter, RPN or NRPN | [midi-undocumented.md](midi-undocumented.md) |
-| S3 | Hardware and memory map | I/O, both sound chips and the RAM layout from the code; chips from a board photo; no schematic or service manual found | [hardware.md](hardware.md) |
-| S4 | Boot and firmware update | the boot (RAM probe, settings check), the factory values, the ROM checksum and the hidden diagnostics menu, from the code (untried); updates are EPROM swaps | [boot-and-firmware.md](boot-and-firmware.md) |
-| S5 | File and filesystem formats | the stored records; dumped over SysEx, no filesystem | [file-formats.md](file-formats.md) |
-| S6 | Menu map | complete for the main screen, both menus and Beats (80 screens), from the code, and all but Beats walked on a unit; **a script can navigate the main screen and both menus** | [menu-map.md](menu-map.md) |
+| S1 | Documented MIDI | complete: E-mu's own MIDI specification in the V2 manual, plus every documented message's handler read in the code | [midi-documented.md](https://wiki.jamtronix.com/orbit-9090/midi-documented/index.md) |
+| S2 | Undocumented MIDI | the whole image read: three undocumented commands (the screen dump and switch press tried on a unit); no hidden parameter, RPN or NRPN | [midi-undocumented.md](https://wiki.jamtronix.com/orbit-9090/midi-undocumented/index.md) |
+| S3 | Hardware and memory map | I/O, both sound chips and the RAM layout from the code; chips from a board photo; no schematic or service manual found | [hardware.md](https://wiki.jamtronix.com/orbit-9090/hardware/index.md) |
+| S4 | Boot and firmware update | the boot (RAM probe, settings check), the factory values, the ROM checksum and the hidden diagnostics menu, from the code (untried); updates are EPROM swaps | [boot-and-firmware.md](https://wiki.jamtronix.com/orbit-9090/boot-and-firmware/index.md) |
+| S5 | File and filesystem formats | the stored records; dumped over SysEx, no filesystem | [file-formats.md](https://wiki.jamtronix.com/orbit-9090/file-formats/index.md) |
+| S6 | Menu map | complete for the main screen, both menus and Beats (80 screens), from the code, and all but Beats walked on a unit; **a script can navigate the main screen and both menus** | [menu-map.md](https://wiki.jamtronix.com/orbit-9090/menu-map/index.md) |
 
 ## Main findings
 
@@ -33,7 +36,7 @@
 4. **Documented messages, more exactly than the manual**: `03` takes any number of parameter/value groups in one
    message; the preset-dump checksum is not checked; out-of-range values are clamped; with Global Tempo at a BPM,
    incoming MIDI clock is dropped; Continue and Song Position are ignored [code]. Details in
-   [midi-documented.md](midi-documented.md).
+   [midi-documented.md](https://wiki.jamtronix.com/orbit-9090/midi-documented/index.md).
 5. **Beats MIDI Out sends everything on channel 16, and sends pan as CC 16, not CC 10**; the Orbit never sends
    clock, Start or Stop [code].
 6. **Beats data**: the beat patterns are ROM only; RAM holds each beat's tempo, X-Factor and preset, and 28 Songs
@@ -48,4 +51,4 @@
 
 ## Sources
 
-[sources.md](sources.md). Provenance tags are explained in the [top-level README](../README.md#provenance).
+[sources.md](https://wiki.jamtronix.com/orbit-9090/sources/index.md). Provenance tags are explained in the [top-level README](https://wiki.jamtronix.com/about/index.md#provenance).

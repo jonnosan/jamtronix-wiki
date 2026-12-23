@@ -5,7 +5,7 @@ manual; **nothing was watched on a unit and no firmware was read.** The map is c
 effect buttons, ribbon and knobs change sound, not pages, so they are listed under Panel only. Where the manual
 doesn't show a screen's text, "You see" says so.
 
-The format is explained in [the template](../TEMPLATE/menu-map.md); `python3 menumap.py route su200 STATE` prints a
+The format is explained in [the template](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md); `python3 menumap.py route su200 STATE` prints a
 route.
 
 ## Panel

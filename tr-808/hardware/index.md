@@ -1,7 +1,7 @@
 # Roland TR-808: hardware
 
 OM / SN page references are to the owner's manual and the service notes; NEC's 1982 data book is cited for the
-CPU ([sources.md](sources.md)). "inferred (emulator run)" is explained in the [README](README.md).
+CPU ([sources.md](https://wiki.jamtronix.com/tr-808/sources/index.md)). "inferred (emulator run)" is explained in the [README](https://wiki.jamtronix.com/tr-808/index.md).
 
 ## Specifications
 
@@ -57,14 +57,14 @@ and the uses from the code.
 | P10 | PI1 | 31 | out | RAM /CE (enables IC5) | documented (SN p.3) |
 | P11 | PI2 | 32 | out | the common trigger pulse | documented (SN p.3–4) |
 | P12 | INT | 6 | in | the 1.9 ms interrupt clock (TP2) | documented (SN p.3, p.14) |
-| P13 | status lines on PA | — | in | PA0 = START/STOP (DIN pin 1), PA1 = TAP/FILL IN (DIN pin 5), PA2 = RESET & START (DIN pin 4), PA3 = TEMPO CLOCK (DIN pin 3) | documented (SN p.8, as we read the drawing; see [midi-documented.md](midi-documented.md) X1); uses code |
+| P13 | status lines on PA | — | in | PA0 = START/STOP (DIN pin 1), PA1 = TAP/FILL IN (DIN pin 5), PA2 = RESET & START (DIN pin 4), PA3 = TEMPO CLOCK (DIN pin 3) | documented (SN p.8, as we read the drawing; see [midi-documented.md](https://wiki.jamtronix.com/tr-808/midi-documented/index.md) X1); uses code |
 | P14 | TEST | 20 | — | NEC's factory test pin; where it goes on the 808 board is not traced | documented (NEC data book p.161) |
 
 ### Battery RAM
 
 Four 1K × 4 chips, addressed by chip, A9–A0. Chips 0–2 hold the steps (one bit per instrument row plus accent);
 chip 3 holds step counts, pre-scale and the rhythm tracks. The full layout is in
-[file-formats.md](file-formats.md) (code; inferred (emulator run)).
+[file-formats.md](https://wiki.jamtronix.com/tr-808/file-formats/index.md) (code; inferred (emulator run)).
 
 ### CPU internal RAM (96 × 4)
 
@@ -130,7 +130,7 @@ inferred from SN p.3–4).
 ## Sources
 
 The service notes (pin list, interrupt and scan timing, RAM map, schematic, parts list, adjustments), the owner's
-manual, and NEC's 1982 data book for the uPD650. No board was examined. See [sources.md](sources.md).
+manual, and NEC's 1982 data book for the uPD650. No board was examined. See [sources.md](https://wiki.jamtronix.com/tr-808/sources/index.md).
 
 ## Open questions
 

@@ -5,7 +5,7 @@ unit and no firmware was read.** The track parameter pages, the audio editor and
 the manual lists their parameters. The manual covers the MKI panel; the MKII keeps the same functions with some keys
 relabelled (inferred).
 
-The format is explained in [the template](../TEMPLATE/menu-map.md); `python3 menumap.py route octatrack STATE`
+The format is explained in [the template](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md); `python3 menumap.py route octatrack STATE`
 prints a route.
 
 ## Panel

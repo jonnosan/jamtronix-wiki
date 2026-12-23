@@ -15,7 +15,7 @@ serial text are in the microcontroller's own flash (code; inferred: the chip siz
 
 The MIDI Control Center saves `.MiniBrute2` (all) and `.MiniBrute2_ds` (settings only) files; their layout was not decoded. How the data
 moves over the wire (the control ids, the pattern transfer and the five extra settings) is in
-[midi-undocumented.md](midi-undocumented.md). The firmware file is in [boot-and-firmware.md](boot-and-firmware.md).
+[midi-undocumented.md](https://wiki.jamtronix.com/minibrute-2s/midi-undocumented/index.md). The firmware file is in [boot-and-firmware.md](https://wiki.jamtronix.com/minibrute-2s/boot-and-firmware/index.md).
 
 ## Formats
 
@@ -25,5 +25,5 @@ The meaning of each byte inside a pattern is not set out here.
 
 A table of four-character labels starts at `0x080230A8`: `Hold`, the quantise grid (`Qnt8` to `1/32`), the arpeggiator modes, the clock
 types, the bank names, then at `0x08023114` `None Chro Funk Boya Coun Blue Motu Gold`. These are texts for the unit's **own
-four-character display**. The last group names the hidden demo patterns (see [menu-map.md](menu-map.md)). `Gold` is only in
+four-character display**. The last group names the hidden demo patterns (see [menu-map.md](https://wiki.jamtronix.com/minibrute-2s/menu-map/index.md)). `Gold` is only in
 `1.0.18.73`. (code)

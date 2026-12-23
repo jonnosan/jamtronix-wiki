@@ -2,8 +2,8 @@
 
 These units have no screen and one control, the power button. The states below are what the button and the LEDs
 show, from the two owner's manuals; every setting lives in the maker's configuration protocol
-([midi-documented.md](midi-documented.md)), which a script can drive in full. Nothing was tried on a unit. The format is
-explained in [the template](../TEMPLATE/menu-map.md).
+([midi-documented.md](https://wiki.jamtronix.com/iconnectivity/midi-documented/index.md)), which a script can drive in full. Nothing was tried on a unit. The format is
+explained in [the template](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md).
 
 ## Panel
 
@@ -54,13 +54,13 @@ stateDiagram-v2
 | M10 | `hard-reset` | wait | `running` | it restarts by itself | none | inferred |
 
 `pp pp` is the product ID (`00 0A` mio4, `00 06` iConnectMIDI4+), `ss` the serial (zeros for all units), `cs` the
-checksum ([midi-documented.md](midi-documented.md)).
+checksum ([midi-documented.md](https://wiki.jamtronix.com/iconnectivity/midi-documented/index.md)).
 
 ## Tasks
 
 | ID | To do this | Go to | Then | Tag |
 |---|---|---|---|---|
-| T1 | update the firmware | `bootloader` | send the maker's update file's messages one by one, each after its ACK ([boot-and-firmware.md](boot-and-firmware.md)) | documented (maker's source) |
+| T1 | update the firmware | `bootloader` | send the maker's update file's messages one by one, each after its ACK ([boot-and-firmware.md](https://wiki.jamtronix.com/iconnectivity/boot-and-firmware/index.md)) | documented (maker's source) |
 | T2 | return to factory settings | `running` | SaveRestore `0x11` with ID 3 | documented |
 | T3 | keep the current settings over a power cycle | `running` | SaveRestore `0x11` with ID 1 | documented |
 | T4 | see which mode the unit is in | `running` | GetDevice `0x01`: the answer's mode byte is 1, 2 or 3 | documented |

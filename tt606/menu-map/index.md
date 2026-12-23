@@ -10,7 +10,7 @@ for a restore. `code (app)` means read from Cyclone Studio 2.0, the maker's back
 unit's own firmware was not read. The manual is shared with the TT-78 and mostly doesn't separate the two. What it says
 is only for the TT-78 (two instruments on one switch position, violet steps) is left out.
 
-The format is explained in [the template](../TEMPLATE/menu-map.md).
+The format is explained in [the template](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md).
 
 ## Panel
 
@@ -176,7 +176,7 @@ them apart [inferred: the manual describes one pattern display for both].
 | M66 | `stopped.*`, `running.*`, `edit.*` | TIME+FLAM | `time.flam-time` | | CC 17 sets the value | documented; inferred (from `edit.*`) |
 | M67 | `stopped.*`, `running.*`, `edit.*` | TIME+FILL | `time.auto-fill` | stays open when TIME is released | CC 16 sets the value | documented; inferred (from `edit.*`; that it stays open, since FUNC is what leaves it) |
 | M68 | `time.auto-fill` | FUNC | back | | none | documented |
-| M69 | `stopped.*` | remote: restore while TAP is held | `restore` | hold TAP **before** the computer starts, until it has seen it | a sequence; see [midi-undocumented.md](midi-undocumented.md) | measured 22 Nov 2026 |
+| M69 | `stopped.*` | remote: restore while TAP is held | `restore` | hold TAP **before** the computer starts, until it has seen it | a sequence; see [midi-undocumented.md](https://wiki.jamtronix.com/tt606/midi-undocumented/index.md) | measured 22 Nov 2026 |
 | M70 | `off` | power-on: TAP | `bootloader` | the app asks for TAP with the unit on, then says to switch off and on with TAP **held throughout the installation**, until it says to let go; if it fails, it says to keep holding | none | code (app) |
 | M71 | `bootloader` | power-off | `off` | not during an update | none | inferred |
 
@@ -216,13 +216,13 @@ don't need it.
 | H8 | `bootloader` | for firmware updates only. What an interrupted update leaves behind isn't known | code (app); inferred |
 | H9 | A muted voice | mutes hold in all modes, so a silent voice may only be muted: FUNC+MIX shows it. A plug in its own output socket silences it in the main mix too | documented |
 | H10 | No MIDI channel set (M60) | the unit ignores notes and CCs but still follows clock, so it looks alive | documented |
-| H11 | The button query over SysEx ([midi-undocumented.md](midi-undocumented.md), K4) | **don't try other values in it to look for more buttons**: `40` is the query, `41` switches the MIDI thru, and `42` in the same message is the app's reboot request | code (app) |
+| H11 | The button query over SysEx ([midi-undocumented.md](https://wiki.jamtronix.com/tt606/midi-undocumented/index.md), K4) | **don't try other values in it to look for more buttons**: `40` is the query, `41` switches the MIDI thru, and `42` in the same message is the app's reboot request | code (app) |
 
 ## Remote navigation
 
 **No.** Nothing is known that presses a button, turns the MODE switch or reads the LEDs. The unit can be asked about one
 button: a query from the computer reports whether TAP is held [measured 22 Nov 2026;
-[midi-undocumented.md](midi-undocumented.md), K4]. So a script must ask a person what MODE is at. Much of what the menus
+[midi-undocumented.md](https://wiki.jamtronix.com/tt606/midi-undocumented/index.md), K4]. So a script must ask a person what MODE is at. Much of what the menus
 set can be done without them, though:
 
 | ID | Instead of | Over MIDI | Tag |
@@ -231,7 +231,7 @@ set can be done without them, though:
 | N2 | TAP in the play modes, `menu.trigger` | notes, in all four modes, velocity 112 and up for an accent (one lesson says above 112). They only sound: nothing is written into a pattern. **37 is the clap and 39 the rimshot**, not as the manual has it | documented; measured 22 Nov 2026 (37 and 39) |
 | N3 | `time.auto-fill` | CC 16: 0 (off), 1, 2, 4, 8 or 16 bars | documented |
 | N4 | `time.flam-time`, shuffle in `time.held` | CC 17; CC 18 | documented |
-| N5 | TONE; `menu.nuance`; `menu.inst` | each voice's CCs for tone, nuance shape and amount, and timbre: [midi-documented.md](midi-documented.md), C2 and C3 | documented; measured 12 Dec 2026 (CC 53, the cymbal's tuning, did nothing audible) |
+| N5 | TONE; `menu.nuance`; `menu.inst` | each voice's CCs for tone, nuance shape and amount, and timbre: [midi-documented.md](https://wiki.jamtronix.com/tt606/midi-documented/index.md), C2 and C3 | documented; measured 12 Dec 2026 (CC 53, the cymbal's tuning, did nothing audible) |
 | N6 | `menu.mix` | a gate/mute CC for each voice, BD to CP: 25, 33, 41, 49, 57, 65, 73, 81, 89. Whether it moves the same mutes as the menu isn't stated | documented |
 | N7 | Copying patterns out, writing patterns | backup (no hands needed) and restore (TAP held by a person) | measured 22 Nov 2026 |
 | N8 | Picking a pattern, track, mode or kit; the MIDI channels | **nothing**: program change and song select are ignored | documented |

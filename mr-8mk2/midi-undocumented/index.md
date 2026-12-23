@@ -3,7 +3,7 @@
 ## Summary
 
 The MR-8mkII/HD is a sync master, like the original MR-8, and shares that unit's MIDI code (the firmware is the
-original MR-8's, ported to ARM — see [boot-and-firmware.md](boot-and-firmware.md#lineage)). After a Thumb-aware
+original MR-8's, ported to ARM — see [boot-and-firmware.md](https://wiki.jamtronix.com/mr-8mk2/boot-and-firmware/index.md#lineage)). After a Thumb-aware
 re-analysis the whole MIDI OUT surface traced cleanly, and it is the **same set as the original MR-8**:
 
 - **transport** (Start, Continue, Stop), **Song Position Pointer**, **MTC quarter-frame**, **24-PPQN MIDI clock**,

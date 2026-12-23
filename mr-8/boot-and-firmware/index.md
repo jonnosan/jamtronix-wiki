@@ -5,7 +5,7 @@
 | ID | Fact | Tag |
 |---|---|---|
 | G1 | v1.21 ships as one file, `mr08_mv1.21`: Motorola S-records (S3), header text `rtest   mot`, entry `0x80000000`. It loads 0x84000 bytes of program to `0x80000000`–`0x80083FFF`, plus 24 bytes to `0xA00FC000`. The build stamp `05/07/20 V1.21` (20 Jul 2005) is in the image at `0x80044720` | code |
-| G2 | The flash copy is **not** run in place. A boot copy relocates the program into SDRAM at `0x8C400000` and runs it there, which is why every internal pointer is a `0x8C4xxxxx` address. The decoded program image and its SHA-256 are listed in [sources.md](sources.md) | code |
+| G2 | The flash copy is **not** run in place. A boot copy relocates the program into SDRAM at `0x8C400000` and runs it there, which is why every internal pointer is a `0x8C4xxxxx` address. The decoded program image and its SHA-256 are listed in [sources.md](https://wiki.jamtronix.com/mr-8/sources/index.md) | code |
 
 ## Boot sequence
 
@@ -38,7 +38,7 @@ is already present (the Song-Position-Pointer converter), so a custom build coul
 do, by cost and risk:
 
 (MIDI clock output is **already in the stock firmware** — `Midi Sync Out = On`, see
-[undocumented MIDI](midi-undocumented.md) — so it is not a custom-firmware feature.)
+[undocumented MIDI](https://wiki.jamtronix.com/mr-8/midi-undocumented/index.md) — so it is not a custom-firmware feature.)
 
 | ID | Feature | How feasible | Tag |
 |---|---|---|---|

@@ -19,7 +19,7 @@ and memory map below come from the firmware.
 
 | ID | Where | Holds | Driver |
 |---|---|---|---|
-| S1 | Banked parallel flash | **the samples**, plus factory programs, kits and effect presets: sample descriptors (2 bytes per sample, loop index, rate, channels) and a streaming cache with RAM copies of end and loop regions. Its table header carries the sound ROM's version string, shown on a hidden page at power-on ([boot-and-firmware.md](boot-and-firmware.md)) | `drivers\flash.c`, `tables\cache.c` |
+| S1 | Banked parallel flash | **the samples**, plus factory programs, kits and effect presets: sample descriptors (2 bytes per sample, loop index, rate, channels) and a streaming cache with RAM copies of end and loop regions. Its table header carries the sound ROM's version string, shown on a hidden page at power-on ([boot-and-firmware.md](https://wiki.jamtronix.com/sr18/boot-and-firmware/index.md)) | `drivers\flash.c`, `tables\cache.c` |
 | S2 | Serial (SPI) flash, paged, with a RAM shadow | **the filesystem**: user patterns, songs, setup, user drum kits and bass programs, in 64-byte blocks over the whole part. The driver knows two sizes: 1 MB (16,384 blocks) and 128 KB (2,048 blocks) | `drivers\sflash.c`, `file\sflashcache.c` |
 | S3 | Application flash | the firmware image (the update file replaces only this) | the boot loader |
 
@@ -74,7 +74,7 @@ frameless leaf routines such as `memcpy` and the divide helpers), and all 63 pro
 
 | ID | Address | What |
 |---|---|---|
-| R1 | 0x42EE90 | the `Setup` struct, the saved setup's source ([file-formats.md](file-formats.md)) |
+| R1 | 0x42EE90 | the `Setup` struct, the saved setup's source ([file-formats.md](https://wiki.jamtronix.com/sr18/file-formats/index.md)) |
 | R2 | 0x42F1C0 | the 256-byte MIDI receive ring, filled by the UART interrupt |
 | R3 | 0x401008 | the status → message-type tables of the MIDI parser |
 | R4 | 0x401070 | the parser's 32-state × 16-type transition table |
@@ -115,4 +115,4 @@ transmit interrupt drains what 0x1569C queues.
 | Z2 | Alesis, SR18 Reference Manual | outputs, MIDI, power, the note capacity |
 | Z3 | Reports of the service manual's title and parts list | board name, CPU part |
 
-Details in [sources.md](sources.md).
+Details in [sources.md](https://wiki.jamtronix.com/sr18/sources/index.md).

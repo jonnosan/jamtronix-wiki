@@ -1,12 +1,12 @@
 # Roland TR-8: documented MIDI implementation
 
 What Roland documents for the TR-8, restated in our own words. The device's real behaviour that the documents get
-wrong or omit is in the last section and in [midi-undocumented.md](midi-undocumented.md).
+wrong or omit is in the last section and in [midi-undocumented.md](https://wiki.jamtronix.com/tr-8/midi-undocumented/index.md).
 
 ## Sources
 
 Roland's TR-8 MIDI Implementation Chart (v1.11, 2014), the owner's manual (2014), and the firmware update notes
-covering v1.10–1.60 (details in [sources.md](sources.md)). Facts are paraphrased, not quoted.
+covering v1.10–1.60 (details in [sources.md](https://wiki.jamtronix.com/tr-8/sources/index.md)). Facts are paraphrased, not quoted.
 
 ## Conventions
 
@@ -64,6 +64,6 @@ A0, B0, C1 mute them. The update notes give note names only, not numbers [docume
 
 | ID | Item | Reality | Tag |
 |---|---|---|---|
-| X1 | SysEx | the chart marks SysEx **not sent, not received**. The firmware has a full SysEx receive path, answers an Identity Request, and accepts undocumented control SysEx — see [midi-undocumented.md](midi-undocumented.md) | code |
+| X1 | SysEx | the chart marks SysEx **not sent, not received**. The firmware has a full SysEx receive path, answers an Identity Request, and accepts undocumented control SysEx — see [midi-undocumented.md](https://wiki.jamtronix.com/tr-8/midi-undocumented/index.md) | code |
 | X2 | MIDI echo | Roland documents MIDI IN being passed on to MIDI OUT (a setup option, on from the factory). Not stated: it passes every channel, and SysEx | documented; reported ([yo1frenchtoast/tr8-re](https://github.com/yo1frenchtoast/tr8-re)) |
 | X3 | Program Change → kit | the chart prints the range as 1–15; 0–15 works, and 0 is kit 1 | measured 12 Dec 2026 (one unit) |

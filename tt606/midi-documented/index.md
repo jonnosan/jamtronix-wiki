@@ -9,7 +9,7 @@ our own words, and where the unit differs.
 |---|---|---|
 | A1 | Cyclone Analogic, *TT-606 / TT-78 manual* (RezOSDrum v1.0) | Lesson 20 (MIDI, channels, filtering), the MIDI implementation chart (pp. 52–55), the rear panel |
 
-Details in [sources.md](sources.md).
+Details in [sources.md](https://wiki.jamtronix.com/tt606/sources/index.md).
 
 ## Conventions
 
@@ -49,7 +49,7 @@ Velocity 1–111 is a normal hit, 112–127 an accent; sent as 64 (normal) and 1
 | O1 | Clock | sent and received; it always follows incoming clock |
 | O2 | Start / Stop / Continue | received; Start and Stop sent |
 | O3 | Program change, SPP, Song Select | not recognised: it can't be cued to a bar |
-| O4 | SysEx | pattern backup and restore, and firmware updates (the format isn't documented: see [midi-undocumented.md](midi-undocumented.md)) |
+| O4 | SysEx | pattern backup and restore, and firmware updates (the format isn't documented: see [midi-undocumented.md](https://wiki.jamtronix.com/tt606/midi-undocumented/index.md)) |
 
 ## Where the unit differs from the documents
 

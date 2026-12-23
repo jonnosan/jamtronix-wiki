@@ -6,7 +6,7 @@ has a three-digit LED display and button LEDs, no menu tree: each button opens o
 The map is complete for what the manual describes. No message presses a button or reads the display, but every
 filter value and every mode has its own controller.
 
-The format is explained in [the template](../TEMPLATE/menu-map.md); `python3 menumap.py route fbq2496 STATE` prints a
+The format is explained in [the template](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md); `python3 menumap.py route fbq2496 STATE` prints a
 route.
 
 ## Panel
@@ -128,7 +128,7 @@ stateDiagram-v2
 ## Remote navigation
 
 **No.** No documented message presses a button or reads the display. The controllers set every parametric value and
-switch LEARN, FREEZE, BYPASS, SPEECH and PANIC directly ([midi-documented.md](midi-documented.md)), so a script needs
+switch LEARN, FREEZE, BYPASS, SPEECH and PANIC directly ([midi-documented.md](https://wiki.jamtronix.com/fbq2496/midi-documented/index.md)), so a script needs
 no navigation for what the manual covers; whether the panel and display follow those controllers is not known.
 
 ## Open questions

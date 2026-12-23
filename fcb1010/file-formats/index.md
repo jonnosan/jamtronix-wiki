@@ -1,7 +1,7 @@
 # Behringer FCB1010: file and filesystem formats
 
-What user data the device stores and how. The firmware's location is in [boot-and-firmware.md](boot-and-firmware.md);
-how the dump travels over MIDI (header and packing) is in [midi-documented.md](midi-documented.md).
+What user data the device stores and how. The firmware's location is in [boot-and-firmware.md](https://wiki.jamtronix.com/fcb1010/boot-and-firmware/index.md);
+how the dump travels over MIDI (header and packing) is in [midi-documented.md](https://wiki.jamtronix.com/fcb1010/midi-documented/index.md).
 
 ## Storage
 

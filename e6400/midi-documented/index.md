@@ -11,7 +11,7 @@ last section lists where the unit behaves differently from, or more specifically
 | A2 | E-mu, *EOS 4.0 operation manual* | MIDI modes and channels, MIDI preferences, Magic Load, MIDI Sample Dump, MMC, sequencer sync, SysEx recording |
 | A3 | MMA, MIDI 1.0 specification (Sample Dump Standard, MMC, Identity Request) | the universal messages whose support A2 states |
 
-Full details and links in [sources.md](sources.md). Everything below is documented by these unless a row says
+Full details and links in [sources.md](https://wiki.jamtronix.com/e6400/sources/index.md). Everything below is documented by these unless a row says
 otherwise; the "4.62" column says whether a receive handler for it exists in EOS 4.62 [code].
 
 ## Conventions
@@ -147,7 +147,7 @@ The device ID, MIDI Clock Out, Clock Source and the MMC ID have no parameter ID;
 | D22 | Unhandled universal sub-IDs | anything else under `7E` (e.g. `05` loop points, `07` File Dump) cancels a sample dump in progress | code (0x120C14) |
 | D23 | Sample Dump receive | accepted at any time, no receive screen needed; stored as 16-bit mono; ≤14 bits → 2 bytes per word, 15–21 → 3, more → 4. **Stored one word late**: stored frame i + 1 = sent frame i, so frames 0 and 1 read back as 0 and the last sent frame is lost (send the data one word early, with padding, to land it in place); loop points are stored as sent; the rate is stored from the period in whole nanoseconds (44,100 Hz → 44,099) | code; measured 11 and 17 Dec 2026 |
 | D24 | Sample Dump send | packets carry channel byte `00`, not the device ID; 16-bit words as offset binary in 3 bytes; **while sending, the unit ignores all incoming MIDI** (ACK, NAK, WAIT, CANCEL, new requests): it sends the header, waits about 3.5 s, then a 40-word packet every 0.2055 s on its own timer, about 195 frames/s, about 4 minutes per second of audio | measured 11 and 14 Dec 2026 |
-| D25 | Dump contents | a dump is the sample as stored in sound memory, word for word: a 4,410-frame sample received by Sample Dump (so stored as 4,412 frames, D23) came back by dump as 4,412 frames identical to a direct read of sound memory on [EOS 4.63](eos-4.63.md), with the same rate and loop. A 1.0 s take is dumped as 48,001 frames (its stored length [inferred]) | measured 14 and 17 Dec 2026 |
+| D25 | Dump contents | a dump is the sample as stored in sound memory, word for word: a 4,410-frame sample received by Sample Dump (so stored as 4,412 frames, D23) came back by dump as 4,412 frames identical to a direct read of sound memory on [EOS 4.63](https://wiki.jamtronix.com/e6400/eos-4.63/index.md), with the same rate and loop. A 1.0 s take is dumped as 48,001 frames (its stored length [inferred]) | measured 14 and 17 Dec 2026 |
 | D26 | Sampled rate | takes from the sample inputs are 48 kHz (period 20,833 ns) | measured 14 Dec 2026 |
 | D27 | Dump while sampling screen is up | **don't**: the dump reads sample RAM through the sound chip's host port, which the Create Sample screen's live meters also use, so data comes back as noise or live input under correct headers (the stored sample is unharmed). Dumps from other screens are bit-exact | measured 11 Dec 2026; code (0x10E17C) |
 | D28 | Armed on a MIDI note | when a take is armed to trigger on a MIDI note (Create Sample → Key), the unit answers nothing (identity, editor, panel, dump) and ignores other notes until that note (default C4 = note 72, channel 1) arrives | measured 12 Dec 2026 |

@@ -8,7 +8,7 @@ unit**; only H4's overlay behaviour was tried there, by MIDI.
 
 There are no menus: the 25 keys are the menu. **Hold FUNCTION and press a key to open its page**, and press the same key
 again, with FUNCTION still held, for the second, third and fourth page that some keys have. Only one thing is printed
-above each key; the extra pages are not. The format is explained in [the template](../TEMPLATE/menu-map.md);
+above each key; the extra pages are not. The format is explained in [the template](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md);
 `python3 menumap.py route bass-station-2 STATE` prints a route.
 
 ## Panel
@@ -31,7 +31,7 @@ lowest C, KEY 13 middle C, KEY 25 the top C.
 | C11 | TEMPO, RHYTHM | 40 to 240 BPM; 32 patterns. While an external clock runs, turning TEMPO shows the clock's BPM instead | none; CC 119 | documented |
 | C12 | COARSE, FINE | oscillator tuning; with FUNCTION, the sub-oscillator's (v4.14) | CC 27:59, 26:58 or 30:62, 29:61; NRPN 0:84, 0:77 | documented |
 | C13 | OSC SELECT, LFO DELAY/SPEED, ENV SELECT, NOISE/RING/EXT, pulse width source | switches that choose what the shared knobs edit. They change neither sound nor display | none, but see N9 | documented; code |
-| C14 | The other knobs, buttons and faders | edit the sound directly | their CC or NRPN, see [midi-documented.md](midi-documented.md) | documented |
+| C14 | The other knobs, buttons and faders | edit the sound directly | their CC or NRPN, see [midi-documented.md](https://wiki.jamtronix.com/bass-station-2/midi-documented/index.md) | documented |
 | C15 | ORG. VALUE | two arrow LEDs: which way to turn to get back to the stored value | none | documented |
 
 ## Overview
@@ -241,7 +241,7 @@ factory as copies of the init patch, and the factory sounds come back from Novat
 | T10 | Play it | `seq.play` | hold a key, or LATCH; the key sets the pitch, RHYTHM the timing | documented |
 | T11 | Give one key its own sound | `onkey.arp-swing.overlay-bank` | a bank, 1 to 8; FUNCTION; hold the key and turn the controls; then back to this page and SAVE | documented |
 | T12 | Copy that sound to another key | `overlay.source` | press the other key while the first is held; SAVE the bank afterwards | documented |
-| T13 | Use another tuning | `onkey.tune.table` | a table, 1 to 8; save the patch. Tables are changed over MIDI ([midi-documented.md](midi-documented.md), T1), and SAVE on this page keeps them | documented |
+| T13 | Use another tuning | `onkey.tune.table` | a table, 1 to 8; save the patch. Tables are changed over MIDI ([midi-documented.md](https://wiki.jamtronix.com/bass-station-2/midi-documented/index.md), T1), and SAVE on this page keeps them | documented |
 | T14 | Back up over MIDI | `dump.all` | record on the computer, then FUNCTION held and KEY 25 again; the display goes back to the patch number. This doesn't include overlays, tunings or sequences | documented (the dump); code (what it leaves out) |
 | T15 | Run other gear from the synth's clock | `patch` | FUNCTION+ARP ON: `Srt`. The same again stops it | code |
 
@@ -257,7 +257,7 @@ factory as copies of the init patch, and the factory sounds come back from Novat
 | H6 | `calibration.*`, M88 | sets the analogue calibration back to its middle, measures, and **writes the new one whether or not it succeeded**; what the factory stored is lost. Switching off before `End` or `Err` keeps it. It never returns to the synth. Don't hold the two LFO WAVEFORM buttons at power-on | code |
 | H7 | `bootloader.*`, M85, M87 | the updater, outside the synth's own program. The SysEx reboots a playing unit without a question, and how to leave other than by a firmware file or the power switch is not known | reported; code |
 | H8 | A complete patch library sent to the synth | overwrites all 128 patches, without asking. One patch dump with a number overwrites that patch | documented; code (one patch) |
-| H9 | SysEx classes 74 and 75, and 33 … 04 (hex) | **not for tuning, and not for backups.** 74 changes the analogue calibration or the key velocity curve, at once; 75 makes the calibration change permanent. `04` overwrites the globals, which **include the pitch and mod wheel calibration**, and stores them without checking the length ([midi-undocumented.md](midi-undocumented.md)) | code |
+| H9 | SysEx classes 74 and 75, and 33 … 04 (hex) | **not for tuning, and not for backups.** 74 changes the analogue calibration or the key velocity curve, at once; 75 makes the calibration change permanent. `04` overwrites the globals, which **include the pitch and mod wheel calibration**, and stores them without checking the length ([midi-undocumented.md](https://wiki.jamtronix.com/bass-station-2/midi-undocumented/index.md)) | code |
 | H10 | A sustain pedal held down at power-on | its type is sensed then, so it works the wrong way round until the next power-on | documented; inferred (how long) |
 | H11 | Local off | the keyboard makes no sound. It looks like a fault; switching off and on cures it | documented |
 | H12 | MIDI channel, tune and input gain pages | nothing is lost, but the setting may not be: it is stored only if the **last** press changed the value. One more press at the end of the range (channel 1 or 16, tune 50 either way) and it is forgotten at power-off | code |
@@ -274,9 +274,9 @@ tuning tables can be stored by message too. Only the tempo, TRANSPOSE and the ar
 | N1 | **Set a page without opening it** with its CC or NRPN. NRPN 0:112 = 3 on channel 1 is `B0 63 00 62 70 06 03` | documented |
 | N2 | NRPN 64:n are the globals, with 64 (hex `40`) as the first number: `B0 63 40 62 04 06 vv` is the MIDI channel. They are stored when any On-Key or dump page is left or times out, and lost at power-off without that; sending the same value twice also loses it. **Don't use SysEx `04` for this: it also overwrites the wheel calibration** (H9) | code |
 | N3 | **Local over MIDI is odd**: CC 122 works with exactly 99 (On) and 33 (Off), so the standard 0 and 127 do nothing | code |
-| N4 | **Read the sound back**: `F0 00 20 29 00 33 00 40 F7` returns the sound being edited, `F0 00 20 29 00 33 00 41 nn F7` patch nn. **To store it**, send it back with the bytes after `00 33 00` changed from `00 00` to `01 nn`: that writes patch nn at once. Layout in [file-formats.md](file-formats.md) | code |
+| N4 | **Read the sound back**: `F0 00 20 29 00 33 00 40 F7` returns the sound being edited, `F0 00 20 29 00 33 00 41 nn F7` patch nn. **To store it**, send it back with the bytes after `00 33 00` changed from `00 00` to `01 nn`: that writes patch nn at once. Layout in [file-formats.md](https://wiki.jamtronix.com/bass-station-2/file-formats/index.md) | code |
 | N5 | **Know which patch is selected**: choosing one on the panel sends a program change. The number itself can't be asked for; send one to be sure. After power-on it is 0 | documented (0 at power-on); code |
-| N6 | **Overlays**: choose the bank with NRPN 0:112, then SysEx `4B` copies, `4E` and `4F` load and read one, `4A` saves the bank ([midi-documented.md](midi-documented.md)) | documented |
+| N6 | **Overlays**: choose the bank with NRPN 0:112, then SysEx `4B` copies, `4E` and `4F` load and read one, `4A` saves the bank ([midi-documented.md](https://wiki.jamtronix.com/bass-station-2/midi-documented/index.md)) | documented |
 | N7 | **Arp MIDI routing** (FUNCTION+LATCH): at `Out` the arpeggiator's notes are sent and incoming notes bypass it; at `In` incoming notes go through it, and can be recorded while ARP ON is on; the keys' own notes are sent, and bypass the sequencer. `Out` after power-on | code; inferred (after power-on) |
 | N8 | Table 0 is set to normal tuning at every power-on and can't be stored; the other eight can | documented |
 | N9 | **Watch the panel**: `F0 00 20 29 00 33 00 45 01 01 F7` makes the unit report the controls that have no CC (SAVE, FUNCTION, TRANSPOSE, TEMPO, the select switches) as SysEx; `45 01 00` ends it. `46 01` instead lights every LED and segment, `46 02` runs a changing pattern and `46 00` ends that lamp test. **While it is on, SAVE does nothing on the unit itself** | code |
@@ -299,7 +299,7 @@ tuning tables can be stored by message too. Only the tempo, TRANSPOSE and the ar
 
 | ID | Question |
 |---|---|
-| Q1 | No page has been seen on a unit (only the MIDI side was tried, [midi-undocumented.md](midi-undocumented.md)). Most worth a look, and harmless: `P 0` or `P-0`, the input gain's range, the swing range, whether the tuning table page times out, FUNCTION+ARP ON and FUNCTION+LATCH |
+| Q1 | No page has been seen on a unit (only the MIDI side was tried, [midi-undocumented.md](https://wiki.jamtronix.com/bass-station-2/midi-undocumented/index.md)). Most worth a look, and harmless: `P 0` or `P-0`, the input gain's range, the swing range, whether the tuning table page times out, FUNCTION+ARP ON and FUNCTION+LATCH |
 | Q2 | The two pages between `btl` and `cAL`, and how to leave the bootloader |
 | Q4 | Whether FUNCTION with the oscillator WAVEFORM or RANGE button does anything audible: the code has settings for the sub-oscillator there (NRPN 0:85, 0:81) that no document mentions |
 | Q5 | At power-on only the select switches are read; the first readings of ARP MODE and ARP OCTAVES are thrown away, so those follow patch 0 [code]. Not seen on a unit |

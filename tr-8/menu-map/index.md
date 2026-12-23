@@ -8,7 +8,7 @@ Firmware v1.61. From the owner's manual (2014), the update notes for v1.10–1.6
 Only the Program Change in M35 was tried on a unit; *reported* rows come from
 [yo1frenchtoast/tr8-re](https://github.com/yo1frenchtoast/tr8-re).
 Complete for the modes, the power-on entries and the test pages; knobs that only change a sound are left out. The
-format is explained in [the template](../TEMPLATE/menu-map.md).
+format is explained in [the template](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md).
 
 Button names are as printed. `PAD 1`–`PAD 16` are the lit pads (Roland's update notes call them STEP 1–16).
 `INST SELECT` is any of the eleven buttons BD–RC. `INST` is the DRUM SELECT button, not one of those eleven.
@@ -27,7 +27,7 @@ Button names are as printed. `PAD 1`–`PAD 16` are the lit pads (Roland's updat
 | C8 | LAST STEP | held with a pad: the pattern's length, if only one pattern is selected. Held while stopped, with the SCATTER dial: local mode (T12) | none | documented |
 | C9 | SCALE | steps through the four step lengths, one per press, in every mode | none | documented (in TR-REC); code (every mode) |
 | C10 | CLEAR | erases. With another control in most modes (H1, H2); **on its own** it erases the selected row while a pattern plays in TR-REC or INST REC (H3) | none | documented; code (TR-REC) |
-| C11 | SCATTER dial, DEPTH, ON | type, or depth while DEPTH is lit; on and off. DEPTH+ON: this cycle only | CC 68, 69, 70: receive only, see [midi-documented.md](midi-documented.md) | documented |
+| C11 | SCATTER dial, DEPTH, ON | type, or depth while DEPTH is lit; on and off. DEPTH+ON: this cycle only | CC 68, 69, 70: receive only, see [midi-documented.md](https://wiki.jamtronix.com/tr-8/midi-documented/index.md) | documented |
 | C12 | TEMPO, FINE, SHUFFLE, TAP | tempo and shuffle. TEMPO also turns the value of a held button: see States | CC 9 for shuffle; clock `F8` for tempo | documented |
 | C13 | Display | the tempo; a value for as long as it is being changed; `CLEA` while CLEAR is held; `----` while the tempo follows an outside clock | none | documented (tempo); code |
 
@@ -82,7 +82,7 @@ The mode's own button is lit in all six modes. A light runs along the pads while
 | S16 | `pattern-job.copy-instrument` | display `COPY` | PTN SELECT, PTN SELECT+INST SELECT | more rows to copy (PTN SELECT+INST SELECT again); the STEP rows can be copied too | documented; code (display, STEP rows) |
 | S17 | `pattern-job.random` | TR-REC blinks; a newly made pattern is loaded, not yet stored | PTN SELECT+SCATTER ON | PTN SELECT+SCATTER ON again makes another one; with DEPTH held too, it gets random accents | documented; code (another one, accents) |
 | S18 | `screen-saver` | the panel LEDs run an animation | wait | nothing. It starts only while stopped, after the time set in setup (5 minutes from the factory) | documented; code (only while stopped); inferred (the animation) |
-| S19 | `power-on.updater` | INST SELECT buttons flash; BD and pad 1 flash once a computer is connected | power-on: PAD 1 | the USB drive that takes a system update; see [boot-and-firmware.md](boot-and-firmware.md) | code; reported ([yo1frenchtoast/tr8-re](https://github.com/yo1frenchtoast/tr8-re)) |
+| S19 | `power-on.updater` | INST SELECT buttons flash; BD and pad 1 flash once a computer is connected | power-on: PAD 1 | the USB drive that takes a system update; see [boot-and-firmware.md](https://wiki.jamtronix.com/tr-8/boot-and-firmware/index.md) | code; reported ([yo1frenchtoast/tr8-re](https://github.com/yo1frenchtoast/tr8-re)) |
 | S20 | `power-on.usb-backup` | SCATTER LEDs fade up and down; INST SELECT buttons and pads are lit or moving | power-on: PAD 2 | nothing on the panel. A USB drive with the folders `BACKUP` and `RESTORE` | documented; code (LEDs) |
 | S21 | `power-on.version` | pads 1–5 lit, pad 1 blinks; the display shows a version number (`161`) | power-on: PAD 15 | what is shown: PAD 1 application version, 2 its build number, 3 updater version, 4 its build number, 5 boot loader version. TAP only runs a light round the SCATTER LEDs | code |
 | S22 | `power-on.all-pads` | all 16 pads lit in one colour | power-on: PAD 2+PAD 4 | nothing: no control does anything | code |
@@ -228,15 +228,15 @@ START/STOP stores all of it and restarts the unit; switching off instead drops i
 | H8 | Switching off, and the edit lock | an edited pattern is stored when you press START/STOP to stop, leave TR-REC, INST REC, PTN SELECT or the step loop, or change pattern, and while recording in INST REC at the end of every pass; an edited kit when you change kit or leave KIT or INST. Switched off before that, the change is lost. **Leaving INST PLAY stores nothing**, so an erase made there waits for the next of these. With the lock on nothing is stored: copying and writing a random pattern silently do nothing. But CLEAR+PAD still erases a pattern that isn't the selected one | documented (the lock); code |
 | H9 | Changing kit, or a Program Change | the kit you leave is stored with every change made to it; there is no way back to the old one | code; reported ([yo1frenchtoast/tr8-re](https://github.com/yo1frenchtoast/tr8-re)) |
 | H10 | A restore over USB | the files copied into `RESTORE` replace the kits and patterns of the same numbers | documented; inferred (the replacing) |
-| H11 | The updater (PAD 1 at power-on) | harmless to open. Don't cut the power once it writes; see [boot-and-firmware.md](boot-and-firmware.md) | documented; reported |
+| H11 | The updater (PAD 1 at power-on) | harmless to open. Don't cut the power once it writes; see [boot-and-firmware.md](https://wiki.jamtronix.com/tr-8/boot-and-firmware/index.md) | documented; reported |
 
 ## Remote navigation
 
 **No.** No message presses a button, changes the mode or reads the display; none of the SysEx described in
-[midi-undocumented.md](midi-undocumented.md) does either [code].
+[midi-undocumented.md](https://wiki.jamtronix.com/tr-8/midi-undocumented/index.md) does either [code].
 
 What a script can do, whatever mode the panel is in: start and stop (`FA`, `FC`), choose a kit (Program Change), switch
-scatter (CC 68–70) and turn the sound knobs ([midi-documented.md](midi-documented.md)). It can't choose a pattern: no
+scatter (CC 68–70) and turn the sound knobs ([midi-documented.md](https://wiki.jamtronix.com/tr-8/midi-documented/index.md)). It can't choose a pattern: no
 message for it is documented. The unit sends its own `FA` and `FC`, so a script can follow playing and stopped, but
 not the mode [documented].
 

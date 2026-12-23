@@ -5,7 +5,7 @@ buttons and the two pads. Most of the panel is switches and knobs that set a val
 This map covers firmware V1.2.0 and is complete as far as the manual and the code go; **no row has been seen on a
 unit**. Rows tagged `code` are read from the firmware.
 
-The format is explained in [the template](../TEMPLATE/menu-map.md).
+The format is explained in [the template](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md).
 
 ## Panel
 

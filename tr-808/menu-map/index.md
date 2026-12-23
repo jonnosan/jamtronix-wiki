@@ -5,13 +5,13 @@ one of six running states. The knob is only fully read while the unit is stopped
 simply select the new mode, and from some positions it **overwrites memory** (M16–M24, and Take care).
 
 Covers the stock unit, from the owner's manual and the CPU's program. No unit was examined; "inferred (emulator run)"
-is explained in the [README](README.md). The sound controls (levels, tone, decay, tuning, instrument switches, accent,
-volume) don't change the state and are left out. The format is explained in [the template](../TEMPLATE/menu-map.md).
+is explained in the [README](https://wiki.jamtronix.com/tr-808/index.md). The sound controls (levels, tone, decay, tuning, instrument switches, accent,
+volume) don't change the state and are left out. The format is explained in [the template](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md).
 
 ## Panel
 
 No control has a MIDI message. Three can be worked through sockets on the back, with the SYNC switch there at INPUT for
-the DIN ones; see [midi-documented.md](midi-documented.md).
+the DIN ones; see [midi-documented.md](https://wiki.jamtronix.com/tr-808/midi-documented/index.md).
 
 | ID | Control | What it does | Remote | Tag |
 |---|---|---|---|---|

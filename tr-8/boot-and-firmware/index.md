@@ -41,7 +41,7 @@ lock the knobs [code]. The table has three entries, and the step buttons must ma
 
 If none of the three matches, the application also looks for PTN SELECT (setup), CLEAR (factory reset) and steps
 [2] + [4] (all pads lit) [documented (the first two); code]. The updater is a separate entry, step [1], and belongs to the
-bootloader. Every page these open is in [menu-map.md](menu-map.md).
+bootloader. Every page these open is in [menu-map.md](https://wiki.jamtronix.com/tr-8/menu-map/index.md).
 
 ### Factory / test mode
 
@@ -50,7 +50,7 @@ The v1.61 image contains a factory **test mode** that Roland does not describe;
 
 - Holding **[14] + [16]** at power-on opens it (B1). Eight of its nine pages test the panel, memory, MIDI, USB and audio.
   **Page M-9 erases all patterns, kits and settings on one press of START/STOP, without asking**, and any of pads 9–16 in
-  the menu jumps to it. See [menu-map.md](menu-map.md).
+  the menu jumps to it. See [menu-map.md](https://wiki.jamtronix.com/tr-8/menu-map/index.md).
 - It has its own parameter database (source `hmi\parameter\hmi_prm_testmode.cpp`, strings `"HMI PrmDB Testmode"`,
   `"Testmode"`) with about 33 parameters, the first five labelled **"Debug Val 1"–"Debug Val 5"**.
 - A stepped self-test (`driver\dev_test.cpp`, four tests, the first an erase-and-program test of one spare flash sector)

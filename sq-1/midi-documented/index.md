@@ -3,7 +3,7 @@
 ## Sources
 
 Korg's SQ-1 MIDI Implementation, revision 1.00 (27 Feb 2015), the MIDI implementation chart (dated 7 Oct 2014) and
-the FAQ / tips sheet ([sources.md](sources.md) D2–D4). The owner's manual (D1) adds the ports and the global
+the FAQ / tips sheet ([sources.md](https://wiki.jamtronix.com/sq-1/sources/index.md) D2–D4). The owner's manual (D1) adds the ports and the global
 settings.
 
 ## Conventions
@@ -11,7 +11,7 @@ settings.
 | ID | Item | Value | Tag |
 |---|---|---|---|
 | N1 | Ports | MIDI OUT on a 3.5 mm stereo jack (a mini-plug-to-DIN adapter cable comes with the unit; the jack's wiring standard is not stated, so use Korg's cable); USB-MIDI, both directions. **No DIN MIDI IN**: everything received comes over USB | documented |
-| N2 | Channels | the global MIDI channel is set at power-on ([menu-map.md](menu-map.md), `global`). Channel A sends on that channel, channel B on the next one up (16 wraps to 1) | documented |
+| N2 | Channels | the global MIDI channel is set at power-on ([menu-map.md](https://wiki.jamtronix.com/sq-1/menu-map/index.md), `global`). Channel A sends on that channel, channel B on the next one up (16 wraps to 1) | documented |
 | N3 | Device ID | the SysEx replies carry the global channel as `g` (0–F) | documented |
 | N4 | Korg IDs | manufacturer `42`; SQ-1 family `31 01`, member `00 00` (both LSB first) | documented |
 | N5 | When it sends | notes, clock, Start and Stop are sent **only while the SQ-1 is the clock master** (running from its own clock). Active Sensing and SysEx replies are sent regardless | documented |

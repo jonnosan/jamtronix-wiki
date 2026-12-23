@@ -7,17 +7,20 @@
 | I3 | Firmware studied | **none read by us.** The deep work is other people's: [mxldyn/octamax](https://github.com/mxldyn/octamax) (where the modding started; MKII-focused), [nordseele/octalab](https://github.com/nordseele/octalab) (notes made on an MKI), [sambanks/octabam](https://github.com/sambanks/octabam) and [repeat98/modwerk](https://github.com/repeat98/modwerk). This folder restates Elektron's manual and points at that work |
 | I4 | Units examined | none: nothing was sent to a unit |
 | I5 | Findings as of | 20 Dec 2026 |
+| I6 | Study level | documents only |
+| I7 | Released | MKI 2010, MKII 2017 (reported: [Synthtopia](https://www.synthtopia.com/content/2017/10/06/elektron-octatrack-mkii-now-shipping/)) |
+| I8 | Latest official firmware | OS 1.40C (27 March 2025) (documented: [elektron.se](https://elektron.se/support-downloads/octatrack-mkii)) |
 
 ## Status
 
 | ID | Part | Status | File |
 |---|---|---|---|
-| S1 | Documented MIDI | complete at the level of the manual (OS 1.40A): channels, note maps, the CC map, program change, sync, the MIDI sequencer | [midi-documented.md](midi-documented.md) |
-| S2 | Undocumented MIDI | not studied by us; Elektron publishes no SysEx specification | [midi-undocumented.md](midi-undocumented.md) |
-| S3 | Hardware and memory map | chips and a memory map as reported by others (from an MKII) | [hardware.md](hardware.md) |
-| S4 | Boot and firmware update | the startup menu (with a documented test mode), the OS file format as others decoded it, the mod scene | [boot-and-firmware.md](boot-and-firmware.md) |
-| S5 | File and filesystem formats | the card's sets, projects and audio pool; file formats decoded by others | [file-formats.md](file-formats.md) |
-| S6 | Menu map | the main menus and the startup menu at page level, from the manual; no remote navigation | [menu-map.md](menu-map.md) |
+| S1 | Documented MIDI | complete at the level of the manual (OS 1.40A): channels, note maps, the CC map, program change, sync, the MIDI sequencer | [midi-documented.md](https://wiki.jamtronix.com/octatrack/midi-documented/index.md) |
+| S2 | Undocumented MIDI | not studied by us; Elektron publishes no SysEx specification | [midi-undocumented.md](https://wiki.jamtronix.com/octatrack/midi-undocumented/index.md) |
+| S3 | Hardware and memory map | chips and a memory map as reported by others (from an MKII) | [hardware.md](https://wiki.jamtronix.com/octatrack/hardware/index.md) |
+| S4 | Boot and firmware update | the startup menu (with a documented test mode), the OS file format as others decoded it, the mod scene | [boot-and-firmware.md](https://wiki.jamtronix.com/octatrack/boot-and-firmware/index.md) |
+| S5 | File and filesystem formats | the card's sets, projects and audio pool; file formats decoded by others | [file-formats.md](https://wiki.jamtronix.com/octatrack/file-formats/index.md) |
+| S6 | Menu map | the main menus and the startup menu at page level, from the manual; no remote navigation | [menu-map.md](https://wiki.jamtronix.com/octatrack/menu-map/index.md) |
 
 ## Main findings
 
@@ -32,4 +35,4 @@
 
 ## Sources
 
-[sources.md](sources.md). Provenance tags are explained in the [top-level README](../README.md#provenance).
+[sources.md](https://wiki.jamtronix.com/octatrack/sources/index.md). Provenance tags are explained in the [top-level README](https://wiki.jamtronix.com/about/index.md#provenance).

@@ -28,7 +28,7 @@ known comes from the manual, the USB descriptors and the firmware image (disasse
 ## Memory map
 
 From the firmware image's LDR load addresses and the disassembly [code]. Full table in
-[boot-and-firmware.md](boot-and-firmware.md#memory-map-from-the-ldr-block-targets):
+[boot-and-firmware.md](https://wiki.jamtronix.com/studio-bridge/boot-and-firmware/index.md#memory-map-from-the-ldr-block-targets):
 
 | ID | Region | Address |
 |---|---|---|
@@ -47,4 +47,4 @@ From the firmware image's LDR load addresses and the disassembly [code]. Full ta
 | Z2 | The unit's own USB descriptors | H4 |
 | Z3 | The V1.01 image (de-substituted and disassembled) and the Model 24 V1.70 image | H1, H8, the memory map |
 
-Details in [sources.md](sources.md).
+Details in [sources.md](https://wiki.jamtronix.com/studio-bridge/sources/index.md).

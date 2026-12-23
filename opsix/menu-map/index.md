@@ -6,7 +6,7 @@ has been seen on a unit. The map is complete for the home page, the twelve page 
 reset. The buttons for the service modes were read from the code; their pages are listed only briefly. The opsix mk II and
 opsix native are not covered.
 
-The format is explained in [the template](../TEMPLATE/menu-map.md); `python3 menumap.py route opsix STATE` prints a
+The format is explained in [the template](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md); `python3 menumap.py route opsix STATE` prints a
 route.
 
 ## Panel
@@ -317,9 +317,9 @@ behind the page.
 | N1 | **Pages can't be opened over MIDI.** No CC, SysEx or Property Exchange message for a page or a button is documented or was found in the OS 3.1.2 code | documented; code |
 | N2 | **One dialog can be opened**: a 32-voice DX7 bank dump brings up the import question. It can't be answered over MIDI, so it waits for a hand | documented; code (no remote buttons) |
 | N3 | **The display can't be read.** Nothing sends its text, the page or the LEDs | documented; code |
-| N4 | What can be read: the current program and channel (the ChannelList resource), the program names (ProgramList) and the values of 22 parameters (X-ProgramEdit), over MIDI-CI Property Exchange; see [midi-documented.md](midi-documented.md) | documented |
+| N4 | What can be read: the current program and channel (the ChannelList resource), the program names (ProgramList) and the values of 22 parameters (X-ProgramEdit), over MIDI-CI Property Exchange; see [midi-documented.md](https://wiki.jamtronix.com/opsix/midi-documented/index.md) | documented |
 | N5 | What can be changed without a page: the parameters with a CC, the program (bank select and program change, if Rx Prog Chg is on), and start and stop (`FA`, `FC`, if Rx Transport is on). These change the sound, not the page | documented |
-| N6 | The USB network API ([midi-undocumented.md](midi-undocumented.md)) reads and sets every parameter, and has calls for randomise and undo. Its message definitions have no call for a page, a button or the display; the nearest thing is an event that carries a panel layer number. It hasn't been tried on a unit | code |
+| N6 | The USB network API ([midi-undocumented.md](https://wiki.jamtronix.com/opsix/midi-undocumented/index.md)) reads and sets every parameter, and has calls for randomise and undo. Its message definitions have no call for a page, a button or the display; the nearest thing is an event that carries a panel layer number. It hasn't been tried on a unit | code |
 | N7 | **To get to a known page by hand**: ALGO. From the Write, Initialize, Recall and import questions press NO first. Don't press ALGO twice: on the home page it silences the sound | documented; code |
 
 ### Traps for a script

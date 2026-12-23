@@ -48,11 +48,11 @@ dispatch targeting the DSP. What each item and value *mean* as a named effect pa
 
 **The DSP host port.** `0x71` and the `0x59` mailbox writers drive a small window of 16-bit register pairs at
 external `0x200000`–`0x200006` as address / data (with autoincrement) / control, with a reset line and a ready
-flag — the signature of a host-port interface to the TMS320VC5501 DSP (see [hardware.md](hardware.md)). The
+flag — the signature of a host-port interface to the TMS320VC5501 DSP (see [hardware.md](https://wiki.jamtronix.com/kp3plus/hardware/index.md)). The
 firmware *can* read that window back internally (`0x20000A`), but no code on the `0x21` service path transmits, so
 the read-back is not exposed over MIDI.
 
-**What the factory test program sends.** With the [test program](menu-map.md#the-factory-test-program) running, the unit reports on its serial MIDI port (the MIDI OUT
+**What the factory test program sends.** With the [test program](https://wiki.jamtronix.com/kp3plus/menu-map/index.md#the-factory-test-program) running, the unit reports on its serial MIDI port (the MIDI OUT
 socket, inferred), with a third header, `F0 42 22 00 01 1A`. The messages are sent from `0xE20A`–`0xE2A4`:
 
 | ID | Message | When | Tag |

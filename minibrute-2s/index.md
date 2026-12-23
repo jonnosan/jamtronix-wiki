@@ -7,29 +7,32 @@
 | I3 | Firmware studied | update `1.0.18.73` read in full; `1.0.12.37` compared. Addresses in this folder are for the `1.0.18.73` build |
 | I4 | Units examined | none — this is an off-line firmware read; nothing was sent to a unit. Items needing hardware are marked as such |
 | I5 | Findings as of | 17 Dec 2026 |
+| I6 | Study level | firmware read |
+| I7 | Released | 2018 (reported: [recordingmag.com](https://www.recordingmag.com/arturia-minibrute-2-ecosystem-now-available/)) |
+| I8 | Latest official firmware | 1.0.18.73 (21 Feb 2018) (documented: [arturia.com](https://www.arturia.com/products/hardware-synths/minibrute-2s/resources)) |
 
 ## Status
 
 | ID | Part | Status | File |
 |---|---|---|---|
-| S1 | Documented MIDI | partial (the maker ships no MIDI implementation chart and no SysEx spec; what is documented is prose) | [midi-documented.md](midi-documented.md) |
-| S2 | Undocumented MIDI | the SysEx control protocol enumerated from the firmware | [midi-undocumented.md](midi-undocumented.md) |
-| S3 | Hardware and memory map | from the code (no schematic) | [hardware.md](hardware.md) |
-| S4 | Boot and firmware update | image format, checksums and power-on combinations read; the updater itself is outside the image | [boot-and-firmware.md](boot-and-firmware.md) |
-| S5 | File and filesystem formats | pattern, chain and settings areas located; byte layout of a pattern not published | [file-formats.md](file-formats.md) |
-| S6 | Menu map | complete for the 2S, from the manual and the code: 36 states, display texts, power-on combinations, the hidden demo list | [menu-map.md](menu-map.md) |
+| S1 | Documented MIDI | partial (the maker ships no MIDI implementation chart and no SysEx spec; what is documented is prose) | [midi-documented.md](https://wiki.jamtronix.com/minibrute-2s/midi-documented/index.md) |
+| S2 | Undocumented MIDI | the SysEx control protocol enumerated from the firmware | [midi-undocumented.md](https://wiki.jamtronix.com/minibrute-2s/midi-undocumented/index.md) |
+| S3 | Hardware and memory map | from the code (no schematic) | [hardware.md](https://wiki.jamtronix.com/minibrute-2s/hardware/index.md) |
+| S4 | Boot and firmware update | image format, checksums and power-on combinations read; the updater itself is outside the image | [boot-and-firmware.md](https://wiki.jamtronix.com/minibrute-2s/boot-and-firmware/index.md) |
+| S5 | File and filesystem formats | pattern, chain and settings areas located; byte layout of a pattern not published | [file-formats.md](https://wiki.jamtronix.com/minibrute-2s/file-formats/index.md) |
+| S6 | Menu map | complete for the 2S, from the manual and the code: 36 states, display texts, power-on combinations, the hidden demo list | [menu-map.md](https://wiki.jamtronix.com/minibrute-2s/menu-map/index.md) |
 
 ## Main findings
 
 - **Some SysEx messages erase or write flash**, among them one that erases pattern D-01 and one that marks the unit for a firmware
-  update. **Never sweep this device with unknown commands**; see [midi-undocumented.md](midi-undocumented.md). (code)
+  update. **Never sweep this device with unknown commands**; see [midi-undocumented.md](https://wiki.jamtronix.com/minibrute-2s/midi-undocumented/index.md). (code)
 - **Two power-on key combinations erase without asking**: SAVE+COPY+PASTE+ERASE (all patterns, chain, settings) and 16+32+48+64 (pad
-  calibration). See [boot-and-firmware.md](boot-and-firmware.md). (code; not tried on a unit)
+  calibration). See [boot-and-firmware.md](https://wiki.jamtronix.com/minibrute-2s/boot-and-firmware/index.md). (code; not tried on a unit)
 - Arturia distribute **one `.led` file for both the MiniBrute 2 and the 2S**. A strap on the board tells the firmware which model it
   is in, and it then uses a USB name and product ID of its own for each: `0404` for the 2S, `0405` for the MiniBrute 2. (code)
 - The file is ASCII hex holding **80 checked records**, not a bare image. The application runs at `0x08004000`; the 16 KB below it are
   not in the file. (code)
-- A **hidden list of demo patterns** opens with three quick presses of LOAD. See [menu-map.md](menu-map.md). (code; not tried on a unit)
+- A **hidden list of demo patterns** opens with three quick presses of LOAD. See [menu-map.md](https://wiki.jamtronix.com/minibrute-2s/menu-map/index.md). (code; not tried on a unit)
 - The device speaks Arturia's **"MCC v2" SysEx protocol**, `F0 00 20 6B <dev> 42 <cmd> <pr> <p> <c> [value…] F7`, which no Arturia
   document for these models describes. (code)
 - Besides the 56 control ids published by [soyersoyer/sysex-controls](https://github.com/soyersoyer/sysex-controls), the settings
@@ -41,4 +44,4 @@
 
 ## Sources
 
-[sources.md](sources.md). Provenance tags are explained in the [top-level README](../README.md#provenance).
+[sources.md](https://wiki.jamtronix.com/minibrute-2s/sources/index.md). Provenance tags are explained in the [top-level README](https://wiki.jamtronix.com/about/index.md#provenance).

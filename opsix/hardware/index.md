@@ -20,7 +20,7 @@ No schematic or service manual was available. Everything here comes from Korg's 
 | ID | Part | Role | Address / bus | Tag |
 |---|---|---|---|---|
 | C1 | BCM2837 (Compute Module 3) | everything: synth engine, UI, USB, storage | — | documented; code |
-| C2 | STM32F0, 64 KB flash / 8 KB RAM class | **panel 0**: scans a key matrix, decides the start-up mode (see [boot-and-firmware.md](boot-and-firmware.md)); uses TIM1/3/15/16/17, DMA | flash `0x08000000`, RAM `0x20000000`–`0x20002000` | code; part family inferred from the peripheral map (GPIO at `0x48000000`, TIM14–17) |
+| C2 | STM32F0, 64 KB flash / 8 KB RAM class | **panel 0**: scans a key matrix, decides the start-up mode (see [boot-and-firmware.md](https://wiki.jamtronix.com/opsix/boot-and-firmware/index.md)); uses TIM1/3/15/16/17, DMA | flash `0x08000000`, RAM `0x20000000`–`0x20002000` | code; part family inferred from the peripheral map (GPIO at `0x48000000`, TIM14–17) |
 | C3 | STM32F0 class | **panel 1** (same peripheral set as panel 0) | as C2 | code; inferred |
 | C4 | STM32F0 class | **key scanner**: USART1, ADC, IWDG, TIM14 | as C2 | code; inferred |
 
@@ -48,4 +48,4 @@ are runtime addresses.
 
 ## Sources
 
-No schematic or service manual. The update file and the two Korg manuals in [sources.md](sources.md).
+No schematic or service manual. The update file and the two Korg manuals in [sources.md](https://wiki.jamtronix.com/opsix/sources/index.md).

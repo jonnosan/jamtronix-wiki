@@ -7,7 +7,7 @@ firmware-level behaviour that the code explains and the manual does not.
 
 Nothing here was tried on a real TR-606. The firmware is read from the image; MAME's TR-606 driver is a port-less
 skeleton, so it confirms only CPU/instruction execution, and the program was run in a µCOM-43 model of the board wired
-from the service notes' schematic (see the [README](README.md)). The port map, STATUS inputs and voice-slot map are **documented** by
+from the service notes' schematic (see the [README](https://wiki.jamtronix.com/tr-606/index.md)). The port map, STATUS inputs and voice-slot map are **documented** by
 the TR-606 Service Notes; the rest is **code** or **inferred**, never measured.
 
 ## Summary
@@ -61,7 +61,7 @@ behaviour behind the panel.
 | K1 | Where | `$7CF`–`$7FF`, 49 bytes, past the 2,000 bytes NEC rates the part for. The last executable instruction is `$7CD` `JMP $102`; nothing jumps past it | code |
 | K2 | Shared | **byte-identical** to the same range of the TR-808 image, and all but the first byte of the TB-303's | code (byte comparison of the images) |
 | K3 | What it is | coherent code: port I/O and a call chain, sitting past the rated ROM size with no entry point | code |
-| K4 | Purpose | most likely **NEC's mask-ROM chip-test block baked into the µPD650C silicon**, not Roland code. See the µPD650C family comparison, [../compare-upd650c-tr808-tr606-tb303.md](../compare-upd650c-tr808-tr606-tb303.md), and the TR-808's treatment at [../tr-808/midi-undocumented.md](../tr-808/midi-undocumented.md) | inferred |
+| K4 | Purpose | most likely **NEC's mask-ROM chip-test block baked into the µPD650C silicon**, not Roland code. See the µPD650C family comparison, [../compare-upd650c-tr808-tr606-tb303.md](https://wiki.jamtronix.com/topics/compare-upd650c-tr808-tr606-tb303/index.md), and the TR-808's treatment at [../tr-808/midi-undocumented.md](https://wiki.jamtronix.com/tr-808/midi-undocumented/index.md) | inferred |
 
 ### Triggers quantised to the interrupt
 
@@ -76,7 +76,7 @@ behaviour behind the panel.
 | ID | Item | Detail | Tag |
 |---|---|---|---|
 | M1 | Chain display | `sub_728` turns the chosen pattern (`$12`, 0–15) and the number of further patterns in its chain (`$13`, 0–3) into the LED row in `$08`: the first pattern and the rest of its chain within a block of four | code |
-| M2 | Mode code | `$04` bit 0 = a WRITE position, bit 1 = a TRACK position: PATTERN PLAY 0, PATTERN WRITE 1, TRACK PLAY 2, TRACK WRITE 3. Every path tests it as it goes, so turning MODE while running acts at once ([menu-map.md](menu-map.md)) | documented; code |
+| M2 | Mode code | `$04` bit 0 = a WRITE position, bit 1 = a TRACK position: PATTERN PLAY 0, PATTERN WRITE 1, TRACK PLAY 2, TRACK WRITE 3. Every path tests it as it goes, so turning MODE while running acts at once ([menu-map.md](https://wiki.jamtronix.com/tr-606/menu-map/index.md)) | documented; code |
 
 ### Panel and key handling
 
@@ -95,10 +95,10 @@ behaviour behind the panel.
 | B2 | Step-write toggle | the toggle (`$3D1`–`$3E5`) builds a one-hot mask from the instrument-code cell `$06` bits 0–1 (00 → 8, 01 → 4, 10 → 2, 11 → 1), exclusive-ors it into the stored nibble, and picks the half of IC7 from bit 2 of the same code | code |
 | B3 | Slot → voice | **documented** by the service notes' INSTRUMENT-DATA labelling: port E bits 0–3 = CH, OH, CY, HT; port F bits 0–3 = LT, SD, BD, AC (accent), matching the one-hot write | documented; code |
 | B4 | Capacity | IC7: 16 steps × 16 patterns × 2 groups × 2 halves = 1,024 nibbles, the 32 patterns. IC8: 12 blocks of 64 bars, 768 nibbles of tracks, the rest for settings | documented (the address lines); code |
-| B5 | Settings | in IC8 at port F = 12–15: the D.C. and D.S. bars and the group of each track; the scale and last step of each pattern ([file-formats.md](file-formats.md) G2–G5) | code |
+| B5 | Settings | in IC8 at port F = 12–15: the D.C. and D.S. bars and the group of each track; the scale and last step of each pattern ([file-formats.md](https://wiki.jamtronix.com/tr-606/file-formats/index.md) G2–G5) | code |
 | B6 | Tracks | one nibble a bar, the pattern number, with a block shift loop (`$29F`) for deleting and inserting; the track is cell `$2A`, loaded from the TRACK/INSTRUMENT switch `$06` | code |
 
-The byte-level view is in [file-formats.md](file-formats.md).
+The byte-level view is in [file-formats.md](https://wiki.jamtronix.com/tr-606/file-formats/index.md).
 
 ## How it was found
 
@@ -119,5 +119,5 @@ The byte-level view is in [file-formats.md](file-formats.md).
 
 | ID | Question | What would settle it |
 |---|---|---|
-| O4 | Is the `$7CF`–`$7FF` tail NEC's chip-test block (K4)? | compare the TB-303's `d650c-133` and the related µPD553 images; see [../compare-upd650c-tr808-tr606-tb303.md](../compare-upd650c-tr808-tr606-tb303.md) |
+| O4 | Is the `$7CF`–`$7FF` tail NEC's chip-test block (K4)? | compare the TB-303's `d650c-133` and the related µPD553 images; see [../compare-upd650c-tr808-tr606-tb303.md](https://wiki.jamtronix.com/topics/compare-upd650c-tr808-tr606-tb303/index.md) |
 | O5 | Was the factory loader really the way Roland loaded the patterns, and what were the two paths in L8 for? | a Roland document or the fixture |

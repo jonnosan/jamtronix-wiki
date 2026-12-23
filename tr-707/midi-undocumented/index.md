@@ -1,7 +1,7 @@
 # Roland TR-707: undocumented MIDI
 
 Everything the firmware accepts or sends beyond what Roland's documents describe. Addresses are for MAME's dump
-(see [README.md](README.md)). All of it is read from the code; **nothing has been sent to a unit**.
+(see [README.md](https://wiki.jamtronix.com/tr-707/index.md)). All of it is read from the code; **nothing has been sent to a unit**.
 
 ## Summary
 
@@ -21,10 +21,10 @@ leave out is how the documented messages behave:
 
 | ID | Goal | State | Tag |
 |---|---|---|---|
-| G1 | Factory, test or service modes | **present**: the documented test mode, the demo restore (it keeps the MIDI settings: undocumented), and an undocumented **boot from the cartridge RAM** ([boot-and-firmware.md](boot-and-firmware.md)). **None is reachable over MIDI**, and there is no soft reboot: no SWI, WAI or SLP anywhere, and no code jumps to the reset entry | code |
+| G1 | Factory, test or service modes | **present**: the documented test mode, the demo restore (it keeps the MIDI settings: undocumented), and an undocumented **boot from the cartridge RAM** ([boot-and-firmware.md](https://wiki.jamtronix.com/tr-707/boot-and-firmware/index.md)). **None is reachable over MIDI**, and there is no soft reboot: no SWI, WAI or SLP anywhere, and no code jumps to the reset entry | code |
 | G2 | Remote panel: read the screen | **absent**. The LCD shadow (`$E0-$F9`) and the LED shadow (`$58-$5B`) are read only by the display refresh, the renderers and the test mode; no transmit path reads them (every access in the image checked) | code |
 | G3 | Remote panel: inject a key | **partial**. A Note On becomes a press of main key 1-16 (U1 below), only in Track Play, flagged as coming from MIDI so some consumers ignore it; the start/stop pedal jack injects START/STOP. Nothing reaches SHIFT, the mode keys, ENTER or the rest of the panel | code |
-| G4 | Anything else undocumented | **present**: the rows below, the differences listed in [midi-documented.md](midi-documented.md#where-the-unit-differs-from-the-documents), the sync and tape behaviour in [hardware.md](hardware.md) and [file-formats.md](file-formats.md), and a few dead code fragments (`$C693`, `$C845`, `$C853-$C86A`, `$E028`, `$F08E`, and a timer-overflow handler nothing enables), none of them a hidden mode | code |
+| G4 | Anything else undocumented | **present**: the rows below, the differences listed in [midi-documented.md](https://wiki.jamtronix.com/tr-707/midi-documented/index.md#where-the-unit-differs-from-the-documents), the sync and tape behaviour in [hardware.md](https://wiki.jamtronix.com/tr-707/hardware/index.md) and [file-formats.md](https://wiki.jamtronix.com/tr-707/file-formats/index.md), and a few dead code fragments (`$C693`, `$C845`, `$C853-$C86A`, `$E028`, `$F08E`, and a timer-overflow handler nothing enables), none of them a hidden mode | code |
 
 ## Messages
 
@@ -68,8 +68,8 @@ Transmit-notes mode and the choice of table A or B are not stored: both are off 
 
 ### SysEx: how the bulk dump really behaves
 
-The handshake is documented ([midi-documented.md](midi-documented.md)); the byte layout of a data block is in
-[file-formats.md](file-formats.md#sysex-bulk-dump). Everything in this table is beyond the documents.
+The handshake is documented ([midi-documented.md](https://wiki.jamtronix.com/tr-707/midi-documented/index.md)); the byte layout of a data block is in
+[file-formats.md](https://wiki.jamtronix.com/tr-707/file-formats/index.md#sysex-bulk-dump). Everything in this table is beyond the documents.
 
 | ID | Point | Behaviour | Address | Tag |
 |---|---|---|---|---|

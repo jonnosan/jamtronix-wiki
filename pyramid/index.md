@@ -5,20 +5,23 @@
 | I1 | Maker | Squarp Instruments |
 | I2 | Model(s) covered | Pyramid (legacy; not the Hapax or Hermod). The unit examined is an MK1, the one whose touchpad is flush with the case |
 | I3 | Firmware studied | **PyraOS 4.03** (10 October 2023, the last listed), read off line. Addresses in this folder are for 4.03 |
-| I4 | Units examined | one MK1: project files saved and loaded and MIDI output logged, 29 November to 7 December 2026; then, running our [PyraOS 4.03-M1](pyraos-4.03-m1.md) patch, the panel key map, the inject reach, the screen-read and the top-level menu confirmed on the hardware, 17 December 2026. Everything tagged code is **untried** on the unit; where it also says **emulated**, the 4.03 program did it in an emulator made for the [menu map](menu-map.md) |
+| I4 | Units examined | one MK1: project files saved and loaded and MIDI output logged, 29 November to 7 December 2026; then, running our [PyraOS 4.03-M1](https://wiki.jamtronix.com/pyramid/pyraos-4.03-m1/index.md) patch, the panel key map, the inject reach, the screen-read and the top-level menu confirmed on the hardware, 17 December 2026. Everything tagged code is **untried** on the unit; where it also says **emulated**, the 4.03 program did it in an emulator made for the [menu map](https://wiki.jamtronix.com/pyramid/menu-map/index.md) |
 | I5 | Findings as of | 17 December 2026 |
+| I6 | Study level | tried on a unit |
+| I7 | Released | 2015 (reported: [Synthtopia](https://www.synthtopia.com/content/2015/05/22/pyramid-sequencer-now-available-for-pre-order/)) |
+| I8 | Latest official firmware | PyraOS 4.03 (10 October 2023) (documented: [squarp.net](https://squarp.net/legacy/pyramid/firmware/)) |
 
 ## Status
 
 | ID | Part | Status | File |
 |---|---|---|---|
-| S1 | Documented MIDI | complete: Squarp's chart V4.0, the settings, and where the code adds detail | [midi-documented.md](midi-documented.md) |
-| S2 | Undocumented MIDI | complete for input: no hidden stock commands; the TURBO MIDI message decoded; the firmware's panel key codes mapped | [midi-undocumented.md](midi-undocumented.md) |
-| S3 | Hardware and memory map | processor, ports and memory from the code; no schematic | [hardware.md](hardware.md) |
-| S4 | Boot and firmware update | power-on keys complete; the boot loader read from the running unit (Boot7 V1.32), its SD updater and no-signature-check confirmed | [boot-and-firmware.md](boot-and-firmware.md) |
-| S5 | File and filesystem formats | project files decoded; effect automation from the code only | [file-formats.md](file-formats.md) |
-| S6 | Menu map | complete for PyraOS 4.03, from the guide, the code and the emulator; the top level confirmed on the unit | [menu-map.md](menu-map.md) |
-| S7 | Our patched firmware, **PyraOS 4.03-M1** | a SysEx monitor (PEEK/POKE/CALL/SET_FLAGS), a KEY_DUP and a SD_DUP tee, and CALL-based key-inject plus framebuffer screen-read for a full remote panel; the source and a script that patches your own 4.03 image | [pyraos-4.03-m1.md](pyraos-4.03-m1.md) |
+| S1 | Documented MIDI | complete: Squarp's chart V4.0, the settings, and where the code adds detail | [midi-documented.md](https://wiki.jamtronix.com/pyramid/midi-documented/index.md) |
+| S2 | Undocumented MIDI | complete for input: no hidden stock commands; the TURBO MIDI message decoded; the firmware's panel key codes mapped | [midi-undocumented.md](https://wiki.jamtronix.com/pyramid/midi-undocumented/index.md) |
+| S3 | Hardware and memory map | processor, ports and memory from the code; no schematic | [hardware.md](https://wiki.jamtronix.com/pyramid/hardware/index.md) |
+| S4 | Boot and firmware update | power-on keys complete; the boot loader read from the running unit (Boot7 V1.32), its SD updater and no-signature-check confirmed | [boot-and-firmware.md](https://wiki.jamtronix.com/pyramid/boot-and-firmware/index.md) |
+| S5 | File and filesystem formats | project files decoded; effect automation from the code only | [file-formats.md](https://wiki.jamtronix.com/pyramid/file-formats/index.md) |
+| S6 | Menu map | complete for PyraOS 4.03, from the guide, the code and the emulator; the top level confirmed on the unit | [menu-map.md](https://wiki.jamtronix.com/pyramid/menu-map/index.md) |
+| S7 | Our patched firmware, **PyraOS 4.03-M1** | a SysEx monitor (PEEK/POKE/CALL/SET_FLAGS), a KEY_DUP and a SD_DUP tee, and CALL-based key-inject plus framebuffer screen-read for a full remote panel; the source and a script that patches your own 4.03 image | [pyraos-4.03-m1.md](https://wiki.jamtronix.com/pyramid/pyraos-4.03-m1/index.md) |
 | S8 | A tool | [jonnosan/jtx-remote](https://github.com/jonnosan/jtx-remote): one CLI for the remote panel, the monitor, and building/flashing PyraOS 4.03-M1 from your own stock image | [jtx-remote](https://github.com/jonnosan/jtx-remote) |
 
 ## Main findings
@@ -40,14 +43,14 @@
 - **In stock firmware, no SysEx command of its own, and no way to load a project over MIDI**: received SysEx is passed
   on or dropped. The documented controls (PYRAMiDi, assigned notes and CCs, clock and transport) are all there is. [code]
 - **Song Position is only good for position 0**, which returns to the start; any other position is ignored. [code]
-- **A patched build, [PyraOS 4.03-M1](pyraos-4.03-m1.md), adds a full remote panel over MIDI** (ours, not Squarp's):
+- **A patched build, [PyraOS 4.03-M1](https://wiki.jamtronix.com/pyramid/pyraos-4.03-m1/index.md), adds a full remote panel over MIDI** (ours, not Squarp's):
   a SysEx monitor (PEEK/POKE/CALL), CALL-based injection of any button, pad, transport key or chord, and a screen
   read by PEEK-ing the display framebuffer. Flashing it also showed the boot loader accepts a modified app (no
   signature check) and let it be dumped. Encoder *turns* can't be injected yet; the SD-write tee isn't safe as
   built. [measured 17 Dec 2026]
 
-Provenance tags are explained in the [top-level README](../README.md#provenance).
+Provenance tags are explained in the [top-level README](https://wiki.jamtronix.com/about/index.md#provenance).
 
 ## Sources
 
-[sources.md](sources.md).
+[sources.md](https://wiki.jamtronix.com/pyramid/sources/index.md).

@@ -6,7 +6,7 @@ Everything the firmware accepts or sends that no Behringer document describes.
 
 **Not yet studied.** No code has been read, so nothing undocumented has been found. The documented set is already
 unusually wide: a remote panel (every key and encoder) and a screen dump are in Behringer's own MIDI implementation
-([midi-documented.md](midi-documented.md)).
+([midi-documented.md](https://wiki.jamtronix.com/rev2496/midi-documented/index.md)).
 
 ## Messages
 
@@ -16,7 +16,7 @@ unusually wide: a remote panel (every key and encoder) and a screen dump are in 
 
 ## How it was found
 
-Nothing yet. The application is ARM7 code with the DSP's program inside it ([boot-and-firmware.md](boot-and-firmware.md)),
+Nothing yet. The application is ARM7 code with the DSP's program inside it ([boot-and-firmware.md](https://wiki.jamtronix.com/rev2496/boot-and-firmware/index.md)),
 so a read would follow the controller's UART handler to its command table, as on the DEQ2496 [inferred].
 
 ## Open questions
@@ -25,5 +25,5 @@ so a read would follow the controller's UART handler to its command table, as on
   hazard for any script sending SysEx.
 - What does `01` (identify) answer, word for word?
 - Are there SysEx commands beyond the documented ones (the DEQ2496 has several more of the same family)?
-- Do the effect NRPNs work on 1.2 ([midi-documented.md](midi-documented.md), D1)?
+- Do the effect NRPNs work on 1.2 ([midi-documented.md](https://wiki.jamtronix.com/rev2496/midi-documented/index.md), D1)?
 - Does the boot loader answer anything but `34`?

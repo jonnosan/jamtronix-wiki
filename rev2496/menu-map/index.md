@@ -6,7 +6,7 @@ unit. The map is complete for the levels, menus and power-on modes the manual de
 same four page slots for every algorithm, with their names and contents in a table under States. By the MIDI
 implementation, a script can press every key and turn every encoder, and read the screen back.
 
-The format is explained in [the template](../TEMPLATE/menu-map.md); `python3 menumap.py route rev2496 STATE` prints a
+The format is explained in [the template](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md); `python3 menumap.py route rev2496 STATE` prints a
 route.
 
 ## Panel
@@ -152,12 +152,12 @@ combination in hand, and an E once something is edited [documented].
 
 **Yes, by Behringer's document: every key and encoder can be worked by NRPN, and the screen can be read back** —
 but none of it has been tried on a unit, and an owner reports that NRPNs other than COMPARE and BYPASS did nothing on
-1.2 ([midi-documented.md](midi-documented.md), D1). It needs RECEIVE set to include controllers (and SysEx, for the
+1.2 ([midi-documented.md](https://wiki.jamtronix.com/rev2496/midi-documented/index.md), D1). It needs RECEIVE set to include controllers (and SysEx, for the
 screen) by hand on `setup.midi`.
 
 | ID | Rule for a script | Tag |
 |---|---|---|
-| N1 | **Press**: NRPN 220–235 with the value 1, on the combination channel ([midi-documented.md](midi-documented.md), R1–R12). **Turn**: NRPN 236–245, the value being the number of steps | documented |
+| N1 | **Press**: NRPN 220–235 with the value 1, on the combination channel ([midi-documented.md](https://wiki.jamtronix.com/rev2496/midi-documented/index.md), R1–R12). **Turn**: NRPN 236–245, the value being the number of steps | documented |
 | N2 | **Where am I**: SysEx `F0 00 20 32 7F 16 76 F7`; the answer, command `36`, is the 128 × 64 screen, 16 × 128 bytes. The tab bar names the page; an inverted tab is the one open | documented (the message); inferred (reading the page from the picture) |
 | N3 | **Lost**: ENGINE A (NRPN 220) leaves every menu, unstored edits stay in the edit buffer | documented |
 | N4 | **Values without the panel**: every parameter has its own NRPN on the engine's channel, so a script need not walk the pages to set one | documented |

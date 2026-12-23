@@ -7,17 +7,20 @@
 | I3 | Firmware studied | the **Plus** OS EPROM, two builds (64 KB each, a 27C512): **2.03**, and one labelled v2.00 that calls itself **2.01** on screen. The archived dumps have the EPROM's low eight address lines in reverse order (A0↔A7 … A3↔A4); put back in order, the text is readable and the ROM's own checksum passes [code]. Addresses in this folder are for 2.03 in the right order |
 | I4 | Units examined | the firmware was read off line. Nothing in the undocumented findings here has been tried on a unit, except where a page says measured |
 | I5 | Findings as of | 17 Dec 2026 |
+| I6 | Study level | tried on a unit |
+| I7 | Released | not found |
+| I8 | Latest official firmware | not found |
 
 ## Status
 
 | ID | Part | Status | File |
 |---|---|---|---|
-| S1 | Documented MIDI | complete from the owner's manual and the Plus addendum; the SysEx program format is the one [Bob Page documented in 1989](https://discmaster.textfiles.com/view/5646/audioversion4.94knowledgemediaresourcelibraryoctober1994.iso/unix/midi_doc/qdrvrbsy) | [midi-documented.md](midi-documented.md) |
-| S2 | Undocumented MIDI | notes, with the resonator pitch table; opening any page by SysEx; which messages are echoed; no display read and no button press | [midi-undocumented.md](midi-undocumented.md) |
-| S3 | Hardware and memory map | 8051-family CPU, 64 KB EPROM, 32 KB battery-backed RAM with the programs, effects chip in external data space; no schematic | [hardware.md](hardware.md) |
-| S4 | Boot and firmware update | start-up, and three undocumented power-on button combinations, **one of which erases every program**; the socketed EPROM | [boot-and-firmware.md](boot-and-firmware.md) |
-| S5 | File and filesystem formats | the 128-byte program, with the Plus additions | [file-formats.md](file-formats.md) |
-| S6 | Menu map | complete: 237 states in all eight configurations, from the code; any page opens by SysEx, nothing reads the display back | [menu-map.md](menu-map.md) |
+| S1 | Documented MIDI | complete from the owner's manual and the Plus addendum; the SysEx program format is the one [Bob Page documented in 1989](https://discmaster.textfiles.com/view/5646/audioversion4.94knowledgemediaresourcelibraryoctober1994.iso/unix/midi_doc/qdrvrbsy) | [midi-documented.md](https://wiki.jamtronix.com/quadraverb/midi-documented/index.md) |
+| S2 | Undocumented MIDI | notes, with the resonator pitch table; opening any page by SysEx; which messages are echoed; no display read and no button press | [midi-undocumented.md](https://wiki.jamtronix.com/quadraverb/midi-undocumented/index.md) |
+| S3 | Hardware and memory map | 8051-family CPU, 64 KB EPROM, 32 KB battery-backed RAM with the programs, effects chip in external data space; no schematic | [hardware.md](https://wiki.jamtronix.com/quadraverb/hardware/index.md) |
+| S4 | Boot and firmware update | start-up, and three undocumented power-on button combinations, **one of which erases every program**; the socketed EPROM | [boot-and-firmware.md](https://wiki.jamtronix.com/quadraverb/boot-and-firmware/index.md) |
+| S5 | File and filesystem formats | the 128-byte program, with the Plus additions | [file-formats.md](https://wiki.jamtronix.com/quadraverb/file-formats/index.md) |
+| S6 | Menu map | complete: 237 states in all eight configurations, from the code; any page opens by SysEx, nothing reads the display back | [menu-map.md](https://wiki.jamtronix.com/quadraverb/menu-map/index.md) |
 
 ## Main findings
 
@@ -35,4 +38,4 @@
 
 ## Sources
 
-[sources.md](sources.md). Provenance tags are explained in the [top-level README](../README.md#provenance).
+[sources.md](https://wiki.jamtronix.com/quadraverb/sources/index.md). Provenance tags are explained in the [top-level README](https://wiki.jamtronix.com/about/index.md#provenance).

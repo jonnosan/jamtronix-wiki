@@ -5,7 +5,7 @@ What the owner's manual says, restated in our own words. Nothing here has been t
 ## Sources
 
 The SU200 owner's manual (English, 2000): the MIDI pages and the MIDI implementation chart (version 1.0, dated
-6 Oct 1999). Details in [sources.md](sources.md).
+6 Oct 1999). Details in [sources.md](https://wiki.jamtronix.com/su200/sources/index.md).
 
 ## Conventions
 
@@ -57,4 +57,4 @@ The chart gives the range as 36–76; the pad numbers below follow from counting
 ## Where the unit differs from the documents
 
 Not tested yet: no message has been sent to a unit. Open points are in
-[midi-undocumented.md](midi-undocumented.md#open-questions).
+[midi-undocumented.md](https://wiki.jamtronix.com/su200/midi-undocumented/index.md#open-questions).

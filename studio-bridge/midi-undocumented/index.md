@@ -93,7 +93,7 @@ exist in the panel scanner (the factory key test reads all 24 track-REC, 24 INPU
 is not possible over this channel** [code]. The ready-made remote-transport route is instead the footswitch jack.
 
 **Driving menus:** because `1C` reaches MENU, ENTER, F-keys and the dial, a computer can navigate the menus, not
-just the transport: [menu-map.md](menu-map.md) has every page and the messages that lead there. It is open-loop,
+just the transport: [menu-map.md](https://wiki.jamtronix.com/studio-bridge/menu-map/index.md) has every page and the messages that lead there. It is open-loop,
 since the screen cannot be read back over this channel. **DAW control mode can be left this way (F1, then F4) but
 probably not started**: its last question acts when F4 is let go, and `1C` sends only a press [code; not tried].
 
@@ -157,7 +157,7 @@ ports do not carry it.
 ### MIDI is transmit-only
 
 Over MIDI the Studio Bridge sends sync and transport from its own clock and never follows: no clock/SPP/MTC/MMC
-input, no CC or note handling [code; documented — see [midi-documented.md](midi-documented.md)]. The one receive
+input, no CC or note handling [code; documented — see [midi-documented.md](https://wiki.jamtronix.com/studio-bridge/midi-documented/index.md)]. The one receive
 path is **DAW control mode**, where per TASCAM's DAW manual it recognises MCU/HUI **LED, switch and display
 feedback** (lighting its buttons and updating its display from the DAW) — documented, not a hidden feature, and it
 still takes no transport or sync even then.

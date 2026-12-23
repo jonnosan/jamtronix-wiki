@@ -3,9 +3,9 @@
 ## Firmware images
 
 None read. The application is in the GD32F405's internal flash from `0x08010000`, behind a 64 KB boot loader
-([hardware.md](hardware.md), M1–M2) (documented). Official builds are installed with Behringer's **Control Tribe**
+([hardware.md](https://wiki.jamtronix.com/bcr32/hardware/index.md), M1–M2) (documented). Official builds are installed with Behringer's **Control Tribe**
 app, which also edits many of the unit's functions (D1 p.23) (documented). The version on a unit is shown in the
-global settings ([menu-map.md](menu-map.md), `settings`, MIDI CTRL β) (documented). Whether the maker publishes the
+global settings ([menu-map.md](https://wiki.jamtronix.com/bcr32/menu-map/index.md), `settings`, MIDI CTRL β) (documented). Whether the maker publishes the
 image as a file outside the app was not checked.
 
 The maker's [MusicTribeOpenSource/0715-AAW](https://github.com/MusicTribeOpenSource/0715-AAW) builds a demo

@@ -10,7 +10,7 @@ from a unit.
 | R1 | Behringer, *MIDI Foot Controller FCB1010 User Manual* (16 pages, PDF dated March 2013) | functions, implementation chart, global configuration, dump procedure |
 | R2 | Behringer, *FCB1010 SysEx File Structure* (3 pages, 2003) | the dump header, packing and memory layout |
 
-Details and links in [sources.md](sources.md).
+Details and links in [sources.md](https://wiki.jamtronix.com/fcb1010/sources/index.md).
 
 ## Conventions
 

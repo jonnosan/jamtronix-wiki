@@ -4,20 +4,23 @@
 |---|---|---|
 | I1 | Maker | Novation |
 | I2 | Model(s) covered | the 1U Drum Station rack module: the "classic" first version (1995/96), the V2 (1997, orange lettering) and the D-Station (2002, a new panel on the same design). One owner's manual covers them all |
-| I3 | Firmware studied | **v1.3**, read and disassembled: both EPROMs of one unit read (hashes only, in [sources.md](sources.md)), and the 32 KB program disassembled with a recursive-descent pass over [MAME's MN1880 decoder](https://github.com/mamedev/mame/blob/master/src/devices/cpu/mn1880/mn1880d.cpp). The 1.2 → 1.3 difference is six bytes; the sample ROM did not change |
+| I3 | Firmware studied | **v1.3**, read and disassembled: both EPROMs of one unit read (hashes only, in [sources.md](https://wiki.jamtronix.com/drum-station/sources/index.md)), and the 32 KB program disassembled with a recursive-descent pass over [MAME's MN1880 decoder](https://github.com/mamedev/mame/blob/master/src/devices/cpu/mn1880/mn1880d.cpp). The 1.2 → 1.3 difference is six bytes; the sample ROM did not change |
 | I4 | Units examined | one rack unit with OS 1.3, opened to read its chips; nothing was sent to it over MIDI |
 | I5 | Findings as of | 20 Dec 2026 |
+| I6 | Study level | firmware read |
+| I7 | Released | 1995 (reported: [Wikipedia](https://en.wikipedia.org/wiki/Novation_Digital_Music_Systems)) |
+| I8 | Latest official firmware | 1.3 (documented) |
 
 ## Status
 
 | ID | Part | Status | File |
 |---|---|---|---|
-| S1 | Documented MIDI | complete: the owner's manual and its 1996 addendum, restated (notes, CC map, program change, SysEx save, clock) | [midi-documented.md](midi-documented.md) |
-| S2 | Undocumented MIDI | the MIDI-in path and the SysEx handler read from the program: the receive interrupt and buffer, the running-status parser, and the two SysEx dump commands with their byte values | [midi-undocumented.md](midi-undocumented.md) |
-| S3 | Hardware and memory map | chips and the CPU's data-space map from [MAME](https://github.com/mamedev/mame/blob/master/src/mame/novation/drumsta.cpp); the program-space layout read from the code | [hardware.md](hardware.md) |
-| S4 | Boot and firmware update | ROMs and versions; the start-up; the AUDITION power-on branch; the six bytes that changed 1.2 → 1.3; no field update | [boot-and-firmware.md](boot-and-firmware.md) |
-| S5 | File and filesystem formats | the stored data and the nibble-split SysEx dump format | [file-formats.md](file-formats.md) |
-| S6 | Menu map | complete at the level of modes and utility pages, from the owner's manual; no script can navigate it | [menu-map.md](menu-map.md) |
+| S1 | Documented MIDI | complete: the owner's manual and its 1996 addendum, restated (notes, CC map, program change, SysEx save, clock) | [midi-documented.md](https://wiki.jamtronix.com/drum-station/midi-documented/index.md) |
+| S2 | Undocumented MIDI | the MIDI-in path and the SysEx handler read from the program: the receive interrupt and buffer, the running-status parser, and the two SysEx dump commands with their byte values | [midi-undocumented.md](https://wiki.jamtronix.com/drum-station/midi-undocumented/index.md) |
+| S3 | Hardware and memory map | chips and the CPU's data-space map from [MAME](https://github.com/mamedev/mame/blob/master/src/mame/novation/drumsta.cpp); the program-space layout read from the code | [hardware.md](https://wiki.jamtronix.com/drum-station/hardware/index.md) |
+| S4 | Boot and firmware update | ROMs and versions; the start-up; the AUDITION power-on branch; the six bytes that changed 1.2 → 1.3; no field update | [boot-and-firmware.md](https://wiki.jamtronix.com/drum-station/boot-and-firmware/index.md) |
+| S5 | File and filesystem formats | the stored data and the nibble-split SysEx dump format | [file-formats.md](https://wiki.jamtronix.com/drum-station/file-formats/index.md) |
+| S6 | Menu map | complete at the level of modes and utility pages, from the owner's manual; no script can navigate it | [menu-map.md](https://wiki.jamtronix.com/drum-station/menu-map/index.md) |
 
 ## Main findings
 
@@ -34,4 +37,4 @@
 
 ## Sources
 
-[sources.md](sources.md). Provenance tags are explained in the [top-level README](../README.md#provenance).
+[sources.md](https://wiki.jamtronix.com/drum-station/sources/index.md). Provenance tags are explained in the [top-level README](https://wiki.jamtronix.com/about/index.md#provenance).

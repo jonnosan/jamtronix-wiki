@@ -6,7 +6,7 @@ Edit matrices of all ten algorithms. Very little was seen on a unit. The code al
 turn both knobs and send the display back;
 **none of them has been tried on a unit**.
 
-The format is explained in [the template](../TEMPLATE/menu-map.md); `python3 menumap.py route pcm80 STATE` prints a
+The format is explained in [the template](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md); `python3 menumap.py route pcm80 STATE` prints a
 route.
 
 ## Panel
@@ -232,7 +232,7 @@ that points to Control 1.0.
 | ID | To do this | Go to | Then | Tag |
 |---|---|---|---|---|
 | T1 | load an effect | `bank.program` or `bank.register` | find it with SELECT, Up and Down, then Load/✱; **the new name on the display alone changes nothing** (`✱`) | documented; code |
-| T2 | load an effect by MIDI | nowhere | a program change, with bank select: [midi-documented.md](midi-documented.md). The sound drops out for about a second | measured 13 Dec 2026 (loads); measured 30 Nov 2026 (gap) |
+| T2 | load an effect by MIDI | nowhere | a program change, with bank select: [midi-documented.md](https://wiki.jamtronix.com/pcm80/midi-documented/index.md). The sound drops out for about a second | measured 13 Dec 2026 (loads); measured 30 Nov 2026 (gap) |
 | T3 | reach all the parameters | `control.system` | 1.0: ADJUST to Pro; then Edit | documented; code |
 | T4 | put a parameter on the soft row | `soft-row-assign` | SELECT the position, ADJUST the parameter, Edit; then store the effect | documented |
 | T5 | turn memory protect off | `control.system` | 1.5: ADJUST to off. It is on from the factory | documented; code |
@@ -262,7 +262,7 @@ that points to Control 1.0.
 | H10 | the soft knob in the bank modes | turning ADJUST there changes the running effect, so it counts as an edit of its value, not a choice of effect | documented |
 | H11 | output level, Control 0.6 | its two settings differ by 14 dB | documented |
 | H12 | Control settings | they act at once and stay after power-off, without storing a setup | measured 29 Nov 2026 (1.1 and 3.1) |
-| H13 | Anything that receives SysEx | **received dumps overwrite or delete registers, banks, maps, chains and setups even with memory protect on.** Protect guards the panel's Store only. See [midi-undocumented.md](midi-undocumented.md) | code |
+| H13 | Anything that receives SysEx | **received dumps overwrite or delete registers, banks, maps, chains and setups even with memory protect on.** Protect guards the panel's Store only. See [midi-undocumented.md](https://wiki.jamtronix.com/pcm80/midi-undocumented/index.md) | code |
 | H14 | Control 3.7 | switching SysEx off or changing the device ID from a script ends its own control | code |
 
 ## Remote navigation
@@ -308,5 +308,5 @@ other's mode doesn't follow.
 |---|---|
 | Q1 | Do the remote presses, knobs, display and LED messages work on a unit? Nothing in N1–N7 has been tried |
 | Q7 | None of the power-on modes has been seen on a unit; they are from the service manual and the code |
-| Q8 | What the text monitor on commands `0D`, `0E` and `0F` is good for ([midi-undocumented.md](midi-undocumented.md)); untried |
+| Q8 | What the text monitor on commands `0D`, `0E` and `0F` is good for ([midi-undocumented.md](https://wiki.jamtronix.com/pcm80/midi-undocumented/index.md)); untried |
 | Q9 | Control 2.1 loads an extension from a card; the manual leaves it for the future and no such card is known here |

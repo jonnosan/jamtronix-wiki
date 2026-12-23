@@ -2,14 +2,14 @@
 
 Every screen, soft-key row and dialog we know of on the E-mu E6400 Classic, for **EOS 4.62**, the last Classic OS. The
 first two levels (about 100 screens) were walked on a unit by remote key presses on 17 Dec 2026; that unit ran the
-patched build [EOS 4.63](eos-4.63.md). Its menus show no difference: the labels seen agree with 4.62's own menu table
+patched build [EOS 4.63](https://wiki.jamtronix.com/e6400/eos-4.63/index.md). Its menus show no difference: the labels seen agree with 4.62's own menu table
 wherever that has them, and only the version number and the free preset memory differ. Rows dated 11, 12 or 16 Dec are
 from the same unit on 4.62 itself. Deeper pages are from E-mu's EOS 4.0 manual and its 4.01 and 4.6 addenda (tag
 `documented`) and from 4.62's menu table (tag `code`); **those have not been pressed**. The Ultra models have more:
 effects pages, Beat Munger, MIDI triggers.
 
-The format is explained in [the template](../TEMPLATE/menu-map.md); `python3 menumap.py route e6400 STATE` prints a
-route with the bytes to send. Sources: [sources.md](sources.md).
+The format is explained in [the template](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md); `python3 menumap.py route e6400 STATE` prints a
+route with the bytes to send. Sources: [sources.md](https://wiki.jamtronix.com/e6400/sources/index.md).
 
 ## Panel
 
@@ -858,7 +858,7 @@ password is in that manual.
 | H27 | M292 | nearly every tool changes the sample for good (not Copy, nor setting loop points or the loop type). Opening a tool changes nothing: first comes a page or a question, and the last OK processes. **Truncate and Reverse have only the start-and-end page, so their first OK processes**; DCFilter has a bare OK; SwapLR, S<->M and Integrty ask. Integrty repairs the whole bank. No tool has been opened on a unit | documented; code |
 | H28 | M265, M381 | one step only, and it swaps: pressed twice you are back. Sample undo works only if it is enabled at Setup → Misc, keeps its copy on the system drive (needs room there), and doesn't cover loop points. Sequence redo doesn't cover recordings | documented |
 | H29 | M387 | changes the sequence. Track Delete is for good | documented |
-| H30 | M401 | replaces the OS. See [boot-and-firmware.md](boot-and-firmware.md#firmware-update) | measured 17 Dec 2026; documented; code |
+| H30 | M401 | replaces the OS. See [boot-and-firmware.md](https://wiki.jamtronix.com/e6400/boot-and-firmware/index.md#firmware-update) | measured 17 Dec 2026; documented; code |
 | H31 | `power.debug-monitor` | the unit should hang until it is switched off and on | code; inferred |
 | H32 | Switching off | **the RAM bank is gone**: presets, samples, sequences, edits and the mixer's map, unless saved. Kept: Master settings, flash presets and sequences. Never saved, even with the bank: the sequencer's loop and locate points. The ADC Gain goes back to 0 dB | documented; code (the mixer's map) |
 | H33 | Sample Edit, its key | opening the module stops every note: good against a hanging note, bad in a show | documented |
@@ -869,19 +869,19 @@ password is in that manual.
 ## Remote navigation
 
 Stock EOS has a whole remote panel over SysEx (product `7F`): every key, the wheel, the screen. The walk was done with
-it. The full list is in [midi-undocumented.md](midi-undocumented.md).
+it. The full list is in [midi-undocumented.md](https://wiki.jamtronix.com/e6400/midi-undocumented/index.md).
 
 | ID | Rule for a script | Tag |
 |---|---|---|
 | N1 | **The messages here are for device ID 0**, the default. For another ID change the fourth byte, in every message. `7F` there is not accepted. The fifth byte is free; the unit repeats it in its answers | measured 11 Dec 2026; code |
 | N2 | Open a session first: `F0 18 7F 00 00 10 F7`. The unit answers `F0 18 7F 00 00 7F 11 00 08 F7` within 40 ms. Without it nothing below is accepted. Close with `F0 18 7F 00 00 11 F7` | measured 11 and 14 Dec 2026 |
 | N3 | A press is two messages: press, with `01` before `F7`, then release, with `00`: `F0 18 7F 00 00 40 kk 00 01 F7`, `F0 18 7F 00 00 40 kk 00 00 F7`, kk = the key's code in hex. The Remote cells in Moves hold both. **Never send a code below 81** (`51` hex) | measured 11 Dec 2026; code (below 81) |
-| N4 | Read the screen before every soft key: `F0 18 7F 00 00 51 F7` returns a 240×64 picture ([format](midi-undocumented.md)). The same F key does something else on the next row, and some of it erases | measured 11 Dec 2026 |
+| N4 | Read the screen before every soft key: `F0 18 7F 00 00 51 F7` returns a 240×64 picture ([format](https://wiki.jamtronix.com/e6400/midi-undocumented/index.md)). The same F key does something else on the next row, and some of it erases | measured 11 Dec 2026 |
 | N5 | The unit says nothing back about a remote press. Wait 0.25–0.4 s between presses that change the page, 0.12 s for DEC and INC, then read the screen. The picture comes only after the redraw: up to 2.4 s after Exit, longer after several presses | measured 11 and 14 Dec 2026 |
 | N6 | If no picture comes within 8 s, empty the input and ask until two answers agree. Giving up sooner leaves you one picture behind | measured 14 Dec 2026 |
 | N7 | Which state: first the bottom line (soft-key labels, a message line or nothing), then the title. A ▲ row keeps its module's title, so **only the labels tell `master.memory` from `master.utils`** | measured 17 Dec 2026 |
 | N8 | To set a list field: DEC more often than it has values, then INC the number of steps. Values stop at the ends. A preset takes digits: three, or fewer and Enter | measured 11 Dec 2026; documented (digits) |
-| N9 | Some settings need no panel: [midi-documented.md](midi-documented.md) has most parameters, and bank loading and saving have messages of their own ([midi-undocumented.md](midi-undocumented.md), untried) | measured 11 Dec 2026 (parameters); code (bank loading) |
+| N9 | Some settings need no panel: [midi-documented.md](https://wiki.jamtronix.com/e6400/midi-documented/index.md) has most parameters, and bank loading and saving have messages of their own ([midi-undocumented.md](https://wiki.jamtronix.com/e6400/midi-undocumented/index.md), untried) | measured 11 Dec 2026 (parameters); code (bank loading) |
 | N10 | `F0 18 7F 00 00 7F 00 F7` makes the unit ignore its own panel, `F0 18 7F 00 00 7F 01 F7` gives it back. Don't leave it ignored: a person couldn't help any more | code |
 | N11 | Holding one key while pressing another: send both presses, then both releases. Untried, so no Remote cell relies on it | inferred |
 

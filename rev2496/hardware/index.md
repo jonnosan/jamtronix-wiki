@@ -30,7 +30,7 @@ unit. No unit examined here.
 | C5 | MCP809 | reset supervisor | — | documented |
 
 The DEQ2496 V1 has the same controller but **two ADSP-21065L** DSPs, so the two units share a firmware platform, not
-a board ([deq2496/hardware.md](../deq2496/hardware.md)) [documented; reported].
+a board ([deq2496/hardware.md](https://wiki.jamtronix.com/deq2496/hardware/index.md)) [documented; reported].
 
 ## Memory map
 
@@ -50,4 +50,4 @@ fills the application area up to `0x4DFFF` [code].
 
 Behringer's schematic sets "REV2496F Ultraverb Pro" rev B (analog I/O, digital I/O and MIDI, front panel) and
 "REV2496 Ultraverb Pro" rev D (codec and clocks, DSP, controller and power), and an owner's teardown photos (details in
-[sources.md](sources.md)). There is no service manual.
+[sources.md](https://wiki.jamtronix.com/rev2496/sources/index.md)). There is no service manual.

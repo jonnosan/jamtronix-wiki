@@ -5,7 +5,7 @@
 | ID | Item | Value | Tag |
 |---|---|---|---|
 | B1 | Where it lives | mostly in the 2 MB serial flash beside the microcontroller; the FPGA's configuration and the DSP's code are presumably loaded from there at power-up | reported ([teardown](https://khronscave.blogspot.com/2021/07/72-motu-828-mk3-teardown.html)); inferred |
-| B2 | Latest release | v1.01, 29 Nov 2012 | reported ([MOTUnation forum](https://www.motunation.com/forum/viewtopic.php?p=342514)) |
+| B2 | Latest release | v1.01, 29 Nov 2012, which owners' posts tie to the Hybrid; the last version for the first 828mk3 is not confirmed | reported ([MOTUnation forum](https://www.motunation.com/forum/viewtopic.php?p=342514)) |
 | B3 | Image read | none | — |
 
 ## Boot sequence

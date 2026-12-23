@@ -61,13 +61,13 @@ bytes 126, 124 and 71 do in the sound engine is not traced: the engine gets prog
 | S1 | Products | `40` (A-Station) or **`41`**, very probably the K-Station's ID | code; inferred |
 | S2 | Channel | `7F` or the Rx channel | code |
 | S3 | Types | `00`–`03` (sound, program, pair, global; 128 or 256 bytes) and `40`–`43` (their requests). `41`/`42` need bank 1–4 and program < 100; `42` an even program | code |
-| S4 | OS update types | `7D`/`7E`/`7F` are not handled by the running OS's parser: the same image's boot code takes them, at power-on with MODE SELECT held ([boot-and-firmware.md](boot-and-firmware.md), K1) | code |
+| S4 | OS update types | `7D`/`7E`/`7F` are not handled by the running OS's parser: the same image's boot code takes them, at power-on with MODE SELECT held ([boot-and-firmware.md](https://wiki.jamtronix.com/a-station/boot-and-firmware/index.md), K1) | code |
 
 ### Sending the factory OS (X6)
 
 **In MIDI TX CH mode (MODE SELECT until the Tx channel LED is lit), hold number buttons 4 and 6 together, without 5**:
 the OS sends the factory image (flash 0x200000) out of MIDI OUT as a complete update file in the format of
-[boot-and-firmware.md](boot-and-firmware.md), U1–U3 [code: 0x3432 tracks buttons 4–6 in that mode only and calls
+[boot-and-firmware.md](https://wiki.jamtronix.com/a-station/boot-and-firmware/index.md), U1–U3 [code: 0x3432 tracks buttons 4–6 in that mode only and calls
 the sender at 0x10DC]. It only sends; nothing is written. A recording of it is that unit's factory OS, and its
 version bytes say which OS it is.
 
@@ -82,7 +82,7 @@ MODE SELECT, `P` +, `N` −, `D` DEMO [code].
 | G1 | NRPN 0–47 | CC 98 (number) then CC 6 (value) writes the live value at once; the only gate is the channel | code |
 | G2 | Storing | the globals are written to flash (0x21FF00) **only when MODE SELECT leaves the Rx, Tx or Utility mode**, or when a global dump (type `03`) is received with memory protect off | code |
 | G3 | The globals dump | type `03` (and request `43`) sends the 256-byte **page in flash**, not the live values | code |
-| G4 | So | an NRPN to a global (e.g. 40, master tuning) takes effect but a dump shows the old value until the mode is left with MODE SELECT. This fits the measured D8 in [midi-documented.md](midi-documented.md) | code; inferred (that D8 is this) |
+| G4 | So | an NRPN to a global (e.g. 40, master tuning) takes effect but a dump shows the old value until the mode is left with MODE SELECT. This fits the measured D8 in [midi-documented.md](https://wiki.jamtronix.com/a-station/midi-documented/index.md) | code; inferred (that D8 is this) |
 
 ## What it transmits (X8–X10)
 
@@ -94,7 +94,7 @@ channel** (global byte 5) [code].
 |---|---|---|---|
 | T1 | **A CC or NRPN per panel edit** (knob, or a value changed in a keypad menu); an NRPN as CC 98 = number then CC 6 = value (CC 99 never sent) | only when the value differs from the last one sent for that parameter; that memory is cleared whenever a program is loaded, so the first touch of each control after a program change always sends (0x4A54) | code |
 | T2 | **CC 32 = bank (1–4), then the program change** | a program selected on the panel (keypad or ±) | code |
-| T3 | Arpeggiator notes | per the arp's note destination ([midi-documented.md](midi-documented.md), D17) | code |
+| T3 | Arpeggiator notes | per the arp's note destination ([midi-documented.md](https://wiki.jamtronix.com/a-station/midi-documented/index.md), D17) | code |
 | T4 | Clock (F8) | Clock Source `IS` or `ES` only (D18) | code |
 | T5 | SysEx dumps | on a request (`40`–`43`) or from the UTILITY keys (D15). Each data byte is sent as it is, masked to 7 bits (no 8-to-7 packing); the header is a template in the image, so the SysEx channel is always `7F` and the version bytes are the image's | code |
 | T6 | The factory OS | the Tx-mode combination (X6) | code |
@@ -117,7 +117,7 @@ parameter replays as its whole byte, so a recorded change to one field also re-s
 ## How it was found
 
 Novation's OS 2.1.02 update file was decoded into its 43,008-byte program image (see
-[boot-and-firmware.md](boot-and-firmware.md)), then disassembled with GNU binutils built for `h8300-elf` and decompiled in Ghidra with an H8/300H processor
+[boot-and-firmware.md](https://wiki.jamtronix.com/a-station/boot-and-firmware/index.md)), then disassembled with GNU binutils built for `h8300-elf` and decompiled in Ghidra with an H8/300H processor
 module. The receive path was followed from the serial interrupt to the parser's tables (one 6-byte entry per status: handler,
 data bytes, flags), and the CC/NRPN map read off its table. The documented CC column was then checked on the unit
 (68 CCs each set exactly the program byte the manual says), which is good evidence the map was read right.

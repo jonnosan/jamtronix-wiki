@@ -7,7 +7,7 @@ message behaves differently in the code or on a unit, that is under "Where the u
 ## Sources
 
 User Guide v5.0; the v2.5 and v4.14 "New Features" guides (byte-level SysEx and the added NRPNs). Details and
-links in [sources.md](sources.md).
+links in [sources.md](https://wiki.jamtronix.com/bass-station-2/sources/index.md).
 
 ## Conventions
 
@@ -45,7 +45,7 @@ retrigger.
 ### SysEx command set (class `0x33`)
 
 Frame `F0 00 20 29 00 33 00 <cmd> … F7`. "Since" is the firmware the command was first documented/present in
-(see [midi-undocumented.md](midi-undocumented.md) for how the version was dated).
+(see [midi-undocumented.md](https://wiki.jamtronix.com/bass-station-2/midi-undocumented/index.md) for how the version was dated).
 
 | ID | cmd | message | since |
 |---|---|---|---|
@@ -62,7 +62,7 @@ Frame `F0 00 20 29 00 33 00 <cmd> … F7`. "Since" is the firmware the command w
 | S11 | `4F nn` | AFX: export/dump overlay nn → 106-byte reply (import format) | v4.14 |
 
 The patch dump itself (`00` current, `01 nn` for patch nn) is emitted by the On-Key Global Dump too. Novation does
-not publish the patch dump's byte layout; it is in [file-formats.md](file-formats.md) (from [francoisgeorgy/BS2-SysEx](https://github.com/francoisgeorgy/BS2-SysEx) + the code).
+not publish the patch dump's byte layout; it is in [file-formats.md](https://wiki.jamtronix.com/bass-station-2/file-formats/index.md) (from [francoisgeorgy/BS2-SysEx](https://github.com/francoisgeorgy/BS2-SysEx) + the code).
 
 ### Tuning (MIDI Tuning Standard)
 
@@ -87,10 +87,10 @@ not publish the patch dump's byte layout; it is in [file-formats.md](file-format
 | ID | Point | Detail | Tag |
 |---|---|---|---|
 | W1 | SysEx `48` | stores tuning tables 1–8, as documented; the panel's SAVE on the tuning page runs the same code | code |
-| W2 | The documented AFX overlay set stops at `0x4F` | The firmware has a further command `0x50` (SysEx bank-select) and, in v4.15, `0x51`–`0x58` — none documented ([midi-undocumented.md](midi-undocumented.md)) | code |
+| W2 | The documented AFX overlay set stops at `0x4F` | The firmware has a further command `0x50` (SysEx bank-select) and, in v4.15, `0x51`–`0x58` — none documented ([midi-undocumented.md](https://wiki.jamtronix.com/bass-station-2/midi-undocumented/index.md)) | code |
 | W3 | Transport | The guide does not mention Start/Stop/Continue or Song Position; the arp/sequencer is started by notes, and neither transport nor SPP is acted on. The unit can send it: FUNCTION + ARP ON sends Start or Stop, and clock while started | documented; code |
 | W4 | Panel transmit | Every panel edit is transmitted as the CC or NRPN that sets it (CC via `B0`, NRPN via CC 98 then 6), plus pitch bend and channel pressure | code |
 | W5 | Overlay move and clear (`4D`, `4C`) | The guide says a move empties its source and `4C` empties its slot. On a unit, after `4D 07 05` the target was used **and the source still read as used**, and after `4C` the slot still read as used (read back with `4F`). Copy (`4B 05 02`) did what the guide says. Why is not known | documented; measured 17 Dec 2026 (build 696) |
 | W6 | Overlay bank 0 | With bank 0 (no bank) selected, `4F` returns every overlay as zeros and the undocumented `54` does not answer: select a bank 1–8 first, with NRPN 0:112 or `50` | measured 17 Dec 2026 (build 696) |
 | W7 | Unsaved overlay edits | Edits made by SysEx survive a change to bank 0 and back, but are lost on a change to another bank 1–8 and back. `4A` keeps them; `49` then `4A` leaves the bank blank | measured 17 Dec 2026 (build 696) |
-| W8 | CC and NRPN coverage | Sending every CC 0–119 (except 6, 38 and 96–101) and every NRPN 0:0–127, at values 0, 1, 64 and 127, and reading the patch dump after each: **78 CCs and 41 NRPNs change the patch**. Ten of those NRPNs are not in the guide ([midi-undocumented.md](midi-undocumented.md), T8); no NRPN with MSB 1–7 changes it | measured 17 Dec 2026 (build 696) |
+| W8 | CC and NRPN coverage | Sending every CC 0–119 (except 6, 38 and 96–101) and every NRPN 0:0–127, at values 0, 1, 64 and 127, and reading the patch dump after each: **78 CCs and 41 NRPNs change the patch**. Ten of those NRPNs are not in the guide ([midi-undocumented.md](https://wiki.jamtronix.com/bass-station-2/midi-undocumented/index.md), T8); no NRPN with MSB 1–7 changes it | measured 17 Dec 2026 (build 696) |

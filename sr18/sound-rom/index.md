@@ -1,9 +1,9 @@
 # SR18: the factory sound ROM
 
 The factory sounds live in the upper banks of the same banked parallel NOR as the boot loader and app
-([boot-and-firmware.md](boot-and-firmware.md), D1–D2): **32 MB in 32 × 1 MB banks**, mapped into the Blackfin
+([boot-and-firmware.md](https://wiki.jamtronix.com/sr18/boot-and-firmware/index.md), D1–D2): **32 MB in 32 × 1 MB banks**, mapped into the Blackfin
 async bank at `0x20000000` in a 1 MB window, with the visible bank chosen by a latch at `0x20100000`. All of the
-layout below was read with the unofficial monitor's **peek** ([firmware-v2.07.md](firmware-v2.07.md)) and
+layout below was read with the unofficial monitor's **peek** ([firmware-v2.07.md](https://wiki.jamtronix.com/sr18/firmware-v2.07/index.md)) and
 cross-checked against the firmware's own loader (`tables/tbl.c`). It is our own reverse engineering — not a service
 manual, and **no sample data or image is published here**; the tools below read your own unit.
 
@@ -76,7 +76,7 @@ At the sample's data is a **12-byte header**, with the 16-bit PCM following inli
 |---|---|---|
 | X1 | **Multisample** (`MSAMPTBL`) | a 16-byte index record `{offset, length=0x124, name[8]}` → a 292-byte keymap descriptor of up to **16 key/velocity zones**, each 18 bytes: an 8-byte sample-ID key + level/key-range/tune params. The named sounds (`Kick`, `AmbKik`, `CloseKk1`, `DeepKik`, …) are here |
 | X2 | descriptor address | `MSAMPTBL_base + 4 + record.offset + index*16` (an index-scaled term; without it only 71/634 align, with it all 634 do) |
-| X3 | **Program** (`AUX/BAS/DRM PGMS`) | a 504-byte body: header (`MonoPoly`, `MidiPgmNumber`, `PercSynth`, `NPads`≤24) then 20-byte pads; a pad holds an 8-byte sound (multisample) name at offset +2 plus mix/amp/filter params (the same fields the `PROGRAM_*` control-batch SysEx sets, [midi-undocumented.md](midi-undocumented.md)) |
+| X3 | **Program** (`AUX/BAS/DRM PGMS`) | a 504-byte body: header (`MonoPoly`, `MidiPgmNumber`, `PercSynth`, `NPads`≤24) then 20-byte pads; a pad holds an 8-byte sound (multisample) name at offset +2 plus mix/amp/filter params (the same fields the `PROGRAM_*` control-batch SysEx sets, [midi-undocumented.md](https://wiki.jamtronix.com/sr18/midi-undocumented/index.md)) |
 
 So the whole sound set is enumerable from a dump: **634 named sounds built from 498 raw samples, in 182 patterns**,
 and which program (kit) and multisample use each sample can be followed by name. [Provenance: code; measured
@@ -116,7 +116,7 @@ After the 16 zones (288 bytes) come four bytes for the whole sound [code (values
   is and other keys transpose it; with 0 the voice never computes that, and every key plays the sample at its own
   pitch.
 - **Envelope:** with 1 the pad's attack, decay and release apply as a full envelope; with 0 it is the drum
-  envelope, one-shot unless DECAY is 0 ([file-formats.md](file-formats.md)).
+  envelope, one-shot unless DECAY is 0 ([file-formats.md](https://wiki.jamtronix.com/sr18/file-formats/index.md)).
 - **Where it can be picked:** the firmware sorts the sound table by the flag and the Drum Set page offers the
   flag-0 sounds on the drum and perc layers and the flag-1 sounds on the bass. Programs name their sounds, so the
   order never breaks a kit.
@@ -152,7 +152,7 @@ poke only the bytes that change, check a hash of the result, then erase and prog
 check its hash. That needs no full read-back over MIDI (about 110 s a sector) and took 73 s for a heavily changed
 sector, against about 8.5 minutes page by page; a whole bank of 106 samples and 88 keymaps (57 sectors) went in
 81 minutes [measured 19 Dec 2026]. The routine and the hash are in
-[firmware-v2.07.md](firmware-v2.07.md#operating-a-unit-remotely).
+[firmware-v2.07.md](https://wiki.jamtronix.com/sr18/firmware-v2.07/index.md#operating-a-unit-remotely).
 
 **Samples are shared between sounds.** A factory sample is used by every sound (multisample) that lists it, so
 overwriting it changes all of them: a 61-sample bank changed what 88 factory sounds play. A later bank that uses

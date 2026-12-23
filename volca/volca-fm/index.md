@@ -43,7 +43,7 @@ restated here (not checked).
 |---|---|---|---|
 | H1 | CPU | **Cypress/Spansion FM4 MB9BF164L (Arm Cortex-M4F)**, from a J-Link session that dumps flash `0x0`–`0x40000` | reported ([Emil's Projects](https://uglyduck.vajn.icu/ep/archive/2018/01/)) |
 | H2 | Flash layout | the update's two files load at `0x0` (`sys_1`) and `0x20000` (`sys_2`): the two 128 KB halves of a 256 KB flash | reported (same page) |
-| H3 | Update delivery | audio played into SYNC IN, as on the other first-generation volcas, but a different modulation family from the bass and beats ([boot-and-firmware.md](boot-and-firmware.md) covers those) | reported (same page) |
+| H3 | Update delivery | audio played into SYNC IN, as on the other first-generation volcas, but a different modulation family from the bass and beats ([boot-and-firmware.md](https://wiki.jamtronix.com/volca/boot-and-firmware/index.md) covers those) | reported (same page) |
 | H4 | Encoding | Emil's `volca_fw_encode` / `volca_fw_decode` re-create Korg's update audio bit for bit, so it is a plain encoding with no encryption | reported ([Emil's decoder and encoder](https://uglyduck.vajn.icu/ep/archive/2018/01/MIDI_Note_Velocity_for_Korg_Volca_FM.html)) |
 | H5 | Service manual | none published for the fm (Korg's [volca bass service manual](https://cdn.hackaday.io/files/1698407266434560/korg_volca_bass_sm.pdf) exists) | reported |
 
@@ -69,6 +69,6 @@ and never overwritten).
 | ID | Question |
 |---|---|
 | Q1 | The update modulation and packet format for the fm, written down |
-| Q2 | Does the fm carry the same undocumented transmitter and SysEx pattern librarian as the bass and beats ([midi-undocumented.md](midi-undocumented.md))? Its implementation documents no SysEx beyond DX7 voice data |
+| Q2 | Does the fm carry the same undocumented transmitter and SysEx pattern librarian as the bass and beats ([midi-undocumented.md](https://wiki.jamtronix.com/volca/midi-undocumented/index.md))? Its implementation documents no SysEx beyond DX7 voice data |
 | Q3 | What the unofficial 1.08 changes in the image, and where |
 | Q4 | Is there a factory test mode, as on the bass? |

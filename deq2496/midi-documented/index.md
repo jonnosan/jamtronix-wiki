@@ -6,8 +6,8 @@ What Behringer documents, restated in our own words. The last section says where
 
 The user manual's MIDI chart and UTILITY page description, and Behringer's separate "DEQ2496 MIDI SysEx
 Implementation" document, V1.4 (January 2004), which Behringer no longer publishes (details in
-[sources.md](sources.md)). The document was written for V1 hardware; its protocol holds for V2 [code; measured 15 Dec 2026],
-its firmware-transfer section does not (see [boot-and-firmware.md](boot-and-firmware.md)).
+[sources.md](https://wiki.jamtronix.com/deq2496/sources/index.md)). The document was written for V1 hardware; its protocol holds for V2 [code; measured 15 Dec 2026],
+its firmware-transfer section does not (see [boot-and-firmware.md](https://wiki.jamtronix.com/deq2496/boot-and-firmware/index.md)).
 
 ## Conventions
 
@@ -30,7 +30,7 @@ its firmware-transfer section does not (see [boot-and-firmware.md](boot-and-firm
 | M3 | SysEx `21` | write one module of a preset | SysEx document | documented |
 | M4 | SysEx `22` | write one value: module, channel mode, offset, length (1 or 2), value | SysEx document | documented; measured 15 Dec 2026 |
 | M5 | SysEx `24` | set the MIDI channel | SysEx document | documented |
-| M6 | SysEx `34` / `35` | firmware block transfer and its acknowledgement | SysEx document | documented (V1 format; see [boot-and-firmware.md](boot-and-firmware.md)) |
+| M6 | SysEx `34` / `35` | firmware block transfer and its acknowledgement | SysEx document | documented (V1 format; see [boot-and-firmware.md](https://wiki.jamtronix.com/deq2496/boot-and-firmware/index.md)) |
 | M7 | SysEx `60` | request a preset (1–64) or the edit buffer (0); answered `20` | SysEx document | documented; measured 15 Dec 2026 |
 | M8 | SysEx `61` | request one module of a preset; answered `21` | SysEx document | documented |
 | M9 | SysEx `76` | request a screen dump; answered `36`: 80 rows of 46 seven-bit groups, one bit per pixel | SysEx document | documented; measured 15 Dec 2026 |
@@ -38,7 +38,7 @@ its firmware-transfer section does not (see [boot-and-firmware.md](boot-and-firm
 | M11 | NRPN (NRPN mode): CC 99, 98, 6, 38, 96, 97 | any module value, plus increment and decrement | chart | documented; see D6 |
 | M12 | Program change | 1–64 recall a user preset, 0 the read-only initial data | chart | documented |
 | M13 | Module 127, offset 0 | select which menu the panel shows (0–12) | SysEx document | documented; measured 15 Dec 2026 |
-| M14 | Offset 127 in modules 2, 4, 5, 9, 12 | "switch" entries the document names but does not explain | SysEx document | documented; explained in [midi-undocumented.md](midi-undocumented.md) |
+| M14 | Offset 127 in modules 2, 4, 5, 9, 12 | "switch" entries the document names but does not explain | SysEx document | documented; explained in [midi-undocumented.md](https://wiki.jamtronix.com/deq2496/midi-undocumented/index.md) |
 | M15 | Clock, transport, SPP, notes | not used | chart | documented |
 
 ## Where the unit differs from the documents

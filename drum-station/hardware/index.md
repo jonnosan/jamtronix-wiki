@@ -74,12 +74,12 @@ real `0x50E0`, not `0xE050`). Read correctly, the start-up's absolute calls all 
 | G6 | `0x584C` | send one MIDI byte: wait for UART transmit-ready, then write the byte to the SIO data register (data `0x1A`) |
 | G7 | `0x58B5` / `0x585C` | transmit the single-program dump / the bulk dump (each called only from the panel dump function) |
 | G8 | `0x0DB3` | display multiplex: segment patterns from data `0x3702`/`0x3802`, digit select and LEDs at data `0x00A0` |
-| G9 | `0x0493` | the main loop (`0x2F60`) is a round-robin task scheduler: an index at data `0xBF` (cleared at boot, stepped `+2` each loop, byte-wrapped) reads a big-endian handler pointer from this table and calls it, so one task runs per loop. Frequent tasks (key scan, display) are listed several times; unused slots hold a bare `ret` | code (20 Dec 2026) |
+| G9 | `0x0493` | the main loop (`0x2F60`) is a round-robin task scheduler: an index at data `0xBF` (cleared at boot, stepped `+2` each loop, byte-wrapped) reads a big-endian handler pointer from this table and calls it, so one task runs per loop. Frequent tasks (key scan, display) are listed several times; unused slots hold a bare `ret` (code) |
 
 Interrupts vector through the big-endian word at `0x0004 + 2n` for level n (second context at `+0x20`); the MIDI
 receive is level 9 (vector `0x0016` → `0x3252`).
 
 ## Sources
 
-The MAME driver source and the owner's manual (details in [sources.md](sources.md)). No schematic, parts list or
+The MAME driver source and the owner's manual (details in [sources.md](https://wiki.jamtronix.com/drum-station/sources/index.md)). No schematic, parts list or
 service manual was available.

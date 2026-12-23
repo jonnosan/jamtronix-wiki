@@ -7,17 +7,20 @@
 | I3 | Firmware studied | System Updater **1.04** (8 July 2016, the last release) — the `KORG SYSTEM FILE` VSB image read in full. Addresses are for build 1.04 |
 | I4 | Units examined | the documented dumps were captured and validated on a unit (15 December 2026); the undocumented service protocol was **not** sent to any unit |
 | I5 | Findings as of | 17 December 2026 |
+| I6 | Study level | tried on a unit |
+| I7 | Released | 2013 (reported: [engadget.com](https://www.engadget.com/2013-03-26-korg-kaoss.html)) |
+| I8 | Latest official firmware | System Updater 1.04 (8 July 2016) (documented: [Korg](https://www.korg.com/us/support/download/product/0/124/)) |
 
 ## Status
 
 | ID | Part | Status | File |
 |---|---|---|---|
-| S1 | Documented MIDI | complete: the dump/request/status set and the CC/note control map; the firmware's own validation table confirms the documented receive set is the whole of it | [midi-documented.md](midi-documented.md) |
-| S2 | Undocumented MIDI | a channel-independent `F0 42 21 … 7F` service protocol — a DSP load/reset channel and a two-stage effect-parameter editor — write-only over MIDI; and the reports the factory test program sends; all code-read | [midi-undocumented.md](midi-undocumented.md) |
-| S3 | Hardware and memory map | H8S/2215 control CPU + a TMS320VC5501 DSP, from the code (no schematic) | [hardware.md](hardware.md) |
-| S4 | Boot and firmware update | the `KORG SYSTEM FILE` VSB container, a plain public updater, the DSP program streamed from the H8S flash at boot, 17 power-on button combinations | [boot-and-firmware.md](boot-and-firmware.md) |
-| S5 | File and filesystem formats | the `.p3a` all-data file and the SysEx dump-payload maps | [file-formats.md](file-formats.md) |
-| S6 | Menu map | complete: every menu, page and power-on combination in the code, with the factory test program; nothing watched on a unit | [menu-map.md](menu-map.md) |
+| S1 | Documented MIDI | complete: the dump/request/status set and the CC/note control map; the firmware's own validation table confirms the documented receive set is the whole of it | [midi-documented.md](https://wiki.jamtronix.com/kp3plus/midi-documented/index.md) |
+| S2 | Undocumented MIDI | a channel-independent `F0 42 21 … 7F` service protocol — a DSP load/reset channel and a two-stage effect-parameter editor — write-only over MIDI; and the reports the factory test program sends; all code-read | [midi-undocumented.md](https://wiki.jamtronix.com/kp3plus/midi-undocumented/index.md) |
+| S3 | Hardware and memory map | H8S/2215 control CPU + a TMS320VC5501 DSP, from the code (no schematic) | [hardware.md](https://wiki.jamtronix.com/kp3plus/hardware/index.md) |
+| S4 | Boot and firmware update | the `KORG SYSTEM FILE` VSB container, a plain public updater, the DSP program streamed from the H8S flash at boot, 17 power-on button combinations | [boot-and-firmware.md](https://wiki.jamtronix.com/kp3plus/boot-and-firmware/index.md) |
+| S5 | File and filesystem formats | the `.p3a` all-data file and the SysEx dump-payload maps | [file-formats.md](https://wiki.jamtronix.com/kp3plus/file-formats/index.md) |
+| S6 | Menu map | complete: every menu, page and power-on combination in the code, with the factory test program; nothing watched on a unit | [menu-map.md](https://wiki.jamtronix.com/kp3plus/menu-map/index.md) |
 
 ## Main findings
 
@@ -40,8 +43,8 @@
 - **No remote front panel over MIDI**: the pad-LED display is not exposed to the host, and no message injects a key
   press; the only host-readable text is *stored* data returned by the documented dumps. [code]
 
-Provenance tags are explained in the [top-level README](../README.md#provenance).
+Provenance tags are explained in the [top-level README](https://wiki.jamtronix.com/about/index.md#provenance).
 
 ## Sources
 
-[sources.md](sources.md).
+[sources.md](https://wiki.jamtronix.com/kp3plus/sources/index.md).

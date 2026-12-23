@@ -61,6 +61,6 @@ Where the 192 Zaquencer patterns and 64 controller presets are stored (M4 or M6)
 
 ## Sources
 
-[sources.md](sources.md): the user manual D1 for the specifications; the maker's
+[sources.md](https://wiki.jamtronix.com/bcr32/sources/index.md): the user manual D1 for the specifications; the maker's
 [MusicTribeOpenSource/0715-AAW](https://github.com/MusicTribeOpenSource/0715-AAW) (D3: README, MCU interface document,
 schematic and demo firmware) for the chips and memory map.

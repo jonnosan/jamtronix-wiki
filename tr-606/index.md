@@ -6,15 +6,18 @@ socket, two trigger outputs and a pedal start, and that is where its one undocum
 loader that fills the pattern memory through the status lines, the same mechanism as the TR-808.
 
 This is the original Roland TR-606, **not** the modern Cyclone Analogic TT-606 clone, which is a separate device
-with its own firmware and its own write-up at [../tt606/](../tt606/).
+with its own firmware and its own write-up at [../tt606/](https://wiki.jamtronix.com/tt606/index.md).
 
 | ID | Item | Value |
 |---|---|---|
 | I1 | Maker | Roland (1981) |
 | I2 | Model(s) covered | the stock TR-606 Drumatix (CPU NEC **µPD650C-128**). uPD650C-socket replacement firmwares are listed for comparison only |
-| I3 | Firmware studied | the **µPD650C-128** mask program (2,048-byte image; the part is rated 2,000 bytes). Addresses in this folder are byte addresses in that image (`$000`–`$7FF`); `sub_xxx` is the routine at `$xxx`, `$nn` a cell of the CPU's internal 4-bit RAM. Roland's TR-808 program (µPD650C-085) was read alongside for comparison ([../tr-808/](../tr-808/)) |
+| I3 | Firmware studied | the **µPD650C-128** mask program (2,048-byte image; the part is rated 2,000 bytes). Addresses in this folder are byte addresses in that image (`$000`–`$7FF`); `sub_xxx` is the routine at `$xxx`, `$nn` a cell of the CPU's internal 4-bit RAM. Roland's TR-808 program (µPD650C-085) was read alongside for comparison ([../tr-808/](https://wiki.jamtronix.com/tr-808/index.md)) |
 | I4 | Units examined | **none**: no unit is owned and nothing was sent to or measured on any device. The program was run in a model of the board (see below) |
 | I5 | Findings as of | 17 Dec 2026 |
+| I6 | Study level | firmware read |
+| I7 | Released | 1981 (reported: [Wikipedia](https://en.wikipedia.org/wiki/Roland_TR-606)) |
+| I8 | Latest official firmware | not found |
 
 No unit is owned and nothing was sent to or measured on any device. The **TR-606 Service Notes** (Roland,
 January 1982) document the µPD650C port map, the switch codes, the STATUS / SYNC inputs and the INSTRUMENT-DATA
@@ -28,12 +31,12 @@ or **reported**.
 
 | ID | Part | Status | File |
 |---|---|---|---|
-| S1 | Documented MIDI | **none: the TR-606 has no MIDI.** The DIN SYNC socket, trigger outputs and pedal start restated instead, with where the program differs from the documents | [midi-documented.md](midi-documented.md) |
-| S2 | Undocumented MIDI | no MIDI surface. Undocumented: a **factory RAM loader on the sync/status lines**, an unreached chip-test-like tail, **triggers quantised to the ~1.8 ms interrupt**, and the battery-RAM data model the manual never states | [midi-undocumented.md](midi-undocumented.md) |
-| S3 | Hardware and memory map | the port map **documented** by the TR-606 Service Notes (the CPU has no address bus), the interrupt, the internal RAM, the two external SRAMs | [hardware.md](hardware.md) |
-| S4 | Boot and firmware update | complete from the image: reset sequence, the loader's entry, no power-on keys, no update path (mask ROM) | [boot-and-firmware.md](boot-and-firmware.md) |
-| S5 | File and filesystem formats | the battery-RAM map: patterns, tracks, the D.C. and D.S. bars, scale, last step and group | [file-formats.md](file-formats.md) |
-| S6 | Menu map | complete: every mode, button and held view, from the manual and the program; nothing seen on a unit | [menu-map.md](menu-map.md) |
+| S1 | Documented MIDI | **none: the TR-606 has no MIDI.** The DIN SYNC socket, trigger outputs and pedal start restated instead, with where the program differs from the documents | [midi-documented.md](https://wiki.jamtronix.com/tr-606/midi-documented/index.md) |
+| S2 | Undocumented MIDI | no MIDI surface. Undocumented: a **factory RAM loader on the sync/status lines**, an unreached chip-test-like tail, **triggers quantised to the ~1.8 ms interrupt**, and the battery-RAM data model the manual never states | [midi-undocumented.md](https://wiki.jamtronix.com/tr-606/midi-undocumented/index.md) |
+| S3 | Hardware and memory map | the port map **documented** by the TR-606 Service Notes (the CPU has no address bus), the interrupt, the internal RAM, the two external SRAMs | [hardware.md](https://wiki.jamtronix.com/tr-606/hardware/index.md) |
+| S4 | Boot and firmware update | complete from the image: reset sequence, the loader's entry, no power-on keys, no update path (mask ROM) | [boot-and-firmware.md](https://wiki.jamtronix.com/tr-606/boot-and-firmware/index.md) |
+| S5 | File and filesystem formats | the battery-RAM map: patterns, tracks, the D.C. and D.S. bars, scale, last step and group | [file-formats.md](https://wiki.jamtronix.com/tr-606/file-formats/index.md) |
+| S6 | Menu map | complete: every mode, button and held view, from the manual and the program; nothing seen on a unit | [menu-map.md](https://wiki.jamtronix.com/tr-606/menu-map/index.md) |
 
 ## Main findings
 
@@ -59,7 +62,7 @@ or **reported**.
    holds 12 blocks of 64 track bars and the settings. Port E bits 0–3 = CH, OH, CY, HT and port F bits 0–3 = LT, SD, BD, AC
    (accent). (documented; code)
 8. **Turning MODE while running acts at once**, unlike on the TR-808. Deleting or inserting a bar past a track's last bar shifts
-   the following tracks too. See [menu-map.md](menu-map.md). (code)
+   the following tracks too. See [menu-map.md](https://wiki.jamtronix.com/tr-606/menu-map/index.md). (code)
 
 ## Standing goals
 
@@ -68,20 +71,20 @@ or **reported**.
 | G1 | Factory / test / service modes | **present, not user-reachable**: the factory RAM loader (a fixture on PB0, DIN pin 2, at reset) and two memory walks beside it. **Absent** as a panel or power-on test mode; the unreached tail is NEC's, not reachable (code; inferred) |
 | G2 | Remote panel: read the screen | **absent**: no MIDI/serial, no screen, and nothing sends LED or memory state out (code) |
 | G3 | Remote panel: inject a key | **absent**: the only externally drivable inputs are the sync/status lines and the write-only loader (a fixture on PB0) (code) |
-| G4 | Anything else undocumented | yes: triggers quantised to the ~1.8 ms interrupt; port-A bit 1 is the TAP input and bit 2 (DIN pin 5) is wired but ignored by the sequencer (the 606 has no RESET line, unlike the 808); no tape or CPU DIN-sync-out routine in the ROM. See [midi-undocumented.md](midi-undocumented.md) (documented; code) |
+| G4 | Anything else undocumented | yes: triggers quantised to the ~1.8 ms interrupt; port-A bit 1 is the TAP input and bit 2 (DIN pin 5) is wired but ignored by the sequencer (the 606 has no RESET line, unlike the 808); no tape or CPU DIN-sync-out routine in the ROM. See [midi-undocumented.md](https://wiki.jamtronix.com/tr-606/midi-undocumented/index.md) (documented; code) |
 
 ## Sources
 
-[sources.md](sources.md). Provenance tags are explained in the [top-level README](../README.md#provenance).
+[sources.md](https://wiki.jamtronix.com/tr-606/sources/index.md). Provenance tags are explained in the [top-level README](https://wiki.jamtronix.com/about/index.md#provenance).
 
 ## Compared with the TR-808 and the TB-303
 
 The TR-606, TR-808 and TB-303 all run NEC µPD650C mask code (`-128`, `-085` and `-133`): a 2 KB program inside a
 4-bit µCOM-43 CPU with no address bus, the RAM hung off the ports, a slot-dispatched panel/sync interrupt, the same
 RAM strobe conventions, the same PB0 factory loader and the same unreached tail. The sibling analysis is
-[../tr-808/](../tr-808/); the row-by-row firmware lineage across the three is
-[../compare-upd650c-tr808-tr606-tb303.md](../compare-upd650c-tr808-tr606-tb303.md). The modern reinterpretation of
-this instrument, the Cyclone Analogic TT-606, is at [../tt606/](../tt606/).
+[../tr-808/](https://wiki.jamtronix.com/tr-808/index.md); the row-by-row firmware lineage across the three is
+[../compare-upd650c-tr808-tr606-tb303.md](https://wiki.jamtronix.com/topics/compare-upd650c-tr808-tr606-tb303/index.md). The modern reinterpretation of
+this instrument, the Cyclone Analogic TT-606, is at [../tt606/](https://wiki.jamtronix.com/tt606/index.md).
 
 Where the 606 differs from the 808: it has 7 analogue voices instead of 16 sounds, no hand-clap/cowbell trigger
 set, and it **raises its common trigger inside the interrupt** rather than from the main loop, tying every hit to

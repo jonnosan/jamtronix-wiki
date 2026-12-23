@@ -11,7 +11,7 @@ manual; they are also in the code, and were not tried on a unit.**
 | F1 | Host ROM | one 256 KB EPROM (U39, a 27C020): the V40 x86 program plus, as embedded blocks, the DSP56002 code and the Z80/LexiChip-2 microcode that the V40 downloads at boot | documented: service manual; code |
 | F2 | Image contents | an x86 region (the V40 program) and high-entropy, non-x86 regions (the downloaded DSP/Z80 microcode and data). A second copyright string, `Copyright 1990 Lexicon Inc`, tags the embedded `V#X2.00` microcode blob | code |
 | F3 | Build marks | the image is a debug build: assert/debug strings, the date `Aug 10 1995`, and `(C) Lexicon 1994 V1.1` | code |
-| F4 | Distribution | Lexicon issued no public host-ROM download; the images read here came from a community EPROM-dump source. The image is **never redistributed in this repo** — only its version, size and SHA-256 are given (see [sources.md](sources.md)) | reported |
+| F4 | Distribution | Lexicon issued no public host-ROM download; the images read here came from a community EPROM-dump source. The image is **never redistributed in this repo** — only its version, size and SHA-256 are given (see [sources.md](https://wiki.jamtronix.com/pcm80/sources/index.md)) | reported |
 | F5 | PCMCIA / SIMM | the card slot takes PCMCIA Type I SRAM cards (64 KB–1 MB) and optional preset ROM cards; a card is also the route for the DSP-side software updates Lexicon later shipped as algorithm cards. SIMM expansion adds delay memory only | documented |
 
 ## Boot sequence

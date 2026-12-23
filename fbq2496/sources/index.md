@@ -26,5 +26,5 @@ None used: no firmware read, no unit examined.
 | P1 | [Malvineous/behringerctl](https://github.com/Malvineous/behringerctl) and its [DEQ2496 notes](https://github.com/Malvineous/behringerctl/blob/master/doc/behringer-deq2496.md) | the DEQ2496's SysEx boot loader, firmware ciphers and upload; the FBQ1000's firmware with the same keys. Nothing on the FBQ2496 |
 | P2 | [DIYAudio, "DEQ2496 firmware hacking"](https://www.diyaudio.com/community/threads/deq2496-firmware-hacking.348676/) | custom-firmware options for the DEQ2496, from the behringerctl author: uploading works, the boot loader is the recovery area, and the DSP code is the hard part |
 
-The siblings' update formats, hardware and MIDI are in this repo's [DEQ2496](../deq2496/) and [REV2496](../rev2496/)
+The siblings' update formats, hardware and MIDI are in this repo's [DEQ2496](https://wiki.jamtronix.com/deq2496/index.md) and [REV2496](https://wiki.jamtronix.com/rev2496/index.md)
 folders.

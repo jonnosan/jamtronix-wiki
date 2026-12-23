@@ -7,17 +7,20 @@
 | I3 | Firmware studied | the update files for **1.11, 1.15, 1.19, 1.23, 1.44 and 1.49** (all issued by Strymon), read **for their SysEx framing only**: the image inside has not been unpacked or disassembled, so this folder has no addresses. The command set comes from Strymon's own open-source librarian, [strymon/spl](https://github.com/strymon/spl) |
 | I4 | Units examined | one unit, panel only (Globals menu items seen, 30 Nov 2026); program change from a sequencer confirmed. No SysEx sent to it yet |
 | I5 | Findings as of | 20 Dec 2026 |
+| I6 | Study level | tried on a unit |
+| I7 | Released | 2013 (reported) |
+| I8 | Latest official firmware | 1.49 (March 2019) (documented: [strymon.net](https://www.strymon.net/faq/bigsky-firmware-download-revision-release-notes/)) |
 
 ## Status
 
 | ID | Part | Status | File |
 |---|---|---|---|
-| S1 | Documented MIDI | complete: the user manual's MIDI specification (CCs, program change, banks), restated | [midi-documented.md](midi-documented.md) |
-| S2 | Undocumented MIDI | the whole Strymon SysEx set, from Strymon's own librarian source: preset read and write, private commands (reset, re-initialise, serial number) and the boot loader's update protocol. Nothing tried on a unit | [midi-undocumented.md](midi-undocumented.md) |
-| S3 | Hardware and memory map | the maker's specifications only; no chip identified, no memory map | [hardware.md](hardware.md) |
-| S4 | Boot and firmware update | the update file format at message level, the boot-loader protocol with its two firmware banks, power-on keys, every release and what it changed; a test mode exists, entry unknown; the image itself not unpacked | [boot-and-firmware.md](boot-and-firmware.md) |
-| S5 | File and filesystem formats | the 650-byte preset message (the only stored item seen off the unit) | [file-formats.md](file-formats.md) |
-| S6 | Menu map | complete at the level of pages, from the manual, with the Globals labels seen on a unit; a script can't see the screen, but presets, footswitches and knobs have MIDI | [menu-map.md](menu-map.md) |
+| S1 | Documented MIDI | complete: the user manual's MIDI specification (CCs, program change, banks), restated | [midi-documented.md](https://wiki.jamtronix.com/bigsky/midi-documented/index.md) |
+| S2 | Undocumented MIDI | the whole Strymon SysEx set, from Strymon's own librarian source: preset read and write, private commands (reset, re-initialise, serial number) and the boot loader's update protocol. Nothing tried on a unit | [midi-undocumented.md](https://wiki.jamtronix.com/bigsky/midi-undocumented/index.md) |
+| S3 | Hardware and memory map | the maker's specifications only; no chip identified, no memory map | [hardware.md](https://wiki.jamtronix.com/bigsky/hardware/index.md) |
+| S4 | Boot and firmware update | the update file format at message level, the boot-loader protocol with its two firmware banks, power-on keys, every release and what it changed; a test mode exists, entry unknown; the image itself not unpacked | [boot-and-firmware.md](https://wiki.jamtronix.com/bigsky/boot-and-firmware/index.md) |
+| S5 | File and filesystem formats | the 650-byte preset message (the only stored item seen off the unit) | [file-formats.md](https://wiki.jamtronix.com/bigsky/file-formats/index.md) |
+| S6 | Menu map | complete at the level of pages, from the manual, with the Globals labels seen on a unit; a script can't see the screen, but presets, footswitches and knobs have MIDI | [menu-map.md](https://wiki.jamtronix.com/bigsky/menu-map/index.md) |
 
 ## Main findings
 
@@ -33,4 +36,4 @@
 
 ## Sources
 
-[sources.md](sources.md). Provenance tags are explained in the [top-level README](../README.md#provenance).
+[sources.md](https://wiki.jamtronix.com/bigsky/sources/index.md). Provenance tags are explained in the [top-level README](https://wiki.jamtronix.com/about/index.md#provenance).

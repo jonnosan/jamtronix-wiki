@@ -5,7 +5,7 @@ What the maker documents, restated. There is no MIDI implementation chart and no
 ## Sources
 
 The Zillion owner's manual (2014) and the two-page addendum (the RND source and OS V1.02's channel modes). Details in
-[sources.md](sources.md).
+[sources.md](https://wiki.jamtronix.com/zillion/sources/index.md).
 
 ## Conventions
 

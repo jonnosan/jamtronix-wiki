@@ -3,7 +3,7 @@
 The parts and the CPU port wiring are from Roland's service notes. The service notes print no memory map; the map
 here is the one in [MAME's TR-707 driver](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr707.cpp),
 written from the same notes, and every block of it is used by the code as described at the addresses given.
-Addresses are for MAME's dump (see [README.md](README.md)). The TR-727 uses the same board.
+Addresses are for MAME's dump (see [README.md](https://wiki.jamtronix.com/tr-707/index.md)). The TR-727 uses the same board.
 
 ## Specifications
 
@@ -13,7 +13,7 @@ Addresses are for MAME's dump (see [README.md](README.md)). The TR-727 uses the 
 | H2 | Program memory | 16 KB ROM IC13 (a 27128 EPROM or an HN613128 mask ROM) at `$8000-$BFFF`, mirrored at `$C000-$FFFF` | documented (service notes p.3, p.13); mirror reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr707.cpp)) |
 | H3 | Battery RAM | 4 KB: two HM6116LP-4 (IC14, IC15) on the backup rail, at `$2000-$2FFF`; two AA cells | documented (service notes p.13; owner's manual p.5) |
 | H4 | CPU RAM | 192 bytes on chip (`$0040-$00FF`), zeroed at every reset | code (`$C010`) |
-| H5 | Voices | 15 PCM voices. 12 drum sounds in 8-bit PCM on 8 multiplexed channels through one DAC and 8 sample-and-holds; crash and ride in 6-bit PCM, each with its own ROM, counter and DAC. Format in [file-formats.md](file-formats.md#voice-roms) | documented (service notes p.5-8); 6-bit reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr707.cpp)) |
+| H5 | Voices | 15 PCM voices. 12 drum sounds in 8-bit PCM on 8 multiplexed channels through one DAC and 8 sample-and-holds; crash and ride in 6-bit PCM, each with its own ROM, counter and DAC. Format in [file-formats.md](https://wiki.jamtronix.com/tr-707/file-formats/index.md#voice-roms) | documented (service notes p.5-8); 6-bit reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr707.cpp)) |
 | H6 | Accent | **one 6-bit accent DAC for all voices** (a total accent) | code (`$5000` writes); documented (service notes p.7-8) |
 | H7 | Display | segment LCD driven by an HD61602 (1/4 duty): a 10 × 16 step grid, three 7-segment digits, instrument triangles, mode labels and track numbers | documented (service notes p.3, p.10); layout code |
 | H8 | MIDI | IN (PC900 opto, IC6) and OUT on the CPU's serial port, 31,250 baud | documented; baud inferred (from the register values and [MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr707.cpp)'s HD6303X model) |
@@ -92,7 +92,7 @@ There is no ROM self-check in the reset path. (code)
 | Y2 | START / STOP in DIN or MIDI sync | **the panel and pedal START/STOP are discarded**: only the external clock starts the unit (`$EC54-$EC5E`). This fits a [Yahoo tr-707 list report](https://www.florian-anwander.de/yahoo/tr-707/1230.html) of a unit that seemed dead after a sync change and was "fixed" by a restart (the restart restores internal sync) | code; the link to the report inferred |
 | Y3 | DIN sync out | P21 follows each clock edge **in internal mode only**; in tape mode it is driven from the tape decoder; P27 start/stop, P26 continue (`$E742-$E751`, `$DF98`, `$DFB4`) | code |
 | Y4 | DIN sync in | 24 ppqn on P20; P56 start/stop and P55 continue read in timer phase 1 (`$EB1F-$EB62`) | code |
-| Y5 | Tape sync | the tape FSK tones; format in [file-formats.md](file-formats.md#tape) | code |
+| Y5 | Tape sync | the tape FSK tones; format in [file-formats.md](https://wiki.jamtronix.com/tr-707/file-formats/index.md#tape) | code |
 | Y6 | STOP in tape-sync mode | **switches the sync mode back to internal**; so does the end of the track (`$E94F`) (`$E006-$E017`) | code |
 
 ### LCD
@@ -109,7 +109,7 @@ MAME's panel layout (`$D5CA`–`$D6CD` rebuild, `$EC68` push) [code; cross-check
 ## Memory map
 
 From [MAME's TR-707 driver](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr707.cpp) (reported), each
-block confirmed by its uses in the code. The RAM layout is in [file-formats.md](file-formats.md).
+block confirmed by its uses in the code. The RAM layout is in [file-formats.md](https://wiki.jamtronix.com/tr-707/file-formats/index.md).
 
 | ID | Range | Contents | Tag |
 |---|---|---|---|
@@ -149,4 +149,4 @@ memory map from [MAME's TR-707 driver](https://github.com/mamedev/mame/blob/mast
 and its [MB63H114 counter model](https://github.com/mamedev/mame/blob/master/src/mame/roland/mb63h114.cpp). The
 trigger-out circuit is described by
 [synthhacker, "S-triggers from the TR-707"](https://synthhacker.blogspot.com/2015/04/s-triggers-from-tr-707-drum-machine.html).
-Details in [sources.md](sources.md).
+Details in [sources.md](https://wiki.jamtronix.com/tr-707/sources/index.md).

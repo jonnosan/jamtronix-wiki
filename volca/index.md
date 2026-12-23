@@ -6,22 +6,25 @@ per-model differences in tables. Models read so far: **volca bass** and **volca 
 | ID | Item | Value |
 |---|---|---|
 | I1 | Maker | Korg |
-| I2 | Model(s) covered | volca bass, volca beats. The volca keys uses the same update modulation (with 512-byte packets) and, by its image, the same codebase (not read here). The **volca fm** has its own page, [volca-fm.md](volca-fm.md): documented MIDI, power-on keys and published work, no firmware read. The volca sample / kick / drum use a different update format and are not covered |
+| I2 | Model(s) covered | volca bass, volca beats. The volca keys uses the same update modulation (with 512-byte packets) and, by its image, the same codebase (not read here). The **volca fm** has its own page, [volca-fm.md](https://wiki.jamtronix.com/volca/volca-fm/index.md): documented MIDI, power-on keys and published work, no firmware read. The volca sample / kick / drum use a different update format and are not covered |
 | I3 | Firmware studied | volca bass System Updater **1.02**; volca beats System Updater **1.04**, with 1.02 and 1.03 compared. Addresses are for bass 1.02 and beats 1.04 |
 | I4 | Units examined | none: an off-line firmware read. Nothing here has been sent to a unit, so nothing is tagged "measured" except properties of the maker's update files |
 | I5 | Findings as of | 16 Dec 2026 |
+| I6 | Study level | firmware read |
+| I7 | Released | bass 2013, beats 2013 (reported: [Wikipedia](https://en.wikipedia.org/wiki/Korg_Volca)) |
+| I8 | Latest official firmware | bass 1.02 (10 Sept 2019), beats 1.04 (3 Oct 2019) (documented: [Korg](https://www.korg.com/us/support/download/product/0/141/)) |
 
 ## Status
 
 | ID | Part | Status | File |
 |---|---|---|---|
-| S1 | Documented MIDI | the maker's charts: receive only, nothing transmitted, no SysEx | [midi-documented.md](midi-documented.md) |
-| S2 | Undocumented MIDI | a transmit path and a SysEx pattern librarian, every accepted message traced | [midi-undocumented.md](midi-undocumented.md) |
-| S3 | Hardware and memory map | from the images; the bass service manual for the part and the jacks | [hardware.md](hardware.md) |
-| S4 | Boot and firmware update | the audio-over-SYNC-IN update format in full; power-on keys; factory test mode | [boot-and-firmware.md](boot-and-firmware.md) |
-| S5 | File and filesystem formats | **both pattern formats decoded, every byte accounted for**; the flash journal and the global-settings record | [file-formats.md](file-formats.md) |
-| S6 | Menu map | both models complete in normal running and at power-on, from the code and the manuals; the bass's factory test too; no remote navigation outside that test | [menu-map.md](menu-map.md) |
-| S7 | volca fm | documented MIDI, power-on keys, the reported CPU and update encoding, and the unofficial firmware 1.08/1.09; no firmware read | [volca-fm.md](volca-fm.md) |
+| S1 | Documented MIDI | the maker's charts: receive only, nothing transmitted, no SysEx | [midi-documented.md](https://wiki.jamtronix.com/volca/midi-documented/index.md) |
+| S2 | Undocumented MIDI | a transmit path and a SysEx pattern librarian, every accepted message traced | [midi-undocumented.md](https://wiki.jamtronix.com/volca/midi-undocumented/index.md) |
+| S3 | Hardware and memory map | from the images; the bass service manual for the part and the jacks | [hardware.md](https://wiki.jamtronix.com/volca/hardware/index.md) |
+| S4 | Boot and firmware update | the audio-over-SYNC-IN update format in full; power-on keys; factory test mode | [boot-and-firmware.md](https://wiki.jamtronix.com/volca/boot-and-firmware/index.md) |
+| S5 | File and filesystem formats | **both pattern formats decoded, every byte accounted for**; the flash journal and the global-settings record | [file-formats.md](https://wiki.jamtronix.com/volca/file-formats/index.md) |
+| S6 | Menu map | both models complete in normal running and at power-on, from the code and the manuals; the bass's factory test too; no remote navigation outside that test | [menu-map.md](https://wiki.jamtronix.com/volca/menu-map/index.md) |
+| S7 | volca fm | documented MIDI, power-on keys, the reported CPU and update encoding, and the unofficial firmware 1.08/1.09; no firmware read | [volca-fm.md](https://wiki.jamtronix.com/volca/volca-fm/index.md) |
 
 ## What differs between the models
 
@@ -59,8 +62,8 @@ per-model differences in tables. Models read so far: **volca bass** and **volca 
   maker's files)
 - The SYNC input has exactly three uses (step clock, update receiver, factory self-test), and there is **no remote
   front panel**: no screen read (the display is LEDs) and no key injection, except inside the bass's factory test,
-  which takes four step messages ([menu-map.md](menu-map.md), N4). (code)
+  which takes four step messages ([menu-map.md](https://wiki.jamtronix.com/volca/menu-map/index.md), N4). (code)
 
 ## Sources
 
-[sources.md](sources.md). Provenance tags are explained in the [top-level README](../README.md#provenance).
+[sources.md](https://wiki.jamtronix.com/volca/sources/index.md). Provenance tags are explained in the [top-level README](https://wiki.jamtronix.com/about/index.md#provenance).

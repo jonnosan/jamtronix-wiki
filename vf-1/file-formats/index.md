@@ -1,8 +1,8 @@
 # BOSS VF-1: file and filesystem formats
 
 What user data the VF-1 keeps, as far as it can be seen from outside. The firmware image format is in
-[boot-and-firmware.md](boot-and-firmware.md); how a dump travels over MIDI is in
-[midi-documented.md](midi-documented.md). This file is the data once it is off the wire.
+[boot-and-firmware.md](https://wiki.jamtronix.com/vf-1/boot-and-firmware/index.md); how a dump travels over MIDI is in
+[midi-documented.md](https://wiki.jamtronix.com/vf-1/midi-documented/index.md). This file is the data once it is off the wire.
 
 ## Storage
 
@@ -19,15 +19,15 @@ There is no file on any medium: a stored item exists outside the unit only as th
 ## Formats
 
 All values travel as nibbles: a parameter of size 2 is one byte, size 4 a 16-bit value, high nibble first
-([midi-documented.md](midi-documented.md) C9). Offsets below count nibble addresses in 7-bit arithmetic.
+([midi-documented.md](https://wiki.jamtronix.com/vf-1/midi-documented/index.md) C9). Offsets below count nibble addresses in 7-bit arithmetic.
 
 ### Patch
 
 | ID | Range | Contents | Tag |
 |---|---|---|---|
 | R1 | slot | 512 nibble addresses per user patch (`00 04 00`); UA n at `00 00 00` + (n − 1) × `00 04 00`, UB n the same from `04 00 00` | documented; inferred (the stride) |
-| R2 | `00 00`–`01 23` | the common area: algorithm, category, a 13-character name with a zero terminator, four Assigns (full table: [midi-documented.md](midi-documented.md), P1–P11) | documented |
-| R3 | `01 24`–`02 73` at most | the algorithm's parameters; the layout depends on the algorithm (table A in [midi-documented.md](midi-documented.md)) | documented |
+| R2 | `00 00`–`01 23` | the common area: algorithm, category, a 13-character name with a zero terminator, four Assigns (full table: [midi-documented.md](https://wiki.jamtronix.com/vf-1/midi-documented/index.md), P1–P11) | documented |
+| R3 | `01 24`–`02 73` at most | the algorithm's parameters; the layout depends on the algorithm (table A in [midi-documented.md](https://wiki.jamtronix.com/vf-1/midi-documented/index.md)) | documented |
 | R4 | to `03 03` | a dumped patch is 388 nibble addresses long, past the last documented parameter; the rest is not decoded | inferred (from a shared patch file and the MI) |
 
 ### A patch as SysEx
@@ -50,5 +50,5 @@ arrive [inferred]. A dump from one version may not load as expected into another
 | U2 | `08 01 3C`–`08 09 3B` | the PC MAP: 128 entries of bank and patch, 8 nibble addresses each | documented |
 | U3 | — | the DEV. ID is not in the map, so a UTILITY dump doesn't carry it | documented (absence) |
 
-Field tables: [midi-documented.md](midi-documented.md), T1–T19. Stored user patches and the PC MAP need the PWR
+Field tables: [midi-documented.md](https://wiki.jamtronix.com/vf-1/midi-documented/index.md), T1–T19. Stored user patches and the PC MAP need the PWR
 trigger (`70 00 00`) after a bulk write, or they are not kept [documented].

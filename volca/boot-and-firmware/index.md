@@ -3,8 +3,8 @@
 ## Firmware images
 
 The firmware update is **not** a MIDI file. Each System Updater ships a 16-bit 44.1 kHz mono WAV that is **played
-into the SYNC IN jack**. The SYNC IN comparator (see [hardware.md](hardware.md)) turns the audio into digital
-edges, so the receiver reads edge *timing*, not audio samples. Sizes and hashes are in [sources.md](sources.md).
+into the SYNC IN jack**. The SYNC IN comparator (see [hardware.md](https://wiki.jamtronix.com/volca/hardware/index.md)) turns the audio into digital
+edges, so the receiver reads edge *timing*, not audio samples. Sizes and hashes are in [sources.md](https://wiki.jamtronix.com/volca/sources/index.md).
 
 ### Audio modulation (code, from the maker's WAVs, 16 Dec 2026)
 
@@ -47,16 +47,16 @@ append the footer: skipping the fills still yields a plausible-looking bass imag
 The application reads the buttons once at power-on and compares them with a table of 13 combinations, on both models
 (bass scan `0x000016d2`, table `0x0000a908`; beats scan `0x000040fa`, table `0x00007e4c`). The match is exact: with
 any other button down, or a step key touched, the unit starts normally. PLAY + REC alone is in neither table. What
-each mode shows and how to leave it: [menu-map.md](menu-map.md).
+each mode shows and how to leave it: [menu-map.md](https://wiki.jamtronix.com/volca/menu-map/index.md).
 
 | ID | Combination | Mode | Tag |
 |---|---|---|---|
-| B9 | FUNC + PLAY | firmware update (display `UPdt`), to a newer version only | documented (update guide); code |
+| B9 | FUNC + PLAY | firmware update (display `UPdt`), to a newer version only. The update erases the eight memories and the settings while it runs and writes them back at the end: don't cut the power ([menu map](https://wiki.jamtronix.com/volca/menu-map/index.md), H8) | documented (update guide); code |
 | B10 | REC | show the versions: system, touch panel and, on the beats, the second flash bank | documented (update guide); code |
 | B11 | PLAY + REC + VCO2 | bass: factory test. VCO1, VCO3, FUNC or MEMORY as the third button enter it too, with other inspection lists | documented (service manual: VCO2); code |
 | B26 | PLAY + REC + PART <, PART >, MUTE, FUNC or MEMORY | beats: factory test. Its program is in the second flash bank, which no update file carries | code |
 | B27 | FUNC; MEMORY; FUNC + MEMORY | global settings; MIDI channel; restore the factory sequences | documented; code |
-| B28 | MEMORY + PLAY | firmware update **without the version check** (`UPdt.`) | code |
+| B28 | MEMORY + PLAY | firmware update **without the version check** (`UPdt.`). It erases the memories in the same way as B9 | code |
 | B29 | FUNC + REC; MEMORY + REC | reprogram the touch controller: if the stored image is newer; always | code |
 
 ### SYNC-IN modes

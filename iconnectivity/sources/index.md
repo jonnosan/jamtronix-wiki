@@ -36,10 +36,10 @@ meta events, byte counts):
 |---|---|---|
 | A1 | [iConnectivity/iConfig](https://github.com/iConnectivity/iConfig) (GPLv3, by the maker) | the old config app: the whole SysEx library (`GeneSysLib/`), the product table, the firmware updater; the operating modes in [`BootMode.h`](https://github.com/iConnectivity/iConfig/blob/master/GeneSysLib/Device/BootMode.h) |
 | A2 | [mabu4ch/iConfig](https://github.com/mabu4ch/iConfig) | a fork of A1 used for an iOS config app |
-| A3 | [dehnhardt/iconnconfig](https://github.com/dehnhardt/iconnconfig) ([announcement](https://lists.linuxaudio.org/archives/linux-audio-dev/2017-June/036783.html)) | a Linux/Windows config tool for these units, tested with the mio4 |
+| A3 | [dehnhardt/iconnconfig](https://github.com/dehnhardt/iconnconfig) ([announcement](https://lists.linuxaudio.org/archives/linux-audio-dev/2017-June/036783.html)) | a Linux/Windows config tool for these units, tested with the mio4; archived |
 | A4 | [iconnectivity-js](https://npmjs.com/package/iconnectivity-js) | a Web MIDI library for the protocol; lists the iConnectMIDI4+ |
 | A5 | [spgarbet/mioctl](https://codeberg.org/spgarbet/mioctl) | a command-line tool for the later mioXL/XM (TNG protocol), not these two |
-| A6 | [iConnectivity support site](https://iconnectivitysupport.zendesk.com/hc/en-us) and an [iConnectMIDI4+ update-port note](https://iconnectivity.supportbee.com/53-iconnectivity-knowledgebase/538-product-specific/923-having-problems-updating-iconnectmidi4-s-firmware) | alternating LEDs mean the boot loader; which jack to update through |
+| A6 | [iConnectivity support site](https://iconnectivitysupport.zendesk.com/hc/en-us) | alternating LEDs mean the boot loader; which jack to update through |
 | A7 | [altstrument](https://altstrument.org/) ([its data](https://github.com/philmillman/altstrument)) | lists no custom firmware or tool for either unit |
 
 We found no teardown, processor identification, decode of the update payload, description of test mode, or

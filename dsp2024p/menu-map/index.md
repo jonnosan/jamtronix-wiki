@@ -6,7 +6,7 @@ the ROM** (`code`): the unit has a 4-character alphanumeric display driven from 
 stored as plain 4-byte strings. The **moves between the states were not traced key-by-key in this image**; they
 follow the Virtualizer family's SETUP convention as documented for the sibling FX2000, and are tagged `documented`
 or `inferred` accordingly. Nothing was tried on a unit. The format is explained in
-[the template](../TEMPLATE/menu-map.md).
+[the template](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md).
 
 ## Panel
 
@@ -92,7 +92,7 @@ stateDiagram-v2
 
 **No.** As on the DSP1000P, stock firmware exposes no SysEx (or CC) that presses a key, turns the wheel or reads
 the display, so a script cannot drive or read the panel. The only remote actions are program change, controllers
-and the undocumented SysEx read/dump commands ([midi-undocumented.md](midi-undocumented.md)); none of them moves
+and the undocumented SysEx read/dump commands ([midi-undocumented.md](https://wiki.jamtronix.com/dsp2024p/midi-undocumented/index.md)); none of them moves
 between the states above. The display buffer (XDATA `0x3f0`) and the key matrix exist in the hardware, so a remote
 panel is a custom-firmware possibility only.
 

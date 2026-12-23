@@ -10,7 +10,7 @@ firmware differs. Addresses are hexadecimal, for v4.0 unless marked v1; nothing 
 - The owner's manual (Dec 1983): MIDI (p.38), external instruments (p.37), specifications (p.39), and the MIDI
   implementation chart (PDF p.41).
 
-Details and links in [sources.md](sources.md). Facts are paraphrased, not quoted.
+Details and links in [sources.md](https://wiki.jamtronix.com/tr-909/sources/index.md). Facts are paraphrased, not quoted.
 
 ## Conventions
 
@@ -103,4 +103,4 @@ and checksum [reported]. The 8,368-byte files of AudioRealism's `sysex909`
 | Z2 | thru excludes SysEx (SN p.15) | SysEx is passed to MIDI OUT (R10), with the caveat in R10 | code |
 | Z3 | EXT INST velocity up to 96 | 95 at most (T4) | code; inferred |
 | Z4 | mode messages 124–127 received | only with value 0 (124/125/127) and only on exactly the receive channel (R3) | code |
-| Z5 | power-on factory reload restores patterns | a no-op on v4.0 (see [boot-and-firmware.md](boot-and-firmware.md#power-on-keys-and-other-entries)) | code |
+| Z5 | power-on factory reload restores patterns | a no-op on v4.0 (see [boot-and-firmware.md](https://wiki.jamtronix.com/tr-909/boot-and-firmware/index.md#power-on-keys-and-other-entries)) | code |

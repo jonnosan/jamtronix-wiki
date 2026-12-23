@@ -5,7 +5,7 @@ views. The rows come from the manual; **nothing was watched on a unit and no fir
 at the top level; the editing pages inside the sequencer (step editor, lane and track settings) are listed as single
 states. F1–F4 jump to the four top-level areas from anywhere.
 
-The format is explained in [the template](../TEMPLATE/menu-map.md); `python3 menumap.py route kordbot STATE` prints a
+The format is explained in [the template](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md); `python3 menumap.py route kordbot STATE` prints a
 route.
 
 ## Panel

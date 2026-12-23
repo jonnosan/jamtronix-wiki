@@ -12,7 +12,7 @@ from a unit.
 | R3 | iConnectivity, *iConnectMIDI4+ manual* (Aug 2016) | ports, default routing, the power button |
 | R4 | iConnectivity's open-source config app, [iConnectivity/iConfig](https://github.com/iConnectivity/iConfig) (GPLv3) | how the app uses the commands |
 
-Details and links in [sources.md](sources.md).
+Details and links in [sources.md](https://wiki.jamtronix.com/iconnectivity/sources/index.md).
 
 ## Conventions
 

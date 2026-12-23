@@ -5,7 +5,7 @@ firmware was read and nothing was watched on a unit. Complete at the level of th
 global configuration (three pages), preset programming, and the power-on modes. There is no screen: the state shows
 as the 3-digit display and which status LEDs are lit or flashing. A "long press" is about 2.5 s.
 
-The format is explained in [the template](../TEMPLATE/menu-map.md); `python3 menumap.py route fcb1010 STATE` prints a
+The format is explained in [the template](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md); `python3 menumap.py route fcb1010 STATE` prints a
 route.
 
 ## Panel

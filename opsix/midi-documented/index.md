@@ -11,7 +11,7 @@ one unit (on an older OS) answered.
 | D2 | opsix Property Exchange MIDI Implementation, v1.0 (9 Sep 2025) | MIDI-CI messages, identity bytes |
 | D3 | opsix Property Exchange Resource List, v1.0 (9 Sep 2025) | the Property Exchange resources |
 
-Details and links in [sources.md](sources.md).
+Details and links in [sources.md](https://wiki.jamtronix.com/opsix/sources/index.md).
 
 ## Conventions
 
@@ -85,7 +85,7 @@ W1–W3 are from the OS 3.1.2 code; W4 and W5 were tried on one unit, over USB-M
 | ID | Item | Finding | Tag |
 |---|---|---|---|
 | W1 | Master Volume | accepted only as exactly 8 bytes, `F0 7F <device or 7F> 04 01 ll mm F7`; the 14-bit value is squared to give the gain ((v/16383)²) | code (`0x00807f20`) |
-| W2 | Other SysEx | apart from MIDI-CI and the universals, two handlers take SysEx: a DX7 32-voice bank dump (Y4) and the factory-test message ([midi-undocumented.md](midi-undocumented.md)) | documented; code (`0x004f1300`) |
-| W3 | Editing | Property Exchange is read-only (`canSet: none`) and covers 22 parameters; the program editor and librarian use a separate network API instead ([midi-undocumented.md](midi-undocumented.md)) | documented; code |
+| W2 | Other SysEx | apart from MIDI-CI and the universals, two handlers take SysEx: a DX7 32-voice bank dump (Y4) and the factory-test message ([midi-undocumented.md](https://wiki.jamtronix.com/opsix/midi-undocumented/index.md)) | documented; code (`0x004f1300`) |
+| W3 | Editing | Property Exchange is read-only (`canSet: none`) and covers 22 parameters; the program editor and librarian use a separate network API instead ([midi-undocumented.md](https://wiki.jamtronix.com/opsix/midi-undocumented/index.md)) | documented; code |
 | W4 | Identity Request | `F0 7E 7F 06 01 F7` is answered with `F0 7E 00 06 02 42 61 01 01 00 02 00 01 00 F7`: Korg `42`, family `61 01`, model `01 00` (opsix), version bytes `02 00 01 00`. Korg's DeviceInfo example (D3) gives `12 0 3 0` for OS 3.1.2, so the first byte reads as minor × 10 + patch and the third as the major version: **OS 1.0.2** on this unit (not yet compared with the version shown at power-on) | measured 17 Dec 2026; inferred (the version) |
 | W5 | MIDI-CI Discovery | no reply within 2 s (one try). The manual (D1) gives MIDI-CI support from OS 3.1.0, so an OS 1.0.2 unit is not expected to answer | measured 17 Dec 2026; documented (OS 3.1.0) |

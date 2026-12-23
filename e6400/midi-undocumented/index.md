@@ -27,7 +27,7 @@ pages, naming, sampling) can be done by stepping through the screens.
 E-mu called this protocol **PEPtalk** and described it in a 1996 document that has not been published
 [reported: [lentferj/eosed](https://github.com/lentferj/eosed)]. None of E-mu's public EOS documents covers it.
 [Ray Bellis](https://www.emu.tools/#/e-remote) has since reverse-engineered and extended that document against EOS
-firmware (his updated *SMDIPepTalk*, W14 in [sources.md](sources.md)); the fuller decode of the graphics commands
+firmware (his updated *SMDIPepTalk*, W14 in [sources.md](https://wiki.jamtronix.com/e6400/sources/index.md)); the fuller decode of the graphics commands
 (P5, [below](#graphics-commands-30)) is from it. Its everyday commands were worked out from traffic before this
 page, mostly on Ultra units:
 
@@ -40,7 +40,7 @@ page, mostly on Ultra units:
 
 The E-mu Proteus 2000 family's published SysEx specification has a related remote-control set (open and close
 session `10`/`11`, button, rotary and LED events) under its own product ID and framing [documented: W6 in
-[sources.md](sources.md)]. The tables below come from reading the 4.62 receive handler, so they also list the
+[sources.md](https://wiki.jamtronix.com/e6400/sources/index.md)]. The tables below come from reading the 4.62 receive handler, so they also list the
 commands those clients don't use.
 
 | ID | Rule | Tag |
@@ -56,17 +56,17 @@ commands those clients don't use.
 | P2 | `01 ch note vel` | note on, straight to the voice allocator | code |
 | P3 | `10` | **open a session**: turns on the panel mirror (below) and sets a flow-control window of 0x400 bytes. Replies at once `F0 18 7F ss dd 7F 11 00 08 F7`, in 8–40 ms | measured 11 and 14 Dec 2026 |
 | P4 | `11` | close the session | code; measured 14 Dec 2026 |
-| P5 | `30 …` | **draw on the LCD** (E-mu's "Graphics Command"): a stream of canvas drawing operations — a 14-bit sub-command then 14-bit arguments, most starting with a canvas ID — run by EOS's own canvas code. The sub-command set is detailed [below](#graphics-commands-30). **Confirmed on our unit**: a filled or outlined rectangle drawn on canvas 1 appears on the live 240×64 screen and reads back through the `51` dump | code; decode [Ray Bellis, W14](sources.md); measured 19 Dec 2026 |
+| P5 | `30 …` | **draw on the LCD** (E-mu's "Graphics Command"): a stream of canvas drawing operations — a 14-bit sub-command then 14-bit arguments, most starting with a canvas ID — run by EOS's own canvas code. The sub-command set is detailed [below](#graphics-commands-30). **Confirmed on our unit**: a filled or outlined rectangle drawn on canvas 1 appears on the live 240×64 screen and reads back through the `51` dump | code; decode [Ray Bellis, W14](https://wiki.jamtronix.com/e6400/sources/index.md); measured 19 Dec 2026 |
 | P6 | **`40 kL kH p`** | **press (p = 1) or release (p = 0) front-panel key k** (14-bit, codes in the table below). Press then release is a real button press; there is no auto-repeat. Nothing is sent back for remote presses | measured 11 Dec 2026 (Master, soft keys, EXIT, cursors, Inc/Dec, and many more since) |
 | P7 | `41 00 00 dL dH` | turn the **data wheel** by d (only the low 8 bits, signed, are used) | code |
 | P8 | `41 01 00 vL vH` | set a 14-bit level (also reachable as `F0 18 21 dd 03`); probably the volume setting | code |
-| P9 | `42 n f` | front-panel **LED** bit n of the LED latch: **f = 0 sets the bit, f = 1 clears it** (`f = 2` is inert; which bit value lights the LED is not checked). [Ray Bellis's doc (W14)](sources.md) models `42` instead as `<led-id> <Off/On/Flash>`, but reading the latch back with `60` shows plain set/clear on our unit | code; measured 19 Dec 2026 |
+| P9 | `42 n f` | front-panel **LED** bit n of the LED latch: **f = 0 sets the bit, f = 1 clears it** (`f = 2` is inert; which bit value lights the LED is not checked). [Ray Bellis's doc (W14)](https://wiki.jamtronix.com/e6400/sources/index.md) models `42` instead as `<led-id> <Off/On/Flash>`, but reading the latch back with `60` shows plain set/clear on our unit | code; measured 19 Dec 2026 |
 | P10 | `43 c vL vH` | post a **data-entry event** with code c and a signed 14-bit value (c = 1 is the data wheel) | code |
 | P11 | **`51`** | **screen dump**. Reply `F0 18 7F ss dd 50 01 01 xL xH yL yH wL wH hL hH <bitmap> F7`, 2,212 bytes: x 0, y 0, w 240, h 64 as 14-bit LSB-first pairs, then the 240×64 bitmap as a stream of **7 bits per byte, MSB first, row by row**, 1 = dark pixel. Complete 0.73–0.75 s after the request on an idle unit (MIDI speed) | measured 11 and 14 Dec 2026 |
 | P12 | `52` | compressed screen dump: same header; the bitmap as run lengths of alternating colour (`FF` = run continues) or the raw bitmap if that is smaller, 7-in-8 packed. A busy screen doesn't compress (2,212 bytes, 0.90 s) | code; measured 14 Dec 2026 |
 | P13 | `60` | read the LEDs: reply `… 61 lL lH F7` | measured 11 and 14 Dec 2026 |
 | P14 | `62` | read the level: reply `… 63 vL vH F7` | measured 14 Dec 2026 |
-| P15 | `7F 00` / `7F 01` | toggle the panel's **input-event forwarding** flag (`0xF023D6` on our 4.63 build; reads `01` after `7F 00`, `00` after `7F 01`). [Ray Bellis's doc (W14)](sources.md) describes it as forwarding the unit's own key/wheel events back to the remote (the panel mirror, Q1/Q2); the mirror with keys pressed *on the unit* is still unobserved (Q9) | code; measured 19 Dec 2026 |
+| P15 | `7F 00` / `7F 01` | toggle the panel's **input-event forwarding** flag (`0xF023D6` on our 4.63 build; reads `01` after `7F 00`, `00` after `7F 01`). [Ray Bellis's doc (W14)](https://wiki.jamtronix.com/e6400/sources/index.md) describes it as forwarding the unit's own key/wheel events back to the remote (the panel mirror, Q1/Q2); the mirror with keys pressed *on the unit* is still unobserved (Q9) | code; measured 19 Dec 2026 |
 | P16 | `7F 09 v n ms` | repeat a data-wheel step n times, ms apart. v: bits 4–5 = step size 0–3, bit 6 = direction (set = up) | code |
 | P17 | `7F 0B <text>` | show a **message box** with the text (< 128 characters) | code |
 | P18 | `7F 0C` | close the message box | code |
@@ -78,7 +78,7 @@ commands those clients don't use.
 |---|---|---|
 | Q1 | `F0 18 7F ss dd 40 kL kH p F7` | every key press and release **on the unit's own panel** (the panel mirror) |
 | Q2 | `F0 18 7F ss dd 43 class vL vH F7` | every wheel or other UI event on the unit |
-| Q3 | `F0 18 7F ss dd 7F 11 nL nH F7` | flow control: the unit sums `(message length + 2)` over received messages and sends this once the total passes 512, with `n` = the accumulated count, then resets (measured `n` = 518). The mechanism is detailed in [Ray Bellis's doc (W14)](sources.md) | code; measured 19 Dec 2026 |
+| Q3 | `F0 18 7F ss dd 7F 11 nL nH F7` | flow control: the unit sums `(message length + 2)` over received messages and sends this once the total passes 512, with `n` = the accumulated count, then resets (measured `n` = 518). The mechanism is detailed in [Ray Bellis's doc (W14)](https://wiki.jamtronix.com/e6400/sources/index.md) (code; measured 19 Dec 2026) |
 
 **Front-panel key codes** (rack model; from the key table at 0xDDB2A and the Panel Test names) [code; the mode keys,
 soft keys, ENTER, EXIT, cursors and Inc/Dec measured 11–14 Dec 2026]:
@@ -96,8 +96,8 @@ soft keys, ENTER, EXIT, cursors and Inc/Dec measured 11–14 Dec 2026]:
 | K9 | 101 | Audition | K19 | below 81 | **never send**: keyboard note codes on keyboard models; the table is indexed with code − 81 |
 
 The buttons are read by E-mu's keyboard scanner chip as key numbers 80–127 of a keyboard matrix (see
-[hardware.md](hardware.md)). Transport, Sequencer and Controls/FX events exist for the keyboard models but have no
-button on the rack [code]. [Ray Bellis's doc (W14)](sources.md) gives the transport buttons as codes 0x51–0x57
+[hardware.md](https://wiki.jamtronix.com/e6400/hardware/index.md)). Transport, Sequencer and Controls/FX events exist for the keyboard models but have no
+button on the rack [code]. [Ray Bellis's doc (W14)](https://wiki.jamtronix.com/e6400/sources/index.md) gives the transport buttons as codes 0x51–0x57
 (81–87; Play 0x55, Stop 0x54). On our rack unit, with a sequence in RAM and the Memory screen showing, a remote
 `40` press of 0x55 did not start the sequence, while MIDI Start (`FA`) started it from the same screen
 [measured 20 Dec 2026, by recording the outputs]: to start the sequencer remotely, send MIDI Start.
@@ -106,7 +106,7 @@ button on the rack [code]. [Ray Bellis's doc (W14)](sources.md) gives the transp
 
 The `30` command is a general drawing interface to EOS's own canvas code: `F0 18 7F dd ss 30 <sub-command> <args…>
 F7`, where the sub-command and every argument are 14-bit, LSB first. The sub-command set below is from
-[Ray Bellis's updated *SMDIPepTalk*](sources.md) (W14), reverse-engineered against EOS firmware; the rows marked
+[Ray Bellis's updated *SMDIPepTalk*](https://wiki.jamtronix.com/e6400/sources/index.md) (W14), reverse-engineered against EOS firmware; the rows marked
 *confirmed* were checked on our own unit (EOS 4.63) by drawing and reading the result back with the `51` screen dump.
 
 Most sub-commands take a leading **canvas ID**; shape commands then take a **mode** (0 = erase with the background
@@ -148,7 +148,7 @@ whether `30` behaves the same on stock EOS 4.62 (ours ran 4.63, whose changes do
 | B1 | `18 id <32 data values>` | define 16×16 user bitmap id 0–15: 32 data bytes, one bit per pixel; a 1 bit is a dark pixel | measured 20 Dec 2026 (ids 0 and 5); id range Ray's doc (W14) |
 | B2 | `17 id 0 0 0 <128 data values>` | define 32×32 user bitmap id 0–7: three zero values after the id, so the data starts at byte 8 of the arguments; 128 data bytes, one bit per pixel | measured 20 Dec 2026 (id 0); id range Ray's doc (W14) |
 | B3 | `16 canvas x y 0x100+id` / `07 canvas x y 0x100+id` | draw 16×16 / 32×32 user bitmap id at (x, y). Defining id 0 (and id 5) all blank made its index draw nothing; defining a corner block made the index draw exactly that block (32 of 256 pixels, and 128 of 1,024 for the 32×32) | measured 20 Dec 2026 |
-| B4 | indices past the user ids | `16` drew something for every index tried, 0x100–0x117, and `07` for 0x100–0x113: the draw-by-index path works on our unit, although [Ray Bellis's doc (W14)](sources.md) wonders whether it works only on 4.62. Past 0x10F (`16`) it draws whatever lies beyond the user-bitmap store | measured 20 Dec 2026; inferred (what lies beyond) |
+| B4 | indices past the user ids | `16` drew something for every index tried, 0x100–0x117, and `07` for 0x100–0x113: the draw-by-index path works on our unit, although [Ray Bellis's doc (W14)](https://wiki.jamtronix.com/e6400/sources/index.md) wonders whether it works only on 4.62. Past 0x10F (`16`) it draws whatever lies beyond the user-bitmap store | measured 20 Dec 2026; inferred (what lies beyond) |
 
 ### Remote disk: product `21`, commands `05`–`07` (`F0 18 21 dd cc sub …`)
 
@@ -182,8 +182,8 @@ Replies [code]:
 
 | ID | Message | Function | Tag |
 |---|---|---|---|
-| H1 | `00 kk` / `01 kk` | reach an **empty** function (0x10FCA4) with (0xC3 or 0xC0, kk): a stubbed button hook, superseded by product `7F`. [EOS 4.63](eos-4.63.md) hooks it (G4) | code |
-| H2 | `02 vL vH` | reaches an empty function (0x10A16E) with a 14-bit value. [EOS 4.63](eos-4.63.md) hooks it (G5) | code |
+| H1 | `00 kk` / `01 kk` | reach an **empty** function (0x10FCA4) with (0xC3 or 0xC0, kk): a stubbed button hook, superseded by product `7F`. [EOS 4.63](https://wiki.jamtronix.com/e6400/eos-4.63/index.md) hooks it (G4) | code |
+| H2 | `02 vL vH` | reaches an empty function (0x10A16E) with a 14-bit value. [EOS 4.63](https://wiki.jamtronix.com/e6400/eos-4.63/index.md) hooks it (G5) | code |
 | H3 | `03 vL vH` | sets a 14-bit level, the same as P8 (probably master volume) | code |
 
 ### Editor-protocol extras (`F0 18 21 dd 55 …`)
@@ -201,7 +201,7 @@ Replies [code]:
 
 EOS is an SMDI target only: it never starts a SCSI conversation with anything but a disk. A host on the bus sends
 SCSI SEND/RECEIVE carrying an `SMDI` header, a message ID and a 3-byte length (entry 0xB1AA2, table at 0x139FE0)
-[code]. What was tried on a unit is in [scsi-smdi.md](scsi-smdi.md).
+[code]. What was tried on a unit is in [scsi-smdi.md](https://wiki.jamtronix.com/e6400/scsi-smdi/index.md).
 
 | ID | SMDI message | Handler | Function |
 |---|---|---|---|
@@ -211,13 +211,13 @@ SCSI SEND/RECEIVE carrying an `SMDI` header, a message ID and a 3-byte length (e
 | S4 | `0124`, `0125` | 0xB0EFC, 0xB10CE | `0124` deletes a sample (measured 22 Dec 2026); `0125` not tried |
 | S5 | **`0200` MIDI message** | 0xB1464 | up to 512 bytes of raw MIDI fed into the MIDI input ring as if from a port; E-mu `18 7F` and `18 21` SysEx gets the unit's own device ID patched in. So notes, CCs and every message in these files work over SCSI |
 | S6 | `F200`, `F204` | 0xB158E, 0xB1A04 | E-mu extensions (not decoded) |
-| S7 | **`F202`** | 0xB16B8 | E-mu SysEx over SCSI **with the replies returned over SCSI** (explicit cases for Identity and the panel's `51`, `60`, `62`); measured 23 Dec 2026, [scsi-smdi.md](scsi-smdi.md) (E1–E7) |
+| S7 | **`F202`** | 0xB16B8 | E-mu SysEx over SCSI **with the replies returned over SCSI** (explicit cases for Identity and the panel's `51`, `60`, `62`); measured 23 Dec 2026, [scsi-smdi.md](https://wiki.jamtronix.com/e6400/scsi-smdi/index.md) (E1–E7) |
 
 ### Sent on preset select: external links
 
 The manual says a MIDI (external) link sends a program change on its channel when the preset is selected, and that
 its fades scale the MIDI volume it sends [documented, W2]. The preset-select code (0xFAB4A) also sends, for every
-external link (a link element whose +0x19 holds its MIDI channel; [file-formats.md](file-formats.md), L7), **CC 7,
+external link (a link element whose +0x19 holds its MIDI channel; [file-formats.md](https://wiki.jamtronix.com/e6400/file-formats/index.md), L7), **CC 7,
 CC 10 and the preset's initial values of controllers A–D** (P7 there). A controller mapped to 0x20 or 0x21 goes out
 as pitch bend or channel pressure instead of a CC [code; untried].
 
@@ -254,7 +254,7 @@ stubs, 0xB37DC/E4/EC) looks like the sending half of P5, removed from release bu
 | T9 | Placing a take: the "Place" option needs the target preset to exist; it adds a voice with one zone. In the placement mode stored as −1 the key range comes from **the last MIDI note-on received** (stepping on if it repeats the previous take's key), so a synth played over MIDI is placed on its own key | code (0x6B17C, 0x1295DA) |
 | T10 | New Sample takes the current sample's number if that slot is empty, otherwise the lowest free number 1–999 | code (0x12022C) |
 | T11 | **A running diagnostics test also locks remote control out**: the tests run outside the main loop that takes SysEx from its queue. A remote can enter the password and start a test, but not leave it | code; measured 12 Dec 2026 (RAM test); untested for the others |
-| T12 | Read the soft-key labels from the screen before each F key: the same key differs by row, and some of them erase. The EOS 4.0 manual's text gives wrong F numbers in places; its screen pictures agree with the code. See [menu-map.md](menu-map.md) | documented; code |
+| T12 | Read the soft-key labels from the screen before each F key: the same key differs by row, and some of them erase. The EOS 4.0 manual's text gives wrong F numbers in places; its screen pictures agree with the code. See [menu-map.md](https://wiki.jamtronix.com/e6400/menu-map/index.md) | documented; code |
 
 ## Open questions
 

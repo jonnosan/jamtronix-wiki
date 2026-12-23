@@ -1,6 +1,6 @@
 # MOTU 828mk3: file and filesystem formats
 
-What user data the device stores and how. The firmware's location is in [boot-and-firmware.md](boot-and-firmware.md).
+What user data the device stores and how. The firmware's location is in [boot-and-firmware.md](https://wiki.jamtronix.com/motu-828mk3/boot-and-firmware/index.md).
 
 ## Storage
 

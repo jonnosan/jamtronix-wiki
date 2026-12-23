@@ -5,13 +5,13 @@ Every mode, page, menu and power-on mode of the Pyramid (MK1), for **PyraOS 4.03
 the last one as a PDF, and from the 4.03 code, which gave the screen texts, the order of every menu, what each button
 does on each page and what asks before it acts. **emulated** means the 4.03 program was also run in an emulator made
 for this page (buttons, screen, flash, an SD card and the MIDI message handlers; no running player clock, LEDs or touchpad) and
-seen to do it. **The top level was then confirmed on a unit**: over our [PyraOS 4.03-M1](pyraos-4.03-m1.md) patch,
+seen to do it. **The top level was then confirmed on a unit**: over our [PyraOS 4.03-M1](https://wiki.jamtronix.com/pyramid/pyraos-4.03-m1/index.md) patch,
 which injects a panel key and reads the screen back over MIDI, the four modes, EFFECT MANAGER (FX), GENERAL
 SETTINGS (2ND+FX) and SAVE/LOAD (2ND+TIME) were each reached and read on the hardware (17 Dec 2026); the states so
 confirmed are tagged **measured 17 Dec 2026**, and the deeper pages are still from the code and the emulator.
 With stock firmware a MIDI message can't press a button, but two kinds do change the mode or close a page (N3, N4).
 
-The format is explained in [the template](../TEMPLATE/menu-map.md); `python3 menumap.py route pyramid STATE` prints a
+The format is explained in [the template](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md); `python3 menumap.py route pyramid STATE` prints a
 route.
 
 ## Panel
@@ -290,9 +290,9 @@ options are drawn in two rows, but DATA goes round them **clockwise**: the lower
 | S170 | `doodle` | whatever was there; a finger on the touchpad draws on it | LIVE+STEP+TRACK+SEQ | nothing | code |
 | S171 | `error-box` | SAVE FAILED, LOAD FAILED or DELETE FAIL, ERROR n, PRESS MENU ENCODER | unknown | shows when the card can't be read or written | code |
 | S172 | `crash` | BUG REPORT PLEASE CONTACT US, LAST ACTIONS:, PRESS MENU ENCODER | unknown | a check inside PyraOS failed, for instance on a damaged project file | code |
-| S173 | `boot.update` | the version, after a few seconds | power-on: CLICK | needs `PyraOs.bin` on the card, see [boot and firmware](boot-and-firmware.md) | documented |
+| S173 | `boot.update` | the version, after a few seconds | power-on: CLICK | needs `PyraOs.bin` on the card, see [boot and firmware](https://wiki.jamtronix.com/pyramid/boot-and-firmware/index.md) | documented |
 | S174 | `boot.calibration` | CALIBRATION and the note for 1 to 5 V; at the end SAVED, PLEASE RESTART PYRAMID | power-on: ENC 5 | DATA: trim the voltage on CV OUT; CLICK: next | documented; code |
-| S175 | `boot.self-test` | one instruction after another | power-on: ENC 1 | the steps are in [boot and firmware](boot-and-firmware.md). ENC 2, 3 or 4 start further on | code |
+| S175 | `boot.self-test` | one instruction after another | power-on: ENC 1 | the steps are in [boot and firmware](https://wiki.jamtronix.com/pyramid/boot-and-firmware/index.md). ENC 2, 3 or 4 start further on | code |
 
 ### Messages
 
@@ -583,7 +583,7 @@ was opened from.
 ## Remote navigation
 
 **In stock firmware, no: a script can't press the controls or read where it is.** PYRAMiDi, Squarp's remote control
-by CC and note, works on tracks, sequences, record and mutes, not on menus. (Our [PyraOS 4.03-M1](pyraos-4.03-m1.md)
+by CC and note, works on tracks, sequences, record and mutes, not on menus. (Our [PyraOS 4.03-M1](https://wiki.jamtronix.com/pyramid/pyraos-4.03-m1/index.md)
 patch lifts both limits — it injects any button, pad, transport key or chord and reads the screen over MIDI; the
 rows below are stock PyraOS 4.03.)
 
@@ -593,9 +593,9 @@ rows below are stock PyraOS 4.03.)
 | N2 | what can be reached | **LIVE mode**, as a side effect of the record messages (N3); and CC 0 closes a few pages (N4). STEP, TRACK, SEQ, every menu and every page need a hand | code |
 | N3 | CC 66, CC 70 | any value, 0 too. In LIVE mode: REC, or hard record, on or off, as the button would. In another mode: first LIVE mode, which turns record off, then record **on**. So `B0 42 7F` twice from STEP, TRACK or SEQ ends in LIVE with record off; from LIVE it ends as it began. From a mode with DISP on it ends in LIVE's view | documented (record); code; emulated (the mode) |
 | N4 | CC 0 | selects the track, and on some pages more: any track closes the assign pages; **another** track ends recording, closes the track name editor, and takes an effect's page back to the manager. SETTINGS, the track options, the chain pages and SAVE/LOAD stay. In STEP mode the new track shows its own stepmode | documented (the track); code; emulated |
-| N8 | what changes without moving | CC 1–64 and notes 36–99: mutes; CC 65: solo; CC 67, 68, 69: sequences. They work in every mode and leave the screen on its page; the [message list](midi-documented.md) has the values | documented; code; emulated (the screen) |
+| N8 | what changes without moving | CC 1–64 and notes 36–99: mutes; CC 65: solo; CC 67, 68, 69: sequences. They work in every mode and leave the screen on its page; the [message list](https://wiki.jamtronix.com/pyramid/midi-documented/index.md) has the values | documented; code; emulated (the screen) |
 | N5 | transport | clock and, with START STOP on, Start, Stop and Continue, work in every state, also while SAVE/LOAD is open | documented; code; emulated (Start in SAVE/LOAD) |
-| N6 | reading back | in stock, nothing: no screen read, no status reply, no identity reply (the [PyraOS 4.03-M1](pyraos-4.03-m1.md) patch reads the screen by PEEK-ing the framebuffer) | code |
+| N6 | reading back | in stock, nothing: no screen read, no status reply, no identity reply (the [PyraOS 4.03-M1](https://wiki.jamtronix.com/pyramid/pyraos-4.03-m1/index.md) patch reads the screen by PEEK-ing the framebuffer) | code |
 | N7 | when lost, by hand | **press BPM, then LIVE.** BPM closes any page, view or question except the chain pages, which LIVE leaves (in SAVE/LOAD nothing is saved or loaded; a half-typed name is lost), LIVE goes to LIVE mode and ends recording. If a box asks for the menu encoder, CLICK first. The self-test and the calibration need the power switch | code; emulated; documented (parts) |
 
 ### Traps for a script
@@ -612,7 +612,7 @@ rows below are stock PyraOS 4.03.)
 
 | ID | Question |
 |---|---|
-| Q1 | The top-level states (tagged `measured 17 Dec 2026`) were reached on a unit over the [PyraOS 4.03-M1](pyraos-4.03-m1.md) patch; the deeper pages are not yet. Rows tagged `code` or `emulated` come from PyraOS 4.03, the rows tagged only `documented` from a guide written for 3.2. Most wanted next: the leaving table, BPM+`<` `>`, how long a short press may be, the four-button picture, and CC 66 and CC 0 from another page |
+| Q1 | The top-level states (tagged `measured 17 Dec 2026`) were reached on a unit over the [PyraOS 4.03-M1](https://wiki.jamtronix.com/pyramid/pyraos-4.03-m1/index.md) patch; the deeper pages are not yet. Rows tagged `code` or `emulated` come from PyraOS 4.03, the rows tagged only `documented` from a guide written for 3.2. Most wanted next: the leaving table, BPM+`<` `>`, how long a short press may be, the four-button picture, and CC 66 and CC 0 from another page |
 | Q2 | The touchpad's pages (`assign-pad.*`) and `track-call`, which the emulator couldn't reach |
 | Q3 | When does UNDO DISABLED show instead of NOTHING TO UNDO? |
 | Q4 | Does the BACKUP copy of a project survive 2ND+DELETE in the list, as the guide says? |

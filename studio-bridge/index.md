@@ -10,17 +10,20 @@ was de-substituted and disassembled, so its USB control channel, power-on servic
 | I3 | Firmware studied | the unit runs **V1.00** (build 17, 19 Aug 2024); the official **V1.01** image (2 Apr 2026) was de-substituted and disassembled, not installed. The USB control channel was also read from TASCAM's own Mac apps (ModelMixer Settings Panel, Update Manager) |
 | I4 | Units examined | one Studio Bridge on V1.00, probed over USB and at the panel 14–15 Dec 2026 |
 | I5 | Findings as of | 15 Dec 2026 |
+| I6 | Study level | tried on a unit |
+| I7 | Released | 2024 (reported: [recordingmag.com](https://www.recordingmag.com/tascam-introduces-studio-bridge-interface/)) |
+| I8 | Latest official firmware | V1.01 (2 April 2026) (documented: [tascam.jp](https://tascam.jp/int/product/studio_bridge/download)) |
 
 ## Status
 
 | ID | Part | Status | File |
 |---|---|---|---|
-| S1 | Documented MIDI | complete from the owner's and DAW-control manuals; the chart is wrong about Start/Stop | [midi-documented.md](midi-documented.md) |
-| S2 | Undocumented MIDI / USB control | the USB vendor channel's command dispatch mapped from the firmware; the virtual key press proven on a unit; no record-arm setter exists | [midi-undocumented.md](midi-undocumented.md) |
-| S3 | Hardware and memory map | CPU is a Blackfin; USB identity and interfaces measured; memory map from the image | [hardware.md](hardware.md) |
-| S4 | Boot and firmware | image format (Blackfin LDR, byte-substituted), memory map, **power-on service combos** and the factory test mode | [boot-and-firmware.md](boot-and-firmware.md) |
-| S5 | File and filesystem formats | the files the unit writes to the card: system file, song file, track WAVs | [file-formats.md](file-formats.md) |
-| S6 | Menu map | complete except the factory test's own pages, from the code and the manual; **a script can press the keys but can't read the screen** | [menu-map.md](menu-map.md) |
+| S1 | Documented MIDI | complete from the owner's and DAW-control manuals; the chart is wrong about Start/Stop | [midi-documented.md](https://wiki.jamtronix.com/studio-bridge/midi-documented/index.md) |
+| S2 | Undocumented MIDI / USB control | the USB vendor channel's command dispatch mapped from the firmware; the virtual key press proven on a unit; no record-arm setter exists | [midi-undocumented.md](https://wiki.jamtronix.com/studio-bridge/midi-undocumented/index.md) |
+| S3 | Hardware and memory map | CPU is a Blackfin; USB identity and interfaces measured; memory map from the image | [hardware.md](https://wiki.jamtronix.com/studio-bridge/hardware/index.md) |
+| S4 | Boot and firmware | image format (Blackfin LDR, byte-substituted), memory map, **power-on service combos** and the factory test mode | [boot-and-firmware.md](https://wiki.jamtronix.com/studio-bridge/boot-and-firmware/index.md) |
+| S5 | File and filesystem formats | the files the unit writes to the card: system file, song file, track WAVs | [file-formats.md](https://wiki.jamtronix.com/studio-bridge/file-formats/index.md) |
+| S6 | Menu map | complete except the factory test's own pages, from the code and the manual; **a script can press the keys but can't read the screen** | [menu-map.md](https://wiki.jamtronix.com/studio-bridge/menu-map/index.md) |
 
 ## Main findings
 
@@ -33,7 +36,7 @@ was de-substituted and disassembled, so its USB control channel, power-on servic
    per-track arming over USB is impossible [code].
 3. **The channel can freeze the unit.** Probing beyond the safe reads hung it completely, and a MIDI Start left its
    MIDI OUT shortly before; a power cycle restored it unharmed [measured 14 Dec 2026]. Read the hazard note in
-   [midi-undocumented.md](midi-undocumented.md) first.
+   [midi-undocumented.md](https://wiki.jamtronix.com/studio-bridge/midi-undocumented/index.md) first.
 4. **The firmware image is obfuscated by a fixed byte-substitution table** (not encryption, not a character set):
    de-substituted it is an ordinary Blackfin LDR boot stream, which disassembles whole and gives the memory map,
    the command handler and the service modes [code].
@@ -46,4 +49,4 @@ was de-substituted and disassembled, so its USB control channel, power-on servic
 
 ## Sources
 
-[sources.md](sources.md). Provenance tags are explained in the [top-level README](../README.md#provenance).
+[sources.md](https://wiki.jamtronix.com/studio-bridge/sources/index.md). Provenance tags are explained in the [top-level README](https://wiki.jamtronix.com/about/index.md#provenance).

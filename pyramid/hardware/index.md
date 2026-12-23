@@ -28,7 +28,7 @@ MIDI B, and reads both on C2. [code]
 
 The panel scanner hands every control (the 8 menu pads, 27 large pads, 6 push encoders, touchpad and tilt of H5)
 to one dispatcher at `0x0802C7E8` as a `(type, code)` pair; the code for each control is tabulated in
-[midi-undocumented.md](midi-undocumented.md), "Panel key codes". The display is drawn into the framebuffer at N6. [code]
+[midi-undocumented.md](https://wiki.jamtronix.com/pyramid/midi-undocumented/index.md), "Panel key codes". The display is drawn into the framebuffer at N6. [code]
 
 ## Memory map
 
@@ -46,4 +46,4 @@ From the code; the image is linked at `0x08010000`.
 
 ## Sources
 
-Only the 4.03 image and Squarp's documents ([sources.md](sources.md)).
+Only the 4.03 image and Squarp's documents ([sources.md](https://wiki.jamtronix.com/pyramid/sources/index.md)).

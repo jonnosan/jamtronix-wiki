@@ -8,7 +8,7 @@ firmware, and MidiSizer's pages for each of its own firmwares. Restated here in 
 
 The MIDIpal manual (HTML, firmware v1.4 era); the [MidiGAL page](https://midisizer.com/midigal/) and its comment
 thread; the per-firmware pages such as [MidiDisp](https://midisizer.com/midigal/mididisp/) and
-[MidiSeq](https://midisizer.com/midigal/midiseq-sequencer/). Details in [sources.md](sources.md).
+[MidiSeq](https://midisizer.com/midigal/midiseq-sequencer/). Details in [sources.md](https://wiki.jamtronix.com/midigal/sources/index.md).
 
 ## Conventions
 

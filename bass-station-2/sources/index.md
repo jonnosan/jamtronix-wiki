@@ -19,7 +19,7 @@ Images are never in this repo (the firmware is the maker's). Listed for identifi
 | B3 | **v4.14.19** (build 675) | 76,995 B | `b7483b4c891ba52baede548072d667cf1113efcf61ddb317482d353f55a185e7` | Novation Components firmware catalog |
 | B4 | **v4.15** (build 696) | 75,895 B | `d192776e3869ebe2cb52dd4641292540d1d97c31801ab38916a4f017fe873910` | Novation Components firmware catalog |
 
-The distribution files are SysEx streams (see [boot-and-firmware.md](boot-and-firmware.md)); each decodes to a flat
+The distribution files are SysEx streams (see [boot-and-firmware.md](https://wiki.jamtronix.com/bass-station-2/boot-and-firmware/index.md)); each decodes to a flat
 ARM Cortex-M image at `0x08003020`. Novation Components exposes a public firmware catalogue over HTTPS that lists
 every build and a per-build download; no account is needed to read it.
 

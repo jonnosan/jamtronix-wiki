@@ -6,15 +6,15 @@ has not been tried.
 
 ## Summary
 
-- An undocumented **SysEx command set** — `F0 00 20 32 dd 07 cc F7`, five bytes from `F0` to `F7`, no arguments
+- An undocumented **SysEx command set** — `F0 00 20 32 dd 07 cc F7`, eight bytes from `F0` to `F7`, no arguments
   — with four commands: `40` identify, `44` read the two level meters, `45` read the state, `4F` dump the whole
   unit [code].
 - `4F` is a **whole-unit backup on request**, needing no panel action [code].
-- `44` reads the **two level meters live** (the values behind the front-panel L/R ladders). Every DSP program meters its **inputs**, not its outputs ([hardware.md](hardware.md#what-the-dsp-programs-do)) [code].
+- `44` reads the **two level meters live** (the values behind the front-panel L/R ladders). Every DSP program meters its **inputs**, not its outputs ([hardware.md](https://wiki.jamtronix.com/dsp1000p/hardware/index.md#what-the-dsp-programs-do)) [code].
 - Every SysEx **command** is a query the unit answers; none writes a setting, presses a key or reads the panel
-  [code]. Our [firmware 2.0](firmware-2.0.md) adds a command `48`, a monitor that does all three. But a `4F` dump **can be loaded back**: the panel's dump-receive mode (MIDI page `d` = 1, then STORE)
+  [code]. Our [firmware 2.0](https://wiki.jamtronix.com/dsp1000p/firmware-2.0/index.md) adds a command `48`, a monitor that does all three. But a `4F` dump **can be loaded back**: the panel's dump-receive mode (MIDI page `d` = 1, then STORE)
   takes exactly that stream, from any unit ([below](#loading-a-dump-back)). Presets can also be restored one at a
-  time as CCs ([midi-documented.md](midi-documented.md#backing-up-and-restoring-presets-as-ccs)).
+  time as CCs ([midi-documented.md](https://wiki.jamtronix.com/dsp1000p/midi-documented/index.md#backing-up-and-restoring-presets-as-ccs)).
 
 ## Messages
 
@@ -61,7 +61,7 @@ So the pair is: `4F` (or page `d` = 2) to back up, page `d` = 1 + STORE then pla
 ## How it was found
 
 The 32 KB program EPROM was dumped and the **data lines D3 and D4 un-crossed** (the board swaps those two bits
-between the EPROM and the CPU; swapping them back gives plain 8051 code — see [hardware.md](hardware.md)), then
+between the EPROM and the CPU; swapping them back gives plain 8051 code — see [hardware.md](https://wiki.jamtronix.com/dsp1000p/hardware/index.md)), then
 decompiled in Ghidra with its 8051 processor. The MIDI input runs through a UART interrupt into a 16-byte ring;
 the main loop dispatches by status nibble, and the `Fn` branch is the SysEx parser. That parser compares the
 command byte against exactly `40`, `45`, `44` and `4F` and builds each reply; `44`'s DSP reads and `4F`'s EEPROM
@@ -71,7 +71,7 @@ panel's state × key table), and its unpacker is reached by a jump rather than a
 a 7→8 unpacker finds nothing — a pitfall worth knowing on this firmware.
 
 The four requests were then sent to a unit (19 Dec 2026): each reply came back as the code says. The unit runs
-our [firmware 2.0](firmware-2.0.md), whose parser hook passes these five-byte frames to the stock code unchanged.
+our [firmware 2.0](https://wiki.jamtronix.com/dsp1000p/firmware-2.0/index.md), whose parser hook passes these five-byte frames to the stock code unchanged.
 
 **Practical**: the unit answers SysEx only while its MIDI channel (menu page `c`) is a number. With channel `-`
 (MIDI off) it answers nothing, not even `7F` [measured 19 Dec 2026].

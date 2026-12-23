@@ -13,7 +13,7 @@
 | H7 | Ports | 5-pin DIN MIDI IN/OUT and a USB-B port carrying the same MIDI, plus SD-card mass storage in USB mode | documented |
 
 The division of labour: the H8S is the **control** processor (panel, MIDI, SD, USB); the audio runs on the DSP,
-whose program the H8S loads over the host port (see [boot-and-firmware.md](boot-and-firmware.md)).
+whose program the H8S loads over the host port (see [boot-and-firmware.md](https://wiki.jamtronix.com/kp3plus/boot-and-firmware/index.md)).
 
 ## Chips
 

@@ -9,7 +9,7 @@ MOTU documents the jacks, not a protocol. No unit was examined, so nothing here 
 | R1 | MOTU, *828mk3 User Guide* ([a third-party copy](https://www.manualslib.com/manual/454634/Motu-828mk3.html)); not read in full for this write-up | that the unit has MIDI IN and OUT |
 | R2 | The Linux driver [`snd-firewire-motu`](https://github.com/torvalds/linux/tree/master/sound/firewire/motu) (not a maker's document) | how MIDI travels over FireWire |
 
-Details and links in [sources.md](sources.md).
+Details and links in [sources.md](https://wiki.jamtronix.com/motu-828mk3/sources/index.md).
 
 ## Conventions
 

@@ -20,7 +20,7 @@ switches are held while switching on, for about 2.5 s where stated.
 | K1 | none | normal start: the last bank and preset | documented |
 | K2 | DOWN (about 2.5 s) | global configuration (DIRECT SELECT, MIDI FUNCTION and CONFIG pages) | documented |
 | K3 | 1+3 | **self-test**: all LEDs light; each switch, UP and DOWN included, is pressed to turn its LED off; the relays click four times; the display shows `A1` if MIDI OUT is looped to MIDI IN, `F1` if not; DOWN then leads into pedal calibration | documented |
-| K4 | 1+5 | pedal calibration directly (versions 1.4 and later): pedal A up, down, then pedal B up, down, each confirmed with UP | documented |
+| K4 | 1+5 | pedal calibration directly (versions 1.4 and later): pedal A up, down, then pedal B up, down, each confirmed with UP. It is reported to clear the global settings too (below) | documented; reported (the cleared settings) |
 | K5 | 1+6, 1+7 or 1+8 (about 2.5 s) | **factory reset**: all presets overwritten with one of three default sets (1+6 for V-AMP products, 1+7 for Behringer guitar amps, 1+8 for BASS V-AMP); the display counts down `09` to `00` with flashing points | documented |
 | K6 | 1+9 (UnO only) | initialises UnO's extended memory, needed once after fitting the UnO chip; countdown 9 to 0 | documented (UnO 1.0.4 guide) |
 

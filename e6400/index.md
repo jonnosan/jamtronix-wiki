@@ -5,22 +5,25 @@
 | I1 | Maker | E-mu Systems (1997–) |
 | I2 | Model(s) covered | the E6400 rack. The E4XT and E-Synth Rack share its main board (AP524) and parts list, and the E4X is the same board with 4 MB of CPU RAM; all run the same Classic EOS, so most of this should apply to them [documented: parts list, schematic; inferred for behaviour]. The Ultra models (E4 Ultra, E6400 Ultra…) are a different board and CPU (ColdFire) and are **not** covered, except where compared |
 | I3 | Firmware studied | **EOS 4.62 for Classic units** (the last Classic OS) and **boot block v2.0a**. All firmware addresses in this folder are for these two builds. EOS 4.10a (Classic) and 4.61 (Ultra) were compared for the SysEx surface |
-| I4 | Units examined | one E6400 Classic: EOS 4.62 (read over MIDI), boot v2.0a (seen at power-on), 64 voices, 1 MB CPU RAM, 2 MB CPU flash, no effects card, no digital I/O or option cards. Messages were sent to it over MIDI on 11–20 Dec 2026; everything tagged "measured" was tried on it. The menu walk of 17 Dec and the tests of 19–20 Dec ran on the same unit with our patched [EOS 4.63](eos-4.63.md) |
+| I4 | Units examined | one E6400 Classic: EOS 4.62 (read over MIDI), boot v2.0a (seen at power-on), 64 voices, 1 MB CPU RAM, 2 MB CPU flash, no effects card, no digital I/O or option cards. Messages were sent to it over MIDI on 11–20 Dec 2026; everything tagged "measured" was tried on it. The menu walk of 17 Dec and the tests of 19–20 Dec ran on the same unit with our patched [EOS 4.63](https://wiki.jamtronix.com/e6400/eos-4.63/index.md) |
 | I5 | Findings as of | 22 Dec 2026 |
+| I6 | Study level | tried on a unit |
+| I7 | Released | 1997 (reported: [Sound On Sound](https://www.soundonsound.com/reviews/emu-e4x)) |
+| I8 | Latest official firmware | EOS 4.62 (Classic models) (reported) |
 
 ## Status
 
 | ID | Part | Status | File |
 |---|---|---|---|
-| S1 | Documented MIDI | complete: E-mu's EOS SysEx document checked command by command against the 4.62 receive code | [midi-documented.md](midi-documented.md) |
-| S2 | Undocumented MIDI | the receive dispatchers are mapped completely; the main finds are measured on the unit, the rest read from the code | [midi-undocumented.md](midi-undocumented.md) |
-| S3 | Hardware and memory map | the main chips placed from the code; a few minor regions unknown | [hardware.md](hardware.md) |
-| S4 | Boot and firmware update | the boot block read in full (every reachable path); the floppy update and image format known | [boot-and-firmware.md](boot-and-firmware.md) |
-| S5 | File and filesystem formats | the `.E4B` bank (every chunk 4.62 uses), the EMU3 disk filesystem, EOS and DOS floppies, read from the code and checked against real banks; a few preset and zone bytes that 4.62 never reads, and Resident Flash, open | [file-formats.md](file-formats.md) |
-| S6 | Our patched OS, **EOS 4.63** | built and running on one unit: a SysEx monitor (peek, poke, call), four RAM hooks and a reserved RAM block, with the source and a script that turns your own 4.62 OS floppy image into an installer | [eos-4.63.md](eos-4.63.md) |
-| S7 | Menu map | every screen, soft-key row and dialog known; the first two levels walked on the unit, the rest from the manual and the code. A script can press every key and read the screen | [menu-map.md](menu-map.md) |
-| S8 | A tool | [jonnosan/e6400-remote](https://github.com/jonnosan/e6400-remote): a remote front panel and toolkit in Python with no dependencies (screen, keys, parameters, samples to and from WAV; on 4.63 the monitor and a fast sample read) | [e6400-remote](https://github.com/jonnosan/e6400-remote) |
-| S9 | SCSI: disks, CD-ROM and SMDI with a SCSI2Pi board | the sampler mounts a board's disk and CD-ROM; SMDI identify, header, send and receive of a sample work from the board as initiator, sending at 333 KB/s and receiving at 157 KB/s | [scsi-smdi.md](scsi-smdi.md) |
+| S1 | Documented MIDI | complete: E-mu's EOS SysEx document checked command by command against the 4.62 receive code | [midi-documented.md](https://wiki.jamtronix.com/e6400/midi-documented/index.md) |
+| S2 | Undocumented MIDI | the receive dispatchers are mapped completely; the main finds are measured on the unit, the rest read from the code | [midi-undocumented.md](https://wiki.jamtronix.com/e6400/midi-undocumented/index.md) |
+| S3 | Hardware and memory map | the main chips placed from the code; a few minor regions unknown | [hardware.md](https://wiki.jamtronix.com/e6400/hardware/index.md) |
+| S4 | Boot and firmware update | the boot block read in full (every reachable path); the floppy update and image format known | [boot-and-firmware.md](https://wiki.jamtronix.com/e6400/boot-and-firmware/index.md) |
+| S5 | File and filesystem formats | the `.E4B` bank (every chunk 4.62 uses), the EMU3 disk filesystem, EOS and DOS floppies, read from the code and checked against real banks; a few preset and zone bytes that 4.62 never reads, and Resident Flash, open | [file-formats.md](https://wiki.jamtronix.com/e6400/file-formats/index.md) |
+| S6 | Our patched OS, **EOS 4.63** | built and running on one unit: a SysEx monitor (peek, poke, call), four RAM hooks and a reserved RAM block, with the source and a script that turns your own 4.62 OS floppy image into an installer | [eos-4.63.md](https://wiki.jamtronix.com/e6400/eos-4.63/index.md) |
+| S7 | Menu map | every screen, soft-key row and dialog known; the first two levels walked on the unit, the rest from the manual and the code. A script can press every key and read the screen | [menu-map.md](https://wiki.jamtronix.com/e6400/menu-map/index.md) |
+| S8 | A tool | [jonnosan/e6400-remote](https://github.com/jonnosan/e6400-remote): a remote front panel and toolkit in Python with no dependencies (screen, keys, parameters, samples to and from WAV; on 4.63 the monitor and a fast sample read); archived, replaced by [jonnosan/jtx-remote](https://github.com/jonnosan/jtx-remote) | [e6400-remote](https://github.com/jonnosan/e6400-remote) |
+| S9 | SCSI: disks, CD-ROM and SMDI with a SCSI2Pi board | the sampler mounts a board's disk and CD-ROM; SMDI identify, header, send and receive of a sample work from the board as initiator, sending at 333 KB/s and receiving at 157 KB/s | [scsi-smdi.md](https://wiki.jamtronix.com/e6400/scsi-smdi/index.md) |
 
 ## Main findings
 
@@ -47,15 +50,15 @@
 6. **Holding Disk at power-on skips the SCSI mount and the auto-load bank** (not in the manual) [code].
 7. **SMDI over SCSI works from a SCSI2Pi board as initiator**: identify, sample headers, and sending and receiving a
    sample, byte-identical; with packets of up to 120,000 bytes, sending reached 333 KB/s and receiving 157 KB/s
-   ([scsi-smdi.md](scsi-smdi.md)) [measured 22 Dec 2026]. **The remote front panel works over SCSI too**, through
+   ([scsi-smdi.md](https://wiki.jamtronix.com/e6400/scsi-smdi/index.md)) [measured 22 Dec 2026]. **The remote front panel works over SCSI too**, through
    SMDI message `F202`: keys, screen reads (raw, 0.2 s each) and drawing, with no MIDI cable
-   ([scsi-smdi.md](scsi-smdi.md)) [measured 23 Dec 2026]. Message `0200` carries raw MIDI [code; untried].
+   ([scsi-smdi.md](https://wiki.jamtronix.com/e6400/scsi-smdi/index.md)) [measured 23 Dec 2026]. Message `0200` carries raw MIDI [code; untried].
 8. **Sample data is big-endian on floppies and little-endian on SCSI disks**: the bank code is byte-order blind and
    only the floppy transfer leaves words unswapped, so a bank copied unchanged between the two plays noise. Also
    from the code: a bank's `TOC1` is trusted on load, the master setup (`EMSt`/`EMS0`) is ignored by 4.62, all 24
-   patch cords are live (SysEx reaches 18), and EOS floppies use a non-PC format gap ([file-formats.md](file-formats.md))
+   patch cords are live (SysEx reaches 18), and EOS floppies use a non-PC format gap ([file-formats.md](https://wiki.jamtronix.com/e6400/file-formats/index.md))
    [code; untested on a unit].
 
 ## Sources
 
-[sources.md](sources.md). Provenance tags are explained in the [top-level README](../README.md#provenance).
+[sources.md](https://wiki.jamtronix.com/e6400/sources/index.md). Provenance tags are explained in the [top-level README](https://wiki.jamtronix.com/about/index.md#provenance).

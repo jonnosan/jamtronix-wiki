@@ -57,7 +57,7 @@ What the reset in B3a (also run by the diagnostics' Initialize) writes [code, 0x
 | V11 | User beats 0–99 | each beat's tempo and preset from the ROM beat, X-Factor 0 |
 | V12 | Songs 0–27 | the 28 factory Songs (below) |
 
-**The factory Songs** (image 0x506EE, 40 bytes each, the layout of `33` in [midi-documented.md](midi-documented.md)
+**The factory Songs** (image 0x506EE, 40 bytes each, the layout of `33` in [midi-documented.md](https://wiki.jamtronix.com/orbit-9090/midi-documented/index.md)
 D24). Songs 0–15 each loop one beat forever at its own tempo and X-Factor (Song 0: beat 64, 120 BPM, X −2). Songs
 16–27 play a beat two to five times at different X-Factors or tempos, then go back to event 0 forever (Song 16:
 beat 58 at X −12, −17, −12, −16; Song 21: beat 88 four times at 156 BPM, once at 78, twice at 156). Every Song ends

@@ -4,10 +4,10 @@ Where the E6400 keeps user data, and the byte layout of each stored item. Everyt
 unless the tag says otherwise; firmware addresses are 4.62 CPU addresses. **code** here also covers our own reading
 of real bank files: E-mu's downloadable banks `GRUNGEFX`, `RFX` and `Vocoder&` (saved by Ultras) and two banks shared
 by owners, read on 9 and 16 Dec 2026. **reported** means another project's finding, linked
-where it is cited (all are listed in [sources.md](sources.md)). No file written to these layouts has been loaded on a unit for this page yet.
+where it is cited (all are listed in [sources.md](https://wiki.jamtronix.com/e6400/sources/index.md)). No file written to these layouts has been loaded on a unit for this page yet.
 
-The OS-update floppy image is in [boot-and-firmware.md](boot-and-firmware.md) (M1–M5, U8); the remote-disk and
-preset-dump commands that move data over MIDI or SCSI are in [midi-undocumented.md](midi-undocumented.md).
+The OS-update floppy image is in [boot-and-firmware.md](https://wiki.jamtronix.com/e6400/boot-and-firmware/index.md) (M1–M5, U8); the remote-disk and
+preset-dump commands that move data over MIDI or SCSI are in [midi-undocumented.md](https://wiki.jamtronix.com/e6400/midi-undocumented/index.md).
 
 ## Storage
 
@@ -17,7 +17,7 @@ preset-dump commands that move data over MIDI or SCSI are in [midi-undocumented.
 | M2 | SCSI hard disks, removable disks, CD-ROMs, SD-card images in SCSI emulators | banks in folders | the **EMU3** filesystem (below); no FAT on the Classic | code; reported ([mpc2emu](https://github.com/lentferj/mpc2emu), [emu3fs](https://github.com/dagargo/emu3fs)) |
 | M3 | 1.44 MB floppy, EOS format | **one bank**, spread over as many disks as it needs | no filesystem: a 76-byte header on block 0, then the bank file as a raw stream | code |
 | M4 | 1.44 MB floppy, DOS (FAT12) | banks, EIIIX exports, MIDI files, WAV/AIFF | a PC filesystem, 8.3 names | code |
-| M5 | MIDI and SCSI | the same objects, moved by SysEx, Sample Dump or SMDI. The remote-disk listing shows the hierarchy drive → folder → bank → items, each item with a type letter (D/F/B/P/S), a three-digit number and a 16-character name | [midi-documented.md](midi-documented.md), [midi-undocumented.md](midi-undocumented.md) (L1–L14) | code |
+| M5 | MIDI and SCSI | the same objects, moved by SysEx, Sample Dump or SMDI. The remote-disk listing shows the hierarchy drive → folder → bank → items, each item with a type letter (D/F/B/P/S), a three-digit number and a 16-character name | [midi-documented.md](https://wiki.jamtronix.com/e6400/midi-documented/index.md), [midi-undocumented.md](https://wiki.jamtronix.com/e6400/midi-undocumented/index.md) (L1–L14) | code |
 
 **Byte order.** A bank file is big-endian throughout except the sample chunk (`E3S1`), whose header is always
 little-endian and whose **PCM data is little-endian on SCSI disks and big-endian on floppies**, EOS or DOS [code;
@@ -143,7 +143,7 @@ per preset (0xE5B40); new link 0xE73E8, copy 0xE7498. A new preset is 0x184 byte
 | L11 | +0xBC–0x11B | **24 patch cords** × 4 bytes: source, destination, amount, unused (below) | code |
 | L12 | +0x11C | zones, 22 bytes each (voices) | code |
 
-Selecting a preset sends MIDI for its external links: [midi-undocumented.md](midi-undocumented.md), X8.
+Selecting a preset sends MIDI for its external links: [midi-undocumented.md](https://wiki.jamtronix.com/e6400/midi-undocumented/index.md), X8.
 
 **Voice parameters** between +0x19 and +0xBB (filter, envelopes, LFOs) are reached through the SysEx parameter
 descriptors [code]. Another project's map of them [reported, [sampler_doc](https://github.com/FireNX70/sampler_doc); tested on an E4 with EOS 4.10a]:

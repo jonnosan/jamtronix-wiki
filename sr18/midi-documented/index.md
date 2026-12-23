@@ -8,7 +8,7 @@ What Alesis document in the SR18 reference manual, restated in our own words, an
 |---|---|---|
 | A1 | Alesis, *SR18 Reference Manual* | System Setup pages 1–17 (pp. 45–53), MIDI sync applications (p. 54), the MIDI chart (p. 57), specifications (p. 58) |
 
-Details in [sources.md](sources.md).
+Details in [sources.md](https://wiki.jamtronix.com/sr18/sources/index.md).
 
 ## Conventions
 
@@ -52,7 +52,7 @@ Details in [sources.md](sources.md).
 | D2 | **Song Position Pointer** | **received**, with CLOCK IN on and **only while stopped**: in a song it finds the step and the offset in it; in a pattern it takes the position modulo the pattern's length (so on a one-bar pattern a locate can look like nothing happened). The chart says it is sent only. An owner recalls it following SPP in Song mode but not in Pattern mode, which the modulo would explain. Seen on a unit: stopped on a pattern, `F2 06 00` placed it at tick 144 (6 × 24) and `F2 28 00` at 960; with CLOCK IN off it was ignored | code; measured 21 Dec 2026 (pattern mode; the wrap at the pattern's end and Song mode not tested); reported |
 | D3 | Notes and program change | the chart marks note numbers, velocity and program change as not recognised; the body text says they are, and the code receives all three (below) | documented (body text over chart); code |
 | D4 | MIDI panic on the wire | CC 123 (All Notes Off) and CC 120 (All Sound Off), value 0, on **all 16 channels** (32 messages) | code (image 0x4C5F2); measured 15 Dec 2026 |
-| D5 | SysEx | the chart says SysEx is recognised only in RESTORE mode. The firmware accepts **six** commands, two of them ungated: see [midi-undocumented.md](midi-undocumented.md) | code |
+| D5 | SysEx | the chart says SysEx is recognised only in RESTORE mode. The firmware accepts **six** commands, two of them ungated: see [midi-undocumented.md](https://wiki.jamtronix.com/sr18/midi-undocumented/index.md) | code |
 | D6 | **Control change** | **only CC 0 and CC 32 are read**, as a 14-bit bank per channel for Program Change; every other CC is ignored. No NRPN/RPN (CC 98 appears nowhere in the image), no CC to parameter, no CC to transport | code |
 | D7 | Program change | selects the drum set (drums and perc) or bass program for **every layer whose channel matches**, when the bank is 0 (preset) or 1 (user); a bank of 2 or more is ignored. **It selects kits only, never a pattern or a song.** Gated by Setup p8 | code |
 | D8 | **Song Select** | **ignored**: parsed and dropped. Nothing selects a pattern or song over MIDI. The chart also marks it as sent; no transmit path sends it | code |
@@ -85,7 +85,7 @@ bus, and the subsystems listening for that message act on it.
 | R10 | Song Select `F3` | nothing | — |
 | R11 | MTC quarter frame `F1` | the program-change action on channel 2 (D9) | as R5 |
 | R12 | Tune Request `F6`, undefined `F4`/`F5`, `F9`/`FD`, Active Sensing `FE`, System Reset `FF` | nothing | — |
-| R13 | SysEx `F0`…`F7` | fed byte by byte to the SysEx parser ([midi-undocumented.md](midi-undocumented.md)) | — |
+| R13 | SysEx `F0`…`F7` | fed byte by byte to the SysEx parser ([midi-undocumented.md](https://wiki.jamtronix.com/sr18/midi-undocumented/index.md)) | — |
 
 **Velocity curve V2** (Setup p2, "ON V2"): a velocity *v* above 50 becomes 50 + (*v* − 50) × 77/38, capped at 127;
 V1 passes velocity through [code].
@@ -97,7 +97,7 @@ ignored too [code].
 **What it transmits** [code]: there is one routine that writes the UART (`0x1569C`), and its callers are: notes
 from the sequencer and the pads on each layer's channel, with their timed note-offs; bass pitch bend; MIDI panic (D4);
 clock, Start, Stop, Continue and SPP; the MIDITHRU echo; and SysEx — the backup, and a `07` property batch from the
-hidden effect-edit pages ([midi-undocumented.md](midi-undocumented.md)). **Nothing sends the display, key
+hidden effect-edit pages ([midi-undocumented.md](https://wiki.jamtronix.com/sr18/midi-undocumented/index.md)). **Nothing sends the display, key
 events, program changes or any state on request.** The panel's own buttons send nothing; striking pads sends notes
 when that layer's transmit is on [measured 15 Dec 2026].
 
@@ -105,7 +105,7 @@ when that layer's transmit is on [measured 15 Dec 2026].
 
 The manual states **no defaults** for any of this. These were read off a unit immediately after a factory reset
 (SAVE/COPY + ERASE held at power-on), by striking every pad and capturing what it sent. The firmware's defaults
-routine writes the same values ([file-formats.md](file-formats.md), the saved setup) [code].
+routine writes the same values ([file-formats.md](https://wiki.jamtronix.com/sr18/file-formats/index.md), the saved setup) [code].
 
 | ID | Setting | Factory value | Tag |
 |---|---|---|---|

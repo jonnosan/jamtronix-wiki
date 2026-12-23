@@ -2,7 +2,7 @@
 
 **Not mapped.** The unit has a front-panel display and controls, but no manual was read for this write-up, so its
 menus are not listed here. Only the two states that need no manual are given. Nothing was tried on a unit. The
-format is explained in [the template](../TEMPLATE/menu-map.md).
+format is explained in [the template](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md).
 
 ## Panel
 
@@ -48,7 +48,7 @@ stateDiagram-v2
 ## Remote navigation
 
 **Not known.** Over FireWire the computer sets the clock, the optical modes and the mixer (see
-[hardware.md](hardware.md)), but nothing published reads the display or presses a key. Over MIDI nothing is known.
+[hardware.md](https://wiki.jamtronix.com/motu-828mk3/hardware/index.md)), but nothing published reads the display or presses a key. Over MIDI nothing is known.
 
 ## Open questions
 

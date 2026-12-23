@@ -3,7 +3,7 @@
 The CPU identity, clock and SRAMs are **documented** by the [TR-606 Service Notes](https://archive.org/details/synthmanual-roland-tr-606-service-notes) and **reported** by
 [MAME's TR-606 driver](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr606.cpp); the instrument count and capacity are **documented** in the owner's manual; the
 port map and the bit uses are **documented** by the service notes' µPD650C functional description and main-board
-schematic, and match how the ROM drives each port. See [sources.md](sources.md).
+schematic, and match how the ROM drives each port. See [sources.md](https://wiki.jamtronix.com/tr-606/sources/index.md).
 
 ## Specifications
 
@@ -74,7 +74,7 @@ group on port A as bit 0 = START/STOP, bit 3 = TEMPO CLOCK, bit 1 = TAP. There i
 Addressed by chip-enable (PE bits 2–3) plus A9–A0, one nibble per cell. A pattern cell is addressed from `$22` (pattern,
 port D) and `$21` (step, port F); a track cell from `$1A` (port F), `$1B` (port D) and `$1C` (port E, its top two bits
 forced high), driven out by `sub_624`. A read is `sub_004` (strobe PI1, read PC); a write is `sub_00C` + `sub_00E` (data to
-PC, pulse PI0 / PI1). What the cells hold is in [file-formats.md](file-formats.md) (documented; code).
+PC, pulse PI0 / PI1). What the cells hold is in [file-formats.md](https://wiki.jamtronix.com/tr-606/file-formats/index.md) (documented; code).
 
 ### CPU internal RAM (96 × 4)
 
@@ -119,14 +119,14 @@ until the next interrupt (code; inferred).
 The step engine requests a hit with `SFB 2` (`$320` / `$376`) and busy-waits on `FBF 2` until the next interrupt
 emits the common-trigger pulse on PI2, so **the trigger is raised inside the ~1.8 ms interrupt**. This differs from
 the TR-808, which pulses its common trigger from the main loop; it ties every 606 hit to the scan grid (code; see
-[midi-undocumented.md](midi-undocumented.md)).
+[midi-undocumented.md](https://wiki.jamtronix.com/tr-606/midi-undocumented/index.md)).
 
 ## Sources
 
 [MAME's TR-606 driver](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr606.cpp) for the CPU,
 clock, SRAM identity and the ROM hashes; the TR-606 Service Notes for the port map, the STATUS / SYNC inputs, the
 clock/interrupt timings and the INSTRUMENT-DATA layout; the owner's manual for the voices, accent, capacity and the
-sync switch. No 606 unit was examined. See [sources.md](sources.md).
+sync switch. No 606 unit was examined. See [sources.md](https://wiki.jamtronix.com/tr-606/sources/index.md).
 
 ## Open questions
 

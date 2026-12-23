@@ -5,7 +5,7 @@ The front panel's 16 modes and its save and reset prompts, from the owner's manu
 soft keys pick a slot or a source. Touching the circular pad (no soft key held) jumps to the mode at that position:
 mode 1 at one o'clock, then clockwise. The paths below name the mode touched.
 
-The format is explained in [the template](../TEMPLATE/menu-map.md); `python3 menumap.py route zillion STATE` prints a
+The format is explained in [the template](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md); `python3 menumap.py route zillion STATE` prints a
 route.
 
 ## Panel

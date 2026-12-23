@@ -24,7 +24,7 @@ of the makers' download pages was found.
 ### The update files (1.13)
 
 Read from the fifteen files of an archived copy of Roland Germany's 1.13 package; sizes and hashes in
-[sources.md](sources.md). The 1.10 and 1.12 sets were not read.
+[sources.md](https://wiki.jamtronix.com/vf-1/sources/index.md). The 1.10 and 1.12 sets were not read.
 
 | ID | Item | Value | Tag |
 |---|---|---|---|

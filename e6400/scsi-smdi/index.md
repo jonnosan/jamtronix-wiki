@@ -4,11 +4,11 @@ What an E-mu E6400 does when its SCSI port is connected to a [SCSI2Pi](https://g
 [PiSCSI](https://github.com/PiSCSI/piscsi) board (a Raspberry Pi with a SCSI interface board), both as a **target**
 (the board serves a hard disk and a CD-ROM to the sampler) and as an **initiator** (the board talks SMDI to the
 sampler). Everything marked *measured* was done on one unit on 22 and 23 Dec 2026. Provenance tags are explained in the
-[top-level README](../README.md#provenance).
+[top-level README](https://wiki.jamtronix.com/about/index.md#provenance).
 
 | ID | Item | Value |
 |---|---|---|
-| I1 | Unit | one E6400 Classic running our [EOS 4.63](eos-4.63.md) (SCSI behaviour as in 4.62; only the INQUIRY revision text differs) |
+| I1 | Unit | one E6400 Classic running our [EOS 4.63](https://wiki.jamtronix.com/e6400/eos-4.63/index.md) (SCSI behaviour as in 4.62; only the INQUIRY revision text differs) |
 | I2 | Board | a PiSCSI **FULLSPEC** board, version 2.7, with a Raspberry Pi Zero W |
 | I3 | Software | SCSI2Pi 6.5.3 (Raspberry Pi OS Trixie, 32-bit) |
 | I4 | Findings as of | 23 Dec 2026 |
@@ -24,13 +24,13 @@ sampler). Everything marked *measured* was done on one unit on 22 and 23 Dec 202
 | A5 | E6400 setting: **Avoid Host on ID** = the initiator's ID (7); the E6400 itself stayed on ID 6 | | measured 22 Dec 2026 |
 | A6 | After connecting, **Disk → Utils → Mount** lists the board's disk and CD-ROM as `Scsi2pi` drives (D1, D2) | the first Mount attempts found nothing; after the cable was reseated and the board restarted it found both (which of the two fixed it was not separated) | measured 22 Dec 2026 |
 | A7 | Mount takes about 9 s with these two devices | the sampler selects IDs 0 to 5 in turn within about 1.5 s, goes back to the devices that answered, and lists the drives once the bus is quiet; it can be slow to answer over MIDI meanwhile | measured 23 Dec 2026 (bus lines logged on the board) |
-| A8 | Mounting from a script over the [remote panel](midi-undocumented.md): read the screen before pressing keys | the Disk key is a toggle, so Disk, F1, F1 sent blind reaches Mount only when another page is showing; from the Disk page it leaves it. F1 is a Utils menu on many other pages too, so look for the DISK banner at the left edge as well | measured 23 Dec 2026 |
+| A8 | Mounting from a script over the [remote panel](https://wiki.jamtronix.com/e6400/midi-undocumented/index.md): read the screen before pressing keys | the Disk key is a toggle, so Disk, F1, F1 sent blind reaches Mount only when another page is showing; from the Disk page it leaves it. F1 is a Utils menu on many other pages too, so look for the DISK banner at the left edge as well | measured 23 Dec 2026 |
 
 ## Disk and CD-ROM (the board as target)
 
 | ID | Item | Result | Tag |
 |---|---|---|---|
-| B1 | The Load dialog reads an EMU3 disk image built off line ([file-formats.md](file-formats.md)) | folders, banks and a bank added on a computer were all listed and a bank loaded | measured 22 Dec 2026 |
+| B1 | The Load dialog reads an EMU3 disk image built off line ([file-formats.md](https://wiki.jamtronix.com/e6400/file-formats/index.md)) | folders, banks and a bank added on a computer were all listed and a bank loaded | measured 22 Dec 2026 |
 | B2 | **Save to the board's disk** works | the saved bank was read back from the image file with an off-line EMU3 reader | measured 22 Dec 2026 |
 | B3 | **SCSI2Pi's default write caching keeps the sampler's saves in memory until the daemon stops** | the image file lags the sampler; start the daemon with `-m write-through` (the config-file key of that name is rejected and stops the daemon starting) | measured 22 Dec 2026 |
 | B4 | The CD-ROM device (always read-only) serves an EMU3 image: the Load dialog opens on it with its folder and bank list (the image tried held no banks) | | measured 22 Dec 2026 |
@@ -60,22 +60,22 @@ which first showed SMDI working on an E6400 [reported]. What this unit did with 
 | D2 | Header of a sample that doesn't exist | Header Request `01200000`, body = sample number (24 bits) | Reject `00020000`, code `00200002` (no such sample) | measured 22 Dec 2026 |
 | D3 | Send a sample: header | Sample Header `01210000`: number (3 bytes), bits (1), channels (1), sample period in ns (3), length in frames (4), loop start (4), loop end (4), loop control (1, 127 = no loop), pitch (2) and two bytes, name length (1), name (up to 16) | Transfer Ack `01220001`: number and the packet length the sampler wants (**512**) | measured 22 Dec 2026 |
 | D4 | Send a sample: data | Begin Transfer `01220000` (number, packet length), then Data Packets `01100000` (packet number, big-endian 16-bit words) | each answered Send Next `01030000`; the last by End Of Procedure `01040000` | measured 22 Dec 2026 |
-| D5 | The sampler takes **bigger packets than the 512 it asks for**, in both directions | 2,048 up to 120,000 bytes per packet all stored and read back identical; in a receive it sends the packet size asked for in Begin Transfer | measured 22 Dec 2026 |
-| D6 | Speed of sending, one `s2pexec` process per message (170 to 300 ms each) | 512 bytes: 2.7 KB/s; 4,096: 13.8 KB/s; 12,000: 55 KB/s; 120,000: **333 KB/s** (1.76 MB in 5.3 s) | measured 22 Dec 2026 |
-| D7 | A transfer left half done makes the sampler Reject every new Sample Header (code `00020002`) | an Abort `01050000` clears it | measured 22 Dec 2026 |
-| D8 | After a send with no loop, the sampler reports different loop points from those sent (we sent 0 and length−1) | a read-back header showed start 4, end length−3 | measured 22 Dec 2026 |
-| D9 | Sample numbers are 1 to 999; 0 is the sampler's clipboard and is refused | | reported ([Mistahbrock/EMU3-Editor](https://github.com/Mistahbrock/EMU3-Editor/blob/main/docs/SMDI.md)) |
-| D10 | Header of an existing sample | Sample Header `01210000` with the layout of D3; the name and rate read back correctly | measured 22 Dec 2026 |
+| D5 | The sampler takes **bigger packets than the 512 it asks for**, in both directions | — | 2,048 up to 120,000 bytes per packet all stored and read back identical; in a receive it sends the packet size asked for in Begin Transfer | measured 22 Dec 2026 |
+| D6 | Speed of sending, one `s2pexec` process per message (170 to 300 ms each) | — | 512 bytes: 2.7 KB/s; 4,096: 13.8 KB/s; 12,000: 55 KB/s; 120,000: **333 KB/s** (1.76 MB in 5.3 s) | measured 22 Dec 2026 |
+| D7 | A transfer left half done makes the sampler Reject every new Sample Header (code `00020002`) | — | an Abort `01050000` clears it | measured 22 Dec 2026 |
+| D8 | After a send with no loop, the sampler reports different loop points from those sent (we sent 0 and length−1) | — | a read-back header showed start 4, end length−3 | measured 22 Dec 2026 |
+| D9 | Sample numbers are 1 to 999; 0 is the sampler's clipboard and is refused | — | — | reported ([Mistahbrock/EMU3-Editor](https://github.com/Mistahbrock/EMU3-Editor/blob/main/docs/SMDI.md)) |
+| D10 | Header of an existing sample | — | Sample Header `01210000` with the layout of D3; the name and rate read back correctly | measured 22 Dec 2026 |
 | D11 | Receive a sample | Begin Transfer, then Send Next `01030000` (packet number) answered by Data Packets | works, and the audio read back **byte-identical** to what was sent | measured 22 Dec 2026 |
-| D12 | Speed of receiving, 120,000-byte packets | 1.76 MB in 11.2 s (**157 KB/s**); 176 KB in 3.9 s at 12,000 and 59.5 s at 512 bytes per packet; the audio read back byte-identical every time | measured 22 Dec 2026 |
-| D13 | **`s2pexec` must be given `-l 131072` (or a limit past the reply) when a reply goes to a binary `-F` file**: the file is written as long as the *formatted log text* of the reply, and that text is cut at the log limit (default 128 bytes, which is 640 characters) | without it a reply of any length arrives as 640 bytes; the bus transfer itself is complete (`s2pexec` reports all 4,110 bytes received, and a logic trace of the bus pins shows the sampler moving on to STATUS after the last byte). `-l 0`, documented as "no limit", gave an empty reply. The file also carries a junk tail after the reply: **62 bytes for every 16 bytes received, or part of 16**. With `-L debug`, `s2pexec` prints `Received N data byte(s)`, the true length: cut the file there, and compare N with the SMDI length field to catch a reply that was cut short (the tail would otherwise fill it up) | measured 22 and 23 Dec 2026 (replies of 5 to 120,014 bytes; N up to 30,014); the file length from the [SCSI2Pi source](https://github.com/uweseimet/scsi2pi/blob/scsi2pi_6_5_3/cpp/s2pexec/s2pexec_core.cpp) (`WriteData`) [code] |
-| D14 | The BlueSCSI-based editor needed a "loose phase" mode to receive from this sampler | the sampler's phase lines were not seen to misbehave here: with the stock SCSI2Pi bus code every byte of a 4,110-byte reply arrived | reported ([Mistahbrock/EMU3-Editor](https://github.com/Mistahbrock/EMU3-Editor/blob/main/docs/SMDI.md)); not reproduced on this board |
-| D15 | **"SMDI Xfer Timeout" on the sampler's screen** means a transfer was left open for 20 s | a Sample Header, or a Header Request for a sample that **exists**, opens a transfer; every message that leaves it open restarts a 20,000 ms timer, and when that runs out the sampler aborts the transfer and shows the box until OK (F6). So a tool that checks its work with a Header Request after a good transfer gets the box although the sample is complete. **Send an Abort `01050000` after the last Header Request**: no box. A finished send or receive, and a Header Request for a missing sample, close by themselves | code (state table at 0xF025A2, timer 0xAFC1E, box 0xAFBC8; the text is in 4.10a too); measured 23 Dec 2026 (six cases) |
+| D12 | Speed of receiving, 120,000-byte packets | — | 1.76 MB in 11.2 s (**157 KB/s**); 176 KB in 3.9 s at 12,000 and 59.5 s at 512 bytes per packet; the audio read back byte-identical every time | measured 22 Dec 2026 |
+| D13 | **`s2pexec` must be given `-l 131072` (or a limit past the reply) when a reply goes to a binary `-F` file**: the file is written as long as the *formatted log text* of the reply, and that text is cut at the log limit (default 128 bytes, which is 640 characters) | — | without it a reply of any length arrives as 640 bytes; the bus transfer itself is complete (`s2pexec` reports all 4,110 bytes received, and a logic trace of the bus pins shows the sampler moving on to STATUS after the last byte). `-l 0`, documented as "no limit", gave an empty reply. The file also carries a junk tail after the reply: **62 bytes for every 16 bytes received, or part of 16**. With `-L debug`, `s2pexec` prints `Received N data byte(s)`, the true length: cut the file there, and compare N with the SMDI length field to catch a reply that was cut short (the tail would otherwise fill it up) | measured 22 and 23 Dec 2026 (replies of 5 to 120,014 bytes; N up to 30,014); the file length from the [SCSI2Pi source](https://github.com/uweseimet/scsi2pi/blob/scsi2pi_6_5_3/cpp/s2pexec/s2pexec_core.cpp) (`WriteData`) [code] |
+| D14 | The BlueSCSI-based editor needed a "loose phase" mode to receive from this sampler | — | the sampler's phase lines were not seen to misbehave here: with the stock SCSI2Pi bus code every byte of a 4,110-byte reply arrived | reported ([Mistahbrock/EMU3-Editor](https://github.com/Mistahbrock/EMU3-Editor/blob/main/docs/SMDI.md)); not reproduced on this board |
+| D15 | **"SMDI Xfer Timeout" on the sampler's screen** means a transfer was left open for 20 s | — | a Sample Header, or a Header Request for a sample that **exists**, opens a transfer; every message that leaves it open restarts a 20,000 ms timer, and when that runs out the sampler aborts the transfer and shows the box until OK (F6). So a tool that checks its work with a Header Request after a good transfer gets the box although the sample is complete. **Send an Abort `01050000` after the last Header Request**: no box. A finished send or receive, and a Header Request for a missing sample, close by themselves | code (state table at 0xF025A2, timer 0xAFC1E, box 0xAFBC8; the text is in 4.10a too); measured 23 Dec 2026 (six cases) |
 
 ## The remote panel over SMDI
 
 SMDI message `F2020000` carries one E-mu SysEx message (F0 to F7, up to 512 bytes), so the
-[remote front panel](midi-undocumented.md) works over SCSI with no MIDI cable:
+[remote front panel](https://wiki.jamtronix.com/e6400/midi-undocumented/index.md) works over SCSI with no MIDI cable:
 
 | ID | Sent in `F2020000` | Answer | Tag |
 |---|---|---|---|
@@ -92,5 +92,5 @@ SMDI message `F2020000` carries one E-mu SysEx message (F0 to F7, up to 512 byte
 | ID | Question |
 |---|---|
 | Q1 | Does the BlueSCSI-based editor's "loose phase" problem (D14) occur with other hosts or other EOS versions, or only with that host's bus code? |
-| Q2 | Raw MIDI in SMDI message `0200`, and collecting queued editor replies with `F204` ([midi-undocumented.md](midi-undocumented.md)), have not been tried from the board |
+| Q2 | Raw MIDI in SMDI message `0200`, and collecting queued editor replies with `F204` ([midi-undocumented.md](https://wiki.jamtronix.com/e6400/midi-undocumented/index.md)), have not been tried from the board |
 | Q3 | The larger send packets (D5) were tried on mono samples of 22 KB to 1.76 MB; stereo and 24-bit were not tried |

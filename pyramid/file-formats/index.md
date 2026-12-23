@@ -14,7 +14,7 @@ track defaults, not projects. [documented; code]
 | S5 | `BACKUP/PYRA_<name>/` | the copy made when a project is saved over. The LOAD list doesn't show it | documented |
 | S6 | `autoload.pyr` | the name of the project to load at start-up, a full stop and a line feed. Written on saving only if AUTOLOAD is set to the last project | code |
 | S7 | `<name>.txt` in the card's root | instrument definitions: names for a channel's CCs and notes | documented |
-| S8 | `PyraOs.bin` | a firmware update ([boot-and-firmware.md](boot-and-firmware.md)) | documented |
+| S8 | `PyraOs.bin` | a firmware update ([boot-and-firmware.md](https://wiki.jamtronix.com/pyramid/boot-and-firmware/index.md)) | documented |
 
 Tracks 01–16 are bank A, 17–32 B, 33–48 C and 49–64 D. [documented]
 

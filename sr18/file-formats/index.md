@@ -2,14 +2,14 @@
 
 The SR18 keeps all user data in one filesystem on its serial flash — no card, no disk. The whole-memory MIDI
 dump that reads and restores it (the `04`/`05`/`06` messages and their 7-bit packing) is the transport and lives in
-[boot-and-firmware.md](boot-and-firmware.md#the-whole-memory-backup-and-restore); the application firmware image is
+[boot-and-firmware.md](https://wiki.jamtronix.com/sr18/boot-and-firmware/index.md#the-whole-memory-backup-and-restore); the application firmware image is
 there too. Below is the data once it is off the wire.
 
 ## Storage
 
 | ID | Medium | Holds | Reached by |
 |---|---|---|---|
-| M1 | serial flash (~1 MB inferred; [hardware.md](hardware.md)) | the filesystem: the setup, user patterns, songs, drum kits and bass programs | the whole-memory MIDI dump / restore (panel-started) |
+| M1 | serial flash (~1 MB inferred; [hardware.md](https://wiki.jamtronix.com/sr18/hardware/index.md)) | the filesystem: the setup, user patterns, songs, drum kits and bass programs | the whole-memory MIDI dump / restore (panel-started) |
 | M2 | parallel flash | the factory patterns, kits and samples | not in any dump; read-only to the user |
 | M3 | application flash | the firmware (not user data) | the SysEx update (boot-and-firmware.md) |
 
@@ -94,7 +94,7 @@ firmware's parameter list follows; "Rec pN" a Record Setup page.
 | T19 | `0x55` | low-battery warning (p15) | 0–99; per cent by the manual, but the page's text has the form `@ #.#V`, which would make 70 read 7.0 V | 70 | code; measured 15 Dec 2026 (factory value; not written by the defaults routine); inferred (volts) |
 | T20 | `0x56` | tempo mode (p9) | 0 per pattern, 1 global | 0 | code; inferred (value order) |
 | T21 | `0x57` | drum-set mode (p11) | 0 manual, 1 per pattern | 1 | code; inferred (value order) |
-| T22 | `0x68`–`0x7F` | **Pattern Play pad assignments**, 12 × (pattern number, flags): flags bit 0 = preset pattern (else user), bit 1 = part B (else A) | pad *k* → preset pattern *k*, part A | code |
+| T22 | `0x68`–`0x7F` | **Pattern Play pad assignments** | 12 × (pattern number, flags): flags bit 0 = preset pattern (else user), bit 1 = part B (else A) | pad *k* → preset pattern *k*, part A | code |
 | T23 | `0x80` | file checksum | complement of the sum of `0x00`–`0x7F` | — | code; measured 15 Dec 2026 |
 
 Every pad velocity is one of 16, 32 … 112, 127: the pads' eight loudness levels [code]. **Not saved**: the selected
@@ -151,7 +151,7 @@ are the tempo in BPM (30–300) [code]. Then the file checksum.
 ### Factory (ROM) patterns and songs
 
 The 182 preset patterns and the demo song are not files on the serial flash — they live in the parallel-flash sound
-ROM, in its `PATT TBL` and `SONG TBL` directories ([sound-rom.md](sound-rom.md)). Their on-ROM layout has a compact
+ROM, in its `PATT TBL` and `SONG TBL` directories ([sound-rom.md](https://wiki.jamtronix.com/sr18/sound-rom/index.md)). Their on-ROM layout has a compact
 fixed header instead of the filesystem's block header, but the **event encoding is identical** (E1–E3 above), so a
 preset pattern reads out as the same 12 tracks of notes.
 
@@ -184,7 +184,7 @@ bass program, 6 is the bass and 7 is unused [code, from the factory presets' val
 gain ahead of the pad's pan and reverb send: 99 is 0 dB, 93 −3.8 dB, 78 −9.2 dB, 50 −19.8 dB, 10 −41.5 dB, and
 0 is silent [code: the curve read from its table]. Format 1 and 2 files take 99 for both. 8–15, the name. Then the pad records (drums are pads 1–12, perc 13–24) and the file
 checksum. Each field is the byte its `PROGRAM_*` property writes in the pad's voice record
-([midi-undocumented.md](midi-undocumented.md), S3), packed as follows [code]:
+([midi-undocumented.md](https://wiki.jamtronix.com/sr18/midi-undocumented/index.md), S3), packed as follows [code]:
 
 | ID | Byte | Field (property) | Values |
 |---|---|---|---|

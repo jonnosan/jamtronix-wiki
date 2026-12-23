@@ -7,7 +7,7 @@ a factory test program that the owner's manual doesn't mention; some of those pa
 
 From Korg's [owner's manual](https://cdn.korg.com/us/support/download/files/f122899da1fd3f0c176b6936f161aa54.pdf) and the code of system version **1.04**. Every menu, page and power-on combination in the code is
 here. **Nothing on this page has been watched on a unit.** The format is explained in
-[the template](../TEMPLATE/menu-map.md).
+[the template](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md).
 
 ## Panel
 
@@ -280,9 +280,9 @@ Samples are lost at power-off; save them to a card first [documented].
 |---|---|---|---|
 | N1 | Choose a program | bank select and program change on the global channel, if the filter allows it. It picks the **effect program**, not one of the eight memories | documented; code |
 | N2 | Play the pad, HOLD, FX DEPTH, LEVEL and the sample banks | the controllers and notes in the Panel table, if they haven't been changed | documented |
-| N3 | Read and write the settings of the menus 4, 5 and 6 without opening them | the global data dump, see [midi-documented.md](midi-documented.md) | documented; measured 15 Dec 2026 (reading) |
+| N3 | Read and write the settings of the menus 4, 5 and 6 without opening them | the global data dump, see [midi-documented.md](https://wiki.jamtronix.com/kp3plus/midi-documented/index.md) | documented; measured 15 Dec 2026 (reading) |
 | N4 | Read and write the eight memories | the program memory dump, the same page | documented; measured 15 Dec 2026 (reading) |
-| N5 | Follow the factory tests | in `service.tests` the unit reports each test and result on MIDI OUT, see [midi-undocumented.md](midi-undocumented.md) | code |
+| N5 | Follow the factory tests | in `service.tests` the unit reports each test and result on MIDI OUT, see [midi-undocumented.md](https://wiki.jamtronix.com/kp3plus/midi-undocumented/index.md) | code |
 | N6 | Where is it? | not answered, but a dump request fails with "irregular mode" (`28`) in USB mode and "irregular condition" (`29`) while sampling | documented |
 
 **When lost, by hand:** press SHIFT. If nothing happens, wait until the card has finished, then switch off and on.

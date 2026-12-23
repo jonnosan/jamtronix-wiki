@@ -5,7 +5,7 @@ differ from or complete the documents.
 
 ## Sources
 
-Korg's KP3+ owner's manual and the separate KP3+ MIDI implementation document (both linked in [sources.md](sources.md)).
+Korg's KP3+ owner's manual and the separate KP3+ MIDI implementation document (both linked in [sources.md](https://wiki.jamtronix.com/kp3plus/sources/index.md)).
 
 ## Conventions
 
@@ -37,7 +37,7 @@ Korg's KP3+ owner's manual and the separate KP3+ MIDI implementation document (b
 Eight codes are recognised on receive (`0E 1C 1E 27 4C 4E 4F 51`); nine are transmitted (`21 22 28 29 27 4C 4E 4F 51`).
 The whole surface is request-a-dump / send-a-dump plus status replies — there is **no documented parameter-change
 message**. Samples move in both directions (`1E` request → `4E` header + `4F` data, with `27` as the handshake);
-the dump payload layouts are in [file-formats.md](file-formats.md).
+the dump payload layouts are in [file-formats.md](https://wiki.jamtronix.com/kp3plus/file-formats/index.md).
 
 **Control Change and notes** (normal mode; sent and received, editable in the panel's MESSAGE menu):
 
@@ -57,6 +57,9 @@ HOLD as above. [documented]
 
 **Device Inquiry**: the unit answers the universal `F0 7E <dev> 06 01 F7` with a reply carrying manufacturer `42`,
 family bytes `1A 01` (matching the `00 01 1A` model ID) and a revision field; `dev` is the global channel less one. [documented; the responder is at `0x3EEA` in the code]
+
+A unit on channel 16 answered `F0 7E 0F 06 02 42 1A 01 00 00 00 02 00 01 F7` [measured 15 Dec 2026]. What version the
+revision field `00 02 00 01` stands for is not known.
 
 ## Where the unit differs from the documents
 

@@ -7,17 +7,20 @@
 | I3 | Firmware studied | **none read by us.** The deep work on this unit is other people's: [bangcorrupt/hacktribe](https://github.com/bangcorrupt/hacktribe), [bangcorrupt/freetribe](https://github.com/bangcorrupt/freetribe), [KuhlerBuhler/kuhlers-gelumpe](https://github.com/KuhlerBuhler/kuhlers-gelumpe) and [vanasoft23/electribe2-re](https://github.com/vanasoft23/electribe2-re). This folder restates Korg's documents and points at that work |
 | I4 | Units examined | none: nothing was sent to a unit |
 | I5 | Findings as of | 20 Dec 2026 |
+| I6 | Study level | documents only |
+| I7 | Released | 2014 (reported) |
+| I8 | Latest official firmware | 2.02 for both the electribe and the electribe sampler (21 July 2016) (documented: [Korg](https://www.korg.com/us/support/download/software/0/367/2578/)) |
 
 ## Status
 
 | ID | Part | Status | File |
 |---|---|---|---|
-| S1 | Documented MIDI | complete: Korg's MIDI Implementation (rev. 1.00) restated: notes, CCs, pattern change, the SysEx dump set, clock | [midi-documented.md](midi-documented.md) |
-| S2 | Undocumented MIDI | not studied by us; what others have added is listed | [midi-undocumented.md](midi-undocumented.md) |
-| S3 | Hardware and memory map | chips as reported by others; no memory map of our own | [hardware.md](hardware.md) |
-| S4 | Boot and firmware update | the update files and their format, as others decoded them; recovery | [boot-and-firmware.md](boot-and-firmware.md) |
-| S5 | File and filesystem formats | the SD-card files and the dump sizes; layouts decoded by others | [file-formats.md](file-formats.md) |
-| S6 | Menu map | the edit menu, utilities and global pages, from Korg's manuals; no remote navigation on stock firmware | [menu-map.md](menu-map.md) |
+| S1 | Documented MIDI | complete: Korg's MIDI Implementation (rev. 1.00) restated: notes, CCs, pattern change, the SysEx dump set, clock | [midi-documented.md](https://wiki.jamtronix.com/electribe-2/midi-documented/index.md) |
+| S2 | Undocumented MIDI | not studied by us; what others have added is listed | [midi-undocumented.md](https://wiki.jamtronix.com/electribe-2/midi-undocumented/index.md) |
+| S3 | Hardware and memory map | chips as reported by others; no memory map of our own | [hardware.md](https://wiki.jamtronix.com/electribe-2/hardware/index.md) |
+| S4 | Boot and firmware update | the update files and their format, as others decoded them; recovery | [boot-and-firmware.md](https://wiki.jamtronix.com/electribe-2/boot-and-firmware/index.md) |
+| S5 | File and filesystem formats | the SD-card files and the dump sizes; layouts decoded by others | [file-formats.md](https://wiki.jamtronix.com/electribe-2/file-formats/index.md) |
+| S6 | Menu map | the edit menu, utilities and global pages, from Korg's manuals; no remote navigation on stock firmware | [menu-map.md](https://wiki.jamtronix.com/electribe-2/menu-map/index.md) |
 
 ## Main findings
 
@@ -32,4 +35,4 @@
 
 ## Sources
 
-[sources.md](sources.md). Provenance tags are explained in the [top-level README](../README.md#provenance).
+[sources.md](https://wiki.jamtronix.com/electribe-2/sources/index.md). Provenance tags are explained in the [top-level README](https://wiki.jamtronix.com/about/index.md#provenance).

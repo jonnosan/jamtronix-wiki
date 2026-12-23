@@ -6,7 +6,7 @@ dump. The map is complete for the menus, their questions and the power-on modes.
 third UTILITY page, `MODULE LOCK`, and holding METER to reach the contrast setting. Every menu page but the auto-EQ can
 be opened over MIDI; the softkeys and wheels can't be worked that way.
 
-The format is explained in [the template](../TEMPLATE/menu-map.md); `python3 menumap.py route deq2496 STATE` prints a
+The format is explained in [the template](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md); `python3 menumap.py route deq2496 STATE` prints a
 route.
 
 ## Panel
@@ -16,7 +16,7 @@ A short press acts when the key is let go; a hold acts once, after about a secon
 
 | ID | Control | What it does | Remote | Tag |
 |---|---|---|---|---|
-| C1 | UPPER | the upper data wheel, right of the screen: turn, press. What it does is written beside it | none; the value itself can be written ([midi-documented.md](midi-documented.md)) | documented; code |
+| C1 | UPPER | the upper data wheel, right of the screen: turn, press. What it does is written beside it | none; the value itself can be written ([midi-documented.md](https://wiki.jamtronix.com/deq2496/midi-documented/index.md)) | documented; code |
 | C2 | LARGE | the middle data wheel: turn, press. In a question on the screen a press means OK | as UPPER | documented; code |
 | C3 | LOWER | the lower data wheel: turn, press, hold | as UPPER | documented; code |
 | C4 | A | the upper softkey left of the screen; its label is on the screen. Short press and hold differ | none | documented; code |
@@ -126,9 +126,9 @@ nothing on GEQ, PEQ, DEQ, DYN and FBD; in dual mono it picks the side shown [doc
 | S41 | `compare` | the page it was pressed on, with the other settings in it; for a moment `COMPARE ON (MODULE)` or `(ALL)`. Every other key and wheel answers `COMPARE ACTIVE!` | COMPARE | nothing | documented; code |
 | S42 | `panel-locked` | the page it was locked on; `PANEL LOCKED!`, then `PANEL LOCK ACTIVE!` at every key and wheel | hold UTILITY | nothing | documented; code |
 | S43 | `firmware-update` | the boot loader's update screen; identifies itself over MIDI as `DEQ2496V2 BOOTLOAD` | power-on: UTILITY | waits for an update file | reported ([Malvineous](https://github.com/Malvineous/behringerctl/blob/master/doc/behringer-deq2496.md)) |
-| S44 | `logo-editor` | a picture with a blinking brush, no text | power-on: PAGE | UPPER, LARGE: brush width; LOWER: its height (LARGE changes both); the module keys move it; hold A to draw, B to erase, PAGE as well to fill or clear all; hold COMPARE: Behringer's logo ([K6](boot-and-firmware.md)) | code; measured 15 Dec 2026 (opened) |
-| S45 | `factory-test` | `ADJUST VR1`, then `CHECK THE LEDS`, `CHECK ALL BUTTONS/KNOBS`, the wheels and the self-tests | power-on: GEQ+PEQ+DEQ | nothing. B goes on from the first two and the last; the button test wants every key, the wheel test every wheel turned fully both ways ([K4](boot-and-firmware.md)) | code |
-| S46 | `audio-tests` | nine numbered tests; `PREV` on A, `NEXT` on B, `DONE` at the ninth | power-on: WIDTH+FBD+DYN | nothing ([K5](boot-and-firmware.md)) | code |
+| S44 | `logo-editor` | a picture with a blinking brush, no text | power-on: PAGE | UPPER, LARGE: brush width; LOWER: its height (LARGE changes both); the module keys move it; hold A to draw, B to erase, PAGE as well to fill or clear all; hold COMPARE: Behringer's logo ([K6](https://wiki.jamtronix.com/deq2496/boot-and-firmware/index.md)) | code; measured 15 Dec 2026 (opened) |
+| S45 | `factory-test` | `ADJUST VR1`, then `CHECK THE LEDS`, `CHECK ALL BUTTONS/KNOBS`, the wheels and the self-tests | power-on: GEQ+PEQ+DEQ | nothing. B goes on from the first two and the last; the button test wants every key, the wheel test every wheel turned fully both ways ([K4](https://wiki.jamtronix.com/deq2496/boot-and-firmware/index.md)) | code |
+| S46 | `audio-tests` | nine numbered tests; `PREV` on A, `NEXT` on B, `DONE` at the ninth | power-on: WIDTH+FBD+DYN | nothing ([K5](https://wiki.jamtronix.com/deq2496/boot-and-firmware/index.md)) | code |
 | S47 | `clear-presets` | `CLEAR ALL PRESETS, ARE YOU SURE?` | power-on: COMPARE+MEMORY | nothing | code |
 
 ## Moves
@@ -214,8 +214,8 @@ that menu is open, otherwise they choose the page it will open on [code].
 | M72 | `menu.*` | hold UTILITY | `panel-locked` | about 1 s | none | documented; code |
 | M73 | `panel-locked` | hold UTILITY | back | `PANEL UNLOCKED!` | none | documented; code |
 | M74 | `menu.*` | hold METER | `menu.util.general` | about 1 s; the cursor is on CONTRAST. Not from auto-EQ (H17) | none; or M40 | code |
-| M75 | `menu.*` | hold GEQ (or PEQ, DEQ, WIDTH, DYN) | same | bypasses that module or brings it back; the page stays | module 7, see [midi-documented.md](midi-documented.md) | documented; code |
-| M76 | `menu.*` | hold BYPASS | same | relay bypass of both sides, on or off | module 7, see [midi-documented.md](midi-documented.md) | documented; code |
+| M75 | `menu.*` | hold GEQ (or PEQ, DEQ, WIDTH, DYN) | same | bypasses that module or brings it back; the page stays | module 7, see [midi-documented.md](https://wiki.jamtronix.com/deq2496/midi-documented/index.md) | documented; code |
+| M76 | `menu.*` | hold BYPASS | same | relay bypass of both sides, on or off | module 7, see [midi-documented.md](https://wiki.jamtronix.com/deq2496/midi-documented/index.md) | documented; code |
 | M77 | `off` | power-on: UTILITY | `firmware-update` |  | none | reported ([Malvineous](https://github.com/Malvineous/behringerctl/blob/master/doc/behringer-deq2496.md)) |
 | M78 | `off` | power-on: MEMORY | `menu.geq` | **erases the settings**, then starts | none | code; reported |
 | M79 | `off` | power-on: COMPARE+MEMORY | `clear-presets` |  | none | code |
@@ -287,7 +287,7 @@ MIDI and RECEIVE SYSTEM EXCLUSIVE on, which can only be set by hand.
 | N4 | **Where am I**: `F0 00 20 32 7F 12 76 F7` returns the screen as a picture, 320 × 80. The black box top left names the menu, and the tab with a number in it is the page. No box at all is RTA page 3, the name or password screen (`OVR` or `INS` top left), or the logo editor, which doesn't listen. The edit buffer holds the page last used in PEQ, DEQ, WIDTH, DYN, I/O and FBD, but not which menu is open | measured 15 Dec 2026; code (the last) |
 | N5 | **Wait about 2 s before reading**, 4 s after a long message: a message box covers the page for about 1.6 s, or 3.2 s with two lines. SHOW MESSAGEBOX in UTILITY turns the boxes off (remotely: module 8, offset 2), but not the questions | code; measured 15 Dec 2026 (a box in a screen dump) |
 | N6 | **Hearing the panel**: with SEND SYSTEM EXCLUSIVE on, a key that opens a menu or turns a page sends the same message a script would | code; measured 15 Dec 2026 |
-| N7 | **Nothing presses A, B or a wheel.** So no remote route to the questions, the name and password screens or the auto-EQ run. The MIDI setup page opens (M41), but its switches need hands; only the channel can be set, by command 24 ([midi-documented.md](midi-documented.md)). Values are written straight to their module instead ([midi-documented.md](midi-documented.md)). A preset is recalled by program change, with no question | code; documented (program change) |
+| N7 | **Nothing presses A, B or a wheel.** So no remote route to the questions, the name and password screens or the auto-EQ run. The MIDI setup page opens (M41), but its switches need hands; only the channel can be set, by command 24 ([midi-documented.md](https://wiki.jamtronix.com/deq2496/midi-documented/index.md)). Values are written straight to their module instead ([midi-documented.md](https://wiki.jamtronix.com/deq2496/midi-documented/index.md)). A preset is recalled by program change, with no question | code; documented (program change) |
 | N8 | **A question on the screen isn't closed by a menu select.** The page changes, but the panel stays in the question: only A, B and LARGE press work, and they act on the page now showing. To clear it, send the MEMORY select (M12) **only**, no page message, and press A. With a page message after it, A stores a preset and B recalls one, over the live settings; B also confirms the old question though its text is gone | code |
 | N9 | **Don't open auto-EQ by menu 13.** It shows the auto-EQ page last used, without the noise, but skips the copy of the GEQ that the softkey makes, and leaving then puts back whatever copy there was. It doesn't start a measurement | code; not tried |
 | N10 | **Panel lock and COMPARE don't stop MIDI**: menus still open. In COMPARE that is a trap (see Take care) | code |

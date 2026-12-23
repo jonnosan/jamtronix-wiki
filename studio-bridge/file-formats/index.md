@@ -2,8 +2,8 @@
 
 The unit records to an SD card as ordinary WAV files, one per track, next to a small song file of its own. This page
 gives both, as read from songs a V1.00 unit recorded. The firmware image is in
-[boot-and-firmware.md](boot-and-firmware.md); the USB control channel is in
-[midi-undocumented.md](midi-undocumented.md).
+[boot-and-firmware.md](https://wiki.jamtronix.com/studio-bridge/boot-and-firmware/index.md); the USB control channel is in
+[midi-undocumented.md](https://wiki.jamtronix.com/studio-bridge/midi-undocumented/index.md).
 
 ## Storage
 

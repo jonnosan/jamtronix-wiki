@@ -1,12 +1,12 @@
 # Korg electribe 2: menu map
 
-The panel's screens at page level, for the stock firmware (synth 1.19 / sampler 2.02). The rows come from Korg's
+The panel's screens at page level, for the stock firmware (2.02). The rows come from Korg's
 owner's manual and Parameter Guide; **nothing was watched on a unit and no firmware was read.** The pattern and part
 parameters are many pages stepped with < and >; they are grouped here as one state each, and the Parameter Guide
 lists them. The order of the edit-menu sections follows the Parameter Guide's chapters (inferred for the unit).
 Sampler-only pages (sampling, sample edit) are not mapped.
 
-The format is explained in [the template](../TEMPLATE/menu-map.md); `python3 menumap.py route electribe-2 STATE`
+The format is explained in [the template](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md); `python3 menumap.py route electribe-2 STATE`
 prints a route.
 
 ## Panel
@@ -23,7 +23,7 @@ prints a route.
 | C8 | PLAY/PAUSE, REC, STOP, TAP | transport, record, tap tempo | Start, Continue, Stop | documented |
 | C9 | Pad mode buttons (Trigger, Sequencer, Keyboard, Chord, Step Jump, Pattern Set) | what the 16 trigger pads do | none | documented |
 | C10 | Trigger pads 1–16, step buttons | play parts or notes, select steps, pattern-set slots | notes on the global channel | documented |
-| C11 | Synth knobs, touch pad, Master Fx, Gate Arp, Touch Scale | play and edit the sound | CCs ([midi-documented.md](midi-documented.md)) | documented |
+| C11 | Synth knobs, touch pad, Master Fx, Gate Arp, Touch Scale | play and edit the sound | CCs ([midi-documented.md](https://wiki.jamtronix.com/electribe-2/midi-documented/index.md)) | documented |
 | C12 | Part Mute, Part Erase, Part Select | part mutes, erase notes, choose the part | none | documented |
 
 ## Overview

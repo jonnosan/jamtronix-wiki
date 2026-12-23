@@ -26,7 +26,7 @@ None of our own: this folder gathers other people's work.
 | A4 | [repeat98/modwerk](https://github.com/repeat98/modwerk) | a mod shop and module SDK |
 | A5 | [timhastie/octa-panel](https://github.com/timhastie/octa-panel), [markandrus/octemu](https://github.com/markandrus/octemu) | emulators |
 | A6 | [ot-tools](https://gitlab.com/ot-tools/ot-tools), [jhw/octapy](https://github.com/jhw/octapy), [slevental/octaslice](https://github.com/slevental/octaslice), [KaiDrange/OctaChainer2](https://github.com/KaiDrange/OctaChainer2) | file formats |
-| A7 | [altstrument: Octatrack](https://altstrument.org/devices/elektron-octatrack) | the catalogue: about 35 entries, listed in [boot-and-firmware.md](boot-and-firmware.md) |
+| A7 | [altstrument: Octatrack](https://altstrument.org/devices/elektron-octatrack) | the catalogue: about 35 entries, listed in [boot-and-firmware.md](https://wiki.jamtronix.com/octatrack/boot-and-firmware/index.md) |
 | A8 | [elektronmods.com](https://elektronmods.com/), [modwerk.app](https://modwerk.app/) | where mod discussion moved |
 
 We found no official SysEx specification, service manual or schematic, and no confirmation of the MKI's chips.

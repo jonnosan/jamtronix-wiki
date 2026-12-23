@@ -4,7 +4,7 @@
 
 | ID | Item | Detail | Tag |
 |---|---|---|---|
-| W1 | Where the firmware lives | the on-chip flash of the CPU, a Hitachi HD64F2357F20 (H8S/2357 F-ZTAT). The board has no other program memory: its two other memories are a 1 MB data flash and a 2 MB DRAM ([hardware.md](hardware.md)) | measured 20 Dec 2026 (the chips); inferred (that the code is in the CPU) |
+| W1 | Where the firmware lives | the on-chip flash of the CPU, a Hitachi HD64F2357F20 (H8S/2357 F-ZTAT). The board has no other program memory: its two other memories are a 1 MB data flash and a 2 MB DRAM ([hardware.md](https://wiki.jamtronix.com/su200/hardware/index.md)) | measured 20 Dec 2026 (the chips); inferred (that the code is in the CPU) |
 | W2 | Builds | no version is shown anywhere in the owner's manual, and we found no update, release note or image published by Yamaha or by owners | inferred (searched 20 Dec 2026) |
 | W3 | Image format | not known: no image read | — |
 

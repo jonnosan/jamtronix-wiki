@@ -1,7 +1,7 @@
 # Korg electribe 2: file and filesystem formats
 
-What user data the device stores. The firmware is in [boot-and-firmware.md](boot-and-firmware.md); the SysEx dumps
-are in [midi-documented.md](midi-documented.md).
+What user data the device stores. The firmware is in [boot-and-firmware.md](https://wiki.jamtronix.com/electribe-2/boot-and-firmware/index.md); the SysEx dumps
+are in [midi-documented.md](https://wiki.jamtronix.com/electribe-2/midi-documented/index.md).
 
 ## Storage
 

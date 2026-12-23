@@ -4,7 +4,7 @@
 
 The MiniBrute 2S user manual (v1.0) and the MIDI Control Center (MCC) manual. **Neither prints a MIDI
 implementation chart or a SysEx specification** — the MIDI behaviour is described only in prose, and the editable
-settings are presented as MCC controls, not as wire messages. Details in [sources.md](sources.md).
+settings are presented as MCC controls, not as wire messages. Details in [sources.md](https://wiki.jamtronix.com/minibrute-2s/sources/index.md).
 
 ## Conventions
 
@@ -12,7 +12,7 @@ settings are presented as MCC controls, not as wire messages. Details in [source
 - The modern Arturia editor protocol ("MCC v2") frames every message as
   `F0 00 20 6B <dev> 42 <cmd> <pr> <p> <c> [value…] F7`, where `<dev>` is the unit's device ID (or `7F` for
   all-call) and `42` is a fixed sub-ID. The byte-level frame is not documented by Arturia; it is read from the
-  firmware and set out in [midi-undocumented.md](midi-undocumented.md). (code)
+  firmware and set out in [midi-undocumented.md](https://wiki.jamtronix.com/minibrute-2s/midi-undocumented/index.md). (code)
 
 ## Messages
 
@@ -29,7 +29,7 @@ settings are presented as MCC controls, not as wire messages. Details in [source
 ## Where the unit differs from the documents
 
 - The maker documents **no** SysEx and **no** implementation chart, yet the firmware has a full SysEx control
-  protocol and an Identity Reply (see [midi-undocumented.md](midi-undocumented.md)). (code)
+  protocol and an Identity Reply (see [midi-undocumented.md](https://wiki.jamtronix.com/minibrute-2s/midi-undocumented/index.md)). (code)
 - **Transport.** With SYNC at USB or MIDI the unit follows Start, Stop, Continue, clock and song position on that port: Stop pauses,
   Continue goes on, Start while playing begins again. With SYNC at INT or CLK it ignores them and sends Start, Continue and Stop itself,
   on USB and DIN. (code; not tried on a unit)

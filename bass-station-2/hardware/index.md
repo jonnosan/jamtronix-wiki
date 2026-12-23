@@ -22,7 +22,7 @@ image unless tagged otherwise.
 | C1 | STM32F1-class MCU | host CPU, MIDI, panel, voice control | flash `0x08000000`; SRAM `0x20000000` (48 KB; initial SP `0x2000C000`) | code; inferred (part) |
 | C2 | Backup domain | holds the bootloader-entry flag | BKP_DR1 `0x40006C04`, PWR_CR `0x40007000` | code |
 | C3 | Cortex-M system control | the reset used by the reboot-to-loader command | SCB AIRCR `0xE000ED0C` (key+SYSRESETREQ `0x05FA0004`) | code |
-| C4 | Analogue voice | the oscillators, filter and VCAs are analogue, controlled by the MCU ("digital modulators" for the LFOs); no separate sound DSP in the image | documented; code (no DSP code) |
+| C4 | Analogue voice | the oscillators, filter and VCAs are analogue, controlled by the MCU ("digital modulators" for the LFOs); no separate sound DSP in the image | — | documented; code (no DSP code) |
 
 ## Memory map
 
@@ -38,7 +38,7 @@ first byte belongs at `0x08003020`; the file's last 32 bytes are the start of th
 | A5 | `0x08003138` (image `+0x118`) | a second copy of the vector table: initial SP `0x2000C000`, reset handler (675 `0x080034C1`; 696 `0x080032C5`). In the live table at `0x08003000` the reset entry is `0x08003475` (696: `0x08003271`) | code |
 | A6 | SRAM `0x20000000` | 48 KB; the stack top is `0x2000C000`; the MIDI parser keeps two per-port receive structs here | code |
 | A7 | flash above the app | not part of the firmware file: `0x0801A800` analogue calibration; `0x0801B000` patches, 128 × 128 bytes; `0x0801F000` globals; `0x0801F800` the four sequences; `0x08020000` tuning tables 1–8; `0x08020800` greeting | code |
-| A8 | flash, AFX overlays | 8 banks at `(bank+0x41)*0x800`, bank 1–8, so `0x08021000`–`0x08024FFF`, 2,048 bytes each, 25 overlay slots of 81 bytes per bank ([file-formats.md](file-formats.md)); v4.15 adds a 400-byte table per bank at `(bank+0x49)*0x800` | code |
+| A8 | flash, AFX overlays | 8 banks at `(bank+0x41)*0x800`, bank 1–8, so `0x08021000`–`0x08024FFF`, 2,048 bytes each, 25 overlay slots of 81 bytes per bank ([file-formats.md](https://wiki.jamtronix.com/bass-station-2/file-formats/index.md)); v4.15 adds a 400-byte table per bank at `(bank+0x49)*0x800` | code |
 
 The SysEx header templates and the Identity-Reply template are constant data in flash (the Identity template reads
 directly in every build).
@@ -50,4 +50,4 @@ directly in every build).
 | Z1 | The firmware images (pre-AFX v1.605, 4.14/673, 4.14.19/675, 4.15/696), decoded and disassembled | every address |
 | Z2 | Novation, Bass Station II User Guide and the v2.5 / v4.14 New-Features guides | specifications, the documented surface |
 
-Details in [sources.md](sources.md).
+Details in [sources.md](https://wiki.jamtronix.com/bass-station-2/sources/index.md).

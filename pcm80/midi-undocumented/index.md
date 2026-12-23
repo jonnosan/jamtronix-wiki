@@ -8,7 +8,7 @@ read from the code of OS 1.10. **None of the commands has been tried on a unit.*
 
 - **The frame is `F0 06 07 <device> <command> … F7`**, and the code accepts 23 commands [code].
 - **There is a full remote panel**: press any button, turn either knob, read the display as text, and have display and LED
-  changes sent as they happen. How to use it is in [menu-map.md](menu-map.md#remote-navigation) [code].
+  changes sent as they happen. How to use it is in [menu-map.md](https://wiki.jamtronix.com/pcm80/menu-map/index.md#remote-navigation) [code].
 - **Received dumps ignore memory protect.** They can replace or delete registers, maps, chains and setups [code].
 - **A small text monitor** answers over SysEx: help, build date, memory dump; it can't write [code].
 - **The host ROM is 16-bit x86, not 68000.** The reset vector decodes as `JMP C000:0000` and the whole image decompiles as

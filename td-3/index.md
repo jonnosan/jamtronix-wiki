@@ -7,17 +7,20 @@
 | I3 | Firmware studied | **1.3.7** (the latest, March 2021) read in full, and **1.2.6** (March 2020) compared: its SysEx dispatch accepts exactly the same command bytes. All firmware addresses in this folder are for **1.3.7** |
 | I4 | Units examined | one TD-3 running **1.2.6**, over USB and DIN MIDI on 15 Dec 2026: read-only queries, all 64 pattern dumps, a pattern write and read-back, test mode, calibration mode (entered and left, nothing saved), notes, Start and clock |
 | I5 | Findings as of | 17 Dec 2026 |
+| I6 | Study level | tried on a unit |
+| I7 | Released | 2019 (reported: [Thomann](https://www.thomann.co.uk/behringer_td_3_sr.htm)) |
+| I8 | Latest official firmware | 1.3.7 (March 2021) (reported) |
 
 ## Status
 
 | ID | Part | Status | File |
 |---|---|---|---|
-| S1 | Documented MIDI | the quick start guide's short table only; the code and the unit add a lot to it | [midi-documented.md](midi-documented.md) |
-| S2 | Undocumented MIDI | **the whole SysEx dispatch read from the code** (every accepted command byte), the receive and send paths, and the main parts tried on a unit | [midi-undocumented.md](midi-undocumented.md) |
-| S3 | Hardware and memory map | CPU and flash layout from the code; settings EEPROM map; panel controls mapped through test mode | [hardware.md](hardware.md) |
-| S4 | Boot and firmware update | the update file's format decoded (an unusual nibble packing); the loader itself is not in any file and the flash is read-protected | [boot-and-firmware.md](boot-and-firmware.md) |
-| S5 | File and filesystem formats | the EEPROM map, and the **pattern and track layouts**, checked against 64 pattern dumps | [file-formats.md](file-formats.md) |
-| S6 | Menu map | complete for the panel, from the code and the quick start guide; what loses a pattern without warning; no remote navigation | [menu-map.md](menu-map.md) |
+| S1 | Documented MIDI | the quick start guide's short table only; the code and the unit add a lot to it | [midi-documented.md](https://wiki.jamtronix.com/td-3/midi-documented/index.md) |
+| S2 | Undocumented MIDI | **the whole SysEx dispatch read from the code** (every accepted command byte), the receive and send paths, and the main parts tried on a unit | [midi-undocumented.md](https://wiki.jamtronix.com/td-3/midi-undocumented/index.md) |
+| S3 | Hardware and memory map | CPU and flash layout from the code; settings EEPROM map; panel controls mapped through test mode | [hardware.md](https://wiki.jamtronix.com/td-3/hardware/index.md) |
+| S4 | Boot and firmware update | the update file's format decoded (an unusual nibble packing); the loader itself is not in any file and the flash is read-protected | [boot-and-firmware.md](https://wiki.jamtronix.com/td-3/boot-and-firmware/index.md) |
+| S5 | File and filesystem formats | the EEPROM map, and the **pattern and track layouts**, checked against 64 pattern dumps | [file-formats.md](https://wiki.jamtronix.com/td-3/file-formats/index.md) |
+| S6 | Menu map | complete for the panel, from the code and the quick start guide; what loses a pattern without warning; no remote navigation | [menu-map.md](https://wiki.jamtronix.com/td-3/menu-map/index.md) |
 
 ## Main findings
 
@@ -41,8 +44,8 @@
 8. **A probe session can leave the sequencer dead until power-off**: after test mode and calibration mode the
    unit would not start from MIDI or from its own START key until power-cycled [measured 15 Dec 2026].
 9. **Choosing A or B doesn't load that pattern for editing.** Stopped, with 1A chosen, pressing B and then editing works on
-   1A's notes and stores them over 1B; pressing 1–8 again first avoids it ([menu-map.md](menu-map.md), H10) [code].
+   1A's notes and stores them over 1B; pressing 1–8 again first avoids it ([menu-map.md](https://wiki.jamtronix.com/td-3/menu-map/index.md), H10) [code].
 
 ## Sources
 
-[sources.md](sources.md). Provenance tags are explained in the [top-level README](../README.md#provenance).
+[sources.md](https://wiki.jamtronix.com/td-3/sources/index.md). Provenance tags are explained in the [top-level README](https://wiki.jamtronix.com/about/index.md#provenance).

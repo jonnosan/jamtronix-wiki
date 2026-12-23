@@ -19,7 +19,7 @@ maker's specifications.
 ## Chips
 
 None identified. Whether the SHARC is an ADSP-214xx part (the family the [roblg/ghidra-sharc](https://github.com/roblg/ghidra-sharc)
-Ghidra module covers) or an earlier SHARC generation is open. The boot loader's two firmware banks (see [boot-and-firmware.md](boot-and-firmware.md))
+Ghidra module covers) or an earlier SHARC generation is open. The boot loader's two firmware banks (see [boot-and-firmware.md](https://wiki.jamtronix.com/bigsky/boot-and-firmware/index.md))
 point to a flash memory holding two images (inferred).
 
 ## Memory map
@@ -28,4 +28,4 @@ Not known: no image has been unpacked.
 
 ## Sources
 
-The product page, Strymon's DSP article and the user manual's specifications page; see [sources.md](sources.md).
+The product page, Strymon's DSP article and the user manual's specifications page; see [sources.md](https://wiki.jamtronix.com/bigsky/sources/index.md).

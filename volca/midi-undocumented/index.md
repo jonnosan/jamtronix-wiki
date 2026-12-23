@@ -37,7 +37,7 @@ inside it: strip bytes of `F8` and above before unpacking.
 
 Header `F0 42 3g 00 01 mm`. A message whose `g` is not the unit's own channel is ignored with no reply. After the
 header exactly four function bytes are accepted. (The bass's factory test, once entered by hand, listens for
-`F0 42 22 22 03 nn F7` instead; see [menu-map.md](menu-map.md), N4.)
+`F0 42 22 22 03 nn F7` instead; see [menu-map.md](https://wiki.jamtronix.com/volca/menu-map/index.md), N4.)
 
 | ID | Message | Length | What the unit does | Tag |
 |---|---|---|---|---|
@@ -50,7 +50,7 @@ header exactly four function bytes are accepted. (The bass's factory test, once 
 | U14 | `F0 7E <g or 7F> 06 01 F7` | 6 | Identity Reply `F0 7E 0g 06 02 42 mm 01 00 00 01 00 vv 00 F7` (vv = `02` on bass 1.02, `04` on beats 1.04) | code |
 | U15 | `F0 42 50 00 ee F7` | 6 | Search Device reply `F0 42 50 01 0g ee mm 01 00 00 01 00 vv 00 F7` | code |
 
-`<data>` is one pattern (bass 256 bytes, beats 512; layouts in [file-formats.md](file-formats.md)) in Korg's usual
+`<data>` is one pattern (bass 256 bytes, beats 512; layouts in [file-formats.md](https://wiki.jamtronix.com/volca/file-formats/index.md)) in Korg's usual
 7-bit packing: each group of up to seven data bytes is preceded by one byte holding their top bits, bit 0 for the
 first. The last group is short, not padded: 256 bytes become 293, 512 become 586. There is no checksum.
 
@@ -82,7 +82,7 @@ reads and one from the edit, save and load writes, and a third re-read every cla
 beats the receive and reply routines were also run in a CPU emulator with crafted messages (peripherals as plain
 memory, no interrupts).
 
-Pitfall worth knowing: the update stream has "fill" packets (see [boot-and-firmware.md](boot-and-firmware.md)). A
+Pitfall worth knowing: the update stream has "fill" packets (see [boot-and-firmware.md](https://wiki.jamtronix.com/volca/boot-and-firmware/index.md)). A
 decoder that skips them produces a bass image that is correct only below `0xB800`.
 
 ## Open questions

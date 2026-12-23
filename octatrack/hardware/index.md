@@ -35,4 +35,4 @@ All from an MKII; the MKI board is not confirmed to match. Free memory ("caves")
 
 ## Sources
 
-No schematic or service manual is public that we found ([sources.md](sources.md)).
+No schematic or service manual is public that we found ([sources.md](https://wiki.jamtronix.com/octatrack/sources/index.md)).

@@ -14,7 +14,7 @@ are paraphrased from the maker's documents, not quoted.
 | D3 | QY Data Filer owner's manual (1997) | the bulk save/send librarian over TO HOST or MIDI |
 | D4 | Yamaha XG Format Specifications, ver. 1.26 (1996) | the XG parameter model on model ID `4C` |
 
-Details and links in [sources.md](sources.md).
+Details and links in [sources.md](https://wiki.jamtronix.com/qy70/sources/index.md).
 
 ## Conventions
 
@@ -70,5 +70,5 @@ Nothing has been measured on a unit. From the Ver 1.10 code and from [ryanmgilmo
 | ID | Item | Finding | Tag |
 |---|---|---|---|
 | W1 | XG requests | The unit is reported not to answer XG requests. The code answers them only when `XG PARM OUT` is on, and a factory reset turns it off | reported ([ryanmgilmore/schwung-qy70-editor](https://github.com/ryanmgilmore/schwung-qy70-editor)); code |
-| W2 | Extra SysEx | Besides the documented messages the dispatch has two undocumented ones, the **test-mode entry** and the gated **screen dump**, and one undocumented sequencer command that clears all user memory: see [midi-undocumented.md](midi-undocumented.md) | code |
+| W2 | Extra SysEx | Besides the documented messages the dispatch has two undocumented ones, the **test-mode entry** and the gated **screen dump**, and one undocumented sequencer command that clears all user memory: see [midi-undocumented.md](https://wiki.jamtronix.com/qy70/midi-undocumented/index.md) | code |
 | W3 | TO HOST rate | The serial rate on the computer link is set from the HOST SELECT switch position; the code selects one of two baud-rate divisors accordingly | code |

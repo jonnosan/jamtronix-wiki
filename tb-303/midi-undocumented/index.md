@@ -6,7 +6,7 @@ hidden service loader, the LED map, the pattern and track memory, the pitch, gat
 and the unreached ROM tail.
 
 Nothing here was tried on a real TB-303; "emulated (MAME 0.289)" means the stock program was seen running in
-MAME 0.289 (see the [README](README.md)).
+MAME 0.289 (see the [README](https://wiki.jamtronix.com/tb-303/index.md)).
 
 ## Summary
 
@@ -15,7 +15,7 @@ MAME 0.289 (see the [README](README.md)).
   (code; documented)
 - **A hidden key-gated service loader**: with port B bit 0 (SYNC pin 2) high at power-on, the CPU fills all pattern and track
   memory from the STATUS lines, one nibble per strobe, write-only. After 4096 strobes it ends by itself and the unit starts
-  normally. It needs a fixture; no panel key can raise that line. The [TR-808](../tr-808/) and TR-606 programs have the same
+  normally. It needs a fixture; no panel key can raise that line. The [TR-808](https://wiki.jamtronix.com/tr-808/index.md) and TR-606 programs have the same
   kind of loader. (code; documented (the line))
 - **The LEDs' RAM cells**: `$0E`, `$0F`, `$0D`, `$0C` for the key rows, `$02` on port C for TIME, A#, PITCH and NORMAL. (code;
   documented)
@@ -50,7 +50,7 @@ panel and on the external lines.
 | L3 | Strobe | for each nibble, port B bit 0 goes high, then low | code |
 | L4 | Data | it reads port A after the strobe falls, SYNC pins 1, 4, 5, 3 = bits 0–3, and writes the nibble to pattern memory | code; documented (the pins) |
 | L5 | End | the address counts port D, then F, then E. After **4096 strobes** (the first 1024 select no chip, the other 3072 fill the whole memory) it goes on to the normal program at `$17F`. Write-only | code |
-| L6 | What it is | a **factory-only loader** needing an external fixture: a panel key cannot raise port B bit 0 with the status gate open. The [TR-808](../tr-808/) and TR-606 have the same kind of loader. It **overwrites every pattern and track** | code; inferred |
+| L6 | What it is | a **factory-only loader** needing an external fixture: a panel key cannot raise port B bit 0 with the status gate open. The [TR-808](https://wiki.jamtronix.com/tr-808/index.md) and TR-606 have the same kind of loader. It **overwrites every pattern and track** | code; inferred |
 
 ### The unreached tail
 

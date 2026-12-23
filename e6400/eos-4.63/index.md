@@ -1,7 +1,7 @@
 # EOS 4.63: a patched Classic EOS with a SysEx monitor
 
 **EOS 4.63** is our patch of E-mu's last Classic OS, EOS 4.62, for the E6400 and its Classic siblings (see the
-[README](README.md)). It is not an E-mu release. It adds four things and changes nothing else:
+[README](https://wiki.jamtronix.com/e6400/index.md)). It is not an E-mu release. It adds four things and changes nothing else:
 
 - a **SysEx monitor**: peek, poke and call any address over MIDI (`F0 18 21 dd 55 60 …`);
 - an **extension command range** `55 61`–`55 6F`, handed to a routine you upload;
@@ -25,7 +25,7 @@ our bytes, the addresses they go to, and SHA-256 hashes.
 | T5 | Hooks | each of the five gates (`55 61`, clock ×96, SPP `F2 05 02`, `00 6D`, `02 03 01`) ran an uploaded counting routine exactly once per message with the expected arguments, under real interrupts, and stopped when cleared. 952 MIDI clocks went through the clock hook during 186 pokes and peeks with none lost | measured 17 Dec 2026 |
 | T6 | Stock behaviour | loading a whole bank over MIDI with E-mu's documented SysEx (sample dumps, presets), the remote front panel and the sequencer all behaved as on 4.62 | measured 17 Dec 2026 |
 | T7 | Off line | the image was run in a 68020 emulator before it was flashed: the boot ROM's own checks accept it (and refuse it with one bit flipped); it boots like stock up to the setup save; the monitor and hooks answered 2,000 random and malformed messages without a fault or a write outside the poke area; stock 4.62 answers none of these messages | code (emulated) |
-| T8 | Going back to 4.62 | booting the stock 4.62 OS floppy reflashes the OS in the same way (the boot block is never rewritten: [boot-and-firmware.md](boot-and-firmware.md#firmware-update) U4). On a unit whose 4.63 had been half erased by an update from a bad disk ([U10](boot-and-firmware.md#firmware-update)), a 4.62 disk made with CpySys put stock 4.62 back, and the 4.63 installer then put 4.63 back. Not done over a working 4.63, where the boot block does the same thing | code; measured 17 Dec 2026 (after the failed update) |
+| T8 | Going back to 4.62 | booting the stock 4.62 OS floppy reflashes the OS in the same way (the boot block is never rewritten: [boot-and-firmware.md](https://wiki.jamtronix.com/e6400/boot-and-firmware/index.md#firmware-update) U4). On a unit whose 4.63 had been half erased by an update from a bad disk ([U10](https://wiki.jamtronix.com/e6400/boot-and-firmware/index.md#firmware-update)), a 4.62 disk made with CpySys put stock 4.62 back, and the 4.63 installer then put 4.63 back. Not done over a working 4.63, where the boot block does the same thing | code; measured 17 Dec 2026 (after the failed update) |
 | T9 | First boot | the saved preset/sequence memory split no longer adds up (the reservation takes 32 KB), so EOS saves its default split, **310 + 64 KB**, to the setup EEPROM. Master → Memory then shows **Preset 309k** (341k on 4.62). A split set by hand is lost; set it again under Master → Setup → Memory. The same happens once on going back to 4.62 | measured 17 Dec 2026 (309k); code (0x108592, 0x106302) |
 | T10 | Units | one E6400 Classic with 1 MB of CPU RAM. Units with 3 or 4 MB put the heap in expansion RAM, so the reservation in C7 has no effect there and the reserved block is not guaranteed free | measured 11 Dec 2026 (1 MB); inferred (3/4 MB) |
 
@@ -36,7 +36,7 @@ anything the CPU can.
 ## Installing
 
 1. Get your copy of E-mu's 4.62 Classic update: the OS floppy image `eos462update.img` (1,474,560 bytes, SHA-256 in
-   [sources.md](sources.md) R2). A floppy made with **CpySys** on a unit running 4.62 should also work, since only
+   [sources.md](https://wiki.jamtronix.com/e6400/sources/index.md) R2). A floppy made with **CpySys** on a unit running 4.62 should also work, since only
    the OS span is checked [inferred].
 2. Save the [script below](#the-patcher) as `eos463patch.py` and run `python3 eos463patch.py eos462update.img eos463.img`.
    It refuses any other input and checks its own output.
@@ -128,7 +128,7 @@ its address into the gate (one 4-byte poke, written with interrupts masked).
 | G1 | +0x00 | `55 61` … `55 6F` (M7) | `(u8 *msg, int len)` | code; measured 17 Dec 2026 |
 | G2 | +0x04 | every MIDI clock (F8), at hook site 0x111B4E (called from 0x1110C8). Also fires for the sequencer's own internal clock parser | none | code; measured 17 Dec 2026 |
 | G3 | +0x08 | Song Position Pointer, site 0x111B14 (called from 0x110F52) | `(lsb, msb)`: two arguments | code; measured 17 Dec 2026 |
-| G4 | +0x0C | `F0 18 21 dd 00 kk F7` / `01 kk F7`, site 0x10FCA4 (an empty function in 4.62; [midi-undocumented.md](midi-undocumented.md) H1) | `(0xC3 or 0xC0, kk)`; with 0xC3 only kk's low byte is valid | code; measured 17 Dec 2026 |
+| G4 | +0x0C | `F0 18 21 dd 00 kk F7` / `01 kk F7`, site 0x10FCA4 (an empty function in 4.62; [midi-undocumented.md](https://wiki.jamtronix.com/e6400/midi-undocumented/index.md) H1) | `(0xC3 or 0xC0, kk)`; with 0xC3 only kk's low byte is valid | code; measured 17 Dec 2026 |
 | G5 | +0x10 | `F0 18 21 dd 02 lo hi F7`, site 0x10A16E (empty in 4.62; H2) | `(the 14-bit value)` | code; measured 17 Dec 2026 |
 | G6 | +0x14 | spare: a long for your own use | — | code |
 | G7 | +0x18, +0x1C | the reserved block's base (0xF7B510) and size (0x8000), set in the image so a host can find it by peeking | — | code; measured 17 Dec 2026 |

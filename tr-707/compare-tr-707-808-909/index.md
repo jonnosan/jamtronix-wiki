@@ -1,10 +1,10 @@
 # Roland TR-707, TR-808 and TR-909 compared
 
 How far apart are Roland's three best-known 1980s drum machines inside? This page sets the three firmware reads
-side by side: the TR-808 ([../tr-808/](../tr-808/)), the TR-909 ([../tr-909/](../tr-909/)) and the TR-707
-([README.md](README.md)). Each machine's folder holds the evidence: addresses, document pages and links. The TR-8,
-which models these machines in software, has its own folder ([../tr-8/](../tr-8/)) and a section of its own at the
-end. Cyclone's TT-606 clone runs firmware of its own, not Roland's, and is in [../tt606/](../tt606/).
+side by side: the TR-808 ([../tr-808/](https://wiki.jamtronix.com/tr-808/index.md)), the TR-909 ([../tr-909/](https://wiki.jamtronix.com/tr-909/index.md)) and the TR-707
+([README.md](https://wiki.jamtronix.com/tr-707/index.md)). Each machine's folder holds the evidence: addresses, document pages and links. The TR-8,
+which models these machines in software, has its own folder ([../tr-8/](https://wiki.jamtronix.com/tr-8/index.md)) and a section of its own at the
+end. Cyclone's TT-606 clone runs firmware of its own, not Roland's, and is in [../tt606/](https://wiki.jamtronix.com/tt606/index.md).
 
 All three were read off line, from Roland's documents and the firmware images, on 16 Dec 2026. **Nothing on this page
 was tried on a real TR-707, TR-808 or TR-909.**
@@ -13,7 +13,7 @@ was tried on a real TR-707, TR-808 or TR-909.**
 
 - **Columns** run oldest first: 808, 909, 707.
 - **Where to find the evidence.** Each section names the file in each folder that holds the detail behind its rows.
-- **Provenance tags** follow the [top-level README](../README.md#provenance) and are taken over from each machine's
+- **Provenance tags** follow the [top-level README](https://wiki.jamtronix.com/about/index.md#provenance) and are taken over from each machine's
   folder: [documented], [code], [inferred], [reported]. Nothing here was tried on a unit. The TR-808 read also ran the
   stock 808 program on an emulator of the 808's main board built for this read; its results are tagged
   **[inferred: run on an emulator of the board]**, since an emulator is only as good as its model of the board.
@@ -25,10 +25,10 @@ was tried on a real TR-707, TR-808 or TR-909.**
 
 ## A. Hardware generation
 
-Evidence: [../tr-808/hardware.md](../tr-808/hardware.md), [../tr-909/hardware.md](../tr-909/hardware.md),
-[hardware.md](hardware.md).
+Evidence: [../tr-808/hardware.md](https://wiki.jamtronix.com/tr-808/hardware/index.md), [../tr-909/hardware.md](https://wiki.jamtronix.com/tr-909/hardware/index.md),
+[hardware.md](https://wiki.jamtronix.com/tr-707/hardware/index.md).
 
-| ID | Item | [TR-808](../tr-808/) | [TR-909](../tr-909/) | [TR-707](README.md) |
+| ID | Item | [TR-808](https://wiki.jamtronix.com/tr-808/index.md) | [TR-909](https://wiki.jamtronix.com/tr-909/index.md) | [TR-707](https://wiki.jamtronix.com/tr-707/index.md) |
 |---|---|---|---|---|
 | A1 | Dates in the documents | service notes, 1st edition, 15 Jun 1981 [documented]; the launch year usually given (1980) was not checked here | owner's manual Dec 1983, service notes 15 Jun 1984, the v4.0 service bulletin Feb 1985 [documented] | service notes (TR-707/727), 1st edition, Jul 1985 [documented] |
 | A2 | CPU | NEC µPD650C-085, a **4-bit** µCOM-43 with its program in its own mask ROM [documented: SN p.3] | NEC µPD7811 run ROM-less as an **8-bit** µPD7810 (both mode pins high) [documented: SN p.2, p.8] | Hitachi HD6303X, an **8-bit** 6801-family CPU with no on-chip ROM [documented: SN p.4] |
@@ -46,14 +46,14 @@ The same family: Roland's **TR-606** runs on the 808's CPU family (µPD650C-128)
 [Zoë Blade's µPD650 notes](https://notebook.zoeblade.com/UPD650.html)], and its program image shares the 808's
 interrupt scheme, factory loader and unreached tail (G2, G6 below) [code; the 606 image was read, not run]. The
 **TR-8** is two Roland ESC2 processors with SDRAM and a 4 MB flash, all voices modelled in DSP [reported:
-[a 2015 teardown](https://synth-diy.org/pipermail/synth-diy/2015-June/149151.html); see [../tr-8/](../tr-8/)].
+[a 2015 teardown](https://synth-diy.org/pipermail/synth-diy/2015-June/149151.html); see [../tr-8/](https://wiki.jamtronix.com/tr-8/index.md)].
 
 ## B. Memory map style
 
-Evidence: the memory maps in [../tr-808/hardware.md](../tr-808/hardware.md),
-[../tr-909/hardware.md](../tr-909/hardware.md) and [hardware.md](hardware.md).
+Evidence: the memory maps in [../tr-808/hardware.md](https://wiki.jamtronix.com/tr-808/hardware/index.md),
+[../tr-909/hardware.md](https://wiki.jamtronix.com/tr-909/hardware/index.md) and [hardware.md](https://wiki.jamtronix.com/tr-707/hardware/index.md).
 
-| ID | Item | [TR-808](../tr-808/) | [TR-909](../tr-909/) | [TR-707](README.md) |
+| ID | Item | [TR-808](https://wiki.jamtronix.com/tr-808/index.md) | [TR-909](https://wiki.jamtronix.com/tr-909/index.md) | [TR-707](https://wiki.jamtronix.com/tr-707/index.md) |
 |---|---|---|---|---|
 | B1 | Bus | **no address bus**: the RAM chips hang off CPU ports, and the address lines are time-shared with the instrument data [documented: SN p.3, p.8] | a 64 KB bus that a 74LS138 cuts into **8 KB blocks**: ROM 0000, RAM 2000, I/O 4000, cartridge 6000 [documented: SN p.8] | a 64 KB bus in **4 KB blocks**: keys 0800, LCD 1000, RAM 2000, cartridge 3000, LEDs 4000, accent 5000, triggers 6000, voice select 7000, ROM 8000 [code; the block map as given by [MAME's `roland_tr707.cpp`](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr707.cpp), reported] |
 | B2 | Battery RAM address | port-addressed nibbles: chip, then A9-A0 [code] | 2000-2FFF (Bank I), 3000-3FFF (Bank II) [documented] | **2000-2FFF** [documented] |
@@ -63,10 +63,10 @@ Evidence: the memory maps in [../tr-808/hardware.md](../tr-808/hardware.md),
 
 ## C. Sequencer data model
 
-Evidence: [../tr-808/file-formats.md](../tr-808/file-formats.md), [../tr-909/file-formats.md](../tr-909/file-formats.md),
-[file-formats.md](file-formats.md).
+Evidence: [../tr-808/file-formats.md](https://wiki.jamtronix.com/tr-808/file-formats/index.md), [../tr-909/file-formats.md](https://wiki.jamtronix.com/tr-909/file-formats/index.md),
+[file-formats.md](https://wiki.jamtronix.com/tr-707/file-formats/index.md).
 
-| ID | Item | [TR-808](../tr-808/) | [TR-909](../tr-909/) | [TR-707](README.md) |
+| ID | Item | [TR-808](https://wiki.jamtronix.com/tr-808/index.md) | [TR-909](https://wiki.jamtronix.com/tr-909/index.md) | [TR-707](https://wiki.jamtronix.com/tr-707/index.md) |
 |---|---|---|---|---|
 | C1 | Patterns | 12 BASIC and 4 INTRO/FILL IN rhythms, each with variations A and B (Roland counts 32) [documented + code] | 3 groups × 16 per bank, 2 banks (48 per bank, 96 in all) [documented] | 4 groups × 16 = 64 [code] |
 | C2 | Steps per pattern | 1-16 in each of two parts (1ST and 2ND), so up to 32 [documented + code] | 1-16 [documented + code] | 1-16 [code] |
@@ -81,14 +81,14 @@ Evidence: [../tr-808/file-formats.md](../tr-808/file-formats.md), [../tr-909/fil
 
 ## D. Timing
 
-Evidence: the timing sections of [../tr-808/hardware.md](../tr-808/hardware.md),
-[../tr-909/hardware.md](../tr-909/hardware.md) and [hardware.md](hardware.md).
+Evidence: the timing sections of [../tr-808/hardware.md](https://wiki.jamtronix.com/tr-808/hardware/index.md),
+[../tr-909/hardware.md](https://wiki.jamtronix.com/tr-909/hardware/index.md) and [hardware.md](https://wiki.jamtronix.com/tr-707/hardware/index.md).
 
-| ID | Item | [TR-808](../tr-808/) | [TR-909](../tr-909/) | [TR-707](README.md) |
+| ID | Item | [TR-808](https://wiki.jamtronix.com/tr-808/index.md) | [TR-909](https://wiki.jamtronix.com/tr-909/index.md) | [TR-707](https://wiki.jamtronix.com/tr-707/index.md) |
 |---|---|---|---|---|
 | D1 | Internal resolution | **24 ppqn**: the analogue tempo clock's edges are counted [documented + code] | **48 ppqn** [code] | **24 ppqn** [code] |
 | D2 | Service grid | a 1.9 ms interrupt: the sync lines every 1.9 ms, each key column every 7.6 ms [code] | a 1.92 ms panel and voice scan (the 192 µs A/D period, [reported: [lemus](https://github.com/lemus-dev/lemus/tree/808eb8c4a17daa7f8b06089e2448f827dd687f2c/machines/tr909)], × 10 [code]) | a 0.7 ms tick, a 2.8 ms full cycle, one key row per cycle [code] |
-| D3 | When a hit sounds | the main loop needs one clock sample after a low one, then about 1.1-1.2 ms of work: **1.1-3.1 ms after the clock edge, mean 2.1 ms** [code; inferred: run on an emulator of the board]. [Tubbutec's timing write-up](https://tubbutec.de/blog/tr-808-timing-groove-and-jitter/) reports 2.9 ms plus 1.9 ms of jitter, measured on a unit [reported]; the code samples once, not twice, so two readings fit (an open question in [../tr-808/](../tr-808/)) | triggers go out on the scan, BD/SD/LT/MT and the other six voices on **alternate** scans [code], so a hit waits for its group's scan, up to about 3.8 ms [inferred] | built at the clock edge and fired at the next phase 0 of the free-running tick: **0-2.8 ms after the clock** [code]; the spread [inferred] |
+| D3 | When a hit sounds | the main loop needs one clock sample after a low one, then about 1.1-1.2 ms of work: **1.1-3.1 ms after the clock edge, mean 2.1 ms** [code; inferred: run on an emulator of the board]. [Tubbutec's timing write-up](https://tubbutec.de/blog/tr-808-timing-groove-and-jitter/) reports 2.9 ms plus 1.9 ms of jitter, measured on a unit [reported]; the code samples once, not twice, so two readings fit (an open question in [../tr-808/](https://wiki.jamtronix.com/tr-808/index.md)) | triggers go out on the scan, BD/SD/LT/MT and the other six voices on **alternate** scans [code], so a hit waits for its group's scan, up to about 3.8 ms [inferred] | built at the clock edge and fired at the next phase 0 of the free-running tick: **0-2.8 ms after the clock** [code]; the spread [inferred] |
 | D4 | Trigger pulse | about 16 µs from the CPU, stretched to about 1 ms by a one-shot [code + documented] | one scan, about 1.92 ms [code] | 1.4 ms [code] |
 | D5 | MIDI note in to sound | no MIDI | sets the trigger bit at once; out on its group's next scan [code]; the delay [inferred] | parsed every 2.8 ms, fired at the next phase 0: about 0.7-5.6 ms [inferred] |
 | D6 | Flam timer | none | counted in group-B scans, so independent of tempo [code] | counted in 2.8 ms cycles, so independent of tempo [code] |
@@ -99,11 +99,11 @@ raises its trigger inside its 1.9 ms interrupt [code; the 606 image was read, no
 
 ## E. Sync and MIDI
 
-Evidence: [../tr-808/midi-documented.md](../tr-808/midi-documented.md),
-[../tr-909/midi-documented.md](../tr-909/midi-documented.md), [../tr-909/midi-undocumented.md](../tr-909/midi-undocumented.md),
-[midi-documented.md](midi-documented.md), [midi-undocumented.md](midi-undocumented.md).
+Evidence: [../tr-808/midi-documented.md](https://wiki.jamtronix.com/tr-808/midi-documented/index.md),
+[../tr-909/midi-documented.md](https://wiki.jamtronix.com/tr-909/midi-documented/index.md), [../tr-909/midi-undocumented.md](https://wiki.jamtronix.com/tr-909/midi-undocumented/index.md),
+[midi-documented.md](https://wiki.jamtronix.com/tr-707/midi-documented/index.md), [midi-undocumented.md](https://wiki.jamtronix.com/tr-707/midi-undocumented/index.md).
 
-| ID | Item | [TR-808](../tr-808/) | [TR-909](../tr-909/) | [TR-707](README.md) |
+| ID | Item | [TR-808](https://wiki.jamtronix.com/tr-808/index.md) | [TR-909](https://wiki.jamtronix.com/tr-909/index.md) | [TR-707](https://wiki.jamtronix.com/tr-707/index.md) |
 |---|---|---|---|---|
 | E1 | DIN sync | **in or out** (a rear switch); 5 pins: start/stop and clock, and also reset-and-start and fill-in on pins 4 and 5, where the owner's manual lists only pins 1-3 [documented: SN p.8 + code] | **in only**; the clock on INT1, 24 ppqn [inferred], each clock = two internal ticks [code] | **in and out**; out only in internal sync; 24 ppqn [code] |
 | E2 | Tape sync (FSK) | none | out and in: **1,202 / 2,404 Hz**, one change per tick [code] | out and in: **1,196 / 2,392 Hz** [code; the frequencies inferred from E = 1 MHz] |
@@ -124,7 +124,7 @@ Evidence: [../tr-808/midi-documented.md](../tr-808/midi-documented.md),
 **The MIDI drum note map.** The 707's factory receive map (35/36 BD, 37 RS, 38/40 SD, 39 HC, 41/43 LT, 42/44 CH,
 45/47 MT, 46 OH, 48/50 HT, 49 crash, 51 ride, 54 tambourine, 56 cowbell) [code] contains the 909's fixed receive
 notes [documented] and every note the TR-8 sends with the 7X7 expansion [documented; see
-[../tr-8/midi-documented.md](../tr-8/midi-documented.md)]. The same numbers are the General MIDI drum map's for those
+[../tr-8/midi-documented.md](https://wiki.jamtronix.com/tr-8/midi-documented/index.md)]. The same numbers are the General MIDI drum map's for those
 instruments [inferred; the GM map was not read from a document here]. One consequence [inferred]: a TR-8 kick
 (note 36) plays the 707's **BD2**, not BD1 (35). Two cautions: a 707 plays received notes only in Track Play, and
 the map is user-editable and kept in battery RAM, so a unit's map may no longer be the factory one [code].
@@ -135,10 +135,10 @@ are laid out differently (C7-C9), so the result would be garbage [inferred].
 
 ## F. Storage
 
-Evidence: [../tr-808/file-formats.md](../tr-808/file-formats.md), [../tr-909/file-formats.md](../tr-909/file-formats.md),
-[file-formats.md](file-formats.md).
+Evidence: [../tr-808/file-formats.md](https://wiki.jamtronix.com/tr-808/file-formats/index.md), [../tr-909/file-formats.md](https://wiki.jamtronix.com/tr-909/file-formats/index.md),
+[file-formats.md](https://wiki.jamtronix.com/tr-707/file-formats/index.md).
 
-| ID | Item | [TR-808](../tr-808/) | [TR-909](../tr-909/) | [TR-707](README.md) |
+| ID | Item | [TR-808](https://wiki.jamtronix.com/tr-808/index.md) | [TR-909](https://wiki.jamtronix.com/tr-909/index.md) | [TR-707](https://wiki.jamtronix.com/tr-707/index.md) |
 |---|---|---|---|---|
 | F1 | Battery RAM | yes, the only store [documented] | yes, two banks [documented] | yes [documented] |
 | F2 | Tape | none [documented + code] | SAVE / VERIFY / LOAD: a 500 µs cell = 1, 125 µs = 0; a 6 s pilot; 6.7-18.9 s of data depending on content; always a RAM bank [code; the durations inferred by computation] | SAVE / LOAD / VERIFY: FSK at the tape-sync frequencies, about 598 bit/s, a 6.85 s pilot, about 71 s in all; always internal RAM [code] |
@@ -148,10 +148,10 @@ Evidence: [../tr-808/file-formats.md](../tr-808/file-formats.md), [../tr-909/fil
 
 ## G. Service and test modes
 
-Evidence: [../tr-808/boot-and-firmware.md](../tr-808/boot-and-firmware.md),
-[../tr-909/boot-and-firmware.md](../tr-909/boot-and-firmware.md), [boot-and-firmware.md](boot-and-firmware.md).
+Evidence: [../tr-808/boot-and-firmware.md](https://wiki.jamtronix.com/tr-808/boot-and-firmware/index.md),
+[../tr-909/boot-and-firmware.md](https://wiki.jamtronix.com/tr-909/boot-and-firmware/index.md), [boot-and-firmware.md](https://wiki.jamtronix.com/tr-707/boot-and-firmware/index.md).
 
-| ID | Item | [TR-808](../tr-808/) | [TR-909](../tr-909/) | [TR-707](README.md) |
+| ID | Item | [TR-808](https://wiki.jamtronix.com/tr-808/index.md) | [TR-909](https://wiki.jamtronix.com/tr-909/index.md) | [TR-707](https://wiki.jamtronix.com/tr-707/index.md) |
 |---|---|---|---|---|
 | G1 | Panel test mode | **none** [code] | **none** [code + documented] | **yes, documented**: hold PATTERN CLEAR + INST SELECT at power-on (an LED walk, all on, a key and accent check, accent trim); no exit but power-off; changes nothing [code + documented: SN p.8] |
 | G2 | Hidden boot path fed from outside (data or code) | a **factory RAM loader** (data, not code): with a fixture holding one CPU input high at reset, the CPU writes all 4,096 RAM nibbles from the sync lines and halts; undocumented; the TR-606 has the same loader [code; inferred: run on an emulator of the board] | a **test-cartridge hook**: a **ROM** cartridge signed `96 69` at 7FFE is called at reset; undocumented [code] | **cartridge boot**: the test-mode keys **with a cartridge in** jump to code in the cartridge RAM at 3000; undocumented [code] |
@@ -161,14 +161,14 @@ Evidence: [../tr-808/boot-and-firmware.md](../tr-808/boot-and-firmware.md),
 | G6 | Unreached code | a 49-byte tail that reads like a chip test, identical in the TR-606 [code]; its purpose [inferred] | — | a dead timer handler and a few dead fragments, none a hidden mode [code] |
 
 The TR-8 has power-on service entries (one of them the updater), a test-mode parameter screen and a boot RAM test
-[code; see [../tr-8/boot-and-firmware.md](../tr-8/boot-and-firmware.md)].
+[code; see [../tr-8/boot-and-firmware.md](https://wiki.jamtronix.com/tr-8/boot-and-firmware/index.md)].
 
 ## H. Remote panel and other undocumented behaviour
 
-Evidence: [../tr-808/midi-undocumented.md](../tr-808/midi-undocumented.md),
-[../tr-909/midi-undocumented.md](../tr-909/midi-undocumented.md), [midi-undocumented.md](midi-undocumented.md).
+Evidence: [../tr-808/midi-undocumented.md](https://wiki.jamtronix.com/tr-808/midi-undocumented/index.md),
+[../tr-909/midi-undocumented.md](https://wiki.jamtronix.com/tr-909/midi-undocumented/index.md), [midi-undocumented.md](https://wiki.jamtronix.com/tr-707/midi-undocumented/index.md).
 
-| ID | Item | [TR-808](../tr-808/) | [TR-909](../tr-909/) | [TR-707](README.md) |
+| ID | Item | [TR-808](https://wiki.jamtronix.com/tr-808/index.md) | [TR-909](https://wiki.jamtronix.com/tr-909/index.md) | [TR-707](https://wiki.jamtronix.com/tr-707/index.md) |
 |---|---|---|---|---|
 | H1 | Read the screen | **absent** [code] | **absent** [code] | **absent** [code] |
 | H2 | Inject a key | **absent**; only the four sync and pedal lines [code] | **absent**; FA, FB and FC only post transport requests [code] | **partial**: a MIDI note is a press of main key 1-16, in Track Play only [code] |
@@ -176,29 +176,29 @@ Evidence: [../tr-808/midi-undocumented.md](../tr-808/midi-undocumented.md),
 | H4 | Other undocumented behaviour (a selection) | one step write per step; fills of one beat or less never end; PLAY runs the compose code; CLEAR of variation B arms the intro; DIN pin 4 is a level-held measure reset [code; inferred: run on an emulator of the board] | the cartridge can be dumped over SysEx; blocks load in any order and the load mode stays open; SCALE clears shuffle; EXT notes are skipped while thru is busy [code] | a random-access block load, written before the checksum is checked; a lone request freezes the unit; START/STOP is dead in DIN or MIDI sync; stop in tape sync reverts to internal sync; a real-time soft thru [code] |
 
 The TR-8's chart says it has no SysEx; its firmware answers an Identity Request and has an undocumented channel
-into the audio DSP's memory and a host-sync message [code; see [../tr-8/midi-undocumented.md](../tr-8/midi-undocumented.md)].
+into the audio DSP's memory and a host-sync message [code; see [../tr-8/midi-undocumented.md](https://wiki.jamtronix.com/tr-8/midi-undocumented/index.md)].
 
 ## J. Firmware revisions
 
-Evidence: [../tr-808/boot-and-firmware.md](../tr-808/boot-and-firmware.md),
-[../tr-909/boot-and-firmware.md](../tr-909/boot-and-firmware.md), [boot-and-firmware.md](boot-and-firmware.md); the
+Evidence: [../tr-808/boot-and-firmware.md](https://wiki.jamtronix.com/tr-808/boot-and-firmware/index.md),
+[../tr-909/boot-and-firmware.md](https://wiki.jamtronix.com/tr-909/boot-and-firmware/index.md), [boot-and-firmware.md](https://wiki.jamtronix.com/tr-707/boot-and-firmware/index.md); the
 builds' sizes and SHA-256 are in each folder's `sources.md`.
 
-| ID | Item | [TR-808](../tr-808/) | [TR-909](../tr-909/) | [TR-707](README.md) |
+| ID | Item | [TR-808](https://wiki.jamtronix.com/tr-808/index.md) | [TR-909](https://wiki.jamtronix.com/tr-909/index.md) | [TR-707](https://wiki.jamtronix.com/tr-707/index.md) |
 |---|---|---|---|---|
 | J1 | Versions in the documents | one mask code (-085), with no change listed [documented] | Revision 0, Ver. 1, a Ver. 2 described, then **v4.0** (service bulletin 100236, Feb 1985) [documented] | Ver. 0, Ver. 1 and Ver. 2: a 27128 EPROM for Ver. 0 or 1, mask ROM HN613128PE95 for Ver. 1, HN613128PG24 for Ver. 2 [documented: SN p.3] |
 | J2 | Builds read | the one known dump; [MAME's `roland_tr808.cpp`](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr808.cpp) lists it as `d650c-085.ic4` (2,048 bytes) [code] | v1.0 and v4.0 (8,192 bytes each) [code] | a Ver. 0 dump shared on a public archive; the unlabelled image in [MAME's `roland_tr707.cpp`](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr707.cpp) (Ver. 2 or later [inferred], not confirmed); and TR-727 v1.0 [code] |
 | J3 | What the revisions fixed | — | MIDI clock and transport: F8 just after Start, STOP then CONTINUE; ticks counted instead of flagged; a **second transmit slot for real-time bytes** [code] | MIDI clock and transport: a step-end test that could run away (Ver. 0); STOP deferred during a clock tick; **master F8 given its own transmit slot** [code] |
 | J4 | Aftermarket | replacement CPUs with MIDI ([SuperOS-808](https://github.com/bjornlustic/SuperOS-808), [Tubbutec TR-8oh8](https://tubbutec.de/tr-8oh8/), [RE-CPU](https://github.com/sunflowr/recpu)) and a MIDI retrofit ([Kenton](https://kentonuk.com/product/roland-tr-808-midi-retrofit-kit/)) [reported] | a new board with its own firmware that keeps v1.0 and v4.0 selectable ([Addictive Instruments Revolution 909](https://addictiveinstruments.fr/en/kits/1-revolution909.html)) [reported] | expansion boards with extra sound banks ([HKA Design](https://hkadesign.org.uk/tr707expansion.html)) [reported] |
 
-The TR-8 read is of system program v1.61 ([../tr-8/](../tr-8/)).
+The TR-8 read is of system program v1.61 ([../tr-8/](https://wiki.jamtronix.com/tr-8/index.md)).
 
 ## K. What the TR-8 reproduces
 
 The TR-8 models the sounds of the 808 and 909, and with the 7X7 expansion those of the 707, 727 and 606
-([../tr-8/README.md](../tr-8/README.md)). Its sequencer is its own design. The TR-8 facts below are from the public
+([../tr-8/README.md](https://wiki.jamtronix.com/tr-8/index.md)). Its sequencer is its own design. The TR-8 facts below are from the public
 read [yo1frenchtoast/tr8-re](https://github.com/yo1frenchtoast/tr8-re), much of it checked on a unit there, and from
-Roland's TR-8 documents as restated in [../tr-8/midi-documented.md](../tr-8/midi-documented.md).
+Roland's TR-8 documents as restated in [../tr-8/midi-documented.md](https://wiki.jamtronix.com/tr-8/midi-documented/index.md).
 
 | ID | Feature | TR-8 | Against the originals |
 |---|---|---|---|
@@ -210,7 +210,7 @@ Roland's TR-8 documents as restated in [../tr-8/midi-documented.md](../tr-8/midi
 | K6 | MIDI clock in | each F8 is one tick [reported: [yo1frenchtoast/tr8-re](https://github.com/yo1frenchtoast/tr8-re), checked on a unit there]; **no Song Position Pointer** [documented] | like the 707 (one tick per F8), unlike the 909 (two); the 909 and 707 both honour SPP (E10, E11 above) |
 | K7 | Thru | echoes everything it receives, SysEx included [reported: [yo1frenchtoast/tr8-re](https://github.com/yo1frenchtoast/tr8-re), checked on a unit there] | like the 909's software merge, not the 707's real-time-only echo (E12) |
 | K8 | Sync | MIDI over DIN and USB only [documented] | no DIN sync, tape sync or trigger out (E1-E3) |
-| K9 | Storage | kits and patterns as `.PRM` files over USB mass storage [documented; see [../tr-8/file-formats.md](../tr-8/file-formats.md)] | the originals keep battery RAM, tape, cartridge and (909, 707) the SysEx bank dump (F1-F4) |
+| K9 | Storage | kits and patterns as `.PRM` files over USB mass storage [documented; see [../tr-8/file-formats.md](https://wiki.jamtronix.com/tr-8/file-formats/index.md)] | the originals keep battery RAM, tape, cartridge and (909, 707) the SysEx bank dump (F1-F4) |
 
 ## How much difference
 
@@ -221,7 +221,7 @@ Roland's TR-8 documents as restated in [../tr-8/midi-documented.md](../tr-8/midi
 - **How the sound is made.** The 808 is all analogue, the 909 is analogue drums with sampled hats and cymbals, and
   the 707 is all samples (A8). That is the big audible difference. The 707's owner's manual describes no tune or
   decay control [documented], so its voices are fixed recordings; the TR-8 has tune and decay controls for every
-  instrument [documented; see [../tr-8/midi-documented.md](../tr-8/midi-documented.md)], so its 707 sounds can be
+  instrument [documented; see [../tr-8/midi-documented.md](https://wiki.jamtronix.com/tr-8/midi-documented/index.md)], so its 707 sounds can be
   tuned and shortened too [inferred].
 - **The 808 is a generation older inside.** A 4-bit CPU with a 2 KB program, no address bus, no MIDI, no tape, no
   cartridge, no data port (A2, B1, F1-F4). Its sequencer works in rhythms with two 16-step parts and A/B variations,
@@ -279,8 +279,8 @@ manual describe any [documented].
 ## Sources
 
 Every fact on this page comes from the three machines' folders, each with its documents, firmware builds and prior
-art: [../tr-808/sources.md](../tr-808/sources.md), [../tr-909/sources.md](../tr-909/sources.md),
-[sources.md](sources.md); and for the TR-8, [../tr-8/sources.md](../tr-8/sources.md) and
+art: [../tr-808/sources.md](https://wiki.jamtronix.com/tr-808/sources/index.md), [../tr-909/sources.md](https://wiki.jamtronix.com/tr-909/sources/index.md),
+[sources.md](https://wiki.jamtronix.com/tr-707/sources/index.md); and for the TR-8, [../tr-8/sources.md](https://wiki.jamtronix.com/tr-8/sources/index.md) and
 [yo1frenchtoast/tr8-re](https://github.com/yo1frenchtoast/tr8-re). The TR-606 comparison rests on one more image,
 read here and in no other folder:
 

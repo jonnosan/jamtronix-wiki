@@ -26,7 +26,7 @@ maker's own update files and its open-source config app.
 | U3 | Data length | mostly 70 bytes; a few messages of 6, 8, 10 and one of 14 | code (the maker's update files) |
 | U4 | Checksum | as for every documented command; it checks in every message of both files | code (the maker's update files) |
 | U5 | Pacing | the app sends one message, waits for an ACK with error code 0, then sends the next | documented (maker's source) |
-| U6 | Payload | not decoded (see [boot-and-firmware.md](boot-and-firmware.md)) | — |
+| U6 | Payload | not decoded (see [boot-and-firmware.md](https://wiki.jamtronix.com/iconnectivity/boot-and-firmware/index.md)) | — |
 
 ## How it was found
 

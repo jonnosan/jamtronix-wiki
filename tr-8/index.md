@@ -7,6 +7,9 @@
 | I3 | Firmware studied | **system program v1.61** (`TR8_UPD.BIN`, application built 26 Sep 2018). The update file is a raw 4 MiB flash image carrying four modules; the main application runs at `0x60000000`, and addresses in this folder are for that build |
 | I4 | Units examined | **one**, for a few facts: which kit a Program Change selects (12 Dec 2026), and over 5-pin DIN on 17 Dec 2026 the Identity Reply (as the image has it), the `00 20 7F` handler (no result) and the model-`3C` read (no reply). Everything else is an off-line read of the v1.61 image and of maker documents. Findings tagged *reported* were established on real units by the prior-art projects below (chiefly [yo1frenchtoast/tr8-re](https://github.com/yo1frenchtoast/tr8-re)) |
 | I5 | Findings as of | 22 Dec 2026 |
+| I6 | Study level | tried on a unit |
+| I7 | Released | 2014 (documented: [Roland](https://www.roland.com/us/company/press_releases/2014/1781/)) |
+| I8 | Latest official firmware | 1.61 (January 2019) (documented: [Roland](https://www.roland.com/us/support/by_product/tr-8/updates_drivers/9d8e26ad-8810-479e-84d7-13d3f1362497/)) |
 
 ## This device is already well documented elsewhere
 
@@ -22,12 +25,12 @@ tagged *reported* and linked.
 
 | ID | Part | Status | File |
 |---|---|---|---|
-| S1 | Documented MIDI | the maker's chart (notes, CCs, program change, clock) restated; the chart's claim of **no SysEx** is false | [midi-documented.md](midi-documented.md) |
-| S2 | Undocumented MIDI | a SysEx receive path the chart denies: an **Identity Reply**, a stubbed Roland DT1/RQ1 with one live address range, an undocumented `00 20 7F` control handler, and the second processor's model-`3C` DSP channel; read from the image. On a unit over DIN the Identity Reply answers and the `3C` channel is silent | [midi-undocumented.md](midi-undocumented.md) |
-| S3 | Hardware and memory map | two Roland ESC2 processors, SDRAM and SPI flash; summary only (the memory map is covered fully by [yo1frenchtoast/tr8-re](https://github.com/yo1frenchtoast/tr8-re)) | [hardware.md](hardware.md) |
-| S4 | Boot and firmware update | the four-module update container, LZSS, byte-sum, no signature; USB-mass-storage update; a factory test mode in the image | [boot-and-firmware.md](boot-and-firmware.md) |
-| S5 | File and filesystem formats | kit/pattern backup over USB mass storage; on-chip layout not decoded here | [file-formats.md](file-formats.md) |
-| S6 | Menu map | complete for the panel and the power-on modes, from the manual, the update notes and the code; no remote navigation | [menu-map.md](menu-map.md) |
+| S1 | Documented MIDI | the maker's chart (notes, CCs, program change, clock) restated; the chart's claim of **no SysEx** is false | [midi-documented.md](https://wiki.jamtronix.com/tr-8/midi-documented/index.md) |
+| S2 | Undocumented MIDI | a SysEx receive path the chart denies: an **Identity Reply**, a stubbed Roland DT1/RQ1 with one live address range, an undocumented `00 20 7F` control handler, and the second processor's model-`3C` DSP channel; read from the image. On a unit over DIN the Identity Reply answers and the `3C` channel is silent | [midi-undocumented.md](https://wiki.jamtronix.com/tr-8/midi-undocumented/index.md) |
+| S3 | Hardware and memory map | two Roland ESC2 processors, SDRAM and SPI flash; summary only (the memory map is covered fully by [yo1frenchtoast/tr8-re](https://github.com/yo1frenchtoast/tr8-re)) | [hardware.md](https://wiki.jamtronix.com/tr-8/hardware/index.md) |
+| S4 | Boot and firmware update | the four-module update container, LZSS, byte-sum, no signature; USB-mass-storage update; a factory test mode in the image | [boot-and-firmware.md](https://wiki.jamtronix.com/tr-8/boot-and-firmware/index.md) |
+| S5 | File and filesystem formats | kit/pattern backup over USB mass storage; on-chip layout not decoded here | [file-formats.md](https://wiki.jamtronix.com/tr-8/file-formats/index.md) |
+| S6 | Menu map | complete for the panel and the power-on modes, from the manual, the update notes and the code; no remote navigation | [menu-map.md](https://wiki.jamtronix.com/tr-8/menu-map/index.md) |
 
 ## Main findings
 
@@ -43,7 +46,7 @@ tagged *reported* and linked.
    flag, `02` turns sync off [code]. Tried on a unit over DIN without a result: nothing came back, but the unit was not
    following incoming clock at the time either [measured 17 Dec 2026].
 5. **A factory test mode**, not described by Roland: hold steps [14] + [16] at power-on. Nine pages; **the ninth is a factory
-   reset that doesn't ask**. See [menu-map.md](menu-map.md) [code].
+   reset that doesn't ask**. See [menu-map.md](https://wiki.jamtronix.com/tr-8/menu-map/index.md) [code].
 6. **Two Roland ESC2 processors**: a main application (ARMv7-M / Cortex-M3 class) and a second processor (the audio
    DSP, module strings `BSSESC2`), with SDRAM and a 4 MB SPI flash [reported: [2015 teardown](https://synth-diy.org/pipermail/synth-diy/2015-June/149151.html)].
 7. **A second, readable SysEx channel on the second processor**: Roland model `3C` RQ1/DT1, which reads and writes the
@@ -52,4 +55,4 @@ tagged *reported* and linked.
 
 ## Sources
 
-[sources.md](sources.md). Provenance tags are explained in the [top-level README](../README.md#provenance).
+[sources.md](https://wiki.jamtronix.com/tr-8/sources/index.md). Provenance tags are explained in the [top-level README](https://wiki.jamtronix.com/about/index.md#provenance).

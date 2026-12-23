@@ -30,7 +30,7 @@ firmware archives. Check your own copy against these. Images are never in this r
 
 | ID | Tool | Used for |
 |---|---|---|
-| T1 | A short Python unpacker (the DEQ2496's, with this unit's model byte and key) | the layers in [boot-and-firmware.md](boot-and-firmware.md) |
+| T1 | A short Python unpacker (the DEQ2496's, with this unit's model byte and key) | the layers in [boot-and-firmware.md](https://wiki.jamtronix.com/rev2496/boot-and-firmware/index.md) |
 
 ## Prior art
 

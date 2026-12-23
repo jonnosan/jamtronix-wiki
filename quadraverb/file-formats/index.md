@@ -2,7 +2,7 @@
 
 The QuadraVerb Plus has no filesystem and no removable media. User programs live in battery-backed RAM and travel
 only as the documented SysEx program dump. The firmware and the factory programs are in the code EPROM
-([boot-and-firmware.md](boot-and-firmware.md)).
+([boot-and-firmware.md](https://wiki.jamtronix.com/quadraverb/boot-and-firmware/index.md)).
 
 ## Storage
 
@@ -16,7 +16,7 @@ only as the documented SysEx program dump. The firmware and the factory programs
 
 | ID | Item | What is known | Tag |
 |---|---|---|---|
-| C1 | a **program** | 128 bytes, sent as 147 by SysEx; the basic layout is in [Bob Page, 1989](https://discmaster.textfiles.com/view/5646/audioversion4.94knowledgemediaresourcelibraryoctober1994.iso/unix/midi_doc/qdrvrbsy); see [midi-documented.md](midi-documented.md) | documented; code |
+| C1 | a **program** | 128 bytes, sent as 147 by SysEx; the basic layout is in [Bob Page, 1989](https://discmaster.textfiles.com/view/5646/audioversion4.94knowledgemediaresourcelibraryoctober1994.iso/unix/midi_doc/qdrvrbsy); see [midi-documented.md](https://wiki.jamtronix.com/quadraverb/midi-documented/index.md) | documented; code |
 
 ### Bytes the Plus adds to a program
 

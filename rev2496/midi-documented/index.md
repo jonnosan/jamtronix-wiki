@@ -9,7 +9,7 @@ What Behringer documents, restated in our own words. Nothing here has been tried
 | S1 | User manual, English, version 1.0 (Nov 2003), chapter 6 and the chart | channels, bank and program change, the dump from the panel, the SETUP MIDI page |
 | S2 | MIDI implementation, Rev A (version 1.0, Jan 2004): the "Control Change" and "SysEx" documentation the manual points to | every NRPN with its range, the remote panel, the SysEx command set, the flash map |
 
-Details and links in [sources.md](sources.md).
+Details and links in [sources.md](https://wiki.jamtronix.com/rev2496/sources/index.md).
 
 ## Conventions
 
@@ -138,7 +138,7 @@ Each acts as the panel control does. Keys and encoder pushes take the value 1; a
 | X4 | `22`, `23`, `24` `<ch>` | set the channel (0–15) of engine A, engine B, combination | S2 | documented |
 | X5 | `60 <n hi> <n lo>` | request an engine memory (0 = the edit buffer); the answer is `20` | S2 | documented |
 | X6 | `61 <n hi> <n lo>` | request a combination; the answer is `21` | S2 | documented |
-| X7 | `34 <block data>` | write a 256-byte flash block (the firmware update; [boot-and-firmware.md](boot-and-firmware.md)). After every 16 blocks the unit answers `35 <block hi> <block lo> <status>`: 0 written, 1 a block missing, 2 erase failed, 3 write failed | S2 | documented |
+| X7 | `34 <block data>` | write a 256-byte flash block (the firmware update; [boot-and-firmware.md](https://wiki.jamtronix.com/rev2496/boot-and-firmware/index.md)). After every 16 blocks the unit answers `35 <block hi> <block lo> <status>`: 0 written, 1 a block missing, 2 erase failed, 3 write failed | S2 | documented |
 | X8 | `76` | request the screen: the answer is command `36` with 16 × 128 bytes (the 128 × 64 display, one bit a pixel) | S2 | documented |
 | X9 | dump from the panel | SETUP MIDI page: EDIT D chooses ALL (every user memory) or EDIT (the current combination and both engines' settings); pressing EDIT D sends it | S1 | documented |
 | X10 | receiving a dump | each memory is written back to the place it came from, at once, with no question; a whole dump replaces the USER bank | S1 | documented |

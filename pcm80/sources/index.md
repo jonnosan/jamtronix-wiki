@@ -31,7 +31,7 @@ Both images 8-bit-sum to `0x00` exactly (the POST ROM Checksum Test). Neither im
 
 | ID | Project | Relevance |
 |---|---|---|
-| R1 | [Cycling '74 "Lexicon PCM90 Editor + SysEx Tools"](https://cycling74.com/tools/lexicon-pcm90-editor) (Max/MSP, Olivier Sebillotte, 2013) | the only open prior art that encodes Lexicon's SysEx request/dump format, for the **PCM 90** (the PCM 80's sibling). Its patch files give the family frame `F0 06 08 00 7F <cmd> … F7` and the command bytes listed in [midi-undocumented.md](midi-undocumented.md). Read as data, never run |
+| R1 | [Cycling '74 "Lexicon PCM90 Editor + SysEx Tools"](https://cycling74.com/tools/lexicon-pcm90-editor) (Max/MSP, Olivier Sebillotte, 2013) | the only open prior art that encodes Lexicon's SysEx request/dump format, for the **PCM 90** (the PCM 80's sibling). Its patch files give the family frame `F0 06 08 00 7F <cmd> … F7` and the command bytes listed in [midi-undocumented.md](https://wiki.jamtronix.com/pcm80/midi-undocumented/index.md). Read as data, never run |
 | R2 | [MidiQuest](https://www.squest.com/Products/MidiQuest13/Instruments/LexiconPCM-80/index.html) / [PrimeBlue](https://payhip.com/PrimeBlue) (commercial librarians/editors) | list the PCM 80 among supported devices, so a fuller SysEx map exists in closed software; not consulted for bytes |
 | R3 | [MAME](https://github.com/mamedev/mame) | checked for an existing emulation of this hardware: MAME has **no Lexicon PCM driver**, so there was no prior low-level model to build on |
 

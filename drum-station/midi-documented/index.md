@@ -6,7 +6,7 @@ nothing was tried on a unit for this write-up.
 ## Sources
 
 The D-Station owner's manual (version 1.1, 2002; its MIDI chart is dated 10 May 1996) and the May 1996 addendum to
-the first manual (details in [sources.md](sources.md)). Page numbers are the manual's printed ones.
+the first manual (details in [sources.md](https://wiki.jamtronix.com/drum-station/sources/index.md)). Page numbers are the manual's printed ones.
 
 ## Conventions
 

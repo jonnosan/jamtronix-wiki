@@ -8,8 +8,8 @@ panel, and no display by the code.
 
 There are no menus. Three things are on top of each other: the **transport** (stopped, playing, paused, waiting for a
 clock), the **record mode** (off, Step, Real time) and whatever **button you are holding**. The settings behind the
-panel are set with Arturia's MIDI Control Center or by [SysEx](midi-undocumented.md). The format is explained in
-[the template](../TEMPLATE/menu-map.md); `python3 menumap.py route minibrute-2s STATE` prints a route.
+panel are set with Arturia's MIDI Control Center or by [SysEx](https://wiki.jamtronix.com/minibrute-2s/midi-undocumented/index.md). The format is explained in
+[the template](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md); `python3 menumap.py route minibrute-2s STATE` prints a route.
 
 ## Panel
 
@@ -285,7 +285,7 @@ Same for stopped and playing unless it says otherwise.
 | T19 | Stop stuck notes | `stopped.pads` | STOP x3, fast | documented; code |
 | T20 | See the firmware version | `power-on.version` | read the display in the first second | code |
 | T21 | Load a hidden demo pattern | `hold.demo-list` | TEMPO to a name, SHIFT; let go of LOAD. Choose an empty pattern first | code |
-| T22 | MIDI channels, velocity curves, CV scaling, transport CCs | `stopped.pads` | not on the panel: MIDI Control Center, or [SysEx](midi-undocumented.md) | documented |
+| T22 | MIDI channels, velocity curves, CV scaling, transport CCs | `stopped.pads` | not on the panel: MIDI Control Center, or [SysEx](https://wiki.jamtronix.com/minibrute-2s/midi-undocumented/index.md) | documented |
 
 **When lost:** let go of everything and press STOP; if REC is still red, press REC; if CHAIN or ARP ON is lit and not
 wanted, press it. That is `stopped.pads` from every state the panel can reach. If the display says `Load`, wait 2
@@ -316,7 +316,7 @@ script can do:
 
 | ID | Job | How | Tag |
 |---|---|---|---|
-| N1 | Set every setting that the MIDI Control Center shows | one message each, page 0x41; see [the published table](midi-undocumented.md) | code |
+| N1 | Set every setting that the MIDI Control Center shows | one message each, page 0x41; see [the published table](https://wiki.jamtronix.com/minibrute-2s/midi-undocumented/index.md) | code |
 | N2 | Read a setting | `F0 00 20 6B 7F 42 01 00 41 <id> F7`; the answer has command 0x02 and the value, **on USB only**, also when you asked on DIN | code |
 | N3 | Stop the sequencer from any state | M27: any write to the clock type (0x20) or to setting 0x36 stops it | code |
 | N4 | Start it | only if SYNC is at USB or MIDI, which is set by hand and goes back to INT at power-on. Then Start (FA) waits for the first clock, Continue (FB) starts at once, **Stop (FC) only pauses**, and song position is followed. CLK and INT ignore them | code |

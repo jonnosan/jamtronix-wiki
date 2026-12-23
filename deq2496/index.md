@@ -7,17 +7,20 @@
 | I3 | Firmware studied | **2.5** (the last V2 release) read in full; **1.4** (V1) unpacked and identified. All firmware addresses in this folder are for **2.5** |
 | I4 | Units examined | one V2 unit running 2.5, over DIN MIDI on 15 Dec 2026: identify, screen dumps, 21 of its 33 menu pages, the edit buffer and all 64 preset slots read; all five self-sent streams switched on and off; value and selector parameters written, read back and restored; direct-mode CCs; a preset stored, read back and recalled; **test tones played through the unit** to name every stream field and measure its compressor and limiter; a power cycle under a steady tone; the power-on logo editor; `62` in NRPN mode |
 | I5 | Findings as of | 15 Dec 2026 |
+| I6 | Study level | tried on a unit |
+| I7 | Released | 2002 (documented: [behringer.com](https://behringer.com/en/about)) |
+| I8 | Latest official firmware | 2.5 (V2 hardware), 1.4 (V1 hardware) (reported) |
 
 ## Status
 
 | ID | Part | Status | File |
 |---|---|---|---|
-| S1 | Documented MIDI | Behringer's SysEx implementation document (V1.4) and the manual's chart, both checked against the code and the unit; several differences | [midi-documented.md](midi-documented.md) |
-| S2 | Undocumented MIDI | **the five unknown reply commands named** (self-sent streams), an undocumented "send everything" command, and **the edit buffer's layout mapped**, so every setting can be read back | [midi-undocumented.md](midi-undocumented.md) |
-| S3 | Hardware and memory map | the external bus (flash, both SHARCs), the LCD drive, the peripherals the code uses | [hardware.md](hardware.md) |
-| S4 | Boot and firmware update | update format for both hardware versions, the V2 boot stream, and **seven power-on key combinations**, including a factory test and a hidden boot-logo editor | [boot-and-firmware.md](boot-and-firmware.md) |
-| S5 | File and filesystem formats | storage mapped; settings decoded | [file-formats.md](file-formats.md) |
-| S6 | Menu map | complete for every menu page, the questions and the power-on modes; 21 pages seen on a unit, the rest from the code; **a script can open every menu page but auto-EQ, and read the screen** | [menu-map.md](menu-map.md) |
+| S1 | Documented MIDI | Behringer's SysEx implementation document (V1.4) and the manual's chart, both checked against the code and the unit; several differences | [midi-documented.md](https://wiki.jamtronix.com/deq2496/midi-documented/index.md) |
+| S2 | Undocumented MIDI | **the five unknown reply commands named** (self-sent streams), an undocumented "send everything" command, and **the edit buffer's layout mapped**, so every setting can be read back | [midi-undocumented.md](https://wiki.jamtronix.com/deq2496/midi-undocumented/index.md) |
+| S3 | Hardware and memory map | the external bus (flash, both SHARCs), the LCD drive, the peripherals the code uses | [hardware.md](https://wiki.jamtronix.com/deq2496/hardware/index.md) |
+| S4 | Boot and firmware update | update format for both hardware versions, the V2 boot stream, and **seven power-on key combinations**, including a factory test and a hidden boot-logo editor | [boot-and-firmware.md](https://wiki.jamtronix.com/deq2496/boot-and-firmware/index.md) |
+| S5 | File and filesystem formats | storage mapped; settings decoded | [file-formats.md](https://wiki.jamtronix.com/deq2496/file-formats/index.md) |
+| S6 | Menu map | complete for every menu page, the questions and the power-on modes; 21 pages seen on a unit, the rest from the code; **a script can open every menu page but auto-EQ, and read the screen** | [menu-map.md](https://wiki.jamtronix.com/deq2496/menu-map/index.md) |
 
 ## Main findings
 
@@ -49,4 +52,4 @@
 
 ## Sources
 
-[sources.md](sources.md). Provenance tags are explained in the [top-level README](../README.md#provenance).
+[sources.md](https://wiki.jamtronix.com/deq2496/sources/index.md). Provenance tags are explained in the [top-level README](https://wiki.jamtronix.com/about/index.md#provenance).

@@ -7,20 +7,23 @@ A FireWire audio interface with MIDI IN and OUT, made in two versions: FireWire 
 |---|---|---|
 | I1 | Maker | MOTU (Mark of the Unicorn) |
 | I2 | Model(s) covered | 828mk3 (FireWire) and 828mk3 Hybrid |
-| I3 | Firmware studied | none read. The last release reported is v1.01 (29 Nov 2012) |
+| I3 | Firmware studied | none read. The last release reported is v1.01 (29 Nov 2012), probably for the Hybrid only |
 | I4 | Units examined | none for this write-up |
 | I5 | Findings as of | 20 Dec 2026 |
+| I6 | Study level | documents only |
+| I7 | Released | 828mk3 2008, 828mk3 Hybrid 2011 (documented: [cdn-data.motu.com](https://cdn-data.motu.com/marketing/motu_products/audio_interfaces/828mk3/828mk3%20NAMM%202008%20PR.pdf)) |
+| I8 | Latest official firmware | 828mk3 Hybrid 1.01 (29 Nov 2012); FireWire 828mk3 not confirmed (reported) |
 
 ## Status
 
 | ID | Part | Status | File |
 |---|---|---|---|
-| S1 | Documented MIDI | MIDI IN/OUT carried inside the FireWire audio stream; MOTU publishes no MIDI or control protocol | [midi-documented.md](midi-documented.md) |
-| S2 | Undocumented MIDI | none of our own; the open-source Linux drivers are the reference for the FireWire protocol | [midi-undocumented.md](midi-undocumented.md) |
-| S3 | Hardware and memory map | chips from a published teardown; the device's control-register addresses from the Linux driver | [hardware.md](hardware.md) |
-| S4 | Boot and firmware update | MOTU's updater over FireWire; the file format and any signing are unknown | [boot-and-firmware.md](boot-and-firmware.md) |
-| S5 | File and filesystem formats | nothing known | [file-formats.md](file-formats.md) |
-| S6 | Menu map | not mapped: no manual was read for this write-up | [menu-map.md](menu-map.md) |
+| S1 | Documented MIDI | MIDI IN/OUT carried inside the FireWire audio stream; MOTU publishes no MIDI or control protocol | [midi-documented.md](https://wiki.jamtronix.com/motu-828mk3/midi-documented/index.md) |
+| S2 | Undocumented MIDI | none of our own; the open-source Linux drivers are the reference for the FireWire protocol | [midi-undocumented.md](https://wiki.jamtronix.com/motu-828mk3/midi-undocumented/index.md) |
+| S3 | Hardware and memory map | chips from a published teardown; the device's control-register addresses from the Linux driver | [hardware.md](https://wiki.jamtronix.com/motu-828mk3/hardware/index.md) |
+| S4 | Boot and firmware update | MOTU's updater over FireWire; the file format and any signing are unknown | [boot-and-firmware.md](https://wiki.jamtronix.com/motu-828mk3/boot-and-firmware/index.md) |
+| S5 | File and filesystem formats | nothing known | [file-formats.md](https://wiki.jamtronix.com/motu-828mk3/file-formats/index.md) |
+| S6 | Menu map | not mapped: no manual was read for this write-up | [menu-map.md](https://wiki.jamtronix.com/motu-828mk3/menu-map/index.md) |
 
 ## Main findings
 
@@ -33,4 +36,4 @@ A FireWire audio interface with MIDI IN and OUT, made in two versions: FireWire 
 
 ## Sources
 
-[sources.md](sources.md). Provenance tags are explained in the [top-level README](../README.md#provenance).
+[sources.md](https://wiki.jamtronix.com/motu-828mk3/sources/index.md). Provenance tags are explained in the [top-level README](https://wiki.jamtronix.com/about/index.md#provenance).

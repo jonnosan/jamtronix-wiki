@@ -34,7 +34,7 @@ model/form byte:
 | U7 | **`F0 43 10 5F 08 02 00 dd F7`** | `0x5debe` | in bulk mode: **clears all songs, all styles and the settings**, with no question and no undo | code; untested on hardware |
 
 (The Universal Identity Request `F0 7E 0g 06 01 F7` is also handled, replying with the device identity — that one
-is documented, and so is Section Control, `F0 43 7E 00 ss 7F F7`: see [midi-documented.md](midi-documented.md).)
+is documented, and so is Section Control, `F0 43 7E 00 ss 7F F7`: see [midi-documented.md](https://wiki.jamtronix.com/qy70/midi-documented/index.md).)
 
 ### The test-mode entry (U5)
 
@@ -46,7 +46,7 @@ is documented, and so is Section Control, `F0 43 7E 00 ss 7F F7`: see [midi-docu
 | T4 | Risk | there, polyphonic aftertouch on MIDI IN channel 1 starts the tests: **`A0 30 00` runs Factory Set without a question**; `A0 31 00` leaves test mode | code |
 
 What the test mode shows and does, and the second (panel) way in, are in
-[boot-and-firmware.md](boot-and-firmware.md).
+[boot-and-firmware.md](https://wiki.jamtronix.com/qy70/boot-and-firmware/index.md).
 
 ## How it was found
 

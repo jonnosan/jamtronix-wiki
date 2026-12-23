@@ -6,8 +6,8 @@ out. The unit that was measured runs V1.00, so a row tagged `code` alone has not
 complete for the recorder, the menus, SD PLAY, storage and DAW control mode. The factory test pages are entered but
 not walked, and two power-on combinations are not resolved.
 
-The format is explained in [the template](../TEMPLATE/menu-map.md); `python3 menumap.py route studio-bridge STATE`
-prints a route. Remote messages are from [midi-undocumented.md](midi-undocumented.md): read its hazard note and
+The format is explained in [the template](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md); `python3 menumap.py route studio-bridge STATE`
+prints a route. Remote messages are from [midi-undocumented.md](https://wiki.jamtronix.com/studio-bridge/midi-undocumented/index.md): read its hazard note and
 "Remote navigation" below before sending any.
 
 ## Panel
@@ -636,4 +636,4 @@ States and conditions that a script can't leave by itself. Never enter one with 
 | Q7 | The firmware has more pages without a way to them being found: `KEY FUNCTION` (another job for F4 on Home), `USB OUTPUT DELAY`, `LANGUAGE` from the menu, a second `MEDIA FORMAT`, and `VAMP`, a loop feature. The SYSTEM list stops before them |
 | Q8 | The information pages can grow extra pages with a `XRI DELETE` function when a file carries such notes; this looks left over from a portable recorder and was not seen |
 | Q9 | A button event opens the METRONOME page straight from Home or the Meter, with `HOME` on F1. Which button makes it is not known |
-| Q10 | The test pages and, on V1.00, what PLAY+MENU and REC 13 at power-on do (see [boot-and-firmware.md](boot-and-firmware.md)) |
+| Q10 | The test pages and, on V1.00, what PLAY+MENU and REC 13 at power-on do (see [boot-and-firmware.md](https://wiki.jamtronix.com/studio-bridge/boot-and-firmware/index.md)) |

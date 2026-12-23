@@ -12,6 +12,9 @@ through the sync lines.
 | I3 | Firmware studied | the **uPD650C-085** mask program (2,048-byte image; the part is rated 2,000 bytes). It is the only mask code in any document read. Addresses in this folder are byte addresses in that image (`0x000`–`0x7FF`); `sub_xxx` is the routine at `0xxx`, `$nn` a cell of the CPU's internal 4-bit RAM. Roland's TR-606 program (uPD650C-128) was read alongside for comparison |
 | I4 | Units examined | **none**: no unit examined; the program was also run on a software model of the board. Nothing here was sent to or measured on a real TR-808 |
 | I5 | Findings as of | 16 Dec 2026 |
+| I6 | Study level | firmware read |
+| I7 | Released | 1980 (documented: [Roland](https://www.roland.com/us/company/history/)) |
+| I8 | Latest official firmware | not found |
 
 Provenance tags are the repo's usual ones, plus one form used throughout this folder: **inferred (emulator run)**
 means the stock program was executed on a software model of the 808's main board (CPU, panel matrix, encoders,
@@ -22,12 +25,12 @@ this read. It is only as good as that model: where it disagrees with a real 808,
 
 | ID | Part | Status | File |
 |---|---|---|---|
-| S1 | Documented MIDI | **none: the TR-808 has no MIDI.** The DIN SYNC socket, pedal jacks and trigger outs restated instead, with where the program differs from the documents | [midi-documented.md](midi-documented.md) |
-| S2 | Undocumented MIDI | no MIDI surface. Undocumented: a **factory RAM loader on the sync lines**, an unreached chip-test-like tail, the use of DIN pins 4 and 5, and a long list of sequencer behaviour explained from the code | [midi-undocumented.md](midi-undocumented.md) |
-| S3 | Hardware and memory map | complete: chips, the port map (the CPU has no address bus), the interrupt, the internal RAM | [hardware.md](hardware.md) |
-| S4 | Boot and firmware update | complete: reset sequence, the loader's entry, no power-on keys, no update path (mask ROM) | [boot-and-firmware.md](boot-and-firmware.md) |
-| S5 | File and filesystem formats | **the battery-RAM layout in full** (patterns, step counts, pre-scale, rhythm tracks) and how each write path changes it | [file-formats.md](file-formats.md) |
-| S6 | Menu map | complete from the manual and the code: 13 states, and what turning MODE while running does (it can overwrite a track); nothing to navigate remotely | [menu-map.md](menu-map.md) |
+| S1 | Documented MIDI | **none: the TR-808 has no MIDI.** The DIN SYNC socket, pedal jacks and trigger outs restated instead, with where the program differs from the documents | [midi-documented.md](https://wiki.jamtronix.com/tr-808/midi-documented/index.md) |
+| S2 | Undocumented MIDI | no MIDI surface. Undocumented: a **factory RAM loader on the sync lines**, an unreached chip-test-like tail, the use of DIN pins 4 and 5, and a long list of sequencer behaviour explained from the code | [midi-undocumented.md](https://wiki.jamtronix.com/tr-808/midi-undocumented/index.md) |
+| S3 | Hardware and memory map | complete: chips, the port map (the CPU has no address bus), the interrupt, the internal RAM | [hardware.md](https://wiki.jamtronix.com/tr-808/hardware/index.md) |
+| S4 | Boot and firmware update | complete: reset sequence, the loader's entry, no power-on keys, no update path (mask ROM) | [boot-and-firmware.md](https://wiki.jamtronix.com/tr-808/boot-and-firmware/index.md) |
+| S5 | File and filesystem formats | **the battery-RAM layout in full** (patterns, step counts, pre-scale, rhythm tracks) and how each write path changes it | [file-formats.md](https://wiki.jamtronix.com/tr-808/file-formats/index.md) |
+| S6 | Menu map | complete from the manual and the code: 13 states, and what turning MODE while running does (it can overwrite a track); nothing to navigate remotely | [menu-map.md](https://wiki.jamtronix.com/tr-808/menu-map/index.md) |
 
 ## Main findings
 
@@ -60,15 +63,15 @@ this read. It is only as good as that model: where it disagrees with a real 808,
 | G1 | Factory / test / service modes | **present, not user-reachable**: the factory RAM loader (fixture on PB0) and an unreached test-like tail. **Absent** as a panel or power-on test mode (code) |
 | G2 | Remote panel: read the screen | **absent**: nothing sends LED or memory state out (code) |
 | G3 | Remote panel: inject a key | **absent** as such: the only drivable inputs are the four sync lines (TAP into the selected instrument in write modes) and the write-only loader (code) |
-| G4 | Anything else undocumented | yes: see [midi-undocumented.md](midi-undocumented.md) |
+| G4 | Anything else undocumented | yes: see [midi-undocumented.md](https://wiki.jamtronix.com/tr-808/midi-undocumented/index.md) |
 
 ## Sources
 
-[sources.md](sources.md). Provenance tags are explained in the [top-level README](../README.md#provenance).
+[sources.md](https://wiki.jamtronix.com/tr-808/sources/index.md). Provenance tags are explained in the [top-level README](https://wiki.jamtronix.com/about/index.md#provenance).
 
 ## Compared with the TR-707 and TR-909
 
 The 808 is the 4-bit, port-addressed, all-analogue end of the line: a 2 KB program inside the CPU, no address bus,
 one accent level per step, 24 tempo clocks per quarter note counted from an analogue oscillator, and no MIDI,
 tape or cartridge. The three programs are compared row by row in
-[compare-tr-707-808-909.md](../tr-707/compare-tr-707-808-909.md).
+[compare-tr-707-808-909.md](https://wiki.jamtronix.com/tr-707/compare-tr-707-808-909/index.md).

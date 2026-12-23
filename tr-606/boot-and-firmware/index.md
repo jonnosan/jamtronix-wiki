@@ -1,6 +1,6 @@
 # Roland TR-606: boot and firmware
 
-Read from the image; no unit. The image was run in a µCOM-43 model of the board (see the [README](README.md)).
+Read from the image; no unit. The image was run in a µCOM-43 model of the board (see the [README](https://wiki.jamtronix.com/tr-606/index.md)).
 
 ## Firmware images
 
@@ -10,12 +10,12 @@ external program memory and no way to change it short of replacing the chip (cod
 | ID | Item | Detail | Tag |
 |---|---|---|---|
 | V1 | Mask code | µPD650C-**128** is the only 606 build known; no document names a second | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr606.cpp)) |
-| V2 | Image | 2,048 bytes. MAME's 0.289 ROM set lists it as `d650c-128.ic4` (CRC32 `eee88f80`, SHA-1 `ae605ce2b95adc2e0bacde3cd7ed0f39ac88b981`), in [MAME's TR-606 driver](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr606.cpp). The copy read here matches those hashes; its SHA-256 is in [sources.md](sources.md) | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr606.cpp)); hashes computed |
-| V3 | Siblings | TR-808 = µPD650C-085 ([../tr-808/](../tr-808/)), TB-303 = µPD650C-133 (not read here). The three programs are compared in [../compare-upd650c-tr808-tr606-tb303.md](../compare-upd650c-tr808-tr606-tb303.md) | code (the 808 image); reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr606.cpp)) |
+| V2 | Image | 2,048 bytes. MAME's 0.289 ROM set lists it as `d650c-128.ic4` (CRC32 `eee88f80`, SHA-1 `ae605ce2b95adc2e0bacde3cd7ed0f39ac88b981`), in [MAME's TR-606 driver](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr606.cpp). The copy read here matches those hashes; its SHA-256 is in [sources.md](https://wiki.jamtronix.com/tr-606/sources/index.md) | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr606.cpp)); hashes computed |
+| V3 | Siblings | TR-808 = µPD650C-085 ([../tr-808/](https://wiki.jamtronix.com/tr-808/index.md)), TB-303 = µPD650C-133 (not read here). The three programs are compared in [../compare-upd650c-tr808-tr606-tb303.md](https://wiki.jamtronix.com/topics/compare-upd650c-tr808-tr606-tb303/index.md) | code (the 808 image); reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr606.cpp)) |
 
 The image has no header, checksum or version string; it is the µCOM-43 program from address `$000`. Beyond the
 2,000 bytes NEC rates the part for sits an unreached 49-byte tail (`$7CF`–`$7FF`) byte-identical to the TR-808
-image, see [midi-undocumented.md](midi-undocumented.md). Short `db` gaps (`$645`–`$655`, `$7B3`–`$7B9`, `$5FF`)
+image, see [midi-undocumented.md](https://wiki.jamtronix.com/tr-606/midi-undocumented/index.md). Short `db` gaps (`$645`–`$655`, `$7B3`–`$7B9`, `$5FF`)
 are not yet characterised (code).
 
 ## Boot sequence
@@ -38,7 +38,7 @@ From `$000` (code):
 driven, so no key held at power-on is seen; there is no RAM test and no diagnostic LED pattern (code). The 606's
 own service procedure is analogue (clock, interrupt and tempo trimming), not a firmware mode.
 
-The three hidden paths can't be reached from the panel and are all in [midi-undocumented.md](midi-undocumented.md):
+The three hidden paths can't be reached from the panel and are all in [midi-undocumented.md](https://wiki.jamtronix.com/tr-606/midi-undocumented/index.md):
 
 - the **factory RAM loader** (a fixture holding port B bit 0 high at reset; `$0F7` → `$0F9` `JMP $7C0`), which
   writes the pattern RAM one-way and then rejoins normal flow at `$133`. Port B bit 0 is wired to DIN SYNC pin 2;
@@ -47,7 +47,7 @@ The three hidden paths can't be reached from the panel and are all in [midi-undo
 
 ### Compared with the TR-808
 
-Roland's TR-808 program (µPD650C-085) was read beside this one ([../tr-808/](../tr-808/)). The two share the
+Roland's TR-808 program (µPD650C-085) was read beside this one ([../tr-808/](https://wiki.jamtronix.com/tr-808/index.md)). The two share the
 slot-dispatched panel/sync interrupt, the RAM strobe conventions, the same PB0 factory loader and the identical
 unreached tail. They differ in three ways visible at boot and run time:
 
@@ -74,6 +74,6 @@ uPD650C-socket replacement boards, for comparison only (none examined here):
 
 | ID | Question | What would settle it |
 |---|---|---|
-| Q1 | Is the `$7CF`–`$7FF` tail NEC's test code? | compare other µPD650C images (the TB-303's `d650c-133`) and the related µPD553 for the same bytes; see [../compare-upd650c-tr808-tr606-tb303.md](../compare-upd650c-tr808-tr606-tb303.md) |
+| Q1 | Is the `$7CF`–`$7FF` tail NEC's test code? | compare other µPD650C images (the TB-303's `d650c-133`) and the related µPD553 for the same bytes; see [../compare-upd650c-tr808-tr606-tb303.md](https://wiki.jamtronix.com/topics/compare-upd650c-tr808-tr606-tb303/index.md) |
 | Q2 | Was there ever a second 606 mask code? | a dump from a late unit |
 | Q3 | The levels and timing Roland's fixture used. Every line the loader uses is on the DIN SYNC socket (documented: schematic) | the fixture, or a Roland document |

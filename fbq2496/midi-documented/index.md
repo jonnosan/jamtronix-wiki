@@ -6,7 +6,7 @@ one.
 ## Sources
 
 The FBQ2496 user manual (English, July 2013 edition), chapter 7 and its controller table. Behringer publishes no
-SysEx document and no MIDI implementation chart for this unit. Details in [sources.md](sources.md).
+SysEx document and no MIDI implementation chart for this unit. Details in [sources.md](https://wiki.jamtronix.com/fbq2496/sources/index.md).
 
 ## Conventions
 

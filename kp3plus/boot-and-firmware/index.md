@@ -18,7 +18,7 @@ the wait-control register `0xFFFED2`), and clears on-chip RAM from `0xFFB000` to
 matches the part's 16 KB of RAM. [code]
 
 **The DSP program lives in this H8S flash and is streamed to the DSP over the host port at boot** — not from a
-separate flash or the SD card. The `0x71` MIDI service command (see [midi-undocumented.md](midi-undocumented.md))
+separate flash or the SD card. The `0x71` MIDI service command (see [midi-undocumented.md](https://wiki.jamtronix.com/kp3plus/midi-undocumented/index.md))
 exposes the same host-port load mechanism. [code; the host-port identity inferred]
 
 ## Buttons held at power-on
@@ -41,7 +41,7 @@ switch are left out. With no match the unit starts normally. [code]
 | P10 | PROGRAM MEMORY 2 | a program for the DSP that shows "thru"; ends only at power-off | code |
 | P11 | HOLD + SAMPLE BANK A + B | LED patterns | code |
 
-What each page shows, its keys and the list of tests are in [menu-map.md](menu-map.md). Korg's
+What each page shows, its keys and the list of tests are in [menu-map.md](https://wiki.jamtronix.com/kp3plus/menu-map/index.md). Korg's
 [KP3 service manual](https://www.manualslib.com/manual/1061558/Korg-Kp3.html?page=7) lists P1, P3, P4, P5 and P7 for the older KP3.
 
 ## Firmware update

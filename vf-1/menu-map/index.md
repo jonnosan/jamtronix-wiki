@@ -6,7 +6,7 @@ readmes; **nothing was watched on a unit and no firmware was read.** The map is 
 patch-edit row is mapped by kind of page (each Assign, category, name, algorithm display, effect pages, master),
 because the manual shows the split of every effect's parameters across screens only by example.
 
-The format is explained in [the template](../TEMPLATE/menu-map.md); `python3 menumap.py route vf-1 STATE` prints a
+The format is explained in [the template](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md); `python3 menumap.py route vf-1 STATE` prints a
 route.
 
 ## Panel
@@ -228,7 +228,7 @@ fields and on to the next page; EXIT returns to the icon row, UTILITY to Play mo
 | T23 | Match the output to an amp or a line input | `global.page-1` | OUTPUT SELECT | documented |
 | T24 | Back to factory settings | `reset.select` | ALL, UTILITY or PATCH, push, push | documented |
 | T25 | Read the system version | `version` | switch on holding the knob in | documented |
-| T26 | Update the system | `flash.update` | send the update files in order (see [boot-and-firmware.md](boot-and-firmware.md)) | documented |
+| T26 | Update the system | `flash.update` | send the update files in order (see [boot-and-firmware.md](https://wiki.jamtronix.com/vf-1/boot-and-firmware/index.md)) | documented |
 
 ## Take care
 

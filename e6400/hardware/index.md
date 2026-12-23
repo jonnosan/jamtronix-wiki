@@ -187,7 +187,7 @@ HDwrite erases the hard disk after two questions [code; documented]. While a tes
 one but not stop it [code; measured 12 Dec 2026 for the RAM test]. One full RAM cycle over 72 MB took over 10 minutes [measured 12 Dec 2026].
 The Serial Test checks a MIDI OUT to MIDI IN loop [measured 17 Dec 2026]; E-mu's service notes say its RS-232 part tests an
 interface used only in development [documented]: very probably the debug port the boot block's monitor expects
-([boot-and-firmware.md](boot-and-firmware.md)) [inferred]. Every key is in [menu-map.md](menu-map.md).
+([boot-and-firmware.md](https://wiki.jamtronix.com/e6400/boot-and-firmware/index.md)) [inferred]. Every key is in [menu-map.md](https://wiki.jamtronix.com/e6400/menu-map/index.md).
 
 ## Sources
 
@@ -198,4 +198,4 @@ interface used only in development [documented]: very probably the debug port th
 | Z3 | E-mu technical documents: service notes (boot ROM and flash requirements, diagnostics) | flash size, diagnostics |
 | Z4 | EOS 4.62 and boot v2.0a, read in Ghidra | every address |
 
-Details in [sources.md](sources.md).
+Details in [sources.md](https://wiki.jamtronix.com/e6400/sources/index.md).

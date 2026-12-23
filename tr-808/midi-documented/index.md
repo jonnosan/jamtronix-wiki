@@ -6,7 +6,7 @@ This file restates instead what Roland documents for the 808's external control:
 pedal jacks and the three trigger outputs, then where the program differs from those documents.
 
 Page references: **OM p.N** is a PDF page of the owner's manual scan, **SN p.N** a page of the service notes (both
-linked in [sources.md](sources.md)). "inferred (emulator run)" is explained in the [README](README.md).
+linked in [sources.md](https://wiki.jamtronix.com/tr-808/sources/index.md)). "inferred (emulator run)" is explained in the [README](https://wiki.jamtronix.com/tr-808/index.md).
 
 ## Sources
 
@@ -14,7 +14,7 @@ linked in [sources.md](sources.md)). "inferred (emulator run)" is explained in t
 - TR-808 Service Notes (Roland, first edition June 1981; scan with the 1983 and 1986 reprint marks): the DIN
   wiring on the main-board schematic, SN p.8; tempo and sync circuits, SN p.5; trigger-out specification, SN p.1.
 
-Facts are paraphrased, not quoted. Details in [sources.md](sources.md).
+Facts are paraphrased, not quoted. Details in [sources.md](https://wiki.jamtronix.com/tr-808/sources/index.md).
 
 ## Conventions
 

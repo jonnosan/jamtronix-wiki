@@ -1,7 +1,7 @@
 # Roland TR-909: file and filesystem formats
 
-The firmware image is in [boot-and-firmware.md](boot-and-firmware.md); how a bank travels over MIDI is in
-[midi-documented.md](midi-documented.md#sysex-the-bank-dump) and [midi-undocumented.md](midi-undocumented.md). This
+The firmware image is in [boot-and-firmware.md](https://wiki.jamtronix.com/tr-909/boot-and-firmware/index.md); how a bank travels over MIDI is in
+[midi-documented.md](https://wiki.jamtronix.com/tr-909/midi-documented/index.md#sysex-the-bank-dump) and [midi-undocumented.md](https://wiki.jamtronix.com/tr-909/midi-undocumented/index.md). This
 file is the data itself. Addresses are hexadecimal, for v4.0 unless marked v1.
 
 Everything below comes from the data-model read, which was given a second, adversarial read for this write-up; no
@@ -14,7 +14,7 @@ layout was checked against a real unit's memory.
 | S1 | battery SRAM, 8 KB (2 × AA) | two 4,096-byte banks: Bank I at `2000`, Bank II at `3000`, the same layout | the panel; the SysEx bank dump; tape | documented (SN p.8); code |
 | S2 | M-64C cartridge, 8 KB RAM, lithium cell, protect switch | two banks: cartridge Bank I at `6000`, Bank II at `7000`, each a byte-for-byte image of a RAM bank; **played in place** | the panel (SAVE/LOAD); the SysEx dump when playing from it | documented (SN p.13; M-16C/M-64C sheet); code |
 | S3 | cassette tape | one RAM bank per file | SAVE / VERIFY / LOAD | documented (OM p.19–23); code |
-| S4 | SysEx | one bank as 16 blocks | [midi-documented.md](midi-documented.md#sysex-the-bank-dump) | documented (SN p.16); code |
+| S4 | SysEx | one bank as 16 blocks | [midi-documented.md](https://wiki.jamtronix.com/tr-909/midi-documented/index.md#sysex-the-bank-dump) | documented (SN p.16); code |
 
 ## Formats
 
@@ -34,9 +34,9 @@ Offsets are within the bank; g = group 0–2, p = pattern 0–15, s = step 0–1
 | M5 | C00–F7F | **896 track measures, one byte each, sharing bytes with M4**: bits 7:4 pattern, bits 3:2 group, bits 1:0 the step's accent bits, which every track write and block move keeps. A stored group value of 3 is normalised to internal group 0 (`0DF9`: isolate the group field, and if it is 3 force it to 0) | `0DCF`–`0DDE`, `0DF9`, `0F25`, `0F00`–`0F09` | code |
 | M6 | F80 + 8p + 2g | pattern header, 2 bytes. Byte 0: bit 7 chained to the next pattern, bits 5:4 scale (0 16th, 1 32nd, 2 8th triplet, 3 16th triplet), bits 3:0 last step − 1. Byte 1: bits 6:4 flam f (key 9 + f), bits 2:0 shuffle s (key 1 + s). CLEAR writes `0F 40` | `006C`–`007C`, `09E8`–`0A07`, `0CF0`–`0CF5`, `0D15` | code |
 | M7 | F86 + 10t | track t's end: the 16-bit little-endian bank offset of its last measure (high nibble stored as 0) | `0DB9`–`0DCE`, `0DA4` | code |
-| M8 | F8E + 10t | track t's tempo memory (v, 1–254; see [hardware.md](hardware.md#sync), T2) | `04B4`–`04BB`, `03F7`–`0414` | code |
+| M8 | F8E + 10t | track t's tempo memory (v, 1–254; see [hardware.md](https://wiki.jamtronix.com/tr-909/hardware/index.md#sync), T2) | `04B4`–`04BB`, `03F7`–`0414` | code |
 | M9 | FE6/FE7, FF6/FF7, FEF | **Bank I only, global**: the current measure (absolute, e.g. 2C00); the second edit pointer; the interrupted-track-edit flag (5A / A5) | `101D`/`1026`, `05DC`, `10A1` | code |
-| M10 | FFE/FFF | cleared at every reset in both banks and on tape entry; never read for any decision (only copied wholesale by a bank LOAD, a SysEx block-F or a tape save). Why they are cleared: see [boot-and-firmware.md](boot-and-firmware.md#open-questions) Q3 | `02F2`–`02FB`, `1B84` | code |
+| M10 | FFE/FFF | cleared at every reset in both banks and on tape entry; never read for any decision (only copied wholesale by a bank LOAD, a SysEx block-F or a tape save). Why they are cleared: see [boot-and-firmware.md](https://wiki.jamtronix.com/tr-909/boot-and-firmware/index.md#open-questions) Q3 | `02F2`–`02FB`, `1B84` | code |
 | M11 | other spares | no fixed-address access found: F8F, F9F, …, FC6–FDF, FEE, and FE6–FF7 in Bank II | a search of the image's fixed-address accesses | code |
 
 - M7–M9 live in the two spare bytes of each 8-byte header record (F80 + 8p + 6/7) [code].
@@ -59,12 +59,12 @@ group's steps, 4–7 the second's, 8–B the third's, and C–F the accents, tra
 | ID | Fact | Tag |
 |---|---|---|
 | C1 | 8 KB of RAM: cartridge Bank I at `6000`, Bank II at `7000`, each a byte-identical bank image (`11A5`–`11AA`) | code; documented (SN p.13, M-64C sheet) |
-| C2 | present when AN1 reads below 40h (`034A`, `04CE`, `116A`); the service notes list AN1 as unused (see [hardware.md](hardware.md#ports-and-analog-inputs), P12) | code |
+| C2 | present when AN1 reads below 40h (`034A`, `04CE`, `116A`); the service notes list AN1 as unused (see [hardware.md](https://wiki.jamtronix.com/tr-909/hardware/index.md#ports-and-analog-inputs), P12) | code |
 | C3 | **play from cartridge**: ENTER in track mode with a cartridge present sets `FF33` bit 6, and everything is then read at `6000`/`7000`. Pulling the cartridge drops back to RAM (`04CE`–`04E3`). Entering it, or changing its track or bank, also clamps its track ends **in place** (`102F`), so out-of-range ends on the cartridge are rewritten unless it is protected. OM p.33 says tracks play from the cartridge | code; documented |
 | C4 | SAVE / LOAD: in track play with the cartridge **not** playing (ENTER LED off). Hold SHIFT for the whole sequence: COPY (step 11), SAVE (14) or LOAD (16), then BANK I (FWD) or BANK II (AVAILABLE MEAS) for the cartridge's bank, then ENTER, which does nothing until a bank is chosen. The RAM bank used is the current one (`0FD6` → `10A6` → `1140`, `115E`–`1185`). OM p.33 says to press ENTER first; SN p.7 and the code disagree with that | code; documented (OM p.33, SN p.7) |
 | C5 | **SAVE copies the RAM bank, then compares all 4,096 bytes; a mismatch shows 000 for 0.6 s. LOAD does not compare.** Both are refused with no cartridge, or while playing from it (`11AB`–`11D5`, `1140`–`1146`) | code |
 | C6 | SysEx dumps the cartridge when playing from it; tape never does; a SysEx load is refused while playing from it | code |
-| C7 | the test-cartridge boot hook needs a ROM cartridge, not an M-64C (see [boot-and-firmware.md](boot-and-firmware.md#test-cartridge-hook-as-a-boot-path)) | code; inferred |
+| C7 | the test-cartridge boot hook needs a ROM cartridge, not an M-64C (see [boot-and-firmware.md](https://wiki.jamtronix.com/tr-909/boot-and-firmware/index.md#test-cartridge-hook-as-a-boot-path)) | code; inferred |
 | C8 | the TR-707 takes the same M-64C (707 owner's manual), but its bank has a different layout, so a cartridge written by one model is not usable on the other | documented; inferred |
 | C9 | the factory `.syx` shipped with the [DDV 909 Librarian](https://sites.google.com/ddv.com/ddv-909-librarian) decodes to **exactly** the Bank I that v1.0's factory loader writes, except one byte: FE7, the runtime current-measure pointer. So the file is a Bank I dump from a v1-family unit after a factory reload. Two independent decodes agree byte for byte | inferred (computed: our decode of the file compared with a rebuild of v1.0's loader output) |
 

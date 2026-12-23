@@ -5,7 +5,7 @@ What Korg documents, restated in our own words. Nothing here was tried on a unit
 ## Sources
 
 Korg's **electribe MIDI Implementation, revision 1.00** (9 Jan 2015), the owner's manual and the Parameter Guide
-(details in [sources.md](sources.md)). The electribe sampler has its own MIDI Implementation; this page follows the
+(details in [sources.md](https://wiki.jamtronix.com/electribe-2/sources/index.md)). The electribe sampler has its own MIDI Implementation; this page follows the
 synth's.
 
 ## Conventions
@@ -61,4 +61,4 @@ A pattern is 16,384 bytes (18,725 on the wire); the globals 256 bytes (293 on th
 ## Where the unit differs from the documents
 
 Nothing measured by us. Stock firmware takes no NRPN or pitch bend (documented); others report that extended MIDI
-and NRPN come only with patched firmware ([Hacktribe](https://github.com/bangcorrupt/hacktribe)); see [midi-undocumented.md](midi-undocumented.md).
+and NRPN come only with patched firmware ([Hacktribe](https://github.com/bangcorrupt/hacktribe)); see [midi-undocumented.md](https://wiki.jamtronix.com/electribe-2/midi-undocumented/index.md).

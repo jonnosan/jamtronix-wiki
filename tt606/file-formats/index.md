@@ -2,7 +2,7 @@
 
 What a TT-606 backup contains, decoded from captures and confirmed on a unit. The backup/restore **transport** —
 the SysEx framing, the 6-bit packing, the connect/unlock/restore sequence and the commands — is in
-[midi-undocumented.md](midi-undocumented.md); below is the data those packets carry. The pattern bit map and the
+[midi-undocumented.md](https://wiki.jamtronix.com/tt606/midi-undocumented/index.md); below is the data those packets carry. The pattern bit map and the
 framing were first decoded by [rezosdrum-tools](https://github.com/baskooiker/rezosdrum-tools) (MIT) [reported].
 
 > **A backup carries the unit's serial number** in every packet, and a restore is checked against it. Never
@@ -12,7 +12,7 @@ framing were first decoded by [rezosdrum-tools](https://github.com/baskooiker/re
 
 | ID | Medium | Holds | Reached by | Tag |
 |---|---|---|---|---|
-| M1 | internal memory (type not yet mapped; [hardware.md](hardware.md)) | 64 patterns (4 pages × 16), each 1–64 steps with a fill; 9 tracks of up to 240 bars; kits and settings | the backup/restore SysEx protocol ([midi-undocumented.md](midi-undocumented.md)) | documented (what it holds); measured 22 Nov 2026 (the backup format) |
+| M1 | internal memory (type not yet mapped; [hardware.md](https://wiki.jamtronix.com/tt606/hardware/index.md)) | 64 patterns (4 pages × 16), each 1–64 steps with a fill; 9 tracks of up to 240 bars; kits and settings | the backup/restore SysEx protocol ([midi-undocumented.md](https://wiki.jamtronix.com/tt606/midi-undocumented/index.md)) | documented (what it holds); measured 22 Nov 2026 (the backup format) |
 
 There is no removable media and no filesystem exposed to the user: user data leaves the unit only as a
 serial-numbered SysEx backup, whose decoded structure is below.

@@ -20,7 +20,7 @@ images; "Since (guide)" means the oldest image read already had it, so the date 
 | X6 | **`50`** = set the AFX overlay bank over SysEx (the SysEx twin of NRPN 0:112) | v4.14 (diff) | code; measured 17 Dec 2026 |
 | X7 | v4.15 adds an **eight-command overlay-editor block `51`–`58`**, including **read-back** commands (`54` reads a 16-byte config slot, `58` reads the MIDI channel) | v4.15 (diff) | code; measured 17 Dec 2026 (`54`, `58`) |
 | X8 | The BS2 **answers a Universal Device Identity Inquiry** (undocumented) | ≤pre-AFX | code; measured 17 Dec 2026 |
-| X9 | The AFX overlay commands `49`–`4F` were **added in v4.14** (absent in the pre-AFX image); their 106-byte body decodes to an 81-byte slot ([file-formats.md](file-formats.md)) | v4.14 (diff) | code |
+| X9 | The AFX overlay commands `49`–`4F` were **added in v4.14** (absent in the pre-AFX image); their 106-byte body decodes to an 81-byte slot ([file-formats.md](https://wiki.jamtronix.com/bass-station-2/file-formats/index.md)) | v4.14 (diff) | code |
 | X10 | **No remote front panel**: nothing reads the 7-segment display or injects a panel key over MIDI | all | code |
 | X11 | **Ten NRPNs not in the guide change the patch**: 0:81, 83, 85, 88, 92, 94, 95, 102, 103, 104 (T8) | not dated | measured 17 Dec 2026 |
 
@@ -35,7 +35,7 @@ switches on byte[5]. The set is byte-identical across the pre-AFX and all AFX bu
 |---|---|---|---|
 | C1 | `0x33` `'3'` | the documented patch/config/overlay command set (byte[6] = proto 0, byte[7] = command) | code |
 | C2 | `0x70` `'p'` | version query → a `0x70` reply, 19 bytes: bootloader version word, then application version word (five nibbles each; build 675 = `00 00 06 07 05`), then `0C 01`. A unit on build 696 answered `F0 00 20 29 00 70 00 00 05 01 08 00 00 06 09 06 0C 01 F7`, the same twice: bootloader word `0x518`, application `0x696` | code; measured 17 Dec 2026 |
-| C3 | `0x71` `'q'` | **reboot into the bootloader** (see X2 and [boot-and-firmware.md](boot-and-firmware.md)); gated on length ≥ 9, byte[6] = 0, byte[7] = `0x33` | code |
+| C3 | `0x71` `'q'` | **reboot into the bootloader** (see X2 and [boot-and-firmware.md](https://wiki.jamtronix.com/bass-station-2/boot-and-firmware/index.md)); gated on length ≥ 9, byte[6] = 0, byte[7] = `0x33` | code |
 | C4 | `0x74` `'t'` | **analogue calibration.** Length 7 = read (31-byte reply, 24 of the 32 calibration bytes); 9 = set one calibration byte (`nn` 0–31, `vv`), effective at once; 264 = load one of two 128-value tables that turn key speed into velocity (RAM only). **Not tuning. Do not send the 9- or 264-byte form** | code |
 | C5 | `0x75` `'u'` | **writes the 32-byte analogue calibration from RAM to flash**, replacing what the factory stored. No arguments, no check. **Do not send** | code |
 
@@ -43,7 +43,7 @@ Any other byte[5] value is dropped.
 
 ### Undocumented class-`0x33` commands (byte[7])
 
-Alongside the documented commands ([midi-documented.md](midi-documented.md)), these are present but undocumented
+Alongside the documented commands ([midi-documented.md](https://wiki.jamtronix.com/bass-station-2/midi-documented/index.md)), these are present but undocumented
 [code]:
 
 | ID | cmd | behaviour | since |
@@ -80,15 +80,15 @@ One unit, build 696 (v4.15), over USB, 17 Dec 2026. Each change was judged by re
 | T5 | `58` | `02` in every bank. The unit was set to MIDI channel 2, which fits the code's reading (the channel); no other channel was tried | measured 17 Dec 2026; inferred (that it is the channel) |
 | T6 | `46 01`, then `46 00` | no MIDI sent within 1 s, and no CC or NRPN sent afterwards | measured 17 Dec 2026 |
 | T7 | `41 00`–`7F` | all 128 patches returned, as 154-byte dumps | measured 17 Dec 2026 |
-| T8 | every CC 0–119 (except 6, 38 and 96–101) and NRPN 0:0–127, at values 0, 1, 64 and 127 | **78 CCs and 41 NRPNs change the patch dump.** Ten of those NRPNs are not in the guide's list: **0:81, 83, 85, 88, 92, 94, 95, 102, 103, 104**. What each does to the sound was not judged; 0:81 and 0:85 are the sub-oscillator settings the code has behind FUNCTION with the oscillator buttons ([menu-map.md](menu-map.md), Q4) | measured 17 Dec 2026; code (0:81, 0:85) |
+| T8 | every CC 0–119 (except 6, 38 and 96–101) and NRPN 0:0–127, at values 0, 1, 64 and 127 | **78 CCs and 41 NRPNs change the patch dump.** Ten of those NRPNs are not in the guide's list: **0:81, 83, 85, 88, 92, 94, 95, 102, 103, 104**. What each does to the sound was not judged; 0:81 and 0:85 are the sub-oscillator settings the code has behind FUNCTION with the oscillator buttons ([menu-map.md](https://wiki.jamtronix.com/bass-station-2/menu-map/index.md), Q4) | measured 17 Dec 2026; code (0:81, 0:85) |
 | T9 | NRPN MSB 1–7, every number, values 1 and 127 | no change to the patch dump | measured 17 Dec 2026 |
 
-The overlay commands' measured behaviour (move and clear, unsaved edits) is in [midi-documented.md](midi-documented.md), W5–W7.
+The overlay commands' measured behaviour (move and clear, unsaved edits) is in [midi-documented.md](https://wiki.jamtronix.com/bass-station-2/midi-documented/index.md), W5–W7.
 
 ## How it was found
 
 Four firmware images were decoded from their SysEx-stream distribution files and placed as ARM Cortex-M3 images
-at `0x08003020` ([boot-and-firmware.md](boot-and-firmware.md)), then disassembled and decompiled. The receive
+at `0x08003020` ([boot-and-firmware.md](https://wiki.jamtronix.com/bass-station-2/boot-and-firmware/index.md)), then disassembled and decompiled. The receive
 path was followed from the generic MIDI byte parser (which buffers `F0`…`F7` and hands each complete frame to a
 callback) to the SysEx dispatcher, and the class/command switches read off directly.
 
@@ -105,5 +105,5 @@ where Novation's own guides name a version (greeting, microtuning, the v2.5 NRPN
 | Q3 | What globals bytes 2 (NRPN 64:7, 0–12) and 4 (NRPN 64:20) do; the `44` reply in D2 is not decoded |
 | Q6 | Whether sending `71` actually drops a unit into the loader (risky — recovery is the loader itself) |
 | Q7 | What entry 0 of the `54` table means (T4), and whether `54` and `58` read live state or the last value written |
-| Q8 | Why a moved overlay's source and a cleared slot still read as used ([midi-documented.md](midi-documented.md), W5) |
+| Q8 | Why a moved overlay's source and a cleared slot still read as used ([midi-documented.md](https://wiki.jamtronix.com/bass-station-2/midi-documented/index.md), W5) |
 | Q9 | What the ten NRPNs not in the guide (T8) do to the sound |

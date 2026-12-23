@@ -5,7 +5,7 @@ What Elektron's manual documents, restated in our own words. Nothing here was tr
 ## Sources
 
 The Octatrack DPS-1 user manual for OS 1.40A, chiefly the MIDI menus, the note mapping and the controller appendix
-(details in [sources.md](sources.md)). The manual has no MKII-specific content.
+(details in [sources.md](https://wiki.jamtronix.com/octatrack/sources/index.md)). The manual has no MKII-specific content.
 
 ## Conventions
 
@@ -74,7 +74,7 @@ aftertouch, the track's CC slots), unless CC DIRECT CONNECT passes CCs straight 
 
 | ID | Message | Function | Tag |
 |---|---|---|---|
-| X1 | OS transfer | received in the startup menu's MIDI UPGRADE; sent by SEND UPGRADE ([boot-and-firmware.md](boot-and-firmware.md)) | documented |
+| X1 | OS transfer | received in the startup menu's MIDI UPGRADE; sent by SEND UPGRADE ([boot-and-firmware.md](https://wiki.jamtronix.com/octatrack/boot-and-firmware/index.md)) | documented |
 
 No other SysEx, and no pattern, project or sample dump over MIDI, is documented.
 

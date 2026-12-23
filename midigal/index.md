@@ -11,17 +11,20 @@ MIDIpal firmware, or one of MidiSizer's own (MidiArp, MidiSeq, MidiDisp and othe
 | I3 | Firmware studied | **none read.** Everything here comes from the designer's pages and the MIDIpal manual and source |
 | I4 | Units examined | none for this write-up: nothing was sent to a unit |
 | I5 | Findings as of | 20 Dec 2026 |
+| I6 | Study level | documents only |
+| I7 | Released | not found |
+| I8 | Latest official firmware | one version per application: MidiArp 1.14 (April 2026), MidiSeq 1.16 (December 2025) (documented: [midisizer.com](https://midisizer.com/)) |
 
 ## Status
 
 | ID | Part | Status | File |
 |---|---|---|---|
-| S1 | Documented MIDI | the MIDIpal firmware's SysEx and clock handling, and MidiSizer's notes on its own firmwares, restated | [midi-documented.md](midi-documented.md) |
-| S2 | Undocumented MIDI | not yet studied; MidiSizer's own firmwares are closed and their SysEx (other than the update) is not described | [midi-undocumented.md](midi-undocumented.md) |
-| S3 | Hardware and memory map | the chips and fuses, from the designer; the schematic is published | [hardware.md](hardware.md) |
-| S4 | Boot and firmware update | update over MIDI with two boot loaders; firmware files published | [boot-and-firmware.md](boot-and-firmware.md) |
-| S5 | File and filesystem formats | MIDIpal settings in EEPROM, readable and writable by SysEx; MidiSizer's formats not described | [file-formats.md](file-formats.md) |
-| S6 | Menu map | the MIDIpal firmware's app list and in-app navigation, from its manual; MidiSizer's firmwares only in outline | [menu-map.md](menu-map.md) |
+| S1 | Documented MIDI | the MIDIpal firmware's SysEx and clock handling, and MidiSizer's notes on its own firmwares, restated | [midi-documented.md](https://wiki.jamtronix.com/midigal/midi-documented/index.md) |
+| S2 | Undocumented MIDI | not yet studied; MidiSizer's own firmwares are closed and their SysEx (other than the update) is not described | [midi-undocumented.md](https://wiki.jamtronix.com/midigal/midi-undocumented/index.md) |
+| S3 | Hardware and memory map | the chips and fuses, from the designer; the schematic is published | [hardware.md](https://wiki.jamtronix.com/midigal/hardware/index.md) |
+| S4 | Boot and firmware update | update over MIDI with two boot loaders; firmware files published | [boot-and-firmware.md](https://wiki.jamtronix.com/midigal/boot-and-firmware/index.md) |
+| S5 | File and filesystem formats | MIDIpal settings in EEPROM, readable and writable by SysEx; MidiSizer's formats not described | [file-formats.md](https://wiki.jamtronix.com/midigal/file-formats/index.md) |
+| S6 | Menu map | the MIDIpal firmware's app list and in-app navigation, from its manual; MidiSizer's firmwares only in outline | [menu-map.md](https://wiki.jamtronix.com/midigal/menu-map/index.md) |
 
 ## Main findings
 
@@ -36,4 +39,4 @@ MIDIpal firmware, or one of MidiSizer's own (MidiArp, MidiSeq, MidiDisp and othe
 
 ## Sources
 
-[sources.md](sources.md). Provenance tags are explained in the [top-level README](../README.md#provenance).
+[sources.md](https://wiki.jamtronix.com/midigal/sources/index.md). Provenance tags are explained in the [top-level README](https://wiki.jamtronix.com/about/index.md#provenance).

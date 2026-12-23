@@ -7,7 +7,7 @@ are the volca bass, states starting `beats.` the volca beats.
 For bass 1.02 and beats 1.04, from the owner's manuals, the bass service manual and the firmware. No unit was examined.
 Every mode the key handlers know is here; the beats' factory test is one closed box, because its program is in no
 update file. "Code" for the display text means the text the firmware writes, not a photograph of it. Sound knobs don't
-change the state and are left out. The format is explained in [the template](../TEMPLATE/menu-map.md).
+change the state and are left out. The format is explained in [the template](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md).
 
 ## What the two share
 
@@ -38,15 +38,15 @@ the unit starts normally.
 | K2 | FUNC | global settings | documented; code |
 | K3 | MEMORY | MIDI channel | documented; code |
 | K4 | FUNC+MEMORY | offers to restore the factory sequences | documented; code |
-| K5 | FUNC+PLAY | firmware update, only to a **newer** version | documented (the keys); code (an equal version is refused) |
-| K6 | MEMORY+PLAY | firmware update **without the version check** | code |
+| K5 | FUNC+PLAY | firmware update, only to a **newer** version; erases the memories while it runs (H8) | documented (the keys); code (an equal version is refused) |
+| K6 | MEMORY+PLAY | firmware update **without the version check**; erases the memories while it runs (H8) | code |
 | K7 | FUNC+REC | reprograms the touch-panel controller if the stored image is newer than what it runs | code |
 | K8 | MEMORY+REC | reprograms the touch-panel controller **always**. The unit also does this by itself if the panel doesn't answer at power-on | code |
 | K9 | PLAY+REC and one of five other keys | factory test: VCO1, VCO2, VCO3, FUNC or MEMORY on the bass; PART <, PART >, MUTE, FUNC or MEMORY on the beats | documented (PLAY+REC+VCO2 on the bass); code (all ten) |
 
 ## Panel
 
-Notes and the sound knobs can be worked over MIDI; see [midi-documented.md](midi-documented.md). No button can in normal running.
+Notes and the sound knobs can be worked over MIDI; see [midi-documented.md](https://wiki.jamtronix.com/volca/midi-documented/index.md). No button can in normal running.
 
 ### Both
 
@@ -207,7 +207,7 @@ code for the display text, which differs from the manual's only in dots and capi
 ### Which inspections the bass test runs
 
 The third key picks the list (code; the second row is also the service manual's order). In `bass.test.choose` the key
-is pressed after `tESt` appears. What each number tests is in [boot-and-firmware.md](boot-and-firmware.md).
+is pressed after `tESt` appears. What each number tests is in [boot-and-firmware.md](https://wiki.jamtronix.com/volca/boot-and-firmware/index.md).
 
 | ID | Held with PLAY and REC | Pressed in `bass.test.choose` | Inspections |
 |---|---|---|---|
@@ -383,7 +383,7 @@ MIDI IN. Nothing comes back, so a person has to read the display. [code; untried
 |---|---|---|
 | N1 | The modes can't be read back. Start from a power-on, or have someone press FUNC once: that ends every mode that stays on except step mode, which needs STEP MODE if that button is lit | code |
 | N2 | Start `FA`, Stop `FC`, Continue `FB` and Song Position work the transport if MIDI Clock Src is Auto (G6). The steps then follow the incoming clock, so send `F8` too. On the beats Start and Continue also end step recording | documented; inferred (the last part) |
-| N3 | A memory can't be *selected* by MIDI, but a sequence can be sent: one SysEx writes the sequence being edited (and stops the unit), another writes a memory. See [midi-undocumented.md](midi-undocumented.md) | code |
+| N3 | A memory can't be *selected* by MIDI, but a sequence can be sent: one SysEx writes the sequence being edited (and stops the unit), another writes a memory. See [midi-undocumented.md](https://wiki.jamtronix.com/volca/midi-undocumented/index.md) | code |
 | N4 | In the bass test: `F0 42 22 22 03 nn F7`, nn 00 next step, 01 previous step, 02 next inspection, 03 previous inspection. In standby 00 starts the inspection. There is no message for going to standby | code |
 | N5 | `F0 42 22 22 03 00 F7` at `bass.test.choose` picks the touch-sensor list (L7), which no key does | code |
 | N6 | `F0 42 22 22 03 11 05 xx F7` goes to step xx of inspection 5, and only works while that one is running | code |

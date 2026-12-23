@@ -1,7 +1,7 @@
 # Novation Drum Station: file and filesystem formats
 
-What user data the device stores. The firmware is in [boot-and-firmware.md](boot-and-firmware.md); the SysEx dump
-is in [midi-documented.md](midi-documented.md) and [midi-undocumented.md](midi-undocumented.md).
+What user data the device stores. The firmware is in [boot-and-firmware.md](https://wiki.jamtronix.com/drum-station/boot-and-firmware/index.md); the SysEx dump
+is in [midi-documented.md](https://wiki.jamtronix.com/drum-station/midi-documented/index.md) and [midi-undocumented.md](https://wiki.jamtronix.com/drum-station/midi-undocumented/index.md).
 
 ## Storage
 

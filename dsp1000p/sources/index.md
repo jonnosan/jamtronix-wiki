@@ -24,7 +24,7 @@ repo.
 | T2 | A short Python filter | swapping data bits 3 and 4 back (the board's scramble) |
 | T3 | Ghidra 12.2 with its built-in 8051 processor | decompiling the 32 KB image |
 | T4 | [MAME's TMS57002 core](https://github.com/mamedev/mame/tree/master/src/devices/cpu/tms57002) (its instruction list and host interface), with a short Python disassembler built on its instruction table | identifying the DSP and reading its programs |
-| T5 | [SDCC](https://sdcc.sourceforge.net/)'s `sdas8051` assembler and `sdld` linker | building [firmware 2.0](firmware-2.0.md) |
+| T5 | [SDCC](https://sdcc.sourceforge.net/)'s `sdas8051` assembler and `sdld` linker | building [firmware 2.0](https://wiki.jamtronix.com/dsp1000p/firmware-2.0/index.md) |
 | T6 | A Python emulator of the board (8051 core, the DSP's host port, the EEPROM, display, keys and UART) | testing 2.0 off line before burning: every DSP program load compared word for word with stock |
 | T7 | An EPROM programmer, a MIDI interface and a 48 kHz audio interface | burning 2.0, and the on-unit tests (19 Dec 2026) |
 | T8 | [jonnosan/jtx-remote](https://github.com/jonnosan/jtx-remote) | the host side of 2.0's monitor, and the patcher |

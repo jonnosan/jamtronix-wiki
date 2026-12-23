@@ -2,7 +2,7 @@
 
 From the firmware (the version 1.01 program EPROM) and the board photos in the dump. There is no schematic; chip
 roles come from how the firmware drives them and from the photos. The DSP2024P shares its design with the
-single-engine [DSP1000P](../dsp1000p/hardware.md); differences are noted.
+[DSP1000P](https://wiki.jamtronix.com/dsp1000p/hardware/index.md); differences are noted.
 
 ## Specifications
 
@@ -24,7 +24,7 @@ menu labels (`CHAN`, `OMNI`, `MONO`, `EXTN`, …) are stored as plain 4-byte str
 ## The data-line scramble
 
 The EPROM's **data lines D3 and D4 are crossed** between the chip and the CPU, exactly as on the
-[DSP1000P](../dsp1000p/hardware.md): every byte read straight off the chip has bits 3 and 4 exchanged, and
+[DSP1000P](https://wiki.jamtronix.com/dsp1000p/hardware/index.md): every byte read straight off the chip has bits 3 and 4 exchanged, and
 swapping them back gives plain 8051 code. Before the swap was known the image disassembled to only ~19 functions;
 after it, bank 0 gives 258. The address lines are not crossed. This is a board-level wiring choice shared across
 the Virtualizer family [code].
@@ -62,4 +62,4 @@ the DSP1000P [code].
 ## Sources
 
 No schematic or service manual. The MCU facts are from the firmware; the chip identities are from the board
-photos in the community dump (details in [sources.md](sources.md)).
+photos in the community dump (details in [sources.md](https://wiki.jamtronix.com/dsp2024p/sources/index.md)).

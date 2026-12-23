@@ -11,10 +11,10 @@ Every page is generated from the GitHub repository
 **[jonnosan/jtx-undocumented-midi-details](https://github.com/jonnosan/jtx-undocumented-midi-details)**, where the
 findings are kept as Markdown, one folder per device. Nothing is edited on the site itself: a change merged in the
 repository appears here at the next build. To add a device, a finding or a correction, send a pull request or open an
-issue there ([Contributing](/contributing/)).
+issue there ([Contributing](https://wiki.jamtronix.com/contributing/)).
 
 Each device page is also served as Markdown (`/<device>/index.md`), with a JSON device index at
-[/data/devices.json](/data/devices.json) and a summary for AI agents at [/llms.txt](/llms.txt).
+[/data/devices.json](https://wiki.jamtronix.com/data/devices.json) and a summary for AI agents at [/llms.txt](https://wiki.jamtronix.com/llms.txt).
 
 ## Provenance
 
@@ -43,7 +43,7 @@ about *what* a handler does and less reliable about *what it is for*.
 The research is done in Jonno's home studio: firmware read in Ghidra, findings tried on the studio's own units over
 MIDI. The reverse engineering and the writing are done by Claude (Anthropic's AI model) working in Claude Code
 sessions, directed by Jonno. Treat untagged or "inferred" claims accordingly. Corrections and additions are welcome, as issues or pull requests:
-see [CONTRIBUTING.md](CONTRIBUTING.md).
+see [CONTRIBUTING.md](https://wiki.jamtronix.com/contributing/index.md).
 
 ## Contributors
 
@@ -57,4 +57,4 @@ each device's `sources.md` too.
 
 ## License
 
-[CC0 1.0](LICENSE): no rights reserved. Use any of it for anything.
+[CC0 1.0](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/LICENSE): no rights reserved. Use any of it for anything.

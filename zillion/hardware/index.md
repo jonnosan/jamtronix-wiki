@@ -23,4 +23,4 @@ Not known: no firmware has been read and no schematic is published.
 
 ## Sources
 
-The owner's manual and the chip installation instructions (details in [sources.md](sources.md)). No schematic.
+The owner's manual and the chip installation instructions (details in [sources.md](https://wiki.jamtronix.com/zillion/sources/index.md)). No schematic.

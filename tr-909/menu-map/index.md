@@ -8,7 +8,7 @@ Covers the stock unit, from the owner's manual, the service notes and the key ha
 the keys the same way, apart from START in MIDI sync (H11) and the factory reload (M3). **No unit was examined**: what
 the LEDs show is read from the code, and most of it was also checked by running the two program images off line in a
 simple model of the CPU board [tagged code, like the reading]. All modes are covered. The sound knobs, TOTAL ACCENT and
-VOLUME don't change the state and are left out. The format is explained in [the template](../TEMPLATE/menu-map.md).
+VOLUME don't change the state and are left out. The format is explained in [the template](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md).
 
 ## Panel
 
@@ -275,7 +275,7 @@ Patterns and tracks are changed in battery-backed memory **as you make the edit*
 ## Remote navigation
 
 **Partly: the transport and Track Play, nothing else.** No message presses a button or reads the display or the LEDs
-[code; see [midi-undocumented.md](midi-undocumented.md#standing-goals)].
+[code; see [midi-undocumented.md](https://wiki.jamtronix.com/tr-909/midi-undocumented/index.md#standing-goals)].
 
 - **Getting home:** send `FC` to stop, then `F3 00` to `F3 07`. From any stopped mode this goes to Track Play, bank and
   track included; while running it is ignored [documented; code]. With SHIFT held it goes to Track Write instead [code].

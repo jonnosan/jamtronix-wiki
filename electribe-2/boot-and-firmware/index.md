@@ -4,7 +4,7 @@
 
 | ID | Point | Tag |
 |---|---|---|
-| B1 | Official releases: **electribe System Updater 1.19** (synth) and **electribe sampler 2.02**, both 21 Jul 2016, installed from the SD card; units on 1.18 / sampler 1.15 or older go through the intermediate version first | documented ([synth](https://www.korg.com/us/support/download/software/0/367/3218/), [sampler](https://www.korg.com/us/support/download/software/0/368/2579/)) |
+| B1 | Official releases: **2.02** for both the electribe (synth) and the electribe sampler, 21 Jul 2016, installed from the SD card; a synth on 1.18 or older goes through 1.19 first, a sampler on 1.15 or older through its own intermediate version | documented ([synth](https://www.korg.com/us/support/download/software/0/367/2578/), [synth 1.19](https://www.korg.com/us/support/download/software/0/367/3218/), [sampler](https://www.korg.com/us/support/download/software/0/368/2579/)) |
 | B2 | `SYSTEM.VSB` = a 0x100-byte header + a 0x200000-byte application image; `BOOT.VSB` holds the AIS boot loader | reported ([Hacktribe Debrick](https://github.com/bangcorrupt/hacktribe/wiki/Debrick)) |
 | B3 | The image is **not encrypted**: Hacktribe is a bsdiff patch over the raw file, checked by SHA-256 | reported ([Hacktribe how-to](https://github.com/bangcorrupt/hacktribe/wiki/how-to)) |
 | B4 | The header selects the model; changing it lets the sampler's firmware run on the synth | reported ([bangcorrupt/e2-scripts](https://github.com/bangcorrupt/e2-scripts)) |
@@ -15,7 +15,7 @@
 |---|---|---|
 | K1 | No power-on key combination is documented by Korg; don't touch the panel while it starts | documented |
 | K2 | With BLECH installed, **EXIT held at power-on** boots without the patches | reported ([KuhlerBuhler/kuhlers-gelumpe](https://github.com/KuhlerBuhler/kuhlers-gelumpe)) |
-| K3 | Others have dual-boot `SYSTEM.VSB` and a USB-boot protocol, mostly tried in simulation | reported ([sk0ll0-dot/Digitribe-Electribe-2-REBORN](https://github.com/sk0ll0-dot/Digitribe-Electribe-2-REBORN)) |
+| K3 | Others have dual-boot `SYSTEM.VSB` and a USB-boot protocol, mostly tried in simulation | reported ([sk0ll0-dot/Digitribe](https://github.com/sk0ll0-dot/Digitribe)) |
 
 ## Firmware update
 

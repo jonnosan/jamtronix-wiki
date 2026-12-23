@@ -12,7 +12,7 @@ here has been tried on a unit.
 | D1 | [VF-1 MIDI Implementation](https://static.roland.com/assets/media/pdf/VF-1_MI.pdf), version 1.10, 17 Apr 2000 (56 pp) | everything SysEx: the address map, every parameter table, the lookup tables, the usage rules |
 | D2 | [VF-1 Owner's Manual](https://static.roland.com/assets/media/pdf/VF-1_OM.pdf) (its MIDI implementation chart is version 1.00, 31 Aug 1999), with the Speaker Modeling leaflet bound at the back | channel, omni, device ID, the PC map, bulk dump and load, the chart, the FC-200 defaults |
 
-Details in [sources.md](sources.md).
+Details in [sources.md](https://wiki.jamtronix.com/vf-1/sources/index.md).
 
 ## Conventions
 
@@ -39,7 +39,7 @@ Details in [sources.md](sources.md).
 
 | ID | Message | Function | Source | Tag |
 |---|---|---|---|---|
-| M1 | Program change `Cn pp` | selects a patch through the **PC MAP**: 128 entries, each a bank (PA, PB, UA, UB) and a patch 1–101. The factory map sends program 1–100 to UA1–UA100 and 101–128 to UB1–UB28. Works only in Play mode (see [menu-map.md](menu-map.md)) | D1, D2 | documented |
+| M1 | Program change `Cn pp` | selects a patch through the **PC MAP**: 128 entries, each a bank (PA, PB, UA, UB) and a patch 1–101. The factory map sends program 1–100 to UA1–UA100 and 101–128 to UB1–UB28. Works only in Play mode (see [menu-map.md](https://wiki.jamtronix.com/vf-1/menu-map/index.md)) | D1, D2 | documented |
 | M2 | Bank select CC 0 | value `00` or `01`: use the PC MAP; `02` Preset A; `03` Preset B; `04` User A; User B is printed as `03` too (see W1); any other value: the PC MAP | D1 | documented; inferred (W1) |
 | M3 | CC 32 | received and ignored | D1 | documented |
 | M4 | CC 1–31 and 64–95 | **no fixed meaning.** They exist only as sources for a patch's four Assigns (M7) | D1, D2 | documented |
@@ -53,7 +53,7 @@ Each patch has four Assigns (layout in P5–P11 below). The source decides which
 | ID | Item | Value | Tag |
 |---|---|---|---|
 | M7 | SOURCE TYPE | `00` the expression pedal jack, `01` CONTROL 1, `02` CONTROL 2, `03`–`21` MIDI CC 1–31, `22`–`41` MIDI CC 64–95 | documented |
-| M8 | SOURCE MODE | `00` NORMAL, `01` TOGGLE. From 1.12 the panel offers a third mode, NRM(TAP), a tap tempo; its value is not documented (see [midi-undocumented.md](midi-undocumented.md)) | documented; reported ([owners' group thread 519](https://synth-diy.org/yg-archives2/group/BOSSVF1/thread/519/)) |
+| M8 | SOURCE MODE | `00` NORMAL, `01` TOGGLE. From 1.12 the panel offers a third mode, NRM(TAP), a tap tempo; its value is not documented (see [midi-undocumented.md](https://wiki.jamtronix.com/vf-1/midi-undocumented/index.md)) | documented; reported ([owners' group thread 519](https://synth-diy.org/yg-archives2/group/BOSSVF1/thread/519/)) |
 | M9 | SOURCE MIN, MAX | the controller range used, 0–126 and 1–127 | documented |
 | M10 | TARGET TYPE | per algorithm (table A below, last column). In every algorithm `00` is Tuner On/Off, `01` Effects On/Off, `02` Master Level, `03` Foot Level; `04` is Master BPM where the algorithm has tempo-synced parameters; the effect parameters follow | documented |
 | M11 | TARGET MIN, MAX | in the target's own range | documented |
@@ -73,7 +73,7 @@ already set in the patch [inferred].
 | B5 | `20 00 00` | INDIVIDUAL TEMPORARY AREA, **write only**; its layout is not given (presumably the offsets of B4) | individual | documented; inferred (layout) |
 | B6 | `60 00 00` | SOUND CHANGE REQUEST (SCR): one byte, data `00` | individual | documented |
 | B7 | `70 00 00` | PATCH WRITE REQUEST (PWR): one byte, data `00` | bulk | documented |
-| B8 | Patch stride | `00 04 00` (512 nibble addresses) per user patch: patch n of a bank (n from 0) at the bank base + n × `00 04 00` in 7-bit arithmetic | inferred (from B1, B2) |
+| B8 | Patch stride | `00 04 00` (512 nibble addresses) per user patch: patch n of a bank (n from 0) at the bank base + n × `00 04 00` in 7-bit arithmetic | — | inferred (from B1, B2) |
 
 ### Usage rules
 
@@ -183,7 +183,7 @@ The spans are our summary of the MI's per-algorithm tables (the first offset of 
 
 A span written `01 74`–`7B` keeps the first byte; one written `01 7C`–`02 2B` crosses into the next. The highest
 documented offset of any algorithm is `02 73` (MULTI TAP DELAY); a patch in a dump runs to `03 03` (see
-[file-formats.md](file-formats.md)).
+[file-formats.md](https://wiki.jamtronix.com/vf-1/file-formats/index.md)).
 
 ### Lookup tables
 
@@ -206,7 +206,7 @@ The MI ends with 38 lookup tables. Their contents are value lists; the ones a pr
 |---|---|---|---|
 | K1 | Send | UTILITY, choose MIDI, ENTER, PARAMETER to MIDI BULK DUMP, turn to the type, ENTER. Types: **ALL** (utility and every user patch), **UTILITY**, **PATCH** (all user patches), **TEMP** (the edit buffer). The panel is ignored while it sends | documented |
 | K2 | Receive | the same way to MIDI BULK LOAD, then send the data. The panel is ignored while it receives. Only SysEx with the unit's device ID is taken, so a dump goes back to a unit with the same DEV. ID it was made with | documented |
-| K3 | What a dump holds | DT1 messages to the addresses of B1–B7, with the SCR and PWR triggers; the sizes differ by version (see [file-formats.md](file-formats.md)) | documented; reported |
+| K3 | What a dump holds | DT1 messages to the addresses of B1–B7, with the SCR and PWR triggers; the sizes differ by version (see [file-formats.md](https://wiki.jamtronix.com/vf-1/file-formats/index.md)) | documented; reported |
 | K4 | Copy to another VF-1 | OUT to IN, both on the same DEV. ID | documented |
 
 ## Where the unit differs from the documents

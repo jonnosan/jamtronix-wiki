@@ -85,7 +85,7 @@ WIDTH 0–30 = 0.0 to 3.0). The DYN ratio steps, from the firmware's own label t
 
 ## How it was found
 
-The 2.5 update file was unpacked (see [boot-and-firmware.md](boot-and-firmware.md)) and its Blackfin application
+The 2.5 update file was unpacked (see [boot-and-firmware.md](https://wiki.jamtronix.com/deq2496/boot-and-firmware/index.md)) and its Blackfin application
 decompiled whole in Ghidra with a community Blackfin module ([sualk/ghidra-blackfin](https://github.com/sualk/ghidra-blackfin)). The SysEx dispatcher, the outgoing-message header,
 the five stream senders and the setters that set their flags were read; every finding above was then tried on a
 V2 unit running 2.5 over DIN MIDI: one write at a time, each read back through the edit buffer and restored, with

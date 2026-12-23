@@ -2,8 +2,8 @@
 
 What the opsix stores for the user, read from Korg's OS 3.1.2 update file and the code in it; **nothing here has
 been tried on a unit**. The OS image format and the update path are in
-[boot-and-firmware.md](boot-and-firmware.md); the network API that moves files and sounds over USB is in
-[midi-undocumented.md](midi-undocumented.md). Below is the stored data itself.
+[boot-and-firmware.md](https://wiki.jamtronix.com/opsix/boot-and-firmware/index.md); the network API that moves files and sounds over USB is in
+[midi-undocumented.md](https://wiki.jamtronix.com/opsix/midi-undocumented/index.md). Below is the stored data itself.
 
 ## Storage
 
@@ -23,4 +23,4 @@ Their container format is below.
 | C2 | the factory sound set | a `SoundListBundle`: product code `x18101`, a sound list, and 500 items of `ObjectInfo` (name, category, author, dates, product version) plus a full `Performance` (every parameter). It decodes with the rebuilt schema, apart from one 2-byte field per program in the arpeggiator settings | code (decoded) |
 
 The `.op6All` body is the whole sound set; the `.op6lib` and `.op6favs` body message types, and the one
-undecoded 2-byte arpeggiator field per program, are open ([boot-and-firmware.md](boot-and-firmware.md), Q5).
+undecoded 2-byte arpeggiator field per program, are open ([boot-and-firmware.md](https://wiki.jamtronix.com/opsix/boot-and-firmware/index.md), Q5).

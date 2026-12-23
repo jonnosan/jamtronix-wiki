@@ -5,7 +5,7 @@ What the maker documents, restated in our own words. Nothing here has been tried
 ## Sources
 
 The user manual, Rev1 (6 Apr 2026), and the firmware 1.0.5 release notes (27 Nov 2026)
-([sources.md](sources.md) D1, D2); the SysEx frame and USB identity from the maker's
+([sources.md](https://wiki.jamtronix.com/bcr32/sources/index.md) D1, D2); the SysEx frame and USB identity from the maker's
 [MusicTribeOpenSource/0715-AAW](https://github.com/MusicTribeOpenSource/0715-AAW) (D3). Behringer publishes no MIDI
 implementation chart for the BCR32 in these documents.
 
@@ -77,7 +77,7 @@ encoder's ring has one of 12 display styles (D1 p.25–26) (documented).
 | H1 | `0x44` / `0x45`, parameters `20`–`2F` | the "ZAQ host protocol": read and write a step's values; `20`–`2F` are the drum hit levels | D2 | documented (the numbers only) |
 | H2 | `0x47`, parameters `20`–`23` | the four drum level percentages | D2 | documented (the numbers only) |
 | H3 | `0x7B` | read the installed boot loader's version | D2 | documented (the number only) |
-| H4 | `F0 00 20 32 7F 64 74 F7`, `… 00 F7`, `… 77 F7` | mode query, version query, start the boot loader | D3 | documented (for the demo firmware; see [boot-and-firmware.md](boot-and-firmware.md) U6) |
+| H4 | `F0 00 20 32 7F 64 74 F7`, `… 00 F7`, `… 77 F7` | mode query, version query, start the boot loader | D3 | documented (for the demo firmware; see [boot-and-firmware.md](https://wiki.jamtronix.com/bcr32/boot-and-firmware/index.md) U6) |
 
 The release notes give no frame, direction or reply for H1–H3. That they sit in the same frame as H4 is inferred.
 

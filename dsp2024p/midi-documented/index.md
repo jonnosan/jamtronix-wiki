@@ -7,7 +7,7 @@ not proven identical.
 
 ## Sources
 
-[sources.md](sources.md). Provenance tags are explained in the [top-level README](../README.md#provenance).
+[sources.md](https://wiki.jamtronix.com/dsp2024p/sources/index.md). Provenance tags are explained in the [top-level README](https://wiki.jamtronix.com/about/index.md#provenance).
 
 ## Conventions
 
@@ -33,7 +33,7 @@ not proven identical.
 
 | ID | Point | Tag |
 |---|---|---|
-| D1 | The MIDI implementation chart lists System Exclusive as sent/received for the bulk dump only. In fact the firmware answers a **family of undocumented SysEx commands** (identify, read, dump-on-request) that the chart does not mention — see [midi-undocumented.md](midi-undocumented.md) | code |
+| D1 | The MIDI implementation chart lists System Exclusive as sent/received for the bulk dump only. In fact the firmware answers a **family of undocumented SysEx commands** (identify, read, dump-on-request) that the chart does not mention — see [midi-undocumented.md](https://wiki.jamtronix.com/dsp2024p/midi-undocumented/index.md) | code |
 | D2 | The documented bulk dump is the **same `4F` whole-unit dump** reachable undocumented over SysEx on request, so a controller need not drive the panel to back the unit up | code |
 | D3 | The MIDI channel can be set to OFF, which disables all MIDI including the SysEx commands | documented |
 

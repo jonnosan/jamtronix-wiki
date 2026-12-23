@@ -15,7 +15,7 @@ name, the row says so.
 - **Private commands** reset the pedal, re-initialise or replace the factory presets, and read or write an
   electronic serial number. Their names come from the code; their exact data has not been seen.
 - **The boot loader** has two firmware banks, recovery mode and a packet-write command; every Strymon update file
-  is a recording of it (see [boot-and-firmware.md](boot-and-firmware.md)).
+  is a recording of it (see [boot-and-firmware.md](https://wiki.jamtronix.com/bigsky/boot-and-firmware/index.md)).
 - Against the usual targets: **test mode**: it exists (the 1.15 release notes add a level test to it), its entry is not known; **screen read**: none known; **button press**: none
   beyond the documented footswitch CCs.
 
@@ -33,7 +33,7 @@ name, the row says so.
 | ID | Message | Function | Tag |
 |---|---|---|---|
 | U3 | `F0 00 01 55 12 03 63 hi lo F7` | request one preset; `hi lo` = preset number 0–299 as two 7-bit bytes. The reply is a U4 message, or `F0 00 01 55 12 03 62 hi lo 47 F7` if refused | code |
-| U4 | `F0 00 01 55 12 03 62 hi lo` + 640 bytes + `F7` (650 bytes in all) | write one preset to slot `hi lo`. Answered `45` (written) or `46` (failed). Layout in [file-formats.md](file-formats.md) | code |
+| U4 | `F0 00 01 55 12 03 62 hi lo` + 640 bytes + `F7` (650 bytes in all) | write one preset to slot `hi lo`. Answered `45` (written) or `46` (failed). Layout in [file-formats.md](https://wiki.jamtronix.com/bigsky/file-formats/index.md) | code |
 | U5 | `F0 00 01 55 12 03 65 hi lo …` | write one **factory** preset (the copy restored by power-on A+C). Strymon's factory-preset file is 100 of these | code; code (the file) |
 | U6 | `F0 00 01 55 12 03 67 hi lo F7` | an alternative preset read: the reply (`67`) carries a 14-bit length at byte 11 and a shorter body, which the librarian pads back to the 650-byte form. Behind a build flag in the librarian; which firmware answers it is unknown | code |
 | U7 | `… 12 03 64`, `… 12 03 66` | "enter save mode" and "destination bank name" | code (names only) |

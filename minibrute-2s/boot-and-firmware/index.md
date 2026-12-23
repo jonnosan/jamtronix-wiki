@@ -4,7 +4,7 @@
 
 Arturia distribute **one update file for both the MiniBrute 2 and the MiniBrute 2S**. The file is
 `minibrute2_Firmware_Update_<version>.led`; the latest is `1.0.18.73` (Feb 2018), and `1.0.12.37` is an earlier
-build. Sizes and SHA-256s are in [sources.md](sources.md).
+build. Sizes and SHA-256s are in [sources.md](https://wiki.jamtronix.com/minibrute-2s/sources/index.md).
 
 The `.led` is plain ASCII hex, two characters per byte, no line breaks. Decoded, it is 80 records:
 `<length, 2 bytes, high byte first> 68 74 DA 44 <payload> <checksum, 2 bytes, low byte first>`. The length counts everything after

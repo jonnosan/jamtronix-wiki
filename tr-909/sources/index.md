@@ -31,7 +31,7 @@ repository.
 | T2 | [aleph-void/Ghidra-Rare](https://github.com/aleph-void/Ghidra-Rare) v1.1.0, UPD78XX module | the µPD7810 processor module for Ghidra |
 | T3 | a small µPD7810 disassembler written for this read, from the opcode tables of [MAME](https://github.com/mamedev/mame) | an independent check of every Ghidra instruction |
 | T4 | an instruction-level diff written for this read | the 44 v1.0 → v4.0 code regions |
-| T5 | a bank decoder written for this read | decoding banks, `.syx` dumps and cartridge images into the layout in [file-formats.md](file-formats.md); rebuilding v1.0's factory-loader output; comparing them byte for byte |
+| T5 | a bank decoder written for this read | decoding banks, `.syx` dumps and cartridge images into the layout in [file-formats.md](https://wiki.jamtronix.com/tr-909/file-formats/index.md); rebuilding v1.0's factory-loader output; comparing them byte for byte |
 
 ## Prior art
 

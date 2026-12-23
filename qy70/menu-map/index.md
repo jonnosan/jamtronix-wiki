@@ -5,7 +5,7 @@ voice, effect, play effects, recording, edit, the 25 song jobs, the 24 pattern j
 factory test. Screens and settings come from the manual, with the names checked against the strings in the ROM; what
 each key does in each screen was read in the code. **Nothing here has been tried on a unit.**
 
-The format is explained in [the template](../TEMPLATE/menu-map.md); `python3 menumap.py route qy70 STATE` prints a
+The format is explained in [the template](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md); `python3 menumap.py route qy70 STATE` prints a
 route.
 
 ## Panel
@@ -336,7 +336,7 @@ Read in the code; the first key combination is also given by [Yamaha](https://fa
 |---|---|---|---|---|---|
 | S175 | `test.main` | `**QY70 TEST**`; `[F1]:AUTO`, `[F2]:MANUAL`, `[F3]:Factory Set`, `[F4]:Exit` | power-on: SONG+PATT+FWD | nothing | code; reported (the keys) |
 | S176 | `test.auto` | `**QY70 TEST** AUTO`; the 14 tests one after the other | power-on: SONG+PATT+FWD, F1 | −1 and +1: the test to start from; ENTER starts | code |
-| S177 | `test.manual` | `**QY70 TEST** MANUAL` | power-on: SONG+PATT+FWD, F2 | −1 and +1: which of the 14 tests (listed in [boot-and-firmware.md](boot-and-firmware.md)); ENTER runs it | code |
+| S177 | `test.manual` | `**QY70 TEST** MANUAL` | power-on: SONG+PATT+FWD, F2 | −1 and +1: which of the 14 tests (listed in [boot-and-firmware.md](https://wiki.jamtronix.com/qy70/boot-and-firmware/index.md)); ENTER runs it | code |
 | S178 | `test.factory-set` | `13: Factory Set`, then the unit restarts by itself | power-on: SONG+PATT+FWD, F3 | nothing | code; reported |
 | S179 | `test.exit` | `14: Exit`, `[NO] or [YES] ?` | power-on: SONG+PATT+FWD, F4 | nothing | code |
 | S180 | `test.midi` | `**QY70 TEST** MIDI`, `[F4]:Exit` | test entry by SysEx | nothing; MIDI messages choose the test | code |
@@ -606,10 +606,10 @@ untested on a unit.
 | N1 | Change section | `F0 43 7E 00 ss 7F F7`: `ss` = `08` INTRO, `09` MAIN A, `0A` MAIN B, `0B` FILL AB, `0C` FILL BA, `0D` ENDING, `0E` BLANK (song mode only). The same as the white section keys. Heard in song and pattern play, song standby, and while Pt is recorded; ignored on every other page. The List Book describes it as Section Control | documented; code |
 | N2 | Change song or style | `F3 nn`, `00` = song 01 or style U01. Needs `MIDI CONTROL` in. Song mode: only stopped, songs 1–20. Pattern mode: also while playing; if a preset style is showing, it picks among the presets | documented; code |
 | N3 | Transport | `FA` start, `FB` continue, `FC` stop, `F2` position (song stopped). Needs `MIDI CONTROL` in or in/out, which a factory reset turns off | documented; code (the reset) |
-| N4 | Data | `F0 43 10 5F 00 00 00 01 F7` turns bulk mode on, then songs, styles, settings and directory can be requested and sent; end with `… 00 F7`. See [midi-documented.md](midi-documented.md). Dump requests are ignored outside bulk mode, but `F0 43 30 5F 00 00 00 F7` is always answered, with `F0 43 10 5F 00 00 00 ss F7`: `ss` = `01` bulk mode on, `00` off [code] | documented; code |
+| N4 | Data | `F0 43 10 5F 00 00 00 01 F7` turns bulk mode on, then songs, styles, settings and directory can be requested and sent; end with `… 00 F7`. See [midi-documented.md](https://wiki.jamtronix.com/qy70/midi-documented/index.md). Dump requests are ignored outside bulk mode, but `F0 43 30 5F 00 00 00 F7` is always answered, with `F0 43 10 5F 00 00 00 ss F7`: `ss` = `01` bulk mode on, `00` off [code] | documented; code |
 | N5 | Read the screen | `F0 43 10 18 5A 01 F7`. **Answers only if the unit was switched on with OCT DOWN, OCT UP and the leftmost white key (E) held**, otherwise nothing happens. **Back up first: H16.** It answers on MIDI OUT or TO HOST, whichever HOST SELECT picks. The answer is `F0 43 30`, 1408 bytes, `F7`: 64 lines of 22 bytes, six pixels a byte, left pixel in bit 5; the last four columns are padding. Two stray bytes `00 23` follow the `F7` | code |
 | N6 | Test mode | `F0 43 10 18 5A 00 F7` restarts into the factory test: H3 | code |
-| N7 | Sounds | voice, effect and mixer settings can be set by XG messages without any page open; they can be asked for too, but the unit answers only with `XG PARM OUT` on, which a factory reset turns off [code]. See [midi-documented.md](midi-documented.md) | documented |
+| N7 | Sounds | voice, effect and mixer settings can be set by XG messages without any page open; they can be asked for too, but the unit answers only with `XG PARM OUT` on, which a factory reset turns off [code]. See [midi-documented.md](https://wiki.jamtronix.com/qy70/midi-documented/index.md) | documented |
 
 **Where am I?** Only the screen answer tells. Without it, the directory requests tell what is stored, not what is
 shown.

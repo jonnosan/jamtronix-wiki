@@ -1,7 +1,7 @@
 # Fostex MR-8: file and filesystem formats
 
 What user data the MR-8 stores and how. The firmware image format is in
-[boot-and-firmware.md](boot-and-firmware.md).
+[boot-and-firmware.md](https://wiki.jamtronix.com/mr-8/boot-and-firmware/index.md).
 
 ## Storage
 
@@ -25,4 +25,4 @@ mode). The file names the firmware builds, read from the image (code):
 The on-card song/project structure (how takes, locate points, mixer and effect settings are laid out on the card)
 was **not decoded** — it was not needed for the MIDI and firmware questions, and no unit's card was examined.
 `test.wav` and `test.mot` also appear as names in the image, associated with the unreachable factory test code
-(see [boot-and-firmware.md](boot-and-firmware.md)).
+(see [boot-and-firmware.md](https://wiki.jamtronix.com/mr-8/boot-and-firmware/index.md)).

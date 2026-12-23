@@ -5,7 +5,7 @@ dialogs and the key handling were read from the firmware and compared with Alesi
 guide; where those disagree, the row says so. All modes, menus and questions are covered. Almost nothing here has been
 stepped through on a unit: the few rows tagged "measured" say what was seen.
 
-The format is explained in [the template](../TEMPLATE/menu-map.md); `python3 menumap.py route sr18 STATE` prints a
+The format is explained in [the template](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md); `python3 menumap.py route sr18 STATE` prints a
 route.
 
 ## Panel
@@ -166,10 +166,10 @@ for a user pattern, and bottom right the page number (in a menu) or the tempo (o
 
 Two things can appear over any state. **Error texts** (such as `MEMORY FULL`, `TOO MANY EVENTS`, `TIME SIG DIFFER`,
 `SONG TOO LONG`, `CANNOT SAVE`) stay until shortly after the next button press [code]. A failed internal check scrolls
-`Assert` and a file name for ever: only power-off helps ([boot-and-firmware.md](boot-and-firmware.md)) [code].
+`Assert` and a file name for ever: only power-off helps ([boot-and-firmware.md](https://wiki.jamtronix.com/sr18/boot-and-firmware/index.md)) [code].
 
 Nineteen reverb, six compressor and eleven EQ edit pages are in the firmware but can't be reached from the panel
-([midi-undocumented.md](midi-undocumented.md)) [code].
+([midi-undocumented.md](https://wiki.jamtronix.com/sr18/midi-undocumented/index.md)) [code].
 
 ## Moves
 
@@ -342,7 +342,7 @@ only while its button is held**. Letting go cancels a question; while REC is als
 |---|---|---|---|
 | H1 | `reinit` | **wipes all user patterns, Songs, kits and the setup**, with no question: the keys held at power-on are the only check | documented; code |
 | H2 | `restore` | no button works, so the only way out is power-off. Data sent to it **replaces the whole user memory** | documented; code |
-| H3 | `download` | the boot loader, waiting to rewrite the firmware; owners report units left dead after an update ([boot-and-firmware.md](boot-and-firmware.md), U4) | reported |
+| H3 | `download` | the boot loader, waiting to rewrite the firmware; owners report units left dead after an update ([boot-and-firmware.md](https://wiki.jamtronix.com/sr18/boot-and-firmware/index.md), U4) | reported |
 | H4 | M24, M53, M65, M66, M68, M69, M87, M96, M103 | erase, with no undo; so does ERASE in M90. For patterns and Songs, switching off without saving should bring the saved version back. **REC twice on the pattern question erases the Fill as well, and a pad needs no REC at all** | documented; code; inferred (switching off) |
 | H5 | M61, M100, M121, M124 | overwrite the destination, with no second question. SAVE TO offers the number you are on. **Copied and appended patterns and Songs aren't permanent** until the destination is chosen and saved | documented; code |
 | H6 | M6 | patterns, Songs, kits and setup that weren't saved are lost. An unsaved pattern does survive choosing another | documented; code |
@@ -354,10 +354,10 @@ only while its button is held**. Letting go cancels a question; while REC is als
 ## Remote navigation
 
 **Not on stock firmware.** Nothing received over MIDI presses a button, and nothing sends the display or the LEDs
-([midi-undocumented.md](midi-undocumented.md), X9, N5, N6). A script can't move through these pages or learn which one
+([midi-undocumented.md](https://wiki.jamtronix.com/sr18/midi-undocumented/index.md), X9, N5, N6). A script can't move through these pages or learn which one
 shows. **On the unofficial V2.07 it can**: keys are pressed by posting the main loop's own key message, with the
 key codes measured, and the screen text is read from RAM, so a script can walk these pages and see where it is
-([firmware-v2.07.md](firmware-v2.07.md#operating-a-unit-remotely)) [measured 19 Dec 2026]. On stock, what a script
+([firmware-v2.07.md](https://wiki.jamtronix.com/sr18/firmware-v2.07/index.md#operating-a-unit-remotely)) [measured 19 Dec 2026]. On stock, what a script
 can do without the panel:
 
 | ID | Rule for a script | Tag |
@@ -366,7 +366,7 @@ can do without the panel:
 | N2 | **Place it**, while stopped, with Song Position Pointer (`F2`), under the same setting | code |
 | N3 | **A pattern or Song can't be selected**: Song Select is ignored, and no CC, note or SysEx does it (N7 in the undocumented page). Program Change doesn't either: it selects kits | code |
 | N4 | **Select a kit**, the same as `drum-set.kit`: bank with CC 0 = 0 and CC 32 = 0 (preset) or 1 (user), then Program Change on the layer's channel, if PRG CHNG is `ON` | documented; code |
-| N5 | **Set a page's value without opening the page**: `F0 00 00 0E 2D 07 02 <id> v0 v1 v2 F7` covers Record Setup pages 1–6, System Setup 5–9, 13 and 15, Drum Set 3–12 and the pad settings in Effects. Drum Set and Effects values go to the **current pad**: choose it first with ID `26` ([midi-undocumented.md](midi-undocumented.md)). It isn't saved, and nothing answers | code; measured 15 Dec 2026 (MIDITHRU, OUTPUT) |
+| N5 | **Set a page's value without opening the page**: `F0 00 00 0E 2D 07 02 <id> v0 v1 v2 F7` covers Record Setup pages 1–6, System Setup 5–9, 13 and 15, Drum Set 3–12 and the pad settings in Effects. Drum Set and Effects values go to the **current pad**: choose it first with ID `26` ([midi-undocumented.md](https://wiki.jamtronix.com/sr18/midi-undocumented/index.md)). It isn't saved, and nothing answers | code; measured 15 Dec 2026 (MIDITHRU, OUTPUT) |
 | N6 | The MIDI channels, NOTE MAP, SET MODE, names, saving, erasing and the pages in Record Setup after VELOCITY need the panel | code |
 | N7 | **A known state needs a hand**: power-on always ends on `pattern.stopped`. From a running unit, STOP, then PATTERN/SONG until `PATTERN` shows with the tempo bottom right | code; documented (the signs) |
 | N8 | A whole setup can be written by a restore, but `restore` has to be entered at power-on, by hand (V2.07 writes the user memory directly instead) | code; measured 15 Dec 2026 |

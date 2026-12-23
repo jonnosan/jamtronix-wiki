@@ -1,7 +1,7 @@
 # Roland TR-909: hardware
 
 Addresses are hexadecimal, for v4.0 unless marked v1. "SN p.N" is a page of the service notes, "OM p.N" a printed
-page of the owner's manual (details in [sources.md](sources.md)). No unit was examined.
+page of the owner's manual (details in [sources.md](https://wiki.jamtronix.com/tr-909/sources/index.md)). No unit was examined.
 
 ## Specifications
 
@@ -40,7 +40,7 @@ Found from the service notes' decoder (SN p.8) and the code's accesses; the I/O 
 | ID | Range | Contents | Tag |
 |---|---|---|---|
 | A1 | 0000–1FFF | program ROM (8 KB). Reset vector `JMP 02CD` (v1 `02CB`). The serial interrupt vector `0028` → `162F`; the A/D interrupt vector `0020` counts down to the panel scan | documented (SN p.8); code |
-| A2 | 2000–2FFF, 3000–3FFF | battery SRAM: **Bank I and Bank II**, 4 KB each, the same layout (see [file-formats.md](file-formats.md)) | documented (SN p.8); the split code (`FF33`) |
+| A2 | 2000–2FFF, 3000–3FFF | battery SRAM: **Bank I and Bank II**, 4 KB each, the same layout (see [file-formats.md](https://wiki.jamtronix.com/tr-909/file-formats/index.md)) | documented (SN p.8); the split code (`FF33`) |
 | A3 | 4000 | read: the key row selected by PA0–PA4. The firmware reads keys only here | code; [MAME](https://github.com/mamedev/mame/blob/782b0468f98d4a28175ad349afe0afdeeb1ff3d6/src/mame/roland/roland_tr909.cpp) agrees |
 | A4 | 4001–4008 | write: the eight accent-DAC latches | code (the firmware's writes); which DAC is which voice reported ([MAME](https://github.com/mamedev/mame/blob/782b0468f98d4a28175ad349afe0afdeeb1ff3d6/src/mame/roland/roland_tr909.cpp), [lemus-dev/lemus](https://github.com/lemus-dev/lemus/tree/808eb8c4a17daa7f8b06089e2448f827dd687f2c/machines/tr909)) |
 | A5 | 4009, 400A | write: trigger latches 1 and 2 | code |
@@ -156,4 +156,4 @@ The service notes (first edition, 15 Jun 1984) for the chips, decoder and port r
 specifications; the code read of v4.0 and v1.0 for addresses and behaviour;
 [MAME's TR-909 driver](https://github.com/mamedev/mame/blob/782b0468f98d4a28175ad349afe0afdeeb1ff3d6/src/mame/roland/roland_tr909.cpp)
 and [lemus-dev/lemus](https://github.com/lemus-dev/lemus/tree/808eb8c4a17daa7f8b06089e2448f827dd687f2c/machines/tr909)
-for cross-checks. See [sources.md](sources.md).
+for cross-checks. See [sources.md](https://wiki.jamtronix.com/tr-909/sources/index.md).

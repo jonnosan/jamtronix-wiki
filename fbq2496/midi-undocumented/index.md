@@ -5,7 +5,7 @@ Everything the firmware accepts or sends that no maker's document for this devic
 ## Summary
 
 **Not studied.** No firmware image has been found and no unit examined, so nothing undocumented is known yet. The
-manual documents only control changes ([midi-documented.md](midi-documented.md)), yet promises firmware updates over
+manual documents only control changes ([midi-documented.md](https://wiki.jamtronix.com/fbq2496/midi-documented/index.md)), yet promises firmware updates over
 MIDI [documented], which suggests the firmware takes at least one SysEx message Behringer does not describe
 [inferred].
 
@@ -19,7 +19,7 @@ Not yet. The places to look first, by analogy with the siblings:
 
 | ID | What | Why | Tag |
 |---|---|---|---|
-| L1 | a Behringer SysEx frame (`F0 00 20 32 …`) with an identify command | the [DEQ2496](../deq2496/midi-documented.md) and [REV2496](../rev2496/midi-documented.md) both answer one | inferred |
+| L1 | a Behringer SysEx frame (`F0 00 20 32 …`) with an identify command | the [DEQ2496](https://wiki.jamtronix.com/deq2496/midi-documented/index.md) and [REV2496](https://wiki.jamtronix.com/rev2496/midi-documented/index.md) both answer one | inferred |
 | L2 | a firmware-write command like the DEQ2496's `34` | the manual's promise of MIDI updates; [Malvineous/behringerctl](https://github.com/Malvineous/behringerctl) handles the FBQ1000's firmware the DEQ2496's way | inferred; reported ([Malvineous/behringerctl](https://github.com/Malvineous/behringerctl)) |
 | L3 | a settings dump or read-back | the manual says MIDI OUT sends program data and status information, without saying what | documented; inferred |
 

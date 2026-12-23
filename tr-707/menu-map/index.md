@@ -14,8 +14,8 @@ This one map covers both models. The TR-727's version 1.0 program has the same p
 names ([Voices](#voices)), the demo, the factory MIDI notes and the voice behind the trigger socket.
 
 No unit was examined: everything is from the owner's manuals, the service notes and an off-line read of the program
-([which build](README.md)). Where those disagree, both are given. The format is explained in
-[the template](../TEMPLATE/menu-map.md).
+([which build](https://wiki.jamtronix.com/tr-707/index.md)). Where those disagree, both are given. The format is explained in
+[the template](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md).
 
 ## Panel
 
@@ -24,7 +24,7 @@ function: `SHIFT+COPY` is SHIFT held, then main key 11.
 
 | ID | Control | What it does | Remote | Tag |
 |---|---|---|---|---|
-| C1 | Main keys 1–16 | pads, pattern numbers, steps or voices, by mode. With SHIFT: 1–9 and 10 (= 0) are digits, 11 COPY, 12 INSERT, 13 DELETE, 14 SAVE, 15 VERIFY, 16 LOAD | pads only: notes, in TRACK PLAY ([note map](midi-documented.md)) | documented; code |
+| C1 | Main keys 1–16 | pads, pattern numbers, steps or voices, by mode. With SHIFT: 1–9 and 10 (= 0) are digits, 11 COPY, 12 INSERT, 13 DELETE, 14 SAVE, 15 VERIFY, 16 LOAD | pads only: notes, in TRACK PLAY ([note map](https://wiki.jamtronix.com/tr-707/midi-documented/index.md)) | documented; code |
 | C2 | TRACK | TRACK PLAY. With SHIFT: TRACK WRITE | none | documented; code |
 | C3 | PATTERN | PATTERN PLAY. With SHIFT: STEP WRITE, or swaps STEP and TAP WRITE | none | documented; code |
 | C4 | PATTERN GROUP A–D | the group of 16 patterns. With SHIFT: TRACK NUMBER I–IV | track only: `F3 00` to `F3 03`, TRACK PLAY stopped | documented; code |
@@ -67,7 +67,7 @@ The track modes start on MEASURE. The pattern modes always show TEMPO, and TEMPO
 | L5 | PATTERN GROUP | the group of the selected pattern | documented; code |
 | L6 | Scale | the scale of the pattern shown, in every mode | documented; code |
 | L7 | CARTRIDGE | dark = bank 1 (internal), red = bank 2, green = bank 3 | documented; code |
-| L8 | All dark | tape working, key assignment open, or a [bulk dump](midi-undocumented.md) under way or stuck | documented (tape, key assignment); code |
+| L8 | All dark | tape working, key assignment open, or a [bulk dump](https://wiki.jamtronix.com/tr-707/midi-undocumented/index.md) under way or stuck | documented (tape, key assignment); code |
 
 ### Voices
 
@@ -285,7 +285,7 @@ In the write modes the pattern can't be changed while running: stop first [code]
 | A4 | Insert and copy: where the new bars go | the text says after the chosen bar; its worked examples put them in front of it | **in front of** the chosen bar | documented; code |
 | A5 | Guide sound in TAP WRITE | heard as soon as you press START | off after switching on, until INSTRUMENT is pressed while running | documented; code |
 | A6 | Setting the length | the operation table starts the rhythm first | works stopped too | documented; code |
-| A7 | Shuffle | makes the bounce louder | changes only the timing ([file-formats.md](file-formats.md)) | documented; code |
+| A7 | Shuffle | makes the bounce louder | changes only the timing ([file-formats.md](https://wiki.jamtronix.com/tr-707/file-formats/index.md)) | documented; code |
 | A8 | Giving a voice a note that another voice has | the other voice loses it and the new one gets it | the first send only frees the note, the second assigns it | documented; code (`$D2B6-$D2EA`) |
 | A9 | Copying bars from another track | allowed (p.28) | copies only within the selected track | documented; code |
 | A10 | STOP after editing bars in TRACK WRITE | reads as if it finishes the job (p.22) | the bars are only put back in order when you leave the mode (H11) | documented; code |
@@ -328,7 +328,7 @@ In the write modes the pattern can't be changed while running: stop first [code]
 | H10 | M46 | bank 2 and 3 are not copies: writing there changes the cartridge. Choosing a bank whose track data is damaged empties **its tracks** and sets the MIDI channel, OMNI and note map back to factory | documented (used in place); code (`$D916`); inferred (the MIDI reset) |
 | H11 | Switching off in TRACK WRITE | **track data is lost**: the bars are kept moved about in memory until you leave the mode, and STOP doesn't put them back. Press TRACK first | documented; code |
 | H12 | Pulling the cartridge | **in TRACK WRITE with bank 2 or 3 selected it overwrites the internal memory**, from the end of the current track upward, and the display stays on TRACK WRITE. In TRACK PLAY the unit stops and returns to bank 1 with nothing changed. The manual wants it inserted only in TRACK PLAY, stopped, protect switch on | documented (the manual's rule); code; inferred (the result: the program run on an emulator) |
-| H13 | Bulk dump over MIDI | a lone handshake message can freeze the panel, LEDs dark, until more data comes or the power is cycled ([midi-undocumented.md](midi-undocumented.md)) | code |
+| H13 | Bulk dump over MIDI | a lone handshake message can freeze the panel, LEDs dark, until more data comes or the power is cycled ([midi-undocumented.md](https://wiki.jamtronix.com/tr-707/midi-undocumented/index.md)) | code |
 | H14 | ENTER in STEP WRITE, running | **pressed alone it writes a hit or accent on step 1 of the next pattern**, and nothing shows it. Hold INSTRUMENT first to choose the accent. LAST STEP + ENTER sets the length to 1 and changes the scale; in Ver.0 it can make the program run away | code; inferred (the result: the program run on an emulator) |
 | H15 | Changing the batteries | do it **with the unit switched on**, about once a year, or the memory is lost; and don't switch on again straight after switching off | documented |
 
@@ -346,7 +346,7 @@ What can be done from outside:
 | N5 | OMNI off, on | `B9 7C 00`, `B9 7D 00` (for channel 10) | the unit's own channel only, and only in TRACK PLAY; kept after power-off | documented; code |
 
 After switching on, the unit is always in TRACK PLAY with track I, so N2–N4 work with no hand on the panel [code].
-Details of the messages: [midi-documented.md](midi-documented.md), [midi-undocumented.md](midi-undocumented.md).
+Details of the messages: [midi-documented.md](https://wiki.jamtronix.com/tr-707/midi-documented/index.md), [midi-undocumented.md](https://wiki.jamtronix.com/tr-707/midi-undocumented/index.md).
 
 ## Open questions
 

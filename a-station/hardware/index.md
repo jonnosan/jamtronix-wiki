@@ -45,7 +45,7 @@ The addresses the code uses once booted. Which chip-select drives which device i
 
 | ID | Address | Contents | Tag |
 |---|---|---|---|
-| M1 | 0x000000–0x00A7FF | the running OS, **in RAM** (copied from flash at boot: [boot-and-firmware.md](boot-and-firmware.md), B4–B5) | code; inferred (the remapping) |
+| M1 | 0x000000–0x00A7FF | the running OS, **in RAM** (copied from flash at boot: [boot-and-firmware.md](https://wiki.jamtronix.com/a-station/boot-and-firmware/index.md), B4–B5) | code; inferred (the remapping) |
 | M2 | 0xA280 | the current sound (128 program bytes) | code |
 | M3 | 0xA326 | the **globals** (20 bytes; 0xA280 + 0xA6, as the CC/NRPN map has it) | code |
 | M4 | 0x200000–0x20FFFF | flash: the **factory OS image**, never written by the OS | code |
@@ -109,4 +109,4 @@ identities confirmed against the DSP56362 user manual (code, 23 Dec 2026):
 | Z3 | Novation, A-Station User Guide, specifications | H4–H6 |
 | Z4 | [NXP/Freescale DSP56362 User Manual](https://www.nxp.jp/docs/en/user-guide/DSP56362UM.pdf) (Rev. 3) | the DSP's register identities (G1–G5) |
 
-Details in [sources.md](sources.md).
+Details in [sources.md](https://wiki.jamtronix.com/a-station/sources/index.md).

@@ -254,4 +254,4 @@ starts at 25, not 30.
 ## Sources
 
 No schematic or service manual was used; everything here is from the firmware and the board (details in
-[sources.md](sources.md)).
+[sources.md](https://wiki.jamtronix.com/dsp1000p/sources/index.md)).

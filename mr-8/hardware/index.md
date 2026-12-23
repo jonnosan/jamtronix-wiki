@@ -45,5 +45,5 @@ The exception vector base is set to `0x8C400000` at boot (so the vectors live at
 ## Sources
 
 No schematic or service manual was obtained. Everything here is from the v1.21 image; see
-[sources.md](sources.md). The board photographs that would give the exact SuperH part and the flash/SDRAM chips are
-an open question ([boot-and-firmware.md](boot-and-firmware.md)).
+[sources.md](https://wiki.jamtronix.com/mr-8/sources/index.md). The board photographs that would give the exact SuperH part and the flash/SDRAM chips are
+an open question ([boot-and-firmware.md](https://wiki.jamtronix.com/mr-8/boot-and-firmware/index.md)).

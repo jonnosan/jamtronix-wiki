@@ -10,17 +10,20 @@ gives the per-model differences in tables.
 | I3 | Firmware studied | **none read.** The two v2.2.1 update files (20 Jan 2021) were examined for their framing only; the payload is not decoded. The protocol comes from the maker's document (Rev. 27) and from the maker's own open-source config app, [iConnectivity/iConfig](https://github.com/iConnectivity/iConfig) |
 | I4 | Units examined | none for this write-up |
 | I5 | Findings as of | 20 Dec 2026 |
+| I6 | Study level | documents only |
+| I7 | Released | iConnectMIDI4+ 2013, mio4 2016 (reported: [Synthtopia](https://www.synthtopia.com/content/2016/06/14/iconnectivity-intros-mio-advanced-midi-interfaces/)) |
+| I8 | Latest official firmware | 2.2.1 for both (20 Jan 2021) (documented: [iconnectivity.com](https://www.iconnectivity.com/firmware)) |
 
 ## Status
 
 | ID | Part | Status | File |
 |---|---|---|---|
-| S1 | Documented MIDI | complete: the maker publishes the whole configuration protocol (routing, filters, remaps, names, reset, save/restore), restated in outline | [midi-documented.md](midi-documented.md) |
-| S2 | Undocumented MIDI | the update protocol's data command (`0x3FF`), from the maker's update files and app source; test mode named but undescribed | [midi-undocumented.md](midi-undocumented.md) |
-| S3 | Hardware and memory map | ports and power from the manuals; no CPU identified, no memory map | [hardware.md](hardware.md) |
-| S4 | Boot and firmware update | the update file format (framing) and the boot-loader entry by button and by SysEx | [boot-and-firmware.md](boot-and-firmware.md) |
-| S5 | File and filesystem formats | one stored setup in flash, reached only through the protocol; nothing decoded | [file-formats.md](file-formats.md) |
-| S6 | Menu map | the power button and LED states; everything else is the protocol (no screen); a script can do everything the app can | [menu-map.md](menu-map.md) |
+| S1 | Documented MIDI | complete: the maker publishes the whole configuration protocol (routing, filters, remaps, names, reset, save/restore), restated in outline | [midi-documented.md](https://wiki.jamtronix.com/iconnectivity/midi-documented/index.md) |
+| S2 | Undocumented MIDI | the update protocol's data command (`0x3FF`), from the maker's update files and app source; test mode named but undescribed | [midi-undocumented.md](https://wiki.jamtronix.com/iconnectivity/midi-undocumented/index.md) |
+| S3 | Hardware and memory map | ports and power from the manuals; no CPU identified, no memory map | [hardware.md](https://wiki.jamtronix.com/iconnectivity/hardware/index.md) |
+| S4 | Boot and firmware update | the update file format (framing) and the boot-loader entry by button and by SysEx | [boot-and-firmware.md](https://wiki.jamtronix.com/iconnectivity/boot-and-firmware/index.md) |
+| S5 | File and filesystem formats | one stored setup in flash, reached only through the protocol; nothing decoded | [file-formats.md](https://wiki.jamtronix.com/iconnectivity/file-formats/index.md) |
+| S6 | Menu map | the power button and LED states; everything else is the protocol (no screen); a script can do everything the app can | [menu-map.md](https://wiki.jamtronix.com/iconnectivity/menu-map/index.md) |
 
 ## What differs between the models
 
@@ -49,4 +52,4 @@ Tags: V1 documented; V2–V4 documented (the manuals); V5 documented (maker's so
 
 ## Sources
 
-[sources.md](sources.md). Provenance tags are explained in the [top-level README](../README.md#provenance).
+[sources.md](https://wiki.jamtronix.com/iconnectivity/sources/index.md). Provenance tags are explained in the [top-level README](https://wiki.jamtronix.com/about/index.md#provenance).

@@ -41,7 +41,7 @@ The parser is a 42-state machine (`0x08010DBC`, jump table `0x08010DD0`, byte in
 | U8 | `05` `07` `09` `0A` `0F` | accepted, no action | – | code |
 | U9 | `1C` | the ACK the unit sends; ignored when received | – | code |
 | U10 | `20`–`25` | answered with the ACK, no other action | – | code |
-| U11 | **`26`** | the same action as `F0 5A 57 6E 28 3C 4E 44 F7`: erases a page of the unit's program flash and writes the update marker, see [boot-and-firmware.md](boot-and-firmware.md). **Don't send** | **erases and writes** | code |
+| U11 | **`26`** | the same action as `F0 5A 57 6E 28 3C 4E 44 F7`: erases a page of the unit's program flash and writes the update marker, see [boot-and-firmware.md](https://wiki.jamtronix.com/minibrute-2s/boot-and-firmware/index.md). **Don't send** | **erases and writes** | code |
 
 `0D` and `0E` are parsed but not dispatched. Commands whose last byte is a value: `02 0A 0C 21 23 25` (table `0x08010D5A`). (code)
 

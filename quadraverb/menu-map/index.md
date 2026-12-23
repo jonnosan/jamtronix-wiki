@@ -8,7 +8,7 @@ studied calls itself 2.01 on its start-up screen and has the same pages in the s
 **The plain QuadraVerb** has configurations 1 to 5 of this map, without the multi-tap delay, panning and tremolo. Its
 own software was not read: for it the pages come from the owner's manual, and everything tagged only `code` is open.
 
-The format is explained in [the template](../TEMPLATE/menu-map.md); `python3 menumap.py route quadraverb STATE` prints a
+The format is explained in [the template](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md); `python3 menumap.py route quadraverb STATE` prints a
 route. Routes are for the configuration named in the step: which pages a button has depends on it.
 
 | ID | Configuration, as on the CONFIG page | REVERB | DELAY | PITCH | EQ | MOD | Where | Tag |
@@ -584,10 +584,10 @@ There is no memory protect and no question before any write [code].
 |---|---|---|---|
 | H1 | M81, M82 | the program in that location is overwritten at the first press of STORE on a STORE page. The location is normally the program loaded last: **STORE pressed twice overwrites it**. But a location changed earlier and not used is still there, and is then the one overwritten. This holds, from any page but the SEND MIDI PROG pair | documented; code |
 | H2 | M83 | all 90 factory programs are written over locations 00–89. The manual says edited programs 00 to 99 go; the code leaves 90–99 alone: documented and code disagree | documented; code |
-| H3 | `power.factory` | the factory programs go to 00–89, `BLANK PROGRAM` (effects level 0) to 90–99, and the settings are reset as in H4. No user program is left **One button away from H4: PROGRAM here, STORE there**; nothing asks, and only the usual start-up screens show | code |
+| H3 | `power.factory` | the factory programs go to 00–89, `BLANK PROGRAM` (effects level 0) to 90–99, and the settings are reset as in H4. No user program is left. **One button away from H4: PROGRAM here, STORE there**; nothing asks, and only the usual start-up screens show | code |
 | H4 | `power.initialise` | the edit buffer becomes BASIC PROGRAM and the MIDI settings their defaults, so SYSEX ENABLE is OFF. The 100 programs stay. The unit also does this by itself at power-on if it finds its memory invalid | code |
 | H5 | `power.diagnostics` | no sound and no MIDI control while it runs; then the unit restarts. The RAM test puts back what it found | code |
-| H6 | any VALUE press on the CONFIG page | the low, mid and high EQ (or all eleven bands) go back to flat and default frequencies, even if the configuration doesn't change. Only in the edit buffer. The multi-tap type becomes PING PONG if the new configuration has a delay without it Changing the configuration or DELAY TYPE also cuts delay times to the new limit; changing back doesn't restore them | code |
+| H6 | any VALUE press on the CONFIG page | the low, mid and high EQ (or all eleven bands) go back to flat and default frequencies, even if the configuration doesn't change. Only in the edit buffer. The multi-tap type becomes PING PONG if the new configuration has a delay without it. Changing the configuration or DELAY TYPE also cuts delay times to the new limit; changing back doesn't restore them | code |
 | H7 | a SysEx dump received while SYSEX ENABLE is ON | one program is written straight into the location it names, all programs over all 100; **any number from `65` to `7F` counts as all**. Data is written as it arrives, so a dump cut short leaves a half-overwritten program and the LOADING screen. Nothing on the panel asks or prevents it; there is no checksum. SYSEX ENABLE OFF is the only guard | code |
 | H8 | choosing another program: VALUE on the PROGRAM page, digits, MIDI program change, footswitch, SysEx | unstored edits are lost without a question. Power-off keeps them, from the code: the edit buffer and the page are in the memory that is kept | code; inferred |
 | H9 | VALUE while comparing | the compare ends and the press then loads the next program, so the edits are lost. Leave with PAGE down | code |

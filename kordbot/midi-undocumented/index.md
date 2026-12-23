@@ -9,7 +9,7 @@ firmware read should look for.
 - Against the usual targets: **test mode**: Setup > Hardware has a Hardware Test and a Pad Test (documented; what
   they show is not described); **screen read** and **button press** over MIDI: none known. **Not yet looked** in
   the code for any of them.
-- The firmware image is public and plain (see [boot-and-firmware.md](boot-and-firmware.md)), so a read is possible
+- The firmware image is public and plain (see [boot-and-firmware.md](https://wiki.jamtronix.com/kordbot/boot-and-firmware/index.md)), so a read is possible
   without touching a unit.
 
 ## Messages

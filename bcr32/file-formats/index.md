@@ -1,7 +1,7 @@
 # Behringer BCR32: file and filesystem formats
 
-What user data the device stores and how. The firmware image is in [boot-and-firmware.md](boot-and-firmware.md);
-the dump messages are in [midi-documented.md](midi-documented.md).
+What user data the device stores and how. The firmware image is in [boot-and-firmware.md](https://wiki.jamtronix.com/bcr32/boot-and-firmware/index.md);
+the dump messages are in [midi-documented.md](https://wiki.jamtronix.com/bcr32/midi-documented/index.md).
 
 ## Storage
 

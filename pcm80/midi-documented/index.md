@@ -12,7 +12,7 @@ so the SysEx rows describe the surface, not the bytes.
 | D2 | the User Guide's MIDI Implementation Chart | what is sent and received at a glance |
 | D3 | a separate Lexicon "MIDI Implementation Details" document (not available) | the exact SysEx command and dump bytes — described, not reproduced, here |
 
-Details and links in [sources.md](sources.md).
+Details and links in [sources.md](https://wiki.jamtronix.com/pcm80/sources/index.md).
 
 ## Conventions
 
@@ -65,4 +65,4 @@ Details and links in [sources.md](sources.md).
 |---|---|---|---|
 | W1 | Program-change load gap | loading a new effect **mutes the output for about a second** while it loads, so a program change should fall between songs or in a gap, never under a held tail | measured 30 Nov 2026 |
 | W2 | Identity reply bytes | a unit answered a Universal Identity Request with `F0 7E 00 06 02 06 00 00 07 00 01 00 00 00 F7` (manufacturer `06` = Lexicon, device 0) | measured 13 Dec 2026 |
-| W3 | SysEx bytes | the document with the exact bytes was not available; the frame and commands were read from the code: see [midi-undocumented.md](midi-undocumented.md) | code |
+| W3 | SysEx bytes | the document with the exact bytes was not available; the frame and commands were read from the code: see [midi-undocumented.md](https://wiki.jamtronix.com/pcm80/midi-undocumented/index.md) | code |

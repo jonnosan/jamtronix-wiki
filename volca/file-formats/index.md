@@ -2,7 +2,7 @@
 
 Neither model has removable media. The stored user data is the **pattern** (eight memories and a working copy)
 and one **global-settings record**. Patterns travel over MIDI as described in
-[midi-undocumented.md](midi-undocumented.md); the same bytes are what sits in RAM and in flash.
+[midi-undocumented.md](https://wiki.jamtronix.com/volca/midi-undocumented/index.md); the same bytes are what sits in RAM and in flash.
 
 All of it is read from the firmware. The bass layout was checked against the eight factory patterns in the bass
 image: all 146 sounding steps decode to notes between A0 and C6 and the patterns read as music, where shifted

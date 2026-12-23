@@ -48,4 +48,4 @@ read).
 ## Sources
 
 Behringer's user manual and [jspyve/FCB1010-lib](https://github.com/jspyve/FCB1010-lib); details in
-[sources.md](sources.md).
+[sources.md](https://wiki.jamtronix.com/fcb1010/sources/index.md).

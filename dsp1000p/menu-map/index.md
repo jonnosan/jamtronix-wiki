@@ -5,7 +5,7 @@ modes are read from the code and checked against the user manual; **nothing was 
 is tagged `code`, `documented` or `inferred`, never `measured`. The panel is a 2½-digit LED number with two L/R
 level ladders and per-button LEDs; there is no text screen.
 
-The format is explained in [the template](../TEMPLATE/menu-map.md); `python3 menumap.py route dsp1000p STATE`
+The format is explained in [the template](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md); `python3 menumap.py route dsp1000p STATE`
 prints a route.
 
 ## Panel
@@ -87,7 +87,7 @@ stateDiagram-v2
 | T3 | see the firmware version | `version` | hold EFFECT while switching on | code |
 | T6 | restore a whole-unit dump | `receive` | set `midi.dump` to 1, press STORE, then play the dump in; a dump from any unit is accepted | code |
 | T4 | let a sequencer overwrite presets by CC 28 | `midi.store-enable` | set it to 1 (it turns itself off at power-off) | documented; code |
-| T5 | back up or restore presets as CCs | `midi.program`, `midi.controller`, `midi.store-enable` | back up: `P` = 1, `C` = 2 or 3, then send program changes; restore: `C` = 1 or 3, `S` = 1, then play the CCs back ([midi-documented.md](midi-documented.md#backing-up-and-restoring-presets-as-ccs)) | code |
+| T5 | back up or restore presets as CCs | `midi.program`, `midi.controller`, `midi.store-enable` | back up: `P` = 1, `C` = 2 or 3, then send program changes; restore: `C` = 1 or 3, `S` = 1, then play the CCs back ([midi-documented.md](https://wiki.jamtronix.com/dsp1000p/midi-documented/index.md#backing-up-and-restoring-presets-as-ccs)) | code |
 
 ## Take care
 
@@ -106,10 +106,10 @@ on the MIDI channel overwrites the preset at that controller value, so a stray c
 **No.** Stock REV 1.0a firmware exposes no way for a script to drive the panel: there is no SysEx (or CC) that
 presses a key, turns the wheel or opens a menu page, and none that reads the display. The only remote actions are
 program change and CC 20–30 (which set values, not navigation) and the four query SysEx commands
-([midi-undocumented.md](midi-undocumented.md)), none of which moves between the states above. A script therefore
+([midi-undocumented.md](https://wiki.jamtronix.com/dsp1000p/midi-undocumented/index.md)), none of which moves between the states above. A script therefore
 cannot tell which state the unit is in, and cannot recover one that is lost at the panel. The ingredients for a
 remote panel (a readable segment buffer, a writable key latch) exist in RAM but are reachable only from custom
-firmware ([hardware.md](hardware.md)).
+firmware ([hardware.md](https://wiki.jamtronix.com/dsp1000p/hardware/index.md)).
 
 ## Open questions
 

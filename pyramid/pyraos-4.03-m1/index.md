@@ -17,7 +17,7 @@ of the added code, and a Python script that turns your own copy of the stock 4.0
 image. **No Squarp code is published here**: the script holds only our bytes, the addresses they go to, and
 SHA-256 hashes.
 
-Like our [EOS 4.63](../e6400/eos-4.63.md) patch for the E-mu E6400, this is distributed as a delta you apply to
+Like our [EOS 4.63](https://wiki.jamtronix.com/e6400/eos-4.63/index.md) patch for the E-mu E6400, this is distributed as a delta you apply to
 your own stock image, never as an image.
 
 A ready host CLI that builds and flashes this patch and then drives the unit (press keys, read the screen, peek
@@ -57,7 +57,7 @@ flash (`0xFF`) there and answers nothing. [code; measured 17 Dec 2026]
 
 ## Installing
 
-1. Get your own stock Squarp **PyraOS 4.03** `PyraOs.bin` (567,504 bytes, SHA-256 in [sources.md](sources.md) B1;
+1. Get your own stock Squarp **PyraOS 4.03** `PyraOs.bin` (567,504 bytes, SHA-256 in [sources.md](https://wiki.jamtronix.com/pyramid/sources/index.md) B1;
    Squarp's [firmware page](https://squarp.net/legacy/pyramid/firmware/)).
 2. Save the [script below](#the-patcher) as `pyraos-4.03-m1-patch.py` and run
    `python3 pyraos-4.03-m1-patch.py PyraOs.bin PyraOs-4.03-M1.bin`. It refuses any image that isn't byte-for-byte
@@ -66,7 +66,7 @@ flash (`0xFF`) there and answers nothing. [code; measured 17 Dec 2026]
 4. Power on holding the menu encoder and wait a few seconds, as for any PyraOS update.
 5. Check it took: PEEK `0x0809B000` answers (above).
 
-**Recovery.** The SD updater runs in the boot loader, before the app (T2, T10; [boot-and-firmware.md](boot-and-firmware.md)),
+**Recovery.** The SD updater runs in the boot loader, before the app (T2, T10; [boot-and-firmware.md](https://wiki.jamtronix.com/pyramid/boot-and-firmware/index.md)),
 so a dead app is always re-flashable: put your stock `PyraOs.bin` back on the card and flash it the same way. Keep
 that stock file.
 
@@ -92,7 +92,7 @@ results, tee payloads) travel as **two 7-bit bytes each, high nibble first**, so
 Notes:
 
 - **KEY_INJECT is CALL.** There is no separate inject op: inject a panel key by CALL-ing the panel-key dispatcher
-  `0x0802C7E8` with `arg0 = type`, `arg1 = code` (the codes are in [midi-undocumented.md](midi-undocumented.md),
+  `0x0802C7E8` with `arg0 = type`, `arg1 = code` (the codes are in [midi-undocumented.md](https://wiki.jamtronix.com/pyramid/midi-undocumented/index.md),
   "Panel key codes"). A press then a release is a tap; hold a modifier (press with no release), tap a pad, then
   release the modifier for a chord. [measured 17 Dec 2026]
 - **Screen-read is PEEK.** PEEK the 1 KB framebuffer at **`0x1000C7DC`** (128×64, one bit per pixel, column-major:
@@ -132,7 +132,7 @@ def decode_bytes(msg):                  # a 0x51 / 0x55 / 0x21 / 0x41 payload ->
 
 ## How it is spliced in
 
-The image is a plain app with **no checksum or signature field** ([boot-and-firmware.md](boot-and-firmware.md) F2),
+The image is a plain app with **no checksum or signature field** ([boot-and-firmware.md](https://wiki.jamtronix.com/pyramid/boot-and-firmware/index.md) F2),
 and stock leaves flash from `0x0809A8D0` to the end of the sector erased, so there is room to append code. 4.03-M1
 adds a **position-independent block at `0x0809B000`** (the stock image padded to there with `0xFF`, then the block)
 and redirects four sites into it with one `b.w` each:
@@ -158,7 +158,7 @@ normal thread context. Replies and tee messages are emitted through the stock MI
 
 **KEY_DUP** mirrors each panel event (the `type`/`code` pair the scanner dispatches) as `0x21`. Turn it on, press a
 control, read its code: the key map documents itself (it is tabulated in
-[midi-undocumented.md](midi-undocumented.md)). Bounded and safe.
+[midi-undocumented.md](https://wiki.jamtronix.com/pyramid/midi-undocumented/index.md)). Bounded and safe.
 
 **SD_DUP** mirrors each SD write as `0x41`, one burst per `f_write`, so a normal SAVE streams the project out over
 MIDI. **It is not usable as built** (T11): a multi-KB save overflows the 128-byte MIDI-A emit ring, which **clears

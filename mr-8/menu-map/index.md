@@ -6,13 +6,13 @@ was watched on a powered unit, and the owner's manual's menu tree was not used**
 of *which pages exist*, but the stepping between setup pages is not yet known — those states carry the path
 `unknown`. A script cannot navigate the MR-8 at all (it has no MIDI IN); see Remote navigation.
 
-The format is explained in [the template](../TEMPLATE/menu-map.md).
+The format is explained in [the template](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md).
 
 ## Panel
 
 | ID | Control | What it does | Remote | Tag |
 |---|---|---|---|---|
-| C1 | transport (PLAY, STOP, REC, FF, REW) | tape-style transport; drives the MIDI sent out (see [undocumented MIDI](midi-undocumented.md)) | none | code |
+| C1 | transport (PLAY, STOP, REC, FF, REW) | tape-style transport; drives the MIDI sent out (see [undocumented MIDI](https://wiki.jamtronix.com/mr-8/midi-undocumented/index.md)) | none | code |
 | C2 | input A select | mic simulation (dynamic / condenser / tube) or amp simulation (Brit stack / US metal / 60s combo) on input A | none | measured 22 Dec 2026 |
 | C3 | record-select 1–4, 5/6, 7/8 | arm a track or stereo pair for recording | none | measured 22 Dec 2026 |
 | C4 | effect-type keys | choose the one effect (room, plate, hall, delay) and its send | none | measured 22 Dec 2026 |
@@ -44,7 +44,7 @@ stateDiagram-v2
 | S8 | `setup.card-info` | `Card Info` | unknown | shows card information (read-only) | code |
 | S9 | `setup.usb-mode` | `USB Mode` | unknown | enters USB card-access mode | code |
 | S10 | `setup.song-mode` | `Song Mode` | unknown | normal / long-record song mode | code |
-| S11 | `test.key-pcb-test` | `RED LED` / `GREEN LED` / `KEY:` / `OK` / `NG` | unknown | a factory LED-and-key test; unreachable in v1.21 (see [boot-and-firmware.md](boot-and-firmware.md)) | code |
+| S11 | `test.key-pcb-test` | `RED LED` / `GREEN LED` / `KEY:` / `OK` / `NG` | unknown | a factory LED-and-key test; unreachable in v1.21 (see [boot-and-firmware.md](https://wiki.jamtronix.com/mr-8/boot-and-firmware/index.md)) | code |
 | S12 | `test.mode-1` | `Test Mode 1` | unknown | a factory test screen; unreachable in v1.21 | code |
 
 ## Moves
@@ -75,7 +75,7 @@ stateDiagram-v2
 
 ## Remote navigation
 
-No. The MR-8 has no MIDI IN and no inbound USB command surface (see [undocumented MIDI](midi-undocumented.md)), so
+No. The MR-8 has no MIDI IN and no inbound USB command surface (see [undocumented MIDI](https://wiki.jamtronix.com/mr-8/midi-undocumented/index.md)), so
 no message can press a key, change a page or read the screen, and nothing reports which page is showing. The MIDI
 it puts out is sync information only.
 
@@ -84,5 +84,5 @@ it puts out is sync information only.
 | ID | Question |
 |---|---|
 | Q1 | The stepping between the setup pages (which key moves between them, and the order), and the exact layout of the `main` home screen — not watched on a unit |
-| Q2 | Whether the factory pages `test.key-pcb-test` and `test.mode-1` can be reached at all: the code that would show them is orphaned in v1.21 (see [boot-and-firmware.md](boot-and-firmware.md)) |
+| Q2 | Whether the factory pages `test.key-pcb-test` and `test.mode-1` can be reached at all: the code that would show them is orphaned in v1.21 (see [boot-and-firmware.md](https://wiki.jamtronix.com/mr-8/boot-and-firmware/index.md)) |
 | Q3 | What `setup.bar-offset` does to the transmitted bar, exactly |

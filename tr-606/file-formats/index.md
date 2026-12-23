@@ -1,6 +1,6 @@
 # Roland TR-606: file and filesystem formats
 
-The firmware image is in [boot-and-firmware.md](boot-and-firmware.md). The TR-606 has no MIDI and no data port, so
+The firmware image is in [boot-and-firmware.md](https://wiki.jamtronix.com/tr-606/boot-and-firmware/index.md). The TR-606 has no MIDI and no data port, so
 its stored data never travels anywhere: this file is the model of the battery RAM as the program reads and writes
 it. The address lines and the slot→voice map are **documented** by the TR-606 Service Notes; what the cells hold was read
 from the code and seen again when running the program in a model of the board.
@@ -9,11 +9,11 @@ from the code and seen again when running the program in a model of the board.
 
 | ID | Medium | Holds | Reached by | Tag |
 |---|---|---|---|---|
-| S1 | battery RAM: 2 × µPD444C 1K × 4 static CMOS (IC7, IC8; 2,048 nibbles), battery-backed | the 32 patterns with their scale and last step, and the 8 tracks with their D.C. bar, D.S. bar and pattern group | the panel only; at the factory, the hidden RAM loader ([midi-undocumented.md](midi-undocumented.md) L1–L7) | documented; code |
+| S1 | battery RAM: 2 × µPD444C 1K × 4 static CMOS (IC7, IC8; 2,048 nibbles), battery-backed | the 32 patterns with their scale and last step, and the 8 tracks with their D.C. bar, D.S. bar and pattern group | the panel only; at the factory, the hidden RAM loader ([midi-undocumented.md](https://wiki.jamtronix.com/tr-606/midi-undocumented/index.md) L1–L7) | documented; code |
 | S2 | tape, cartridge, data port | **none** | — | documented; code (no such routine) |
 
 The SRAMs sit on the CPU's ports, not on a bus: an address is a chip-enable (PE bits 2–3) plus A9–A0, and each
-cell is one nibble ([hardware.md](hardware.md)). A pattern cell is addressed from `$22` (pattern) and `$21` (step); a
+cell is one nibble ([hardware.md](https://wiki.jamtronix.com/tr-606/hardware/index.md)). A pattern cell is addressed from `$22` (pattern) and `$21` (step); a
 track cell from `$1A` (block), `$1B` and `$1C` (bar), driven out by `sub_624`. A read is `sub_004`, a write is `sub_00C` +
 `sub_00E` (code).
 

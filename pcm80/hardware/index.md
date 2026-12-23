@@ -65,4 +65,4 @@ serves the DSP56002 host port [documented: service manual].
 
 ## Sources
 
-The PCM 80 service manual (Lexicon part number 070-10348) and the host ROM image. Details in [sources.md](sources.md).
+The PCM 80 service manual (Lexicon part number 070-10348) and the host ROM image. Details in [sources.md](https://wiki.jamtronix.com/pcm80/sources/index.md).

@@ -2,8 +2,8 @@
 
 What the TD-3 stores for the user, read from firmware 1.3.7. It has no removable media: patterns, settings and
 the pitch-CV calibration live in an on-board serial EEPROM. The firmware image and its update format are in
-[boot-and-firmware.md](boot-and-firmware.md); how patterns travel over SysEx is in
-[midi-undocumented.md](midi-undocumented.md). Below is the stored data.
+[boot-and-firmware.md](https://wiki.jamtronix.com/td-3/boot-and-firmware/index.md); how patterns travel over SysEx is in
+[midi-undocumented.md](https://wiki.jamtronix.com/td-3/midi-undocumented/index.md). Below is the stored data.
 
 ## Storage
 

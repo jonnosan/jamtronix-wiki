@@ -1,6 +1,6 @@
 # Roland TR-8: file and filesystem formats
 
-The firmware image format is in [boot-and-firmware.md](boot-and-firmware.md); the SysEx surface is in the midi-*
+The firmware image format is in [boot-and-firmware.md](https://wiki.jamtronix.com/tr-8/boot-and-firmware/index.md); the SysEx surface is in the midi-*
 files. This file is about the user data the TR-8 stores.
 
 ## Storage

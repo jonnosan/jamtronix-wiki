@@ -11,7 +11,7 @@
 | F5 | Layers, outermost first | 7/8 coding (seven data bytes, then a byte of their high bits, first byte's in bit 6); XOR with `TZ'04` (V2) or `TZ'02` (V1), whose key text shows through the zero padding of the LCD messages; then block number (16-bit), checksum, 256 data bytes; then a 16-bit LFSR XOR per 4 KB keyed by the 4 KB block number | reported ([Malvineous](https://github.com/Malvineous/behringerctl/blob/master/doc/behringer-deq2496.md)); code (all 1,394 V2 checksums hold) |
 | F6 | What reaches flash | the application is still XOR'd with a 56-byte ASCII key the boot loader removes when it loads it: `- ORIGINAL BEHRINGER CODE - COPYRIGHT 2004 - BGER/TZ - ` and a NUL on V2, **the same with 2002 on V1** | reported (V2); code (V1: only that key at that alignment leaves the image's zero runs) |
 | F7 | V1 block checksum | not the V2 form, and not the V1.4 document's "over block number and data"; not identified | code |
-| F8 | V2 application format | a length word (`0x56124`), a checksum word, then a standard **BF53x boot stream**: 1,214 blocks of 10-byte headers (address, count, flags), ending in a FINAL block exactly at the stated length. Its load addresses are the runtime map ([hardware.md](hardware.md)) | code |
+| F8 | V2 application format | a length word (`0x56124`), a checksum word, then a standard **BF53x boot stream**: 1,214 blocks of 10-byte headers (address, count, flags), ending in a FINAL block exactly at the stated length. Its load addresses are the runtime map ([hardware.md](https://wiki.jamtronix.com/deq2496/hardware/index.md)) | code |
 
 ## Boot sequence
 

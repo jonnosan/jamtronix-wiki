@@ -36,5 +36,5 @@ published.
 
 ## Sources
 
-[sources.md](sources.md): Korg's documents D1–D4 for the specifications; [Auxren's teardown](https://www.auxren.com/2015/08/inside-korg-sq1.html) and
+[sources.md](https://wiki.jamtronix.com/sq-1/sources/index.md): Korg's documents D1–D4 for the specifications; [Auxren's teardown](https://www.auxren.com/2015/08/inside-korg-sq1.html) and
 [betterfirmware's SQ-1 note](https://github.com/ericdahl-dev/betterfirmware/blob/main/research/devices/korg-sq1.md) for the chips; Infineon's FM3 documents D5–D6 for the family.

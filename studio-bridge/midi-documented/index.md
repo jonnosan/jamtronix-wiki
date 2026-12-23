@@ -9,7 +9,7 @@ What TASCAM document, restated in our own words, and where the unit differs.
 | A1 | TASCAM, *Studio Bridge Owner's Manual* (D01441320A) | §10-7 MIDI functions (p. 44), the MIDI chart (p. 58), USB (pp. 13, 50–57) |
 | A2 | TASCAM, *Model Series DAW Control Mode Manual* (MA-3932A) | HUI / Mackie Control emulation and its own MIDI chart (p. 20) |
 
-Details and links in [sources.md](sources.md).
+Details and links in [sources.md](https://wiki.jamtronix.com/studio-bridge/sources/index.md).
 
 ## Conventions
 

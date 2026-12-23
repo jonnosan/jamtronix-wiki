@@ -11,7 +11,7 @@ the unit behaves differently from, or more specifically than, the manual.
 | A2 | E-mu, *Orbit Operation Manual* (FI517 Rev. A, 1996) | the V1 firmware: banks 0–3, 55 beats, note 126/127 start/stop |
 | A3 | MMA, MIDI Tuning Standard | the bulk tuning dump the Orbit accepts |
 
-Full details and links in [sources.md](sources.md).
+Full details and links in [sources.md](https://wiki.jamtronix.com/orbit-9090/sources/index.md).
 
 ## Conventions
 
@@ -103,9 +103,9 @@ gives the arithmetic).
 | D3 | Settings persistence | Master settings written over SysEx survive a power cycle | measured 5 Dec 2026 |
 | D4 | Playback of dumps | leave about 100 ms between presets when sending dumps back in | documented |
 | D5 | Clock | with Global Tempo at a BPM, **incoming F8 is dropped in the receive interrupt**, and a timer puts the Orbit's own F8s into the receive queue at the set tempo (plus the tempo-controller offset, kept within 1–255); so internal tempo and MIDI clock never mix. With Global Tempo at Ext, the interrupt measures the spacing and queues the F8. Beats and Retrigger count that clock. **Synced LFOs follow this clock whether Beats is on or off** (the chart says Beats only; nothing on the LFO path checks Beats). The code keeps a smoothed estimate of the clock period: between clocks a synced LFO's phase advances at that estimate, and each clock pulls it back into step. **When an external clock stops, nothing resets the estimate, so a synced LFO free-runs on at the last rate** — no timeout, no snap to zero | code; documented (chart); LFOs untested on a unit |
-| D6 | Start/Stop and Song Select | ignored unless the Beats screen is showing, and that screen can only be opened from the panel (see [midi-undocumented.md](midi-undocumented.md)) | documented; code |
+| D6 | Start/Stop and Song Select | ignored unless the Beats screen is showing, and that screen can only be opened from the panel (see [midi-undocumented.md](https://wiki.jamtronix.com/orbit-9090/midi-undocumented/index.md)) | documented; code |
 | D7 | Song Position, Continue | both ignored: Beats always start from the top, on Start | documented (SPP); code (both) |
-| D8 | SysEx command table | commands `00`–`33`; besides the documented ones, only `14`, `16`, `17` and `19` do anything ([midi-undocumented.md](midi-undocumented.md)); the other 31 slots are ignored | code (table at 0x7A42) |
+| D8 | SysEx command table | commands `00`–`33`; besides the documented ones, only `14`, `16`, `17` and `19` do anything ([midi-undocumented.md](https://wiki.jamtronix.com/orbit-9090/midi-undocumented/index.md)); the other 31 slots are ignored | code (table at 0x7A42) |
 | D9 | SysEx framing | bytes are taken one at a time as they arrive, with no buffer, so a message has no length limit. Real-time bytes are handled in passing; any other status byte ends the message. The device ID must match exactly (`7F` is not accepted for E-mu messages; the Tuning Standard dump takes `7F`). Replies go out as soon as the request's bytes are read, without waiting for `F7`, and with the product byte the request used (`0A` or `04`) | code |
 | D10 | `03` parameter value | **takes any number of `pl pm vl vm` groups in one message**, applied in order until the next status byte. The Orbit's own master-settings reply (D13) uses this | code |
 | D11 | Value ranges | a value out of range is **clamped** to the parameter's range, never refused | code |

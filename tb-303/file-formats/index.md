@@ -2,18 +2,18 @@
 
 The TB-303 has no MIDI, no removable media and no data port, so its stored data never travels anywhere: its
 "file format" is the layout of its **battery-backed pattern/track memory**, as the program reads and writes it.
-The firmware image is in [boot-and-firmware.md](boot-and-firmware.md). "emulated (MAME 0.289)" is explained in the
-[README](README.md).
+The firmware image is in [boot-and-firmware.md](https://wiki.jamtronix.com/tb-303/boot-and-firmware/index.md). "emulated (MAME 0.289)" is explained in the
+[README](https://wiki.jamtronix.com/tb-303/index.md).
 
 ## Storage
 
 | ID | Medium | Holds | Reached by | Tag |
 |---|---|---|---|---|
-| S1 | battery RAM: **three** µPD444C 1024×4 static CMOS SRAMs = **3072 nibbles**, battery-backed | the patterns and the track/pattern-group chains | the panel only; at the factory, the hidden service loader ([midi-undocumented.md](midi-undocumented.md) L1–L6) | documented; reported (MAME); code |
+| S1 | battery RAM: **three** µPD444C 1024×4 static CMOS SRAMs = **3072 nibbles**, battery-backed | the patterns and the track/pattern-group chains | the panel only; at the factory, the hidden service loader ([midi-undocumented.md](https://wiki.jamtronix.com/tb-303/midi-undocumented/index.md) L1–L6) | documented; reported (MAME); code |
 | S2 | tape, cartridge, MIDI, any data port | **none** | — | code (no such routine); reported (MAME) |
 
 The SRAMs sit on the CPU's ports, not on a bus: an address is a chip number (port E bits 2,3 → the 4556) plus
-A9–A0, and each cell is one nibble ([hardware.md](hardware.md)). The reset does not clear this memory, so patterns
+A9–A0, and each cell is one nibble ([hardware.md](https://wiki.jamtronix.com/tb-303/hardware/index.md)). The reset does not clear this memory, so patterns
 persist across power-off.
 
 ## Formats
@@ -70,6 +70,6 @@ every access. (code; documented)
 
 ### Key internal-RAM cells
 
-The internal-RAM cells that back the store are listed in [hardware.md](hardware.md) (N1–N14): the key/switch snapshot, the
+The internal-RAM cells that back the store are listed in [hardware.md](https://wiki.jamtronix.com/tb-303/hardware/index.md) (N1–N14): the key/switch snapshot, the
 pitch, note and flag cells, the LED rows, the STATUS reading (`$1B`), the scan-slot counter (`$1C`), the bar number's digits,
 and the pattern and track pointers.

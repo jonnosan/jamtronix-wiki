@@ -6,8 +6,8 @@ its real external lines (the four DIN SYNC / pedal signals and one port line) th
 and the sequencer behaviour that the code explains and the owner's manual does not.
 
 Nothing here was tried on a real TR-808. "inferred (emulator run)" means the stock program was run on a software
-model of the board (see the [README](README.md)). OM / SN page references are to the owner's manual and the
-service notes ([sources.md](sources.md)).
+model of the board (see the [README](https://wiki.jamtronix.com/tr-808/index.md)). OM / SN page references are to the owner's manual and the
+service notes ([sources.md](https://wiki.jamtronix.com/tr-808/sources/index.md)).
 
 ## Summary
 
@@ -93,7 +93,7 @@ Dead code: `0x6CC`–`0x6DA`, an inverse variant of the "no 2nd part" test of su
 
 ### Writing quirks
 
-The byte-level effect of each write path is in [file-formats.md](file-formats.md).
+The byte-level effect of each write path is in [file-formats.md](https://wiki.jamtronix.com/tr-808/file-formats/index.md).
 
 | ID | Behaviour | Detail | Tag |
 |---|---|---|---|
@@ -104,7 +104,7 @@ The byte-level effect of each write path is in [file-formats.md](file-formats.md
 | W5 | **TRACK re-read at the loop point** | in track PLAY and edit, the program re-reads the TRACK knob when it loops (`0x2A9`–`0x2AD`, sub_566), so turning TRACK changes the track at the loop point | code (not run) |
 | W6 | **PLAY runs the compose code** | MODE code 3 means both PLAY and COMPOSE (the CPU cannot tell them apart); it always takes the compose path, calling sub_5A0 at each measure end, which pulses the write line. In PLAY the MODE switch's second deck cuts that line (SN p.8), so the owner's manual's memory protection holds (OM p.5). The result: in PLAY a rhythm key pressed in beat 1 replaces that measure live, a key after beat 1 replaces the next measure (`0x2B4`), neither is stored; and CLEAR before START in PLAY plays the manual selections for that run | code; documented (SN p.8, OM p.5); inferred (emulator run) |
 | W7 | Write line in PLAY | follows from W6: the CPU's write line should pulse once per measure while running in PLAY, but the switch blocks it. [bjornlustic/SuperOS-808](https://github.com/bjornlustic/SuperOS-808) reports the line low only in PATTERN CLEAR (a sampled measurement with a held step key, in `src/d650/emu/d650_host.h`); that fits this code, since a held key writes once and the PLAY pulse is short and only while running | code; reported ([bjornlustic/SuperOS-808](https://github.com/bjornlustic/SuperOS-808)); inferred |
-| W8 | **Turning MODE while running doesn't select the new mode** | there are two running loops: the write loop (`0x3C9`–`0x4FA`) looks only at MODE bit 0, the play loop (`0x157`–`0x2B7`) only at bit 1, and the rest of the knob is read after STOP. Turned from MANUAL PLAY to COMPOSE or a write position, the unit **writes the playing rhythm's number into track memory** (`0x280`, sub_5A0). Every case is in [menu-map.md](menu-map.md) M16–M24 | code; inferred (emulator run) |
+| W8 | **Turning MODE while running doesn't select the new mode** | there are two running loops: the write loop (`0x3C9`–`0x4FA`) looks only at MODE bit 0, the play loop (`0x157`–`0x2B7`) only at bit 1, and the rest of the knob is read after STOP. Turned from MANUAL PLAY to COMPOSE or a write position, the unit **writes the playing rhythm's number into track memory** (`0x280`, sub_5A0). Every case is in [menu-map.md](https://wiki.jamtronix.com/tr-808/menu-map/index.md) M16–M24 | code; inferred (emulator run) |
 
 ### Sequencer behaviour
 

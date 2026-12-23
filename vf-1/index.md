@@ -7,17 +7,20 @@
 | I3 | Firmware studied | **none read.** The 1.13 update (Standard MIDI Files `vf1-01` … `vf1-16`, of which 15 exist) was parsed for its container format only; no code was disassembled [code]. Addresses in this folder are SysEx addresses, not CPU addresses |
 | I4 | Units examined | none. Nothing here has been sent to a unit; every fact comes from BOSS and Roland documents, owners' reports, or our reading of the update files |
 | I5 | Findings as of | 18 Dec 2026 |
+| I6 | Study level | documents only |
+| I7 | Released | 1999 (documented) |
+| I8 | Latest official firmware | 1.13 (reported) |
 
 ## Status
 
 | ID | Part | Status | File |
 |---|---|---|---|
-| S1 | Documented MIDI | complete from the MIDI Implementation v1.10 and the owner's manual: the whole Roland address map (utility, user patches, edit buffer, the two request triggers), every algorithm's block layout, the PC map, bulk dump and load. Where the documents disagree with themselves, said so | [midi-documented.md](midi-documented.md) |
-| S2 | Undocumented MIDI | **not yet studied (no firmware read).** What is known beyond the documents comes from the update files (the update is itself SysEx under the VF-1's model ID) and from owners' reports (the dump format changed in 1.12) | [midi-undocumented.md](midi-undocumented.md) |
-| S3 | Hardware and memory map | specifications only. No chip identified: the documents name only a custom DSP, with no part number. No memory map | [hardware.md](hardware.md) |
-| S4 | Boot and firmware update | versions and what each changed; the update procedure and both power-on key combinations (from Roland's readmes); the update file format (from the files); reported failures and their causes | [boot-and-firmware.md](boot-and-firmware.md) |
-| S5 | File and filesystem formats | the patch and utility records as they appear in dumps; where the unit stores them is not known | [file-formats.md](file-formats.md) |
-| S6 | Menu map | complete at the level of pages, from the owner's manual; nothing watched on a unit. A script can't navigate it: no button press and no display read are known | [menu-map.md](menu-map.md) |
+| S1 | Documented MIDI | complete from the MIDI Implementation v1.10 and the owner's manual: the whole Roland address map (utility, user patches, edit buffer, the two request triggers), every algorithm's block layout, the PC map, bulk dump and load. Where the documents disagree with themselves, said so | [midi-documented.md](https://wiki.jamtronix.com/vf-1/midi-documented/index.md) |
+| S2 | Undocumented MIDI | **not yet studied (no firmware read).** What is known beyond the documents comes from the update files (the update is itself SysEx under the VF-1's model ID) and from owners' reports (the dump format changed in 1.12) | [midi-undocumented.md](https://wiki.jamtronix.com/vf-1/midi-undocumented/index.md) |
+| S3 | Hardware and memory map | specifications only. No chip identified: the documents name only a custom DSP, with no part number. No memory map | [hardware.md](https://wiki.jamtronix.com/vf-1/hardware/index.md) |
+| S4 | Boot and firmware update | versions and what each changed; the update procedure and both power-on key combinations (from Roland's readmes); the update file format (from the files); reported failures and their causes | [boot-and-firmware.md](https://wiki.jamtronix.com/vf-1/boot-and-firmware/index.md) |
+| S5 | File and filesystem formats | the patch and utility records as they appear in dumps; where the unit stores them is not known | [file-formats.md](https://wiki.jamtronix.com/vf-1/file-formats/index.md) |
+| S6 | Menu map | complete at the level of pages, from the owner's manual; nothing watched on a unit. A script can't navigate it: no button press and no display read are known | [menu-map.md](https://wiki.jamtronix.com/vf-1/menu-map/index.md) |
 
 ## Main findings
 
@@ -44,4 +47,4 @@
 
 ## Sources
 
-[sources.md](sources.md). Provenance tags are explained in the [top-level README](../README.md#provenance).
+[sources.md](https://wiki.jamtronix.com/vf-1/sources/index.md). Provenance tags are explained in the [top-level README](https://wiki.jamtronix.com/about/index.md#provenance).

@@ -5,20 +5,23 @@
 | I1 | Maker | Behringer (Music Tribe) |
 | I2 | Model(s) covered | the DSP1000P Virtualizer Pro (dual-engine multi-effects, 1998). Its sibling the DSP2024P shares the data-line scramble and the 8051 + DSP design |
 | I3 | Firmware studied | the program EPROM labelled **REV 1.0a** (the only build seen), read in full. All addresses in this folder are for that build |
-| I4 | Units examined | one unit, over MIDI and audio (19–23 Dec 2026), running our [firmware 2.0](firmware-2.0.md), which handles the stock messages unchanged, and then test firmware of our own for the panel and the DSP. Findings tagged **measured** were confirmed on it; the rest are read from the firmware. The program EPROM was dumped off the chip and read off line (18 Dec 2026) |
+| I4 | Units examined | one unit, over MIDI and audio (19–23 Dec 2026), running our [firmware 2.0](https://wiki.jamtronix.com/dsp1000p/firmware-2.0/index.md), which handles the stock messages unchanged, and then test firmware of our own for the panel and the DSP. Findings tagged **measured** were confirmed on it; the rest are read from the firmware. The program EPROM was dumped off the chip and read off line (18 Dec 2026) |
 | I5 | Findings as of | 23 December 2026 |
+| I6 | Study level | tried on a unit |
+| I7 | Released | 1998 (reported) |
+| I8 | Latest official firmware | not found |
 
 ## Status
 
 | ID | Part | Status | File |
 |---|---|---|---|
-| S1 | Documented MIDI | the manual's chart (program change + 11 CCs; it marks SysEx and clock ✕), restated and checked against the code | [midi-documented.md](midi-documented.md) |
-| S2 | Undocumented MIDI | **an undocumented SysEx set** `F0 00 20 32 dd 07 cc F7` — identify, a live read of the two level meters, a state read, and a **whole-unit dump on request**, which the panel's receive mode loads back; read from the code, the four replies confirmed on a unit | [midi-undocumented.md](midi-undocumented.md) |
-| S3 | Hardware and memory map | the 8051 family part, the **DSP (a TI TMS57002, identified from the code)**, its host port, **what each of its six programs does**, the **DSP address and value encoding behind every panel parameter** (ranges, EQ, mix, reverb times), the key codes, **which bit lights which LED**, the display and the serial EEPROM, and ~1.9 KB of unused EPROM; from the code, with the keys, the LEDs and how the DSP chip behaves measured on a unit | [hardware.md](hardware.md) |
-| S4 | Boot and firmware | the EPROM, the boot sequence and **two power-on key combinations** (a factory reset and an undocumented version display), a **power-on delay-RAM test with an undocumented "rr" fault display**; no in-field update, but a socketed EPROM: our **[firmware 2.0](firmware-2.0.md)** is built and running | [boot-and-firmware.md](boot-and-firmware.md) |
-| S5 | File and filesystem formats | the 1 KB serial EEPROM holds all 100 presets and the settings; that is what the dump transmits | [file-formats.md](file-formats.md) |
-| S6 | Menu map | the whole front panel from the code and the manual; stock firmware exposes no panel command, so **no script can drive a stock unit**; on 2.0 the monitor reads the display and presses keys | [menu-map.md](menu-map.md) |
-| S7 | Custom firmware | **2.0**: tempo sync of every delay and LFO to MIDI clock, freeze, tap tempo, half / double time, a SysEx monitor (memory, EEPROM and DSP read/write, a remote panel) and a meter stream; source and a patcher for your own chip; tested on a unit | [firmware-2.0.md](firmware-2.0.md) |
+| S1 | Documented MIDI | the manual's chart (program change + 11 CCs; it marks SysEx and clock ✕), restated and checked against the code | [midi-documented.md](https://wiki.jamtronix.com/dsp1000p/midi-documented/index.md) |
+| S2 | Undocumented MIDI | **an undocumented SysEx set** `F0 00 20 32 dd 07 cc F7` — identify, a live read of the two level meters, a state read, and a **whole-unit dump on request**, which the panel's receive mode loads back; read from the code, the four replies confirmed on a unit | [midi-undocumented.md](https://wiki.jamtronix.com/dsp1000p/midi-undocumented/index.md) |
+| S3 | Hardware and memory map | the 8051 family part, the **DSP (a TI TMS57002, identified from the code)**, its host port, **what each of its six programs does**, the **DSP address and value encoding behind every panel parameter** (ranges, EQ, mix, reverb times), the key codes, **which bit lights which LED**, the display and the serial EEPROM, and ~1.9 KB of unused EPROM; from the code, with the keys, the LEDs and how the DSP chip behaves measured on a unit | [hardware.md](https://wiki.jamtronix.com/dsp1000p/hardware/index.md) |
+| S4 | Boot and firmware | the EPROM, the boot sequence and **two power-on key combinations** (a factory reset and an undocumented version display), a **power-on delay-RAM test with an undocumented "rr" fault display**; no in-field update, but a socketed EPROM: our **[firmware 2.0](https://wiki.jamtronix.com/dsp1000p/firmware-2.0/index.md)** is built and running | [boot-and-firmware.md](https://wiki.jamtronix.com/dsp1000p/boot-and-firmware/index.md) |
+| S5 | File and filesystem formats | the 1 KB serial EEPROM holds all 100 presets and the settings; that is what the dump transmits | [file-formats.md](https://wiki.jamtronix.com/dsp1000p/file-formats/index.md) |
+| S6 | Menu map | the whole front panel from the code and the manual; stock firmware exposes no panel command, so **no script can drive a stock unit**; on 2.0 the monitor reads the display and presses keys | [menu-map.md](https://wiki.jamtronix.com/dsp1000p/menu-map/index.md) |
+| S7 | Custom firmware | **2.0**: tempo sync of every delay and LFO to MIDI clock, freeze, tap tempo, half / double time, a SysEx monitor (memory, EEPROM and DSP read/write, a remote panel) and a meter stream; source and a patcher for your own chip; tested on a unit | [firmware-2.0.md](https://wiki.jamtronix.com/dsp1000p/firmware-2.0/index.md) |
 | S8 | Custom firmware, from scratch | **3.03** turns the unit into a bassline synth and drum machine; nothing of the original firmware is left. In a repository of its own | [virtualizer-303](https://github.com/jonnosan/virtualizer-303) |
 
 ## Main findings
@@ -49,24 +52,24 @@
    manual doesn't mention. There is no user-reachable test or service mode [code].
 7. **No remote panel in stock firmware** — no SysEx reads the panel or injects a key — but both halves exist in
    RAM: the full panel state (the 2½-digit number, both L/R ladders and the button LEDs) is a 16-byte buffer,
-   and the key state is a 2-byte latch (every key code is in [hardware.md](hardware.md#keys), every LED's bit in
-   [hardware.md](hardware.md#leds)). Reaching them
-   needs custom firmware [code; inferred]: on [firmware 2.0](firmware-2.0.md#a-remote-panel-through-the-monitor) the
+   and the key state is a 2-byte latch (every key code is in [hardware.md](https://wiki.jamtronix.com/dsp1000p/hardware/index.md#keys), every LED's bit in
+   [hardware.md](https://wiki.jamtronix.com/dsp1000p/hardware/index.md#leds)). Reaching them
+   needs custom firmware [code; inferred]: on [firmware 2.0](https://wiki.jamtronix.com/dsp1000p/firmware-2.0/index.md#a-remote-panel-through-the-monitor) the
    monitor reads the display and presses keys through them [measured 19 Dec 2026].
 8. **Every panel parameter's DSP address is in the firmware's tables**, for all 32 effects: one routine per
    effect and parameter writes known DSP parameter words. The delay time is decoded in full: a length in
    **samples at 46.875 kHz** (12 MHz / 256) at DSP addresses `0x4B` (left) / `0x4C` (right), with a short gain
    dip around each change [code; measured 19 Dec 2026 (the sample rate: delays set from it time to within 0.5 ms on the unit)].
-   That is what [firmware 2.0](firmware-2.0.md)'s tempo sync writes.
+   That is what [firmware 2.0](https://wiki.jamtronix.com/dsp1000p/firmware-2.0/index.md)'s tempo sync writes.
 9. **What the six DSP programs do, and every parameter's value** [code; reverb times also checked on an emulator]: 14-comb
    reverbs with a gate in every one; a delay family whose Delay/Echo difference is a straight vs crossed feedback
    matrix plus a filter; a 10-band vocoder; a hard-clip vocal distortion with a built-in noise gate; a three-line
    Doppler rotary. Reverb times are straight lines over Variation (Plate 1–8 s, not the manual's 0–9 s; Cathedral
    stalls near 10–10.5 s from Variation 25), EQ is one ~1 dB-a-step shelf everywhere, Mix is an equal-power
-   crossfade, and **IN/OUT in External mode mutes** rather than bypasses ([hardware.md](hardware.md#what-the-dsp-programs-do)).
+   crossfade, and **IN/OUT in External mode mutes** rather than bypasses ([hardware.md](https://wiki.jamtronix.com/dsp1000p/hardware/index.md#what-the-dsp-programs-do)).
 10. **The EPROM is not full**: 1,957 bytes at `0x6377`–`0x6B1B` are unused (filled with `0x00`, not `0xFF`) — room
    for a patch without removing anything [code].
-11. **Custom firmware works**: [firmware 2.0](firmware-2.0.md) adds MIDI-clock sync of every delay time and LFO
+11. **Custom firmware works**: [firmware 2.0](https://wiki.jamtronix.com/dsp1000p/firmware-2.0/index.md) adds MIDI-clock sync of every delay time and LFO
    rate, freeze on CC 64, tempo by CC 31 and by tapping, half / double time, a SysEx monitor and a meter stream,
    in that free space and in zero words the DSP-program loaders can make instead of read. Burned and tested on a
    unit [measured 19 Dec 2026].
@@ -79,4 +82,4 @@
 
 ## Sources
 
-[sources.md](sources.md). Provenance tags are explained in the [top-level README](../README.md#provenance).
+[sources.md](https://wiki.jamtronix.com/dsp1000p/sources/index.md). Provenance tags are explained in the [top-level README](https://wiki.jamtronix.com/about/index.md#provenance).

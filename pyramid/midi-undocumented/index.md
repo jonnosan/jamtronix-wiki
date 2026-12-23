@@ -61,7 +61,7 @@ project. [code]
 
 Stock 4.03 has no way to read or press the panel over MIDI (above). Internally, though, the scanner hands every
 control to one dispatcher, `0x0802C7E8`, as a `(type, code)` pair, and those codes are a firmware fact worth
-recording — our [PyraOS 4.03-M1](pyraos-4.03-m1.md) patch exposes them (it tees each pair out as SysEx and injects
+recording — our [PyraOS 4.03-M1](https://wiki.jamtronix.com/pyramid/pyraos-4.03-m1/index.md) patch exposes them (it tees each pair out as SysEx and injects
 one by CALL-ing `0x0802C7E8`), which is how the whole map below was captured and driven on the unit.
 
 `type` carries the kind and, for the buttons, which one; `code` is 0 except for pads. A **release** is the press
@@ -94,7 +94,7 @@ can't be driven this way yet; everything reachable by button, pad, transport or 
 From the 4.03 image, following the MIDI IN port's receive interrupt to the command queue and the dispatcher
 (`0x08068204`). The pass-through of notes and CCs and the messages sent at Start, Stop and load were seen on a unit; the
 TURBO MIDI messages and the SysEx handling have **not** been tried. The panel key codes above were captured on the
-unit through the [PyraOS 4.03-M1](pyraos-4.03-m1.md) patch's KEY_DUP tee and confirmed by injecting each one.
+unit through the [PyraOS 4.03-M1](https://wiki.jamtronix.com/pyramid/pyraos-4.03-m1/index.md) patch's KEY_DUP tee and confirmed by injecting each one.
 
 ## Open questions
 

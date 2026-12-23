@@ -9,7 +9,7 @@ below are BOSS's; the rest is what follows from them and from owners' reports.
 |---|---|---|---|
 | H1 | Type | 24-bit multiple effects processor with COSM modelling; half-rack (a rack adaptor was an option); made in Japan | documented |
 | H2 | Processing | a custom DSP, high-speed in BOSS's words; no part number given anywhere. BOSS's marketing gives 30-bit internal processing | documented |
-| H3 | Program | system software in rewritable flash, updated over MIDI (see [boot-and-firmware.md](boot-and-firmware.md)); an update carries 15 pieces of 64 KiB, so the flash holds at least 960 KiB, probably 1 MiB | documented (MIDI update); code (the pieces); inferred (the size) |
+| H3 | Program | system software in rewritable flash, updated over MIDI (see [boot-and-firmware.md](https://wiki.jamtronix.com/vf-1/boot-and-firmware/index.md)); an update carries 15 pieces of 64 KiB, so the flash holds at least 960 KiB, probably 1 MiB | documented (MIDI update); code (the pieces); inferred (the size) |
 | H4 | A/D | 24-bit, 64 times oversampling, delta-sigma | documented |
 | H5 | D/A | 24-bit, 128 times oversampling, delta-sigma | documented |
 | H6 | Sample rate | 44.1 kHz | documented |
@@ -20,7 +20,7 @@ below are BOSS's; the rest is what follows from them and from owners' reports.
 | H11 | Digital output | coaxial (RCA), S/PDIF to EIAJ CP-1201, 75 Ω; output only, no digital input | documented |
 | H12 | Dynamic range | 97 dB or more (IHF-A) | documented |
 | H13 | Display | backlit graphic LCD with a level meter; no LEDs | documented |
-| H14 | Controls | six buttons, one push-turn encoder (NUMBER/VALUE with EFFECTS/ENTER), and a concentric input-level knob whose push is the power switch (see [menu-map.md](menu-map.md)) | documented |
+| H14 | Controls | six buttons, one push-turn encoder (NUMBER/VALUE with EFFECTS/ENTER), and a concentric input-level knob whose push is the power switch (see [menu-map.md](https://wiki.jamtronix.com/vf-1/menu-map/index.md)) | documented |
 | H15 | MIDI | IN and OUT (no THRU) | documented |
 | H16 | Pedal jacks | EXP PEDAL/CTL 1,2: an expression pedal, or one or two footswitches (two with a split cable) | documented |
 | H17 | Power | 14 V AC adaptor (BRC-120 / 230 / 240), 800 mA; the same adaptor as the GT-6 and GR-33. After switch-on a protection circuit keeps the output muted for a few seconds | documented; reported ([owners' group thread 977](https://synth-diy.org/yg-archives2/group/BOSSVF1/thread/977/)) |
@@ -42,8 +42,8 @@ supply it to the public [reported].
 ## Memory map
 
 **Not known.** The firmware has not been read and no schematic was available. The only addresses known are SysEx
-addresses: the user-data map in [midi-documented.md](midi-documented.md) and the update window `10 00 00 00` …
-`10 07 7E 00` in [boot-and-firmware.md](boot-and-firmware.md). Neither says where anything sits on the CPU's bus.
+addresses: the user-data map in [midi-documented.md](https://wiki.jamtronix.com/vf-1/midi-documented/index.md) and the update window `10 00 00 00` …
+`10 07 7E 00` in [boot-and-firmware.md](https://wiki.jamtronix.com/vf-1/boot-and-firmware/index.md). Neither says where anything sits on the CPU's bus.
 
 Owners' reports bear on the hardware: Roland service treated a failed update (a flash checksum error that no longer
 let the unit start its update mode) as a main-board replacement [reported ([owners' group thread 1148](https://synth-diy.org/yg-archives2/group/BOSSVF1/thread/1148/))].
@@ -51,4 +51,4 @@ let the unit start its update mode) as a main-board replacement [reported ([owne
 ## Sources
 
 The owner's manual's specifications and the Speaker Modeling leaflet; BOSS's product page; owners' reports. Details in
-[sources.md](sources.md).
+[sources.md](https://wiki.jamtronix.com/vf-1/sources/index.md).

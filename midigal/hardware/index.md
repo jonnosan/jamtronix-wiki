@@ -32,4 +32,4 @@ datasheet; not read from an image).
 
 The designer's [MidiGAL page](https://midisizer.com/midigal/) and [build page](https://midisizer.com/midigal/building-midigal/),
 and the published [schematic](https://midisizer.com/wp-content/uploads/2015/03/midigal_sch.pdf) (details in
-[sources.md](sources.md)). Gerbers are not published.
+[sources.md](https://wiki.jamtronix.com/midigal/sources/index.md)). Gerbers are not published.

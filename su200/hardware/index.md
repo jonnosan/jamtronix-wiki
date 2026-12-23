@@ -1,7 +1,7 @@
 # Yamaha SU200: hardware
 
 From one unit opened on 20 Dec 2026, with the owner's manual for the specifications. No schematic or service manual
-was read: a service manual exists (listed in [sources.md](sources.md)), but we could only see its preview.
+was read: a service manual exists (listed in [sources.md](https://wiki.jamtronix.com/su200/sources/index.md)), but we could only see its preview.
 
 ## Specifications
 
@@ -59,4 +59,4 @@ Not known: no firmware was read and no schematic was seen.
 
 ## Sources
 
-The unit itself, the owner's manual and the chip makers' datasheets (details in [sources.md](sources.md)).
+The unit itself, the owner's manual and the chip makers' datasheets (details in [sources.md](https://wiki.jamtronix.com/su200/sources/index.md)).

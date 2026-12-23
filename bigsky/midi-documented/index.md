@@ -71,7 +71,7 @@ it: CCs, program change and bank select. No SysEx is documented beyond the Prese
 | ID | Message | Function | Tag |
 |---|---|---|---|
 | M3 | MIDI clock (`F8`) | with the preset's MIDI clock parameter on, sets pre-delay; on Magneto and Nonlinear it sets the decay instead. Added in 1.15, per preset from 1.44 | documented |
-| M4 | Preset dump (Globals) | sends one preset or all 300 as SysEx, for another BigSky or a recorder. The format is not documented; it is the preset write of [midi-undocumented.md](midi-undocumented.md) | documented; code (the format) |
+| M4 | Preset dump (Globals) | sends one preset or all 300 as SysEx, for another BigSky or a recorder. The format is not documented; it is the preset write of [midi-undocumented.md](https://wiki.jamtronix.com/bigsky/midi-undocumented/index.md) | documented; code (the format) |
 
 ## Where the unit differs from the documents
 

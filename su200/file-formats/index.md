@@ -1,8 +1,8 @@
 # Yamaha SU200: file and filesystem formats
 
 What user data the device stores and how. The firmware's location is in
-[boot-and-firmware.md](boot-and-firmware.md); there is no MIDI dump of any kind
-([midi-documented.md](midi-documented.md)).
+[boot-and-firmware.md](https://wiki.jamtronix.com/su200/boot-and-firmware/index.md); there is no MIDI dump of any kind
+([midi-documented.md](https://wiki.jamtronix.com/su200/midi-documented/index.md)).
 
 ## Storage
 

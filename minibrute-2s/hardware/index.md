@@ -58,4 +58,4 @@ Flash, base `0x08004000`; `0x08000000` to `0x08003FFF` is not in the update file
 
 ## Sources
 
-No schematic or service manual; addresses are from the firmware image. See [sources.md](sources.md).
+No schematic or service manual; addresses are from the firmware image. See [sources.md](https://wiki.jamtronix.com/minibrute-2s/sources/index.md).

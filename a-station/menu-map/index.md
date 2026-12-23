@@ -7,7 +7,7 @@ nothing of it has been tried on a unit; the few rows that have are tagged measur
 
 **The FUNCTION switch decides what the keypad is**: at NORMAL it selects programs, at SHIFT it opens ten menus, 84
 pages in all. MODE SELECT steps through the five modes. The format is explained in
-[the template](../TEMPLATE/menu-map.md); `python3 menumap.py route a-station STATE` prints a route.
+[the template](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md); `python3 menumap.py route a-station STATE` prints a route.
 
 ## Panel
 
@@ -28,7 +28,7 @@ job.
 | C9 | PULSE WIDTH | width, or LFO 2 or (with SHIFT) mod envelope depth when PWM SOURCE is at LFO 2 | CC 45; CC 46, 47 for osc 1 | documented; code |
 | C10 | WAVEFORM | with SHIFT: sine and triangle instead of saw and square | in CC 70 | documented; code |
 | C11 | OSC SELECT, LFO SELECT, mixer SOURCE, PWM SOURCE | which oscillator, LFO, source and PWM depth the shared knobs edit. They don't change the sound or the display | sent as NRPN 26, all four in one value; receiving it doesn't move them | documented; code (0x4906, 0x4484) |
-| C12 | The other knobs and switches | edit the sound directly; they have no second function | their CC, see [midi-documented.md](midi-documented.md), N5 | documented; code |
+| C12 | The other knobs and switches | edit the sound directly; they have no second function | their CC, see [midi-documented.md](https://wiki.jamtronix.com/a-station/midi-documented/index.md), N5 | documented; code |
 
 ## Overview
 
@@ -260,7 +260,7 @@ count.
 | M57 | `confirm.one-program` | + | `program` | **overwrites the selected program** with the factory one, and loads it | none | documented; code (0x43AC) |
 | M58 | `confirm.globals` | + | `program` | **resets every global setting**: both channels 1, memory protect on | none | code (0x4440, 0xA326) |
 | M59 | `confirm-2.*` | + | `program` | **overwrites 100 programs**. The old sound stays in use until you select a program, and saving it would write the old sound back | none | documented; code (0x43E4) |
-| M60 | `tx-channel` | KEY 4+KEY 6 | same | held together, KEY 5 up: sends the factory OS from MIDI OUT (X6 in [midi-undocumented.md](midi-undocumented.md)); only sends | none | code (0x3432) |
+| M60 | `tx-channel` | KEY 4+KEY 6 | same | held together, KEY 5 up: sends the factory OS from MIDI OUT (X6 in [midi-undocumented.md](https://wiki.jamtronix.com/a-station/midi-undocumented/index.md)); only sends | none | code (0x3432) |
 | M61 | `tx-channel`, `rx-channel` | PORTA/DATA | same | sets the channel. The number keys, `+` and `-` do nothing here | none | documented; code (0x35D0, 0xA240) |
 | M62 | `save`, `utility`, `global.*`, `restore.*`, `confirm.*`, `confirm-2.*`, `tx-channel`, `rx-channel` | FUNCTION=SHIFT | same | only changes the second functions of the knobs; also drops an unfinished number | none | code (0x3888) |
 | M63 | `off` | power-on: MODE SELECT | `os-update.new-os` |  | none | documented; code (0x12F8) |
@@ -296,7 +296,7 @@ count.
 | H1 | M38 | overwrites the destination program, with no second question, once memory protect is off | documented; code |
 | H2 | M57, M58, M59 | the last `+` of a restore: overwrites one program, all global settings, or 100 programs. With memory protect on nothing is written, but the program or the stored globals are still loaded again, so unsaved changes go | documented; code |
 | H3 | M49, and DEMO at the second confirmation | steps to another page but leaves the confirmation armed, so the next `+` acts on the page now shown. At the second one the source is then wrong: from `b1`, `1P` copies whatever lies outside the sound memory over the whole bank, `gL` copies your bank 1 over it, and from `b2` you get `b1`. Memory protect blocks it. **Use KEY 9 or MODE SELECT, never DEMO** | code (0x3F8A, 0x43E4); inferred (what `1P` copies) |
-| H4 | `os-update.*`, `os-restore.*`, M71 | replace the installed OS. The restore puts back the OS the unit was made with, which may be older and store things differently ([boot-and-firmware.md](boot-and-firmware.md), K1 and K2) | documented (update); code |
+| H4 | `os-update.*`, `os-restore.*`, M71 | replace the installed OS. The restore puts back the OS the unit was made with, which may be older and store things differently ([boot-and-firmware.md](https://wiki.jamtronix.com/a-station/boot-and-firmware/index.md), K1 and K2) | documented (update); code |
 | H5 | Anything that loads a program | unsaved edits go without a question: a digit entry, `+` and `-`, a program change over MIDI, **and the demo** | code (0x41D8, 0x4D00) |
 | H6 | Save mode, while MIDI is arriving | a program change received there loads a program **and changes the destination** | code (0x4196) |
 | H7 | Utility and its Global menu | `+` and `-` switch memory protect even when a menu page is showing; that is where a stray press unprotects the memory | code (0x3EEA) |
@@ -311,18 +311,18 @@ count.
 ## Remote navigation
 
 **No.** No message presses a key, opens a page or moves the FUNCTION switch, and none reads the display, the mode or the
-page [code: the whole receive map and every SysEx type, see [midi-undocumented.md](midi-undocumented.md), M1–M5 and S3].
+page [code: the whole receive map and every SysEx type, see [midi-undocumented.md](https://wiki.jamtronix.com/a-station/midi-undocumented/index.md), M1–M5 and S3].
 **It is hardly needed**: all 84 menu pages and all of the Global menu but the clock inspector can be set by message.
 Only saving to a chosen place (a program dump does it), memory protect, restores and the demo need hands.
 
 | ID | Rule | Tag |
 |---|---|---|
-| N1 | **Set a page without opening it**: send its message from "Set by MIDI". Ranges and the byte behind each are in [midi-undocumented.md](midi-undocumented.md) ("One map for every CC and NRPN") and the manual's lists. If the page is open, its value changes on the display | code (0x4B24, 0x4B62); measured 10 Dec 2026 (68 CCs) |
-| N2 | **Read values back** with a dump request for the current sound or the globals ([midi-documented.md](midi-documented.md), D1). The globals come from the stored copy, so a change made by NRPN shows only after the mode is left by hand | measured 5 Dec 2026 (the requests); code |
+| N1 | **Set a page without opening it**: send its message from "Set by MIDI". Ranges and the byte behind each are in [midi-undocumented.md](https://wiki.jamtronix.com/a-station/midi-undocumented/index.md) ("One map for every CC and NRPN") and the manual's lists. If the page is open, its value changes on the display | code (0x4B24, 0x4B62); measured 10 Dec 2026 (68 CCs) |
+| N2 | **Read values back** with a dump request for the current sound or the globals ([midi-documented.md](https://wiki.jamtronix.com/a-station/midi-documented/index.md), D1). The globals come from the stored copy, so a change made by NRPN shows only after the mode is left by hand | measured 5 Dec 2026 (the requests); code |
 | N3 | **Watch where a person is**: turning PORTA/DATA on a page sends that page's message. Moving OSC SELECT, SOURCE, PWM SOURCE or LFO SELECT sends NRPN 26: bits 0–1 the oscillator, 2–3 the source, 4–5 the PWM source, 6 the LFO, each from 0; the same byte is in a dump of the current sound | code (0x4906, 0x4A54) |
 | N4 | **Make the menu keys predictable**: NRPN 47 = 0 sets the `id` page to `oF`, so that the key of another menu always opens its first page. On channel 1: `B0 62 2F 06 00`. The manual gives `oF` as the factory setting; this OS's built-in defaults have `on` | code (0x3A94, 0xA326); documented |
 | N5 | NRPN 46 sets how long a knob's value hides the page (`PP`); 0 keeps the display still for a camera | documented; code |
-| N6 | **One setting out of a shared message**: NRPN 104–107 carry the field and its value ([midi-undocumented.md](midi-undocumented.md), P1–P4) | code |
+| N6 | **One setting out of a shared message**: NRPN 104–107 carry the field and its value ([midi-undocumented.md](https://wiki.jamtronix.com/a-station/midi-undocumented/index.md), P1–P4) | code |
 | N7 | **Know the mode from the lowest LED that is lit.** PROGRAM is lit in every mode and blinks the bank number; the mode's own LED is lit as well. The manual speaks of one LED per mode | code (0xC4E, 0xD62); documented |
 | N8 | **LEDs that lie for a moment**: MIDI RX CH and MIDI TX CH flicker in any mode: RX with any channel message on the receive channel and with the unit's own audition notes, TX with panel dumps and with every arpeggiator step, even one that isn't sent. On `iS` and `it` all five are an input meter, filling from SAVE upwards | documented (RX, meter); code (0xC68, 0xD12, 0xD3A) |
 | N9 | **Dots that lie**: in `program` the left dot (EDIT) means edited, **but for half a second after a knob turn it means "back at the stored value"**. The right one (WRITE) flashes whenever flash is written, also on leaving a global mode | documented (the two dots); code (0x39CE, 0x3A06, 0x42D8) |

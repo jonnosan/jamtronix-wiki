@@ -1,10 +1,10 @@
 # Novation Drum Station: undocumented MIDI
 
 Read from the v1.3 program with a recursive-descent disassembly over
-[MAME's MN1880 decoder](https://github.com/mamedev/mame/blob/master/src/devices/cpu/mn1880/mn1880d.cpp). About a
-about 40% of the 32 KB program is reached that way (seeding the main loop's task table as well as the vectors);
+[MAME's MN1880 decoder](https://github.com/mamedev/mame/blob/master/src/devices/cpu/mn1880/mn1880d.cpp). About
+40% of the 32 KB program is reached that way (seeding the main loop's task table as well as the vectors);
 the rest is data tables, the ADSP-2181 download image, and code reached only through further indirect jumps. All
-code lives in `0x0000`–`0x7FFF` and the program space is big-endian (see [hardware.md](hardware.md)); data
+code lives in `0x0000`–`0x7FFF` and the program space is big-endian (see [hardware.md](https://wiki.jamtronix.com/drum-station/hardware/index.md)); data
 addresses are the CPU's internal/RAM space.
 
 ## Summary
@@ -18,7 +18,7 @@ addresses are the CPU's internal/RAM space.
   dump-request command and the unit does not reply to one** (code).
 - Against the usual targets: **test/service mode** — none found, after checking the four places one could live
   (the power-on key test, the SysEx command set, the key decoder, and the main loop's task scheduler — see
-  [boot-and-firmware.md](boot-and-firmware.md)); **screen read** — none (the display is two 7-segment digits and
+  [boot-and-firmware.md](https://wiki.jamtronix.com/drum-station/boot-and-firmware/index.md)); **screen read** — none (the display is two 7-segment digits and
   eight LEDs, multiplexed from RAM); **button-press inject** — none (code).
 
 ## Messages
@@ -65,7 +65,7 @@ runs a SysEx dump from the panel, as the manual describes (code).
 
 Each image byte is carried as **two MIDI bytes, high nibble first**, each in the range `0x00`–`0x0F`. The handler
 rebuilds a byte by swapping the nibbles of the first and OR-ing the second (`xch4` then `or`), which is why every
-payload byte of a dump file is `0x00`–`0x0F`. The layout is in [file-formats.md](file-formats.md).
+payload byte of a dump file is `0x00`–`0x0F`. The layout is in [file-formats.md](https://wiki.jamtronix.com/drum-station/file-formats/index.md).
 
 ## How it was found
 

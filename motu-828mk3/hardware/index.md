@@ -36,4 +36,4 @@ registers and the command-DSP messages; they are not repeated here.
 
 ## Sources
 
-[sources.md](sources.md).
+[sources.md](https://wiki.jamtronix.com/motu-828mk3/sources/index.md).

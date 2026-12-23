@@ -1,7 +1,7 @@
 # Roland TR-707: documented MIDI implementation
 
 What Roland documents, restated in our own words. Rows say where the code differs. Addresses are for MAME's dump
-(see [README.md](README.md)); nothing here has been tried on a unit.
+(see [README.md](https://wiki.jamtronix.com/tr-707/index.md)); nothing here has been tried on a unit.
 
 ## Sources
 
@@ -10,7 +10,7 @@ What Roland documents, restated in our own words. Rows say where the code differ
 - **TR-727 Owner's Manual**: chart p.49, implementation p.50-51. The same protocol, and the legible copy.
 - **TR-707/727 Service Notes** (1st edition, July 1985): MIDI implementation p.17 (a poor scan).
 
-Details and links in [sources.md](sources.md).
+Details and links in [sources.md](https://wiki.jamtronix.com/tr-707/sources/index.md).
 
 ## Conventions
 
@@ -21,7 +21,7 @@ Details and links in [sources.md](sources.md).
 | C3 | Mode gate | notes, Song Select and Song Position act only in Track Play | documented |
 | C4 | Tape | all MIDI is ignored while a tape operation runs | documented |
 | C5 | SysEx header | `F0 41 <op>`: Roland's maker ID and an operation byte, with **no device or model byte** | documented |
-| C6 | Bulk data | each RAM byte sent as two 7-bit bytes, a checksum per block (details from the code in [file-formats.md](file-formats.md)) | documented; details code |
+| C6 | Bulk data | each RAM byte sent as two 7-bit bytes, a checksum per block (details from the code in [file-formats.md](https://wiki.jamtronix.com/tr-707/file-formats/index.md)) | documented; details code |
 
 ## Messages
 

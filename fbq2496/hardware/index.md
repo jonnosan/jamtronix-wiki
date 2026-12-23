@@ -10,7 +10,7 @@ the lid off; the underside is never shown. Part details come from the chip maker
 | H1 | DSP | Analog Devices **ADSP-21261** SHARC, marked `ADSP-21261 SKSTZ150`: 150 MHz, 144-lead LQFP (20 × 20 mm), commercial temperature range, lead-free; third-generation SHARC, 32-bit floating point | reported ([Gel TV's repair video](https://www.youtube.com/watch?v=ZhZ46HVf6Nw), showing the board: the marking); documented ([ADSP-21261 datasheet](https://www.analog.com/en/products/adsp-21261.html): what the part number means) |
 | H2 | Host processor | none seen on the top side: MIDI, panel and audio presumably all on the ADSP-21261 | inferred |
 | H3 | On-chip memory | the ADSP-21261's own RAM, and 3 Mbit of mask ROM programmed by Analog Devices (boot kernel and libraries), not writable in the field | documented ([ADSP-21261 datasheet](https://www.analog.com/en/products/adsp-21261.html)) |
-| H4 | Program memory | external, loaded at reset (see [boot-and-firmware.md](boot-and-firmware.md)); the chip was not seen | documented (the DSP's boot modes); inferred (that it is underneath the board) |
+| H4 | Program memory | external, loaded at reset (see [boot-and-firmware.md](https://wiki.jamtronix.com/fbq2496/boot-and-firmware/index.md)); the chip was not seen | documented (the DSP's boot modes); inferred (that it is underneath the board) |
 | H5 | Converters | 24-bit, 96 kHz; one stereo codec, reported to be a Cirrus Logic **CS4272** (24-bit ADC and DAC, up to 192 kHz, I²S audio, SPI or I²C control) | documented (24-bit / 96 kHz, user manual); reported ([gearspace](https://gearspace.com/threads/audio-interfaces-and-their-ad-da-chips-listed.542009/page-22): the CS4272) |
 | H6 | Audio I/O | two balanced inputs and two balanced outputs, each a combined XLR and ¼" TRS jack; input level switch −10 dBV / +4 dBu | documented |
 | H7 | Bypass | relay hard bypass, by BYPASS and when the power fails | documented |
@@ -37,8 +37,8 @@ Also on the top side: the combined XLR / ¼" jacks X3–X6, switches SW1 and SW2
 The likely signal path: balanced input, input buffer, codec ADC, DSP, codec DAC, output buffer, balanced output,
 with the relays able to join each input straight to its output [inferred].
 
-Compared with the [DEQ2496](../deq2496/hardware.md): that unit (V2) has a Blackfin host and two ADSP-21065L SHARCs,
-and AKM converters; the [REV2496](../rev2496/hardware.md) has an ARM controller, one ADSP-21161N and a CS4272. The
+Compared with the [DEQ2496](https://wiki.jamtronix.com/deq2496/hardware/index.md): that unit (V2) has a Blackfin host and two ADSP-21065L SHARCs,
+and AKM converters; the [REV2496](https://wiki.jamtronix.com/rev2496/hardware/index.md) has an ARM controller, one ADSP-21161N and a CS4272. The
 FBQ2496 shares the CS4272 (reported) with the REV2496 but uses a later SHARC than either.
 
 ## Memory map
@@ -50,4 +50,4 @@ its datasheet and hardware reference.
 
 [Gel TV's repair video](https://www.youtube.com/watch?v=ZhZ46HVf6Nw) (top side of the board), the [ADSP-21261 datasheet](https://www.analog.com/en/products/adsp-21261.html),
 the [gearspace thread](https://gearspace.com/threads/audio-interfaces-and-their-ad-da-chips-listed.542009/page-22) for the
-codec, and Behringer's user manual ([sources.md](sources.md)).
+codec, and Behringer's user manual ([sources.md](https://wiki.jamtronix.com/fbq2496/sources/index.md)).

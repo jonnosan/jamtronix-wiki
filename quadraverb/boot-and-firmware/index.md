@@ -8,7 +8,7 @@ From the Plus OS EPROM read off line. **Nothing here has been tried on a unit.**
 |---|---|---|---|
 | F1 | Store | the OS is a single socketed EPROM, a 27C512, holding the whole 8051 code space (64 KB). The "Plus" *is* this EPROM: a Plus is an EPROM swap into original QuadraVerb hardware | documented; code |
 | F2 | Image format | a raw 8051 image, 65,536 bytes, no header. **The archived dumps are scrambled**: address bits A0–A7 are reversed, data bits are straight. Byte `a` of the program is at `(a & FF00h) \| bit-reverse(a & FFh)` in the file. The last two bytes are a checksum: 01FEh plus the sum of bytes `0x0000`–`0xFFFD`, high byte first | code |
-| F3 | Builds read | 2.03, and one labelled v2.00 that shows `NUMBER: 2.01`. Most bytes differ in place because code was inserted and everything after it moved. The page lists, the power-on buttons and the 90 factory programs are the same; the scrolling credits of 2.01 are blank in 2.03. SHA-256 in [sources.md](sources.md) | code |
+| F3 | Builds read | 2.03, and one labelled v2.00 that shows `NUMBER: 2.01`. Most bytes differ in place because code was inserted and everything after it moved. The page lists, the power-on buttons and the 90 factory programs are the same; the scrolling credits of 2.01 are blank in 2.03. SHA-256 in [sources.md](https://wiki.jamtronix.com/quadraverb/sources/index.md) | code |
 
 ## Boot sequence
 

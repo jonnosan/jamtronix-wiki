@@ -3,7 +3,7 @@
 The Behringer TD-3 (2019) is a reissue of Roland's TB-303 Bass Line (1982). The analogue signal path and the
 playing model are faithful; the brain behind them is a different century of engineering. This page compares the
 two **firmwares and digital architectures** — the TD-3 as documented in this folder, the TB-303 as read from its
-mask ROM (see [tb-303/](../tb-303/)).
+mask ROM (see [tb-303/](https://wiki.jamtronix.com/tb-303/index.md)).
 
 The short version: the TD-3 keeps the 303's sound and its step/slide/accent feel, but replaces a closed 4-bit
 mask-ROM controller with only CV/GATE out and a DIN sync input with a 32-bit, flash-updatable, fully MIDI-native processor whose
@@ -44,7 +44,7 @@ musical behaviour was reproduced.
   **[code / reported]**
 - **Updatable, and introspectable.** The TB-303's program is mask ROM — fixed for the life of the chip, with only
   NEC's own chip-test block hiding in the top of the die (shared with the TR-606/TR-808; see the
-  [µPD650C family comparison](../compare-upd650c-tr808-tr606-tb303.md)). The TD-3's firmware is flash,
+  [µPD650C family comparison](https://wiki.jamtronix.com/topics/compare-upd650c-tr808-tr606-tb303/index.md)). The TD-3's firmware is flash,
   carries a documented update path and a loader, and — once you read it — reveals ten undocumented SysEx commands
   the TB-303 simply has no equivalent for. **[code]**
 
@@ -53,7 +53,7 @@ musical behaviour was reproduced.
 Essentially nothing at the code level. The two share no instruction set, no memory layout and no protocol; the
 TB-303 predates MIDI, so there was no wire format to reproduce. The TD-3 is a **re-implementation of the 303's
 behaviour on modern silicon**, not a port of its code — the same relationship the Cyclone TT-606 has to the
-TR-606 ([that comparison](../tt606/compare-tt606-tr-606.md)).
+TR-606 ([that comparison](https://wiki.jamtronix.com/tt606/compare-tt606-tr-606/index.md)).
 
-Full detail: [TB-303](../tb-303/README.md) (the original, read from its mask ROM) and the rest of this
-[TD-3 folder](README.md).
+Full detail: [TB-303](https://wiki.jamtronix.com/tb-303/index.md) (the original, read from its mask ROM) and the rest of this
+[TD-3 folder](https://wiki.jamtronix.com/td-3/index.md).

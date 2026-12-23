@@ -32,4 +32,4 @@ None.
 | A5 | [lauterzeit/midipal](https://github.com/lauterzeit/midipal) | a MIDIpal fork with Song Position changes |
 | A6 | [kvitekp/midigrids](https://github.com/kvitekp/midigrids) | MidiGrids for the MidiGAL, by the designer (source only) |
 | A7 | [kvitekp/midi2trigger](https://github.com/kvitekp/midi2trigger) | the designer's ATmega328 MIDI-to-trigger firmware |
-| A8 | [elektronauts: "Anybody using MidiGAL?"](https://stage2.elektronauts.com/t/anybody-using-midigal/50068) | owners' notes |
+| A8 | [elektronauts: "Anybody using MidiGAL?"](https://www.elektronauts.com/t/anybody-using-midigal/50068) | owners' notes |

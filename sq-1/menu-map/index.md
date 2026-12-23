@@ -4,7 +4,7 @@ The front panel's pages, shown by which lit button and LED pattern is active; th
 the owner's manual and Korg's FAQ; **nothing was watched on a unit and no firmware was read.** The map is complete at
 the level of pages. The sequencer runs or stops on any page, so running is not a state of its own here.
 
-The format is explained in [the template](../TEMPLATE/menu-map.md); `python3 menumap.py route sq-1 STATE` prints a
+The format is explained in [the template](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md); `python3 menumap.py route sq-1 STATE` prints a
 route.
 
 ## Panel

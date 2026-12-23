@@ -11,23 +11,26 @@ guitar pedals.
 | I3 | Firmware studied | V1.2.0, from Audota's updater V1.2.0 for macOS (`AVE_100.mr`); addresses in this folder are for V1.2.0 |
 | I4 | Units examined | none: everything here is read from the firmware and the updater, some of it run in an emulator |
 | I5 | Findings as of | 22 Dec 2026 |
+| I6 | Study level | firmware read |
+| I7 | Released | 2026 (reported: [Thomann](https://www.thomann.nl/audota_ave_100_vocal_multi_effects.htm)) |
+| I8 | Latest official firmware | V1.2.0 (29 Oct 2026) (documented: [en.audota.com](https://en.audota.com/products/ave-100)) |
 
 ## Status
 
 | ID | Part | Status | File |
 |---|---|---|---|
-| S1 | Documented MIDI | none: the unit has no MIDI | [midi-documented.md](midi-documented.md) |
-| S2 | Undocumented MIDI | none; no hidden control channel over USB either | [midi-undocumented.md](midi-undocumented.md) |
-| S3 | Hardware and memory map | CPU family, memory map, audio path, pitch-correction chain (code) | [hardware.md](hardware.md) |
-| S4 | Boot and firmware update | update file format, update protocol, a hidden power-on test mode | [boot-and-firmware.md](boot-and-firmware.md) |
-| S5 | File and filesystem formats | settings slots located, not decoded | [file-formats.md](file-formats.md) |
-| S6 | Menu map | complete from the manual and the code; no script can navigate it | [menu-map.md](menu-map.md) |
+| S1 | Documented MIDI | none: the unit has no MIDI | [midi-documented.md](https://wiki.jamtronix.com/ave-100/midi-documented/index.md) |
+| S2 | Undocumented MIDI | none; no hidden control channel over USB either | [midi-undocumented.md](https://wiki.jamtronix.com/ave-100/midi-undocumented/index.md) |
+| S3 | Hardware and memory map | CPU family, memory map, audio path, pitch-correction chain (code) | [hardware.md](https://wiki.jamtronix.com/ave-100/hardware/index.md) |
+| S4 | Boot and firmware update | update file format, update protocol, a hidden power-on test mode | [boot-and-firmware.md](https://wiki.jamtronix.com/ave-100/boot-and-firmware/index.md) |
+| S5 | File and filesystem formats | settings slots located, not decoded | [file-formats.md](https://wiki.jamtronix.com/ave-100/file-formats/index.md) |
+| S6 | Menu map | complete from the manual and the code; no script can navigate it | [menu-map.md](https://wiki.jamtronix.com/ave-100/menu-map/index.md) |
 
 ## Main findings
 
 | ID | Finding | Tag |
 |---|---|---|
-| H1 | **A hidden test mode**: hold the C and B key buttons while powering on. All LEDs light in one colour, audio passes straight through, and it **rewrites the two pads' calibration** in flash. Details in [boot-and-firmware.md](boot-and-firmware.md) | code |
+| H1 | **A hidden test mode**: hold the C and B key buttons while powering on. All LEDs light in one colour, audio passes straight through, and it **rewrites the two pads' calibration** in flash. Details in [boot-and-firmware.md](https://wiki.jamtronix.com/ave-100/boot-and-firmware/index.md) | code |
 | H2 | **No remote control of any kind** in normal running: USB is a class-compliant audio device only (44.1 kHz, 24-bit, stereo each way), with no MIDI, no HID and no vendor requests | code |
 | H3 | **Nine scales are in the firmware**, the major and minor reachable from the panel and seven more (harmonic and melodic minor, and the dorian, phrygian, lydian, mixolydian and locrian modes) that no code path selects | code |
 | H4 | **The correction is limited to about ±1.15 semitones** from the sung pitch, whatever the knob: a note further from the target is moved only that far | code; run in an emulator |
@@ -37,4 +40,4 @@ guitar pedals.
 
 ## Sources
 
-[sources.md](sources.md). Provenance tags are explained in the [top-level README](../README.md#provenance).
+[sources.md](https://wiki.jamtronix.com/ave-100/sources/index.md). Provenance tags are explained in the [top-level README](https://wiki.jamtronix.com/about/index.md#provenance).

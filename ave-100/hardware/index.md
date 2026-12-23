@@ -64,4 +64,4 @@ From the start-up code and the image's scatter-load table.
 
 ## Sources
 
-No schematic or service manual. The firmware build and the manual are listed in [sources.md](sources.md).
+No schematic or service manual. The firmware build and the manual are listed in [sources.md](https://wiki.jamtronix.com/ave-100/sources/index.md).

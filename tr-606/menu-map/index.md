@@ -4,13 +4,13 @@ The TR-606 has no screen and no menus. The **MODE knob** picks one of four modes
 every other button does depends on both. Holding FUNCTION opens a short-lived view; letting go ends it.
 
 Turning MODE while the unit runs changes the mode at once, and the turn itself writes nothing if no button was pressed just
-before (H11), unlike on the [TR-808](../tr-808/menu-map.md). What you press afterwards can write, though, and not always where the knobs point (H8).
+before (H11), unlike on the [TR-808](https://wiki.jamtronix.com/tr-808/menu-map/index.md). What you press afterwards can write, though, and not always where the knobs point (H8).
 
-Covers the original Drumatix of 1981, not the Cyclone [TT-606](../tt606/menu-map.md), from the
+Covers the original Drumatix of 1981, not the Cyclone [TT-606](https://wiki.jamtronix.com/tt606/menu-map/index.md), from the
 [owner's manual](https://static.roland.com/assets/media/pdf/TR-606_OM.pdf), the
 [service notes](https://archive.org/details/synthmanual-roland-tr-606-service-notes) and the CPU's program. **No unit
 was examined.** `code` means read in the program and seen again when running the program in a model of the board. All
-modes are covered. The format is explained in [the template](../TEMPLATE/menu-map.md).
+modes are covered. The format is explained in [the template](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md).
 
 ## Panel
 
@@ -213,7 +213,7 @@ controller can only work whatever the MODE knob was left on:
 - **Before connecting a controller**, set MODE by hand to PATTERN PLAY or TRACK PLAY: in those two no signal can change
   the memory [code].
 - **Never hold DIN pin 2 high while switching on.** It is the ground pin, and by the schematic and the code a high level there
-  starts a factory loader that overwrites all patterns and tracks ([midi-undocumented.md](midi-undocumented.md), L1–L7).
+  starts a factory loader that overwrites all patterns and tracks ([midi-undocumented.md](https://wiki.jamtronix.com/tr-606/midi-undocumented/index.md), L1–L7).
 - **When lost at the panel:** let go of everything, set the SYNC switch to OUTPUT, press RUN/STOP if the RUN LED is on,
   and set MODE to PATTERN PLAY.
 

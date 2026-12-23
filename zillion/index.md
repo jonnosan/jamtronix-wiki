@@ -7,17 +7,20 @@
 | I3 | Firmware studied | **none read.** The original OS and V1.02 as documented |
 | I4 | Units examined | none for this write-up: nothing was sent to a unit |
 | I5 | Findings as of | 20 Dec 2026 |
+| I6 | Study level | documents only |
+| I7 | Released | 2014 (documented: [future-retro.com](https://www.future-retro.com/)) |
+| I8 | Latest official firmware | V1.02 (documented) |
 
 ## Status
 
 | ID | Part | Status | File |
 |---|---|---|---|
-| S1 | Documented MIDI | the manual and the V1.02 addendum restated; no chart or SysEx is published | [midi-documented.md](midi-documented.md) |
-| S2 | Undocumented MIDI | not yet studied (no firmware read) | [midi-undocumented.md](midi-undocumented.md) |
-| S3 | Hardware and memory map | the firmware sits in a socketed, pre-programmed processor (U2); the part is not identified | [hardware.md](hardware.md) |
-| S4 | Boot and firmware update | updates are a chip swap; the power-on reset; the serial-number display | [boot-and-firmware.md](boot-and-firmware.md) |
-| S5 | File and filesystem formats | one saved setup and 83 user scales in non-volatile memory; not decoded | [file-formats.md](file-formats.md) |
-| S6 | Menu map | complete: 16 modes chosen on the touch pad, the save and reset prompts, from the manual; no script can navigate it | [menu-map.md](menu-map.md) |
+| S1 | Documented MIDI | the manual and the V1.02 addendum restated; no chart or SysEx is published | [midi-documented.md](https://wiki.jamtronix.com/zillion/midi-documented/index.md) |
+| S2 | Undocumented MIDI | not yet studied (no firmware read) | [midi-undocumented.md](https://wiki.jamtronix.com/zillion/midi-undocumented/index.md) |
+| S3 | Hardware and memory map | the firmware sits in a socketed, pre-programmed processor (U2); the part is not identified | [hardware.md](https://wiki.jamtronix.com/zillion/hardware/index.md) |
+| S4 | Boot and firmware update | updates are a chip swap; the power-on reset; the serial-number display | [boot-and-firmware.md](https://wiki.jamtronix.com/zillion/boot-and-firmware/index.md) |
+| S5 | File and filesystem formats | one saved setup and 83 user scales in non-volatile memory; not decoded | [file-formats.md](https://wiki.jamtronix.com/zillion/file-formats/index.md) |
+| S6 | Menu map | complete: 16 modes chosen on the touch pad, the save and reset prompts, from the manual; no script can navigate it | [menu-map.md](https://wiki.jamtronix.com/zillion/menu-map/index.md) |
 
 ## Main findings
 
@@ -32,4 +35,4 @@
 
 ## Sources
 
-[sources.md](sources.md). Provenance tags are explained in the [top-level README](../README.md#provenance).
+[sources.md](https://wiki.jamtronix.com/zillion/sources/index.md). Provenance tags are explained in the [top-level README](https://wiki.jamtronix.com/about/index.md#provenance).

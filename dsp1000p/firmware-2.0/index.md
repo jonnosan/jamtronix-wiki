@@ -20,9 +20,9 @@ are:
 The power-on version display (hold EFFECT at power-on) shows **`2.0`** instead of `1.0`.
 
 The DSP1000P has no in-field update: its program is a socketed 27C256 EPROM, so 2.0 is installed by **burning a
-new chip and swapping it in** ([boot-and-firmware.md](boot-and-firmware.md)). The original chip is the way back.
-Like our [EOS 4.63](../e6400/eos-4.63.md) for the E-mu E6400, [PyraOS 4.03-M1](../pyramid/pyraos-4.03-m1.md) for
-the Squarp Pyramid and [V2.07](../sr18/firmware-v2.07.md) for the Alesis SR-18, 2.0 is distributed as a **patch
+new chip and swapping it in** ([boot-and-firmware.md](https://wiki.jamtronix.com/dsp1000p/boot-and-firmware/index.md)). The original chip is the way back.
+Like our [EOS 4.63](https://wiki.jamtronix.com/e6400/eos-4.63/index.md) for the E-mu E6400, [PyraOS 4.03-M1](https://wiki.jamtronix.com/pyramid/pyraos-4.03-m1/index.md) for
+the Squarp Pyramid and [V2.07](https://wiki.jamtronix.com/sr18/firmware-v2.07/index.md) for the Alesis SR-18, 2.0 is distributed as a **patch
 you apply to a read of your own chip, never as an image**: the [patcher](#the-patcher) holds only our added bytes
 and the addresses they go to, refuses anything that isn't REV 1.0a, and checks its own result against a SHA-256.
 A host CLI that talks to the monitor, and builds the image, is
@@ -39,7 +39,7 @@ test clicks and tones played through it and MIDI clock sent from a computer.
 |---|---|---|---|
 | T1 | Boots | the 2.0 chip boots and runs; EFFECT held at power-on shows `2.0` | measured 19 Dec 2026 |
 | T2 | Monitor | ping answers `version 2.0`; peek of all four spaces, poke of IRAM and call answered as specified; the CPU's Timer2 counts (ping flag bit 0), so the part is an 8032-class 8051 | measured 19 Dec 2026 |
-| T3 | Stock SysEx | identify, state, meters and the whole-unit dump answer exactly as the code says ([midi-undocumented.md](midi-undocumented.md)); 2.0 passes stock frames on unchanged | measured 19 Dec 2026 |
+| T3 | Stock SysEx | identify, state, meters and the whole-unit dump answer exactly as the code says ([midi-undocumented.md](https://wiki.jamtronix.com/dsp1000p/midi-undocumented/index.md)); 2.0 passes stock frames on unchanged | measured 19 Dec 2026 |
 | T4 | Clock measurement | 120 BPM clock measured as a beat of 15,627 units of 32 µs (120.0 BPM) | measured 19 Dec 2026 |
 | T5 | Delay sync | effect 10 quarter at 120 / 90 BPM: 0.5000 / 0.6668 s; effects 11, 20, 31: 0.500 s; 28, 29 eighth: 0.2500 s. All within 0.5 ms of the measured beat | measured 19 Dec 2026 |
 | T6 | Variation as right-side ratio | effect 10, Variation 2: right 0.3751 s against left 0.5002 s (× 0.750) | measured 19 Dec 2026 |
@@ -69,7 +69,7 @@ included [measured 19 Dec 2026].
    `python3 dsp1000p-2.0-patch.py stock.bin dsp1000p-2.0.bin` (add `--27c512` for a 64 KB image with 2.0 in both
    halves). It refuses anything but REV 1.0a and checks its own output. The output is already **D3/D4-exchanged**
    for this board (it crosses those two data lines between the EPROM and the CPU; see
-   [hardware.md](hardware.md)), so burn it as it is.
+   [hardware.md](https://wiki.jamtronix.com/dsp1000p/hardware/index.md)), so burn it as it is.
 3. Burn a blank 27C256, or a 27C512 with the 64 KB image (pin 1 is A15 on a 27C512 and VPP on a 27C256; with 2.0
    in both halves it doesn't matter what the board ties it to). Read it back and compare.
 4. Power off, unplug, swap the chip (notch the same way), power on holding EFFECT: `2.0`.
@@ -94,20 +94,20 @@ display shows the note in place of the milliseconds [code]:
 
 | ID | Edit A | Display | Length |
 |---|---|---|---|
-| N0 | 0 | `16` | a 16th |
-| N1 | 1 | `8t` | an eighth triplet |
-| N2 | 2 | `16.` | a dotted 16th |
-| N3 | 3 | `8` | an eighth |
-| N4 | 4 | `4t` | a quarter triplet |
-| N5 | 5 | `8.` | a dotted eighth |
-| N6 | 6 | `4` | a quarter |
-| N7 | 7 | `2t` | a half triplet |
-| N8 | 8 | `4.` | a dotted quarter |
-| N9 | 9 | `2` | a half |
-| N10 | 10 | `2.` | a dotted half |
-| N11 | 11 | `1` | a bar |
-| N12 | 12 | `1.` | a dotted bar |
-| N13 | 13 and up | `2b` | two bars |
+| EA0 | 0 | `16` | a 16th |
+| EA1 | 1 | `8t` | an eighth triplet |
+| EA2 | 2 | `16.` | a dotted 16th |
+| EA3 | 3 | `8` | an eighth |
+| EA4 | 4 | `4t` | a quarter triplet |
+| EA5 | 5 | `8.` | a dotted eighth |
+| EA6 | 6 | `4` | a quarter |
+| EA7 | 7 | `2t` | a half triplet |
+| EA8 | 8 | `4.` | a dotted quarter |
+| EA9 | 9 | `2` | a half |
+| EA10 | 10 | `2.` | a dotted half |
+| EA11 | 11 | `1` | a bar |
+| EA12 | 12 | `1.` | a dotted bar |
+| EA13 | 13 and up | `2b` | two bars |
 
 | ID | Effects | Which Edit A sets the delay | Tag |
 |---|---|---|---|
@@ -142,11 +142,11 @@ for the rest; the displays code]:
 
 | ID | Variation | Display | Cycle | At 120 BPM |
 |---|---|---|---|---|
-| L1 | 1, 2, 3 | `8b` `4b` `2b` | 8, 4, 2 bars | 0.0625, 0.125, 0.25 Hz |
-| L2 | 4, 5 | `1.` `1` | 1½ bars, 1 bar | 0.333, 0.5 Hz |
-| L3 | 6–10 | `2.` `2` `4.` `2t` `4` | dotted half … quarter | 0.667–2 Hz |
-| L4 | 11–16 | `8.` `4t` `8` `16.` `8t` `16` | dotted eighth … 16th | 2.67–8 Hz |
-| L5 | 17–32 | `16` | a 16th | 8 Hz |
+| LV1 | 1, 2, 3 | `8b` `4b` `2b` | 8, 4, 2 bars | 0.0625, 0.125, 0.25 Hz |
+| LV2 | 4, 5 | `1.` `1` | 1½ bars, 1 bar | 0.333, 0.5 Hz |
+| LV3 | 6–10 | `2.` `2` `4.` `2t` `4` | dotted half … quarter | 0.667–2 Hz |
+| LV4 | 11–16 | `8.` `4t` `8` `16.` `8t` `16` | dotted eighth … 16th | 2.67–8 Hz |
+| LV5 | 17–32 | `16` | a 16th | 8 Hz |
 
 The phase can't be set from the CPU, so a cycle starts wherever it is, not on the downbeat. The flangers' depth
 still follows the Variation number, as in stock; on the choruses only the voice stock's Variation moves follows
@@ -195,7 +195,7 @@ Addresses are 16 bits, three 7-bit bytes least significant first [measured 19 De
 |---|---|---|---|---|
 | A0 | 0 IRAM | `00`–`FF` | the 8051's internal RAM, registers and bit space | measured 19 Dec 2026 |
 | A1 | 1 code | `0000`–`7FFF` | the program as the CPU sees it (D3/D4 already straight); read only, a poke is refused | measured 19 Dec 2026 |
-| A2 | 2 EEPROM | `000`–`3FF` | presets and settings ([file-formats.md](file-formats.md)); a poke writes it (3 ms a byte) | measured 19 Dec 2026 (peek); code (poke) |
+| A2 | 2 EEPROM | `000`–`3FF` | presets and settings ([file-formats.md](https://wiki.jamtronix.com/dsp1000p/file-formats/index.md)); a poke writes it (3 ms a byte) | measured 19 Dec 2026 (peek); code (poke) |
 | A3 | 3 DSP | `000`–`3FF` | the DSP's coefficient words: byte address = 4 × word + byte, most significant first; a poke must be one whole word (address a multiple of 4, four bytes) | measured 19 Dec 2026 (peek); code (poke) |
 
 Why the frame is so small: the stock receive ring is 16 bytes, and the UART interrupt shows a SysEx frame to the
@@ -213,8 +213,8 @@ enough for a remote panel [measured 19 Dec 2026]:
 
 | ID | To | Do | Tag |
 |---|---|---|---|
-| R1 | read the display | peek IRAM `44`–`53`: the three digits' segments, both level ladders and the button LEDs ([hardware.md](hardware.md)) | measured 19 Dec 2026 |
-| R2 | press a key | poke a key code into IRAM `29`, wait at least 100 ms, poke `00`. Holds and two keys of one row work the same way (codes in [hardware.md](hardware.md#keys)) | measured 19 Dec 2026 |
+| R1 | read the display | peek IRAM `44`–`53`: the three digits' segments, both level ladders and the button LEDs ([hardware.md](https://wiki.jamtronix.com/dsp1000p/hardware/index.md)) | measured 19 Dec 2026 |
+| R2 | press a key | poke a key code into IRAM `29`, wait at least 100 ms, poke `00`. Holds and two keys of one row work the same way (codes in [hardware.md](https://wiki.jamtronix.com/dsp1000p/hardware/index.md#keys)) | measured 19 Dec 2026 |
 | R3 | turn the wheel | poke a signed step count into IRAM `54`, which the wheel interrupt adds to | code (emulator) |
 
 ## How it is spliced in

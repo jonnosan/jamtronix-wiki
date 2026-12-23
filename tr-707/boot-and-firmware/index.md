@@ -1,6 +1,6 @@
 # Roland TR-707: boot and firmware
 
-Addresses are for MAME's dump (see [README.md](README.md)). Nothing here has been tried on a unit.
+Addresses are for MAME's dump (see [README.md](https://wiki.jamtronix.com/tr-707/index.md)). Nothing here has been tried on a unit.
 
 ## Firmware images
 

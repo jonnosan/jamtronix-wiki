@@ -1,7 +1,7 @@
 # Behringer REV2496: file and filesystem formats
 
 What user data the device stores and how. The firmware image format is in
-[boot-and-firmware.md](boot-and-firmware.md); how a dump travels over MIDI is in the midi-* files. This
+[boot-and-firmware.md](https://wiki.jamtronix.com/rev2496/boot-and-firmware/index.md); how a dump travels over MIDI is in the midi-* files. This
 file is the data once it is off the wire or off the disk.
 
 ## Storage
@@ -19,7 +19,7 @@ There is no removable medium and no battery-backed RAM: everything the user stor
 ## Formats
 
 Not decoded. Behringer documents the dump frames (memory number, a length byte, then the data) but not the records
-themselves ([midi-documented.md](midi-documented.md)). A memory stores its algorithm and that algorithm's
+themselves ([midi-documented.md](https://wiki.jamtronix.com/rev2496/midi-documented/index.md)). A memory stores its algorithm and that algorithm's
 parameters, a 12-character name, and nothing else; a combination stores the routing, two memory numbers and each
 engine's four quick parameters [documented]. The algorithm of a memory can't be changed: the 14 algorithms are ROM
 memories 1–14 [documented].

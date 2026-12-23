@@ -4,10 +4,10 @@ The front panel with the stock MIDIpal firmware (v1.4 era): the app list and the
 [MIDIpal manual](https://pichenettes.github.io/mutable-instruments-diy-archive/midipal/manual). Each app's own
 parameter pages are not listed: they are one scrolling list per app, all handled the same way. MidiSizer's own
 firmwares share the encoder-and-brackets editing, add the switch, and have their own lists (see their pages, linked
-from [sources.md](sources.md)); only their power-on keys are mapped here. **Nothing was watched on a unit and no
+from [sources.md](https://wiki.jamtronix.com/midigal/sources/index.md)); only their power-on keys are mapped here. **Nothing was watched on a unit and no
 firmware was read.**
 
-The format is explained in [the template](../TEMPLATE/menu-map.md); `python3 menumap.py route midigal STATE` prints
+The format is explained in [the template](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md); `python3 menumap.py route midigal STATE` prints
 a route.
 
 ## Panel

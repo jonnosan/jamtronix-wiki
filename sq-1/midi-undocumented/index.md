@@ -5,7 +5,7 @@ Everything the firmware accepts or sends that no maker's document for this devic
 ## Summary
 
 **None found, and none looked for in code:** the firmware sits in the microcontroller's own flash and has not been read
-([boot-and-firmware.md](boot-and-firmware.md)). What is known about where something could hide:
+([boot-and-firmware.md](https://wiki.jamtronix.com/sq-1/boot-and-firmware/index.md)). What is known about where something could hide:
 
 | ID | Point | Tag |
 |---|---|---|

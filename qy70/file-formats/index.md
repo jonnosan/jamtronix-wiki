@@ -2,8 +2,8 @@
 
 Where the QY70 keeps user data, read from the Ver 1.10 main-CPU ROM. It has no removable media on this model:
 songs, patterns and settings live in battery-backed SRAM. The firmware (mask ROM) and update path are in
-[boot-and-firmware.md](boot-and-firmware.md); the native-sequencer bulk dump is in
-[midi-documented.md](midi-documented.md). Below is the storage itself.
+[boot-and-firmware.md](https://wiki.jamtronix.com/qy70/boot-and-firmware/index.md); the native-sequencer bulk dump is in
+[midi-documented.md](https://wiki.jamtronix.com/qy70/midi-documented/index.md). Below is the storage itself.
 
 ## Storage
 
@@ -17,7 +17,7 @@ songs, patterns and settings live in battery-backed SRAM. The firmware (mask ROM
 
 | ID | Item | What is known | Tag |
 |---|---|---|---|
-| C1 | a **song / pattern / phrase** | dumped over SysEx as the native sequencer's 147-byte blocks (model `5F`); see [midi-documented.md](midi-documented.md). The in-SRAM byte layout has not been decoded from this image | documented; code |
+| C1 | a **song / pattern / phrase** | dumped over SysEx as the native sequencer's 147-byte blocks (model `5F`); see [midi-documented.md](https://wiki.jamtronix.com/qy70/midi-documented/index.md). The in-SRAM byte layout has not been decoded from this image | documented; code |
 | C2 | the **"QY7X" magic** | the four bytes at 0x604404 that mark the battery SRAM as holding valid user memory; their absence triggers the boot re-initialisation of M1 | code |
 
 There is no filesystem: user memory is a fixed region of SRAM, read and written in place and transferred over

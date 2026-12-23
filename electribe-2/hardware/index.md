@@ -30,4 +30,4 @@ JTAG recovery loads code into DDR at `0xC0000000` (reported).
 ## Sources
 
 No schematic or service manual is public that we found. The facts are from the projects linked above
-([sources.md](sources.md)).
+([sources.md](https://wiki.jamtronix.com/electribe-2/sources/index.md)).

@@ -3,14 +3,14 @@
 **None: the TB-303 has no MIDI.** It predates MIDI (1982); the stock unit has no MIDI circuit and its program has
 no serial routine. This file restates instead what the 303 does expose to the outside world — its **CV/GATE**
 note output and the transport state its sequencer reads on the rear **SYNC jack** — and where the firmware adds to
-the documented picture. "emulated (MAME 0.289)" is explained in the [README](README.md).
+the documented picture. "emulated (MAME 0.289)" is explained in the [README](https://wiki.jamtronix.com/tb-303/index.md).
 
 ## Sources
 
 The TB-303 owner's manual (note entry, the Pattern/Track modes, programming) and the TB-303 Service Notes (the
 CV/GATE levels and the SYNC-jack pinout). The 303's circuit has also been analysed publicly, e.g.
 [Robin Whittle's Devil Fish pages](http://www.firstpr.com.au/rwi/dfish/). Facts are paraphrased, not quoted.
-Details in [sources.md](sources.md).
+Details in [sources.md](https://wiki.jamtronix.com/tb-303/sources/index.md).
 
 ## Conventions
 
@@ -47,4 +47,4 @@ The owner's manual describes panel operation only. What the firmware adds, read 
 | X1 | Note output | `sub_600` adds octave, note and transpose, puts bits 0–3 on port D and bits 4–5 on port F (`sub_624`), pulses the latch (port I bit 1), then raises the GATE (port I bit 2); `sub_004` clears the gate | code |
 | X2 | Accent and slide | **per-step flags with their own CPU lines**. **ACCENT** leaves on port E bit 0, latched together with the pitch. **SLIDE** holds port I bit 1 high, which switches a capacitor (C35, through IC12) into the CV path so that the pitch glides; the gate stays on between the two notes | documented; code |
 | X3 | Mode LEDs | the mode LEDs are RAM `$02`, sent out on port C: bit 3 NORMAL MODE, 2 PITCH MODE, 0 TIME MODE | code; documented |
-| X4 | Tempo / step clock | enters on a port-A STATUS line (the SYNC jack's Tempo Clock pin) rather than from an internal counter (see [midi-undocumented.md](midi-undocumented.md)) | documented; code |
+| X4 | Tempo / step clock | enters on a port-A STATUS line (the SYNC jack's Tempo Clock pin) rather than from an internal counter (see [midi-undocumented.md](https://wiki.jamtronix.com/tb-303/midi-undocumented/index.md)) | documented; code |
