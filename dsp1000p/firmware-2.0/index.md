@@ -21,7 +21,7 @@ The power-on version display (hold EFFECT at power-on) shows **`2.0`** instead o
 
 The DSP1000P has no in-field update: its program is a socketed 27C256 EPROM, so 2.0 is installed by **burning a
 new chip and swapping it in** ([boot-and-firmware.md](https://wiki.jamtronix.com/dsp1000p/boot-and-firmware/index.md)). The original chip is the way back.
-Like our [EOS 4.63](https://wiki.jamtronix.com/e6400/eos-4.63/index.md) for the E-mu E6400, [PyraOS 4.03-M2](https://wiki.jamtronix.com/pyramid/pyraos-4.03-m2/index.md) for
+Like our [EOS 4.63](https://wiki.jamtronix.com/e6400/eos-4.63/index.md) for the E-mu E6400, [PyraOS 4.03-M3](https://wiki.jamtronix.com/pyramid/pyraos-4.03-m3/index.md) for
 the Squarp Pyramid and [V2.07](https://wiki.jamtronix.com/sr18/firmware-v2.07/index.md) for the Alesis SR-18, 2.0 is distributed as a **patch
 you apply to a read of your own chip, never as an image**: the [patcher](#the-patcher) holds only our added bytes
 and the addresses they go to, refuses anything that isn't REV 1.0a, and checks its own result against a SHA-256.
