@@ -12,7 +12,7 @@ the key combination.
 | F2 | Sub CPU | a separate ROM (`XT650A0`, 8 Mbit) carries the sub-CPU firmware; it was not available to read | reported ([service manual, via Drongowski](http://sandsoftwaresound.net/yamaha-qy-70-anatomy/)) |
 | F3 | Wave ROM | a separate ROM (`XT346A00`, 32 Mbit) holds the SWP00's PCM; not part of the main image | reported ([service manual, via Drongowski](http://sandsoftwaresound.net/yamaha-qy-70-anatomy/)) |
 | F4 | Distribution | there is no owner-installable firmware file: the OS ships only on the socketed mask ROM | code; measured 24 Dec 2026 (the socket); inferred |
-| F5 | Version studied | the image's version string and test-mode text read **MAIN ROM Ver 1.10, 29 May 1997**, and **SUB CPU Ver 1.00** | code |
+| F5 | Version studied | the image's version string and test-mode text read **MAIN ROM Ver 1.10, 29 May 1997**. The sub CPU reports its own version when asked ([hardware](https://wiki.jamtronix.com/qy70/hardware/index.md), K5) | code |
 
 ## Boot sequence
 
@@ -84,6 +84,6 @@ far enough to see the test screen, and run no write or Factory-Set item.
 |---|---|
 | Q1 | Confirm the SysEx test-mode entry (E2) on a unit — observe the screen only, run no write/Factory-Set item |
 | Q2 | Read the MAIN and SUB ROM versions off a unit via the test screen; is it the 1.10 studied? |
-| Q3 | Map the sub-CPU ROM (`XT650A0`) and the SWP00 command path |
+| Q3 | Map the sub-CPU ROM (`XT650A0`) and the SWP00 command path. The main CPU's side of the link is in [hardware](https://wiki.jamtronix.com/qy70/hardware/index.md), K1 to K8 |
 | Q4 | Does the three-key start for the screen dump work on a unit ([midi-undocumented.md](https://wiki.jamtronix.com/qy70/midi-undocumented/index.md), U6)? |
 | Q5 | Does a `27C160`-class part holding an unmodified image start a unit, and then one holding a changed image (X1 to X5)? |

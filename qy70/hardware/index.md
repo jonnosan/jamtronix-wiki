@@ -70,6 +70,22 @@ MIDI OUT and one MIDI IN path are on the main CPU's serial channel SCI0; the oth
 port are on SCI1. DIN MIDI is 31250 baud (SCI0's rate divisor is fixed at that); SCI1's divisor is one of two
 values — 31250 or roughly 38400 — chosen by the HOST SELECT position [code; port routing reported].
 
+## The link between the two CPUs
+
+Read from the main CPU's code; the start-up and test-mode traffic was also seen by running the ROM in [MAME](https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymqy70.cpp), which has no sub CPU.
+**None of this has been watched on a unit.**
+
+| ID | Point | Detail | Tag |
+|---|---|---|---|
+| K1 | Direction | the main CPU writes bytes to `0x400000`, waiting before each for port B bit 5 (busy) to go low. Nothing in its code reads that port. Whether the hardware could answer there is not known | code |
+| K2 | The way back | two status lines on port B, bits 6 and 7, read only after the first three messages in K4 | code |
+| K3 | Language | MIDI messages: notes, controllers, program changes and XG SysEx (`F0 43 10 4C …`). Channel messages carry one extra last byte, mostly `00` or `02`, which tells parts 1 to 16 from the parts above them where incoming MIDI is passed on | code |
+| K4 | Test messages | `B0 75 00 00` version; `B0 75 01 00` pass or fail, sent in test 01 after the main CPU's own RAM test; `B0 75 02 00` pass or fail, test 10 (WAVE ROM); `B0 76 7F 00` and `B0 76 00 00`, `B0 77 7F 00` and `B0 77 00 00`: on and off for tests 11 and 12, the 1 kHz tones. Both status lines low means pass | code; inferred (that `75 01` is the sub CPU's RAM check, and which tests use `76` and `77`) |
+| K5 | Sub-CPU version | the main CPU prints `1.`, the status lines' value (0 to 3), then `0`. So test mode can show 1.00, 1.10, 1.20 or 1.30 | code |
+| K6 | Model `4B` | one SysEx message at start-up, `F0 43 10 4B 01`, 83 data bytes, `F7`, built from the saved settings in work RAM. This model number is not in the List Book | code |
+| K7 | SysEx from outside | four kinds are passed on: XG (`4C`), GM System On, master volume and master tuning. Anything else stops at the main CPU | code |
+| K8 | Reading the other ROMs | no message asks the sub CPU for memory contents, so the main CPU offers no known way to read the sub-CPU ROM or the wave ROM. The sub CPU may know messages the main CPU never sends | code; inferred |
+
 ## Sources
 
 No schematic held. The Main board table is from photos of one unit. The chip list is reported from [Paul Drongowski's service-manual write-up](http://sandsoftwaresound.net/yamaha-qy-70-anatomy/); the port roles are

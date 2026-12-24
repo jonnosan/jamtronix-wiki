@@ -4,7 +4,7 @@
 |---|---|---|
 | I1 | Maker | Yamaha (1997) |
 | I2 | Model(s) covered | the QY70, a hand-held "music sequencer": a 32-note XG tone generator, a 16-track sequencer with patterns and phrases, and a small arranger. The QY100 is its successor and shares much of the sequencer SysEx format [reported: [doffu0000/qy100-toolkit](https://github.com/doffu0000/qy100-toolkit)] |
-| I3 | Firmware studied | **main-CPU mask ROM, Ver 1.10 (29 May 1997)**, 2 MB, read in Ghidra with the H8/300H module. Addresses in this folder are for that build. The firmware's own strings also name **SUB CPU Ver 1.00**, but the sub-CPU ROM was not available to read |
+| I3 | Firmware studied | **main-CPU mask ROM, Ver 1.10 (29 May 1997)**, 2 MB, read in Ghidra with the H8/300H module. Addresses in this folder are for that build. The sub-CPU ROM was not available to read |
 | I4 | Units examined | one, opened on 24 Dec 2026 to read its chip markings. Everything else is an off-line read of a ROM image and of maker documents. **None of the MIDI behaviour below has been confirmed on a unit**, and the version on any particular unit may differ from the 1.10 studied |
 | I5 | Findings as of | 24 Dec 2026 |
 | I6 | Study level | firmware read |

@@ -71,4 +71,4 @@ What the test mode shows and does, and the second (panel) way in, are in
 | Q3 | Does the screen dump (U6) answer on a unit, and is a dark dot a 1 or a 0? |
 | Q4 | The code answers XG requests only with `XG PARM OUT` on, which is off after a factory reset. Does that explain the quirk reported by [ryanmgilmore/schwung-qy70-editor](https://github.com/ryanmgilmore/schwung-qy70-editor), that `4C` requests are ignored? |
 | Q5 | Read the MAIN and SUB ROM versions off a real unit (the test mode shows them); is it the 1.10 studied here? |
-| Q6 | The sub-CPU ROM, which would map the tone-generator command path and the SWP00 driver, has not been read |
+| Q6 | The sub-CPU ROM, which would map the tone-generator command path and the SWP00 driver, has not been read. What the main CPU sends it is in [hardware](https://wiki.jamtronix.com/qy70/hardware/index.md), K1 to K8 |

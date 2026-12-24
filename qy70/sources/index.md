@@ -25,7 +25,7 @@ not read. No firmware image, dump or extracted sample is included in this reposi
 | ID | Tool | Used for |
 |---|---|---|
 | T1 | Ghidra, H8/300H processor module | disassembling and decompiling the Ver 1.10 main-CPU ROM (H8/3002) |
-| T2 | [MAME](https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymqy70.cpp) 0.289 | running the ROM and logging which ROM addresses it reads as data, with the missing sub CPU's ready signal supplied by a script |
+| T2 | [MAME](https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymqy70.cpp) 0.289 | running the ROM and logging which ROM addresses it reads as data and what it sends to the sub CPU, with the missing ready signal and the key presses supplied by a script |
 
 ## Prior art
 
