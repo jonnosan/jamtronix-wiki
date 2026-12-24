@@ -9,7 +9,7 @@
 | H3 | Storage | SD card, through the FatFs library | code |
 | H4 | Display | 128 × 64 pixels, one bit each | code |
 | H5 | Panel | 8 menu pads, 27 large pads, 6 push encoders (menu and 1 to 5), touchpad, tilt sensor | documented; code (the counts, from the self-test) |
-| H6 | MIDI | one DIN in, two DIN outs (A, B), USB MIDI device named "Pyramid MIDI USB" | documented; code (the USB name) |
+| H6 | MIDI | one DIN in, two DIN outs (A, B), a class-compliant USB MIDI device named "Pyramid MIDI USB" (VID `0483`, PID `5730`, bulk endpoints `01` out and `81` in) | documented; code; measured 24 Dec 2026 |
 | H7 | Analogue | CV in, gate in, CV out, gate out, ENV out, pedal (one or two switches) | documented |
 | H8 | MK1 and MK2 | the MK1's touchpad is flush with the case, the MK2's is recessed | reported |
 

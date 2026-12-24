@@ -18,7 +18,7 @@ receive channel, below), and even **reflash the application over MIDI from norma
 [Reflashing over MIDI](#reflashing-over-midi-f7)). The point is to explore and operate a running unit over MIDI
 without a new flash for every experiment.
 
-Like our [EOS 4.63](https://wiki.jamtronix.com/e6400/eos-4.63/index.md) for the E-mu E6400 and [PyraOS 4.03-M1](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/sr18/pyraos-4.03-m1.md) for the
+Like our [EOS 4.63](https://wiki.jamtronix.com/e6400/eos-4.63/index.md) for the E-mu E6400 and [PyraOS 4.03-M2](https://wiki.jamtronix.com/pyramid/pyraos-4.03-m2/index.md) for the
 Squarp Pyramid, V2.07 is distributed as a **patch you apply to your own stock image, never as an image**: the
 [patcher](#the-patcher) below holds only our added bytes, the addresses they go to, and SHA-256 hashes, and it
 needs your own copy of Alesis' stock `ld32-app-1.02.syx`.

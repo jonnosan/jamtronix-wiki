@@ -61,7 +61,7 @@ project. [code]
 
 Stock 4.03 has no way to read or press the panel over MIDI (above). Internally, though, the scanner hands every
 control to one dispatcher, `0x0802C7E8`, as a `(type, code)` pair, and those codes are a firmware fact worth
-recording — our [PyraOS 4.03-M1](https://wiki.jamtronix.com/pyramid/pyraos-4.03-m1/index.md) patch exposes them (it tees each pair out as SysEx and injects
+recording — our [PyraOS 4.03-M2](https://wiki.jamtronix.com/pyramid/pyraos-4.03-m2/index.md) patch exposes them (it tees each pair out as SysEx and injects
 one by CALL-ing `0x0802C7E8`), which is how the whole map below was captured and driven on the unit.
 
 `type` carries the kind and, for the buttons, which one; `code` is 0 except for pads. A **release** is the press
@@ -82,19 +82,20 @@ one by CALL-ing `0x0802C7E8`), which is how the whole map below was captured and
 - **P5/P6** `n`: main encoder 0, encoders 1–5 are 1–5. Encoder 5's **click** is `n = 6` (`0xD6`/`0xC6`); `0xD5`/`0xC5`
   is skipped. Its turn is still `0x25`/`0x15`.
 
-**Inject reach** (CALL `0x0802C7E8`, [measured 17 Dec 2026]): buttons, pads, the transport cluster and held chords
+**Inject reach** (CALL `0x0802C7E8`, [measured 24 Dec 2026]): buttons, pads, the transport cluster, encoders and held chords
 (hold a modifier with no release, tap a pad, release the modifier) all drive the UI — a mode button switches the
-view, SEQ-held + a pad selects a sequence, PLAY and STOP run the transport, each confirmed by reading the screen.
-**Encoder turns do not**: injecting `0x2n`/`0x1n` is a no-op for values and menu cursors, because the UI reads the
-encoder's position from a counter the dispatch event doesn't change. So menus and values that need the DATA encoder
-can't be driven this way yet; everything reachable by button, pad, transport or chord can.
+view, SEQ-held + a pad selects a sequence [measured 17 Dec 2026], PLAY and STOP run the transport, each confirmed by reading the screen.
+**A mode button switches when it is let go, and only after a short press**: held 0.1 s it switched, held 0.2 s or more it
+didn't. **Encoder turns work too**, one step per message: the main encoder moved the scale key in LIVE, the tempo with BPM
+held (120.0 to 125.0 and back in five steps each way) and the cursor of the settings menu; encoders 1 to 5 each changed a
+value in STEP. A project was picked from the LOAD list, loaded and played this way with nobody at the panel.
 
 ## How it was found
 
 From the 4.03 image, following the MIDI IN port's receive interrupt to the command queue and the dispatcher
 (`0x08068204`). The pass-through of notes and CCs and the messages sent at Start, Stop and load were seen on a unit; the
 TURBO MIDI messages and the SysEx handling have **not** been tried. The panel key codes above were captured on the
-unit through the [PyraOS 4.03-M1](https://wiki.jamtronix.com/pyramid/pyraos-4.03-m1/index.md) patch's KEY_DUP tee and confirmed by injecting each one.
+unit through our [PyraOS patch](https://wiki.jamtronix.com/pyramid/pyraos-4.03-m2/index.md)'s KEY_DUP tee and confirmed by injecting each one.
 
 ## Open questions
 
