@@ -71,6 +71,10 @@ the OS sends the factory image (flash 0x200000) out of MIDI OUT as a complete up
 the sender at 0x10DC]. It only sends; nothing is written. A recording of it is that unit's factory OS, and its
 version bytes say which OS it is.
 
+Done on one unit (24 Dec 2026, measured): as soon as 4 and 6 were held the display counted the percentage sent, 1 up
+to `00` (100), and the 98 messages arrived in 16 s; every sum checks, and the version bytes `08 06` make it OS 1.0.06.
+A copy of that recording is on the [Internet Archive: novation-a-station-os-1.0.06](https://archive.org/details/novation-a-station-os-1.0.06) ([sources.md](https://wiki.jamtronix.com/a-station/sources/index.md), R4).
+
 The mode numbers in the code: 0 Program, 1 MIDI Rx channel, 2 MIDI Tx channel, 3 Utility, 4 Save; MODE SELECT
 steps down and wraps from 0 to 4 [code]. Panel keys reach the OS as ASCII codes: `0`–`9` the number buttons, `S`
 MODE SELECT, `P` +, `N` −, `D` DEMO [code].
@@ -131,8 +135,8 @@ pointer in the table area recovered about 5 KB of it, including the edit-to-MIDI
 
 | ID | Question |
 |---|---|
-| Q1 | The transmit side on a unit: a capture of knob turns, a panel program change and `IS` clock |
+| Q1 | The rest of the transmit side on a unit: a panel program change and `IS` clock (knob turns are measured: turning the filter cutoff knob sent CC 105 on the Tx channel, 342 messages in about 5 s, 24 Dec 2026) |
 | Q2 | Whether program bytes 71, 124 and 126, which no code was seen to read, change the sound on a unit |
 | Q3 | Whether product `41` is the K-Station |
-| Q4 | Everything above on a unit (NRPN 104–107, CC 90, X6 and X7 first) |
+| Q4 | Everything above on a unit (NRPN 104–107, CC 90 and X7 first; X6 is done) |
 | Q5 | Whether one tick of the internal clock is one F8 (24 per beat) |

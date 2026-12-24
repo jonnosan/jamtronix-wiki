@@ -49,20 +49,24 @@ The addresses the code uses once booted. Which chip-select drives which device i
 | M2 | 0xA280 | the current sound (128 program bytes) | code |
 | M3 | 0xA326 | the **globals** (20 bytes; 0xA280 + 0xA6, as the CC/NRPN map has it) | code |
 | M4 | 0x200000–0x20FFFF | flash: the **factory OS image**, never written by the OS | code |
-| M5 | 0x210000–0x21FCFF | flash: the **updated OS image** | code |
+| M5 | 0x210000–0x21FCFF | flash: the **updated OS image**. The image's 32-bit sum is stored right after it, so an image must end by 0x21FBFB (length ≤ 0xFBFC; 143 blocks of 448 = 0xFA40 is the most): longer, and the sum lands on the M8 page, which the next boot rewrites, and the boot after that falls back to the factory OS | code |
 | M6 | 0x21FF00 | flash, one 256-byte page: the **stored globals** | code |
 | M7 | 0x21FE00 | flash, one page: a globals page written at every start from RAM before the stored globals are loaded (so very probably the defaults); "reset globals" (0x4440) copies it over 0x21FF00 | code; inferred (defaults) |
 | M8 | 0x21FC00 | flash, one page, used by the MIDI code (0x1F40); not traced | code |
 | M9 | 0x220000 | flash: **factory sound banks**, 100 programs × 128 bytes (0x3200) per bank; 0x43E4 copies a factory bank into a user bank | code |
-| M10 | 0x226400 | flash: the **four user banks** (programs 100–499), 128 bytes per program | code |
-| M11 | 0x239000 | flash: demo data (read when the demo starts) | code |
+| M10 | 0x226400–0x232BFF | flash: the **four user banks** (programs 100–499), 128 bytes per program; bank *n* at 0x226400 + (*n* − 1) × 0x3200 | code; measured 24 Dec 2026 (whole-flash read) |
+| M10b | 0x232C00–0x238FFF | flash: **200 copies of an all-zero program**, read by no code in 1.0.06 or 2.1.02 (filler) | measured 24 Dec 2026 |
+| M11 | 0x239000–0x23FFFF | flash: **the demo song, a Standard MIDI File** ([file-formats.md](https://wiki.jamtronix.com/a-station/file-formats/index.md), demo song); room 0x7000 bytes | code; measured 24 Dec 2026 |
 | M12 | 0x400000– | RAM: the boot's copy of the OS; an incoming OS is received at 0x410000 | code |
 | M13 | 0x800000– | the **sound DSP's host interface** (the DSP56300 HDI08 register layout): control, status and a 24-bit data word, used to boot the DSP and stream it parameters ("The sound DSP's program") | code |
 | M14 | 0xFFFFD3 | port: front-panel keys at power-on (bit 3 MODE SELECT, bit 4 DEMO) | code; inferred (which keys) |
+| M15 | flash size | **256 KB**: 0x240000, 0x280000 and 0x300000 read the same as 0x200000 (the chip's address lines wrap) | measured 24 Dec 2026 |
+| M16 | 0x20A800– | after the factory OS (1.0.06, 0xA800 bytes): `19 66 9c c3` (not that image's word sum, `19654f2f`), 0xFC zero bytes, then to 0x20FFFF a pattern falling by 7 a byte (a factory fill) | measured 24 Dec 2026; inferred (fill) |
+| M17 | RAM use | the running OS (2.1.02) uses RAM only up to **0xB3E9**: in 0xA800–0xEFFF, every non-zero byte (957) sat below 0xB3EA, as the static map says; nothing clears RAM above it | code; measured 24 Dec 2026 (with [OS 3.0.03](https://wiki.jamtronix.com/a-station/os-3.0.03/index.md)'s peek) |
 
 ### Panel scan and A/D
 
-A timer-driven scanner reads the keypad, the discrete switches and the knobs. The port addresses are the
+A scanner called **from the main loop** (0x33F8, every 25 ms or more by the ms counter; not from a timer interrupt) reads the keypad and the discrete switches; the knobs come by the A/D interrupt. The port addresses are the
 H8/3003's; which pin carries which signal is from the code's use, not a schematic.
 
 | ID | Step | Detail | Tag |
@@ -70,7 +74,18 @@ H8/3003's; which pin carries which signal is from the code's use, not a schemati
 | S1 | Power-on wiring check | before scanning, the scanner (0x464) drives a fixed sequence on the key-scan port lines, reads them back, masks and requires a fixed result. **On a pass it scans; on a fail it does not** — it cycles a 32-word fallback table (0x78C4) instead, so the unit boots but the panel is inert | code |
 | S2 | Key matrix | a table at 0x786E of (drive pattern, key code) is walked, the return byte debounced against a stored state, and each change queued into a **64-entry event ring at 0xA7EC** | code |
 | S3 | Discrete inputs | ten switches/rotaries are read into a **10-byte state array at 0xA870** (with its previous copy), debounced and queued the same way | code |
-| S4 | A/D (knobs) | the A/D interrupt (0x78E → 0x8D2) indexes a **32-byte map at 0x7904** by the converter channel and stores valid readings into a 256-entry ring at 0xA88A; a high bit in the map byte masks that channel off | code |
+| S4 | A/D (knobs) | the A/D interrupt (0x78E → 0x8D2) indexes a **32-byte map at 0x7904** by the converter channel and stores valid readings into a 256-entry ring at 0xA88A (value << 8 \| slot); a high bit in the map byte masks that channel off. Slots 0–0x18 map to the knobs' CCs (slot 0 VOLUME = CC 119, 0xB filter cutoff = CC 105, 0xE–0x11 the amp envelope) | code |
+| S5 | Key events | each event in the 0xA7EC ring (write index 0xA7E8, read 0xA7EA, no overflow check) is a word, state << 8 \| code: for keys 1 = press, 0 = release; codes `0`–`9` = 0x30–0x39, `+` 0x50, `−` 0x4E, MODE SELECT 0x53, DEMO (AUDITION) 0x44; the ten switches use codes 0–9 with their position as the high byte. 0x64C puts one in; 0x420 takes them out in the main loop's dispatcher (0x3420) | code |
+| S6 | Releases matter | without a release event, `+`/`−` auto-repeat (400 ms, then every 300 ms) and an audition note keeps sounding (0x3ED8) | code |
+
+### Display and LEDs
+
+| ID | Item | Detail | Tag |
+|---|---|---|---|
+| D1 | Display | two 7-segment digits with decimal points, multiplexed by 0xA08 every 8 ms (segments on P4DR 0xFFFFC7, digit enables on PADR 0xFFFFD3, 0x40 and 0x80) | code |
+| D2 | What it shows | segment bytes at 0xFFFD2C and 0xFFFD2D (first and second digit). Texts are **two pages**, at 0xFFFD26 (A) and 0xFFFD28 (B), swapped every 512 ms (page shown: 0xFFFD2E), so `nu` `OS` is two pages, not scrolling; dots overlay at 0xFFFD2A. The 26 bytes from 0xFFFD20 hold all of it | code; measured 24 Dec 2026 (read back and compared with the panel) |
+| D3 | Segment code | bits 0–6 = segments a–g, bit 7 = the dot; a character table at 0x7924 covers `-` to `Z`, upper case only (N, U, O, R, C, T drawn as lower-case shapes, S as 5, `:` as blank) | code |
+| D4 | LEDs | port B 0xFFFFD6, active low (shadow 0xFFFD36): bit 0 PROGRAM, 1 MIDI RX CH, 2 MIDI TX CH, 3 UTILITY, 4 SAVE, 6 the FUNCTION/protect LED; bit 5 unused; **bit 7 is not an LED** (very probably a DSP reset line: don't write it) | code; inferred (bit 7) |
 
 ### The sound DSP's program
 

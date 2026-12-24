@@ -4,9 +4,9 @@
 |---|---|---|
 | I1 | Maker | Novation (2001) |
 | I2 | Model(s) covered | the A-Station rack synth. The firmware also accepts a second product ID, very probably the K-Station's (the keyboard version), so some of this may apply there [code; inferred] |
-| I3 | Firmware studied | **OS 2.1.02** (2005, the last), decoded from Novation's own update file. All firmware addresses are for that build |
-| I4 | Units examined | one A-Station, updated from OS 1.0.06 to 2.1.02 on 5 Dec 2026; its documented SysEx, CCs and NRPNs used over MIDI since. **The undocumented findings below are from the code and untried** |
-| I5 | Findings as of | 15 Dec 2026 (boot and update path: evening; transmit side: late) |
+| I3 | Firmware studied | **OS 2.1.02** (2005, the last), decoded from Novation's own update file. All firmware addresses are for that build. The factory OS 1.0.06, sent by the unit itself, was compared where it matters |
+| I4 | Units examined | one A-Station, updated from OS 1.0.06 to 2.1.02 on 5 Dec 2026, and running our [OS 3.0.03](https://wiki.jamtronix.com/a-station/os-3.0.03/index.md) since 24 Dec 2026. Its whole flash has been read; the factory-OS send, the demo song and the panel were tried on it. Findings tagged *code* only are untried |
+| I5 | Findings as of | 24 Dec 2026 |
 | I6 | Study level | tried on a unit |
 | I7 | Released | 2001 (reported) |
 | I8 | Latest official firmware | OS 2.1.02 (2005) (documented: [downloads.focusrite.com](https://downloads.focusrite.com/novation/synthesisers-legacy/station)) |
@@ -19,7 +19,8 @@
 | S2 | Undocumented MIDI | both directions read from the code: every CC and NRPN received through one map, the SysEx types, the transport; **everything the unit transmits** and when; a hidden factory-OS send; live versus stored globals | [midi-undocumented.md](https://wiki.jamtronix.com/a-station/midi-undocumented/index.md) |
 | S3 | Hardware and memory map | CPU confirmed from the code (H8/300H); chips reported from [polynominal.com's photos](https://www.polynominal.com/novation-a-station/index.html); image layout, the running memory map (flash, RAM, banks) and the MIDI input and output paths mapped | [hardware.md](https://wiki.jamtronix.com/a-station/hardware/index.md) |
 | S4 | Boot and firmware update | the boot, the power-on keys, the loader (inside the OS image) and the update file, with its checksums, read from the code | [boot-and-firmware.md](https://wiki.jamtronix.com/a-station/boot-and-firmware/index.md) |
-| S5 | File and filesystem formats | the flash banks, programs and globals | [file-formats.md](https://wiki.jamtronix.com/a-station/file-formats/index.md) |
+| S5 | File and filesystem formats | the flash banks, programs and globals, **the demo song** (a Standard MIDI File, with the player's rules) and what the 2.1.02 update does to the factory banks | [file-formats.md](https://wiki.jamtronix.com/a-station/file-formats/index.md) |
+| S7 | Patched firmware | **OS 3.0.03** (ours): a SysEx monitor (peek, poke, call, play/stop, keys, panel, knob) and demo-player features; on one unit and tested. No patcher published yet | [os-3.0.03.md](https://wiki.jamtronix.com/a-station/os-3.0.03/index.md) |
 | S6 | Menu map | complete: all 99 menu pages, the modes and the power-on functions, from the code and the manual; no remote navigation | [menu-map.md](https://wiki.jamtronix.com/a-station/menu-map/index.md) |
 
 ## Main findings
@@ -51,6 +52,15 @@
 14. **Clock goes out only on Clock Source `IS` or `ES`**, regenerated from the unit's own clock; **pitch bend,
     pressure, Start/Stop and played notes are never sent** (no soft-thru) [code].
 15. **Clock Source values**: 0 Auto, 1 Internal, 2 External, 3 `IS`, 4 `ES` [code].
+16. **The factory-OS send works**: the unit examined sent its factory OS, **1.0.06**, every sum valid [measured 24 Dec 2026].
+17. **The flash is 256 KB** and fully mapped: OSes, factory and user banks, filler, the **demo song** and the globals
+    [measured 24 Dec 2026, by reading it all through OS 3.0.03].
+18. **The demo song is a Standard MIDI File** at 0x239000, played as one part through the unit's own MIDI parser,
+    SysEx included; it can be replaced without an OS update [code; measured 24 Dec 2026].
+19. **The 2.1.02 update clears byte 43 (filter overdrive) in the factory banks too**, so an updated unit's factory
+    sounds aren't the originals [code; measured 24 Dec 2026].
+20. **The display and keys can be driven remotely** with OS 3.0.03: the display RAM and LEDs read back, key events
+    put into the panel's own ring [code; measured 24 Dec 2026].
 
 ## Sources
 
