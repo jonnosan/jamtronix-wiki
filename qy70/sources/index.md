@@ -25,6 +25,7 @@ not read. No firmware image, dump or extracted sample is included in this reposi
 | ID | Tool | Used for |
 |---|---|---|
 | T1 | Ghidra, H8/300H processor module | disassembling and decompiling the Ver 1.10 main-CPU ROM (H8/3002) |
+| T2 | [MAME](https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymqy70.cpp) 0.289 | running the ROM and logging which ROM addresses it reads as data, with the missing sub CPU's ready signal supplied by a script |
 
 ## Prior art
 
@@ -35,3 +36,4 @@ not read. No firmware image, dump or extracted sample is included in this reposi
 | R3 | [`doffu0000/qy100-toolkit`](https://github.com/doffu0000/qy100-toolkit) | Python tools and reverse-engineering notes for the QY100 (the QY70's successor, one SWX00 chip); its decoded sequencer SysEx format is reported to differ from the QY70's mainly in the machine-ID nibble of the address — a head start for decoding the QY70's `5F` blocks |
 | R4 | [`yamaha-qy70/qy70-tools`](https://github.com/yamaha-qy70/qy70-tools) (GPL-3.0-or-later) | a Python command-line utility that backs up, verifies, restores and imports QY70 songs over the TO HOST serial port on Linux |
 | R5 | [ryanmgilmore/schwung-qy70-editor](https://github.com/ryanmgilmore/schwung-qy70-editor) | a QY70 editor for the Ableton Move; reports from a real unit that XG (`4C`) dump and parameter requests go unanswered, while `5F` bulk dumps answer when bracketed by bulk mode on and off |
+| R6 | [SukkoPera/OpenKickstartSwitcher](https://github.com/SukkoPera/OpenKickstartSwitcher) | an Amiga ROM adapter whose notes cover the 27C160, the MX29F1615 and programmers for 42-pin parts |

@@ -65,8 +65,18 @@ far enough to see the test screen, and run no write or Factory-Set item.
 | ID | Item | Value | Tag |
 |---|---|---|---|
 | U1 | In-field update | **none**. The main program is a mask ROM with no loader; it cannot be reflashed | code |
-| U2 | Custom firmware | possible in principle by **swapping the main ROM chip**, which is in a socket, so no soldering is needed. A replacement would be a programmed 42-pin 16 Mbit EPROM of the `27C160` class. Nobody here has tried it: that such a part matches the socket pin for pin, and that the firmware does not check its own ROM, are both unconfirmed. The sub-CPU and wave ROMs are soldered surface-mount parts whose contents have not been read | measured 24 Dec 2026 (the socket and the soldered ROMs); inferred (the rest) |
+| U2 | Custom firmware | possible in principle by **swapping the main ROM chip**, which is in a socket, so no soldering is needed. A replacement would be a programmed 42-pin 16 Mbit EPROM of the `27C160` class. **Nobody here has tried it on a unit**; the table below has what is known. The sub-CPU and wave ROMs are soldered surface-mount parts whose contents have not been read | measured 24 Dec 2026 (the socket and the soldered ROMs); inferred (the rest) |
 | U3 | User data | user songs/patterns/phrases live in battery-backed SRAM and are saved/restored over MIDI or TO HOST as the native `5F` sequencer bulk format — this is data, not firmware | documented; code |
+
+### What a replacement main ROM has to satisfy
+
+| ID | Point | Finding | Tag |
+|---|---|---|---|
+| X1 | ROM self-check | **none found**. The start-up path clears RAM, reads the key matrix and sets up the chips; nothing in it sums or sweeps the ROM. Run in [MAME](https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymqy70.cpp), a normal start read about 0.6% of the ROM as data, and an image with a changed version text and a filled blank area reached the same SONG screen. The emulation has no sub CPU and the runs were 45 seconds long, so a later check is unlikely but not ruled out | code; inferred (from the emulated runs) |
+| X2 | Pinout | the main ROM's 42 pins carry the same signals as an M27C160's ([ST datasheet](https://retrocdn.net/images/c/c1/M27C160_datasheet.pdf)). `BYTE`/VPP (pin 32) is tied to +5 V, so the ROM is read 16 bits at a time | documented (service manual drawing, datasheet) |
+| X3 | Speed | the firmware selects the CPU's two-state access for the ROM area, the faster of its two settings; a part rated 100 ns or faster is a sensible choice | code; inferred (the rating) |
+| X4 | Byte order | even addresses are on D8 to D15. Programmer software often wants each byte pair swapped: reading the original chip and comparing shows which way round | code; inferred |
+| X5 | Electrically erased part | the MX29F1615 (42-pin DIP flash) is described as a pin-compatible 27C160 replacement | reported ([SukkoPera/OpenKickstartSwitcher](https://github.com/SukkoPera/OpenKickstartSwitcher)) |
 
 ## Open questions
 
@@ -76,4 +86,4 @@ far enough to see the test screen, and run no write or Factory-Set item.
 | Q2 | Read the MAIN and SUB ROM versions off a unit via the test screen; is it the 1.10 studied? |
 | Q3 | Map the sub-CPU ROM (`XT650A0`) and the SWP00 command path |
 | Q4 | Does the three-key start for the screen dump work on a unit ([midi-undocumented.md](https://wiki.jamtronix.com/qy70/midi-undocumented/index.md), U6)? |
-| Q5 | Does an ordinary 42-pin `27C160`-class EPROM work in the main ROM's socket, and does the firmware test its own ROM at start-up? |
+| Q5 | Does a `27C160`-class part holding an unmodified image start a unit, and then one holding a changed image (X1 to X5)? |

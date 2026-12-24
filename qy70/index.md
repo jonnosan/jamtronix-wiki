@@ -41,7 +41,8 @@
 6. **The documented MIDI is two worlds in one box**: an XG tone generator on model ID `4C`, and the QY70's own
    sequencer on model ID `5F` (147-byte song/pattern blocks) [documented].
 7. **No in-field firmware path, but the main ROM is in a socket**: the mask ROM cannot be reflashed, yet the chip lifts out
-   without soldering, so a replacement is physically possible. Untried [code; measured 24 Dec 2026 (the socket); inferred].
+   without soldering, so a replacement is physically possible. The pinout is that of a 27C160 EPROM, and no ROM
+   self-check was found ([details](https://wiki.jamtronix.com/qy70/boot-and-firmware/index.md)). Untried on a unit [code; documented; measured 24 Dec 2026 (the socket); inferred].
 
 ## Sources
 
