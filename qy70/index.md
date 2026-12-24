@@ -5,8 +5,8 @@
 | I1 | Maker | Yamaha (1997) |
 | I2 | Model(s) covered | the QY70, a hand-held "music sequencer": a 32-note XG tone generator, a 16-track sequencer with patterns and phrases, and a small arranger. The QY100 is its successor and shares much of the sequencer SysEx format [reported: [doffu0000/qy100-toolkit](https://github.com/doffu0000/qy100-toolkit)] |
 | I3 | Firmware studied | **main-CPU mask ROM, Ver 1.10 (29 May 1997)**, 2 MB, read in Ghidra with the H8/300H module. Addresses in this folder are for that build. The firmware's own strings also name **SUB CPU Ver 1.00**, but the sub-CPU ROM was not available to read |
-| I4 | Units examined | **none**. Everything here is an off-line read of a ROM image and of maker documents. **Nothing below has been tried on a unit**, and the version on any particular unit may differ from the 1.10 studied |
-| I5 | Findings as of | 17 Dec 2026 |
+| I4 | Units examined | one, opened on 24 Dec 2026 to read its chip markings. Everything else is an off-line read of a ROM image and of maker documents. **None of the MIDI behaviour below has been confirmed on a unit**, and the version on any particular unit may differ from the 1.10 studied |
+| I5 | Findings as of | 24 Dec 2026 |
 | I6 | Study level | firmware read |
 | I7 | Released | 1997 (reported) |
 | I8 | Latest official firmware | not found |
@@ -17,8 +17,8 @@
 |---|---|---|---|
 | S1 | Documented MIDI | the XG tone-generator surface, the native sequencer SysEx and the identity reply, from the List Book | [midi-documented.md](https://wiki.jamtronix.com/qy70/midi-documented/index.md) |
 | S2 | Undocumented MIDI | a factory **test-mode entry over SysEx**, a **screen dump** that answers only after a three-key start, and a clear-everything command; untested on hardware | [midi-undocumented.md](https://wiki.jamtronix.com/qy70/midi-undocumented/index.md) |
-| S3 | Hardware and memory map | two H8/3002 CPUs, the Yamaha SWP00 tone generator, the main-CPU memory map; from the code and a [reported service-manual chip list](http://sandsoftwaresound.net/yamaha-qy-70-anatomy/); no schematic held | [hardware.md](https://wiki.jamtronix.com/qy70/hardware/index.md) |
-| S4 | Boot and firmware update | a mask ROM with no in-field loader; the factory test mode and its two entry paths | [boot-and-firmware.md](https://wiki.jamtronix.com/qy70/boot-and-firmware/index.md) |
+| S3 | Hardware and memory map | two H8/3002 CPUs, the Yamaha SWP00 tone generator, the main-CPU memory map; from the code, one unit's main board and a [reported service-manual chip list](http://sandsoftwaresound.net/yamaha-qy-70-anatomy/); no schematic held | [hardware.md](https://wiki.jamtronix.com/qy70/hardware/index.md) |
+| S4 | Boot and firmware update | a socketed mask ROM with no in-field loader; the factory test mode and its two entry paths | [boot-and-firmware.md](https://wiki.jamtronix.com/qy70/boot-and-firmware/index.md) |
 | S5 | File and filesystem formats | storage mapped; in-SRAM layout not read | [file-formats.md](https://wiki.jamtronix.com/qy70/file-formats/index.md) |
 | S6 | Menu map | complete: 181 screens, jobs and dialogs, from the manual and the code; which jobs ask first and which can be undone; no remote navigation, but a gated screen dump | [menu-map.md](https://wiki.jamtronix.com/qy70/menu-map/index.md) |
 
@@ -40,8 +40,8 @@
    32 Mbit wave ROM — not in the 2 MB image studied [reported: [service manual, via Drongowski](http://sandsoftwaresound.net/yamaha-qy-70-anatomy/)].
 6. **The documented MIDI is two worlds in one box**: an XG tone generator on model ID `4C`, and the QY70's own
    sequencer on model ID `5F` (147-byte song/pattern blocks) [documented].
-7. **No in-field firmware path**: the main program is a mask ROM, which cannot be reflashed, so changing the
-   firmware would mean replacing the chip [code; inferred].
+7. **No in-field firmware path, but the main ROM is in a socket**: the mask ROM cannot be reflashed, yet the chip lifts out
+   without soldering, so a replacement is physically possible. Untried [code; measured 24 Dec 2026 (the socket); inferred].
 
 ## Sources
 

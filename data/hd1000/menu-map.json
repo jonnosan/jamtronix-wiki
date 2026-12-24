@@ -1,0 +1,230 @@
+{
+ "device": "hd1000",
+ "home": [
+  "delay"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "INPUT",
+   "What it does": "input level; pulled out for a microphone, pushed in for instrument or line",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C2",
+   "Control": "BYPASS/EFFECT",
+   "What it does": "switches between bypass and the effect",
+   "Remote": "the FOOTSWITCH jack, with a momentary switch",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C3",
+   "Control": "DELAY",
+   "What it does": "delay mode",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C4",
+   "Control": "HARMONICS",
+   "What it does": "pitch-shift mode",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C5",
+   "Control": "DELAY TIME MULTI",
+   "What it does": "steps through the ranges ×1, ×2 and ×4",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C6",
+   "Control": "DELAY TIME UP",
+   "What it does": "one step longer; hold to run; goes from the maximum to zero",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C7",
+   "Control": "DELAY TIME DOWN",
+   "What it does": "one step shorter; hold to run; goes from zero to the maximum",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C8",
+   "Control": "PITCH",
+   "What it does": "coarse shift; no shift at 12 o'clock",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C9",
+   "Control": "FINE",
+   "What it does": "fine shift; no shift at 12 o'clock",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C10",
+   "Control": "WIDTH",
+   "What it does": "modulation depth: of the delay time, or of the pitch",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C11",
+   "Control": "SPEED",
+   "What it does": "modulation speed, 0.03 to 10 Hz",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C12",
+   "Control": "FEEDBACK",
+   "What it does": "repeats, or repeated shifts; can self-oscillate near the top",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C13",
+   "Control": "DRY",
+   "What it does": "dry level at the MIX output",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C14",
+   "Control": "EFFECT",
+   "What it does": "effect level at the MIX output",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C15",
+   "Control": "POWER",
+   "What it does": "power on and off",
+   "Remote": "none",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "delay": {
+   "ID": "T1",
+   "State": "`delay`",
+   "You see": "\"DELAY\" and the time in milliseconds",
+   "Path": "(home)",
+   "Set here": "delay range and time",
+   "Tag": "documented; inferred (that it is home)"
+  },
+  "harmonics": {
+   "ID": "T2",
+   "State": "`harmonics`",
+   "You see": "\"HARMONICS\" and the shift in cents, with its sign",
+   "Path": "HARMONICS",
+   "Set here": "PITCH, FINE",
+   "Tag": "documented"
+  },
+  "bypass": {
+   "ID": "T3",
+   "State": "`bypass`",
+   "You see": "\"NORMAL\", with the last delay time or shift still shown",
+   "Path": "BYPASS/EFFECT",
+   "Set here": "the delay time or shift can be set while bypassed",
+   "Tag": "documented"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "delay"
+   ],
+   "do": "HARMONICS",
+   "to": "harmonics",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "harmonics"
+   ],
+   "do": "DELAY",
+   "to": "delay",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "delay",
+    "harmonics"
+   ],
+   "do": "BYPASS/EFFECT",
+   "to": "bypass",
+   "when": "",
+   "remote": "FOOTSWITCH jack",
+   "tag": "documented"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "bypass"
+   ],
+   "do": "BYPASS/EFFECT",
+   "to": "back",
+   "when": "",
+   "remote": "FOOTSWITCH jack",
+   "tag": "documented; inferred (that it returns to the mode it left)"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "delay"
+   ],
+   "do": "DELAY TIME MULTI",
+   "to": "same",
+   "when": "changes the range",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "delay",
+    "bypass"
+   ],
+   "do": "DELAY TIME UP",
+   "to": "same",
+   "when": "changes the time",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "delay",
+    "bypass"
+   ],
+   "do": "DELAY TIME DOWN",
+   "to": "same",
+   "when": "changes the time",
+   "remote": "none",
+   "tag": "documented"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "H1",
+   "Where": "FEEDBACK near its top",
+   "What happens": "the unit may oscillate",
+   "Tag": "documented"
+  }
+ ],
+ "traps": []
+}

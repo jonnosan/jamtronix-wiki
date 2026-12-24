@@ -2,7 +2,8 @@
 
 No schematic was held. The CPU and memory map are read from the Ver 1.10 main-CPU ROM; the chip list and the
 bus/port roles are corroborated by a [reported service-manual parts list](http://sandsoftwaresound.net/yamaha-qy-70-anatomy/) and by [MAME's port map](https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymqy70.cpp) (both built from
-the service manual). **No unit has been examined.**
+the service manual). Chip markings and board positions were read from photos of one opened unit [measured 24 Dec 2026]; nothing on
+it was traced or probed.
 
 ## Specifications
 
@@ -12,8 +13,8 @@ the service manual). **No unit has been examined.**
 | H2 | Sub CPU | a second **HD6413002FP16 (H8/3002) at 12.0 MHz**, with its own 8 Mbit ROM and SRAM; it drives the tone generator and is spoken to by the main CPU over a handshaking port. Its firmware is a separate ROM, not studied here | reported ([service manual, via Drongowski](http://sandsoftwaresound.net/yamaha-qy-70-anatomy/)) |
 | H3 | Tone generator | Yamaha **SWP00** (`TC203C060AF-001`, 33.8688 MHz) — the same AWM2 + effects engine family as the MU50 — with an 18-bit NEC DAC | reported ([service manual, via Drongowski](http://sandsoftwaresound.net/yamaha-qy-70-anatomy/)) |
 | H4 | Polyphony / parts | 32-note polyphony; 16-part XG multi-timbral; 519 normal voices and 20 drum kits (from the voice tables in ROM and the XG set) | documented; code (voice/kit name tables in ROM) |
-| H5 | Memory | 2 MB main mask ROM; 128 KB + 32 KB external SRAM; 32 Mbit wave ROM; H8/3002 on-chip RAM/I-O (see the map) | code; reported ([service manual, via Drongowski](http://sandsoftwaresound.net/yamaha-qy-70-anatomy/)) |
-| H6 | Power / backup | runs on six AA cells or a PA-3C adaptor; a **CR2032** backup cell holds user memory (the firmware warns when it is low) | reported ([service manual, via Drongowski](http://sandsoftwaresound.net/yamaha-qy-70-anatomy/)); code (the warning string) |
+| H5 | Memory | 2 MB main mask ROM, in a socket; 8 Mbit sub-CPU ROM; 32 Mbit wave ROM; one 128 KB and three 32 KB SRAMs; 1 Mbit effects DRAM; H8/3002 on-chip RAM/I-O (see the map) | code; measured 24 Dec 2026 (the chips and the socket); reported ([service manual, via Drongowski](http://sandsoftwaresound.net/yamaha-qy-70-anatomy/)) (ROM and DRAM sizes) |
+| H6 | Power / backup | runs on six AA cells or a PA-3C adaptor; a **CR2032** backup cell holds user memory (the firmware warns when it is low). The cell sits in a holder on the main board, so changing it needs no soldering | reported ([service manual, via Drongowski](http://sandsoftwaresound.net/yamaha-qy-70-anatomy/)); code (the warning string); measured 24 Dec 2026 (the cell and its holder) |
 
 ## Chips
 
@@ -28,6 +29,24 @@ the service manual). **No unit has been examined.**
 | C7 | SRAM `HM628128`, 128 KB | user songs / patterns / phrases | `0x200000`–`0x21FFFF` | code; reported ([service manual, via Drongowski](http://sandsoftwaresound.net/yamaha-qy-70-anatomy/)) |
 | C8 | SRAM `M5M5256`, 32 KB | work area and saved settings (battery-backed) | `0x600000`–`0x607FFF` | code |
 | C9 | Toshiba **T6963C** graphic LCD controller | the display | `0x440000` / `0x440001` | code (access pattern); reported (part from [service manual, via Drongowski](http://sandsoftwaresound.net/yamaha-qy-70-anatomy/) / [MAME](https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymqy70.cpp)) |
+
+## Main board
+
+The board is marked `YAMAHA XS970`. Markings are as read on one unit with 1997 date codes; another build may carry other makers' parts.
+
+| ID | Position | Marking | What it is | Tag |
+|---|---|---|---|---|
+| B1 | 42-pin DIP, **in a socket** | Macronix, `XT34410` | main program ROM (C4). It lifts out without soldering | measured 24 Dec 2026 |
+| B2 | IC13 | `HD6413002FP16` | main CPU (C1); the crystal beside it, X2, is marked `D100` (10 MHz) | measured 24 Dec 2026; inferred (which CPU, from the crystal) |
+| B3 | IC21 | `HD6413002FP16` | sub CPU (C2); the crystal beside it, X3, is marked `D120` (12 MHz) | measured 24 Dec 2026; inferred (which CPU, from the crystal) |
+| B4 | IC20, 44-pin surface mount | `XT650A0`, `M538022E-09` | sub-CPU ROM (C5), soldered | measured 24 Dec 2026 |
+| B5 | IC22 | `XS724A0`, `203C060F001` | tone generator (C3); the crystal beside it, X4, is marked `D338` (33.8 MHz) | measured 24 Dec 2026 |
+| B6 | IC24, 44-pin surface mount | `XT346A0-339` | wave ROM (C6), soldered | measured 24 Dec 2026 |
+| B7 | IC23 | Sharp `LH64256BK-70` | effects DRAM; the service manual's list has `LH64256CK-70` (reported ([service manual, via Drongowski](http://sandsoftwaresound.net/yamaha-qy-70-anatomy/))) | measured 24 Dec 2026 |
+| B8 | IC10 | Toshiba, partly hidden by wiring | LCD controller (C9) | measured 24 Dec 2026; inferred (that it is the T6963C) |
+| B9 | IC7, underside | Hitachi `HM628128BLFP-7SL` | the 128 KB user-memory SRAM (C7) | measured 24 Dec 2026 |
+| B10 | IC6, IC11 and IC19, underside | Mitsubishi `M5M5256DFP-70LL`, all three | 32 KB SRAMs. By position: IC6 the main CPU's (C8), IC19 the sub CPU's, IC11 the LCD controller's display memory. The service manual's list, as published, has only the first two | measured 24 Dec 2026; inferred (which is whose) |
+| B11 | IC2, underside | reads as `MC34051`, faint | a line driver and receiver by the TO HOST socket, so probably that port's | measured 24 Dec 2026; inferred (its job) |
 
 ## Memory map
 
@@ -53,5 +72,5 @@ values — 31250 or roughly 38400 — chosen by the HOST SELECT position [code; 
 
 ## Sources
 
-No schematic held. The chip list is reported from [Paul Drongowski's service-manual write-up](http://sandsoftwaresound.net/yamaha-qy-70-anatomy/); the port roles are
+No schematic held. The Main board table is from photos of one unit. The chip list is reported from [Paul Drongowski's service-manual write-up](http://sandsoftwaresound.net/yamaha-qy-70-anatomy/); the port roles are
 cross-checked against [MAME's QY70 driver](https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymqy70.cpp). Details in [sources.md](https://wiki.jamtronix.com/qy70/sources/index.md).

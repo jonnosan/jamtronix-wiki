@@ -2,7 +2,7 @@
 
 What Yamaha documents, restated in our own words. The QY70 is two MIDI devices at once: an XG multi-timbral tone
 generator, and its own 16-track sequencer, each with its own SysEx model ID. The last section notes where the
-Ver 1.10 code adds to, or appears to depart from, the documents. **No unit has been tried**, and the facts below
+Ver 1.10 code adds to, or appears to depart from, the documents. **None of it has been confirmed on a unit**, and the facts below
 are paraphrased from the maker's documents, not quoted.
 
 ## Sources

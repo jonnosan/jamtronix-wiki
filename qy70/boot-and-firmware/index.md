@@ -8,10 +8,10 @@ the key combination.
 
 | ID | Item | Value | Tag |
 |---|---|---|---|
-| F1 | Main program | a single **mask ROM** (`XT34410` / `341MV030`), 2 MB / 16 Mbit, a 42-pin `27C160`-class device. There is **no update loader** in the image: a mask ROM cannot be rewritten | code |
+| F1 | Main program | a single **mask ROM** (`XT34410` / `341MV030`), 2 MB / 16 Mbit, a 42-pin `27C160`-class device **in a socket** on the main board. There is **no update loader** in the image: a mask ROM cannot be rewritten | code; measured 24 Dec 2026 (the marking and the socket) |
 | F2 | Sub CPU | a separate ROM (`XT650A0`, 8 Mbit) carries the sub-CPU firmware; it was not available to read | reported ([service manual, via Drongowski](http://sandsoftwaresound.net/yamaha-qy-70-anatomy/)) |
 | F3 | Wave ROM | a separate ROM (`XT346A00`, 32 Mbit) holds the SWP00's PCM; not part of the main image | reported ([service manual, via Drongowski](http://sandsoftwaresound.net/yamaha-qy-70-anatomy/)) |
-| F4 | Distribution | there is no owner-installable firmware file: the OS ships only on the mask ROM soldered or socketed in the unit | code; inferred |
+| F4 | Distribution | there is no owner-installable firmware file: the OS ships only on the socketed mask ROM | code; measured 24 Dec 2026 (the socket); inferred |
 | F5 | Version studied | the image's version string and test-mode text read **MAIN ROM Ver 1.10, 29 May 1997**, and **SUB CPU Ver 1.00** | code |
 
 ## Boot sequence
@@ -65,7 +65,7 @@ far enough to see the test screen, and run no write or Factory-Set item.
 | ID | Item | Value | Tag |
 |---|---|---|---|
 | U1 | In-field update | **none**. The main program is a mask ROM with no loader; it cannot be reflashed | code |
-| U2 | Custom firmware | not feasible without **physically replacing the chip** (the main ROM is a 42-pin `27C160`-class device). The sub-CPU and wave ROMs would each need their own replacement image, which are not held | code; inferred |
+| U2 | Custom firmware | possible in principle by **swapping the main ROM chip**, which is in a socket, so no soldering is needed. A replacement would be a programmed 42-pin 16 Mbit EPROM of the `27C160` class. Nobody here has tried it: that such a part matches the socket pin for pin, and that the firmware does not check its own ROM, are both unconfirmed. The sub-CPU and wave ROMs are soldered surface-mount parts whose contents have not been read | measured 24 Dec 2026 (the socket and the soldered ROMs); inferred (the rest) |
 | U3 | User data | user songs/patterns/phrases live in battery-backed SRAM and are saved/restored over MIDI or TO HOST as the native `5F` sequencer bulk format — this is data, not firmware | documented; code |
 
 ## Open questions
@@ -76,3 +76,4 @@ far enough to see the test screen, and run no write or Factory-Set item.
 | Q2 | Read the MAIN and SUB ROM versions off a unit via the test screen; is it the 1.10 studied? |
 | Q3 | Map the sub-CPU ROM (`XT650A0`) and the SWP00 command path |
 | Q4 | Does the three-key start for the screen dump work on a unit ([midi-undocumented.md](https://wiki.jamtronix.com/qy70/midi-undocumented/index.md), U6)? |
+| Q5 | Does an ordinary 42-pin `27C160`-class EPROM work in the main ROM's socket, and does the firmware test its own ROM at start-up? |
