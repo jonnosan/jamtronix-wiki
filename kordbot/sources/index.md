@@ -10,14 +10,21 @@
 
 ## Firmware builds read
 
-None. The file the updater installs is [`kordbot-combo.bin`](https://islaelectronics.com/firmware/kordbot/kordbot-combo.bin)
-(1,023,668 bytes, KordBot+ of 5 Oct 2026); we have not downloaded or read it.
+| ID | File | Bytes | SHA-256 | From |
+|---|---|---|---|---|
+| B1 | `kordbot-combo.bin`, KordBot+ of 5 Oct 2026 | 1,023,668 | `9dff440bb087a93b13d405659b2564acf5e8f301f12eac634893b899cedc7600` | [the maker's updater](https://islaelectronics.com/firmware/kordbot/kordbot-combo.bin) |
+| B2 | `kordbot_20261005.upf`, the same for the SD card (not decoded) | 1,016,552 | `2aea2e1c20b97755da6582fb72cc1b7f4741581da1e8fc73166b9d6a851b4837` | [the maker's downloads page](https://islaelectronics.com/downloads) |
+
+One unit was examined, on 25 Dec 2026: its flash held B1 byte for byte.
 
 ## Tools
 
 | ID | Tool | Used for |
 |---|---|---|
-| T1 | a text search of the updater's JavaScript | the WebUSB/DFU facts |
+| T1 | [Ghidra](https://github.com/NationalSecurityAgency/ghidra) | reading B1 |
+| T2 | [Unicorn](https://github.com/unicorn-engine/unicorn) | running parts of B1 in an emulator: the file loader, the card code |
+| T3 | [dfu-util](https://dfu-util.sourceforge.net/) | reading and writing the flash of the unit |
+| T4 | a text search of the updater's JavaScript | the WebUSB/DFU facts |
 
 ## Prior art
 
@@ -28,5 +35,5 @@ None. The file the updater installs is [`kordbot-combo.bin`](https://islaelectro
 | A3 | [Sound On Sound's review](https://www.soundonsound.com/reviews/isla-instruments-kordbot) | the hardware and ports |
 | A4 | [Synthtopia: ISLA Electronics update](https://www.synthtopia.com/content/2026/05/30/isla-electronics-update-on-caladan-s2400-kordbot/) and [new firmware preview](https://www.synthtopia.com/content/2026/06/06/isla-electronics-previews-new-kordbot-firmware/) | the company's return and KordBot+ |
 
-We found no alternative firmware, SysEx specification, schematic, teardown or reverse-engineering project. The device
+Apart from our own [disk0rd](https://github.com/jonnosan/jtx-disk0rd) we found no alternative firmware, SysEx specification, schematic, teardown or reverse-engineering project. The device
 is not listed on [altstrument.org](https://altstrument.org/).

@@ -5,19 +5,33 @@
 | ID | Point | Tag |
 |---|---|---|
 | B1 | Two firmware generations: the original (2017 user guide; last updates 2021) and **KordBot+** (2026), a rewrite the maker calls the final firmware, free for existing units | documented |
-| B2 | The KordBot+ file is published at [`kordbot-combo.bin`](https://islaelectronics.com/firmware/kordbot/kordbot-combo.bin) (1,023,668 bytes; "released 2026-10-05" on [the updater page](https://islaelectronics.com/support/kordbot-firmware-updater)). We did not download it | documented |
-| B3 | The file is a raw flash image from `0x08000000`: [the updater page](https://islaelectronics.com/support/kordbot-firmware-updater) accepts it only if offsets 0 and `0x8000` both start with a Cortex-M vector table, and writes it unchanged. So it is **not encrypted or signed**, and "combo" = the boot loader and the application together | code (the updater's JavaScript); inferred (the reading) |
-| B4 | The maker's [downloads page](https://islaelectronics.com/downloads) also lists `kordbot_20261005.upf` for KordBot+, and older `.upf` and `.dfu` files: a second container (`.upf`, for an SD-card or app update path) whose format is not known | documented (the files); not decoded |
+| B2 | The KordBot+ file is published at [`kordbot-combo.bin`](https://islaelectronics.com/firmware/kordbot/kordbot-combo.bin) (1,023,668 bytes; "released 2026-10-05" on [the updater page](https://islaelectronics.com/support/kordbot-firmware-updater)) | documented |
+| B3 | It is a **raw flash image from `0x08000000`, not encrypted, compressed or signed**: 32 KB of boot loader, then the application at `0x08008000`. A unit's flash read out over DFU was the same byte for byte, with nothing behind it | code; measured 25 Dec 2026 |
+| B4 | The maker's [downloads page](https://islaelectronics.com/downloads) also lists `kordbot_20261005.upf` for updates from the SD card. Its contents are scrambled (method not identified); its first 16,391 bytes are the same as in the 2021 `.upf` files | documented (the files); code (the comparison) |
 | B5 | The firmware version is shown in Setup > About | documented |
+| B6 | The flash isn't read protected: the whole of it can be read out in update mode | measured 25 Dec 2026 (one unit) |
 
 ## Boot sequence
 
 | ID | Point | Tag |
 |---|---|---|
 | K1 | USB power switches it on (there is no power switch); it opens in the state it was last left in (play mode, settings, pads, arpeggiator, sequencer), saved automatically | documented |
-| K2 | **Update mode**: hold the button in a pinhole under the unit while plugging in USB. The unit then appears as ST's DFU device (VID `0x0483`, PID `0xDF11`), which is the STM32's ROM boot loader | documented (the button, on [the updater page](https://islaelectronics.com/support/kordbot-firmware-updater)); code (the IDs) |
+| K2 | **Update mode**: hold the button in a pinhole under the unit while plugging in USB. The unit then appears as ST's DFU device (VID `0x0483`, PID `0xDF11`), which is the STM32's ROM boot loader. The screen stays dark | documented (the button, on [the updater page](https://islaelectronics.com/support/kordbot-firmware-updater)); measured 25 Dec 2026 |
 | K3 | Setup > Reboot restarts it, saving first | documented |
 | K4 | No power-on key combination or test mode at start-up is documented; Setup > Hardware has a Hardware Test and a Pad Test | documented |
+| K5 | The boot loader blanks the screen, looks on the SD card for an update, checks that the application starts with a plausible stack pointer and an odd flash address, and jumps to it. **It checks no signature or checksum** | code |
+| K6 | The boot loader writes its messages to a serial port on the board, not to the screen | code |
+| K7 | A SysEx message on USB also leads to update mode ([midi-undocumented.md](https://wiki.jamtronix.com/kordbot/midi-undocumented/index.md), M1) | code; measured 25 Dec 2026 |
+
+## A black screen with an SD card in
+
+| ID | Point | Tag |
+|---|---|---|
+| S1 | With some SD cards the unit never starts: black screen, no USB port, no recovery within six minutes. Without the card it starts, and the same card then works when put in while the unit is on | measured 25 Dec 2026 (one 4 GB card) |
+| S2 | Owners describe the same, with no pattern in size or brand of card ([the maker's forum](https://forum.islaelectronics.com)) | reported |
+| S3 | It stops **in the boot loader, before the application runs**. The card check there has waits that never end if the card doesn't answer: one without any limit for the end of a transfer (`0x08003F48`), and one whose limit is 49.7 days (`0x08003A12`) | code; inferred (which of the two it is) |
+| S4 | Skipping that check cures it: with the call at `0x080054D6` replaced by "no card", the unit started with the same card in after 4 s, and the application mounted it | measured 25 Dec 2026 |
+| S5 | So a card that does this isn't faulty, and formatting it doesn't help. Without a change to the firmware: start the unit first, then put the card in | inferred; measured 25 Dec 2026 (the workaround) |
 
 ## Firmware update
 
@@ -25,14 +39,13 @@
 |---|---|---|
 | U1 | [the updater page](https://islaelectronics.com/support/kordbot-firmware-updater) runs in Chrome, Edge or another Chromium browser over HTTPS (WebUSB). On Windows the WinUSB driver must be installed once with [Zadig](https://zadig.akeo.ie/) | documented |
 | U2 | It uses [devanlai/webdfu](https://github.com/devanlai/webdfu) (`dfu.js`, `dfuse.js`), chooses the interface named "Internal Flash", sets the start address to `0x08000000` and downloads the whole file | code (the updater's JavaScript) |
-| U3 | Recovery: the DFU loader is in the STM32's ROM, so a failed write can be repeated from the pinhole start | inferred |
+| U3 | Recovery: the DFU loader is in the STM32's ROM, so a failed write can be repeated from the pinhole start. The [dfu-util](https://dfu-util.sourceforge.net/) command-line tool works too | measured 25 Dec 2026 (written and read back with both ways in) |
 | U4 | The first-generation firmware used an install script that owners reported did not work on macOS ([elektronauts thread](https://www.elektronauts.com/t/kordbot/17755?page=13)) | reported |
-| U5 | A custom firmware would be possible in principle: the image is plain, the chip is a common ARM part, and the loader can't be bricked. No alternative firmware exists that we could find | inferred |
+| U5 | **Changed firmware runs**: with no signature or checksum to satisfy, an image with our own code in the free space behind it was written over DFU and started | measured 25 Dec 2026 |
+| U6 | [disk0rd](https://jtx-disk0rd.jamtronix.com) ([source](https://github.com/jonnosan/jtx-disk0rd)) is such an addition, by the author of these pages. It is applied in the browser to the owner's own copy of the maker's file | measured 25 Dec 2026 |
 
 ## Open questions
 
 | ID | Question |
 |---|---|
-| Q1 | Is the 32 KB at the start of the file a boot loader of ISLA's own (for SD-card updates, say), and what does it do before jumping to `0x08008000`? |
-| Q2 | Which STM32F4 part exactly (flash and RAM sizes)? |
-| Q3 | What a `.upf` file is (the application alone, wrapped for the 32 KB boot loader?) and how it is installed |
+| Q3 | How a `.upf` file is scrambled |
