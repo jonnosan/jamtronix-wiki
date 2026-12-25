@@ -1,0 +1,254 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LinnDrum (&quot;LM-2&quot;): File formats · jamtronix wiki</title><meta name="description" content="LinnDrum (&quot;LM-2&quot;): files and data the device stores or exchanges">
+<link rel="canonical" href="https://wiki.jamtronix.com/linndrum/file-formats/"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2215%22%20fill%3D%22%23222%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2212%22%20fill%3D%22none%22%20stroke%3D%22%23ddd%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2223.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2220.9%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2216.0%22%20cy%3D%229.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2211.1%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%229.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3C/svg%3E"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+footer{overflow-wrap:anywhere}header b a{text-decoration:none}nav a{margin-right:.8em;display:inline-block}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:has(:target){background:#ff03}[id]{scroll-margin-top:4.5rem}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{white-space:nowrap;text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em;padding:.1rem .4rem;border:1px solid var(--line);border-radius:.3rem;background:var(--bg);color:var(--fg);cursor:pointer}#filter button.on{outline:2px solid var(--fg)}#filter{position:sticky;top:0;background:var(--bg);padding:.3rem 0;z-index:1}
+.hide{display:none}.tw{overflow-x:auto}
+.tabs{display:flex;flex-wrap:wrap;gap:.2rem;margin:.5rem 0;border-bottom:1px solid var(--line)}
+.tabs a{padding:.2rem .55rem;text-decoration:none;border:1px solid transparent;border-bottom:none;border-radius:.3rem .3rem 0 0}
+.tabs a.on{border-color:var(--line);background:var(--hi);font-weight:600}.tabs a:hover{background:var(--hi)}
+.box{border:1px solid var(--line);border-radius:.4rem;padding:.4rem .8rem;margin:.6rem 0;background:var(--hi)}
+.hl{opacity:0;text-decoration:none;margin-left:.3em;font-weight:normal}h2:hover .hl,h3:hover .hl,h4:hover .hl{opacity:.6}
+.grid{display:block}@media(min-width:1150px){body.wide{max-width:90rem}.grid{display:grid;grid-template-columns:minmax(0,1fr) 15rem;gap:2rem}
+#toc{position:sticky;top:.5rem;max-height:96vh;overflow:auto;order:2}}#toc{font-size:.88em}#toc ul{padding-left:1em;margin:.2rem 0}
+#toc summary{cursor:pointer;color:var(--mut)}select{font:inherit;max-width:13em}.filters{margin:.4rem 0}.filters label{margin-right:.8em;display:inline-block}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:block;border:1px solid var(--line);margin:.4rem 0;padding:.2rem .4rem}.stack td{display:block;border:0;padding:.05rem 0}.stack td[data-h]:before{content:attr(data-h) ": ";color:var(--mut)}.stack td:empty{display:none}}
+th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}th[aria-sort=ascending] button:after{content:" ▲"}th[aria-sort=descending] button:after{content:" ▼"}
+.grid>main:only-child{grid-column:1/-1}
+.copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "LinnDrum (\"LM-2\"): File formats", "url": "https://wiki.jamtronix.com/linndrum/file-formats/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-26", "description": "LinnDrum (\"LM-2\"): files and data the device stores or exchanges"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="LinnDrum (&quot;LM-2&quot;): File formats"><meta property="og:url" content="https://wiki.jamtronix.com/linndrum/file-formats/"><meta property="og:description" content="LinnDrum (&quot;LM-2&quot;): files and data the device stores or exchanges"><meta property="og:image" content="https://wiki.jamtronix.com/og/linndrum.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#storage">Storage</a></li><li><a href="#formats">Formats</a></li><ul><li><a href="#memory-layout">Memory layout</a></li><li><a href="#pattern">Pattern</a></li><li><a href="#tape">Tape</a></li><li><a href="#old-tapes">Old tapes</a></li><li><a href="#sample-eproms">Sample EPROMs</a></li></ul><li><a href="#pages">LinnDrum (&quot;LM-2&quot;) pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/linn/">Linn</a> › <a href="/linndrum/">LinnDrum (&quot;LM-2&quot;)</a> › File formats · last changed 26 Dec 2026 (2c068fc) · <a id="report" data-title="LinnDrum (&quot;LM-2&quot;) File formats" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/linndrum/file-formats.md">GitHub</a> · <a href="/linndrum/file-formats/index.md">Markdown</a> · <a id="cite" href="#" data-cite="LinnDrum (&quot;LM-2&quot;): File formats. jamtronix wiki, https://wiki.jamtronix.com/linndrum/file-formats/ (last changed 26 Dec 2026, 2c068fc). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/linndrum/" >Overview</a><a href="/linndrum/midi-documented/" >Documented MIDI</a><a href="/linndrum/midi-undocumented/" >Undocumented MIDI</a><a href="/linndrum/hardware/" >Hardware</a><a href="/linndrum/boot-and-firmware/" >Boot and firmware</a><a href="/linndrum/file-formats/" class="on">File formats</a><a href="/linndrum/menu-map/" >Menu map</a><a href="/linndrum/sources/" >Sources</a><a href="/linndrum/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="linndrum-file-and-filesystem-formats">LinnDrum: file and filesystem formats</h1>
+<p>Klaus Michael Indlekofer worked these formats out and published them with working code as <a href="https://sourceforge.net/projects/linndrumcass/">linndrumcass</a>. This page summarises that code; rows tagged
+<em>code</em> were also found in the 3.1 program.</p>
+<h2 id="storage">Storage</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Medium</th>
+<th>Holds</th>
+<th>Reached by</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="M1" href="#M1">M1</a></td>
+<td>8 KB battery-backed RAM</td>
+<td>patterns, songs</td>
+<td>the panel</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M2" href="#M2">M2</a></td>
+<td>cassette</td>
+<td>everything, or one song with its patterns</td>
+<td>STORE, LOAD, verify</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M3" href="#M3">M3</a></td>
+<td>sample EPROMs</td>
+<td>the drums</td>
+<td>read by the drum circuits only</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="formats">Formats</h2>
+<h3 id="memory-layout">Memory layout</h3>
+<p>From <code>0x20EF</code>; words are low byte first.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Offset</th>
+<th>Size</th>
+<th>Contents</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="L1" href="#L1">L1</a></td>
+<td><code>0x0000</code></td>
+<td>98 words</td>
+<td>address of each pattern</td>
+<td><span class="t t-reported">reported</span> (<a href="https://sourceforge.net/projects/linndrumcass/">linndrumcass</a>); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L2" href="#L2">L2</a></td>
+<td><code>0x00C4</code></td>
+<td>49 words</td>
+<td>address of each song</td>
+<td><span class="t t-reported">reported</span> (<a href="https://sourceforge.net/projects/linndrumcass/">linndrumcass</a>); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L3" href="#L3">L3</a></td>
+<td><code>0x0126</code></td>
+<td>1 word</td>
+<td>start of free memory</td>
+<td><span class="t t-reported">reported</span> (<a href="https://sourceforge.net/projects/linndrumcass/">linndrumcass</a>); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L4" href="#L4">L4</a></td>
+<td><code>0x0128</code></td>
+<td>up to the free address</td>
+<td>the patterns, then the songs</td>
+<td><span class="t t-reported">reported</span> (<a href="https://sourceforge.net/projects/linndrumcass/">linndrumcass</a>); <span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>A song is one byte a step, a pattern number (<span class="t t-reported">reported</span>: <a href="https://sourceforge.net/projects/linndrumcass/">linndrumcass</a>).</p>
+<h3 id="pattern">Pattern</h3>
+<p>One byte of settings, then three bytes an event, low byte first (<span class="t t-reported">reported</span>: <a href="https://sourceforge.net/projects/linndrumcass/">linndrumcass</a>).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Field</th>
+<th>Meaning</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="P1" href="#P1">P1</a></td>
+<td>settings, bits 0–1</td>
+<td>error correct: 0 = 1/8, 1 = 1/8 triplet, 2 = 1/16</td>
+<td><span class="t t-reported">reported</span> (<a href="https://sourceforge.net/projects/linndrumcass/">linndrumcass</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P2" href="#P2">P2</a></td>
+<td>settings, bits 2–7</td>
+<td>timing A to F, as 0 to 5</td>
+<td><span class="t t-reported">reported</span> (<a href="https://sourceforge.net/projects/linndrumcass/">linndrumcass</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="E1" href="#E1">E1</a></td>
+<td>event, bits 0–6</td>
+<td>how long to wait after it, less one, in 1/48 of a quarter note</td>
+<td><span class="t t-reported">reported</span> (<a href="https://sourceforge.net/projects/linndrumcass/">linndrumcass</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="E2" href="#E2">E2</a></td>
+<td>bit 7</td>
+<td>cowbell</td>
+<td><span class="t t-reported">reported</span> (<a href="https://sourceforge.net/projects/linndrumcass/">linndrumcass</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="E3" href="#E3">E3</a></td>
+<td>bits 8–11</td>
+<td>bass (0–2) + 3 × snare (0–3, or 4 = sidestick)</td>
+<td><span class="t t-reported">reported</span> (<a href="https://sourceforge.net/projects/linndrumcass/">linndrumcass</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="E4" href="#E4">E4</a></td>
+<td>bits 12–13</td>
+<td>hi-hat: soft, loud, open</td>
+<td><span class="t t-reported">reported</span> (<a href="https://sourceforge.net/projects/linndrumcass/">linndrumcass</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="E5" href="#E5">E5</a></td>
+<td>bit 14, bit 15</td>
+<td>claps, crash</td>
+<td><span class="t t-reported">reported</span> (<a href="https://sourceforge.net/projects/linndrumcass/">linndrumcass</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="E6" href="#E6">E6</a></td>
+<td>bits 16–20</td>
+<td>cabasa (0–2) + 3 × tambourine (0–2) + 9 × ride (0–2)</td>
+<td><span class="t t-reported">reported</span> (<a href="https://sourceforge.net/projects/linndrumcass/">linndrumcass</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="E7" href="#E7">E7</a></td>
+<td>bits 21–23</td>
+<td>1 low conga, 2 high conga, 3 low, 4 mid, 5 high tom</td>
+<td><span class="t t-reported">reported</span> (<a href="https://sourceforge.net/projects/linndrumcass/">linndrumcass</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>So a drum's loudness is stored as one of a few levels, and drums that can't sound together share a field.</p>
+<h3 id="tape">Tape</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="T1" href="#T1">T1</a></td>
+<td>Signal</td>
+<td>Manchester code, about 1,305 bits a second (2 MHz ÷ 1,532); ten bits a byte</td>
+<td><span class="t t-reported">reported</span> (<a href="https://sourceforge.net/projects/linndrumcass/">linndrumcass</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="T2" href="#T2">T2</a></td>
+<td>First byte</td>
+<td><code>0xA4</code> = everything, <code>0xA5</code> = one song</td>
+<td><span class="t t-reported">reported</span> (<a href="https://sourceforge.net/projects/linndrumcass/">linndrumcass</a>); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T3" href="#T3">T3</a></td>
+<td>Everything</td>
+<td>a length word, the memory from <code>0x20EF</code>, a checksum byte</td>
+<td><span class="t t-reported">reported</span> (<a href="https://sourceforge.net/projects/linndrumcass/">linndrumcass</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="T4" href="#T4">T4</a></td>
+<td>One song</td>
+<td>four bytes (pattern data size, number of patterns, number of steps), then the patterns, then the steps</td>
+<td><span class="t t-reported">reported</span> (<a href="https://sourceforge.net/projects/linndrumcass/">linndrumcass</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="old-tapes">Old tapes</h3>
+<p>The older layout has 49 patterns, starts at <code>0x20BE</code>, and so its first pattern address is <code>0x2184</code> (<span class="t t-reported">reported</span>: <a href="https://sourceforge.net/projects/linndrumcass/">linndrumcass</a>). After loading, the program
+looks for exactly that value. If it is there, it moves everything after the first 49 addresses up, points the 49 new patterns at an empty one and corrects the rest
+(<span class="t t-code">code</span>: 3.1 <code>0x1A9D</code>, 2.1 <code>0x19E7</code>).</p>
+<h3 id="sample-eproms">Sample EPROMs</h3>
+<p>Raw converter codes, one byte a sample, no header (<span class="t t-code">code</span>). The top bit is the sign, the next three the step size, the last four the position in the step
+(<span class="t t-reported">reported</span>: <a href="https://github.com/ivop/am6070towav">ivop/am6070towav</a>, <a href="https://sourceforge.net/projects/linn9000fs/">linn9000fs</a>). <a href="https://github.com/ivop/am6070towav">ivop/am6070towav</a> turns such chips into WAV files.</p><div data-pagefind-ignore><h2 id="pages">LinnDrum (&quot;LM-2&quot;) pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/linndrum/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>26 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/linndrum/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>26 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/linndrum/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>26 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/linndrum/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>26 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/linndrum/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>26 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><b>File formats</b></td><td>files and data the device stores or exchanges</td><td>26 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/linndrum/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>26 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/linndrum/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>26 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/linndrum/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>26 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 26 Dec 2026 from 2c068fc</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+let shown=0,tagged=0,other=0;document.querySelectorAll('main table').forEach(tb=>{const rs=tb.querySelectorAll('tbody tr');
+if(!tb.querySelector('tbody .t')){other+=rs.length;return;}rs.forEach(r=>{const ok=!t||!!r.querySelector('.t-'+t);
+r.classList.toggle('hide',!ok);tagged++;shown+=ok;});});const n=document.getElementById('fcount');
+n.textContent=t?`showing ${shown} of ${tagged} tagged rows`+(other?` (${other} rows in tables without tags are left as they are)`:''):'';
+if(t){const first=[...document.querySelectorAll('main tbody tr')].find(r=>!r.classList.contains('hide')&&r.querySelector('.t-'+t));
+if(first)first.scrollIntoView({block:'center'});}});}
+document.querySelectorAll('main h2[id],main h3[id],main h4[id]').forEach(h=>{const a=document.createElement('a');
+a.className='hl';a.href='#'+h.id;a.textContent='¶';a.title='Copy a link to this section';h.appendChild(a);});
+document.addEventListener('click',e=>{const a=e.target.closest('a.hl,a.rid,#cite');if(!a)return;e.preventDefault();
+const txt=a.id==='cite'?a.dataset.cite:location.origin+location.pathname+a.getAttribute('href');
+if(a.id!=='cite')history.replaceState(null,'',a.getAttribute('href'));navigator.clipboard.writeText(txt).then(()=>{
+const t=document.createElement('div');t.className='copied';t.textContent=a.id==='cite'?'Citation copied':'Link copied';
+document.body.appendChild(t);setTimeout(()=>t.remove(),1500);});});
+const toc=document.getElementById('toc');if(toc&&matchMedia('(max-width:1149px)').matches)toc.open=false;
+const fl=document.querySelectorAll('.filters select');if(fl.length){const run=()=>{const want={};fl.forEach(x=>want[x.name]=x.value);let n=0;
+document.querySelectorAll('#devtable tbody tr').forEach(r=>{const ok=Object.entries(want).every(([k,v])=>!v||(' '+r.dataset[k]+' ').includes(' '+v+' '));
+r.classList.toggle('hide',!ok);n+=ok;});document.getElementById('devcount').textContent=n;};fl.forEach(x=>x.addEventListener('change',run));}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

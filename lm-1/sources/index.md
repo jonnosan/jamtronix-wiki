@@ -1,0 +1,35 @@
+# Linn LM-1: sources
+
+## Documents
+
+| ID | Title | Version, date | Where from | Used for |
+|---|---|---|---|---|
+| D1 | LM-1 Drum Computer service manual | versions 1, 2 and 3; undated | [polynominal.com](https://www.polynominal.com/roger-linn-lm1/) | circuit, both sets of schematics, parts list, tests |
+| D2 | LM-1 Drum Computer instruction manual | undated | [polynominal.com](https://www.polynominal.com/roger-linn-lm1/) | panel, sockets, sounds |
+
+Facts are paraphrased from these documents, not quoted.
+
+## Firmware builds read
+
+| ID | Build | Size | SHA-256 | Where from |
+|---|---|---|---|---|
+| R1 | v3.1, the three EPROMs in one file (identified, not disassembled) | 6,144 bytes | `f1a2081da8fd73d05ad4f10ec711326f153a0560f50c10d62ade252eda6d4814` | distributed with an open-source rebuild |
+
+A set of 17 sample chips (2,048 bytes each) from a public archive was also looked at: bass, conga, claps, hi-hat, snare, tambourine and tom as
+pairs; cabasa, cowbell and a rimshot as singles. No clave was among them.
+
+## Tools
+
+None beyond a hex viewer and our own comparison scripts.
+
+## Prior art
+
+| ID | Project | What it covers |
+|---|---|---|
+| A1 | [joebritt/luma1](https://github.com/joebritt/luma1) | the Luma-1, an open-source rebuild by Joe Britt: schematics, and a header file with the original's I/O addresses, the source of our memory map |
+| A2 | [Deftaudio/Luma](https://github.com/Deftaudio/Luma) | software, sound banks and a tape-sync tone generator for the Luma-1 |
+| A3 | [ivop/am6070towav](https://github.com/ivop/am6070towav) | converts AM6070 sample chips to WAV and recognises known Linn sound chips |
+| A4 | [polynominal.com: LM-1](https://www.polynominal.com/roger-linn-lm1/) | photos, specifications, sounds, both manuals |
+| A5 | [Wikipedia: Linn LM-1](https://en.wikipedia.org/wiki/Linn_LM-1) | history, dates, numbers built |
+| A6 | [Synthesizer firmware collection, midisoft.de](https://www.midisoft.de/firmware/Synthesizer_Firmware_Update_Eproms.html) | a public archive with Linn sound chips |
+| A7 | [Synth EPROM dumps, dbwbp.com](https://dbwbp.com/index.php/9-misc/37-synth-eprom-dumps) | a public archive with Linn chips |

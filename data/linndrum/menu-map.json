@@ -1,0 +1,308 @@
+{
+ "device": "linndrum",
+ "home": [
+  "pattern.stopped"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "Drum buttons",
+   "What it does": "play a drum; PERCUSSION gives the top row its second set",
+   "Remote": "five trigger inputs",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C2",
+   "Control": "1–7",
+   "What it does": "two digits choose a pattern or song, 11 to 77",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C3",
+   "Control": "PLAY/STOP",
+   "What it does": "start, stop; ends a tape job or a blinking error",
+   "Remote": "the remote socket",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C4",
+   "Control": "SONG/PATTERN",
+   "What it does": "the mode; seven buttons change meaning with it",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C5",
+   "Control": "RECORD, ERASE, COPY, LENGTH",
+   "What it does": "held or pressed with another button",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C6",
+   "Control": "ERROR CORRECT, AFTER/BEFORE",
+   "What it does": "recording grid; timing A to F",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C7",
+   "Control": "STORE, LOAD",
+   "What it does": "cassette; both together verify",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C8",
+   "Control": "EXT SYNC, BPM/TRIGGER",
+   "What it does": "clock source; tempo and trigger output display",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C9",
+   "Control": "ENTER, END, INSERT, DELETE, ←, →, SONG#",
+   "What it does": "song mode",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C10",
+   "Control": "Volume and pan sliders, tuning and decay knobs",
+   "What it does": "the mix",
+   "Remote": "CV in: tuning",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "pattern.stopped": {
+   "ID": "S1",
+   "State": "`pattern.stopped`",
+   "You see": "PATTERN light, pattern number",
+   "Path": "(home)",
+   "Set here": "pattern, copy, erase, length, tempo",
+   "Tag": "documented"
+  },
+  "pattern.playing": {
+   "ID": "S2",
+   "State": "`pattern.playing`",
+   "You see": "PATTERN light, playing",
+   "Path": "PLAY/STOP",
+   "Set here": "the next pattern",
+   "Tag": "documented"
+  },
+  "pattern.recording": {
+   "ID": "S3",
+   "State": "`pattern.recording`",
+   "You see": "PATTERN light, recording; clicks",
+   "Path": "RECORD+PLAY/STOP",
+   "Set here": "drums; ERASE with a drum rubs it out",
+   "Tag": "documented"
+  },
+  "song.stopped": {
+   "ID": "S4",
+   "State": "`song.stopped`",
+   "You see": "SONG light, step number",
+   "Path": "SONG/PATTERN",
+   "Set here": "the song's steps",
+   "Tag": "documented"
+  },
+  "song.playing": {
+   "ID": "S5",
+   "State": "`song.playing`",
+   "You see": "SONG light, playing",
+   "Path": "SONG/PATTERN, PLAY/STOP",
+   "Set here": "nothing",
+   "Tag": "documented"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power",
+   "to": "pattern.stopped",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "pattern.stopped"
+   ],
+   "do": "PLAY/STOP",
+   "to": "pattern.playing",
+   "when": "",
+   "remote": "remote play/stop",
+   "tag": "documented"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "pattern.playing"
+   ],
+   "do": "PLAY/STOP",
+   "to": "pattern.stopped",
+   "when": "",
+   "remote": "remote play/stop",
+   "tag": "documented"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "pattern.stopped"
+   ],
+   "do": "RECORD+PLAY/STOP",
+   "to": "pattern.recording",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "pattern.recording"
+   ],
+   "do": "PLAY/STOP",
+   "to": "pattern.stopped",
+   "when": "",
+   "remote": "remote play/stop",
+   "tag": "documented"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "pattern.stopped"
+   ],
+   "do": "SONG/PATTERN",
+   "to": "song.stopped",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "song.stopped"
+   ],
+   "do": "SONG/PATTERN",
+   "to": "pattern.stopped",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "song.stopped"
+   ],
+   "do": "PLAY/STOP",
+   "to": "song.playing",
+   "when": "",
+   "remote": "remote play/stop",
+   "tag": "documented"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "song.playing"
+   ],
+   "do": "PLAY/STOP",
+   "to": "song.stopped",
+   "when": "",
+   "remote": "remote play/stop",
+   "tag": "documented"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "song.stopped"
+   ],
+   "do": "hold SONG# and two digits",
+   "to": "same",
+   "when": "another song",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "song.stopped"
+   ],
+   "do": "ENTER, INSERT, DELETE, END",
+   "to": "same",
+   "when": "edits the steps",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "pattern.stopped"
+   ],
+   "do": "ERASE+LOAD",
+   "to": "same",
+   "when": "erases everything",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "pattern.stopped"
+   ],
+   "do": "ERASE and two digits",
+   "to": "same",
+   "when": "erases that pattern",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "pattern.stopped"
+   ],
+   "do": "two digits",
+   "to": "same",
+   "when": "chooses a pattern, 11 to 77",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "pattern.stopped"
+   ],
+   "do": "two digits, the second kept held",
+   "to": "same",
+   "when": "chooses the pattern of that number in the second bank",
+   "remote": "none",
+   "tag": "code"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "K1",
+   "Where": "M12",
+   "What happens": "every pattern and song is erased; no question is asked",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K2",
+   "Where": "M13",
+   "What happens": "if the second digit is held too long, the pattern meant may be the one in the other bank (untried)",
+   "Tag": "inferred"
+  },
+  {
+   "ID": "K3",
+   "Where": "LOAD with an \"everything\" tape",
+   "What happens": "replaces all patterns and songs",
+   "Tag": "documented"
+  }
+ ],
+ "traps": []
+}

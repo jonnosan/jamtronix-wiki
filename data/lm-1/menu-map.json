@@ -1,0 +1,287 @@
+{
+ "device": "lm-1",
+ "home": [
+  "pattern.stopped"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "18 drum buttons",
+   "What it does": "play a drum; the upper row is the softer level",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C2",
+   "Control": "0–9",
+   "What it does": "two digits choose a pattern",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C3",
+   "Control": "PLAY/STOP",
+   "What it does": "start and stop; also ends any tape job or blinking error",
+   "Remote": "the Remote Play/Stop socket",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C4",
+   "Control": "RECORD, ERASE, COPY, LENGTH",
+   "What it does": "held or pressed with another button; see Moves",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C5",
+   "Control": "AUTO-CORRECT, ADJUST SHUFFLE",
+   "What it does": "with RECORD held, step through the settings",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C6",
+   "Control": "CHAIN ON-OFF, CHAIN #, ←, →, INSERT, DELETE, LAST ENTRY",
+   "What it does": "build a chain",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C7",
+   "Control": "STORE, VERIFY, LOAD",
+   "What it does": "tape",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C8",
+   "Control": "DISPLAY, TEMPO",
+   "What it does": "show, set the tempo",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C9",
+   "Control": "Faders, pan switches, VOLUME; pitch knobs on the back",
+   "What it does": "the mix, each drum's pitch",
+   "Remote": "none",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "pattern.stopped": {
+   "ID": "S1",
+   "State": "`pattern.stopped`",
+   "You see": "the pattern number; link display dark",
+   "Path": "(home)",
+   "Set here": "pattern, copy, erase; tempo with DISPLAY",
+   "Tag": "documented"
+  },
+  "pattern.playing": {
+   "ID": "S2",
+   "State": "`pattern.playing`",
+   "You see": "PLAY/STOP light",
+   "Path": "PLAY/STOP",
+   "Set here": "the next pattern",
+   "Tag": "documented"
+  },
+  "pattern.recording": {
+   "ID": "S3",
+   "State": "`pattern.recording`",
+   "You see": "PLAY/STOP blinks on the downbeat; clicks",
+   "Path": "RECORD+PLAY/STOP",
+   "Set here": "drums; ERASE with a drum rubs it out",
+   "Tag": "documented"
+  },
+  "pattern.length": {
+   "ID": "S4",
+   "State": "`pattern.length`",
+   "You see": "PLAY/STOP light blinks steadily",
+   "Path": "RECORD+LENGTH",
+   "Set here": "the pattern's length",
+   "Tag": "documented"
+  },
+  "chain.stopped": {
+   "ID": "S5",
+   "State": "`chain.stopped`",
+   "You see": "the link display is lit",
+   "Path": "CHAIN ON-OFF",
+   "Set here": "the links",
+   "Tag": "documented"
+  },
+  "chain.playing": {
+   "ID": "S6",
+   "State": "`chain.playing`",
+   "You see": "link display lit, PLAY/STOP light",
+   "Path": "CHAIN ON-OFF, PLAY/STOP",
+   "Set here": "nothing",
+   "Tag": "documented"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power",
+   "to": "pattern.stopped",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "pattern.stopped"
+   ],
+   "do": "PLAY/STOP",
+   "to": "pattern.playing",
+   "when": "",
+   "remote": "Remote Play/Stop",
+   "tag": "documented"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "pattern.playing"
+   ],
+   "do": "PLAY/STOP",
+   "to": "pattern.stopped",
+   "when": "",
+   "remote": "Remote Play/Stop",
+   "tag": "documented"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "pattern.stopped"
+   ],
+   "do": "RECORD+PLAY/STOP",
+   "to": "pattern.recording",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "pattern.recording"
+   ],
+   "do": "PLAY/STOP",
+   "to": "pattern.stopped",
+   "when": "",
+   "remote": "Remote Play/Stop",
+   "tag": "documented"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "pattern.stopped"
+   ],
+   "do": "RECORD+LENGTH",
+   "to": "pattern.length",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "pattern.length"
+   ],
+   "do": "PLAY/STOP",
+   "to": "pattern.stopped",
+   "when": "the time since LENGTH becomes the length",
+   "remote": "Remote Play/Stop",
+   "tag": "documented"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "pattern.stopped"
+   ],
+   "do": "CHAIN ON-OFF",
+   "to": "chain.stopped",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "chain.stopped"
+   ],
+   "do": "CHAIN ON-OFF",
+   "to": "pattern.stopped",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "chain.stopped"
+   ],
+   "do": "PLAY/STOP",
+   "to": "chain.playing",
+   "when": "",
+   "remote": "Remote Play/Stop",
+   "tag": "documented"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "chain.playing"
+   ],
+   "do": "PLAY/STOP",
+   "to": "chain.stopped",
+   "when": "",
+   "remote": "Remote Play/Stop",
+   "tag": "documented"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "pattern.playing"
+   ],
+   "do": "CHAIN ON-OFF",
+   "to": "chain.playing",
+   "when": "goes on from the selected link",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "pattern.stopped"
+   ],
+   "do": "ERASE+LOAD",
+   "to": "same",
+   "when": "erases all 100 patterns",
+   "remote": "none",
+   "tag": "documented"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "K1",
+   "Where": "M13",
+   "What happens": "every pattern is erased; no question is asked",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K2",
+   "Where": "`pattern.stopped`, ERASE and two digits",
+   "What happens": "that pattern is erased",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K3",
+   "Where": "LOAD with an \"everything\" tape",
+   "What happens": "replaces all patterns and chains",
+   "Tag": "documented"
+  }
+ ],
+ "traps": []
+}
