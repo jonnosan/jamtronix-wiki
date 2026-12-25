@@ -4,8 +4,8 @@
 
 | ID | Item | Value | Tag |
 |---|---|---|---|
-| B1 | Program | one 32 KB ROM (`u15`) for the CPU; the DSP's program is in it too and is copied into the DSP at start-up | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/novation/drumsta.cpp)); inferred (that the DSP code lives in `u15`, since the DSP has only internal RAM in MAME's model) |
-| B2 | Samples | one 512 KB ROM (`u28`) | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/novation/drumsta.cpp)) |
+| B1 | Program | one 32 KB ROM (`u15`) for the CPU | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/novation/drumsta.cpp)); code |
+| B2 | Samples | one 512 KB ROM (`u28`). The DSP's own program is at its start ([sound-chip.md](https://wiki.jamtronix.com/drum-station/sound-chip/index.md), B1-B3) | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/novation/drumsta.cpp)) |
 | B3 | Versions | MAME's set is labelled **v1.2** (both ROMs). The final production version is **1.3** (documented). The 1.3 sample ROM is byte-identical to MAME's v1.2 one; only the program changed, by **six bytes** (measured + code, 20 Dec 2026, one unit; see below); the V2 model shipped with 1.3, which fixed a polyphony bug that glitched some sampled sounds (reported, [polynominal.com](https://polynominal.com/novation-drum-station-v2/index.html)) | reported; documented; code |
 | B4 | Distribution | none: Novation never issued firmware files; an upgrade meant a new chip from the dealer | documented |
 
@@ -15,7 +15,7 @@
 |---|---|---|
 | S1 | At power-on the unit starts in Program mode on the last program used | documented |
 | S2 | Start-up (`0x0EC0`) sets the stack, clears RAM, initialises the ports, timers and UART, then at `0x0F7C` tests **AUDITION** (CPU port 2): if it is held, it takes a special branch (`0x0F85`) that writes the version-tracking bytes (below). The manual describes holding **AUDITION at power-on** as showing the OS version on the display | code (20 Dec 2026); documented |
-| S3 | The CPU loads the DSP's program over IDMA before sound can play | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/novation/drumsta.cpp)) |
+| S3 | The DSP loads its program from the sample ROM by itself ([sound-chip.md](https://wiki.jamtronix.com/drum-station/sound-chip/index.md)) | inferred (emulated, 25 Dec 2026) |
 | S4 | No other power-on key test is in the reset path; AUDITION is the only key wired to a CPU port pin, so no other boot combo is possible before the UI starts. A **service / test mode was looked for and not found**: the SysEx handler accepts only the two dump shapes, the key decoder dispatches one key at a time (no multi-key combo), and the main loop is a **round-robin task scheduler** whose index is only ever cleared at boot and stepped forward — never loaded with a chosen value — so no key can divert it to a hidden task | code (20 Dec 2026) |
 
 ## Firmware update
@@ -23,7 +23,8 @@
 Not possible in the field: the firmware is in ROM, not flash, and the manual says so (documented). Replacing the
 program ROM is the only route (1.2 → 1.3 needs the program only; the sample ROMs are identical). Both ROMs are
 socketed EPROMs on the 1.3 unit we opened (measured 20 Dec 2026). A custom firmware would be a new 32 KB program image: the
-boot path shows no image checksum or signature, so a rebuilt image is feasible (code; inferred).
+boot path shows no image checksum or signature, and a rebuilt image runs: see [firmware 1.4](https://wiki.jamtronix.com/drum-station/firmware-1.4/index.md)
+(measured 25 Dec 2026).
 
 ## Difference 1.2 → 1.3 (six bytes, code)
 

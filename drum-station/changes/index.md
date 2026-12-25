@@ -4,4 +4,9 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C6 | 26 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/drum-station/hardware/index.md), [file-formats.md](https://wiki.jamtronix.com/drum-station/file-formats/index.md), [midi-documented.md](https://wiki.jamtronix.com/drum-station/midi-documented/index.md#where-the-unit-differs-from-the-documents) | Select switch addresses, bulk dump layout, incomplete dumps |
+| C5 | 25 Dec 2026 | [firmware-1.4.md](https://wiki.jamtronix.com/drum-station/firmware-1.4/index.md) | New page: firmware 1.4, SysEx monitor, sound chip loading |
+| C4 | 25 Dec 2026 | [sound-chip.md](https://wiki.jamtronix.com/drum-station/sound-chip/index.md) | New page: DSP boot, CPU interface, free memory |
+| C3 | 25 Dec 2026 | [midi-documented.md](https://wiki.jamtronix.com/drum-station/midi-documented/index.md#where-the-unit-differs-from-the-documents), [hardware.md](https://wiki.jamtronix.com/drum-station/hardware/index.md), [file-formats.md](https://wiki.jamtronix.com/drum-station/file-formats/index.md) | Dropped controllers, display and lamp addresses, demo song format |
+| C2 | 25 Dec 2026 | [README.md](https://wiki.jamtronix.com/drum-station/index.md), [boot-and-firmware.md](https://wiki.jamtronix.com/drum-station/boot-and-firmware/index.md), [midi-undocumented.md](https://wiki.jamtronix.com/drum-station/midi-undocumented/index.md), [menu-map.md](https://wiki.jamtronix.com/drum-station/menu-map/index.md), [sources.md](https://wiki.jamtronix.com/drum-station/sources/index.md) | DSP boots from sample ROM; firmware 1.4 linked |
 | C1 | 20 Dec 2026 | All files | First published |

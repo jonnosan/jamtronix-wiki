@@ -10,7 +10,7 @@ read from one opened unit and its program ROM.
 | ID | Item | Value | Tag |
 |---|---|---|---|
 | P1 | Main CPU | Panasonic MN1880 family (MAME models an MN1880023), 8 MHz (clock unconfirmed) | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/novation/drumsta.cpp)) |
-| P2 | DSP | Analog Devices ADSP-2181, run at 32 MHz (twice a 16 MHz clock input, unverified) | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/novation/drumsta.cpp)); the ADSP-2181 also reported by [polynominal.com](https://www.polynominal.com/novation-drum-station/index.html) |
+| P2 | DSP | Analog Devices ADSP-2181, run at 32 MHz in MAME (twice a 16 MHz clock input, unverified); the measured 44.1 kHz sample rate points to 33.3 MHz ([sound-chip.md](https://wiki.jamtronix.com/drum-station/sound-chip/index.md), P1) | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/novation/drumsta.cpp)); the ADSP-2181 also reported by [polynominal.com](https://www.polynominal.com/novation-drum-station/index.html) |
 | P3 | Program memory | 32 KB ROM at CPU program addresses `0x0000`–`0x7FFF` | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/novation/drumsta.cpp)) |
 | P4 | Sample memory | 512 KB ROM, read by the DSP over its byte-memory DMA | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/novation/drumsta.cpp)) |
 | P5 | User memory | Atmel AT28C64 parallel EEPROM (8 KB) in MAME; a **Microchip 28C17AF parallel EEPROM (2 KB)** on the 1.3 unit we opened, which matches the 2 KB MAME maps | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/novation/drumsta.cpp)); measured 20 Dec 2026 (chip marking) |
@@ -24,7 +24,7 @@ read from one opened unit and its program ROM.
 | ID | Part | Role | Address | Tag |
 |---|---|---|---|---|
 | C1 | MN1880-family CPU | main controller: panel, MIDI, loading the DSP | — | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/novation/drumsta.cpp)) |
-| C2 | ADSP-2181 | sound engine. Its program and data memory are its own internal RAM (16 K words each); the CPU loads them over the DSP's IDMA port | CPU data `0x8000`/`0x8800` | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/novation/drumsta.cpp)) |
+| C2 | ADSP-2181 | sound engine. Its program and data memory are its own internal RAM (16 K words each); it boots from the sample ROM and the CPU writes it over IDMA ([sound-chip.md](https://wiki.jamtronix.com/drum-station/sound-chip/index.md)) | CPU data `0x8000`/`0x8800` | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/novation/drumsta.cpp)) |
 | C3 | Program ROM `u15` | 32 KB; on our unit a socketed 28-pin EPROM labelled "DRUM V1.3" | CPU program `0x0000`–`0x7FFF` | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/novation/drumsta.cpp)); measured 20 Dec 2026 (label and read) |
 | C4 | Sample ROM `u28` | 512 KB; on our unit a socketed 32-pin AMD 27C040-class EPROM labelled "DRUM V1.3" | DSP byte memory | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/novation/drumsta.cpp)); measured 20 Dec 2026 (label and read) |
 | C5 | AT28C64 (MAME); 28C17AF, 2 KB (our unit) | user programs and settings | CPU data `0xB000`–`0xB7FF` (2 KB) | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/novation/drumsta.cpp)); measured 20 Dec 2026 (chip marking) |
@@ -45,6 +45,10 @@ The CPU's data space, as MAME's driver maps it (found by the driver's authors; n
 | A6 | `0xA800` | write: 7-segment segments; CPU port 3 bit 5 picks the digit | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/novation/drumsta.cpp)) |
 | A7 | `0xB000`–`0xB7FF` | the EEPROM | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/novation/drumsta.cpp)) |
 | A8 | `0xB800` | written, purpose unknown (MAME's guess: a watchdog) | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/novation/drumsta.cpp)) |
+| A9 | `0x0237`, `0x0238` | the display's left and right digit, as segment bits: g 0, f 1, a 2, b 3, c 4, e 5, d 7 | code; measured 25 Dec 2026 |
+| A10 | `0x008F` | the lamps, lit when the bit is 0: bit 0 909, 7 808, 1 Write, 6 to 2 PROGRAM, RX, TX, UTILITY, SAVE | code |
+| A11 | `0x006F` | the drum selected for editing, which is the one AUDITION plays: 0-10 909, 11-21 808 | code; measured 26 Dec 2026 (four drums) |
+| A12 | `0x009C`, `0x00FD`, `0x008C` | the Select switches, decoded. `0x009C`: bits 0-1 tom (1 low, 2 mid, 3 high), bits 2-3 rim / clap / cowbell (1, 2, 3), bits 4-7 congas low, mid, high (1 to 3), maracas (4), claves (5). `0x00FD`: bit 4 hi-hat open, bit 2 ride. `0x008C` bit 6: the WRITE switch | code; measured 26 Dec 2026 (the page that reads them followed the switches) |
 
 CPU ports: keys on port 9 (four rows: digits 0–9, the −/COMPARE/SAVE TYPE and +/WRITE/SAVE buttons, MODE, and the
 two kit buttons), switches on port 8 (each section's Select switch and the WRITE switch), AUDITION on port 2 (reported

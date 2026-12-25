@@ -71,7 +71,7 @@ payload byte of a dump file is `0x00`–`0x0F`. The layout is in [file-formats.m
 
 By disassembling the v1.3 program ROM (read from one unit's EPROM) from its interrupt and reset vectors with a
 recursive-descent pass over MAME's MN1880 decoder, following calls and branches so data between routines does not
-throw the listing out of step. Nothing was sent to a unit.
+throw the listing out of step. An unofficial firmware that adds commands is in [firmware-1.4.md](https://wiki.jamtronix.com/drum-station/firmware-1.4/index.md).
 
 ## Open questions
 

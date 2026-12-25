@@ -36,6 +36,8 @@ R4 is byte-identical to R2 below. For reference, the dump that
 | T2 | [MAME](https://github.com/mamedev/mame)'s [MN1880 CPU core](https://github.com/mamedev/mame/blob/master/src/devices/cpu/mn1880/mn1880.cpp) and [disassembler](https://github.com/mamedev/mame/blob/master/src/devices/cpu/mn1880/mn1880d.cpp) | the CPU variant (no MMU) and decoding instructions; there is no Ghidra processor module for the MN1880 |
 | T3 | a recursive-descent disassembler built on T2's decoder | following the program from its vectors through calls and branches (reading the big-endian program space), so data between routines does not derail the listing |
 | T4 | a GQ-4X EPROM programmer | reading the two EPROMs (read only) |
+| T5 | [drumstation-emulator](https://github.com/amorgan101010/drumstation-emulator) (Aileen Morgan) | running both ROMs, to follow the CPU's writes to the DSP |
+| T6 | [firmware 1.4](https://wiki.jamtronix.com/drum-station/firmware-1.4/index.md)'s SysEx monitor | reading the program and the display on the unit, and loading the DSP |
 
 ## Prior art
 
@@ -46,5 +48,6 @@ R4 is byte-identical to R2 below. For reference, the dump that
 | A3 | [Zoe Blade's notebook: DrumStation](https://notebook.zoeblade.com/DrumStation.html) and [her guide](https://notebook.zoeblade.com/DrumStation_guide.html) | the first manual and addendum, a program dump file and how to load it |
 | A4 | [Sonicstate: Novation Drumstation](https://sonicstate.com/synth/novation_drumstation/) | owners' notes (an undersized early power supply, voice stealing) and a Windows SysEx editor, whose link is dead |
 | A5 | [Sound On Sound's review](https://www.soundonsound.com/reviews/novation-drumstation) (1996) | the original unit and its polyphony |
+| A6 | [drumstation-emulator](https://github.com/amorgan101010/drumstation-emulator) (Aileen Morgan) | a complete software Drum Station that runs the original ROMs |
 
 We found no SysEx specification, firmware disassembly, service manual or test-mode report.

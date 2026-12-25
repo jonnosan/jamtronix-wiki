@@ -1,7 +1,7 @@
 # Novation Drum Station: menu map
 
-The front panel's modes and utility pages. The rows come from the owner's manual (version 1.1); **nothing was
-watched on a unit, and the map was not checked against the firmware.** The map is complete at the level of modes and pages. The panel has a
+The front panel's modes and utility pages. The rows come from the owner's manual (version 1.1); **few
+moves were watched on a unit, and the map was not checked against the firmware.** The map is complete at the level of modes and pages. The panel has a
 2-digit LED display, five mode LEDs and EDIT, WRITE and SAVE LEDs; a utility page shows its two-letter code and its
 value in turn. The knobs and Select switches edit sounds, not pages, so they are listed under Panel only.
 
@@ -111,7 +111,8 @@ stateDiagram-v2
 
 No. MIDI selects programs and sets sound parameters, but no message is documented that changes mode, opens a page or
 reads the display, and nothing about the panel state is sent back. Pressing MODE until the PROGRAM LED lights always
-returns to `program`, but only by hand.
+returns to `program`, but only by hand. With our unofficial [firmware 1.4](https://wiki.jamtronix.com/drum-station/firmware-1.4/index.md) every key can be pressed and
+the display and lamps read over SysEx (O1 and O6 there).
 
 ## Open questions
 
