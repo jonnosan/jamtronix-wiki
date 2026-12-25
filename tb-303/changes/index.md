@@ -1,0 +1,7 @@
+# Roland TB-303 Bass Line: changes
+
+What changed in this folder, newest first. GitHub's history has the detail.
+
+| ID | Date | File / section | Change |
+|---|---|---|---|
+| C1 | 17 Dec 2026 | All files | First published |

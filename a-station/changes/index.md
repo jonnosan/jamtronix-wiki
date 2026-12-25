@@ -1,0 +1,12 @@
+# Novation A-Station: changes
+
+What changed in this folder, newest first. GitHub's history has the detail.
+
+| ID | Date | File / section | Change |
+|---|---|---|---|
+| C6 | 25 Dec 2026 | [os-3.0.03.md](https://wiki.jamtronix.com/a-station/os-3.0.03/index.md) | New page: OS 3.0.03, SysEx monitor, remote panel, demo player |
+| C5 | 25 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/a-station/hardware/index.md) | Whole-flash map; display and keys |
+| C4 | 25 Dec 2026 | [file-formats.md](https://wiki.jamtronix.com/a-station/file-formats/index.md) | Demo song format; byte 43 in the factory banks |
+| C3 | 25 Dec 2026 | [README.md](https://wiki.jamtronix.com/a-station/index.md), [boot-and-firmware.md](https://wiki.jamtronix.com/a-station/boot-and-firmware/index.md) | Factory-OS send marked done |
+| C2 | 25 Dec 2026 | [midi-undocumented.md](https://wiki.jamtronix.com/a-station/midi-undocumented/index.md), [sources.md](https://wiki.jamtronix.com/a-station/sources/index.md) | Rows for OS 3.0.03 |
+| C1 | 15 Dec 2026 | All files | First published |

@@ -26,7 +26,8 @@ An [issue](https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new)
 | N5 | **Reported means linked** | every mention of someone else's work links straight to it (repo, article, forum post), on every page where it comes up, not only in `sources.md` |
 | N6 | **Sources** | each document you used, with its version and where to get it; each firmware build you read, by version, size and SHA-256 |
 | N7 | **IDs** | every table starts with an ID column (`F1`, `M2`…), unique within its file |
-| N8 | **Current understanding only** | write what is true now. When you correct something, rewrite the fact in place: no "previously", "corrected" or change notes in the text (git keeps the history) |
+| N8 | **Current understanding only** | write what is true now. When you correct something, rewrite the fact in place: no "previously", "corrected" or change notes in the text. What changed goes in the folder's `changelog.md` (N10) |
+| N10 | **A row in `changelog.md`** | each change to a device folder gets a row at the top of its `changelog.md`: the date, the file (and `#section`), and what changed in at most 12 words; what, not why. The wiki shows it as the device's Changes tab |
 | N9 | **The checks pass** | `python3 check.py` ends `check: ok`, and `python3 menumap.py check DEVICE` passes for each folder you touched |
 
 ## What can't be accepted
