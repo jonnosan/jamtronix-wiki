@@ -17,7 +17,7 @@ summary, since this folder's focus is the MIDI surface.
 | IO8 | USB | in, out | USB (type not stated) | USB audio and MIDI | needs Roland's driver |
 | IO9 | MIDI IN | in | 5-pin DIN | MIDI | |
 | IO10 | MIDI OUT | out | 5-pin DIN | MIDI | can pass MIDI IN through (setting) |
-| IO11 | DC IN | in | DC barrel (voltage not stated) | power | supplied adaptor, 1,000 mA |
+| IO11 | DC IN | in | DC barrel (voltage not stated) | power | polarity not stated; supplied adaptor, 1,000 mA |
 
 ## Specifications
 

@@ -12,7 +12,7 @@
 | IO6 | MIDI OUT | out | 5-pin DIN | MIDI | |
 | IO7 | USB | in, out | USB-B | USB MIDI and SD card access | No USB audio |
 | IO8 | SD card slot | in, out | SD | SD card | |
-| IO9 | Power | in | DC barrel (9 V) | DC power | Supplied AC adapter |
+| IO9 | Power | in | DC barrel (9 V) | DC power | centre positive; Supplied AC adapter |
 
 ## Specifications
 

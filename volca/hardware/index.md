@@ -14,7 +14,7 @@ beats service manual was found.
 | IO2 | MIDI IN | in | not stated | MIDI | |
 | IO3 | SYNC IN | in | 3.5 mm TS | analogue clock pulse | 20 V max |
 | IO4 | SYNC OUT | out | 3.5 mm TS | analogue clock pulse | 5 V, 15 ms |
-| IO5 | DC 9V | in | DC barrel (9 V) | power | optional adaptor |
+| IO5 | DC 9V | in | DC barrel (9 V) | power | centre positive; optional adaptor |
 
 ### volca beats
 
@@ -24,7 +24,7 @@ beats service manual was found.
 | IO7 | MIDI IN | in | not stated | MIDI | |
 | IO8 | SYNC IN | in | 3.5 mm TS | analogue clock pulse | 20 V max |
 | IO9 | SYNC OUT | out | 3.5 mm TS | analogue clock pulse | 5 V, 15 ms |
-| IO10 | DC 9V | in | DC barrel (9 V) | power | optional adaptor |
+| IO10 | DC 9V | in | DC barrel (9 V) | power | polarity not stated; optional adaptor |
 
 ### volca fm
 
@@ -34,7 +34,7 @@ beats service manual was found.
 | IO12 | MIDI IN | in | not stated | MIDI | |
 | IO13 | SYNC IN | in | 3.5 mm TS | analogue clock pulse | 20 V max |
 | IO14 | SYNC OUT | out | 3.5 mm TS | analogue clock pulse | 5 V, 15 ms |
-| IO15 | DC 9V | in | DC barrel (9 V) | power | optional adaptor |
+| IO15 | DC 9V | in | DC barrel (9 V) | power | centre positive; optional adaptor |
 
 The volca fm has its own page, [volca-fm.md](https://wiki.jamtronix.com/volca/volca-fm/index.md). All three also run on six AA cells.
 

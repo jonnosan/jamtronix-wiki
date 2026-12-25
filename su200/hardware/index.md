@@ -13,7 +13,7 @@ was read: a service manual exists (listed in [sources.md](https://wiki.jamtronix
 | IO4 | PHONES | out | stereo mini jack | analogue audio, stereo; balanced or not: not stated | |
 | IO5 | MIDI IN | in | not stated | MIDI | |
 | IO6 | 3.3V CARD | in, out | SmartMedia slot | memory card | 3.3 V cards only |
-| IO7 | DC IN | in | DC barrel, voltage not stated | power | Yamaha PA-3B |
+| IO7 | DC IN | in | DC barrel, voltage not stated | power | polarity not stated; Yamaha PA-3B |
 
 ## Specifications
 

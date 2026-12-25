@@ -13,7 +13,7 @@
 | IO7 | MIDI IN | in | 5-pin DIN | MIDI | |
 | IO8 | MIDI OUT/THRU | out, thru | 5-pin DIN | MIDI | |
 | IO9 | USB | in, out | USB-B | USB MIDI | no USB audio |
-| IO10 | DC input | in | DC barrel (9 V) | power | 670 mA |
+| IO10 | DC input | in | DC barrel (9 V) | power | centre negative; 670 mA |
 
 ## Specifications
 

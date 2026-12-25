@@ -13,7 +13,7 @@ chip photos published by [polynominal.com](https://www.polynominal.com/novation-
 | IO4 | MIDI IN | in | 5-pin DIN | MIDI | |
 | IO5 | MIDI OUT | out | 5-pin DIN | MIDI | |
 | IO6 | MIDI THRU | thru | 5-pin DIN | MIDI | |
-| IO7 | Power In 9VDC | in | DC barrel (9 V) | power | 600 mA, Novation PSU-6 |
+| IO7 | Power In 9VDC | in | DC barrel (9 V) | power | centre positive; 600 mA, Novation PSU-6 |
 
 ## Specifications
 

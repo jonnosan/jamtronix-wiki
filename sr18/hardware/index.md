@@ -30,7 +30,7 @@ The reference manual's specification page gives a 12 VAC transformer; its setup 
 | H4 | Outputs | Main L/R (two TS jacks), Aux L/R (one TRS jack), phones; an instrument input mixed into the output | documented |
 | H5 | MIDI | IN; one OUT (MIDITHRU merges IN into it) | documented |
 | H6 | Panel | a 6-row key matrix and LEDs, scanned by a timer interrupt; a VALUE dial; two footswitch inputs (inferred, below) | code |
-| H7 | Power | 12 V DC 500 mA, **centre-negative** (the rear-panel symbol; the manual doesn't say), or 6 × AA | documented; measured 25 Nov 2026 (polarity, from the unit's panel) |
+| H7 | Power | 12 V DC 500 mA, **centre-negative** (the rear-panel symbol and the quick-start guide; the reference manual doesn't say), or 6 × AA | documented; measured 25 Nov 2026 (polarity, from the unit's panel) |
 
 **The three storage areas** [code]:
 

@@ -13,7 +13,7 @@ it was traced or probed.
 | IO2 | MIDI IN | in | 5-pin DIN | MIDI | |
 | IO3 | MIDI OUT | out | 5-pin DIN | MIDI | |
 | IO4 | TO HOST | in, out | 8-pin mini-DIN | serial MIDI to a computer | HOST SELECT switch sets the mode |
-| IO5 | DC IN | in | DC barrel, voltage not stated | power | owner's manual: Yamaha PA-3B; disconnects the batteries |
+| IO5 | DC IN | in | DC barrel, voltage not stated | power | centre positive; owner's manual: Yamaha PA-3B; disconnects the batteries (a unit runs on a centre-positive supply, measured 17 Dec 2026) |
 
 ## Specifications
 

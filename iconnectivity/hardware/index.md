@@ -15,7 +15,7 @@ internal photo was found.
 | IO4 | USB Device jack 2 | in / out | USB-B | USB MIDI, bus power, firmware updates |  |
 | IO5 | USB Host | in / out | USB-A | USB MIDI host, class-compliant only |  |
 | IO6 | Network | in / out | Ethernet | network MIDI, 4 sessions |  |
-| IO7 | Power supply | in | DC barrel (9 V, 2 mm plug) | power, 9 V 2 A | optional |
+| IO7 | Power supply | in | DC barrel (9 V, 2 mm plug) | power, 9 V 2 A | polarity not stated; optional |
 
 ### iConnectMIDI4+
 

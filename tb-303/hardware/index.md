@@ -17,7 +17,7 @@ lines.
 | IO4 | SYNC | in | 5-pin DIN | clock, run/stop and tap | DIN sync, not MIDI |
 | IO5 | CV OUT | out | jack, size not stated | CV (pitch), 1 V/oct | +1 to +5 V |
 | IO6 | GATE OUT | out | jack, size not stated | gate | 0 V off, +12 V on |
-| IO7 | AC adaptor | in | DC barrel (9 V) | power | BOSS ACA series |
+| IO7 | AC adaptor | in | DC barrel (9 V) | power | polarity not stated; BOSS ACA series |
 
 ## Specifications
 
