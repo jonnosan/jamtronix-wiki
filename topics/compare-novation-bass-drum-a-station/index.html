@@ -1,0 +1,521 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Novation Drum Station, A-Station, Bass Station and Bass Station II: circuits and firmware compared · jamtronix wiki</title><meta name="description" content="Novation Drum Station, A-Station, Bass Station and Bass Station II: circuits and firmware compared">
+<link rel="canonical" href="https://wiki.jamtronix.com/topics/compare-novation-bass-drum-a-station/"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2215%22%20fill%3D%22%23222%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2212%22%20fill%3D%22none%22%20stroke%3D%22%23ddd%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2223.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2220.9%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2216.0%22%20cy%3D%229.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2211.1%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%229.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3C/svg%3E"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+footer{overflow-wrap:anywhere}header b a{text-decoration:none}nav a{margin-right:.8em;display:inline-block}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:has(:target){background:#ff03}[id]{scroll-margin-top:4.5rem}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{white-space:nowrap;text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em;padding:.1rem .4rem;border:1px solid var(--line);border-radius:.3rem;background:var(--bg);color:var(--fg);cursor:pointer}#filter button.on{outline:2px solid var(--fg)}#filter{position:sticky;top:0;background:var(--bg);padding:.3rem 0;z-index:1}
+.hide{display:none}.tw{overflow-x:auto}
+.tabs{display:flex;flex-wrap:wrap;gap:.2rem;margin:.5rem 0;border-bottom:1px solid var(--line)}
+.tabs a{padding:.2rem .55rem;text-decoration:none;border:1px solid transparent;border-bottom:none;border-radius:.3rem .3rem 0 0}
+.tabs a.on{border-color:var(--line);background:var(--hi);font-weight:600}.tabs a:hover{background:var(--hi)}
+.box{border:1px solid var(--line);border-radius:.4rem;padding:.4rem .8rem;margin:.6rem 0;background:var(--hi)}
+.hl{opacity:0;text-decoration:none;margin-left:.3em;font-weight:normal}h2:hover .hl,h3:hover .hl,h4:hover .hl{opacity:.6}
+.grid{display:block}@media(min-width:1150px){body.wide{max-width:90rem}.grid{display:grid;grid-template-columns:minmax(0,1fr) 15rem;gap:2rem}
+#toc{position:sticky;top:.5rem;max-height:96vh;overflow:auto;order:2}}#toc{font-size:.88em}#toc ul{padding-left:1em;margin:.2rem 0}
+#toc summary{cursor:pointer;color:var(--mut)}select{font:inherit;max-width:13em}.filters{margin:.4rem 0}.filters label{margin-right:.8em;display:inline-block}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:block;border:1px solid var(--line);margin:.4rem 0;padding:.2rem .4rem}.stack td{display:block;border:0;padding:.05rem 0}.stack td[data-h]:before{content:attr(data-h) ": ";color:var(--mut)}.stack td:empty{display:none}}
+th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}th[aria-sort=ascending] button:after{content:" ▲"}th[aria-sort=descending] button:after{content:" ▼"}
+.grid>main:only-child{grid-column:1/-1}
+.copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Novation Drum Station, A-Station, Bass Station and Bass Station II: circuits and firmware compared", "url": "https://wiki.jamtronix.com/topics/compare-novation-bass-drum-a-station/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-26", "description": "Novation Drum Station, A-Station, Bass Station and Bass Station II: circuits and firmware compared"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Novation Drum Station, A-Station, Bass Station and Bass Station II: circuits and firmware compared"><meta property="og:url" content="https://wiki.jamtronix.com/topics/compare-novation-bass-drum-a-station/"><meta property="og:description" content="Novation Drum Station, A-Station, Bass Station and Bass Station II: circuits and firmware compared"><meta property="og:image" content="https://wiki.jamtronix.com/og/site.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#the-sound-path-side-by-side">The sound path, side by side</a></li><li><a href="#which-stages-exist-as-circuits">Which stages exist as circuits</a></li><ul><li><a href="#what-each-has-that-another-lacks">What each has that another lacks</a></li></ul><li><a href="#firmware">Firmware</a></li><ul><li><a href="#what-that-means-for-running-ones-firmware-on-another">What that means for running one's firmware on another</a></li></ul><li><a href="#not-known">Not known</a></li></ul></details><main data-pagefind-body><h1 id="novation-drum-station-a-station-bass-station-and-bass-station-ii-circuits-and-firmware-compared">Novation Drum Station, A-Station, Bass Station and Bass Station II: circuits and firmware compared</h1>
+<p>Four Novation boxes, two ways of making sound. The Bass Stations have a circuit for each stage of a classic synthesiser. The Drum
+Station and A-Station have none of them: a processor calculates the sound, and the only audio circuits are the converters
+and what surrounds them.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Unit</th>
+<th>Year</th>
+<th>Sound made by</th>
+<th>Firmware read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="M1" href="#M1">M1</a></td>
+<td><a href="/bass-station/">Bass Station</a> (the Rack here, unless a row says otherwise)</td>
+<td>1993 keyboard, 1995 Rack, 1997 Super (<span class="t t-reported">reported</span>)</td>
+<td>analogue circuits, one voice</td>
+<td>Rack v1.5</td>
+</tr>
+<tr>
+<td><a class="rid" id="M2" href="#M2">M2</a></td>
+<td><a href="/drum-station/">Drum Station</a></td>
+<td>1995 (<span class="t t-reported">reported</span>)</td>
+<td>a DSP: 22 drum voices, 8 at once</td>
+<td>1.2, 1.3</td>
+</tr>
+<tr>
+<td><a class="rid" id="M3" href="#M3">M3</a></td>
+<td><a href="/a-station/">A-Station</a></td>
+<td>2001 (<span class="t t-reported">reported</span>)</td>
+<td>a DSP: 8 voices</td>
+<td>2.1.02, 1.0.06</td>
+</tr>
+<tr>
+<td><a class="rid" id="M4" href="#M4">M4</a></td>
+<td><a href="/bass-station-2/">Bass Station II</a></td>
+<td>2013 (<span class="t t-reported">reported</span>)</td>
+<td>analogue circuits, one voice</td>
+<td>v1.605, 4.14, 4.14.19, 4.15</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each folder holds the evidence, mostly in its hardware and firmware pages. No Bass Station or Bass Station II was tested for this page.</p>
+<h2 id="the-sound-path-side-by-side">The sound path, side by side</h2>
+<pre class="mermaid">flowchart TB
+  k1[&quot;digital&quot;]:::dig
+  k2[&quot;analogue&quot;]:::ana
+  k3[&quot;converter&quot;]:::conv
+  k4([socket]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<p>Only what the sound passes through is drawn. More detail, and what
+runs inside the chips: <a href="/bass-station/hardware/#block-diagrams">Bass Station</a>,
+<a href="/drum-station/hardware/#block-diagrams">Drum Station</a>.</p>
+<p><strong>Bass Station Rack</strong></p>
+<pre class="mermaid">flowchart LR
+  o[&quot;2 oscillators&quot;]:::ana --&gt; m[&quot;mixer&quot;]:::ana --&gt; f[&quot;filter&quot;]:::ana --&gt; v[&quot;amplifier&quot;]:::ana --&gt; out([mono out]):::ext
+  i([Filter Input]):::ext --&gt; m
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<p><strong>Bass Station II</strong></p>
+<pre class="mermaid">flowchart LR
+  o[&quot;2 oscillators, sub, noise, ring mod&quot;]:::ana --&gt; m[&quot;mixer&quot;]:::ana --&gt; f[&quot;filter with overdrive&quot;]:::ana --&gt; v[&quot;amplifier, distortion&quot;]:::ana --&gt; out([mono out]):::ext
+  i([Ext In]):::ext --&gt; m
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<p><strong>Drum Station</strong></p>
+<pre class="mermaid">flowchart LR
+  r[&quot;sample ROM&quot;]:::dig --&gt; d[&quot;DSP: ADSP-2181&quot;]:::dig --&gt; c[&quot;4 stereo DACs&quot;]:::conv --&gt; a[&quot;output stages&quot;]:::ana --&gt; out([stereo and 6 single outs]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<p><strong>A-Station</strong></p>
+<pre class="mermaid">flowchart LR
+  i([Input]):::ext --&gt; t[&quot;input gain&quot;]:::ana --&gt; x[&quot;ADC&quot;]:::conv --&gt; d[&quot;DSP: DSP56362&quot;]:::dig --&gt; c[&quot;DAC&quot;]:::conv --&gt; a[&quot;output stage&quot;]:::ana --&gt; out([stereo out]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<h2 id="which-stages-exist-as-circuits">Which stages exist as circuits</h2>
+<p><strong>Yes</strong> = there is a circuit for it. <strong>Code</strong> = the box does it, but as a calculation. <strong>No</strong> = the box doesn't do it.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Stage</th>
+<th>Bass Station Rack</th>
+<th>Drum Station</th>
+<th>A-Station</th>
+<th>Bass Station II</th>
+<th>Tag and evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="S1" href="#S1">S1</a></td>
+<td>Oscillators</td>
+<td><strong>yes, 2</strong> (a CPU timer sets the pitch)</td>
+<td>code, or samples</td>
+<td>code, 3 a voice</td>
+<td><strong>yes, 2</strong></td>
+<td>reported (<a href="https://github.com/lemus-dev/lemus/tree/main/machines/bsrack">Lemus</a>); code (Drum Station); documented (the others)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S2" href="#S2">S2</a></td>
+<td>Sub-oscillator</td>
+<td>no (Super: yes)</td>
+<td>no</td>
+<td>no</td>
+<td><strong>yes</strong></td>
+<td>documented</td>
+</tr>
+<tr>
+<td><a class="rid" id="S3" href="#S3">S3</a></td>
+<td>Noise</td>
+<td>no (Super: yes)</td>
+<td>samples</td>
+<td>code</td>
+<td><strong>yes</strong></td>
+<td>code (Drum Station); documented (the others)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S4" href="#S4">S4</a></td>
+<td>Ring modulator</td>
+<td>no (Super: yes)</td>
+<td>no</td>
+<td>code</td>
+<td><strong>yes</strong></td>
+<td>documented</td>
+</tr>
+<tr>
+<td><a class="rid" id="S5" href="#S5">S5</a></td>
+<td>Mixer</td>
+<td><strong>yes</strong></td>
+<td>code</td>
+<td>code</td>
+<td><strong>yes</strong></td>
+<td>reported (<a href="https://zeninstruments.blogspot.com/2017/09/novation-bass-station-schematic.html">Zen Instruments</a>); code; documented</td>
+</tr>
+<tr>
+<td><a class="rid" id="S6" href="#S6">S6</a></td>
+<td>Filter</td>
+<td><strong>yes</strong>, low-pass, 12 or 24 dB</td>
+<td>code, on one drum only</td>
+<td>code, low-pass, 12 or 24 dB</td>
+<td><strong>yes</strong>, low, band and high-pass, plus Acid type</td>
+<td>as S5</td>
+</tr>
+<tr>
+<td><a class="rid" id="S7" href="#S7">S7</a></td>
+<td>Amplifier (VCA)</td>
+<td><strong>yes</strong></td>
+<td>code</td>
+<td>code</td>
+<td><strong>yes</strong></td>
+<td>as S5</td>
+</tr>
+<tr>
+<td><a class="rid" id="S8" href="#S8">S8</a></td>
+<td>Overdrive, distortion</td>
+<td>no (Super: yes)</td>
+<td>code, on every drum</td>
+<td>code</td>
+<td><strong>yes</strong></td>
+<td>documented; code (Drum Station)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S9" href="#S9">S9</a></td>
+<td>Envelopes</td>
+<td>code, 2, sent as voltages</td>
+<td>code</td>
+<td>code, 3</td>
+<td>described as analogue; not traced</td>
+<td>reported (<a href="https://github.com/lemus-dev/lemus/tree/main/machines/bsrack">Lemus</a>); code; documented</td>
+</tr>
+<tr>
+<td><a class="rid" id="S10" href="#S10">S10</a></td>
+<td>LFO</td>
+<td>code, 1, sent as voltages</td>
+<td>no</td>
+<td>code, 2</td>
+<td>2; which way is not traced</td>
+<td>as S9</td>
+</tr>
+<tr>
+<td><a class="rid" id="S11" href="#S11">S11</a></td>
+<td>Control voltages for the stages above</td>
+<td><strong>yes</strong>: one DAC, eight sample-and-holds</td>
+<td>not needed</td>
+<td>not needed</td>
+<td>needed; the circuit is not traced</td>
+<td>reported (<a href="https://github.com/lemus-dev/lemus/tree/main/machines/bsrack">Lemus</a>); inferred</td>
+</tr>
+<tr>
+<td><a class="rid" id="S12" href="#S12">S12</a></td>
+<td>Effects</td>
+<td>no (Super: chorus, panning)</td>
+<td>no</td>
+<td>code: delay, reverb, chorus, vocoder</td>
+<td>no, beyond S8</td>
+<td>documented</td>
+</tr>
+<tr>
+<td><a class="rid" id="S13" href="#S13">S13</a></td>
+<td>Sound processor (DSP)</td>
+<td>no</td>
+<td><strong>yes</strong>, ADSP-2181</td>
+<td><strong>yes</strong>, DSP56362</td>
+<td>none found</td>
+<td>measured (Drum Station's marking); reported (<a href="https://www.polynominal.com/novation-a-station/index.html">polynominal.com</a>); code</td>
+</tr>
+<tr>
+<td><a class="rid" id="S14" href="#S14">S14</a></td>
+<td>Sample ROM</td>
+<td>no</td>
+<td><strong>yes</strong>, 512 KB</td>
+<td>no</td>
+<td>no</td>
+<td>measured (Drum Station); documented</td>
+</tr>
+<tr>
+<td><a class="rid" id="S15" href="#S15">S15</a></td>
+<td>Audio DACs</td>
+<td>no</td>
+<td><strong>yes</strong>, four AD1859</td>
+<td><strong>yes</strong>, part unknown</td>
+<td>no</td>
+<td>measured (Drum Station); inferred (the others)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S16" href="#S16">S16</a></td>
+<td>Audio input</td>
+<td><strong>yes</strong>, into the filter</td>
+<td>no</td>
+<td><strong>yes</strong>, through a converter</td>
+<td><strong>yes</strong>, into the mixer</td>
+<td>documented; inferred (the converter)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S17" href="#S17">S17</a></td>
+<td>CV and gate</td>
+<td><strong>yes</strong>, in and out</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+<td>documented</td>
+</tr>
+<tr>
+<td><a class="rid" id="S18" href="#S18">S18</a></td>
+<td>DIN Sync output</td>
+<td>no</td>
+<td><strong>yes</strong></td>
+<td>no</td>
+<td>no</td>
+<td>documented</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="what-each-has-that-another-lacks">What each has that another lacks</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="W1" href="#W1">W1</a></td>
+<td>What does the Bass Station Rack have that the Drum Station doesn't?</td>
+<td>Every analogue stage: two oscillators, mixer, filter, amplifier, and the DAC with eight sample-and-holds that steers them. Also a filter input, and CV and gate sockets</td>
+</tr>
+<tr>
+<td><a class="rid" id="W2" href="#W2">W2</a></td>
+<td>And the other way round?</td>
+<td>A DSP, a sample ROM, four stereo DACs, eight separate outputs instead of one, and DIN Sync</td>
+</tr>
+<tr>
+<td><a class="rid" id="W3" href="#W3">W3</a></td>
+<td>What do they share?</td>
+<td>The CPU family. The Drum Station we opened even has a CPU <strong>marked "NOVATION BASS STATION"</strong> (<span class="t t-measured">measured</span> 20 Dec 2026)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W4" href="#W4">W4</a></td>
+<td>Drum Station and A-Station?</td>
+<td>The same plan: a small CPU for panel and MIDI, a DSP for all sound. The A-Station adds an audio input; the Drum Station adds sample ROM and separate outputs</td>
+</tr>
+<tr>
+<td><a class="rid" id="W5" href="#W5">W5</a></td>
+<td>Bass Station and Bass Station II?</td>
+<td>The same plan: one analogue voice under a CPU. The II adds sub-oscillator, noise, ring modulator, more filter types and distortion, and drops CV and gate</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="firmware">Firmware</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Bass Station Rack</th>
+<th>Drum Station</th>
+<th>A-Station</th>
+<th>Bass Station II</th>
+<th>Tag and evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="F1" href="#F1">F1</a></td>
+<td>CPU</td>
+<td>MN1880 family, 8-bit</td>
+<td>MN1880 family, 8-bit</td>
+<td>H8/300H, 16/32-bit</td>
+<td>Arm Cortex-M3, 32-bit</td>
+<td>code</td>
+</tr>
+<tr>
+<td><a class="rid" id="F2" href="#F2">F2</a></td>
+<td>Program size</td>
+<td>32 KB</td>
+<td>32 KB, plus the DSP's 2,535 words</td>
+<td>42 KB, the DSP's 2,474 words included</td>
+<td>about 55 KB</td>
+<td>code</td>
+</tr>
+<tr>
+<td><a class="rid" id="F3" href="#F3">F3</a></td>
+<td>Kept in</td>
+<td>EPROM</td>
+<td>EPROM; the DSP's program is in the sample ROM</td>
+<td>flash, two copies; runs from RAM</td>
+<td>the CPU's own flash</td>
+<td>reported (<a href="https://github.com/mamedev/mame/blob/master/src/mame/novation/basssta.cpp">MAME</a>); measured (Drum Station); code</td>
+</tr>
+<tr>
+<td><a class="rid" id="F4" href="#F4">F4</a></td>
+<td>What the CPU does for the sound</td>
+<td>envelopes, LFO, glide and oscillator timing, all the time</td>
+<td>sends a drum's settings and a start bit, then the DSP works alone</td>
+<td>loads the DSP at power-on, then sends it settings</td>
+<td>sets and calibrates the analogue voice</td>
+<td>reported (<a href="https://github.com/lemus-dev/lemus/tree/main/machines/bsrack">Lemus</a>); code</td>
+</tr>
+<tr>
+<td><a class="rid" id="F5" href="#F5">F5</a></td>
+<td>Updated by</td>
+<td>a new chip</td>
+<td>a new chip</td>
+<td>SysEx over MIDI</td>
+<td>SysEx over MIDI or USB</td>
+<td>documented; code</td>
+</tr>
+<tr>
+<td><a class="rid" id="F6" href="#F6">F6</a></td>
+<td>If an update fails</td>
+<td>put the old chip back</td>
+<td>put the old chip back</td>
+<td>the factory copy can't be overwritten and starts by itself</td>
+<td>a separate loader, not read</td>
+<td>inferred; code</td>
+</tr>
+<tr>
+<td><a class="rid" id="F7" href="#F7">F7</a></td>
+<td>Check on the program at start</td>
+<td>none</td>
+<td>none</td>
+<td>sum, name and version</td>
+<td>not known; the loader does it</td>
+<td>reported (<a href="https://github.com/lemus-dev/lemus/tree/main/machines/bsrack">Lemus</a>); code</td>
+</tr>
+<tr>
+<td><a class="rid" id="F8" href="#F8">F8</a></td>
+<td>Tuning the analogue parts</td>
+<td>by itself at every power-on</td>
+<td>nothing to tune</td>
+<td>nothing to tune</td>
+<td>calibration stored in flash; a power-on key pair measures it again</td>
+<td>documented; code</td>
+</tr>
+<tr>
+<td><a class="rid" id="F9" href="#F9">F9</a></td>
+<td>SysEx after <code>F0 00 20 29</code></td>
+<td><code>01</code>, then the dump type (<a href="/bass-station/midi-undocumented/#sysex">list</a>)</td>
+<td><code>02 01</code></td>
+<td><code>01 40</code></td>
+<td><code>00 33</code></td>
+<td>code</td>
+</tr>
+<tr>
+<td><a class="rid" id="F10" href="#F10">F10</a></td>
+<td>CC 105, 106, 107</td>
+<td>filter frequency, resonance, depth</td>
+<td>bass drum controls; the manual says the numbers match the Bass Station's</td>
+<td>filter frequency, resonance, depth</td>
+<td>different: 105 is the modulation envelope's release, 106 the filter slope</td>
+<td>documented</td>
+</tr>
+<tr>
+<td><a class="rid" id="F11" href="#F11">F11</a></td>
+<td>User sounds</td>
+<td>60</td>
+<td>15</td>
+<td>200</td>
+<td>64</td>
+<td>documented; code</td>
+</tr>
+<tr>
+<td><a class="rid" id="F12" href="#F12">F12</a></td>
+<td>Modified firmware</td>
+<td>none known</td>
+<td><a href="/drum-station/firmware-1.4/">1.4</a>: new DSP programs over MIDI</td>
+<td><a href="/a-station/os-3.0.03/">3.0.03</a>: SysEx monitor</td>
+<td>none known; the update's checksum is not solved</td>
+<td>code; measured (both of ours)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="what-that-means-for-running-ones-firmware-on-another">What that means for running one's firmware on another</h3>
+<ul>
+<li><strong>Bass Station Rack code on a Drum Station</strong>: the CPU family matches, but the chips sit at other addresses and stages S1 and
+  S5 to S7 are missing, so the ROM as it stands makes no sound there (<span class="t t-inferred">inferred</span>). A DSP program has to stand in for the voice.</li>
+<li><strong>A-Station and Bass Station II</strong>: other CPU families, so neither runs the others' code (<span class="t t-code">code</span>).</li>
+</ul>
+<h2 id="not-known">Not known</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
+<td>Bass Station II: whether its envelopes and LFOs are circuits or calculated. The manual calls them analogue; no schematic was found</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
+<td>A-Station: its converters, and whether its analogue side does more than set levels</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
+<td>The output stages of the Drum Station and A-Station: neither board has been traced</td>
+</tr>
+</tbody>
+</table></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 26 Dec 2026 from 86c4734</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+let shown=0,tagged=0,other=0;document.querySelectorAll('main table').forEach(tb=>{const rs=tb.querySelectorAll('tbody tr');
+if(!tb.querySelector('tbody .t')){other+=rs.length;return;}rs.forEach(r=>{const ok=!t||!!r.querySelector('.t-'+t);
+r.classList.toggle('hide',!ok);tagged++;shown+=ok;});});const n=document.getElementById('fcount');
+n.textContent=t?`showing ${shown} of ${tagged} tagged rows`+(other?` (${other} rows in tables without tags are left as they are)`:''):'';
+if(t){const first=[...document.querySelectorAll('main tbody tr')].find(r=>!r.classList.contains('hide')&&r.querySelector('.t-'+t));
+if(first)first.scrollIntoView({block:'center'});}});}
+document.querySelectorAll('main h2[id],main h3[id],main h4[id]').forEach(h=>{const a=document.createElement('a');
+a.className='hl';a.href='#'+h.id;a.textContent='¶';a.title='Copy a link to this section';h.appendChild(a);});
+document.addEventListener('click',e=>{const a=e.target.closest('a.hl,a.rid,#cite');if(!a)return;e.preventDefault();
+const txt=a.id==='cite'?a.dataset.cite:location.origin+location.pathname+a.getAttribute('href');
+if(a.id!=='cite')history.replaceState(null,'',a.getAttribute('href'));navigator.clipboard.writeText(txt).then(()=>{
+const t=document.createElement('div');t.className='copied';t.textContent=a.id==='cite'?'Citation copied':'Link copied';
+document.body.appendChild(t);setTimeout(()=>t.remove(),1500);});});
+const toc=document.getElementById('toc');if(toc&&matchMedia('(max-width:1149px)').matches)toc.open=false;
+const fl=document.querySelectorAll('.filters select');if(fl.length){const run=()=>{const want={};fl.forEach(x=>want[x.name]=x.value);let n=0;
+document.querySelectorAll('#devtable tbody tr').forEach(r=>{const ok=Object.entries(want).every(([k,v])=>!v||(' '+r.dataset[k]+' ').includes(' '+v+' '));
+r.classList.toggle('hide',!ok);n+=ok;});document.getElementById('devcount').textContent=n;};fl.forEach(x=>x.addEventListener('change',run));}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script><script type="module">import m from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";m.initialize({startOnLoad:true,securityLevel:"strict",deterministicIds:true,theme:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"default"});</script></body></html>

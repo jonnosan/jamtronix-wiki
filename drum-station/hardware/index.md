@@ -22,8 +22,19 @@ Size, level and balancing of the rear audio outputs are not stated in the manual
 
 ## Block diagrams
 
-**Blue = digital, amber = analogue, green = converter between the two, grey = a socket or something outside the box.** Solid
-arrows carry sound, dotted arrows control.
+```mermaid
+flowchart TB
+  k1["digital"]:::dig
+  k2["analogue"]:::ana
+  k3["converter"]:::conv
+  k4([socket or control]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+Solid arrows carry sound, dotted arrows control.
 
 ### Physical: chips and sockets
 
