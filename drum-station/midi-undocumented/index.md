@@ -77,5 +77,4 @@ throw the listing out of step. An unofficial firmware that adds commands is in [
 
 | ID | Question |
 |---|---|
-| Q1 | The byte layout inside the 140-byte program and the 2048-byte bulk dump |
 | Q2 | What the receive path does with the System Real-Time bytes it dispatches immediately (clock / start / stop), given the unit has no sequencer |

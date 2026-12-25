@@ -66,22 +66,22 @@ stateDiagram-v2
 | M1 | `off` | power | `program` | | none | documented |
 | M2 | `off` | power-on: AUDITION | `version` | | none | documented |
 | M3 | `version` | AUDITION released | `program` | | none | inferred |
-| M4 | `program` | MODE | `midi-rx` | | none | documented |
-| M5 | `midi-rx` | MODE | `midi-tx` | | none | documented |
-| M6 | `midi-tx` | MODE | `utility.drum-select` | | none | documented; inferred (which page shows first) |
-| M7 | `utility.*` | MODE | `save.single` | | none | documented; inferred (that Save opens on single) |
-| M8 | `save.*` | MODE | `program` | | none | documented |
-| M9 | `utility.*` | 1 | `utility.drum-select` | | none | documented |
-| M10 | `utility.*` | 2 | `utility.front-cut` | | none | documented |
-| M11 | `utility.*` | 3 | `utility.velocity` | | none | documented |
-| M12 | `utility.*` | 4 | `utility.note-off` | | none | documented |
-| M13 | `utility.*` | 5 | `utility.gm-kit` | | none | documented |
-| M14 | `utility.*` | 6 | `utility.output` | | none | documented |
-| M15 | `utility.*` | 7 | `utility.assign-bank` | | none | documented |
-| M16 | `utility.*` | 8 | `utility.distortion` | | none | documented |
+| M4 | `program` | MODE | `midi-rx` | | none | documented; measured 26 Dec 2026 |
+| M5 | `midi-rx` | MODE | `midi-tx` | | none | documented; measured 26 Dec 2026 |
+| M6 | `midi-tx` | MODE | `utility.drum-select` | | none | documented; measured 26 Dec 2026 |
+| M7 | `utility.*` | MODE | `save.single` | | none | documented; measured 26 Dec 2026 |
+| M8 | `save.*` | MODE | `program` | | none | documented; measured 26 Dec 2026 |
+| M9 | `utility.*` | 1 | `utility.drum-select` | | none | documented; measured 26 Dec 2026 |
+| M10 | `utility.*` | 2 | `utility.front-cut` | | none | documented; measured 26 Dec 2026 |
+| M11 | `utility.*` | 3 | `utility.velocity` | | none | documented; measured 26 Dec 2026 |
+| M12 | `utility.*` | 4 | `utility.note-off` | | none | documented; measured 26 Dec 2026 |
+| M13 | `utility.*` | 5 | `utility.gm-kit` | | none | documented; measured 26 Dec 2026 |
+| M14 | `utility.*` | 6 | `utility.output` | | none | documented; measured 26 Dec 2026 |
+| M15 | `utility.*` | 7 | `utility.assign-bank` | | none | documented; measured 26 Dec 2026 |
+| M16 | `utility.*` | 8 | `utility.distortion` | | none | documented; measured 26 Dec 2026 |
 | M17 | `utility.*` | 9 | `utility.demo` | refused while the auto trigger runs | none | documented |
-| M18 | `save.single` | − | `save.all` | | none | documented |
-| M19 | `save.all` | − | `save.single` | | none | inferred |
+| M18 | `save.single` | − | `save.all` | | none | documented; measured 26 Dec 2026 |
+| M19 | `save.all` | − | `save.single` | | none | measured 26 Dec 2026 |
 | M20 | `program` | COMPARE | `program-compare` | after an edit, with WRITE on Enable | none | documented |
 | M24 | `program` | WRITE=ENABLE | same | the WRITE LED flashes while enabled | none | documented |
 | M21 | `program-compare` | COMPARE | `program` | the edit plays again | none | documented |
@@ -118,6 +118,5 @@ the display and lamps read over SysEx (O1 and O6 there).
 
 | ID | Question |
 |---|---|
-| Q1 | Which utility page shows first on entering Utility mode, and which save type on entering Save |
 | Q2 | How the version display ends (on release of AUDITION, or after a time) |
 | Q3 | Whether any hidden page or test mode exists: none was found in the part of the v1.3 program read ([boot and firmware](https://wiki.jamtronix.com/drum-station/boot-and-firmware/index.md)) |

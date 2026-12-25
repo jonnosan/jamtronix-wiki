@@ -23,8 +23,8 @@ The DSP loads itself from the **sample ROM**, not from the CPU:
 | D1 | Direction | write only, through IDMA (CPU `0x8000` and `0x8800`, [hardware.md](https://wiki.jamtronix.com/drum-station/hardware/index.md) A1-A3). Reading those addresses gives nothing from the DSP | measured 25 Dec 2026 |
 | D2 | Voices | **22 fixed slots, one per sound, never a note number.** The CPU writes a slot's parameter block (data memory `0x3000`-`0x32C0`), then sets its bit in the mask words `0x3FDE` / `0x3FDF` | code; inferred (emulated) |
 | D3 | Polling | the DSP tests every mask bit once a sample; no interrupt comes from the CPU | code |
-| D4 | Level | two gain words with velocity, level and pan already applied, and two words choosing the output buses | inferred (emulated) |
-| D5 | Knobs and CCs | nothing is sent when one moves: the value goes out with the next hit | inferred (emulated) |
+| D4 | Level | two gain words with velocity, level and pan already applied, and two words choosing the output buses | inferred (emulated); measured 26 Dec 2026 (level and velocity, by sound) |
+| D5 | Knobs and CCs | nothing is sent when one moves: the value goes out with the next hit | inferred (emulated); measured 26 Dec 2026 (level: heard at the next hit) |
 | D6 | Hats | closed and open hat share a slot in each kit | inferred (emulated) |
 | D7 | Which slots a note reaches | depends on the program's General MIDI kit setting | inferred (emulated) |
 
@@ -43,8 +43,8 @@ The DSP loads itself from the **sample ROM**, not from the CPU:
 
 | ID | Range | State | Tag |
 |---|---|---|---|
-| R1 | program memory `0x09E7`-`0x3FFF` | free | code; inferred (emulated: filled with random words, no sound changed) |
-| R2 | data memory `0x0B39`-`0x2FFF` | free | code; inferred (emulated, same test) |
+| R1 | program memory `0x09E7`-`0x3FFF` | free | code; inferred (emulated: filled with random words, no sound changed); measured 25 Dec 2026 (three programs of ours run there, stock sounds unharmed after) |
+| R2 | data memory `0x0B39`-`0x2FFF` | free | code; inferred (emulated, same test); measured 25 Dec 2026 (three programs of ours run there, stock sounds unharmed after) |
 | R3 | data memory `0x3000`-`0x32C0`, `0x3DF0`-`0x3DF3`, `0x3FC0`-`0x3FFF` | in use | code |
 
 A program is entered by writing it to free memory, then changing the one word at program `0x0069` to a jump to it, and
@@ -56,5 +56,5 @@ An assembler, a guide and three programs are in [jonnosan/dstatdsp](https://gith
 
 | ID | Question |
 |---|---|
-| Q1 | Which output bus is which jack (only the main pair is known, from the emulator) |
+| Q1 | Whether the six individual outputs are the buses in order: routing 9 to 14 picks `0x3FC0`, `0x3FC2`, up to `0x3FCA` ([file-formats.md](https://wiki.jamtronix.com/drum-station/file-formats/index.md#the-edit-buffer), G2), not yet traced to the jacks |
 | Q2 | Whether the CPU can reset the DSP |
