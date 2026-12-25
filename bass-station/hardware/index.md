@@ -25,6 +25,81 @@ The Rack, then the Super where it differs, then the keyboard.
 | IO14 | Keyboard: MIDI IN, OUT | in, out | 5-pin DIN | MIDI | no THRU |
 | IO15 | Keyboard: 9 V DC, controller grip | in | DC socket; grip connector not stated | power; an add-on wheel grip that was never sold | also runs on six AA cells |
 
+## Block diagrams
+
+**Blue = digital, amber = analogue, green = converter between the two, grey = a socket or something outside the box.** Solid
+arrows carry sound, dotted arrows control.
+
+### Physical: chips and sockets (Rack)
+
+The whole sound path is analogue. The CPU sets the pitch exactly by timing each cycle, and sends everything else as control voltages.
+
+```mermaid
+flowchart LR
+  midi([MIDI IN]):::ext -.-> cpu
+  cvin([CV, Gate In]):::ext -.-> adc
+  panel([knobs and switches]):::ext -.-> adc["CPU's ADC"]:::conv -.-> cpu
+  cpu["CPU, MN1880 family"]:::dig
+  rom["program ROM, 32 KB"]:::dig -.-> cpu
+  ee["EEPROM, 2 KB"]:::dig -.-> cpu
+  cpu -.->|"a pulse each cycle"| osc["two oscillators"]:::ana
+  cpu -.-> dac["DAC, 8 sample-and-holds"]:::conv
+  dac -.->|"pitch, pulse width"| osc
+  dac -.->|"cutoff, resonance"| flt
+  dac -.->|"loudness"| vca
+  osc --> mix["mixer"]:::ana --> flt["filter"]:::ana --> vca["amplifier, VOLUME knob"]:::ana --> out([Line Out, Headphones]):::ext
+  fin([Filter Input]):::ext --> mix
+  dac -.-> cvo([CV Out]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: inside the CPU, stock firmware
+
+The CPU makes no sound. These run as code and end in the control voltages and timers above.
+
+```mermaid
+flowchart LR
+  subgraph CPU["MN1880 CPU, v1.5"]
+    direction LR
+    n["note, portamento, autoglide"]:::dig -.-> p["pitch 1 and 2, timers, sync"]:::dig
+    n -.->|"key tracking"| f["cutoff"]:::dig
+    l["LFO with delay"]:::dig -.-> p & w["pulse width 1 and 2"]:::dig & f
+    e2["envelope 2"]:::dig -.-> p & w & f
+    e1["envelope 1, velocity"]:::dig -.-> a["loudness"]:::dig
+  end
+  p & w -.-> osc["oscillators"]:::ana --> flt["filter"]:::ana --> vca["amplifier"]:::ana
+  f -.-> flt
+  a -.-> vca
+  class CPU box
+  classDef box fill:none,stroke:#6b7280,stroke-dasharray:4 3
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: modified firmware
+
+None known.
+
+### Block by block
+
+The Rack; the keyboard has the same voice with no sync, CV or filter input. The Super adds a sub-oscillator, noise, ring modulator and
+effects, not traced here.
+
+| ID | Block | How it works | Made in | Tag |
+|---|---|---|---|---|
+| K1 | Oscillators | an analogue ramp, reset by a CPU timer at the end of each cycle (a DCO): analogue waveform, digital pitch | analogue, timed digitally | reported ([Lemus](https://github.com/lemus-dev/lemus/tree/main/machines/bsrack), [Zen Instruments](https://zeninstruments.blogspot.com/2017/09/novation-bass-station-schematic.html)) |
+| K2 | Sync | the CPU restarts oscillator 2's timer from oscillator 1's | digital, CPU | reported ([Lemus](https://github.com/lemus-dev/lemus/tree/main/machines/bsrack)) |
+| K3 | Mixer | one transconductance amplifier per oscillator | analogue | reported ([Zen Instruments](https://zeninstruments.blogspot.com/2017/09/novation-bass-station-schematic.html)) |
+| K4 | Filter | two 2-pole sections in series; the 12 dB setting takes the sound after the first | analogue | reported ([Zen Instruments](https://zeninstruments.blogspot.com/2017/09/novation-bass-station-schematic.html), [Lemus](https://github.com/lemus-dev/lemus/tree/main/machines/bsrack)) |
+| K5 | Amplifier | transconductance amplifier | analogue | reported ([Zen Instruments](https://zeninstruments.blogspot.com/2017/09/novation-bass-station-schematic.html)) |
+| K6 | Both envelopes, LFO, portamento | calculated 250 times a second and sent as voltages | digital, CPU | reported ([Lemus](https://github.com/lemus-dev/lemus/tree/main/machines/bsrack)) |
+| K7 | Drive | none on the keyboard and Rack; the Super has distortion | — | documented |
+
 ## Specifications
 
 | ID | Item | Value | Tag |

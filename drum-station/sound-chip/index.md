@@ -37,7 +37,7 @@ The DSP loads itself from the **sample ROM**, not from the CPU:
 | P3 | Timer interrupt | `0x09A5`-`0x09E6`, four times a sample: sends the eight output words, using only the secondary registers | code |
 | P4 | Output buses | eight words, `0x3FC0` to `0x3FCE` (even addresses), one per DAC channel | code |
 | P5 | Kick wave | data `0x0500`-`0x05FF` is one cycle of the 909 bass drum's oscillator. Writing another changes the drum at once | measured 25 Dec 2026 |
-| P6 | Modelled sounds | the kicks and one snare read no samples | inferred (emulated) |
+| P6 | Modelled sounds | the kicks read no samples; the snares and 808 toms mix a noise sample with their oscillators ([block diagrams](https://wiki.jamtronix.com/drum-station/hardware/index.md#block-diagrams)) | code |
 
 ## Room for your own program
 

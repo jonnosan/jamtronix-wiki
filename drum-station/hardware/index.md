@@ -20,6 +20,120 @@ read from one opened unit and its program ROM.
 
 Size, level and balancing of the rear audio outputs are not stated in the manual.
 
+## Block diagrams
+
+**Blue = digital, amber = analogue, green = converter between the two, grey = a socket or something outside the box.** Solid
+arrows carry sound, dotted arrows control.
+
+### Physical: chips and sockets
+
+Everything up to the four DACs is digital. No analogue circuit shapes the sound, only what follows the DACs.
+
+```mermaid
+flowchart LR
+  midi([MIDI IN]):::ext -.-> cpu
+  panel([24 knobs, keys, switches]):::ext -.-> adc["knob selectors, CPU's ADC"]:::conv -.-> cpu
+  cpu["CPU, MN1880 family"]:::dig
+  rom["program ROM, 32 KB"]:::dig -.-> cpu
+  ee["EEPROM, 2 KB"]:::dig -.-> cpu
+  cpu -.->|"voice settings, start bits"| dsp["DSP, ADSP-2181"]:::dig
+  srom["sample ROM, 512 KB"]:::dig -->|"samples, boot program"| dsp
+  dsp --> d1["DAC 1, AD1859"]:::conv --> a1["output stage"]:::ana --> mo([Master L, R; phones]):::ext
+  dsp --> d2["DACs 2 to 4, AD1859"]:::conv --> a2["output stages"]:::ana --> io([Individual outs 1 to 6]):::ext
+  cpu -.-> sync([MIDI OUT, DIN Sync]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: inside the DSP, stock program
+
+22 voices, one per sound, each a fixed chain. They come in six kinds, all ending in the same drive and output.
+
+```mermaid
+flowchart LR
+  subgraph DSP["ADSP-2181, stock sound program"]
+    direction LR
+    k["kicks: one stored-wave oscillator, stored click"]:::dig --> va
+    s["snares: two stored-wave oscillators, stored click, noise sample"]:::dig --> va
+    t9["909 toms: pitched sample, second sample"]:::dig --> va
+    t8["808 toms, congas: sine oscillator, noise sample"]:::dig --> va
+    h["hats, 909 cymbals, and rim, clap, cowbell, maracas, claves: one pitched sample"]:::dig --> va
+    c["808 cymbal: three samples"]:::dig --> va
+    pe["pitch envelope or sweep, oscillators only"]:::dig -.-> k & s & t8
+    ae["amplitude envelope, one per part"]:::dig -.-> va
+    va["level of each part"]:::dig -->|"808 kick"| lp["one-pole low-pass"]:::dig --> dr
+    va -->|"all the others"| dr["drive: up to 8 times, then clip"]:::dig
+    dr --> g["two gains: level, velocity, pan"]:::dig --> b["8 output buses"]:::dig
+  end
+  b --> dac["DACs"]:::conv
+  class DSP box
+  classDef box fill:none,stroke:#6b7280,stroke-dasharray:4 3
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: inside the DSP, our programs for firmware 1.4
+
+Loaded over MIDI in place of the stock program ([firmware 1.4](https://wiki.jamtronix.com/drum-station/firmware-1.4/index.md)), one at a time. The physical diagram stays the same.
+
+**606 drum kit**: no samples, triggered by the stock CPU program.
+
+```mermaid
+flowchart LR
+  x1["sine oscillators, noise"]:::dig --> x3
+  x5["pitch envelopes"]:::dig -.-> x1
+  x2["metal: three saws, resonant filter"]:::dig --> x3["level of each voice"]:::dig --> x4["gains the stock CPU sets"]:::dig --> dac["DACs"]:::conv
+  x6["amplitude envelopes"]:::dig -.-> x3
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+**SH-101 style synth**: one voice, a note message each.
+
+```mermaid
+flowchart LR
+  y1["oscillator: saw, pulse, sub, noise"]:::dig --> y2["resonant low-pass filter"]:::dig --> y3["amplifier"]:::dig --> dac["DACs"]:::conv
+  y4["LFO"]:::dig -.-> y1 & y2
+  y5["one envelope"]:::dig -.-> y2 & y3
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+**Speech**: one phoneme a note.
+
+```mermaid
+flowchart LR
+  z1["saw voice, breath noise"]:::dig --> z2["three formant filters"]:::dig --> z4["sum, volume"]:::dig --> dac["DACs"]:::conv
+  z3["hiss noise"]:::dig --> z5["fourth filter"]:::dig --> z4
+  z6["phoneme table, gliding"]:::dig -.-> z2 & z5
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Block by block
+
+| ID | Block | Stock | Ours | Made in | Tag |
+|---|---|---|---|---|---|
+| K1 | Sound source | stored waves (a sine, and one each for the 909 kick and 909 snare) or samples from ROM | computed waves and noise; no samples | digital, DSP | code |
+| K2 | Pitch envelope | the voices with an oscillator | 606 kit | digital, DSP | code |
+| K3 | Amplitude envelope | one for each part of a sound | all three | digital, DSP | code |
+| K4 | Filter | only a one-pole low-pass after the 808 kick: no resonance, no filter envelope | all three have resonant filters | digital, DSP | code |
+| K5 | LFO | none | SH-101 style synth | digital, DSP | code |
+| K6 | Drive | on every voice, before the output gains | none | digital, DSP | code |
+| K7 | Level, pan, velocity | the CPU works them out and sends two gains with each hit | 606 kit: the same; the others: controllers | digital, CPU and DSP | code; inferred (emulated) |
+| K8 | Conversion | four AD1859 stereo DACs | the same | converter | measured 20 Dec 2026 (marking); reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/novation/drumsta.cpp)) (wiring) |
+| K9 | Output stage | after the DACs; its circuit has not been traced | the same | analogue | inferred |
+
 ## Specifications
 
 | ID | Item | Value | Tag |

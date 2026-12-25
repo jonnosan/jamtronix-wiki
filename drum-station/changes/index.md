@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C11 | 26 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/drum-station/hardware/index.md#block-diagrams) | Block diagrams: what is analogue, what is digital |
 | C10 | 26 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/drum-station/hardware/index.md#io) | Added a table of physical connections |
 | C9 | 26 Dec 2026 | [file-formats.md](https://wiki.jamtronix.com/drum-station/file-formats/index.md) | Program layout, where factory and user programs lie, settings |
 | C8 | 26 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/drum-station/hardware/index.md), [sound-chip.md](https://wiki.jamtronix.com/drum-station/sound-chip/index.md), [menu-map.md](https://wiki.jamtronix.com/drum-station/menu-map/index.md), [README.md](https://wiki.jamtronix.com/drum-station/index.md), [midi-undocumented.md](https://wiki.jamtronix.com/drum-station/midi-undocumented/index.md) | Chips confirmed by marking, CPU marking, menu moves checked |
