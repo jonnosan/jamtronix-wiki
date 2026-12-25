@@ -31,7 +31,7 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#io">I/O</a></li><li><a href="#specifications">Specifications</a></li><li><a href="#chips">Chips</a></li><li><a href="#memory-map">Memory map</a></li><ul><li><a href="#interrupts">Interrupts</a></li></ul><li><a href="#sources">Sources</a></li><li><a href="#pages">Orbit 9090 (V1 / V2) pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/e-mu-systems/">E-mu Systems</a> › <a href="/orbit-9090/">Orbit 9090 (V1 / V2)</a> › Hardware · last changed 26 Dec 2026 (03c12c6) · <a id="report" data-title="Orbit 9090 (V1 / V2) Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/orbit-9090/hardware.md">GitHub</a> · <a href="/orbit-9090/hardware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="E-mu Systems Orbit 9090 (V1 / V2): Hardware. jamtronix wiki, https://wiki.jamtronix.com/orbit-9090/hardware/ (last changed 26 Dec 2026, 03c12c6). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/orbit-9090/" >Overview</a><a href="/orbit-9090/midi-documented/" >Documented MIDI</a><a href="/orbit-9090/midi-undocumented/" >Undocumented MIDI</a><a href="/orbit-9090/hardware/" class="on">Hardware</a><a href="/orbit-9090/boot-and-firmware/" >Boot and firmware</a><a href="/orbit-9090/file-formats/" >File formats</a><a href="/orbit-9090/menu-map/" >Menu map</a><a href="/orbit-9090/sources/" >Sources</a><a href="/orbit-9090/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="orbit-9090-hardware">Orbit 9090: hardware</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#io">I/O</a></li><li><a href="#block-diagrams">Block diagrams</a></li><ul><li><a href="#physical-chips-and-sockets">Physical: chips and sockets</a></li><li><a href="#logical-inside-the-g--and-h-chips-stock-firmware">Logical: inside the G- and H-chips, stock firmware</a></li><li><a href="#logical-modified-firmware">Logical: modified firmware</a></li><li><a href="#block-by-block">Block by block</a></li></ul><li><a href="#specifications">Specifications</a></li><li><a href="#chips">Chips</a></li><li><a href="#memory-map">Memory map</a></li><ul><li><a href="#interrupts">Interrupts</a></li></ul><li><a href="#sources">Sources</a></li><li><a href="#pages">Orbit 9090 (V1 / V2) pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/e-mu-systems/">E-mu Systems</a> › <a href="/orbit-9090/">Orbit 9090 (V1 / V2)</a> › Hardware · last changed 26 Dec 2026 (74dba25) · <a id="report" data-title="Orbit 9090 (V1 / V2) Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/orbit-9090/hardware.md">GitHub</a> · <a href="/orbit-9090/hardware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="E-mu Systems Orbit 9090 (V1 / V2): Hardware. jamtronix wiki, https://wiki.jamtronix.com/orbit-9090/hardware/ (last changed 26 Dec 2026, 74dba25). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/orbit-9090/" >Overview</a><a href="/orbit-9090/midi-documented/" >Documented MIDI</a><a href="/orbit-9090/midi-undocumented/" >Undocumented MIDI</a><a href="/orbit-9090/hardware/" class="on">Hardware</a><a href="/orbit-9090/boot-and-firmware/" >Boot and firmware</a><a href="/orbit-9090/file-formats/" >File formats</a><a href="/orbit-9090/menu-map/" >Menu map</a><a href="/orbit-9090/sources/" >Sources</a><a href="/orbit-9090/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="orbit-9090-hardware">Orbit 9090: hardware</h1>
 <p>No schematic or service manual for the Orbit, Planet Phatt or Carnaval has been found. The chips come from a repair
 shop's photo of an Orbit main board and the manuals; the addresses come from the V2.00 code (a static reading,
 nothing run). The family pattern is the original Proteus's, whose schematics are public (1989: 68000, a 68901 doing
@@ -113,6 +113,129 @@ Orbit's board is a later design.</p>
 <td>mains inlet, type not stated</td>
 <td>mains, 100–250 V 50/60 Hz</td>
 <td>25 W</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="block-diagrams">Block diagrams</h2>
+<pre class="mermaid">flowchart TB
+  k1[&quot;digital&quot;]:::dig
+  k2[&quot;analogue&quot;]:::ana
+  k3[&quot;converter&quot;]:::conv
+  k4([socket or control]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<p>Solid arrows carry sound, dotted arrows control.</p>
+<h3 id="physical-chips-and-sockets">Physical: chips and sockets</h3>
+<p>Digital up to the DACs. Nothing analogue shapes the sound: the filters are digital too.</p>
+<pre class="mermaid">flowchart LR
+  srom[&quot;sample ROM card, 8 MB&quot;]:::dig --&gt; g[&quot;G-chip: sample addresses, 32 voices&quot;]:::dig --&gt; h[&quot;H-chip: filter, level&quot;]:::dig
+  h --&gt; dac[&quot;6 DACs, AD1861&quot;]:::conv --&gt; an[&quot;output stages&quot;]:::ana
+  an --&gt; m([MAIN L, R; phones]):::ext
+  an --&gt; s1([SUB 1 L, R]):::ext
+  an --&gt; s2([SUB 2 L, R]):::ext
+  ctl([MIDI, buttons, wheel]):::ext -.-&gt; io[&quot;custom I/O chip&quot;]:::dig -.-&gt; cpu[&quot;CPU, 68000&quot;]:::dig
+  rom[&quot;program EPROMs, 512 KB&quot;]:::dig -.-&gt; cpu
+  ram[&quot;battery RAM, 64 KB&quot;]:::dig -.-&gt; cpu
+  cpu -.-&gt;|&quot;start, loop, end&quot;| g
+  cpu -.-&gt;|&quot;per-voice settings&quot;| h
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<p>The Sub jacks also take a signal back in: the ring of each is a return into Main.</p>
+<h3 id="logical-inside-the-g--and-h-chips-stock-firmware">Logical: inside the G- and H-chips, stock firmware</h3>
+<p>One voice of 32. A preset has two layers, each a chain like this. Which chip holds the tone control and the pan is not known.</p>
+<pre class="mermaid">flowchart LR
+  s[&quot;sample: pitch, start, loop, reverse&quot;]:::dig --&gt; t[&quot;tone control&quot;]:::dig --&gt; f[&quot;Z-plane filter, 17 types&quot;]:::dig --&gt; a[&quot;amplifier&quot;]:::dig --&gt; p[&quot;pan&quot;]:::dig --&gt; b[&quot;Main, Sub 1 or Sub 2&quot;]:::dig --&gt; dac[&quot;DACs&quot;]:::conv
+  l[&quot;2 LFOs, MIDI sources&quot;]:::dig -.-&gt; s &amp; f &amp; a &amp; p
+  x[&quot;auxiliary envelope&quot;]:::dig -.-&gt; s &amp; f
+  e[&quot;volume envelope&quot;]:::dig -.-&gt; a
+  k[&quot;key, velocity&quot;]:::dig -.-&gt; s &amp; t &amp; f &amp; a
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<h3 id="logical-modified-firmware">Logical: modified firmware</h3>
+<p>None known.</p>
+<h3 id="block-by-block">Block by block</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Block</th>
+<th>How it works</th>
+<th>Made in</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="K1" href="#K1">K1</a></td>
+<td>Sound source</td>
+<td>16-bit samples from ROM, played at 39 kHz; no sample RAM, so no sounds of your own</td>
+<td>digital, ROM and G-chip</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-inferred">inferred</span> (the G-chip's part)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K2" href="#K2">K2</a></td>
+<td>Pitch</td>
+<td>each voice plays its sample at its own rate, ±36 semitones</td>
+<td>digital, G-chip</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-inferred">inferred</span> (the chip)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K3" href="#K3">K3</a></td>
+<td>Filter</td>
+<td>one for each voice, 2 to 6 poles, or a morphing, phaser, vowel or distortion type; Q set at note-on</td>
+<td>digital, H-chip</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-inferred">inferred</span> (the chip)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K4" href="#K4">K4</a></td>
+<td>Envelopes</td>
+<td>an AHDSR for volume, a DAHDSR to send anywhere</td>
+<td>digital, which chip not traced</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K5" href="#K5">K5</a></td>
+<td>LFOs</td>
+<td>two, free or locked to clock</td>
+<td>digital, which chip not traced</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K6" href="#K6">K6</a></td>
+<td>Chorus</td>
+<td>plays the voice twice, detuned, so it halves the polyphony</td>
+<td>digital, extra voices</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K7" href="#K7">K7</a></td>
+<td>Effects</td>
+<td>none</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K8" href="#K8">K8</a></td>
+<td>Conversion</td>
+<td>six 18-bit AD1861, one for each output</td>
+<td>converter</td>
+<td><span class="t t-reported">reported</span> (count and part); <span class="t t-inferred">inferred</span> (one each)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K9" href="#K9">K9</a></td>
+<td>Output stage</td>
+<td>after the DACs; the Sub returns join Main here</td>
+<td>analogue</td>
+<td><span class="t t-documented">documented</span> (the returns); <span class="t t-inferred">inferred</span> (the place)</td>
 </tr>
 </tbody>
 </table></div>
@@ -523,7 +646,7 @@ code writes as 0xFFFFxxxx.</p>
 </tbody>
 </table></div>
 <p>Details in <a href="/orbit-9090/sources/">Sources</a>.</p><div data-pagefind-ignore><h2 id="pages">Orbit 9090 (V1 / V2) pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/orbit-9090/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>23 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/orbit-9090/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>23 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/orbit-9090/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>26 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/orbit-9090/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/orbit-9090/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>23 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/orbit-9090/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/orbit-9090/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>16 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/orbit-9090/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>26 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 26 Dec 2026 from 2c068fc</footer>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 26 Dec 2026 from 74dba25</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
@@ -547,4 +670,4 @@ r.classList.toggle('hide',!ok);n+=ok;});document.getElementById('devcount').text
 const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
 const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
 u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
-</script></body></html>
+</script><script type="module">import m from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";m.initialize({startOnLoad:true,securityLevel:"strict",deterministicIds:true,theme:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"default"});</script></body></html>

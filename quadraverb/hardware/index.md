@@ -17,6 +17,93 @@ after undoing the reversed address lines of the dumps.
 | IO8 | PROGRAM ADVANCE | in | not stated | footswitch (momentary) | |
 | IO9 | POWER | in | not stated | 9 V AC power | External adapter |
 
+## Block diagrams
+
+```mermaid
+flowchart TB
+  k1["digital"]:::dig
+  k2["analogue"]:::ana
+  k3["converter"]:::conv
+  k4([socket or control]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+Solid arrows carry sound, dotted arrows control.
+
+### Physical: chips and sockets
+
+The effects are digital. The board has not been seen: the converters and the analogue stages are taken from the manual's specification, and their parts are unknown. That the delay memory is separate from the effects chip is inferred.
+
+```mermaid
+flowchart LR
+  i([INPUT L, R]):::ext --> pre["input stage"]:::ana --> ad["A/D, 16-bit"]:::conv --> fx["Alesis effects chip"]:::dig
+  fx <--> mem["delay memory"]:::dig
+  fx --> da["D/A, 16-bit"]:::conv --> out["output stage"]:::ana --> o([OUTPUT L, R]):::ext
+  ctl([MIDI, buttons, footswitches]):::ext -.-> cpu["CPU, 8051 family"]:::dig
+  rom["program EPROM, 64 KB"]:::dig -.-> cpu
+  ram["battery RAM, 32 KB"]:::dig -.-> cpu
+  cpu -.->|"384-byte table, single values"| fx
+  cpu -.-> lv["effects level latch, 5 bits"]:::dig
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: inside the effects chip, stock firmware
+
+One of eight configurations at a time; loading one copies its table into the chip. How the chip works inside is not known.
+
+```mermaid
+flowchart LR
+  in["input"]:::dig --> c1["1: 3-band EQ, pitch, delay, reverb"]:::dig --> mix["mix with the direct signal"]:::dig
+  in --> c2["2: Lezlie, delay, reverb"]:::dig --> mix
+  in --> c3["3: 11-band graphic EQ, delay"]:::dig --> mix
+  in --> c4["4: 5-band EQ, pitch, delay or 8 taps"]:::dig --> mix
+  in --> c5["5: 3-band EQ, chorus, larger reverb"]:::dig --> mix
+  in --> c6["6: ring modulator, delay, reverb"]:::dig --> mix
+  in --> c7["7: 5 resonators, delay, reverb"]:::dig --> mix
+  in --> c8["8: sampler, 1.55 s"]:::dig --> so["sampling output"]:::dig
+  n["MIDI notes"]:::dig -.->|"pitch"| c7 & c8
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+**Configuration 8, the sampler**: the unit's only sound source. It holds one recording.
+
+```mermaid
+flowchart LR
+  in["input"]:::dig -->|"record"| m["sample, up to 1.55 s"]:::dig --> p["playback: start, length, loop, pitch"]:::dig --> o["output"]:::dig
+  t["trigger: input level, front panel or MIDI note"]:::dig -.-> p
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: modified firmware
+
+None known.
+
+### Block by block
+
+| ID | Block | How it works | Made in | Tag |
+|---|---|---|---|---|
+| K1 | Sound source | a sample recorded from the input (configuration 8), lost with another configuration or at power-off | digital, effects chip and its memory | documented; inferred (the loss) |
+| K2 | Resonators | five, tuned by held MIDI notes | digital, effects chip | documented; code |
+| K3 | EQ | 3 or 5 parametric bands, or 11 graphic bands | digital, effects chip | documented |
+| K4 | Pitch, chorus, Lezlie, ring modulator | one of them, set by the configuration | digital, effects chip | documented |
+| K5 | Delay | mono, stereo or ping-pong; up to 1.5 s; eight taps in configuration 4 | digital, effects chip | documented |
+| K6 | Reverb | larger in configuration 5, where fewer effects share the chip | digital, effects chip | documented |
+| K7 | Modulation | LFOs and MIDI sources | digital; CPU or effects chip, not traced | documented |
+| K8 | Conversion | 16-bit linear | converter | documented; the parts unknown |
+| K9 | Effects level | a five-bit latch written by the CPU at `0x0600`; what it drives has not been traced | latch | code |
+
 ## Specifications
 
 | ID | Item | Value | Tag |

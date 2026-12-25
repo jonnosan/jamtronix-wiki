@@ -20,6 +20,103 @@ host ROM contents are read from the image. The PCM 80 is a multi-processor desig
 | IO11 | Memory card slot | in, out | PCMCIA (68-pin, Type I) | SRAM memory card | Front panel, up to 1 MB |
 | IO12 | Mains | in | IEC | mains power | 100–240 V |
 
+## Block diagrams
+
+```mermaid
+flowchart TB
+  k1["digital"]:::dig
+  k2["analogue"]:::ana
+  k3["converter"]:::conv
+  k4([socket or control]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+Solid arrows carry sound, dotted arrows control.
+
+### Physical: chips and sockets
+
+Analogue only before the A/D and after the D/A; every effect is digital. How the sound is wired between the LexiChip-2, the DSP56002 and the converters has not been traced, so they share one box.
+
+```mermaid
+flowchart LR
+  ain([Analog inputs L, R]):::ext --> pre["gain switch, INPUT knob"]:::ana --> ad["A/D, 18-bit"]:::conv
+  din([S/PDIF in]):::ext --> rx["digital receiver"]:::dig
+  subgraph FX["effects engine"]
+    direction LR
+    lex["LexiChip-2"]:::dig
+    dsp["DSP56002"]:::dig
+    mem["delay DRAM, SIMMs"]:::dig
+  end
+  ad --> FX
+  rx --> FX
+  FX --> da["D/A, 18-bit"]:::conv --> out["output stage, mute relays"]:::ana --> aout([Analog outputs L, R]):::ext
+  FX --> tx["digital transmitter"]:::dig --> dout([S/PDIF out]):::ext
+  ctl([MIDI, panel, pedals]):::ext -.-> cpu["host CPU, V40"]:::dig
+  rom["ROM, 256 KB; card slot"]:::dig -.-> cpu
+  cpu -.->|"program, parameters"| dsp
+  cpu -.->|"microcode"| z80["Z80, Tacochip"]:::dig -.-> lex
+  class FX box
+  classDef box fill:none,stroke:#6b7280,stroke-dasharray:4 3
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: inside the effects engine, stock firmware
+
+Ten algorithms in two families. Which chip runs which block is not known: neither the DSP56002 code nor the LexiChip-2 microcode has been read.
+
+**4-voice algorithms** (Concert Hall, Plate, Chamber, Inverse, Infinite): delays beside the reverb.
+
+```mermaid
+flowchart LR
+  in["analogue + digital input levels"]:::dig --> dl["4 delay voices: level, feedback, pan"]:::dig --> mix["FX Mix"]:::dig
+  in --> rv["reverb"]:::dig --> pd["2 post delays"]:::dig --> mix
+  mix --> w["FX Width"]:::dig --> hc["high cut, FX Adjust"]:::dig --> o["dry/wet, to the D/A"]:::dig
+  in -->|"dry"| o
+  m["patches: LFO, envelopes, MIDI"]:::dig -.-> dl & rv
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+**6-voice algorithms** (Glide>Hall, Chorus+Rvb, M-Band+Rvb, Res1>Plate, Res2>Plate): a special effect before or beside the reverb.
+
+```mermaid
+flowchart LR
+  in["input pans"]:::dig --> v["6 voices: glide, chorus, band filter or resonator"]:::dig --> mix["FX Mix"]:::dig
+  v -->|"Glide, Res1, Res2"| rv["hall or plate reverb"]:::dig
+  in -->|"Chorus, M-Band"| rv
+  rv --> mix --> o["dry/wet, to the D/A"]:::dig
+  in -->|"dry"| o
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: modified firmware
+
+None known.
+
+### Block by block
+
+| ID | Block | How it works | Made in | Tag |
+|---|---|---|---|---|
+| K1 | Sound source | none: it processes its inputs. The resonator algorithms ring at a set pitch when sound excites them | — | documented |
+| K2 | Input | analogue gain, then the A/D; digital input mixed in after it, each with its own level | analogue, converter, digital | documented |
+| K3 | Reverb | five stereo types, one per algorithm | digital, chip not traced | documented |
+| K4 | Delays, chorus, glide | four or six voices, each with level, delay, feedback and pan; up to 42 s of stereo delay with SIMMs in some algorithms | digital, chip not traced | documented |
+| K5 | Filters | high cut on the output; a filter for each voice in M-Band+Rvb | digital, chip not traced | documented |
+| K6 | Modulation | the V40 has a 1 ms LFO interrupt and works out the patches | digital, V40 | documented (the interrupt); inferred (the patches) |
+| K7 | Conversion | 18-bit A/D and D/A at 44.1 or 48 kHz | converter | documented |
+| K8 | Output | balanced drivers; relays mute at power on and off | analogue | documented |
+
 ## Specifications
 
 | ID | Item | Value | Tag |

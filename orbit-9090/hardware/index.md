@@ -19,6 +19,81 @@ Orbit's board is a later design.
 | IO7 | MIDI THRU | thru | 5-pin DIN | MIDI | |
 | IO8 | Power | in | mains inlet, type not stated | mains, 100–250 V 50/60 Hz | 25 W |
 
+## Block diagrams
+
+```mermaid
+flowchart TB
+  k1["digital"]:::dig
+  k2["analogue"]:::ana
+  k3["converter"]:::conv
+  k4([socket or control]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+Solid arrows carry sound, dotted arrows control.
+
+### Physical: chips and sockets
+
+Digital up to the DACs. Nothing analogue shapes the sound: the filters are digital too.
+
+```mermaid
+flowchart LR
+  srom["sample ROM card, 8 MB"]:::dig --> g["G-chip: sample addresses, 32 voices"]:::dig --> h["H-chip: filter, level"]:::dig
+  h --> dac["6 DACs, AD1861"]:::conv --> an["output stages"]:::ana
+  an --> m([MAIN L, R; phones]):::ext
+  an --> s1([SUB 1 L, R]):::ext
+  an --> s2([SUB 2 L, R]):::ext
+  ctl([MIDI, buttons, wheel]):::ext -.-> io["custom I/O chip"]:::dig -.-> cpu["CPU, 68000"]:::dig
+  rom["program EPROMs, 512 KB"]:::dig -.-> cpu
+  ram["battery RAM, 64 KB"]:::dig -.-> cpu
+  cpu -.->|"start, loop, end"| g
+  cpu -.->|"per-voice settings"| h
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+The Sub jacks also take a signal back in: the ring of each is a return into Main.
+
+### Logical: inside the G- and H-chips, stock firmware
+
+One voice of 32. A preset has two layers, each a chain like this. Which chip holds the tone control and the pan is not known.
+
+```mermaid
+flowchart LR
+  s["sample: pitch, start, loop, reverse"]:::dig --> t["tone control"]:::dig --> f["Z-plane filter, 17 types"]:::dig --> a["amplifier"]:::dig --> p["pan"]:::dig --> b["Main, Sub 1 or Sub 2"]:::dig --> dac["DACs"]:::conv
+  l["2 LFOs, MIDI sources"]:::dig -.-> s & f & a & p
+  x["auxiliary envelope"]:::dig -.-> s & f
+  e["volume envelope"]:::dig -.-> a
+  k["key, velocity"]:::dig -.-> s & t & f & a
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: modified firmware
+
+None known.
+
+### Block by block
+
+| ID | Block | How it works | Made in | Tag |
+|---|---|---|---|---|
+| K1 | Sound source | 16-bit samples from ROM, played at 39 kHz; no sample RAM, so no sounds of your own | digital, ROM and G-chip | documented; inferred (the G-chip's part) |
+| K2 | Pitch | each voice plays its sample at its own rate, ±36 semitones | digital, G-chip | documented; inferred (the chip) |
+| K3 | Filter | one for each voice, 2 to 6 poles, or a morphing, phaser, vowel or distortion type; Q set at note-on | digital, H-chip | documented; inferred (the chip) |
+| K4 | Envelopes | an AHDSR for volume, a DAHDSR to send anywhere | digital, which chip not traced | documented |
+| K5 | LFOs | two, free or locked to clock | digital, which chip not traced | documented |
+| K6 | Chorus | plays the voice twice, detuned, so it halves the polyphony | digital, extra voices | documented |
+| K7 | Effects | none | — | documented |
+| K8 | Conversion | six 18-bit AD1861, one for each output | converter | reported (count and part); inferred (one each) |
+| K9 | Output stage | after the DACs; the Sub returns join Main here | analogue | documented (the returns); inferred (the place) |
+
 ## Specifications
 
 | ID | Item | Value | Tag |

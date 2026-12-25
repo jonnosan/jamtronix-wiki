@@ -16,6 +16,110 @@ firmware drives them.
 | IO7 | MIDI THRU | thru | 5-pin DIN | MIDI | |
 | IO8 | Mains | in | IEC | mains power | Fuse holder selects voltage |
 
+## Block diagrams
+
+```mermaid
+flowchart TB
+  k1["digital"]:::dig
+  k2["analogue"]:::ana
+  k3["converter"]:::conv
+  k4([socket or control]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+Solid arrows carry sound, dotted arrows control.
+
+### Physical: chips and sockets
+
+One DSP makes all of the sound; the CPU only loads and steers it. The analogue circuits have not been traced.
+
+```mermaid
+flowchart LR
+  i([Inputs L, R]):::ext --> pre["input stage"]:::ana --> ad["A/D, 20-bit"]:::conv --> dsp["DSP, TMS57002"]:::dig
+  dsp <--> mem["delay DRAM, 512K x 16 bits"]:::dig
+  dsp --> da["D/A, 20-bit"]:::conv --> out["output stage"]:::ana --> o([Outputs L, R]):::ext
+  ctl([MIDI, keys, wheel]):::ext -.-> cpu["CPU, 8032 class"]:::dig
+  rom["program EPROM, 32 KB"]:::dig -.-> cpu
+  ee["EEPROM, 1 KB"]:::dig -.-> cpu
+  cpu -.->|"program, coefficients"| dsp
+  dsp -.->|"meters"| cpu
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: inside the DSP, stock firmware
+
+One of six programs at a time ([details](#what-the-dsp-programs-do)). Around each: EQ, a dry and wet mix, and meters on the inputs.
+
+```mermaid
+flowchart LR
+  subgraph DSP["TMS57002, one program loaded"]
+    direction LR
+    in["input"]:::dig --> r["reverbs: 14 combs, 4 allpasses, gate"]:::dig --> eq["EQ, mix"]:::dig
+    in --> dl["delay, pitch, flanger, chorus, tremolo: 2 delay lines"]:::dig --> eq
+    in --> er["effect with a 12-comb reverb"]:::dig --> eq
+    in --> vo["vocoder: 10 bands"]:::dig --> eq
+    in --> vd["vocal distortion: gate, clip, 2 delay lines"]:::dig --> eq
+    in --> ro["rotary: crossover, rotor, horn"]:::dig --> eq
+  end
+  eq --> da["D/A"]:::conv
+  class DSP box
+  classDef box fill:none,stroke:#6b7280,stroke-dasharray:4 3
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: modified firmware
+
+**[Firmware 2.0](https://wiki.jamtronix.com/dsp1000p/firmware-2.0/index.md)** loads the stock DSP programs unchanged, so both diagrams above still hold. It adds control: tempo sync, freeze, tap tempo.
+
+**[virtualizer-303](https://github.com/jonnosan/virtualizer-303) 3.03** replaces everything: the DSP becomes a sound source. The physical diagram stays the same. This is its full bass voice; other programs put a shorter one beside a drum kit.
+
+```mermaid
+flowchart LR
+  o1["oscillator: saw or square"]:::dig --> f["resonant low-pass"]:::dig --> a["amplifier"]:::dig --> dr["drive"]:::dig --> de["delay"]:::dig --> l["OUT L"]:::conv
+  o2["second oscillator"]:::dig --> f
+  o2 --> r["OUT R"]:::conv
+  li["live input"]:::dig --> f
+  e["envelope, accent"]:::dig -.-> f & a
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+Its drums are computed, with no samples:
+
+```mermaid
+flowchart LR
+  n["606 or 808 kit: oscillators, noise"]:::dig --> v["level of each drum"]:::dig --> p["pan, or one output"]:::dig --> o["D/A"]:::conv
+  e["decay envelopes"]:::dig -.-> v
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Block by block
+
+| ID | Block | Stock and 2.0 | virtualizer-303 | Made in | Tag |
+|---|---|---|---|---|---|
+| BB1 | Sound source | none: it processes its inputs | oscillators and noise, or the live input | digital, DSP | code |
+| BB2 | Filter | low and high shelving EQ; band-passes in the vocoder; a crossover in the rotary | resonant low-pass, the 303's | digital, DSP | code |
+| BB3 | Delay memory | reverbs, delays and modulation effects | the bass voice's delay | digital, DRAM on the DSP | code |
+| BB4 | LFOs | in the DSP programs, up to three | in the CPU | digital | code |
+| BB5 | Envelopes | only the gate, the reverse swell and the followers | filter, amplifier, accent, one for each drum | digital | code |
+| BB6 | Distortion | hard clip in vocal distortion, one-sided clip in the rotary | drive | digital, DSP | code |
+| BB7 | Conversion | 20-bit, 46.875 kHz, stereo in and out | the same | converter | documented; measured 21 Dec 2026 (the rate) |
+| BB8 | Input and output stages | not traced | the same | analogue | inferred |
+
 ## Specifications
 
 | ID | Item | Value | Tag |
