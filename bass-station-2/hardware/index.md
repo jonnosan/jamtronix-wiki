@@ -14,7 +14,7 @@ image unless tagged otherwise.
 | IO4 | SUSTAIN | in | 1/4" TS | footswitch (sustain pedal) | N/O or N/C, sensed at boot |
 | IO5 | MIDI IN | in | 5-pin DIN | MIDI | |
 | IO6 | MIDI OUT | out | 5-pin DIN | MIDI | |
-| IO7 | USB | in, out | USB-B | USB MIDI and power | USB 1.1; no USB audio |
+| IO7 | USB | in, out | USB-B | USB MIDI and power | **powers the whole unit: runs on USB alone**; USB 1.1; no USB audio |
 | IO8 | POWER IN | in | DC barrel (9 V) | power | 500 mA, centre positive; the guide's box list says a 12 V PSU |
 
 ## Specifications

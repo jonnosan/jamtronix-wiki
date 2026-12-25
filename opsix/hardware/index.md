@@ -11,7 +11,7 @@ No schematic or service manual was available. Everything here comes from Korg's 
 | IO3 | DAMPER | in | 1/4" jack | footswitch (damper pedal) | no half-damper; polarity auto-sensed |
 | IO4 | MIDI IN | in | 5-pin DIN | MIDI | |
 | IO5 | MIDI OUT | out | 5-pin DIN | MIDI | |
-| IO6 | USB B | in, out | USB-B | USB MIDI and data (network) | no USB audio |
+| IO6 | USB B | in, out | USB-B | USB MIDI and data (network) | does not power the unit (the documents list other power sources only); no USB audio |
 | IO7 | DC 12V | in | DC barrel (12 V) | power | centre positive; 5 W; supplied adaptor |
 
 ## Specifications

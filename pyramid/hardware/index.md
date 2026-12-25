@@ -7,7 +7,7 @@
 | IO1 | MIDI IN | in | 5-pin DIN | MIDI | notes, controllers, clock, transport |
 | IO2 | MIDI OUT A | out, thru | 5-pin DIN | MIDI | out, thru, both or off; TURBO MIDI modes |
 | IO3 | MIDI OUT B | out, thru | 5-pin DIN | MIDI, or DIN sync | DIN sync uses the two spare pins |
-| IO4 | USB | in, out | mini USB | USB-MIDI and power | |
+| IO4 | USB | in, out | mini USB | USB-MIDI and power | **powers the whole unit: runs on USB alone** |
 | IO5 | CV in | in | 3.5 mm jack | CV | 0–5 V to notes, CC, FX or clock |
 | IO6 | Gate in | in | 3.5 mm jack | gate | |
 | IO7 | CV out | out | 3.5 mm jack | CV | V/oct, Hz/V, 1.2, 0.32 or 0.5 V/oct |

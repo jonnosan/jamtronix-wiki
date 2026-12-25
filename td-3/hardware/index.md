@@ -12,7 +12,7 @@
 | IO6 | GATE OUT | out | 3.5 mm TS | gate | 0 V off, +12 V on |
 | IO7 | MIDI IN | in | 5-pin DIN | MIDI | |
 | IO8 | MIDI OUT/THRU | out, thru | 5-pin DIN | MIDI | |
-| IO9 | USB | in, out | USB-B | USB MIDI | no USB audio |
+| IO9 | USB | in, out | USB-B | USB MIDI | does not power the unit (the documents list other power sources only); no USB audio |
 | IO10 | DC input | in | DC barrel (9 V) | power | centre negative; 670 mA |
 
 ## Specifications

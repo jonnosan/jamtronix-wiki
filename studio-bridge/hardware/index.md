@@ -14,7 +14,7 @@ known comes from the manual, the USB descriptors and the firmware image (disasse
 | IO5 | FOOTSWITCH | in | 1/4" TRS | two momentary footswitches (tip FS1, ring FS2) |  |
 | IO6 | MIDI IN | in | 5-pin DIN | MIDI | passed to the computer |
 | IO7 | MIDI OUT | out | 5-pin DIN | MIDI: clock/SPP, timecode, computer's MIDI |  |
-| IO8 | USB | in / out | USB-B | USB 2.0: audio 24 × 24, MIDI, card access |  |
+| IO8 | USB | in / out | USB-B | USB 2.0: audio 24 × 24, MIDI, card access | does not power the unit (mains only) |
 | IO9 | SD card | — | SD card slot | recording storage (SD/SDHC/SDXC) |  |
 | IO10 | AC IN | in | 3-pin mains inlet | mains, 100–240 V | inlet type not stated |
 

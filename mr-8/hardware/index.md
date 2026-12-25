@@ -16,7 +16,7 @@ IO1–IO6: sockets and labels measured 22 Dec 2026 on a unit's top panel. IO7–
 | IO5 | STEREO OUT L, R | out | 2 × 1/4" jack | analogue audio, mono each; balance not stated |  |
 | IO6 | PHONES 1, 2 | out | 2 × 1/4" jack | headphones; stereo or mono not stated |  |
 | IO7 | MIDI OUT | out | 5-pin DIN | MIDI: clock or MTC sync, transport |  |
-| IO8 | USB | in / out | not stated | USB: the card as a disk |  |
+| IO8 | USB | in / out | not stated | USB: the card as a disk | whether it can power the unit: not stated |
 | IO9 | CompactFlash | — | CompactFlash slot | storage |  |
 | IO10 | Power | in | not stated | not stated |  |
 

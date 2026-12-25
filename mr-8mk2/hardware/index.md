@@ -7,7 +7,7 @@ Read from the v1.05 firmware image; no schematic or board was examined. Exact pa
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | MIDI OUT | out | not stated | MIDI: clock or MTC sync, transport | from the firmware |
-| IO2 | USB (device) | in / out | not stated | USB device mode | from the firmware |
+| IO2 | USB (device) | in / out | not stated | USB device mode | whether it can power the unit: not stated; from the firmware |
 | IO3 | USB (host) | in / out | not stated | USB host mode; use not traced | whether it is a separate socket is not stated |
 | IO4 | CompactFlash (MR-8mkII) | — | CompactFlash slot | storage | the MR-8HD has an internal hard disk |
 | IO5 | Analogue inputs and outputs | — | not stated | not stated | not covered by the firmware read |

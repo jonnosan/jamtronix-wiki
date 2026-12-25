@@ -13,7 +13,7 @@ From a published teardown and the Linux driver. No schematic or service manual w
 | IO5 | AES/EBU | in | XLR | AES/EBU digital audio | output not stated |
 | IO6 | Optical A, B | in / out | 2 optical ports (type not stated) | optical digital audio, ADAT or not |  |
 | IO7 | FireWire | in / out | FireWire (type not stated) | audio, MIDI and control to a computer |  |
-| IO8 | USB | in / out | not stated | USB 2.0 to a computer | Hybrid only |
+| IO8 | USB | in / out | not stated | USB 2.0 to a computer | whether it can power the unit: not stated; Hybrid only |
 | IO9 | Analogue audio | — | not stated | not stated | not covered by the sources used |
 | IO10 | Power | in | not stated | not stated |  |
 

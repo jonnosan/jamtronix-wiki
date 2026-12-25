@@ -10,7 +10,7 @@
 | IO4 | PHONES | out | 1/4" TRS | stereo (balanced/unbalanced not stated) | 6.3 mm |
 | IO5 | MIDI IN | in | 5-pin DIN | MIDI | |
 | IO6 | MIDI OUT | out | 5-pin DIN | MIDI | |
-| IO7 | USB | in, out | USB-B | USB MIDI and SD card access | No USB audio |
+| IO7 | USB | in, out | USB-B | USB MIDI and SD card access | does not power the unit (the documents list other power sources only); No USB audio |
 | IO8 | SD card slot | in, out | SD | SD card | |
 | IO9 | Power | in | DC barrel (9 V) | DC power | centre positive; Supplied AC adapter |
 

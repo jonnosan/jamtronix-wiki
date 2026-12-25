@@ -14,7 +14,7 @@ The chip facts are other people's, from an MKII; we have not opened a unit or re
 | IO6 | MIDI IN | in | DIN | MIDI | |
 | IO7 | MIDI OUT | out | DIN | MIDI | |
 | IO8 | MIDI THRU | thru | DIN | MIDI | |
-| IO9 | USB | in, out | USB (type not stated) | USB 2.0 connection to a computer | |
+| IO9 | USB | in, out | USB (type not stated) | USB 2.0 connection to a computer | does not power the unit (the documents list other power sources only) |
 | IO10 | Compact Flash | in, out | CF card slot | storage | |
 | IO11 | 6V DC | in | DC barrel (6 V), 5.5 × 2.5 mm | power | centre positive |
 

@@ -12,7 +12,7 @@
 | IO6 | SYNC OUT | out | 3.5 mm TS | clock pulses, 5 V, 15 ms | |
 | IO7 | littleBits OUT | out | 3.5 mm TS | signal for littleBits modules | |
 | IO8 | MIDI OUT | out | 3.5 mm TRS | MIDI | DIN adapter included |
-| IO9 | USB | in, out | USB (type not stated) | USB-MIDI, bus power, OS update | |
+| IO9 | USB | in, out | USB (type not stated) | USB-MIDI, bus power, OS update | **powers the whole unit: runs on USB alone** (or 2 × AA) |
 
 ## Specifications
 

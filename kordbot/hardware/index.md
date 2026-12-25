@@ -4,7 +4,7 @@
 
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
-| IO1 | USB | in, out | USB (type not stated) | power, USB-MIDI, SD card as mass storage | no power switch |
+| IO1 | USB | in, out | USB (type not stated) | power, USB-MIDI, SD card as mass storage | **powers the whole unit: runs on USB alone**; no power switch |
 | IO2 | MIDI In | in | 5-pin DIN | MIDI | |
 | IO3 | MIDI Out | out | 5-pin DIN | MIDI | |
 | IO4 | Footswitch | in | jack (size not stated) | footswitch | sends a CC |

@@ -10,7 +10,7 @@ No schematic or service manual was used; everything here is read from the firmwa
 | IO2 | Headphones | out | 1/4" TRS | analogue audio, mono (headphones) | 2 Ω |
 | IO3 | MIDI IN | in | 5-pin DIN | MIDI and MIDI clock | |
 | IO4 | MIDI OUT | out | 5-pin DIN | MIDI and MIDI clock | |
-| IO5 | USB | in, out | USB-B | USB MIDI | no USB audio |
+| IO5 | USB | in, out | USB-B | USB MIDI | does not power the unit (the documents list other power sources only); no USB audio |
 | IO6 | Power DC input | in | DC barrel (12 V) | power | 2 A, centre positive; 2.1 mm inside, 5.5 mm outside |
 | IO7 | VCO 1: Pitch, FM, Ultrasaw, PWM, Metal Mod, Sync, Lin FM | in | 7 × 3.5 mm TS | CV (±5 V) and modulation signals | Pitch is 1 V/oct |
 | IO8 | VCO 1: Metal In | in | 3.5 mm TS | analogue audio into the wavefolder, mono unbalanced | AC-coupled |

@@ -10,8 +10,8 @@ Everything here is from the maker's documents: the user manual (D1) and the open
 | IO1 | MIDI IN | in | 5-pin DIN | MIDI | |
 | IO2 | MIDI OUT A | out | 5-pin DIN | MIDI | |
 | IO3 | MIDI OUT B/THRU | out, thru | 5-pin DIN | MIDI | second out, or thru of MIDI IN and USB |
-| IO4 | USB POWER | in | USB-C | power only | |
-| IO5 | USB POWER/DATA | in, out | USB-C | USB-MIDI and power | |
+| IO4 | USB POWER | in | USB-C | power only | **powers the whole unit: runs on USB alone** |
+| IO5 | USB POWER/DATA | in, out | USB-C | USB-MIDI and power | **powers the whole unit: runs on USB alone** |
 | IO6 | SYNC IN | in | 3.5 mm TRS | clock (tip), start/stop (ring) | |
 | IO7 | SYNC OUT | out | 3.5 mm TRS | clock and start/stop | |
 | IO8 | CV OUT 1–4 | out | 4 × 3.5 mm TS | CV, 1 V/oct, 0 to +10 V | |
