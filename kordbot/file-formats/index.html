@@ -31,7 +31,7 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#storage">Storage</a></li><li><a href="#formats">Formats</a></li><ul><li><a href="#banks-kmb">Banks (.kmb)</a></li><li><a href="#sequences-kbs">Sequences (.kbs)</a></li><li><a href="#projects-kpr">Projects (.kpr)</a></li></ul><li><a href="#pages">KordBot pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/isla/">ISLA</a> › <a href="/kordbot/">KordBot</a> › File formats · last changed 25 Dec 2026 (7c58ffa) · <a id="report" data-title="KordBot File formats" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/kordbot/file-formats.md">GitHub</a> · <a href="/kordbot/file-formats/index.md">Markdown</a> · <a id="cite" href="#" data-cite="ISLA KordBot: File formats. jamtronix wiki, https://wiki.jamtronix.com/kordbot/file-formats/ (last changed 25 Dec 2026, 7c58ffa). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/kordbot/" >Overview</a><a href="/kordbot/midi-documented/" >Documented MIDI</a><a href="/kordbot/midi-undocumented/" >Undocumented MIDI</a><a href="/kordbot/hardware/" >Hardware</a><a href="/kordbot/boot-and-firmware/" >Boot and firmware</a><a href="/kordbot/file-formats/" class="on">File formats</a><a href="/kordbot/menu-map/" >Menu map</a><a href="/kordbot/sources/" >Sources</a><a href="/kordbot/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="isla-kordbot-file-and-filesystem-formats">ISLA KordBot: file and filesystem formats</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#storage">Storage</a></li><li><a href="#formats">Formats</a></li><ul><li><a href="#banks-kmb">Banks (.kmb)</a></li><li><a href="#sequences-kbs">Sequences (.kbs)</a></li><li><a href="#projects-kpr">Projects (.kpr)</a></li></ul><li><a href="#pages">KordBot pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/isla/">ISLA</a> › <a href="/kordbot/">KordBot</a> › File formats · last changed 25 Dec 2026 (feb91b9) · <a id="report" data-title="KordBot File formats" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/kordbot/file-formats.md">GitHub</a> · <a href="/kordbot/file-formats/index.md">Markdown</a> · <a id="cite" href="#" data-cite="ISLA KordBot: File formats. jamtronix wiki, https://wiki.jamtronix.com/kordbot/file-formats/ (last changed 25 Dec 2026, feb91b9). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/kordbot/" >Overview</a><a href="/kordbot/midi-documented/" >Documented MIDI</a><a href="/kordbot/midi-undocumented/" >Undocumented MIDI</a><a href="/kordbot/hardware/" >Hardware</a><a href="/kordbot/boot-and-firmware/" >Boot and firmware</a><a href="/kordbot/file-formats/" class="on">File formats</a><a href="/kordbot/menu-map/" >Menu map</a><a href="/kordbot/sources/" >Sources</a><a href="/kordbot/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="isla-kordbot-file-and-filesystem-formats">ISLA KordBot: file and filesystem formats</h1>
 <p>What user data the device stores. The firmware image is in <a href="/kordbot/boot-and-firmware/">Boot and firmware</a>. Numbers are little-endian.</p>
 <h2 id="storage">Storage</h2>
 <div class="tw"><table>
@@ -125,27 +125,74 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <th>ID</th>
 <th>Bytes</th>
 <th>Contents</th>
+<th>Tag</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><a class="rid" id="KM1" href="#KM1">KM1</a></td>
 <td>2</td>
-<td><code>02 0C</code></td>
+<td><code>02</code>, number of pads (<code>0C</code>)</td>
+<td><span class="t t-code">code</span></td>
 </tr>
 <tr>
 <td><a class="rid" id="KM2" href="#KM2">KM2</a></td>
-<td>12 records</td>
-<td>used (1 or 0), name (12, zero-padded), <code>04</code> if used, <code>00</code>, number of notes, that many MIDI notes</td>
+<td>15 and more, once a pad</td>
+<td>in use (1 or 0), name (12, zero-ended), kind, transposition in semitones (signed), then what the kind needs</td>
+<td><span class="t t-code">code</span></td>
 </tr>
 <tr>
 <td><a class="rid" id="KM3" href="#KM3">KM3</a></td>
-<td>rest</td>
-<td>zeros, one for each pad in use</td>
+<td>12, one a pad</td>
+<td>a further value of a pad of kind 5, otherwise zero</td>
+<td><span class="t t-code">code</span></td>
 </tr>
 </tbody>
 </table></div>
-<p>Checked by parsing all 1,335 files of the maker's <a href="https://files.islaelectronics.com/library/plugins/1790711921633-KordBot-Expansion-20260923.zip">expansion pack</a> (decoded). What the <code>04</code> and the last zeros mean is not known.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Kind</th>
+<th>What follows the transposition</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="KK0" href="#KK0">KK0</a></td>
+<td>0</td>
+<td>nothing: an unused pad</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="KK1" href="#KK1">KK1</a></td>
+<td>1</td>
+<td>3 bytes: a root and a chord shape</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="KK2" href="#KK2">KK2</a></td>
+<td>2, 3</td>
+<td>5 bytes: a place in the Diatonic (2) or Neo (3) grid of mod keys</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="KK4" href="#KK4">KK4</a></td>
+<td>4</td>
+<td>the number of notes (at most 8), then that many MIDI notes</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="KK5" href="#KK5">KK5</a></td>
+<td>5</td>
+<td>24 bytes: a voicing</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>The reader is at <code>0x0801F750</code>, the writer at <code>0x080784A8</code>. A program written from this table reads all 1,335 files of the maker's
+<a href="https://files.islaelectronics.com/library/plugins/1790711921633-KordBot-Expansion-20260923.zip">expansion pack</a> and writes each back the same (<span class="t t-measured">measured</span> 25 Dec 2026). They use kinds 0 and 4 only.</p>
 <h3 id="sequences-kbs">Sequences (.kbs)</h3>
 <p><code>KBS1</code>, <code>01 02 00 00</code>, then chunks: type (1 byte), length (2), contents. Type 0 ends the file. Loading resets the sequencer first, so what a file leaves out has its
 default (<span class="t t-code">code</span>). The reader is at <code>0x080747D4</code>, the writer at <code>0x08078638</code>.</p>
@@ -201,7 +248,7 @@ default (<span class="t t-code">code</span>). The reader is at <code>0x080747D4<
 screen, on the maker's own firmware. Every knob stands at 64 after a load (<span class="t t-measured">measured</span> 25 Dec 2026). <a href="https://jtx-disk0rd.jamtronix.com/#banks">disk0rd's page</a> writes such files.</p>
 <h3 id="projects-kpr">Projects (.kpr)</h3>
 <p><code>KPRJ</code>, <code>01 00</code>, a length (2), a settings block of up to 383 bytes (not decoded), then a complete <code>.kbs</code> (<span class="t t-code">code</span>).</p><div data-pagefind-ignore><h2 id="pages">KordBot pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/kordbot/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>25 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/kordbot/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/kordbot/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>25 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/kordbot/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>25 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/kordbot/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>25 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><b>File formats</b></td><td>files and data the device stores or exchanges</td><td>25 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/kordbot/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/kordbot/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>25 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/kordbot/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>25 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 25 Dec 2026 from 7c58ffa</footer>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 25 Dec 2026 from feb91b9</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

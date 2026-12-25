@@ -24,13 +24,22 @@ Names are up to 16 characters (documented). None of the binary formats has a che
 
 ### Banks (.kmb)
 
-| ID | Bytes | Contents |
-|---|---|---|
-| KM1 | 2 | `02 0C` |
-| KM2 | 12 records | used (1 or 0), name (12, zero-padded), `04` if used, `00`, number of notes, that many MIDI notes |
-| KM3 | rest | zeros, one for each pad in use |
+| ID | Bytes | Contents | Tag |
+|---|---|---|---|
+| KM1 | 2 | `02`, number of pads (`0C`) | code |
+| KM2 | 15 and more, once a pad | in use (1 or 0), name (12, zero-ended), kind, transposition in semitones (signed), then what the kind needs | code |
+| KM3 | 12, one a pad | a further value of a pad of kind 5, otherwise zero | code |
 
-Checked by parsing all 1,335 files of the maker's [expansion pack](https://files.islaelectronics.com/library/plugins/1790711921633-KordBot-Expansion-20260923.zip) (decoded). What the `04` and the last zeros mean is not known.
+| ID | Kind | What follows the transposition | Tag |
+|---|---|---|---|
+| KK0 | 0 | nothing: an unused pad | code |
+| KK1 | 1 | 3 bytes: a root and a chord shape | code |
+| KK2 | 2, 3 | 5 bytes: a place in the Diatonic (2) or Neo (3) grid of mod keys | code |
+| KK4 | 4 | the number of notes (at most 8), then that many MIDI notes | code |
+| KK5 | 5 | 24 bytes: a voicing | code |
+
+The reader is at `0x0801F750`, the writer at `0x080784A8`. A program written from this table reads all 1,335 files of the maker's
+[expansion pack](https://files.islaelectronics.com/library/plugins/1790711921633-KordBot-Expansion-20260923.zip) and writes each back the same (measured 25 Dec 2026). They use kinds 0 and 4 only.
 
 ### Sequences (.kbs)
 
