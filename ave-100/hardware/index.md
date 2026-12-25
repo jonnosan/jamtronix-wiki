@@ -3,6 +3,18 @@
 No schematic or service manual has been seen. Everything below is read from the V1.2.0 firmware image, unless tagged
 otherwise.
 
+## I/O
+
+| ID | Port | Dir | Connector | Signal | Notes |
+|---|---|---|---|---|---|
+| IO1 | MIC/LINE (XLR) | in | XLR / 1/4" combo | mono (balanced/unbalanced not stated) | Mic preamp, 2.14 kΩ, switchable 48 V phantom |
+| IO2 | MIC/LINE (jack) | in | same combo socket | mono (balanced/unbalanced not stated) | 1 MΩ, skips the preamp |
+| IO3 | OUTPUT LEFT, RIGHT | out | 2 × 1/4" | mono (balanced/unbalanced not stated) each | 100 Ω |
+| IO4 | Headphones | out | 3.5 mm TRS | stereo (balanced/unbalanced not stated) | 32 Ω |
+| IO5 | AUX IN | in | 3.5 mm TRS | stereo (balanced/unbalanced not stated) | Backing track |
+| IO6 | OTG | in, out | USB (type not stated) | USB audio | |
+| IO7 | 9V | in | DC barrel (9 V) | DC power | Centre negative, at least 500 mA |
+
 ## Specifications
 
 | ID | Item | Value | Tag |

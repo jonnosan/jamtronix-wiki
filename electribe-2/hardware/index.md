@@ -2,6 +2,21 @@
 
 All chip facts here are other people's; we have not opened a unit or read an image.
 
+## I/O
+
+| ID | Port | Dir | Connector | Signal | Notes |
+|---|---|---|---|---|---|
+| IO1 | Audio Out L, R | out | 2 × 1/4" TS | analogue audio, mono each; balanced or not: not stated | L alone gives a mono mix |
+| IO2 | Audio In | in | 3.5 mm TRS | analogue audio, stereo; balanced or not: not stated | |
+| IO3 | Headphones | out | 3.5 mm TRS | analogue audio, stereo; balanced or not: not stated | |
+| IO4 | MIDI IN | in | 3.5 mm TRS | MIDI | supplied cable to 5-pin DIN |
+| IO5 | MIDI OUT | out | 3.5 mm TRS | MIDI | supplied cable to 5-pin DIN |
+| IO6 | Sync In | in | 3.5 mm TRS | analogue clock pulse (or audio) | |
+| IO7 | Sync Out | out | 3.5 mm TRS | analogue clock pulse | 5 V, 15 ms |
+| IO8 | USB | in, out | USB micro-B | USB MIDI | no USB audio described |
+| IO9 | SD card | in, out | SD / SDHC slot | memory card | SDHC up to 32 GB |
+| IO10 | DC 9V | in | DC barrel (9 V) | power | supplied adaptor |
+
 ## Specifications
 
 | ID | Item | Value | Tag |

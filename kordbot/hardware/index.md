@@ -1,5 +1,18 @@
 # ISLA KordBot: hardware
 
+## I/O
+
+| ID | Port | Dir | Connector | Signal | Notes |
+|---|---|---|---|---|---|
+| IO1 | USB | in, out | USB (type not stated) | power, USB-MIDI, SD card as mass storage | no power switch |
+| IO2 | MIDI In | in | 5-pin DIN | MIDI | |
+| IO3 | MIDI Out | out | 5-pin DIN | MIDI | |
+| IO4 | Footswitch | in | jack (size not stated) | footswitch | sends a CC |
+| IO5 | Expression | in | jack (size not stated) | expression pedal | not working in KordBot+ firmware |
+| IO6 | SD card | in, out | SD card slot | storage and firmware updates | |
+
+Bluetooth (BLE) MIDI is wireless, with no socket. No audio sockets.
+
 ## Specifications
 
 | ID | Item | Value | Tag |

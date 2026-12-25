@@ -3,6 +3,18 @@
 Chip markings are read from photos of one opened unit [measured 24 Dec 2026]. Nothing was traced or probed and no schematic was
 found, so what each part does is from the owner's manual's circuit description, or inferred.
 
+## I/O
+
+| ID | Port | Dir | Connector | Signal | Notes |
+|---|---|---|---|---|---|
+| IO1 | INPUT | in | 1/4" TS | mono unbalanced | Mic, instrument or line; 500 kΩ line, 5 kΩ mic |
+| IO2 | FEEDBACK LOOP SEND | out | 1/4" TS | mono unbalanced | 1 kΩ, max +6 dBm |
+| IO3 | FEEDBACK LOOP RECEIVE | in | 1/4" TS | mono unbalanced | 5 kΩ; normalled to SEND |
+| IO4 | OUTPUT DRY | out | 1/4" TS | mono unbalanced | 1 kΩ, max +12 dBm |
+| IO5 | OUTPUT MIX | out | 1/4" TS | mono unbalanced | 1 kΩ, max +6 dBm |
+| IO6 | FOOTSWITCH | in | 1/4" TS | footswitch (momentary) | Bypass/effect |
+| IO7 | AC cord | in | captive mains lead | mains power | 120 V or 220–240 V versions |
+
 ## Specifications
 
 | ID | Item | Value | Tag |

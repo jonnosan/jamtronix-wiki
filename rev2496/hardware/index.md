@@ -3,6 +3,24 @@
 From Behringer's schematics (the "Ultraverb Pro" sets, revisions B and D, late 2003) and an owner's photos of a 1.2
 unit. No unit examined here.
 
+## I/O
+
+| ID | Port | Dir | Connector | Signal | Notes |
+|---|---|---|---|---|---|
+| IO1 | Analog inputs (XLR) | in | 2 × XLR | mono balanced each | About 22 kΩ, max +16 dBu |
+| IO2 | Analog inputs (jack) | in | 2 × 1/4" TRS | mono balanced each | |
+| IO3 | Analog outputs (XLR) | out | 2 × XLR | mono balanced each | About 100 Ω, max +16 dBu |
+| IO4 | Analog outputs (jack) | out | 2 × 1/4" TRS | mono balanced each | |
+| IO5 | AES/EBU in | in | XLR | digital stereo (AES/EBU or S/PDIF) | |
+| IO6 | AES/EBU out | out | XLR | digital stereo (AES/EBU or S/PDIF) | |
+| IO7 | Optical in | in | TOSLINK | digital stereo (AES/EBU or S/PDIF) | |
+| IO8 | Optical out | out | TOSLINK | digital stereo (AES/EBU or S/PDIF) | |
+| IO9 | WORDCLOCK | in | BNC | clock | High impedance, not terminated |
+| IO10 | MIDI IN | in | 5-pin DIN | MIDI | |
+| IO11 | MIDI OUT | out | 5-pin DIN | MIDI | |
+| IO12 | MIDI THRU | thru | 5-pin DIN | MIDI | |
+| IO13 | Mains | in | IEC | mains power | 100–240 V |
+
 ## Specifications
 
 | ID | Item | Value | Tag |

@@ -3,6 +3,35 @@
 Addresses are hexadecimal, for v4.0 unless marked v1. "SN p.N" is a page of the service notes, "OM p.N" a printed
 page of the owner's manual (details in [sources.md](https://wiki.jamtronix.com/tr-909/sources/index.md)). No unit was examined.
 
+## I/O
+
+| ID | Port | Dir | Connector | Signal | Notes |
+|---|---|---|---|---|---|
+| IO1 | MASTER OUT L | out | jack (size not stated) | mono unbalanced | 6 V p-p, 1 kΩ; drawn taking a two-contact plug |
+| IO2 | MASTER OUT R (MONO) | out | jack (size not stated) | mono unbalanced | as IO1 |
+| IO3 | MULTI OUT BD | out | jack (size not stated) | mono (balance not stated) | |
+| IO4 | MULTI OUT SD | out | jack (size not stated) | mono (balance not stated) | |
+| IO5 | MULTI OUT LT | out | jack (size not stated) | mono (balance not stated) | |
+| IO6 | MULTI OUT MT | out | jack (size not stated) | mono (balance not stated) | |
+| IO7 | MULTI OUT HT | out | jack (size not stated) | mono (balance not stated) | |
+| IO8 | MULTI OUT RIM SHOT | out | jack (size not stated) | mono (balance not stated) | |
+| IO9 | MULTI OUT CLAP | out | jack (size not stated) | mono (balance not stated) | |
+| IO10 | MULTI OUT HI HAT | out | jack (size not stated) | mono (balance not stated) | |
+| IO11 | MULTI OUT CRASH | out | jack (size not stated) | mono (balance not stated) | |
+| IO12 | MULTI OUT RIDE | out | jack (size not stated) | mono (balance not stated) | |
+| IO13 | SYNC IN | in | 5-pin DIN | DIN sync: run/stop, clock, continue | input only |
+| IO14 | START/STOP | in | jack (size not stated) | footswitch (start/stop) | Roland DP-2 |
+| IO15 | TRIG OUT (RIM SHOT) | out | jack (size not stated) | trigger, +14 V | 20 ms in the specifications, 18 ms in the text |
+| IO16 | SAVE/OUT | out | jack (size not stated) | tape data and tape sync | |
+| IO17 | LOAD/IN | in | jack (size not stated) | tape data and tape sync | |
+| IO18 | MIDI IN | in | 5-pin DIN | MIDI | |
+| IO19 | MIDI OUT (1) | out | 5-pin DIN | MIDI | |
+| IO20 | MIDI OUT (2) | out | 5-pin DIN | MIDI | |
+| IO21 | CARTRIDGE | in, out | M-64C slot | RAM memory cartridge | |
+| IO22 | AC inlet | in | mains inlet (2- or 3-pin by voltage) | power | 14 W |
+
+Plugging a MULTI OUT removes that voice from the mix. The specification list names no headphone jack.
+
 ## Specifications
 
 | ID | Item | Value | Tag |

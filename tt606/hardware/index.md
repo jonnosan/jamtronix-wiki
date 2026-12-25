@@ -3,6 +3,17 @@
 **Not studied.** No firmware image was read and the unit has not been opened, so there is no CPU, chip list or
 memory map here yet.
 
+## I/O
+
+| ID | Port | Dir | Connector | Signal | Notes |
+|---|---|---|---|---|---|
+| IO1 | OUTPUT | out | jack (size not stated) | mono (balance not stated) | main mix |
+| IO2 | PHONES | out | jack (size not stated) | stereo (unbalanced/balanced not stated) | amplified |
+| IO3 | Instrument outputs | out | 3.5 mm TS | mono unbalanced, each | one per voice or submix (number not stated); a plug removes it from the mix |
+| IO4 | MIDI IN | in | 5-pin DIN | MIDI | |
+| IO5 | MIDI OUT/THRU | out, thru | 5-pin DIN | MIDI | rear switch picks out or thru |
+| IO6 | Power (9 V DC) | in | DC barrel (9 V) | power | centre negative, 300 mA or more |
+
 ## Specifications
 
 | ID | Item | Value | Tag |

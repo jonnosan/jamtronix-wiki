@@ -3,6 +3,19 @@
 No unit has been opened and no service document, schematic or board photo has been found. This page is the
 maker's specifications.
 
+## I/O
+
+| ID | Port | Dir | Connector | Signal | Notes |
+|---|---|---|---|---|---|
+| IO1 | LEFT IN | in | 1/4" | mono (balanced/unbalanced not stated) | Use for mono. 1 MΩ, max +8 dBu |
+| IO2 | RIGHT IN | in | 1/4" | mono (balanced/unbalanced not stated) | 1 MΩ, max +8 dBu |
+| IO3 | LEFT OUT | out | 1/4" | mono (balanced/unbalanced not stated) | Use alone for mono out. 100 Ω |
+| IO4 | RIGHT OUT | out | 1/4" | mono (balanced/unbalanced not stated) | 100 Ω |
+| IO5 | EXP | in | 1/4" TRS | expression pedal or footswitch | Tap or MultiSwitch |
+| IO6 | MIDI IN | in | 5-pin DIN | MIDI | |
+| IO7 | MIDI OUT | out | 5-pin DIN | MIDI | |
+| IO8 | 9VDC | in | DC barrel (9 V) | DC power | Centre negative, at least 300 mA |
+
 ## Specifications
 
 | ID | Item | Value | Tag |

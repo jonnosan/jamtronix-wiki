@@ -3,6 +3,20 @@
 No schematic or service manual was available. Everything here was read off line from the Plus OS EPROM,
 after undoing the reversed address lines of the dumps.
 
+## I/O
+
+| ID | Port | Dir | Connector | Signal | Notes |
+|---|---|---|---|---|---|
+| IO1 | INPUT LEFT | in | 1/4" | mono (balanced/unbalanced not stated) | 1 MΩ stereo |
+| IO2 | INPUT RIGHT | in | 1/4" | mono (balanced/unbalanced not stated) | Use for mono (500 kΩ) |
+| IO3 | OUTPUT LEFT | out | 1/4" | mono (balanced/unbalanced not stated) | |
+| IO4 | OUTPUT RIGHT | out | 1/4" | mono (balanced/unbalanced not stated) | Use for mono |
+| IO5 | MIDI IN | in | 5-pin DIN | MIDI | |
+| IO6 | MIDI THRU/OUT | out, thru | 5-pin DIN | MIDI | One jack for both |
+| IO7 | BYPASS | in | not stated | footswitch | |
+| IO8 | PROGRAM ADVANCE | in | not stated | footswitch (momentary) | |
+| IO9 | POWER | in | not stated | 9 V AC power | External adapter |
+
 ## Specifications
 
 | ID | Item | Value | Tag |

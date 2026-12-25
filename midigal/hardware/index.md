@@ -1,5 +1,15 @@
 # MidiSizer MidiGAL: hardware
 
+## I/O
+
+| ID | Port | Dir | Connector | Signal | Notes |
+|---|---|---|---|---|---|
+| IO1 | MIDI IN | in | not stated | MIDI, also firmware updates | |
+| IO2 | MIDI OUT | out | not stated | MIDI | |
+| IO3 | Power | in | DC barrel (9 V), 2.1 mm | power | centre positive |
+
+The maker's text does not state the MIDI connector type. No USB.
+
 ## Specifications
 
 | ID | Item | Value | Tag |

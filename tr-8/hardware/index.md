@@ -3,6 +3,22 @@
 The full memory map of the v1.61 application is covered by [yo1frenchtoast/tr8-re](https://github.com/yo1frenchtoast/tr8-re); this file is a
 summary, since this folder's focus is the MIDI surface.
 
+## I/O
+
+| ID | Port | Dir | Connector | Signal | Notes |
+|---|---|---|---|---|---|
+| IO1 | MIX OUT L/MONO | out | 1/4" jack | mono (balance not stated) | use alone for mono |
+| IO2 | MIX OUT R | out | 1/4" jack | mono (balance not stated) | |
+| IO3 | ASSIGNABLE OUT A | out | 1/4" jack | mono (balance not stated) | instruments routed here leave MIX OUT |
+| IO4 | ASSIGNABLE OUT B | out | 1/4" jack | mono (balance not stated) | as IO3 |
+| IO5 | EXTERNAL IN L | in | 1/4" jack | mono (balance not stated) | stereo pair with R by default |
+| IO6 | EXTERNAL IN R | in | 1/4" jack | mono (balance not stated) | |
+| IO7 | PHONES | out | jack (size not stated) | stereo (the MIX OUT L/R mix) | |
+| IO8 | USB | in, out | USB (type not stated) | USB audio and MIDI | needs Roland's driver |
+| IO9 | MIDI IN | in | 5-pin DIN | MIDI | |
+| IO10 | MIDI OUT | out | 5-pin DIN | MIDI | can pass MIDI IN through (setting) |
+| IO11 | DC IN | in | DC barrel (voltage not stated) | power | supplied adaptor, 1,000 mA |
+
 ## Specifications
 
 | ID | Item | Value | Tag |

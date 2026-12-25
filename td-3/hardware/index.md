@@ -1,5 +1,20 @@
 # Behringer TD-3: hardware
 
+## I/O
+
+| ID | Port | Dir | Connector | Signal | Notes |
+|---|---|---|---|---|---|
+| IO1 | OUTPUT | out | 1/4" TRS | analogue audio, mono unbalanced | +8 dBu max; the controls page calls it TS |
+| IO2 | PHONES | out | 3.5 mm TRS | analogue audio, headphones; mono or stereo not stated | |
+| IO3 | FILTER IN | in | 3.5 mm TS | analogue audio, mono unbalanced | replaces the VCO; +12 dBu |
+| IO4 | SYNC IN | in | 3.5 mm TS | analogue clock and start/stop | above 2.5 V |
+| IO5 | CV OUT | out | 3.5 mm TS | CV (pitch), 1 V/oct | +1 to +5 V |
+| IO6 | GATE OUT | out | 3.5 mm TS | gate | 0 V off, +12 V on |
+| IO7 | MIDI IN | in | 5-pin DIN | MIDI | |
+| IO8 | MIDI OUT/THRU | out, thru | 5-pin DIN | MIDI | |
+| IO9 | USB | in, out | USB-B | USB MIDI | no USB audio |
+| IO10 | DC input | in | DC barrel (9 V) | power | 670 mA |
+
 ## Specifications
 
 | ID | Item | Value | Tag |

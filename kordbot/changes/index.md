@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C9 | 26 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/kordbot/hardware/index.md#io) | Added a table of physical connections |
 | C8 | 25 Dec 2026 | [file-formats.md](https://wiki.jamtronix.com/kordbot/file-formats/index.md#banks-kmb) | Bank files: all five kinds of pad |
 | C7 | 25 Dec 2026 | [midi-undocumented.md](https://wiki.jamtronix.com/kordbot/midi-undocumented/index.md) | Hidden update-mode SysEx; the SD card's script runner |
 | C6 | 25 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/kordbot/boot-and-firmware/index.md) | Image read; no signature; why some SD cards stop it |

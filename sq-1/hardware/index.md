@@ -1,5 +1,19 @@
 # Korg SQ-1: hardware
 
+## I/O
+
+| ID | Port | Dir | Connector | Signal | Notes |
+|---|---|---|---|---|---|
+| IO1 | CV A OUT | out | 3.5 mm TS | CV (pitch) | 1, 2 or 5 V (V/oct) or 8 V (Hz/V) |
+| IO2 | GATE A OUT | out | 3.5 mm TS | gate, about 10 V | polarity + or − |
+| IO3 | CV B OUT | out | 3.5 mm TS | CV (pitch) | as IO1 |
+| IO4 | GATE B OUT | out | 3.5 mm TS | gate, about 10 V | |
+| IO5 | SYNC IN | in | 3.5 mm TS | clock pulses | up to 20 V |
+| IO6 | SYNC OUT | out | 3.5 mm TS | clock pulses, 5 V, 15 ms | |
+| IO7 | littleBits OUT | out | 3.5 mm TS | signal for littleBits modules | |
+| IO8 | MIDI OUT | out | 3.5 mm TRS | MIDI | DIN adapter included |
+| IO9 | USB | in, out | USB (type not stated) | USB-MIDI, bus power, OS update | |
+
 ## Specifications
 
 | ID | Item | Value | Tag |

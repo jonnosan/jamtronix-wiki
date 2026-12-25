@@ -3,6 +3,23 @@
 Alesis' service manual is titled "SR-18 (LD32)", P/N 8-31-0183-A [reported]; we haven't seen it. The CPU, storage
 and memory map below come from the firmware.
 
+## I/O
+
+| ID | Port | Dir | Connector | Signal | Notes |
+|---|---|---|---|---|---|
+| IO1 | MAIN LEFT | out | 1/4" TS | mono unbalanced | one plug alone gives mono |
+| IO2 | MAIN RIGHT | out | 1/4" TS | mono unbalanced | |
+| IO3 | AUX L/R | out | 1/4" TRS | stereo unbalanced | two channels on one jack |
+| IO4 | PHONES | out | 1/4" TRS | stereo (unbalanced/balanced not stated) | |
+| IO5 | INSTRUMENT | in | 1/4" TS | mono unbalanced | guitar or bass, mixed into the output |
+| IO6 | MIDI IN | in | 5-pin DIN | MIDI | |
+| IO7 | MIDI OUT / THRU | out, thru | 5-pin DIN | MIDI | MIDITHRU setting merges IN into it |
+| IO8 | START/STOP | in | 1/4" TS | footswitch | normally open or closed, sensed at power-up |
+| IO9 | COUNT/A/B/FILL | in | 1/4" TS | footswitch | |
+| IO10 | DC IN | in | DC barrel (12 V) | power | 500 mA, centre negative (panel symbol); or 6 AA cells |
+
+The reference manual's specification page gives a 12 VAC transformer; its setup steps and the quick-start guide give 12 V DC.
+
 ## Specifications
 
 | ID | Item | Value | Tag |

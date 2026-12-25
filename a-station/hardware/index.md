@@ -3,6 +3,18 @@
 No service manual or schematic for the A-Station or K-Station was found (searched 10 Dec 2026). The chips come from
 chip photos published by [polynominal.com](https://www.polynominal.com/novation-a-station/index.html); the addresses from the OS code.
 
+## I/O
+
+| ID | Port | Dir | Connector | Signal | Notes |
+|---|---|---|---|---|---|
+| IO1 | OUTPUTS LEFT, RIGHT | out | 2 × 1/4" jack | analogue audio, mono each, line level; balanced or not: not stated | stereo pair; either alone for mono |
+| IO2 | INPUT | in | 1/4" jack | analogue audio, mono, line level; balanced or not: not stated | sensitivity Lo/Hi, trim −10 to +20 dB |
+| IO3 | Headphones (front) | out | 1/4" TRS | analogue audio, stereo; balanced or not: not stated | same signal as the main outputs |
+| IO4 | MIDI IN | in | 5-pin DIN | MIDI | |
+| IO5 | MIDI OUT | out | 5-pin DIN | MIDI | |
+| IO6 | MIDI THRU | thru | 5-pin DIN | MIDI | |
+| IO7 | Power In 9VDC | in | DC barrel (9 V) | power | 600 mA, Novation PSU-6 |
+
 ## Specifications
 
 | ID | Item | Value | Tag |

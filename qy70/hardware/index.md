@@ -5,6 +5,16 @@ bus/port roles are corroborated by a [reported service-manual parts list](http:/
 the service manual). Chip markings and board positions were read from photos of one opened unit [measured 24 Dec 2026]; nothing on
 it was traced or probed.
 
+## I/O
+
+| ID | Port | Dir | Connector | Signal | Notes |
+|---|---|---|---|---|---|
+| IO1 | LINE OUT/PHONES | out | stereo mini jack | analogue audio, stereo; balanced or not: not stated | the only audio output |
+| IO2 | MIDI IN | in | 5-pin DIN | MIDI | |
+| IO3 | MIDI OUT | out | 5-pin DIN | MIDI | |
+| IO4 | TO HOST | in, out | 8-pin mini-DIN | serial MIDI to a computer | HOST SELECT switch sets the mode |
+| IO5 | DC IN | in | DC barrel, voltage not stated | power | owner's manual: Yamaha PA-3B; disconnects the batteries |
+
 ## Specifications
 
 | ID | Item | Value | Tag |

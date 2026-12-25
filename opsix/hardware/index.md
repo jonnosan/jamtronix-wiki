@@ -2,6 +2,18 @@
 
 No schematic or service manual was available. Everything here comes from Korg's update files and manuals.
 
+## I/O
+
+| ID | Port | Dir | Connector | Signal | Notes |
+|---|---|---|---|---|---|
+| IO1 | OUTPUT L/MONO, R | out | 2 × 1/4" TRS | analogue audio, mono balanced each (impedance-balanced) | stereo pair |
+| IO2 | Headphones | out | 1/4" TRS | analogue audio, stereo; balanced or not: not stated | same signal as OUTPUT L/R |
+| IO3 | DAMPER | in | 1/4" jack | footswitch (damper pedal) | no half-damper; polarity auto-sensed |
+| IO4 | MIDI IN | in | 5-pin DIN | MIDI | |
+| IO5 | MIDI OUT | out | 5-pin DIN | MIDI | |
+| IO6 | USB B | in, out | USB-B | USB MIDI and data (network) | no USB audio |
+| IO7 | DC 12V | in | DC barrel (12 V) | power | 5 W; supplied adaptor |
+
 ## Specifications
 
 | ID | Item | Value | Tag |

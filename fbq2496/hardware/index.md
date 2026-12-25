@@ -3,6 +3,19 @@
 No unit was examined. The chips below were read off [a repair video](https://www.youtube.com/watch?v=ZhZ46HVf6Nw) by Gel TV that shows the top side of the main board with
 the lid off; the underside is never shown. Part details come from the chip makers' documents.
 
+## I/O
+
+| ID | Port | Dir | Connector | Signal | Notes |
+|---|---|---|---|---|---|
+| IO1 | INPUT L, R (XLR) | in | 2 × XLR | mono balanced each | About 20 kΩ, max +20 dBu |
+| IO2 | INPUT L, R (jack) | in | 2 × 1/4" TRS | mono balanced each | |
+| IO3 | OUTPUT L, R (XLR) | out | 2 × XLR | mono balanced each | About 200 Ω, max +20 dBu |
+| IO4 | OUTPUT L, R (jack) | out | 2 × 1/4" TRS | mono balanced each | |
+| IO5 | MIDI IN | in | 5-pin DIN | MIDI | |
+| IO6 | MIDI OUT | out | 5-pin DIN | MIDI | |
+| IO7 | MIDI THRU | thru | 5-pin DIN | MIDI | |
+| IO8 | Mains | in | IEC | mains power | 100–240 V |
+
 ## Specifications
 
 | ID | Item | Value | Tag |

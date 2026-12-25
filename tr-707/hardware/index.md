@@ -5,6 +5,35 @@ here is the one in [MAME's TR-707 driver](https://github.com/mamedev/mame/blob/m
 written from the same notes, and every block of it is used by the code as described at the addresses given.
 Addresses are for MAME's dump (see [README.md](https://wiki.jamtronix.com/tr-707/index.md)). The TR-727 uses the same board.
 
+## I/O
+
+| ID | Port | Dir | Connector | Signal | Notes |
+|---|---|---|---|---|---|
+| IO1 | MASTER OUT L | out | jack (size not stated) | mono unbalanced | drawn taking a two-contact plug |
+| IO2 | MASTER OUT R (MONO) | out | jack (size not stated) | mono unbalanced | carries the whole mix when used alone |
+| IO3 | MULTI OUT BD | out | jack (size not stated) | mono (balance not stated) | |
+| IO4 | MULTI OUT SD | out | jack (size not stated) | mono (balance not stated) | |
+| IO5 | MULTI OUT LT | out | jack (size not stated) | mono (balance not stated) | |
+| IO6 | MULTI OUT MT | out | jack (size not stated) | mono (balance not stated) | |
+| IO7 | MULTI OUT HT | out | jack (size not stated) | mono (balance not stated) | |
+| IO8 | MULTI OUT RIM/COW | out | jack (size not stated) | mono (balance not stated) | |
+| IO9 | MULTI OUT HCP/TAMB | out | jack (size not stated) | mono (balance not stated) | |
+| IO10 | MULTI OUT HH | out | jack (size not stated) | mono (balance not stated) | |
+| IO11 | MULTI OUT CRASH | out | jack (size not stated) | mono (balance not stated) | |
+| IO12 | MULTI OUT RIDE | out | jack (size not stated) | mono (balance not stated) | |
+| IO13 | PHONES | out | jack (size not stated) | headphones (stereo or mono not stated) | |
+| IO14 | START/STOP | in | jack (size not stated) | footswitch (start/stop) | Roland DP-2 |
+| IO15 | RIM TRIG OUT | out | mini jack | trigger, +5 V, 20 ms | follows the rim shot (727: hi agogo) |
+| IO16 | TAPE SAVE/OUT (SYNC OUT) | out | mini jack | tape data and tape sync | |
+| IO17 | TAPE LOAD/IN (SYNC IN) | in | mini jack | tape data and tape sync | |
+| IO18 | SYNC | in, out | 5-pin DIN | DIN sync: run/stop, clock, continue | mode chosen from the panel |
+| IO19 | MIDI IN | in | 5-pin DIN | MIDI | |
+| IO20 | MIDI OUT | out | 5-pin DIN | MIDI | |
+| IO21 | CARTRIDGE | in, out | M-64C slot | RAM memory cartridge | |
+| IO22 | DC IN | in | DC barrel (12 V) | power | supplied adaptor; polarity not stated |
+
+Mini jacks: the three small sockets are drawn smaller than the others, and the service notes list a mini jack; the size in mm is not stated.
+
 ## Specifications
 
 | ID | Item | Value | Tag |

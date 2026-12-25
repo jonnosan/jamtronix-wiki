@@ -3,6 +3,19 @@
 No schematic, service manual or board photograph was available, and no chip has been identified. The specifications
 below are BOSS's; the rest is what follows from them and from owners' reports.
 
+## I/O
+
+| ID | Port | Dir | Connector | Signal | Notes |
+|---|---|---|---|---|---|
+| IO1 | GUITAR (front) | in | 1/4" | mono (balanced/unbalanced not stated) | 1 MΩ, -20 dBm; has priority over INPUT L |
+| IO2 | INPUT L (MONO), R | in | 2 × 1/4" | mono (balanced/unbalanced not stated) each | 20 kΩ, -20 or +4 dBm |
+| IO3 | OUTPUT L (MONO), R | out | 2 × 1/4" | mono (balanced/unbalanced not stated) each | 1 kΩ, -20 or +4 dBm |
+| IO4 | DIGITAL OUTPUT | out | coaxial (connector type not stated) | digital stereo (S/PDIF) | 44.1 kHz |
+| IO5 | MIDI IN | in | 5-pin DIN | MIDI | |
+| IO6 | MIDI OUT | out | 5-pin DIN | MIDI | |
+| IO7 | EXP PEDAL/CTL 1,2 | in | 1/4" | expression pedal or footswitch | |
+| IO8 | AC adaptor | in | not stated | 14 V AC power | BOSS BRC adaptor |
+
 ## Specifications
 
 | ID | Item | Value | Tag |

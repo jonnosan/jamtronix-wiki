@@ -6,6 +6,19 @@ nothing run). The family pattern is the original Proteus's, whose schematics are
 MIDI, buttons and timers, an LCD on the data bus, two program EPROMs) [documented: Proteus 1 schematics], but the
 Orbit's board is a later design.
 
+## I/O
+
+| ID | Port | Dir | Connector | Signal | Notes |
+|---|---|---|---|---|---|
+| IO1 | MAIN L, R | out | 2 × 1/4" jack | analogue audio, mono unbalanced each | +4 dBV max, 1 kΩ; R alone is mono |
+| IO2 | SUB 1 L, R | in, out | 2 × 1/4" TRS | analogue audio, mono unbalanced send (tip) and mono return into Main (ring) each | unplugged, its sounds go to Main |
+| IO3 | SUB 2 L, R | in, out | 2 × 1/4" TRS | analogue audio, mono unbalanced send (tip) and mono return into Main (ring) each | as SUB 1 |
+| IO4 | PHONES (front) | out | 1/4" TRS | analogue audio, stereo, Main bus only; balanced or not: not stated | |
+| IO5 | MIDI IN | in | 5-pin DIN | MIDI | |
+| IO6 | MIDI OUT | out | 5-pin DIN | MIDI | |
+| IO7 | MIDI THRU | thru | 5-pin DIN | MIDI | |
+| IO8 | Power | in | mains inlet, type not stated | mains, 100–250 V 50/60 Hz | 25 W |
+
 ## Specifications
 
 | ID | Item | Value | Tag |

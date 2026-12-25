@@ -7,6 +7,18 @@ the battery LED are not modelled. "emulated (MAME 0.289)" is explained in the [R
 external address bus**: the SRAM and the panel both hang off the nine ports, so the "address" of everything is a set of port
 lines.
 
+## I/O
+
+| ID | Port | Dir | Connector | Signal | Notes |
+|---|---|---|---|---|---|
+| IO1 | OUTPUT | out | jack, size not stated | analogue audio, mono; balanced or not: not stated | 10 kΩ; to an amplifier |
+| IO2 | HEADPHONE | out | jack, size not stated | analogue audio, stereo; balanced or not: not stated | 8–30 Ω in the service notes; 80–300 Ω in the owner's manual |
+| IO3 | MIX IN | in | jack, size not stated | analogue audio, mono or stereo not stated; balanced or not: not stated | 100 kΩ, unity gain |
+| IO4 | SYNC | in | 5-pin DIN | clock, run/stop and tap | DIN sync, not MIDI |
+| IO5 | CV OUT | out | jack, size not stated | CV (pitch), 1 V/oct | +1 to +5 V |
+| IO6 | GATE OUT | out | jack, size not stated | gate | 0 V off, +12 V on |
+| IO7 | AC adaptor | in | DC barrel (9 V) | power | BOSS ACA series |
+
 ## Specifications
 
 | ID | Item | Value | Tag |

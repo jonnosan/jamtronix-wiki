@@ -3,6 +3,18 @@
 From one unit opened on 20 Dec 2026, with the owner's manual for the specifications. No schematic or service manual
 was read: a service manual exists (listed in [sources.md](https://wiki.jamtronix.com/su200/sources/index.md)), but we could only see its preview.
 
+## I/O
+
+| ID | Port | Dir | Connector | Signal | Notes |
+|---|---|---|---|---|---|
+| IO1 | STEREO OUTPUT L, R | out | 2 × 1/4" jack | analogue audio, mono each, line level; balanced or not: not stated | stereo pair |
+| IO2 | LINE INPUT L, R | in | 2 × 1/4" jack | analogue audio, mono each, line level; balanced or not: not stated | L alone for a mono source |
+| IO3 | MIC INPUT | in | 1/4" jack | analogue audio, mono, microphone; balanced or not: not stated | a plug here disables LINE INPUT |
+| IO4 | PHONES | out | stereo mini jack | analogue audio, stereo; balanced or not: not stated | |
+| IO5 | MIDI IN | in | not stated | MIDI | |
+| IO6 | 3.3V CARD | in, out | SmartMedia slot | memory card | 3.3 V cards only |
+| IO7 | DC IN | in | DC barrel, voltage not stated | power | Yamaha PA-3B |
+
 ## Specifications
 
 | ID | Item | Value | Tag |

@@ -27,17 +27,88 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 .grid>main:only-child{grid-column:1/-1}
 .copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Roland TB-303: Hardware", "url": "https://wiki.jamtronix.com/tb-303/hardware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-17", "description": "Roland TB-303: specifications, chips, memory map"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Roland TB-303: Hardware"><meta property="og:url" content="https://wiki.jamtronix.com/tb-303/hardware/"><meta property="og:description" content="Roland TB-303: specifications, chips, memory map"><meta property="og:image" content="https://wiki.jamtronix.com/og/tb-303.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Roland TB-303: Hardware", "url": "https://wiki.jamtronix.com/tb-303/hardware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-26", "description": "Roland TB-303: specifications, chips, memory map"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Roland TB-303: Hardware"><meta property="og:url" content="https://wiki.jamtronix.com/tb-303/hardware/"><meta property="og:description" content="Roland TB-303: specifications, chips, memory map"><meta property="og:image" content="https://wiki.jamtronix.com/og/tb-303.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
 <header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#specifications">Specifications</a></li><li><a href="#chips">Chips</a></li><li><a href="#memory-map">Memory map</a></li><ul><li><a href="#ports">Ports</a></li><li><a href="#panel-and-matrix">Panel and matrix</a></li><li><a href="#cpu-internal-ram">CPU internal RAM</a></li><li><a href="#interrupt">Interrupt</a></li></ul><li><a href="#sources">Sources</a></li><li><a href="#pages">TB-303 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/roland/">Roland</a> › <a href="/tb-303/">TB-303</a> › Hardware · last changed 17 Dec 2026 (f6210d7) · <a id="report" data-title="TB-303 Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tb-303/hardware.md">GitHub</a> · <a href="/tb-303/hardware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Roland TB-303: Hardware. jamtronix wiki, https://wiki.jamtronix.com/tb-303/hardware/ (last changed 17 Dec 2026, f6210d7). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/tb-303/" >Overview</a><a href="/tb-303/midi-documented/" >Documented MIDI</a><a href="/tb-303/midi-undocumented/" >Undocumented MIDI</a><a href="/tb-303/hardware/" class="on">Hardware</a><a href="/tb-303/boot-and-firmware/" >Boot and firmware</a><a href="/tb-303/file-formats/" >File formats</a><a href="/tb-303/menu-map/" >Menu map</a><a href="/tb-303/sources/" >Sources</a><a href="/tb-303/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="roland-tb-303-hardware">Roland TB-303: hardware</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#io">I/O</a></li><li><a href="#specifications">Specifications</a></li><li><a href="#chips">Chips</a></li><li><a href="#memory-map">Memory map</a></li><ul><li><a href="#ports">Ports</a></li><li><a href="#panel-and-matrix">Panel and matrix</a></li><li><a href="#cpu-internal-ram">CPU internal RAM</a></li><li><a href="#interrupt">Interrupt</a></li></ul><li><a href="#sources">Sources</a></li><li><a href="#pages">TB-303 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/roland/">Roland</a> › <a href="/tb-303/">TB-303</a> › Hardware · last changed 26 Dec 2026 (03c12c6) · <a id="report" data-title="TB-303 Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tb-303/hardware.md">GitHub</a> · <a href="/tb-303/hardware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Roland TB-303: Hardware. jamtronix wiki, https://wiki.jamtronix.com/tb-303/hardware/ (last changed 26 Dec 2026, 03c12c6). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/tb-303/" >Overview</a><a href="/tb-303/midi-documented/" >Documented MIDI</a><a href="/tb-303/midi-undocumented/" >Undocumented MIDI</a><a href="/tb-303/hardware/" class="on">Hardware</a><a href="/tb-303/boot-and-firmware/" >Boot and firmware</a><a href="/tb-303/file-formats/" >File formats</a><a href="/tb-303/menu-map/" >Menu map</a><a href="/tb-303/sources/" >Sources</a><a href="/tb-303/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="roland-tb-303-hardware">Roland TB-303: hardware</h1>
 <p>The hardware model is taken from the TB-303 Service Notes and from MAME 0.289's TB-303 driver (<a href="https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tb303.cpp"><code>roland_tb303.cpp</code></a>), and checked
 against the ROM where noted (<a href="/tb-303/sources/">Sources</a>). The driver models the CPU, the key and LED matrix, the RAM decode and
 the interrupt; in 0.289 pattern memory never reads back, and the tempo clock, the pitch latch, the gate, four panel LEDs and
 the battery LED are not modelled. "emulated (MAME 0.289)" is explained in the <a href="/tb-303/">README</a>. The CPU has <strong>no
 external address bus</strong>: the SRAM and the panel both hang off the nine ports, so the "address" of everything is a set of port
 lines.</p>
+<h2 id="io">I/O</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Port</th>
+<th>Dir</th>
+<th>Connector</th>
+<th>Signal</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="IO1" href="#IO1">IO1</a></td>
+<td>OUTPUT</td>
+<td>out</td>
+<td>jack, size not stated</td>
+<td>analogue audio, mono; balanced or not: not stated</td>
+<td>10 kΩ; to an amplifier</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO2" href="#IO2">IO2</a></td>
+<td>HEADPHONE</td>
+<td>out</td>
+<td>jack, size not stated</td>
+<td>analogue audio, stereo; balanced or not: not stated</td>
+<td>8–30 Ω in the service notes; 80–300 Ω in the owner's manual</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO3" href="#IO3">IO3</a></td>
+<td>MIX IN</td>
+<td>in</td>
+<td>jack, size not stated</td>
+<td>analogue audio, mono or stereo not stated; balanced or not: not stated</td>
+<td>100 kΩ, unity gain</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO4" href="#IO4">IO4</a></td>
+<td>SYNC</td>
+<td>in</td>
+<td>5-pin DIN</td>
+<td>clock, run/stop and tap</td>
+<td>DIN sync, not MIDI</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO5" href="#IO5">IO5</a></td>
+<td>CV OUT</td>
+<td>out</td>
+<td>jack, size not stated</td>
+<td>CV (pitch), 1 V/oct</td>
+<td>+1 to +5 V</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO6" href="#IO6">IO6</a></td>
+<td>GATE OUT</td>
+<td>out</td>
+<td>jack, size not stated</td>
+<td>gate</td>
+<td>0 V off, +12 V on</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO7" href="#IO7">IO7</a></td>
+<td>AC adaptor</td>
+<td>in</td>
+<td>DC barrel (9 V)</td>
+<td>power</td>
+<td>BOSS ACA series</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="specifications">Specifications</h2>
 <div class="tw"><table>
 <thead>
@@ -388,8 +459,8 @@ watched in a MAME run (the machine lands in the <code>$04E</code>/<code>$050</co
 <p>MAME's TB-303 driver (the port map, the three uPD444C + 4556, the 4×4 matrix, the interrupt and the ROM hashes), the TB-303
 Service Notes (the schematic's port, SYNC, accent and slide lines, the chip list including IC8/IC2, the R-2R CV D/A, the
 +12 V gate, the 2.2 µs clock and 1.8 ms interrupt, and the SYNC-jack pinout), NEC's µCOM-43 data for the CPU, and
-the owner's manual for the panel. No board was examined. See <a href="/tb-303/sources/">Sources</a>.</p><div data-pagefind-ignore><h2 id="pages">TB-303 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/tb-303/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>23 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/tb-303/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/tb-303/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/tb-303/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/tb-303/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/tb-303/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/tb-303/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/tb-303/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>25 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 26 Dec 2026 from 57bc692</footer>
+the owner's manual for the panel. No board was examined. See <a href="/tb-303/sources/">Sources</a>.</p><div data-pagefind-ignore><h2 id="pages">TB-303 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/tb-303/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>23 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/tb-303/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/tb-303/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>26 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/tb-303/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/tb-303/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/tb-303/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/tb-303/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/tb-303/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>26 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 26 Dec 2026 from 03c12c6</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

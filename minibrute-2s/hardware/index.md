@@ -2,6 +2,44 @@
 
 No schematic or service manual was used; everything here is read from the firmware image.
 
+## I/O
+
+| ID | Port | Dir | Connector | Signal | Notes |
+|---|---|---|---|---|---|
+| IO1 | Master (audio out) | out | 1/4" TS | analogue audio, mono unbalanced, line level | 470 Ω |
+| IO2 | Headphones | out | 1/4" TRS | analogue audio, mono (headphones) | 2 Ω |
+| IO3 | MIDI IN | in | 5-pin DIN | MIDI and MIDI clock | |
+| IO4 | MIDI OUT | out | 5-pin DIN | MIDI and MIDI clock | |
+| IO5 | USB | in, out | USB-B | USB MIDI | no USB audio |
+| IO6 | Power DC input | in | DC barrel (12 V) | power | 2 A, centre positive; 2.1 mm inside, 5.5 mm outside |
+| IO7 | VCO 1: Pitch, FM, Ultrasaw, PWM, Metal Mod, Sync, Lin FM | in | 7 × 3.5 mm TS | CV (±5 V) and modulation signals | Pitch is 1 V/oct |
+| IO8 | VCO 1: Metal In | in | 3.5 mm TS | analogue audio into the wavefolder, mono unbalanced | AC-coupled |
+| IO9 | VCO 1: Sawtooth, Square, Triangle, Noise | out | 4 × 3.5 mm TS | analogue audio, mono unbalanced each | |
+| IO10 | VCO 2: Pitch 2 | in | 3.5 mm TS | CV (pitch) | |
+| IO11 | VCO 2: VCO 2 Out | out | 3.5 mm TS | analogue audio, mono unbalanced | |
+| IO12 | EXT IN: Master, Ext | in | 2 × 3.5 mm TS | analogue audio, mono unbalanced each | Master goes to the outputs; Ext through the filter |
+| IO13 | Filter: FM, RM, Cutoff | in | 3 × 3.5 mm TS | CV (±5 V) | |
+| IO14 | AMP: AM | in | 3.5 mm TS | CV (±5 V) | see the note below |
+| IO15 | Inverter: In | in | 3.5 mm TS | CV (±5 V) | |
+| IO16 | Inverter: Out | out | 3.5 mm TS | CV (±5 V) | |
+| IO17 | ADSR: Trig | in | 3.5 mm TS | gate/trigger (0/5 V) | |
+| IO18 | ADSR: Out | out | 3.5 mm TS | CV (±5 V) | |
+| IO19 | AD: Trig, Attack, Decay | in | 3 × 3.5 mm TS | gate/trigger (0/5 V) (Trig); CV (±5 V) | |
+| IO20 | AD: Out | out | 3.5 mm TS | CV (±5 V) | |
+| IO21 | LFO 1, 2: Out 1, Out 2 | out | 2 × 3.5 mm TS | CV (±5 V) | |
+| IO22 | VCA: In 1, In 2, CV | in | 3 × 3.5 mm TS | audio or CV, mono unbalanced each (In 1, 2); CV | |
+| IO23 | VCA: VCA Out | out | 3.5 mm TS | audio or CV, mono unbalanced | |
+| IO24 | Attenuators: In 1, In 2 | in | 2 × 3.5 mm TS | audio or CV, mono unbalanced each | |
+| IO25 | Attenuators: Out 1, Out 2 | out | 2 × 3.5 mm TS | audio or CV, mono unbalanced each | |
+| IO26 | Sequencer: Clock | in | 3.5 mm TRS | analogue clock (0/5 V) | |
+| IO27 | Sequencer: Reset | in | 3.5 mm TS | gate/trigger (0/5 V) | |
+| IO28 | Sequencer: Sync | out | 3.5 mm TRS | analogue clock (0/5 V) | a TRS lead also carries start to another Arturia unit |
+| IO29 | Sequencer: Run | out | 3.5 mm TS | gate/trigger (0/5 V) | |
+| IO30 | MIDI: KBD, Gate, Velo/Mod 1, Press/Mod 2 | out | 4 × 3.5 mm TS | CV (pitch, velocity, pressure) and gate | |
+
+The patch bay has 48 points; the rows above name 46, those the manual's chapter 7 names. It also speaks of
+three jacks in the AMP section and of an `Amp` input there, without listing them all.
+
 ## Specifications
 
 | ID | Item | Value | Tag |

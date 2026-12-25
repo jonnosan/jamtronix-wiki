@@ -4,6 +4,27 @@ The E6400 Classic's main board is **AP524** (schematic drawing **SK524 "680x", r
 the E4XT and E-Synth Rack [documented: E-mu parts list and schematic]. Addresses come from the EOS 4.62 code: the
 address decoding is inside programmed PLDs, so the schematic names each chip select but not its address.
 
+## I/O
+
+| ID | Port | Dir | Connector | Signal | Notes |
+|---|---|---|---|---|---|
+| IO1 | Main L, R | out | 2 × 1/4" TRS | analogue audio, mono balanced each | tip +, ring −; about 1.15 kΩ per leg |
+| IO2 | Sub 1, 2, 3 L, R | out | 6 × 1/4" TRS | analogue audio, mono balanced each | a plug takes that bus off Main and out of the effects |
+| IO3 | Headphones | out | jack, size not stated | analogue audio, stereo, from Main L/R only; balanced or not: not stated | |
+| IO4 | Sample L, R | in | 2 × 1/4" TRS | analogue audio, mono balanced each | |
+| IO5 | MIDI IN | in | 5-pin DIN | MIDI | |
+| IO6 | MIDI OUT | out | 5-pin DIN | MIDI | |
+| IO7 | MIDI THRU | thru | 5-pin DIN | MIDI | hardware copy of IN |
+| IO8 | SCSI | in, out | Centronics 50 | SCSI | |
+| IO9 | Floppy drive | in, out | 3.5" HD slot | floppy disk | |
+| IO10 | Power | in | IEC | mains, 100–250 V | |
+| IO11 | AES/EBU in, out | in, out | XLR | digital audio (AES/EBU) | option: breakaway board |
+| IO12 | ASCII keyboard | in | not stated | PC (AT) keyboard | option: breakaway board |
+| IO13 | Option ports 1–3 | — | not stated | MIDI B (32 channels), 8 more outputs or ADAT | option cards |
+
+IO11–IO13 are absent on a unit without the breakaway board or option cards. Balancing of the outputs is from
+the schematic; of the sample inputs, from the rear panel's legend.
+
 ## Specifications
 
 | ID | Item | Value | Tag |

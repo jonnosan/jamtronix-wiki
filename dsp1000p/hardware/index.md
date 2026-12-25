@@ -3,6 +3,19 @@
 From the code (the REV 1.0a program EPROM) and the board. There is no schematic; chip roles come from how the
 firmware drives them.
 
+## I/O
+
+| ID | Port | Dir | Connector | Signal | Notes |
+|---|---|---|---|---|---|
+| IO1 | Inputs L, R (XLR) | in | 2 × XLR | mono balanced each | 60 kΩ, max +16 dBu; unbalanced use allowed |
+| IO2 | Inputs L, R (jack) | in | 2 × 1/4" TRS | mono balanced each | Wired parallel with the XLRs |
+| IO3 | Outputs L, R (XLR) | out | 2 × XLR | mono balanced each | 60 Ω, max +16 dBu |
+| IO4 | Outputs L, R (jack) | out | 2 × 1/4" TRS | mono balanced each | Wired parallel with the XLRs |
+| IO5 | MIDI IN | in | 5-pin DIN | MIDI | |
+| IO6 | MIDI OUT | out | 5-pin DIN | MIDI | |
+| IO7 | MIDI THRU | thru | 5-pin DIN | MIDI | |
+| IO8 | Mains | in | IEC | mains power | Fuse holder selects voltage |
+
 ## Specifications
 
 | ID | Item | Value | Tag |

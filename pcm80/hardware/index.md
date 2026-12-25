@@ -3,6 +3,23 @@
 The architecture and the memory map are from the PCM 80 **service manual** (Lexicon part number 070-10348); the
 host ROM contents are read from the image. The PCM 80 is a multi-processor design on a host board and a DSP board.
 
+## I/O
+
+| ID | Port | Dir | Connector | Signal | Notes |
+|---|---|---|---|---|---|
+| IO1 | Analog inputs L, R | in | 2 × XLR / 1/4" TRS combo | mono balanced each | 100 kΩ balanced, 50 kΩ unbalanced |
+| IO2 | Analog outputs L, R (XLR) | out | 2 × XLR | mono balanced each | 125 Ω per side, max +18 dBu |
+| IO3 | Analog outputs L, R (jack) | out | 2 × 1/4" TRS | mono balanced each | |
+| IO4 | Digital in | in | RCA | digital stereo (S/PDIF) | 44.1 / 48 kHz |
+| IO5 | Digital out | out | RCA | digital stereo (S/PDIF) | |
+| IO6 | MIDI IN | in | 5-pin DIN | MIDI | |
+| IO7 | MIDI OUT | out | 5-pin DIN | MIDI | |
+| IO8 | MIDI THRU | thru | 5-pin DIN | MIDI | |
+| IO9 | FOOTSWITCH | in | 1/4" TRS | footswitch (two momentary) | |
+| IO10 | FOOT CONTROLLER | in | 1/4" TRS | expression pedal | 100 Ω–10 kΩ |
+| IO11 | Memory card slot | in, out | PCMCIA (68-pin, Type I) | SRAM memory card | Front panel, up to 1 MB |
+| IO12 | Mains | in | IEC | mains power | 100–240 V |
+
 ## Specifications
 
 | ID | Item | Value | Tag |

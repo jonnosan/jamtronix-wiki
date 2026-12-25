@@ -3,6 +3,21 @@
 No teardown, board photo or service manual for any Model-series unit was found (searched 14 Dec 2026). What is
 known comes from the manual, the USB descriptors and the firmware image (disassembled).
 
+## I/O
+
+| ID | Port | Dir | Connector | Signal | Notes |
+|---|---|---|---|---|---|
+| IO1 | ANALOG INPUTS 1–8, 9–16, 17–24 | in | 3 × DB-25 | analogue audio, mono balanced, each of 8 channels per connector | TASCAM (AES59-2012) pinout |
+| IO2 | ANALOG OUTPUTS 1–8, 9–16, 17–24 | out | 3 × DB-25 | analogue audio, mono balanced, each of 8 channels per connector | same pinout |
+| IO3 | PHONES/LOCAL MONITOR | out | 1/4" jack (6.3 mm) | headphones, stereo |  |
+| IO4 | CLICK OUT | out | 1/4" TRS | metronome click, mono balanced | tip hot, ring cold |
+| IO5 | FOOTSWITCH | in | 1/4" TRS | two momentary footswitches (tip FS1, ring FS2) |  |
+| IO6 | MIDI IN | in | 5-pin DIN | MIDI | passed to the computer |
+| IO7 | MIDI OUT | out | 5-pin DIN | MIDI: clock/SPP, timecode, computer's MIDI |  |
+| IO8 | USB | in / out | USB-B | USB 2.0: audio 24 × 24, MIDI, card access |  |
+| IO9 | SD card | — | SD card slot | recording storage (SD/SDHC/SDXC) |  |
+| IO10 | AC IN | in | 3-pin mains inlet | mains, 100–240 V | inlet type not stated |
+
 ## Specifications
 
 | ID | Item | Value | Tag |

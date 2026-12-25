@@ -4,6 +4,40 @@ The CPU, memory map and peripheral addresses are read from the two firmware imag
 The part number, the unpopulated MIDI OUT and the sync input circuit are from the volca bass service manual; no
 beats service manual was found.
 
+## I/O
+
+### volca bass
+
+| ID | Port | Dir | Connector | Signal | Notes |
+|---|---|---|---|---|---|
+| IO1 | Headphone | out | 3.5 mm TRS | analogue audio, stereo; balanced or not: not stated | the only audio output; mutes the speaker |
+| IO2 | MIDI IN | in | not stated | MIDI | |
+| IO3 | SYNC IN | in | 3.5 mm TS | analogue clock pulse | 20 V max |
+| IO4 | SYNC OUT | out | 3.5 mm TS | analogue clock pulse | 5 V, 15 ms |
+| IO5 | DC 9V | in | DC barrel (9 V) | power | optional adaptor |
+
+### volca beats
+
+| ID | Port | Dir | Connector | Signal | Notes |
+|---|---|---|---|---|---|
+| IO6 | Headphone | out | 3.5 mm TRS | analogue audio, stereo; balanced or not: not stated | the only audio output; mutes the speaker |
+| IO7 | MIDI IN | in | not stated | MIDI | |
+| IO8 | SYNC IN | in | 3.5 mm TS | analogue clock pulse | 20 V max |
+| IO9 | SYNC OUT | out | 3.5 mm TS | analogue clock pulse | 5 V, 15 ms |
+| IO10 | DC 9V | in | DC barrel (9 V) | power | optional adaptor |
+
+### volca fm
+
+| ID | Port | Dir | Connector | Signal | Notes |
+|---|---|---|---|---|---|
+| IO11 | Headphone | out | 3.5 mm TRS | analogue audio, stereo; balanced or not: not stated | the only audio output; mutes the speaker |
+| IO12 | MIDI IN | in | not stated | MIDI | |
+| IO13 | SYNC IN | in | 3.5 mm TS | analogue clock pulse | 20 V max |
+| IO14 | SYNC OUT | out | 3.5 mm TS | analogue clock pulse | 5 V, 15 ms |
+| IO15 | DC 9V | in | DC barrel (9 V) | power | optional adaptor |
+
+The volca fm has its own page, [volca-fm.md](https://wiki.jamtronix.com/volca/volca-fm/index.md). All three also run on six AA cells.
+
 ## Specifications
 
 | ID | Item | Value | Tag |

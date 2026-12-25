@@ -3,6 +3,33 @@
 OM / SN page references are to the owner's manual and the service notes; NEC's 1982 data book is cited for the
 CPU ([sources.md](https://wiki.jamtronix.com/tr-808/sources/index.md)). "inferred (emulator run)" is explained in the [README](https://wiki.jamtronix.com/tr-808/index.md).
 
+## I/O
+
+| ID | Port | Dir | Connector | Signal | Notes |
+|---|---|---|---|---|---|
+| IO1 | MASTER OUT HI | out | 1/4" TS | mono unbalanced | 6 V p-p, 1 kΩ |
+| IO2 | MASTER OUT LO | out | 1/4" TS | mono unbalanced | 0.6 V p-p, 3 kΩ |
+| IO3 | MULTI OUT BD | out | 1/4" TS | mono unbalanced | |
+| IO4 | MULTI OUT SD | out | 1/4" TS | mono unbalanced | |
+| IO5 | MULTI OUT LT/LC | out | 1/4" TS | mono unbalanced | |
+| IO6 | MULTI OUT MT/MC | out | 1/4" TS | mono unbalanced | |
+| IO7 | MULTI OUT HT/HC | out | 1/4" TS | mono unbalanced | |
+| IO8 | MULTI OUT RS/CL | out | 1/4" TS | mono unbalanced | |
+| IO9 | MULTI OUT CP/MA | out | 1/4" TS | mono unbalanced | |
+| IO10 | MULTI OUT CB | out | 1/4" TS | mono unbalanced | |
+| IO11 | MULTI OUT CY | out | 1/4" TS | mono unbalanced | |
+| IO12 | MULTI OUT OH | out | 1/4" TS | mono unbalanced | |
+| IO13 | MULTI OUT CH | out | 1/4" TS | mono unbalanced | |
+| IO14 | TRIGGER OUT CB | out | jack (size not stated) | trigger, +15 V, 20 ms | |
+| IO15 | TRIGGER OUT CP (MA) | out | jack (size not stated) | trigger, +15 V, 20 ms | |
+| IO16 | TRIGGER OUT AC | out | jack (size not stated) | trigger, +15 V, 20 ms | follows accent |
+| IO17 | PEDAL SW START/STOP | in | 1/4" jack | footswitch (start/stop) | Roland DP-2 |
+| IO18 | PEDAL SW INTRO/FILL IN | in | 1/4" jack | footswitch (intro/fill, tap) | Roland DP-2 |
+| IO19 | SYNC | in, out | 5-pin DIN | DIN sync: start/stop, clock, reset, fill | direction set by the INPUT/OUTPUT switch |
+| IO20 | AC power | in | mains lead (inlet type not stated) | power | 8 W |
+
+Plugging a MULTI OUT removes that voice from MASTER OUT. No headphone jack is listed.
+
 ## Specifications
 
 | ID | Item | Value | Tag |

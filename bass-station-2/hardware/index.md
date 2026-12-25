@@ -4,6 +4,19 @@ No service manual or schematic for the Bass Station II was found, and the MCU pa
 (the published teardown photos are too low-resolution to read the markings). The facts below are from the firmware
 image unless tagged otherwise.
 
+## I/O
+
+| ID | Port | Dir | Connector | Signal | Notes |
+|---|---|---|---|---|---|
+| IO1 | LINE OUTPUT (MONO) | out | 1/4" jack | analogue audio, mono unbalanced | |
+| IO2 | HEADPHONES | out | 1/4" TRS | analogue audio, stereo jack carrying the mono synth; balanced or not: not stated | level follows VOLUME |
+| IO3 | EXT IN | in | 1/4" jack | analogue audio, mono unbalanced (mic, instrument, line) | gain −10 to +60 dB |
+| IO4 | SUSTAIN | in | 1/4" TS | footswitch (sustain pedal) | N/O or N/C, sensed at boot |
+| IO5 | MIDI IN | in | 5-pin DIN | MIDI | |
+| IO6 | MIDI OUT | out | 5-pin DIN | MIDI | |
+| IO7 | USB | in, out | USB-B | USB MIDI and power | USB 1.1; no USB audio |
+| IO8 | POWER IN | in | DC barrel (9 V) | power | 500 mA, centre positive; the guide's box list says a 12 V PSU |
+
 ## Specifications
 
 | ID | Item | Value | Tag |

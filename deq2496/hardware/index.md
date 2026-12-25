@@ -2,6 +2,24 @@
 
 V2 hardware unless said otherwise. Addresses are runtime addresses in firmware 2.5.
 
+## I/O
+
+| ID | Port | Dir | Connector | Signal | Notes |
+|---|---|---|---|---|---|
+| IO1 | MAIN IN L, R | in | 2 × XLR | mono balanced each | 22 kΩ, max +12 or +22 dBu |
+| IO2 | MAIN OUT L, R | out | 2 × XLR | mono balanced each | 100 Ω, max +12 or +22 dBu |
+| IO3 | AUX OUT L, R | out | 2 × 1/4" TRS | mono balanced each | 100 Ω, max +12 dBu |
+| IO4 | RTA/MIC IN | in | XLR | mono balanced | 2 kΩ, switchable +15 V phantom |
+| IO5 | DIGITAL IN 1 | in | XLR | digital stereo (AES/EBU or S/PDIF) | 110 Ω |
+| IO6 | DIGITAL OUT 1 | out | XLR | digital stereo (AES/EBU or S/PDIF) | 110 Ω |
+| IO7 | DIGITAL IN 2 | in | TOSLINK | digital stereo (AES/EBU or S/PDIF) | |
+| IO8 | DIGITAL OUT 2 | out | TOSLINK | digital stereo (AES/EBU or S/PDIF) | |
+| IO9 | WORDCLOCK IN | in | BNC | clock | 44.1–96 kHz |
+| IO10 | MIDI IN | in | 5-pin DIN | MIDI | |
+| IO11 | MIDI OUT | out | 5-pin DIN | MIDI | |
+| IO12 | MIDI THRU | thru | 5-pin DIN | MIDI | |
+| IO13 | Mains | in | IEC | mains power | 85–250 V |
+
 ## Specifications
 
 | ID | Item | Value | Tag |

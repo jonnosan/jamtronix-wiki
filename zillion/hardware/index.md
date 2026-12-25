@@ -1,5 +1,16 @@
 # Future Retro Zillion: hardware
 
+## I/O
+
+| ID | Port | Dir | Connector | Signal | Notes |
+|---|---|---|---|---|---|
+| IO1 | MIDI IN | in | DIN | MIDI | clock and notes |
+| IO2 | MIDI THRU | thru | DIN | MIDI | |
+| IO3 | MIDI OUT | out | DIN | MIDI | notes, optionally clock |
+| IO4 | 9 V DC | in | DC barrel (9 V) | power | centre positive, 45 mA; never an AC adaptor |
+
+No USB, CV, gate or audio sockets.
+
 ## Specifications
 
 | ID | Item | Value | Tag |

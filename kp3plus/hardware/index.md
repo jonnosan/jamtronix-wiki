@@ -1,5 +1,19 @@
 # KP3+: hardware
 
+## I/O
+
+| ID | Port | Dir | Connector | Signal | Notes |
+|---|---|---|---|---|---|
+| IO1 | LINE IN | in | 2 × RCA | stereo pair, mono each (balanced/unbalanced not stated) | |
+| IO2 | LINE OUT | out | 2 × RCA | stereo pair, mono each (balanced/unbalanced not stated) | |
+| IO3 | MIC | in | 1/4" | mono unbalanced | 6.3 mm, with MIC TRIM |
+| IO4 | PHONES | out | 1/4" TRS | stereo (balanced/unbalanced not stated) | 6.3 mm |
+| IO5 | MIDI IN | in | 5-pin DIN | MIDI | |
+| IO6 | MIDI OUT | out | 5-pin DIN | MIDI | |
+| IO7 | USB | in, out | USB-B | USB MIDI and SD card access | No USB audio |
+| IO8 | SD card slot | in, out | SD | SD card | |
+| IO9 | Power | in | DC barrel (9 V) | DC power | Supplied AC adapter |
+
 ## Specifications
 
 | ID | Item | Value | Tag |

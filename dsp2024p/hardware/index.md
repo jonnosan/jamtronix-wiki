@@ -4,6 +4,19 @@ From the firmware (the version 1.01 program EPROM) and the board photos in the d
 roles come from how the firmware drives them and from the photos. The DSP2024P shares its design with the
 [DSP1000P](https://wiki.jamtronix.com/dsp1000p/hardware/index.md); differences are noted.
 
+## I/O
+
+| ID | Port | Dir | Connector | Signal | Notes |
+|---|---|---|---|---|---|
+| IO1 | Audio inputs | in | not stated | analogue audio; mono/stereo and balanced/unbalanced not stated | |
+| IO2 | Audio outputs | out | not stated | analogue audio; mono/stereo and balanced/unbalanced not stated | |
+| IO3 | MIDI IN | in | 5-pin DIN | MIDI | |
+| IO4 | MIDI OUT | out | 5-pin DIN | MIDI | |
+| IO5 | MIDI THRU | thru | 5-pin DIN | MIDI | |
+| IO6 | Power | in | not stated | power | |
+
+Any other sockets: not stated in the documents used here.
+
 ## Specifications
 
 | ID | Item | Value | Tag |

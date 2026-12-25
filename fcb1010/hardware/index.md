@@ -4,6 +4,16 @@ No unit was opened for this write-up and no schematic was found. The board facts
 [jspyve/FCB1010-lib](https://github.com/jspyve/FCB1010-lib), a from-scratch firmware whose author ran it on a real
 FCB1010, and from Behringer's manual.
 
+## I/O
+
+| ID | Port | Dir | Connector | Signal | Notes |
+|---|---|---|---|---|---|
+| IO1 | MIDI IN | in | 5-pin DIN | MIDI | can be merged into OUT |
+| IO2 | MIDI OUT | out | 5-pin DIN | MIDI | |
+| IO3 | SWITCH 1 | out | 1/4" jack | relay contact (footswitch output) | |
+| IO4 | SWITCH 2 | out | 1/4" jack | relay contact (footswitch output) | |
+| IO5 | Mains | in | IEC mains inlet | power | 10 W |
+
 ## Specifications
 
 | ID | Item | Value | Tag |

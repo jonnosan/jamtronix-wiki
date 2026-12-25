@@ -27,13 +27,108 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 .grid>main:only-child{grid-column:1/-1}
 .copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "TASCAM Studio Bridge: Hardware", "url": "https://wiki.jamtronix.com/studio-bridge/hardware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-15", "description": "TASCAM Studio Bridge: specifications, chips, memory map"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="TASCAM Studio Bridge: Hardware"><meta property="og:url" content="https://wiki.jamtronix.com/studio-bridge/hardware/"><meta property="og:description" content="TASCAM Studio Bridge: specifications, chips, memory map"><meta property="og:image" content="https://wiki.jamtronix.com/og/studio-bridge.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "TASCAM Studio Bridge: Hardware", "url": "https://wiki.jamtronix.com/studio-bridge/hardware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-26", "description": "TASCAM Studio Bridge: specifications, chips, memory map"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="TASCAM Studio Bridge: Hardware"><meta property="og:url" content="https://wiki.jamtronix.com/studio-bridge/hardware/"><meta property="og:description" content="TASCAM Studio Bridge: specifications, chips, memory map"><meta property="og:image" content="https://wiki.jamtronix.com/og/studio-bridge.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
 <header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#specifications">Specifications</a></li><li><a href="#chips">Chips</a></li><li><a href="#memory-map">Memory map</a></li><li><a href="#sources">Sources</a></li><li><a href="#pages">Studio Bridge pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/tascam/">TASCAM</a> › <a href="/studio-bridge/">Studio Bridge</a> › Hardware · last changed 15 Dec 2026 (7f76d5e) · <a id="report" data-title="Studio Bridge Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/studio-bridge/hardware.md">GitHub</a> · <a href="/studio-bridge/hardware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="TASCAM Studio Bridge: Hardware. jamtronix wiki, https://wiki.jamtronix.com/studio-bridge/hardware/ (last changed 15 Dec 2026, 7f76d5e). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/studio-bridge/" >Overview</a><a href="/studio-bridge/midi-documented/" >Documented MIDI</a><a href="/studio-bridge/midi-undocumented/" >Undocumented MIDI</a><a href="/studio-bridge/hardware/" class="on">Hardware</a><a href="/studio-bridge/boot-and-firmware/" >Boot and firmware</a><a href="/studio-bridge/file-formats/" >File formats</a><a href="/studio-bridge/menu-map/" >Menu map</a><a href="/studio-bridge/sources/" >Sources</a><a href="/studio-bridge/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="studio-bridge-hardware">Studio Bridge: hardware</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#io">I/O</a></li><li><a href="#specifications">Specifications</a></li><li><a href="#chips">Chips</a></li><li><a href="#memory-map">Memory map</a></li><li><a href="#sources">Sources</a></li><li><a href="#pages">Studio Bridge pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/tascam/">TASCAM</a> › <a href="/studio-bridge/">Studio Bridge</a> › Hardware · last changed 26 Dec 2026 (03c12c6) · <a id="report" data-title="Studio Bridge Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/studio-bridge/hardware.md">GitHub</a> · <a href="/studio-bridge/hardware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="TASCAM Studio Bridge: Hardware. jamtronix wiki, https://wiki.jamtronix.com/studio-bridge/hardware/ (last changed 26 Dec 2026, 03c12c6). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/studio-bridge/" >Overview</a><a href="/studio-bridge/midi-documented/" >Documented MIDI</a><a href="/studio-bridge/midi-undocumented/" >Undocumented MIDI</a><a href="/studio-bridge/hardware/" class="on">Hardware</a><a href="/studio-bridge/boot-and-firmware/" >Boot and firmware</a><a href="/studio-bridge/file-formats/" >File formats</a><a href="/studio-bridge/menu-map/" >Menu map</a><a href="/studio-bridge/sources/" >Sources</a><a href="/studio-bridge/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="studio-bridge-hardware">Studio Bridge: hardware</h1>
 <p>No teardown, board photo or service manual for any Model-series unit was found (searched 14 Dec 2026). What is
 known comes from the manual, the USB descriptors and the firmware image (disassembled).</p>
+<h2 id="io">I/O</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Port</th>
+<th>Dir</th>
+<th>Connector</th>
+<th>Signal</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="IO1" href="#IO1">IO1</a></td>
+<td>ANALOG INPUTS 1–8, 9–16, 17–24</td>
+<td>in</td>
+<td>3 × DB-25</td>
+<td>analogue audio, mono balanced, each of 8 channels per connector</td>
+<td>TASCAM (AES59-2012) pinout</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO2" href="#IO2">IO2</a></td>
+<td>ANALOG OUTPUTS 1–8, 9–16, 17–24</td>
+<td>out</td>
+<td>3 × DB-25</td>
+<td>analogue audio, mono balanced, each of 8 channels per connector</td>
+<td>same pinout</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO3" href="#IO3">IO3</a></td>
+<td>PHONES/LOCAL MONITOR</td>
+<td>out</td>
+<td>1/4" jack (6.3 mm)</td>
+<td>headphones, stereo</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="rid" id="IO4" href="#IO4">IO4</a></td>
+<td>CLICK OUT</td>
+<td>out</td>
+<td>1/4" TRS</td>
+<td>metronome click, mono balanced</td>
+<td>tip hot, ring cold</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO5" href="#IO5">IO5</a></td>
+<td>FOOTSWITCH</td>
+<td>in</td>
+<td>1/4" TRS</td>
+<td>two momentary footswitches (tip FS1, ring FS2)</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="rid" id="IO6" href="#IO6">IO6</a></td>
+<td>MIDI IN</td>
+<td>in</td>
+<td>5-pin DIN</td>
+<td>MIDI</td>
+<td>passed to the computer</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO7" href="#IO7">IO7</a></td>
+<td>MIDI OUT</td>
+<td>out</td>
+<td>5-pin DIN</td>
+<td>MIDI: clock/SPP, timecode, computer's MIDI</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="rid" id="IO8" href="#IO8">IO8</a></td>
+<td>USB</td>
+<td>in / out</td>
+<td>USB-B</td>
+<td>USB 2.0: audio 24 × 24, MIDI, card access</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="rid" id="IO9" href="#IO9">IO9</a></td>
+<td>SD card</td>
+<td>—</td>
+<td>SD card slot</td>
+<td>recording storage (SD/SDHC/SDXC)</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="rid" id="IO10" href="#IO10">IO10</a></td>
+<td>AC IN</td>
+<td>in</td>
+<td>3-pin mains inlet</td>
+<td>mains, 100–240 V</td>
+<td>inlet type not stated</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="specifications">Specifications</h2>
 <div class="tw"><table>
 <thead>
@@ -203,8 +298,8 @@ known comes from the manual, the USB descriptors and the firmware image (disasse
 </tr>
 </tbody>
 </table></div>
-<p>Details in <a href="/studio-bridge/sources/">Sources</a>.</p><div data-pagefind-ignore><h2 id="pages">Studio Bridge pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/studio-bridge/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>23 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/studio-bridge/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>15 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/studio-bridge/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>15 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/studio-bridge/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/studio-bridge/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/studio-bridge/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/studio-bridge/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>16 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/studio-bridge/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>25 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 26 Dec 2026 from 57bc692</footer>
+<p>Details in <a href="/studio-bridge/sources/">Sources</a>.</p><div data-pagefind-ignore><h2 id="pages">Studio Bridge pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/studio-bridge/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>23 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/studio-bridge/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>15 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/studio-bridge/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>26 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/studio-bridge/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/studio-bridge/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/studio-bridge/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/studio-bridge/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>16 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/studio-bridge/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>26 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 26 Dec 2026 from 03c12c6</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

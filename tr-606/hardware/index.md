@@ -5,6 +5,18 @@ The CPU identity, clock and SRAMs are **documented** by the [TR-606 Service Note
 port map and the bit uses are **documented** by the service notes' µPD650C functional description and main-board
 schematic, and match how the ROM drives each port. See [sources.md](https://wiki.jamtronix.com/tr-606/sources/index.md).
 
+## I/O
+
+| ID | Port | Dir | Connector | Signal | Notes |
+|---|---|---|---|---|---|
+| IO1 | OUTPUT | out | 1/4" TS | mono unbalanced | summed mix of the voices; 1 kΩ |
+| IO2 | HEADPHONE | out | 1/4" TRS | stereo (unbalanced/balanced not stated) | follows VOLUME and the mix knobs |
+| IO3 | TRIGGER OUT (HT) | out | 3.5 mm mini jack | trigger, 20 ms pulse | +14 V in the specifications, +15 V in the text |
+| IO4 | TRIGGER OUT (LT) | out | 3.5 mm mini jack | trigger, 20 ms pulse | as IO3 |
+| IO5 | SYNC | in, out | 5-pin DIN | DIN sync: run/stop, clock, tap | direction set by the INPUT/OUTPUT switch |
+| IO6 | RUN/STOP | in | 1/4" jack | footswitch (run/stop) | Roland DP-2 |
+| IO7 | DC 9V | in | DC barrel (9 V) | power | polarity not stated; 4 batteries otherwise |
+
 ## Specifications
 
 | ID | Item | Value | Tag |

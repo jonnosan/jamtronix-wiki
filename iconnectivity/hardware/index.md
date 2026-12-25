@@ -3,6 +3,33 @@
 From the owner's manuals only. No processor has been identified: no teardown, service document or regulatory
 internal photo was found.
 
+## I/O
+
+### mio4
+
+| ID | Port | Dir | Connector | Signal | Notes |
+|---|---|---|---|---|---|
+| IO1 | MIDI DIN 1–4 in | in | 4 × 5-pin DIN | MIDI | pair 1 on the front |
+| IO2 | MIDI DIN 1–4 out | out | 4 × 5-pin DIN | MIDI |  |
+| IO3 | USB Device jack 1 | in / out | USB-B | USB MIDI to a computer |  |
+| IO4 | USB Device jack 2 | in / out | USB-B | USB MIDI, bus power, firmware updates |  |
+| IO5 | USB Host | in / out | USB-A | USB MIDI host, class-compliant only |  |
+| IO6 | Network | in / out | Ethernet | network MIDI, 4 sessions |  |
+| IO7 | Power supply | in | DC barrel (9 V, 2 mm plug) | power, 9 V 2 A | optional |
+
+### iConnectMIDI4+
+
+| ID | Port | Dir | Connector | Signal | Notes |
+|---|---|---|---|---|---|
+| IO8 | MIDI DIN 1–4 in | in | 4 × 5-pin DIN | MIDI | 1 front, 2–4 rear |
+| IO9 | MIDI DIN 1–4 out | out | 4 × 5-pin DIN | MIDI |  |
+| IO10 | USB Device jack 1 | in / out | USB-B | USB MIDI and audio passThru to a computer or iOS | charges at 2.1 A |
+| IO11 | USB Device jack 2 | in / out | USB-B | USB MIDI and audio passThru | charges at 1 A |
+| IO12 | USB Device jack 3 | in / out | USB-B | USB MIDI and audio passThru | rear; no charging |
+| IO13 | USB Host | in / out | USB-A | USB MIDI host, class-compliant only | up to 500 mA |
+| IO14 | Network | in / out | Ethernet | network MIDI, 4 sessions | no audio |
+| IO15 | Power supply | in | DC (plug type not stated) | power, 12 V 3 A, centre positive |  |
+
 ## Specifications
 
 | ID | Item | mio4 | iConnectMIDI4+ | Tag |
