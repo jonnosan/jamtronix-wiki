@@ -9,8 +9,8 @@ read from one opened unit and its program ROM.
 
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
-| IO1 | Master Output L, R | out | 2 × jack, size not stated | analogue audio, mono each, line level; balanced or not: not stated | stereo pair |
-| IO2 | Individual Outputs 1–6 | out | 6 × jack, size not stated | analogue audio, mono each; balanced or not: not stated | a drum sent here leaves the mix and phones |
+| IO1 | Master Output L, R | out | 2 × jack, size not stated | analogue audio, mono each, line level; unbalanced: inferred (see below) | stereo pair |
+| IO2 | Individual Outputs 1–6 | out | 6 × jack, size not stated | analogue audio, mono each; unbalanced: inferred (see below) | a drum sent here leaves the mix and phones |
 | IO3 | Headphones (front) | out | 1/4" jack | analogue audio, stereo (the stereo mix); balanced or not: not stated | |
 | IO4 | DIN Sync Out | out | DIN, pin count not stated | clock: 24 ppqn and start/stop | made from incoming MIDI clock |
 | IO5 | MIDI IN | in | 5-pin DIN | MIDI | |
@@ -18,7 +18,8 @@ read from one opened unit and its program ROM.
 | IO7 | MIDI THRU | thru | 5-pin DIN | MIDI | |
 | IO8 | 9V DC INPUT | in | DC barrel (9 V) | power | 500 mA, centre positive, Novation PSU-4 |
 
-Size, level and balancing of the rear audio outputs are not stated in the manual.
+Size, level and balancing of the rear audio outputs are not stated in the manual. **Unbalanced** is inferred from a photo of the
+board: one 47 µF capacitor per jack, straight from an AD1859 converter, and no driver chip between them. Not metered.
 
 ## Block diagrams
 
