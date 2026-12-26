@@ -10,6 +10,7 @@
 | IO4 | Footswitch | in | jack (size not stated) | footswitch | sends a CC |
 | IO5 | Expression | in | jack (size not stated) | expression pedal | not working in KordBot+ firmware |
 | IO6 | SD card | in, out | SD card slot | storage and firmware updates | |
+| IO7 | 9-12V DC | in | DC barrel | power | centre positive and 9 V per [the maker's forum](https://forum.islaelectronics.com/t/kordbot-dc-power-centre-neg-or-pos/3694) (reported); voltage range as printed on the case |
 
 Bluetooth (BLE) MIDI is wireless, with no socket. No audio sockets.
 
@@ -19,7 +20,7 @@ Bluetooth (BLE) MIDI is wireless, with no socket. No audio sockets.
 |---|---|---|---|
 | H1 | Controls | 24 velocity-sensitive keys, 32 mod keys (4 × 8), 12 mem pads, 8 push encoders, F1–F4, SHIFT, ALT, Tick, X, < and >, a touch strip | documented |
 | H2 | Display | an LCD with 32 display themes and a brightness setting | documented |
-| H3 | I/O | USB (power, MIDI, SD mass storage; no power switch), DIN MIDI in and out, Bluetooth MIDI, SD card, footswitch jack, expression jack (unused in KordBot+) | documented |
+| H3 | I/O | USB (power, MIDI, SD mass storage; no power switch), 9-12V DC input, DIN MIDI in and out, Bluetooth MIDI, SD card, footswitch jack, expression jack (unused in KordBot+) | documented |
 | H4 | CPU | **STM32F405ZGT6**: Cortex-M4, 1 MB flash | reported (read off [an owner's board photo](https://eu5.dh-cdn.net/uploads/db8181/original/3X/c/5/c5b6dd3a6f0cf10c7f5d2a395a69c164966b060b.jpeg)); measured 25 Dec 2026 (its DFU name lists that chip's 1 MB sector map) |
 | H5 | Lights | the 32 mod keys, F1 to F4, SHIFT, ALT, Tick and X, and the 12 pads each have one, on or off | code |
 
