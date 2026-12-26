@@ -131,7 +131,12 @@ A 16-bit SDRAM on the DSP's external bus, from word `0x8000`. Each slot has its 
 | DM4 | 3 | `0x90000` | code |
 | DM5 | 4 | `0xD4000` | code |
 
-The delay regions end at word `0x15C000`; the sample banks follow, to `0x7C4000`. [code]
+The delay regions end at word `0x15C000`; the sample banks follow, to `0x7C4000`. Above them:
+
+| ID | Words | What | Tag |
+|---|---|---|---|
+| DM6 | `0x7C4000`–`0x7E7FFF` | the kernel's own echo ring for FX RELEASE (below), 1.536 seconds. It is written every frame under every program | code; measured 27 Dec 2026 |
+| DM7 | `0x7E8000`–`0x7FFFFF` | no use found. 8,192 words written from `0x7E8000` were unchanged after three programs had run for 8 seconds each | inferred; measured 27 Dec 2026 |
 
 **Two ways in.** The delays, the looper, the vinyl brake and the pitch and grain shifters point a register straight at the SDRAM and move one 32-bit
 stereo frame at a time. The reverb has no such pointers and uses **transfer lists** that the kernel runs by DMA once per block. [code]
@@ -155,6 +160,19 @@ byte addresses, and a zero SDRAM address skips it. With the Reverb program 9 wri
 | LW5 | Slice Loop | `0x082E` | the touch: 1 while the pad is touched, 0 when let go | code; measured 26 Dec 2026 |
 | LW6 | Slice Loop | `0x083E` | high word of the slice's offset, set by the pad's height: loop length times floor(Y / (128 / r)), where r is the number of loops in a bar; always 0 for a one-bar loop | code; measured 26 Dec 2026 (half a beat) |
 | LW7 | Slice Loop | `0x1C52` | slot 1's input; it carries the sound while the pad is untouched too, with CONNECTION on SEND | measured 26 Dec 2026 |
+
+## FX RELEASE
+
+The echo you hear after letting go of the pad isn't made by the effect but by the kernel, behind the slots: it records the effects' output into its
+ring all the time, and at the release the H8S mutes the effect and turns the ring's feedback up.
+
+| ID | What | Tag |
+|---|---|---|
+| FR1 | each program has two bytes, on or off and depth 0–127, in H8S RAM from `0xFFBC80` (program number times 2). They come from the settings memory at power-on, and WRITE saves them. In the factory settings (flash `0x2CF32`) it is on for 102 programs and off for 48 | code; the switch measured 27 Dec 2026 |
+| FR2 | **time**: half a beat, `7,200,000 // (BPM × 10) × 2` frames, halved again until it is under 73,727. Measured at 145.3 BPM: 9,911 frames | code; measured 27 Dec 2026 |
+| FR3 | **level of each repeat**: (depth / 127)² of the one before. Depth 50 should give −16.2 dB; measured −16.4 dB | code; measured 27 Dec 2026 |
+| FR4 | DSP words: `0x1D94` the feedback, `0x1D9A` the effect's level into the ring (`0x7FFF` open, 0 shut), `0x1D90` the time | code (the writes); inferred (what the first two do) |
+| FR5 | when it is off, `0x1D94` is 0 and `0x1D9A` stays open, so an echo or reverb fades by itself. With the switch turned from on to off in RAM, an echo written into slot 1 went from being cut to ringing out | code; measured 27 Dec 2026 |
 
 ## Reading and writing DSP memory
 

@@ -118,6 +118,10 @@ code drives them.
 | M5 | `0xFFB000`–`0xFFEFC0` | on-chip RAM, 16 KB, zeroed at reset | code |
 | M6 | `0xFFFDxx`–`0xFFFFxx` | on-chip I/O registers (reached by the `:16`/`:8` absolute modes); the bus controller's wait-control register is at `0xFFFED2` | code |
 
+The **settings memory** is a separate serial chip on Port 3 (`0xFFFF02`: select bit 2, data out bit 3, clock bit 5; data in `0xFFFFB2` bit 4), read by `0x3908` and
+written by `0x3844`. The code can also drive a two-wire chip at address `0xA0` instead; a bit at `0xFFDF86` says which. By word address: `0x000` FX RELEASE per program,
+`0x096` the program memories (`0x15F` words each), `0xB8E` the global settings, `0xFF8` the pad calibration, `0xFFC` auto power-off. [code]
+
 The SD card is reached through none of the parallel bus areas (there is no absolute access to the unused areas),
 so it is most likely on a serial interface — not yet pinned.
 
