@@ -4,6 +4,9 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C12 | 27 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/a-station/hardware/index.md) | DSP program and host link, sample rate, reset, RAM |
+| C11 | 27 Dec 2026 | [midi-documented.md](https://wiki.jamtronix.com/a-station/midi-documented/index.md), [midi-undocumented.md](https://wiki.jamtronix.com/a-station/midi-undocumented/index.md) | LFO speed range, program request 41 |
+| C10 | 27 Dec 2026 | [README.md](https://wiki.jamtronix.com/a-station/index.md), [boot-and-firmware.md](https://wiki.jamtronix.com/a-station/boot-and-firmware/index.md), [sources.md](https://wiki.jamtronix.com/a-station/sources/index.md) | Current status, what is untried, tools |
 | C9 | 26 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/a-station/hardware/index.md#block-diagrams) | Added block diagrams |
 | C8 | 26 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/a-station/hardware/index.md#io) | DC power input polarity |
 | C7 | 26 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/a-station/hardware/index.md#io) | Added a table of physical connections |

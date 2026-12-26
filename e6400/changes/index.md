@@ -4,6 +4,8 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C4 | 27 Dec 2026 | [midi-undocumented.md](https://wiki.jamtronix.com/e6400/midi-undocumented/index.md#remote-disk-product-21-commands-0507-f0-18-21-dd-cc-sub-) | Disk list commands tried; bank load did nothing |
+| C5 | 27 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/e6400/hardware/index.md#diagnostics) | RAM test turns Output Boost off |
 | C3 | 26 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/e6400/hardware/index.md#block-diagrams) | Added block diagrams |
 | C2 | 26 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/e6400/hardware/index.md#io) | Added a table of physical connections |
 | C1 | 15 Dec 2026 | All files | First published |

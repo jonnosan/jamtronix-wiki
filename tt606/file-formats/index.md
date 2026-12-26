@@ -26,7 +26,7 @@ The backup's sections, and the layout of a pattern and a track within it:
 | S1 | 0–3 | patterns 1–64, sixteen per section (one per coloured page). A pattern is 2 × pages packets: its 16-step pages, then its fill's pages | measured 22 Nov 2026 |
 | S2 | 100–108 | the nine tracks | measured 22 Nov 2026 |
 | S3 | 127 | the end of the backup | measured 22 Nov 2026 |
-| S4 | others | settings, kits and so on: not decoded, passed through | — |
+| S4 | others | not decoded, passed through. The manual says a backup also holds clips, kits and system settings (system colour, MIDI channels) | documented (what a backup holds) |
 
 **A pattern packet's data** [measured 22 Nov 2026]:
 

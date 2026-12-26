@@ -51,6 +51,7 @@ flowchart LR
   dsp --> tx["transmitter, CS8406"]:::dig --> dout(["AES/EBU, optical out"]):::ext
   ctl(["MIDI, keys, encoders"]):::ext -.-> cpu["controller, TA7S04"]:::dig
   fl["flash, 512 KB"]:::dig -.-> cpu
+  cpu <-.-> cram["SDRAM, 1M x 16"]:::dig
   cpu -.-> lcd["LCD, LEDs"]:::dig
   cpu -.->|"boot, parameters"| dsp
   classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
@@ -65,7 +66,7 @@ The DSP program has not been read. This is the structure the user manual describ
 
 ```mermaid
 flowchart LR
-  in["master and digital inputs"]:::dig --> r["routing: 6 parallel, 4 serial"]:::dig
+  in["analogue or digital input"]:::dig --> r["routing: 6 parallel, 4 serial"]:::dig
   r --> a["engine A: one of 14 algorithms"]:::dig --> la["limiter A"]:::dig --> o["outputs"]:::dig
   r --> b["engine B: one of 14 algorithms"]:::dig --> lb["limiter B"]:::dig --> o
   a -.->|"serial routings"| b

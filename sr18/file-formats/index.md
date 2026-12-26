@@ -9,7 +9,7 @@ there too. Below is the data once it is off the wire.
 
 | ID | Medium | Holds | Reached by |
 |---|---|---|---|
-| M1 | serial flash (~1 MB inferred; [hardware.md](https://wiki.jamtronix.com/sr18/hardware/index.md)) | the filesystem: the setup, user patterns, songs, drum kits and bass programs | the whole-memory MIDI dump / restore (panel-started) |
+| M1 | serial flash (1 MB on the unit read; [hardware.md](https://wiki.jamtronix.com/sr18/hardware/index.md)) | the filesystem: the setup, user patterns, songs, drum kits and bass programs | the whole-memory MIDI dump / restore (panel-started) |
 | M2 | parallel flash | the factory patterns, kits and samples | not in any dump; read-only to the user |
 | M3 | application flash | the firmware (not user data) | the SysEx update (boot-and-firmware.md) |
 

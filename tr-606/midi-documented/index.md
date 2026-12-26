@@ -25,7 +25,7 @@ instead:
 | C2 | Clock rate | 24 pulses per quarter note | code (6, 3, 8 or 4 clocks a step for 4, 8, 3 or 6 steps a beat); agrees with the service notes' clock periods at both ends of the TEMPO range |
 | C3 | Tempo source | an analogue oscillator set by the TEMPO knob. The knob is **not read by the CPU**; the ROM only counts clock edges on one port-A line and applies a software prescale | code |
 | C4 | Pedal | a start/stop pedal jack | documented |
-| C5 | Trigger outs | two +15 V trigger outputs and the CSQ/trigger connections, all analogue | documented |
+| C5 | Trigger outs | two, for the high and low tom, both analogue: +14 V in the specifications, +15 V in the text; 20 ms pulses | documented |
 
 ## Messages
 
@@ -48,8 +48,8 @@ notes.
 
 | ID | Output | Follows | Tag |
 |---|---|---|---|
-| T1 | the two +15 V trigger outputs | the programmed rows; the common analog voice trigger is raised on port I bit 2 inside the interrupt | documented; code |
-| T2 | the CSQ / trigger connections | analogue, hardware-derived | documented; inferred |
+| T1 | the two trigger outputs (HT, LT) | the programmed high-tom and low-tom rows; the common analog voice trigger is raised on port I bit 2 inside the interrupt | documented; code |
+| T2 | what drives the output circuits | analogue, from hardware: the program has no routine for them beyond the instrument bits and the common trigger | documented; inferred |
 
 ## Where the unit differs from the documents
 

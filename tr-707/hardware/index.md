@@ -83,6 +83,7 @@ flowchart LR
     direction LR
     clk["tempo clock or MIDI clock"]:::dig -.-> seq["sequencer, shuffle, flam"]:::dig
     midi["MIDI receive"]:::dig -.-> trg
+    midi -.->|"velocity"| acc
     seq -.-> trg["trigger word, on a 2.8 ms grid"]:::dig
     seq -.-> acc["6-bit accent level"]:::dig
     knob["accent knob, timed"]:::dig -.-> acc
@@ -106,7 +107,7 @@ None known.
 | ID | Block | How it works | Made in | Tag |
 |---|---|---|---|---|
 | BL1 | Sound source | PCM in ROM: 8-bit drums on eight channels sharing one DAC; 6-bit crash and ride with their own | digital, ROM and gate array | documented (service notes p.5-8); 6-bit reported |
-| BL2 | Amplitude envelope | analogue: on the drum channels it drives the shared DAC's reference; on the cymbals an amplifier after the DAC | analogue | documented (service notes p.6-8) |
+| BL2 | Amplitude envelope | analogue: on the drum channels it drives the shared DAC's reference; on the cymbals an amplifier after the DAC; the hi-hat has a further amplifier that shapes closed against open | analogue | documented (service notes p.6-8) |
 | BL3 | Filter | fixed filtering after the sample-and-holds; no control of it | analogue | inferred (not traced part by part) |
 | BL4 | Accent and velocity | one 6-bit level for all voices | digital, CPU; converter | code; documented |
 | BL5 | Pitch envelope, LFO, drive, effects | none | — | documented |
@@ -248,6 +249,25 @@ block confirmed by its uses in the code. The RAM layout is in [file-formats.md](
 - The LCD has 26 addresses (shadow `$E0-$F9`, one byte per 0.7 ms tick): 0-19 the 10 × 16 step grid, 20-22 the
   three digits (digit table `$FF4E`), 23-25 the triangles, mode labels and track numbers (`$EC68`, `$D5CA-$D6CD`).
   (code)
+
+### On-chip RAM variables (selected)
+
+Addresses from the code; a role beyond the behaviour described in this folder is inferred. All are zeroed at reset.
+
+| ID | Address | Use | Tag |
+|---|---|---|---|
+| G1 | `$50-$53` / `$54-$57` | key state per row / new-press events (the Panel table) | code |
+| G2 | `$58-$5B` | LED shadow | code |
+| G3 | `$5D` / `$5E` / `$97` | step / clock within the step / clocks to the next quarter note | code; inferred |
+| G4 | `$68-$69`, `$6C`, `$6D` | measure, track index, mode byte | code |
+| G5 | `$7F` | flags: bit 0 running, bit 6 SD1/SD2 flam toggle | code |
+| G6 | `$86` | timer phase 0-3 | code |
+| G7 | `$96`, `$AE` | voice-select shadow, pending trigger address | code |
+| G8 | `$9B`, `$9D`, `$A0`, `$C1` | accent-knob time, knob level 0-15, last table accent, MIDI accent | code; inferred |
+| G9 | `$A4` | tape-tone half-period | code |
+| G10 | `$A9` | cartridge bank code (0 / 4 / 8) | code |
+| G11 | `$BA`, `$BB`, `$C0`, `$C5` | MIDI flags: `$BA` bit 0 transmit table B; `$C0` bit 1 "key event from MIDI"; `$C5` bits 0-1 pending WSF / RQF, bit 5 transmit-notes mode | code |
+| G12 | `$E0-$F9` | LCD shadow, 26 bytes | code |
 
 ## Sources
 

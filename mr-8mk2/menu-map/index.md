@@ -2,8 +2,8 @@
 
 The front-panel pages of firmware v1.05, from the on-screen text strings in the image (code). **Nothing was watched
 on a unit and the owner's manual's menu tree was not used**, so this is complete only at the level of *which pages
-exist*; the stepping between them is not known (those states carry the path `unknown`). The service/test pages are
-in not-yet-disassembled code, so their entry is unknown. A script cannot navigate the unit (its MIDI is sync-out,
+exist*; the stepping between them is not known (those states carry the path `unknown`). The service/test pages have
+no resolved caller in the disassembly, so their entry is unknown. A script cannot navigate the unit (its MIDI is sync-out,
 like the original MR-8); see Remote navigation.
 
 The format is explained in [the template](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md).
@@ -81,5 +81,5 @@ that presses a key, changes a page or reads the screen, and no MIDI receive path
 | ID | Question |
 |---|---|
 | Q1 | The stepping between setup pages, and the home screen's layout — not watched on a unit |
-| Q2 | How the `service.*` pages are entered (power-on combo? a config flag?) — in not-yet-disassembled code |
+| Q2 | How the `service.*` pages are entered (power-on combo? a config flag?): no caller resolved in the disassembly |
 | Q3 | Whether the mkII/HD receives any MIDI that could drive the panel |

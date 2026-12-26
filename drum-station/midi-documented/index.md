@@ -129,6 +129,7 @@ stated.
 | X2 | Pan | 64 is centre; 0 and 127 are hard left and right, about 48 dB down on the far side | measured 12 Dec 2026 |
 | X3 | Write lamp | blinks all the time the WRITE switch is on Enable | measured 25 Dec 2026 |
 | X4 | All-programs dump sent to the unit in one message | through one USB MIDI interface about half of the 4104 bytes arrived; the unit stored the shifted rest and then played and answered nothing until switched off and on. The unit gives no sign that a dump was incomplete, so keep a good copy and compare after a restore | measured 26 Dec 2026 (one interface; the loss is probably the interface's) |
+| X5 | Program change above 39 | the unit goes to program 39 | code; measured 25 Dec 2026 |
 
 Within the documents: the percussion map's note 34 entry (N11) is most likely a misprint, and the Output Set table
 lists individual output 4 twice (inferred).

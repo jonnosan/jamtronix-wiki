@@ -5,9 +5,9 @@
 | I1 | Maker | Korg |
 | I2 | Model(s) covered | SQ-1 (2015): a 2 × 8-step analog-style step sequencer with two CV/gate outputs, sync in and out, MIDI OUT on a 3.5 mm jack and USB-MIDI. Not the SQ-1 mkII announced in Dec 2026, which adds MIDI IN and transpose (reported in the music press) |
 | I3 | Firmware studied | **none read.** The firmware is inside the microcontroller's own flash, and Korg has never published an SQ-1 update; this folder has no addresses |
-| I4 | Units examined | none yet: everything here comes from Korg's documents and other people's findings. Nothing has been sent to a unit |
-| I5 | Findings as of | 22 Dec 2026 |
-| I6 | Study level | documents only |
+| I4 | Units examined | one SQ-1, on 24 Dec 2026: the two documented identification queries over USB, and its clock received. Not opened |
+| I5 | Findings as of | 27 Dec 2026 |
+| I6 | Study level | tried on a unit |
 | I7 | Released | 2015 (documented: [Korg](https://www.korg.com/jp/news/2015/0122/)) |
 | I8 | Latest official firmware | none issued (documented: [Korg](https://www.korg.com/us/support/download/product/0/436/)) |
 

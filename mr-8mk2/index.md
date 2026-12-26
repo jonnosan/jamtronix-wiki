@@ -3,7 +3,7 @@
 | ID | Item | Value |
 |---|---|---|
 | I1 | Maker | Fostex |
-| I2 | Model(s) covered | MR-8mkII (CompactFlash) and MR-8HD (hard disk) — one firmware serves both |
+| I2 | Model(s) covered | MR-8mkII (CompactFlash) and MR-8HD (hard disk); the v1.05 image carries both product names |
 | I3 | Firmware studied | v1.05 (`MR8MV105.MOT`, build `07/11/01 V1.05`, 1 Nov 2007). Addresses are for the image as loaded/run at `0x60000000` |
 | I4 | Units examined | none — a firmware-only read of the public update image |
 | I5 | Findings as of | 22 Dec 2026 (firmware read; the MIDI surface is traced, the service-mode entry is not — see below) |

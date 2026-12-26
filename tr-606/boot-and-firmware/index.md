@@ -74,6 +74,6 @@ uPD650C-socket replacement boards, for comparison only (none examined here):
 
 | ID | Question | What would settle it |
 |---|---|---|
-| Q1 | Is the `$7CF`–`$7FF` tail NEC's test code? | compare other µPD650C images (the TB-303's `d650c-133`) and the related µPD553 for the same bytes; see [../compare-upd650c-tr808-tr606-tb303.md](https://wiki.jamtronix.com/topics/compare-upd650c-tr808-tr606-tb303/index.md) |
+| Q1 | Is the `$7CF`–`$7FF` tail NEC's test code? The TB-303 has all of it but the first byte | compare the related µPD553 images for the same bytes; see [../compare-upd650c-tr808-tr606-tb303.md](https://wiki.jamtronix.com/topics/compare-upd650c-tr808-tr606-tb303/index.md) |
 | Q2 | Was there ever a second 606 mask code? | a dump from a late unit |
 | Q3 | The levels and timing Roland's fixture used. Every line the loader uses is on the DIN SYNC socket (documented: schematic) | the fixture, or a Roland document |

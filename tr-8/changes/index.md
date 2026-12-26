@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C7 | 27 Dec 2026 | [midi-documented.md](https://wiki.jamtronix.com/tr-8/midi-documented/index.md), [hardware.md](https://wiki.jamtronix.com/tr-8/hardware/index.md) | Notes without 7X7, more messages, diagram fixes, Ghidra |
 | C6 | 26 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/tr-8/hardware/index.md#block-diagrams) | Added block diagrams |
 | C5 | 26 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/tr-8/hardware/index.md#io) | DC supply voltage and polarity, USB connector, from a unit |
 | C4 | 26 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/tr-8/hardware/index.md#io) | Whether USB can power the unit |

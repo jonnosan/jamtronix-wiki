@@ -13,7 +13,7 @@ book).
 |---|---|---|---|
 | V1 | Mask code | uPD650C-**085** in every document read; none of the production changes listed in the service notes touches the CPU or its program | documented (SN p.3, p.15, p.16) |
 | V2 | Image | 2,048 bytes. MAME's ROM set lists it as `d650c-085.ic4` (CRC32 `06f0c405`, SHA-1 `eddac7af6396c3f220914d9cad2c9e398872b034`), in [MAME's TR-808 driver](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr808.cpp) since 0.238 (2021). The copy read here matches those hashes; its SHA-256 is in [sources.md](https://wiki.jamtronix.com/tr-808/sources/index.md) | code ([MAME's TR-808 driver](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr808.cpp)); hashes computed |
-| V3 | Siblings | TR-606 = uPD650C-128 (read here for comparison), TB-303 = uPD650C-133 (not read) | reported ([notebook.zoeblade.com, uPD650](https://notebook.zoeblade.com/UPD650.html)); the 606 image code |
+| V3 | Siblings | TR-606 = uPD650C-128 (read here for comparison), TB-303 = uPD650C-133 (its image is compared in [the family comparison](https://wiki.jamtronix.com/topics/compare-upd650c-tr808-tr606-tb303/index.md)) | reported ([notebook.zoeblade.com, uPD650](https://notebook.zoeblade.com/UPD650.html)); the 606 image code |
 | V4 | Did the mask program ever change? | unknown: only one dump is known, and no document names a second mask code | — |
 
 The image has no header, checksum or version string; it is the uCOM-43 program from address `0x000`. Beyond the
@@ -79,6 +79,6 @@ examined here):
 
 | ID | Question | What would settle it |
 |---|---|---|
-| Q1 | Is the `0x7CF`–`0x7FF` tail NEC's test code? | compare other uPD650 / uPD553 images (the TB-303's `d650c-133`, the uPD553 images listed by [lmiori92/ucom43-tools](https://github.com/lmiori92/ucom43-tools)) |
+| Q1 | Is the `0x7CF`–`0x7FF` tail NEC's test code? The TR-606 and TB-303 carry it too | compare the uPD553 images listed by [lmiori92/ucom43-tools](https://github.com/lmiori92/ucom43-tools) |
 | Q2 | Was there ever a second mask code for the 808? | a dump from a late unit |
 | Q3 | How Roland's fixture fed the factory loader (DIN SYNC plus a PB0 strobe is inferred) | trace PB0 on the schematic sheets; a board photo |

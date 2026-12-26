@@ -13,7 +13,7 @@ has not been tried.
 - `44` reads the **two level meters live** (the values behind the front-panel L/R ladders). Every DSP program meters its **inputs**, not its outputs ([hardware.md](https://wiki.jamtronix.com/dsp1000p/hardware/index.md#what-the-dsp-programs-do)) [code].
 - Every SysEx **command** is a query the unit answers; none writes a setting, presses a key or reads the panel
   [code]. Our [firmware 2.0](https://wiki.jamtronix.com/dsp1000p/firmware-2.0/index.md) adds a command `48`, a monitor that does all three. But a `4F` dump **can be loaded back**: the panel's dump-receive mode (MIDI page `d` = 1, then STORE)
-  takes exactly that stream, from any unit ([below](#loading-a-dump-back)). Presets can also be restored one at a
+  takes exactly that stream, from any unit once its device byte is `7F` ([below](#loading-a-dump-back)). Presets can also be restored one at a
   time as CCs ([midi-documented.md](https://wiki.jamtronix.com/dsp1000p/midi-documented/index.md#backing-up-and-restoring-presets-as-ccs)).
 
 ## Messages
@@ -78,5 +78,5 @@ our [firmware 2.0](https://wiki.jamtronix.com/dsp1000p/firmware-2.0/index.md), w
 
 ## Open questions
 
-- Whether the `44` meters are pre- or post-processing, and their scaling (not measured).
+- The scaling of the `44` meter words (not measured).
 - The exact meaning of the `01 01` in the identify reply.

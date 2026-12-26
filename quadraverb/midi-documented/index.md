@@ -64,3 +64,5 @@ Details and links in [sources.md](https://wiki.jamtronix.com/quadraverb/sources/
 |---|---|---|---|
 | W1 | RECALL ALL | the manual says programs 00 to 99 are lost; the code writes 00–89 and leaves 90–99 | code |
 | W2 | Two-byte values in command `01` | high byte first in [Bob Page, 1989](https://discmaster.textfiles.com/view/5646/audioversion4.94knowledgemediaresourcelibraryoctober1994.iso/unix/midi_doc/qdrvrbsy), low byte first in the code of 2.03 | reported; code |
+| W3 | Program change on a unit | program change 9 loads program 09 | measured 24 Dec 2026 |
+| W4 | Changing program while sound plays | the switch is instant with no audible gap, but the old program's tails stop dead; the new effect starts on the next sound | measured 30 Nov 2026 |

@@ -55,6 +55,8 @@ default (code). The reader is at `0x080747D4`, the writer at `0x08078638`.
 | KS5 | 13 | the mixer page's knobs E2 to E8: seven bytes, track × 16 + lane; `FF` is none | code; measured 25 Dec 2026 |
 | KS6 | 15 | the mem pads | code |
 
+A knob's current value belongs to the track and lane, not to the pattern, so changing patterns doesn't make values jump (code).
+
 **A use for it:** a track's four lanes appear as named knobs E5 to E8, so a file with six named tracks makes the unit a CC controller of six banks with names on its
 screen, on the maker's own firmware. Every knob stands at 64 after a load (measured 25 Dec 2026). [disk0rd's page](https://jtx-disk0rd.jamtronix.com/#banks) writes such files.
 

@@ -27,18 +27,19 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 .grid>main:only-child{grid-column:1/-1}
 .copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Alesis SR18: SR-18 / XR20 \"V2.07\": an unofficial firmware with a SysEx monitor", "url": "https://wiki.jamtronix.com/sr18/firmware-v2.07/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-24", "description": "Alesis SR18: a page of its own"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Alesis SR18: SR-18 / XR20 &quot;V2.07&quot;: an unofficial firmware with a SysEx monitor"><meta property="og:url" content="https://wiki.jamtronix.com/sr18/firmware-v2.07/"><meta property="og:description" content="Alesis SR18: a page of its own"><meta property="og:image" content="https://wiki.jamtronix.com/og/sr18.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Alesis SR18: SR-18 / XR20 \"V2.07\": an unofficial firmware with a SysEx monitor", "url": "https://wiki.jamtronix.com/sr18/firmware-v2.07/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-27", "description": "Alesis SR18: a page of its own"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Alesis SR18: SR-18 / XR20 &quot;V2.07&quot;: an unofficial firmware with a SysEx monitor"><meta property="og:url" content="https://wiki.jamtronix.com/sr18/firmware-v2.07/"><meta property="og:description" content="Alesis SR18: a page of its own"><meta property="og:image" content="https://wiki.jamtronix.com/og/sr18.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
 <header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#status">Status</a></li><li><a href="#checking-which-version-is-running">Checking which version is running</a></li><li><a href="#installing">Installing</a></li><li><a href="#the-sysex-monitor-protocol">The SysEx monitor protocol</a></li><li><a href="#how-it-is-spliced-in">How it is spliced in</a></li><li><a href="#setting-a-layers-midi-channel-over-midi">Setting a layer's MIDI channel over MIDI</a></li><li><a href="#reflashing-over-midi-f7">Reflashing over MIDI (F7)</a></li><li><a href="#operating-a-unit-remotely">Operating a unit remotely</a></li><li><a href="#source-of-the-added-code">Source of the added code</a></li><ul><li><a href="#the-monitor-monitors">The monitor (monitor.S)</a></li><li><a href="#the-flash-writer-flashwrites">The flash writer (flashwrite.S)</a></li><li><a href="#the-watchdog-reboot-wdresets">The watchdog reboot (wdreset.S)</a></li></ul><li><a href="#the-patcher">The patcher</a></li><li><a href="#pages">SR18 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/alesis/">Alesis</a> › <a href="/sr18/">SR18</a> › SR-18 / XR20 &quot;V2.07&quot;: an unofficial firmware with a SysEx monitor · last changed 24 Dec 2026 (8abaf85) · <a id="report" data-title="SR18 SR-18 / XR20 &quot;V2.07&quot;: an unofficial firmware with a SysEx monitor" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/sr18/firmware-v2.07.md">GitHub</a> · <a href="/sr18/firmware-v2.07/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Alesis SR18: SR-18 / XR20 &quot;V2.07&quot;: an unofficial firmware with a SysEx monitor. jamtronix wiki, https://wiki.jamtronix.com/sr18/firmware-v2.07/ (last changed 24 Dec 2026, 8abaf85). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/sr18/" >Overview</a><a href="/sr18/midi-documented/" >Documented MIDI</a><a href="/sr18/midi-undocumented/" >Undocumented MIDI</a><a href="/sr18/hardware/" >Hardware</a><a href="/sr18/boot-and-firmware/" >Boot and firmware</a><a href="/sr18/file-formats/" >File formats</a><a href="/sr18/menu-map/" >Menu map</a><a href="/sr18/sources/" >Sources</a><a href="/sr18/firmware-v2.07/" class="on">SR-18 / XR20 &quot;V2.07&quot;</a><a href="/sr18/sound-rom/" >The factory sound ROM</a><a href="/sr18/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="sr-18--xr20-v207-an-unofficial-firmware-with-a-sysex-monitor">SR-18 / XR20 "V2.07": an unofficial firmware with a SysEx monitor</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#status">Status</a></li><li><a href="#checking-which-version-is-running">Checking which version is running</a></li><li><a href="#installing">Installing</a></li><li><a href="#the-sysex-monitor-protocol">The SysEx monitor protocol</a></li><li><a href="#how-it-is-spliced-in">How it is spliced in</a></li><li><a href="#setting-a-layers-midi-channel-over-midi">Setting a layer's MIDI channel over MIDI</a></li><li><a href="#reflashing-over-midi-f7">Reflashing over MIDI (F7)</a></li><li><a href="#operating-a-unit-remotely">Operating a unit remotely</a></li><li><a href="#source-of-the-added-code">Source of the added code</a></li><ul><li><a href="#the-monitor-monitors">The monitor (monitor.S)</a></li><li><a href="#the-flash-writer-flashwrites">The flash writer (flashwrite.S)</a></li><li><a href="#the-watchdog-reboot-wdresets">The watchdog reboot (wdreset.S)</a></li></ul><li><a href="#the-patcher">The patcher</a></li><li><a href="#pages">SR18 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/alesis/">Alesis</a> › <a href="/sr18/">SR18</a> › SR-18 / XR20 &quot;V2.07&quot;: an unofficial firmware with a SysEx monitor · last changed 27 Dec 2026 (f1a570b) · <a id="report" data-title="SR18 SR-18 / XR20 &quot;V2.07&quot;: an unofficial firmware with a SysEx monitor" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/sr18/firmware-v2.07.md">GitHub</a> · <a href="/sr18/firmware-v2.07/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Alesis SR18: SR-18 / XR20 &quot;V2.07&quot;: an unofficial firmware with a SysEx monitor. jamtronix wiki, https://wiki.jamtronix.com/sr18/firmware-v2.07/ (last changed 27 Dec 2026, f1a570b). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/sr18/" >Overview</a><a href="/sr18/midi-documented/" >Documented MIDI</a><a href="/sr18/midi-undocumented/" >Undocumented MIDI</a><a href="/sr18/hardware/" >Hardware</a><a href="/sr18/boot-and-firmware/" >Boot and firmware</a><a href="/sr18/file-formats/" >File formats</a><a href="/sr18/menu-map/" >Menu map</a><a href="/sr18/sources/" >Sources</a><a href="/sr18/firmware-v2.07/" class="on">SR-18 / XR20 &quot;V2.07&quot;</a><a href="/sr18/sound-rom/" >The factory sound ROM</a><a href="/sr18/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="sr-18--xr20-v207-an-unofficial-firmware-with-a-sysex-monitor">SR-18 / XR20 "V2.07": an unofficial firmware with a SysEx monitor</h1>
 <p><strong>V2.07 is not an Alesis release.</strong> It is stock Alesis SR-18 firmware <strong>V1.02</strong> (the last official build) with a
 small SysEx <strong>monitor</strong> spliced in, and its on-screen version string set to <strong><code>V2.07</code></strong> so you can tell at the
 panel which build is running. Everything else is byte-for-byte stock. The monitor adds four commands over MIDI —
 <strong>ping, peek, poke, call</strong> — and nothing else:</p>
 <ul>
 <li><strong>ping</strong> — is the monitor running? (a stock unit ignores it);</li>
-<li><strong>peek</strong> — read any address: SDRAM, L1, memory-mapped registers, and the memory-mapped flash;</li>
+<li><strong>peek</strong> — read memory: SDRAM, L1 data, memory-mapped registers and the memory-mapped flash (<strong>not L1 instruction
+  memory</strong>: a peek at <code>0xFFA08000</code> gets no reply and hangs the unit [<span class="t t-measured">measured</span> 25 Dec 2026]);</li>
 <li><strong>poke</strong> — write any address (RAM or memory-mapped);</li>
 <li><strong>call</strong> — run the routine at any address and read back its result.</li>
 </ul>
@@ -93,7 +94,7 @@ reflashes at any time (see <a href="#installing">Installing</a>).</p>
 <tr>
 <td><a class="rid" id="T3" href="#T3">T3</a></td>
 <td>peek</td>
-<td>reads of SDRAM, L1 and the memory-mapped flash all returned the expected bytes (the app region of flash read back byte-for-byte against the decoded image)</td>
+<td>reads of SDRAM, L1 data and the memory-mapped flash all returned the expected bytes (the app region of flash read back byte-for-byte against the decoded image)</td>
 <td><span class="t t-measured">measured</span> 18 Dec 2026</td>
 </tr>
 <tr>
@@ -162,7 +163,10 @@ is unrelated to the <code>V2.07</code> version string. [<span class="t t-measure
 <li>Flash <code>ld32-app-v2.07.syx</code> the way Alesis documents for a V1.02 update: <strong>hold REC at power-on</strong> until the
    screen reads <code>Download Ready</code>, then send the <code>.syx</code> from a computer (SysEx Librarian on a Mac, MIDI-OX on
    Windows) over a <strong>clean USB-MIDI link</strong> — not a noisy DIN run.</li>
-<li>Confirm it took: <strong>ping</strong> answers (above), and SYSTEM SETUP shows <code>V2.07</code>.</li>
+<li>Confirm it took: <strong>ping</strong> answers (above), and SYSTEM SETUP shows <code>V2.07</code>. That is not proof that every byte
+   landed: the boot loader can skip part of a block and carry on (<a href="/sr18/boot-and-firmware/">Boot and firmware</a>, U7).
+   Wait 4 s after each sector-start block (U8), and compare the flash with the image (jtx-remote
+   <code>sr18 firmware-verify</code>); if anything differs, send the whole file again.</li>
 </ol>
 <p><a href="https://github.com/jonnosan/jtx-remote">jonnosan/jtx-remote</a> does steps 2 and 3 as <code>sr18 firmware-build STOCK OUT</code>
 (the same edits, checked the same way) and <code>sr18 firmware-send FILE</code> (stock 1.02 or V2.07 only, paced to the DIN
@@ -335,7 +339,7 @@ host-side over poke, with nobody at the panel:</p>
    <code>0xF67A</code>): it serialises the setup (via <code>SetupToStored</code>) and writes the setup file to the serial flash — the
    same path the panel SAVE uses, so it is safe by construction. The no-argument form matters because the monitor's
    call enters a routine with its argument registers zeroed. Without this a poked channel reverts on the next boot.
-   [<span class="t t-code">code</span>; <span class="t t-measured">measured</span> 18 Dec 2026]</li>
+   [<span class="t t-code">code</span>; <span class="t t-measured">measured</span> 18 Dec 2026 (survives), 25 Dec 2026 (reverts without it)]</li>
 </ol>
 <p>This writes only the setup file on the serial filesystem flash; it does not touch patterns, songs or the sample
 ROM. The same peek/poke/call trio reaches the rest of the device the same way.</p>
@@ -362,7 +366,7 @@ manual. [<span class="t t-code">code</span>; <span class="t t-measured">measured
 self-contained because the boot loader's own flash helpers are not resident in normal running mode. It <strong>masks
 interrupts</strong> around each operation (so no audio or MIDI interrupt reads the busy NOR, which would return status
 instead of code), toggles the flash write-enable GPIO, and polls the DQ6 toggle bit for completion with an
-iteration cap so a stuck chip cannot hang the unit. It is poked into an SDRAM scratch address, its parameters
+iteration cap so a stuck chip cannot hang the unit. It is poked into free SDRAM (<code>0x1FD000</code>; the watchdog routine at <code>0x1FD500</code>), its parameters
 (op, flash offset, source pointer, word count) poked into a small block, and invoked by <strong>call</strong>.</p>
 <p><strong>The flow (host side, through the monitor):</strong> poke the writer and a page buffer into SDRAM; per sector in the app
 region, call erase then call program for each page; <strong>peek the NOR back and compare to the image</strong> before trusting
@@ -372,17 +376,20 @@ self-reboot uses the <strong>watchdog</strong> (<a href="#the-watchdog-reboot-wd
 (<code>0xFFC00204</code>), then <code>WDOG_CTL</code> (<code>0xFFC00200</code>) <code>= 0x0000</code> (reset event, enabled), and the chip resets a few ms
 later and re-runs the boot ROM — independent of the reset vector. It is <strong>not fully reliable</strong>: in about one in
 three or four uses the unit came back to a frozen page with every button dead and needed a power-cycle
-[<span class="t t-measured">measured</span> 19–20 Dec 2026 (about 7 uses)]. A power-cycle is the dependable way to reboot after a write. The watchdog registers are ordinary system
+[<span class="t t-measured">measured</span> 19–20 Dec 2026 (about 7 uses); again 23 Dec 2026]. A power-cycle is the dependable way to reboot after a write. The watchdog registers are ordinary system
 registers (<code>0xFFC002xx</code>), safe to touch; the Blackfin <strong>core</strong> registers (<code>0xFFE00000</code>+) are not — a byte access
 there faults and halts the firmware, so the monitor's host library refuses that region.</p>
 <p><strong>Why this doesn't lower the recovery floor.</strong> The writer touches <strong>only the app region</strong> (<code>0x20000</code>–<code>0x6FFD0</code>);
-it never writes the boot loader (<code>0x0</code>–<code>0x1FFFF</code>) or the sample banks. A botched app write therefore still leaves
+in a reflash it never writes the boot loader (<code>0x0</code>–<code>0x1FFFF</code>) or the sample banks (keep the unit silent meanwhile). A botched app write therefore still leaves
 the boot loader's hold-REC → <code>Download Ready</code> path working, so resending stock <code>ld32-app-1.02.syx</code> always recovers.
 Verify-before-reboot means a bad write aborts with the unit still in that recoverable state. Erasing or
 programming flash is the single most dangerous thing here; do it only on a spare unit.</p>
 <h2 id="operating-a-unit-remotely">Operating a unit remotely</h2>
 <p>With the monitor and the flash writer above (ops 3-8), a unit can be loaded and played with nobody at it. Every
 fact here is from the firmware and was checked on one unit on 19-20 Dec 2026 unless its tag says otherwise.</p>
+<p><strong>Do not put code or parameters in the app's data block</strong> (<code>0x425270</code>–<code>0x42E6E2</code>), even where it looks like assert
+text: it also holds menu jump tables. A writer at <code>0x425D00</code> with its parameters at <code>0x426000</code> froze the unit as soon
+as RECORD SETUP was opened [<span class="t t-code">code</span>; <span class="t t-measured">measured</span> 19 Dec 2026].</p>
 <p><strong>RAM to use, and to avoid.</strong> The SDRAM is 2 MB in each 4 MB bank, and the upper half of each bank repeats the
 lower (<a href="/sr18/hardware/">Hardware</a>) [<span class="t t-code">code</span>; <span class="t t-measured">measured</span> 21 Dec 2026]. So <code>0x200000</code> is the app's own code: 11 pokes in
 a row from <code>0x200000</code> were stored and confirmed, and the 12th, at <code>0x200210</code>, never replied and left the monitor
@@ -401,7 +408,8 @@ measurements below were made staging whole sectors at <code>0x300000</code>, whi
 the event pool until the next reboot. Hashing 128 KB on the unit takes about 0.3 s
 against about 110 s to read it back over MIDI, so the whole 32 MB can be compared with a dump in 27 s. A sector
 with 1,598 changed chunks took 73 s; writing page by page from the host took about 8.5 minutes. Playing samples
-re-latches the flash bank, so keep the sequencer stopped and send no notes during a write. [<span class="t t-measured">measured</span> 19–20 Dec 2026]</p>
+re-latches the flash bank, so keep the sequencer stopped and send no notes during a write: the writer below does not
+set the bank itself, and an erase that lands in bank 0 can take the boot loader with it (shown in a simulator). [<span class="t t-measured">measured</span> 19–20 Dec 2026]</p>
 <p><strong>User memory without RESTORE mode.</strong> The patterns, songs, Drum Sets and setup live in a separate serial flash of
 16,384 blocks of 64 bytes (1 MB; the filesystem pointer is at <code>0x42EBE0</code>, its block count at +4). What the stock
 SysEx restore does is write packet <em>n</em>'s 64 bytes at offset <em>n</em> × 64 through the firmware's page writer
@@ -443,8 +451,8 @@ booted unit, reading the screen after each: [<span class="t t-measured">measured
 </tr>
 <tr>
 <td><a class="rid" id="K5" href="#K5">K5</a></td>
-<td>9</td>
-<td><strong>froze the unit</strong> (every button dead; power-cycle). Its page is the song-demo one: probably SONG DEMO [<span class="t t-inferred">inferred</span>]</td>
+<td>9 (<code>0x09</code>)</td>
+<td>RECORD SETUP [<span class="t t-code">code</span>]</td>
 </tr>
 <tr>
 <td><a class="rid" id="K6" href="#K6">K6</a></td>
@@ -457,31 +465,37 @@ booted unit, reading the screen after each: [<span class="t t-measured">measured
 <td>next pattern (INC, or the dial)</td>
 </tr>
 <tr>
-<td><a class="rid" id="K10" href="#K10">K10</a></td>
+<td><a class="rid" id="K8" href="#K8">K8</a></td>
 <td>17 (<code>0x11</code>)</td>
 <td>EFFECTS page</td>
 </tr>
 <tr>
-<td><a class="rid" id="K11" href="#K11">K11</a></td>
+<td><a class="rid" id="K9" href="#K9">K9</a></td>
 <td>18 (<code>0x12</code>)</td>
 <td>ERASE: no visible change</td>
 </tr>
 <tr>
-<td><a class="rid" id="K8" href="#K8">K8</a></td>
-<td>0x13</td>
-<td>STOP: stops; on a stopped song, continues</td>
+<td><a class="rid" id="K10" href="#K10">K10</a></td>
+<td>19 (<code>0x13</code>)</td>
+<td><strong>PLAY</strong>: starts, pauses, resumes. A stopped song starts from its first step</td>
 </tr>
 <tr>
-<td><a class="rid" id="K9" href="#K9">K9</a></td>
-<td>0x14</td>
-<td>PLAY: did not start a stopped song from position 0 (open)</td>
+<td><a class="rid" id="K11" href="#K11">K11</a></td>
+<td>20 (<code>0x14</code>)</td>
+<td><strong>STOP</strong>: stops; the next PLAY starts from the top</td>
 </tr>
 </tbody>
 </table></div>
-<p>Other codes named by their page handlers [<span class="t t-code">code</span>]: <code>0x11</code> EFFECTS, <code>0x12</code> ERASE, <code>0x18</code> SAVE/COPY, <code>0x19</code> SYSTEM
-SETUP, <code>0x29</code> REC. Some handlers also test the debounced key bitmap (<code>0x42EF44</code>) to see whether a key is still
-held; with an injected press it isn't.</p>
-<p><strong>Screen.</strong> The display's text is kept at <code>0x42EB30</code> (a copy at <code>0x42EB60</code>). [<span class="t t-measured">measured</span> 19 Dec 2026]</p>
+<p>K10 and K11 were confirmed on the unit on 23–24 Dec 2026. Other codes: <code>0x18</code> SAVE/COPY, <code>0x19</code> SYSTEM SETUP, <code>0x29</code>
+REC; the whole matrix is in <a href="/sr18/hardware/#the-panel-keys-named">Hardware</a> [<span class="t t-code">code</span>].</p>
+<p><strong>Held keys.</strong> Some handlers test whether the key is still held, in the debounced bitmap at <code>0x42EF44</code>. An injected
+STOP without that bit spins in its handler and the <code>call</code> never replies [<span class="t t-measured">measured</span> 19 Dec 2026]. The other way in: the
+firmware takes "pressed" as the raw rows (<code>0x42EF34</code> + row) XOR the idle bytes (<code>0x42EF3C</code> + row, written only at
+boot), so flipping a key's idle bit and flipping it back makes its own scan produce the press, the held state and the
+release [<span class="t t-code">code</span>; <span class="t t-measured">measured</span> 23 Dec 2026].</p>
+<p><strong>Screen.</strong> The display's text is kept at <code>0x42EB30</code> (a copy at <code>0x42EB60</code>) [<span class="t t-measured">measured</span> 19 Dec 2026]. The indicator
+words (the printed legends that light) are at <code>0x42EB58</code>, their copy for the glass at <code>0x42EB88</code>, little-endian
+[<span class="t t-code">code</span>; <span class="t t-measured">measured</span> 25 Dec 2026].</p>
 <p><strong>Transport by direct call.</strong> Locate <code>0x153A0(0, ticks)</code> (only while stopped), start <code>0x15276(0)</code>, stop
 <code>0x1530E(0)</code>, continue <code>0x1534E(0)</code>, each through op 8. Argument 0 is the panel's own path, so it skips the CLOCK IN
 check and the song runs on the unit's own tempo; locate 0 then start plays the current song or pattern from the top.
@@ -661,17 +675,17 @@ _dec2:                  /* 2 bytes at P0 -&gt; R0; P0 += 2 */
     .end
 </code></pre>
 <h3 id="the-flash-writer-flashwrites">The flash writer (<code>flashwrite.S</code>)</h3>
-<p>Poked into SDRAM at <code>0x00425D00</code> and invoked by <strong>call</strong>, both for a reflash and for the
+<p>Poked into SDRAM at <code>0x001FD000</code>, in the RAM nothing else uses, and invoked by <strong>call</strong>, both for a reflash and for the
 <a href="#operating-a-unit-remotely">remote operations</a>. Op, offset, source pointer and count come from a poked parameter
-block at <code>0x00426000</code>; interrupts are masked across each flash erase or program. Assembled, it is 656 bytes.</p>
+block at <code>0x001FD400</code>; interrupts are masked across each flash erase or program. Assembled, it is 656 bytes.</p>
 <pre><code class="language-asm">/*
- * flashwrite.S -- a self-contained flash and helper routine, poked into SDRAM at 0x00425D00 and run by the monitor's
+ * flashwrite.S -- a self-contained flash and helper routine, poked into SDRAM at 0x001FD000 and run by the monitor's
  * `call`. The firmware's own NOR helpers are not resident in normal running mode, so the AMD/Spansion command
  * writes, delays and DQ6 poll are inlined here (replicated from the boot loader's erase and program; our RE). The
  * NOR is memory-mapped at 0x20000000, 1 MB at a time; the host selects the bank (latch 0x20100000) first.
  * Unlock cycles at word 0x555/0x2AA = byte 0x20000AAA/0x20000554.
  *
- * Params @ FW_PARAMS = 0x00426000 (LE u32): +0 op ; +4 off ; +8 src ; +12 n.
+ * Params @ FW_PARAMS = 0x001FD400 (LE u32): +0 op ; +4 off ; +8 src ; +12 n.
  *   op 0  erase the 128 KB sector at off              op 1  program one 32-byte page (n = 16 words) from src
  *   op 2  reboot by RAISE 1 (hangs this firmware)     op 3  program n bytes from RAM src, page by page
  *   op 4  copy n bytes of NOR (window + off) to src   op 5  hash n bytes at absolute address src -&gt; d0
@@ -685,8 +699,8 @@ block at <code>0x00426000</code>; interrupts are masked across each flash erase 
 _flashop:
     LINK 0x0;           /* saves RETS/FP across our internal CALLs */
     [--SP] = (R7:4, P5:3);
-    P5.L = 0x6000;          /* FW_PARAMS @ 0x00426000 */
-    P5.H = 0x0042;
+    P5.L = 0xd400;          /* FW_PARAMS @ 0x001FD400 */
+    P5.H = 0x001f;
     R4 = [P5 + 0x0];        /* op */
     R5 = [P5 + 0x4];        /* flash_off */
     R0.L = 0x0000; R0.H = 0x2000;   /* FLASHBASE 0x20000000; target = base + flash_off */
@@ -1123,8 +1137,8 @@ def main(argv):
 
 if __name__ == &quot;__main__&quot;:
     raise SystemExit(main(sys.argv[1:]))
-</code></pre><div data-pagefind-ignore><h2 id="pages">SR18 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/sr18/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>23 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/sr18/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>21 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/sr18/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>23 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/sr18/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>26 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/sr18/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>23 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/sr18/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>23 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/sr18/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>21 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/sr18/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><b>SR-18 / XR20 &quot;V2.07&quot;: an unofficial firmware with a SysEx monitor</b></td><td>a page of its own</td><td>24 Dec 2026</td></tr><tr><td><a class="rid" id="page-P10" href="#page-P10">P10</a></td><td><a href="/sr18/sound-rom/">SR18: the factory sound ROM</a></td><td>a page of its own</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P11" href="#page-P11">P11</a></td><td><a href="/sr18/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>26 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 26 Dec 2026 from bba76c2</footer>
+</code></pre><div data-pagefind-ignore><h2 id="pages">SR18 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/sr18/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/sr18/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/sr18/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/sr18/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/sr18/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/sr18/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/sr18/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/sr18/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><b>SR-18 / XR20 &quot;V2.07&quot;: an unofficial firmware with a SysEx monitor</b></td><td>a page of its own</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P10" href="#page-P10">P10</a></td><td><a href="/sr18/sound-rom/">SR18: the factory sound ROM</a></td><td>a page of its own</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P11" href="#page-P11">P11</a></td><td><a href="/sr18/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>27 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 27 Dec 2026 from f1a570b</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

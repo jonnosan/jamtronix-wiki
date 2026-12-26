@@ -5,8 +5,8 @@
 | I1 | Maker | Alesis (2008–) |
 | I2 | Model(s) covered | the SR18 drum machine. **The Akai XR20 is the same board ("LD32") and very probably the same firmware**: one image carries both identities and picks one from a sensed hardware flag [code] |
 | I3 | Firmware studied | **V1.02** (the only update ever released, 1 Oct 2008; the file is dated 26 July 2008). The decoded image is a **Blackfin boot stream** whose 260 block headers give every block's runtime address, so the whole runtime memory map is known ([hardware.md](https://wiki.jamtronix.com/sr18/hardware/index.md)). Addresses in these pages are either **image offsets** in that build or **runtime** addresses; each table or section says which. For SDRAM code, runtime = image offset − 0x14 below image 0x10016 and − 0x1E above it |
-| I4 | Units examined | one SR18. **The undocumented SysEx has been sent to it and verified** (15 Dec 2026), and its firmware reports **V1.02** in its own backup header, matching the image studied. An **unofficial build with a SysEx monitor was also flashed and run on it** (18 Dec 2026), which is how the flash and boot loader were read ([firmware-v2.07.md](https://wiki.jamtronix.com/sr18/firmware-v2.07/index.md)). With it, songs built from MP3s were written into the unit and played, with nobody at the panel (19–21 Dec 2026; on 21 Dec from stock firmware to a playing song entirely with jtx-remote, from a Windows laptop over a USB MIDI interface) |
-| I5 | Findings as of | 21 Dec 2026 |
+| I4 | Units examined | one SR18. **The undocumented SysEx has been sent to it and verified** (15 Dec 2026), and its firmware reports **V1.02** in its own backup header, matching the image studied. An **unofficial build with a SysEx monitor was also flashed and run on it** (18 Dec 2026), which is how the flash and boot loader were read ([firmware-v2.07.md](https://wiki.jamtronix.com/sr18/firmware-v2.07/index.md)). With it, songs built from MP3s were written into the unit and played, with nobody at the panel (19–21 Dec 2026; on 21 Dec from stock firmware to a playing song entirely with jtx-remote, from a Windows laptop over a USB MIDI interface). Stock V1.02 and V2.07 have since been sent to it in both directions (25 Dec 2026) |
+| I5 | Findings as of | 25 Dec 2026 |
 | I6 | Study level | tried on a unit |
 | I7 | Released | 2008 (reported: [Thomann](https://www.thomann.co.uk/alesis_sr18.htm)) |
 | I8 | Latest official firmware | V1.02 (1 Oct 2008) (reported) |
@@ -36,7 +36,8 @@
    events at 96 ticks per quarter), songs (steps and tempo changes), and drum kits and bass programs (per-pad sound,
    level, output, pan, sends, tune, envelope). The layouts rebuild every file of a unit's dump byte for byte [code;
    checked against a dump 15 Dec 2026]. A setup built this way was **restored into a unit and kept**
-   [measured 15 Dec 2026]; a built pattern, song or kit has not yet been restored.
+   [measured 15 Dec 2026]. A built pattern, song or kit has not been sent through the stock restore; written straight
+   into the serial flash by the unofficial build (finding 11), they mount and play [measured 19–21 Dec 2026].
 3. **No remote front panel, and no MIDI path to pattern or song selection.** Keys reach the firmware only from the
    key-matrix scanner, and nothing transmits the display. Received MIDI can play notes, select kits (Program
    Change), run the transport and SPP (with CLOCK IN on), bend the bass, and set properties; Song Select is
@@ -54,7 +55,7 @@
    and samples can't be got out over MIDI on stock [code]. (An unofficial build adds one — finding 10.)
 8. **Power-on key modes**, several undocumented: besides the documented restore and factory reset, holding SYSTEM
    SETUP shows a hidden version page with an **undocumented second page giving the sound ROM's version**, and the
-   **boot loader has a factory Diagnostics self-test menu** — hold `[1]+[2]+[3]` at power-up — with twelve tests
+   **boot loader has a factory Diagnostics self-test menu** — hold `[2]+[3]` at power-up (reported as `[1]+[2]+[3]`, which holds both) — with twelve tests
    (LCD, LEDs, switches, pads, footswitch, jog, audio, MIDI, flash, EEPROM, board, version). The application image
    itself carries no test/diagnostic strings; the diagnostics live in the boot loader [code; reported
    ([alesisdrummer.com](https://www.alesisdrummer.com/index.php?topic=9193.0))].

@@ -55,7 +55,7 @@ Alongside the documented commands ([midi-documented.md](https://wiki.jamtronix.c
 | D5 | `50 nn` | set the AFX overlay bank (internal parameter 0x68 = NRPN 0:112 over SysEx) | v4.14 (diff) |
 | D6 | `51`–`58` | v4.15 overlay-editor block over a table of 16-byte records, numbered 1–25 and stored per bank by `4A`: `51` clear-all, `52` clear-one, `53` write-16, **`54` read-16 back** (26-byte reply, sent as command `53`), `55`/`56` set one value each in the overlay in use, `57` select, **`58` returns the MIDI channel** (10-byte reply) | v4.15 (diff) |
 
-The patch-dump commands also accept **two body lengths** — 122 bytes (`0x7a`) and 154 bytes (`0x9a`) — the longer
+The patch-dump commands also accept **two message lengths** — 122 bytes (`0x7a`) and 154 bytes (`0x9a`) — the longer
 being the current form; both are parsed [code]. Commands `0x42`/`0x43` are unimplemented in every build.
 
 ### Universal SysEx

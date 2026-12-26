@@ -42,7 +42,7 @@ flowchart LR
   panel(["switches, step keys"]):::ext -.-> cpu
   sync(["SYNC, footswitch"]):::ext -.-> cpu
   cpu["CPU, uPD650C"]:::dig
-  ram["pattern RAM, 2 x uPD444C"]:::dig -.-> cpu
+  ram["pattern RAM, 2 x uPD444C"]:::dig <-.-> cpu
   cpu -.->|"instrument bits, common trigger"| drm & met
   cpu -.-> to(["Trigger outs"]):::ext
   drm["bass drum, snare, toms: resonant circuits"]:::ana --> mix["level knobs, mixer"]:::ana
@@ -106,7 +106,7 @@ None known. The program is in mask ROM.
 | H6 | Pattern / song memory | 2 × NEC **µPD444C** 1K × 4 static CMOS SRAM = **2,048 nibbles**, battery-backed; a flashing RUN LED warns of a low memory battery | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr606.cpp)); documented |
 | H7 | Sound engine | all analogue: 7 voices — **BD, SD, Low Tom, High Tom, Cymbal, Open HH, Closed HH** — plus a shared **Accent**; up to 8 simultaneous triggers (7 + accent). No PCM | documented |
 | H8 | Capacity | **32 patterns** (two groups of 16) and **8 tracks** of 64 bars; a track can run on into the following tracks' memory, up to 256 bars. Held in the battery-backed RAM. No built-in backup or restore | documented |
-| H9 | I/O | DIN SYNC in/out (a rear master/slave switch), two +15 V trigger outputs, the CSQ/trigger connections and a pedal start. **No MIDI, no CV/gate, no cassette interface** | documented; code (no such routine) |
+| H9 | I/O | DIN SYNC in/out (a rear master/slave switch), two trigger outputs (HT and LT; +14 V in the specifications, +15 V in the text) and a pedal start. **No MIDI, no CV/gate, no cassette interface** | documented; code (no such routine) |
 
 ## Chips
 
@@ -118,7 +118,7 @@ in for an address/data bus.
 | C1 | IC4 | NEC µPD650C-128 | the CPU: panel scan, pattern and song memory, instrument data, the common trigger | — | documented (service notes); reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr606.cpp)) |
 | C2 | IC7, IC8 | 2 × µPD444C, 1K × 4 static CMOS | pattern and song memory, battery-backed (2,048 nibbles) | data PC; address PD, PF, PE0–1; select PE2–3 | documented (service notes); reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr606.cpp)) |
 | C3 | — | LC oscillator (TI S74230) | the CPU clock | — | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr606.cpp)) |
-| C4 | — | external interrupt oscillator | the 1.8 ms scan/tempo tick on the CPU's interrupt input | INT | documented (service notes); reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr606.cpp)) |
+| C4 | — | external interrupt oscillator (HD14584B) | the 1.8 ms scan/tempo tick on the CPU's interrupt input | INT | documented (service notes); reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr606.cpp)) |
 
 ## Memory map
 

@@ -4,6 +4,9 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C8 | 27 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/volca/hardware/index.md#io) | volca bass headphone output is dual mono |
+| C7 | 27 Dec 2026 | [README.md](https://wiki.jamtronix.com/volca/index.md) | What was checked on units |
+| C6 | 27 Dec 2026 | [sources.md](https://wiki.jamtronix.com/volca/sources/index.md) | volca fm owner's manual links |
 | C5 | 26 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/volca/hardware/index.md#block-diagrams) | Added block diagrams |
 | C4 | 26 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/volca/hardware/index.md#io) | volca beats: DC polarity and MIDI IN connector, from a unit |
 | C3 | 26 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/volca/hardware/index.md#io) | DC power input polarity |

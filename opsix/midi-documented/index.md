@@ -7,7 +7,7 @@ one unit (on an older OS) answered.
 
 | ID | Document | Used for |
 |---|---|---|
-| D1 | opsix / opsix SE / opsix module Owner's Manual, E6 (2023–24) | the MIDI chart, CCs, program change, sync settings |
+| D1 | opsix / opsix SE / opsix module Owner's Manual, E6 (10/2023) | the MIDI chart, CCs, program change, sync settings |
 | D2 | opsix Property Exchange MIDI Implementation, v1.0 (9 Sep 2025) | MIDI-CI messages, identity bytes |
 | D3 | opsix Property Exchange Resource List, v1.0 (9 Sep 2025) | the Property Exchange resources |
 
@@ -50,6 +50,7 @@ Details and links in [sources.md](https://wiki.jamtronix.com/opsix/sources/index
 | CC11 | 108–113 | operator 1–6 ratio | documented |
 | CC12 | 120 / 121 | all sound off / reset all controllers (rx) | documented |
 | CC13 | 1–119 | usable as Virtual Patch sources; sendable from the motion sequencer | documented |
+| CC14 | — | the Rx CC and Tx CC switches don't affect CC 1, CC 64 or CC 120 and up | documented |
 
 ### System messages
 
@@ -80,7 +81,7 @@ Details and links in [sources.md](https://wiki.jamtronix.com/opsix/sources/index
 
 ## Where the unit differs from the documents
 
-W1–W3 are from the OS 3.1.2 code; W4 and W5 were tried on one unit, over USB-MIDI, whose OS is older:
+W1–W3 are from the OS 3.1.2 code; W4 to W6 were tried on one unit, over USB-MIDI, whose OS is older:
 
 | ID | Item | Finding | Tag |
 |---|---|---|---|
@@ -89,3 +90,4 @@ W1–W3 are from the OS 3.1.2 code; W4 and W5 were tried on one unit, over USB-M
 | W3 | Editing | Property Exchange is read-only (`canSet: none`) and covers 22 parameters; the program editor and librarian use a separate network API instead ([midi-undocumented.md](https://wiki.jamtronix.com/opsix/midi-undocumented/index.md)) | documented; code |
 | W4 | Identity Request | `F0 7E 7F 06 01 F7` is answered with `F0 7E 00 06 02 42 61 01 01 00 02 00 01 00 F7`: Korg `42`, family `61 01`, model `01 00` (opsix), version bytes `02 00 01 00`. Korg's DeviceInfo example (D3) gives `12 0 3 0` for OS 3.1.2, so the first byte reads as minor × 10 + patch and the third as the major version: **OS 1.0.2** on this unit (not yet compared with the version shown at power-on) | measured 17 Dec 2026; inferred (the version) |
 | W5 | MIDI-CI Discovery | no reply within 2 s (one try). The manual (D1) gives MIDI-CI support from OS 3.1.0, so an OS 1.0.2 unit is not expected to answer | measured 17 Dec 2026; documented (OS 3.1.0) |
+| W6 | USB on Windows 11 | the MIDI port is called `Generic USB MIDI` and MIDI works; the RNDIS network function shows a driver error until a driver is set up (the System Updater manual has the steps) | measured 17 Dec 2026; documented (the steps) |

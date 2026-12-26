@@ -29,11 +29,11 @@ It makes no sound: these show its data paths. Solid arrows carry data, dotted ar
 
 ### Physical: chips and sockets
 
-All digital. Only the socketed processor at U2 is known; how the sockets and panel connect to it is inferred, including a THRU that copies MIDI IN.
+All digital. Only the socketed processor at U2 (an ATmega) is known; how the sockets and panel connect to it is inferred, including a THRU that copies MIDI IN.
 
 ```mermaid
 flowchart LR
-  mi(["MIDI IN"]):::ext --> u2["processor at U2"]:::dig --> mo(["MIDI OUT"]):::ext
+  mi(["MIDI IN"]):::ext --> u2["ATmega at U2"]:::dig --> mo(["MIDI OUT"]):::ext
   mi --> th(["MIDI THRU"]):::ext
   pan(["touch pad, soft keys, + and -"]):::ext -.-> u2
   u2 -.-> d["2-line display, tempo LED"]:::dig
@@ -81,15 +81,16 @@ None known.
 | H1 | Controls | four soft keys under a 2-line display, + and − keys, a circular touch pad (modes when no soft key is held; fast value changes while one is held), one tempo LED | documented |
 | H2 | I/O | DIN MIDI IN, THRU, OUT; no USB, CV, gate or audio | documented |
 | H3 | Power | 9 V DC, centre positive, 45 mA; a slide power switch | documented |
-| H4 | Processor | a socketed, pre-programmed part at U2 that holds the firmware; type not identified | documented ([Future Retro's chip installation instructions](https://manualmachine.com/futureretro/zillion/1603564-installation-instructions), search excerpt) |
+| H4 | Processor | a socketed, pre-programmed 28-pin narrow DIP at U2 that holds the firmware: an ATmega, by continuity between its power pins; exact part not read; 16.00 MHz resonator (XTL1) | measured 24 Dec 2026 |
 
 ## Chips
 
 | ID | Part | Role | Address | Tag |
 |---|---|---|---|---|
-| C1 | U2, not identified | processor with the firmware | — | documented (its role) |
+| C1 | ATmega, 28-pin, part number not read (label "zillion OS 1.02") | processor with the firmware | — | measured 24 Dec 2026 |
 
-No teardown, schematic or board photo was found.
+No published teardown, schematic or board photo was found. A read of the chip should start with its signature and lock
+bits, and never a chip erase: it may be the only copy of the firmware (inferred).
 
 ## Memory map
 

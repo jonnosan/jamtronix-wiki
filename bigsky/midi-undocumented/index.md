@@ -88,7 +88,7 @@ reports a TimeLine time-set message `12 01 6F` from Strymon support.
 
 | ID | Question |
 |---|---|
-| Q1 | What do `12 03 26` (U6's neighbour in the editors) and `22` (current state) return: anything screen-like? |
+| Q1 | What do `12 03 26` (which one editor calls "update display") and `22` (current state) return: anything screen-like? |
 | Q2 | The data of the private commands U9–U13 and what the pedal answers |
 | Q3 | Is the ESN a serial number per unit, and is it checked anywhere (for example by the updater)? |
 | Q4 | Does the BigSky answer the alternative read U6? |

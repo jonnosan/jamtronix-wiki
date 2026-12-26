@@ -1,7 +1,8 @@
 # ISLA KordBot: menu map
 
 The top-level pages of the KordBot+ firmware (manual build of 30 Sep 2026), the Setup rows and the sequencer's
-views. The rows come from the manual; **nothing was watched on a unit and no firmware was read.** Pages are complete
+views. The rows come from the manual; **the pages and moves were not checked one by one on a unit or traced in the firmware**,
+apart from those tagged code or measured. Pages are complete
 at the top level; the editing pages inside the sequencer (step editor, lane and track settings) are listed as single
 states. F1–F4 jump to the four top-level areas from anywhere.
 
@@ -85,7 +86,7 @@ The unit opens in whatever page it was left on (documented); the paths assume Di
 | S19 | `setup.midi-tools` | MIDI Tools: the files in `/midi` | F4, MIDI Tools | play a MIDI file, import its chords to pads | documented |
 | S20 | `setup.sd-card` | SD Card, status at top right | F4, SD Card | file browser, mount, card info, format, USB mass storage | documented |
 | S21 | `setup.about` | the firmware version and credits | F4, About | nothing | documented |
-| S22 | `dfu` | nothing on the unit's screen is described; a computer sees ST's DFU device | power-on: pinhole button | nothing: the browser updater writes the firmware | documented; code (the DFU device) |
+| S22 | `dfu` | a dark screen; a computer sees ST's DFU device | power-on: pinhole button | nothing: the browser updater writes the firmware | documented; measured 25 Dec 2026 |
 
 ## Moves
 
@@ -120,6 +121,7 @@ The unit opens in whatever page it was left on (documented); the paths assume Di
 | M27 | `play.*` | ALT+touch strip | `touch-strip` | | none | documented |
 | M28 | `octave`, `touch-strip` | X | `play.*` | | none | documented |
 | M29 | any | Tick | same | starts or stops the sequencer | Start/Stop is sent out, not documented as received | documented |
+| M30 | any | SysEx on USB | `dfu` | only a power cycle leaves it; nothing is saved first | `F0 7D 42 4F F7` | code; measured 25 Dec 2026 |
 
 ## Tasks
 
@@ -146,8 +148,9 @@ Prompts that delete data flash only X, and their default row is Cancel (document
 ## Remote navigation
 
 No. Notes from an external keyboard play the pads and keys, and pitch bend, CCs and aftertouch are passed on, but
-no documented message changes page, presses F1–F4 or reads the screen, and the unit reports nothing about its state.
-F1 from any page returns to the play modes, but only by hand.
+no message in the maker's firmware changes page, presses F1–F4 or reads the screen, and the unit reports nothing about
+its state (code). The one hidden message resets it into update mode (M30). Without MIDI, a
+[script on the SD card](https://wiki.jamtronix.com/kordbot/midi-undocumented/index.md#the-script-runner) can press keys and save pictures of the screen.
 
 ## Open questions
 
@@ -155,5 +158,4 @@ F1 from any page returns to the play modes, but only by hand.
 |---|---|
 | Q1 | What the Hardware Test and Pad Test pages show, and how they are left |
 | Q2 | Which view the sequencer opens in, and where X goes from its settings pages |
-| Q3 | Whether anything shows on the screen in DFU mode |
-| Q4 | Whether any hidden page exists: no firmware was read |
+| Q4 | Whether any hidden page exists: the menus have not been traced in the firmware |

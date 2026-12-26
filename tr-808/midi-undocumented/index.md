@@ -60,7 +60,7 @@ The TR-606 program carries the same loader (`0x0F7` → `0x7C0`), stepping its a
 | ID | Item | Detail | Tag |
 |---|---|---|---|
 | K1 | Where | `0x7CF`–`0x7FF`, 49 bytes, past the 2,000 bytes NEC rates the part for | code; documented (NEC data book) |
-| K2 | Shared | byte-identical to the same range of the TR-606 image, although the two images agree in only 98 of 2,048 positions overall | code (byte comparison of the two images) |
+| K2 | Shared | byte-identical to the same range of the TR-606 image, although the two images agree in only 98 of 2,048 positions overall. The TB-303 image has it too, but for the first byte ([family comparison](https://wiki.jamtronix.com/topics/compare-upd650c-tr808-tr606-tb303/index.md)) | code (byte comparison of the two images) |
 | K3 | What it is | coherent code: port reads and adds, `5` / `A` (0101 / 1010) patterns written to ports, a three-deep call chain `0x7E8` → `0x7F3` → `0x7F8` → `0x7FD` (the uCOM-43's full stack), a `JPA` to `OCD $00` + `CZP $000`. Nothing jumps in, and `0x7CD` is a `JMP`, so it is never reached | code |
 | K4 | Purpose | most likely NEC's chip test. Running it through the TEST pin is **not** supported by what is known: [lmiori92/ucom43-tools](https://github.com/lmiori92/ucom43-tools) reports that the related uPD553's TEST mode puts ROM bytes out on ports C and D and runs no code, and NEC's data book only labels pin 20 a factory test pin | inferred; reported ([lmiori92/ucom43-tools](https://github.com/lmiori92/ucom43-tools)); documented (NEC data book p.161) |
 
@@ -156,4 +156,4 @@ Each needs a real TR-808.
 | Q3 | Does the trigger line (pin 32) pulse while stopped (SN p.3: yes; the code: no)? | scope CPU pin 32 while stopped |
 | Q4 | Does the write line (pin 30) pulse once per measure while running in PLAY, as the code predicts? | scope pin 30, running in PLAY |
 | Q5 | Where PB0's row line and the TEST pin (20) go on the board, and how Roland's fixture fed the loader (DIN SYNC plus a PB0 strobe is inferred; SN p.15 change 4b ties pin 37 to DIN pin 2) | off line: trace the schematic sheets; on a unit: a board photo |
-| Q6 | Is the `0x7CF`–`0x7FF` tail NEC's test code? | compare other uPD650 / uPD553 images (the TB-303's `d650c-133`, the uPD553 images listed by [lmiori92/ucom43-tools](https://github.com/lmiori92/ucom43-tools)) for the same bytes |
+| Q6 | Is the `0x7CF`–`0x7FF` tail NEC's test code? The TB-303 has it too (K2) | compare the uPD553 images listed by [lmiori92/ucom43-tools](https://github.com/lmiori92/ucom43-tools) for the same bytes |

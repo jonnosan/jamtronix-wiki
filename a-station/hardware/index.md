@@ -110,6 +110,7 @@ flowchart LR
 | H4 | Voices | 8; 3 oscillators + noise; 12/24 dB low-pass filter; effects; 12-band vocoder; arpeggiator | documented |
 | H5 | Audio | stereo line outputs, a mono input (Lo/Hi sensitivity, trim −10 to +20 dB), headphones | documented |
 | H6 | Power | 9 V DC, 600 mA | documented |
+| H7 | Clock and sample rate | with a 16 MHz crystal the register values give core 112 MHz (PLL × 7) and a **48.6 kHz** sample rate (core / 2,304). The crystal was not seen | code (the register values); inferred (the crystal) |
 
 ## Chips
 
@@ -117,7 +118,7 @@ flowchart LR
 |---|---|---|---|---|
 | C1 | H8/3003 | host CPU | on-chip RAM 0xFFFD10–0xFFFF0F | reported (part); code (RAM) |
 | C2 | H8 SCI0 | MIDI in and out | receive interrupt at 0xE7E, transmit interrupt at 0xF6C (transmit data register 0xFFFFB3) | code |
-| C3 | DSP56362 | sound engine | on the CPU's bus at `0x800000`, through the DSP56300 host interface. At power-on the CPU sends it its whole program from the OS image (0x7952–0x9655, 2,474 words to P:0), then a 512-word exponential table (0x9656) to DSP address 0x8200 | reported (the part); code |
+| C3 | DSP56362 | sound engine | on the CPU's bus at `0x800000`, through the DSP56300 host interface. At power-on the CPU resets it, sends it its whole program from the OS image (0x7952–0x9655, 2,474 words to P:0), waits for it to finish starting, then sends a 512-word exponential table (0x9656) to Y:0x200 and a 1/*n* table it works out (1,024 words) to Y:0x400 | reported (the part); code |
 
 ## Memory map
 
@@ -159,7 +160,7 @@ The addresses the code uses once booted. Which chip-select drives which device i
 | M14 | 0xFFFFD3 | port: front-panel keys at power-on (bit 3 MODE SELECT, bit 4 DEMO) | code; inferred (which keys) |
 | M15 | flash size | **256 KB**: 0x240000, 0x280000 and 0x300000 read the same as 0x200000 (the chip's address lines wrap) | measured 24 Dec 2026 |
 | M16 | 0x20A800– | after the factory OS (1.0.06, 0xA800 bytes): `19 66 9c c3` (not that image's word sum, `19654f2f`), 0xFC zero bytes, then to 0x20FFFF a pattern falling by 7 a byte (a factory fill) | measured 24 Dec 2026; inferred (fill) |
-| M17 | RAM use | the running OS (2.1.02) uses RAM only up to **0xB3E9**: in 0xA800–0xEFFF, every non-zero byte (957) sat below 0xB3EA, as the static map says; nothing clears RAM above it | code; measured 24 Dec 2026 (with [OS 3.0.03](https://wiki.jamtronix.com/a-station/os-3.0.03/index.md)'s peek) |
+| M17 | RAM use | the highest RAM address the running OS (2.1.02) is coded to use is **0xB3EE**; on a unit every non-zero byte from 0xA800 to 0xEFFF sat below 0xB3EA, and nothing clears RAM above it | code; measured 24 Dec 2026 (with [OS 3.0.03](https://wiki.jamtronix.com/a-station/os-3.0.03/index.md)'s peek) |
 
 ### Panel scan and A/D
 
@@ -182,7 +183,7 @@ H8/3003's; which pin carries which signal is from the code's use, not a schemati
 | D1 | Display | two 7-segment digits with decimal points, multiplexed by 0xA08 every 8 ms (segments on P4DR 0xFFFFC7, digit enables on PADR 0xFFFFD3, 0x40 and 0x80) | code |
 | D2 | What it shows | segment bytes at 0xFFFD2C and 0xFFFD2D (first and second digit). Texts are **two pages**, at 0xFFFD26 (A) and 0xFFFD28 (B), swapped every 512 ms (page shown: 0xFFFD2E), so `nu` `OS` is two pages, not scrolling; dots overlay at 0xFFFD2A. The 26 bytes from 0xFFFD20 hold all of it | code; measured 24 Dec 2026 (read back and compared with the panel) |
 | D3 | Segment code | bits 0–6 = segments a–g, bit 7 = the dot; a character table at 0x7924 covers `-` to `Z`, upper case only (N, U, O, R, C, T drawn as lower-case shapes, S as 5, `:` as blank) | code |
-| D4 | LEDs | port B 0xFFFFD6, active low (shadow 0xFFFD36): bit 0 PROGRAM, 1 MIDI RX CH, 2 MIDI TX CH, 3 UTILITY, 4 SAVE, 6 the FUNCTION/protect LED; bit 5 unused; **bit 7 is not an LED** (very probably a DSP reset line: don't write it) | code; inferred (bit 7) |
+| D4 | LEDs | port B 0xFFFFD6, active low (shadow 0xFFFD36): bit 0 PROGRAM, 1 MIDI RX CH, 2 MIDI TX CH, 3 UTILITY, 4 SAVE, 6 the FUNCTION/protect LED; bit 5 unused; **bit 7 is not an LED**: it is the DSP's reset, pulsed low as the first step of the DSP boot. Held low, the sound stops | code; inferred (the wiring) |
 
 ### The sound DSP's program
 
@@ -191,11 +192,13 @@ identities confirmed against the DSP56362 user manual (code, 23 Dec 2026):
 
 | ID | Fact | Tag |
 |---|---|---|
-| G1 | The program runs from P:0 with only the reset vector set (P:1–0xFF are zero): **no interrupts**, a polling main loop with DMA running in the background | code |
-| G2 | Init configures the **HDI08 host interface** (HCR 0xFFFFC2, HPCR 0xFFFFC4, host GPIO 0xFFFFC8/C9) — the link back to the CPU — and the **ESAI** serial-audio port (SAICR 0xFFFFB4, transmit/receive control 0xFFFFB5/B7) for the codec, plus the PLL (0xFFFFFD) | code |
-| G3 | **Parameters arrive by DMA, not polling**: one DMA channel copies the host receive register (HORX 0xFFFFC6) into DSP memory in a 1000-word window; two more carry audio between memory and the ESAI (RX0 0xFFFFA8 in, TX4 0xFFFFA4 out). So nothing in the program reads the host port directly | code |
-| G4 | The engine zeroes its state RAM, seeds defaults (full-scale level, delay-line base pointers), then per audio block polls a go-flag, **de-zippers** the incoming parameters, and runs an oscillator (a squaring waveshaper) and MAC filter loops over a working buffer, with modulo circular buffers for the delay lines | code |
-| G5 | The DSP has **no MIDI, USB or SysEx interface of its own and no factory/test mode**: it is reached only through the CPU's internal host-port protocol | code |
+| G1 | The program runs from P:0 with two vectors: **reset**, and **the serial-audio transmit interrupt** (P:0x3E), which runs once per audio frame: it serves the CPU's handshake, re-aims the audio DMA, applies the master volume, mixes the audio input and runs the per-sample voice code | code |
+| G2 | Init configures the **HDI08 host interface** (HCR 0xFFFFC2, HPCR 0xFFFFC4, host GPIO 0xFFFFC8/C9), the link back to the CPU, the **ESAI** serial-audio port (SAICR 0xFFFFB4, transmit/receive control 0xFFFFB5/B7) for the converter, and the PLL (0xFFFFFD) | code |
+| G3 | **Three DMA channels**: audio in to Y:0x3E–0x3F, audio out from Y:0x40–0x41, and host words into X or Y memory. For host words the CPU raises a host flag and sends an address (bits 0–14 the address, bit 15 = Y memory), then the data words, which land by DMA; address bit 23 asks to read Y:address back. **The host path reaches only X and Y memory, never program memory** | code |
+| G4 | Start-up zeroes 0x1600 words of X and Y memory and seeds defaults; delay lines are in external memory from 0x20000 | code |
+| G5 | The engine waits for the last word of the 1/*n* table, builds its wavetables once from it, then runs a background loop for ever: smoothing of incoming parameters, shaped tables, effect parameters from X:0x3BA on, master volume at X:0x13 | code; inferred (emulated) |
+| G6 | The DSP has **no MIDI, USB or SysEx interface of its own and no factory/test mode**: it is reached only through the CPU's host-port protocol | code |
+| G7 | **The CPU's waits on the DSP have no timeout**: a DSP program that stops answering freezes the unit, with the UTILITY LED flickering, until power-off | code |
 
 ### MIDI input path
 
@@ -220,5 +223,6 @@ identities confirmed against the DSP56362 user manual (code, 23 Dec 2026):
 | Z2 | [polynominal.com's A-Station chip photos](https://www.polynominal.com/novation-a-station/index.html) | CPU and DSP parts |
 | Z3 | Novation, A-Station User Guide, specifications | H4–H6 |
 | Z4 | [NXP/Freescale DSP56362 User Manual](https://www.nxp.jp/docs/en/user-guide/DSP56362UM.pdf) (Rev. 3) | the DSP's register identities (G1–G5) |
+| Z5 | the open [dsp56300](https://github.com/dsp56300/dsp56300) emulator, | the DSP's program (G1, G3, G5), the sample rate (H7) |
 
 Details in [sources.md](https://wiki.jamtronix.com/a-station/sources/index.md).

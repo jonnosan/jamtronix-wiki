@@ -1,8 +1,9 @@
 # Fostex MR-8: menu map
 
 The front-panel pages of firmware v1.21. The setup-menu pages come from the on-screen text strings in the image
-(code); the panel controls come from the printed legends on a unit's top panel (measured 22 Dec 2026). **Nothing
-was watched on a powered unit, and the owner's manual's menu tree was not used**, so this is complete at the level
+(code); the panel controls come from the printed legends on a unit's top panel (measured 22 Dec 2026). **On a
+powered unit only the boot version display and USB mode were seen (24 Dec 2026), and the owner's manual's menu tree
+was not used**, so this is complete at the level
 of *which pages exist*, but the stepping between setup pages is not yet known — those states carry the path
 `unknown`. A script cannot navigate the MR-8 at all (it has no MIDI IN); see Remote navigation.
 
@@ -40,9 +41,9 @@ stateDiagram-v2
 | S4 | `setup.mtc-framerate` | `MTC FrameRate` | unknown | the MTC frame rate | code |
 | S5 | `setup.bar-offset` | `Bar Offset` | unknown | the bar number assigned to the song start (offsets the transmitted/displayed bar) | code |
 | S6 | `setup.init-memory` | `Init Memory` | unknown | reinitialises the unit's memory | code |
-| S7 | `setup.version` | `Version` | unknown | shows the software version (read-only) | code |
+| S7 | `setup.version` | `Version` | unknown | shows the software version (read-only); 1.21 is also shown at boot | code; measured 24 Dec 2026 (at boot) |
 | S8 | `setup.card-info` | `Card Info` | unknown | shows card information (read-only) | code |
-| S9 | `setup.usb-mode` | `USB Mode` | unknown | enters USB card-access mode | code |
+| S9 | `setup.usb-mode` | `USB Mode` | unknown | enters USB card-access mode (menu item `USB`) | code; measured 24 Dec 2026 |
 | S10 | `setup.song-mode` | `Song Mode` | unknown | normal / long-record song mode | code |
 | S11 | `test.key-pcb-test` | `RED LED` / `GREEN LED` / `KEY:` / `OK` / `NG` | unknown | a factory LED-and-key test; unreachable in v1.21 (see [boot-and-firmware.md](https://wiki.jamtronix.com/mr-8/boot-and-firmware/index.md)) | code |
 | S12 | `test.mode-1` | `Test Mode 1` | unknown | a factory test screen; unreachable in v1.21 | code |

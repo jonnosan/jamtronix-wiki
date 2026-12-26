@@ -44,7 +44,8 @@ flowchart LR
   panel(["panel"]):::ext -.-> main["main processor, ESC2"]:::dig
   midi(["MIDI IN, USB"]):::ext -.-> dsp
   mem["SDRAM, SPI flash"]:::dig -.-> main
-  main -.->|"mailbox"| dsp["second processor, ESC2: audio DSP"]:::dig
+  main <-.->|"mailbox"| dsp["second processor, ESC2: audio DSP"]:::dig
+  dsp -.-> mout(["MIDI OUT"]):::ext
   ext(["External In"]):::ext --> ai["input stage"]:::ana --> adc["ADC"]:::conv --> dsp
   dsp --> dac["DACs"]:::conv --> ao["output stages"]:::ana
   ao --> mo(["Mix Out, Phones"]):::ext

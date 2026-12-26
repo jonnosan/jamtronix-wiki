@@ -50,7 +50,7 @@ The dispatch at image 0x13A70 accepts exactly these; any other value resets the 
 |---|---|---|
 | C1 | `00` | resets the parser |
 | C2 | **`02`** | **streaming property set**: `02` then repeated `<id> <v0> <v1> <v2>`. Its collector (image 0x13842) acts on every 4 bytes without waiting for `F7`; same value encoding and setter as C6 |
-| C3 | `04` | **backup header**: two NUL-terminated strings, the **firmware and boot versions** — one unit sent `V1.02` and `V1.06d` [measured 15 Dec 2026]. On restore, its handler reads none of the message's bytes [code] |
+| C3 | `04` | **backup header**: two NUL-terminated strings, the **firmware and sound ROM versions** — one unit sent `V1.02` and `V1.06d` [measured 15 Dec 2026]. On restore, its handler reads none of the message's bytes [code] |
 | C4 | `05` | **`SYX_CMD_BACKUP_PACKET`**: the backup's data packets (an assert at `file\restore.c:322` names it) |
 | C5 | `06` | **end of backup**: a 2-byte block count checked against the packets received (error 5 on mismatch), then the restore closes |
 | C6 | **`07`** | **`SYX_CMD_CONTROL_BATCH`**: sets properties (below) |
@@ -115,6 +115,7 @@ told apart by the handler field, a real function address for a property and a sm
 | S4 | `PROGRAM_TUNE`'s handler clamps to −12…+12 semitones; `PROGRAM_MIXDEST`'s (runtime 0xC0DE) stores the value as a raw byte with **no range check** | code |
 | S5 | **There is no MIDI-channel property.** `SETUP_MIDI_*` is exactly CLOCKIN, CLOCKOUT, THRU and PGMCHANGE, and no channel property exists anywhere in the image, so the per-layer channels **cannot be set this way** — only from the panel, or through a restore of a built setup ([boot-and-firmware.md](https://wiki.jamtronix.com/sr18/boot-and-firmware/index.md)) | code |
 | S6 | Each `SETUP_*` property is a get/set pair on one field of the saved setup (bus message 0x40000F get, 0x400010 set): e.g. THRU is setup byte `0x03`, BACKLIGHT `0x53` (0 off … 10 full) | code |
+| S7 | `PROGRAM_SOUND` changes the current pad's sound: the same note went silent with one value and played another sound with a second. The value is **not** the sound's position in the sound ROM's table; its numbering is not worked out | measured 19 Dec 2026 |
 
 ### The hidden effect-edit pages
 

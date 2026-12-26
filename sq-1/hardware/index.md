@@ -114,6 +114,10 @@ the microcontroller, so mods that change sequencing need the firmware, not the b
 that leave the firmware alone are known, such as an external start/stop input made by pulsing the START/STOP button
 from a one-shot timer ([Audiostry](https://www.audiostry.com/post/korg-sq-1-mod-start-stop-control)) (reported).
 
+Opening the case, as [Auxren's later mod write-up](http://www.auxren.com/2017/12/how-to-bananafy-korg-sq-1.html)
+describes it: pull off the mode selector knob, remove four cross-head screws on the sides and four hex screws on the
+top; two battery wires join the halves, and six screws hold the main board (reported; not tried by us).
+
 ## Memory map
 
 Not known: no firmware has been read, and the part number (which sets the flash and RAM sizes) is not

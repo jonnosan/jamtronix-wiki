@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C6 | 27 Dec 2026 | [midi-documented.md](https://wiki.jamtronix.com/iconnectivity/midi-documented/index.md#where-the-unit-differs-from-the-documents) | Behaviour measured on units, port numbers |
 | C5 | 26 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/iconnectivity/hardware/index.md#block-diagrams) | Added block diagrams |
 | C4 | 26 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/iconnectivity/hardware/index.md#io) | Whether USB can power the unit |
 | C3 | 26 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/iconnectivity/hardware/index.md#io) | DC power input polarity |

@@ -37,7 +37,7 @@ one of K3–K5 (inferred).
 | U1 | No update over MIDI: the program is in a one-time PROM; an update is a chip swap with the unit open (note the chip's orientation) | reported ([fcb1010.eu](https://www.fcb1010.eu/); [el34world](https://el34world.com/Misc/Music/FCB_1.htm)) |
 | U2 | Recovery from a bad chip is fitting another chip; there is nothing to brick in the MCU (its program is external) | inferred |
 | U3 | Presets are kept across a chip swap (they are in the EEPROM), but UnO asks for a dump first and then needs K6 | documented (UnO 1.0.4 guide) |
-| U4 | A custom firmware is plainly possible: five independent ones exist (B4, B5). Each build costs a PROM, unless the MCU is swapped for a flash-based 8051 as [jspyve/FCB1010-lib](https://github.com/jspyve/FCB1010-lib) did | reported; inferred (the cost) |
+| U4 | A custom firmware is plainly possible: replacements from two makers and one from-scratch project exist (B4, B5). Each build costs a PROM, unless the MCU is swapped for a flash-based 8051 as [jspyve/FCB1010-lib](https://github.com/jspyve/FCB1010-lib) did | reported; inferred (the cost) |
 
 ## Open questions
 

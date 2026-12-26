@@ -120,8 +120,8 @@ routine writes the same values ([file-formats.md](https://wiki.jamtronix.com/sr1
 - **F3 is worth knowing before anything else.** Perc ships on the drums' channel, with nothing on the panel to
   warn you, so perc hits arrive indistinguishable from drum hits and a capture looks nonsensical until one layer
   is moved. Setup page 1 sets each layer's channel separately.
-- **An unresolved discrepancy.** The manual gives the Bass map as a **fixed 48–59** (N3). Striking the bass layer's
-  top row on a factory-reset unit produced **40, 42, 44, 46, 49, 51**, and the two bottom corners gave 41 and 50 —
-  which fits neither 48–59 nor the layout of the other two layers. Repeated across two sessions with the same values
-  [measured 15 Dec 2026, **unexplained**]. The saved setup has a bass pad map field, but the firmware does not use it
-  [code].
+- **The Bass pads do not send the documented 48–59.** The firmware's bass pad table is 52–63 (bottom row 53, 55, 57,
+  59, 60, 62; top row 52, 54, 56, 58, 61, 63), moved by octaves with the octave setting [code]. A factory-reset unit
+  sent exactly that table an octave down: 40, 42, 44, 46, 49, 51 on the top row, 41 and 50 at the bottom corners
+  [measured 15 Dec 2026; that the octave setting was −1 is inferred]. The saved setup has a bass pad map field, but
+  the firmware does not use it [code].

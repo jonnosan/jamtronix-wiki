@@ -41,6 +41,15 @@ Addresses are two bytes, high first. Wait for a reply before the next message.
 O1 and O6 together make a **remote panel**: the display and lamps are in CPU data memory ([hardware.md](https://wiki.jamtronix.com/drum-station/hardware/index.md),
 A9 and A10).
 
+Command `66` names a key by its row value and a column bit (bit 0 = column 0); 0, 0 releases.
+
+| ID | Row | Column 0 | Column 1 | Column 2 | Column 3 | Tag |
+|---|---|---|---|---|---|---|
+| R1 | `E0` | 909 kit | 9 | 1 | 5 | inferred (emulated); measured 25 Dec 2026 |
+| R2 | `D0` | 808 kit | − | 2 | 6 | inferred (emulated); measured 25 Dec 2026 |
+| R3 | `B0` | not used | 0 | 3 | 7 | inferred (emulated); measured 25 Dec 2026 |
+| R4 | `70` | MODE | + | 4 | 8 | inferred (emulated); measured 25 Dec 2026 |
+
 ## What a sound chip program receives
 
 | ID | DSP data word | Holds | Tag |
@@ -58,6 +67,8 @@ The program writes `FFFF` to a word when it has taken it.
 | T1 | Whole program ROM read back over MIDI | the same as the image, byte for byte | measured 25 Dec 2026 |
 | T2 | Remote panel | number keys, kit buttons, AUDITION and the Write switch work, and the display reads back | measured 25 Dec 2026 |
 | T3 | Loaded sound chip programs | a ten-voice drum kit, a speech synthesiser with one phoneme a note, and a mono synth, all ours, load, play and leave the stock sounds as they were | measured 25 Dec 2026 |
+| T4 | The whole 2 KB user memory written back byte by byte with `62` (at `0xB000`) | works with the WRITE switch in either position: 893 changed bytes in 44 s, all 2048 read back as intended | measured 26 Dec 2026 |
+| T5 | The chip used | a 27C512 holding the 32 KB image twice; with it written once, half the chip stays blank ([install guide](https://github.com/jonnosan/dstatdsp/blob/main/INSTALL.md)) | measured 25 Dec 2026 |
 
 ## Open questions
 

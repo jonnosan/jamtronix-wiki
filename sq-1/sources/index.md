@@ -35,6 +35,7 @@ None. No SQ-1 firmware image is published, and none has been read from a unit.
 | A6 | [Infineon developer forum, unlocking FM3 flash security](https://community.infineon.com/t5/Legacy-microcontrollers/Unlocking-flash-after-security-is-enabled/td-p/239518) | what flash security blocks and how it is cleared |
 | A7 | [Emil's Projects, volca fm firmware](https://uglyduck.vajn.icu/ep/archive/2018/01/) | a Korg FM4 unit read out over J-Link |
 | A8 | [okyeron/simpleseq](https://github.com/okyeron/simpleseq), [zetof/web-zq1](https://github.com/zetof/web-zq1) | software sequencers modelled on the SQ-1; nothing on its internals |
+| A9 | [Auxren, "How to bananafy the Korg SQ-1"](http://www.auxren.com/2017/12/how-to-bananafy-korg-sq-1.html) (2017) | how the case comes apart |
 
 No custom firmware, firmware dump or undocumented-MIDI study of the SQ-1 was found, and
 [altstrument](https://github.com/philmillman/altstrument) lists none (searched 22 Dec 2026).

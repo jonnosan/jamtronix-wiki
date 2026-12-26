@@ -34,6 +34,7 @@ stateDiagram-v2
     off --> stopped: power on
     stopped --> running_manual_play: START
     stopped --> running_write_1: START
+    stopped --> running_write_2: START
     running_write_1 --> running_write_2: turn MODE
     stopped --> running_play: START
     stopped --> running_compose_edit: START

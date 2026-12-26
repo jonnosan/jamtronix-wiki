@@ -1,7 +1,7 @@
 # Future Retro Zillion: undocumented MIDI
 
 **No firmware has been read for this device yet**, so nothing here comes from the code. The firmware is only in the
-processor itself (no update file exists), so a read needs the part identified first.
+processor itself (no update file exists), so a read needs the chip itself in a programmer: it is an ATmega (measured 24 Dec 2026), the exact part not yet read.
 
 ## Summary
 

@@ -147,7 +147,7 @@ DSP2024P has the same scramble [code].
 |---|---|---|---|---|
 | C1 | 8051-family MCU (8032-class) | the host: panel, MIDI, DSP and EEPROM control | — | code |
 | C2 | 32 KB EPROM ("REV 1.0a") | the program | code space `0x0000`–`0x7FFF` | code |
-| C3 | TI TMS57002 audio DSP | all audio processing; 1M words of DRAM delay memory | external bus, host port at XDATA `0x00`/`0x10`/`0x20` | code (identified from the code, not seen) |
+| C3 | TI TMS57002 audio DSP | all audio processing; 1 MB of DRAM delay memory (512K 16-bit words) | external bus, host port at XDATA `0x00`/`0x10`/`0x20` | code (identified from the code, not seen) |
 | C4 | 1 KB I²C serial EEPROM | presets and settings | two bit-banged GPIO lines | code |
 | C5 | a display latch | segment and strobe outputs | XDATA `0x30` (digit strobe) / `0x31` (segments) | code |
 

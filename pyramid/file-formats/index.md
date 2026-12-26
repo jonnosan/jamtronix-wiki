@@ -80,7 +80,7 @@ Each key starts `TR>nn_`, nn = 01 to 64.
 | K4 | `Channel` | MIDI channel from 0 | if below 17 | code; measured 5 Dec 2026 |
 | K5 | `Track_ID` | a track number | if it isn't nn | code |
 | K6 | `Name` | the track's name | if it has one | measured 5 Dec 2026 |
-| K7 | `Midi_Output` | the sum of 1 = MIDI A, 2 = MIDI B, and 4 and 8 for USB and CV (which is which isn't known) | if below 14 | measured 5 Dec 2026 (A, B); inferred |
+| K7 | `Midi_Output` | 1 = MIDI A, 2 = MIDI B, 3 = USB. 13 has been seen, on a track with two outputs; the other values aren't worked out | if below 14 | measured 5 Dec 2026 (A, B) and 25 Dec 2026 (USB); code (when written) |
 | K8 | `Step_CC`, `Step_Velocity` | the item and velocity last used in STEP mode | if not 1, not 100 | code |
 | K9 | `Euclid_Enable`, `Euclid_Gate` | Euclid mode | if not 0, not 5 | code |
 | K10 | `Scale`, `NR_Gate`, `Chord`, `Hold` | LIVE mode settings | if not 0, 5, 1, 0 | code (`Hold`: inferred) |
@@ -120,6 +120,19 @@ The pattern block, for pattern pp (01 to 32):
 | G3 | `…_FX_TRACK`, `_FX_POSITION`, `_FX_PARAM` | follow type 1: track from 1, slot and parameter from 0 | code |
 | G4 | `AssignTR>iii_tt_…` | the same lines per track; tt is the track from 0 | code |
 | G5 | `CUST>cc>n>aaa:bbb` | custom chords, up to 8 notes each. The last two numbers aren't decoded | code |
+| G6 | `iii` in G1 to G4 | 0 to 4 are encoders 1 to 5, 5 and 6 the touchpad's X and Y | code; measured 25 Dec 2026 (encoders) |
+| G7 | order of a CC assignment's lines | `CC_CHANNEL` (from 1; 255 = the track's) must come last: 4.03's loader makes the assignment when it reads it | code |
+
+### Instrument definitions (`<name>.txt`)
+
+How 4.03 reads them (`0x08026750`):
+
+| ID | Point | Tag |
+|---|---|---|
+| N1 | At most 16 files and 16 instruments are taken; a line is cut after 29 characters; a key is known by its first three letters | code |
+| N2 | The first instrument that matches a track's output and channel is used, never a second; `CHANNEL:0` entries come after the others | code |
+| N3 | CC names keep 8 characters and note names 4. **A shorter name keeps the line end as part of it**, so pad names with spaces to the full width | code; measured 25 Dec 2026 |
+| N4 | `OUT:USB` is accepted (the first letter decides) | code; measured 25 Dec 2026 |
 
 ### `trackNN.mid`
 

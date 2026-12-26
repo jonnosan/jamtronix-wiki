@@ -2,7 +2,7 @@
 
 The front panel's modes and utility pages. The rows come from the owner's manual (version 1.1); **few
 moves were watched on a unit, and the map was not checked against the firmware.** The map is complete at the level of modes and pages. The panel has a
-2-digit LED display, five mode LEDs and EDIT, WRITE and SAVE LEDs; a utility page shows its two-letter code and its
+2-digit LED display, five mode LEDs (PROGRAM, MIDI RX CH, MIDI TX CH, UTILITY, SAVE), a WRITE lamp and an EDIT light; a utility page shows its two-letter code and its
 value in turn. The knobs and Select switches edit sounds, not pages, so they are listed under Panel only.
 
 The format is explained in [the template](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md); `python3 menumap.py route drum-station STATE`

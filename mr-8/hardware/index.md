@@ -5,7 +5,7 @@ part numbers need photos of the board.
 
 ## I/O
 
-IO1–IO6: sockets and labels measured 22 Dec 2026 on a unit's top panel. IO7–IO10 come from the firmware and published descriptions; the unit's other faces were not examined.
+IO1–IO6: sockets and labels measured 22 Dec 2026 on a unit's top panel. IO7–IO10 come from the firmware and published descriptions, and USB card access was used on a unit (24 Dec 2026); the unit's other faces were not examined.
 
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
@@ -80,7 +80,7 @@ None known.
 
 | ID | Block | How it works | Made in | Tag |
 |---|---|---|---|---|
-| BD1 | Recording | 8 tracks of 16-bit audio on CompactFlash, 44.1 kHz, or 22.05 kHz in long-record mode | digital | code; reported |
+| BD1 | Recording | 8 tracks of 16-bit audio on CompactFlash, 44.1 kHz, or 22.05 kHz in long-record mode | digital | code; reported; measured 24 Dec 2026 (44.1 kHz 16-bit mono take files) |
 | BD2 | Input simulation | mic types or guitar amp types on input A | digital, chip not known | measured 22 Dec 2026 (panel legends); inferred (digital) |
 | BD3 | Mixer | track faders and pan, effect send per channel | digital, chip not known | measured 22 Dec 2026 (panel legends); inferred (digital) |
 | BD4 | Effects | one at a time: room, plate, hall or delay | digital, chip not known | measured 22 Dec 2026 (panel legends); inferred (digital) |
@@ -98,7 +98,7 @@ None known.
 | H4 | Working memory | SDRAM in the cached window at `0x8C400000`, where the program is copied and run | code |
 | H5 | MIDI | the SuperH on-chip serial controller (SCI); MIDI OUT only | code; inferred |
 | H6 | Storage | CompactFlash card, FAT16 | reported |
-| H7 | Computer interface | USB, for copying the card's WAV files to a computer | reported |
+| H7 | Computer interface | USB: the card mounts as a disk, `FOSTEX MR-8` ([file formats](https://wiki.jamtronix.com/mr-8/file-formats/index.md)) | measured 24 Dec 2026 |
 
 ## Chips
 

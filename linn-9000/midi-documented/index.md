@@ -24,7 +24,7 @@ The Linn 9000 owner's and service manual (details in [sources.md](https://wiki.j
 | D4 | Echo | in to out | passes what arrives to the current track's channel | documented |
 | D5 | Drum notes | in, out | drums can be sent and played by MIDI; the program holds this map | documented; code |
 
-The map in both programs, one note for each of the 18 drums (code; that the order is the one [linn9000fs](https://sourceforge.net/projects/linn9000fs/) gives, and that it is the default, is inferred):
+The map is at `0xF033C` in 5.17 and `0xF0374` in 6.62 (code). In both programs, one note for each of the 18 drums (code; that the order is the one [linn9000fs](https://sourceforge.net/projects/linn9000fs/) gives, and that it is the default, is inferred):
 
 | ID | Drum | Note | Drum | Note |
 |---|---|---|---|---|

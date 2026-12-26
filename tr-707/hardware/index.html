@@ -27,11 +27,11 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 .grid>main:only-child{grid-column:1/-1}
 .copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Roland TR-707 (and TR-727): Hardware", "url": "https://wiki.jamtronix.com/tr-707/hardware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-26", "description": "Roland TR-707 (and TR-727): specifications, chips, memory map"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Roland TR-707 (and TR-727): Hardware"><meta property="og:url" content="https://wiki.jamtronix.com/tr-707/hardware/"><meta property="og:description" content="Roland TR-707 (and TR-727): specifications, chips, memory map"><meta property="og:image" content="https://wiki.jamtronix.com/og/tr-707.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Roland TR-707 (and TR-727): Hardware", "url": "https://wiki.jamtronix.com/tr-707/hardware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-27", "description": "Roland TR-707 (and TR-727): specifications, chips, memory map"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Roland TR-707 (and TR-727): Hardware"><meta property="og:url" content="https://wiki.jamtronix.com/tr-707/hardware/"><meta property="og:description" content="Roland TR-707 (and TR-727): specifications, chips, memory map"><meta property="og:image" content="https://wiki.jamtronix.com/og/tr-707.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
 <header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#io">I/O</a></li><li><a href="#block-diagrams">Block diagrams</a></li><ul><li><a href="#physical-chips-and-sockets">Physical: chips and sockets</a></li><li><a href="#logical-inside-the-cpu-stock-firmware">Logical: inside the CPU, stock firmware</a></li><li><a href="#logical-modified-firmware">Logical: modified firmware</a></li><li><a href="#block-by-block">Block by block</a></li></ul><li><a href="#specifications">Specifications</a></li><li><a href="#chips">Chips</a></li><ul><li><a href="#cpu-ports">CPU ports</a></li><li><a href="#timers-and-interrupts">Timers and interrupts</a></li><li><a href="#voice-timing">Voice timing</a></li><li><a href="#sync">Sync</a></li><li><a href="#lcd">LCD</a></li></ul><li><a href="#memory-map">Memory map</a></li><ul><li><a href="#panel">Panel</a></li></ul><li><a href="#sources">Sources</a></li><li><a href="#pages">TR-707 (and TR-727) pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/roland/">Roland</a> › <a href="/tr-707/">TR-707 (and TR-727)</a> › Hardware · last changed 26 Dec 2026 (19a6c95) · <a id="report" data-title="TR-707 (and TR-727) Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tr-707/hardware.md">GitHub</a> · <a href="/tr-707/hardware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Roland TR-707 (and TR-727): Hardware. jamtronix wiki, https://wiki.jamtronix.com/tr-707/hardware/ (last changed 26 Dec 2026, 19a6c95). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/tr-707/" >Overview</a><a href="/tr-707/midi-documented/" >Documented MIDI</a><a href="/tr-707/midi-undocumented/" >Undocumented MIDI</a><a href="/tr-707/hardware/" class="on">Hardware</a><a href="/tr-707/boot-and-firmware/" >Boot and firmware</a><a href="/tr-707/file-formats/" >File formats</a><a href="/tr-707/menu-map/" >Menu map</a><a href="/tr-707/sources/" >Sources</a><a href="/tr-707/compare-tr-707-808-909/" >Roland TR-707, TR-808 and TR-909 compared</a><a href="/tr-707/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="roland-tr-707-hardware">Roland TR-707: hardware</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#io">I/O</a></li><li><a href="#block-diagrams">Block diagrams</a></li><ul><li><a href="#physical-chips-and-sockets">Physical: chips and sockets</a></li><li><a href="#logical-inside-the-cpu-stock-firmware">Logical: inside the CPU, stock firmware</a></li><li><a href="#logical-modified-firmware">Logical: modified firmware</a></li><li><a href="#block-by-block">Block by block</a></li></ul><li><a href="#specifications">Specifications</a></li><li><a href="#chips">Chips</a></li><ul><li><a href="#cpu-ports">CPU ports</a></li><li><a href="#timers-and-interrupts">Timers and interrupts</a></li><li><a href="#voice-timing">Voice timing</a></li><li><a href="#sync">Sync</a></li><li><a href="#lcd">LCD</a></li></ul><li><a href="#memory-map">Memory map</a></li><ul><li><a href="#panel">Panel</a></li><li><a href="#on-chip-ram-variables-selected">On-chip RAM variables (selected)</a></li></ul><li><a href="#sources">Sources</a></li><li><a href="#pages">TR-707 (and TR-727) pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/roland/">Roland</a> › <a href="/tr-707/">TR-707 (and TR-727)</a> › Hardware · last changed 27 Dec 2026 (f1a570b) · <a id="report" data-title="TR-707 (and TR-727) Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tr-707/hardware.md">GitHub</a> · <a href="/tr-707/hardware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Roland TR-707 (and TR-727): Hardware. jamtronix wiki, https://wiki.jamtronix.com/tr-707/hardware/ (last changed 27 Dec 2026, f1a570b). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/tr-707/" >Overview</a><a href="/tr-707/midi-documented/" >Documented MIDI</a><a href="/tr-707/midi-undocumented/" >Undocumented MIDI</a><a href="/tr-707/hardware/" class="on">Hardware</a><a href="/tr-707/boot-and-firmware/" >Boot and firmware</a><a href="/tr-707/file-formats/" >File formats</a><a href="/tr-707/menu-map/" >Menu map</a><a href="/tr-707/sources/" >Sources</a><a href="/tr-707/compare-tr-707-808-909/" >Roland TR-707, TR-808 and TR-909 compared</a><a href="/tr-707/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="roland-tr-707-hardware">Roland TR-707: hardware</h1>
 <p>The parts and the CPU port wiring are from Roland's service notes. The service notes print no memory map; the map
 here is the one in <a href="https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr707.cpp">MAME's TR-707 driver</a>,
 written from the same notes, and every block of it is used by the code as described at the addresses given.
@@ -266,6 +266,7 @@ Addresses are for MAME's dump (see <a href="/tr-707/">TR-707 (and TR-727)</a>). 
     direction LR
     clk[&quot;tempo clock or MIDI clock&quot;]:::dig -.-&gt; seq[&quot;sequencer, shuffle, flam&quot;]:::dig
     midi[&quot;MIDI receive&quot;]:::dig -.-&gt; trg
+    midi -.-&gt;|&quot;velocity&quot;| acc
     seq -.-&gt; trg[&quot;trigger word, on a 2.8 ms grid&quot;]:::dig
     seq -.-&gt; acc[&quot;6-bit accent level&quot;]:::dig
     knob[&quot;accent knob, timed&quot;]:::dig -.-&gt; acc
@@ -303,7 +304,7 @@ Addresses are for MAME's dump (see <a href="/tr-707/">TR-707 (and TR-727)</a>). 
 <tr>
 <td><a class="rid" id="BL2" href="#BL2">BL2</a></td>
 <td>Amplitude envelope</td>
-<td>analogue: on the drum channels it drives the shared DAC's reference; on the cymbals an amplifier after the DAC</td>
+<td>analogue: on the drum channels it drives the shared DAC's reference; on the cymbals an amplifier after the DAC; the hi-hat has a further amplifier that shapes closed against open</td>
 <td>analogue</td>
 <td><span class="t t-documented">documented</span> (service notes p.6-8)</td>
 </tr>
@@ -892,14 +893,100 @@ block confirmed by its uses in the code. The RAM layout is in <a href="/tr-707/f
   three digits (digit table <code>$FF4E</code>), 23-25 the triangles, mode labels and track numbers (<code>$EC68</code>, <code>$D5CA-$D6CD</code>).
   (<span class="t t-code">code</span>)</li>
 </ul>
+<h3 id="on-chip-ram-variables-selected">On-chip RAM variables (selected)</h3>
+<p>Addresses from the code; a role beyond the behaviour described in this folder is inferred. All are zeroed at reset.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Address</th>
+<th>Use</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="G1" href="#G1">G1</a></td>
+<td><code>$50-$53</code> / <code>$54-$57</code></td>
+<td>key state per row / new-press events (the Panel table)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G2" href="#G2">G2</a></td>
+<td><code>$58-$5B</code></td>
+<td>LED shadow</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G3" href="#G3">G3</a></td>
+<td><code>$5D</code> / <code>$5E</code> / <code>$97</code></td>
+<td>step / clock within the step / clocks to the next quarter note</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G4" href="#G4">G4</a></td>
+<td><code>$68-$69</code>, <code>$6C</code>, <code>$6D</code></td>
+<td>measure, track index, mode byte</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G5" href="#G5">G5</a></td>
+<td><code>$7F</code></td>
+<td>flags: bit 0 running, bit 6 SD1/SD2 flam toggle</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G6" href="#G6">G6</a></td>
+<td><code>$86</code></td>
+<td>timer phase 0-3</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G7" href="#G7">G7</a></td>
+<td><code>$96</code>, <code>$AE</code></td>
+<td>voice-select shadow, pending trigger address</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G8" href="#G8">G8</a></td>
+<td><code>$9B</code>, <code>$9D</code>, <code>$A0</code>, <code>$C1</code></td>
+<td>accent-knob time, knob level 0-15, last table accent, MIDI accent</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G9" href="#G9">G9</a></td>
+<td><code>$A4</code></td>
+<td>tape-tone half-period</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G10" href="#G10">G10</a></td>
+<td><code>$A9</code></td>
+<td>cartridge bank code (0 / 4 / 8)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G11" href="#G11">G11</a></td>
+<td><code>$BA</code>, <code>$BB</code>, <code>$C0</code>, <code>$C5</code></td>
+<td>MIDI flags: <code>$BA</code> bit 0 transmit table B; <code>$C0</code> bit 1 "key event from MIDI"; <code>$C5</code> bits 0-1 pending WSF / RQF, bit 5 transmit-notes mode</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G12" href="#G12">G12</a></td>
+<td><code>$E0-$F9</code></td>
+<td>LCD shadow, 26 bytes</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="sources">Sources</h2>
 <p>The TR-707/727 Service Notes (parts, schematic, circuit description, CPU port table) and the owner's manual; the
 memory map from <a href="https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr707.cpp">MAME's TR-707 driver</a>
 and its <a href="https://github.com/mamedev/mame/blob/master/src/mame/roland/mb63h114.cpp">MB63H114 counter model</a>. The
 trigger-out circuit is described by
 <a href="https://synthhacker.blogspot.com/2015/04/s-triggers-from-tr-707-drum-machine.html">synthhacker, "S-triggers from the TR-707"</a>.
-Details in <a href="/tr-707/sources/">Sources</a>.</p><div data-pagefind-ignore><h2 id="pages">TR-707 (and TR-727) pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/tr-707/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>23 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/tr-707/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/tr-707/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>26 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/tr-707/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/tr-707/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/tr-707/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/tr-707/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/tr-707/compare-tr-707-808-909/">Roland TR-707, TR-808 and TR-909 compared</a></td><td>a page of its own</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P10" href="#page-P10">P10</a></td><td><a href="/tr-707/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>26 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 26 Dec 2026 from bba76c2</footer>
+Details in <a href="/tr-707/sources/">Sources</a>.</p><div data-pagefind-ignore><h2 id="pages">TR-707 (and TR-727) pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/tr-707/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>23 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/tr-707/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/tr-707/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/tr-707/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/tr-707/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/tr-707/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/tr-707/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/tr-707/compare-tr-707-808-909/">Roland TR-707, TR-808 and TR-909 compared</a></td><td>a page of its own</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P10" href="#page-P10">P10</a></td><td><a href="/tr-707/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>27 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 27 Dec 2026 from f1a570b</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

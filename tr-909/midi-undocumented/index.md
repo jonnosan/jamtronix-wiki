@@ -26,8 +26,7 @@ bank (a pattern group's steps, the track area, the pattern headers) without send
 ### The bank dump, beyond the documents
 
 The documented message set is in [midi-documented.md](https://wiki.jamtronix.com/tr-909/midi-documented/index.md#sysex-the-bank-dump). These are the
-behaviours the documents leave out. They come from the read of the data model, which was not checked by a second
-read.
+behaviours the documents leave out.
 
 | ID | Behaviour | Where | Tag |
 |---|---|---|---|
@@ -69,9 +68,8 @@ read.
 - For the thru, every instruction in both images that writes bit 1 of `FF69` or bit 6 of `FF67` was searched for;
   none sets them, and on-chip RAM is cleared at reset (`02CD`–`02FB`). An indirect write (through a pointer) was
   not found, but is not fully excluded [code].
-- The boot, test-hook and MIDI-receive findings, and the data-model read behind the dump details X9–X13, were each
-  checked by a second, adversarial read against the listings, the ROM bytes and a render of the service notes' MIDI
-  page.
+- The boot, test-hook, MIDI and data-model findings, including the dump details X9–X13, were each checked by a
+  second, adversarial read against the listings and the documents.
 - A small decoder written for this read decodes a bank, a `.syx` dump or a cartridge image into the layout in
   [file-formats.md](https://wiki.jamtronix.com/tr-909/file-formats/index.md); run on the factory `.syx` shipped with the
   [DDV 909 Librarian](https://sites.google.com/ddv.com/ddv-909-librarian), all 16 block checksums come out good.

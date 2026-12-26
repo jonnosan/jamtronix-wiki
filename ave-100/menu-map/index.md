@@ -2,8 +2,8 @@
 
 The AVE-100 has no screen: its states show on the lights of the seven key buttons, the Recorder and Anti-Feedback
 buttons and the two pads. Most of the panel is switches and knobs that set a value without changing what you see.
-This map covers firmware V1.2.0 and is complete as far as the manual and the code go; **no row has been seen on a
-unit**. Rows tagged `code` are read from the firmware.
+This map covers firmware V1.2.0 and is complete as far as the manual and the code go; **only update mode and the pads' power-on
+combination have been watched on a unit**. Rows tagged `code` are read from the firmware.
 
 The format is explained in [the template](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md).
 
@@ -26,6 +26,7 @@ Nothing on the panel can be worked remotely: USB carries audio only.
 | C11 | Gain knob | mic preamp gain (XLR only); the ring shows the level, red when clipping | none | documented |
 | C12 | Auto-Tune knob and the other effect knobs | how strongly each effect works; no effect on the state | none | documented |
 | C13 | 48 V switch | phantom power for the XLR input | none | documented |
+| C14 | Power switch (back) | on and off | none | measured 24 Dec 2026 |
 
 ## Overview
 
@@ -61,7 +62,7 @@ The looper runs alongside the key states: the two groups don't affect each other
 | S8 | `recorder.overdubbing` | not described | Recorder, Recorder, Recorder | | documented |
 | S9 | `recorder.stopped` | Recorder flashes blue | Recorder, Recorder, Recorder x2 | | documented |
 | S10 | `test-mode` | all 28 LEDs in one colour; audio passes through unprocessed | power-on: C+B | the LED colour and brightness; **the pads' calibration is saved** | code |
-| S11 | `update-mode` | red LED flashing; a USB HID device for the updater | power-on: Anti-Feedback+Recorder | | documented; code (updater) |
+| S11 | `update-mode` | Anti-Feedback and Recorder flashing red; a USB HID device for the updater | power-on: Anti-Feedback+Recorder | | documented; measured 24 Dec 2026 |
 
 ## Moves
 
@@ -116,4 +117,4 @@ can neither press a control nor read a light.
 |---|---|
 | Q1 | What the lights show while the looper plays and overdubs |
 | Q2 | Whether a key button in `keylearn.result` starts a new detection (M8) |
-| Q3 | Everything here is from the manual and the code: none of it has been seen on a unit |
+| Q3 | Apart from update mode and the latching pads, nothing here has been watched on a unit |

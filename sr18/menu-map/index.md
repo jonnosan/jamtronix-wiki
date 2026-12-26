@@ -24,9 +24,9 @@ page `hold X` is pressing X and keeping it down, and `release X` is letting go; 
 | C7 | VALUE, INC / DEC | change the value shown; on the main screens, the pattern or Song | none | documented |
 | C8 | Numbers 0–9 | enter a value; a number not finished within 2 s is dropped | none | documented |
 | C9 | REC | **also the "yes" or ENTER button**. Its LED is lit while recording, and blinks while a question waits for it or in Practice mode | none | documented; code (Practice) |
-| C10 | PLAY | starts, pauses, carries on. Its LED blinks when Practice is about to turn into recording | none | documented; code (the LED) |
+| C10 | PLAY | starts, pauses, carries on. The code also blinks a PLAY light when Practice is about to turn into recording; only the XR20 has one (the SR18's only lights are REC and TEMPO) | none | documented; code (the light) |
 | C11 | STOP | stops and goes back to the start. Pressed again at the start: MIDI panic | none | documented; code |
-| C12 | A, B, FILL | choose the part. While playing, A or B is queued and its LED blinks until it comes in; FILL comes in at once (M131) | none | documented; code (the LED) |
+| C12 | A, B, FILL | choose the part. While playing, A or B is queued until it comes in (the code blinks a light there, which only the XR20 has); FILL comes in at once (M131) | none | documented; code (the light) |
 | C13 | PRESET/USER | changes between preset and user patterns, or kits on any Drum Set or Effects page. The screen shows `USER` for user | none | documented; code (kits) |
 | C14 | ERASE | held: asks what to erase | none | documented |
 | C15 | SAVE/COPY | held: asks where to save | none | documented |
@@ -78,7 +78,7 @@ for a user pattern, and bottom right the page number (in a menu) or the tempo (o
 | ID | State | You see | Path | Set here | Tag |
 |---|---|---|---|---|---|
 | S1 | `pattern.stopped` | the pattern's name, or `EMPTY PATT`, or `NO NAME`; its number; the tempo | (home) | **at power-on always preset pattern 00, part A**, so press PRESET/USER before recording or erasing. Pattern 00–99, A, B, FILL, PRESET/USER, layer, tempo | code; documented |
-| S2 | `pattern.playing` | `BEAT ###` / the pattern. With a pattern queued: `### NEXT` / `PATT##`. PLAY LED lit | PLAY | the next pattern or part (queued); tempo | code; documented |
+| S2 | `pattern.playing` | `BEAT ###` / the pattern. With a pattern queued: `### NEXT` / `PATT##` | PLAY | the next pattern or part (queued); tempo | code; documented |
 | S3 | `pattern.practice` | as stopped, with the metronome running and the **REC LED blinking**. The pads play but nothing is recorded | PRESET/USER, REC | | documented; code (the LED) |
 | S4 | `pattern.recording` | as playing, with the REC LED lit | PRESET/USER, REC+PLAY | pads record; ROLL; quantize, swing and the rest from Record Setup | documented; code |
 | S5 | `refused.record` | `CANT REC` / `PRESET` | REC | a preset pattern can't be recorded | code |
@@ -94,7 +94,7 @@ for a user pattern, and bottom right the page number (in a menu) or the tempo (o
 | S15 | `step-edit` | `###/##` (beat / sub-beat) and the pad / `VOL #`, or a note name for the bass, or `EMPTY` | STEP EDIT | add a note with a pad; volume 1–8 | code; documented |
 | S16 | `erase-step` | `ERASE` / `STEP?` | STEP EDIT, hold ERASE | one note (pattern) or one step (Song) | code; documented |
 | S17 | `pattern-play.stopped` | `PATTERN` / `PLAY` | PTN PLAY | | code; documented |
-| S18 | `pattern-play.playing` | the beat, or the next pattern as in S2. The code lights an LED for the pad that plays and blinks the queued one's; the manuals mention no pad LEDs | PTN PLAY, PAD | pad, A, B, FILL, PRESET/USER: what plays next | code; documented |
+| S18 | `pattern-play.playing` | the beat, or the next pattern as in S2. The code lights the pad that plays and blinks the queued one's: the XR20's pad lights, which the SR18 doesn't have | PTN PLAY, PAD | pad, A, B, FILL, PRESET/USER: what plays next | code; documented |
 | S19 | `pattern-play.recording` | as playing, with the REC LED lit | PTN PLAY, PAD, REC | what you play goes into the current Song, which the manual says must be empty | documented; code |
 | S86 | `pattern-play.armed` | `PATTERN` / `PLAY`, with the REC LED lit; nothing plays yet | PTN PLAY, REC+PLAY | the first pad starts the recording | code; documented |
 | S20 | `pattern-play-assign` | `PAD## TO` / `PATT##` | PTN PLAY, PAGE UP | the pad; its pattern, A or B, PRESET/USER | code; documented |
@@ -159,7 +159,7 @@ for a user pattern, and bottom right the page number (in a menu) or the tempo (o
 | S79 | `system-setup.send-out` | `SEND OUT` / `MIDI?` | SYSTEM SETUP, PAGE UP to page | back up the user memory over MIDI | code; documented |
 | S80 | `sending` | `SENDING` / `MIDI` | SYSTEM SETUP, PAGE UP to page, REC | every button is ignored until it ends | code; documented (the screen) |
 | S81 | `version.application` | `VERSION` / `V#.##` | power-on: SYSTEM SETUP | read only; not in the manual | code; reported |
-| S82 | `version.soundrom` | `SOUNDROM` / a version | power-on: SYSTEM SETUP, PAGE UP | read only; not in the manual | code |
+| S82 | `version.soundrom` | `SOUNDROM` / a version | power-on: SYSTEM SETUP, PAGE UP | read only; not in the manual | code; measured 21 Dec 2026 |
 | S83 | `restore` | `RESTORE` / `MIDI`; then counts `RESTORE #` and `CLEANUP #` as data arrives | power-on: SAVE/COPY | waits for a backup; every button is ignored | code; documented; measured 15 Dec 2026 |
 | S84 | `reinit` | `SYSTEM` / `REINIT` | power-on: SAVE/COPY+ERASE | wipes the user memory, then starts as usual | code; documented; measured 15 Dec 2026 (that it resets) |
 | S85 | `download` | `Download Ready` | power-on: REC | the boot loader, waiting for a firmware file | reported |
@@ -226,7 +226,7 @@ only while its button is held**. Letting go cancels a question; while REC is als
 | M45 | `pattern.recording` | REC | `pattern.playing` | stops recording; the pattern plays on | none | code |
 | M46 | `pattern.stopped` | REC | `pattern.practice` | user pattern (PRESET/USER until `USER` shows) | none | documented |
 | M47 | `pattern.practice` | REC | `pattern.stopped` | | none | code |
-| M48 | `pattern.practice` | PLAY | `pattern.recording` | **it does record**: from the metronome's next first beat, the PLAY LED blinking until then | none | code |
+| M48 | `pattern.practice` | PLAY | `pattern.recording` | **it does record**: from the metronome's next first beat | none | code |
 | M49 | `pattern.stopped`, `pattern.playing` | REC | `refused.record` | preset pattern | none | code |
 | M50 | `refused.record` | release REC | back | | none | code |
 | M51 | `pattern.stopped`, `step-edit` | hold ERASE | `refused.erase` | preset pattern | none | code |
@@ -346,7 +346,7 @@ only while its button is held**. Letting go cancels a question; while REC is als
 | H4 | M24, M53, M65, M66, M68, M69, M87, M96, M103 | erase, with no undo; so does ERASE in M90. For patterns and Songs, switching off without saving should bring the saved version back. **REC twice on the pattern question erases the Fill as well, and a pad needs no REC at all** | documented; code; inferred (switching off) |
 | H5 | M61, M100, M121, M124 | overwrite the destination, with no second question. SAVE TO offers the number you are on. **Copied and appended patterns and Songs aren't permanent** until the destination is chosen and saved | documented; code |
 | H6 | M6 | patterns, Songs, kits and setup that weren't saved are lost. An unsaved pattern does survive choosing another | documented; code |
-| H7 | Choosing another pattern with an edited kit | loses the kit's edits by the manual; by the code only a preset kit's, while an edited user kit waits until power-off. With SET MODE `MANUAL` the kit stays. The screen's DRUMSET EDITED sign is the only warning | documented; code |
+| H7 | Choosing another pattern with an edited kit | loses the kit's edits by the manual; by the code only a preset kit's, while an edited user kit waits until power-off. With SET MODE `MANUAL` the kit stays. The screen's DRUMSET EDITED sign is the only warning, and it shows only on the Drum Set and Effects pages, while the current layer's kit or bass has unsaved edits | documented; code; measured 25 Dec 2026 (the sign) |
 | H8 | Practice (REC alone), then PLAY | it starts recording into the pattern | code |
 | H9 | Song steps | on the STEP screen a turn of VALUE or a number replaces the step shown, without REC | documented; code |
 | H10 | The demo | while it plays, CLOCK IN, CLOCKOUT and PRG CHNG are off, so MIDI transport can't stop it; it puts them back after | code |

@@ -6,7 +6,7 @@
 | I2 | Model(s) covered | the 1U Drum Station rack module: the "classic" first version (1995/96), the V2 (1997, orange lettering) and the D-Station (2002, a new panel on the same design). One owner's manual covers them all |
 | I3 | Firmware studied | **v1.3**, read and disassembled: both EPROMs of one unit read (hashes only, in [sources.md](https://wiki.jamtronix.com/drum-station/sources/index.md)), and the 32 KB program disassembled with a recursive-descent pass over [MAME's MN1880 decoder](https://github.com/mamedev/mame/blob/master/src/devices/cpu/mn1880/mn1880d.cpp). The 1.2 → 1.3 difference is six bytes; the sample ROM did not change |
 | I4 | Units examined | one rack unit with OS 1.3, opened to read its chips, played over MIDI, and running our [firmware 1.4](https://wiki.jamtronix.com/drum-station/firmware-1.4/index.md) since 25 Dec 2026 |
-| I5 | Findings as of | 25 Dec 2026 |
+| I5 | Findings as of | 27 Dec 2026 |
 | I6 | Study level | tried on a unit |
 | I7 | Released | 1995 (reported: [Wikipedia](https://en.wikipedia.org/wiki/Novation_Digital_Music_Systems)) |
 | I8 | Latest official firmware | 1.3 (documented) |

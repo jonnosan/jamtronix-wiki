@@ -27,6 +27,7 @@ The DSP loads itself from the **sample ROM**, not from the CPU:
 | D5 | Knobs and CCs | nothing is sent when one moves: the value goes out with the next hit | inferred (emulated); measured 26 Dec 2026 (level: heard at the next hit) |
 | D6 | Hats | closed and open hat share a slot in each kit | inferred (emulated) |
 | D7 | Which slots a note reaches | depends on the program's General MIDI kit setting | inferred (emulated) |
+| D8 | Starting a voice | if it is sounding, a fast-fade word and a wait of about 0.5 ms; then the slot's mask bit cleared, its block written (15 to 38 words), the bit set. The CPU times each voice and clears its bit | inferred (emulated) |
 
 ## The program
 
@@ -38,6 +39,7 @@ The DSP loads itself from the **sample ROM**, not from the CPU:
 | P4 | Output buses | eight words, `0x3FC0` to `0x3FCE` (even addresses), one per DAC channel | code |
 | P5 | Kick wave | data `0x0500`-`0x05FF` is one cycle of the 909 bass drum's oscillator. Writing another changes the drum at once | measured 25 Dec 2026 |
 | P6 | Modelled sounds | the kicks read no samples; the snares and 808 toms mix a noise sample with their oscillators ([block diagrams](https://wiki.jamtronix.com/drum-station/hardware/index.md#block-diagrams)) | code |
+| P7 | Load | 756 clocks a sample; the stock program uses about 225 with little playing and about 700 with 8 voices | inferred (emulated) |
 
 ## Room for your own program
 

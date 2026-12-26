@@ -49,5 +49,6 @@ R4 is byte-identical to R2 below. For reference, the dump that
 | A4 | [Sonicstate: Novation Drumstation](https://sonicstate.com/synth/novation_drumstation/) | owners' notes (an undersized early power supply, voice stealing) and a Windows SysEx editor, whose link is dead |
 | A5 | [Sound On Sound's review](https://www.soundonsound.com/reviews/novation-drumstation) (1996) | the original unit and its polyphony |
 | A6 | [drumstation-emulator](https://github.com/amorgan101010/drumstation-emulator) (Aileen Morgan) | a complete software Drum Station that runs the original ROMs |
+| A7 | [drumstation-emulator-plugin](https://github.com/invexis-live/drumstation-emulator-plugin) | VST3 and AU plugin of A6 |
 
 We found no SysEx specification, firmware disassembly, service manual or test-mode report.

@@ -56,12 +56,20 @@ other XG instruments of the period.
 The List Book gives the `5F` address table and the SEQ block layout; this is the format a librarian uses to save
 and reload a unit's user memory.
 
+The parameter changes on `5F` (three address bytes, one data byte `dd`, no checksum):
+
+| ID | Message | Function | Tag |
+|---|---|---|---|
+| Q2 | `F0 43 10 5F 00 00 00 dd F7` | bulk mode on / off (also requestable) | documented |
+| Q3 | `F0 43 10 5F 08 00 00 dd F7` | clear song (received only) | documented |
+| Q4 | `F0 43 10 5F 08 01 00 dd F7` | clear pattern (received only) | documented |
+
 ### Universal messages
 
 | ID | Message | Function | Tag |
 |---|---|---|---|
 | U1 | Identity Reply `F0 7E 7F 06 02 43 00 41 02 55 00 00 00 01 F7` | the QY70's answer to a Universal Device Inquiry: Yamaha manufacturer `43`, followed by the device-family and member bytes | documented |
-| U2 | `F0 43 7E 00 ss 7F F7`, **Section Control**: `ss` = `08` INTRO, `09` MAIN A, `0A` MAIN B, `0B` FILL AB, `0C` FILL BA, `0D` ENDING, `0E` BLANK (song mode only) | changes section like the white keys; it can't press any other key | documented; code |
+| U2 | `F0 43 7E 00 ss 7F F7` (`7F` = on), **Section Control**: `ss` = `08` INTRO, `09` MAIN A, `0A` MAIN B, `0B` FILL AB, `0C` FILL BA, `0D` ENDING, `0E` BLANK (song mode only) | changes section like the white keys; it can't press any other key. The byte after `ss` is on / off | documented; code |
 
 ## Where the unit differs from the documents
 

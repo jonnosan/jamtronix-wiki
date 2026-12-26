@@ -1,7 +1,7 @@
 # iConnectivity mio4 and iConnectMIDI4+: documented MIDI implementation
 
-What the maker documents, restated in our own words. No unit was examined, so nothing here is marked as differing
-from a unit.
+What the maker documents, restated in our own words. What one mio4 and one iConnectMIDI4+ did is under
+"Where the unit differs from the documents".
 
 ## Sources
 
@@ -79,4 +79,26 @@ which ones these two answer is reported by the command list (D2).
 
 ## Where the unit differs from the documents
 
-Nothing examined on a unit for this write-up.
+| ID | Unit | Behaviour | Tag |
+|---|---|---|---|
+| W1 | both | the protocol works over a network MIDI session, so no USB lead is needed to configure either | measured 5 and 11 Dec 2026 |
+| W2 | both | a write sent without the `0x2000` flag (C5) is ignored with no reply or error | measured 13 and 17 Dec 2026 |
+| W3 | mio4 | supported commands include `0x05`, `0x07`, `0x09`, `0x0B`, `0x0D`, `0x10`–`0x12`, `0x14`, `0x16`, `0x18`, `0x20`–`0x2E`, `0x70` and `0x7E`; reset IDs 1 and 2; save/restore IDs 1–3 | measured 17 Dec 2026 |
+| W4 | mio4 | Reset (ID 1) is acknowledged, then every network session is gone for about 5 s and the saved routes come back | measured 17 Dec 2026 |
+| W5 | iConnectMIDI4+ | Reset is not acknowledged, but the unit does restart (about 9 s off the network) | measured 23 Dec 2026 |
+| W6 | mio4 | a newly opened network session passes no MIDI until about four clock synchronisations have completed (31 s at one every 10 s), so a client should open with a quick burst of them | measured 11 Dec 2026 |
+| W7 | iConnectMIDI4+ | a network session stayed occupied by a computer that had stopped using it, for as long as that computer's MIDI driver held on | measured 10 Dec 2026 |
+| W8 | mio4 | a DIN input that received a SysEx without its `F7` passed nothing more, including later messages starting with `F0`. A power cycle or Reset (W4) cleared it; the unit still answered SysEx on a network session with its routes intact | measured 17 Dec 2026 |
+| W9 | mio4 | a message sent **into** a network session is cut above about 1,460 bytes: 1,440 passed, 1,500 did not, and after some of 2,000 bytes the session accepted nothing more until a Reset sent on another session. 63,541 bytes passed in the other direction. Keep a message under 1,400 bytes; the likely cause is that only the first IP fragment is taken (inferred). Measured on one session, towards a USB-hosted device; not tried with segmented SysEx or on the iConnectMIDI4+ | measured 26 Dec 2026 |
+| W10 | mio4 | as a device on another unit's USB host jack (here an iConnectMIDI4+), its device jack 1 shows as USB ID `2321:0007` with 16 MIDI ins and 16 outs | measured 23 Dec 2026 |
+
+### Port numbers
+
+The port ID used by the route, filter and name commands, read from the units:
+
+| ID | Ports | mio4 (48) | iConnectMIDI4+ (64) | Tag |
+|---|---|---|---|---|
+| N1 | DIN 1–4 | 1–4 | 1–4 | measured 11 and 13 Dec 2026 |
+| N2 | USB device jacks, 16 each | 5–20 (jack 1), 21–36 (jack 2) | 5–52 (jack 3 starts at 37) | measured 11 and 13 Dec 2026; inferred (the jacks between) |
+| N3 | USB host, 8 | 37–44 | 53–60 | measured 11 and 13 Dec 2026 |
+| N4 | network sessions 1–4 | 45–48 | 61–64 | measured 11 and 13 Dec 2026 |

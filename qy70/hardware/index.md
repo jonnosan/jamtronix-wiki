@@ -13,7 +13,7 @@ it was traced or probed.
 | IO2 | MIDI IN | in | 5-pin DIN | MIDI | |
 | IO3 | MIDI OUT | out | 5-pin DIN | MIDI | |
 | IO4 | TO HOST | in, out | 8-pin mini-DIN | serial MIDI to a computer | HOST SELECT switch sets the mode |
-| IO5 | DC IN | in | DC barrel, voltage not stated | power | centre positive; owner's manual: Yamaha PA-3B; disconnects the batteries (a unit runs on a centre-positive supply, measured 17 Dec 2026) |
+| IO5 | DC IN | in | DC barrel, voltage not stated | power | centre positive; owner's manual: Yamaha PA-3B; disconnects the batteries (a unit runs on a 12 V DC, centre-positive supply, measured 17 Dec 2026) |
 
 ## Block diagrams
 
@@ -96,7 +96,7 @@ None known.
 | H3 | Tone generator | Yamaha **SWP00** (`TC203C060AF-001`, 33.8688 MHz) — the same AWM2 + effects engine family as the MU50 — with an 18-bit NEC DAC | reported ([service manual, via Drongowski](http://sandsoftwaresound.net/yamaha-qy-70-anatomy/)) |
 | H4 | Polyphony / parts | 32-note polyphony; 16-part XG multi-timbral; 519 normal voices and 20 drum kits (from the voice tables in ROM and the XG set) | documented; code (voice/kit name tables in ROM) |
 | H5 | Memory | 2 MB main mask ROM, in a socket; 8 Mbit sub-CPU ROM; 32 Mbit wave ROM; one 128 KB and three 32 KB SRAMs; 1 Mbit effects DRAM; H8/3002 on-chip RAM/I-O (see the map) | code; measured 24 Dec 2026 (the chips and the socket); reported ([service manual, via Drongowski](http://sandsoftwaresound.net/yamaha-qy-70-anatomy/)) (ROM and DRAM sizes) |
-| H6 | Power / backup | runs on six AA cells or a PA-3C adaptor; a **CR2032** backup cell holds user memory (the firmware warns when it is low). The cell sits in a holder on the main board, so changing it needs no soldering | reported ([service manual, via Drongowski](http://sandsoftwaresound.net/yamaha-qy-70-anatomy/)); code (the warning string); measured 24 Dec 2026 (the cell and its holder) |
+| H6 | Power / backup | runs on six AA cells or a Yamaha adaptor (PA-3B in the owner's manual, PA-3C in the service manual); a **CR2032** backup cell holds user memory (the firmware warns when it is low). The cell sits in a holder on the main board, so changing it needs no soldering | documented (PA-3B); reported ([service manual, via Drongowski](http://sandsoftwaresound.net/yamaha-qy-70-anatomy/)); code (the warning string); measured 24 Dec 2026 (the cell and its holder) |
 
 ## Chips
 
@@ -129,6 +129,9 @@ The board is marked `YAMAHA XS970`. Markings are as read on one unit with 1997 d
 | B9 | IC7, underside | Hitachi `HM628128BLFP-7SL` | the 128 KB user-memory SRAM (C7) | measured 24 Dec 2026 |
 | B10 | IC6, IC11 and IC19, underside | Mitsubishi `M5M5256DFP-70LL`, all three | 32 KB SRAMs. By position: IC6 the main CPU's (C8), IC19 the sub CPU's, IC11 the LCD controller's display memory. The service manual's list, as published, has only the first two | measured 24 Dec 2026; inferred (which is whose) |
 | B11 | IC2, underside | reads as `MC34051`, faint | a line driver and receiver by the TO HOST socket, so probably that port's | measured 24 Dec 2026; inferred (its job) |
+| B12 | IC4, IC9, IC14, IC15, IC16, IC17 | `HC14`, `HC139`, `32` (prefix not clear), `HC74`, `HC74`, `HC245` | logic; IC4 is at the MIDI and TO HOST end, its job not traced | measured 24 Dec 2026 |
+| B13 | IC26, IC30 | JRC `4556A`; IC30 (8 pins) not legible | audio op-amp (IC26) | measured 24 Dec 2026; inferred (IC30's job is not known) |
+| B14 | links under the board | 8 wires (1 yellow, 7 blue) from CN2; a white flat ribbon | behind a metal shield plate: the wires go to what is probably the LCD module, the ribbon to the panel board (blue stripe up at that end) | measured 24 Dec 2026; inferred (where the wires go) |
 
 ## Memory map
 

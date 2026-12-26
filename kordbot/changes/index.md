@@ -4,6 +4,11 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C18 | 27 Dec 2026 | [menu-map.md](https://wiki.jamtronix.com/kordbot/menu-map/index.md#remote-navigation) | Update-mode move; no longer says firmware unread |
+| C17 | 27 Dec 2026 | [midi-documented.md](https://wiki.jamtronix.com/kordbot/midi-documented/index.md) | What has been checked on a unit |
+| C16 | 27 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/kordbot/boot-and-firmware/index.md) | disk0rd and card start-up; the dropped Styles mode |
+| C15 | 27 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/kordbot/hardware/index.md) | Overvoltage report, opening, key and light addresses |
+| C14 | 27 Dec 2026 | [file-formats.md](https://wiki.jamtronix.com/kordbot/file-formats/index.md#sequences-kbs) | Where knob values live |
 | C12 | 26 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/kordbot/hardware/index.md#block-diagrams) | Added block diagrams |
 | C11 | 26 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/kordbot/hardware/index.md#io) | Added the DC power input |
 | C10 | 26 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/kordbot/hardware/index.md#io) | Whether USB can power the unit |

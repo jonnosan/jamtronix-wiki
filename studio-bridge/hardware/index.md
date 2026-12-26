@@ -64,6 +64,7 @@ flowchart LR
   ph --> usbr["USB record"]:::dig
   sel --> mon["monitor mix"]:::dig --> hp["phones D/A"]:::conv
   clk["metronome click"]:::dig --> mon
+  clk --> co(["CLICK OUT"]):::ext
   classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
   classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
   classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311

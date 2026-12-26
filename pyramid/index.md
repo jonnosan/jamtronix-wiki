@@ -6,7 +6,7 @@
 | I2 | Model(s) covered | Pyramid (legacy; not the Hapax or Hermod). The unit examined is an MK1, the one whose touchpad is flush with the case |
 | I3 | Firmware studied | **PyraOS 4.03** (10 October 2023, the last listed), read off line. Addresses in this folder are for 4.03 |
 | I4 | Units examined | one MK1: project files saved and loaded and MIDI output logged, 29 November to 7 December 2026; then, over the SysEx monitor of our [PyraOS patch](https://wiki.jamtronix.com/pyramid/pyraos-4.03-m3/index.md), the panel key map, the inject reach, the screen-read and the top-level menu confirmed on the hardware, 17 and 24 December 2026. Everything tagged code is **untried** on the unit; where it also says **emulated**, the 4.03 program did it in an emulator made for the [menu map](https://wiki.jamtronix.com/pyramid/menu-map/index.md) |
-| I5 | Findings as of | 17 December 2026 |
+| I5 | Findings as of | 26 December 2026 |
 | I6 | Study level | tried on a unit |
 | I7 | Released | 2015 (reported: [Synthtopia](https://www.synthtopia.com/content/2015/05/22/pyramid-sequencer-now-available-for-pre-order/)) |
 | I8 | Latest official firmware | PyraOS 4.03 (10 October 2023) (documented: [squarp.net](https://squarp.net/legacy/pyramid/firmware/)) |
@@ -47,6 +47,9 @@
   a SysEx monitor (PEEK/POKE/CALL), CALL-based injection of any button, pad, transport key, chord or encoder turn, and a
   screen read by PEEK-ing the display framebuffer. The boot loader accepts a modified app (no signature check).
   [measured 24 Dec 2026]
+- **Stock 4.03's card code has faults that can lose data**: addresses wrap at 4 GB, a pulled card hangs the unit, and SAVE
+  can fail unnoticed ([details](https://wiki.jamtronix.com/pyramid/hardware/index.md#card-faults-in-stock-403)). **A firmware update also erases the saved settings
+  and the CV calibration.** [code; emulated]
 - **The USB port is class compliant** and is started only at power-on, if MISC > USB is ON. [code; measured 24 Dec 2026]
 
 Provenance tags are explained in the [top-level README](https://wiki.jamtronix.com/about/index.md#provenance).

@@ -9,7 +9,7 @@
 | I5 | Findings as of | 26 Dec 2026 |
 | I6 | Study level | firmware read |
 | I7 | Released | 1982 (reported: [Wikipedia](https://en.wikipedia.org/wiki/LinnDrum)) |
-| I8 | Latest official firmware | 3.1, the newest known (reported: [MAME](https://github.com/mamedev/mame/blob/master/src/mame/linn/linndrum.cpp)) |
+| I8 | Latest official firmware | 3.1, the newest listed (reported: [Music Technologies Group](http://www.musictechnologiesgroup.com/mtg_eproms.htm)) |
 
 ## Status
 

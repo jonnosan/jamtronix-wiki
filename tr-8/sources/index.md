@@ -24,6 +24,7 @@ No firmware image, decoded image, dump or extracted sample is included in this r
 |---|---|---|
 | T1 | `objdump` (LLVM), forced ARM Thumb-2 triple | disassembling the v1.61 application at its run address |
 | T2 | the container tool in [yo1frenchtoast/tr8-re](https://github.com/yo1frenchtoast/tr8-re) (R1 below) | unwrapping `TR8_UPD.BIN` (verify byte-sums, LZSS-decompress the modules) |
+| T3 | Ghidra | full decompiles of the main application and the second processor's firmware; the handler details here come from them |
 
 ## Prior art
 

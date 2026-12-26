@@ -84,7 +84,7 @@ None known.
 | ID | Block | How it works | Made in | Tag |
 |---|---|---|---|---|
 | K1 | The shared eight | bass, cabasa, tambourine, claps, cowbell, hi-hat, ride and crash. One converter plays a sample of each in turn; a switch and eight sample-and-holds separate them again | digital, converter, analogue | documented; reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/linn/linndrum.cpp)) |
-| K2 | Clocks | 74LS627 oscillators: one for the shared eight, one for snare and sidestick, one for toms and congas | analogue | documented; reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/linn/linndrum.cpp)) |
+| K2 | Clocks | 74LS627 oscillators: one for the shared eight (set by a trimmer on the board), one for snare and sidestick, one for toms and congas | analogue | documented; reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/linn/linndrum.cpp)) |
 | K3 | Tuning | snare by a knob, toms and congas by five; the other drums are fixed | analogue | documented |
 | K4 | Converters | three AM6070, 8-bit companding and multiplying: the reference current sets the loudness | converter | documented |
 | K5 | Bass filter | CEM3320 low-pass, about 1.4 kHz at rest, opened wide by each hit and closing again | analogue | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/linn/linndrum.cpp)) |
@@ -134,6 +134,7 @@ None known.
 | A6 | `0x20ED` | top of the stack | code |
 | A7 | `0x20EF` up | patterns and songs ([layout](https://wiki.jamtronix.com/linndrum/file-formats/index.md#memory-layout)) | reported ([linndrumcass](https://sourceforge.net/projects/linndrumcass/)); code |
 | A8 | `0x4000` | 3.1 writes a test byte here and notes whether it stays | code |
+| A9 | `0x2020`, `0x2021` | countdown and digit for the [held second digit](https://wiki.jamtronix.com/linndrum/midi-undocumented/index.md#messages) | code |
 
 Address lines 14 and 15 go nowhere, so everything repeats every 16 KB (reported: [MAME](https://github.com/mamedev/mame/blob/master/src/mame/linn/linndrum.cpp)). The program uses this: 3.1 calls its own routines
 at `0x8000` up, and 2.1 its ports at `0xDFxx` (code).

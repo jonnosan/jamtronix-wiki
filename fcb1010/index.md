@@ -31,7 +31,7 @@
 | F3 | **A factory self-test is documented**: hold 1+3 at power-on; it lights every LED, waits for every switch, clicks the relays, and checks a MIDI OUT→IN loop (`A1` if looped, `F1` if not), then runs the pedal calibration | documented |
 | F4 | The board is an 8051 with external program PROM, a 2 KB I²C EEPROM (24C16), an ADC0832 for the pedals, and six latches in external data space at `0x1FF8`–`0x1FFF` that drive the display, the LEDs, the key-matrix columns and the relays | reported ([jspyve/FCB1010-lib](https://github.com/jspyve/FCB1010-lib)) |
 | F5 | The dump's 2 KB image is the whole 24C16 | inferred (the document's addresses reach `0x7E9`; the EEPROM holds 2 KB) |
-| F6 | **Four replacement firmwares** exist for this board ([UnO, UnO2, UnO4Kemper, FCB-505](https://www.fcb1010.eu/uno.html) and [EurekaPROM](https://sites.google.com/a/eurekasound.com/www/eurekaprom)), plus the unfinished [jspyve/FCB1010-lib](https://github.com/jspyve/FCB1010-lib); UnO2 adds remote footswitch presses over MIDI | reported; documented (UnO2 manual) |
+| F6 | **Replacement firmwares from two makers** exist for this board ([UnO, UnO2, UnO4Kemper and FCB-505](https://www.fcb1010.eu/uno.html), and [EurekaPROM](https://sites.google.com/a/eurekasound.com/www/eurekaprom)), besides the unfinished [jspyve/FCB1010-lib](https://github.com/jspyve/FCB1010-lib); UnO2 adds remote footswitch presses over MIDI | reported; documented (UnO2 manual) |
 | F7 | No stock firmware image, schematic or service manual is public that we could find; Behringer's own firmware version numbers are mentioned only in its manual (calibration by 1+5 from version 1.4) | documented (1.4); inferred (searched 20 Dec 2026) |
 
 ## Sources

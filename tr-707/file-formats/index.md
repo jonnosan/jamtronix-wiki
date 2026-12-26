@@ -95,7 +95,7 @@ No Roland document gives the format; all of it is from the code. Frequencies fol
 | T4 | Header | the two 7-segment codes of the file number | code |
 | T5 | Body | 15 × (256 bytes from `$2000` + a checksum byte, (− sum) AND `$FF`): 3,857 bytes, about 71 s | code |
 | T6 | Source | always internal RAM, whatever bank is selected | code |
-| T7 | Load / verify | waits for 64 pilot cycles, matches the file number (showing P while passing others), verify compares instead of writing, main key 1 aborts, `Err` on error. Serial interrupts are off while it runs (the documented "MIDI ignored in tape mode"); it works only from internal sync (`$F08B-$F190`) | code |
+| T7 | Load / verify | waits for 64 pilot cycles, matches the file number (showing P while passing others), verify compares instead of writing, main key 1 aborts, `Err` on error. Serial interrupts are off while it runs (the documented "MIDI ignored in tape mode"); it works only from internal sync (`$F08B-$F190`). A load **stores each block before testing its checksum**, and after a failure goes on listening for the next file (`$F162-$F18D`) | code |
 | T8 | Load decode timing | the file-load decoder is a polled busy-wait (distinct from the interrupt-driven tape-sync decoder): at E = 1 MHz its edge-poll loop is 11 µs, and a bit is called short-vs-long by whether the sum of two half-periods falls under a 48-loop (~528 µs) threshold — between a short pair (418 µs) and a long pair (836 µs). It resyncs the level every 28 µs. Byte-identical across the three builds | code; cycle counts from the CPU datasheet (reported) |
 
 The same tones serve tape sync: stopped, a 1,196 Hz pilot; running (internal or DIN), 2,392 Hz for the half-cycle
@@ -148,6 +148,6 @@ the voice-ROM tool in [ostrich-7765](https://github.com/Helge666/ostrich-not-emu
 Lengths are each sound's length as found in the ROM data (code). **BD1 and BD2 are one recording with a
 different attack** (correlation 0.993; they differ in samples 78-233). The hi-hat is still sounding at the end of
 its 8 KB slot, so an open hat ends with the sample; whether the analogue envelope has closed by then is open. The
-closed/open difference is the hat's envelope, not the data. (code; the envelope point inferred)
+closed/open difference is the hat's envelope, not the data. (code; the separate hat amplifier documented, service notes p.8)
 
 The TR-727's four voice ROMs were not available; [MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr707.cpp) marks them as not dumped.

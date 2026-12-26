@@ -31,3 +31,5 @@ Images are never in this repo.
 | ID | Project | What it covers |
 |---|---|---|
 | A1 | [maarthome/mooer-ge100pro](https://github.com/maarthome/mooer-ge100pro) | the HID control protocol of Mooer's GE100 Pro, a guitar pedal on the same kind of platform; the AVE-100 has no such interface |
+| A2 | [dtnprt/OpenGE150](https://github.com/dtnprt/OpenGE150) | the update protocol of Mooer's GE150 and a WebHID flasher for it |
+| A3 | [jonnosan/ave100-midiplusplus](https://github.com/jonnosan/ave100-midiplusplus) | our custom firmware for the AVE-100: source, installer and panel |

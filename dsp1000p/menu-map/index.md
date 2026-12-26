@@ -85,7 +85,7 @@ stateDiagram-v2
 | T1 | back up the whole unit over MIDI | `midi.dump` | set the value to 2 and press STORE, or just send `4F` by SysEx | documented; code |
 | T2 | reset all presets to factory defaults | `factory-reset` | hold EFFECT + STORE while switching on, ~2 s | documented; code |
 | T3 | see the firmware version | `version` | hold EFFECT while switching on | code |
-| T6 | restore a whole-unit dump | `receive` | set `midi.dump` to 1, press STORE, then play the dump in; a dump from any unit is accepted | code |
+| T6 | restore a whole-unit dump | `receive` | set `midi.dump` to 1, press STORE, then play the dump in; a dump made on another MIDI channel is ignored unless Omni is on or its device byte is changed to `7F` | code |
 | T4 | let a sequencer overwrite presets by CC 28 | `midi.store-enable` | set it to 1 (it turns itself off at power-off) | documented; code |
 | T5 | back up or restore presets as CCs | `midi.program`, `midi.controller`, `midi.store-enable` | back up: `P` = 1, `C` = 2 or 3, then send program changes; restore: `C` = 1 or 3, `S` = 1, then play the CCs back ([midi-documented.md](https://wiki.jamtronix.com/dsp1000p/midi-documented/index.md#backing-up-and-restoring-presets-as-ccs)) | code |
 
@@ -94,7 +94,7 @@ stateDiagram-v2
 | ID | Where | What happens | Tag |
 |---|---|---|---|
 | TC1 | `factory-reset` | rewrites all 100 user presets with the factory defaults — every stored preset is lost | documented; code |
-| TC2 | `receive` | a completed dump overwrites **all** presets and the MIDI settings, with no checksum and no device check: a dump from another unit, or a damaged one that still ends in `F7`, is written as it stands | code |
+| TC2 | `receive` | a completed dump overwrites **all** presets and the MIDI settings, with no checksum. Only the device byte is checked (the MIDI channel, unless Omni is on or the byte is `7F`), so another unit's dump on the same channel, or a damaged one that still ends in `F7`, is written as it stands | code |
 | TC3 | `sending` | audio is muted for the whole transmission | documented |
 
 Setting the `midi.store-enable` page to 1 is a further hazard that is not a navigation state: with it on, any CC 28

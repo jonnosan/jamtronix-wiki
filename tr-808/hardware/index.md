@@ -55,7 +55,7 @@ flowchart LR
   panel(["switches, step keys"]):::ext -.-> cpu
   sync(["SYNC, pedals"]):::ext -.-> cpu
   cpu["CPU, uPD650C"]:::dig
-  ram["pattern RAM, 4 x uPD444C"]:::dig -.-> cpu
+  ram["pattern RAM, 4 x uPD444C"]:::dig <-.-> cpu
   cpu -.->|"instrument bits, common trigger"| res & cp & met
   cpu -.-> to(["Trigger outs"]):::ext
   res["bass, snare, toms, rim, claves: bridged-T resonators"]:::ana --> mix
@@ -80,7 +80,8 @@ flowchart LR
     direction LR
     clk["tempo clock, from oscillator or SYNC"]:::dig -.-> seq["step counter, rhythms, fills, tracks"]:::dig
     key["panel scan"]:::dig -.-> seq
-    seq -.-> bits["instrument and accent bits"]:::dig -.-> trg["common trigger pulse"]:::dig
+    seq -.-> bits["instrument and accent bits"]:::dig
+    seq -.-> trg["common trigger pulse"]:::dig
   end
   trg -.-> v["one-shot, voice gates"]:::ana
   bits -.-> v

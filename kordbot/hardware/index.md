@@ -10,7 +10,7 @@
 | IO4 | Footswitch | in | jack (size not stated) | footswitch | sends a CC |
 | IO5 | Expression | in | jack (size not stated) | expression pedal | not working in KordBot+ firmware |
 | IO6 | SD card | in, out | SD card slot | storage and firmware updates | |
-| IO7 | 9-12V DC | in | DC barrel | power | centre positive and 9 V per [the maker's forum](https://forum.islaelectronics.com/t/kordbot-dc-power-centre-neg-or-pos/3694) (reported); voltage range as printed on the case |
+| IO7 | 9-12V DC | in | DC barrel | power | centre positive and 9 V per [the maker's forum](https://forum.islaelectronics.com/t/kordbot-dc-power-centre-neg-or-pos/3694) (reported); voltage range as printed on the case. Owners report that [too high a voltage kills IC7](https://forum.islaelectronics.com/t/ic7-type-kordbot-broken/3635), a part not identified |
 
 Bluetooth (BLE) MIDI is wireless, with no socket. No audio sockets.
 
@@ -118,7 +118,8 @@ flowchart LR
 | C2 | static RAM, 512 KB | patterns, MIDI Tools' buffers; not cleared at a restart | `0x64000000` | reported (seen on [an owner's photo](https://eu5.dh-cdn.net/uploads/db8181/original/3X/f/3/f32e6fbef134346cf8c96dacfd1442fc8a865d0d.jpeg)); code; measured 25 Dec 2026 |
 | C3 | a colour display, 320 × 240, with ILI9341-style commands (`2A`, `2B`, `2C`, and `2E` to read it back) | the screen | commands at `0x60000000`, data at `0x60010000` | code; measured 25 Dec 2026 (read back) |
 
-No schematic was found; the Bluetooth part is not identified.
+No schematic was found; the Bluetooth part is not identified. The case is held by four screws under the feet and a front
+clip that is [hot-glued](https://forum.islaelectronics.com/t/opening-kordbot/6428) (reported).
 
 ## Memory map
 
@@ -129,6 +130,9 @@ No schematic was found; the Bluetooth part is not identified.
 | A3 | `0x20000000`–`0x2001FFFF` | RAM (128 KB) | code |
 | A4 | `0x10000000`–`0x1000FFFF` | core-coupled RAM: the graphics library's memory | code; measured 25 Dec 2026 |
 | A5 | `0x64000000`–`0x6407FFFF` | the static RAM | code |
+| A6 | `0x0800AF3C`, `0x0800AEE8`, `0x080170EC` | functions that tap a key, hold or release one, and turn a knob | code; measured 25 Dec 2026 |
+| A7 | `0x2000FC28` (two words), `0x2000FF68` | which lights are on: keys and buttons; pads | code |
+| A8 | `0x2000FD60` | LVGL's global state | code; measured 25 Dec 2026 |
 
 ## Software inside
 

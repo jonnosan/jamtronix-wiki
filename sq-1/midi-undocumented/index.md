@@ -21,12 +21,12 @@ None.
 
 Korg's documents were read, and other people's work searched: GitHub, the [altstrument](https://github.com/philmillman/altstrument)
 firmware directory, forums and [Auxren's teardown](https://www.auxren.com/2015/08/inside-korg-sq1.html).
-No unit has been probed and no firmware read.
+One unit was asked only the two documented identification queries, and no firmware has been read.
 
 ## Open questions
 
 | ID | Question |
 |---|---|
-| Q1 | What does a unit answer to the Identity Request (its firmware version)? |
+| Q1 | Do later units report a version other than 1.03 (W1 in [midi-documented.md](https://wiki.jamtronix.com/sq-1/midi-documented/index.md))? |
 | Q2 | Is there a power-on combination that starts an update mode (the manual names USB as the update path)? |
 | Q3 | Once the firmware is read: does the SysEx handler accept anything beyond the two documented requests? |

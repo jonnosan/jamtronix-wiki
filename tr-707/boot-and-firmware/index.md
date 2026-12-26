@@ -110,7 +110,7 @@ Documented in the service notes (p.8-9); the code (`$EE98-$F06A`) agrees step fo
 
 ### The memory check
 
-Run at every boot, after a cartridge bank change and after every bulk SysEx exchange (`$D916-$D984`) (code):
+Run at every boot, after a cartridge bank change and after every bulk SysEx exchange (`$D910-$D97E`) (code):
 
 - It passes when `$2E00` holds `$707A`, the four track-end words never decrease, and the last is at most 998.
 - On failure it rewrites the validity word, sets **MIDI channel 10, OMNI off and the factory receive map**, zeroes
@@ -135,6 +135,6 @@ given unit was not checked.
 |---|---|
 | Q1 | Which build a given unit has: the IC13 part (EPROM HN4827128 = Ver.0 or Ver.1; HN613128PE95 = Ver.1; HN613128PG24 = Ver.2) and the serial number tell it |
 | Q2 | The Ver.1 master bug (an extra F8 after more than 30 STOP/CONTINUE): run Ver.0 and MAME's dump in an emulator as master and log the serial output |
-| Q4 | With an M-64C: which cartridge half is bank 2 and which bank 3, and which appears at `$3000` at boot (K2). An M-64C schematic is [reported on the midibox forum](https://forum.midibox.org/t/yamaha-data-cartridges/6060) to have been in the Yahoo tr-707 group's files |
+| Q4 | With an M-64C: which cartridge half is bank 2 and which bank 3, and which appears at `$3000` at boot (K2). The M-64C's own schematic does not show it: it needs the TR-707 main-board schematic or a try on a unit |
 | Q5 | Test mode T3: do the annunciators stay lit on a unit? |
 | Q6 | Any labelled Ver.1 or Ver.2 dump, to settle which MAME's dump is |

@@ -13,7 +13,7 @@ covering v1.10–1.60 (details in [sources.md](https://wiki.jamtronix.com/tr-8/s
 - One MIDI channel for transmit and receive, set in the power-on setup (OFF, 1–16, or OMNI; OMNI transmits on 10).
 - Ports: 5-pin DIN IN and OUT, and USB (MIDI + audio; a Roland driver is required for USB audio). If clock arrives
   on both DIN and USB, USB wins.
-- Note names follow the loaded kit; the note numbers below are for a unit with the 7X7-TR8 expansion.
+- Note names follow the loaded kit; the Note column below is for a unit with the 7X7-TR8 expansion.
 
 ## Messages
 
@@ -28,6 +28,10 @@ covering v1.10–1.60 (details in [sources.md](https://wiki.jamtronix.com/tr-8/s
 | N5 | Hand clap (tambourine 54) | 39 | documented |
 | N6 | Closed / open hat | 42 / 46 | documented |
 | N7 | Crash / ride | 49 / 51 | documented |
+
+Without the 7X7-TR8 expansion several instruments answer two notes [documented]: bass drum 35 and 36, snare 38 and
+40, low tom 41 and 43, mid tom 45 and 47, high tom 48 and 50, closed hat 42 and 44. Rim shot 37, hand clap 39,
+open hat 46, crash 49 and ride 51 are the same either way.
 
 Note On is `9n`; Note Off is sent as `9n` with velocity 0. From v1.10 the firmware also maps the four effect
 switches and their mutes to low notes: C0, D0, E0, F0 switch the accent, reverb, delay and ext-in steps on and off, and G0,
@@ -59,6 +63,8 @@ A0, B0, C1 mute them. The update notes give note names only, not numbers [docume
 | P4 | Continue `FB` | received, handled like Start (playback restarts, not resumes) | documented |
 | P5 | Song Position Pointer | **not** sent or received | documented |
 | P6 | Active Sensing | sent and received | documented |
+| P7 | All Sound Off, Reset All Controllers, All Notes Off | sent when MIDI goes offline, and received. Omni, Mono and Poly mode messages are treated as All Notes Off | documented |
+| P8 | Triggering an SP-404A / SX (from v1.50) | the TR-8's pads can play the sampler from MIDI OUT, on channels 1 and 2, so the TR-8's own channel must be another one | documented |
 
 ## Where the unit differs from the documents
 

@@ -27,11 +27,11 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 .grid>main:only-child{grid-column:1/-1}
 .copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Novation A-Station: Hardware", "url": "https://wiki.jamtronix.com/a-station/hardware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-26", "description": "Novation A-Station: specifications, chips, memory map"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Novation A-Station: Hardware"><meta property="og:url" content="https://wiki.jamtronix.com/a-station/hardware/"><meta property="og:description" content="Novation A-Station: specifications, chips, memory map"><meta property="og:image" content="https://wiki.jamtronix.com/og/a-station.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Novation A-Station: Hardware", "url": "https://wiki.jamtronix.com/a-station/hardware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-27", "description": "Novation A-Station: specifications, chips, memory map"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Novation A-Station: Hardware"><meta property="og:url" content="https://wiki.jamtronix.com/a-station/hardware/"><meta property="og:description" content="Novation A-Station: specifications, chips, memory map"><meta property="og:image" content="https://wiki.jamtronix.com/og/a-station.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
 <header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#io">I/O</a></li><li><a href="#block-diagrams">Block diagrams</a></li><ul><li><a href="#physical-chips-and-sockets">Physical: chips and sockets</a></li><li><a href="#logical-inside-the-dsp56362-stock-firmware">Logical: inside the DSP56362, stock firmware</a></li><li><a href="#logical-modified-firmware">Logical: modified firmware</a></li><li><a href="#block-by-block">Block by block</a></li></ul><li><a href="#specifications">Specifications</a></li><li><a href="#chips">Chips</a></li><li><a href="#memory-map">Memory map</a></li><ul><li><a href="#the-image">The image</a></li><li><a href="#running">Running</a></li><li><a href="#panel-scan-and-ad">Panel scan and A/D</a></li><li><a href="#display-and-leds">Display and LEDs</a></li><li><a href="#the-sound-dsps-program">The sound DSP's program</a></li><li><a href="#midi-input-path">MIDI input path</a></li><li><a href="#midi-output-path">MIDI output path</a></li></ul><li><a href="#sources">Sources</a></li><li><a href="#pages">A-Station pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/novation/">Novation</a> › <a href="/a-station/">A-Station</a> › Hardware · last changed 26 Dec 2026 (19a6c95) · <a id="report" data-title="A-Station Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/a-station/hardware.md">GitHub</a> · <a href="/a-station/hardware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Novation A-Station: Hardware. jamtronix wiki, https://wiki.jamtronix.com/a-station/hardware/ (last changed 26 Dec 2026, 19a6c95). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/a-station/" >Overview</a><a href="/a-station/midi-documented/" >Documented MIDI</a><a href="/a-station/midi-undocumented/" >Undocumented MIDI</a><a href="/a-station/hardware/" class="on">Hardware</a><a href="/a-station/boot-and-firmware/" >Boot and firmware</a><a href="/a-station/file-formats/" >File formats</a><a href="/a-station/menu-map/" >Menu map</a><a href="/a-station/sources/" >Sources</a><a href="/a-station/os-3.0.03/" >A-Station OS 3.0.03</a><a href="/a-station/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="a-station-hardware">A-Station: hardware</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#io">I/O</a></li><li><a href="#block-diagrams">Block diagrams</a></li><ul><li><a href="#physical-chips-and-sockets">Physical: chips and sockets</a></li><li><a href="#logical-inside-the-dsp56362-stock-firmware">Logical: inside the DSP56362, stock firmware</a></li><li><a href="#logical-modified-firmware">Logical: modified firmware</a></li><li><a href="#block-by-block">Block by block</a></li></ul><li><a href="#specifications">Specifications</a></li><li><a href="#chips">Chips</a></li><li><a href="#memory-map">Memory map</a></li><ul><li><a href="#the-image">The image</a></li><li><a href="#running">Running</a></li><li><a href="#panel-scan-and-ad">Panel scan and A/D</a></li><li><a href="#display-and-leds">Display and LEDs</a></li><li><a href="#the-sound-dsps-program">The sound DSP's program</a></li><li><a href="#midi-input-path">MIDI input path</a></li><li><a href="#midi-output-path">MIDI output path</a></li></ul><li><a href="#sources">Sources</a></li><li><a href="#pages">A-Station pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/novation/">Novation</a> › <a href="/a-station/">A-Station</a> › Hardware · last changed 27 Dec 2026 (f1a570b) · <a id="report" data-title="A-Station Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/a-station/hardware.md">GitHub</a> · <a href="/a-station/hardware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Novation A-Station: Hardware. jamtronix wiki, https://wiki.jamtronix.com/a-station/hardware/ (last changed 27 Dec 2026, f1a570b). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/a-station/" >Overview</a><a href="/a-station/midi-documented/" >Documented MIDI</a><a href="/a-station/midi-undocumented/" >Undocumented MIDI</a><a href="/a-station/hardware/" class="on">Hardware</a><a href="/a-station/boot-and-firmware/" >Boot and firmware</a><a href="/a-station/file-formats/" >File formats</a><a href="/a-station/menu-map/" >Menu map</a><a href="/a-station/sources/" >Sources</a><a href="/a-station/os-3.0.03/" >A-Station OS 3.0.03</a><a href="/a-station/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="a-station-hardware">A-Station: hardware</h1>
 <p>No service manual or schematic for the A-Station or K-Station was found (searched 10 Dec 2026). The chips come from
 chip photos published by <a href="https://www.polynominal.com/novation-a-station/index.html">polynominal.com</a>; the addresses from the OS code.</p>
 <h2 id="io">I/O</h2>
@@ -270,6 +270,12 @@ chip photos published by <a href="https://www.polynominal.com/novation-a-station
 <td>9 V DC, 600 mA</td>
 <td><span class="t t-documented">documented</span></td>
 </tr>
+<tr>
+<td><a class="rid" id="H7" href="#H7">H7</a></td>
+<td>Clock and sample rate</td>
+<td>with a 16 MHz crystal the register values give core 112 MHz (PLL × 7) and a <strong>48.6 kHz</strong> sample rate (core / 2,304). The crystal was not seen</td>
+<td><span class="t t-code">code</span> (the register values); <span class="t t-inferred">inferred</span> (the crystal)</td>
+</tr>
 </tbody>
 </table></div>
 <h2 id="chips">Chips</h2>
@@ -302,7 +308,7 @@ chip photos published by <a href="https://www.polynominal.com/novation-a-station
 <td><a class="rid" id="C3" href="#C3">C3</a></td>
 <td>DSP56362</td>
 <td>sound engine</td>
-<td>on the CPU's bus at <code>0x800000</code>, through the DSP56300 host interface. At power-on the CPU sends it its whole program from the OS image (0x7952–0x9655, 2,474 words to P:0), then a 512-word exponential table (0x9656) to DSP address 0x8200</td>
+<td>on the CPU's bus at <code>0x800000</code>, through the DSP56300 host interface. At power-on the CPU resets it, sends it its whole program from the OS image (0x7952–0x9655, 2,474 words to P:0), waits for it to finish starting, then sends a 512-word exponential table (0x9656) to Y:0x200 and a 1/<em>n</em> table it works out (1,024 words) to Y:0x400</td>
 <td><span class="t t-reported">reported</span> (the part); <span class="t t-code">code</span></td>
 </tr>
 </tbody>
@@ -482,7 +488,7 @@ the code reaches at 0xA280), 0xA6 and up a global byte (offset − 0xA6) [<span 
 <tr>
 <td><a class="rid" id="M17" href="#M17">M17</a></td>
 <td>RAM use</td>
-<td>the running OS (2.1.02) uses RAM only up to <strong>0xB3E9</strong>: in 0xA800–0xEFFF, every non-zero byte (957) sat below 0xB3EA, as the static map says; nothing clears RAM above it</td>
+<td>the highest RAM address the running OS (2.1.02) is coded to use is <strong>0xB3EE</strong>; on a unit every non-zero byte from 0xA800 to 0xEFFF sat below 0xB3EA, and nothing clears RAM above it</td>
 <td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 24 Dec 2026 (with <a href="/a-station/os-3.0.03/">OS 3.0.03</a>'s peek)</td>
 </tr>
 </tbody>
@@ -570,8 +576,8 @@ H8/3003's; which pin carries which signal is from the code's use, not a schemati
 <tr>
 <td><a class="rid" id="D4" href="#D4">D4</a></td>
 <td>LEDs</td>
-<td>port B 0xFFFFD6, active low (shadow 0xFFFD36): bit 0 PROGRAM, 1 MIDI RX CH, 2 MIDI TX CH, 3 UTILITY, 4 SAVE, 6 the FUNCTION/protect LED; bit 5 unused; <strong>bit 7 is not an LED</strong> (very probably a DSP reset line: don't write it)</td>
-<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (bit 7)</td>
+<td>port B 0xFFFFD6, active low (shadow 0xFFFD36): bit 0 PROGRAM, 1 MIDI RX CH, 2 MIDI TX CH, 3 UTILITY, 4 SAVE, 6 the FUNCTION/protect LED; bit 5 unused; <strong>bit 7 is not an LED</strong>: it is the DSP's reset, pulsed low as the first step of the DSP boot. Held low, the sound stops</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (the wiring)</td>
 </tr>
 </tbody>
 </table></div>
@@ -589,27 +595,37 @@ identities confirmed against the DSP56362 user manual (<span class="t t-code">co
 <tbody>
 <tr>
 <td><a class="rid" id="G1" href="#G1">G1</a></td>
-<td>The program runs from P:0 with only the reset vector set (P:1–0xFF are zero): <strong>no interrupts</strong>, a polling main loop with DMA running in the background</td>
+<td>The program runs from P:0 with two vectors: <strong>reset</strong>, and <strong>the serial-audio transmit interrupt</strong> (P:0x3E), which runs once per audio frame: it serves the CPU's handshake, re-aims the audio DMA, applies the master volume, mixes the audio input and runs the per-sample voice code</td>
 <td><span class="t t-code">code</span></td>
 </tr>
 <tr>
 <td><a class="rid" id="G2" href="#G2">G2</a></td>
-<td>Init configures the <strong>HDI08 host interface</strong> (HCR 0xFFFFC2, HPCR 0xFFFFC4, host GPIO 0xFFFFC8/C9) — the link back to the CPU — and the <strong>ESAI</strong> serial-audio port (SAICR 0xFFFFB4, transmit/receive control 0xFFFFB5/B7) for the codec, plus the PLL (0xFFFFFD)</td>
+<td>Init configures the <strong>HDI08 host interface</strong> (HCR 0xFFFFC2, HPCR 0xFFFFC4, host GPIO 0xFFFFC8/C9), the link back to the CPU, the <strong>ESAI</strong> serial-audio port (SAICR 0xFFFFB4, transmit/receive control 0xFFFFB5/B7) for the converter, and the PLL (0xFFFFFD)</td>
 <td><span class="t t-code">code</span></td>
 </tr>
 <tr>
 <td><a class="rid" id="G3" href="#G3">G3</a></td>
-<td><strong>Parameters arrive by DMA, not polling</strong>: one DMA channel copies the host receive register (HORX 0xFFFFC6) into DSP memory in a 1000-word window; two more carry audio between memory and the ESAI (RX0 0xFFFFA8 in, TX4 0xFFFFA4 out). So nothing in the program reads the host port directly</td>
+<td><strong>Three DMA channels</strong>: audio in to Y:0x3E–0x3F, audio out from Y:0x40–0x41, and host words into X or Y memory. For host words the CPU raises a host flag and sends an address (bits 0–14 the address, bit 15 = Y memory), then the data words, which land by DMA; address bit 23 asks to read Y:address back. <strong>The host path reaches only X and Y memory, never program memory</strong></td>
 <td><span class="t t-code">code</span></td>
 </tr>
 <tr>
 <td><a class="rid" id="G4" href="#G4">G4</a></td>
-<td>The engine zeroes its state RAM, seeds defaults (full-scale level, delay-line base pointers), then per audio block polls a go-flag, <strong>de-zippers</strong> the incoming parameters, and runs an oscillator (a squaring waveshaper) and MAC filter loops over a working buffer, with modulo circular buffers for the delay lines</td>
+<td>Start-up zeroes 0x1600 words of X and Y memory and seeds defaults; delay lines are in external memory from 0x20000</td>
 <td><span class="t t-code">code</span></td>
 </tr>
 <tr>
 <td><a class="rid" id="G5" href="#G5">G5</a></td>
-<td>The DSP has <strong>no MIDI, USB or SysEx interface of its own and no factory/test mode</strong>: it is reached only through the CPU's internal host-port protocol</td>
+<td>The engine waits for the last word of the 1/<em>n</em> table, builds its wavetables once from it, then runs a background loop for ever: smoothing of incoming parameters, shaped tables, effect parameters from X:0x3BA on, master volume at X:0x13</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (emulated)</td>
+</tr>
+<tr>
+<td><a class="rid" id="G6" href="#G6">G6</a></td>
+<td>The DSP has <strong>no MIDI, USB or SysEx interface of its own and no factory/test mode</strong>: it is reached only through the CPU's host-port protocol</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G7" href="#G7">G7</a></td>
+<td><strong>The CPU's waits on the DSP have no timeout</strong>: a DSP program that stops answering freezes the unit, with the UTILITY LED flickering, until power-off</td>
 <td><span class="t t-code">code</span></td>
 </tr>
 </tbody>
@@ -700,10 +716,15 @@ identities confirmed against the DSP56362 user manual (<span class="t t-code">co
 <td><a href="https://www.nxp.jp/docs/en/user-guide/DSP56362UM.pdf">NXP/Freescale DSP56362 User Manual</a> (Rev. 3)</td>
 <td>the DSP's register identities (G1–G5)</td>
 </tr>
+<tr>
+<td><a class="rid" id="Z5" href="#Z5">Z5</a></td>
+<td>the open <a href="https://github.com/dsp56300/dsp56300">dsp56300</a> emulator,</td>
+<td>the DSP's program (G1, G3, G5), the sample rate (H7)</td>
+</tr>
 </tbody>
 </table></div>
-<p>Details in <a href="/a-station/sources/">Sources</a>.</p><div data-pagefind-ignore><h2 id="pages">A-Station pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/a-station/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>25 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/a-station/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>15 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/a-station/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>25 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>26 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/a-station/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>25 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/a-station/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>25 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/a-station/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/a-station/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>25 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/a-station/os-3.0.03/">A-Station OS 3.0.03: an unofficial OS with a SysEx monitor</a></td><td>a page of its own</td><td>25 Dec 2026</td></tr><tr><td><a class="rid" id="page-P10" href="#page-P10">P10</a></td><td><a href="/a-station/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>26 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 26 Dec 2026 from bba76c2</footer>
+<p>Details in <a href="/a-station/sources/">Sources</a>.</p><div data-pagefind-ignore><h2 id="pages">A-Station pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/a-station/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/a-station/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/a-station/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/a-station/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/a-station/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>25 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/a-station/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/a-station/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/a-station/os-3.0.03/">A-Station OS 3.0.03: an unofficial OS with a SysEx monitor</a></td><td>a page of its own</td><td>25 Dec 2026</td></tr><tr><td><a class="rid" id="page-P10" href="#page-P10">P10</a></td><td><a href="/a-station/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>27 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 27 Dec 2026 from f1a570b</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

@@ -13,7 +13,7 @@ was read: a service manual exists (listed in [sources.md](https://wiki.jamtronix
 | IO4 | PHONES | out | stereo mini jack | analogue audio, stereo; balanced or not: not stated | |
 | IO5 | MIDI IN | in | not stated | MIDI | |
 | IO6 | 3.3V CARD | in, out | SmartMedia slot | memory card | 3.3 V cards only |
-| IO7 | DC IN | in | DC barrel, voltage not stated | power | polarity not stated; Yamaha PA-3B |
+| IO7 | DC IN | in | DC barrel, voltage not stated | power | polarity not stated; Yamaha PA-3B. A 9 V DC, 0.67 A adaptor powered a unit and its panel (measured 20 Dec 2026; audio and MIDI not tried) |
 
 ## Block diagrams
 
@@ -120,7 +120,8 @@ None known.
 | B4 | ribbon controller | its own part, named in the service manual's disassembly list | reported (the service manual's description) |
 
 The DM board connects to the PN board by three ribbon cables and a bundle of single wires. A copper foil shield,
-partly glued down, covers the back of the DM board.
+partly glued down, covers the back of the DM board. The base lifts off with the battery leads still attached; the black
+lead can pull off the DM board when the case is closed again (measured 20 Dec 2026).
 
 ## Chips
 

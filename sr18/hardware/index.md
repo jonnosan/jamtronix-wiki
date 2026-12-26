@@ -10,7 +10,7 @@ and memory map below come from the firmware.
 | IO1 | MAIN LEFT | out | 1/4" TS | mono unbalanced | one plug alone gives mono |
 | IO2 | MAIN RIGHT | out | 1/4" TS | mono unbalanced | |
 | IO3 | AUX L/R | out | 1/4" TRS | stereo unbalanced | two channels on one jack |
-| IO4 | PHONES | out | 1/4" TRS | stereo (unbalanced/balanced not stated) | |
+| IO4 | PHONES | out | 1/4" TRS | stereo (unbalanced/balanced not stated) | a pad routed to Aux was not heard there, so Main only [inferred] |
 | IO5 | INSTRUMENT | in | 1/4" TS | mono unbalanced | guitar or bass, mixed into the output |
 | IO6 | MIDI IN | in | 5-pin DIN | MIDI | |
 | IO7 | MIDI OUT / THRU | out, thru | 5-pin DIN | MIDI | MIDITHRU setting merges IN into it |
@@ -43,7 +43,7 @@ Sound is sample playback and effects on one processor. The converters and analog
 ```mermaid
 flowchart LR
   ctl(["pads, keys, footswitches, MIDI IN"]):::ext -.-> cpu["CPU and DSP, ADSP-BF531"]:::dig
-  nor["parallel flash: samples, AL9-61-0190"]:::dig --> cpu
+  nor["parallel flash: firmware and samples, AL9-61-0190"]:::dig --> cpu
   ram["SDRAM, ESMT M12L64164A"]:::dig <--> cpu
   sf["serial flash 25PE80VG: patterns, kits"]:::dig -.-> cpu
   cpu --> d1["DAC, part not identified"]:::conv --> a1["output stages"]:::ana --> main(["Main L, R; Phones"]):::ext
@@ -105,20 +105,20 @@ flowchart LR
 | H3 | Storage | three areas, below | code |
 | H4 | Outputs | Main L/R (two TS jacks), Aux L/R (one TRS jack), phones; an instrument input mixed into the output | documented |
 | H5 | MIDI | IN; one OUT (MIDITHRU merges IN into it) | documented |
-| H6 | Panel | a 6-row key matrix and LEDs, scanned by a timer interrupt; a VALUE dial; two footswitch inputs (inferred, below) | code |
+| H6 | Panel | a 6-row key matrix scanned by a timer interrupt; a VALUE dial; two footswitch inputs (inferred, below). Two lights only, REC and TEMPO; the XR20 has lit pads | code; documented; measured 23 Dec 2026 (lights) |
 | H7 | Power | 12 V DC 500 mA, **centre-negative** (the rear-panel symbol and the quick-start guide; the reference manual doesn't say), or 6 × AA | documented; measured 25 Nov 2026 (polarity, from the unit's panel) |
 
 **The three storage areas** [code]:
 
 | ID | Where | Holds | Driver |
 |---|---|---|---|
-| S1 | Banked parallel flash | **the samples**, plus factory programs, kits and effect presets: sample descriptors (2 bytes per sample, loop index, rate, channels) and a streaming cache with RAM copies of end and loop regions. Its table header carries the sound ROM's version string, shown on a hidden page at power-on ([boot-and-firmware.md](https://wiki.jamtronix.com/sr18/boot-and-firmware/index.md)) | `drivers\flash.c`, `tables\cache.c` |
+| S1 | Banked parallel flash, banks 1–31 and the directory at 0x80000 | **the samples**, plus factory programs, kits and effect presets: sample descriptors (2 bytes per sample, loop index, rate, channels) and a streaming cache with RAM copies of end and loop regions. Its table header carries the sound ROM's version string, shown on a hidden page at power-on ([boot-and-firmware.md](https://wiki.jamtronix.com/sr18/boot-and-firmware/index.md)) | `drivers\flash.c`, `tables\cache.c` |
 | S2 | Serial (SPI) flash, paged, with a RAM shadow | **the filesystem**: user patterns, songs, setup, user drum kits and bass programs, in 64-byte blocks over the whole part. The driver knows two sizes: 1 MB (16,384 blocks) and 128 KB (2,048 blocks) | `drivers\sflash.c`, `file\sflashcache.c` |
-| S3 | Application flash | the firmware image (the update file replaces only this) | the boot loader |
+| S3 | The same parallel flash, bank 0 | the boot loader and the firmware image (the update file replaces only the image) | the boot loader |
 
-So a firmware update should not disturb patterns or sounds: they are on other chips [inferred]. No PCM audio and no
-instrument names are in the image [code]. Which serial-flash size a unit has is not read from the code; the manual's
-note capacity, about 150,000, fits 1 MB (16,384 × 60 bytes ÷ 6 bytes per note ≈ 164,000) and not 128 KB [inferred].
+So a firmware update leaves patterns (another chip) and sounds (other banks) alone [code; measured 25 Dec 2026
+(user memory)]. No PCM audio and no instrument names are in the image [code]. The serial flash on the unit read is
+1 MB: the filesystem counts 16,384 blocks of 64 bytes [measured 19 Dec 2026]. The driver also knows a 128 KB part.
 
 ## Chips
 
@@ -126,9 +126,9 @@ note capacity, about 150,000, fits 1 MB (16,384 × 60 bytes ÷ 6 bytes per note 
 |---|---|---|---|---|
 | C1 | Blackfin (ADSP-BF531 reported) | CPU | UART at 0xFFC00400 (written by one transmit routine, runtime 0x1569C, its init and its TX interrupt); SPI status at 0xFFC00508 (SPI_STAT) | code; reported (part) |
 | C2 | SPI NOR flash | the filesystem (S2); read with opcode `03`, the standard SPI NOR read | on SPI | code |
-| C3 | parallel flash, banked | samples and factory tables (S1) | not placed | code |
+| C3 | parallel flash, banked | boot loader and firmware (bank 0), samples and factory tables (S1) | 0x20000000, 1 MB window; bank register 0x20100000 | code |
 | C4 | key matrix | 6 rows: row select written at 0x2030A000, columns read at 0x2030C000; LEDs at 0x20306000. The scan interrupt (runtime 0xFFA0B388) keeps the key state at 0x42EF34 | external bus | code |
-| C5 | product sense | a probe in L1 instruction memory, result stored at 0x42EBE4 (0 = Alesis SR18, else Akai XR20), tested in about 16 places | written at image 0x023BC, read at image 0x03878 | code |
+| C5 | product sense | PF9, a board strap, read once at start-up (through a routine in L1 instruction memory) and stored as `PF9 == 0` at 0x42EBE4: 0 = Alesis SR18 (PF9 high), else Akai XR20; tested in about 16 places | written at image 0x023BC, read at image 0x03878 | code |
 | C6 | footswitch inputs | two port-F inputs (mask 0xC000, read at runtime 0xFFA08CCC) sampled into the key state at boot and on every scan | GPIO | code (inputs); inferred (that they are the footswitch jacks) |
 | C7 | ESMT M12L64164A (U19) | SDRAM, 64 Mbit | not placed | reported (Z4, photos of one unit) |
 | C8 | ST 25PE80VG (8-pin) | serial flash, 8 Mbit; taken to be C2 | on SPI | reported (Z4, photos of one unit); role inferred |
@@ -139,13 +139,19 @@ The large chip taken to be the CPU is under a pad in those photos, and no DAC ma
 
 ### The panel keys, named
 
-The boot loader's Diagnostics `Switch` test names every panel key (switch → name table at runtime `0xFFA097C4`,
-strings based at `0xFF8044C0`). In its index order the keys are: 1–12 `Pad1`–`Pad12`; 13 `Stop`, 14 `Play`,
-15 `Rec`, 16 `A`, 17 `B`, 18 `Fill`, 19 `Mute`, 20 `NotRep` (Note Repeat), 21 `Roll`, 22 `TapTem` (Tap Tempo),
-23 `Copy`, 24 `Erase`, 25 `RecSet`, 26 `SysSet` (System Setup), 27–36 `0`–`9`, 37 `<Page`, 38 `Page>`, 39 `Dec`,
-40 `Inc`, 41 `Preset`, 42 `PatSng`, 43 `PatPly`, 44 `DrmSet`, 45 `Effect`, 46 `StpEdt` (Step Edit), 47–51
-`Drum`/`1Shot`/`Perc`/`Synth`/`Bass`, then `Count`/`Start`. (This is the boot-loader index numbering; the running
-application scans the same matrix but numbers its key ids differently.) [code]
+A key code is matrix row × 8 + column + 1; the application and the boot loader's Diagnostics `Switch` test agree on
+the codes used here. The names are the loader's own (name table at runtime `0xFFA097C4`); a held key reads low. Where
+two are given, the product strap (C5) picks: SR18 / XR20 [code].
+
+| ID | Row (select), codes | Col 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|---|---|
+| KR1 | 0 (`0x04`), 1–8 | Preset | PatSng | 1 | 2 | 3 | 4 | 5 | Dec |
+| KR2 | 1 (`0x08`), 9–16 | RecSet | DrmSet | 6 | 7 | 8 | 9 | 0 | Inc |
+| KR3 | 2 (`0x10`), 17–24 | Effect | Erase | Play | Stop | A | B | Fill | Copy |
+| KR4 | 3 (`0x20`), 25–32 | SysSet | Page> | Pad7 | Pad8 | Pad9 | Pad10 | Pad11 | Pad12 |
+| KR5 | 4 (`0x40`), 33–40 | StpEdt | <Page | Pad1 | Pad2 | Pad3 | Pad4 | Pad5 | Pad6 |
+| KR6 | 5 (`0x80`), 41–48 | Rec | TapTem | Drum | Perc / 1Shot | Bass / Synth | PatPly | Roll / NotRep | Mute |
+| KR7 | footswitches (port F, PF14/15), 49–50 | Start | Count | | | | | | |
 
 ## Memory map
 

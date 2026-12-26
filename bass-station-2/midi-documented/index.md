@@ -19,6 +19,7 @@ links in [sources.md](https://wiki.jamtronix.com/bass-station-2/sources/index.md
 | V4 | 14-bit controllers | MSB:LSB CC pairs for the finer parameters |
 | V5 | Patch value encoding (in a patch dump) | an 8-bit value splits across two 7-bit bytes: byte1 = value÷2, byte2 = 0 (even) or 0x40 (odd); decode value = byte1×2 + byte2÷64 |
 | V6 | Program change | patches 0–127 (0–63 factory, 64–127 user); bank select not documented |
+| V7 | Clock | the arpeggiator and sequencer follow incoming MIDI clock and the Tempo knob is then disabled; if the clock stops they carry on at the last tempo until the knob is touched. LFOs can sync to it. Internal tempo 40–240 BPM |
 
 ## Messages
 

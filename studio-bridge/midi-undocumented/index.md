@@ -178,4 +178,4 @@ absence of any arm setter. No other public work on the Studio Bridge or the Mode
 |---|---|
 | Q1 | What, if anything, key code 98 does, and the dial codes 11/12 on the unit (one stepped unexpectedly) |
 | Q2 | The host→device USB-MIDI path in full (the manual: passed to DIN OUT, does not control the unit) |
-| Q3 | Building and testing the remote DAW ⇄ direct mode-switch macro on a unit |
+| Q3 | Testing on a unit that key presses over USB can leave DAW control mode |

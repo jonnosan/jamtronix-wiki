@@ -27,13 +27,13 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 .grid>main:only-child{grid-column:1/-1}
 .copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Audota (firmware by Mooer) AVE-100: Hardware", "url": "https://wiki.jamtronix.com/ave-100/hardware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-26", "description": "Audota (firmware by Mooer) AVE-100: specifications, chips, memory map"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Audota (firmware by Mooer) AVE-100: Hardware"><meta property="og:url" content="https://wiki.jamtronix.com/ave-100/hardware/"><meta property="og:description" content="Audota (firmware by Mooer) AVE-100: specifications, chips, memory map"><meta property="og:image" content="https://wiki.jamtronix.com/og/ave-100.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Audota (firmware by Mooer) AVE-100: Hardware", "url": "https://wiki.jamtronix.com/ave-100/hardware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-27", "description": "Audota (firmware by Mooer) AVE-100: specifications, chips, memory map"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Audota (firmware by Mooer) AVE-100: Hardware"><meta property="og:url" content="https://wiki.jamtronix.com/ave-100/hardware/"><meta property="og:description" content="Audota (firmware by Mooer) AVE-100: specifications, chips, memory map"><meta property="og:image" content="https://wiki.jamtronix.com/og/ave-100.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
 <header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#io">I/O</a></li><li><a href="#block-diagrams">Block diagrams</a></li><ul><li><a href="#physical-chips-and-sockets">Physical: chips and sockets</a></li><li><a href="#logical-inside-the-imx-rt-stock-firmware">Logical: inside the i.MX RT, stock firmware</a></li><li><a href="#logical-modified-firmware">Logical: modified firmware</a></li><li><a href="#block-by-block">Block by block</a></li></ul><li><a href="#specifications">Specifications</a></li><li><a href="#chips">Chips</a></li><li><a href="#memory-map">Memory map</a></li><li><a href="#audio-path">Audio path</a></li><li><a href="#pitch-correction">Pitch correction</a></li><li><a href="#sources">Sources</a></li><li><a href="#pages">AVE-100 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/audota-firmware-by-mooer/">Audota (firmware by Mooer)</a> › <a href="/ave-100/">AVE-100</a> › Hardware · last changed 26 Dec 2026 (19a6c95) · <a id="report" data-title="AVE-100 Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ave-100/hardware.md">GitHub</a> · <a href="/ave-100/hardware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Audota (firmware by Mooer) AVE-100: Hardware. jamtronix wiki, https://wiki.jamtronix.com/ave-100/hardware/ (last changed 26 Dec 2026, 19a6c95). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/ave-100/" >Overview</a><a href="/ave-100/midi-documented/" >Documented MIDI</a><a href="/ave-100/midi-undocumented/" >Undocumented MIDI</a><a href="/ave-100/hardware/" class="on">Hardware</a><a href="/ave-100/boot-and-firmware/" >Boot and firmware</a><a href="/ave-100/file-formats/" >File formats</a><a href="/ave-100/menu-map/" >Menu map</a><a href="/ave-100/sources/" >Sources</a><a href="/ave-100/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="ave-100-hardware">AVE-100: hardware</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#io">I/O</a></li><li><a href="#block-diagrams">Block diagrams</a></li><ul><li><a href="#physical-chips-and-sockets">Physical: chips and sockets</a></li><li><a href="#logical-inside-the-imx-rt-stock-firmware">Logical: inside the i.MX RT, stock firmware</a></li><li><a href="#logical-modified-firmware">Logical: modified firmware</a></li><li><a href="#block-by-block">Block by block</a></li></ul><li><a href="#specifications">Specifications</a></li><li><a href="#chips">Chips</a></li><li><a href="#memory-map">Memory map</a></li><li><a href="#audio-path">Audio path</a></li><li><a href="#pitch-correction">Pitch correction</a></li><li><a href="#panel-state-in-ram">Panel state in RAM</a></li><li><a href="#sources">Sources</a></li><li><a href="#pages">AVE-100 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/audota-firmware-by-mooer/">Audota (firmware by Mooer)</a> › <a href="/ave-100/">AVE-100</a> › Hardware · last changed 27 Dec 2026 (f1a570b) · <a id="report" data-title="AVE-100 Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ave-100/hardware.md">GitHub</a> · <a href="/ave-100/hardware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Audota (firmware by Mooer) AVE-100: Hardware. jamtronix wiki, https://wiki.jamtronix.com/ave-100/hardware/ (last changed 27 Dec 2026, f1a570b). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/ave-100/" >Overview</a><a href="/ave-100/midi-documented/" >Documented MIDI</a><a href="/ave-100/midi-undocumented/" >Undocumented MIDI</a><a href="/ave-100/hardware/" class="on">Hardware</a><a href="/ave-100/boot-and-firmware/" >Boot and firmware</a><a href="/ave-100/file-formats/" >File formats</a><a href="/ave-100/menu-map/" >Menu map</a><a href="/ave-100/sources/" >Sources</a><a href="/ave-100/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="ave-100-hardware">AVE-100: hardware</h1>
 <p>No schematic or service manual has been seen. Everything below is read from the V1.2.0 firmware image, unless tagged
-otherwise.</p>
+otherwise. Measured rows are from one unit.</p>
 <h2 id="io">I/O</h2>
 <div class="tw"><table>
 <thead>
@@ -120,7 +120,7 @@ otherwise.</p>
 <h3 id="physical-chips-and-sockets">Physical: chips and sockets</h3>
 <p>One processor does all the processing. The analogue stages and the converters have not been identified; two stereo pairs in and one out are read from the code, and which pair takes which input is inferred.</p>
 <pre class="mermaid">flowchart LR
-  mic([&quot;MIC/LINE combo&quot;]):::ext --&gt; pre[&quot;mic preamp (XLR only), GAIN, 48 V&quot;]:::ana --&gt; ad[&quot;A/D, 2 stereo pairs&quot;]:::conv --&gt; cpu[&quot;i.MX RT10xx&quot;]:::dig --&gt; da[&quot;D/A, stereo&quot;]:::conv --&gt; out[&quot;output drivers&quot;]:::ana --&gt; o([&quot;OUTPUT L and R, headphones&quot;]):::ext
+  mic([&quot;MIC/LINE combo&quot;]):::ext --&gt; pre[&quot;mic preamp (XLR only), GAIN, 48 V&quot;]:::ana --&gt; ad[&quot;A/D, 2 stereo pairs&quot;]:::conv --&gt; cpu[&quot;i.MX RT1052&quot;]:::dig --&gt; da[&quot;D/A, stereo&quot;]:::conv --&gt; out[&quot;output drivers&quot;]:::ana --&gt; o([&quot;OUTPUT L and R, headphones&quot;]):::ext
   aux([&quot;AUX IN&quot;]):::ext --&gt; ad
   cpu &lt;--&gt; usb([&quot;OTG: USB audio&quot;]):::ext
   cpu &lt;--&gt; ram[&quot;SDRAM&quot;]:::dig
@@ -145,7 +145,7 @@ otherwise.</p>
   classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
 </pre>
 <h3 id="logical-modified-firmware">Logical: modified firmware</h3>
-<p>None known. No published custom firmware.</p>
+<p><a href="https://github.com/jonnosan/ave100-midiplusplus">AVE-100 MIDI++</a> keeps the sound path above and adds control paths: MIDI in over USB (a mode chosen at power-on, in place of the sound card) sets the panel, gives the pitch correction its target note, gives the harmony up to three held notes, and clocks the looper and echo.</p>
 <h3 id="block-by-block">Block by block</h3>
 <div class="tw"><table>
 <thead>
@@ -237,13 +237,13 @@ otherwise.</p>
 <tr>
 <td><a class="rid" id="H1" href="#H1">H1</a></td>
 <td>CPU</td>
-<td>NXP i.MX RT1050 / 1060 / 1064 class, Arm Cortex-M7. The start-up code is NXP's, and it configures 16 FlexRAM banks, which only those parts have</td>
-<td><span class="t t-code">code</span>; the part family <span class="t t-inferred">inferred</span></td>
+<td>NXP MIMXRT1052 (marked DVL6B), Arm Cortex-M7 r1p1, on a plug-in processor board</td>
+<td><span class="t t-measured">measured</span> 24 Dec 2026</td>
 </tr>
 <tr>
 <td><a class="rid" id="H2" href="#H2">H2</a></td>
 <td>Clock</td>
-<td>not set by the application (the boot loader does it)</td>
+<td>600 MHz: the boot loader and the application both set the ARM PLL for it</td>
 <td><span class="t t-code">code</span></td>
 </tr>
 <tr>
@@ -255,8 +255,8 @@ otherwise.</p>
 <tr>
 <td><a class="rid" id="H4" href="#H4">H4</a></td>
 <td>External memory</td>
-<td>SDRAM at 0x80000000, about 26 MB of it zeroed at start-up (probably the looper's buffer); FlexSPI flash at 0x60000000, probably 8 MB</td>
-<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (looper, flash size)</td>
+<td>a 54-pin Winbond SDRAM at 0x80000000 (32 MB inferred), about 26 MB of it zeroed at start-up (probably the looper's buffer); 8 MB of 4-bit FlexSPI flash at 0x60000000</td>
+<td><span class="t t-measured">measured</span> 24 Dec 2026 (SDRAM maker); <span class="t t-code">code</span>; <span class="t t-inferred">inferred</span></td>
 </tr>
 <tr>
 <td><a class="rid" id="H5" href="#H5">H5</a></td>
@@ -273,8 +273,8 @@ otherwise.</p>
 <tr>
 <td><a class="rid" id="H7" href="#H7">H7</a></td>
 <td>Load</td>
-<td>the vocal chain runs about 117 to 120 million instructions per second whatever the settings, as harmony and effects are computed even when turned down: about a fifth of a 528 to 600 MHz Cortex-M7 at one instruction per cycle. Cycles not measured</td>
-<td><span class="t t-code">code</span>; run in an emulator, 22 Dec 2026</td>
+<td>the audio interrupt takes 28 % of the CPU on average (29 % at most) with effects off, 48 % (50 %) with everything on, 49 % (52 %) with the looper overdubbing, on a build of ours with MIDI-clock additions</td>
+<td><span class="t t-measured">measured</span> 24 Dec 2026</td>
 </tr>
 </tbody>
 </table></div>
@@ -292,24 +292,31 @@ otherwise.</p>
 <tbody>
 <tr>
 <td><a class="rid" id="C1" href="#C1">C1</a></td>
-<td>i.MX RT10xx</td>
+<td>NXP MIMXRT1052 DVL6B</td>
 <td>everything</td>
 <td></td>
-<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (exact part)</td>
+<td><span class="t t-measured">measured</span> 24 Dec 2026</td>
 </tr>
 <tr>
 <td><a class="rid" id="C2" href="#C2">C2</a></td>
-<td>SDRAM</td>
+<td>Winbond SDRAM, 54-pin (part number hidden)</td>
 <td>looper and data tables</td>
 <td>0x80000000</td>
-<td><span class="t t-code">code</span></td>
+<td><span class="t t-measured">measured</span> 24 Dec 2026</td>
 </tr>
 <tr>
 <td><a class="rid" id="C3" href="#C3">C3</a></td>
-<td>QSPI flash on FlexSPI</td>
+<td>QSPI flash on FlexSPI, 8 MB</td>
 <td>boot loader, application, settings, pad calibration</td>
 <td>0x60000000</td>
 <td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C4" href="#C4">C4</a></td>
+<td>debug header on the processor board: seven unpopulated holes labelled <code>3V3 GND TMS TCK RST TX RX</code>, the square one 3V3, the next GND</td>
+<td>SWD and a serial port; not tried, and whether the chip is read-protected is unknown</td>
+<td></td>
+<td><span class="t t-measured">measured</span> 24 Dec 2026</td>
 </tr>
 </tbody>
 </table></div>
@@ -328,8 +335,8 @@ otherwise.</p>
 <tr>
 <td><a class="rid" id="M1" href="#M1">M1</a></td>
 <td>0x60000000–0x6000FFFF</td>
-<td>boot loader (update mode); not in the update file</td>
-<td><span class="t t-inferred">inferred</span></td>
+<td>boot loader (update mode); not in the update file. It starts with the FlexSPI configuration block and is dated 15 Apr 2025</td>
+<td><span class="t t-measured">measured</span> 24 Dec 2026 (read over a memory-read command of our own)</td>
 </tr>
 <tr>
 <td><a class="rid" id="M2" href="#M2">M2</a></td>
@@ -358,13 +365,31 @@ otherwise.</p>
 <tr>
 <td><a class="rid" id="M6" href="#M6">M6</a></td>
 <td>flash 0x100000</td>
-<td>settings: 128 slots of 0x200 bytes, first byte 0xA5</td>
+<td>one settings record, written to the next of 128 slots of 0x200 bytes (first byte 0xA5); all 64 KB are erased when they are full</td>
 <td><span class="t t-code">code</span></td>
 </tr>
 <tr>
 <td><a class="rid" id="M7" href="#M7">M7</a></td>
 <td>flash 0x111000</td>
 <td>the two pads' calibration values</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M8" href="#M8">M8</a></td>
+<td>flash 0x120000</td>
+<td>rewritten by the loader when an update starts and finishes</td>
+<td><span class="t t-code">code</span> (loader)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M9" href="#M9">M9</a></td>
+<td>flash 0x121000</td>
+<td>a record the loader checks before starting the application; it looks per-unit, so don't erase it</td>
+<td><span class="t t-code">code</span> (loader)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M10" href="#M10">M10</a></td>
+<td>ITCM code</td>
+<td>flash routines, taking a flash offset: read 0x1A120, erase 4 KB 0x19E20, erase 64 KB 0x19D90, write 0x1A1A0. The write copies the 4 KB sector to RAM, erases and reprograms it without verifying, so a power cut can lose the sector</td>
 <td><span class="t t-code">code</span></td>
 </tr>
 </tbody>
@@ -463,14 +488,63 @@ otherwise.</p>
 </tr>
 <tr>
 <td><a class="rid" id="P8" href="#P8">P8</a></td>
-<td>Harmony (+3rd, unison, +6th) is computed all the time; its knob sets only its level</td>
-<td><span class="t t-code">code</span>; run in an emulator, 22 Dec 2026</td>
+<td>Harmony is one voice, made from the corrected voice by its own pitch shifter (0x59E8), and computed all the time; its knob sets only its level. The interval comes from the sung pitch and the key (a table at 0x20000D64). The +6th setting is made as a third below. Unison is a plain delay of 1,023 samples</td>
+<td><span class="t t-code">code</span>; run in an emulator, 22 and 24 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="P9" href="#P9">P9</a></td>
+<td>The echo time is a constant 17,508 samples (397 ms); its knob sets level and feedback</td>
+<td><span class="t t-code">code</span>; run in an emulator, 24 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="P10" href="#P10">P10</a></td>
+<td>The looper holds up to 70 s per line, and the panel ends a recording at 65.9 s. It does not quantise. A take ended within 6 ms of starting leaves a zero-length loop playing, which runs off the end of the line</td>
+<td><span class="t t-code">code</span>; run in an emulator, 24 Dec 2026</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="panel-state-in-ram">Panel state in RAM</h2>
+<p>What a patch can read and drive (V1.2.0 addresses). Tried on a unit through our added memory commands: 57 of 57 settings set,
+read back and restored (<span class="t t-measured">measured</span> 24 Dec 2026).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Where</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="R1" href="#R1">R1</a></td>
+<td>The lights</td>
+<td>84 bytes at 0x20013F48: red, green, blue for each of 28</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 24 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="R2" href="#R2">R2</a></td>
+<td>Buttons and switches</td>
+<td>call 0x1E478 with the address of a byte holding an event number</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 24 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="R3" href="#R3">R3</a></td>
+<td>Knobs and pads</td>
+<td>call 0x1E210 with the address of a word <code>02CCvvvv</code> (CC 00 to 05, value 0 to 0x0FFF); the value holds until the real control moves</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 24 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="R4" href="#R4">R4</a></td>
+<td>Switch positions</td>
+<td>0x20001340 Scale, 0x20001341 Doubling, 0x20001342 Vocal Erase, 0x20001343 key, 0x20001344 major/KeyLearn/minor, 0x20001345 sharp/flat, 0x20001346 Anti-Feedback, 0x2000134B looper</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 24 Dec 2026</td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="sources">Sources</h2>
-<p>No schematic or service manual. The firmware build and the manual are listed in <a href="/ave-100/sources/">Sources</a>.</p><div data-pagefind-ignore><h2 id="pages">AVE-100 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/ave-100/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>23 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/ave-100/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/ave-100/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>26 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/ave-100/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/ave-100/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/ave-100/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/ave-100/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/ave-100/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>26 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 26 Dec 2026 from bba76c2</footer>
+<p>No schematic or service manual. The firmware build and the manual are listed in <a href="/ave-100/sources/">Sources</a>.</p><div data-pagefind-ignore><h2 id="pages">AVE-100 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/ave-100/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/ave-100/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/ave-100/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/ave-100/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/ave-100/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/ave-100/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/ave-100/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/ave-100/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>27 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 27 Dec 2026 from f1a570b</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

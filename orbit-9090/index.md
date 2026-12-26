@@ -6,7 +6,7 @@
 | I2 | Model(s) covered | the Orbit 9090 (V1 firmware, 1996) and Orbit V2 (the 9095 EPROM upgrade, OS 2.00, 1997, same hardware and samples). The Planet Phatt and Carnaval are reported to be the same hardware with other OS and sample ROMs [reported], so the hardware notes should apply to them |
 | I3 | Firmware studied | **OS V2.00** ("1997 E-mu v2.00"). All firmware addresses in this folder are for that build |
 | I4 | Units examined | one Orbit running V2.00 (version reply read over MIDI). Its documented SysEx was used on 5 Dec 2026 and later; the undocumented remote panel was tried on 10 Dec 2026 |
-| I5 | Findings as of | 15 Dec 2026 |
+| I5 | Findings as of | 24 Dec 2026 |
 | I6 | Study level | tried on a unit |
 | I7 | Released | V1 1996, V2 1997 (documented) |
 | I8 | Latest official firmware | V2.00 (1997) (documented) |

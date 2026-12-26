@@ -7,7 +7,7 @@ a Windows USB-MIDI driver, and no updater (checked 22 Dec 2026) (documented). Th
 (10 Mar 2016) on the page of the *MS-20M Kit + SQ-1* bundle is for the MS-20M module: its page says so, and its image
 header names the MS-20 kit ([betterfirmware's SQ-1 note](https://github.com/ericdahl-dev/betterfirmware/blob/main/research/devices/korg-sq1.md) opened it)
 (documented; reported). A unit's version can be read over USB with the Identity Request
-([midi-documented.md](https://wiki.jamtronix.com/sq-1/midi-documented/index.md), T5) (documented).
+([midi-documented.md](https://wiki.jamtronix.com/sq-1/midi-documented/index.md), T5) (documented). One unit reports 1.03 (measured 24 Dec 2026).
 
 ## Boot sequence
 

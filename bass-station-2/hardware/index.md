@@ -54,7 +54,7 @@ flowchart LR
   classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
 ```
 
-The control box is one box because its parts are unknown (inferred). The User Guide puts distortion after the filter; where it sits against the amplifier is not stated.
+The control box is one box because its parts are unknown (inferred). The User Guide puts distortion after the filter and before the amplifier.
 
 ### Logical: inside the MCU, stock firmware
 
@@ -87,7 +87,7 @@ None known. The AFX and Swifty variants are Novation's own.
 | K2 | Noise, ring modulator, EXT | one mixer level shared between the three | analogue | documented |
 | K3 | Overdrive | distortion before the filter | analogue | documented (the place); inferred (analogue) |
 | K4 | Filter | Classic (low, band or high-pass, 12 or 24 dB) or Acid (4-pole diode ladder); oscillator 2 can modulate it | analogue | documented |
-| K5 | Distortion | after the filter | analogue | documented (the place); inferred (analogue) |
+| K5 | Distortion | after the filter, before the amplifier | analogue | documented (the place); inferred (analogue) |
 | K6 | Envelopes | amplitude and modulation, ADSR | analogue signal path; where they are worked out is not traced | documented |
 | K7 | LFOs | two, with four waveforms | digital, MCU | documented |
 | K8 | Effects | no delay, chorus or reverb | — | documented |

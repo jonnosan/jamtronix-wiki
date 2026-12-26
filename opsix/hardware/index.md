@@ -39,14 +39,14 @@ flowchart LR
   midi(["MIDI, USB"]):::ext -.-> cm["Compute Module 3, BCM2837"]:::dig
   keys(["keys, panel, DAMPER"]):::ext -.-> stm["three STM32F0 controllers"]:::dig -.->|"UART or SPI"| cm
   emmc["eMMC storage"]:::dig -.-> cm
-  cm --> da["D/A, part not identified"]:::conv --> out["output stages, VOLUME"]:::ana --> aout(["OUTPUT L, R, headphones"]):::ext
+  cm --> da["D/A, part not identified"]:::conv --> out["output stages"]:::ana --> aout(["OUTPUT L, R, headphones"]):::ext
   classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
   classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
   classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
   classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
 ```
 
-The D/A is inferred: the program plays through Linux's ALSA. Which controller is on which bus has not been mapped.
+The D/A is inferred: the program plays through Linux's ALSA. Which controller is on which bus, and which reads the DAMPER jack, has not been mapped. Whether VOLUME works on the analogue side or in software is not known.
 
 ### Logical: inside the BCM2837, stock firmware
 
@@ -56,7 +56,7 @@ The synth program `Operator6`, drawn from the manual's block diagram and pages; 
 flowchart LR
   ctl(["notes, arpeggiator, sequencer"]):::ext -.-> ops["6 operators, joined by an algorithm"]:::dig
   mod["3 EGs, 3 LFOs, V.Patch"]:::dig -.-> ops & flt
-  ops --> flt["filter"]:::dig --> fx1["FX 1"]:::dig --> fx2["FX 2"]:::dig --> fx3["FX 3"]:::dig --> vol["volume"]:::dig --> o(["to the D/A"]):::ext
+  ops --> flt["filter"]:::dig --> fx1["FX 1"]:::dig --> fx2["FX 2"]:::dig --> fx3["FX 3"]:::dig --> o(["to Master Volume and the D/A"]):::ext
   classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
   classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
   classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
@@ -89,7 +89,7 @@ None known.
 | H3 | Synth program | `/Korg/Operator6/Operator6`, C++, AArch64, stripped (19,236,240 bytes in OS 3.1.2). Korg's names: product **Operator6**, framework **Inspiration**, platform **Spark** | code |
 | H4 | Storage | eMMC: `mmcblk0p1` boot (`config.txt`), `p2` root file system, `p3` mounted at `/Korg` (sounds, settings, the update staging folder `/Korg/Updater`, also mounted at `/Updater`) | code (start-up script) |
 | H5 | Panel controllers | three STM32F0 microcontrollers: a key scanner and two panel boards | code; part family inferred (below) |
-| H6 | USB | device port: composite gadget, vendor `0x0944` (KORG Inc.), product `0x0F0A` "opsix", serial number = the CPU's OTP serial; functions USB-MIDI (one in, one out) and a network (NCM by default, RNDIS selectable in GLOBAL → SYS → USB Network) | code (gadget scripts); documented (the setting) |
+| H6 | USB | device port: composite gadget, vendor `0x0944` (KORG Inc.), product `0x0F0A` "opsix", serial number = the CPU's OTP serial; functions USB-MIDI (one in, one out) and a network (NCM by default, RNDIS selectable in GLOBAL → SYS → USB Network). macOS needs NCM; Windows needs RNDIS before OS 3.0 and NCM from 3.0 | code (gadget scripts); documented (the setting and which to choose) |
 | H7 | Network | `usb0` asks for an address by DHCP; host-side MAC `00:<4 bytes of the CPU serial>:01`, so stable across boots; Bonjour via avahi | code |
 | H8 | Panel switches and LEDs | the program creates 63 switch objects and 56 of a second kind (LEDs, inferred) | code (`0x004ecb80`) |
 

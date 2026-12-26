@@ -6,7 +6,8 @@ panel which build is running. Everything else is byte-for-byte stock. The monito
 **ping, peek, poke, call** — and nothing else:
 
 - **ping** — is the monitor running? (a stock unit ignores it);
-- **peek** — read any address: SDRAM, L1, memory-mapped registers, and the memory-mapped flash;
+- **peek** — read memory: SDRAM, L1 data, memory-mapped registers and the memory-mapped flash (**not L1 instruction
+  memory**: a peek at `0xFFA08000` gets no reply and hangs the unit [measured 25 Dec 2026]);
 - **poke** — write any address (RAM or memory-mapped);
 - **call** — run the routine at any address and read back its result.
 
@@ -43,7 +44,7 @@ reflashes at any time (see [Installing](#installing)).
 |---|---|---|---|
 | T1 | Flashed by the stock update path | the V2.07 `.syx` was accepted on the boot loader's hold-REC download path exactly like a stock update, and the unit booted it | measured 18 Dec 2026 |
 | T2 | ping | a stock unit never answers; V2.07 replies with a monitor id (revision `0x01`, signature `'M'` = `0x4D`) | measured 18 Dec 2026 |
-| T3 | peek | reads of SDRAM, L1 and the memory-mapped flash all returned the expected bytes (the app region of flash read back byte-for-byte against the decoded image) | measured 18 Dec 2026 |
+| T3 | peek | reads of SDRAM, L1 data and the memory-mapped flash all returned the expected bytes (the app region of flash read back byte-for-byte against the decoded image) | measured 18 Dec 2026 |
 | T4 | poke | wrote and read back SDRAM bytes; a poked layer-channel byte changed MIDI reception at once (below) | measured 18 Dec 2026 |
 | T5 | call | calling firmware routines returned their result in D0; used to drive the setup-save and the reflash/reboot helpers below | measured 18 Dec 2026 |
 | T6 | Channel set | a guest layer's receive channel set over MIDI, with nobody at the panel, and made to survive a power-cycle | measured 18 Dec 2026 |
@@ -71,7 +72,10 @@ is unrelated to the `V2.07` version string. [measured 18 Dec 2026]
 3. Flash `ld32-app-v2.07.syx` the way Alesis documents for a V1.02 update: **hold REC at power-on** until the
    screen reads `Download Ready`, then send the `.syx` from a computer (SysEx Librarian on a Mac, MIDI-OX on
    Windows) over a **clean USB-MIDI link** — not a noisy DIN run.
-4. Confirm it took: **ping** answers (above), and SYSTEM SETUP shows `V2.07`.
+4. Confirm it took: **ping** answers (above), and SYSTEM SETUP shows `V2.07`. That is not proof that every byte
+   landed: the boot loader can skip part of a block and carry on ([boot-and-firmware.md](https://wiki.jamtronix.com/sr18/boot-and-firmware/index.md), U7).
+   Wait 4 s after each sector-start block (U8), and compare the flash with the image (jtx-remote
+   `sr18 firmware-verify`); if anything differs, send the whole file again.
 
 [jonnosan/jtx-remote](https://github.com/jonnosan/jtx-remote) does steps 2 and 3 as `sr18 firmware-build STOCK OUT`
 (the same edits, checked the same way) and `sr18 firmware-send FILE` (stock 1.02 or V2.07 only, paced to the DIN
@@ -170,7 +174,7 @@ host-side over poke, with nobody at the panel:
    `0xF67A`): it serialises the setup (via `SetupToStored`) and writes the setup file to the serial flash — the
    same path the panel SAVE uses, so it is safe by construction. The no-argument form matters because the monitor's
    call enters a routine with its argument registers zeroed. Without this a poked channel reverts on the next boot.
-   [code; measured 18 Dec 2026]
+   [code; measured 18 Dec 2026 (survives), 25 Dec 2026 (reverts without it)]
 
 This writes only the setup file on the serial filesystem flash; it does not touch patterns, songs or the sample
 ROM. The same peek/poke/call trio reaches the rest of the device the same way.
@@ -200,7 +204,7 @@ manual. [code; measured 18 Dec 2026 (app region proven by peek)]
 self-contained because the boot loader's own flash helpers are not resident in normal running mode. It **masks
 interrupts** around each operation (so no audio or MIDI interrupt reads the busy NOR, which would return status
 instead of code), toggles the flash write-enable GPIO, and polls the DQ6 toggle bit for completion with an
-iteration cap so a stuck chip cannot hang the unit. It is poked into an SDRAM scratch address, its parameters
+iteration cap so a stuck chip cannot hang the unit. It is poked into free SDRAM (`0x1FD000`; the watchdog routine at `0x1FD500`), its parameters
 (op, flash offset, source pointer, word count) poked into a small block, and invoked by **call**.
 
 **The flow (host side, through the monitor):** poke the writer and a page buffer into SDRAM; per sector in the app
@@ -212,12 +216,12 @@ self-reboot uses the **watchdog** ([`wdreset.S`](#the-watchdog-reboot-wdresets))
 (`0xFFC00204`), then `WDOG_CTL` (`0xFFC00200`) `= 0x0000` (reset event, enabled), and the chip resets a few ms
 later and re-runs the boot ROM — independent of the reset vector. It is **not fully reliable**: in about one in
 three or four uses the unit came back to a frozen page with every button dead and needed a power-cycle
-[measured 19–20 Dec 2026 (about 7 uses)]. A power-cycle is the dependable way to reboot after a write. The watchdog registers are ordinary system
+[measured 19–20 Dec 2026 (about 7 uses); again 23 Dec 2026]. A power-cycle is the dependable way to reboot after a write. The watchdog registers are ordinary system
 registers (`0xFFC002xx`), safe to touch; the Blackfin **core** registers (`0xFFE00000`+) are not — a byte access
 there faults and halts the firmware, so the monitor's host library refuses that region.
 
 **Why this doesn't lower the recovery floor.** The writer touches **only the app region** (`0x20000`–`0x6FFD0`);
-it never writes the boot loader (`0x0`–`0x1FFFF`) or the sample banks. A botched app write therefore still leaves
+in a reflash it never writes the boot loader (`0x0`–`0x1FFFF`) or the sample banks (keep the unit silent meanwhile). A botched app write therefore still leaves
 the boot loader's hold-REC → `Download Ready` path working, so resending stock `ld32-app-1.02.syx` always recovers.
 Verify-before-reboot means a bad write aborts with the unit still in that recoverable state. Erasing or
 programming flash is the single most dangerous thing here; do it only on a spare unit.
@@ -226,6 +230,10 @@ programming flash is the single most dangerous thing here; do it only on a spare
 
 With the monitor and the flash writer above (ops 3-8), a unit can be loaded and played with nobody at it. Every
 fact here is from the firmware and was checked on one unit on 19-20 Dec 2026 unless its tag says otherwise.
+
+**Do not put code or parameters in the app's data block** (`0x425270`–`0x42E6E2`), even where it looks like assert
+text: it also holds menu jump tables. A writer at `0x425D00` with its parameters at `0x426000` froze the unit as soon
+as RECORD SETUP was opened [code; measured 19 Dec 2026].
 
 **RAM to use, and to avoid.** The SDRAM is 2 MB in each 4 MB bank, and the upper half of each bank repeats the
 lower ([hardware.md](https://wiki.jamtronix.com/sr18/hardware/index.md)) [code; measured 21 Dec 2026]. So `0x200000` is the app's own code: 11 pokes in
@@ -246,7 +254,8 @@ measurements below were made staging whole sectors at `0x300000`, which works bu
 the event pool until the next reboot. Hashing 128 KB on the unit takes about 0.3 s
 against about 110 s to read it back over MIDI, so the whole 32 MB can be compared with a dump in 27 s. A sector
 with 1,598 changed chunks took 73 s; writing page by page from the host took about 8.5 minutes. Playing samples
-re-latches the flash bank, so keep the sequencer stopped and send no notes during a write. [measured 19–20 Dec 2026]
+re-latches the flash bank, so keep the sequencer stopped and send no notes during a write: the writer below does not
+set the bank itself, and an erase that lands in bank 0 can take the boot loader with it (shown in a simulator). [measured 19–20 Dec 2026]
 
 **User memory without RESTORE mode.** The patterns, songs, Drum Sets and setup live in a separate serial flash of
 16,384 blocks of 64 bytes (1 MB; the filesystem pointer is at `0x42EBE0`, its block count at +4). What the stock
@@ -266,19 +275,26 @@ booted unit, reading the screen after each: [measured 19 Dec 2026; names inferre
 | K2 | 2 | PATTERN / SONG (to the Song page) |
 | K3 | 3-7, 11-15 | the digits 1-5 and 6-9, 0 |
 | K4 | 8 | no visible change |
-| K5 | 9 | **froze the unit** (every button dead; power-cycle). Its page is the song-demo one: probably SONG DEMO [inferred] |
+| K5 | 9 (`0x09`) | RECORD SETUP [code] |
 | K6 | 10 | DRUM SET page |
 | K7 | 16 | next pattern (INC, or the dial) |
-| K10 | 17 (`0x11`) | EFFECTS page |
-| K11 | 18 (`0x12`) | ERASE: no visible change |
-| K8 | 0x13 | STOP: stops; on a stopped song, continues |
-| K9 | 0x14 | PLAY: did not start a stopped song from position 0 (open) |
+| K8 | 17 (`0x11`) | EFFECTS page |
+| K9 | 18 (`0x12`) | ERASE: no visible change |
+| K10 | 19 (`0x13`) | **PLAY**: starts, pauses, resumes. A stopped song starts from its first step |
+| K11 | 20 (`0x14`) | **STOP**: stops; the next PLAY starts from the top |
 
-Other codes named by their page handlers [code]: `0x11` EFFECTS, `0x12` ERASE, `0x18` SAVE/COPY, `0x19` SYSTEM
-SETUP, `0x29` REC. Some handlers also test the debounced key bitmap (`0x42EF44`) to see whether a key is still
-held; with an injected press it isn't.
+K10 and K11 were confirmed on the unit on 23–24 Dec 2026. Other codes: `0x18` SAVE/COPY, `0x19` SYSTEM SETUP, `0x29`
+REC; the whole matrix is in [hardware.md](https://wiki.jamtronix.com/sr18/hardware/index.md#the-panel-keys-named) [code].
 
-**Screen.** The display's text is kept at `0x42EB30` (a copy at `0x42EB60`). [measured 19 Dec 2026]
+**Held keys.** Some handlers test whether the key is still held, in the debounced bitmap at `0x42EF44`. An injected
+STOP without that bit spins in its handler and the `call` never replies [measured 19 Dec 2026]. The other way in: the
+firmware takes "pressed" as the raw rows (`0x42EF34` + row) XOR the idle bytes (`0x42EF3C` + row, written only at
+boot), so flipping a key's idle bit and flipping it back makes its own scan produce the press, the held state and the
+release [code; measured 23 Dec 2026].
+
+**Screen.** The display's text is kept at `0x42EB30` (a copy at `0x42EB60`) [measured 19 Dec 2026]. The indicator
+words (the printed legends that light) are at `0x42EB58`, their copy for the glass at `0x42EB88`, little-endian
+[code; measured 25 Dec 2026].
 
 **Transport by direct call.** Locate `0x153A0(0, ticks)` (only while stopped), start `0x15276(0)`, stop
 `0x1530E(0)`, continue `0x1534E(0)`, each through op 8. Argument 0 is the panel's own path, so it skips the CLOCK IN
@@ -467,19 +483,19 @@ _dec2:					/* 2 bytes at P0 -> R0; P0 += 2 */
 
 ### The flash writer (`flashwrite.S`)
 
-Poked into SDRAM at `0x00425D00` and invoked by **call**, both for a reflash and for the
+Poked into SDRAM at `0x001FD000`, in the RAM nothing else uses, and invoked by **call**, both for a reflash and for the
 [remote operations](#operating-a-unit-remotely). Op, offset, source pointer and count come from a poked parameter
-block at `0x00426000`; interrupts are masked across each flash erase or program. Assembled, it is 656 bytes.
+block at `0x001FD400`; interrupts are masked across each flash erase or program. Assembled, it is 656 bytes.
 
 ```asm
 /*
- * flashwrite.S -- a self-contained flash and helper routine, poked into SDRAM at 0x00425D00 and run by the monitor's
+ * flashwrite.S -- a self-contained flash and helper routine, poked into SDRAM at 0x001FD000 and run by the monitor's
  * `call`. The firmware's own NOR helpers are not resident in normal running mode, so the AMD/Spansion command
  * writes, delays and DQ6 poll are inlined here (replicated from the boot loader's erase and program; our RE). The
  * NOR is memory-mapped at 0x20000000, 1 MB at a time; the host selects the bank (latch 0x20100000) first.
  * Unlock cycles at word 0x555/0x2AA = byte 0x20000AAA/0x20000554.
  *
- * Params @ FW_PARAMS = 0x00426000 (LE u32): +0 op ; +4 off ; +8 src ; +12 n.
+ * Params @ FW_PARAMS = 0x001FD400 (LE u32): +0 op ; +4 off ; +8 src ; +12 n.
  *   op 0  erase the 128 KB sector at off              op 1  program one 32-byte page (n = 16 words) from src
  *   op 2  reboot by RAISE 1 (hangs this firmware)     op 3  program n bytes from RAM src, page by page
  *   op 4  copy n bytes of NOR (window + off) to src   op 5  hash n bytes at absolute address src -> d0
@@ -493,8 +509,8 @@ block at `0x00426000`; interrupts are masked across each flash erase or program.
 _flashop:
 	LINK 0x0;			/* saves RETS/FP across our internal CALLs */
 	[--SP] = (R7:4, P5:3);
-	P5.L = 0x6000;			/* FW_PARAMS @ 0x00426000 */
-	P5.H = 0x0042;
+	P5.L = 0xd400;			/* FW_PARAMS @ 0x001FD400 */
+	P5.H = 0x001f;
 	R4 = [P5 + 0x0];		/* op */
 	R5 = [P5 + 0x4];		/* flash_off */
 	R0.L = 0x0000; R0.H = 0x2000;	/* FLASHBASE 0x20000000; target = base + flash_off */

@@ -58,7 +58,8 @@ PyraOS runs under FreeRTOS. The data path below is as the user guide, the chart 
 ```mermaid
 flowchart LR
   inp(["MIDI IN, USB, CV in"]):::ext --> trk["64 tracks: record, play"]:::dig
-  inp -->|"THRU"| outp(["MIDI A, MIDI B, USB, CV and gate"]):::ext
+  din(["MIDI IN"]):::ext -->|"THRU"| thr(["MIDI A, MIDI B"]):::ext
+  outp(["MIDI A, MIDI B, USB, CV and gate"]):::ext
   panel(["panel"]):::ext -.-> trk
   seq["sequences"]:::dig -.-> trk
   clk["clock: internal or followed"]:::dig -.-> trk
@@ -144,6 +145,19 @@ From the code; the image is linked at `0x08010000`.
 | N5 | `0x10000000` | core-coupled RAM: stack, tracks, the screen buffer | code |
 | N6 | `0x1000C7DC` | the screen buffer: 1,024 bytes, by columns, 8 pixels to a byte | code |
 | N7 | `0x20000000` | main RAM | code |
+
+## Card faults in stock 4.03
+
+| ID | Fault | What it means | Tag |
+|---|---|---|---|
+| Z1 | The card driver works out byte addresses in 32 bits (`0x0805CAAC` read, `0x0805CB0E` write) | a sector at 4 GB or beyond is read or written at the start of the card, where the file table is. What counts is where a file lies, not how full the card is; a freshly formatted card starts low | code; emulated |
+| Z2 | The wait for the card has no end (`0x0805CACE`, `0x0805CB30`) | a card pulled while it is used hangs the unit until it is switched off | code; emulated |
+| Z3 | SAVE looks for errors only when it opens its first file | a write that fails later is not reported | code; emulated |
+| Z4 | A failed card read leaves FatFs's one shared buffer marked with the old sector's number | the next write can put the wrong sector's contents on the card: in the emulator, one failed read during a save destroyed a folder's directory | code; emulated |
+| Z5 | The driver moves one 512-byte sector a call and ignores the count | matters to patches: never ask FatFs for more than 512 bytes at once | code; emulated |
+
+The boot loader's updater has the 4 GB fault of Z1 too (`0x08002394`), which no change to PyraOS reaches: `PyraOs.bin`
+has to lie wholly below 4 GB on the card. [code]
 
 ## Sources
 

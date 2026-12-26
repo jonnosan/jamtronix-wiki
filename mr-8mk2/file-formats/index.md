@@ -12,7 +12,7 @@
 
 The audio is WAV, as on the original MR-8. **Project data uses a tagged, XML-ish text format** on the medium:
 the image contains tag pairs such as `<VERSION>…</VERSION>`, `<TEMPO_MAP>…</TEMPO_MAP>` and `<TRACKLIST>…</TRACKLIST>`,
-and parenthesised field names like `(Tempo)`, `(Track)`, `(SEQ_FRAME_RATE)`, `(PROJ_CLIENT_DATA)`. This is new in
-the mkII/HD (the original MR-8 shows no such format). The **full schema was not decoded** — it was not needed for
-the firmware and MIDI questions, and no unit's card was examined. Disk layout strings
+and parenthesised field names like `(Tempo)`, `(Track)`, `(SEQ_FRAME_RATE)`, `(PROJ_CLIENT_DATA)`. The same tags
+are in the `.adl` edit list on an original MR-8's card ([MR-8 card layout](https://wiki.jamtronix.com/mr-8/file-formats/index.md#card-layout)).
+The **full schema was not decoded**, and no mkII or HD card was examined. Disk layout strings
 (`Default_Num_Sectors_per_Track`, `Current_Sectors_per_Track`) accompany the ATA disk support.

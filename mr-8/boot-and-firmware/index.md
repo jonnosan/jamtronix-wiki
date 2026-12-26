@@ -24,12 +24,13 @@
 
 ## Related models
 
-The MR-8mkII and MR-8HD are a **different platform**, not a later build of this firmware. Their shared update
+The MR-8mkII and MR-8HD are a **different platform**: this code ported to ARM and extended, not a later SuperH build. Their shared update
 (`MR8mk2_V105.zip`, v1.05, 1 Nov 2007) is an **ARM** image based at `0x60000000` — one image serves both the mkII
 and the MR-8HD (both product names are in it). It keeps the same feature surface as the red MR-8 (the same MIDI
-sync menu and a red/green-LED factory test) and additionally carries `Test Mode 1`, `Service(1/1)` and a
-`Service Mode` string, which hint at a reachable service UI; confirming that would need a separate ARM read. So the
-red MR-8's orphaned test mode (B2) cannot be judged from the siblings — they are different code on a different CPU.
+sync menu and a red/green-LED factory test) and adds a larger service and test suite (`Service Mode`, fader,
+display, key and bus tests; see [the mkII/HD page](https://wiki.jamtronix.com/mr-8mk2/boot-and-firmware/index.md#boot-sequence)), whose entry has
+not been found. So the red MR-8's orphaned test mode (B2) cannot be judged from the siblings: they are a different
+build on a different CPU.
 
 ## Custom firmware (feasibility only)
 

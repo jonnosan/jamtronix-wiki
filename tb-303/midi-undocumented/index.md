@@ -80,8 +80,8 @@ panel and on the external lines.
 
 The only hardware clock is the ~1.8 ms `$03C` interrupt, which does the scan and does **not** count a tempo. The
 run engine advances by spinning (`TMB`) on a STATUS-group flag the scan sets, inside `DI`/`EI` critical sections
-that protect the shared D/E/F/C/I ports. So the **tempo/step clock enters on a port-A STATUS line** (read with the
-mux at 0), not from an internal counter. The Service Notes' diagram gives the lines: SYNC pin 1 Run/Stop → port A bit 0, pin 4
+that protect the shared D/E/F/C/I ports. So the **tempo/step clock enters on a port-A STATUS line** (read with port
+H = 15), not from an internal counter. The Service Notes' diagram gives the lines: SYNC pin 1 Run/Stop → port A bit 0, pin 4
 Tap → bit 1, pin 5 → bit 2 (the program never tests it), pin 3 Tempo Clock → bit 3. The program acts on the rising edge of the
 clock and of Tap, and reads Run/Stop as a level. (code; documented)
 

@@ -1,7 +1,7 @@
 # A-Station: boot and firmware
 
-Read from OS 2.1.02's code unless tagged otherwise. **None of the undocumented behaviour here has been tried on a
-unit.** Addresses are for OS 2.1.02.
+Read from OS 2.1.02's code unless tagged otherwise; **what is tagged *code* only has not been tried on a unit.**
+Addresses are for OS 2.1.02.
 
 ## Firmware images
 

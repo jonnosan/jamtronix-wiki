@@ -139,7 +139,9 @@ code writes as 0xFFFFxxxx.
 | A7 | 0x600110 | volume knob ADC (word, used >> 5), self-calibrating min/max | 0x6E88 |
 | A8 | 0x600112 | button matrix columns (rows 1–3: 3 + 2 + 2 bits); data wheel quadrature on bits 1–2 | 0x6AB4, 0x684C |
 | A9 | 0x600116 | MIDI in data, read in interrupt vector 71 (0x6F28) | |
-| A10 | 0x600100, 0x600104, 0x600109, 0x600113 | not identified: 0x100 is written by the boot and voice code, 0x109 at 0x3126; 0x104 is written 0x7E when a MIDI byte arrives and 0x3F when the in ring is empty; 0x113 is read at 0x2C2E | |
+| A10 | 0x600100 | a control word: boot writes 0x6002, or 0x6003 if a sound ROM's ID is not in the sound-set table; bit 9 is set when a voice starts and cleared when none is active (what the two bits drive is inferred: sound ROM addressing and an output enable) | code; inferred |
+| A10c | 0x600104 | the fast tick's period: 0x7E while MIDI or Beats work is waiting, 0x3F when the in ring drains, so voices update at half rate while busy (the software counts double) | code; inferred (that it is the period) |
+| A10d | 0x600109, 0x600113 | 0x109 starts the volume ADC (read at 0x600110); 0x113 is the low byte of the word at 0x600112 | code; inferred (ADC start) |
 | A10a | 0x800000 | G-chip (C6) | 0x315E (init), 0x66B2 (G-chip test) |
 | A10b | 0xA00000 | H-chip (C7) | 0xFDD0 (init), 0xDA3C (H-chip test), 0x10000 (voice → address table) |
 | A11 | 0xFF2000–0xFF20FF | boot RAM probe: 128 words written and read back twice; the result sets the model byte (boot-and-firmware.md B3b) | 0x34A6 |

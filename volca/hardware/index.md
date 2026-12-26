@@ -10,7 +10,7 @@ beats service manual was found.
 
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
-| IO1 | Headphone | out | 3.5 mm TRS | analogue audio, stereo; balanced or not: not stated | the only audio output; mutes the speaker |
+| IO1 | Headphone | out | 3.5 mm TRS | analogue audio, stereo; balanced or not: not stated | the only audio output; mutes the speaker. Both channels carry the same signal, so a balanced input (tip minus ring) nearly cancels it: use a mono plug there (measured 12 Dec 2026) |
 | IO2 | MIDI IN | in | not stated | MIDI | |
 | IO3 | SYNC IN | in | 3.5 mm TS | analogue clock pulse | 20 V max |
 | IO4 | SYNC OUT | out | 3.5 mm TS | analogue clock pulse | 5 V, 15 ms |

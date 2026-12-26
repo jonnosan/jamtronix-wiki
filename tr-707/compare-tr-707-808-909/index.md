@@ -233,7 +233,8 @@ Roland's TR-8 documents as restated in [../tr-8/midi-documented.md](https://wiki
   steps, and the 707's goes further (to 83 % against 75 %) in coarser ones (C6).
 - **The 707 is the more digital of the two later machines.** An LCD step grid where the 909 has per-voice knobs and
   a 7-segment display (A10), one shared accent DAC (A9), a DIN sync **output**, which the 909 lacks (E1), more
-  patterns (64) and bars (998) in less RAM (C1, C9), and its MIDI settings kept through power-off (E5). It drops
+  patterns (64 against 48) and bars (998 against 896) than one 909 bank in the same 4 KB, though the 909's two
+  banks hold more in all (A5, C1, C9), and its MIDI settings kept through power-off (E5). It drops
   the 909's per-voice accent, tempo per track, EXT INST rows and software MIDI thru (C4, C9, E7, E12).
 
 **What looks like shared lineage** (all [inferred], from comparing the separate code reads):

@@ -70,3 +70,12 @@ The replacement firmware UnO changes the dump handling, per its
 chunks of 160 bytes; it is written to EEPROM only after the last chunk; the unit answers each received dump with
 an acknowledge; and receiving needs no panel action (reported). Whether that dump keeps Behringer's packing is not
 stated.
+
+Relays and MIDI IN in the replacement firmwares:
+
+| ID | Firmware | Behaviour | Tag |
+|---|---|---|---|
+| U1 | UnO 1.0.4 | one global mode per relay: **latched** (follows the selected preset's switch setting) or **momentary** (closed only while that preset's footswitch is held), and each relay can be inverted. With DIRECT SELECT on, the preset's settings are ignored and UP and DOWN toggle the relays | documented (UnO 1.0.4 guide) |
+| U2 | UnO 1.0.4 | no remote control: MIDI IN is merged into OUT with MERGE on, and channel messages are ignored with it off | documented (UnO 1.0.4 guide) |
+| U3 | UnO2 1.3 or later | with a remote-control channel defined in the setup: program change 0–9 presses footswitches 1–10, 14 and 15 press DOWN and UP, controller 0 goes to a bank, controllers 4 and 7 move the left and right pedals | documented (UnO2 manual) |
+| U4 | UnO2 1.3 or later | a preset can hold commands that close or open either relay, with waits of 1–127 × 100 ms between them, so one preset can send a timed pulse | documented (UnO2 manual) |

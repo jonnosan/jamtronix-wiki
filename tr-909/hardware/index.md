@@ -78,7 +78,8 @@ flowchart LR
   subgraph CPU["uPD7811G, ROM program"]
     direction LR
     clk["internal, MIDI, DIN or tape clock"]:::dig -.-> seq["sequencer, shuffle, flam"]:::dig
-    midi["MIDI receive"]:::dig -.-> seq
+    midi["MIDI receive"]:::dig -.-> trg
+    midi -.->|"velocity"| acc
     seq -.-> trg["triggers, one scan long"]:::dig
     seq -.-> acc["accent bytes, from tables"]:::dig
     pot["TOTAL ACCENT, CPU's ADC"]:::conv -.-> acc
@@ -169,7 +170,7 @@ The port roles are from SN p.5 [documented]; the last column says what the firmw
 | P4 | PC0 / PC1 | MIDI TxD / RxD | serial interrupt `162F` |
 | P5 | PC2 | foot switch | its edge goes into `FF21` bit 2 |
 | P6 | PC3 | tape data in | the tape reader polls its edges |
-| P7 | PC4 | tape sync out | timer tones (T1 below) |
+| P7 | PC4 | tape sync out | timer tones (T5 below) |
 | P8 | PC5 / PC6 | DIN Start/Stop / Continue | polled in DIN mode: PC5 = Start/Stop (low = run, high = stop), PC6 = Continue (`135E`, `1365`, `12E2`; v1 `131B`, `1322`, `12BD`) |
 | P9 | INT1 | DIN clock | `00BC`: sends F8, then runs the clock tick `17F8` |
 | P10 | INT2 | (not listed) | tape sync in, an edge timer at `00C5` |
@@ -215,8 +216,6 @@ All code. The names are ours, or follow [lemus-dev/lemus](https://github.com/lem
 - SHIFT + keys 12–16 are INS, DEL, SAVE, VERIFY and LOAD (table `0FEA`) [code].
 
 ## Voices and timing
-
-Read once (the data-model and timing read, no second reader).
 
 ### Sequencer and voice timing
 

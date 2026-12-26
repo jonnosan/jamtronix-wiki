@@ -42,5 +42,6 @@ The first-generation firmware ran an internal timebase of 240 ppq and synced at 
 
 ## Where the unit differs from the documents
 
-Nothing has been checked on a unit. The manual does not say whether a received Start starts the sequencer, or
+The documented messages have not been checked one by one on a unit; what the firmware does beyond them is in
+[midi-undocumented.md](https://wiki.jamtronix.com/kordbot/midi-undocumented/index.md). The manual does not say whether a received Start starts the sequencer, or
 whether Continue and Song Position Pointer are used; treat them as unsupported until tried.

@@ -157,13 +157,13 @@ and destination `t`. Queued like the editor messages; registered at boot (0xAE38
 
 | ID | Message | Function | Tag |
 |---|---|---|---|
-| L1 | `05 00` | list drives | code |
-| L2 | `05 01 d` | list the drive's folders | code |
-| L3 | `05 02 d fL fH` | list the folder's banks | code |
+| L1 | `05 00` | list drives | code; measured 23 Dec 2026 (answers) |
+| L2 | `05 01 d` | list the drive's folders | code; measured 23 Dec 2026 (answers) |
+| L3 | `05 02 d fL fH` | list the folder's banks | code; measured 23 Dec 2026 (answers) |
 | L4 | `05 03` / `04` / `05 d fL fH bL bH` | list that bank's presets / samples / sequences | code |
 | L5 | `05 06 d fL fH bL bH` | presets, samples and sequences together | code |
 | L6 | `05 07 d` | the whole drive: its name, every folder, every bank in each, in one reply | code |
-| L7 | `06 01 d fL fH bL bH` | **load a bank** (the same call as Magic Load) | code |
+| L7 | `06 01 d fL fH bL bH` | **load a bank** (the same call as Magic Load). Tried once: no reply, and the RAM bank was unchanged seconds later; why is not known | code; measured 23 Dec 2026 (no effect seen) |
 | L8 | `06 02 d f f b b iL iH tL tH` | load preset i from that bank into t (−1 = default) | code |
 | L9 | `06 03 …` / `06 04 …` | load a sample / a sequence (same layout) | code |
 | L10 | `06 11 d fL fH bL bH` | **save the RAM bank** to that drive, folder and bank number (the same save as the panel's) | code |
@@ -263,7 +263,7 @@ stubs, 0xB37DC/E4/EC) looks like the sending half of P5, removed from release bu
 | Q4 | Whether `30`, user bitmaps included, behaves the same on stock EOS 4.62 (confirmed on 4.63) |
 | Q5 | Which LED each P9 bit drives, and whether 0 or 1 lights it |
 | Q6 | What P8/H3's level is (master volume is the likely answer) |
-| Q7 | The remote disk commands (X2) and the SCSI path (X7) have not been tried on a unit |
+| Q7 | Of the remote disk commands (X2) only the drive, folder and bank lists have worked on a unit; why the bank load (L7) did nothing is open, and the rest are untried |
 | Q8 | What `55 77` and `55 0D 05` are for |
 | Q9 | The panel mirror (Q1, Q2) with keys pressed on the unit has not been observed |
 | Q10 | The SMDI extensions `F200` and `F204` |

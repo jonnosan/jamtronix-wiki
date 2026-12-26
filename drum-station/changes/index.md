@@ -4,6 +4,9 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C15 | 27 Dec 2026 | [firmware-1.4.md](https://wiki.jamtronix.com/drum-station/firmware-1.4/index.md) | Key codes, restoring user memory, chip used |
+| C14 | 27 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/drum-station/hardware/index.md), [sound-chip.md](https://wiki.jamtronix.com/drum-station/sound-chip/index.md), [midi-documented.md](https://wiki.jamtronix.com/drum-station/midi-documented/index.md) | RAM end, AUDITION drum, voice start, program change |
+| C13 | 27 Dec 2026 | [menu-map.md](https://wiki.jamtronix.com/drum-station/menu-map/index.md), [sources.md](https://wiki.jamtronix.com/drum-station/sources/index.md), [README.md](https://wiki.jamtronix.com/drum-station/index.md) | Panel lights, emulator plugin, date |
 | C12 | 26 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/drum-station/hardware/index.md#io) | Audio outputs: unbalanced, inferred from the board |
 | C11 | 26 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/drum-station/hardware/index.md#block-diagrams) | Block diagrams: what is analogue, what is digital |
 | C10 | 26 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/drum-station/hardware/index.md#io) | Added a table of physical connections |

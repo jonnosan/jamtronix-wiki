@@ -8,6 +8,7 @@
 |---|---|---|---|
 | F1 | OS | RezOSDrum (v1.0 on the unit examined) | documented; measured 22–23 Nov 2026 |
 | F2 | Distribution | updates travel as SysEx (the manual's MIDI chart) | documented |
+| F3 | Update file | named `*.tt606fw` in the maker's program; the format inside is not read | code (Cyclone Studio 2.0) |
 
 ## Boot sequence
 

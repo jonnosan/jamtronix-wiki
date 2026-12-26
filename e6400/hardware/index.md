@@ -281,6 +281,8 @@ Sound SIMM and Initialize EEPROM [measured 17 Dec 2026 (the menus); documented].
 RAM bank, and asks first only if the bank holds something; the floppy write test overwrites the floppy after `Insert Test Floppy`;
 HDwrite erases the hard disk after two questions [code; documented]. While a test runs the unit reads no SysEx, so a remote can start
 one but not stop it [code; measured 12 Dec 2026 for the RAM test]. One full RAM cycle over 72 MB took over 10 minutes [measured 12 Dec 2026].
+After it, Output Boost (+12 dB) was off again, its factory setting, and every output was 14 dB quieter until it was
+turned back on (Setup > Output, or parameter 186) [measured 12 Dec 2026].
 The Serial Test checks a MIDI OUT to MIDI IN loop [measured 17 Dec 2026]; E-mu's service notes say its RS-232 part tests an
 interface used only in development [documented]: very probably the debug port the boot block's monitor expects
 ([boot-and-firmware.md](https://wiki.jamtronix.com/e6400/boot-and-firmware/index.md)) [inferred]. Every key is in [menu-map.md](https://wiki.jamtronix.com/e6400/menu-map/index.md).

@@ -137,7 +137,7 @@ Version 2 and 3.
 |---|---|---|---|---|
 | H1 | Z80 (µPD780C) | CPU | — | documented |
 | H2 | 3 × 2716 | program | `0x0000` | documented; the address inferred |
-| H3 | 8 or 16 × HM6504 (4K × 1) | RAM | `0xA000` | documented; the address reported ([joebritt/luma1](https://github.com/joebritt/luma1/blob/main/TeensyCode/Luma1/LM_Z80Bus.h)); code |
+| H3 | 8 or 16 × HM6504 (4K × 1) | RAM | `0xA000` | documented; the address inferred from the code |
 | H4 | 2716s, one or two per generator | samples | not on the CPU's bus | documented |
 | H5 | AM6070 × 9 | converters | — | documented |
 | H6 | CEM3320 × 2 | filters for bass; toms and congas | — | documented |
@@ -152,7 +152,7 @@ operands of the load instructions, which agrees (code).
 | ID | Range | Contents | Tag |
 |---|---|---|---|
 | A1 | `0x0000`–`0x17FF` | program | documented (size); inferred |
-| A2 | `0xA000` up | RAM; the stack starts at `0xA07C` in v3.1 | reported ([joebritt/luma1](https://github.com/joebritt/luma1/blob/main/TeensyCode/Luma1/LM_Z80Bus.h)); code |
+| A2 | `0xA000` up | RAM; the stack starts at `0xA07C` in v3.1, which keeps a copy of the `0xD802` byte at `0xA016` | code; reported ([joebritt/luma1](https://github.com/joebritt/luma1/blob/main/TeensyCode/Luma1/LM_Z80Bus.h)) for `0xA016`; the base inferred |
 | A3 | `0xD800`, `0xD801` | write: pattern and link displays, two decimal digits each | reported ([joebritt/luma1](https://github.com/joebritt/luma1/blob/main/TeensyCode/Luma1/LM_Z80Bus.h)) |
 | A4 | `0xD802` | write: lights, beep (bit 4), clock out (bit 5), tape tone (bit 6), drum data enable (bit 7, active low) | reported ([joebritt/luma1](https://github.com/joebritt/luma1/blob/main/TeensyCode/Luma1/LM_Z80Bus.h)) |
 | A5 | `0xD803` | read: tempo clock (bit 0), footswitch (1), record/safe (2), tape in (3), clock rate switch (4–7) | reported ([joebritt/luma1](https://github.com/joebritt/luma1/blob/main/TeensyCode/Luma1/LM_Z80Bus.h)) |

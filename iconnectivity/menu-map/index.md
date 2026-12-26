@@ -2,7 +2,8 @@
 
 These units have no screen and one control, the power button. The states below are what the button and the LEDs
 show, from the two owner's manuals; every setting lives in the maker's configuration protocol
-([midi-documented.md](https://wiki.jamtronix.com/iconnectivity/midi-documented/index.md)), which a script can drive in full. Nothing was tried on a unit. The format is
+([midi-documented.md](https://wiki.jamtronix.com/iconnectivity/midi-documented/index.md)), which a script can drive in full. The button states were not watched on a unit; of the moves, only the application restart has been tried
+([midi-documented.md](https://wiki.jamtronix.com/iconnectivity/midi-documented/index.md#where-the-unit-differs-from-the-documents)). The format is
 explained in [the template](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md).
 
 ## Panel

@@ -70,7 +70,7 @@ flowchart LR
   vco["VCO 1, VCO 2, noise"]:::ana --> mix["Osc Mixer"]:::ana
   ext(["EXT IN: Ext"]):::ext --> mix
   mix --> flt["Steiner-Parker filter"]:::ana --> vca["VCA, Master Volume"]:::ana --> out(["Master out, headphones"]):::ext
-  flt -->|"Brute Factor feedback"| flt
+  vca -->|"Brute Factor feedback"| flt
   mod["envelopes, LFOs, patch bay"]:::ana -.-> vco & flt & vca
   classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
   classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
@@ -107,9 +107,9 @@ None known.
 | ID | Block | How it works | Made in | Tag |
 |---|---|---|---|---|
 | K1 | VCO 1 | saw with Ultrasaw, square with PWM, triangle with the Metalizer wavefolder | analogue | documented |
-| K2 | VCO 2 | second oscillator, can serve as a sub-oscillator | analogue | documented |
+| K2 | VCO 2 | second oscillator (sine, sawtooth or square), can serve as a sub-oscillator or LFO | analogue | documented |
 | K3 | Mixer | VCO 1's three waves, noise, external input and VCO 2 | analogue | documented |
-| K4 | Filter | Steiner-Parker, with the Brute Factor feedback path around it | analogue | documented |
+| K4 | Filter | Steiner-Parker; Brute Factor feeds the audio output back into its input | analogue | documented |
 | K5 | Envelopes | one AD and one ADSR, normalled to the voice and on the patch bay | not traced | documented (the blocks) |
 | K6 | LFOs | two, six waveforms including random | not traced; the firmware holds LFO tables | documented (the blocks); code (the tables) |
 | K7 | VCA | the voice's amplifier, plus a second free VCA on the patch bay | analogue | documented |

@@ -101,7 +101,7 @@ memory [code].
 ## How it was found
 
 - The v1.61 modules were extracted from `TR8_UPD.BIN` (LZSS, byte-sum verified) and disassembled as ARM Thumb-2 at
-  their run address `0x60000000` [code].
+  their run address `0x60000000`, then decompiled with Ghidra [code].
 - Main app: the dispatcher `FUN_60007FE6` calls `FUN_60007F62` first, then the identity handler, then the Roland
   handler. `FUN_60007F62` compares message bytes 1–3 against `00 20 7F` and dispatches `cc` to three sub-handlers;
   the identity template and the Roland handler's model id `00 00 7D`, its dummy parameter table (terminated

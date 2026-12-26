@@ -1,6 +1,6 @@
 # A-Station: undocumented MIDI
 
-What OS 2.1.02 does on MIDI beyond the user guide. **All read from the code; none of it has been tried on a
+What OS 2.1.02 does on MIDI beyond the user guide. Read from the code; **what is tagged *code* only has not been tried on a
 unit.** Addresses are for OS 2.1.02.
 
 ## Summary
@@ -62,6 +62,7 @@ bytes 126, 124 and 71 do in the sound engine is not traced: the engine gets prog
 | S2 | Channel | `7F` or the Rx channel | code |
 | S3 | Types | `00`–`03` (sound, program, pair, global; 128 or 256 bytes) and `40`–`43` (their requests). `41`/`42` need bank 1–4 and program < 100; `42` an even program | code |
 | S4 | OS update types | `7D`/`7E`/`7F` are not handled by the running OS's parser: the same image's boot code takes them, at power-on with MODE SELECT held ([boot-and-firmware.md](https://wiki.jamtronix.com/a-station/boot-and-firmware/index.md), K1) | code |
+| S5 | One stored program | request `41` honours the **bank byte it carries**, not the selected bank: `F0 00 20 29 01 40 7F 41 01 11 02 bb pp F7` returns type `01` with that bank and program | measured 26 Dec 2026 (on [our patched OS](https://wiki.jamtronix.com/a-station/os-3.0.03/index.md), whose dump code is 2.1.02's) |
 
 ### Sending the factory OS (X6)
 
@@ -97,7 +98,7 @@ channel** (global byte 5) [code].
 | ID | Sent | When | Tag |
 |---|---|---|---|
 | T1 | **A CC or NRPN per panel edit** (knob, or a value changed in a keypad menu); an NRPN as CC 98 = number then CC 6 = value (CC 99 never sent) | only when the value differs from the last one sent for that parameter; that memory is cleared whenever a program is loaded, so the first touch of each control after a program change always sends (0x4A54) | code |
-| T2 | **CC 32 = bank (1–4), then the program change** | a program selected on the panel (keypad or ±) | code |
+| T2 | **CC 32 = bank (1–4), then the program change** | a program selected on the panel (keypad or ±) | code; measured 26 Dec 2026 (the + key) |
 | T3 | Arpeggiator notes | per the arp's note destination ([midi-documented.md](https://wiki.jamtronix.com/a-station/midi-documented/index.md), D17) | code |
 | T4 | Clock (F8) | Clock Source `IS` or `ES` only (D18) | code |
 | T5 | SysEx dumps | on a request (`40`–`43`) or from the UTILITY keys (D15). Each data byte is sent as it is, masked to 7 bits (no 8-to-7 packing); the header is a template in the image, so the SysEx channel is always `7F` and the version bytes are the image's | code |
@@ -135,8 +136,8 @@ pointer in the table area recovered about 5 KB of it, including the edit-to-MIDI
 
 | ID | Question |
 |---|---|
-| Q1 | The rest of the transmit side on a unit: a panel program change and `IS` clock (knob turns are measured: turning the filter cutoff knob sent CC 105 on the Tx channel, 342 messages in about 5 s, 24 Dec 2026) |
+| Q1 | `IS` clock on a unit (knob turns and a panel program change are measured: turning the filter cutoff knob sent CC 105 on the Tx channel, 342 messages in about 5 s, 24 Dec 2026) |
 | Q2 | Whether program bytes 71, 124 and 126, which no code was seen to read, change the sound on a unit |
 | Q3 | Whether product `41` is the K-Station |
-| Q4 | Everything above on a unit (NRPN 104–107, CC 90 and X7 first; X6 is done) |
+| Q4 | What is still tagged *code* only, on a unit (NRPN 104–107, CC 90 and X7 first) |
 | Q5 | Whether one tick of the internal clock is one F8 (24 per beat) |

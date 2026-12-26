@@ -12,7 +12,7 @@
 | F6 | Image | addresses run 0x00020000 to 0x0006FFD0 in steps of 0xC0, no gaps or overlaps; the last message carries 80 bytes. So **327,632 bytes loaded at 0x20000**, a staging area. The boot loader below 0x20000 is **not** in the file (but has since been read off the unit's flash — see [The flash and the boot loader](#the-flash-and-the-boot-loader-read-off-the-unit)) | code |
 | F7 | **Image format** | a **Blackfin BF53x boot stream** of 260 blocks, each with a 10-byte header giving its runtime address, byte count and flags; the boot loader scatters them into SDRAM and L1 SRAM. The runtime map is in [hardware.md](https://wiki.jamtronix.com/sr18/hardware/index.md) | code |
 | F8 | Build | a **debug build**: asserts with `__FILE__`, line and expression, `__func__` names, about 70 source files (`midi/`, `sequence/`, `song/`, `pattern/`, `program/`, `property/`, `page/`, `ui/`, `voices/`, `effects/`, `drivers/`, `file/`, `panel/`, `message/`, `tables/`, `utils/`) | code |
-| F9 | Hidden modes | the **application** has no test/factory/diagnostic mode (no such strings in the app image), but the **boot loader has a factory Diagnostics self-test menu** — hold `[1]+[2]+[3]` at power-up (see "Boot-loader diagnostics" below). The app's own hidden things are the power-on version page (B3) and three effect-edit pages no code can reach ([midi-undocumented.md](https://wiki.jamtronix.com/sr18/midi-undocumented/index.md)) | code; reported ([alesisdrummer.com](https://www.alesisdrummer.com/index.php?topic=9193.0)) |
+| F9 | Hidden modes | the **application** has no test/factory/diagnostic mode (no such strings in the app image), but the **boot loader has a factory Diagnostics self-test menu** — hold `[2]+[3]` at power-up (see "Boot-loader diagnostics" below). The app's own hidden things are the power-on version page (B3) and three effect-edit pages no code can reach ([midi-undocumented.md](https://wiki.jamtronix.com/sr18/midi-undocumented/index.md)) | code; reported ([alesisdrummer.com](https://www.alesisdrummer.com/index.php?topic=9193.0)) |
 
 ## Boot sequence
 
@@ -26,7 +26,7 @@ ERASE and REC].
 | B1 | SAVE/COPY (key 0x18) | mounts the filesystem in **RESTORE** mode and shows `RESTORE MIDI`: the only mode in which `04`/`05`/`06` are accepted | code; documented |
 | B2 | SAVE/COPY + ERASE (0x18 + 0x12) | LCD `SYSTEM` / `REINIT`, then the serial-flash filesystem is wiped (0x105F2) and mounts empty: the **factory reset** | code; documented |
 | B3 | **SYSTEM SETUP** (0x19) | a read-only two-page list, `HIDDEN` in the code (a name it isn't seen to draw): `VERSION`, the application version (`V1.02`), and **`SOUNDROM`**, the version string from the sample flash's table header (`V1.06d` on the unit seen). The `SOUNDROM` page is undocumented. Seen on a unit: holding SYSTEM SETUP at power-on opened it on `VERSION`, and a panel control stepped to `SOUNDROM V1.06d` | code; measured 21 Dec 2026 |
-| B4 | REC | the boot loader's download mode ("Download Ready"); a blank screen instead means a hardware fault. Not in this image | reported |
+| B4 | REC | the boot loader's download mode ("Download Ready"); a blank screen instead means a hardware fault. Not in this image | code (boot loader); reported |
 | B5 | Footswitch | two inputs are sampled into the key state at boot and on every scan; that they are the footswitch jacks, and how the polarity the manual mentions is learned, is not traced | inferred |
 
 No other key is tested during start-up: every call of the key-held test (0x1305E) outside these two routines is in a
@@ -48,7 +48,7 @@ a dump** (System Setup page 17); there is no MIDI trigger ([midi-undocumented.md
 
 | ID | Message | Detail | Tag |
 |---|---|---|---|
-| W1 | `F0 00 00 0E 2D 04 … F7` | 21 bytes: two NUL-terminated strings, the **firmware and boot versions** (`V1.02`, `V1.06d` on the unit read) | measured 15 Dec 2026 |
+| W1 | `F0 00 00 0E 2D 04 … F7` | 21 bytes: two NUL-terminated strings, the **firmware and sound ROM versions** (`V1.02`, `V1.06d` on the unit read) | measured 15 Dec 2026; inferred (that the second is the sound ROM's) |
 | W2 | `F0 00 00 0E 2D 05 <80 packed bytes> F7` | 87 bytes: **70 data bytes** 7-bit packed | measured 15 Dec 2026 |
 | W3 | `F0 00 00 0E 2D 06 <3 packed bytes> F7` | 10 bytes: a packed u16, the number of `05` packets, checked against the packets received | measured 15 Dec 2026; code |
 
@@ -122,12 +122,14 @@ never replies to any of these three commands — and the display's packet count 
 
 | ID | Topic | Detail | Tag |
 |---|---|---|---|
-| U1 | Route | hold REC at power-on (B4), then send the `.syx` from a computer (Alesis named MIDI-OX and SysEx Librarian) | reported |
-| U2 | What it writes | the application flash only; patterns and sounds are on other chips | code; inferred |
+| U1 | Route | hold REC at power-on (B4), then send the `.syx` from a computer (Alesis named MIDI-OX and SysEx Librarian). The counter ends at 447k for a whole V1.02-size file | reported; measured 25 Dec 2026 |
+| U2 | What it writes | the application region of bank 0 only. User memory (another chip) is unchanged: backups taken before and after sending stock 1.02 and V2.07 matched, apart from the version string | code; measured 25 Dec 2026 |
 | U3 | Safety | the running application ignores command `03`, so only the boot loader can take update blocks | code |
 | U4 | **Risk** | owners on three separate forums (among them [talkbass.com](https://www.talkbass.com/threads/alesis-sr-18-firmware-update-1-02-problem.973524/), [homerecording.com](https://homerecording.com/bbs/threads/sr-18-firmware-update-unit-is-dead.360106/)) report units left stuck or dead after this update, including one who sent it as a rescue to a blank-screen unit, saw every expected message, and stayed bricked | reported |
 | U5 | **Reflash from running mode** | the stock application has no update path, but an **unofficial build with a SysEx monitor can reprogram the application flash over MIDI from normal running mode, and reboot itself** by the watchdog — proven on a unit, writing the app region only ([firmware-v2.07.md](https://wiki.jamtronix.com/sr18/firmware-v2.07/index.md)) | measured 18 Dec 2026 |
 | U6 | **Akai XR20** | **no XR20-specific update file was ever released**: the only image is the SR18's `ld32-app-1.02.syx`, and since the XR20 is the same board running the same image, that file is also an XR20's update. An XR20 owner reports the same power-on key combos as the SR18 — hold REC → download, hold the version key → version number ([mpc-forums](https://www.mpc-forums.com/viewtopic.php?p=1196324)) | reported ([mpc-forums](https://www.mpc-forums.com/viewtopic.php?p=1196324)) |
+| U7 | **A send can lose part of a block and still finish** | the loader erases a 128 KB sector when it reaches the block at its start. Its erase poll judges the first status read, so it can take a finished erase for a failure; it then skips the rest of that block, shows `Failed` for about 0.1 s and carries on. Seen once: 64 bytes left erased, and the unit froze on one menu page until the whole file was sent again | code; measured 25 Dec 2026 |
+| U8 | **Pace and check** | the loader's receive ring is 2,047 bytes with no flow control, so an erase longer than about 0.65–1 s at MIDI line rate drops bytes and ends in a `Csum!` hang: wait 4 s after each sector-start block (in this file, messages 0, 682 and 1365). Check the flash afterwards where you can. **Never resend part of an update**: a sector-start block erases its whole sector | code; measured 25 Dec 2026 |
 
 ## The flash and the boot loader (read off the unit)
 
@@ -139,7 +141,7 @@ the unit. All of the following is our own reverse engineering of the device, not
 |---|---|---|---|
 | D1 | **Two flash devices** | the app and boot loader are on a **banked parallel NOR** mapped into the Blackfin async bank at `0x20000000` (offset *N* reads at `0x20000000 + N`); the user filesystem (setup, patterns, songs, kits) is a **separate serial SPI flash** on chip-select SSEL2 | code; app region proven by peek, measured 18 Dec 2026 |
 | D2 | **The NOR** | AMD/Spansion command set, **32 MB** (`FLASH_BYTES = 0x2000000`) in **32 × 1 MB banks** (`FLASH_NUM_BANKS = 0x20`), active bank selected by a register at `0x20100000`. The boot loader (`0x0`–`0x1FFFF`) and the app (`0x20000`–`0x6FFD0`) are in bank 0; the **factory samples live in the other banks** | code |
-| D3 | **The boot loader** | flash `0x0`–`0x1FFFF` (used to ~`0xADEE`, ~44 KB), the part the update file doesn't carry. Three concatenated Blackfin boot streams: a small loader, the **updater** (code to L1 `0xFFA08000`–`0xFFA0B752`), and a third L1 bank. Holds the RAM test, a **baud menu** (MIDI 31250 up through ~2 Mbaud), the SysEx download and the flash writer | code |
+| D3 | **The boot loader** | flash `0x0`–`0x1FFFF` (used to ~`0xADEE`, ~44 KB), the part the update file doesn't carry. Four chained Blackfin programs (DXEs, below): a power-on selector, a RAM test, the **updater** (code to L1 `0xFFA08000`–`0xFFA0B752`) and Diagnostics. Holds a **baud menu** (MIDI 31250 up through ~2 Mbaud), the SysEx download and the flash writer | code |
 | D4 | **No firmware-version gate** | the updater asserts a **SysEx update *format* version** (0 or 1) and parses the payload accordingly; there is **no comparison against the installed firmware version**, so the loader does not reject a same-version or modified image | code |
 | D5 | **Flash-write protocol** | **sector erase** `AA→0x555, 55→0x2AA, 80→0x555, AA→0x555, 55→0x2AA, 30→sector` then poll; **page program** (32-byte / 16-word) `AA→0x555, 55→0x2AA, 25→page, (nwords−1)→page, <16 words>, 29→page` then poll. Command cycles go to word offsets `0x555`/`0x2AA` (byte `0x20000AAA`/`0x20000554`). This is the path a reflash drives ([firmware-v2.07.md](https://wiki.jamtronix.com/sr18/firmware-v2.07/index.md)) | code |
 
@@ -149,18 +151,25 @@ hold-REC → `Download Ready` path (U1) always brings a unit back with stock `ld
 
 ## Boot-loader diagnostics and power-up modes
 
-The boot loader's three Blackfin boot streams (D3) are three separate DXEs (executables) that load to the same L1
-address, so only one runs: a **first-stage** loader (RAM test, reads the power-up keys), the **updater**
-(`Download`/`Baud`, the firmware download), and a **diagnostics** self-test menu. Which runs is chosen by the key
-combo held at power-up. The first-stage loader reads the panel — the timer-scanned key matrix
-([hardware.md](https://wiki.jamtronix.com/sr18/hardware/index.md), C4) plus two direct port-F GPIOs (REC = bit `0x200`, footswitch = bits `0xC000`) —
-so these are plain key combos, no case opening.
+The boot loader is **four DXEs in a chain** (D3). The last three load to the same L1 address, so only one is resident.
+
+| ID | Flash | What it is | Tag |
+|---|---|---|---|
+| X1 | `0x00000`–`0x0016A` | the power-on selector: an INIT block of code that reads the key matrix and returns the flash address of the program to boot | code |
+| X2 | `0x0016A`–`0x0161A` | RAM test | code |
+| X3 | `0x0161A`–`0x05B1C` | updater (`Download` / `Baud`) | code |
+| X4 | `0x05B1C`–`0x0ADEE` | Diagnostics | code |
+
+The application has its own boot stream at flash `0x20000`; `0x0ADEE`–`0x1FFFF` is erased. The selector writes a row
+select to `0x2030A000` and tests column bits of `0x2030C000` ([hardware.md](https://wiki.jamtronix.com/sr18/hardware/index.md), the key codes), so these are
+plain key combinations. Diagnostics wins over REC, and REC over PLAY. SYSTEM SETUP and the SAVE/COPY combinations are
+the application's own checks.
 
 | ID | Hold at power-up | Mode | Tag |
 |---|---|---|---|
-| M1 | `[1]` + `[2]` + `[3]` | **Diagnostics** self-test menu (`Diags LCD`) | reported ([alesisdrummer.com](https://www.alesisdrummer.com/index.php?topic=9193.0)); matches our firmware read |
+| M1 | `[2]` + `[3]` | **Diagnostics** self-test menu (`Diags LCD`). `[1]` is not tested: the reported `[1]+[2]+[3]` works because it holds both | code (two keys alone untested on a unit); reported ([alesisdrummer.com](https://www.alesisdrummer.com/index.php?topic=9193.0)) |
 | M2 | `[REC]` | firmware **download** (`DOWNLOAD READY` → `MIDI Baud`; `[INC]` steps the baud rate, a manufacturing option) | reported; code |
-| M3 | `[PLAY]` | **RAM test** (`RAM Test Wait..` → `Passed`/`Failed`) | reported; code (the `RAM Test`/`Wait..`/`Passed`/`Failed` strings) |
+| M3 | `[PLAY]` | **RAM test** (`RAM Test Wait..` → `Passed`/`Failed`), then idles until power-off | reported; code |
 | M4 | `[SYSTEM SETUP]` | application **version** page (`VERSION Vn.nn`, then `SOUNDROM`: `V1.04` reported, `V1.06d` on the unit seen) — the `HIDDEN` page (B3) | reported; code; measured 21 Dec 2026 |
 | M5 | `[SAVE/COPY]` + `[ERASE]` | factory reset (`SYSTEM REINIT`) — (B2) | reported; code |
 | M6 | `[SAVE/COPY]` | MIDI restore (`RESTORE MIDI`) — (B1) | reported; code |
@@ -181,13 +190,12 @@ the next/previous test; exit by power-cycling. The twelve tests — **read indep
 | T8 | `MIDI` | loop MIDI OUT→IN; `Passed`/`Failed` |
 | T9 | `Flash` | `FLASH Write 100% Passed` (no user data overwritten) |
 | T10 | `EEPROM` | `EEPROM Passed` (no user data overwritten) |
-| T11 | `Board` | `BOARD ID Passed` (checks two internal boards are compatible) |
+| T11 | `Board` | `BOARD ID Passed`: reads port-F lines PF8 and PF9 and passes when the two are equal |
 | T12 | `Vers.` | `BootVers 1.00` (the boot-loader version) |
 
 Our firmware read gave the same twelve tests, in this order, and the same `BootVers 1.00`; the diagnostics menu
 code is the renderer at runtime `0xFFA0B304`, its table at `0xFF80412C`, and the key-index→name table at
-`0xFFA097C4`. (The exact internal routing that selects a DXE from the key combo is not yet read out; the combos
-above are the observable behaviour.)
+`0xFFA097C4` [code].
 
 ## Recovering a sound-ROM sector
 
@@ -215,6 +223,7 @@ Three constraints on the `.syx` follow, each of which shows on the unit if broke
 | C5 | Use the stock **192-image-byte** block size only | a larger block overflows the receive buffer and the counter stays at `Download 0k` | measured 19 Dec 2026 |
 | C6 | No short final block with a zero-padded 7-bit tail | it mis-decodes and fails the checksum (`download csum!`) | measured 19 Dec 2026 |
 | C7 | The checksum is the full **8-bit** XOR (F5), not masked to 7 bits | every block fails the checksum | code |
+| C8 | The loader's counter shows the **address reached**, in KB, not the bytes received: one sector sent to 0x480000 ends at `download 4735k` | — | measured 24 Dec 2026 |
 
 Because 192 bytes does not divide a 128 KB sector, tile the sector with 192-byte blocks and let the **final block
 overlap** its neighbour so it ends exactly on the sector boundary; the overlap reprograms identical bytes, which is
@@ -227,9 +236,7 @@ and firmware builds.
 
 | ID | Question |
 |---|---|
-| Q1 | The factory **sample ROM** (the other NOR banks, D2) is read out and its layout decoded, and the **write path is proven** — a 128 KB sound-ROM sector was erased, reprogrammed over MIDI and verified against the unit's own contents ([sound-rom.md](https://wiki.jamtronix.com/sr18/sound-rom/index.md), "Writing a sample"). Open is installing a **different** sample ≤ its slot and confirming it plays correctly |
 | Q3 | Whether the XR20's release is the same image (no second image is known to exist). An XR20 owner reports the same power-on combos and a version of V1.02 ([mpc-forums](https://www.mpc-forums.com/viewtopic.php?p=1196324)), but that version is extrapolated from the SR18, not read off an XR20; a reading taken off an XR20's own version page would settle it |
-| Q4 | Whether a pattern, song or kit built off line restores and plays as built; the layouts are proven only on files the unit wrote |
+| Q4 | Whether a pattern, song or kit built off line survives the **stock** restore (written directly to the serial flash under V2.07 they mount and play) |
 | Q5 | The range of bass notes the pattern player accepts: the firmware checks a bass note plus transpose against bounds not yet read |
-| Q6 | Which serial-flash size a unit has (1 MB inferred, [hardware.md](https://wiki.jamtronix.com/sr18/hardware/index.md)); the MEM FREE page after a restore of known size would tell |
 | Q7 | The effect of a song tempo above 255 BPM, read from code only |

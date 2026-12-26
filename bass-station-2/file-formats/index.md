@@ -22,7 +22,7 @@ update [code].
 
 ### Patch dump
 
-The patch SysEx is `F0 00 20 29 00 33 00 <00|01> … F7`. The firmware accepts **two body lengths — 122 and 154
+The patch SysEx is `F0 00 20 29 00 33 00 <00|01> … F7`. The firmware accepts **two message lengths — 122 and 154
 bytes** — the 154-byte form being the current one; the current-patch dump the synth emits is 154 bytes [code].
 Novation does not document the byte layout. The **byte-by-byte parameter offset table is prior art**
 ([francoisgeorgy/BS2-SysEx](https://github.com/francoisgeorgy/BS2-SysEx)): a fixed-offset bitfield map (not CC/NRPN-indexed), a 16-byte
@@ -39,7 +39,7 @@ parameter names are inferred]:
 |---|---|---|
 | O1 | Slot size | **81 bytes** (`0x51`): byte[0] = occupied flag (`0x00` written, `0xFF` empty), then 80 bytes of patch-parameter image |
 | O2 | Payload grouping | the 80 bytes are blitted from three contiguous live-patch RAM regions (52 + 20 + 8 bytes); the groups correspond to the guide's "overlay parameter list" (osc sync/waves/ranges/tunings, mixer, filter, envelopes, LFOs, arp, fx) but are not named field-by-field in the code |
-| O3 | SysEx body | the `4E`/`4F` frame is **106 bytes**: 8-byte header + **96 bytes of standard MIDI 7-bit packing** (12 blocks of [1 high-bits byte + 7 data bytes]) + `F7`, decoding to the 81-byte slot |
+| O3 | SysEx body | the `4E`/`4F` frame is **106 bytes**: 9 bytes of header (`F0 00 20 29 00 33 00`, command, slot number) + **96 bytes of standard MIDI 7-bit packing** (12 blocks of [1 high-bits byte + 7 data bytes]) + `F7`, decoding to the 81-byte slot |
 | O4 | Bank layout | 8 banks, 25 slots each (25 × 81 = 2,041 ≤ 2,048); current bank in RAM, loaded on bank change; bank select = NRPN 0:112 / SysEx `50`, write-protect = NRPN 0:116. On a unit, banks 1–4 held 25 used overlays and 5–8 were blank, the guide's defaults (measured 17 Dec 2026) |
 | O5 | Key recall | MIDI notes 48–72 (C2–C4, 25 keys) map to overlay 0–24; an empty slot is initialised from the current patch |
 | O6 | Index quirk | export accepts slots 0–25; import, copy, move and clear do **not check** the number, and above 24 they write past the bank in RAM. Use 0–24 only |

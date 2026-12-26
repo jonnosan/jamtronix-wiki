@@ -19,6 +19,7 @@ Images are never kept in this repo; the sizes and hashes let you check your own 
 
 ## Tools
 
+- One MR-8 running v1.21 and a copy of its CompactFlash card, read over USB (24 Dec 2026).
 - Ghidra 12.2 with its built-in SuperH processor (`SuperH4:LE:32:default`), the image imported at its runtime base
   `0x8C400000`.
 

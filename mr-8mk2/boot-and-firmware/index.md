@@ -4,7 +4,7 @@
 
 | ID | Fact | Tag |
 |---|---|---|
-| G1 | v1.05 ships as one Motorola S-record file, `MR8MV105.MOT` (build `07/11/01 V1.05`, 1 Nov 2007), loading at `0x60000000`. **One image serves both the MR-8mkII and the MR-8HD** (both product names are in it; update glob `MR8M*.MOT`, card label `MR8MK2_CARD`). Sizes and hashes in [sources.md](https://wiki.jamtronix.com/mr-8mk2/sources/index.md) | code |
+| G1 | v1.05 ships as one Motorola S-record file, `MR8MV105.MOT` (build `07/11/01 V1.05`, 1 Nov 2007), loading at `0x60000000`. **One image serves both the MR-8mkII and the MR-8HD** (both product names are in it; update glob `MR8M*.MOT`, card label `MR8MK2_CARD`). Fostex lists the MR-8HD's latest version separately, as 1.31; that file was not read, and installing v1.05 on an HD was not tried. Sizes and hashes in [sources.md](https://wiki.jamtronix.com/mr-8mk2/sources/index.md) | code |
 
 ## Lineage
 
@@ -18,8 +18,7 @@ is clearly shared:
 - The **MMC SysEx builder is the same construction byte-for-byte** (see [undocumented MIDI](https://wiki.jamtronix.com/mr-8mk2/midi-undocumented/index.md)).
 - The feature set, menu structure and product behaviour match.
 
-What is **added** on top: the ARM platform itself; the ATA hard disk (HD); USB Host mode; the tagged project-file
-format (see [file-formats.md](https://wiki.jamtronix.com/mr-8mk2/file-formats/index.md)); the expanded service/test suite below; and the `DEBUGMODE` enable.
+What is **added** on top: the ARM platform itself; the ATA hard disk (HD); USB Host mode; the expanded service/test suite below; and the `DEBUGMODE` enable.
 
 ## Boot sequence
 
@@ -44,6 +43,6 @@ The original **MR-8** (red) is a different platform — Hitachi SuperH — and i
 
 | ID | Question |
 |---|---|
-| Q1 | The service-mode power-on entry, and what `DEBUGMODE` enables (needs a Thumb-aware re-analysis) |
+| Q1 | The service-mode power-on entry, and what `DEBUGMODE` enables |
 | Q2 | The exact ARM SoC and the flash/DRAM/disk chips (board photos) |
 | Q3 | Update recovery |

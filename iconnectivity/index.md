@@ -8,9 +8,9 @@ gives the per-model differences in tables.
 | I1 | Maker | iConnectivity |
 | I2 | Model(s) covered | **mio4** (product ID 10) and **iConnectMIDI4+** (product ID 6). Both speak iConnectivity's "Common System Exclusive Commands" (the older protocol); the later mio X-series speak a different one ("TNG") and are not covered |
 | I3 | Firmware studied | **none read.** The two v2.2.1 update files (20 Jan 2021) were examined for their framing only; the payload is not decoded. The protocol comes from the maker's document (Rev. 27) and from the maker's own open-source config app, [iConnectivity/iConfig](https://github.com/iConnectivity/iConfig) |
-| I4 | Units examined | none for this write-up |
-| I5 | Findings as of | 20 Dec 2026 |
-| I6 | Study level | documents only |
+| I4 | Units examined | one mio4 and one iConnectMIDI4+ (the latter on 2.2.1), used over their network and DIN ports and configured by SysEx; no update or test mode tried |
+| I5 | Findings as of | 27 Dec 2026 |
+| I6 | Study level | tried on a unit |
 | I7 | Released | iConnectMIDI4+ 2013, mio4 2016 (reported: [Synthtopia](https://www.synthtopia.com/content/2016/06/14/iconnectivity-intros-mio-advanced-midi-interfaces/)) |
 | I8 | Latest official firmware | 2.2.1 for both (20 Jan 2021) (documented: [iconnectivity.com](https://www.iconnectivity.com/firmware)) |
 
@@ -49,6 +49,7 @@ Tags: V1 documented; V2–V4 documented (the manuals); V5 documented (maker's so
 | F4 | The update file carries an MD5 of its SysEx in a sequencer-specific meta event, and a text event naming the model, version and date | code (the maker's update files); documented (maker's source) |
 | F5 | The update payload uses 112 of the 128 possible 7-bit values, very unevenly, so it is not the flat spread of packed random or enciphered data; its encoding is not decoded | inferred (from the files) |
 | F6 | Third-party tools speak the protocol: [dehnhardt/iconnconfig](https://github.com/dehnhardt/iconnconfig) (Linux/Windows, tested with the mio4) and [iconnectivity-js](https://npmjs.com/package/iconnectivity-js) (Web MIDI) | reported |
+| F7 | **A SysEx cut short, or one too long for a network packet, can leave a mio4 input deaf** until the unit is reset; a Reset over SysEx on another network session cures it ([midi-documented.md](https://wiki.jamtronix.com/iconnectivity/midi-documented/index.md#where-the-unit-differs-from-the-documents)) | measured 17 and 26 Dec 2026 |
 
 ## Sources
 

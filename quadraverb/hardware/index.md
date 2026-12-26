@@ -157,6 +157,23 @@ and RAM). Addresses are for 2.03 with the address lines in the right order.
 
 The resonator pitch table at `0xD021` is described in [midi-undocumented.md](https://wiki.jamtronix.com/quadraverb/midi-undocumented/index.md) (N4).
 
+## CPU port pins
+
+From every instruction reached from the reset and interrupt vectors in 2.03. A few computed jumps may hide a little code.
+**No port pin is free.**
+
+| ID | Pins | Use | Tag |
+|---|---|---|---|
+| Q1 | P0, P2 | the external bus (code EPROM, RAM, LCD, effects chip, latches) | code |
+| Q2 | P1.0–P1.7 | the button matrix: columns driven on the high four bits (`7F BF DF EF`), rows read on the low four (scan at `0x03C9`) | code |
+| Q3 | P3.0, P3.1 | the serial port: MIDI | code |
+| Q4 | P3.2 | input: the audio-threshold comparator (U22 pin 7), a timed capacitor charge read as a level | code; documented: [service manual](http://quadraverb.nl/manuals/Quadraverb%20service%20manual.pdf) §4.4 |
+| Q5 | P3.3 | input, read only: probably the piezo key-force sensor (Z2), which works the same way | code; inferred |
+| Q6 | P3.4, P3.5 | two switch inputs, edge-detected (at `0x03EF`); [Lemus](https://github.com/lemus-dev/lemus) puts the footswitches here | code; reported ([Lemus](https://github.com/lemus-dev/lemus)) |
+| Q7 | P3.6, P3.7 | write and read strobes of the external bus | code |
+
+The service manual is written for the QuadraVerb; the Plus board is assumed to be the same [inferred].
+
 ## Sources
 
 The [service manual](http://quadraverb.nl/manuals/Quadraverb%20service%20manual.pdf), the firmware builds and the manuals are listed in [sources.md](https://wiki.jamtronix.com/quadraverb/sources/index.md).

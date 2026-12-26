@@ -23,11 +23,11 @@ No test mode is documented.
 |---|---|---|
 | U1 | Open the unit and swap the processor at U2 for the new one (no update over MIDI) | documented (search excerpt) |
 | U2 | Recovery: fit the old chip again | inferred |
-| U3 | Custom firmware would need the part identified, and either its code read out or a new firmware written from scratch | inferred |
+| U3 | Custom firmware would need the exact part identified, and either its code read out or a new firmware written from scratch | inferred |
 
 ## Open questions
 
 | ID | Question |
 |---|---|
-| Q1 | Which processor is at U2, and is its memory read-protected? |
+| Q1 | Which ATmega is at U2, and is its memory read-protected? |
 | Q2 | Where the version number shows (none is documented) |

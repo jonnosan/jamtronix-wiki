@@ -11,13 +11,15 @@ lines.
 
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
-| IO1 | OUTPUT | out | jack, size not stated | analogue audio, mono; balanced or not: not stated | 10 kΩ; to an amplifier |
-| IO2 | HEADPHONE | out | jack, size not stated | analogue audio, stereo; balanced or not: not stated | 8–30 Ω in the service notes; 80–300 Ω in the owner's manual |
-| IO3 | MIX IN | in | jack, size not stated | analogue audio, mono or stereo not stated; balanced or not: not stated | 100 kΩ, unity gain |
+| IO1 | OUTPUT | out | 6.3 mm jack | analogue audio, mono; balanced or not: not stated | 10 kΩ; to an amplifier |
+| IO2 | HEADPHONE | out | stereo jack, size not stated | analogue audio, stereo; balanced or not: not stated | for headphones of 8–30 Ω |
+| IO3 | MIX IN | in | 6.3 mm jack | analogue audio, mono or stereo not stated; balanced or not: not stated | 100 kΩ, unity gain |
 | IO4 | SYNC | in | 5-pin DIN | clock, run/stop and tap | DIN sync, not MIDI |
-| IO5 | CV OUT | out | jack, size not stated | CV (pitch), 1 V/oct | +1 to +5 V |
-| IO6 | GATE OUT | out | jack, size not stated | gate | 0 V off, +12 V on |
+| IO5 | CV OUT | out | 3.5 mm mini jack | CV (pitch), 1 V/oct | +1 to +5 V |
+| IO6 | GATE OUT | out | 3.5 mm mini jack | gate | 0 V off, +12 V on |
 | IO7 | AC adaptor | in | DC barrel (9 V) | power | polarity not stated; BOSS ACA series |
+
+It also runs on four 1.5 V cells (documented). WAVEFORM on the rear is a switch, not a socket.
 
 ## Block diagrams
 
@@ -41,10 +43,10 @@ An analogue voice. The CPU is a sequencer: it sends the voice a pitch, a gate, a
 
 ```mermaid
 flowchart LR
-  sync(["SYNC IN, keys, knobs"]):::ext -.-> cpu["CPU, µPD650C-133"]:::dig
+  sync(["SYNC IN or TEMPO clock, keys, switches"]):::ext -.-> cpu["CPU, µPD650C-133"]:::dig
   ram["3 x µPD444C SRAM"]:::dig -.- cpu
   cpu -.-> dac["pitch latch, R-2R D/A"]:::conv -.-> sl["slide circuit"]:::ana -.-> vco["VCO, waveform switch"]:::ana
-  dac -.-> cv(["CV OUT"]):::ext
+  sl -.-> cv(["CV OUT"]):::ext
   cpu -.->|"gate, accent"| env["envelopes, accent circuit"]:::ana
   cpu -.-> gate(["GATE OUT"]):::ext
   vco --> vcf["VCF"]:::ana --> vca["VCA, BA662"]:::ana --> mix["output mixer, headphone amp"]:::ana --> out(["OUTPUT, HEADPHONE"]):::ext
@@ -112,7 +114,7 @@ Sources: [djphazer/OS-303](https://github.com/djphazer/OS-303), [sunflowr/recpu]
 | H3 | CPU clock | an LC oscillator (a TI S74230 device): **2.2 µs per clock** (MAME runs it at 454545 Hz) | documented; reported (MAME) |
 | H4 | Scan / tempo interrupt | an external interrupt clock of **1.8 ms** (MAME's `irq_clock`, 1800 µs, 10 % duty): the scan tick | documented; reported (MAME) |
 | H5 | Pattern / track memory | **three** NEC **µPD444C** 1024×4 static CMOS SRAMs (IC5, IC3, IC4) = **3072 nibbles**, battery-backed | documented; reported (MAME); code |
-| H6 | Sound engine | a monophonic analogue bass voice (oscillator, 24 dB ladder filter, envelope), with accent and slide. The program drives a **pitch-CV D/A and a gate**; the voice itself is analogue and not in the program | documented; code (the program's outputs) |
+| H6 | Sound engine | a monophonic analogue bass voice (oscillator, ladder low-pass filter, envelope), with accent and slide. The program drives a **pitch-CV D/A and a gate**; the voice itself is analogue and not in the program | documented; code (the program's outputs) |
 | H7 | I/O | **CV/GATE** out: the pitch control voltage from an **R-2R ladder D/A** (R74–90) and the **GATE** (ON = +12 V). **No MIDI, no tape or cartridge port** | documented; code (no such routine); reported (MAME) |
 | H8 | Rear SYNC jack | a DIN **sync input** carrying the transport as the sequencer's STATUS lines: pin 1 **RUN/STOP** (PA0), pin 2 **GND**, pin 3 **TEMPO CLOCK** (PA3), pin 4 **TAP** (PA1). Pin 5 is wired to PA2, which the program never tests. The same connector as the TR-606's. No MIDI | documented; code (the STATUS lines) |
 
@@ -165,7 +167,7 @@ scan matrix, from MAME's input ports cross-checked to the scan row each key is r
 | ID | Cells | Use | Tag |
 |---|---|---|---|
 | N1 | `$00`, `$01`, `$03`–`$06`, `$09` | the scanned key/switch snapshot, one group per scan row | code |
-| N2 | `$04` | the H2-row port-A snapshot (Pattern Clear / Function / Pitch Mode / Time Mode): the run-engine select | code |
+| N2 | `$04` | the H2-row port-A snapshot (Pattern Clear / Function / Pitch Mode / Time Mode): selects the pitch-write or time-write handler | code |
 | N3 | `$07` | the upper part of the 6-bit pitch (bits 4–5); the lower four bits go straight to port D | code |
 | N4 | `$0A` / `$0B` | the note / the step's flags: bit 0 DOWN, 1 UP, 2 ACCENT, 3 SLIDE | code |
 | N5 | `$0E`, `$0F`, `$0D`, `$0C`, `$02` | **the LEDs**: the four matrix rows (keys 1–4; 5–8; DOWN, UP, ACCENT, SLIDE; C#, D#, F#, G#) and, on port C, TIME MODE, A#, PITCH MODE, NORMAL MODE | code |

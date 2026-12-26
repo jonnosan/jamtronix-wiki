@@ -26,12 +26,11 @@ Its voices are also modelled in software by the [TR-8](https://wiki.jamtronix.co
 
 ## How far it was checked
 
-The firmware was read in two topics. The **boot, test-hook and MIDI-receive** findings were read twice: a second,
-adversarial read checked each claim against the listings, the ROM bytes and the documents, and what is written
-here is what survived it; one point stayed uncertain and is marked unverified. The **data model, cartridge,
-SysEx bank-dump details, tape, sequencer timing and the v1.0 → v4.0 comparison** were read once: their tags are
-the first read's, with no second opinion. The second read did rebuild v1.0's factory bank and decode a public
-`.syx` independently, and both came out byte-identical to the first read's.
+The boot, test-hook, MIDI, data-model, cartridge, SysEx, tape, timing and v1.0 → v4.0 findings were each read
+twice: a second, adversarial read checked the claims against the listings and the documents, and what is written
+here is what survived it. The second read also rebuilt v1.0's factory bank and decoded a public `.syx`
+independently, and both came out byte-identical to the first. Which change answers bulletin 100236 rests on a
+static read, not yet run on an emulator or a unit.
 
 ## Main findings
 
@@ -54,13 +53,13 @@ the first read's, with no second opinion. The second read did rebuild v1.0's fac
 5. **AN1 is read as the cartridge sense**, where the service notes list AN1 as unused [code].
 6. **The SysEx bank dump does more than documented**: a dump includes the M-64C cartridge when the 909 is
    playing from it; blocks load singly and in any order; and the load mode stays open after one handshake
-   [code, read once; that later blocks are accepted while running is inferred].
+   [code; how easily a block can arrive while the unit is running is open].
 7. **No remote panel**: no message reads the display, LEDs or keys, and none injects a key [code].
 8. **The bank byte layout, the cartridge handling and the tape format are decoded** (see
-   [file-formats.md](https://wiki.jamtronix.com/tr-909/file-formats/index.md)) [code, read once].
+   [file-formats.md](https://wiki.jamtronix.com/tr-909/file-formats/index.md)) [code].
 9. **v1.0 → v4.0**: 44 code regions differ, all in clock, transport and MIDI-out handling, plus the removed
-   factory loader. Which change is bulletin 100236's fix for an F8 just after Start is **unverified**: two candidates
-   fit [code; the effects inferred].
+   factory loader. By static read, bulletin 100236's fix for an F8 just after Start is the clock being armed inside the
+   Start/Continue receive interrupt; not yet confirmed by running it [code; the effects inferred].
 
 ### Standing goals
 

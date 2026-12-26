@@ -16,8 +16,8 @@ The MR-8's MIDI OUT is a sync-master port, and it does more than the retail "MTC
 - There is **no proprietary Fostex SysEx**: the only two SysEx builders in the image are the two Universal
   Real-Time ones below.
 
-None of this can be used to control the MR-8: there is no MIDI IN, and the USB interface carries only the card's
-files (no MIDI, HID, CDC or SCSI class, and no inbound command parser was found). So the value here is
+None of this can be used to control the MR-8: there is no MIDI IN, and USB mounts the card as a disk (no MIDI,
+HID or CDC strings and no inbound command parser were found in the image). So the value here is
 documentation of what a sync master puts on the wire, not a remote-control capability.
 
 ## Messages

@@ -32,6 +32,7 @@
 | S3 | It stops **in the boot loader, before the application runs**. The card check there has waits that never end if the card doesn't answer: one without any limit for the end of a transfer (`0x08003F48`), and one whose limit is 49.7 days (`0x08003A12`) | code; inferred (which of the two it is) |
 | S4 | Skipping that check cures it: with the call at `0x080054D6` replaced by "no card", the unit started with the same card in after 4 s, and the application mounted it | measured 25 Dec 2026 |
 | S5 | So a card that does this isn't faulty, and formatting it doesn't help. Without a change to the firmware: start the unit first, then put the card in | inferred; measured 25 Dec 2026 (the workaround) |
+| S6 | [disk0rd](https://jtx-disk0rd.jamtronix.com) makes the change of S4. The boot loader then no longer looks on the card at all, so the maker's `.upf` update from the card stops working; updating over USB still does | code; measured 25 Dec 2026 |
 
 ## Firmware update
 
@@ -43,6 +44,12 @@
 | U4 | The first-generation firmware used an install script that owners reported did not work on macOS ([elektronauts thread](https://www.elektronauts.com/t/kordbot/17755?page=13)) | reported |
 | U5 | **Changed firmware runs**: with no signature or checksum to satisfy, an image with our own code in the free space behind it was written over DFU and started | measured 25 Dec 2026 |
 | U6 | [disk0rd](https://jtx-disk0rd.jamtronix.com) ([source](https://github.com/jonnosan/jtx-disk0rd)) is such an addition, by the author of these pages. It is applied in the browser to the owner's own copy of the maker's file | measured 25 Dec 2026 |
+
+## Left in the image
+
+| ID | Point | Tag |
+|---|---|---|
+| L1 | **Styles**, a genre chord mode of the 2026 beta, was [dropped before release](https://forum.islaelectronics.com/t/kordbot-plus-styles-play-mode-missing-from-f1/12604), but screens and labels for it are still in the image. F1 steps through a table at `0x080AC528` that leaves mode 3 out, and the mode-set function turns 3 into 1 (`0x08020672`). Whether the rest of the mode is complete isn't known | code |
 
 ## Open questions
 

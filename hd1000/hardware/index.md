@@ -103,6 +103,9 @@ None known.
 | H8 | Audio | mono input; DRY and MIX outputs; a send and receive inside the feedback path; a footswitch jack for bypass | documented |
 | H9 | Supply | +5 V digital, ±8 V analogue | documented |
 | H10 | MIDI | none | documented (none in the manual's controls or specifications) |
+| H11 | Bypass | in bypass the MIX output carries the dry signal | documented |
+| H12 | Mains | 0.5 A fast-blow fuse; 10 W (120 V version), 13 W (220–240 V) | documented |
+| H13 | Trimmers and test points | trimmers TM102, TM104, TM105, TM106, TM108, TM109 (functions unknown); test points TP1, TP2, TP4, TP5, TP6 | measured 24 Dec 2026 (the board print) |
 
 ## Chips
 

@@ -8,7 +8,7 @@ per-model differences in tables. Models read so far: **volca bass** and **volca 
 | I1 | Maker | Korg |
 | I2 | Model(s) covered | volca bass, volca beats. The volca keys uses the same update modulation (with 512-byte packets) and, by its image, the same codebase (not read here). The **volca fm** has its own page, [volca-fm.md](https://wiki.jamtronix.com/volca/volca-fm/index.md): documented MIDI, power-on keys and published work, no firmware read. The volca sample / kick / drum use a different update format and are not covered |
 | I3 | Firmware studied | volca bass System Updater **1.02**; volca beats System Updater **1.04**, with 1.02 and 1.03 compared. Addresses are for bass 1.02 and beats 1.04 |
-| I4 | Units examined | none: an off-line firmware read. Nothing here has been sent to a unit, so nothing is tagged "measured" except properties of the maker's update files |
+| I4 | Units examined | none for the firmware work, an off-line read: nothing in it has been sent to a unit. "Measured" marks properties of the maker's update files and of the bass's headphone output; the beats' DC polarity and MIDI IN connector were also read off a unit |
 | I5 | Findings as of | 16 Dec 2026 |
 | I6 | Study level | firmware read |
 | I7 | Released | bass 2013, beats 2013 (reported: [Wikipedia](https://en.wikipedia.org/wiki/Korg_Volca)) |

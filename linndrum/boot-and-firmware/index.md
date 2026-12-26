@@ -5,7 +5,7 @@
 | ID | Version | Size | Seen | Tag |
 |---|---|---|---|---|
 | V1 | 2.1 | 2 × 4,096 bytes | matches the set in [MAME](https://github.com/mamedev/mame/blob/master/src/mame/linn/linndrum.cpp) | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/linn/linndrum.cpp)); code |
-| V2 | 3.1 | 2 × 4,096 bytes | matches the set in [MAME](https://github.com/mamedev/mame/blob/master/src/mame/linn/linndrum.cpp) | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/linn/linndrum.cpp)); code |
+| V2 | 3.1 | 2 × 4,096 bytes | a later build; [MAME](https://github.com/mamedev/mame/blob/master/src/mame/linn/linndrum.cpp) carries only 2.1 | code |
 
 The two were assembled to different addresses, so few bytes sit in the same place, but the routines looked at are the same. Hashes are in
 [sources.md](https://wiki.jamtronix.com/linndrum/sources/index.md). Neither image holds a version number as text (code).

@@ -157,7 +157,7 @@ flowchart LR
 | P5 | User memory | 2 KB: a Microchip 28C17AF parallel EEPROM on the 1.3 unit we opened ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/novation/drumsta.cpp) has an 8 KB Atmel AT28C64 and maps 2 KB of it) | measured 20 Dec 2026 (chip marking) and 26 Dec 2026 (all 2 KB read and written) |
 | P6 | Sound | analogue drums modelled in the DSP ("Analogue Sound Modelling"); rim shot, clap, cowbell, 909 cymbals, maracas and claves are samples; 8 voices | documented |
 | P7 | Outputs | stereo pair, six individual mono outs, headphones; DIN Sync out | documented |
-| P8 | MIDI | IN, OUT, THRU, on the CPU's own serial port | documented (ports); code; measured 25 Dec 2026 (our firmware answers through it) (the CPU's UART) |
+| P8 | MIDI | IN, OUT, THRU, on the CPU's own serial port | documented (the ports); code and measured 25 Dec 2026 (the CPU's UART: our firmware answers through it) |
 | P9 | Power | 9 V DC, 500 mA, centre positive | documented |
 
 ## Chips
@@ -188,9 +188,10 @@ The CPU's data space, as MAME's driver maps it (found by the driver's authors; n
 | A8 | `0xB800` | written, purpose unknown (MAME's guess: a watchdog) | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/novation/drumsta.cpp)) |
 | A9 | `0x0237`, `0x0238` | the display's left and right digit, as segment bits: g 0, f 1, a 2, b 3, c 4, e 5, d 7 | code; measured 25 Dec 2026 |
 | A10 | `0x008F` | the lamps, lit when the bit is 0: bit 0 909, 7 808, 1 Write, 6 to 2 PROGRAM, RX, TX, UTILITY, SAVE | code |
-| A11 | `0x006F` | the drum selected for editing, which is the one AUDITION plays: 0-10 909, 11-21 808 | code; measured 26 Dec 2026 (four drums) |
+| A11 | `0x006F` | the drum selected for editing, which is the one AUDITION plays: 0-10 909, 11-21 808. A knob turned on the panel changes it; a controller received over MIDI does not | code; measured 26 Dec 2026 (four drums) |
 | A12 | `0x009C`, `0x00FD`, `0x008C` | the Select switches, decoded. `0x009C`: bits 0-1 tom (1 low, 2 mid, 3 high), bits 2-3 rim / clap / cowbell (1, 2, 3), bits 4-7 congas low, mid, high (1 to 3), maracas (4), claves (5). `0x00FD`: bit 4 hi-hat open, bit 2 ride. `0x008C` bit 6: the WRITE switch | code; measured 26 Dec 2026 (the page that reads them followed the switches) |
 | A13 | `0x0100`–`0x018B` | the edit buffer: the 140 bytes of the program being played. Each drum's level is one byte: bits 0-6 the level (0 silent, 127 full), used at the next hit; bit 7 set: velocity moves the level, clear: every hit equally loud. The places are in [file-formats.md](https://wiki.jamtronix.com/drum-station/file-formats/index.md#the-edit-buffer). Level has no CC; [firmware 1.4](https://wiki.jamtronix.com/drum-station/firmware-1.4/index.md) can write it here | code (emulator); measured 26 Dec 2026 (all 27, by sound) |
+| A14 | `0x037F` | the last byte of the CPU's RAM here: `0x0350`–`0x037F` holds what is written, `0x0380` and `0x03C0` do not | measured 26 Dec 2026 |
 
 CPU ports: keys on port 9 (four rows: digits 0–9, the −/COMPARE/SAVE TYPE and +/WRITE/SAVE buttons, MODE, and the
 two kit buttons), switches on port 8 (each section's Select switch and the WRITE switch), AUDITION on port 2 (reported

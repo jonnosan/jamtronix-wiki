@@ -216,7 +216,7 @@ don't need it.
 | H8 | `bootloader` | for firmware updates only. What an interrupted update leaves behind isn't known | code (app); inferred |
 | H9 | A muted voice | mutes hold in all modes, so a silent voice may only be muted: FUNC+MIX shows it. A plug in its own output socket silences it in the main mix too | documented |
 | H10 | No MIDI channel set (M60) | the unit ignores notes and CCs but still follows clock, so it looks alive | documented |
-| H11 | The button query over SysEx ([midi-undocumented.md](https://wiki.jamtronix.com/tt606/midi-undocumented/index.md), K4) | **don't try other values in it to look for more buttons**: `40` is the query, `41` switches the MIDI thru, and `42` in the same message is the app's reboot request | code (app) |
+| H11 | The button query over SysEx ([midi-undocumented.md](https://wiki.jamtronix.com/tt606/midi-undocumented/index.md), K4) | **don't try other values in it to look for more buttons**: `40` is the query, the app calls `41` its thru bypass, and `42` in the same message is the app's reboot request | code (app) |
 
 ## Remote navigation
 

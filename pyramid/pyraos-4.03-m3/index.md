@@ -67,7 +67,8 @@ at **`0x0809B006`** and they read `4.03-M3`. Stock 4.03 answers nothing. Project
    `python3 pyraos-4.03-m3-patch.py PyraOs.bin PyraOs-4.03-M3.bin`. It refuses any image that isn't byte-for-byte
    stock 4.03 and checks its own output.
 3. Copy the result onto a FAT32 SD card as **`PyraOs.bin`** (the updater only looks for that name).
-4. Power on holding the menu encoder and wait a few seconds, as for any PyraOS update.
+4. Power on holding the menu encoder and wait a few seconds, as for any PyraOS update. Like every update, this erases the
+   saved settings and the CV calibration ([boot-and-firmware.md](https://wiki.jamtronix.com/pyramid/boot-and-firmware/index.md#firmware-update), P5).
 5. For USB, set SETTINGS > MISC > USB to ON and save the settings. Either way switch off and on once more: the port is
    started only at power-on (T3).
 6. Check it took: PEEK `0x0809B006` answers (above).

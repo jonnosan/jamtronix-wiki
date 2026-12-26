@@ -65,6 +65,11 @@ At the sample's data is a **12-byte header**, with the 16-bit PCM following inli
 | S4 | `NChannels` | 1 or 2 |
 | S5 | `LoopIndex` | `0xFFFFFFFF` = no loop, else ≤ `NSamples` |
 
+Of the 498 factory samples, 402 are mono and 96 stereo; most (340) are at 22,050 Hz, with others at 32,000 and
+44,100 Hz, and 57 loop [code; ROM read 19 Dec 2026]. **Own samples:** a mono sample at 11,025 Hz plays at its own
+pitch, but one written with `NChannels` 2 and interleaved PCM played at half pitch with both channels mixed into both
+outputs [measured 24 Dec 2026]. Something else marks the factory stereo samples, not yet found, so use mono.
+
 [Provenance: code (`tbl.c` ~1268). The exact byte order within the 12 bytes is read from the loader; the
 `NBytesPerSample == 2` assert is independently corroborated by a bricked-unit report quoting
 `tbl.c:1282 p->NBytesPerSample == 2`
@@ -164,3 +169,7 @@ RAM (`tables/cache.c`), so a sound-ROM write is invisible to playback until the 
 **reselecting the kit or power-cycling**. Verified: a full-scale tone written to a current-kit sample, confirmed on
 the NOR by readback, was silent on every pad until a reload; the cached original kept playing [measured 19 Dec 2026].
 So a custom-sample install is: write the sample(s), then reload (kit/pattern reselect, or a power cycle).
+
+**Send no notes while writing.** Playing a sample moves the bank latch, so a writer that leaves the latch to the host
+can have an erase land on the same offset in another bank, and bank 0 holds the boot loader [code; shown in a
+simulator, not on a unit].

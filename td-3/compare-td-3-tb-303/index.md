@@ -1,6 +1,6 @@
 # TD-3 vs TB-303: the clone and the original
 
-The Behringer TD-3 (2019) is a reissue of Roland's TB-303 Bass Line (1982). The analogue signal path and the
+The Behringer TD-3 (2019) is a reissue of Roland's TB-303 Bass Line (1981). The analogue signal path and the
 playing model are faithful; the brain behind them is a different century of engineering. This page compares the
 two **firmwares and digital architectures** — the TD-3 as documented in this folder, the TB-303 as read from its
 mask ROM (see [tb-303/](https://wiki.jamtronix.com/tb-303/index.md)).
@@ -12,7 +12,7 @@ musical behaviour was reproduced.
 
 ## Side by side
 
-| ID | Dimension | TB-303 (1982) | TD-3 (2019) | Tag |
+| ID | Dimension | TB-303 (1981) | TD-3 (2019) | Tag |
 |---|---|---|---|---|
 | C1 | Processor | NEC **µPD650C-133**, 4-bit µCOM-43, 2 KB internal **mask ROM** (unchangeable) | GigaDevice **GD32F350C8T6**, 32-bit Arm Cortex-M4, 64 KB flash (45 KB app + a loader) | code / reported+code |
 | C2 | Pattern/track memory | three **µPD444C** SRAMs, 3072 nibbles, **battery-backed** | an **I2C serial EEPROM** | code |

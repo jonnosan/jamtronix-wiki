@@ -4,7 +4,7 @@
 
 | ID | Title | Version, date | Used for |
 |---|---|---|---|
-| D1 | [TB-303 Owner's Manual](https://static.roland.com/assets/media/pdf/TB-303_OM.pdf) (Roland) | 1982 | note entry and the chromatic key legends, the Pattern Play / Pattern Write / Track Play / Track Write modes, programming, accent and slide |
+| D1 | [TB-303 Owner's Manual](https://static.roland.com/assets/media/pdf/TB-303_OM.pdf) (Roland) | December 1981 | note entry and the chromatic key legends, the Pattern Play / Pattern Write / Track Play / Track Write modes, programming, accent and slide |
 | D2 | NEC µCOM-43 (µPD650 family) device data | NEC, early 1980s | the CPU: ROM and RAM size, the nine ports, the TEST pin, instruction timing |
 | D3 | [Roland TB-303 Service Notes](https://archive.org/details/synthmanual-roland-tb-303-service-notes) | Roland, 19 Feb 1982 | the chip complement (CPU IC8, the three µPD444C SRAMs + the 4556 chip-select IC2), the CV output as an R-2R ladder D/A (R74–90), Gate ON = +12 V, the CPU-clock (2.2 µs) and external-interrupt (1.8 ms) periods, the rear SYNC-jack pinout (RUN/STOP, GND, TEMPO CLOCK, TAP) and its wiring to the CPU, the step's stored contents (Pitch, Value, Accent, Slide), and the SLIDE (a capacitor switched into the CV path, IC12 + C35) and ACCENT (envelope boost, ACC ON/OFF) analogue-control paths |
 

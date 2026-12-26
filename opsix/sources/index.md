@@ -4,7 +4,7 @@
 
 | ID | Title | Version, date | Where from | Used for |
 |---|---|---|---|---|
-| D1 | opsix / opsix SE / opsix module Owner's Manual | E6, 2024 | [korg.com, opsix downloads](https://www.korg.com/us/support/download/product/0/874/) | MIDI chart, CCs, sync |
+| D1 | opsix / opsix SE / opsix module Owner's Manual | E6, 10/2023 | [korg.com, opsix downloads](https://www.korg.com/us/support/download/product/0/874/) | MIDI chart, CCs, sync |
 | D2 | opsix Property Exchange MIDI Implementation | v1.0, 9 Sep 2025 | [korg.com](https://www.korg.com/us/support/download/manual/0/874/5488/) | MIDI-CI messages, identity |
 | D3 | opsix Property Exchange Resource List | v1.0, 9 Sep 2025 | [korg.com](https://www.korg.com/us/support/download/manual/0/874/5489/) | PE resources |
 | D4 | Korg System Updater Owner's Manual | E4 | [korg.com](https://www.korg.com/us/support/download/manual/0/874/5389/) | the USB network, ports 50000/50001, the USB Network setting |

@@ -32,6 +32,7 @@ None of these files are in this repo.
 | T3 | A MIDI interface and scripts | every "measured" row |
 | T4 | Ghidra 12.2 with the H8 processor module from [aleph-void/Ghidra-Rare](https://github.com/aleph-void/Ghidra-Rare) (H8/300H, advanced mode) | decompiling the boot, update, key-handling and transmit code; its auto-analysis was seeded with every call target from the binutils listing and every code pointer in the table area, which recovered about 5 KB of panel code reached only through tables |
 | T5 | [OS 3.0.03](https://wiki.jamtronix.com/a-station/os-3.0.03/index.md)'s SysEx monitor | the whole-flash read, the RAM measurement and the demo song's timing |
+| T6 | the open [dsp56300](https://github.com/dsp56300/dsp56300) emulator and its disassembler | the sound DSP's program |
 
 ## Prior art
 

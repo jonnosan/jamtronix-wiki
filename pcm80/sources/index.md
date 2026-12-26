@@ -6,7 +6,7 @@
 |---|---|---|---|---|
 | D1 | Lexicon PCM 80 User Guide | 070-11263 Rev 1, 1997 | mirror ([archive.org, ManualsOnline copy](https://archive.org/download/manualsonline-id-9cc2a6c4-689d-431b-8629-716a4edf9117/9cc2a6c4-689d-431b-8629-716a4edf9117.pdf)); no Lexicon/Harman download exists | the documented MIDI implementation, the MIDI chart, program change, Dynamic MIDI, clock, the dump surface, I/O specs |
 | D2 | Lexicon PCM 80 List Book (preset listings) | — | the same User Guide family of documents | cross-reference for the bank / program layout |
-| D3 | Lexicon PCM 80 service manual | Lexicon part number 070-10348 | supplied as a scan by Jonno; **not stored in this repo** | the architecture, the chip set, the host memory map, interrupts and the power-on diagnostics |
+| D3 | Lexicon PCM 80 service manual | Lexicon part number 070-10348 | a scan; **not stored in this repo** | the architecture, the chip set, the host memory map, interrupts and the power-on diagnostics |
 | D4 | a separate Lexicon "MIDI Implementation Details" document | — | not available | would carry the exact SysEx command and dump bytes; cited only to mark the gap |
 
 ## Firmware builds read
