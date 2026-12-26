@@ -43,9 +43,9 @@ Sound is sample playback and effects on one processor. The converters and analog
 ```mermaid
 flowchart LR
   ctl(["pads, keys, footswitches, MIDI IN"]):::ext -.-> cpu["CPU and DSP, ADSP-BF531"]:::dig
-  nor["parallel flash: samples"]:::dig --> cpu
-  ram["SDRAM"]:::dig <--> cpu
-  sf["serial flash: user patterns, kits"]:::dig -.-> cpu
+  nor["parallel flash: samples, AL9-61-0190"]:::dig --> cpu
+  ram["SDRAM, ESMT M12L64164A"]:::dig <--> cpu
+  sf["serial flash 25PE80VG: patterns, kits"]:::dig -.-> cpu
   cpu --> d1["DAC, part not identified"]:::conv --> a1["output stages"]:::ana --> main(["Main L, R; Phones"]):::ext
   cpu --> d2["DAC, part not identified"]:::conv --> a2["output stages"]:::ana --> aux(["Aux L/R"]):::ext
   ins(["Instrument In"]):::ext --> pre["input stage"]:::ana --> a1
@@ -130,6 +130,12 @@ note capacity, about 150,000, fits 1 MB (16,384 × 60 bytes ÷ 6 bytes per note 
 | C4 | key matrix | 6 rows: row select written at 0x2030A000, columns read at 0x2030C000; LEDs at 0x20306000. The scan interrupt (runtime 0xFFA0B388) keeps the key state at 0x42EF34 | external bus | code |
 | C5 | product sense | a probe in L1 instruction memory, result stored at 0x42EBE4 (0 = Alesis SR18, else Akai XR20), tested in about 16 places | written at image 0x023BC, read at image 0x03878 | code |
 | C6 | footswitch inputs | two port-F inputs (mask 0xC000, read at runtime 0xFFA08CCC) sampled into the key state at boot and on every scan | GPIO | code (inputs); inferred (that they are the footswitch jacks) |
+| C7 | ESMT M12L64164A (U19) | SDRAM, 64 Mbit | not placed | reported (Z4, photos of one unit) |
+| C8 | ST 25PE80VG (8-pin) | serial flash, 8 Mbit; taken to be C2 | on SPI | reported (Z4, photos of one unit); role inferred |
+| C9 | flash labelled AL9-61-0190, LD32 V1.02, 8/20/2014 | holds the firmware release; taken to be C3 | not placed | reported (Z4, photos of one unit); role inferred |
+| C10 | 8.000 MHz crystal (X1); MC34074A quad op-amps; 74AHC174, 74VHC27 logic | clock, analogue stages, glue logic | - | reported (Z4, photos of one unit) |
+
+The large chip taken to be the CPU is under a pad in those photos, and no DAC marking can be read in them.
 
 ### The panel keys, named
 
@@ -207,5 +213,6 @@ transmit interrupt drains what 0x1569C queues.
 | Z1 | Firmware V1.02, its boot-stream headers, disassembled and decompiled | everything tagged code |
 | Z2 | Alesis, SR18 Reference Manual | outputs, MIDI, power, the note capacity |
 | Z3 | Reports of the service manual's title and parts list | board name, CPU part |
+| Z4 | DerMichel, [SR18 teardown thread on alesisdrummer.com](https://www.alesisdrummer.com/index.php?topic=9286.0), January 2024: photos of the boards of a 2014 unit | chip markings |
 
 Details in [sources.md](https://wiki.jamtronix.com/sr18/sources/index.md).
