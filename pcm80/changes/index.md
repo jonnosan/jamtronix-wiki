@@ -4,6 +4,8 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C4 | 26 Dec 2026 | [sound-chip.md](https://wiki.jamtronix.com/pcm80/sound-chip/index.md) | New page: DSP56002 programs, memory, block loading |
+| C5 | 26 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/pcm80/hardware/index.md), [README.md](https://wiki.jamtronix.com/pcm80/index.md), [sources.md](https://wiki.jamtronix.com/pcm80/sources/index.md) | Sound chips connected; V40 speed, converters and DRAM parts updated |
 | C3 | 26 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/pcm80/hardware/index.md#block-diagrams) | Added block diagrams |
 | C2 | 26 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/pcm80/hardware/index.md#io) | Added a table of physical connections |
 | C1 | 16 Dec 2026 | All files | First published |

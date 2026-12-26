@@ -38,28 +38,23 @@ Solid arrows carry sound, dotted arrows control.
 
 ### Physical: chips and sockets
 
-Analogue only before the A/D and after the D/A; every effect is digital. How the sound is wired between the LexiChip-2, the DSP56002 and the converters has not been traced, so they share one box.
+Analogue only before the A/D and after the D/A; every effect is digital. The LexiChip-2 sits on the converters and the DSP56002 on the digital sockets; the Tacochip swaps sound between them once a sample. That the analogue sound passes through the LexiChip-2 is inferred from the service manual's clock list. More in [sound-chip.md](https://wiki.jamtronix.com/pcm80/sound-chip/index.md).
 
 ```mermaid
 flowchart LR
   ain([Analog inputs L, R]):::ext --> pre["gain switch, INPUT knob"]:::ana --> ad["A/D, 18-bit"]:::conv
   din([S/PDIF in]):::ext --> rx["digital receiver"]:::dig
-  subgraph FX["effects engine"]
-    direction LR
-    lex["LexiChip-2"]:::dig
-    dsp["DSP56002"]:::dig
-    mem["delay DRAM, SIMMs"]:::dig
-  end
-  ad --> FX
-  rx --> FX
-  FX --> da["D/A, 18-bit"]:::conv --> out["output stage, mute relays"]:::ana --> aout([Analog outputs L, R]):::ext
-  FX --> tx["digital transmitter"]:::dig --> dout([S/PDIF out]):::ext
+  ad --> lex["LexiChip-2"]:::dig
+  rx --> dsp["DSP56002"]:::dig
+  lex <--> taco["Tacochip"]:::dig <--> dsp
+  lex <--> lm["DRAM, 256K x 18"]:::dig
+  dsp <--> dm["DRAM, 256K x 18, or SIMMs"]:::dig
+  lex --> da["D/A, 18-bit"]:::conv --> out["output stage, mute relays"]:::ana --> aout([Analog outputs L, R]):::ext
+  dsp --> tx["digital transmitter"]:::dig --> dout([S/PDIF out]):::ext
   ctl([MIDI, panel, pedals]):::ext -.-> cpu["host CPU, V40"]:::dig
   rom["ROM, 256 KB; card slot"]:::dig -.-> cpu
   cpu -.->|"program, parameters"| dsp
-  cpu -.->|"microcode"| z80["Z80, Tacochip"]:::dig -.-> lex
-  class FX box
-  classDef box fill:none,stroke:#6b7280,stroke-dasharray:4 3
+  cpu -.->|"microcode"| z80["Z80"]:::dig -.-> lex
   classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
   classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
   classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
@@ -68,7 +63,7 @@ flowchart LR
 
 ### Logical: inside the effects engine, stock firmware
 
-Ten algorithms in two families. Which chip runs which block is not known: neither the DSP56002 code nor the LexiChip-2 microcode has been read.
+Ten algorithms in two families. The DSP56002 runs one of five programs, with interpolating delay voices in it ([sound-chip.md](https://wiki.jamtronix.com/pcm80/sound-chip/index.md)). The LexiChip-2's microcode has not been read, so which chip runs which other block is not known.
 
 **4-voice algorithms** (Concert Hall, Plate, Chamber, Inverse, Infinite): delays beside the reverb.
 
@@ -121,14 +116,14 @@ None known.
 
 | ID | Item | Value | Tag |
 |---|---|---|---|
-| H1 | Host CPU | **NEC V40 (µPD70208), 10 MHz** — an 8086-family part: 16-bit real-mode x86 with an 8-bit external bus, plus an on-chip interrupt controller, DMA, three timers and an async serial port. It runs the UI, the MIDI serial port, the footswitch/pedal and S/PDIF, and downloads the DSP-side code at boot | documented: service manual; code |
+| H1 | Host CPU | **NEC V40 (µPD70208), 8 MHz** (a 16 MHz crystal, halved): an 8086-family part, 16-bit real-mode x86 with an 8-bit external bus, plus an on-chip interrupt controller, DMA, three timers and an async serial port. It runs the UI, the MIDI serial port, the footswitch/pedal and S/PDIF, and downloads the DSP-side code at boot | documented: service manual; code |
 | H2 | DSP engine | Lexicon's proprietary **LexiChip-2** and **Tacochip** ASICs plus a **Motorola DSP56002**; a **Zilog Z80** slave processor does housekeeping for the LexiChip-2 | documented: service manual |
 | H3 | Host program memory | one **256 KB ROM** (a 27C020 EPROM): the V40 program plus the downloaded DSP56002 code and the Z80/LexiChip microcode | documented: service manual; code |
 | H4 | Host RAM | **256 KB DRAM** working memory (V40 auto-refresh) and **32 KB battery-backed NVRAM** for user data and the error log | documented: service manual |
 | H5 | Slave RAM | **8 KB** SRAM on the Z80 slave bus | documented: service manual |
-| H6 | Audio | 18-bit A/D and D/A; DSP 18–24 bit; S/PDIF coax in/out (44.1 / 48 kHz); relays mute the outputs at power on/off | documented |
+| H6 | Audio | 18-bit A/D (CS5389) and D/A (AD1865, after an SM5813 8× digital filter); S/PDIF coax in/out (44.1 / 48 kHz); relays mute the outputs at power on/off | documented: service manual |
 | H7 | Analogue I/O | 2 × balanced combined XLR / 1/4" TRS inputs; 2 × 1/4" TRS and 2 × XLR balanced outputs; FOOTSWITCH (TRS, two switches) and FOOT CONTROLLER (TRS pedal) jacks | documented |
-| H8 | Expansion | a PCMCIA Type I SRAM card slot (64 KB–1 MB) for user storage and software updates; up to 4 MB of 30-pin true-parity SIMM delay memory | documented |
+| H8 | Expansion | a PCMCIA Type I SRAM card slot (64 KB–1 MB) for user storage and software updates; 30-pin true-parity SIMMs of 1M, 4M or 16M × 9, in pairs, that replace the DSP56002's on-board delay memory | documented: service manual |
 
 ## Chips
 
@@ -136,12 +131,15 @@ None known.
 |---|---|---|---|---|
 | C1 | NEC V40 (µPD70208) | host CPU | U46 | documented: service manual |
 | C2 | LexiChip-2 | reverb/effects DSP ASIC | U19 | documented: service manual |
-| C3 | Zilog Z80 | slave processor, housekeeping for the LexiChip-2 | U33, on the `$A0000` bus | documented: service manual |
-| C4 | Motorola DSP56002 | DSP, reached through its host port | at `$90000` | documented: service manual |
-| C5 | Tacochip | Lexicon ASIC (host↔Z80 link; a POST fault here reads `FFH`) | — | documented: service manual |
+| C3 | Zilog Z80 | slave processor, loads and changes the LexiChip-2's microcode | U34, with 8 KB SRAM U33 on the `$A0000` bus | documented: service manual |
+| C4 | Motorola DSP56002 | DSP at 40 MHz, reached through its host port; S/PDIF audio and part of the effects | U13, at `$90000` | documented: service manual; code |
+| C5 | Tacochip | Lexicon ASIC: two memory banks swapped every sample, passing sound between the LexiChip-2 and the DSP56002 | U12 on the DSP board | documented: service manual |
 | C6 | NVRAM (battery-backed SRAM, 32 KB) | user registers, setups and the error log; 3 V lithium backup | U38, at `$B0000` | documented: service manual |
 | C7 | Program EPROM (27C020 / 27C2001, 256 K×8) | host ROM; a 27C040 (512 K×8) may be fitted, its lower half mapping to `$40000` | U39, at `$C0000` | documented: service manual |
-| C8 | DRAM (two HM514280) | V40 working RAM (the memory-map text also calls these 44256-type parts) | at `$00000` | documented: service manual |
+| C8 | DRAM (two 44256, 256K × 4) | V40 working RAM | U51, U52, at `$00000` | documented: service manual |
+| C11 | DRAM (two 256K × 18, HM514280 type) | delay memory: one for the DSP56002 (U2), one for the LexiChip-2 (U14) | on the DSP board | documented: service manual |
+| C12 | CS5389, SM5813, AD1865 | A/D; digital filter; stereo D/A | U7, U12 and U11 on the host board | documented: service manual |
+| C13 | CS8412, CS8402 | S/PDIF receiver and transmitter | U19, U22 on the host board | documented: service manual |
 | C9 | GAL20V8 | address decode for the host memory map | U49 | documented: service manual |
 | C10 | Crystals | 16 MHz (V40), 25.8 MHz (LexiChip), plus Y2 12.28 MHz and Y3 11.28 MHz (the 44.1 / 48 kHz audio clocks) | — | documented: service manual |
 

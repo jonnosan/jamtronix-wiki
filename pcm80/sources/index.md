@@ -26,6 +26,7 @@ Both images 8-bit-sum to `0x00` exactly (the POST ROM Checksum Test). Neither im
 | ID | Tool | Used for |
 |---|---|---|
 | T1 | Ghidra (built-in x86 16-bit real-mode processor module) | reading the V40 host code; about 1132 functions recovered, the SysEx commands and the reset path located |
+| T2 | the disassembler of [dsp56300](https://github.com/dsp56300/dsp56300), the open Motorola DSP563xx emulator, and a small block extractor of ours | reading the DSP56002 programs; the older chip's peripheral names and interrupt vectors were put right by hand |
 
 ## Prior art
 

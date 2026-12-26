@@ -31,7 +31,7 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#io">I/O</a></li><li><a href="#block-diagrams">Block diagrams</a></li><ul><li><a href="#physical-chips-and-sockets">Physical: chips and sockets</a></li><li><a href="#logical-inside-the-effects-engine-stock-firmware">Logical: inside the effects engine, stock firmware</a></li><li><a href="#logical-modified-firmware">Logical: modified firmware</a></li><li><a href="#block-by-block">Block by block</a></li></ul><li><a href="#specifications">Specifications</a></li><li><a href="#chips">Chips</a></li><li><a href="#memory-map">Memory map</a></li><ul><li><a href="#interrupts-v40-on-chip">Interrupts (V40 on-chip)</a></li></ul><li><a href="#sources">Sources</a></li><li><a href="#pages">PCM 80 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/lexicon/">Lexicon</a> › <a href="/pcm80/">PCM 80</a> › Hardware · last changed 26 Dec 2026 (74dba25) · <a id="report" data-title="PCM 80 Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/pcm80/hardware.md">GitHub</a> · <a href="/pcm80/hardware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Lexicon PCM 80: Hardware. jamtronix wiki, https://wiki.jamtronix.com/pcm80/hardware/ (last changed 26 Dec 2026, 74dba25). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/pcm80/" >Overview</a><a href="/pcm80/midi-documented/" >Documented MIDI</a><a href="/pcm80/midi-undocumented/" >Undocumented MIDI</a><a href="/pcm80/hardware/" class="on">Hardware</a><a href="/pcm80/boot-and-firmware/" >Boot and firmware</a><a href="/pcm80/file-formats/" >File formats</a><a href="/pcm80/menu-map/" >Menu map</a><a href="/pcm80/sources/" >Sources</a><a href="/pcm80/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="lexicon-pcm-80-hardware">Lexicon PCM 80: hardware</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#io">I/O</a></li><li><a href="#block-diagrams">Block diagrams</a></li><ul><li><a href="#physical-chips-and-sockets">Physical: chips and sockets</a></li><li><a href="#logical-inside-the-effects-engine-stock-firmware">Logical: inside the effects engine, stock firmware</a></li><li><a href="#logical-modified-firmware">Logical: modified firmware</a></li><li><a href="#block-by-block">Block by block</a></li></ul><li><a href="#specifications">Specifications</a></li><li><a href="#chips">Chips</a></li><li><a href="#memory-map">Memory map</a></li><ul><li><a href="#interrupts-v40-on-chip">Interrupts (V40 on-chip)</a></li></ul><li><a href="#sources">Sources</a></li><li><a href="#pages">PCM 80 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/lexicon/">Lexicon</a> › <a href="/pcm80/">PCM 80</a> › Hardware · last changed 26 Dec 2026 (bba052c) · <a id="report" data-title="PCM 80 Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/pcm80/hardware.md">GitHub</a> · <a href="/pcm80/hardware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Lexicon PCM 80: Hardware. jamtronix wiki, https://wiki.jamtronix.com/pcm80/hardware/ (last changed 26 Dec 2026, bba052c). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/pcm80/" >Overview</a><a href="/pcm80/midi-documented/" >Documented MIDI</a><a href="/pcm80/midi-undocumented/" >Undocumented MIDI</a><a href="/pcm80/hardware/" class="on">Hardware</a><a href="/pcm80/boot-and-firmware/" >Boot and firmware</a><a href="/pcm80/file-formats/" >File formats</a><a href="/pcm80/menu-map/" >Menu map</a><a href="/pcm80/sources/" >Sources</a><a href="/pcm80/sound-chip/" >Sound chips</a><a href="/pcm80/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="lexicon-pcm-80-hardware">Lexicon PCM 80: hardware</h1>
 <p>The architecture and the memory map are from the PCM 80 <strong>service manual</strong> (Lexicon part number 070-10348); the
 host ROM contents are read from the image. The PCM 80 is a multi-processor design on a host board and a DSP board.</p>
 <h2 id="io">I/O</h2>
@@ -158,33 +158,28 @@ host ROM contents are read from the image. The PCM 80 is a multi-processor desig
 </pre>
 <p>Solid arrows carry sound, dotted arrows control.</p>
 <h3 id="physical-chips-and-sockets">Physical: chips and sockets</h3>
-<p>Analogue only before the A/D and after the D/A; every effect is digital. How the sound is wired between the LexiChip-2, the DSP56002 and the converters has not been traced, so they share one box.</p>
+<p>Analogue only before the A/D and after the D/A; every effect is digital. The LexiChip-2 sits on the converters and the DSP56002 on the digital sockets; the Tacochip swaps sound between them once a sample. That the analogue sound passes through the LexiChip-2 is inferred from the service manual's clock list. More in <a href="/pcm80/sound-chip/">Sound chips: the DSP side of the Lexicon PCM 80</a>.</p>
 <pre class="mermaid">flowchart LR
   ain([Analog inputs L, R]):::ext --&gt; pre[&quot;gain switch, INPUT knob&quot;]:::ana --&gt; ad[&quot;A/D, 18-bit&quot;]:::conv
   din([S/PDIF in]):::ext --&gt; rx[&quot;digital receiver&quot;]:::dig
-  subgraph FX[&quot;effects engine&quot;]
-    direction LR
-    lex[&quot;LexiChip-2&quot;]:::dig
-    dsp[&quot;DSP56002&quot;]:::dig
-    mem[&quot;delay DRAM, SIMMs&quot;]:::dig
-  end
-  ad --&gt; FX
-  rx --&gt; FX
-  FX --&gt; da[&quot;D/A, 18-bit&quot;]:::conv --&gt; out[&quot;output stage, mute relays&quot;]:::ana --&gt; aout([Analog outputs L, R]):::ext
-  FX --&gt; tx[&quot;digital transmitter&quot;]:::dig --&gt; dout([S/PDIF out]):::ext
+  ad --&gt; lex[&quot;LexiChip-2&quot;]:::dig
+  rx --&gt; dsp[&quot;DSP56002&quot;]:::dig
+  lex &lt;--&gt; taco[&quot;Tacochip&quot;]:::dig &lt;--&gt; dsp
+  lex &lt;--&gt; lm[&quot;DRAM, 256K x 18&quot;]:::dig
+  dsp &lt;--&gt; dm[&quot;DRAM, 256K x 18, or SIMMs&quot;]:::dig
+  lex --&gt; da[&quot;D/A, 18-bit&quot;]:::conv --&gt; out[&quot;output stage, mute relays&quot;]:::ana --&gt; aout([Analog outputs L, R]):::ext
+  dsp --&gt; tx[&quot;digital transmitter&quot;]:::dig --&gt; dout([S/PDIF out]):::ext
   ctl([MIDI, panel, pedals]):::ext -.-&gt; cpu[&quot;host CPU, V40&quot;]:::dig
   rom[&quot;ROM, 256 KB; card slot&quot;]:::dig -.-&gt; cpu
   cpu -.-&gt;|&quot;program, parameters&quot;| dsp
-  cpu -.-&gt;|&quot;microcode&quot;| z80[&quot;Z80, Tacochip&quot;]:::dig -.-&gt; lex
-  class FX box
-  classDef box fill:none,stroke:#6b7280,stroke-dasharray:4 3
+  cpu -.-&gt;|&quot;microcode&quot;| z80[&quot;Z80&quot;]:::dig -.-&gt; lex
   classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
   classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
   classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
   classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
 </pre>
 <h3 id="logical-inside-the-effects-engine-stock-firmware">Logical: inside the effects engine, stock firmware</h3>
-<p>Ten algorithms in two families. Which chip runs which block is not known: neither the DSP56002 code nor the LexiChip-2 microcode has been read.</p>
+<p>Ten algorithms in two families. The DSP56002 runs one of five programs, with interpolating delay voices in it (<a href="/pcm80/sound-chip/">Sound chips: the DSP side of the Lexicon PCM 80</a>). The LexiChip-2's microcode has not been read, so which chip runs which other block is not known.</p>
 <p><strong>4-voice algorithms</strong> (Concert Hall, Plate, Chamber, Inverse, Infinite): delays beside the reverb.</p>
 <pre class="mermaid">flowchart LR
   in[&quot;analogue + digital input levels&quot;]:::dig --&gt; dl[&quot;4 delay voices: level, feedback, pan&quot;]:::dig --&gt; mix[&quot;FX Mix&quot;]:::dig
@@ -295,7 +290,7 @@ host ROM contents are read from the image. The PCM 80 is a multi-processor desig
 <tr>
 <td><a class="rid" id="H1" href="#H1">H1</a></td>
 <td>Host CPU</td>
-<td><strong>NEC V40 (µPD70208), 10 MHz</strong> — an 8086-family part: 16-bit real-mode x86 with an 8-bit external bus, plus an on-chip interrupt controller, DMA, three timers and an async serial port. It runs the UI, the MIDI serial port, the footswitch/pedal and S/PDIF, and downloads the DSP-side code at boot</td>
+<td><strong>NEC V40 (µPD70208), 8 MHz</strong> (a 16 MHz crystal, halved): an 8086-family part, 16-bit real-mode x86 with an 8-bit external bus, plus an on-chip interrupt controller, DMA, three timers and an async serial port. It runs the UI, the MIDI serial port, the footswitch/pedal and S/PDIF, and downloads the DSP-side code at boot</td>
 <td><span class="t t-documented">documented</span>: service manual; <span class="t t-code">code</span></td>
 </tr>
 <tr>
@@ -325,8 +320,8 @@ host ROM contents are read from the image. The PCM 80 is a multi-processor desig
 <tr>
 <td><a class="rid" id="H6" href="#H6">H6</a></td>
 <td>Audio</td>
-<td>18-bit A/D and D/A; DSP 18–24 bit; S/PDIF coax in/out (44.1 / 48 kHz); relays mute the outputs at power on/off</td>
-<td><span class="t t-documented">documented</span></td>
+<td>18-bit A/D (CS5389) and D/A (AD1865, after an SM5813 8× digital filter); S/PDIF coax in/out (44.1 / 48 kHz); relays mute the outputs at power on/off</td>
+<td><span class="t t-documented">documented</span>: service manual</td>
 </tr>
 <tr>
 <td><a class="rid" id="H7" href="#H7">H7</a></td>
@@ -337,8 +332,8 @@ host ROM contents are read from the image. The PCM 80 is a multi-processor desig
 <tr>
 <td><a class="rid" id="H8" href="#H8">H8</a></td>
 <td>Expansion</td>
-<td>a PCMCIA Type I SRAM card slot (64 KB–1 MB) for user storage and software updates; up to 4 MB of 30-pin true-parity SIMM delay memory</td>
-<td><span class="t t-documented">documented</span></td>
+<td>a PCMCIA Type I SRAM card slot (64 KB–1 MB) for user storage and software updates; 30-pin true-parity SIMMs of 1M, 4M or 16M × 9, in pairs, that replace the DSP56002's on-board delay memory</td>
+<td><span class="t t-documented">documented</span>: service manual</td>
 </tr>
 </tbody>
 </table></div>
@@ -371,22 +366,22 @@ host ROM contents are read from the image. The PCM 80 is a multi-processor desig
 <tr>
 <td><a class="rid" id="C3" href="#C3">C3</a></td>
 <td>Zilog Z80</td>
-<td>slave processor, housekeeping for the LexiChip-2</td>
-<td>U33, on the <code>$A0000</code> bus</td>
+<td>slave processor, loads and changes the LexiChip-2's microcode</td>
+<td>U34, with 8 KB SRAM U33 on the <code>$A0000</code> bus</td>
 <td><span class="t t-documented">documented</span>: service manual</td>
 </tr>
 <tr>
 <td><a class="rid" id="C4" href="#C4">C4</a></td>
 <td>Motorola DSP56002</td>
-<td>DSP, reached through its host port</td>
-<td>at <code>$90000</code></td>
-<td><span class="t t-documented">documented</span>: service manual</td>
+<td>DSP at 40 MHz, reached through its host port; S/PDIF audio and part of the effects</td>
+<td>U13, at <code>$90000</code></td>
+<td><span class="t t-documented">documented</span>: service manual; <span class="t t-code">code</span></td>
 </tr>
 <tr>
 <td><a class="rid" id="C5" href="#C5">C5</a></td>
 <td>Tacochip</td>
-<td>Lexicon ASIC (host↔Z80 link; a POST fault here reads <code>FFH</code>)</td>
-<td>—</td>
+<td>Lexicon ASIC: two memory banks swapped every sample, passing sound between the LexiChip-2 and the DSP56002</td>
+<td>U12 on the DSP board</td>
 <td><span class="t t-documented">documented</span>: service manual</td>
 </tr>
 <tr>
@@ -405,9 +400,30 @@ host ROM contents are read from the image. The PCM 80 is a multi-processor desig
 </tr>
 <tr>
 <td><a class="rid" id="C8" href="#C8">C8</a></td>
-<td>DRAM (two HM514280)</td>
-<td>V40 working RAM (the memory-map text also calls these 44256-type parts)</td>
-<td>at <code>$00000</code></td>
+<td>DRAM (two 44256, 256K × 4)</td>
+<td>V40 working RAM</td>
+<td>U51, U52, at <code>$00000</code></td>
+<td><span class="t t-documented">documented</span>: service manual</td>
+</tr>
+<tr>
+<td><a class="rid" id="C11" href="#C11">C11</a></td>
+<td>DRAM (two 256K × 18, HM514280 type)</td>
+<td>delay memory: one for the DSP56002 (U2), one for the LexiChip-2 (U14)</td>
+<td>on the DSP board</td>
+<td><span class="t t-documented">documented</span>: service manual</td>
+</tr>
+<tr>
+<td><a class="rid" id="C12" href="#C12">C12</a></td>
+<td>CS5389, SM5813, AD1865</td>
+<td>A/D; digital filter; stereo D/A</td>
+<td>U7, U12 and U11 on the host board</td>
+<td><span class="t t-documented">documented</span>: service manual</td>
+</tr>
+<tr>
+<td><a class="rid" id="C13" href="#C13">C13</a></td>
+<td>CS8412, CS8402</td>
+<td>S/PDIF receiver and transmitter</td>
+<td>U19, U22 on the host board</td>
 <td><span class="t t-documented">documented</span>: service manual</td>
 </tr>
 <tr>
@@ -553,8 +569,8 @@ contents were confirmed against the ROM image.</p>
 <p>The V40's three on-chip timers serve the MIDI UART clock, a 2 ms display tick and a 1 ms tick; one DMA channel
 serves the DSP56002 host port [<span class="t t-documented">documented</span>: service manual].</p>
 <h2 id="sources">Sources</h2>
-<p>The PCM 80 service manual (Lexicon part number 070-10348) and the host ROM image. Details in <a href="/pcm80/sources/">Sources</a>.</p><div data-pagefind-ignore><h2 id="pages">PCM 80 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/pcm80/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>23 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/pcm80/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/pcm80/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>26 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/pcm80/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/pcm80/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/pcm80/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/pcm80/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/pcm80/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>26 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 26 Dec 2026 from 74dba25</footer>
+<p>The PCM 80 service manual (Lexicon part number 070-10348) and the host ROM image. Details in <a href="/pcm80/sources/">Sources</a>.</p><div data-pagefind-ignore><h2 id="pages">PCM 80 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/pcm80/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>26 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/pcm80/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/pcm80/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>26 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/pcm80/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/pcm80/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/pcm80/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/pcm80/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>26 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/pcm80/sound-chip/">Sound chips: the DSP side of the Lexicon PCM 80</a></td><td>a page of its own</td><td>26 Dec 2026</td></tr><tr><td><a class="rid" id="page-P10" href="#page-P10">P10</a></td><td><a href="/pcm80/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>26 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 26 Dec 2026 from bba052c</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

@@ -57,6 +57,6 @@ stay) and names each step on the display (code, 23 Dec 2026):
 
 | ID | Question |
 |---|---|
-| Q1 | The reverb/effects coefficient format the MCU writes into external memory (the interesting unknown; would want the schematic) |
+| Q1 | The effects chip's number formats: accumulator width, rounding and overflow. The instruction format itself was decoded by [Lemus](https://github.com/lemus-dev/lemus/blob/al-fx-quadgt-v0.1.7/machines/qv/docs/dasp24.md) ([sound-chip.md](https://wiki.jamtronix.com/quadraverb/sound-chip/index.md)) |
 | Q2 | What else changed between 2.01 and 2.03, apart from the credits |
 | Q3 | Whether other Plus EPROM revisions exist beyond 2.01 and 2.03 |

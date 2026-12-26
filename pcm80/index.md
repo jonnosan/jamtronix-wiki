@@ -6,7 +6,7 @@
 | I2 | Model(s) covered | the **PCM 80** (1U stereo effects processor). Its sibling **PCM 90** (the reverb-focused model) shares the SysEx family frame, and a **PCM 81** also exists; much of the architecture probably carries across, but only the PCM 80 image was read [inferred] |
 | I3 | Firmware studied | **Host ROM OS V1.10** (build string "Aug 10 1995"), with **V1.00** kept for comparison. The 256 KB image was read in Ghidra as **16-bit real-mode x86** (the host CPU is an 8086-family NEC V40). Addresses in this folder are ROM-window addresses (the ROM maps at `$C0000`) or Ghidra's own `FUN_` labels for that build |
 | I4 | Units examined | the OS was read **off line**; nothing was sent to a unit for this write-up. Earlier, a unit answered a Universal Identity Request (measured 13 Dec 2026) and its program-change load behaviour was observed (measured 30 Nov 2026); both are carried in below. The architecture and memory map are from the **service manual**, not from a unit |
-| I5 | Findings as of | 17 Dec 2026 |
+| I5 | Findings as of | 26 Dec 2026 |
 | I6 | Study level | tried on a unit |
 | I7 | Released | 1994 (reported: [Sound On Sound](https://www.soundonsound.com/reviews/lexicon-pcm80-1)) |
 | I8 | Latest official firmware | not found |
@@ -18,6 +18,7 @@
 | S1 | Documented MIDI | from the User Guide and its MIDI chart; the full SysEx bytes live in a separate Lexicon document that was not available | [midi-documented.md](https://wiki.jamtronix.com/pcm80/midi-documented/index.md) |
 | S2 | Undocumented MIDI | the host ROM is **x86**, not 68000; the SysEx frame and command set read from the code, including commands that press buttons, turn knobs and return the display. None has been tried on a unit | [midi-undocumented.md](https://wiki.jamtronix.com/pcm80/midi-undocumented/index.md) |
 | S3 | Hardware and memory map | a multi-processor design (NEC V40 host + LexiChip-2 + Tacochip + DSP56002 + slave Z80); the full host memory map from the service manual | [hardware.md](https://wiki.jamtronix.com/pcm80/hardware/index.md) |
+| S7 | DSP side | what the DSP56002 runs, its memory, the block format the host loads it with, and how the three sound chips connect | [sound-chip.md](https://wiki.jamtronix.com/pcm80/sound-chip/index.md) |
 | S4 | Boot and firmware | the V40 boots straight from a socketed EPROM, power-on diagnostics and key combinations, the error log, and why "custom firmware" means burning a new EPROM | [boot-and-firmware.md](https://wiki.jamtronix.com/pcm80/boot-and-firmware/index.md) |
 | S5 | File and filesystem formats | storage mapped; on-media byte layouts not read | [file-formats.md](https://wiki.jamtronix.com/pcm80/file-formats/index.md) |
 | S6 | Menu map | complete, with the Edit matrix of all ten algorithms, from the manuals and the code; **by the code a script can press every button, turn both knobs and read the display** (not tried on a unit) | [menu-map.md](https://wiki.jamtronix.com/pcm80/menu-map/index.md) |
@@ -46,6 +47,8 @@
 8. **Documented SysEx**: Lexicon is manufacturer `06`; device IDs 0–126, whole-unit bulk dumps (current effect, banks,
    maps, chains and setups) at three speeds, plus SysEx automation — the surface is described in the User Guide but
    its exact bytes are in a separate Lexicon document that was not available [documented].
+9. **The DSP56002's programs are plain, readable code in the ROM.** A 406-word kernel is loaded at start-up, then one of five effect programs,
+   as simple blocks of operation, count, address and data ([sound-chip.md](https://wiki.jamtronix.com/pcm80/sound-chip/index.md)) [code].
 
 ## Sources
 

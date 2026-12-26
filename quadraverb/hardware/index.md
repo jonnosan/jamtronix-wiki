@@ -1,7 +1,7 @@
 # Alesis QuadraVerb Plus: hardware
 
-No schematic or service manual was available. Everything here was read off line from the Plus OS EPROM,
-after undoing the reversed address lines of the dumps.
+From the [service manual](http://quadraverb.nl/manuals/Quadraverb%20service%20manual.pdf) (it covers the QuadraVerb and the Plus; its schematic is of main board revision F) and from the Plus OS EPROM, read off
+line after undoing the reversed address lines of the dumps. The effects chip has its own page, [sound-chip.md](https://wiki.jamtronix.com/quadraverb/sound-chip/index.md).
 
 ## I/O
 
@@ -35,18 +35,19 @@ Solid arrows carry sound, dotted arrows control.
 
 ### Physical: chips and sockets
 
-The effects are digital. The board has not been seen: the converters and the analogue stages are taken from the manual's specification, and their parts are unknown. That the delay memory is separate from the effects chip is inferred.
+Board revision F, from the [service manual](http://quadraverb.nl/manuals/Quadraverb%20service%20manual.pdf). The input is summed to mono for the effects; the direct signal stays analogue and stereo. One D/A does both outputs and the A/D's comparisons. Boards A to E have a different input filter and an extra VCA on the effects.
 
 ```mermaid
 flowchart LR
-  i([INPUT L, R]):::ext --> pre["input stage"]:::ana --> ad["A/D, 16-bit"]:::conv --> fx["Alesis effects chip"]:::dig
-  fx <--> mem["delay memory"]:::dig
-  fx --> da["D/A, 16-bit"]:::conv --> out["output stage"]:::ana --> o([OUTPUT L, R]):::ext
-  ctl([MIDI, buttons, footswitches]):::ext -.-> cpu["CPU, 8051 family"]:::dig
+  i([INPUT L, R]):::ext --> pre["buffers, INPUT knob"]:::ana --> sum["mono sum, 20 kHz filter"]:::ana --> ad["A/D: comparator + PCM54, 16-bit"]:::conv --> fx["DASP 24 effects chip"]:::dig
+  fx <--> mem["delay DRAM, 64K x 20 bits"]:::dig
+  fx --> da["D/A: PCM54, 16-bit"]:::conv --> sh["2 sample-and-holds, filters"]:::ana --> out["summers, OUTPUT knob"]:::ana --> o([OUTPUT L, R]):::ext
+  pre -->|"direct, stereo"| vca["VCA, CEM3381"]:::ana --> out
+  ctl([MIDI, buttons, footswitches]):::ext -.-> cpu["CPU, 80C31"]:::dig
   rom["program EPROM, 64 KB"]:::dig -.-> cpu
   ram["battery RAM, 32 KB"]:::dig -.-> cpu
-  cpu -.->|"384-byte table, single values"| fx
-  cpu -.-> lv["effects level latch, 5 bits"]:::dig
+  cpu -.->|"96-instruction program, single values"| fx
+  cpu -.->|"5-bit latch"| vca
   classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
   classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
   classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
@@ -55,7 +56,7 @@ flowchart LR
 
 ### Logical: inside the effects chip, stock firmware
 
-One of eight configurations at a time; loading one copies its table into the chip. How the chip works inside is not known.
+One of eight configurations at a time; each is a program for the chip ([sound-chip.md](https://wiki.jamtronix.com/quadraverb/sound-chip/index.md)). The direct signal joins in the analogue output stage.
 
 ```mermaid
 flowchart LR
@@ -94,35 +95,39 @@ None known.
 
 | ID | Block | How it works | Made in | Tag |
 |---|---|---|---|---|
-| K1 | Sound source | a sample recorded from the input (configuration 8), lost with another configuration or at power-off | digital, effects chip and its memory | documented; inferred (the loss) |
+| K1 | Sound source | a sample recorded from the input (configuration 8) into the whole delay memory, played with linear interpolation ([sound-chip.md](https://wiki.jamtronix.com/quadraverb/sound-chip/index.md)); lost with another configuration or at power-off | digital, effects chip and its memory | documented; code; inferred (the loss) |
 | K2 | Resonators | five, tuned by held MIDI notes | digital, effects chip | documented; code |
 | K3 | EQ | 3 or 5 parametric bands, or 11 graphic bands | digital, effects chip | documented |
 | K4 | Pitch, chorus, Lezlie, ring modulator | one of them, set by the configuration | digital, effects chip | documented |
 | K5 | Delay | mono, stereo or ping-pong; up to 1.5 s; eight taps in configuration 4 | digital, effects chip | documented |
 | K6 | Reverb | larger in configuration 5, where fewer effects share the chip | digital, effects chip | documented |
-| K7 | Modulation | LFOs and MIDI sources | digital; CPU or effects chip, not traced | documented |
-| K8 | Conversion | 16-bit linear | converter | documented; the parts unknown |
-| K9 | Effects level | a five-bit latch written by the CPU at `0x0600`; what it drives has not been traced | latch | code |
+| K7 | Modulation | LFOs and MIDI sources; the CPU rewrites single values of the running program | digital, CPU | documented; code |
+| K8 | Conversion | 16-bit; one PCM54 shared by the A/D and both outputs, 41,666.67 Hz | converter | documented: [service manual](http://quadraverb.nl/manuals/Quadraverb%20service%20manual.pdf); reported ([Lemus](https://github.com/lemus-dev/lemus/blob/al-fx-quadgt-v0.1.7/machines/qv/docs/dasp24.md)) (the rate) |
+| K9 | Direct level | a five-bit latch written by the CPU at `0x0600` sets the direct signal's VCA. The effects level is a multiplication inside the effects chip | analogue; digital | documented: [service manual](http://quadraverb.nl/manuals/Quadraverb%20service%20manual.pdf); code; reported ([Lemus](https://github.com/lemus-dev/lemus/blob/al-fx-quadgt-v0.1.7/machines/qv/docs/research.md)) |
 
 ## Specifications
 
 | ID | Item | Value | Tag |
 |---|---|---|---|
-| H1 | CPU | an 8051-family MCU (Intel MCS-51) using 128 bytes of internal RAM; 12 MHz, from the serial port's divider for 31,250 baud | code; inferred (clock) |
+| H1 | CPU | 80C31 (8051 family) using 128 bytes of internal RAM; 12 MHz, half the 24 MHz crystal | documented: [service manual](http://quadraverb.nl/manuals/Quadraverb%20service%20manual.pdf); code |
 | H2 | Program memory | a 64 KB EPROM (27C512) as the whole code space; reset at `0x0000` is `LJMP 0x00E0` | code |
 | H3 | Texts | the display texts are plain ASCII in the EPROM | code |
-| H4 | Sound engine | the effects chip is a block of about 386 registers at external `0x0000`–`0x0181`; the MCU copies a 384-byte table per configuration into it and then updates single values | code; inferred (the chip's identity) |
+| H4 | Sound engine | the DASP 24: a 384-byte program (96 instructions) at external `0x0000`–`0x017F`, copied in per configuration and then changed byte by byte ([sound-chip.md](https://wiki.jamtronix.com/quadraverb/sound-chip/index.md)) | code; documented |
 | H5 | MIDI I/O | MIDI on the serial port; interrupt `0x0023`, 4 KB receive buffer, 256-byte transmit buffer | code |
 
 ## Chips
 
 | ID | Part | Role | Address / bus | Tag |
 |---|---|---|---|---|
-| C1 | 27C512 EPROM | the Plus OS: the whole 8051 code space, socketed | 8051 code space `0x0000`–`0xFFFF` | code; inferred (socketed) |
-| C2 | Intel MCS-51 (8051/8031-class) MCU | runs the OS; MIDI on its serial port; drives the DSP and the display | — | code |
-| C3 | Alesis effects chip | the effects engine | external `0x0000`–`0x0181` | code |
-| C4 | 32 KB static RAM with battery | programs, settings, edit buffer, MIDI buffers | external `0x8000`–`0xFFFF` | code (size from the diagnostics' RAM test); inferred (battery) |
+| C1 | 27C512 EPROM | the Plus OS: the whole 8051 code space, U19 | 8051 code space `0x0000`–`0xFFFF` | documented: [service manual](http://quadraverb.nl/manuals/Quadraverb%20service%20manual.pdf); code |
+| C2 | 80C31 MCU | runs the OS; MIDI on its serial port; drives the effects chip and the display; U21 | — | documented: [service manual](http://quadraverb.nl/manuals/Quadraverb%20service%20manual.pdf); code |
+| C3 | Alesis DASP 24 | the effects engine, U11 | external `0x0000`–`0x0180` | documented: [service manual](http://quadraverb.nl/manuals/Quadraverb%20service%20manual.pdf); code |
+| C4 | 32 KB static RAM with battery (62256 or 58256 type) | programs, settings, edit buffer, MIDI buffers; U18 | external `0x8000`–`0xFFFF` | documented: [service manual](http://quadraverb.nl/manuals/Quadraverb%20service%20manual.pdf); code |
 | C5 | 2 × 16 character LCD | display | external `0x0200` command, `0x0201` data | documented; code |
+| C6 | 5 × 64K × 4 DRAM (4464 type) | the effects chip's delay memory, U12–U16 | on the effects chip only | documented: [service manual](http://quadraverb.nl/manuals/Quadraverb%20service%20manual.pdf) |
+| C7 | PCM54 | 16-bit D/A, also the A/D's reference, U10 | on the effects chip | documented: [service manual](http://quadraverb.nl/manuals/Quadraverb%20service%20manual.pdf) |
+| C8 | CEM3381 | dual VCA for the direct signal, U5 | latch `0x0600` | documented: [service manual](http://quadraverb.nl/manuals/Quadraverb%20service%20manual.pdf) |
+| C9 | 24 MHz crystal | clocks the effects chip; halved for the CPU; Z1 | — | documented: [service manual](http://quadraverb.nl/manuals/Quadraverb%20service%20manual.pdf) |
 
 ## Memory map
 
@@ -139,9 +144,9 @@ and RAM). Addresses are for 2.03 with the address lines in the right order.
 | A6 | code | `0xC0EF` | diagnostics | code |
 | A7 | code | `0xD021` | resonator pitch table (61 × 2 bytes; [midi-undocumented.md](https://wiki.jamtronix.com/quadraverb/midi-undocumented/index.md) N4) | code |
 | A8 | code | `0xD2FE`–`0xFFFD` | 90 factory programs; checksum at `0xFFFE` | code |
-| A9 | external | `0x0000`–`0x0181` | effects chip | code |
+| A9 | external | `0x0000`–`0x0180` | effects chip: program `0x0000`–`0x017F`, control register `0x0180` | code |
 | A10 | external | `0x0200`, `0x0201` | LCD command, data | code |
-| A11 | external | `0x0400`, `0x0600`, `0x0800` | output latches: LEDs; effects level in the low five bits of `0x0600` | code |
+| A11 | external | `0x0400`, `0x0600`, `0x0800` | output latches: LEDs; the direct signal's level in the low five bits of `0x0600` | code; documented |
 | A12 | external | `0x8100`, `0xA000`–`0xAFFF` | MIDI transmit buffer, receive buffer | code |
 | A13 | external | `0x8300`–`0x837F`, `0x8380`–`0x83A7` | edit buffer; the eight taps | code |
 | A14 | external | `0x83B2`, `0x83C0`, `0x83C2` | current program, section, page | code |
@@ -154,4 +159,4 @@ The resonator pitch table at `0xD021` is described in [midi-undocumented.md](htt
 
 ## Sources
 
-No schematic or service manual. The firmware build and the manuals used are in [sources.md](https://wiki.jamtronix.com/quadraverb/sources/index.md).
+The [service manual](http://quadraverb.nl/manuals/Quadraverb%20service%20manual.pdf), the firmware builds and the manuals are listed in [sources.md](https://wiki.jamtronix.com/quadraverb/sources/index.md).

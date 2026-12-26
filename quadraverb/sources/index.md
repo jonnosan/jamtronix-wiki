@@ -7,6 +7,7 @@
 | D1 | Alesis QuadraVerb owner's manual | V1 | archive.org (uploaded by the textfiles.com manual library): https://archive.org/download/QuadraVerb_V1_owners_manual/QuadraVerb_V1_owners_manual.pdf | channels, program change, modulation, configurations, the general CC list, the panel, digits, STORE and compare |
 | D2 | Alesis QuadraVerb Plus users manual addendum | 25 pp. | ManualsLib: https://www.manualslib.com/manual/207550/Alesis-Plus.html | the Plus configurations (resonators, ring modulator, sampling, multi-tap delay, auto-pan/tremolo) and their parameters |
 | D3 | Bob Page, QuadraVerb SysEx / program format notes | 1989 | public document (textfiles.com mirror): https://discmaster.textfiles.com/view/5646/audioversion4.94knowledgemediaresourcelibraryoctober1994.iso/unix/midi_doc/qdrvrbsy | commands `01`–`03`, the SysEx program dump format and the 7-to-8 bit packing. Credited to Bob Page, who published it under his name and asked to be credited |
+| D4 | Alesis QuadraVerb Service Manual | 1.00, 28 Jun 1994, 46 pp. | quadraverb.nl: http://quadraverb.nl/manuals/Quadraverb%20service%20manual.pdf (found through [Lemus's source list](https://github.com/lemus-dev/lemus/blob/al-fx-quadgt-v0.1.7/machines/qv/docs/sources.md)) | the circuit description, schematic, parts list, board revisions and software history |
 
 ## Firmware builds read
 
@@ -29,6 +30,8 @@ an image is given; the versions, sizes and hashes are here so you can check a co
 | ID | Project | Relevance |
 |---|---|---|
 | R1 | [Bob Page, QuadraVerb SysEx / program format notes](https://discmaster.textfiles.com/view/5646/audioversion4.94knowledgemediaresourcelibraryoctober1994.iso/unix/midi_doc/qdrvrbsy) (1989) | the QuadraVerb SysEx program format and the 7-to-8 bit packing are well covered by this long-standing public document (D3). QuadraVerb SysEx editors exist that build on the same format |
+| R2 | [Lemus](https://github.com/lemus-dev/lemus) (AGPL-3.0; the [QuadraVerb plugin](https://lemusdev.org/al-fx-quad) and the [GT plugin](https://lemusdev.org/al-fx-quadgt)) | decoded the DASP 24's instruction set from firmware 1.07 and emulates the whole unit. The instruction format in [sound-chip.md](https://wiki.jamtronix.com/quadraverb/sound-chip/index.md) is its [DASP 24 document](https://github.com/lemus-dev/lemus/blob/al-fx-quadgt-v0.1.7/machines/qv/docs/dasp24.md), restated; its [research notes](https://github.com/lemus-dev/lemus/blob/al-fx-quadgt-v0.1.7/machines/qv/docs/research.md) also led us to the service manual. Read as documents; none of its code is used here |
+| R3 | [quadraverb.nl](http://quadraverb.nl/downloads.htm) | keeps the service manual and other QuadraVerb documents available |
 
 No earlier public write-up was found of the Plus firmware's note handling (the Note On dispatch behind the
 playable Resonators) or of its 8051 memory layout.

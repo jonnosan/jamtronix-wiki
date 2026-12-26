@@ -1,0 +1,352 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lexicon PCM 80: Sound chips: the DSP side of the Lexicon PCM 80 · jamtronix wiki</title><meta name="description" content="Lexicon PCM 80: a page of its own">
+<link rel="canonical" href="https://wiki.jamtronix.com/pcm80/sound-chip/"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2215%22%20fill%3D%22%23222%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2212%22%20fill%3D%22none%22%20stroke%3D%22%23ddd%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2223.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2220.9%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2216.0%22%20cy%3D%229.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2211.1%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%229.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3C/svg%3E"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+footer{overflow-wrap:anywhere}header b a{text-decoration:none}nav a{margin-right:.8em;display:inline-block}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:has(:target){background:#ff03}[id]{scroll-margin-top:4.5rem}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{white-space:nowrap;text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em;padding:.1rem .4rem;border:1px solid var(--line);border-radius:.3rem;background:var(--bg);color:var(--fg);cursor:pointer}#filter button.on{outline:2px solid var(--fg)}#filter{position:sticky;top:0;background:var(--bg);padding:.3rem 0;z-index:1}
+.hide{display:none}.tw{overflow-x:auto}
+.tabs{display:flex;flex-wrap:wrap;gap:.2rem;margin:.5rem 0;border-bottom:1px solid var(--line)}
+.tabs a{padding:.2rem .55rem;text-decoration:none;border:1px solid transparent;border-bottom:none;border-radius:.3rem .3rem 0 0}
+.tabs a.on{border-color:var(--line);background:var(--hi);font-weight:600}.tabs a:hover{background:var(--hi)}
+.box{border:1px solid var(--line);border-radius:.4rem;padding:.4rem .8rem;margin:.6rem 0;background:var(--hi)}
+.hl{opacity:0;text-decoration:none;margin-left:.3em;font-weight:normal}h2:hover .hl,h3:hover .hl,h4:hover .hl{opacity:.6}
+.grid{display:block}@media(min-width:1150px){body.wide{max-width:90rem}.grid{display:grid;grid-template-columns:minmax(0,1fr) 15rem;gap:2rem}
+#toc{position:sticky;top:.5rem;max-height:96vh;overflow:auto;order:2}}#toc{font-size:.88em}#toc ul{padding-left:1em;margin:.2rem 0}
+#toc summary{cursor:pointer;color:var(--mut)}select{font:inherit;max-width:13em}.filters{margin:.4rem 0}.filters label{margin-right:.8em;display:inline-block}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:block;border:1px solid var(--line);margin:.4rem 0;padding:.2rem .4rem}.stack td{display:block;border:0;padding:.05rem 0}.stack td[data-h]:before{content:attr(data-h) ": ";color:var(--mut)}.stack td:empty{display:none}}
+th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}th[aria-sort=ascending] button:after{content:" ▲"}th[aria-sort=descending] button:after{content:" ▼"}
+.grid>main:only-child{grid-column:1/-1}
+.copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Lexicon PCM 80: Sound chips: the DSP side of the Lexicon PCM 80", "url": "https://wiki.jamtronix.com/pcm80/sound-chip/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-26", "description": "Lexicon PCM 80: a page of its own"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Lexicon PCM 80: Sound chips: the DSP side of the Lexicon PCM 80"><meta property="og:url" content="https://wiki.jamtronix.com/pcm80/sound-chip/"><meta property="og:description" content="Lexicon PCM 80: a page of its own"><meta property="og:image" content="https://wiki.jamtronix.com/og/pcm80.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#who-does-what">Who does what</a></li><li><a href="#the-dsp56002">The DSP56002</a></li><li><a href="#loading">Loading</a></li><ul><li><a href="#a-block">A block</a></li><li><a href="#the-effect-programs">The effect programs</a></li></ul><li><a href="#how-a-delay-voice-is-made">How a delay voice is made</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">PCM 80 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/lexicon/">Lexicon</a> › <a href="/pcm80/">PCM 80</a> › Sound chips: the DSP side of the Lexicon PCM 80 · last changed 26 Dec 2026 (bba052c) · <a id="report" data-title="PCM 80 Sound chips: the DSP side of the Lexicon PCM 80" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/pcm80/sound-chip.md">GitHub</a> · <a href="/pcm80/sound-chip/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Lexicon PCM 80: Sound chips: the DSP side of the Lexicon PCM 80. jamtronix wiki, https://wiki.jamtronix.com/pcm80/sound-chip/ (last changed 26 Dec 2026, bba052c). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/pcm80/" >Overview</a><a href="/pcm80/midi-documented/" >Documented MIDI</a><a href="/pcm80/midi-undocumented/" >Undocumented MIDI</a><a href="/pcm80/hardware/" >Hardware</a><a href="/pcm80/boot-and-firmware/" >Boot and firmware</a><a href="/pcm80/file-formats/" >File formats</a><a href="/pcm80/menu-map/" >Menu map</a><a href="/pcm80/sources/" >Sources</a><a href="/pcm80/sound-chip/" class="on">Sound chips</a><a href="/pcm80/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="sound-chips-the-dsp-side-of-the-lexicon-pcm-80">Sound chips: the DSP side of the Lexicon PCM 80</h1>
+<p>What runs on the Motorola DSP56002, how the host loads it, and how the three sound chips share the work. Read from host ROM 1.10 and the
+service manual. Nothing here has been tried on a unit. The LexiChip-2's microcode has not been read.</p>
+<h2 id="who-does-what">Who does what</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Chip</th>
+<th>Job</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="D1" href="#D1">D1</a></td>
+<td>LexiChip-2 (U19)</td>
+<td>takes the A/D's sound and feeds the D/A; has its own 256K × 18 delay DRAM. The Z80 loads and changes its microcode</td>
+<td><span class="t t-documented">documented</span>: service manual (DRAM, Z80, its place on the converter clocks); <span class="t t-inferred">inferred</span> (that the analogue sound passes through it)</td>
+</tr>
+<tr>
+<td><a class="rid" id="D2" href="#D2">D2</a></td>
+<td>DSP56002 (U13)</td>
+<td>digital audio in and out (S/PDIF), and part of the effects; has its own delay DRAM</td>
+<td><span class="t t-documented">documented</span>: service manual; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D3" href="#D3">D3</a></td>
+<td>Tacochip (U12)</td>
+<td>a two-bank memory between the two: the banks swap at the start of each sample</td>
+<td><span class="t t-documented">documented</span>: service manual</td>
+</tr>
+<tr>
+<td><a class="rid" id="D4" href="#D4">D4</a></td>
+<td>V40 host</td>
+<td>loads the DSP56002's programs and the Z80's RAM from ROM, and sends parameters</td>
+<td><span class="t t-documented">documented</span>: service manual; <span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="the-dsp56002">The DSP56002</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="P1" href="#P1">P1</a></td>
+<td>Clock</td>
+<td>40 MHz: the PLL is set to × 5 from what must be the V40's 8 MHz. That is 20 million instructions a second, about 453 per sample at 44.1 kHz and 416 at 48 kHz</td>
+<td><span class="t t-documented">documented</span>: service manual (40 MHz); <span class="t t-code">code</span> (× 5); <span class="t t-inferred">inferred</span> (the source, the budget)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P2" href="#P2">P2</a></td>
+<td>Delay DRAM</td>
+<td>256K × 18 on the board, or 1M, 4M or 16M × 18 in the SIMM sockets, chosen by jumper W1. SIMMs replace the on-board memory, they don't add to it</td>
+<td><span class="t t-documented">documented</span>: service manual</td>
+</tr>
+<tr>
+<td><a class="rid" id="P3" href="#P3">P3</a></td>
+<td>Where it is</td>
+<td>external Y memory, seen 64K words at a time. The bank goes in the top byte of X:<code>$CFFF</code>; the start-up code finds the size by trying 4, 16, 64 and 256 banks</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P4" href="#P4">P4</a></td>
+<td>Memory speed</td>
+<td>two wait states on every external access</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P5" href="#P5">P5</a></td>
+<td>Tacochip</td>
+<td>X:<code>$2020</code>–<code>$2027</code>, cleared by the kernel; sound is read and written there each sample</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (that these addresses are the Tacochip)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P6" href="#P6">P6</a></td>
+<td>S/PDIF</td>
+<td>the synchronous serial port, 24-bit, through a four-word buffer at X:<code>$0008</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P7" href="#P7">P7</a></td>
+<td>Program memory</td>
+<td>the kernel and an effect fit the chip's internal 512 words. The highest address used is P:<code>$01FB</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="loading">Loading</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Step</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="L1" href="#L1">L1</a></td>
+<td>The V40 resets the DSP and writes 406 words through the host port at <code>$90000</code>, high byte first: the kernel, for P:<code>$0000</code>–<code>$0195</code> (ROM offset <code>0x11C40</code>; length at <code>0x12102</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L2" href="#L2">L2</a></td>
+<td>The kernel sizes and clears the delay memory, then reports a two-word greeting: <code>$020000</code>, then the number of 64K banks. The V40 stops with error <code>0588</code> if the first word is wrong</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L3" href="#L3">L3</a></td>
+<td>After that everything goes as <strong>blocks</strong>, sent by DMA, while sound is running</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L4" href="#L4">L4</a></td>
+<td>An effect is a chain of blocks: tables into X and Y memory, its code to P:<code>$00D9</code> up, then two jumps patched into the kernel to start it</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="a-block">A block</h3>
+<p>Three-byte words, high byte first.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Word</th>
+<th>Contents</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="K1" href="#K1">K1</a></td>
+<td>1</td>
+<td>top byte: operation; low 16 bits: number of data words</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K2" href="#K2">K2</a></td>
+<td>2</td>
+<td>address</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K3" href="#K3">K3</a></td>
+<td>3 on</td>
+<td>data</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Operation</th>
+<th>What</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="K4" href="#K4">K4</a></td>
+<td><code>00</code>, <code>01</code></td>
+<td>write, read program memory</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K5" href="#K5">K5</a></td>
+<td><code>02</code>, <code>03</code></td>
+<td>write, read X memory</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K6" href="#K6">K6</a></td>
+<td><code>04</code>, <code>05</code></td>
+<td>write, read Y memory: also how the host could fill the delay DRAM</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (the DRAM)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K7" href="#K7">K7</a></td>
+<td><code>06</code> and up</td>
+<td>jumps to small routines in the kernel, not read in detail</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="the-effect-programs">The effect programs</h3>
+<p>Five chains in the ROM. The ten algorithms share them; which uses which has not been worked out.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>ROM offset (1.10)</th>
+<th>Blocks</th>
+<th>Effect code</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="E1" href="#E1">E1</a></td>
+<td><code>0x1211C</code>–<code>0x125FB</code></td>
+<td>21, with changes to the first 60 kernel words</td>
+<td>273 words</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E2" href="#E2">E2</a></td>
+<td><code>0x12678</code>–<code>0x12A79</code></td>
+<td>28</td>
+<td>230 words</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E3" href="#E3">E3</a></td>
+<td><code>0x12AB0</code>–<code>0x12D61</code></td>
+<td>22</td>
+<td>154 words</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E4" href="#E4">E4</a></td>
+<td><code>0x12DA0</code>–<code>0x13231</code></td>
+<td>30</td>
+<td>283 words</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E5" href="#E5">E5</a></td>
+<td><code>0x13280</code>–<code>0x1370B</code></td>
+<td>28</td>
+<td>291 words</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>E2 to E5 are byte for byte the same in ROM 1.00, <code>0x30</code> lower; E1 differs [<span class="t t-code">code</span>].</p>
+<h2 id="how-a-delay-voice-is-made">How a delay voice is made</h2>
+<p>E4 has six of these in a row, each ten instructions long [<span class="t t-code">code</span>]:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Step</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="V1" href="#V1">V1</a></td>
+<td>multiply the voice's delay time, which gives a whole number of samples and a fraction</td>
+</tr>
+<tr>
+<td><a class="rid" id="V2" href="#V2">V2</a></td>
+<td>read two neighbouring words from the delay DRAM</td>
+</tr>
+<tr>
+<td><a class="rid" id="V3" href="#V3">V3</a></td>
+<td>mix them by the fraction: <strong>linear interpolation</strong>, so delay times can glide without clicks</td>
+</tr>
+</tbody>
+</table></div>
+<p>The bank register is changed part-way through the voices, so they need not share one 64K stretch of memory [<span class="t t-code">code</span>].</p>
+<h2 id="open-questions">Open questions</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
+<td>The LexiChip-2's instruction format: it runs the rest of the effects, the reverbs very likely</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
+<td>Which of the ten algorithms uses which DSP56002 program</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
+<td>Which Tacochip word is which channel, in and out</td>
+</tr>
+</tbody>
+</table></div><div data-pagefind-ignore><h2 id="pages">PCM 80 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/pcm80/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>26 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/pcm80/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/pcm80/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/pcm80/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>26 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/pcm80/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/pcm80/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/pcm80/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/pcm80/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>26 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><b>Sound chips: the DSP side of the Lexicon PCM 80</b></td><td>a page of its own</td><td>26 Dec 2026</td></tr><tr><td><a class="rid" id="page-P10" href="#page-P10">P10</a></td><td><a href="/pcm80/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>26 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 26 Dec 2026 from bba052c</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+let shown=0,tagged=0,other=0;document.querySelectorAll('main table').forEach(tb=>{const rs=tb.querySelectorAll('tbody tr');
+if(!tb.querySelector('tbody .t')){other+=rs.length;return;}rs.forEach(r=>{const ok=!t||!!r.querySelector('.t-'+t);
+r.classList.toggle('hide',!ok);tagged++;shown+=ok;});});const n=document.getElementById('fcount');
+n.textContent=t?`showing ${shown} of ${tagged} tagged rows`+(other?` (${other} rows in tables without tags are left as they are)`:''):'';
+if(t){const first=[...document.querySelectorAll('main tbody tr')].find(r=>!r.classList.contains('hide')&&r.querySelector('.t-'+t));
+if(first)first.scrollIntoView({block:'center'});}});}
+document.querySelectorAll('main h2[id],main h3[id],main h4[id]').forEach(h=>{const a=document.createElement('a');
+a.className='hl';a.href='#'+h.id;a.textContent='¶';a.title='Copy a link to this section';h.appendChild(a);});
+document.addEventListener('click',e=>{const a=e.target.closest('a.hl,a.rid,#cite');if(!a)return;e.preventDefault();
+const txt=a.id==='cite'?a.dataset.cite:location.origin+location.pathname+a.getAttribute('href');
+if(a.id!=='cite')history.replaceState(null,'',a.getAttribute('href'));navigator.clipboard.writeText(txt).then(()=>{
+const t=document.createElement('div');t.className='copied';t.textContent=a.id==='cite'?'Citation copied':'Link copied';
+document.body.appendChild(t);setTimeout(()=>t.remove(),1500);});});
+const toc=document.getElementById('toc');if(toc&&matchMedia('(max-width:1149px)').matches)toc.open=false;
+const fl=document.querySelectorAll('.filters select');if(fl.length){const run=()=>{const want={};fl.forEach(x=>want[x.name]=x.value);let n=0;
+document.querySelectorAll('#devtable tbody tr').forEach(r=>{const ok=Object.entries(want).every(([k,v])=>!v||(' '+r.dataset[k]+' ').includes(' '+v+' '));
+r.classList.toggle('hide',!ok);n+=ok;});document.getElementById('devcount').textContent=n;};fl.forEach(x=>x.addEventListener('change',run));}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>
