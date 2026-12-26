@@ -14,10 +14,10 @@ summary, since this folder's focus is the MIDI surface.
 | IO5 | EXTERNAL IN L | in | 1/4" jack | mono (balance not stated) | stereo pair with R by default |
 | IO6 | EXTERNAL IN R | in | 1/4" jack | mono (balance not stated) | |
 | IO7 | PHONES | out | jack (size not stated) | stereo (the MIX OUT L/R mix) | |
-| IO8 | USB | in, out | USB (type not stated) | USB audio and MIDI | does not power the unit (the documents list other power sources only); needs Roland's driver |
+| IO8 | USB | in, out | USB Type-B | USB audio and MIDI | does not power the unit (the documents list other power sources only); needs Roland's driver |
 | IO9 | MIDI IN | in | 5-pin DIN | MIDI | |
 | IO10 | MIDI OUT | out | 5-pin DIN | MIDI | can pass MIDI IN through (setting) |
-| IO11 | DC IN | in | DC barrel (voltage not stated) | power | polarity not stated; supplied adaptor, 1,000 mA |
+| IO11 | DC IN | in | DC barrel (5.7 V) | power | centre negative; Roland PSD adaptor only (PSD-240: 5.7 V, 2 A, from the labels on a unit); the unit draws 1,000 mA |
 
 ## Specifications
 
