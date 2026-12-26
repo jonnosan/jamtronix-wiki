@@ -15,6 +15,91 @@ chip photos published by [polynominal.com](https://www.polynominal.com/novation-
 | IO6 | MIDI THRU | thru | 5-pin DIN | MIDI | |
 | IO7 | Power In 9VDC | in | DC barrel (9 V) | power | centre positive; 600 mA, Novation PSU-6 |
 
+## Block diagrams
+
+```mermaid
+flowchart TB
+  k1["digital"]:::dig
+  k2["analogue"]:::ana
+  k3["converter"]:::conv
+  k4(["socket or control"]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+Solid arrows carry sound, dotted arrows control.
+
+### Physical: chips and sockets
+
+A virtual-analogue synth: all the sound is made in the DSP; only the input and output stages are analogue. The converter part is not identified, and there is no schematic.
+
+```mermaid
+flowchart LR
+  midi(["MIDI IN, OUT, THRU"]):::ext -.-> cpu["host CPU, H8/3003"]:::dig
+  panel(["knobs, keys, display"]):::ext -.-> cpu
+  fl["flash, 256 KB"]:::dig -.-> cpu
+  cpu -.->|"program, parameters"| dsp["DSP56362"]:::dig
+  ain(["INPUT"]):::ext --> pre["input stage, trim"]:::ana --> ad["A/D"]:::conv --> dsp
+  dsp --> da["D/A"]:::conv --> out["output stages"]:::ana --> aout(["OUTPUTS, headphones"]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+One box for the A/D and one for the D/A; they may be a single codec chip (inferred). The DSP's serial-audio port leading to them is from its program (code).
+
+### Logical: inside the DSP56362, stock firmware
+
+One of 8 voices, from the User Guide. The DSP program has been read only in part, so how these map onto its code, and which chip works out the envelopes and LFOs, is not traced.
+
+```mermaid
+flowchart LR
+  osc["3 oscillators: sync, FM"]:::dig --> mix["mixer"]:::dig
+  noi["noise or ring mod"]:::dig --> mix
+  ext(["audio input"]):::ext --> mix
+  mix --> flt["low-pass 12 or 24 dB, overdrive"]:::dig --> amp["amp envelope"]:::dig --> sum["voices summed"]:::dig
+  sum --> fx["effects: distortion, chorus or phaser, delay, reverb, pan, EQ filter"]:::dig --> o(["to the D/A"]):::ext
+  menv["mod envelope, 2 LFOs"]:::dig -.-> osc & flt
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+The effects' order is not drawn: it was not traced. The input can also skip the voice and go straight to the effects, and the 12-band vocoder uses it as its modulator.
+
+### Logical: modified firmware
+
+[OS 3.0.03](https://wiki.jamtronix.com/a-station/os-3.0.03/index.md), an unofficial build of 2.1.02 that is documented here but not published as a patcher. It leaves the sound path above as it is and adds these data paths (solid arrows carry data).
+
+```mermaid
+flowchart LR
+  host(["MIDI IN"]):::ext --> mon["SysEx monitor"]:::dig
+  mon <--> mem["memory, flash, keys, display"]:::dig
+  mon --> mo(["MIDI OUT"]):::ext
+  song["demo player: loop, clock"]:::dig --> mo
+  song --> syn["the stock sound engine"]:::dig
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Block by block
+
+| ID | Block | How it works | Made in | Tag |
+|---|---|---|---|---|
+| K1 | Oscillators | three per voice, five waveforms; sync and FM | digital, DSP56362 | documented (the features); reported (the chip) |
+| K2 | Mixer | oscillators, then one level shared by noise, ring modulator or audio input | digital, DSP56362 | documented |
+| K3 | Filter | resonant low-pass, 12 or 24 dB, with overdrive | digital, DSP56362 | documented |
+| K4 | Envelopes, LFOs | amp and mod envelopes, two LFOs | digital, chip not traced | documented (the blocks); inferred (digital) |
+| K5 | Effects | distortion, chorus or phaser, delay, reverb, panning, EQ filter, vocoder | digital, DSP56362 | documented |
+| K6 | Conversion | serial-audio port to a converter | converter, part not identified | code (the port); inferred (the converter) |
+| K7 | Output | stereo line outputs and headphones | analogue | documented |
+
 ## Specifications
 
 | ID | Item | Value | Tag |

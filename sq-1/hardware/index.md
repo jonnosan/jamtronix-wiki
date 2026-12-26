@@ -14,6 +14,77 @@
 | IO8 | MIDI OUT | out | 3.5 mm TRS | MIDI | DIN adapter included |
 | IO9 | USB | in, out | USB (type not stated) | USB-MIDI, bus power, OS update | **powers the whole unit: runs on USB alone** (or 2 × AA) |
 
+## Block diagrams
+
+```mermaid
+flowchart TB
+  k1["digital"]:::dig
+  k2["analogue"]:::ana
+  k3["converter"]:::conv
+  k4(["socket or control"]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+Solid arrows carry data (MIDI, files, CV and gate levels), dotted arrows control.
+
+### Physical: chips and sockets
+
+The sequencer is in the microcontroller; CV and gate are analogue levels. No schematic: the processor family is from a teardown, and how the knobs, CV and jacks reach it is inferred.
+
+```mermaid
+flowchart LR
+  usb(["USB"]):::ext <--> cpu["FM3 microcontroller"]:::dig
+  knob(["16 knobs, SPEED, DUTY"]):::ext --> adc["knob reading"]:::conv --> cpu
+  btn(["buttons, mode selector"]):::ext -.-> cpu
+  cpu -.-> led["LEDs"]:::dig
+  si(["SYNC IN"]):::ext -.-> cpu
+  cpu --> so(["SYNC OUT, MIDI OUT"]):::ext
+  cpu --> cvc["CV circuit, not known"]:::conv --> cv(["CV A, B OUT"]):::ext
+  cpu --> gc["gate drivers, boost supply"]:::ana --> g(["GATE A, B OUT, littleBits"]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: inside the FM3 microcontroller, stock firmware
+
+No firmware has been read: this is the behaviour Korg's documents describe.
+
+```mermaid
+flowchart LR
+  clk["clock: SYNC IN, else USB, else SPEED"]:::dig -.-> seq["2 x 8 step sequencer, 8 modes"]:::dig
+  knob(["step knobs"]):::ext --> sc["range and scale"]:::dig
+  btn(["step buttons: gate, active, slide"]):::ext -.-> seq
+  seq -.-> sc --> cv(["CV A, B"]):::ext
+  seq -.-> gate["gate length"]:::dig --> g(["GATE A, B"]):::ext
+  seq --> midi["MIDI notes, clock, start, stop"]:::dig --> mo(["MIDI OUT, USB"]):::ext
+  usb(["USB in: notes"]):::ext --> m2c["MIDI to CV, while stopped"]:::dig --> cv
+  m2c --> g
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: modified firmware
+
+None known.
+
+### Block by block
+
+| ID | Block | How it works | Made in | Tag |
+|---|---|---|---|---|
+| K1 | Sequencer | two rows of 8 steps, run in one of 8 modes | digital, FM3 | documented |
+| K2 | CV | 1, 2 or 5 V (V/oct) or 8 V (Hz/V), with optional scale quantising | digital, then a converter | documented; inferred (the converter) |
+| K3 | Gate | about 10 V, polarity selectable | analogue | documented |
+| K4 | Clock | SYNC IN wins over USB clock; otherwise the SPEED knob | digital | documented |
+| K5 | MIDI | sent only while it is the clock master; received notes drive CV and gate | digital | documented |
+| K6 | Sound source | none | — | documented |
+
 ## Specifications
 
 | ID | Item | Value | Tag |

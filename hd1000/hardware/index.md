@@ -15,6 +15,80 @@ found, so what each part does is from the owner's manual's circuit description, 
 | IO6 | FOOTSWITCH | in | 1/4" TS | footswitch (momentary) | Bypass/effect |
 | IO7 | AC cord | in | captive mains lead | mains power | 120 V or 220–240 V versions |
 
+## Block diagrams
+
+```mermaid
+flowchart TB
+  k1["digital"]:::dig
+  k2["analogue"]:::ana
+  k3["converter"]:::conv
+  k4(["socket or control"]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+Solid arrows carry sound, dotted arrows control.
+
+### Physical: chips and sockets
+
+The dry path and the level handling are analogue; the delay and pitch shift are 8-bit digital. No schematic: the chips are read from one unit, their wiring follows the manual's circuit description and is otherwise inferred.
+
+```mermaid
+flowchart LR
+  i(["INPUT"]):::ext --> pre["preamp, mic or line"]:::ana --> com["compressor, NE571"]:::ana --> ad["A/D: DAC08, comparator, HD14559"]:::conv --> ga["gate array, uPD65010"]:::dig
+  ga <--> ram["2 x SRAM, 2K x 8"]:::dig
+  ga --> da["2 x D/A, DAC08"]:::conv --> xf["switches, expander"]:::ana --> mix["mix amps"]:::ana --> om(["OUTPUT MIX"]):::ext
+  pre --> mix
+  pre --> od(["OUTPUT DRY"]):::ext
+  xf --> fb(["SEND, RECEIVE"]):::ext --> pre
+  clk["clock and LFO, HD14046 and others"]:::ana -.-> ga
+  ctl(["buttons, footswitch"]):::ext -.-> cpu["CPU, uPD7502"]:::dig
+  cpu -.-> lcd["LCD"]:::dig
+  cpu -.->|"mode, time, shift"| ga
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: inside the gate array and the CPU
+
+The gate array is fixed logic, with no program. The CPU's mask ROM has not been read; it probably handles only the panel and display [inferred]. The two modes, as the manual describes them:
+
+```mermaid
+flowchart LR
+  in["compressed input"]:::ana --> a["A/D, 8-bit"]:::conv --> w["write to delay memory"]:::dig
+  w --> d["delay: two memories in a row, one read"]:::dig --> o1["D/A"]:::conv
+  w --> s["harmonics: two memories, read faster or slower"]:::dig --> o2["2 x D/A, crossfaded"]:::conv
+  o1 --> ex["expander, effect output"]:::ana
+  o2 --> ex
+  m["WIDTH and SPEED modulation"]:::ana -.-> d & s
+  ex -->|"FEEDBACK"| in
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: modified firmware
+
+None known.
+
+### Block by block
+
+| ID | Block | How it works | Made in | Tag |
+|---|---|---|---|---|
+| BB1 | Sound source | none: it processes its input; high FEEDBACK can self-oscillate | analogue and digital | documented |
+| BB2 | Companders | compression before the A/D and expansion after the D/A, to stretch 8 bits | analogue, NE571 | documented; measured 24 Dec 2026 (the chips) |
+| BB3 | Delay | up to 126, 252 or 504 ms; the longer ranges halve and quarter the sampling rate | digital, memory and gate array | documented; inferred (the gate array) |
+| BB4 | Pitch shift | segments of 15 to 60 ms read faster or slower from two memory lines, crossfaded | digital and analogue | documented |
+| BB5 | Modulation | sweeps the delay time or the pitch, 0.03 to 10 Hz | analogue | documented (the controls); inferred (the circuit) |
+| BB6 | Filters | none identified as a chip; the bandwidth follows the range, so there are presumably filters in the op-amp stages | analogue | inferred |
+| BB7 | Conversion | 8-bit linear; 16, 8 or 4 kHz | converter | documented |
+| BB8 | Panel and display | the CPU reads the buttons and drives the LCD | digital, uPD7502 | documented (two processors); inferred (which is which) |
+
 ## Specifications
 
 | ID | Item | Value | Tag |

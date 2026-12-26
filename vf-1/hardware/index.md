@@ -16,6 +16,68 @@ below are BOSS's; the rest is what follows from them and from owners' reports.
 | IO7 | EXP PEDAL/CTL 1,2 | in | 1/4" | expression pedal or footswitch | |
 | IO8 | AC adaptor | in | not stated | 14 V AC power | BOSS BRC adaptor |
 
+## Block diagrams
+
+```mermaid
+flowchart TB
+  k1["digital"]:::dig
+  k2["analogue"]:::ana
+  k3["converter"]:::conv
+  k4(["socket or control"]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+Solid arrows carry sound, dotted arrows control.
+
+### Physical: chips and sockets
+
+No unit, schematic or chip identification: the converters and the custom DSP are the maker's description, and the rest is inferred from the panel.
+
+```mermaid
+flowchart LR
+  g(["GUITAR, INPUT L and R"]):::ext --> pre["input stage, level knob"]:::ana --> ad["A/D, 24-bit"]:::conv --> dsp["custom DSP"]:::dig --> da["D/A, 24-bit"]:::conv --> out["output stage, muting"]:::ana --> o(["OUTPUT L and R"]):::ext
+  dsp --> dout(["DIGITAL OUTPUT"]):::ext
+  ctl(["panel, pedals, MIDI"]):::ext -.-> cpu["control processor, not identified"]:::dig -.-> dsp
+  fl["flash, size inferred"]:::dig -.-> cpu
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: inside the DSP, stock firmware
+
+The program has not been read. A patch is one algorithm, a chain of blocks; this is GUITAR MULTI 1 in the order the [MIDI address map](https://wiki.jamtronix.com/vf-1/midi-documented/index.md) lists it. Some blocks can be moved.
+
+```mermaid
+flowchart LR
+  in["input"]:::dig --> a["compressor, wah"]:::dig --> b["preamp (COSM), EQ"]:::dig --> c["noise suppressor"]:::dig --> d["modulation"]:::dig --> e["delay, chorus, reverb"]:::dig --> m["master level"]:::dig --> o["D/A, digital out"]:::conv
+  as["assigns: pedals, MIDI"]:::dig -.-> a & d & e
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: modified firmware
+
+None known.
+
+### Block by block
+
+| ID | Block | How it works | Made in | Tag |
+|---|---|---|---|---|
+| BB1 | Sound source | none: it processes its inputs | — | documented |
+| BB2 | Algorithms | one a patch, 37 since Speaker Modeling was added; each a chain of switchable blocks | digital, custom DSP | documented |
+| BB3 | Amp and speaker modelling | COSM preamp and speaker simulator blocks | digital | documented |
+| BB4 | Filters, delay, reverb, modulation | blocks of the algorithm | digital | documented |
+| BB5 | Control | panel, expression pedal, footswitches and MIDI through four assigns | digital, processor not identified | documented (the assigns); inferred (a separate processor) |
+| BB6 | Conversion | 24-bit A/D and D/A at 44.1 kHz; S/PDIF output only | converter; digital | documented |
+| BB7 | Input and output stages | level switch for input and output; muted for a few seconds at power-on | analogue | documented; inferred (the circuit) |
+
 ## Specifications
 
 | ID | Item | Value | Tag |

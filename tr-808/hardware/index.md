@@ -30,6 +30,84 @@ CPU ([sources.md](https://wiki.jamtronix.com/tr-808/sources/index.md)). "inferre
 
 Plugging a MULTI OUT removes that voice from MASTER OUT. No headphone jack is listed.
 
+## Block diagrams
+
+```mermaid
+flowchart TB
+  k1["digital"]:::dig
+  k2["analogue"]:::ana
+  k3["converter"]:::conv
+  k4([socket or control]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+Solid arrows carry sound, dotted arrows control.
+
+### Physical: chips and sockets
+
+The CPU and its RAM are digital; all sixteen sounds are analogue circuits, fired by the CPU.
+
+```mermaid
+flowchart LR
+  panel(["switches, step keys"]):::ext -.-> cpu
+  sync(["SYNC, pedals"]):::ext -.-> cpu
+  cpu["CPU, uPD650C"]:::dig
+  ram["pattern RAM, 4 x uPD444C"]:::dig -.-> cpu
+  cpu -.->|"instrument bits, common trigger"| res & cp & met
+  cpu -.-> to(["Trigger outs"]):::ext
+  res["bass, snare, toms, rim, claves: bridged-T resonators"]:::ana --> mix
+  nz["noise generator"]:::ana --> res & cp
+  cp["clap, maracas: filtered noise"]:::ana --> mix
+  osc["square oscillators"]:::ana --> met["cowbell, cymbal, hats"]:::ana --> mix
+  mix["level knobs, mixer"]:::ana --> out(["Master Outs"]):::ext
+  mix --> multi(["Multi Outs"]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: inside the CPU, stock firmware
+
+The CPU makes no sound.
+
+```mermaid
+flowchart LR
+  subgraph CPU["uPD650C, mask ROM program"]
+    direction LR
+    clk["tempo clock, from oscillator or SYNC"]:::dig -.-> seq["step counter, rhythms, fills, tracks"]:::dig
+    key["panel scan"]:::dig -.-> seq
+    seq -.-> bits["instrument and accent bits"]:::dig -.-> trg["common trigger pulse"]:::dig
+  end
+  trg -.-> v["one-shot, voice gates"]:::ana
+  bits -.-> v
+  class CPU box
+  classDef box fill:none,stroke:#6b7280,stroke-dasharray:4 3
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: modified firmware
+
+None known. The program is in mask ROM.
+
+### Block by block
+
+| ID | Block | How it works | Made in | Tag |
+|---|---|---|---|---|
+| BL1 | Drum resonators | bridged-T networks ring when struck; the bass drum's frequency is raised for the first few milliseconds, the snare has two plus noise | analogue | documented (service notes p.5-6) |
+| BL2 | Clap, maracas | band-filtered noise through amplifiers; the clap's envelope fires several times, with a longer tail | analogue | documented (service notes p.6) |
+| BL3 | Cowbell, cymbal, hats | square oscillators (two for the cowbell, six in all for the cymbal) through filters and gates; the closed hat cuts the open one | analogue | documented (service notes p.6) |
+| BL4 | Accent | the common trigger is made taller, so accented voices hit harder | analogue, gated by the CPU | documented (service notes p.3-4) |
+| BL5 | Sequencer and triggering | the CPU sets the instrument bits and pulses one common trigger | digital, CPU | code; documented |
+| BL6 | LFO, effects, drive | none | — | documented |
+| BL7 | Conversion | none: no samples and no converter | — | documented |
+
 ## Specifications
 
 | ID | Item | Value | Tag |

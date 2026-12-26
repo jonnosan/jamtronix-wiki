@@ -17,6 +17,81 @@ image unless tagged otherwise.
 | IO7 | USB | in, out | USB-B | USB MIDI and power | **powers the whole unit: runs on USB alone**; USB 1.1; no USB audio |
 | IO8 | POWER IN | in | DC barrel (9 V) | power | 500 mA, centre positive; the guide's box list says a 12 V PSU |
 
+## Block diagrams
+
+```mermaid
+flowchart TB
+  k1["digital"]:::dig
+  k2["analogue"]:::ana
+  k3["converter"]:::conv
+  k4(["socket or control"]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+Solid arrows carry sound, dotted arrows control.
+
+### Physical: chips and sockets
+
+The sound path is analogue and the microcontroller controls it. There is no schematic: which chips make up the analogue blocks, and how the microcontroller's voltages and timers reach them, is not known.
+
+```mermaid
+flowchart LR
+  midi(["MIDI, USB"]):::ext -.-> cpu["MCU, STM32F1 class"]:::dig
+  keys(["keys, panel, pedal"]):::ext -.-> cpu
+  cpu -.-> cv["control signals, parts not identified"]:::conv
+  cv -.-> osc
+  cv -.-> flt
+  cv -.-> vca
+  osc["oscillators, sub, noise, ring"]:::ana --> mix["mixer, overdrive"]:::ana
+  ext(["EXT IN"]):::ext --> mix
+  mix --> flt["filter"]:::ana --> dist["distortion"]:::ana --> vca["amplifier, VOLUME"]:::ana --> out(["LINE OUTPUT, headphones"]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+The control box is one box because its parts are unknown (inferred). The User Guide puts distortion after the filter; where it sits against the amplifier is not stated.
+
+### Logical: inside the MCU, stock firmware
+
+The microcontroller makes no sound.
+
+```mermaid
+flowchart LR
+  in(["keys, MIDI, USB, pedal"]):::ext -.-> n["notes, glide, arpeggiator, sequencer"]:::dig
+  pan(["panel, stored patches"]):::ext -.-> par["parameters"]:::dig
+  lfo["2 LFOs"]:::dig -.-> cv(["to the analogue voice"]):::ext
+  env["envelopes, place not traced"]:::dig -.-> cv
+  n -.-> cv
+  par -.-> cv
+  n -.-> env
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: modified firmware
+
+None known. The AFX and Swifty variants are Novation's own.
+
+### Block by block
+
+| ID | Block | How it works | Made in | Tag |
+|---|---|---|---|---|
+| K1 | Oscillators | two, plus a sub-oscillator one or two octaves down; oscillator 1 can sync 2 | analogue (path); control not traced | documented |
+| K2 | Noise, ring modulator, EXT | one mixer level shared between the three | analogue | documented |
+| K3 | Overdrive | distortion before the filter | analogue | documented (the place); inferred (analogue) |
+| K4 | Filter | Classic (low, band or high-pass, 12 or 24 dB) or Acid (4-pole diode ladder); oscillator 2 can modulate it | analogue | documented |
+| K5 | Distortion | after the filter | analogue | documented (the place); inferred (analogue) |
+| K6 | Envelopes | amplitude and modulation, ADSR | analogue signal path; where they are worked out is not traced | documented |
+| K7 | LFOs | two, with four waveforms | digital, MCU | documented |
+| K8 | Effects | no delay, chorus or reverb | — | documented |
+
 ## Specifications
 
 | ID | Item | Value | Tag |

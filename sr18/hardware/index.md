@@ -20,6 +20,82 @@ and memory map below come from the firmware.
 
 The reference manual's specification page gives a 12 VAC transformer; its setup steps and the quick-start guide give 12 V DC.
 
+## Block diagrams
+
+```mermaid
+flowchart TB
+  k1["digital"]:::dig
+  k2["analogue"]:::ana
+  k3["converter"]:::conv
+  k4([socket or control]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+Solid arrows carry sound, dotted arrows control.
+
+### Physical: chips and sockets
+
+Sound is sample playback and effects on one processor. The converters and analogue parts and how they are wired are inferred.
+
+```mermaid
+flowchart LR
+  ctl(["pads, keys, footswitches, MIDI IN"]):::ext -.-> cpu["CPU and DSP, ADSP-BF531"]:::dig
+  nor["parallel flash: samples"]:::dig --> cpu
+  ram["SDRAM"]:::dig <--> cpu
+  sf["serial flash: user patterns, kits"]:::dig -.-> cpu
+  cpu --> d1["DAC, part not identified"]:::conv --> a1["output stages"]:::ana --> main(["Main L, R; Phones"]):::ext
+  cpu --> d2["DAC, part not identified"]:::conv --> a2["output stages"]:::ana --> aux(["Aux L/R"]):::ext
+  ins(["Instrument In"]):::ext --> pre["input stage"]:::ana --> a1
+  cpu -.-> mo(["MIDI OUT / THRU"]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: inside the CPU, stock firmware
+
+Up to 32 voices of sample playback. The settings come from the firmware and files; the order of the stages is inferred.
+
+```mermaid
+flowchart LR
+  subgraph CPU["ADSP-BF531, firmware V1.02"]
+    direction LR
+    seq["sequencer, pads, MIDI"]:::dig -.-> smp
+    smp["sample playback: velocity layer, start, tune"]:::dig --> flt["low-pass filter"]:::dig --> amp["envelope, level"]:::dig --> pan["pan, output choice"]:::dig
+    pan --> eq["EQ and compressor, per-pad on/off"]:::dig --> sum["output mix"]:::dig
+    pan -->|"send"| rev["reverb"]:::dig --> sum
+    pan --> sum
+  end
+  sum --> d["2 DACs"]:::conv
+  class CPU box
+  classDef box fill:none,stroke:#6b7280,stroke-dasharray:4 3
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: modified firmware
+
+[V2.07](https://wiki.jamtronix.com/sr18/firmware-v2.07/index.md) adds a SysEx monitor and leaves the sound program as V1.02, so the stock diagrams apply. Samples written to the flash change what is played, not the path.
+
+### Block by block
+
+| ID | Block | How it works | Made in | Tag |
+|---|---|---|---|---|
+| BL1 | Sound source | 16-bit PCM from flash, mono or stereo, up to 16 key and velocity zones per sound | digital, BF531 | code |
+| BL2 | Pitch | tune per pad; only melodic (bass) sounds follow the key played; no pitch envelope | digital, BF531 | code |
+| BL3 | Amplitude envelope | one-shot with decay for drums; attack, decay and release for bass | digital, BF531 | code |
+| BL4 | Filter | low-pass per pad, plus velocity to filter on some sounds | digital, BF531 | code; documented |
+| BL5 | LFO, drive | none | — | documented |
+| BL6 | Effects | one reverb type, one EQ/compressor preset | digital, BF531 | code; documented; routing inferred |
+| BL7 | Conversion | two stereo DACs; which feeds which outputs is not traced | converter | inferred |
+| BL8 | Instrument input | mixed into the output after conversion: no audio ADC is known | analogue | inferred |
+
 ## Specifications
 
 | ID | Item | Value | Tag |

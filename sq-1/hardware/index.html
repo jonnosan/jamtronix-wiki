@@ -31,7 +31,7 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#io">I/O</a></li><li><a href="#specifications">Specifications</a></li><li><a href="#chips">Chips</a></li><li><a href="#memory-map">Memory map</a></li><li><a href="#sources">Sources</a></li><li><a href="#pages">SQ-1 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/korg/">Korg</a> › <a href="/sq-1/">SQ-1</a> › Hardware · last changed 26 Dec 2026 (7dc95f1) · <a id="report" data-title="SQ-1 Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/sq-1/hardware.md">GitHub</a> · <a href="/sq-1/hardware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Korg SQ-1: Hardware. jamtronix wiki, https://wiki.jamtronix.com/sq-1/hardware/ (last changed 26 Dec 2026, 7dc95f1). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/sq-1/" >Overview</a><a href="/sq-1/midi-documented/" >Documented MIDI</a><a href="/sq-1/midi-undocumented/" >Undocumented MIDI</a><a href="/sq-1/hardware/" class="on">Hardware</a><a href="/sq-1/boot-and-firmware/" >Boot and firmware</a><a href="/sq-1/file-formats/" >File formats</a><a href="/sq-1/menu-map/" >Menu map</a><a href="/sq-1/sources/" >Sources</a><a href="/sq-1/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="korg-sq-1-hardware">Korg SQ-1: hardware</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#io">I/O</a></li><li><a href="#block-diagrams">Block diagrams</a></li><ul><li><a href="#physical-chips-and-sockets">Physical: chips and sockets</a></li><li><a href="#logical-inside-the-fm3-microcontroller-stock-firmware">Logical: inside the FM3 microcontroller, stock firmware</a></li><li><a href="#logical-modified-firmware">Logical: modified firmware</a></li><li><a href="#block-by-block">Block by block</a></li></ul><li><a href="#specifications">Specifications</a></li><li><a href="#chips">Chips</a></li><li><a href="#memory-map">Memory map</a></li><li><a href="#sources">Sources</a></li><li><a href="#pages">SQ-1 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/korg/">Korg</a> › <a href="/sq-1/">SQ-1</a> › Hardware · last changed 26 Dec 2026 (19a6c95) · <a id="report" data-title="SQ-1 Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/sq-1/hardware.md">GitHub</a> · <a href="/sq-1/hardware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Korg SQ-1: Hardware. jamtronix wiki, https://wiki.jamtronix.com/sq-1/hardware/ (last changed 26 Dec 2026, 19a6c95). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/sq-1/" >Overview</a><a href="/sq-1/midi-documented/" >Documented MIDI</a><a href="/sq-1/midi-undocumented/" >Undocumented MIDI</a><a href="/sq-1/hardware/" class="on">Hardware</a><a href="/sq-1/boot-and-firmware/" >Boot and firmware</a><a href="/sq-1/file-formats/" >File formats</a><a href="/sq-1/menu-map/" >Menu map</a><a href="/sq-1/sources/" >Sources</a><a href="/sq-1/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="korg-sq-1-hardware">Korg SQ-1: hardware</h1>
 <h2 id="io">I/O</h2>
 <div class="tw"><table>
 <thead>
@@ -116,6 +116,108 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <td>USB (type not stated)</td>
 <td>USB-MIDI, bus power, OS update</td>
 <td><strong>powers the whole unit: runs on USB alone</strong> (or 2 × AA)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="block-diagrams">Block diagrams</h2>
+<pre class="mermaid">flowchart TB
+  k1[&quot;digital&quot;]:::dig
+  k2[&quot;analogue&quot;]:::ana
+  k3[&quot;converter&quot;]:::conv
+  k4([&quot;socket or control&quot;]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<p>Solid arrows carry data (MIDI, files, CV and gate levels), dotted arrows control.</p>
+<h3 id="physical-chips-and-sockets">Physical: chips and sockets</h3>
+<p>The sequencer is in the microcontroller; CV and gate are analogue levels. No schematic: the processor family is from a teardown, and how the knobs, CV and jacks reach it is inferred.</p>
+<pre class="mermaid">flowchart LR
+  usb([&quot;USB&quot;]):::ext &lt;--&gt; cpu[&quot;FM3 microcontroller&quot;]:::dig
+  knob([&quot;16 knobs, SPEED, DUTY&quot;]):::ext --&gt; adc[&quot;knob reading&quot;]:::conv --&gt; cpu
+  btn([&quot;buttons, mode selector&quot;]):::ext -.-&gt; cpu
+  cpu -.-&gt; led[&quot;LEDs&quot;]:::dig
+  si([&quot;SYNC IN&quot;]):::ext -.-&gt; cpu
+  cpu --&gt; so([&quot;SYNC OUT, MIDI OUT&quot;]):::ext
+  cpu --&gt; cvc[&quot;CV circuit, not known&quot;]:::conv --&gt; cv([&quot;CV A, B OUT&quot;]):::ext
+  cpu --&gt; gc[&quot;gate drivers, boost supply&quot;]:::ana --&gt; g([&quot;GATE A, B OUT, littleBits&quot;]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<h3 id="logical-inside-the-fm3-microcontroller-stock-firmware">Logical: inside the FM3 microcontroller, stock firmware</h3>
+<p>No firmware has been read: this is the behaviour Korg's documents describe.</p>
+<pre class="mermaid">flowchart LR
+  clk[&quot;clock: SYNC IN, else USB, else SPEED&quot;]:::dig -.-&gt; seq[&quot;2 x 8 step sequencer, 8 modes&quot;]:::dig
+  knob([&quot;step knobs&quot;]):::ext --&gt; sc[&quot;range and scale&quot;]:::dig
+  btn([&quot;step buttons: gate, active, slide&quot;]):::ext -.-&gt; seq
+  seq -.-&gt; sc --&gt; cv([&quot;CV A, B&quot;]):::ext
+  seq -.-&gt; gate[&quot;gate length&quot;]:::dig --&gt; g([&quot;GATE A, B&quot;]):::ext
+  seq --&gt; midi[&quot;MIDI notes, clock, start, stop&quot;]:::dig --&gt; mo([&quot;MIDI OUT, USB&quot;]):::ext
+  usb([&quot;USB in: notes&quot;]):::ext --&gt; m2c[&quot;MIDI to CV, while stopped&quot;]:::dig --&gt; cv
+  m2c --&gt; g
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<h3 id="logical-modified-firmware">Logical: modified firmware</h3>
+<p>None known.</p>
+<h3 id="block-by-block">Block by block</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Block</th>
+<th>How it works</th>
+<th>Made in</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="K1" href="#K1">K1</a></td>
+<td>Sequencer</td>
+<td>two rows of 8 steps, run in one of 8 modes</td>
+<td>digital, FM3</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K2" href="#K2">K2</a></td>
+<td>CV</td>
+<td>1, 2 or 5 V (V/oct) or 8 V (Hz/V), with optional scale quantising</td>
+<td>digital, then a converter</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-inferred">inferred</span> (the converter)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K3" href="#K3">K3</a></td>
+<td>Gate</td>
+<td>about 10 V, polarity selectable</td>
+<td>analogue</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K4" href="#K4">K4</a></td>
+<td>Clock</td>
+<td>SYNC IN wins over USB clock; otherwise the SPEED knob</td>
+<td>digital</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K5" href="#K5">K5</a></td>
+<td>MIDI</td>
+<td>sent only while it is the clock master; received notes drive CV and gate</td>
+<td>digital</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K6" href="#K6">K6</a></td>
+<td>Sound source</td>
+<td>none</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span></td>
 </tr>
 </tbody>
 </table></div>
@@ -239,7 +341,7 @@ published.</p>
 <h2 id="sources">Sources</h2>
 <p><a href="/sq-1/sources/">Sources</a>: Korg's documents D1–D4 for the specifications; <a href="https://www.auxren.com/2015/08/inside-korg-sq1.html">Auxren's teardown</a> and
 <a href="https://github.com/ericdahl-dev/betterfirmware/blob/main/research/devices/korg-sq1.md">betterfirmware's SQ-1 note</a> for the chips; Infineon's FM3 documents D5–D6 for the family.</p><div data-pagefind-ignore><h2 id="pages">SQ-1 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/sq-1/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>23 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/sq-1/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/sq-1/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>26 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/sq-1/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/sq-1/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/sq-1/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/sq-1/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/sq-1/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>26 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 26 Dec 2026 from f40fe60</footer>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 26 Dec 2026 from 19a6c95</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
@@ -263,4 +365,4 @@ r.classList.toggle('hide',!ok);n+=ok;});document.getElementById('devcount').text
 const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
 const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
 u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
-</script></body></html>
+</script><script type="module">import m from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";m.initialize({startOnLoad:true,securityLevel:"strict",deterministicIds:true,theme:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"default"});</script></body></html>

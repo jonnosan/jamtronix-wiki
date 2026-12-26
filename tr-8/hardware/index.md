@@ -19,6 +19,105 @@ summary, since this folder's focus is the MIDI surface.
 | IO10 | MIDI OUT | out | 5-pin DIN | MIDI | can pass MIDI IN through (setting) |
 | IO11 | DC IN | in | DC barrel (5.7 V) | power | centre negative; Roland PSD adaptor only (PSD-240: 5.7 V, 2 A, from the labels on a unit); the unit draws 1,000 mA |
 
+## Block diagrams
+
+```mermaid
+flowchart TB
+  k1["digital"]:::dig
+  k2["analogue"]:::ana
+  k3["converter"]:::conv
+  k4([socket or control]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+Solid arrows carry sound, dotted arrows control.
+
+### Physical: chips and sockets
+
+All sound is made and mixed digitally; only the input and output circuits around the converters are analogue. No schematic was used, so the converters and everything analogue are inferred.
+
+```mermaid
+flowchart LR
+  panel(["panel"]):::ext -.-> main["main processor, ESC2"]:::dig
+  midi(["MIDI IN, USB"]):::ext -.-> dsp
+  mem["SDRAM, SPI flash"]:::dig -.-> main
+  main -.->|"mailbox"| dsp["second processor, ESC2: audio DSP"]:::dig
+  ext(["External In"]):::ext --> ai["input stage"]:::ana --> adc["ADC"]:::conv --> dsp
+  dsp --> dac["DACs"]:::conv --> ao["output stages"]:::ana
+  ao --> mo(["Mix Out, Phones"]):::ext
+  ao --> aso(["Assignable Outs"]):::ext
+  dsp <-->|"audio"| usb(["USB"]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: inside the main processor, stock firmware
+
+It makes no sound; it runs the panel and sequencer and tells the DSP what to do.
+
+```mermaid
+flowchart LR
+  subgraph MAIN["ESC2, main application"]
+    direction LR
+    ui["pads and knobs"]:::dig -.-> par["kit and effect settings"]:::dig
+    ui -.-> seq["sequencer, scatter control"]:::dig
+    clk["tempo, MIDI clock"]:::dig -.-> seq
+  end
+  seq -.-> dsp["audio DSP"]:::dig
+  par -.-> dsp
+  class MAIN box
+  classDef box fill:none,stroke:#6b7280,stroke-dasharray:4 3
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: inside the audio DSP, stock firmware
+
+The signal flow below follows the owner's manual's controls. The DSP program has not been read at this level, so the order of the stages is inferred.
+
+```mermaid
+flowchart LR
+  subgraph DSP["ESC2, audio engine"]
+    direction LR
+    v["11 instruments, ACB circuit models: tune, decay"]:::dig --> cp["compressor on bass and snare"]:::dig --> lv["instrument level"]:::dig
+    lv --> fx["reverb and delay sends"]:::dig --> sum["mix"]:::dig
+    lv --> sum
+    ex["external input"]:::dig --> sc["side chain, scatter"]:::dig --> sum
+    lv --> as["assignable outs, no reverb or delay"]:::dig
+  end
+  sum --> d["DACs"]:::conv
+  as --> d
+  class DSP box
+  classDef box fill:none,stroke:#6b7280,stroke-dasharray:4 3
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: modified firmware
+
+None known. The public reverse-engineering projects describe Roland's firmware.
+
+### Block by block
+
+| ID | Block | How it works | Made in | Tag |
+|---|---|---|---|---|
+| BL1 | Sound source | modelled circuits (ACB) of the TR-808 and 909, more with the 7X7 expansion | digital, second ESC2 | reported; documented (owner's manual) |
+| BL2 | Envelope, pitch, tone | per-instrument TUNE and DECAY, extra controls on bass and snare | digital, DSP | documented |
+| BL3 | Filter, LFO | none offered as a panel control of its own | digital, DSP | documented |
+| BL4 | Compressor | bass drum and snare only | digital, DSP | documented |
+| BL5 | Effects | reverb, delay, side chain for the external input | digital, DSP | documented; order inferred |
+| BL6 | Scatter | reorders and regates the loop; also applies to the external input | digital | documented |
+| BL7 | Conversion and output stages | converter and op-amp parts not identified | converter, analogue | inferred |
+
 ## Specifications
 
 | ID | Item | Value | Tag |

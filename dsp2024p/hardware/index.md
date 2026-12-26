@@ -17,6 +17,75 @@ roles come from how the firmware drives them and from the photos. The DSP2024P s
 
 Any other sockets: not stated in the documents used here.
 
+## Block diagrams
+
+```mermaid
+flowchart TB
+  k1["digital"]:::dig
+  k2["analogue"]:::ana
+  k3["converter"]:::conv
+  k4(["socket or control"]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+Solid arrows carry sound, dotted arrows control.
+
+### Physical: chips and sockets
+
+The DSP makes the effects; the CPU loads and steers it. The chips are from board photos and the code. The analogue circuits and the converters have not been identified or traced.
+
+```mermaid
+flowchart LR
+  i(["audio inputs"]):::ext --> pre["input stage, not traced"]:::ana --> ad["A/D, not identified"]:::conv --> dsp["DSP, TMS57002"]:::dig
+  dsp <--> mem["delay DRAM, 4 Mbit"]:::dig
+  dsp --> da["D/A, not identified"]:::conv --> out["output stage, not traced"]:::ana --> o(["audio outputs"]):::ext
+  ctl(["MIDI, keys, 6 encoders"]):::ext -.-> cpu["CPU, 8032 class"]:::dig
+  rom["program EPROM, 128 KB"]:::dig -.-> cpu
+  ee["EEPROM, 1 KB"]:::dig -.-> cpu
+  cpu -.-> dp["4-character display"]:::dig
+  cpu -.->|"program, coefficients"| dsp
+  dsp -.->|"values read back"| cpu
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: inside the DSP, stock firmware
+
+The unit has two effect engines, set in series or parallel. How the two share the one DSP was not traced, so the diagram shows the settings the panel offers [documented, from the FX2000 sibling's manual; inferred]. The programs are listed under [DSP programs](#dsp-programs).
+
+```mermaid
+flowchart LR
+  in["input: stereo or mono"]:::dig --> e1["engine 1 effect"]:::dig --> mix["dry and wet mix"]:::dig
+  in --> e2["engine 2 effect"]:::dig --> mix
+  e1 -.->|"series"| e2
+  mix --> o["output: internal or external mix"]:::dig
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: modified firmware
+
+None known.
+
+### Block by block
+
+| ID | Block | How it works | Made in | Tag |
+|---|---|---|---|---|
+| BB1 | Sound source | none: it processes its inputs, apart from the sampler effect | digital, DSP | code |
+| BB2 | Effects | 71, on 25 effect programs | digital, DSP | code |
+| BB3 | Delay memory | 4 Mbit DRAM, cleared by a small program between effects | digital | reported (the part); code |
+| BB4 | Parameters | the CPU turns panel and MIDI values into coefficients and writes them to the running program | digital, CPU | code |
+| BB5 | Routing | the two engines in series, either way round, or in parallel | digital | code (the labels); documented (the meaning) |
+| BB6 | Conversion | the DSP runs at 46.875 kHz; the converter chips are not identified | converter | code (the rate); inferred |
+| BB7 | Input and output stages | not traced | analogue | inferred |
+
 ## Specifications
 
 | ID | Item | Value | Tag |

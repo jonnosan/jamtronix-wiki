@@ -16,6 +16,73 @@ the lid off; the underside is never shown. Part details come from the chip maker
 | IO7 | MIDI THRU | thru | 5-pin DIN | MIDI | |
 | IO8 | Mains | in | IEC | mains power | 100–240 V |
 
+## Block diagrams
+
+```mermaid
+flowchart TB
+  k1["digital"]:::dig
+  k2["analogue"]:::ana
+  k3["converter"]:::conv
+  k4(["socket or control"]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+Solid arrows carry sound, dotted arrows control.
+
+### Physical: chips and sockets
+
+Analogue only around the codec. No unit was examined: the DSP and relays were seen in a video, the codec is reported, and the paths between them are inferred. The boot memory was not seen.
+
+```mermaid
+flowchart LR
+  i(["INPUT L, R"]):::ext --> pre["input buffers, level switch"]:::ana --> ad["codec A/D, CS4272"]:::conv --> dsp["DSP, ADSP-21261"]:::dig
+  dsp --> da["codec D/A, CS4272"]:::conv --> out["output buffers"]:::ana --> rl["bypass relays"]:::ana --> o(["OUTPUT L, R"]):::ext
+  i -->|"hard bypass"| rl
+  ctl(["MIDI IN, buttons, wheel"]):::ext -.-> dsp
+  mem["boot memory, not seen"]:::dig -.-> dsp
+  dsp -.-> led["LEDs, numeric display"]:::dig
+  dsp -.-> rl
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: inside the DSP, stock firmware
+
+The program has not been read. This is what the user manual describes, one such chain a channel, the two linkable.
+
+```mermaid
+flowchart LR
+  in["input"]:::dig --> f["20 filters: single-shot, automatic, parametric"]:::dig --> o["output"]:::dig
+  in --> det["feedback detector"]:::dig
+  det -.->|"sets notches"| f
+  ui["panel and MIDI values"]:::dig -.-> f
+  in --> mt["level meter"]:::dig
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: modified firmware
+
+None known.
+
+### Block by block
+
+| ID | Block | How it works | Made in | Tag |
+|---|---|---|---|---|
+| BB1 | Sound source | none for the music path; test pulses in the automatic learn mode | digital, DSP | documented |
+| BB2 | Filters | 20 a channel, shared between single-shot, automatic and parametric | digital, DSP | documented |
+| BB3 | Feedback detector | finds ringing frequencies and sets narrow notches on them | digital, DSP | documented |
+| BB4 | Bypass | relays join input to output, by BYPASS and on power failure | analogue | documented; inferred (the wiring) |
+| BB5 | Conversion | 24-bit, 96 kHz stereo codec | converter | documented; reported (the chip) |
+| BB6 | Processor | one SHARC, presumably also running panel and MIDI | digital | reported; inferred |
+
 ## Specifications
 
 | ID | Item | Value | Tag |

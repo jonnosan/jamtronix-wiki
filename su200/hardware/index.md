@@ -15,6 +15,84 @@ was read: a service manual exists (listed in [sources.md](https://wiki.jamtronix
 | IO6 | 3.3V CARD | in, out | SmartMedia slot | memory card | 3.3 V cards only |
 | IO7 | DC IN | in | DC barrel, voltage not stated | power | polarity not stated; Yamaha PA-3B |
 
+## Block diagrams
+
+```mermaid
+flowchart TB
+  k1["digital"]:::dig
+  k2["analogue"]:::ana
+  k3["converter"]:::conv
+  k4(["socket or control"]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+Solid arrows carry sound, dotted arrows control.
+
+### Physical: chips and sockets
+
+Analogue at the sockets and converters. The sound engine is under a soldered can and was not seen; the two small chips beside the analogue section were not read. So everything on the sound path is **inferred** from the unit's layout and the manual.
+
+```mermaid
+flowchart LR
+  in(["Line in, mic in"]):::ext --> pre["input stage"]:::ana --> ad["A/D, not identified"]:::conv --> eng["sound engine under the can"]:::dig
+  eng --> da["D/A, not identified"]:::conv --> op["output stage"]:::ana --> out(["Stereo out, phones"]):::ext
+  io(["pads, knobs, ribbon, MIDI IN"]):::ext -.-> cpu["H8S/2357 CPU"]:::dig -.-> eng
+  cpu <-.-> fl["1 MB flash"]:::dig
+  cpu <-.-> dr["2 MB DRAM"]:::dig
+  sm(["SmartMedia"]):::ext <-.-> cpu
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: inside the sound engine, stock firmware
+
+The engine is one unread box:
+
+```mermaid
+flowchart LR
+  e["sound engine: program and chip not known"]:::dig
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+What the owner's manual says the unit does with sound, whichever chip does it:
+
+```mermaid
+flowchart LR
+  s["sampler: up to 6 voices"]:::dig --> fx["effect or filter"]:::dig --> o["stereo out"]:::dig
+  a["Audio In, switched through"]:::dig --> fx
+  o -->|"resample"| s
+  c["pads, ribbon, effect knobs"]:::dig -.-> s & fx
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+Pads can be set to receive the effect or not; a pad that does not goes straight to the output (not drawn).
+
+### Logical: modified firmware
+
+None known.
+
+### Block by block
+
+| ID | Block | How it works | Made in | Tag |
+|---|---|---|---|---|
+| BD1 | Sound source | playback of user samples; 6 mono voices at standard grade, 2 at high | digital, chip not seen | documented |
+| BD2 | Effects | six types: loop remix, slice, tech mod, distortion or lo-fi, delay, filter; scratch from the ribbon | digital, chip not seen | documented |
+| BD3 | Filter | one of the six effect types, cutoff and resonance | digital, chip not seen | documented |
+| BD4 | Envelope and LFO | the tech mod effect has an LFO; no per-voice envelope or LFO is described in what we used | digital | inferred |
+| BD5 | Conversion | converters not identified | converter | inferred |
+| BD6 | Control | the H8S CPU reads the panel and MIDI and drives the engine | digital, H8S/2357 | inferred |
+
 ## Specifications
 
 | ID | Item | Value | Tag |

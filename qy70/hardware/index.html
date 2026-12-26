@@ -31,7 +31,7 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#io">I/O</a></li><li><a href="#specifications">Specifications</a></li><li><a href="#chips">Chips</a></li><li><a href="#main-board">Main board</a></li><li><a href="#memory-map">Memory map</a></li><li><a href="#the-link-between-the-two-cpus">The link between the two CPUs</a></li><li><a href="#sources">Sources</a></li><li><a href="#pages">Yamaha QY70 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/yamaha/">Yamaha</a> › <a href="/qy70/">Yamaha QY70</a> › Hardware · last changed 26 Dec 2026 (1b8f46a) · <a id="report" data-title="Yamaha QY70 Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/qy70/hardware.md">GitHub</a> · <a href="/qy70/hardware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Yamaha QY70: Hardware. jamtronix wiki, https://wiki.jamtronix.com/qy70/hardware/ (last changed 26 Dec 2026, 1b8f46a). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/qy70/" >Overview</a><a href="/qy70/midi-documented/" >Documented MIDI</a><a href="/qy70/midi-undocumented/" >Undocumented MIDI</a><a href="/qy70/hardware/" class="on">Hardware</a><a href="/qy70/boot-and-firmware/" >Boot and firmware</a><a href="/qy70/file-formats/" >File formats</a><a href="/qy70/menu-map/" >Menu map</a><a href="/qy70/sources/" >Sources</a><a href="/qy70/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="yamaha-qy70-hardware">Yamaha QY70: hardware</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#io">I/O</a></li><li><a href="#block-diagrams">Block diagrams</a></li><ul><li><a href="#physical-chips-and-sockets">Physical: chips and sockets</a></li><li><a href="#logical-inside-the-swp00-stock-firmware">Logical: inside the SWP00, stock firmware</a></li><li><a href="#logical-modified-firmware">Logical: modified firmware</a></li><li><a href="#block-by-block">Block by block</a></li></ul><li><a href="#specifications">Specifications</a></li><li><a href="#chips">Chips</a></li><li><a href="#main-board">Main board</a></li><li><a href="#memory-map">Memory map</a></li><li><a href="#the-link-between-the-two-cpus">The link between the two CPUs</a></li><li><a href="#sources">Sources</a></li><li><a href="#pages">Yamaha QY70 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/yamaha/">Yamaha</a> › <a href="/qy70/">Yamaha QY70</a> › Hardware · last changed 26 Dec 2026 (19a6c95) · <a id="report" data-title="Yamaha QY70 Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/qy70/hardware.md">GitHub</a> · <a href="/qy70/hardware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Yamaha QY70: Hardware. jamtronix wiki, https://wiki.jamtronix.com/qy70/hardware/ (last changed 26 Dec 2026, 19a6c95). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/qy70/" >Overview</a><a href="/qy70/midi-documented/" >Documented MIDI</a><a href="/qy70/midi-undocumented/" >Undocumented MIDI</a><a href="/qy70/hardware/" class="on">Hardware</a><a href="/qy70/boot-and-firmware/" >Boot and firmware</a><a href="/qy70/file-formats/" >File formats</a><a href="/qy70/menu-map/" >Menu map</a><a href="/qy70/sources/" >Sources</a><a href="/qy70/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="yamaha-qy70-hardware">Yamaha QY70: hardware</h1>
 <p>No schematic was held. The CPU and memory map are read from the Ver 1.10 main-CPU ROM; the chip list and the
 bus/port roles are corroborated by a <a href="http://sandsoftwaresound.net/yamaha-qy-70-anatomy/">reported service-manual parts list</a> and by <a href="https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymqy70.cpp">MAME's port map</a> (both built from
 the service manual). Chip markings and board positions were read from photos of one opened unit [<span class="t t-measured">measured</span> 24 Dec 2026]; nothing on
@@ -88,6 +88,113 @@ it was traced or probed.</p>
 <td>DC barrel, voltage not stated</td>
 <td>power</td>
 <td>centre positive; owner's manual: Yamaha PA-3B; disconnects the batteries (a unit runs on a centre-positive supply, measured 17 Dec 2026)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="block-diagrams">Block diagrams</h2>
+<pre class="mermaid">flowchart TB
+  k1[&quot;digital&quot;]:::dig
+  k2[&quot;analogue&quot;]:::ana
+  k3[&quot;converter&quot;]:::conv
+  k4([&quot;socket or control&quot;]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<p>Solid arrows carry sound, dotted arrows control.</p>
+<h3 id="physical-chips-and-sockets">Physical: chips and sockets</h3>
+<p>All digital up to the DAC; no audio input. Chips from the service-manual parts list and one opened unit; the links between them were not traced on the board.</p>
+<pre class="mermaid">flowchart LR
+  io([&quot;keys, MIDI IN, TO HOST&quot;]):::ext -.-&gt; main[&quot;main CPU, H8/3002&quot;]:::dig
+  rom[&quot;ROM 2 MB, SRAM&quot;]:::dig -.-&gt; main
+  main -.-&gt; lcd[&quot;LCD controller, display&quot;]:::dig
+  main -.-&gt;|&quot;MIDI messages&quot;| sub[&quot;sub CPU, H8/3002, own ROM&quot;]:::dig -.-&gt; swp[&quot;SWP00 tone generator&quot;]:::dig
+  wave[&quot;wave ROM, 32 Mbit&quot;]:::dig --&gt; swp
+  swp &lt;--&gt; dram[&quot;effects DRAM&quot;]:::dig
+  swp --&gt; dac[&quot;18-bit DAC&quot;]:::conv --&gt; op[&quot;output stage&quot;]:::ana --&gt; out([&quot;Line out, phones&quot;]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<p>The main CPU also sends MIDI out (not drawn).</p>
+<h3 id="logical-inside-the-swp00-stock-firmware">Logical: inside the SWP00, stock firmware</h3>
+<p>One note and the three effects, as the XG parameters in Yamaha's manuals describe them. The sub CPU's program, which drives the chip, has not been read.</p>
+<pre class="mermaid">flowchart LR
+  w[&quot;wave from ROM, pitch&quot;]:::dig --&gt; f[&quot;low-pass filter&quot;]:::dig --&gt; a[&quot;amp, pan&quot;]:::dig --&gt; dry[&quot;mix&quot;]:::dig --&gt; o[&quot;to the DAC&quot;]:::dig
+  a --&gt;|&quot;sends&quot;| rv[&quot;reverb&quot;]:::dig --&gt; dry
+  a --&gt; cho[&quot;chorus&quot;]:::dig --&gt; dry
+  a --&gt; v[&quot;variation: system send or insertion&quot;]:::dig --&gt; dry
+  m[&quot;EGs, vibrato LFO&quot;]:::dig -.-&gt; w &amp; f &amp; a
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<p>As an insertion effect the variation block sits in one part's path, not on a send. Sends between the effects are not drawn.</p>
+<h3 id="logical-modified-firmware">Logical: modified firmware</h3>
+<p>None known.</p>
+<h3 id="block-by-block">Block by block</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Block</th>
+<th>How it works</th>
+<th>Made in</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="BD1" href="#BD1">BD1</a></td>
+<td>Sound source</td>
+<td>PCM samples (AWM2) from the wave ROM, 32 notes</td>
+<td>digital, SWP00</td>
+<td><span class="t t-reported">reported</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="BD2" href="#BD2">BD2</a></td>
+<td>Filter</td>
+<td>low-pass with cutoff and resonance per part</td>
+<td>digital, SWP00</td>
+<td><span class="t t-documented">documented</span> (XG parameters); <span class="t t-inferred">inferred</span> (the chip's block)</td>
+</tr>
+<tr>
+<td><a class="rid" id="BD3" href="#BD3">BD3</a></td>
+<td>Envelopes and LFO</td>
+<td>envelope and vibrato settings per part</td>
+<td>digital, SWP00 and sub CPU</td>
+<td><span class="t t-documented">documented</span> (XG parameters); <span class="t t-inferred">inferred</span> (which chip)</td>
+</tr>
+<tr>
+<td><a class="rid" id="BD4" href="#BD4">BD4</a></td>
+<td>Amplifier and pan</td>
+<td>level, pan and three effect sends per part</td>
+<td>digital, SWP00</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="BD5" href="#BD5">BD5</a></td>
+<td>Effects</td>
+<td>reverb, chorus and a variation effect</td>
+<td>digital, SWP00 with its DRAM</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="BD6" href="#BD6">BD6</a></td>
+<td>Sequencer</td>
+<td>notes and controllers passed to the sub CPU as MIDI messages</td>
+<td>digital, main and sub CPU</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="BD7" href="#BD7">BD7</a></td>
+<td>Conversion</td>
+<td>18-bit DAC</td>
+<td>converter</td>
+<td><span class="t t-reported">reported</span></td>
 </tr>
 </tbody>
 </table></div>
@@ -437,7 +544,7 @@ values — 31250 or roughly 38400 — chosen by the HOST SELECT position [<span 
 <h2 id="sources">Sources</h2>
 <p>No schematic held. The Main board table is from photos of one unit. The chip list is reported from <a href="http://sandsoftwaresound.net/yamaha-qy-70-anatomy/">Paul Drongowski's service-manual write-up</a>; the port roles are
 cross-checked against <a href="https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymqy70.cpp">MAME's QY70 driver</a>. Details in <a href="/qy70/sources/">Sources</a>.</p><div data-pagefind-ignore><h2 id="pages">Yamaha QY70 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/qy70/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>24 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/qy70/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>24 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/qy70/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>24 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>26 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/qy70/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>24 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/qy70/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>16 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/qy70/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/qy70/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>24 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/qy70/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>26 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 26 Dec 2026 from f40fe60</footer>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 26 Dec 2026 from 19a6c95</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
@@ -461,4 +568,4 @@ r.classList.toggle('hide',!ok);n+=ok;});document.getElementById('devcount').text
 const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
 const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
 u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
-</script></body></html>
+</script><script type="module">import m from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";m.initialize({startOnLoad:true,securityLevel:"strict",deterministicIds:true,theme:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"default"});</script></body></html>

@@ -31,7 +31,7 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#io">I/O</a></li><li><a href="#specifications">Specifications</a></li><li><a href="#chips">Chips</a></li><li><a href="#memory-map">Memory map</a></li><li><a href="#software-inside">Software inside</a></li><li><a href="#sources">Sources</a></li><li><a href="#pages">KordBot pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/isla/">ISLA</a> › <a href="/kordbot/">KordBot</a> › Hardware · last changed 26 Dec 2026 (89bf0ca) · <a id="report" data-title="KordBot Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/kordbot/hardware.md">GitHub</a> · <a href="/kordbot/hardware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="ISLA KordBot: Hardware. jamtronix wiki, https://wiki.jamtronix.com/kordbot/hardware/ (last changed 26 Dec 2026, 89bf0ca). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/kordbot/" >Overview</a><a href="/kordbot/midi-documented/" >Documented MIDI</a><a href="/kordbot/midi-undocumented/" >Undocumented MIDI</a><a href="/kordbot/hardware/" class="on">Hardware</a><a href="/kordbot/boot-and-firmware/" >Boot and firmware</a><a href="/kordbot/file-formats/" >File formats</a><a href="/kordbot/menu-map/" >Menu map</a><a href="/kordbot/sources/" >Sources</a><a href="/kordbot/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="isla-kordbot-hardware">ISLA KordBot: hardware</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#io">I/O</a></li><li><a href="#block-diagrams">Block diagrams</a></li><ul><li><a href="#physical-chips-and-sockets">Physical: chips and sockets</a></li><li><a href="#logical-inside-the-stm32f405-stock-firmware">Logical: inside the STM32F405, stock firmware</a></li><li><a href="#logical-modified-firmware">Logical: modified firmware</a></li><li><a href="#block-by-block">Block by block</a></li></ul><li><a href="#specifications">Specifications</a></li><li><a href="#chips">Chips</a></li><li><a href="#memory-map">Memory map</a></li><li><a href="#software-inside">Software inside</a></li><li><a href="#sources">Sources</a></li><li><a href="#pages">KordBot pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/isla/">ISLA</a> › <a href="/kordbot/">KordBot</a> › Hardware · last changed 26 Dec 2026 (19a6c95) · <a id="report" data-title="KordBot Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/kordbot/hardware.md">GitHub</a> · <a href="/kordbot/hardware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="ISLA KordBot: Hardware. jamtronix wiki, https://wiki.jamtronix.com/kordbot/hardware/ (last changed 26 Dec 2026, 19a6c95). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/kordbot/" >Overview</a><a href="/kordbot/midi-documented/" >Documented MIDI</a><a href="/kordbot/midi-undocumented/" >Undocumented MIDI</a><a href="/kordbot/hardware/" class="on">Hardware</a><a href="/kordbot/boot-and-firmware/" >Boot and firmware</a><a href="/kordbot/file-formats/" >File formats</a><a href="/kordbot/menu-map/" >Menu map</a><a href="/kordbot/sources/" >Sources</a><a href="/kordbot/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="isla-kordbot-hardware">ISLA KordBot: hardware</h1>
 <h2 id="io">I/O</h2>
 <div class="tw"><table>
 <thead>
@@ -104,6 +104,121 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 </tbody>
 </table></div>
 <p>Bluetooth (BLE) MIDI is wireless, with no socket. No audio sockets.</p>
+<h2 id="block-diagrams">Block diagrams</h2>
+<pre class="mermaid">flowchart TB
+  k1[&quot;digital&quot;]:::dig
+  k2[&quot;analogue&quot;]:::ana
+  k3[&quot;converter&quot;]:::conv
+  k4([&quot;socket or control&quot;]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<p>Solid arrows carry data (MIDI, files, CV and gate levels), dotted arrows control.</p>
+<h3 id="physical-chips-and-sockets">Physical: chips and sockets</h3>
+<p>Digital throughout, apart from the pedal inputs and the key velocity sensing. No schematic: the processor, memory and screen are known from the code, a unit and photos; how keys, lights, pedals and Bluetooth are wired is inferred.</p>
+<pre class="mermaid">flowchart LR
+  din([&quot;DIN MIDI in&quot;]):::ext --&gt; cpu[&quot;STM32F405&quot;]:::dig --&gt; dout([&quot;DIN MIDI out&quot;]):::ext
+  usb([&quot;USB&quot;]):::ext &lt;--&gt; cpu
+  ble[&quot;Bluetooth part, not identified&quot;]:::dig &lt;--&gt; cpu
+  keys([&quot;keys, pads, encoders, strip&quot;]):::ext -.-&gt; cpu
+  ped([&quot;footswitch, expression&quot;]):::ext -.-&gt; cpu
+  cpu -.-&gt; led[&quot;lights&quot;]:::dig
+  cpu -.-&gt; lcd[&quot;320 x 240 colour screen&quot;]:::dig
+  cpu &lt;--&gt; ram[&quot;static RAM, 512 KB&quot;]:::dig
+  cpu &lt;--&gt; sd([&quot;SD card&quot;]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<h3 id="logical-inside-the-stm32f405-stock-firmware">Logical: inside the STM32F405, stock firmware</h3>
+<p>The data path as the maker's manual describes it.</p>
+<pre class="mermaid">flowchart LR
+  keys([&quot;keys, mod keys, mem pads&quot;]):::ext -.-&gt; play[&quot;play modes: scales, chords, pads&quot;]:::dig
+  xin([&quot;MIDI in: DIN, USB, BLE&quot;]):::ext --&gt; play
+  play --&gt; arp[&quot;arpeggiator, strum&quot;]:::dig --&gt; out[&quot;channel and port switches&quot;]:::dig
+  seq[&quot;sequencer: patterns, 6 tracks, song&quot;]:::dig --&gt; out
+  clk[&quot;clock: internal, DIN or USB&quot;]:::dig -.-&gt; arp &amp; seq
+  knob([&quot;encoders, strip, pedals&quot;]):::ext -.-&gt; cc[&quot;CC, bend, program&quot;]:::dig --&gt; out
+  xin --&gt;|&quot;THRU&quot;| ports([&quot;DIN, USB, BLE out&quot;]):::ext
+  out --&gt; ports
+  sd([&quot;SD card&quot;]):::ext &lt;--&gt; seq
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<h3 id="logical-modified-firmware">Logical: modified firmware</h3>
+<p><a href="https://jtx-disk0rd.jamtronix.com">disk0rd</a> adds a SysEx path to the maker's firmware for a browser panel; the musical path is the stock one (<span class="t t-measured">measured</span> 25 Dec 2026).</p>
+<pre class="mermaid">flowchart LR
+  host([&quot;browser panel over SysEx&quot;]):::ext &lt;--&gt; add[&quot;disk0rd addition&quot;]:::dig
+  add --&gt; scr([&quot;screen picture, to the panel&quot;]):::ext
+  add -.-&gt; keys[&quot;keys and knobs&quot;]:::dig -.-&gt; stock[&quot;maker's program&quot;]:::dig
+  add &lt;--&gt; sd([&quot;files on the SD card&quot;]):::ext
+  stock --&gt; scr
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<h3 id="block-by-block">Block by block</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Block</th>
+<th>How it works</th>
+<th>Made in</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="K1" href="#K1">K1</a></td>
+<td>Play modes</td>
+<td>Diatonic, Key+Mod and Poly Keyboard turn keys into notes and chords</td>
+<td>digital, STM32F405</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K2" href="#K2">K2</a></td>
+<td>Arpeggiator</td>
+<td>plays a pattern of the held notes</td>
+<td>digital</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K3" href="#K3">K3</a></td>
+<td>Sequencer</td>
+<td>6 tracks of patterns with note and controller lanes, and a song list</td>
+<td>digital</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K4" href="#K4">K4</a></td>
+<td>Routing</td>
+<td>MIDI in, out and clock out switched per port; thru copies input to the other ports</td>
+<td>digital</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K5" href="#K5">K5</a></td>
+<td>Screen</td>
+<td>ILI9341-style display on the processor's external memory bus</td>
+<td>digital</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (the bus)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K6" href="#K6">K6</a></td>
+<td>Sound source</td>
+<td>none</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="specifications">Specifications</h2>
 <div class="tw"><table>
 <thead>
@@ -250,7 +365,7 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 </table></div>
 <h2 id="sources">Sources</h2>
 <p>The maker's manual, the firmware of 5 Oct 2026, one unit, and owners' photos (details in <a href="/kordbot/sources/">Sources</a>). No schematic.</p><div data-pagefind-ignore><h2 id="pages">KordBot pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/kordbot/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>25 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/kordbot/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/kordbot/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>25 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>26 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/kordbot/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>25 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/kordbot/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>25 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/kordbot/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/kordbot/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>25 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/kordbot/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>26 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 26 Dec 2026 from f40fe60</footer>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 26 Dec 2026 from 19a6c95</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
@@ -274,4 +389,4 @@ r.classList.toggle('hide',!ok);n+=ok;});document.getElementById('devcount').text
 const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
 const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
 u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
-</script></body></html>
+</script><script type="module">import m from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";m.initialize({startOnLoad:true,securityLevel:"strict",deterministicIds:true,theme:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"default"});</script></body></html>

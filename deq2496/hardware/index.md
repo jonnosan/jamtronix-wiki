@@ -20,6 +20,82 @@ V2 hardware unless said otherwise. Addresses are runtime addresses in firmware 2
 | IO12 | MIDI THRU | thru | 5-pin DIN | MIDI | |
 | IO13 | Mains | in | IEC | mains power | 85–250 V |
 
+## Block diagrams
+
+```mermaid
+flowchart TB
+  k1["digital"]:::dig
+  k2["analogue"]:::ana
+  k3["converter"]:::conv
+  k4(["socket or control"]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+Solid arrows carry sound, dotted arrows control.
+
+### Physical: chips and sockets
+
+Analogue only around the converters; all processing is digital. The chips are the reported V2 ones. Which converter serves which socket, how audio is routed between the chips and which SHARC does what have not been traced [inferred].
+
+```mermaid
+flowchart LR
+  ain(["MAIN IN L, R"]):::ext --> pre["input stage"]:::ana --> ad["A/D, AK5393"]:::conv --> dsp["2 x SHARC, ADSP-21065L"]:::dig
+  mic(["RTA/MIC IN"]):::ext --> mp["mic preamp, 15 V phantom"]:::ana --> cod["codec, AK4524"]:::conv --> dsp
+  din(["digital in: XLR, TOSLINK, word clock"]):::ext --> dix["transceiver, AK4114"]:::dig --> dsp
+  dsp --> da["D/A, AK4393"]:::conv --> out["output stage, bypass relays"]:::ana --> ao(["MAIN OUT L, R"]):::ext
+  dsp --> dix --> dout(["digital out: XLR, TOSLINK"]):::ext
+  dsp --> cod --> aux(["AUX OUT L, R"]):::ext
+  ctl(["MIDI, keys, wheels"]):::ext -.-> cpu["host CPU, Blackfin BF531"]:::dig
+  fl["flash, 512 KB"]:::dig -.-> cpu
+  cpu -.-> lcd["LCD, 320 x 80"]:::dig
+  cpu -.->|"program, settings"| dsp
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: inside the DSPs, stock firmware
+
+The SHARC programs have not been read. This is the chain the user manual describes; where the dynamic EQ, the feedback filters, the delay and the limiter sit in it is not stated [inferred].
+
+```mermaid
+flowchart LR
+  in["input select"]:::dig --> eq["graphic EQ, parametric EQ, feedback filters"]:::dig --> deq["dynamic EQ"]:::dig --> dyn["compressor or expander"]:::dig --> w["stereo imager"]:::dig --> lim["peak limiter, delay"]:::dig --> o["outputs"]:::dig
+  in --> rta["61-band analyser, meters"]:::dig
+  rta -.->|"auto EQ"| eq
+  in -->|"output tap"| dg["digital out, AUX OUT"]:::dig
+  eq --> dg
+  dyn --> dg
+  w --> dg
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: modified firmware
+
+None known.
+
+### Block by block
+
+| ID | Block | How it works | Made in | Tag |
+|---|---|---|---|---|
+| BB1 | Sound source | none for the music path; a pink-noise generator for measuring | digital, DSP | documented |
+| BB2 | Graphic EQ | 31 third-octave bands | digital, DSP | documented |
+| BB3 | Parametric EQ and feedback filters | up to 10 filters a side, each a parametric band or a feedback notch | digital, DSP | documented |
+| BB4 | Dynamic EQ | up to 3 filters a side whose gain follows the level in their band | digital, DSP | documented |
+| BB5 | Dynamics | compressor or expander, and a peak limiter with zero attack | digital, DSP | documented |
+| BB6 | Stereo imager | width of the stereo signal | digital, DSP | documented |
+| BB7 | Delay | up to 300 ms a channel | digital, DSP | documented |
+| BB8 | Analyser | 61-band FFT analyser, level meters, auto EQ from the mic input | digital | documented |
+| BB9 | Bypass | relays join analogue in to out, also with the power off; module bypasses are digital | analogue; digital | documented; measured 15 Dec 2026 (power off) |
+| BB10 | Conversion | 24-bit, 44.1 to 96 kHz | converter | documented; reported (the chips) |
+
 ## Specifications
 
 | ID | Item | Value | Tag |

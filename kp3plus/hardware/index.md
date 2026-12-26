@@ -14,6 +14,73 @@
 | IO8 | SD card slot | in, out | SD | SD card | |
 | IO9 | Power | in | DC barrel (9 V) | DC power | centre positive; Supplied AC adapter |
 
+## Block diagrams
+
+```mermaid
+flowchart TB
+  k1["digital"]:::dig
+  k2["analogue"]:::ana
+  k3["converter"]:::conv
+  k4(["socket or control"]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+Solid arrows carry sound, dotted arrows control.
+
+### Physical: chips and sockets
+
+Analogue up to the A/D and after the D/A; every effect is digital. No KP3+ schematic was found: the converter, memory and analogue stages are from the block diagram in the older KP3's [KP3 service manual](https://www.manualslib.com/manual/1061558/Korg-Kp3.html), on the report that the two share a main board. Their power inputs differ (12 V on the KP3), so they are not identical.
+
+```mermaid
+flowchart LR
+  li(["LINE IN"]):::ext --> la["line amps"]:::ana --> sel["INPUT SELECT, INPUT VOLUME"]:::ana --> ad["A/D, AK5381"]:::conv --> dsp["DSP, TMS320VC5501"]:::dig --> da["D/A, AK4384"]:::conv --> lo(["LINE OUT"]):::ext
+  mic(["MIC"]):::ext --> ma["mic amp, TRIM"]:::ana --> sel
+  da --> hp["phones volume and amp"]:::ana --> ph(["PHONES"]):::ext
+  dsp <--> ram["SDRAM"]:::dig
+  ctl(["pad, knobs, buttons, MIDI, USB, SD card"]):::ext -.-> cpu["H8S/2215"]:::dig
+  cpu -.->|"host port: program, parameters"| dsp
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: inside the DSP, stock firmware
+
+The DSP program, loaded from the H8S flash, has not been read: the effects are one box. The paths around it are from the manual.
+
+```mermaid
+flowchart LR
+  in["input, MUTE"]:::dig --> fx["effect program, not read"]:::dig --> mix["output mix"]:::dig --> o["D/A"]:::conv
+  in -->|"dry, CONNECTION at DIRECT"| mix
+  in --> smp["sampler: 4 banks"]:::dig --> mix
+  mix -->|"resampling"| smp
+  pad["pad X and Y, FX DEPTH, HOLD, BPM"]:::dig -.-> fx
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: modified firmware
+
+None known.
+
+### Block by block
+
+| ID | Block | How it works | Made in | Tag |
+|---|---|---|---|---|
+| BB1 | Sound source | the inputs, and samples recorded from them or from the output | converter; digital | documented |
+| BB2 | Effects | one program at a time, played on the pad; SEND outputs the effect only, DIRECT adds the input | digital, DSP | documented; reported (the chip) |
+| BB3 | Filters, LFOs, envelopes, drive | inside the effect programs, which are unread | digital, DSP | inferred |
+| BB4 | Sampler | four banks, loop or one-shot, with resampling | digital, DSP and SDRAM | documented; inferred (where it runs) |
+| BB5 | Control | panel, pad, MIDI, USB and SD card | digital, H8S | code |
+| BB6 | Conversion | 24-bit, 48 kHz | converter | reported (KP3 service manual) |
+| BB7 | Input and output stages | op-amp input stages, analogue input and phones volumes, output mute | analogue | reported (KP3 service manual) |
+
 ## Specifications
 
 | ID | Item | Value | Tag |

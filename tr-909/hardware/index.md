@@ -32,6 +32,83 @@ page of the owner's manual (details in [sources.md](https://wiki.jamtronix.com/t
 
 Plugging a MULTI OUT removes that voice from the mix. The specification list names no headphone jack.
 
+## Block diagrams
+
+```mermaid
+flowchart TB
+  k1["digital"]:::dig
+  k2["analogue"]:::ana
+  k3["converter"]:::conv
+  k4([socket or control]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+Solid arrows carry sound, dotted arrows control.
+
+### Physical: chips and sockets
+
+A hybrid: bass, snare, toms, rim shot and clap are analogue; hi-hats, crash and ride are samples with analogue envelopes. The CPU gives both kinds a trigger and a 6-bit accent level.
+
+```mermaid
+flowchart LR
+  ctl(["panel, MIDI, SYNC IN"]):::ext -.-> cpu["CPU, uPD7811G"]:::dig
+  cpu -.->|"trigger latches"| osc & rs & pcm
+  cpu -.-> acc["accent latches, resistor DACs"]:::conv -.-> osc & rs & vca
+  osc["bass, snare, toms: oscillators, shapers, amplifiers"]:::ana --> mix
+  nz["shift-register noise"]:::dig --> osc & rs
+  rs["rim shot, clap: filtered"]:::ana --> mix
+  pcm["counters, sample ROMs"]:::dig --> dac["6-bit DACs"]:::conv --> vca["envelope amplifiers, filters"]:::ana --> mix
+  mix["level knobs, mixer"]:::ana --> out(["Master Outs"]):::ext
+  mix --> multi(["Multi Outs"]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: inside the CPU, stock firmware
+
+The CPU makes no sound.
+
+```mermaid
+flowchart LR
+  subgraph CPU["uPD7811G, ROM program"]
+    direction LR
+    clk["internal, MIDI, DIN or tape clock"]:::dig -.-> seq["sequencer, shuffle, flam"]:::dig
+    midi["MIDI receive"]:::dig -.-> seq
+    seq -.-> trg["triggers, one scan long"]:::dig
+    seq -.-> acc["accent bytes, from tables"]:::dig
+    pot["TOTAL ACCENT, CPU's ADC"]:::conv -.-> acc
+  end
+  trg -.-> v["voices"]:::ana
+  acc -.-> d["accent DACs"]:::conv
+  class CPU box
+  classDef box fill:none,stroke:#6b7280,stroke-dasharray:4 3
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: modified firmware
+
+None known. The documented ROM revisions are all Roland's.
+
+### Block by block
+
+| ID | Block | How it works | Made in | Tag |
+|---|---|---|---|---|
+| BL1 | Bass drum | swept oscillator, waveshaper, amplifier, plus a click of pulse and noise | analogue | documented (service notes p.4-6) |
+| BL2 | Snare, toms | two oscillators (snare) or three (toms) with a pitch bend, plus filtered noise | analogue | documented (service notes p.4-6) |
+| BL3 | Rim shot, clap | rim: three band-pass filters and a clipper; clap: band-passed noise with a repeated envelope | analogue | documented (service notes) |
+| BL4 | Hats, crash, ride | 6-bit PCM, then an analogue envelope; on the cymbals the envelope is rebuilt from the sample address | digital ROM; converter; analogue | documented (service notes p.5-6, p.11) |
+| BL5 | Accent | a 6-bit level per voice group, held until the next write | digital, CPU; converter | documented (service notes p.4-5); code |
+| BL6 | LFO, effects | none; the only drive is the rim shot's clipper | — | documented |
+| BL7 | Conversion | resistor-array DACs for accent, 6-bit DACs for the samples | converter | documented (service notes p.11) |
+
 ## Specifications
 
 | ID | Item | Value | Tag |

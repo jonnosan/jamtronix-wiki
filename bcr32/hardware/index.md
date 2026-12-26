@@ -18,6 +18,83 @@ Everything here is from the maker's documents: the user manual (D1) and the open
 | IO9 | GATE OUT 1–4 | out | 4 × 3.5 mm TS | gate, 5 V or 10 V | |
 | IO10 | FOOTSWITCH 1, 2 | in | 2 × 1/4" TS | footswitch | polarity not stated |
 
+## Block diagrams
+
+```mermaid
+flowchart TB
+  k1["digital"]:::dig
+  k2["analogue"]:::ana
+  k3["converter"]:::conv
+  k4(["socket or control"]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+Solid arrows carry data (MIDI, files, CV and gate levels), dotted arrows control.
+
+### Physical: chips and sockets
+
+The processor and everything that feeds it is digital; analogue levels exist only at the CV and gate outputs. From the maker's hardware documents; how the footswitches reach the processor is inferred.
+
+```mermaid
+flowchart LR
+  din(["MIDI IN"]):::ext --> cpu["GD32F405"]:::dig
+  usb(["USB-C"]):::ext <--> cpu
+  cpu --> out(["MIDI OUT A, B/THRU, SYNC OUT"]):::ext
+  panel["74HC165 chain: keys, encoders"]:::dig -.-> cpu
+  fs(["footswitches, SYNC IN"]):::ext -.-> cpu
+  cpu -.-> leds["LED drivers, SSD1306 OLED"]:::dig
+  cpu <--> flash["SPI flash, 512 KB"]:::dig
+  cpu --> dac["DAC, demultiplexer, sample-and-hold"]:::conv --> cv(["CV OUT 1-4"]):::ext
+  cpu --> gate["gate stages"]:::ana --> g(["GATE OUT 1-4"]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: inside the GD32F405, stock firmware
+
+One program holds the Zaquencer and the controller. No image has been read: these are the functions the manual describes, and the way they are joined is inferred.
+
+```mermaid
+flowchart LR
+  inp(["MIDI IN, USB"]):::ext --> thru["THRU, plain or filtered"]:::dig
+  inp --> rec["record, transpose, pattern switch"]:::dig --> seq["ZAQ sequencer: tracks, steps"]:::dig
+  clk["clock: internal, MIDI, USB or SYNC IN"]:::dig -.-> seq
+  wave["wave generator"]:::dig -.-> seq
+  panel(["keys, encoders, footswitches"]):::ext -.-> seq
+  panel -.-> ctrl["CTRL mode: 64 presets"]:::dig
+  seq --> route["output and channel routing"]:::dig
+  ctrl --> route
+  thru --> ports(["DIN A, DIN B, USB"]):::ext
+  route --> ports
+  seq --> cv(["CV, GATE"]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: modified firmware
+
+None known.
+
+### Block by block
+
+| ID | Block | How it works | Made in | Tag |
+|---|---|---|---|---|
+| K1 | Sequencer (ZAQ) | steps with pitch, velocity, length, delay, chord and two controller values, sent as MIDI and CV/gate | digital, GD32F405 | documented |
+| K2 | Controller (CTRL) | each key, encoder and footswitch sends the message assigned to it | digital, GD32F405 | documented |
+| K3 | Routing and thru | each track picks its outputs and channel; thru copies DIN or USB input, optionally filtered | digital | documented |
+| K4 | Clock | internal, MIDI, USB or analogue sync; SYNC IN's tip is a timer capture input | digital | documented |
+| K5 | CV out | one SPI DAC shared between four outputs through a demultiplexer with sample-and-hold | converter | documented |
+| K6 | Gate out | three select lines per gate set 0, 5 or 10 V | analogue | documented |
+| K7 | Panel | 128 inputs in a shift-register chain; LEDs on five I2C drivers; OLED on SPI | digital | documented |
+| K8 | Sound source | none | — | documented |
+
 ## Specifications
 
 | ID | Item | Value | Tag |

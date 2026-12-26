@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C9 | 26 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/a-station/hardware/index.md#block-diagrams) | Added block diagrams |
 | C8 | 26 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/a-station/hardware/index.md#io) | DC power input polarity |
 | C7 | 26 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/a-station/hardware/index.md#io) | Added a table of physical connections |
 | C6 | 25 Dec 2026 | [os-3.0.03.md](https://wiki.jamtronix.com/a-station/os-3.0.03/index.md) | New page: OS 3.0.03, SysEx monitor, remote panel, demo player |

@@ -10,6 +10,83 @@
 
 The maker's text does not state the MIDI connector type. No USB.
 
+## Block diagrams
+
+```mermaid
+flowchart TB
+  k1["digital"]:::dig
+  k2["analogue"]:::ana
+  k3["converter"]:::conv
+  k4(["socket or control"]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+Solid arrows carry data (MIDI here, there is no sound), dotted arrows control.
+
+### Physical: chips and sockets
+
+All digital: it moves MIDI and makes no sound. From the designer's pages and published schematic.
+
+```mermaid
+flowchart LR
+  i(["MIDI IN"]):::ext --> op["opto-isolator, 6N137"]:::dig --> cpu["CPU, ATmega328P, 20 MHz"]:::dig --> o(["MIDI OUT"]):::ext
+  ctl(["encoder, switch"]):::ext -.-> cpu
+  cpu -.-> lcd["8x2 LCD"]:::dig
+  cpu -.-> led["activity LEDs"]:::dig
+  cpu <-.-> ee["external EEPROM, optional"]:::dig
+  isp(["ISP header, optional"]):::ext -.-> cpu
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: inside the ATmega328P, stock firmware
+
+The MIDIpal firmware runs one app at a time.
+
+```mermaid
+flowchart LR
+  i["MIDI in"]:::dig --> app["running app: filter, splitter, merger, arpeggiator, sequencer, others"]:::dig --> o["MIDI out"]:::dig
+  clk["internal or MIDI clock"]:::dig -.-> app
+  ui["encoder and LCD"]:::dig -.-> app
+  set["settings in EEPROM"]:::dig -.-> app
+  sx["SysEx: settings, app select"]:::dig -.-> set
+  boot["boot loader: update over MIDI IN"]:::dig -.-> app
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: modified firmware
+
+MidiSizer publishes its own firmwares (MidiArp, MidiSeq, MidiDisp and others), one installed at a time, and there are forks of the MIDIpal source. The physical diagram stays the same. MidiSizer's apps are closed and were not read.
+
+```mermaid
+flowchart LR
+  i["MIDI in"]:::dig --> fw["one MidiSizer app or MIDIpal fork"]:::dig --> o["MIDI out"]:::dig
+  ui["encoder, switch, LCD"]:::dig -.-> fw
+  boot["MidiSizer or MIDIpal boot loader"]:::dig -.-> fw
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Block by block
+
+| ID | Block | How it works | Made in | Tag |
+|---|---|---|---|---|
+| BB1 | Sound source | none: it has no audio | none | documented |
+| BB2 | MIDI path | every message goes through the CPU, which the app may filter, change, delay or add to | digital, CPU | documented |
+| BB3 | Clock | the app's own tempo or incoming MIDI clock | digital, CPU | documented |
+| BB4 | Storage | settings in the CPU's EEPROM; an external one is optional | digital | documented |
+| BB5 | Firmware loading | a boot loader takes SysEx on MIDI IN with the encoder held at power-on | digital, CPU | documented |
+
 ## Specifications
 
 | ID | Item | Value | Tag |

@@ -40,6 +40,82 @@ No schematic or service manual was used; everything here is read from the firmwa
 The patch bay has 48 points; the rows above name 46, those the manual's chapter 7 names. It also speaks of
 three jacks in the AMP section and of an `Amp` input there, without listing them all.
 
+## Block diagrams
+
+```mermaid
+flowchart TB
+  k1["digital"]:::dig
+  k2["analogue"]:::ana
+  k3["converter"]:::conv
+  k4(["socket or control"]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+Solid arrows carry sound, dotted arrows control.
+
+### Physical: chips and sockets
+
+An analogue synth voice with a patch bay; the microcontroller runs the pads, sequencer, MIDI and USB. There is no schematic: the analogue blocks come from the manual, the digital ones from the firmware.
+
+```mermaid
+flowchart LR
+  midi(["MIDI, USB, clock"]):::ext -.-> cpu["MCU, STM32F103 class"]:::dig
+  pads(["pads, knobs"]):::ext -.-> cpu
+  sf["serial flash"]:::dig -.-> cpu
+  cpu -.-> dac["CV DAC, on SPI1"]:::conv
+  dac -.->|"pitch, gate"| vco
+  vco["VCO 1, VCO 2, noise"]:::ana --> mix["Osc Mixer"]:::ana
+  ext(["EXT IN: Ext"]):::ext --> mix
+  mix --> flt["Steiner-Parker filter"]:::ana --> vca["VCA, Master Volume"]:::ana --> out(["Master out, headphones"]):::ext
+  flt -->|"Brute Factor feedback"| flt
+  mod["envelopes, LFOs, patch bay"]:::ana -.-> vco & flt & vca
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+That SPI1 drives a CV DAC is inferred; gate may be a plain output pin. The envelopes and LFOs are drawn as analogue control blocks, but where they are made has not been traced. EXT IN's `Master` jack goes straight to the outputs.
+
+### Logical: inside the MCU, stock firmware
+
+The microcontroller makes no sound.
+
+```mermaid
+flowchart LR
+  in(["pads, MIDI, USB, clock"]):::ext -.-> seq["sequencer, arpeggiator"]:::dig
+  seq -.-> cv["pitch, gate, velocity, pressure"]:::dig
+  cv -.-> o(["to the voice and patch bay"]):::ext
+  seq -.-> mo(["MIDI, USB, Sync, Run"]):::ext
+  set["settings, pad and pitch calibration"]:::dig -.-> cv
+  tab["envelope and LFO tables, use not traced"]:::dig
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: modified firmware
+
+None known.
+
+### Block by block
+
+| ID | Block | How it works | Made in | Tag |
+|---|---|---|---|---|
+| K1 | VCO 1 | saw with Ultrasaw, square with PWM, triangle with the Metalizer wavefolder | analogue | documented |
+| K2 | VCO 2 | second oscillator, can serve as a sub-oscillator | analogue | documented |
+| K3 | Mixer | VCO 1's three waves, noise, external input and VCO 2 | analogue | documented |
+| K4 | Filter | Steiner-Parker, with the Brute Factor feedback path around it | analogue | documented |
+| K5 | Envelopes | one AD and one ADSR, normalled to the voice and on the patch bay | not traced | documented (the blocks) |
+| K6 | LFOs | two, six waveforms including random | not traced; the firmware holds LFO tables | documented (the blocks); code (the tables) |
+| K7 | VCA | the voice's amplifier, plus a second free VCA on the patch bay | analogue | documented |
+| K8 | Effects | none; Brute Factor is the only drive | — | documented |
+| K9 | CV and gate | from the sequencer and pads | digital, converter | code (SPI1); inferred (the DAC) |
+
 ## Specifications
 
 | ID | Item | Value | Tag |

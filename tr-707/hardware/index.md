@@ -34,6 +34,84 @@ Addresses are for MAME's dump (see [README.md](https://wiki.jamtronix.com/tr-707
 
 Mini jacks: the three small sockets are drawn smaller than the others, and the service notes list a mini jack; the size in mm is not stated.
 
+## Block diagrams
+
+```mermaid
+flowchart TB
+  k1["digital"]:::dig
+  k2["analogue"]:::ana
+  k3["converter"]:::conv
+  k4([socket or control]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+Solid arrows carry sound, dotted arrows control.
+
+### Physical: chips and sockets
+
+Every sound is a sample played from ROM. The counters and ROMs are digital; the envelopes, sample-and-holds and mixing after the converters are analogue.
+
+```mermaid
+flowchart LR
+  ctl(["panel, MIDI, SYNC"]):::ext -.-> cpu["CPU, HD6303X"]:::dig
+  cpu -.->|"triggers, voice select"| cnt["address counters, gate array"]:::dig
+  cnt -.-> rom1["drum sample ROMs, 2"]:::dig
+  rom1 --> dac1["8-bit DAC, 8 voices in turn"]:::conv --> sh["sample-and-holds, filters"]:::ana
+  cpu -.->|"accent level"| env["envelope generators"]:::ana -.-> dac1
+  env -.-> vca
+  cym["crash, ride: own ROM, counter"]:::dig --> dac2["2 DACs"]:::conv --> vca["envelope amplifiers"]:::ana
+  cpu -.->|"triggers"| cym
+  sh --> mix["level faders, mixer"]:::ana
+  vca --> mix
+  mix --> out(["Master, Multi Outs, Phones"]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: inside the CPU, stock firmware
+
+The CPU makes no sound: it decides what starts, when, and how hard. The gate array only counts sample addresses.
+
+```mermaid
+flowchart LR
+  subgraph CPU["HD6303X, ROM program"]
+    direction LR
+    clk["tempo clock or MIDI clock"]:::dig -.-> seq["sequencer, shuffle, flam"]:::dig
+    midi["MIDI receive"]:::dig -.-> trg
+    seq -.-> trg["trigger word, on a 2.8 ms grid"]:::dig
+    seq -.-> acc["6-bit accent level"]:::dig
+    knob["accent knob, timed"]:::dig -.-> acc
+  end
+  trg -.-> cnt["sample counters"]:::dig
+  acc -.-> ad["accent DAC"]:::conv
+  class CPU box
+  classDef box fill:none,stroke:#6b7280,stroke-dasharray:4 3
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: modified firmware
+
+None known.
+
+### Block by block
+
+| ID | Block | How it works | Made in | Tag |
+|---|---|---|---|---|
+| BL1 | Sound source | PCM in ROM: 8-bit drums on eight channels sharing one DAC; 6-bit crash and ride with their own | digital, ROM and gate array | documented (service notes p.5-8); 6-bit reported |
+| BL2 | Amplitude envelope | analogue: on the drum channels it drives the shared DAC's reference; on the cymbals an amplifier after the DAC | analogue | documented (service notes p.6-8) |
+| BL3 | Filter | fixed filtering after the sample-and-holds; no control of it | analogue | inferred (not traced part by part) |
+| BL4 | Accent and velocity | one 6-bit level for all voices | digital, CPU; converter | code; documented |
+| BL5 | Pitch envelope, LFO, drive, effects | none | — | documented |
+| BL6 | Conversion | one 8-bit µPC624C for the drums, two more DACs for the cymbals | converter | documented (service notes p.5-8) |
+
 ## Specifications
 
 | ID | Item | Value | Tag |

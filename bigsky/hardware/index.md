@@ -16,6 +16,68 @@ maker's specifications.
 | IO7 | MIDI OUT | out | 5-pin DIN | MIDI | |
 | IO8 | 9VDC | in | DC barrel (9 V) | DC power | Centre negative, at least 300 mA |
 
+## Block diagrams
+
+```mermaid
+flowchart TB
+  k1["digital"]:::dig
+  k2["analogue"]:::ana
+  k3["converter"]:::conv
+  k4(["socket or control"]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+Solid arrows carry sound, dotted arrows control.
+
+### Physical: chips and sockets
+
+The dry signal stays analogue; the reverb is made in one SHARC between the converters. No unit has been opened, so only the parts the maker names are shown: the order of the analogue stages is inferred.
+
+```mermaid
+flowchart LR
+  i(["LEFT IN, RIGHT IN"]):::ext --> pre["input buffers"]:::ana --> ad["A/D, 24-bit 96 kHz"]:::conv --> dsp["SHARC DSP"]:::dig --> da["D/A, 24-bit 96 kHz"]:::conv --> sum["mix, boost, output"]:::ana --> o(["LEFT OUT, RIGHT OUT"]):::ext
+  pre -->|"dry"| sum
+  ctl(["knobs, footswitches, EXP, MIDI"]):::ext -.-> dsp
+  ctl -.->|"bypass"| rel["true-bypass relays"]:::ana
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: inside the SHARC, stock firmware
+
+The program has not been read, so the reverb is one box. The controls around it are the manual's; where each acts is inferred.
+
+```mermaid
+flowchart LR
+  in["input"]:::dig --> pd["pre-delay, up to 1.5 s"]:::dig --> rv["one of 12 reverb machines, program not read"]:::dig --> t["tone and level controls"]:::dig --> o["wet, to the D/A"]:::conv
+  m["MOD, expression, MIDI"]:::dig -.-> rv
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: modified firmware
+
+None known.
+
+### Block by block
+
+| ID | Block | How it works | Made in | Tag |
+|---|---|---|---|---|
+| BB1 | Sound source | none: it processes its inputs | — | documented |
+| BB2 | Dry path | never converted; relay true bypass or analogue buffered bypass, with trails only in buffered | analogue | documented |
+| BB3 | Reverb | 12 machines with pre-delay, decay and modulation | digital, SHARC | documented (the controls); inferred (the chip that runs each) |
+| BB4 | Filters | tone controls; a CAB FILTER switch gives a speaker-like response, made in a part not stated | not known | documented |
+| BB5 | Envelopes, LFO, drive | not described as separate blocks; each machine's program is unread | digital | inferred |
+| BB6 | Mix and boost | dry and wet summed, with up to 3 dB of analogue boost or cut; a KILL setting mutes the dry signal | analogue | documented (the boost and the dry path); inferred (the summing) |
+| BB7 | Conversion | 24-bit, 96 kHz | converter | documented |
+
 ## Specifications
 
 | ID | Item | Value | Tag |

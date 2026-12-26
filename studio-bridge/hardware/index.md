@@ -18,6 +18,74 @@ known comes from the manual, the USB descriptors and the firmware image (disasse
 | IO9 | SD card | — | SD card slot | recording storage (SD/SDHC/SDXC) |  |
 | IO10 | AC IN | in | 3-pin mains inlet | mains, 100–240 V | inlet type not stated |
 
+## Block diagrams
+
+```mermaid
+flowchart TB
+  k1["digital"]:::dig
+  k2["analogue"]:::ana
+  k3["converter"]:::conv
+  k4(["socket or control"]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+Solid arrows carry sound, dotted arrows control.
+
+### Physical: chips and sockets
+
+Analogue up to the A/D and after the D/A; everything between is digital. The paths are from the block diagram in the owner's manual (§17-3); the one box for the processor follows the firmware, and no board has been seen.
+
+```mermaid
+flowchart LR
+  i(["ANALOG INPUTS 1-24"]):::ext --> pre["input buffers"]:::ana --> ad["A/D, TI"]:::conv --> cpu["Blackfin"]:::dig --> da["D/A"]:::conv --> out["output drivers"]:::ana --> o(["ANALOG OUTPUTS 1-24"]):::ext
+  cpu <--> usb(["USB: audio 24 x 24, MIDI"]):::ext
+  cpu <--> sd(["SD card"]):::ext
+  cpu --> mda["monitor and click D/A"]:::conv --> ph(["PHONES, CLICK OUT"]):::ext
+  ctl(["keys, dial, footswitch"]):::ext -.-> cpu
+  cpu <-.-> midi(["MIDI IN, OUT"]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: inside the Blackfin, stock firmware
+
+Per channel, as the manual's block diagram has it. That one chip does all of it is inferred.
+
+```mermaid
+flowchart LR
+  ad["from A/D"]:::conv --> ph["phase, gain boost"]:::dig --> sel["input and monitor selection"]:::dig --> pad["output pad"]:::dig --> da["D/A"]:::conv
+  usb["USB playback"]:::dig --> sel
+  ph --> rec["24-track SD recorder"]:::dig --> sel
+  ph --> usbr["USB record"]:::dig
+  sel --> mon["monitor mix"]:::dig --> hp["phones D/A"]:::conv
+  clk["metronome click"]:::dig --> mon
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: modified firmware
+
+None known.
+
+### Block by block
+
+| ID | Block | How it works | Made in | Tag |
+|---|---|---|---|---|
+| BB1 | Sound source | a metronome click; otherwise it records and plays back | digital | documented |
+| BB2 | Input processing | phase invert and up to +12 dB of digital gain boost on each analogue input | digital | documented |
+| BB3 | Recorder | 24 tracks of mono WAV on SD | digital | documented |
+| BB4 | Monitoring | all inputs, record-selected or solo tracks, mono or stereo pairs, to the phones | digital | documented |
+| BB5 | Output pad | down to -24 dB on each output | digital | documented |
+| BB6 | Faders, EQ, dynamics, effects | none: it has no channel mixer | — | code; documented |
+| BB7 | Conversion | 24-bit at 44.1 or 48 kHz; the A/D maker is Texas Instruments, the D/A is not identified | converter | documented; code |
+
 ## Specifications
 
 | ID | Item | Value | Tag |

@@ -38,6 +38,150 @@ beats service manual was found.
 
 The volca fm has its own page, [volca-fm.md](https://wiki.jamtronix.com/volca/volca-fm/index.md). All three also run on six AA cells.
 
+## Block diagrams
+
+```mermaid
+flowchart TB
+  k1["digital"]:::dig
+  k2["analogue"]:::ana
+  k3["converter"]:::conv
+  k4(["socket or control"]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+Solid arrows carry sound, dotted arrows control.
+
+The three models are drawn one after another. Only the bass and beats firmware has been read; no beats or fm schematic was found.
+
+### Physical: chips and sockets (volca bass)
+
+An analogue voice; the microcontroller sequences it. Exactly how the microcontroller's pitch and gate reach the voice is not traced here.
+
+```mermaid
+flowchart LR
+  midi(["MIDI IN"]):::ext -.-> cpu["MCU, XV09211"]:::dig
+  sync(["SYNC IN"]):::ext -.-> cmp["comparator"]:::ana -.-> cpu
+  tc["touch controller"]:::dig -.-> cpu
+  cpu -.-> so(["SYNC OUT"]):::ext
+  cpu -.->|"pitch, gate"| vco["3 VCOs"]:::ana
+  vco --> vcf["VCF"]:::ana --> vca["VCA"]:::ana --> amp["output amps, VOLUME"]:::ana --> out(["headphones, speaker"]):::ext
+  mod["EG, LFO"]:::ana -.-> vco & vcf & vca
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+The EG and LFO are drawn as analogue control blocks: inferred.
+
+### Physical: chips and sockets (volca beats)
+
+Kick, snare, toms and hats are analogue circuits; clap, claves, agogo and crash are samples played digitally.
+
+```mermaid
+flowchart LR
+  midi(["MIDI IN"]):::ext -.-> cpu["MCU, marking not read"]:::dig
+  panel(["keys, knobs, SYNC IN"]):::ext -.-> cpu
+  fl["flash: samples"]:::dig -.-> cpu
+  cpu -.->|"triggers"| av["kick, snare, toms, hats"]:::ana
+  cpu -->|"4 PCM parts"| da["D/A, not identified"]:::conv
+  av --> mix["mix, output amps"]:::ana --> out(["headphones, speaker"]):::ext
+  da --> mix
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+That the sample data is in the second flash bank is reported; that the microcontroller plays it through a converter is inferred.
+
+### Physical: chips and sockets (volca fm)
+
+Digital up to the converter. From a published J-Link session and the manual.
+
+```mermaid
+flowchart LR
+  midi(["MIDI IN, keys, SYNC IN"]):::ext -.-> cpu["MB9BF164L, Cortex-M4F"]:::dig
+  cpu --> da["D/A, not identified"]:::conv --> amp["output amps"]:::ana --> out(["headphones, speaker"]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: inside the volca bass MCU, stock firmware
+
+The microcontroller makes no sound.
+
+```mermaid
+flowchart LR
+  in(["touch keys, MIDI, SYNC"]):::ext -.-> seq["3-part step sequencer: notes, slide"]:::dig
+  mem["8 pattern memories"]:::dig -.- seq
+  seq -.-> v(["pitch, gate to the voice"]):::ext
+  seq -.-> so(["SYNC OUT, unpopulated MIDI OUT"]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: inside the volca beats MCU, stock firmware
+
+```mermaid
+flowchart LR
+  in(["keys, MIDI, SYNC"]):::ext -.-> seq["10-part step sequencer, stutter"]:::dig
+  seq -.-> trig(["triggers to analogue parts"]):::ext
+  seq -.-> pcm["4 PCM players: speed, motion"]:::dig --> da(["to the D/A"]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: inside the volca fm CPU, stock firmware
+
+```mermaid
+flowchart LR
+  in(["MIDI, keys, SYNC"]):::ext -.-> x["program not read: 3 voices of 6-operator FM, sequencer, arpeggiator, chorus"]:::dig --> da(["to the D/A"]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: modified firmware
+
+Published by others, none read or tried here (all reported).
+
+```mermaid
+flowchart LR
+  b["bass: REWORKD, C patches to 1.02"]:::dig -.-> bm(["bass MCU"]):::ext
+  v["bass: step velocity on MIDI OUT, legato fix"]:::dig -.-> bm
+  r["beats: BEATROOTS, PCM parts become synth voices"]:::dig --> tm(["beats D/A"]):::ext
+  u["fm: 1.08 and 1.09: velocity, chorus and program CCs"]:::dig --> fm(["fm D/A"]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+Sources: [REWORKD](https://github.com/labestiaroot/vbassreworkd), [mpasserini/volca-bass-custom-firmware](https://github.com/mpasserini/volca-bass-custom-firmware), [pauloricca/beatroots](https://github.com/pauloricca/beatroots), [unofficial fm 1.08/1.09](https://altstrument.org/firmware/korg-volca-fm/pajen-volca-fm).
+
+### Block by block
+
+| ID | Block | How it works | Made in | Tag |
+|---|---|---|---|---|
+| K1 | volca bass oscillators | three VCOs, sawtooth or square | analogue | documented |
+| K2 | volca bass filter, amplifier | 12 dB per octave low-pass VCF, then a VCA | analogue | documented |
+| K3 | volca bass EG and LFO | one of each | not traced | documented (the blocks); inferred (analogue) |
+| K4 | volca beats analogue parts | kick, snare, two toms, two hats | analogue | documented |
+| K5 | volca beats PCM parts | clap, claves, agogo, crash, with variable playback speed | digital, MCU; converter | documented; inferred (the path) |
+| K6 | volca fm voice | three voices of six-operator FM with envelopes and an LFO | digital, CPU | documented (the engine); reported (the CPU) |
+| K7 | Effects, drive | bass and beats: none but the beats' stutter, which is retriggering. fm: chorus | digital (stutter); chorus not traced | documented |
+
 ## Specifications
 
 | ID | Item | Value | Tag |

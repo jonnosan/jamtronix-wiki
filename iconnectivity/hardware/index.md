@@ -30,6 +30,74 @@ internal photo was found.
 | IO14 | Network | in / out | Ethernet | network MIDI, 4 sessions | no audio |
 | IO15 | Power supply | in | DC (plug type not stated) | power, 12 V 3 A, centre positive |  |
 
+## Block diagrams
+
+```mermaid
+flowchart TB
+  k1["digital"]:::dig
+  k2["analogue"]:::ana
+  k3["converter"]:::conv
+  k4(["socket or control"]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+Solid arrows carry data (MIDI, files, CV and gate levels), dotted arrows control.
+
+### Physical: chips and sockets
+
+Everything between the sockets is digital. No processor or other chip has been identified, so the inside is one box; the diagram shows both units.
+
+```mermaid
+flowchart LR
+  din(["DIN MIDI in 1-4"]):::ext --> soc["processor and port circuits, not identified"]:::dig --> dout(["DIN MIDI out 1-4"]):::ext
+  dev(["USB device jacks: 2 or 3"]):::ext <--> soc
+  host(["USB host jack"]):::ext <--> soc
+  eth(["Ethernet"]):::ext <--> soc
+  btn(["power button"]):::ext -.-> soc
+  soc -.-> led(["LEDs"]):::ext
+  soc <--> nv["non-volatile memory: one setup"]:::dig
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: inside the processor, stock firmware
+
+The router as the manuals and the command reference describe it. The order of filter, remap and route is inferred.
+
+```mermaid
+flowchart LR
+  inp(["input ports: DIN, USB, host, network"]):::ext --> fi["input filter"]:::dig --> ri["input remap"]:::dig
+  ri --> rt["route and merge"]:::dig --> fo["output filter"]:::dig --> ro["output remap"]:::dig --> outp(["output ports"]):::ext
+  cfg["SysEx configuration commands"]:::dig -.-> fi & ri & rt & fo & ro
+  inp --> cfg
+  nv["stored setup"]:::dig -.-> cfg
+  au(["4+ only: USB audio, computer and iOS"]):::ext <--> pt["audio passThru"]:::dig
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: modified firmware
+
+None known.
+
+### Block by block
+
+| ID | Block | How it works | Made in | Tag |
+|---|---|---|---|---|
+| K1 | Routing | each input port has a bitmap of output ports; merge and fan-out | digital, chip not identified | documented |
+| K2 | Filters and remaps | per port, in or out: message types, controllers, channels | digital | documented |
+| K3 | Clock | passed like any message; neither unit is documented to make it | digital | documented |
+| K4 | Audio passThru | iConnectMIDI4+ only: digital audio between a computer and an iOS device | digital | documented |
+| K5 | Stored setup | one, loaded at power-up | digital | documented |
+| K6 | Sound source, sequencer | none | — | documented |
+
 ## Specifications
 
 | ID | Item | mio4 | iConnectMIDI4+ | Tag |

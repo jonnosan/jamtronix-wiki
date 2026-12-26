@@ -17,6 +17,83 @@ All chip facts here are other people's; we have not opened a unit or read an ima
 | IO9 | SD card | in, out | SD / SDHC slot | memory card | SDHC up to 32 GB |
 | IO10 | DC 9V | in | DC barrel (9 V) | power | centre positive; supplied adaptor |
 
+## Block diagrams
+
+```mermaid
+flowchart TB
+  k1["digital"]:::dig
+  k2["analogue"]:::ana
+  k3["converter"]:::conv
+  k4(["socket or control"]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+Solid arrows carry sound, dotted arrows control.
+
+### Physical: chips and sockets
+
+Analogue only at the sockets and converters; synthesis and effects are digital. We have opened no unit: the two processors are reported by others, and the converters and every link between chips are **inferred**.
+
+```mermaid
+flowchart LR
+  ain(["Audio In"]):::ext --> ad["A/D, part not known"]:::conv --> dsp["Blackfin ADSP-BF523"]:::dig
+  dsp --> da["D/A, part not known"]:::conv --> amp["output stages"]:::ana --> out(["Line out, headphones"]):::ext
+  dsp <--> mem["DSP memory"]:::dig
+  io(["pads, knobs, MIDI, USB, sync"]):::ext -.-> cpu["TI AM1802, ARM926"]:::dig
+  sd(["SD card"]):::ext -.- cpu
+  cpu -.-> dsp
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: inside the sound engine, stock firmware
+
+As Korg's manuals describe one part. That the Blackfin runs it, and the ARM chip the sequencer, is inferred; the stock program has not been read by us.
+
+```mermaid
+flowchart LR
+  osc["oscillator or sample, or Audio In"]:::dig --> f["filter: LPF, HPF, BPF"]:::dig --> a["amp, level, pan"]:::dig --> ifx["insert effect"]:::dig --> mix["mix of 16 parts"]:::dig
+  ifx -->|"MFX Send on"| mfx["master effect"]:::dig --> o["output"]:::dig
+  mix --> o
+  seq["sequencer, motion, groove"]:::dig -.-> osc
+  mod["mod: EG or LFO"]:::dig -.-> osc & f & a & ifx
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+Whether a part sent to the master effect also stays in the dry mix is not drawn from a source.
+
+### Logical: modified firmware
+
+Three are published ([boot-and-firmware.md](https://wiki.jamtronix.com/electribe-2/boot-and-firmware/index.md#alternative-firmware-and-tools)); we have read none of them. [Hacktribe](https://github.com/bangcorrupt/hacktribe) patches the sampler's firmware and adds to sampling, oscillators and effects in the same chain (reported). [BLECH](https://github.com/KuhlerBuhler/kuhlers-gelumpe) adds a plugin system (reported). [Freetribe](https://github.com/bangcorrupt/freetribe) replaces the firmware, so its sound path is whatever its application builds:
+
+```mermaid
+flowchart LR
+  app["Freetribe application"]:::dig -.-> dsp["DSP module loaded on the Blackfin"]:::dig --> o["output"]:::dig
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Block by block
+
+| ID | Block | How it works | Made in | Tag |
+|---|---|---|---|---|
+| BD1 | Sound source | built-in waveforms and samples by OSC type; Audio In can be a part's source; the sampler adds user samples | digital | documented |
+| BD2 | Filter | low, high and band pass types with resonance and envelope amount | digital | documented |
+| BD3 | Envelope and LFO | amp EG; a mod type routes an envelope or LFO to pitch, oscillator edit, filter, level, pan or insert effect | digital | documented |
+| BD4 | Effects | one insert effect per part, one master effect per pattern | digital | documented |
+| BD5 | Which chip | the Blackfin makes the sound | digital, ADSP-BF523 | inferred |
+| BD6 | Conversion | parts not identified | converter | inferred |
+
 ## Specifications
 
 | ID | Item | Value | Tag |

@@ -31,7 +31,7 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#io">I/O</a></li><li><a href="#specifications">Specifications</a></li><li><a href="#chips">Chips</a></li><li><a href="#memory-map">Memory map</a></li><ul><li><a href="#ports">Ports</a></li><li><a href="#status-lines-on-port-a">Status lines on port A</a></li><li><a href="#external-sram-the-two-µpd444c-2048-nibbles">External SRAM (the two µPD444C, 2,048 nibbles)</a></li><li><a href="#cpu-internal-ram-96--4">CPU internal RAM (96 × 4)</a></li><li><a href="#interrupt-the-whole-panel--sync--trigger-service">Interrupt (the whole panel / sync / trigger service)</a></li><li><a href="#instrument-triggering">Instrument triggering</a></li></ul><li><a href="#sources">Sources</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">TR-606 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/roland/">Roland</a> › <a href="/tr-606/">TR-606</a> › Hardware · last changed 26 Dec 2026 (03c12c6) · <a id="report" data-title="TR-606 Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tr-606/hardware.md">GitHub</a> · <a href="/tr-606/hardware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Roland TR-606: Hardware. jamtronix wiki, https://wiki.jamtronix.com/tr-606/hardware/ (last changed 26 Dec 2026, 03c12c6). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/tr-606/" >Overview</a><a href="/tr-606/midi-documented/" >Documented MIDI</a><a href="/tr-606/midi-undocumented/" >Undocumented MIDI</a><a href="/tr-606/hardware/" class="on">Hardware</a><a href="/tr-606/boot-and-firmware/" >Boot and firmware</a><a href="/tr-606/file-formats/" >File formats</a><a href="/tr-606/menu-map/" >Menu map</a><a href="/tr-606/sources/" >Sources</a><a href="/tr-606/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="roland-tr-606-hardware">Roland TR-606: hardware</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#io">I/O</a></li><li><a href="#block-diagrams">Block diagrams</a></li><ul><li><a href="#physical-chips-and-sockets">Physical: chips and sockets</a></li><li><a href="#logical-inside-the-cpu-stock-firmware">Logical: inside the CPU, stock firmware</a></li><li><a href="#logical-modified-firmware">Logical: modified firmware</a></li><li><a href="#block-by-block">Block by block</a></li></ul><li><a href="#specifications">Specifications</a></li><li><a href="#chips">Chips</a></li><li><a href="#memory-map">Memory map</a></li><ul><li><a href="#ports">Ports</a></li><li><a href="#status-lines-on-port-a">Status lines on port A</a></li><li><a href="#external-sram-the-two-µpd444c-2048-nibbles">External SRAM (the two µPD444C, 2,048 nibbles)</a></li><li><a href="#cpu-internal-ram-96--4">CPU internal RAM (96 × 4)</a></li><li><a href="#interrupt-the-whole-panel--sync--trigger-service">Interrupt (the whole panel / sync / trigger service)</a></li><li><a href="#instrument-triggering">Instrument triggering</a></li></ul><li><a href="#sources">Sources</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">TR-606 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/roland/">Roland</a> › <a href="/tr-606/">TR-606</a> › Hardware · last changed 26 Dec 2026 (19a6c95) · <a id="report" data-title="TR-606 Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tr-606/hardware.md">GitHub</a> · <a href="/tr-606/hardware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Roland TR-606: Hardware. jamtronix wiki, https://wiki.jamtronix.com/tr-606/hardware/ (last changed 26 Dec 2026, 19a6c95). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/tr-606/" >Overview</a><a href="/tr-606/midi-documented/" >Documented MIDI</a><a href="/tr-606/midi-undocumented/" >Undocumented MIDI</a><a href="/tr-606/hardware/" class="on">Hardware</a><a href="/tr-606/boot-and-firmware/" >Boot and firmware</a><a href="/tr-606/file-formats/" >File formats</a><a href="/tr-606/menu-map/" >Menu map</a><a href="/tr-606/sources/" >Sources</a><a href="/tr-606/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="roland-tr-606-hardware">Roland TR-606: hardware</h1>
 <p>The CPU identity, clock and SRAMs are <strong>documented</strong> by the <a href="https://archive.org/details/synthmanual-roland-tr-606-service-notes">TR-606 Service Notes</a> and <strong>reported</strong> by
 <a href="https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr606.cpp">MAME's TR-606 driver</a>; the instrument count and capacity are <strong>documented</strong> in the owner's manual; the
 port map and the bit uses are <strong>documented</strong> by the service notes' µPD650C functional description and main-board
@@ -104,6 +104,114 @@ schematic, and match how the ROM drives each port. See <a href="/tr-606/sources/
 <td>DC barrel (9 V)</td>
 <td>power</td>
 <td>polarity not stated; 4 batteries otherwise</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="block-diagrams">Block diagrams</h2>
+<pre class="mermaid">flowchart TB
+  k1[&quot;digital&quot;]:::dig
+  k2[&quot;analogue&quot;]:::ana
+  k3[&quot;converter&quot;]:::conv
+  k4([socket or control]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<p>Solid arrows carry sound, dotted arrows control.</p>
+<h3 id="physical-chips-and-sockets">Physical: chips and sockets</h3>
+<p>The CPU and its two RAMs are digital; every sound is made by analogue circuits, fired by the CPU. The voice circuits are drawn from the labels of the service notes' block diagram, not traced part by part.</p>
+<pre class="mermaid">flowchart LR
+  panel([&quot;switches, step keys&quot;]):::ext -.-&gt; cpu
+  sync([&quot;SYNC, footswitch&quot;]):::ext -.-&gt; cpu
+  cpu[&quot;CPU, uPD650C&quot;]:::dig
+  ram[&quot;pattern RAM, 2 x uPD444C&quot;]:::dig -.-&gt; cpu
+  cpu -.-&gt;|&quot;instrument bits, common trigger&quot;| drm &amp; met
+  cpu -.-&gt; to([&quot;Trigger outs&quot;]):::ext
+  drm[&quot;bass drum, snare, toms: resonant circuits&quot;]:::ana --&gt; mix[&quot;level knobs, mixer&quot;]:::ana
+  noise[&quot;white noise&quot;]:::ana --&gt; drm
+  osc[&quot;square oscillators, Schmitt triggers&quot;]:::ana --&gt; met[&quot;cymbal and hats: filters, amplifiers&quot;]:::ana --&gt; mix
+  mix --&gt; out([&quot;Output&quot;]):::ext
+  mix --&gt; amp[&quot;headphone amplifier&quot;]:::ana --&gt; hp([&quot;Headphone&quot;]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<h3 id="logical-inside-the-cpu-stock-firmware">Logical: inside the CPU, stock firmware</h3>
+<p>The CPU makes no sound: it chooses which voices the common trigger fires.</p>
+<pre class="mermaid">flowchart LR
+  subgraph CPU[&quot;uPD650C, mask ROM program&quot;]
+    direction LR
+    clk[&quot;tempo clock, from oscillator or SYNC&quot;]:::dig -.-&gt; seq[&quot;step counter, patterns, tracks&quot;]:::dig
+    key[&quot;panel scan&quot;]:::dig -.-&gt; seq
+    seq -.-&gt; bits[&quot;instrument and accent bits&quot;]:::dig
+    seq -.-&gt; trg[&quot;common trigger, in the interrupt&quot;]:::dig
+  end
+  bits -.-&gt; v[&quot;voice circuits&quot;]:::ana
+  trg -.-&gt; v
+  class CPU box
+  classDef box fill:none,stroke:#6b7280,stroke-dasharray:4 3
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<h3 id="logical-modified-firmware">Logical: modified firmware</h3>
+<p>None known. The program is in mask ROM.</p>
+<h3 id="block-by-block">Block by block</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Block</th>
+<th>How it works</th>
+<th>Made in</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="BL1" href="#BL1">BL1</a></td>
+<td>Bass drum, snare, toms</td>
+<td>resonant circuits struck by the trigger; noise added where the voice needs it</td>
+<td>analogue</td>
+<td><span class="t t-inferred">inferred</span> (from the service notes' block diagram labels)</td>
+</tr>
+<tr>
+<td><a class="rid" id="BL2" href="#BL2">BL2</a></td>
+<td>Cymbal and hats</td>
+<td>a mix of square waves from Schmitt-trigger oscillators, filtered, then shaped by a gate or amplifier</td>
+<td>analogue</td>
+<td><span class="t t-documented">documented</span> (service notes block diagram); the exact order of stages <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="BL3" href="#BL3">BL3</a></td>
+<td>Accent</td>
+<td>one accent for the whole step, set by the ACCENT knob</td>
+<td>analogue, gated by the CPU</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="BL4" href="#BL4">BL4</a></td>
+<td>Sequencer and triggering</td>
+<td>the CPU puts the instrument bits on its ports and pulses one common trigger</td>
+<td>digital, CPU</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="BL5" href="#BL5">BL5</a></td>
+<td>LFO, effects, drive</td>
+<td>none</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="BL6" href="#BL6">BL6</a></td>
+<td>Conversion</td>
+<td>none: no samples and no converter</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span></td>
 </tr>
 </tbody>
 </table></div>
@@ -492,7 +600,7 @@ sync switch. No 606 unit was examined. See <a href="/tr-606/sources/">Sources</a
 </tr>
 </tbody>
 </table></div><div data-pagefind-ignore><h2 id="pages">TR-606 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/tr-606/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>23 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/tr-606/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/tr-606/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>26 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/tr-606/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/tr-606/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/tr-606/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/tr-606/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>23 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/tr-606/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>26 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 26 Dec 2026 from f40fe60</footer>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 26 Dec 2026 from 19a6c95</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
@@ -516,4 +624,4 @@ r.classList.toggle('hide',!ok);n+=ok;});document.getElementById('devcount').text
 const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
 const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
 u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
-</script></body></html>
+</script><script type="module">import m from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";m.initialize({startOnLoad:true,securityLevel:"strict",deterministicIds:true,theme:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"default"});</script></body></html>

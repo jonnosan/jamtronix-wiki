@@ -31,7 +31,7 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#io">I/O</a></li><li><a href="#specifications">Specifications</a></li><li><a href="#chips">Chips</a></li><li><a href="#memory-map">Memory map</a></li><li><a href="#sources">Sources</a></li><li><a href="#pages">MidiGAL pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/midisizer/">MidiSizer</a> › <a href="/midigal/">MidiGAL</a> › Hardware · last changed 26 Dec 2026 (03c12c6) · <a id="report" data-title="MidiGAL Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/midigal/hardware.md">GitHub</a> · <a href="/midigal/hardware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="MidiSizer MidiGAL: Hardware. jamtronix wiki, https://wiki.jamtronix.com/midigal/hardware/ (last changed 26 Dec 2026, 03c12c6). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/midigal/" >Overview</a><a href="/midigal/midi-documented/" >Documented MIDI</a><a href="/midigal/midi-undocumented/" >Undocumented MIDI</a><a href="/midigal/hardware/" class="on">Hardware</a><a href="/midigal/boot-and-firmware/" >Boot and firmware</a><a href="/midigal/file-formats/" >File formats</a><a href="/midigal/menu-map/" >Menu map</a><a href="/midigal/sources/" >Sources</a><a href="/midigal/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="midisizer-midigal-hardware">MidiSizer MidiGAL: hardware</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#io">I/O</a></li><li><a href="#block-diagrams">Block diagrams</a></li><ul><li><a href="#physical-chips-and-sockets">Physical: chips and sockets</a></li><li><a href="#logical-inside-the-atmega328p-stock-firmware">Logical: inside the ATmega328P, stock firmware</a></li><li><a href="#logical-modified-firmware">Logical: modified firmware</a></li><li><a href="#block-by-block">Block by block</a></li></ul><li><a href="#specifications">Specifications</a></li><li><a href="#chips">Chips</a></li><li><a href="#memory-map">Memory map</a></li><li><a href="#sources">Sources</a></li><li><a href="#pages">MidiGAL pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/midisizer/">MidiSizer</a> › <a href="/midigal/">MidiGAL</a> › Hardware · last changed 26 Dec 2026 (19a6c95) · <a id="report" data-title="MidiGAL Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/midigal/hardware.md">GitHub</a> · <a href="/midigal/hardware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="MidiSizer MidiGAL: Hardware. jamtronix wiki, https://wiki.jamtronix.com/midigal/hardware/ (last changed 26 Dec 2026, 19a6c95). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/midigal/" >Overview</a><a href="/midigal/midi-documented/" >Documented MIDI</a><a href="/midigal/midi-undocumented/" >Undocumented MIDI</a><a href="/midigal/hardware/" class="on">Hardware</a><a href="/midigal/boot-and-firmware/" >Boot and firmware</a><a href="/midigal/file-formats/" >File formats</a><a href="/midigal/menu-map/" >Menu map</a><a href="/midigal/sources/" >Sources</a><a href="/midigal/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="midisizer-midigal-hardware">MidiSizer MidiGAL: hardware</h1>
 <h2 id="io">I/O</h2>
 <div class="tw"><table>
 <thead>
@@ -72,6 +72,106 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 </tbody>
 </table></div>
 <p>The maker's text does not state the MIDI connector type. No USB.</p>
+<h2 id="block-diagrams">Block diagrams</h2>
+<pre class="mermaid">flowchart TB
+  k1[&quot;digital&quot;]:::dig
+  k2[&quot;analogue&quot;]:::ana
+  k3[&quot;converter&quot;]:::conv
+  k4([&quot;socket or control&quot;]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<p>Solid arrows carry data (MIDI here, there is no sound), dotted arrows control.</p>
+<h3 id="physical-chips-and-sockets">Physical: chips and sockets</h3>
+<p>All digital: it moves MIDI and makes no sound. From the designer's pages and published schematic.</p>
+<pre class="mermaid">flowchart LR
+  i([&quot;MIDI IN&quot;]):::ext --&gt; op[&quot;opto-isolator, 6N137&quot;]:::dig --&gt; cpu[&quot;CPU, ATmega328P, 20 MHz&quot;]:::dig --&gt; o([&quot;MIDI OUT&quot;]):::ext
+  ctl([&quot;encoder, switch&quot;]):::ext -.-&gt; cpu
+  cpu -.-&gt; lcd[&quot;8x2 LCD&quot;]:::dig
+  cpu -.-&gt; led[&quot;activity LEDs&quot;]:::dig
+  cpu &lt;-.-&gt; ee[&quot;external EEPROM, optional&quot;]:::dig
+  isp([&quot;ISP header, optional&quot;]):::ext -.-&gt; cpu
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<h3 id="logical-inside-the-atmega328p-stock-firmware">Logical: inside the ATmega328P, stock firmware</h3>
+<p>The MIDIpal firmware runs one app at a time.</p>
+<pre class="mermaid">flowchart LR
+  i[&quot;MIDI in&quot;]:::dig --&gt; app[&quot;running app: filter, splitter, merger, arpeggiator, sequencer, others&quot;]:::dig --&gt; o[&quot;MIDI out&quot;]:::dig
+  clk[&quot;internal or MIDI clock&quot;]:::dig -.-&gt; app
+  ui[&quot;encoder and LCD&quot;]:::dig -.-&gt; app
+  set[&quot;settings in EEPROM&quot;]:::dig -.-&gt; app
+  sx[&quot;SysEx: settings, app select&quot;]:::dig -.-&gt; set
+  boot[&quot;boot loader: update over MIDI IN&quot;]:::dig -.-&gt; app
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<h3 id="logical-modified-firmware">Logical: modified firmware</h3>
+<p>MidiSizer publishes its own firmwares (MidiArp, MidiSeq, MidiDisp and others), one installed at a time, and there are forks of the MIDIpal source. The physical diagram stays the same. MidiSizer's apps are closed and were not read.</p>
+<pre class="mermaid">flowchart LR
+  i[&quot;MIDI in&quot;]:::dig --&gt; fw[&quot;one MidiSizer app or MIDIpal fork&quot;]:::dig --&gt; o[&quot;MIDI out&quot;]:::dig
+  ui[&quot;encoder, switch, LCD&quot;]:::dig -.-&gt; fw
+  boot[&quot;MidiSizer or MIDIpal boot loader&quot;]:::dig -.-&gt; fw
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<h3 id="block-by-block">Block by block</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Block</th>
+<th>How it works</th>
+<th>Made in</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="BB1" href="#BB1">BB1</a></td>
+<td>Sound source</td>
+<td>none: it has no audio</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="BB2" href="#BB2">BB2</a></td>
+<td>MIDI path</td>
+<td>every message goes through the CPU, which the app may filter, change, delay or add to</td>
+<td>digital, CPU</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="BB3" href="#BB3">BB3</a></td>
+<td>Clock</td>
+<td>the app's own tempo or incoming MIDI clock</td>
+<td>digital, CPU</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="BB4" href="#BB4">BB4</a></td>
+<td>Storage</td>
+<td>settings in the CPU's EEPROM; an external one is optional</td>
+<td>digital</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="BB5" href="#BB5">BB5</a></td>
+<td>Firmware loading</td>
+<td>a boot loader takes SysEx on MIDI IN with the encoder held at power-on</td>
+<td>digital, CPU</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="specifications">Specifications</h2>
 <div class="tw"><table>
 <thead>
@@ -182,7 +282,7 @@ datasheet; not read from an image).</p>
 <p>The designer's <a href="https://midisizer.com/midigal/">MidiGAL page</a> and <a href="https://midisizer.com/midigal/building-midigal/">build page</a>,
 and the published <a href="https://midisizer.com/wp-content/uploads/2015/03/midigal_sch.pdf">schematic</a> (details in
 <a href="/midigal/sources/">Sources</a>). Gerbers are not published.</p><div data-pagefind-ignore><h2 id="pages">MidiGAL pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/midigal/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>23 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/midigal/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/midigal/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>26 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/midigal/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/midigal/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/midigal/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/midigal/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>23 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/midigal/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>26 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 26 Dec 2026 from f40fe60</footer>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 26 Dec 2026 from 19a6c95</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
@@ -206,4 +306,4 @@ r.classList.toggle('hide',!ok);n+=ok;});document.getElementById('devcount').text
 const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
 const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
 u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
-</script></body></html>
+</script><script type="module">import m from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";m.initialize({startOnLoad:true,securityLevel:"strict",deterministicIds:true,theme:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"default"});</script></body></html>

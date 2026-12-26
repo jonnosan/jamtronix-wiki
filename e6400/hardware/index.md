@@ -25,6 +25,117 @@ address decoding is inside programmed PLDs, so the schematic names each chip sel
 IO11–IO13 are absent on a unit without the breakaway board or option cards. Balancing of the outputs is from
 the schematic; of the sample inputs, from the rear panel's legend.
 
+## Block diagrams
+
+```mermaid
+flowchart TB
+  k1["digital"]:::dig
+  k2["analogue"]:::ana
+  k3["converter"]:::conv
+  k4(["socket or control"]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+Solid arrows carry sound, dotted arrows control.
+
+### Physical: chips and sockets
+
+Analogue only before the ADC and after the DACs. Our simplified reading of the schematic (sheets 2–24). The links on the sound side aren't all traced; the arrows show signal order. Where the address decoding sits and the parts themselves are under [Chips](#chips).
+
+**Sound side** (the effects chip is bypassed when not fitted):
+
+```mermaid
+flowchart LR
+  in(["Sample L, R"]):::ext --> adc["16-bit sigma-delta ADC"]:::conv --> pld["sample PLD, 1K FIFO"]:::dig
+  aes(["AES/EBU in, option"]):::ext --> pld
+  pld --> cpu["68020, 25 MHz"]:::dig --> g["G-chip, 64 or 128 voices"]:::dig
+  g <--> ram["sample RAM, 4 SIMMs"]:::dig
+  g --> h["H-chip filters"]:::dig --> fx["EMU8000 effects"]:::dig --> dac["8 x AD1860 DAC"]:::conv
+  dac --> op["8 x TL072, mute"]:::ana --> out(["Main, Sub 1–3, phones"]):::ext
+  cpu -.-> g
+  cpu -.-> h
+  cpu -.-> fx
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+The internal resample tap takes the DAC data back to the sample PLD (not drawn).
+
+**CPU side** (every arrow is control or data):
+
+```mermaid
+flowchart LR
+  cpu["68020, MemPAL"]:::dig
+  rom["flash SIMM: boot block, EOS"]:::dig -.-> cpu
+  ram["CPU DRAM, 1 or 4 MB"]:::dig -.- cpu
+  cpu -.- bus["buffered bus"]:::dig
+  bus -.- mfp["68901 MFP: interrupts, timers"]:::dig
+  bus -.- scc["85C80: SCSI and SCC"]:::dig
+  scc -.- midi(["MIDI, SCSI"]):::ext
+  bus -.- fdc["82078"]:::dig -.- fd(["floppy"]):::ext
+  panel(["buttons, wheel, volume"]):::ext -.-> k["K-chip"]:::dig -.- bus
+  bus -.-> lcd["LCD controller"]:::dig
+  bus -.- ee["93C46 EEPROM"]:::dig
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: inside the G-chip and H-chip, as EOS drives them
+
+Both are E-mu custom chips with no program of their own that we know of; EOS writes their registers ([Sound chips](#sound-chips-what-the-code-shows)).
+
+```mermaid
+flowchart LR
+  s["sample from RAM, loop"]:::dig --> p["playback rate, G-chip"]:::dig --> a["level with hardware ramp, G-chip"]:::dig --> f["per-voice filter, H-chip"]:::dig --> o["output buses, effect sends"]:::dig
+  sw["68020: cords, 3 envelopes, 2 LFOs, glide"]:::dig -.-> p
+  sw -.-> a
+  sw -.-> f
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+The order of level and filter inside the two chips is inferred.
+
+### Logical: inside the EMU8000, stock firmware
+
+Used for effects only, when fitted. What EOS loads into it was not traced further.
+
+```mermaid
+flowchart LR
+  s["effect sends"]:::dig --> fx["EMU8000 effects, delay DRAM"]:::dig --> o["to the DACs"]:::dig
+  c["EOS effect settings"]:::dig -.-> fx
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: modified firmware
+
+None known for this model.
+
+### Block by block
+
+| ID | Block | How it works | Made in | Tag |
+|---|---|---|---|---|
+| BD1 | Sound source | sample playback from sample RAM | digital, G-chip | documented; code |
+| BD2 | Pitch | playback-rate increment, 0x1000 = original pitch | digital, G-chip | code |
+| BD3 | Envelopes and LFOs | 3 envelopes and 2 LFOs per voice, worked out in software each control tick | digital, 68020 | code |
+| BD4 | Filter | 22 filter types per voice | digital, H-chip | code |
+| BD5 | Amplifier | target level and ramp rate; the ramp is in hardware | digital, G-chip | code |
+| BD6 | Effects | on the optional card, or on the main board where fitted | digital, EMU8000 | documented; code |
+| BD7 | Sampling | stereo ADC, AES/EBU option or resample tap, through a FIFO to the CPU, which writes sample RAM | converter, digital | documented (schematic) |
+| BD8 | Output | 18-bit DACs, TL072 filter and inverter stages, balanced, muted at power on | converter, analogue | documented (schematic) |
+
 ## Specifications
 
 | ID | Item | Value | Tag |
@@ -61,42 +172,6 @@ the schematic; of the sample inputs, from the rear panel's legend.
 | C12 | AD1860 × 8, each with a TL072 | output DACs and filter/inverter stages | | documented |
 | C13 | 16-bit stereo sigma-delta ADC; sample PLD; 1K FIFO | sampling path into the CPU bus | | documented |
 | C14 | AV9170 PLL; digital audio transmitter and receiver | clocks, sample-rate select, AES/EBU (breakaway board) | | documented |
-
-### Block diagram
-
-Our simplified reading of the schematic (sheets 2–24). The links on the sound side aren't all traced; the arrows show
-signal order.
-
-```
- CPU side
-   Flash ROM SIMM (CN14) ── boot block + EOS code, run in place
-   CPU DRAM (1 or 4 MB) ─┐
-                         │
-                      68C020 (25 MHz) ── MemPAL
-                         │
-   ═══════════════ buffered bus ════════════════════════════════════════════
-     │          │            │          │            │           │
-   68901      85C80        82078     K-chip       LCD 240×64   93C46
-   MFP        SCSI + SCC   floppy    scanner      controller   EEPROM
-   IRQs,      │    │                 │  │  │
-   timers     │    └─ MIDI IN/OUT    │  │  └ buttons = key numbers 80–127
-              └ SCSI CN50            │  └─── data wheel (quadrature)
-                                     └────── volume pot (RC timing)
-   The MFP collects SCSI, SCC (MIDI), floppy, K-chip, FIFO and expansion interrupts into one CPU interrupt.
-
- Sound side
-   CPU bus ─► G-chip 2.0 (64 voices; 2nd chip on the polyphony connector = 128)
-                │  └── sample RAM: 4 × 72-pin SIMM; Sound ROM / Flash SIMM sockets
-                ▼ serial voice data (odd / even channels)
-              H-chip ─► H-chip (filters)
-                ▼
-              EMU8000 effects (card or main board, else bypassed)
-                ▼
-              8 × AD1860 ─► 8 × TL072 (filter + inverter) ─► 8 balanced TRS outs
-   Sampling: inputs ─► 16-bit ΣΔ ADC ─┐
-             AES/EBU in (option) ─────┼─► sample PLD ─► 1K FIFO ─► CPU bus ─► (CPU writes sample RAM)
-             resample tap (DAC data) ─┘
-```
 
 ## Memory map
 

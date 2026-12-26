@@ -31,7 +31,7 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#io">I/O</a></li><li><a href="#specifications">Specifications</a></li><li><a href="#chips">Chips</a></li><li><a href="#memory-map">Memory map</a></li><li><a href="#sources">Sources</a></li><li><a href="#pages">HD1000 Harmonics/Delay pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/ibanez/">Ibanez</a> › <a href="/hd1000/">HD1000 Harmonics/Delay</a> › Hardware · last changed 26 Dec 2026 (03c12c6) · <a id="report" data-title="HD1000 Harmonics/Delay Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/hd1000/hardware.md">GitHub</a> · <a href="/hd1000/hardware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Ibanez HD1000 Harmonics/Delay: Hardware. jamtronix wiki, https://wiki.jamtronix.com/hd1000/hardware/ (last changed 26 Dec 2026, 03c12c6). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/hd1000/" >Overview</a><a href="/hd1000/midi-documented/" >Documented MIDI</a><a href="/hd1000/midi-undocumented/" >Undocumented MIDI</a><a href="/hd1000/hardware/" class="on">Hardware</a><a href="/hd1000/boot-and-firmware/" >Boot and firmware</a><a href="/hd1000/file-formats/" >File formats</a><a href="/hd1000/menu-map/" >Menu map</a><a href="/hd1000/sources/" >Sources</a><a href="/hd1000/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="ibanez-hd1000-hardware">Ibanez HD1000: hardware</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#io">I/O</a></li><li><a href="#block-diagrams">Block diagrams</a></li><ul><li><a href="#physical-chips-and-sockets">Physical: chips and sockets</a></li><li><a href="#logical-inside-the-gate-array-and-the-cpu">Logical: inside the gate array and the CPU</a></li><li><a href="#logical-modified-firmware">Logical: modified firmware</a></li><li><a href="#block-by-block">Block by block</a></li></ul><li><a href="#specifications">Specifications</a></li><li><a href="#chips">Chips</a></li><li><a href="#memory-map">Memory map</a></li><li><a href="#sources">Sources</a></li><li><a href="#pages">HD1000 Harmonics/Delay pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/ibanez/">Ibanez</a> › <a href="/hd1000/">HD1000 Harmonics/Delay</a> › Hardware · last changed 26 Dec 2026 (19a6c95) · <a id="report" data-title="HD1000 Harmonics/Delay Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/hd1000/hardware.md">GitHub</a> · <a href="/hd1000/hardware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Ibanez HD1000 Harmonics/Delay: Hardware. jamtronix wiki, https://wiki.jamtronix.com/hd1000/hardware/ (last changed 26 Dec 2026, 19a6c95). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/hd1000/" >Overview</a><a href="/hd1000/midi-documented/" >Documented MIDI</a><a href="/hd1000/midi-undocumented/" >Undocumented MIDI</a><a href="/hd1000/hardware/" class="on">Hardware</a><a href="/hd1000/boot-and-firmware/" >Boot and firmware</a><a href="/hd1000/file-formats/" >File formats</a><a href="/hd1000/menu-map/" >Menu map</a><a href="/hd1000/sources/" >Sources</a><a href="/hd1000/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="ibanez-hd1000-hardware">Ibanez HD1000: hardware</h1>
 <p>Chip markings are read from photos of one opened unit [<span class="t t-measured">measured</span> 24 Dec 2026]. Nothing was traced or probed and no schematic was
 found, so what each part does is from the owner's manual's circuit description, or inferred.</p>
 <h2 id="io">I/O</h2>
@@ -102,6 +102,123 @@ found, so what each part does is from the owner's manual's circuit description, 
 <td>captive mains lead</td>
 <td>mains power</td>
 <td>120 V or 220–240 V versions</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="block-diagrams">Block diagrams</h2>
+<pre class="mermaid">flowchart TB
+  k1[&quot;digital&quot;]:::dig
+  k2[&quot;analogue&quot;]:::ana
+  k3[&quot;converter&quot;]:::conv
+  k4([&quot;socket or control&quot;]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<p>Solid arrows carry sound, dotted arrows control.</p>
+<h3 id="physical-chips-and-sockets">Physical: chips and sockets</h3>
+<p>The dry path and the level handling are analogue; the delay and pitch shift are 8-bit digital. No schematic: the chips are read from one unit, their wiring follows the manual's circuit description and is otherwise inferred.</p>
+<pre class="mermaid">flowchart LR
+  i([&quot;INPUT&quot;]):::ext --&gt; pre[&quot;preamp, mic or line&quot;]:::ana --&gt; com[&quot;compressor, NE571&quot;]:::ana --&gt; ad[&quot;A/D: DAC08, comparator, HD14559&quot;]:::conv --&gt; ga[&quot;gate array, uPD65010&quot;]:::dig
+  ga &lt;--&gt; ram[&quot;2 x SRAM, 2K x 8&quot;]:::dig
+  ga --&gt; da[&quot;2 x D/A, DAC08&quot;]:::conv --&gt; xf[&quot;switches, expander&quot;]:::ana --&gt; mix[&quot;mix amps&quot;]:::ana --&gt; om([&quot;OUTPUT MIX&quot;]):::ext
+  pre --&gt; mix
+  pre --&gt; od([&quot;OUTPUT DRY&quot;]):::ext
+  xf --&gt; fb([&quot;SEND, RECEIVE&quot;]):::ext --&gt; pre
+  clk[&quot;clock and LFO, HD14046 and others&quot;]:::ana -.-&gt; ga
+  ctl([&quot;buttons, footswitch&quot;]):::ext -.-&gt; cpu[&quot;CPU, uPD7502&quot;]:::dig
+  cpu -.-&gt; lcd[&quot;LCD&quot;]:::dig
+  cpu -.-&gt;|&quot;mode, time, shift&quot;| ga
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<h3 id="logical-inside-the-gate-array-and-the-cpu">Logical: inside the gate array and the CPU</h3>
+<p>The gate array is fixed logic, with no program. The CPU's mask ROM has not been read; it probably handles only the panel and display [<span class="t t-inferred">inferred</span>]. The two modes, as the manual describes them:</p>
+<pre class="mermaid">flowchart LR
+  in[&quot;compressed input&quot;]:::ana --&gt; a[&quot;A/D, 8-bit&quot;]:::conv --&gt; w[&quot;write to delay memory&quot;]:::dig
+  w --&gt; d[&quot;delay: two memories in a row, one read&quot;]:::dig --&gt; o1[&quot;D/A&quot;]:::conv
+  w --&gt; s[&quot;harmonics: two memories, read faster or slower&quot;]:::dig --&gt; o2[&quot;2 x D/A, crossfaded&quot;]:::conv
+  o1 --&gt; ex[&quot;expander, effect output&quot;]:::ana
+  o2 --&gt; ex
+  m[&quot;WIDTH and SPEED modulation&quot;]:::ana -.-&gt; d &amp; s
+  ex --&gt;|&quot;FEEDBACK&quot;| in
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<h3 id="logical-modified-firmware">Logical: modified firmware</h3>
+<p>None known.</p>
+<h3 id="block-by-block">Block by block</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Block</th>
+<th>How it works</th>
+<th>Made in</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="BB1" href="#BB1">BB1</a></td>
+<td>Sound source</td>
+<td>none: it processes its input; high FEEDBACK can self-oscillate</td>
+<td>analogue and digital</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="BB2" href="#BB2">BB2</a></td>
+<td>Companders</td>
+<td>compression before the A/D and expansion after the D/A, to stretch 8 bits</td>
+<td>analogue, NE571</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-measured">measured</span> 24 Dec 2026 (the chips)</td>
+</tr>
+<tr>
+<td><a class="rid" id="BB3" href="#BB3">BB3</a></td>
+<td>Delay</td>
+<td>up to 126, 252 or 504 ms; the longer ranges halve and quarter the sampling rate</td>
+<td>digital, memory and gate array</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-inferred">inferred</span> (the gate array)</td>
+</tr>
+<tr>
+<td><a class="rid" id="BB4" href="#BB4">BB4</a></td>
+<td>Pitch shift</td>
+<td>segments of 15 to 60 ms read faster or slower from two memory lines, crossfaded</td>
+<td>digital and analogue</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="BB5" href="#BB5">BB5</a></td>
+<td>Modulation</td>
+<td>sweeps the delay time or the pitch, 0.03 to 10 Hz</td>
+<td>analogue</td>
+<td><span class="t t-documented">documented</span> (the controls); <span class="t t-inferred">inferred</span> (the circuit)</td>
+</tr>
+<tr>
+<td><a class="rid" id="BB6" href="#BB6">BB6</a></td>
+<td>Filters</td>
+<td>none identified as a chip; the bandwidth follows the range, so there are presumably filters in the op-amp stages</td>
+<td>analogue</td>
+<td><span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="BB7" href="#BB7">BB7</a></td>
+<td>Conversion</td>
+<td>8-bit linear; 16, 8 or 4 kHz</td>
+<td>converter</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="BB8" href="#BB8">BB8</a></td>
+<td>Panel and display</td>
+<td>the CPU reads the buttons and drives the LCD</td>
+<td>digital, uPD7502</td>
+<td><span class="t t-documented">documented</span> (two processors); <span class="t t-inferred">inferred</span> (which is which)</td>
 </tr>
 </tbody>
 </table></div>
@@ -305,7 +422,7 @@ the gate array rather than addressed by the CPU [<span class="t t-inferred">infe
 <h2 id="sources">Sources</h2>
 <p>The owner's manual's circuit description and specifications, NEC's data books, and photos of one unit. No service manual was held. Details in
 <a href="/hd1000/sources/">Sources</a>.</p><div data-pagefind-ignore><h2 id="pages">HD1000 Harmonics/Delay pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/hd1000/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>24 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/hd1000/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>24 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/hd1000/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>24 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>26 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/hd1000/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>24 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/hd1000/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>24 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/hd1000/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>24 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/hd1000/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>24 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/hd1000/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>26 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 26 Dec 2026 from f40fe60</footer>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 26 Dec 2026 from 19a6c95</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
@@ -329,4 +446,4 @@ r.classList.toggle('hide',!ok);n+=ok;});document.getElementById('devcount').text
 const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
 const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
 u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
-</script></body></html>
+</script><script type="module">import m from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";m.initialize({startOnLoad:true,securityLevel:"strict",deterministicIds:true,theme:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"default"});</script></body></html>

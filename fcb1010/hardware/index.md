@@ -14,6 +14,79 @@ FCB1010, and from Behringer's manual.
 | IO4 | SWITCH 2 | out | 1/4" jack | relay contact (footswitch output) | |
 | IO5 | Mains | in | IEC mains inlet | power | 10 W |
 
+## Block diagrams
+
+```mermaid
+flowchart TB
+  k1["digital"]:::dig
+  k2["analogue"]:::ana
+  k3["converter"]:::conv
+  k4(["socket or control"]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+Solid arrows carry data (MIDI, files, CV and gate levels), dotted arrows control.
+
+### Physical: chips and sockets
+
+The processor and latches are digital; the pedals are optical sensors read by an ADC, and the two switch outputs are relay contacts. The chips are those the from-scratch firmware drives (reported).
+
+```mermaid
+flowchart LR
+  min(["MIDI IN"]):::ext --> cpu["8051-family MCU"]:::dig --> mout(["MIDI OUT"]):::ext
+  prom["socketed PROM: program"]:::dig --> cpu
+  cpu <--> ee["24C16 EEPROM: presets"]:::dig
+  keys(["12 footswitches"]):::ext -.-> cpu
+  ped(["2 optical pedals"]):::ext --> adc["ADC0832"]:::conv --> cpu
+  cpu -.-> lat["latches"]:::dig
+  lat -.-> disp["3 digits, LEDs"]:::dig
+  lat -.-> keys
+  lat -.-> rel["2 relays"]:::ana --> sw(["SWITCH 1, 2"]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: inside the 8051-family MCU, stock firmware
+
+No stock image has been read: these are the functions the manual describes, and the way they are joined is inferred.
+
+```mermaid
+flowchart LR
+  fs(["footswitches, UP, DOWN"]):::ext -.-> pre["bank and preset"]:::dig
+  mem["100 presets, global channels"]:::dig --> pre
+  pre --> msg["program changes, controllers, note, tap tempo"]:::dig --> tx["MIDI transmit"]:::dig
+  pre -.-> rel(["relays"]):::ext
+  ped(["pedals A, B"]):::ext --> cal["calibration, range"]:::dig --> tx
+  min(["MIDI IN"]):::ext --> mrg["MERGE"]:::dig --> tx
+  min --> dump["SysEx dump in and out"]:::dig <--> mem
+  dump --> tx
+  tx --> mout(["MIDI OUT"]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: modified firmware
+
+Several replacement firmwares exist ([boot-and-firmware.md](https://wiki.jamtronix.com/fcb1010/boot-and-firmware/index.md), B4–B5). None has been read, so they are not drawn. UnO answers each received dump with an acknowledge and needs no panel action to receive one, and UnO2 takes remote switch presses over MIDI (reported).
+
+### Block by block
+
+| ID | Block | How it works | Made in | Tag |
+|---|---|---|---|---|
+| K1 | Presets | 10 banks of 10; each sends its own set of messages and sets the two relays | digital, MCU and EEPROM | documented |
+| K2 | Pedals | an infrared sensor reads a graded strip; each sends a controller between two set values | converter, digital | documented; reported (the optics) |
+| K3 | Merge | MIDI IN is copied into OUT when MERGE is on | digital, MCU | documented |
+| K4 | Panel | a 6 x 2 key matrix and multiplexed display, both through latches | digital | reported |
+| K5 | Switch outputs | relay contacts | analogue | documented |
+| K6 | MIDI clock, sequencer | none | — | documented |
+
 ## Specifications
 
 | ID | Item | Value | Tag |

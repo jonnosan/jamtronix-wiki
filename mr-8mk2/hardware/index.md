@@ -13,6 +13,71 @@ Read from the v1.05 firmware image; no schematic or board was examined. Exact pa
 | IO5 | Analogue inputs and outputs | — | not stated | not stated | not covered by the firmware read |
 | IO6 | Power | in | not stated | not stated |  |
 
+## Block diagrams
+
+```mermaid
+flowchart TB
+  k1["digital"]:::dig
+  k2["analogue"]:::ana
+  k3["converter"]:::conv
+  k4(["socket or control"]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+Solid arrows carry sound, dotted arrows control.
+
+### Physical: chips and sockets
+
+Analogue at the sockets and converters. No unit or board was seen and the firmware read did not cover the audio: **the whole sound path is inferred**, from the image's screen text and its shared codebase with the [MR-8](https://wiki.jamtronix.com/mr-8/hardware/index.md#block-diagrams).
+
+```mermaid
+flowchart LR
+  in(["analogue inputs"]):::ext --> pre["preamps"]:::ana --> ad["A/D, not identified"]:::conv --> au["audio processing, chip not known"]:::dig
+  au --> da["D/A, not identified"]:::conv --> out(["analogue outputs"]):::ext
+  cpu["ARM processor"]:::dig -.-> au
+  cpu <-.-> mem["flash, 32 MB DRAM"]:::dig
+  disk["CompactFlash or ATA disk"]:::dig <--> cpu
+  cpu -.-> midi(["MIDI OUT"]):::ext
+  usb(["USB host, device"]):::ext <-.-> cpu
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: inside the audio processing, stock firmware
+
+Program and chip for the audio are not known, so it is one box:
+
+```mermaid
+flowchart LR
+  a["record, mix, bounce, master: not traced"]:::dig
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+Solid arrows in the physical diagram show where sound is assumed to go.
+
+### Logical: modified firmware
+
+None known.
+
+### Block by block
+
+| ID | Block | How it works | Made in | Tag |
+|---|---|---|---|---|
+| BD1 | Recording | tracks to CompactFlash (mkII) or hard disk (HD) | digital | code; inferred |
+| BD2 | Mixer, bounce, mastering | taken to follow the original MR-8 | digital, chip not known | inferred |
+| BD3 | Effects | not traced in this image | not known | inferred |
+| BD4 | Oscillator, filter, envelope, LFO | none expected: it records and mixes | — | inferred |
+| BD5 | Rhythm guide | a metronome or rhythm guide page is in the screen text | digital, chip not known | code |
+| BD6 | Sync out | MIDI clock or MTC from a serial port | digital, ARM | code; inferred |
+
 ## Specifications
 
 | ID | Item | Value | Tag |

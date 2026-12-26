@@ -16,6 +16,91 @@
 | IO10 | Pedal | in | jack (size not stated) | footswitch (one or two switches) | |
 | IO11 | SD card | in, out | SD card slot | storage: projects, settings, firmware | |
 
+## Block diagrams
+
+```mermaid
+flowchart TB
+  k1["digital"]:::dig
+  k2["analogue"]:::ana
+  k3["converter"]:::conv
+  k4(["socket or control"]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+Solid arrows carry data (MIDI, files, CV and gate levels), dotted arrows control.
+
+### Physical: chips and sockets
+
+The sequencer is all digital; analogue levels exist at CV, ENV and gate. No board was opened: the processor and serial ports come from the code, and the circuits between it and the analogue jacks are not identified.
+
+```mermaid
+flowchart LR
+  din(["MIDI IN"]):::ext --> cpu["STM32F4"]:::dig --> outs(["MIDI OUT A, B"]):::ext
+  usb(["USB"]):::ext <--> cpu
+  sd(["SD card"]):::ext <--> cpu
+  panel(["pads, encoders, touchpad, tilt"]):::ext -.-> cpu
+  cpu -.-> scr["128 x 64 display, LEDs"]:::dig
+  cin(["CV in, gate in, pedal"]):::ext --> icir["input circuits, not identified"]:::conv --> cpu
+  cpu --> ocir["output circuits, not identified"]:::conv --> cout(["CV out, gate out, ENV out"]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: inside the STM32F4, stock firmware
+
+PyraOS runs under FreeRTOS. The data path below is as the user guide, the chart and the code describe it; master effects and PYRAMiDi remote control are inside these boxes.
+
+```mermaid
+flowchart LR
+  inp(["MIDI IN, USB, CV in"]):::ext --> trk["64 tracks: record, play"]:::dig
+  inp -->|"THRU"| outp(["MIDI A, MIDI B, USB, CV and gate"]):::ext
+  panel(["panel"]):::ext -.-> trk
+  seq["sequences"]:::dig -.-> trk
+  clk["clock: internal or followed"]:::dig -.-> trk
+  clk -.-> fx
+  trk --> fx["effects, up to 5 a track"]:::dig --> rt["track output and channel"]:::dig --> outp
+  sd(["SD card projects"]):::ext <--> trk
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: modified firmware
+
+[PyraOS 4.03-M3](https://wiki.jamtronix.com/pyramid/pyraos-4.03-m3/index.md) is our patch: it adds a SysEx monitor and two copies of traffic, and leaves the sequencer as it is.
+
+```mermaid
+flowchart LR
+  host(["computer: USB or MIDI IN"]):::ext --> mon["SysEx monitor: PEEK, POKE, CALL"]:::dig
+  mon --> mem["memory, screen buffer"]:::dig --> rep(["replies: USB or MIDI A"]):::ext
+  mon -.->|"CALL"| keys["panel-key dispatcher"]:::dig
+  panel(["panel"]):::ext -.-> keys
+  keys -.->|"KEY_DUP"| rep
+  sdw["SD card writes"]:::dig -->|"SD_DUP"| rep
+  keys -.-> seq["stock sequencer"]:::dig --> sdw
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Block by block
+
+| ID | Block | How it works | Made in | Tag |
+|---|---|---|---|---|
+| K1 | Tracks and sequences | 64 tracks in 4 banks, recorded live or edited by step; projects kept on the SD card | digital, STM32F4 | documented |
+| K2 | Effects | a chain of up to 5 per track, from 12 kinds, in real time | digital, STM32F4 | documented |
+| K3 | Outputs | each track goes to MIDI A, MIDI B, USB or CV/gate with a channel | digital | documented |
+| K4 | MIDI ports | USART6 sends on A; USART3 sends on B and receives | digital | code |
+| K5 | CV, gate, ENV | one CV out, one gate out, one ENV out; CV and gate in | converter, circuits not identified | documented; inferred (the circuits) |
+| K6 | Sound source | none | — | documented |
+
 ## Specifications
 
 | ID | Item | Value | Tag |

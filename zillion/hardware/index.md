@@ -11,6 +11,69 @@
 
 No USB, CV, gate or audio sockets.
 
+## Block diagrams
+
+```mermaid
+flowchart TB
+  k1["digital"]:::dig
+  k2["analogue"]:::ana
+  k3["converter"]:::conv
+  k4(["socket or control"]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+It makes no sound: these show its data paths. Solid arrows carry data, dotted arrows control.
+
+### Physical: chips and sockets
+
+All digital. Only the socketed processor at U2 is known; how the sockets and panel connect to it is inferred, including a THRU that copies MIDI IN.
+
+```mermaid
+flowchart LR
+  mi(["MIDI IN"]):::ext --> u2["processor at U2"]:::dig --> mo(["MIDI OUT"]):::ext
+  mi --> th(["MIDI THRU"]):::ext
+  pan(["touch pad, soft keys, + and -"]):::ext -.-> u2
+  u2 -.-> d["2-line display, tempo LED"]:::dig
+  u2 <--> nv["non-volatile memory, part not known"]:::dig
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: inside U2, stock firmware
+
+As the owner's manual describes it; the firmware has not been read.
+
+```mermaid
+flowchart LR
+  clk["clock: tempo or MIDI, swing"]:::dig --> cnt["counters, loop, direction"]:::dig --> src["sources: melody, rhythm, velocity"]:::dig --> note["scale, transpose"]:::dig --> out(["MIDI OUT"]):::ext
+  cnt --> th["theme sources, parity"]:::dig --> sr["32-bit shift register"]:::dig --> src
+  sr --> th
+  mi(["MIDI IN notes"]):::ext --> note
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: modified firmware
+
+None known.
+
+### Block by block
+
+| ID | Block | How it works | Made in | Tag |
+|---|---|---|---|---|
+| BB1 | Sound source | none: it sends notes to other instruments | — | documented |
+| BB2 | Sequence generator | counters and a 32-bit shift register, fed back through parity logic; nothing is stored as a pattern | digital, U2 | documented |
+| BB3 | Notes | scale, octave bit and transpose turn source bits into a pitch; a 4-bit velocity; gate type and density shape the rhythm | digital, U2 | documented |
+| BB4 | Clock | own tempo, or MIDI clock with Start and Stop | digital, U2 | documented |
+| BB5 | Filters, envelopes, effects | none | — | documented |
+
 ## Specifications
 
 | ID | Item | Value | Tag |

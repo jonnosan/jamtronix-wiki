@@ -15,6 +15,77 @@
 | IO9 | USB | in, out | USB-B | USB MIDI | does not power the unit (the documents list other power sources only); no USB audio |
 | IO10 | DC input | in | DC barrel (9 V) | power | centre negative; 670 mA |
 
+## Block diagrams
+
+```mermaid
+flowchart TB
+  k1["digital"]:::dig
+  k2["analogue"]:::ana
+  k3["converter"]:::conv
+  k4(["socket or control"]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+Solid arrows carry sound, dotted arrows control.
+
+### Physical: chips and sockets
+
+An analogue voice after the TB-303's, with a distortion added. The processor sequences it and handles MIDI and USB. The analogue parts are from a published mod guide and the manual.
+
+```mermaid
+flowchart LR
+  midi(["MIDI, USB, SYNC IN, panel"]):::ext -.-> cpu["GD32F350, Cortex-M4"]:::dig
+  ee["I2C EEPROM"]:::dig -.- cpu
+  cpu -.->|"PWM"| cv["PWM filter and amp"]:::conv -.->|"pitch"| vco["VCO, waveform switch"]:::ana
+  cpu -.->|"gate, accent"| env["envelopes, accent circuit"]:::ana
+  cv -.-> cvo(["CV OUT"]):::ext
+  vco --> vcf["VCF"]:::ana --> vca["VCA"]:::ana --> ds["distortion, switchable"]:::ana --> out(["OUTPUT, PHONES"]):::ext
+  fin(["FILTER IN"]):::ext --> vcf
+  env -.-> vcf & vca
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+A plug in FILTER IN replaces the VCO. The gate also goes to GATE OUT.
+
+### Logical: inside the GD32F350, stock firmware
+
+The processor makes no sound.
+
+```mermaid
+flowchart LR
+  in(["MIDI, USB, clock, keys"]):::ext -.-> seq["sequencer, note handling"]:::dig
+  mem["patterns, settings, calibration"]:::dig -.-> seq
+  seq -.-> sl["pitch with slide, calibration"]:::dig -.-> pwm(["PWM pitch"]):::ext
+  seq -.-> ga(["gate, accent"]):::ext
+  seq -.-> thru(["MIDI OUT, USB"]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: modified firmware
+
+None known.
+
+### Block by block
+
+| ID | Block | How it works | Made in | Tag |
+|---|---|---|---|---|
+| K1 | Oscillator | one, sawtooth or square | analogue | documented |
+| K2 | Pitch and slide | a 10 kHz PWM filtered to a voltage; slides are calculated in software | digital (GD32F350), converter | reported ([mod guide](https://maffez.com/wp-content/uploads/2020/04/TD3MODS_VERSION1_999.pdf)); code (the PWM) |
+| K3 | Filter | low-pass ladder following the TB-303's | analogue | reported ([mod guide](https://maffez.com/wp-content/uploads/2020/04/TD3MODS_VERSION1_999.pdf)) |
+| K4 | Envelopes and accent | following the TB-303's | analogue | reported ([mod guide](https://maffez.com/wp-content/uploads/2020/04/TD3MODS_VERSION1_999.pdf)) |
+| K5 | Amplifier | a clone of the BA662 | analogue | reported ([mod guide](https://maffez.com/wp-content/uploads/2020/04/TD3MODS_VERSION1_999.pdf)) |
+| K6 | Distortion | after the amplifier, with Drive, Tone and Level; much like a Boss DS-1 | analogue | documented (the controls); reported ([mod guide](https://maffez.com/wp-content/uploads/2020/04/TD3MODS_VERSION1_999.pdf)); inferred (its place) |
+| K7 | LFO | none | — | documented |
+
 ## Specifications
 
 | ID | Item | Value | Tag |

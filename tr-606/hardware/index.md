@@ -17,6 +17,83 @@ schematic, and match how the ROM drives each port. See [sources.md](https://wiki
 | IO6 | RUN/STOP | in | 1/4" jack | footswitch (run/stop) | Roland DP-2 |
 | IO7 | DC 9V | in | DC barrel (9 V) | power | polarity not stated; 4 batteries otherwise |
 
+## Block diagrams
+
+```mermaid
+flowchart TB
+  k1["digital"]:::dig
+  k2["analogue"]:::ana
+  k3["converter"]:::conv
+  k4([socket or control]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+Solid arrows carry sound, dotted arrows control.
+
+### Physical: chips and sockets
+
+The CPU and its two RAMs are digital; every sound is made by analogue circuits, fired by the CPU. The voice circuits are drawn from the labels of the service notes' block diagram, not traced part by part.
+
+```mermaid
+flowchart LR
+  panel(["switches, step keys"]):::ext -.-> cpu
+  sync(["SYNC, footswitch"]):::ext -.-> cpu
+  cpu["CPU, uPD650C"]:::dig
+  ram["pattern RAM, 2 x uPD444C"]:::dig -.-> cpu
+  cpu -.->|"instrument bits, common trigger"| drm & met
+  cpu -.-> to(["Trigger outs"]):::ext
+  drm["bass drum, snare, toms: resonant circuits"]:::ana --> mix["level knobs, mixer"]:::ana
+  noise["white noise"]:::ana --> drm
+  osc["square oscillators, Schmitt triggers"]:::ana --> met["cymbal and hats: filters, amplifiers"]:::ana --> mix
+  mix --> out(["Output"]):::ext
+  mix --> amp["headphone amplifier"]:::ana --> hp(["Headphone"]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: inside the CPU, stock firmware
+
+The CPU makes no sound: it chooses which voices the common trigger fires.
+
+```mermaid
+flowchart LR
+  subgraph CPU["uPD650C, mask ROM program"]
+    direction LR
+    clk["tempo clock, from oscillator or SYNC"]:::dig -.-> seq["step counter, patterns, tracks"]:::dig
+    key["panel scan"]:::dig -.-> seq
+    seq -.-> bits["instrument and accent bits"]:::dig
+    seq -.-> trg["common trigger, in the interrupt"]:::dig
+  end
+  bits -.-> v["voice circuits"]:::ana
+  trg -.-> v
+  class CPU box
+  classDef box fill:none,stroke:#6b7280,stroke-dasharray:4 3
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: modified firmware
+
+None known. The program is in mask ROM.
+
+### Block by block
+
+| ID | Block | How it works | Made in | Tag |
+|---|---|---|---|---|
+| BL1 | Bass drum, snare, toms | resonant circuits struck by the trigger; noise added where the voice needs it | analogue | inferred (from the service notes' block diagram labels) |
+| BL2 | Cymbal and hats | a mix of square waves from Schmitt-trigger oscillators, filtered, then shaped by a gate or amplifier | analogue | documented (service notes block diagram); the exact order of stages inferred |
+| BL3 | Accent | one accent for the whole step, set by the ACCENT knob | analogue, gated by the CPU | documented |
+| BL4 | Sequencer and triggering | the CPU puts the instrument bits on its ports and pulses one common trigger | digital, CPU | code; documented |
+| BL5 | LFO, effects, drive | none | — | documented |
+| BL6 | Conversion | none: no samples and no converter | — | documented |
+
 ## Specifications
 
 | ID | Item | Value | Tag |

@@ -15,6 +15,75 @@ otherwise.
 | IO6 | OTG | in, out | USB (type not stated) | USB audio | whether it can power the unit: not stated |
 | IO7 | 9V | in | DC barrel (9 V) | DC power | Centre negative, at least 500 mA |
 
+## Block diagrams
+
+```mermaid
+flowchart TB
+  k1["digital"]:::dig
+  k2["analogue"]:::ana
+  k3["converter"]:::conv
+  k4(["socket or control"]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+Solid arrows carry sound, dotted arrows control.
+
+### Physical: chips and sockets
+
+One processor does all the processing. The analogue stages and the converters have not been identified; two stereo pairs in and one out are read from the code, and which pair takes which input is inferred.
+
+```mermaid
+flowchart LR
+  mic(["MIC/LINE combo"]):::ext --> pre["mic preamp (XLR only), GAIN, 48 V"]:::ana --> ad["A/D, 2 stereo pairs"]:::conv --> cpu["i.MX RT10xx"]:::dig --> da["D/A, stereo"]:::conv --> out["output drivers"]:::ana --> o(["OUTPUT L and R, headphones"]):::ext
+  aux(["AUX IN"]):::ext --> ad
+  cpu <--> usb(["OTG: USB audio"]):::ext
+  cpu <--> ram["SDRAM"]:::dig
+  fl["QSPI flash"]:::dig -.-> cpu
+  pan(["knobs, switches, pads, keys"]):::ext -.-> cpu
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: inside the i.MX RT, stock firmware
+
+From the V1.2.0 code (see [Audio path](#audio-path)). The place of mic compression and anti-feedback in the voice chain is inferred, and so is where the looper sits.
+
+```mermaid
+flowchart LR
+  v["voice, mono"]:::dig --> d["anti-feedback, compression"]:::dig --> pc["pitch correction"]:::dig --> hm["harmony"]:::dig --> fx["echo and reverb"]:::dig --> mix["output mix"]:::dig --> o["D/A"]:::conv
+  fx <--> lp["looper"]:::dig
+  aux["AUX, Vocal Erase"]:::dig --> duck["ducker"]:::dig --> mix
+  up["USB playback"]:::dig --> duck
+  det["pitch detector, key"]:::dig -.-> pc
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: modified firmware
+
+None known. No published custom firmware.
+
+### Block by block
+
+| ID | Block | How it works | Made in | Tag |
+|---|---|---|---|---|
+| BB1 | Sound source | none: it processes the voice; the looper plays back what was recorded | digital | code; documented |
+| BB2 | Pitch correction | detector, then a ratio limited to about ±1.15 semitones (see [Pitch correction](#pitch-correction)) | digital | code |
+| BB3 | Harmony | one voice made from the corrected voice: +3rd, unison or +6th | digital | code; documented |
+| BB4 | Echo and reverb | echo at a fixed 397 ms, the knob setting level and feedback; reverb | digital | code; documented |
+| BB5 | Looper | up to about a minute, in SDRAM; lost at power-off | digital | code; documented |
+| BB6 | Dynamics | anti-feedback in three strengths; mic compression | digital | documented; inferred (the order) |
+| BB7 | Filters | inside the pitch detector and the harmony voice; no user filter or EQ | digital | code |
+| BB8 | Conversion | 44.1 kHz; converter parts not identified | converter | code |
+| BB9 | Input and output stages | mic preamp with 48 V; the jack side of the combo skips it | analogue | documented |
+
 ## Specifications
 
 | ID | Item | Value | Tag |

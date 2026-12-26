@@ -15,6 +15,78 @@ it was traced or probed.
 | IO4 | TO HOST | in, out | 8-pin mini-DIN | serial MIDI to a computer | HOST SELECT switch sets the mode |
 | IO5 | DC IN | in | DC barrel, voltage not stated | power | centre positive; owner's manual: Yamaha PA-3B; disconnects the batteries (a unit runs on a centre-positive supply, measured 17 Dec 2026) |
 
+## Block diagrams
+
+```mermaid
+flowchart TB
+  k1["digital"]:::dig
+  k2["analogue"]:::ana
+  k3["converter"]:::conv
+  k4(["socket or control"]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+Solid arrows carry sound, dotted arrows control.
+
+### Physical: chips and sockets
+
+All digital up to the DAC; no audio input. Chips from the service-manual parts list and one opened unit; the links between them were not traced on the board.
+
+```mermaid
+flowchart LR
+  io(["keys, MIDI IN, TO HOST"]):::ext -.-> main["main CPU, H8/3002"]:::dig
+  rom["ROM 2 MB, SRAM"]:::dig -.-> main
+  main -.-> lcd["LCD controller, display"]:::dig
+  main -.->|"MIDI messages"| sub["sub CPU, H8/3002, own ROM"]:::dig -.-> swp["SWP00 tone generator"]:::dig
+  wave["wave ROM, 32 Mbit"]:::dig --> swp
+  swp <--> dram["effects DRAM"]:::dig
+  swp --> dac["18-bit DAC"]:::conv --> op["output stage"]:::ana --> out(["Line out, phones"]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+The main CPU also sends MIDI out (not drawn).
+
+### Logical: inside the SWP00, stock firmware
+
+One note and the three effects, as the XG parameters in Yamaha's manuals describe them. The sub CPU's program, which drives the chip, has not been read.
+
+```mermaid
+flowchart LR
+  w["wave from ROM, pitch"]:::dig --> f["low-pass filter"]:::dig --> a["amp, pan"]:::dig --> dry["mix"]:::dig --> o["to the DAC"]:::dig
+  a -->|"sends"| rv["reverb"]:::dig --> dry
+  a --> cho["chorus"]:::dig --> dry
+  a --> v["variation: system send or insertion"]:::dig --> dry
+  m["EGs, vibrato LFO"]:::dig -.-> w & f & a
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+As an insertion effect the variation block sits in one part's path, not on a send. Sends between the effects are not drawn.
+
+### Logical: modified firmware
+
+None known.
+
+### Block by block
+
+| ID | Block | How it works | Made in | Tag |
+|---|---|---|---|---|
+| BD1 | Sound source | PCM samples (AWM2) from the wave ROM, 32 notes | digital, SWP00 | reported; documented |
+| BD2 | Filter | low-pass with cutoff and resonance per part | digital, SWP00 | documented (XG parameters); inferred (the chip's block) |
+| BD3 | Envelopes and LFO | envelope and vibrato settings per part | digital, SWP00 and sub CPU | documented (XG parameters); inferred (which chip) |
+| BD4 | Amplifier and pan | level, pan and three effect sends per part | digital, SWP00 | documented |
+| BD5 | Effects | reverb, chorus and a variation effect | digital, SWP00 with its DRAM | documented; reported |
+| BD6 | Sequencer | notes and controllers passed to the sub CPU as MIDI messages | digital, main and sub CPU | code |
+| BD7 | Conversion | 18-bit DAC | converter | reported |
+
 ## Specifications
 
 | ID | Item | Value | Tag |

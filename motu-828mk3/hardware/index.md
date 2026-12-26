@@ -17,6 +17,73 @@ From a published teardown and the Linux driver. No schematic or service manual w
 | IO9 | Analogue audio | — | not stated | not stated | not covered by the sources used |
 | IO10 | Power | in | not stated | not stated |  |
 
+## Block diagrams
+
+```mermaid
+flowchart TB
+  k1["digital"]:::dig
+  k2["analogue"]:::ana
+  k3["converter"]:::conv
+  k4(["socket or control"]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+Solid arrows carry sound, dotted arrows control.
+
+### Physical: chips and sockets
+
+The digital chips are from a published [teardown](https://khronscave.blogspot.com/2021/07/72-motu-828-mk3-teardown.html). How they are connected, and everything about the analogue side and converters, is inferred.
+
+```mermaid
+flowchart LR
+  a(["analogue inputs and outputs"]):::ext <--> an["analogue stages"]:::ana <--> cv["converters, not identified"]:::conv <--> fpga["FPGA, Spartan-3E"]:::dig
+  d(["S/PDIF, AES/EBU, optical, word clock"]):::ext <--> fpga
+  fpga <--> dsp["DSP, TMS320C6722"]:::dig
+  fpga <--> phy["FireWire PHY, TSB41AB2"]:::dig <--> fw(["FireWire"]):::ext
+  fpga <--> u["USB 2.0 interface, not identified"]:::dig <--> usb(["USB, Hybrid only"]):::ext
+  cpu["ARM7, AT91SAM7S256"]:::dig -.-> fpga & dsp
+  fl["serial flash, 2 MB"]:::dig -.-> cpu
+  pan(["front panel"]):::ext -.-> cpu
+  midi(["MIDI IN, OUT"]):::ext <-.-> fpga
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: inside the DSP, stock firmware
+
+The program has not been read, so it is one box. The [Linux control tools](https://github.com/alsa-project/snd-firewire-ctl-services) describe a mixer with effects, controlled by the computer.
+
+```mermaid
+flowchart LR
+  in["inputs and computer playback"]:::dig --> dsp["mixer and effects, program not read"]:::dig --> out["outputs and computer"]:::dig
+  c["panel, computer"]:::dig -.-> dsp
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: modified firmware
+
+None known.
+
+### Block by block
+
+| ID | Block | How it works | Made in | Tag |
+|---|---|---|---|---|
+| BB1 | Sound source | none: it passes and mixes audio | — | inferred |
+| BB2 | Mixer and effects | set from the computer over a command protocol | digital, DSP | reported ([snd-firewire-ctl-services](https://github.com/alsa-project/snd-firewire-ctl-services)) |
+| BB3 | Audio transport | FireWire, or USB 2.0 on the Hybrid | digital | reported (kernel source and teardown) |
+| BB4 | Clock | internal, word clock, S/PDIF, AES/EBU or optical | digital | reported (kernel source) |
+| BB5 | Envelopes, LFOs, oscillators | none known | — | inferred |
+| BB6 | Conversion | parts not identified | converter | inferred |
+| BB7 | Input and output stages | not traced | analogue | inferred |
+
 ## Specifications
 
 | ID | Item | Value | Tag |

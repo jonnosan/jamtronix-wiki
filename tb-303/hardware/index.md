@@ -19,6 +19,90 @@ lines.
 | IO6 | GATE OUT | out | jack, size not stated | gate | 0 V off, +12 V on |
 | IO7 | AC adaptor | in | DC barrel (9 V) | power | polarity not stated; BOSS ACA series |
 
+## Block diagrams
+
+```mermaid
+flowchart TB
+  k1["digital"]:::dig
+  k2["analogue"]:::ana
+  k3["converter"]:::conv
+  k4(["socket or control"]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+Solid arrows carry sound, dotted arrows control.
+
+### Physical: chips and sockets
+
+An analogue voice. The CPU is a sequencer: it sends the voice a pitch, a gate, accent and slide. The voice's circuits are those of the Service Notes.
+
+```mermaid
+flowchart LR
+  sync(["SYNC IN, keys, knobs"]):::ext -.-> cpu["CPU, µPD650C-133"]:::dig
+  ram["3 x µPD444C SRAM"]:::dig -.- cpu
+  cpu -.-> dac["pitch latch, R-2R D/A"]:::conv -.-> sl["slide circuit"]:::ana -.-> vco["VCO, waveform switch"]:::ana
+  dac -.-> cv(["CV OUT"]):::ext
+  cpu -.->|"gate, accent"| env["envelopes, accent circuit"]:::ana
+  cpu -.-> gate(["GATE OUT"]):::ext
+  vco --> vcf["VCF"]:::ana --> vca["VCA, BA662"]:::ana --> mix["output mixer, headphone amp"]:::ana --> out(["OUTPUT, HEADPHONE"]):::ext
+  min(["MIX IN"]):::ext --> mix
+  env -.-> vcf & vca
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: inside the µPD650C, stock firmware
+
+The CPU makes no sound.
+
+```mermaid
+flowchart LR
+  keys(["keys, Mode and Track switches"]):::ext -.-> scan["panel scan, 1.8 ms interrupt"]:::dig
+  clk(["SYNC: run, clock, tap"]):::ext -.-> scan
+  scan -.-> seq["pattern and track player and editor"]:::dig
+  seq <-.-> mem(["pattern SRAM"]):::ext
+  seq -.-> o(["pitch, gate, accent, slide"]):::ext
+  seq -.-> led(["LEDs"]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: modified firmware
+
+Stock units cannot be reprogrammed (mask ROM). These replace the CPU itself with a board in its socket; neither was read here.
+
+```mermaid
+flowchart LR
+  in(["keys, SYNC"]):::ext -.-> os["OS-303: its own program, not read"]:::dig -.-> v(["to the same analogue voice"]):::ext
+  in -.-> re["RE-CPU: emulates the original program"]:::dig -.-> v
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+Sources: [djphazer/OS-303](https://github.com/djphazer/OS-303), [sunflowr/recpu](https://github.com/sunflowr/recpu) (reported).
+
+### Block by block
+
+| ID | Block | How it works | Made in | Tag |
+|---|---|---|---|---|
+| BK1 | Oscillator | one, sawtooth or square, 1 V per octave | analogue | documented |
+| BK2 | Pitch and slide | a 6-bit number latched into a resistor ladder; slide smooths the step | digital (CPU), converter, analogue | documented; code (the lines) |
+| BK3 | Filter | resonant low-pass ladder | analogue | documented |
+| BK4 | Envelopes and accent | started by the gate; accent raises level and filter sweep | analogue | documented |
+| BK5 | Amplifier | BA662 transconductance amplifier | analogue | documented |
+| BK6 | LFO | none | — | documented |
+| BK7 | Effects, drive | none | — | documented |
+| BK8 | Sequencer | patterns and tracks in battery-backed SRAM | digital, CPU | documented; code |
+
 ## Specifications
 
 | ID | Item | Value | Tag |

@@ -14,6 +14,72 @@ No schematic or service manual was available. Everything here comes from Korg's 
 | IO6 | USB B | in, out | USB-B | USB MIDI and data (network) | does not power the unit (the documents list other power sources only); no USB audio |
 | IO7 | DC 12V | in | DC barrel (12 V) | power | centre positive; 5 W; supplied adaptor |
 
+## Block diagrams
+
+```mermaid
+flowchart TB
+  k1["digital"]:::dig
+  k2["analogue"]:::ana
+  k3["converter"]:::conv
+  k4(["socket or control"]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+Solid arrows carry sound, dotted arrows control.
+
+### Physical: chips and sockets
+
+Everything that makes sound is software on the Compute Module; only the output stages are analogue. There is no schematic: the audio converter is not identified.
+
+```mermaid
+flowchart LR
+  midi(["MIDI, USB"]):::ext -.-> cm["Compute Module 3, BCM2837"]:::dig
+  keys(["keys, panel, DAMPER"]):::ext -.-> stm["three STM32F0 controllers"]:::dig -.->|"UART or SPI"| cm
+  emmc["eMMC storage"]:::dig -.-> cm
+  cm --> da["D/A, part not identified"]:::conv --> out["output stages, VOLUME"]:::ana --> aout(["OUTPUT L, R, headphones"]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+The D/A is inferred: the program plays through Linux's ALSA. Which controller is on which bus has not been mapped.
+
+### Logical: inside the BCM2837, stock firmware
+
+The synth program `Operator6`, drawn from the manual's block diagram and pages; its code for the sound itself has not been traced. One voice:
+
+```mermaid
+flowchart LR
+  ctl(["notes, arpeggiator, sequencer"]):::ext -.-> ops["6 operators, joined by an algorithm"]:::dig
+  mod["3 EGs, 3 LFOs, V.Patch"]:::dig -.-> ops & flt
+  ops --> flt["filter"]:::dig --> fx1["FX 1"]:::dig --> fx2["FX 2"]:::dig --> fx3["FX 3"]:::dig --> vol["volume"]:::dig --> o(["to the D/A"]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+The three STM32F0 controllers scan the keys and panel and make no sound.
+
+### Logical: modified firmware
+
+None known.
+
+### Block by block
+
+| ID | Block | How it works | Made in | Tag |
+|---|---|---|---|---|
+| K1 | Operators | six, each FM, ring mod, filter, filter FM, wave folder, effect, bypass or mute; each with its own envelope | digital, BCM2837 | documented |
+| K2 | Algorithm | how the operators feed each other and which are heard; user algorithms can be drawn | digital, BCM2837 | documented |
+| K3 | Filter | one after the operators, several types including Polysix and MS-20 models | digital, BCM2837 | documented |
+| K4 | Modulation | EGs, LFOs and virtual patches | digital, BCM2837 | documented |
+| K5 | Effects | three in series, 30 types each | digital, BCM2837 | documented |
+| K6 | Conversion and output | converter, then balanced outputs and headphones | converter (part not identified), analogue | inferred (the converter); documented (the outputs) |
+
 ## Specifications
 
 | ID | Item | Value | Tag |
