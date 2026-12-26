@@ -152,6 +152,9 @@ byte addresses, and a zero SDRAM address skips it. With the Reverb program 9 wri
 | LW2 | Delay | `0x082C`, `0x082E`, `0x0830` | ring length, write place, region base | code; measured 26 Dec 2026 |
 | LW3 | Slice Loop | `0x0834` | loop length in frames times 1024, written by the H8S from tempo and pad: 9,908 frames with the pad held, half a beat | code; measured 26 Dec 2026 |
 | LW4 | Slice Loop | `0x081A`, `0x081E` | length and base: it takes the regions of slots 1 and 2 as two halves | code; measured 26 Dec 2026 |
+| LW5 | Slice Loop | `0x082E` | the touch: 1 while the pad is touched, 0 when let go | code; measured 26 Dec 2026 |
+| LW6 | Slice Loop | `0x083E` | high word of the slice's offset, set by the pad's height: loop length times floor(Y / (128 / r)), where r is the number of loops in a bar; always 0 for a one-bar loop | code; measured 26 Dec 2026 (half a beat) |
+| LW7 | Slice Loop | `0x1C52` | slot 1's input; it carries the sound while the pad is untouched too, with CONNECTION on SEND | measured 26 Dec 2026 |
 
 ## Reading and writing DSP memory
 
