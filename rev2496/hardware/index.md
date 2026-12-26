@@ -1,7 +1,7 @@
 # Behringer REV2496: hardware
 
-From Behringer's schematics (the "Ultraverb Pro" sets, revisions B and D, late 2003) and an owner's photos of a 1.2
-unit. No unit examined here.
+From Behringer's schematics (the "Ultraverb Pro" sets, revisions B and D, late 2003), an owner's photos of a 1.2
+unit and the 1.2 firmware. No unit examined here.
 
 ## I/O
 
@@ -39,21 +39,19 @@ Solid arrows carry sound, dotted arrows control.
 
 ### Physical: chips and sockets
 
-From Behringer's schematics. Analogue only around the codec; every effect is digital. The clock switching logic between the digital audio chips and the DSP is left out.
+From Behringer's schematics, with the control links from the 1.2 firmware. Analogue only around the codec; every effect is digital. Clock switching logic is left out.
 
 ```mermaid
 flowchart LR
-  ain(["analog inputs L, R"]):::ext --> pre["input op-amps"]:::ana --> ad["codec A/D, CS4272"]:::conv --> dsp["DSP, ADSP-21161N"]:::dig
-  din(["AES/EBU, optical in"]):::ext --> rx["receiver, CS8416"]:::dig --> dsp
-  wc(["WORDCLOCK"]):::ext -.-> pll["PLL, 74HCT4046"]:::dig -.-> dsp
+  ain(["analogue inputs L, R"]):::ext --> pre["input op-amps"]:::ana --> ad["codec A/D, CS4272"]:::conv --> dsp["DSP, ADSP-21161N"]:::dig
+  din(["AES/EBU, optical, word clock in"]):::ext --> rx["receiver CS8416, clock PLL"]:::dig --> dsp
   dsp <--> mem["SDRAM, 1M x 32"]:::dig
-  dsp --> da["codec D/A, CS4272"]:::conv --> out["output op-amps, mute"]:::ana --> aout(["analog outputs L, R"]):::ext
+  dsp --> da["codec D/A, CS4272"]:::conv --> out["output op-amps, mute"]:::ana --> aout(["analogue outputs L, R"]):::ext
   dsp --> tx["transmitter, CS8406"]:::dig --> dout(["AES/EBU, optical out"]):::ext
-  ctl(["MIDI, keys, encoders"]):::ext -.-> cpu["controller, TA7S04"]:::dig
-  fl["flash, 512 KB"]:::dig -.-> cpu
-  cpu <-.-> cram["SDRAM, 1M x 16"]:::dig
-  cpu -.-> lcd["LCD, LEDs"]:::dig
-  cpu -.->|"boot, parameters"| dsp
+  ctl(["MIDI, keys, encoders, LCD, LEDs"]):::ext <-.-> cpu["controller, TA7S04"]:::dig
+  fl["flash 512 KB, SDRAM 1M x 16"]:::dig <-.-> cpu
+  cpu -.->|"boot, coefficients"| dsp
+  cpu -.->|"setup over SPI"| rx & tx & ad
   classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
   classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
   classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
@@ -62,15 +60,17 @@ flowchart LR
 
 ### Logical: inside the DSP, stock firmware
 
-The DSP program has not been read. This is the structure the user manual describes: two engines, ten routings, a limiter after each engine.
+Read from the DSP program in the 1.2 firmware (a first pass: the insides of the effects are not yet analysed).
 
 ```mermaid
 flowchart LR
-  in["analogue or digital input"]:::dig --> r["routing: 6 parallel, 4 serial"]:::dig
-  r --> a["engine A: one of 14 algorithms"]:::dig --> la["limiter A"]:::dig --> o["outputs"]:::dig
-  r --> b["engine B: one of 14 algorithms"]:::dig --> lb["limiter B"]:::dig --> o
-  a -.->|"serial routings"| b
-  p["panel, NRPN, tap tempo"]:::dig -.-> a & b
+  in["analogue and digital inputs"]:::dig --> up["2x upsample at 44.1/48"]:::dig --> r["input gain, routing matrix"]:::dig
+  r --> a["engine A"]:::dig --> m["mix"]:::dig
+  r --> b["engine B"]:::dig --> m
+  a -->|"serial routings"| b
+  m --> l["peak limiters"]:::dig --> d["dither, noise shaping"]:::dig --> dn["2x downsample at 44.1/48"]:::dig --> o["outputs"]:::dig
+  a & b <--> ram["delay memory, half each"]:::dig
+  c["controller: algorithm, coefficients"]:::dig -.-> r & a & b & m
   classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
   classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
   classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
@@ -86,13 +86,17 @@ None known.
 | ID | Block | How it works | Made in | Tag |
 |---|---|---|---|---|
 | BB1 | Sound source | none: it processes its inputs | digital | documented |
-| BB2 | Reverbs | V-Verb, three halls and rooms, plate, ambience, gated, reverse | digital, DSP | documented |
-| BB3 | Other effects | delay, crossover delay, chorus/flanger, phaser, tremolo, compressor | digital, DSP | documented |
-| BB4 | Routing | six parallel and four serial arrangements of the two engines | digital, DSP | documented |
-| BB5 | Limiters | one after each engine, always on | digital, DSP | documented |
-| BB6 | Control | the controller reads the panel and MIDI, drives the LCD and boots and steers the DSP | digital, TA7S04 | documented; inferred (the DSP boot); reported |
-| BB7 | Conversion | 24-bit stereo codec; 44.1, 48 or 96 kHz internal, or from the digital input or word clock | converter | documented |
-| BB8 | Bypass | dry signal through, or outputs muted when the mix is external; no bypass relay is in the chip list | digital; analogue mute | documented; inferred (no relay) |
+| BB2 | Sample rate | the effects run at 88.2 or 96 kHz; at 44.1 and 48 kHz the DSP doubles the rate on the way in with a polyphase filter and halves it on the way out | digital, DSP | code; inferred |
+| BB3 | Routing | six parallel and four serial arrangements, done as a matrix of gains, not as separate programs | digital, DSP | documented; code |
+| BB4 | Engines | two, each running one of 14 algorithms on blocks of 16 samples | digital, DSP | documented; code |
+| BB5 | Reverbs | V-Verb has its own routine; the halls, plate, ambience, gated and reverse reverbs share one, with different tables (Cathedral enters it at another point) | digital, DSP | code |
+| BB6 | Other effects | one routine for both delays; one each for chorus/flanger, phaser, tremolo and compressor | digital, DSP | code |
+| BB7 | Delay memory | the DSP's external SDRAM, half for each engine (about 5 seconds each at 96 kHz, shared by all its delay lines), moved by DMA | digital, DSP | code |
+| BB8 | Limiters, dither | two peak limiters in the output stage, then dither and noise shaping to 24, 20 or 16 bits | digital, DSP | documented; code |
+| BB9 | Modulation, filters | per algorithm, inside the engine; no separate LFO, filter or envelope chips | digital, DSP | code |
+| BB10 | Control | the controller reads the panel and MIDI, drives the LCD, loads the DSP at start-up and computes its coefficients; the DSP smooths changes | digital, TA7S04 | code |
+| BB11 | Conversion | 24-bit stereo codec; 44.1, 48 or 96 kHz internal, or from the digital input or word clock | converter | documented |
+| BB12 | Bypass | done with gains and the codec's mute; no bypass relay is in the chip list | digital; analogue mute | code; inferred (no relay) |
 
 ## Specifications
 
@@ -114,10 +118,10 @@ None known.
 
 | ID | Part | Role | Address | Tag |
 |---|---|---|---|---|
-| C1 | Triscend TA7S04 | controller: panel chain, LCD, MIDI, flash, the DSP's boot and control | — | documented |
-| C2 | ADSP-21161N | audio DSP; its boot pins are strapped for booting from the controller over SPI | — | documented (straps); inferred (SPI-slave boot from them); reported ([joelanders/reflecticon](https://github.com/joelanders/reflecticon): the controller boots the DSP over the host link) |
+| C1 | Triscend TA7S04 | controller: panel chain, LCD, MIDI, flash, audio chip setup, the DSP's boot and control | its logic registers at `0x10001000` | documented; code |
+| C2 | ADSP-21161N | audio DSP, loaded at every start-up by the controller over a serial (SPI) link, then sent coefficients over the same link | — | documented (straps); code |
 | C3 | SST 39SF040 | program, presets, combinations, settings | flash `0x00000`–`0x7FFFF` (map below) | documented |
-| C4 | CS4272, CS8416, CS8406 | audio I/O | — | documented |
+| C4 | CS4272, CS8416, CS8406 | audio I/O, set up by the controller over SPI | — | documented; code; inferred (which select is which) |
 | C5 | MCP809 | reset supervisor | — | documented |
 
 The DEQ2496 V1 has the same controller but **two ADSP-21065L** DSPs, so the two units share a firmware platform, not
@@ -125,20 +129,27 @@ a board ([deq2496/hardware.md](https://wiki.jamtronix.com/deq2496/hardware/index
 
 ## Memory map
 
-Only the flash is mapped: Behringer's MIDI implementation numbers its 256-byte blocks [documented]; the update file
-fills the application area up to `0x4DFFF` [code].
+Flash offsets as in Behringer's MIDI implementation, which numbers the 256-byte blocks [documented]; controller and
+DSP addresses from the 1.2 firmware [code].
 
-| ID | Flash range | Contents | Tag |
+| ID | Range | Contents | Tag |
 |---|---|---|---|
-| M1 | `0x00000`–`0x01FFF` | boot loader | documented; code (its strings) |
-| M2 | `0x02000`–`0x5BFFF` | application (1.2 fills `0x02000`–`0x4DFFF`), with the DSP's program inside it | documented; code; reported (the DSP program, [joelanders/reflecticon](https://github.com/joelanders/reflecticon)) |
-| M3 | `0x5C000`–`0x5FFFF` | combinations | documented |
-| M4 | `0x60000`–`0x67FFF` | presets | documented |
-| M5 | `0x68000`–`0x69FFF` | temporary buffers | documented; code (two units' reads differ only in `0x68000`–`0x693FF`) |
-| M6 | `0x6A000`–`0x7FFFF` | hardware configuration | documented |
+| M1 | flash `0x00000`–`0x01FFF` | boot loader | documented; code (its strings) |
+| M2 | flash `0x02000`–`0x5BFFF` | application (1.2 fills up to `0x4DFFF`): controller code, its data and the DSP programs, encrypted | documented; code |
+| M3 | flash `0x5C000`–`0x5FFFF` | combinations | documented |
+| M4 | flash `0x60000`–`0x67FFF` | presets | documented |
+| M5 | flash `0x68000`–`0x69FFF` | temporary buffers | documented; code (two units' reads differ only in `0x68000`–`0x693FF`) |
+| M6 | flash `0x6A000`–`0x7FFFF` | hardware configuration | documented |
+| M7 | controller `0xC0000000` | SDRAM: the decrypted application runs from here | code |
+| M8 | controller `0xD0000000` | flash | code |
+| M9 | controller `0xD1010000`, `0xD1030000` | on-chip registers and SRAM | code |
+| M10 | controller `0x10001000` | registers of the configurable logic: panel, LCD, SPI, DSP link | code |
+| M11 | DSP program `0x40100` | main program, about 2,750 instructions | code |
+| M12 | DSP data `0x50000`–`0x53FFF` | parameters, coefficients, DMA lists | code |
+| M13 | DSP external `0x04000000` (1M words) | delay memory | code |
 
 ## Sources
 
 Behringer's schematic sets "REV2496F Ultraverb Pro" rev B (analog I/O, digital I/O and MIDI, front panel) and
-"REV2496 Ultraverb Pro" rev D (codec and clocks, DSP, controller and power), and an owner's teardown photos (details in
-[sources.md](https://wiki.jamtronix.com/rev2496/sources/index.md)). There is no service manual.
+"REV2496 Ultraverb Pro" rev D (codec and clocks, DSP, controller and power), an owner's teardown photos, and Behringer's 1.2 firmware update,
+disassembled (details in [sources.md](https://wiki.jamtronix.com/rev2496/sources/index.md)). There is no service manual.

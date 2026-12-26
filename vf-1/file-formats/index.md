@@ -8,7 +8,7 @@ What user data the VF-1 keeps, as far as it can be seen from outside. The firmwa
 
 | ID | Medium | Holds | Reached by | Tag |
 |---|---|---|---|---|
-| S1 | internal memory, kept through power-off (flash or battery-backed RAM; not known which) | 202 user patches, the UTILITY settings with the PC MAP | SysEx bulk dump and load only; no card, disk or USB | documented; inferred (the medium) |
+| S1 | internal memory, kept through power-off (probably the battery-backed SRAM) | 202 user patches, the UTILITY settings with the PC MAP | SysEx bulk dump and load only; no card, disk or USB | documented; inferred (the medium) |
 | S2 | internal, read-only | 202 preset patches (PA, PB) | not readable over MIDI: the address map has no preset area | documented (absence) |
 | S3 | the edit buffer | the patch being played or edited | SysEx at `10 00 00` (bulk) and `20 00 00` (write only) | documented |
 

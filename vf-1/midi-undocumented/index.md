@@ -1,9 +1,8 @@
 # BOSS VF-1: undocumented MIDI
 
-**Not yet studied (no firmware read).** The VF-1's program has not been disassembled, so nothing here says what the
-firmware accepts beyond the MIDI Implementation. What is known beyond the documents comes from two places: the 1.13
-update files, which are themselves SysEx under the VF-1's model ID [code], and owners' reports [reported]. Nothing
-here has been sent to a unit.
+**Not yet written up from the firmware.** The 1.13 program has been disassembled, but what it accepts beyond the MIDI
+Implementation is not described here yet. What is listed comes from the 1.13 update files, which are themselves SysEx
+under the VF-1's model ID [code], and owners' reports [reported]. Nothing here has been sent to a unit.
 
 ## Summary
 
@@ -13,8 +12,8 @@ here has been sent to a unit.
 - **Dumps changed after the MI was written**: from 1.12 each patch carries its common area twice, and 1.10 already
   has 202 user patches [reported; inferred].
 - **NRM(TAP)**, the tap-tempo source mode added in 1.12, has no documented value [reported].
-- No remote front panel, display read, identity reply or test mode is known from any document or report. That is
-  an absence of evidence, not a finding: the firmware has not been read [documented (absence)].
+- No document or report gives a remote front panel, display read, identity reply or test mode [documented (absence)].
+  That says nothing about what the firmware has.
 
 ## Messages
 
@@ -38,15 +37,11 @@ N4–N8: from owners' posts in the BOSS VF-1 owners' group (2001–2019, archive
 [Ryan's VF-1 Editor manual](https://synth-diy.org/yg-archives2/raw/BOSSVF1/files/3_VF-1-Editor-MANUAL-0.10.3.pdf),
 and from one patch file shared there, whose four messages we parsed [reported; inferred].
 
-A firmware read would look for the SysEx handler of model `00 23`: which commands besides `11` and `12` it takes,
-what the write-only area at `20 00 00` maps to, whether it answers an identity request, the loader behind
-`Flash Update`, and any key or display path reachable over MIDI.
-
 ## Open questions
 
 | ID | Question |
 |---|---|
-| Q1 | Does the firmware take any SysEx beyond RQ1 and DT1 (a remote panel, a display read, an identity reply)? Not studied. |
+| Q1 | Which SysEx the firmware takes beyond RQ1 and DT1 (a remote panel, a display read, an identity reply) is not written up here. |
 | Q2 | Does the loader check the device ID, the piece number and the check value of N2, and what does it do on a mismatch? |
 | Q3 | What is NRM(TAP)'s stored value? |
 | Q4 | What do the patch bytes past `02 73` hold? |

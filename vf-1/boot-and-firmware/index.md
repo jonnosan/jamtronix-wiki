@@ -1,8 +1,8 @@
 # BOSS VF-1: boot and firmware
 
-The system software has not been disassembled. This page covers the versions, the two power-on key combinations, the
-update procedure as Roland describe it, the update files' format as we read it from the 1.13 files, and what owners
-report about failed updates.
+This page covers the versions, the two documented power-on key combinations, the update procedure as Roland describe
+it, the update files' format and flash layout as we read them from the 1.13 files, and what owners report about failed
+updates.
 
 ## Firmware images
 
@@ -34,7 +34,7 @@ Read from the fifteen files of an archived copy of Roland Germany's 1.13 package
 | F4 | Address | **four bytes**, where the documented map uses three; the alignment of the data and of the last message only works with four | code |
 | F5 | Data messages | 512 a file, 268 bytes each: 256 nibbles (high first) = 128 bytes of program. Addresses `10 00 00 00` to `10 07 7E 00`, rising by 256 nibble addresses (`10 00 02 00`, `10 00 04 00`, …) | code |
 | F6 | Size | 64 KiB a file, 960 KiB in the fifteen | code |
-| F7 | Same window | **every file writes the same addresses.** So the address is a window into a receive buffer, not a flash address; where a piece goes must come from its order or from the piece number in F8 | code; inferred |
+| F7 | Same window | **every file writes the same SysEx addresses.** The address counts nibbles within the file's own 64 KiB flash block: file n is block n, and file 16 is block 0 (loader, vectors, flash routine) | code |
 | F8 | Last message | to `10 08 00 00` (just past the window), 20 nibbles: five 16-bit values `0000`, `FFFF`, `001p`, `0000`, `cccc` | code |
 | F9 | Piece number | the third value: `0011` … `001E` for files 01 … 14 and `0010` for file 16. The low digit is the file number, with 16 wrapping to 0 | code |
 | F10 | Check value | the fifth value is the two's complement of the 16-bit sum of the file's 65,536 bytes, so the bytes plus the value add up to zero; true for all fifteen files. The first two values may be a start and end offset within the piece | code; inferred (meaning of `0000`, `FFFF`) |
@@ -44,9 +44,8 @@ Read from the fifteen files of an archived copy of Roland Germany's 1.13 package
 counts **15** files while naming the range 01 to 16, owners found the same gap in the 1.12 set and updated
 successfully ([owners' group thread 77](https://synth-diy.org/yg-archives2/group/BOSSVF1/thread/77/)), and the piece
 number of file 16 is `0` [documented; reported; code]. Roland Germany's own readme counts 16 files
-[documented]. So one 64 KiB piece of the flash, number 15, is probably never sent by an update: it may hold the
-loader, user data, or nothing [inferred]. For the same reason the fifteen pieces can't be put together into a flash
-image without knowing where each goes; the firmware read that would settle it has not been done.
+[documented]. So flash block 15 (`0x0F0000`–`0x0FFFFF`) is never sent by an update [code]; what it holds is not
+known.
 
 ## Boot sequence
 
@@ -59,8 +58,8 @@ image without knowing where each goes; the firmware read that would settle it ha
 | K5 | unnamed combinations | Roland support gave one owner button combinations by telephone; they are not recorded | reported ([owners' group thread 126](https://synth-diy.org/yg-archives2/group/BOSSVF1/thread/126/)) |
 
 Neither K2 nor K3 is in the owner's manual; both are in Roland's update readmes. No test or diagnostic mode is
-described in any document or post found [documented (absence)]. Factory reset is a menu function (UTILITY, FACT
-RESET), not a power-on combination [documented].
+described in any document or post found [documented (absence)]. The documented factory reset is a menu function
+(UTILITY, FACT RESET) [documented].
 
 ## Firmware update
 
@@ -94,16 +93,16 @@ All reported by owners.
 | R5 | format and checksum errors from Roland's player on a 64-bit Windows with a USB cable | a SysEx sender playing one file at a time worked | reported ([thread 1121](https://synth-diy.org/yg-archives2/group/BOSSVF1/thread/1121/)) |
 | R6 | a blank unit after a computer crash during editing | re-sending the update files | reported ([thread 221](https://synth-diy.org/yg-archives2/group/BOSSVF1/thread/221/)) |
 
-So `Flash Update` survives some failed updates (R1, R6) but not all (R2): the loader, or something it depends on,
-may lie in a part an update can damage [inferred]. The reported fixes all slow the sender down or keep the files'
+So `Flash Update` survives some failed updates (R1, R6) but not all (R2). The loader is in flash block 0, which file
+16 carries [code], so an update can damage it [inferred]. The reported fixes all slow the sender down or keep the files'
 timing (F11) [inferred].
 
 ## Open questions
 
 | ID | Question |
 |---|---|
-| Q1 | Does the loader place each piece by its number (F9) or by its order, and what does it do with a piece out of order? |
-| Q2 | What is in flash piece 15, which no update sends? |
+| Q1 | What does the loader do with a piece out of order? |
+| Q2 | What is in flash block 15, which no update sends? |
 | Q3 | Does the loader check the value of F10 for each piece, and is that the `checksum` number on screen? |
 | Q4 | Is there a test or diagnostic mode behind other power-on keys (K4, K5)? |
-| Q5 | Where are the user patches kept (flash or battery-backed RAM), and does an update clear them (P1)? |
+| Q5 | User patches are probably in the battery-backed SRAM [inferred]; does an update clear them (P1)? |

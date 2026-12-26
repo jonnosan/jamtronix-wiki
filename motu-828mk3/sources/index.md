@@ -4,20 +4,26 @@
 
 | ID | Title | Version, date | Where from | Used for |
 |---|---|---|---|---|
-| D1 | *828mk3 User Guide* | — | [manualslib (a third-party copy)](https://www.manualslib.com/manual/454634/Motu-828mk3.html) | that the unit has MIDI IN and OUT; not read in full |
+| D1 | *828mk3 User Guide* | — | [manualslib (a third-party copy)](https://www.manualslib.com/manual/454634/Motu-828mk3.html) | the connectors and MIDI IN and OUT; only some pages read |
+| D3 | CDM on the 828mk3 Hybrid | 2011 | [cdm.link](https://cdm.link/28-ins-30-outs-loads-of-features-as-motus-828-meets-firewire-and-usb2/) | the Hybrid's connectors |
 | D2 | MOTU firmware tech note and updater readme | — | [tech note](https://motu.com/techsupport/technotes/firmware), [readme](https://cdn-data.motu.com/downloads/audio/MOTU_Audio_Interface_Firmware_README.html) | how firmware is updated |
 
 Facts are paraphrased from these documents, not quoted.
 
 ## Firmware builds read
 
-None.
+MOTU's own download, unpacked and read off line; the updater was not run. Images are never in this repo.
+
+| ID | Build | Size | SHA-256 | Where from |
+|---|---|---|---|---|
+| B1 | 828mk3 Hybrid "PC v1.01", `828mk3Hybrid.bin` | 998,296 bytes | `7242cf6230b11bfb0f81342268b002fe000dffd540949f9d952c19236cfc865d` | [MOTU's download page](https://motu.com/en-us/download-center/download/120) |
 
 ## Tools
 
 | ID | Tool | Used for |
 |---|---|---|
 | T1 | the Linux kernel source (read, not built) | the model IDs, the MIDI transport and the register offsets |
+| T2 | [Ghidra](https://github.com/NationalSecurityAgency/ghidra) 12.2 and short Python unpackers | splitting the update file and reading the ARM application |
 
 ## Prior art
 

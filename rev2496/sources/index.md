@@ -31,6 +31,8 @@ firmware archives. Check your own copy against these. Images are never in this r
 | ID | Tool | Used for |
 |---|---|---|
 | T1 | A short Python unpacker (the DEQ2496's, with this unit's model byte and key) | the layers in [boot-and-firmware.md](https://wiki.jamtronix.com/rev2496/boot-and-firmware/index.md) |
+| T2 | [Ghidra](https://github.com/NationalSecurityAgency/ghidra) 12.2 | disassembling and decompiling the controller code |
+| T3 | [MAME](https://github.com/mamedev/mame)'s SHARC disassembler | the DSP program |
 
 ## Prior art
 

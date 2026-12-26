@@ -4,6 +4,13 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C11 | 27 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/motu-828mk3/hardware/index.md#io) | Analogue sockets added; AES/EBU removed |
+| C10 | 27 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/motu-828mk3/hardware/index.md#block-diagrams) | Diagrams, chips and internal memory areas from firmware |
+| C9 | 27 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/motu-828mk3/boot-and-firmware/index.md) | Update file format and where images live |
+| C8 | 27 Dec 2026 | [README.md](https://wiki.jamtronix.com/motu-828mk3/index.md) | Study level: firmware read |
+| C7 | 27 Dec 2026 | [midi-documented.md](https://wiki.jamtronix.com/motu-828mk3/midi-documented/index.md) | When MIDI flows |
+| C6 | 27 Dec 2026 | [midi-undocumented.md](https://wiki.jamtronix.com/motu-828mk3/midi-undocumented/index.md) | Status: firmware read, not yet written up |
+| C5 | 27 Dec 2026 | [sources.md](https://wiki.jamtronix.com/motu-828mk3/sources/index.md) | Firmware build, documents and tools |
 | C4 | 26 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/motu-828mk3/hardware/index.md#block-diagrams) | Added block diagrams |
 | C3 | 26 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/motu-828mk3/hardware/index.md#io) | Whether USB can power the unit |
 | C2 | 26 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/motu-828mk3/hardware/index.md#io) | Added a table of physical connections |

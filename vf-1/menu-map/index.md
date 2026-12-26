@@ -2,7 +2,7 @@
 
 Every page group of the front panel, for system versions 1.10 to 1.13 (1.00 lacks the 101st patches and Speaker
 Modeling, and 1.12 adds NRM(TAP) to the Assign pages). The rows come from the owner's manual and Roland's update
-readmes; **nothing was watched on a unit and no firmware was read.** The map is complete at the level of pages: the
+readmes; **nothing was watched on a unit, and the rows do not draw on the firmware.** The map is complete at the level of pages: the
 patch-edit row is mapped by kind of page (each Assign, category, name, algorithm display, effect pages, master),
 because the manual shows the split of every effect's parameters across screens only by example.
 
@@ -244,13 +244,12 @@ fields and on to the next page; EXIT returns to the icon row, UTILITY to Play mo
 
 ## Remote navigation
 
-**No.** No message is documented that presses a button or reads the display, and the firmware has not been read to
-look for one [documented (absence)]. What MIDI can do without a hand on the panel:
+**Not by the documents.** No message is documented that presses a button or reads the display [documented (absence)]. What MIDI can do without a hand on the panel:
 
 | ID | What | Message | Tag |
 |---|---|---|---|
-| N1 | Press a button | **none known** | documented (absence) |
-| N2 | Read the display or the page | **none known** | documented (absence) |
+| N1 | Press a button | none documented | documented (absence) |
+| N2 | Read the display or the page | none documented | documented (absence) |
 | N3 | Load a patch | a program change, through the PC MAP or after a bank select; only in Play mode | documented |
 | N4 | Switch the tuner or the effects, or move a parameter | a CC, only through an Assign of the current patch set up for it | documented |
 | N5 | Set any parameter | a DT1 to the UTILITY area or the edit buffer, on any page; the edit buffer needs an SCR after a bulk write | documented |

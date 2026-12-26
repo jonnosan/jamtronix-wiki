@@ -19,7 +19,7 @@
 
 The fifteen files of the **1.13** update, from an archived copy of Roland Germany's 1.13 package, shared in a firmware
 archive. Roland issued them, but no Roland download page for them survives, so no link is given; the hashes are
-here so you can check a copy you obtain yourself. Only their container format was read (no disassembly). There is no
+here so you can check a copy you obtain yourself. They were decoded and disassembled off line. There is no
 `vf1-15.mid` (see [boot-and-firmware.md](https://wiki.jamtronix.com/vf-1/boot-and-firmware/index.md)). The 1.10 and 1.12 sets were not read.
 
 | ID | Build | Size | SHA-256 | Where from |
@@ -46,6 +46,7 @@ here so you can check a copy you obtain yourself. Only their container format wa
 |---|---|---|
 | T1 | a small Standard MIDI File and SysEx reader (Python, standard library) | splitting the update files into messages, checking every checksum, decoding the nibbles and recomputing the check values; parsing a shared patch file |
 | T2 | `pdftotext` and tesseract OCR | text of the MIDI Implementation and of the scanned owner's manual (checked against the page images where it mattered) |
+| T3 | [Ghidra](https://github.com/NationalSecurityAgency/ghidra) 12.2 with the H8 module from [aleph-void/Ghidra-Rare](https://github.com/aleph-void/Ghidra-Rare) | disassembling and decompiling the program |
 
 ## Prior art
 

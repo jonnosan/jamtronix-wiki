@@ -4,6 +4,12 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C10 | 27 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/rev2496/hardware/index.md#block-diagrams) | Diagrams redrawn from the firmware; DSP internals added |
+| C9 | 27 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/rev2496/hardware/index.md#memory-map) | Controller and DSP addresses; chip roles |
+| C8 | 27 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/rev2496/boot-and-firmware/index.md) | Two cipher keys; boot sequence from code |
+| C7 | 27 Dec 2026 | [README.md](https://wiki.jamtronix.com/rev2496/index.md) | Study level: firmware read |
+| C6 | 27 Dec 2026 | [midi-undocumented.md](https://wiki.jamtronix.com/rev2496/midi-undocumented/index.md) | Status: firmware read, MIDI not yet written up |
+| C5 | 27 Dec 2026 | [sources.md](https://wiki.jamtronix.com/rev2496/sources/index.md) | Disassembly tools added |
 | C4 | 27 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/rev2496/hardware/index.md#block-diagrams) | Input label; controller SDRAM added |
 | C3 | 26 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/rev2496/hardware/index.md#block-diagrams) | Added block diagrams |
 | C2 | 26 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/rev2496/hardware/index.md#io) | Added a table of physical connections |

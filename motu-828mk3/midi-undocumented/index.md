@@ -2,12 +2,13 @@
 
 ## Summary
 
-Nothing of our own. **No firmware has been read** and nothing was sent to a unit. The open questions below are
-the targets: a test or service mode, any MIDI the unit answers itself, and remote control of the front panel.
+Nothing is listed yet. The Hybrid's v1.01 firmware has been read in part, but what it offers beyond the documents is
+not written up here, and nothing was sent to a unit. The open questions below cover a test or service mode, any MIDI
+the unit answers itself, and remote control of the front panel.
 
 ## Messages
 
-None found.
+None listed.
 
 ## How it was found
 

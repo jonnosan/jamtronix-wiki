@@ -27,14 +27,14 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 .grid>main:only-child{grid-column:1/-1}
 .copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "BOSS (Roland) VF-1: Boot and firmware", "url": "https://wiki.jamtronix.com/vf-1/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-18", "description": "BOSS (Roland) VF-1: flash layout, boot, power-on keys, update and recovery"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="BOSS (Roland) VF-1: Boot and firmware"><meta property="og:url" content="https://wiki.jamtronix.com/vf-1/boot-and-firmware/"><meta property="og:description" content="BOSS (Roland) VF-1: flash layout, boot, power-on keys, update and recovery"><meta property="og:image" content="https://wiki.jamtronix.com/og/vf-1.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "BOSS (Roland) VF-1: Boot and firmware", "url": "https://wiki.jamtronix.com/vf-1/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-27", "description": "BOSS (Roland) VF-1: flash layout, boot, power-on keys, update and recovery"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="BOSS (Roland) VF-1: Boot and firmware"><meta property="og:url" content="https://wiki.jamtronix.com/vf-1/boot-and-firmware/"><meta property="og:description" content="BOSS (Roland) VF-1: flash layout, boot, power-on keys, update and recovery"><meta property="og:image" content="https://wiki.jamtronix.com/og/vf-1.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
 <header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><ul><li><a href="#versions">Versions</a></li><li><a href="#the-update-files-113">The update files (1.13)</a></li></ul><li><a href="#boot-sequence">Boot sequence</a></li><li><a href="#firmware-update">Firmware update</a></li><ul><li><a href="#procedure">Procedure</a></li><li><a href="#failures-and-recovery">Failures and recovery</a></li></ul><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">VF-1 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/boss-roland/">BOSS (Roland)</a> › <a href="/vf-1/">VF-1</a> › Boot and firmware · last changed 18 Dec 2026 (2a1f939) · <a id="report" data-title="VF-1 Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/vf-1/boot-and-firmware.md">GitHub</a> · <a href="/vf-1/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="BOSS (Roland) VF-1: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/vf-1/boot-and-firmware/ (last changed 18 Dec 2026, 2a1f939). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/vf-1/" >Overview</a><a href="/vf-1/midi-documented/" >Documented MIDI</a><a href="/vf-1/midi-undocumented/" >Undocumented MIDI</a><a href="/vf-1/hardware/" >Hardware</a><a href="/vf-1/boot-and-firmware/" class="on">Boot and firmware</a><a href="/vf-1/file-formats/" >File formats</a><a href="/vf-1/menu-map/" >Menu map</a><a href="/vf-1/sources/" >Sources</a><a href="/vf-1/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="boss-vf-1-boot-and-firmware">BOSS VF-1: boot and firmware</h1>
-<p>The system software has not been disassembled. This page covers the versions, the two power-on key combinations, the
-update procedure as Roland describe it, the update files' format as we read it from the 1.13 files, and what owners
-report about failed updates.</p>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><ul><li><a href="#versions">Versions</a></li><li><a href="#the-update-files-113">The update files (1.13)</a></li></ul><li><a href="#boot-sequence">Boot sequence</a></li><li><a href="#firmware-update">Firmware update</a></li><ul><li><a href="#procedure">Procedure</a></li><li><a href="#failures-and-recovery">Failures and recovery</a></li></ul><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">VF-1 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/boss-roland/">BOSS (Roland)</a> › <a href="/vf-1/">VF-1</a> › Boot and firmware · last changed 27 Dec 2026 (5055095) · <a id="report" data-title="VF-1 Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/vf-1/boot-and-firmware.md">GitHub</a> · <a href="/vf-1/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="BOSS (Roland) VF-1: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/vf-1/boot-and-firmware/ (last changed 27 Dec 2026, 5055095). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/vf-1/" >Overview</a><a href="/vf-1/midi-documented/" >Documented MIDI</a><a href="/vf-1/midi-undocumented/" >Undocumented MIDI</a><a href="/vf-1/hardware/" >Hardware</a><a href="/vf-1/boot-and-firmware/" class="on">Boot and firmware</a><a href="/vf-1/file-formats/" >File formats</a><a href="/vf-1/menu-map/" >Menu map</a><a href="/vf-1/sources/" >Sources</a><a href="/vf-1/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="boss-vf-1-boot-and-firmware">BOSS VF-1: boot and firmware</h1>
+<p>This page covers the versions, the two documented power-on key combinations, the update procedure as Roland describe
+it, the update files' format and flash layout as we read them from the 1.13 files, and what owners report about failed
+updates.</p>
 <h2 id="firmware-images">Firmware images</h2>
 <h3 id="versions">Versions</h3>
 <p>No release notes were ever published; Roland's readmes describe only the procedure [reported
@@ -134,8 +134,8 @@ of the makers' download pages was found.</p>
 <tr>
 <td><a class="rid" id="F7" href="#F7">F7</a></td>
 <td>Same window</td>
-<td><strong>every file writes the same addresses.</strong> So the address is a window into a receive buffer, not a flash address; where a piece goes must come from its order or from the piece number in F8</td>
-<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span></td>
+<td><strong>every file writes the same SysEx addresses.</strong> The address counts nibbles within the file's own 64 KiB flash block: file n is block n, and file 16 is block 0 (loader, vectors, flash routine)</td>
+<td><span class="t t-code">code</span></td>
 </tr>
 <tr>
 <td><a class="rid" id="F8" href="#F8">F8</a></td>
@@ -167,9 +167,8 @@ of the makers' download pages was found.</p>
 counts <strong>15</strong> files while naming the range 01 to 16, owners found the same gap in the 1.12 set and updated
 successfully (<a href="https://synth-diy.org/yg-archives2/group/BOSSVF1/thread/77/">owners' group thread 77</a>), and the piece
 number of file 16 is <code>0</code> [<span class="t t-documented">documented</span>; <span class="t t-reported">reported</span>; <span class="t t-code">code</span>]. Roland Germany's own readme counts 16 files
-[<span class="t t-documented">documented</span>]. So one 64 KiB piece of the flash, number 15, is probably never sent by an update: it may hold the
-loader, user data, or nothing [<span class="t t-inferred">inferred</span>]. For the same reason the fifteen pieces can't be put together into a flash
-image without knowing where each goes; the firmware read that would settle it has not been done.</p>
+[<span class="t t-documented">documented</span>]. So flash block 15 (<code>0x0F0000</code>–<code>0x0FFFFF</code>) is never sent by an update [<span class="t t-code">code</span>]; what it holds is not
+known.</p>
 <h2 id="boot-sequence">Boot sequence</h2>
 <div class="tw"><table>
 <thead>
@@ -214,8 +213,8 @@ image without knowing where each goes; the firmware read that would settle it ha
 </tbody>
 </table></div>
 <p>Neither K2 nor K3 is in the owner's manual; both are in Roland's update readmes. No test or diagnostic mode is
-described in any document or post found [<span class="t t-documented">documented</span> (absence)]. Factory reset is a menu function (UTILITY, FACT
-RESET), not a power-on combination [<span class="t t-documented">documented</span>].</p>
+described in any document or post found [<span class="t t-documented">documented</span> (absence)]. The documented factory reset is a menu function
+(UTILITY, FACT RESET) [<span class="t t-documented">documented</span>].</p>
 <h2 id="firmware-update">Firmware update</h2>
 <h3 id="procedure">Procedure</h3>
 <div class="tw"><table>
@@ -322,8 +321,8 @@ longer numbers of P5 and a check value per piece (F10) [<span class="t t-inferre
 </tr>
 </tbody>
 </table></div>
-<p>So <code>Flash Update</code> survives some failed updates (R1, R6) but not all (R2): the loader, or something it depends on,
-may lie in a part an update can damage [<span class="t t-inferred">inferred</span>]. The reported fixes all slow the sender down or keep the files'
+<p>So <code>Flash Update</code> survives some failed updates (R1, R6) but not all (R2). The loader is in flash block 0, which file
+16 carries [<span class="t t-code">code</span>], so an update can damage it [<span class="t t-inferred">inferred</span>]. The reported fixes all slow the sender down or keep the files'
 timing (F11) [<span class="t t-inferred">inferred</span>].</p>
 <h2 id="open-questions">Open questions</h2>
 <div class="tw"><table>
@@ -336,11 +335,11 @@ timing (F11) [<span class="t t-inferred">inferred</span>].</p>
 <tbody>
 <tr>
 <td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
-<td>Does the loader place each piece by its number (F9) or by its order, and what does it do with a piece out of order?</td>
+<td>What does the loader do with a piece out of order?</td>
 </tr>
 <tr>
 <td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
-<td>What is in flash piece 15, which no update sends?</td>
+<td>What is in flash block 15, which no update sends?</td>
 </tr>
 <tr>
 <td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
@@ -352,11 +351,11 @@ timing (F11) [<span class="t t-inferred">inferred</span>].</p>
 </tr>
 <tr>
 <td><a class="rid" id="Q5" href="#Q5">Q5</a></td>
-<td>Where are the user patches kept (flash or battery-backed RAM), and does an update clear them (P1)?</td>
+<td>User patches are probably in the battery-backed SRAM [<span class="t t-inferred">inferred</span>]; does an update clear them (P1)?</td>
 </tr>
 </tbody>
-</table></div><div data-pagefind-ignore><h2 id="pages">VF-1 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/vf-1/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>23 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/vf-1/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>23 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/vf-1/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/vf-1/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>26 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/vf-1/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/vf-1/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/vf-1/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>18 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/vf-1/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>26 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 27 Dec 2026 from f1a570b</footer>
+</table></div><div data-pagefind-ignore><h2 id="pages">VF-1 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/vf-1/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/vf-1/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>23 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/vf-1/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/vf-1/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/vf-1/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/vf-1/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/vf-1/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/vf-1/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>27 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 27 Dec 2026 from 5055095</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

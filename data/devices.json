@@ -2383,13 +2383,13 @@
   "name": "REV2496",
   "maker": "Behringer",
   "cpu": "Triscend TA7S04 (ARM7TDMI) controller + ADSP-21161N SHARC",
-  "firmware": "the 1.2 update and a 1.2 unit's flash: the container only, no code read yet",
+  "firmware": "the 1.2 update and a 1.2 unit's flash: boot loader, controller code and DSP program disassembled (effects not yet analysed)",
   "documented": "yes: Behringer's MIDI implementation (Rev A): three channels, an NRPN for every parameter, a documented remote panel (every key and encoder by NRPN) and a screen dump, the SysEx command set",
-  "undocumented": "not yet studied",
-  "memory_map": "the flash map (Behringer's); chips from Behringer's schematics",
-  "boot": "the DEQ2496 V1's update format with its own key (TZ'03REV2496), decoded and checked against a unit's flash; the boot loader is never written; STORE and SETUP at power-on. Emulated whole by joelanders/reflecticon",
+  "undocumented": "not yet written up",
+  "memory_map": "flash map (Behringer's), controller and DSP maps from the code; chips from Behringer's schematics; block diagrams",
+  "boot": "the DEQ2496 V1's update format with its own keys, decoded and checked against a unit's flash; the boot loader is never written; STORE and SETUP at power-on. Emulated whole by joelanders/reflecticon",
   "study": [
-   "documents",
+   "firmware",
    null,
    null
   ],
@@ -2428,7 +2428,7 @@
    "not-yet-studied"
   ],
   "last_changed": "2026-12-27",
-  "commit": "f1a570b",
+  "commit": "5055095",
   "url": "https://wiki.jamtronix.com/rev2496/",
   "pages": [
    {
@@ -2688,14 +2688,14 @@
   "slug": "vf-1",
   "name": "VF-1",
   "maker": "BOSS (Roland)",
-  "cpu": "not identified (only a custom DSP is documented)",
-  "firmware": "not read; the 1.13 update (15 Standard MIDI Files) parsed for its container format only; versions 1.00–1.13 from documents and owners' reports",
+  "cpu": "Hitachi/Renesas H8/300H family + Roland ESP effects DSP (inferred); no part numbers",
+  "firmware": "the 1.13 update decoded, disassembled and decompiled (DSP programs not); versions 1.00–1.13 from documents and owners' reports",
   "documented": "yes: MIDI Implementation v1.10 (the whole Roland address map, every algorithm's parameter blocks) and the owner's manual; a few misprints noted (User B bank select value, NUMBER U/D tables)",
-  "undocumented": "not yet studied (no firmware read). From the update files: the update is itself SysEx under the VF-1's model ID 00 23, with a four-byte address into one 64 KiB window per file and a closing message with the piece number and a 16-bit sum check; from owners: the dump format changed in 1.12 (common area sent twice)",
-  "memory_map": "no",
+  "undocumented": "not yet written up from the firmware. From the update files: the update is itself SysEx under the VF-1's model ID 00 23, with a four-byte address into one 64 KiB flash block per file and a closing message with the piece number and a 16-bit sum check; from owners: the dump format changed in 1.12 (common area sent twice)",
+  "memory_map": "CPU map from the code; chips from the code; block diagrams",
   "boot": "power-on keys from Roland's readmes (WRITE + PARAMETER ◄ = flash update, EFFECTS/ENTER = version); the update file format; no file 15 exists in any set; reported failures and their causes",
   "study": [
-   "documents",
+   "firmware",
    null,
    null
   ],
@@ -2703,18 +2703,21 @@
    "VF1",
    "VF 1"
   ],
-  "cpu_family": "Not identified",
+  "cpu_family": "Hitachi H8",
   "processors": {
    "cpu": {
-    "family": "Not identified",
-    "part": "",
-    "rows": [],
+    "family": "Hitachi H8",
+    "part": "H8/300H family, part not identified",
+    "rows": [
+     "C2"
+    ],
     "chips": []
    },
    "dsp": {
     "family": "Maker's custom chip",
-    "part": "BOSS, part not identified",
+    "part": "Roland ESP (inferred)",
     "rows": [
+     "C1",
      "H2"
     ],
     "chips": []
@@ -2724,8 +2727,8 @@
    "field-update",
    "not-yet-studied"
   ],
-  "last_changed": "2026-12-26",
-  "commit": "19a6c95",
+  "last_changed": "2026-12-27",
+  "commit": "5055095",
   "url": "https://wiki.jamtronix.com/vf-1/",
   "pages": [
    {
@@ -3285,13 +3288,13 @@
   "name": "828mk3",
   "maker": "MOTU",
   "cpu": "Atmel AT91SAM7S256 (ARM7) + Xilinx Spartan-3E + TI TMS320C6722, from a teardown",
-  "firmware": "none read; last release reported v1.01",
+  "firmware": "the Hybrid's v1.01 update: ARM application read; DSP and FPGA images not decoded",
   "documented": "no protocol document; the Linux drivers are the reference (snd-firewire-motu, snd-firewire-ctl-services)",
-  "undocumented": "not yet studied",
-  "memory_map": "chips only",
-  "boot": "MOTU's updater over FireWire",
+  "undocumented": "not yet written up",
+  "memory_map": "chips and internal areas; block diagrams",
+  "boot": "MOTU's updater; four-section update file with byte sums",
   "study": [
-   "documents",
+   "firmware",
    null,
    null
   ],
@@ -3327,8 +3330,8 @@
    "field-update",
    "not-yet-studied"
   ],
-  "last_changed": "2026-12-26",
-  "commit": "19a6c95",
+  "last_changed": "2026-12-27",
+  "commit": "5055095",
   "url": "https://wiki.jamtronix.com/motu-828mk3/",
   "pages": [
    {
