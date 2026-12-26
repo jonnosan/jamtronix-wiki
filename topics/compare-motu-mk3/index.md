@@ -1,7 +1,9 @@
 # The MOTU mk3 audio interfaces: firmware compared
 
 MOTU's mk3 audio interfaces share one design: an ARM microcontroller runs the panel and loads a Xilinx FPGA, and in most
-models a TI DSP, from a serial flash. This page compares what MOTU's firmware update files hold for six of them.
+models a TI DSP, from a serial flash. This page compares what MOTU's firmware update files hold for six of them. For the
+828mk3 and Hybrid set against the rest of the 828 line over time, see
+[the 828 generations comparison](https://wiki.jamtronix.com/topics/compare-828-generations/index.md).
 
 | ID | Unit | Firmware read | Host connection | Mic inputs | MIDI DIN |
 |---|---|---|---|---|---|
