@@ -6,13 +6,13 @@ A FireWire audio interface with MIDI IN and OUT, made in two versions: FireWire 
 | ID | Item | Value |
 |---|---|---|
 | I1 | Maker | MOTU (Mark of the Unicorn) |
-| I2 | Model(s) covered | 828mk3 (FireWire) and 828mk3 Hybrid |
+| I2 | Model(s) covered | 828mk3 (FireWire) and 828mk3 Hybrid; compared with its mk3-family siblings in [the family firmware comparison](https://wiki.jamtronix.com/topics/compare-motu-mk3/index.md) |
 | I3 | Firmware studied | the Hybrid's **v1.01** update ("PC v1.01"): the ARM application disassembled and decompiled; the DSP program unpacked but not disassembled; the FPGA design not decoded [code] |
 | I4 | Units examined | none for this write-up |
 | I5 | Findings as of | 27 Dec 2026 |
 | I6 | Study level | firmware read |
 | I7 | Released | 828mk3 2008, 828mk3 Hybrid 2011 (documented: [cdn-data.motu.com](https://cdn-data.motu.com/marketing/motu_products/audio_interfaces/828mk3/828mk3%20NAMM%202008%20PR.pdf)) |
-| I8 | Latest official firmware | 828mk3 Hybrid 1.01 (29 Nov 2012); FireWire 828mk3 not confirmed (reported) |
+| I8 | Latest official firmware | 828mk3 Hybrid 1.01 (29 Nov 2012); FireWire 828mk3 1.06 (documented: [MOTU download](https://motu.com/en-us/download-center/download/149)) |
 
 ## Status
 

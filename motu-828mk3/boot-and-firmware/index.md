@@ -5,7 +5,7 @@
 | ID | Item | Value | Tag |
 |---|---|---|---|
 | B1 | Where it lives | the application in the microcontroller's flash, above a 16 KB boot loader; the FPGA's two configurations and the DSP's program in the 2 MB serial flash | code; reported ([teardown](https://khronscave.blogspot.com/2021/07/72-motu-828-mk3-teardown.html), the chips) |
-| B2 | Latest release | v1.01, 29 Nov 2012, which owners' posts tie to the Hybrid; the last version for the first 828mk3 is not confirmed | reported ([MOTUnation forum](https://www.motunation.com/forum/viewtopic.php?p=342514)) |
+| B2 | Latest release | v1.01 (29 Nov 2012) is the Hybrid's, per owners' posts; the FireWire 828mk3's last release is v1.06, offered by MOTU | reported ([MOTUnation forum](https://www.motunation.com/forum/viewtopic.php?p=342514)); documented ([MOTU download](https://motu.com/en-us/download-center/download/149)) |
 | B3 | Image read | the Hybrid's v1.01 ("PC v1.01"), `828mk3Hybrid.bin`, 998,296 bytes ([sources.md](https://wiki.jamtronix.com/motu-828mk3/sources/index.md)) | code |
 
 ## Boot sequence

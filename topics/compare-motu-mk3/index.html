@@ -1,0 +1,591 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The MOTU mk3 audio interfaces: firmware compared · jamtronix wiki</title><meta name="description" content="The MOTU mk3 audio interfaces: firmware compared">
+<link rel="canonical" href="https://wiki.jamtronix.com/topics/compare-motu-mk3/"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2215%22%20fill%3D%22%23222%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2212%22%20fill%3D%22none%22%20stroke%3D%22%23ddd%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2223.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2220.9%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2216.0%22%20cy%3D%229.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2211.1%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%229.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3C/svg%3E"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+footer{overflow-wrap:anywhere}header b a{text-decoration:none}nav a{margin-right:.8em;display:inline-block}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:has(:target){background:#ff03}[id]{scroll-margin-top:4.5rem}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{white-space:nowrap;text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em;padding:.1rem .4rem;border:1px solid var(--line);border-radius:.3rem;background:var(--bg);color:var(--fg);cursor:pointer}#filter button.on{outline:2px solid var(--fg)}#filter{position:sticky;top:0;background:var(--bg);padding:.3rem 0;z-index:1}
+.hide{display:none}.tw{overflow-x:auto}
+.tabs{display:flex;flex-wrap:wrap;gap:.2rem;margin:.5rem 0;border-bottom:1px solid var(--line)}
+.tabs a{padding:.2rem .55rem;text-decoration:none;border:1px solid transparent;border-bottom:none;border-radius:.3rem .3rem 0 0}
+.tabs a.on{border-color:var(--line);background:var(--hi);font-weight:600}.tabs a:hover{background:var(--hi)}
+.box{border:1px solid var(--line);border-radius:.4rem;padding:.4rem .8rem;margin:.6rem 0;background:var(--hi)}
+.hl{opacity:0;text-decoration:none;margin-left:.3em;font-weight:normal}h2:hover .hl,h3:hover .hl,h4:hover .hl{opacity:.6}
+.grid{display:block}@media(min-width:1150px){body.wide{max-width:90rem}.grid{display:grid;grid-template-columns:minmax(0,1fr) 15rem;gap:2rem}
+#toc{position:sticky;top:.5rem;max-height:96vh;overflow:auto;order:2}}#toc{font-size:.88em}#toc ul{padding-left:1em;margin:.2rem 0}
+#toc summary{cursor:pointer;color:var(--mut)}select{font:inherit;max-width:13em}.filters{margin:.4rem 0}.filters label{margin-right:.8em;display:inline-block}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:block;border:1px solid var(--line);margin:.4rem 0;padding:.2rem .4rem}.stack td{display:block;border:0;padding:.05rem 0}.stack td[data-h]:before{content:attr(data-h) ": ";color:var(--mut)}.stack td:empty{display:none}}
+th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}th[aria-sort=ascending] button:after{content:" ▲"}th[aria-sort=descending] button:after{content:" ▼"}
+.grid>main:only-child{grid-column:1/-1}
+.copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "The MOTU mk3 audio interfaces: firmware compared", "url": "https://wiki.jamtronix.com/topics/compare-motu-mk3/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-27", "description": "The MOTU mk3 audio interfaces: firmware compared"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="The MOTU mk3 audio interfaces: firmware compared"><meta property="og:url" content="https://wiki.jamtronix.com/topics/compare-motu-mk3/"><meta property="og:description" content="The MOTU mk3 audio interfaces: firmware compared"><meta property="og:image" content="https://wiki.jamtronix.com/og/site.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#what-is-in-each-update-file">What is in each update file</a></li><li><a href="#inputs-and-outputs">Inputs and outputs</a></li><li><a href="#shared-and-different">Shared and different</a></li><ul><li><a href="#how-much-arm-code-is-shared">How much ARM code is shared</a></li></ul><li><a href="#midi">MIDI</a></li><li><a href="#block-diagrams">Block diagrams</a></li><ul><li><a href="#physical-the-family">Physical: the family</a></li><li><a href="#logical-stock-firmware">Logical: stock firmware</a></li><li><a href="#logical-modified-firmware">Logical: modified firmware</a></li></ul><li><a href="#not-covered">Not covered</a></li><li><a href="#sources">Sources</a></li></ul></details><main data-pagefind-body><h1 id="the-motu-mk3-audio-interfaces-firmware-compared">The MOTU mk3 audio interfaces: firmware compared</h1>
+<p>MOTU's mk3 audio interfaces share one design: an ARM microcontroller runs the panel and loads a Xilinx FPGA, and in most
+models a TI DSP, from a serial flash. This page compares what MOTU's firmware update files hold for six of them.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Unit</th>
+<th>Firmware read</th>
+<th>Host connection</th>
+<th>Mic inputs</th>
+<th>MIDI DIN</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="M1" href="#M1">M1</a></td>
+<td><a href="/motu-828mk3/">828mk3 Hybrid</a></td>
+<td>1.01</td>
+<td>FireWire or USB 2.0</td>
+<td>2</td>
+<td>IN and OUT</td>
+</tr>
+<tr>
+<td><a class="rid" id="M2" href="#M2">M2</a></td>
+<td><a href="/motu-828mk3/">828mk3 (FireWire)</a></td>
+<td>1.06</td>
+<td>FireWire</td>
+<td>2</td>
+<td>IN and OUT</td>
+</tr>
+<tr>
+<td><a class="rid" id="M3" href="#M3">M3</a></td>
+<td>896mk3 Hybrid</td>
+<td>1.02</td>
+<td>FireWire or USB 2.0</td>
+<td>8</td>
+<td><strong>none</strong></td>
+</tr>
+<tr>
+<td><a class="rid" id="M4" href="#M4">M4</a></td>
+<td>Traveler-mk3</td>
+<td>1.02</td>
+<td>FireWire</td>
+<td>4</td>
+<td>IN and OUT</td>
+</tr>
+<tr>
+<td><a class="rid" id="M5" href="#M5">M5</a></td>
+<td>UltraLite-mk3 Hybrid</td>
+<td>1.07</td>
+<td>FireWire or USB 2.0</td>
+<td>2</td>
+<td>IN and OUT</td>
+</tr>
+<tr>
+<td><a class="rid" id="M6" href="#M6">M6</a></td>
+<td>Audio Express</td>
+<td>1.04</td>
+<td>FireWire or USB 2.0</td>
+<td>2</td>
+<td>IN and OUT</td>
+</tr>
+</tbody>
+</table></div>
+<p>The update files were split and checked, and each ARM program decompiled. The DSP programs were unpacked but not
+disassembled, and no FPGA design was decoded. Nothing was tried on a unit, and no updater was run. Tags: <strong>documented</strong>
+(MOTU's manuals and pages), <strong>code</strong> (read from the update files), <strong>reported</strong>, <strong>inferred</strong>; see the
+<a href="/about/#provenance">top-level README</a>.</p>
+<h2 id="what-is-in-each-update-file">What is in each update file</h2>
+<p>All six files have the same container: a header with a size, a byte sum of all that follows and a version word, then
+one section each for the ARM program, one or two FPGA bitstreams, and the DSP program. Every checksum verifies, and no
+signature was seen. Whether the boot loader, which is in none of the files, checks more is not known. [<span class="t t-code">code</span>]</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Unit</th>
+<th>File, bytes</th>
+<th>ARM program in use</th>
+<th>FPGA (from the bitstream's ID)</th>
+<th>Bitstreams, bytes each</th>
+<th>DSP program, unpacked</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="U1" href="#U1">U1</a></td>
+<td>828mk3 Hybrid</td>
+<td>998,296</td>
+<td>to about <code>0x39650</code></td>
+<td>Spartan-3E XC3S500E</td>
+<td>2 × 283,776 (FireWire, USB)</td>
+<td>228,868 bytes</td>
+</tr>
+<tr>
+<td><a class="rid" id="U2" href="#U2">U2</a></td>
+<td>828mk3</td>
+<td>693,612</td>
+<td>to about <code>0x32FA0</code></td>
+<td>XC3S500E</td>
+<td>1 × 283,776</td>
+<td>204,976 bytes</td>
+</tr>
+<tr>
+<td><a class="rid" id="U3" href="#U3">U3</a></td>
+<td>896mk3 Hybrid</td>
+<td>1,116,568</td>
+<td>to about <code>0x3A060</code></td>
+<td>Spartan-3A XC3S700A</td>
+<td>2 × 341,618</td>
+<td>231,492 bytes</td>
+</tr>
+<tr>
+<td><a class="rid" id="U4" href="#U4">U4</a></td>
+<td>Traveler-mk3</td>
+<td>713,148</td>
+<td>to about <code>0x3A470</code></td>
+<td>XC3S500E</td>
+<td>1 × 283,776</td>
+<td>227,872 bytes</td>
+</tr>
+<tr>
+<td><a class="rid" id="U5" href="#U5">U5</a></td>
+<td>UltraLite-mk3 Hybrid</td>
+<td>988,264</td>
+<td>to about <code>0x38A00</code></td>
+<td>XC3S500E</td>
+<td>2 × 283,776</td>
+<td>216,920 bytes</td>
+</tr>
+<tr>
+<td><a class="rid" id="U6" href="#U6">U6</a></td>
+<td>Audio Express</td>
+<td>717,900</td>
+<td>to about <code>0x1D200</code></td>
+<td>Spartan-3A XC3S400A</td>
+<td>2 × 235,858</td>
+<td><strong>no DSP section</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>In every file the ARM program is a 240 KB image linked at <code>0x4000</code>, with RAM at <code>0x200000</code>; the rest of it is unused
+padding. [<span class="t t-code">code</span>] A 16 KB boot loader below it, as in an AT91SAM7S256, is the 828mk3's arrangement
+(<a href="https://khronscave.blogspot.com/2021/07/72-motu-828-mk3-teardown.html">teardown</a>); for the others it is [<span class="t t-inferred">inferred</span>].</p>
+<h2 id="inputs-and-outputs">Inputs and outputs</h2>
+<p>Channel totals are MOTU's, at 44.1 or 48 kHz. [<span class="t t-documented">documented</span>]</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Unit</th>
+<th>Analogue in</th>
+<th>Analogue out</th>
+<th>Digital</th>
+<th>Clock</th>
+<th>Total in / out</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="IO1" href="#IO1">IO1</a></td>
+<td>828mk3 and Hybrid</td>
+<td>2 mic/guitar, 8 line</td>
+<td>8 line, 2 main XLR, phones, 2 mic sends</td>
+<td>S/PDIF coax, 2 optical banks</td>
+<td>word clock</td>
+<td>see the device page</td>
+<td><a href="/motu-828mk3/hardware/#io">hardware</a></td>
+</tr>
+<tr>
+<td><a class="rid" id="IO2" href="#IO2">IO2</a></td>
+<td>896mk3 Hybrid</td>
+<td>8 mic/line combo</td>
+<td>8 XLR, 2 main XLR, phones</td>
+<td>AES/EBU, S/PDIF coax, 2 optical banks</td>
+<td>word clock</td>
+<td>28 / 32</td>
+<td><a href="https://motu.com/products/motuaudio/896mk3/i-o.html">MOTU, I/O</a>, <a href="https://cdn-data.motu.com/manuals/firewire-usb-audio/896mk3_User_Guide_Win.pdf">guide</a></td>
+</tr>
+<tr>
+<td><a class="rid" id="IO3" href="#IO3">IO3</a></td>
+<td>Traveler-mk3</td>
+<td>4 mic/guitar, 4 line</td>
+<td>8 line, phones</td>
+<td>AES/EBU, S/PDIF coax, 2 optical banks</td>
+<td>word clock</td>
+<td>28 / 30</td>
+<td><a href="https://cdn-data.motu.com/manuals/firewire-usb-audio/Traveler-mk3_User_Guide_Win.pdf">guide</a></td>
+</tr>
+<tr>
+<td><a class="rid" id="IO4" href="#IO4">IO4</a></td>
+<td>UltraLite-mk3 Hybrid</td>
+<td>2 mic/guitar, 6 line</td>
+<td>8 line, 2 main, phones</td>
+<td>S/PDIF coax</td>
+<td>none listed</td>
+<td>10 / 14</td>
+<td><a href="https://motu.com/products/motuaudio/ultralite-mk3/i-o.html">MOTU, I/O</a>, <a href="https://cdn-data.motu.com/manuals/firewire-usb-audio/UltraLite-mk3_Hybrid_Win.pdf">guide</a></td>
+</tr>
+<tr>
+<td><a class="rid" id="IO5" href="#IO5">IO5</a></td>
+<td>Audio Express</td>
+<td>2 mic/guitar, 2 line</td>
+<td>4 line, phones</td>
+<td>S/PDIF coax</td>
+<td>none listed</td>
+<td>6 / 6</td>
+<td><a href="https://cdn-data.motu.com/manuals/firewire-usb-audio/Audio_Express_User_Guide_Win.pdf">guide</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>The 896mk3 guide cited is the FireWire model's. The Audio Express also has a foot switch input. [<span class="t t-documented">documented</span>]</p>
+<h2 id="shared-and-different">Shared and different</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Point</th>
+<th>What was found</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="D1" href="#D1">D1</a></td>
+<td>Control of the FPGA</td>
+<td>all six ARM programs write and read a file of 8-bit registers at 16-bit addresses</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D2" href="#D2">D2</a></td>
+<td>DSP loading</td>
+<td>the five with a DSP unpack it from the same Huffman format to a TI boot image, run from external RAM</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D3" href="#D3">D3</a></td>
+<td>DSP programs</td>
+<td>five different builds; no two files are the same</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D4" href="#D4">D4</a></td>
+<td>Mixes</td>
+<td>the five with a DSP name eight, MIX 1 to MIX 8; the Audio Express's guide gives four mix busses</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D5" href="#D5">D5</a></td>
+<td>Audio Express mixer</td>
+<td>with no DSP program, its mixing is presumably done in the FPGA</td>
+<td><span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D6" href="#D6">D6</a></td>
+<td>Two FPGA designs</td>
+<td>the Hybrid models and the Audio Express carry two, one for each host connection</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (which is which, beyond the 828mk3)</td>
+</tr>
+<tr>
+<td><a class="rid" id="D7" href="#D7">D7</a></td>
+<td>Analogue control parts named in the program</td>
+<td>PGA2500 mic gain: 828mk3 (both) and 896mk3. CS3308 volume: 828mk3 (both), UltraLite-mk3, Audio Express</td>
+<td><span class="t t-code">code</span> (names only)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="how-much-arm-code-is-shared">How much ARM code is shared</h3>
+<p>Share of each program's words that lie in a run of 12 or more that the other program also has, with branch targets and
+addresses blanked. Read across a row. It includes common library code, and it undercounts where the compiler rearranged
+the same source.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Unit</th>
+<th>828 Hybrid</th>
+<th>828 FW</th>
+<th>896</th>
+<th>Traveler</th>
+<th>UltraLite</th>
+<th>Express</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="S1" href="#S1">S1</a></td>
+<td>828mk3 Hybrid</td>
+<td></td>
+<td>60 %</td>
+<td>77 %</td>
+<td>63 %</td>
+<td>67 %</td>
+<td>24 %</td>
+</tr>
+<tr>
+<td><a class="rid" id="S2" href="#S2">S2</a></td>
+<td>828mk3</td>
+<td>69 %</td>
+<td></td>
+<td>65 %</td>
+<td>70 %</td>
+<td>67 %</td>
+<td>26 %</td>
+</tr>
+<tr>
+<td><a class="rid" id="S3" href="#S3">S3</a></td>
+<td>896mk3 Hybrid</td>
+<td>77 %</td>
+<td>56 %</td>
+<td></td>
+<td>65 %</td>
+<td>65 %</td>
+<td>24 %</td>
+</tr>
+<tr>
+<td><a class="rid" id="S4" href="#S4">S4</a></td>
+<td>Traveler-mk3</td>
+<td>62 %</td>
+<td>61 %</td>
+<td>65 %</td>
+<td></td>
+<td>61 %</td>
+<td>24 %</td>
+</tr>
+<tr>
+<td><a class="rid" id="S5" href="#S5">S5</a></td>
+<td>UltraLite-mk3 Hybrid</td>
+<td>68 %</td>
+<td>59 %</td>
+<td>66 %</td>
+<td>63 %</td>
+<td></td>
+<td>30 %</td>
+</tr>
+<tr>
+<td><a class="rid" id="S6" href="#S6">S6</a></td>
+<td>Audio Express</td>
+<td>50 %</td>
+<td>47 %</td>
+<td>49 %</td>
+<td>50 %</td>
+<td>59 %</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="midi">MIDI</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Unit</th>
+<th>Sends MIDI from the control processor</th>
+<th>Reads received MIDI</th>
+<th>"All Notes Off"</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="C1" href="#C1">C1</a></td>
+<td>828mk3 Hybrid</td>
+<td>yes</td>
+<td>no</td>
+<td>yes</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C2" href="#C2">C2</a></td>
+<td>828mk3</td>
+<td>yes</td>
+<td>no</td>
+<td>yes</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C3" href="#C3">C3</a></td>
+<td>896mk3 Hybrid</td>
+<td>no MIDI ports</td>
+<td>no</td>
+<td>no</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C4" href="#C4">C4</a></td>
+<td>Traveler-mk3</td>
+<td>yes</td>
+<td>no</td>
+<td>yes</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C5" href="#C5">C5</a></td>
+<td>UltraLite-mk3 Hybrid</td>
+<td>yes</td>
+<td>no</td>
+<td>yes</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C6" href="#C6">C6</a></td>
+<td>Audio Express</td>
+<td>yes</td>
+<td>no</td>
+<td>not found</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>In the five models with MIDI, the program writes a byte to one FPGA register (<code>0x74</code>) to send it, and reads back only
+  IN and OUT activity flags (<code>0x75</code>) and transmitter status (<code>0x76</code>). No program reads <code>0x74</code>. [<span class="t t-code">code</span>]</li>
+<li>So none of these control programs takes control over MIDI IN: there is no handling of control changes, program changes
+  or SysEx. The DIN bytes pass through the FPGA, to the computer or to MIDI OUT. [<span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (the path)]</li>
+<li>The DSP programs and FPGA designs have not been read, so this is not a statement about them. A DIN byte would have to
+  pass through the FPGA to reach the DSP, and nothing read here shows that it does. [<span class="t t-inferred">inferred</span>]</li>
+<li>The 896mk3, with no MIDI ports, has no send or activity code at <code>0x74</code> and <code>0x75</code>, which supports what those two
+  registers are. [<span class="t t-code">code</span>]</li>
+</ul>
+<h2 id="block-diagrams">Block diagrams</h2>
+<pre class="mermaid">flowchart TB
+  k1[&quot;digital&quot;]:::dig
+  k2[&quot;analogue&quot;]:::ana
+  k3[&quot;converter&quot;]:::conv
+  k4([&quot;socket or control&quot;]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<p>Solid arrows carry sound, dotted arrows control.</p>
+<h3 id="physical-the-family">Physical: the family</h3>
+<p>The control links are read from the firmware. The audio wiring, analogue stages and converters are inferred. Not every
+model has every box.</p>
+<pre class="mermaid">flowchart LR
+  a([&quot;analogue sockets&quot;]):::ext &lt;--&gt; an[&quot;preamps, trim, volume&quot;]:::ana &lt;--&gt; cv[&quot;converters&quot;]:::conv &lt;--&gt; fpga[&quot;Spartan-3E or 3A FPGA&quot;]:::dig
+  d([&quot;digital and clock sockets&quot;]):::ext &lt;--&gt; fpga
+  fpga &lt;--&gt; dsp[&quot;TI DSP, not in Audio Express&quot;]:::dig
+  fpga &lt;--&gt; host[&quot;FireWire and USB interface chips&quot;]:::dig &lt;--&gt; pc([&quot;computer&quot;]):::ext
+  midi([&quot;MIDI, not on 896mk3&quot;]):::ext &lt;-.-&gt; fpga
+  cpu[&quot;ARM microcontroller&quot;]:::dig -. &quot;SPI registers&quot; .-&gt; fpga
+  cpu -. &quot;boot and settings&quot; .-&gt; dsp
+  fl[&quot;serial flash&quot;]:::dig -.-&gt; cpu
+  pan([&quot;front panel and LCD&quot;]):::ext &lt;-.-&gt; cpu
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<h3 id="logical-stock-firmware">Logical: stock firmware</h3>
+<p>The order of blocks inside the DSP and FPGA is inferred from manuals and panel menus.</p>
+<pre class="mermaid">flowchart LR
+  in[&quot;inputs&quot;]:::dig --&gt; mix[&quot;mixes: 8 in DSP models, 4 in Audio Express&quot;]:::dig --&gt; route[&quot;output assignment&quot;]:::dig --&gt; out[&quot;outputs&quot;]:::dig
+  fx[&quot;EQ, dynamics, reverb (DSP models)&quot;]:::dig &lt;--&gt; mix
+  in --&gt; toPC([&quot;to computer&quot;]):::ext
+  pc([&quot;computer playback&quot;]):::ext --&gt; route
+  cpu[&quot;ARM: panel and settings&quot;]:::dig -.-&gt; mix
+  cpu -.-&gt; route
+  midiin([&quot;MIDI IN&quot;]):::ext -. &quot;through the FPGA&quot; .-&gt; midiout([&quot;MIDI OUT or computer&quot;]):::ext
+  cpu -. &quot;send only&quot; .-&gt; midiout
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<p>The effects blocks are documented for the 828mk3 (see its <a href="/motu-828mk3/hardware/">hardware page</a>); for the other DSP
+models they are [<span class="t t-inferred">inferred</span>].</p>
+<h3 id="logical-modified-firmware">Logical: modified firmware</h3>
+<p>None known.</p>
+<h2 id="not-covered">Not covered</h2>
+<p>The 4pre (<span class="t t-reported">reported</span> to have no MIDI ports), Track16 and 828x firmware was not read. No mk3 FireWire-only 896mk3 or
+UltraLite-mk3 update was found in MOTU's downloads.</p>
+<h2 id="sources">Sources</h2>
+<p>MOTU's downloads, read off line. No image is in this repository.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>File</th>
+<th>Bytes</th>
+<th>SHA-256</th>
+<th>Download</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="F1" href="#F1">F1</a></td>
+<td><code>828mk3Hybrid.bin</code></td>
+<td>998,296</td>
+<td><code>7242cf6230b11bfb0f81342268b002fe000dffd540949f9d952c19236cfc865d</code></td>
+<td><a href="https://motu.com/en-us/download-center/download/120">download</a></td>
+</tr>
+<tr>
+<td><a class="rid" id="F2" href="#F2">F2</a></td>
+<td><code>828mk3.bin</code></td>
+<td>693,612</td>
+<td><code>89b55a3409211180112454a0da4aa1ce1185be7d6ef93bd369bdc7a67456d4e8</code></td>
+<td><a href="https://motu.com/en-us/download-center/download/149">download</a></td>
+</tr>
+<tr>
+<td><a class="rid" id="F3" href="#F3">F3</a></td>
+<td><code>896mk3hybrid.bin</code></td>
+<td>1,116,568</td>
+<td><code>be05b232fdb4656ee52912c767884a54df695fd3a16128101360dfa9070c2c9a</code></td>
+<td><a href="https://motu.com/en-us/download-center/download/160">download</a></td>
+</tr>
+<tr>
+<td><a class="rid" id="F4" href="#F4">F4</a></td>
+<td><code>FullImage_Travelermk3.bin</code></td>
+<td>713,148</td>
+<td><code>f27a264a3e366bb93821db086c97a64b82539ff183dce610f260cff7624ff7d0</code></td>
+<td><a href="https://motu.com/en-us/download-center/download/280">download</a></td>
+</tr>
+<tr>
+<td><a class="rid" id="F5" href="#F5">F5</a></td>
+<td><code>ultralitemk3hybrid.bin</code></td>
+<td>988,264</td>
+<td><code>2cc9dee19964d456a5e9a2fb4b343daaaf92f8d279c83141e60ed8ea97a50163</code></td>
+<td><a href="https://motu.com/en-us/download-center/download/175">download</a></td>
+</tr>
+<tr>
+<td><a class="rid" id="F6" href="#F6">F6</a></td>
+<td><code>audioexpress.bin</code></td>
+<td>717,900</td>
+<td><code>ab137b972430b3a4503c24e18527dfa4b38469e9246da520ca55d0b64e4cb385</code></td>
+<td><a href="https://motu.com/en-us/download-center/download/206">download</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Manuals and MOTU pages are linked where used. The 828mk3's chips and connectors: <a href="/motu-828mk3/sources/">Sources</a>.</p></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 27 Dec 2026 from 56dad93</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+let shown=0,tagged=0,other=0;document.querySelectorAll('main table').forEach(tb=>{const rs=tb.querySelectorAll('tbody tr');
+if(!tb.querySelector('tbody .t')){other+=rs.length;return;}rs.forEach(r=>{const ok=!t||!!r.querySelector('.t-'+t);
+r.classList.toggle('hide',!ok);tagged++;shown+=ok;});});const n=document.getElementById('fcount');
+n.textContent=t?`showing ${shown} of ${tagged} tagged rows`+(other?` (${other} rows in tables without tags are left as they are)`:''):'';
+if(t){const first=[...document.querySelectorAll('main tbody tr')].find(r=>!r.classList.contains('hide')&&r.querySelector('.t-'+t));
+if(first)first.scrollIntoView({block:'center'});}});}
+document.querySelectorAll('main h2[id],main h3[id],main h4[id]').forEach(h=>{const a=document.createElement('a');
+a.className='hl';a.href='#'+h.id;a.textContent='¶';a.title='Copy a link to this section';h.appendChild(a);});
+document.addEventListener('click',e=>{const a=e.target.closest('a.hl,a.rid,#cite');if(!a)return;e.preventDefault();
+const txt=a.id==='cite'?a.dataset.cite:location.origin+location.pathname+a.getAttribute('href');
+if(a.id!=='cite')history.replaceState(null,'',a.getAttribute('href'));navigator.clipboard.writeText(txt).then(()=>{
+const t=document.createElement('div');t.className='copied';t.textContent=a.id==='cite'?'Citation copied':'Link copied';
+document.body.appendChild(t);setTimeout(()=>t.remove(),1500);});});
+const toc=document.getElementById('toc');if(toc&&matchMedia('(max-width:1149px)').matches)toc.open=false;
+const fl=document.querySelectorAll('.filters select');if(fl.length){const run=()=>{const want={};fl.forEach(x=>want[x.name]=x.value);let n=0;
+document.querySelectorAll('#devtable tbody tr').forEach(r=>{const ok=Object.entries(want).every(([k,v])=>!v||(' '+r.dataset[k]+' ').includes(' '+v+' '));
+r.classList.toggle('hide',!ok);n+=ok;});document.getElementById('devcount').textContent=n;};fl.forEach(x=>x.addEventListener('change',run));}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script><script type="module">import m from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";m.initialize({startOnLoad:true,securityLevel:"strict",deterministicIds:true,theme:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"default"});</script></body></html>
