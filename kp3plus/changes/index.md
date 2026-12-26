@@ -4,6 +4,11 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C10 | 26 Dec 2026 | [dsp.md](https://wiki.jamtronix.com/kp3plus/dsp/index.md) | New: effect slots, effect types, pad mapping, delay memory |
+| C9 | 26 Dec 2026 | [midi-undocumented.md](https://wiki.jamtronix.com/kp3plus/midi-undocumented/index.md#messages) | What `59`, `70`, `72` and `73` do; hazards |
+| C8 | 26 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/kp3plus/boot-and-firmware/index.md#firmware-update) | The USB update protocol |
+| C7 | 26 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/kp3plus/hardware/index.md#the-panel-in-ram) | Panel state in RAM; DSP blocks |
+| C6 | 26 Dec 2026 | [README.md](https://wiki.jamtronix.com/kp3plus/index.md), [menu-map.md](https://wiki.jamtronix.com/kp3plus/menu-map/index.md) | Findings and what was seen on a unit |
 | C5 | 26 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/kp3plus/hardware/index.md#block-diagrams) | Added block diagrams |
 | C4 | 26 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/kp3plus/hardware/index.md#io) | Whether USB can power the unit |
 | C3 | 26 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/kp3plus/hardware/index.md#io) | DC power input polarity |

@@ -6,7 +6,7 @@ that sample's settings, and **SHIFT alone is the way out** of all of them, witho
 a factory test program that the owner's manual doesn't mention; some of those pages overwrite your settings (H1, H2).
 
 From Korg's [owner's manual](https://cdn.korg.com/us/support/download/files/f122899da1fd3f0c176b6936f161aa54.pdf) and the code of system version **1.04**. Every menu, page and power-on combination in the code is
-here. **Nothing on this page has been watched on a unit.** The format is explained in
+here. **Little on this page has been watched on a unit**: the version display, the update mode and a calibration page (AUTO BPM + SAMPLING) were seen on 26 December 2026. The format is explained in
 [the template](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/TEMPLATE/menu-map.md).
 
 ## Panel

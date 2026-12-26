@@ -50,11 +50,11 @@ flowchart LR
 
 ### Logical: inside the DSP, stock firmware
 
-The DSP program, loaded from the H8S flash, has not been read: the effects are one box. The paths around it are from the manual.
+An effect program is a chain of up to five slots, from the code; [dsp.md](https://wiki.jamtronix.com/kp3plus/dsp/index.md) has the detail. The paths around it are from the manual.
 
 ```mermaid
 flowchart LR
-  in["input, MUTE"]:::dig --> fx["effect program, not read"]:::dig --> mix["output mix"]:::dig --> o["D/A"]:::conv
+  in["input, MUTE"]:::dig --> fx["effect program: up to 5 slots"]:::dig --> mix["output mix"]:::dig --> o["D/A"]:::conv
   in -->|"dry, CONNECTION at DIRECT"| mix
   in --> smp["sampler: 4 banks"]:::dig --> mix
   mix -->|"resampling"| smp
@@ -67,15 +67,15 @@ flowchart LR
 
 ### Logical: modified firmware
 
-None known.
+Not covered here.
 
 ### Block by block
 
 | ID | Block | How it works | Made in | Tag |
 |---|---|---|---|---|
 | BB1 | Sound source | the inputs, and samples recorded from them or from the output | converter; digital | documented |
-| BB2 | Effects | one program at a time, played on the pad; SEND outputs the effect only, DIRECT adds the input | digital, DSP | documented; reported (the chip) |
-| BB3 | Filters, LFOs, envelopes, drive | inside the effect programs, which are unread | digital, DSP | inferred |
+| BB2 | Effects | one program at a time, a chain of up to five small ones ([dsp.md](https://wiki.jamtronix.com/kp3plus/dsp/index.md)), played on the pad; SEND outputs the effect only, DIRECT adds the input | digital, DSP | documented; code; reported (the chip) |
+| BB3 | Filters, LFOs, envelopes, drive | effect types of their own, and two LFOs that follow the tempo ([dsp.md](https://wiki.jamtronix.com/kp3plus/dsp/index.md#effect-types)) | digital, DSP | code; inferred (names) |
 | BB4 | Sampler | four banks, loop or one-shot, with resampling | digital, DSP and SDRAM | documented; inferred (where it runs) |
 | BB5 | Control | panel, pad, MIDI, USB and SD card | digital, H8S | code |
 | BB6 | Conversion | 24-bit, 48 kHz | converter | reported (KP3 service manual) |
@@ -120,6 +120,25 @@ code drives them.
 
 The SD card is reached through none of the parallel bus areas (there is no absolute access to the unused areas),
 so it is most likely on a serial interface — not yet pinned.
+
+## The panel in RAM
+
+What the H8S keeps of its own panel, read from RAM while a unit ran:
+
+| ID | Address | What | Tag |
+|---|---|---|---|
+| RP1 | `0xFFE22A`, 32 bytes | the pad's 64 lights: 4 bits each (0–7), top row first, left cell in the high half | measured 26 Dec 2026 |
+| RP2 | `0xFFE418`, 4 bytes | the display: 7 segments and the dot (bit 7), left digit first | measured 26 Dec 2026 |
+| RP3 | `0xFFE41C`, 4 bytes | the button lights, one bit each; a blinking one is also set 4 bytes on, at `0xFFE420` | code; HOLD and PROGRAM MEMORY 4 measured 26 Dec 2026 |
+| RP4 | `0xFFDF69`, 3 bytes | the buttons held, 0 = pressed | code |
+| RP5 | `0xFFFFCE` | bit 1 HOLD, bit 3 CONNECTION at SEND, bit 4 effect on | measured 26 Dec 2026 |
+| RP6 | `0xFFE209`, `0xFFE20A` | pad X and Y, 0–127; `0xFF` when not touched | measured 26 Dec 2026 |
+| RP7 | `0xFFE4B6` | tempo times 10 | measured 26 Dec 2026 |
+| RP8 | `0xFFE096` | program number, from 0 | measured 26 Dec 2026 |
+
+Each button has a number, and the routine at `0x5B22` acts on it through the table of the current mode (pointer at `0xFFE07A`): 0–7 SHIFT, WRITE,
+TAP/RANGE, AUTO BPM, one not named, power, CONNECTION, knob; 8–15 HOLD, PAD MOTION, MUTE, SAMPLING, SAMPLE BANK D, C, B, A; 16–23 PROGRAM MEMORY 1–8.
+Calling it with HOLD's number switched HOLD on and off. No MIDI message reaches it. [code; HOLD measured 26 Dec 2026]
 
 ## Sources
 

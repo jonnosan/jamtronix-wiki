@@ -2271,13 +2271,13 @@
   "cpu": "Renesas H8S/2215 (HD64F2215, big-endian) + TMS320VC5501 DSP",
   "firmware": "System Updater 1.04 (the last; KORG SYSTEM FILE VSB) read in full",
   "documented": "yes: owner's manual + MIDI implementation (header F0 42 3g 00 01 1A, the dump/request/status set, the CC/note control map); the firmware's validation table shows the documented receive set is the whole of it",
-  "undocumented": "a channel-independent F0 42 21 … 7F service protocol the maker never documents: five sub-commands that load and reset the second-processor DSP over its host port (set-address-then-stream) and a two-stage effect-parameter editor (0x72: group/item/value → a DSP mailbox write); write-only over MIDI (no handler reaches a MIDI-out path), though the firmware reads the DSP back internally. A factory test program behind buttons held at power-on, which reports on MIDI OUT under a third header (F0 42 22 …). No remote panel. From the code, nothing sent to a unit",
-  "memory_map": "from the code: on-chip flash/RAM/I-O and the external bus (DSP host port, the LED/button matrix, a USB controller); no schematic",
-  "boot": "KORG SYSTEM FILE VSB container (plain, not encrypted); plain public updater; the DSP program lives in the H8S flash and is streamed to the DSP at boot",
+  "undocumented": "a channel-independent F0 42 21 … 7F service protocol the maker never documents: five sub-commands that write DSP memory, start a DSP program of the sender's, and edit effect parameters, slot types and the pad mapping; write-only over MIDI (no handler reaches a MIDI-out path), though the firmware reads the DSP back internally. A factory test program behind buttons held at power-on, which reports on MIDI OUT under a third header (F0 42 22 …). No remote panel over MIDI. Code of our own ran in an effect slot of a unit",
+  "memory_map": "from the code: on-chip flash/RAM/I-O and the external bus (DSP host port, the LED/button matrix, a USB controller); the DSP's effect slots, 41 effect types and delay memory; no schematic",
+  "boot": "KORG SYSTEM FILE VSB container (plain, not encrypted); plain public updater; the DSP program lives in the H8S flash and is streamed to the DSP at boot; the update's USB protocol",
   "study": [
    "unit",
    "2026-12-15",
-   "2026-12-15"
+   "2026-12-26"
   ],
   "aliases": [
    "KP3+",
@@ -2313,7 +2313,7 @@
    "field-update"
   ],
   "last_changed": "2026-12-26",
-  "commit": "19a6c95",
+  "commit": "cb33f6a",
   "url": "https://wiki.jamtronix.com/kp3plus/",
   "pages": [
    {
@@ -2355,6 +2355,11 @@
     "title": "Sources",
     "url": "https://wiki.jamtronix.com/kp3plus/sources/",
     "markdown": "https://wiki.jamtronix.com/kp3plus/sources/index.md"
+   },
+   {
+    "title": "KP3+: inside the DSP",
+    "url": "https://wiki.jamtronix.com/kp3plus/dsp/",
+    "markdown": "https://wiki.jamtronix.com/kp3plus/dsp/index.md"
    },
    {
     "title": "Changes",

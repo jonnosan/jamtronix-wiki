@@ -5,8 +5,8 @@
 | I1 | Maker | Korg |
 | I2 | Model(s) covered | KAOSS PAD KP3+ |
 | I3 | Firmware studied | System Updater **1.04** (8 July 2016, the last release) — the `KORG SYSTEM FILE` VSB image read in full. Addresses are for build 1.04 |
-| I4 | Units examined | the documented dumps were captured and validated on a unit (15 December 2026); the undocumented service protocol was **not** sent to any unit |
-| I5 | Findings as of | 17 December 2026 |
+| I4 | Units examined | the documented dumps were captured and validated on a unit (15 December 2026); of the undocumented service messages only `0x59` was sent, and the update protocol used (26 December 2026) |
+| I5 | Findings as of | 26 December 2026 |
 | I6 | Study level | tried on a unit |
 | I7 | Released | 2013 (reported: [engadget.com](https://www.engadget.com/2013-03-26-korg-kaoss.html)) |
 | I8 | Latest official firmware | System Updater 1.04 (8 July 2016) (documented: [Korg](https://www.korg.com/us/support/download/product/0/124/)) |
@@ -16,7 +16,8 @@
 | ID | Part | Status | File |
 |---|---|---|---|
 | S1 | Documented MIDI | complete: the dump/request/status set and the CC/note control map; the firmware's own validation table confirms the documented receive set is the whole of it | [midi-documented.md](https://wiki.jamtronix.com/kp3plus/midi-documented/index.md) |
-| S2 | Undocumented MIDI | a channel-independent `F0 42 21 … 7F` service protocol — a DSP load/reset channel and a two-stage effect-parameter editor — write-only over MIDI; and the reports the factory test program sends; all code-read | [midi-undocumented.md](https://wiki.jamtronix.com/kp3plus/midi-undocumented/index.md) |
+| S2 | Undocumented MIDI | a channel-independent `F0 42 21 … 7F` service protocol — a DSP load/reset channel and a two-stage effect-parameter editor — write-only over MIDI; and the reports the factory test program sends; code-read, `0x59` also tried on a unit | [midi-undocumented.md](https://wiki.jamtronix.com/kp3plus/midi-undocumented/index.md) |
+| S7 | Inside the DSP | the kernel, five effect slots, 41 effect types, the pad mapping and the delay memory; slots and memory partly checked on a unit | [dsp.md](https://wiki.jamtronix.com/kp3plus/dsp/index.md) |
 | S3 | Hardware and memory map | H8S/2215 control CPU + a TMS320VC5501 DSP, from the code (no schematic) | [hardware.md](https://wiki.jamtronix.com/kp3plus/hardware/index.md) |
 | S4 | Boot and firmware update | the `KORG SYSTEM FILE` VSB container, a plain public updater, the DSP program streamed from the H8S flash at boot, 17 power-on button combinations | [boot-and-firmware.md](https://wiki.jamtronix.com/kp3plus/boot-and-firmware/index.md) |
 | S5 | File and filesystem formats | the `.p3a` all-data file and the SysEx dump-payload maps | [file-formats.md](https://wiki.jamtronix.com/kp3plus/file-formats/index.md) |
@@ -33,7 +34,9 @@
   no handler on it reaches any MIDI-out path — so it loads the DSP but cannot read it back out over MIDI. [code]
 - **`0x72` is a single-parameter editor** the documented protocol has no message for: a `GROUP ITEM VALUE` selector
   plus a 14-bit data value, validated at three levels, that writes a RAM shadow and posts a mailbox message to the
-  DSP. [code; what each item *is* is inferred]
+  DSP. [code]
+- **Effects are chains of up to five small DSP programs**, and a slot runs whatever code is written into it: with `0x59` a unit ran a
+  pass-through and a pad-controlled clipper that are not Korg's. Four complete effects are in the flash that no program uses. [code; measured 26 Dec 2026]
 - **`0x71` sets a 21-bit address then streams data to external memory at `0x200000`** — a host-port window with a
   reset line and a ready flag, i.e. a DSP access channel tunnelled over MIDI. [code; the host-port identity inferred]
 - **The documented receive path is complete**: the firmware looks up incoming function codes in a validation table

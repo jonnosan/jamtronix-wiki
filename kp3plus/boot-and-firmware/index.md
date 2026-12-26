@@ -19,7 +19,7 @@ matches the part's 16 KB of RAM. [code]
 
 **The DSP program lives in this H8S flash and is streamed to the DSP over the host port at boot** — not from a
 separate flash or the SD card. The `0x71` MIDI service command (see [midi-undocumented.md](https://wiki.jamtronix.com/kp3plus/midi-undocumented/index.md))
-exposes the same host-port load mechanism. [code; the host-port identity inferred]
+exposes the same host-port load mechanism. [code; the host-port identity inferred] What it loads is in [dsp.md](https://wiki.jamtronix.com/kp3plus/dsp/index.md#programs-in-the-flash).
 
 ## Buttons held at power-on
 
@@ -50,7 +50,29 @@ The update is a plain public download from the maker (no form, no login); the Wi
 payload to the unit, which writes it to flash. The image carries no CRC or signature field of its own, but its 16-bit words add up to zero, and test 2 of the factory
 test program checks that. [code / documented]
 
+**In update mode the unit is not a MIDI device.** It is USB `0944:1001` with one vendor-specific interface, bulk in `0x82`, bulk out `0x02`, 64-byte packets. The
+messages are SysEx-shaped all the same, `F0 42 23 00 01 1A <cmd> … F7`. [code; measured 26 Dec 2026]
+
+| ID | Cmd | Message | Answer | Tag |
+|---|---|---|---|---|
+| UP1 | `00` | are you there | `01 00 08 00 01` | code; measured 26 Dec 2026 |
+| UP2 | `02` | which version | `03`, then the two version bytes | code; measured 26 Dec 2026 |
+| UP3 | `04` | start: `01 00`, the new version (`0x40` added to its first byte lets the same or an older one in) | `05 00` | code; measured 26 Dec 2026 |
+| UP4 | `06` | one of 256 blocks: number, 1,024 bytes, 8-bit sum | `05 00` once it is written | code; measured 26 Dec 2026 |
+
+| ID | Fact | Tag |
+|---|---|---|
+| UF1 | the first eight blocks stay in RAM until the end, so nothing is erased before the ninth arrives | code |
+| UF2 | an update to the version already there leaves the first 8 KB, with the loader, as it is. From another version the last step rewrites it, and power lost in that moment may leave no update mode | code; inferred (the loss) |
+| UF3 | a block with a wrong sum is refused, and the display says "Err6" | code; measured 26 Dec 2026 |
+| UF4 | the 256 blocks take about 65 seconds, and "End" on the display closes it | measured 26 Dec 2026 |
+| UF5 | once the loader has been spoken to, the power button no longer works until the end; pulling the adapter does | code |
+| UF6 | `01`, `03` and `05` are answered with an error; the loader does not check the number of any other command and jumps to a stray address | code |
+| UF7 | on Windows 11, Korg's own updater could not be used: the system blocked its 2012 driver (Code 39) | measured 26 Dec 2026 |
+
+1.02 was updated to 1.04 this way on a unit. [measured 26 Dec 2026]
+
 ## Open questions
 
-- What the power-on combinations look like on a unit; none has been tried.
+- What the power-on combinations other than P1, P4 and P8 look like on a unit.
 - The exact SD-card interface and its command path.

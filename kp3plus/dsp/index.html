@@ -1,0 +1,729 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Korg KP3+: KP3+: inside the DSP · jamtronix wiki</title><meta name="description" content="Korg KP3+: a page of its own">
+<link rel="canonical" href="https://wiki.jamtronix.com/kp3plus/dsp/"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2215%22%20fill%3D%22%23222%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2212%22%20fill%3D%22none%22%20stroke%3D%22%23ddd%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2223.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2220.9%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2216.0%22%20cy%3D%229.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2211.1%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%229.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3C/svg%3E"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+footer{overflow-wrap:anywhere}header b a{text-decoration:none}nav a{margin-right:.8em;display:inline-block}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:has(:target){background:#ff03}[id]{scroll-margin-top:4.5rem}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{white-space:nowrap;text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em;padding:.1rem .4rem;border:1px solid var(--line);border-radius:.3rem;background:var(--bg);color:var(--fg);cursor:pointer}#filter button.on{outline:2px solid var(--fg)}#filter{position:sticky;top:0;background:var(--bg);padding:.3rem 0;z-index:1}
+.hide{display:none}.tw{overflow-x:auto}
+.tabs{display:flex;flex-wrap:wrap;gap:.2rem;margin:.5rem 0;border-bottom:1px solid var(--line)}
+.tabs a{padding:.2rem .55rem;text-decoration:none;border:1px solid transparent;border-bottom:none;border-radius:.3rem .3rem 0 0}
+.tabs a.on{border-color:var(--line);background:var(--hi);font-weight:600}.tabs a:hover{background:var(--hi)}
+.box{border:1px solid var(--line);border-radius:.4rem;padding:.4rem .8rem;margin:.6rem 0;background:var(--hi)}
+.hl{opacity:0;text-decoration:none;margin-left:.3em;font-weight:normal}h2:hover .hl,h3:hover .hl,h4:hover .hl{opacity:.6}
+.grid{display:block}@media(min-width:1150px){body.wide{max-width:90rem}.grid{display:grid;grid-template-columns:minmax(0,1fr) 15rem;gap:2rem}
+#toc{position:sticky;top:.5rem;max-height:96vh;overflow:auto;order:2}}#toc{font-size:.88em}#toc ul{padding-left:1em;margin:.2rem 0}
+#toc summary{cursor:pointer;color:var(--mut)}select{font:inherit;max-width:13em}.filters{margin:.4rem 0}.filters label{margin-right:.8em;display:inline-block}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:block;border:1px solid var(--line);margin:.4rem 0;padding:.2rem .4rem}.stack td{display:block;border:0;padding:.05rem 0}.stack td[data-h]:before{content:attr(data-h) ": ";color:var(--mut)}.stack td:empty{display:none}}
+th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}th[aria-sort=ascending] button:after{content:" ▲"}th[aria-sort=descending] button:after{content:" ▼"}
+.grid>main:only-child{grid-column:1/-1}
+.copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Korg KP3+: KP3+: inside the DSP", "url": "https://wiki.jamtronix.com/kp3plus/dsp/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-26", "description": "Korg KP3+: a page of its own"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Korg KP3+: KP3+: inside the DSP"><meta property="og:url" content="https://wiki.jamtronix.com/kp3plus/dsp/"><meta property="og:description" content="Korg KP3+: a page of its own"><meta property="og:image" content="https://wiki.jamtronix.com/og/kp3plus.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#programs-in-the-flash">Programs in the flash</a></li><li><a href="#audio">Audio</a></li><li><a href="#the-five-effect-slots">The five effect slots</a></li><li><a href="#effect-types">Effect types</a></li><li><a href="#pad-and-knobs">Pad and knobs</a></li><li><a href="#tempo">Tempo</a></li><li><a href="#delay-memory">Delay memory</a></li><li><a href="#reading-and-writing-dsp-memory">Reading and writing DSP memory</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#sources">Sources</a></li><li><a href="#pages">KP3+ pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/korg/">Korg</a> › <a href="/kp3plus/">KP3+</a> › KP3+: inside the DSP · last changed 26 Dec 2026 (cb33f6a) · <a id="report" data-title="KP3+ KP3+: inside the DSP" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/kp3plus/dsp.md">GitHub</a> · <a href="/kp3plus/dsp/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Korg KP3+: KP3+: inside the DSP. jamtronix wiki, https://wiki.jamtronix.com/kp3plus/dsp/ (last changed 26 Dec 2026, cb33f6a). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/kp3plus/" >Overview</a><a href="/kp3plus/midi-documented/" >Documented MIDI</a><a href="/kp3plus/midi-undocumented/" >Undocumented MIDI</a><a href="/kp3plus/hardware/" >Hardware</a><a href="/kp3plus/boot-and-firmware/" >Boot and firmware</a><a href="/kp3plus/file-formats/" >File formats</a><a href="/kp3plus/menu-map/" >Menu map</a><a href="/kp3plus/sources/" >Sources</a><a href="/kp3plus/dsp/" class="on">Inside the DSP</a><a href="/kp3plus/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="kp3-inside-the-dsp">KP3+: inside the DSP</h1>
+<p>How the effects run: the kernel, the five effect slots, how the pad reaches them, and the delay memory. For firmware
+<strong>1.04</strong>. Read from the program the H8S loads into the TMS320VC5501 and from the H8S code that feeds it; what was
+checked on a unit is tagged measured. Addresses are <strong>DSP word addresses</strong> unless marked H8S.</p>
+<h2 id="programs-in-the-flash">Programs in the flash</h2>
+<p>All DSP code is in the H8S's flash, in Korg's own compressed blocks (magic <code>PZ55</code>): 226 of them, each with its unpacked
+size, packed size and a 16-bit sum of the unpacked bytes. [<span class="t t-code">code</span>]</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Program</th>
+<th>Runs</th>
+<th>Loaded at</th>
+<th>Entry (byte)</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="PG1" href="#PG1">PG1</a></td>
+<td>kernel</td>
+<td>in normal use</td>
+<td>word <code>0x80</code>, <code>0x7F00</code> bytes</td>
+<td><code>0x5764</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="PG2" href="#PG2">PG2</a></td>
+<td>"thru"</td>
+<td>power-on with PROGRAM MEMORY 2</td>
+<td>word <code>0x80</code>, <code>0x7F00</code> bytes</td>
+<td><code>0x46C0</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="PG3" href="#PG3">PG3</a></td>
+<td>memory test</td>
+<td>power-on with PROGRAM MEMORY 1</td>
+<td>word <code>0x80</code>, <code>0xFF00</code> bytes</td>
+<td><code>0x4158</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="PG4" href="#PG4">PG4</a></td>
+<td>effect overlays</td>
+<td>loaded into the slots as programs change</td>
+<td>see the slots</td>
+<td></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="PG5" href="#PG5">PG5</a></td>
+<td>150 program records, 256 bytes each</td>
+<td>not code: which effects, levels and pad mapping</td>
+<td>H8S RAM <code>0xFFBB80</code></td>
+<td></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="audio">Audio</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Fact</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="AU1" href="#AU1">AU1</a></td>
+<td>48,000 Hz, in blocks of 4 stereo frames</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="AU2" href="#AU2">AU2</a></td>
+<td>a sample is a 32-bit signed word, most significant half at the even address</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="AU3" href="#AU3">AU3</a></td>
+<td>input left and right at <code>0x1C52</code> and <code>0x1C54</code>, a second copy at <code>0x1C56</code> and <code>0x1C58</code>; output at <code>0x1C72</code> and <code>0x1C74</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="AU4" href="#AU4">AU4</a></td>
+<td>the input peak is at <code>0x06DB</code>, copied to H8S <code>0xFFE478</code>. The input a slot sees is <strong>half</strong> the level this word shows</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 26 Dec 2026</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="the-five-effect-slots">The five effect slots</h2>
+<p>An effect program is a chain of up to five small programs. Each frame the kernel calls the code of every slot whose flag is not zero. [<span class="t t-code">code</span>]</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Slot</th>
+<th>Code</th>
+<th>Data (XAR2)</th>
+<th>Work RAM (XAR3)</th>
+<th>Output bus</th>
+<th>Flag</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="SL0" href="#SL0">SL0</a></td>
+<td>0</td>
+<td><code>0x3800</code></td>
+<td><code>0x0C00</code></td>
+<td><code>0x1100</code></td>
+<td><code>0x1C92</code></td>
+<td><code>0x1D34</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="SL1" href="#SL1">SL1</a></td>
+<td>1</td>
+<td><code>0x3000</code></td>
+<td><code>0x0800</code></td>
+<td><code>0x1200</code></td>
+<td><code>0x1CB2</code></td>
+<td><code>0x1D35</code></td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 26 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="SL2" href="#SL2">SL2</a></td>
+<td>2</td>
+<td><code>0x3200</code></td>
+<td><code>0x0900</code></td>
+<td><code>0x1300</code></td>
+<td><code>0x1CD2</code></td>
+<td><code>0x1D36</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="SL3" href="#SL3">SL3</a></td>
+<td>3</td>
+<td><code>0x3400</code></td>
+<td><code>0x0A00</code></td>
+<td><code>0x1400</code></td>
+<td><code>0x1CF2</code></td>
+<td><code>0x1D37</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="SL4" href="#SL4">SL4</a></td>
+<td>4</td>
+<td><code>0x3600</code></td>
+<td><code>0x0B00</code></td>
+<td><code>0x1500</code></td>
+<td><code>0x1D12</code></td>
+<td><code>0x1D38</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Code is <code>0x200</code> words, data and work RAM <code>0x100</code> each. Types <code>0x40</code> and up are double size and take the next slot too.</p>
+<p><strong>The head of a data block</strong>, the same for most types:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Word</th>
+<th>What</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="DH1" href="#DH1">DH1</a></td>
+<td>0–2</td>
+<td>address of the first source, then the steps to the second and third</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="DH2" href="#DH2">DH2</a></td>
+<td>3–5</td>
+<td>gains in use</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="DH3" href="#DH3">DH3</a></td>
+<td>6, 7</td>
+<td>smoothing of the gains</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="DH4" href="#DH4">DH4</a></td>
+<td>8, 9</td>
+<td>target gains, 0 to <code>0x7FFF</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="DH5" href="#DH5">DH5</a></td>
+<td><code>0x0A</code></td>
+<td>address of the slot's output bus: left at +0, right at +2</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>A slot runs any code written into it.</strong> With SysEx <code>0x59</code> (<a href="/kp3plus/midi-undocumented/#messages">Undocumented MIDI</a>, U1) writing the words, on a
+unit running 1.04: a 7-word pass-through in slot 1 gave the input at its output and ignored the pad, and a 17-word hard
+clipper with its limit taken from pad X gave the calculated level and third harmonic within 0.1 dB at three pad positions. A
+program change puts the stock effect back. [<span class="t t-measured">measured</span> 26 Dec 2026]</p>
+<h2 id="effect-types">Effect types</h2>
+<p>A slot's type number picks its overlay, through the H8S table of start routines at <code>0x27994</code>. The names are inferred from the programs that use each type.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Type</th>
+<th>Words</th>
+<th>Programs using it</th>
+<th>What</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="TY1" href="#TY1">TY1</a></td>
+<td><code>0x01</code></td>
+<td>505</td>
+<td>26</td>
+<td>compressor</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (name)</td>
+</tr>
+<tr>
+<td><a class="rid" id="TY2" href="#TY2">TY2</a></td>
+<td><code>0x02</code></td>
+<td>844</td>
+<td>86</td>
+<td>filter</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (name)</td>
+</tr>
+<tr>
+<td><a class="rid" id="TY3" href="#TY3">TY3</a></td>
+<td><code>0x03</code>, <code>0x19</code></td>
+<td>583, 433</td>
+<td>33, 21</td>
+<td>band split and isolator</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (name)</td>
+</tr>
+<tr>
+<td><a class="rid" id="TY4" href="#TY4">TY4</a></td>
+<td><code>0x04</code>, <code>0x06</code></td>
+<td>340, 643</td>
+<td>4, 2</td>
+<td>in the distortion programs</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (name)</td>
+</tr>
+<tr>
+<td><a class="rid" id="TY5" href="#TY5">TY5</a></td>
+<td><code>0x05</code>, <code>0x45</code></td>
+<td>418, 418</td>
+<td>1, 1</td>
+<td>4-band and 8-band EQ</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (name)</td>
+</tr>
+<tr>
+<td><a class="rid" id="TY6" href="#TY6">TY6</a></td>
+<td><code>0x07</code></td>
+<td>435</td>
+<td>9</td>
+<td>decimator</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (name)</td>
+</tr>
+<tr>
+<td><a class="rid" id="TY7" href="#TY7">TY7</a></td>
+<td><code>0x08</code>, <code>0x10</code></td>
+<td>750</td>
+<td>17, 0</td>
+<td>delay</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (name)</td>
+</tr>
+<tr>
+<td><a class="rid" id="TY8" href="#TY8">TY8</a></td>
+<td><code>0x09</code>, <code>0x0A</code></td>
+<td>533</td>
+<td>1, 26</td>
+<td>delay with more taps</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (name)</td>
+</tr>
+<tr>
+<td><a class="rid" id="TY9" href="#TY9">TY9</a></td>
+<td><code>0x0D</code></td>
+<td>633</td>
+<td>6</td>
+<td>tape-style echo</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (name)</td>
+</tr>
+<tr>
+<td><a class="rid" id="TY10" href="#TY10">TY10</a></td>
+<td><code>0x0F</code></td>
+<td>696</td>
+<td>12</td>
+<td>flanger</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (name)</td>
+</tr>
+<tr>
+<td><a class="rid" id="TY11" href="#TY11">TY11</a></td>
+<td><code>0x11</code></td>
+<td>392</td>
+<td>7</td>
+<td>phaser</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (name)</td>
+</tr>
+<tr>
+<td><a class="rid" id="TY12" href="#TY12">TY12</a></td>
+<td><code>0x12</code></td>
+<td>263</td>
+<td>8</td>
+<td>auto pan and slicer</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (name)</td>
+</tr>
+<tr>
+<td><a class="rid" id="TY13" href="#TY13">TY13</a></td>
+<td><code>0x13</code></td>
+<td>342</td>
+<td>2</td>
+<td>ring modulator</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (name)</td>
+</tr>
+<tr>
+<td><a class="rid" id="TY14" href="#TY14">TY14</a></td>
+<td><code>0x14</code>, <code>0x15</code></td>
+<td>709, 562</td>
+<td>4, 6</td>
+<td>pitch shifter; grain shifter</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (name)</td>
+</tr>
+<tr>
+<td><a class="rid" id="TY15" href="#TY15">TY15</a></td>
+<td><code>0x16</code></td>
+<td>296</td>
+<td>18</td>
+<td>oscillator and noise</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (name)</td>
+</tr>
+<tr>
+<td><a class="rid" id="TY16" href="#TY16">TY16</a></td>
+<td><code>0x18</code></td>
+<td>531</td>
+<td>7</td>
+<td>shuttle, vinyl and rewind loops</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (name)</td>
+</tr>
+<tr>
+<td><a class="rid" id="TY17" href="#TY17">TY17</a></td>
+<td><code>0x1A</code></td>
+<td>337</td>
+<td>2</td>
+<td>gate</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (name)</td>
+</tr>
+<tr>
+<td><a class="rid" id="TY18" href="#TY18">TY18</a></td>
+<td><code>0x1B</code>, <code>0x1C</code>, <code>0x1D</code></td>
+<td>113</td>
+<td>4, 2, 5</td>
+<td>sample playing</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (name)</td>
+</tr>
+<tr>
+<td><a class="rid" id="TY19" href="#TY19">TY19</a></td>
+<td><code>0x1E</code></td>
+<td>344</td>
+<td>12</td>
+<td>not settled</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="TY20" href="#TY20">TY20</a></td>
+<td><code>0x23</code></td>
+<td>988</td>
+<td>1</td>
+<td>ducking compressor</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (name)</td>
+</tr>
+<tr>
+<td><a class="rid" id="TY21" href="#TY21">TY21</a></td>
+<td><code>0x25</code></td>
+<td>836</td>
+<td>4</td>
+<td>vinyl brake</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (name)</td>
+</tr>
+<tr>
+<td><a class="rid" id="TY22" href="#TY22">TY22</a></td>
+<td><code>0x40</code>, <code>0x41</code></td>
+<td>559, 438</td>
+<td>11, 3</td>
+<td>reverb; gate reverb</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (name)</td>
+</tr>
+<tr>
+<td><a class="rid" id="TY23" href="#TY23">TY23</a></td>
+<td><code>0x42</code></td>
+<td>842</td>
+<td>3</td>
+<td>reverse delay</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (name)</td>
+</tr>
+<tr>
+<td><a class="rid" id="TY24" href="#TY24">TY24</a></td>
+<td><code>0x43</code></td>
+<td>28</td>
+<td>5</td>
+<td>vocoder</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (name)</td>
+</tr>
+<tr>
+<td><a class="rid" id="TY25" href="#TY25">TY25</a></td>
+<td><code>0x44</code></td>
+<td>1,363</td>
+<td>6</td>
+<td>drum patterns</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (name)</td>
+</tr>
+<tr>
+<td><a class="rid" id="TY26" href="#TY26">TY26</a></td>
+<td><code>0x47</code></td>
+<td>1,444</td>
+<td>16</td>
+<td>looper</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (name)</td>
+</tr>
+<tr>
+<td><a class="rid" id="TY27" href="#TY27">TY27</a></td>
+<td><code>0x0E</code></td>
+<td>747</td>
+<td>1</td>
+<td>used by Yoi Yoi</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="TY28" href="#TY28">TY28</a></td>
+<td><code>0x0B</code>, <code>0x0C</code>, <code>0x17</code>, <code>0x27</code></td>
+<td>718, 747, 425, 812</td>
+<td>0</td>
+<td><strong>complete effects that no stock program uses</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="TY29" href="#TY29">TY29</a></td>
+<td><code>0x1F</code>–<code>0x22</code>, <code>0x24</code>, <code>0x26</code>, <code>0x46</code></td>
+<td>none</td>
+<td>0</td>
+<td>empty numbers</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>The heaviest stock program by instruction count is VowelFilt, about 1,360 instructions a frame in its slots; Compressor runs
+about 210. [<span class="t t-code">code</span>]</p>
+<h2 id="pad-and-knobs">Pad and knobs</h2>
+<p>A program record holds a <strong>controller matrix</strong> of 16 rows. A controller's value, 0 to 127, is scaled between the row's low
+and high value and given to the type's parameter routine, which writes a word into the slot's data block. The effect just
+reads that word. [<span class="t t-code">code</span>]</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Record bytes</th>
+<th>What</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="PR1" href="#PR1">PR1</a></td>
+<td><code>0x00</code>–<code>0x0B</code></td>
+<td>name</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="PR2" href="#PR2">PR2</a></td>
+<td><code>0x0C</code>–<code>0x28</code></td>
+<td>levels, output and LFOs, partly understood</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="PR3" href="#PR3">PR3</a></td>
+<td><code>0x29</code>–<code>0x2D</code></td>
+<td>effect type of slots 0 to 4; 0 = empty</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="PR4" href="#PR4">PR4</a></td>
+<td><code>0x2E</code>–<code>0x4B</code></td>
+<td>three sources with a gain, per slot</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="PR5" href="#PR5">PR5</a></td>
+<td><code>0x4C</code>–<code>0xAF</code></td>
+<td>20 parameters per slot</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="PR6" href="#PR6">PR6</a></td>
+<td><code>0xB0</code>–<code>0xFF</code></td>
+<td>the matrix: controller, group, parameter, low and high</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Controllers: 1 LEVEL, 2 FX DEPTH, 3 touch, 4 pad X, 5 pad Y, 6 and 7 X above and below the centre, 8 and 9 the same for Y, 10 the mean
+of X and Y. [<span class="t t-code">code</span>]</p>
+<h2 id="tempo">Tempo</h2>
+<p>The tempo times 10 is the H8S word <code>0xFFE4B6</code> (1453 read on a unit showing 145.3 BPM). The H8S turns it into periods and writes
+those into the DSP, again at each change. No beat position reaches the DSP, so an effect's phase starts at the touch.
+[<span class="t t-code">code</span>; the word <span class="t t-measured">measured</span> 26 Dec 2026]</p>
+<h2 id="delay-memory">Delay memory</h2>
+<p>A 16-bit SDRAM on the DSP's external bus, from word <code>0x8000</code>. Each slot has its own region of <code>0x44000</code> words, 2.90 seconds of
+16-bit stereo. [<span class="t t-code">code</span>]</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Slot</th>
+<th>Region starts at word</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="DM1" href="#DM1">DM1</a></td>
+<td>0</td>
+<td><code>0x118000</code></td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 26 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="DM2" href="#DM2">DM2</a></td>
+<td>1</td>
+<td><code>0x8000</code></td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 26 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="DM3" href="#DM3">DM3</a></td>
+<td>2</td>
+<td><code>0x4C000</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="DM4" href="#DM4">DM4</a></td>
+<td>3</td>
+<td><code>0x90000</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="DM5" href="#DM5">DM5</a></td>
+<td>4</td>
+<td><code>0xD4000</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>The delay regions end at word <code>0x15C000</code>; the sample banks follow, to <code>0x7C4000</code>. [<span class="t t-code">code</span>]</p>
+<p><strong>Two ways in.</strong> The delays, the looper, the vinyl brake and the pitch and grain shifters point a register straight at the SDRAM and move one 32-bit
+stereo frame at a time. The reverb has no such pointers and uses <strong>transfer lists</strong> that the kernel runs by DMA once per block. [<span class="t t-code">code</span>]</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>List entries</th>
+<th>Direction</th>
+<th>On-chip side (byte addresses)</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="TL1" href="#TL1">TL1</a></td>
+<td>0–29, 6 per slot</td>
+<td>on-chip to SDRAM</td>
+<td><code>0x33A4</code>–<code>0x348C</code>; second list <code>0x3624</code>–<code>0x370C</code></td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 26 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="TL2" href="#TL2">TL2</a></td>
+<td>30–79, 10 per slot</td>
+<td>SDRAM to on-chip</td>
+<td><code>0x3494</code>–<code>0x361C</code>; second list <code>0x3714</code>–<code>0x389C</code></td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 26 Dec 2026</td>
+</tr>
+</tbody>
+</table></div>
+<p>The lists are at <code>0x0D00</code> and <code>0x0E40</code>; one is filled while the other runs. An entry is a 32-bit source and a 32-bit destination, both
+byte addresses, and a zero SDRAM address skips it. With the Reverb program 9 writes and 17 reads were in use in each list; with the Delay program, none.</p>
+<p><strong>What the delay and the looper keep in their data blocks</strong> (seen in slot 1 at 145.3 BPM):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Effect</th>
+<th>Word</th>
+<th>What</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="LW1" href="#LW1">LW1</a></td>
+<td>Delay</td>
+<td><code>0x0826</code></td>
+<td>delay time in frames, 16.16 fixed point: 619.1 idle (1/32 of a beat), 825.4 with the pad held at the middle (1/24)</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 26 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="LW2" href="#LW2">LW2</a></td>
+<td>Delay</td>
+<td><code>0x082C</code>, <code>0x082E</code>, <code>0x0830</code></td>
+<td>ring length, write place, region base</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 26 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="LW3" href="#LW3">LW3</a></td>
+<td>Slice Loop</td>
+<td><code>0x0834</code></td>
+<td>loop length in frames times 1024, written by the H8S from tempo and pad: 9,908 frames with the pad held, half a beat</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 26 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="LW4" href="#LW4">LW4</a></td>
+<td>Slice Loop</td>
+<td><code>0x081A</code>, <code>0x081E</code></td>
+<td>length and base: it takes the regions of slots 1 and 2 as two halves</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 26 Dec 2026</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="reading-and-writing-dsp-memory">Reading and writing DSP memory</h2>
+<p>The H8S talks to the kernel through a mailbox at <code>0x100</code>; the kernel looks at it between blocks. [<span class="t t-code">code</span>]</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>H8S routine</th>
+<th>What</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="MB1" href="#MB1">MB1</a></td>
+<td><code>0x2776</code></td>
+<td>writes a word at a DSP address; also what SysEx <code>0x59</code> reaches</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 26 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="MB2" href="#MB2">MB2</a></td>
+<td><code>0x26E8</code></td>
+<td>reads the word at an address below <code>0x4000</code> over the host port. No MIDI message reaches it</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 26 Dec 2026</td>
+</tr>
+</tbody>
+</table></div>
+<p>MB2 gives back its own argument when the host port is shut, so a value equal to the address proves nothing. [<span class="t t-code">code</span>]</p>
+<h2 id="open-questions">Open questions</h2>
+<ul>
+<li>How many DSP cycles are free: the clock into the DSP isn't known.</li>
+<li>What type <code>0x1E</code> does, and what the unused types sound like.</li>
+<li>What the bytes of the record's levels and LFO page mean, one by one.</li>
+</ul>
+<h2 id="sources">Sources</h2>
+<p>The code of 1.04 and TI's public documents for the TMS320VC5501, among them the <a href="https://www.ti.com/lit/ug/spru374g/spru374g.pdf">C55x instruction set guide</a>. <a href="/kp3plus/sources/">Sources</a> has the rest.</p><div data-pagefind-ignore><h2 id="pages">KP3+ pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/kp3plus/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>26 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/kp3plus/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>23 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/kp3plus/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>26 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/kp3plus/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>26 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/kp3plus/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>26 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/kp3plus/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/kp3plus/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>26 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/kp3plus/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><b>KP3+: inside the DSP</b></td><td>a page of its own</td><td>26 Dec 2026</td></tr><tr><td><a class="rid" id="page-P10" href="#page-P10">P10</a></td><td><a href="/kp3plus/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>26 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 26 Dec 2026 from cb33f6a</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+let shown=0,tagged=0,other=0;document.querySelectorAll('main table').forEach(tb=>{const rs=tb.querySelectorAll('tbody tr');
+if(!tb.querySelector('tbody .t')){other+=rs.length;return;}rs.forEach(r=>{const ok=!t||!!r.querySelector('.t-'+t);
+r.classList.toggle('hide',!ok);tagged++;shown+=ok;});});const n=document.getElementById('fcount');
+n.textContent=t?`showing ${shown} of ${tagged} tagged rows`+(other?` (${other} rows in tables without tags are left as they are)`:''):'';
+if(t){const first=[...document.querySelectorAll('main tbody tr')].find(r=>!r.classList.contains('hide')&&r.querySelector('.t-'+t));
+if(first)first.scrollIntoView({block:'center'});}});}
+document.querySelectorAll('main h2[id],main h3[id],main h4[id]').forEach(h=>{const a=document.createElement('a');
+a.className='hl';a.href='#'+h.id;a.textContent='¶';a.title='Copy a link to this section';h.appendChild(a);});
+document.addEventListener('click',e=>{const a=e.target.closest('a.hl,a.rid,#cite');if(!a)return;e.preventDefault();
+const txt=a.id==='cite'?a.dataset.cite:location.origin+location.pathname+a.getAttribute('href');
+if(a.id!=='cite')history.replaceState(null,'',a.getAttribute('href'));navigator.clipboard.writeText(txt).then(()=>{
+const t=document.createElement('div');t.className='copied';t.textContent=a.id==='cite'?'Citation copied':'Link copied';
+document.body.appendChild(t);setTimeout(()=>t.remove(),1500);});});
+const toc=document.getElementById('toc');if(toc&&matchMedia('(max-width:1149px)').matches)toc.open=false;
+const fl=document.querySelectorAll('.filters select');if(fl.length){const run=()=>{const want={};fl.forEach(x=>want[x.name]=x.value);let n=0;
+document.querySelectorAll('#devtable tbody tr').forEach(r=>{const ok=Object.entries(want).every(([k,v])=>!v||(' '+r.dataset[k]+' ').includes(' '+v+' '));
+r.classList.toggle('hide',!ok);n+=ok;});document.getElementById('devcount').textContent=n;};fl.forEach(x=>x.addEventListener('change',run));}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

@@ -1,7 +1,7 @@
 # KP3+: undocumented MIDI
 
 Everything the firmware accepts that no maker's document for this device describes. All of it is **read from the
-code**; nothing on this path was sent to a unit.
+code**; of these messages only `0x59` was sent to a unit (26 December 2026).
 
 ## Summary
 
@@ -27,8 +27,8 @@ drive the DSP but cannot read anything back out over MIDI.
 
 | ID | Sub | Payload | Function | Tag |
 |---|---|---|---|---|
-| U1 | `0x59` | variable | sub-dispatcher: on its first 16-bit word, a DSP-mailbox write of a 3- or 4-word message (via `0x2776`) | code |
-| U2 | `0x70` | 6 bytes | DSP reset-and-handshake: pulse a line, wait on a ready flag, then act (`0x002FD8`) | code |
+| U1 | `0x59` | variable | **writes DSP memory**: a form word, a DSP word address, then the value; form `0x0201` writes 16 bits, `0x0401` 32 bits (via `0x2776`). No address is refused | code; `0x0201` measured 26 Dec 2026 |
+| U2 | `0x70` | 6 bytes + stream | **resets the DSP and starts a program of the sender's**: a 21-bit load address, a 21-bit entry address, then the program, 7 bytes in 8, until `F7` (`0x2FD8`). No length or sum is checked | code |
 | U3 | `0x71` | 3 bytes + stream | set a 21-bit address, then stream data to it with autoincrement — the writes land at external `0x200000`+ | code |
 | U4 | `0x72` | 6 bytes | the effect-parameter editor, below (`0x00C774`) | code |
 | U5 | `0x73` | 8 bytes | copy the payload into four parallel RAM tables, indexed by its first byte (`0x00C964`) | code |
@@ -44,7 +44,11 @@ bytes combine to a 14-bit value `(DATA_MSB << 7) | DATA_LSB`.
 | E4 | DATA (bytes 3–4) | the 14-bit value written: each routine masks it, stores it in a RAM shadow and posts a mailbox message to the DSP | code |
 
 So `0x72` is the single-parameter write the documented protocol lacks: a bounded `group → item → value → routine`
-dispatch targeting the DSP. What each item and value *mean* as a named effect parameter is **inferred**, not read.
+dispatch targeting the DSP. The items are the [effect types](https://wiki.jamtronix.com/kp3plus/dsp/index.md#effect-types) and the groups 0–4
+the five effect slots. Groups `0x0A`–`0x0E` edit a slot itself: parameter 0 **changes its effect type on the spot**, 1, 3 and 5 its sources, 2, 4 and 6
+their gains (`0xC8A4`). [code]
+
+**`0x73` rewrites a row of the [controller matrix](https://wiki.jamtronix.com/kp3plus/dsp/index.md#pad-and-knobs)**: row, controller, group, an unused byte, parameter, low, high. [code]
 
 **The DSP host port.** `0x71` and the `0x59` mailbox writers drive a small window of 16-bit register pairs at
 external `0x200000`–`0x200006` as address / data (with autoincrement) / control, with a reset line and a ready
@@ -72,11 +76,17 @@ receive state machine is at `0x0400A`; it installs the `0x122D6` handler directl
 path is **write-only** is a call-graph result: from the five sub-handlers and every routine they reach, none calls
 any of the firmware's three MIDI-out enqueue routines (`0x3EEA`, `0x3F42`, `0x3F70`).
 
-**Hazard.** `0x71` and the `0x59` mailbox writers put data into a second processor's memory from outside the box
-with no channel check; a wrong address is not a wrong parameter. Nothing here has been sent to a unit.
+**Hazards.** [code; what follows from them is inferred]
+
+| ID | Message | What can happen |
+|---|---|---|
+| Z1 | `0x59`, `0x71` | no address is checked, so a wrong one overwrites the running DSP program |
+| Z2 | `0x70`, `0x71` cut short | the stream stays open: the next `F0 42 21` message, whatever it is, goes on into DSP memory. Only a power cycle is a safe way on |
+| Z3 | `0x72` with a type of `0x40` or up for slot 0 | most of them load over the kernel's code |
+| Z4 | `0x73` with a row above 15 | writes H8S RAM past the matrix |
 
 ## Open questions
 
-- What each `0x72` item and value *is* as an effect parameter (the records they reach are not yet interpreted).
+- What each effect type's parameters do, one by one.
 - How the SD card attaches (it is on none of the external memory areas, so probably a serial interface).
-- On-unit confirmation of the whole service path — untried by design, given the hazard.
+- On-unit confirmation of `0x70` to `0x73`.
