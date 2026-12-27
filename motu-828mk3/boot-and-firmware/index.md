@@ -23,7 +23,7 @@
 |---|---|---|---|
 | U1 | Documented method | MOTU's firmware updater application; the FireWire 828mk3 updates over FireWire, the Hybrid over USB | documented ([MOTU tech note](https://motu.com/techsupport/technotes/firmware), [readme](https://cdn-data.motu.com/downloads/audio/MOTU_Audio_Interface_Firmware_README.html)) |
 | U2 | How the updater actually talks | MOTU's updater (one unified "FX Updater" binary for the whole mk3 family) carries the per-model images and flashes **over USB-HID**, using the protocol in the table below; it selects the image file from the boot loader's reported USB version number | code |
-| U3 | File format | a 24-byte header (a magic word, the header length, the byte count that follows, an image checksum, a packed version number, a build date), then a list of sections. Each section record is five 32-bit little-endian words — id, header size, data length, type (internal/byte-addressed or external/block-addressed), load address (a byte address, or a 528-byte block number) — followed by its data | code |
+| U3 | File format | a 24-byte header (a magic word, the header length, the byte count that follows, an image checksum, a packed version number, a build date), then a list of sections. Each section begins with a per-record header (its length is the record's second word, `0x1c` bytes on v1.06) whose first five words are id, header size, data length, type (internal/byte-addressed or external/block-addressed), load address (a byte address, or a 528-byte block number); the section's data follows | code |
 | U4 | Signing | only byte sums and a CRC-16 in the file and in the update protocol; no cryptographic signature seen. The boot loader itself is not in the update file | code |
 
 ## USB boot loader and its flash protocol
@@ -36,8 +36,8 @@ on a model whose rear panel is FireWire only.
 |---|---|---|---|
 | H1 | Identity | in the boot loader the unit enumerates as `VID 0x07FD / PID 0x0003`, product string "828mk3 Bootloader", manufacturer "MOTU", USB version number `0x16`, vendor usage page `0xFF00` | measured 27 Dec 2026 |
 | H2 | Driver | class-compliant HID — it binds with a plain cross-platform HID library, no vendor driver. (MOTU's own updater does not offer this model over USB; it maps only the Hybrid models to an image by version number, so a custom tool speaking the protocol below is what reaches the FireWire model's boot loader) | measured 27 Dec 2026; code |
-| H3 | Report framing | report id 0, fixed 64-byte reports. A command is four 32-bit little-endian words (opcode, arg1, arg2, flags) followed by up to 48 data bytes; a reply is a 64-byte report with a small header then the payload | code; measured 27 Dec 2026 |
-| H4 | Verified link | a read-only HID probe drove the boot loader on a real unit: the LCD-write opcode put a chosen string on the front panel, and a read-back opcode returned the microcontroller's exception-vector table from memory. Reads and the LCD write are confirmed on hardware; a full reflash with the write/commit opcodes has not been performed | measured 27 Dec 2026 |
+| H3 | Report framing | report id 0, fixed 64-byte reports. A command is four 32-bit little-endian words (opcode, arg1, arg2, flags) followed by up to 48 data bytes. A reply is a 64-byte report: byte 0 report id, byte 1 `0x10 \| opcode`, bytes 2–4 zero, **payload from byte 5** (read-back data, or the verify value). Every command returns one reply, the LCD write included | code; measured 27 Dec 2026 |
+| H4 | Verified link | a read-only HID probe drove the boot loader on a real unit: the LCD-write opcode put a chosen string on the front panel; read-back returned the microcontroller's exception-vector table from memory; and a region's additive sum and CRC-16, computed on the host, matched the values the verify opcodes returned. Reads, verify and the LCD write are confirmed on hardware; a full reflash with the write/commit opcodes has not been performed | measured 27 Dec 2026 |
 
 Protocol opcodes (first command word), read from the updater and partly confirmed on hardware:
 
@@ -62,5 +62,4 @@ bricked.
 | ID | Question |
 |---|---|
 | Q1 | Whether the boot loader checks anything beyond the file's byte sums and CRC |
-| Q2 | The exact byte offsets of the payload within each reply report, and confirmation of the CRC-16 word order, against a known-populated region |
 | Q3 | Whether a full reflash over the USB-HID path succeeds end to end (write + commit + verify) |
