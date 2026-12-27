@@ -73,7 +73,7 @@ The effects' order is not drawn: it was not traced. The input can also skip the 
 
 ### Logical: modified firmware
 
-[OS 3.0.03](https://wiki.jamtronix.com/a-station/os-3.0.03/index.md), an unofficial build of 2.1.02 that is documented here but not published as a patcher. It leaves the sound path above as it is and adds these data paths (solid arrows carry data).
+[OS 3.0.03 to 3.0.05](https://wiki.jamtronix.com/a-station/os-3.0.03/index.md), unofficial builds of 2.1.02 (3.0.05 is published as a browser patcher). They leave the sound path above as it is and add these data paths (solid arrows carry data).
 
 ```mermaid
 flowchart LR
@@ -82,6 +82,7 @@ flowchart LR
   mon --> mo(["MIDI OUT"]):::ext
   song["demo player: loop, clock"]:::dig --> mo
   song --> syn["the stock sound engine"]:::dig
+  mon -->|"a DSP program, 3.0.04 on"| dsp["DSP56362 program RAM"]:::dig
   classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
   classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
   classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
@@ -105,12 +106,12 @@ flowchart LR
 | ID | Item | Value | Tag |
 |---|---|---|---|
 | H1 | Host CPU | **Hitachi H8/300H**: the reset routine sets a 32-bit stack pointer (a 300H-only instruction). Reported as the **HD6413003F (H8/3003, ROM-less)** | code (family); reported (part) |
-| H2 | Sound | a **Motorola DSP56362** | reported |
+| H2 | Sound | a **Motorola DSP56362** | reported; measured 26 Dec 2026 (DSP56300-family programs of ours run on it) |
 | H3 | OS storage | flash (Novation's FAQ). Written in **256-byte pages** after the JEDEC unlock `AA→5555, 55→2AAA, A0→5555`, each page loaded in one burst with interrupts off and polled on its last byte: the Atmel AT29C0x0 page-write scheme. The part isn't identified | reported; code (the scheme); inferred (the family) |
 | H4 | Voices | 8; 3 oscillators + noise; 12/24 dB low-pass filter; effects; 12-band vocoder; arpeggiator | documented |
 | H5 | Audio | stereo line outputs, a mono input (Lo/Hi sensitivity, trim −10 to +20 dB), headphones | documented |
 | H6 | Power | 9 V DC, 600 mA | documented |
-| H7 | Clock and sample rate | with a 16 MHz crystal the register values give core 112 MHz (PLL × 7) and a **48.6 kHz** sample rate (core / 2,304). The crystal was not seen | code (the register values); inferred (the crystal) |
+| H7 | Clock and sample rate | with a 16 MHz crystal the register values give core 112 MHz (PLL × 7) and a **48.6 kHz** sample rate (core / 2,304), also found from the pitch of a saw played by a DSP program of ours. The crystal was not seen | code (the register values); measured 26 Dec 2026 (the sample rate); inferred (the crystal) |
 
 ## Chips
 
@@ -183,7 +184,7 @@ H8/3003's; which pin carries which signal is from the code's use, not a schemati
 | D1 | Display | two 7-segment digits with decimal points, multiplexed by 0xA08 every 8 ms (segments on P4DR 0xFFFFC7, digit enables on PADR 0xFFFFD3, 0x40 and 0x80) | code |
 | D2 | What it shows | segment bytes at 0xFFFD2C and 0xFFFD2D (first and second digit). Texts are **two pages**, at 0xFFFD26 (A) and 0xFFFD28 (B), swapped every 512 ms (page shown: 0xFFFD2E), so `nu` `OS` is two pages, not scrolling; dots overlay at 0xFFFD2A. The 26 bytes from 0xFFFD20 hold all of it | code; measured 24 Dec 2026 (read back and compared with the panel) |
 | D3 | Segment code | bits 0–6 = segments a–g, bit 7 = the dot; a character table at 0x7924 covers `-` to `Z`, upper case only (N, U, O, R, C, T drawn as lower-case shapes, S as 5, `:` as blank) | code |
-| D4 | LEDs | port B 0xFFFFD6, active low (shadow 0xFFFD36): bit 0 PROGRAM, 1 MIDI RX CH, 2 MIDI TX CH, 3 UTILITY, 4 SAVE, 6 the FUNCTION/protect LED; bit 5 unused; **bit 7 is not an LED**: it is the DSP's reset, pulsed low as the first step of the DSP boot. Held low, the sound stops | code; inferred (the wiring) |
+| D4 | LEDs | port B 0xFFFFD6, active low (shadow 0xFFFD36): bit 0 PROGRAM, 1 MIDI RX CH, 2 MIDI TX CH, 3 UTILITY, 4 SAVE, 6 the FUNCTION/protect LED; bit 5 unused; **bit 7 is not an LED**: it is the DSP's reset, pulsed low as the first step of the DSP boot. Held low, the sound stops | code; measured 26 Dec 2026 (bit 7: our DSP loader resets the DSP with it); inferred (the LED wiring) |
 
 ### The sound DSP's program
 
@@ -223,6 +224,6 @@ identities confirmed against the DSP56362 user manual (code, 23 Dec 2026):
 | Z2 | [polynominal.com's A-Station chip photos](https://www.polynominal.com/novation-a-station/index.html) | CPU and DSP parts |
 | Z3 | Novation, A-Station User Guide, specifications | H4–H6 |
 | Z4 | [NXP/Freescale DSP56362 User Manual](https://www.nxp.jp/docs/en/user-guide/DSP56362UM.pdf) (Rev. 3) | the DSP's register identities (G1–G5) |
-| Z5 | the open [dsp56300](https://github.com/dsp56300/dsp56300) emulator, | the DSP's program (G1, G3, G5), the sample rate (H7) |
+| Z5 | the open [dsp56300](https://github.com/dsp56300/dsp56300) emulator, and programs of ours run on one unit | the DSP's program (G1, G3, G5), the sample rate (H7), the DSP's reset (D4) |
 
 Details in [sources.md](https://wiki.jamtronix.com/a-station/sources/index.md).

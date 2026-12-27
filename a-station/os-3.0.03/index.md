@@ -12,8 +12,9 @@ including the factory sound banks and the demo song, and the demo song can be **
 OS update ([file-formats.md](https://wiki.jamtronix.com/a-station/file-formats/index.md), the demo song).
 
 Like our [SR-18 V2.07](https://wiki.jamtronix.com/sr18/firmware-v2.07/index.md) and [EOS 4.63](https://wiki.jamtronix.com/e6400/eos-4.63/index.md), this build is meant to be
-distributed as a **patch you apply to your own copy of Novation's `astat2102.syx`, never as an image**. **No patcher
-is published yet**, so the build itself is not available.
+distributed as a **patch you apply to your own copy of Novation's `astat2102.syx`, never as an image**. The published
+patcher is for the later build **3.0.05**, which has everything on this page and more
+([3.0.04 and 3.0.05](#3004-and-3005-dsp-programs-of-your-own)).
 
 > **Flashing an OS can leave the unit on its factory OS.** The A-Station is unusually safe: the flash writer never
 > touches the factory image, and DEMO held at power-on restores it ([boot-and-firmware.md](https://wiki.jamtronix.com/a-station/boot-and-firmware/index.md),
@@ -96,9 +97,54 @@ release, press DEMO/AUDITION until `SE` `nd`, then send the file's 145 messages 
 matters**: an OS sent before it is lost (U11 there). To go back, send Novation's `astat2102.syx` the same way, or
 restore the factory OS with K2.
 
+## 3.0.04 and 3.0.05: DSP programs of your own
+
+**3.0.04** keeps everything in 3.0.03 and adds monitor ops that **load a sound-DSP program of your own** into the
+DSP56362 ([hardware.md](https://wiki.jamtronix.com/a-station/hardware/index.md), the sound DSP's program) and take the unit back to its own; **3.0.05** adds two
+more, to stage the program in the CPU's RAM and to let the stock code drive it. A program of yours lives in RAM only:
+the boot sends the stock DSP program every time, so a power cycle restores the stock sound. The ping answers `18 04`
+or `18 05`.
+
+[astatdsp.jamtronix.com](https://astatdsp.jamtronix.com) makes the 3.0.05 update in the browser from your own copy of
+Novation's `astat2102.syx`, sends it, and loads a DSP voice of ours; its source, the voice's included, is in
+[jonnosan/astatdsp](https://github.com/jonnosan/astatdsp).
+
+The frame and replies are those of [Messages](#messages). The new refusal codes: 6 program refused, 7 the DSP did not
+answer (power-cycle), 8 that staged program was already used, 9 no program of yours is loaded.
+
+| ID | Op | Does | Reply | Tag |
+|---|---|---|---|---|
+| D1 | `09` load (3.0.04) | checks the staged program first (its CRC, lengths, addresses and a one-use number carried in the payload), then resets the DSP and boots it with the program; the stock code's writes to the DSP are then shut off. Refused 2 length, 3 address, 5 demo playing, 6 program refused, 7 no answer, 8 already used | `08 49 00` | measured 26 Dec 2026 (a good load); code (the refusals) |
+| D2 | `0A` write (3.0.04) | 1–42 words of 3 bytes into X or Y memory (address bit 15 = Y), below 0x1600; refused 9 with no program of yours loaded | `08 4A <count>` | inferred (emulated); not sent to a unit |
+| D3 | `0B` read (3.0.04) | one Y word below 0x1600; refused 9 likewise | `08 4B` + the word | inferred (emulated) |
+| D4 | `0C` back (3.0.04) | boots the stock DSP program again and restores the current sound, without a power cycle. Notes sounding are lost, and a CC 7 volume is replaced by the volume knob's | `08 4C` | measured 26 Dec 2026; code (what isn't restored) |
+| D5 | `0D` stage (3.0.05) | up to 128 bytes into CPU RAM, only within 0xB400–0xDDFF | `08 4D` + their sum | measured 26 Dec 2026 |
+| D6 | `0E` gate (3.0.05) | 1 lets the stock code drive your program and re-send its effects to it; 0 shuts it off again | `08 4E` | measured 26 Dec 2026 (opening) |
+
+| ID | A program of yours | Tag |
+|---|---|---|
+| N1 | loads at P:0, covers at least P:0–0x3F and ends by P:0xBFF | code |
+| N2 | raises host flag 3 at its start and drops it when ready, then serves the stock handshake every audio frame: otherwise the unit freezes until power-off ([hardware.md](https://wiki.jamtronix.com/a-station/hardware/index.md), G7) | code |
+| N3 | with the gate open, the stock code plays it: a voice of ours (its own oscillators, filter, chorus and reverb) played from the stock parameters by CC | measured 26 Dec 2026 |
+
+### On the unit through the page (26–27 Dec 2026)
+
+One unit, driven from [astatdsp.jamtronix.com](https://astatdsp.jamtronix.com) in a browser, on OS 3.0.05.
+
+| ID | Tried | Result | Tag |
+|---|---|---|---|
+| B1 | The update | 3.0.05 made in the browser and sent (145 of 145), back to 2.1.02 with Novation's file unchanged, then 3.0.05 again: each took, and the unit answered as the build sent | measured 26 Dec 2026 |
+| B2 | A DSP program | staged in 39 pieces with their sums right (D5), loaded (D1), the gate opened (D6), played and recorded at the right pitch; then back to the stock sound (D4) | measured 26 Dec 2026 |
+| B3 | The panel's keys | `+` and `−` sent from the page (op 06): each answered `08 46`, the unit stepped to the next program and back, and the page's display followed | measured 27 Dec 2026 |
+| B4 | The knobs | filter frequency moved as the unit's own knob (op 08) and as CC 105, with a note held: the recorded brightness rose from about 700 Hz to about 5,300 Hz and fell again, each way | measured 27 Dec 2026 |
+| B5 | Notes | C3, E3 and G3 recorded at 132, 164 and 196 Hz; a chord, then three note-offs and CC 123 silenced it | measured 27 Dec 2026 |
+| B6 | Choosing a program | CC 32 then a program change (programs 300, then 164), each read back by the page | measured 27 Dec 2026 |
+| B7 | A backup | the settings (270 bytes) and the current sound (142 bytes) read and saved, whole | measured 27 Dec 2026 |
+
 ## Open questions
 
 | ID | Question |
 |---|---|
 | Q1 | The clock bytes as they leave MIDI OUT (T5 measured them inside the unit) |
 | Q2 | Peeks at 0x1FFFFF, 0x400000 and 0xFFFFFF on the unit (tried only in the emulator) |
+| Q3 | Ops 0A and 0B on a unit |

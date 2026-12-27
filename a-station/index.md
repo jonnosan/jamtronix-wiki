@@ -5,7 +5,7 @@
 | I1 | Maker | Novation (2001) |
 | I2 | Model(s) covered | the A-Station rack synth. The firmware also accepts a second product ID, very probably the K-Station's (the keyboard version), so some of this may apply there [code; inferred] |
 | I3 | Firmware studied | **OS 2.1.02** (2005, the last), decoded from Novation's own update file. All firmware addresses are for that build. The factory OS 1.0.06, sent by the unit itself, was compared where it matters |
-| I4 | Units examined | one A-Station, updated from OS 1.0.06 to 2.1.02 on 5 Dec 2026, and running our [OS 3.0.03](https://wiki.jamtronix.com/a-station/os-3.0.03/index.md) since 24 Dec 2026. Its whole flash has been read; the factory-OS send, the demo song and the panel were tried on it. Findings tagged *code* only are untried |
+| I4 | Units examined | one A-Station, updated from OS 1.0.06 to 2.1.02 on 5 Dec 2026, running our [OS 3.0.03](https://wiki.jamtronix.com/a-station/os-3.0.03/index.md) from 24 Dec 2026 and OS 3.0.05 since 26 Dec 2026. Its whole flash has been read; the factory-OS send, the demo song and the panel were tried on it. Findings tagged *code* only are untried |
 | I5 | Findings as of | 27 Dec 2026 |
 | I6 | Study level | tried on a unit |
 | I7 | Released | 2001 (reported) |
@@ -20,7 +20,7 @@
 | S3 | Hardware and memory map | CPU confirmed from the code (H8/300H); chips reported from [polynominal.com's photos](https://www.polynominal.com/novation-a-station/index.html); image layout, the running memory map (flash, RAM, banks), the MIDI input and output paths and the sound DSP's program and host link mapped | [hardware.md](https://wiki.jamtronix.com/a-station/hardware/index.md) |
 | S4 | Boot and firmware update | the boot, the power-on keys, the loader (inside the OS image) and the update file, with its checksums, read from the code | [boot-and-firmware.md](https://wiki.jamtronix.com/a-station/boot-and-firmware/index.md) |
 | S5 | File and filesystem formats | the flash banks, programs and globals, **the demo song** (a Standard MIDI File, with the player's rules) and what the 2.1.02 update does to the factory banks | [file-formats.md](https://wiki.jamtronix.com/a-station/file-formats/index.md) |
-| S7 | Patched firmware | **OS 3.0.03** (ours): a SysEx monitor (peek, poke, call, play/stop, keys, panel, knob) and demo-player features; on one unit and tested. No patcher published yet | [os-3.0.03.md](https://wiki.jamtronix.com/a-station/os-3.0.03/index.md) |
+| S7 | Patched firmware | **OS 3.0.03 to 3.0.05** (ours): a SysEx monitor (peek, poke, call, play/stop, keys, panel, knob) and demo-player features; from 3.0.04 DSP programs of your own; on one unit and tested. A browser patcher and its source for 3.0.05 | [os-3.0.03.md](https://wiki.jamtronix.com/a-station/os-3.0.03/index.md) |
 | S6 | Menu map | complete: all 99 menu pages, the modes and the power-on functions, from the code and the manual; no remote navigation | [menu-map.md](https://wiki.jamtronix.com/a-station/menu-map/index.md) |
 
 ## Main findings
@@ -62,6 +62,8 @@
 20. **The display and keys can be driven remotely** with OS 3.0.03: the display RAM and LEDs read back, key events
     put into the panel's own ring [code; measured 24 Dec 2026].
 21. **LFO speed runs from 0 to 126.6 Hz**, not the 1 kHz of the specifications [code; measured 26 Dec 2026].
+22. **A DSP program of your own loads over MIDI** with OS 3.0.05 and is played by the stock panel and MIDI code;
+    RAM only, a power cycle restores the stock sound [measured 26 Dec 2026].
 
 ## Sources
 

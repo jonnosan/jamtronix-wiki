@@ -4,6 +4,9 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C15 | 27 Dec 2026 | [os-3.0.03.md](https://wiki.jamtronix.com/a-station/os-3.0.03/index.md#3004-and-3005-dsp-programs-of-your-own) | OS 3.0.04, 3.0.05: DSP programs; tests through the page |
+| C14 | 27 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/a-station/hardware/index.md) | DSP part, sample rate, reset measured; modified-firmware diagram |
+| C13 | 27 Dec 2026 | [README.md](https://wiki.jamtronix.com/a-station/index.md), [sources.md](https://wiki.jamtronix.com/a-station/sources/index.md) | OS 3.0.05 on the unit; the astatdsp page |
 | C12 | 27 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/a-station/hardware/index.md) | DSP program and host link, sample rate, reset, RAM |
 | C11 | 27 Dec 2026 | [midi-documented.md](https://wiki.jamtronix.com/a-station/midi-documented/index.md), [midi-undocumented.md](https://wiki.jamtronix.com/a-station/midi-undocumented/index.md) | LFO speed range, program request 41 |
 | C10 | 27 Dec 2026 | [README.md](https://wiki.jamtronix.com/a-station/index.md), [boot-and-firmware.md](https://wiki.jamtronix.com/a-station/boot-and-firmware/index.md), [sources.md](https://wiki.jamtronix.com/a-station/sources/index.md) | Current status, what is untried, tools |
