@@ -27,11 +27,11 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 .grid>main:only-child{grid-column:1/-1}
 .copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Korg KP3+: KP3+: inside the DSP", "url": "https://wiki.jamtronix.com/kp3plus/dsp/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-27", "description": "Korg KP3+: a page of its own"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Korg KP3+: KP3+: inside the DSP"><meta property="og:url" content="https://wiki.jamtronix.com/kp3plus/dsp/"><meta property="og:description" content="Korg KP3+: a page of its own"><meta property="og:image" content="https://wiki.jamtronix.com/og/kp3plus.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Korg KP3+: KP3+: inside the DSP", "url": "https://wiki.jamtronix.com/kp3plus/dsp/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-28", "description": "Korg KP3+: a page of its own"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Korg KP3+: KP3+: inside the DSP"><meta property="og:url" content="https://wiki.jamtronix.com/kp3plus/dsp/"><meta property="og:description" content="Korg KP3+: a page of its own"><meta property="og:image" content="https://wiki.jamtronix.com/og/kp3plus.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
 <header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#programs-in-the-flash">Programs in the flash</a></li><li><a href="#audio">Audio</a></li><li><a href="#the-five-effect-slots">The five effect slots</a></li><li><a href="#effect-types">Effect types</a></li><li><a href="#pad-and-knobs">Pad and knobs</a></li><li><a href="#tempo">Tempo</a></li><li><a href="#delay-memory">Delay memory</a></li><li><a href="#fx-release">FX RELEASE</a></li><li><a href="#reading-and-writing-dsp-memory">Reading and writing DSP memory</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#sources">Sources</a></li><li><a href="#pages">KP3+ pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/korg/">Korg</a> › <a href="/kp3plus/">KP3+</a> › KP3+: inside the DSP · last changed 27 Dec 2026 (01e0c5b) · <a id="report" data-title="KP3+ KP3+: inside the DSP" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/kp3plus/dsp.md">GitHub</a> · <a href="/kp3plus/dsp/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Korg KP3+: KP3+: inside the DSP. jamtronix wiki, https://wiki.jamtronix.com/kp3plus/dsp/ (last changed 27 Dec 2026, 01e0c5b). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/kp3plus/" >Overview</a><a href="/kp3plus/midi-documented/" >Documented MIDI</a><a href="/kp3plus/midi-undocumented/" >Undocumented MIDI</a><a href="/kp3plus/hardware/" >Hardware</a><a href="/kp3plus/boot-and-firmware/" >Boot and firmware</a><a href="/kp3plus/file-formats/" >File formats</a><a href="/kp3plus/menu-map/" >Menu map</a><a href="/kp3plus/sources/" >Sources</a><a href="/kp3plus/dsp/" class="on">Inside the DSP</a><a href="/kp3plus/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="kp3-inside-the-dsp">KP3+: inside the DSP</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#programs-in-the-flash">Programs in the flash</a></li><li><a href="#audio">Audio</a></li><li><a href="#the-five-effect-slots">The five effect slots</a></li><li><a href="#effect-types">Effect types</a></li><li><a href="#pad-and-knobs">Pad and knobs</a></li><li><a href="#tempo">Tempo</a></li><li><a href="#delay-memory">Delay memory</a></li><li><a href="#fx-release">FX RELEASE</a></li><li><a href="#reading-and-writing-dsp-memory">Reading and writing DSP memory</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#sources">Sources</a></li><li><a href="#pages">KP3+ pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/korg/">Korg</a> › <a href="/kp3plus/">KP3+</a> › KP3+: inside the DSP · last changed 28 Dec 2026 (bab358d) · <a id="report" data-title="KP3+ KP3+: inside the DSP" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/kp3plus/dsp.md">GitHub</a> · <a href="/kp3plus/dsp/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Korg KP3+: KP3+: inside the DSP. jamtronix wiki, https://wiki.jamtronix.com/kp3plus/dsp/ (last changed 28 Dec 2026, bab358d). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/kp3plus/" >Overview</a><a href="/kp3plus/midi-documented/" >Documented MIDI</a><a href="/kp3plus/midi-undocumented/" >Undocumented MIDI</a><a href="/kp3plus/hardware/" >Hardware</a><a href="/kp3plus/boot-and-firmware/" >Boot and firmware</a><a href="/kp3plus/file-formats/" >File formats</a><a href="/kp3plus/menu-map/" >Menu map</a><a href="/kp3plus/sources/" >Sources</a><a href="/kp3plus/dsp/" class="on">Inside the DSP</a><a href="/kp3plus/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="kp3-inside-the-dsp">KP3+: inside the DSP</h1>
 <p>How the effects run: the kernel, the five effect slots, how the pad reaches them, and the delay memory. For firmware
 <strong>1.04</strong>. Read from the program the H8S loads into the TMS320VC5501 and from the H8S code that feeds it; what was
 checked on a unit is tagged measured. Addresses are <strong>DSP word addresses</strong> unless marked H8S.</p>
@@ -507,7 +507,7 @@ reads that word. [<span class="t t-code">code</span>]</p>
 <tr>
 <td><a class="rid" id="PR1" href="#PR1">PR1</a></td>
 <td><code>0x00</code>–<code>0x0B</code></td>
-<td>name</td>
+<td>the long name, up to ten characters, then <code>0A 00</code></td>
 <td><span class="t t-code">code</span></td>
 </tr>
 <tr>
@@ -593,7 +593,9 @@ those into the DSP, again at each change. No beat position reaches the DSP, so a
 </tr>
 </tbody>
 </table></div>
-<p>The delay regions end at word <code>0x15C000</code>; the sample banks follow, to <code>0x7C4000</code>. Above them:</p>
+<p>The kernel sets the external bus up for a memory of <code>0x800000</code> words. [<span class="t t-code">code</span>]</p>
+<p>The delay regions end at word <code>0x15C000</code>. Five equal areas of <code>0x148000</code> words follow, to <code>0x7C3FFF</code> (table at H8S <code>0x253EA</code>): the first four, up to <code>0x67BFFF</code>, are sample banks A to D; what the fifth is for isn't settled. [<span class="t t-code">code</span>]
+Above them:</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -648,7 +650,7 @@ stereo frame at a time. The reverb has no such pointers and uses <strong>transfe
 </tbody>
 </table></div>
 <p>The lists are at <code>0x0D00</code> and <code>0x0E40</code>; one is filled while the other runs. An entry is a 32-bit source and a 32-bit destination, both
-byte addresses, and a zero SDRAM address skips it. With the Reverb program 9 writes and 17 reads were in use in each list; with the Delay program, none.</p>
+byte addresses, and a zero SDRAM address skips it. The kernel strings the entries in use together at <code>0x1930</code> (byte <code>0x5266</code>) and runs them on DMA channel 2, its interrupt (byte <code>0x533A</code>) starting each next one. [<span class="t t-code">code</span>] With the Reverb program 9 writes and 17 reads were in use in each list; with the Delay program, none.</p>
 <p><strong>What the delay and the looper keep in their data blocks</strong> (seen in slot 1 at 145.3 BPM):</p>
 <div class="tw"><table>
 <thead>
@@ -777,6 +779,49 @@ ring all the time, and at the release the H8S mutes the effect and turns the rin
 </tr>
 </tbody>
 </table></div>
+<p><strong>Whole blocks of SDRAM</strong> go through the sample transfer, which borrows slot 1; the sound stops meanwhile. A block of <code>0x100</code> words written this way read back right. [<span class="t t-code">code</span>; <span class="t t-measured">measured</span> 27 Dec 2026]</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>H8S routine</th>
+<th>What</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="ST1" href="#ST1">ST1</a></td>
+<td><code>0xBEE6</code>, <code>0xBEEE</code></td>
+<td>lend slot 1 for writing, for reading</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 27 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="ST2" href="#ST2">ST2</a></td>
+<td><code>0x2D72</code></td>
+<td>writes a block</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 27 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="ST3" href="#ST3">ST3</a></td>
+<td><code>0x2CE0</code>, <code>0x2D0A</code></td>
+<td>asks for a block, then takes it</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 27 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="ST4" href="#ST4">ST4</a></td>
+<td><code>0x2D50</code></td>
+<td>is it done? <code>0x2D0A</code> waits without a limit, so this comes first</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 27 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="ST5" href="#ST5">ST5</a></td>
+<td><code>0xBFC4</code></td>
+<td>gives slot 1 back. It can leave the current program's settings changed until the next program change</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 27 Dec 2026 (the giving back)</td>
+</tr>
+</tbody>
+</table></div>
 <p>MB2 gives back its own argument when the host port is shut, so a value equal to the address proves nothing. [<span class="t t-code">code</span>]</p>
 <h2 id="open-questions">Open questions</h2>
 <ul>
@@ -785,8 +830,8 @@ ring all the time, and at the release the H8S mutes the effect and turns the rin
 <li>What the bytes of the record's levels and LFO page mean, one by one.</li>
 </ul>
 <h2 id="sources">Sources</h2>
-<p>The code of 1.04 and TI's public documents for the TMS320VC5501, among them the <a href="https://www.ti.com/lit/ug/spru374g/spru374g.pdf">C55x instruction set guide</a>. <a href="/kp3plus/sources/">Sources</a> has the rest.</p><div data-pagefind-ignore><h2 id="pages">KP3+ pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/kp3plus/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>26 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/kp3plus/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>23 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/kp3plus/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>26 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/kp3plus/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/kp3plus/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>26 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/kp3plus/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/kp3plus/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>26 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/kp3plus/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><b>KP3+: inside the DSP</b></td><td>a page of its own</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P10" href="#page-P10">P10</a></td><td><a href="/kp3plus/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>27 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 27 Dec 2026 from b50fc79</footer>
+<p>The code of 1.04 and TI's public documents for the TMS320VC5501, among them the <a href="https://www.ti.com/lit/ug/spru374g/spru374g.pdf">C55x instruction set guide</a>. <a href="/kp3plus/sources/">Sources</a> has the rest.</p><div data-pagefind-ignore><h2 id="pages">KP3+ pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/kp3plus/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/kp3plus/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/kp3plus/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>26 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/kp3plus/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/kp3plus/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/kp3plus/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/kp3plus/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/kp3plus/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><b>KP3+: inside the DSP</b></td><td>a page of its own</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P10" href="#page-P10">P10</a></td><td><a href="/kp3plus/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>28 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 28 Dec 2026 from bab358d</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

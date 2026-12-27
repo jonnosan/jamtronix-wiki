@@ -58,8 +58,8 @@ HOLD as above. [documented]
 **Device Inquiry**: the unit answers the universal `F0 7E <dev> 06 01 F7` with a reply carrying manufacturer `42`,
 family bytes `1A 01` (matching the `00 01 1A` model ID) and a revision field; `dev` is the global channel less one. [documented; the responder is at `0x3EEA` in the code]
 
-A unit on channel 16 answered `F0 7E 0F 06 02 42 1A 01 00 00 00 02 00 01 F7` [measured 15 Dec 2026]. What version the
-revision field `00 02 00 01` stands for is not known.
+A unit on channel 16 answered `F0 7E 0F 06 02 42 1A 01 00 00 00 02 00 01 F7` [measured 15 Dec 2026]. The same
+unit gives `00 04 00 01` at the end since its update from firmware 1.02 to 1.04 [measured 26 Dec 2026], so the revision field is the firmware version, minor number first [inferred].
 
 ## Where the unit differs from the documents
 
@@ -68,3 +68,6 @@ revision field `00 02 00 01` stands for is not known.
 | W1 | The incoming function code is looked up in a validation table that holds **exactly the eight documented receive codes**, high-bit-terminated; nothing else is accepted on the documented header. So the documented receive path is complete, not merely all we happened to try. (`0x41DA` dispatch, table at `0x41FA`.) | code |
 | W2 | The dump sizes match the document's predictions, confirmed on a unit: the Global dump returns 301 wire bytes (7 header + 293 packed + `F7`; the 293 unpack to 256), each Program Memory dump 812 bytes, and a Sample Header dump 19 wire bytes (16 unpacked). | measured 15 Dec 2026 |
 | W3 | With no samples loaded, a Sample Header dump reports no sample and the `27` handshake then yields no `4F` — the documented empty-bank behaviour. | measured 15 Dec 2026 |
+| W4 | A pad position sent as CC 12 or 13 is rounded down on the way: 64 arrives as 63 and 65 as 64, while 0 and 127 arrive as they are. To place the pad exactly, read back what arrived or send one more. | measured 27 Dec 2026 |
+| W5 | A Program Change loads the program only. Recalling one of the eight memories on the panel also restores its FX DEPTH, HOLD and held pad position (`0x7446` against `0x76D8`). | code |
+| W6 | While a program memory dump goes out, and for about 600 ticks after it (taken as 0.6 s), the main loop does a shorter round that leaves out the panel and the pad (`0x2406`–`0x2446`). Eight requests in a row were all answered, about 0.35 s each. | code; measured 27 Dec 2026 (the answers) |

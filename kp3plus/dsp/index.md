@@ -102,7 +102,7 @@ reads that word. [code]
 
 | ID | Record bytes | What | Tag |
 |---|---|---|---|
-| PR1 | `0x00`–`0x0B` | name | code |
+| PR1 | `0x00`–`0x0B` | the long name, up to ten characters, then `0A 00` | code |
 | PR2 | `0x0C`–`0x28` | levels, output and LFOs, partly understood | code |
 | PR3 | `0x29`–`0x2D` | effect type of slots 0 to 4; 0 = empty | code |
 | PR4 | `0x2E`–`0x4B` | three sources with a gain, per slot | code |
@@ -131,7 +131,10 @@ A 16-bit SDRAM on the DSP's external bus, from word `0x8000`. Each slot has its 
 | DM4 | 3 | `0x90000` | code |
 | DM5 | 4 | `0xD4000` | code |
 
-The delay regions end at word `0x15C000`; the sample banks follow, to `0x7C4000`. Above them:
+The kernel sets the external bus up for a memory of `0x800000` words. [code]
+
+The delay regions end at word `0x15C000`. Five equal areas of `0x148000` words follow, to `0x7C3FFF` (table at H8S `0x253EA`): the first four, up to `0x67BFFF`, are sample banks A to D; what the fifth is for isn't settled. [code]
+Above them:
 
 | ID | Words | What | Tag |
 |---|---|---|---|
@@ -147,7 +150,7 @@ stereo frame at a time. The reverb has no such pointers and uses **transfer list
 | TL2 | 30–79, 10 per slot | SDRAM to on-chip | `0x3494`–`0x361C`; second list `0x3714`–`0x389C` | code; measured 26 Dec 2026 |
 
 The lists are at `0x0D00` and `0x0E40`; one is filled while the other runs. An entry is a 32-bit source and a 32-bit destination, both
-byte addresses, and a zero SDRAM address skips it. With the Reverb program 9 writes and 17 reads were in use in each list; with the Delay program, none.
+byte addresses, and a zero SDRAM address skips it. The kernel strings the entries in use together at `0x1930` (byte `0x5266`) and runs them on DMA channel 2, its interrupt (byte `0x533A`) starting each next one. [code] With the Reverb program 9 writes and 17 reads were in use in each list; with the Delay program, none.
 
 **What the delay and the looper keep in their data blocks** (seen in slot 1 at 145.3 BPM):
 
@@ -182,6 +185,16 @@ The H8S talks to the kernel through a mailbox at `0x100`; the kernel looks at it
 |---|---|---|---|
 | MB1 | `0x2776` | writes a word at a DSP address; also what SysEx `0x59` reaches | code; measured 26 Dec 2026 |
 | MB2 | `0x26E8` | reads the word at an address below `0x4000` over the host port. No MIDI message reaches it | code; measured 26 Dec 2026 |
+
+**Whole blocks of SDRAM** go through the sample transfer, which borrows slot 1; the sound stops meanwhile. A block of `0x100` words written this way read back right. [code; measured 27 Dec 2026]
+
+| ID | H8S routine | What | Tag |
+|---|---|---|---|
+| ST1 | `0xBEE6`, `0xBEEE` | lend slot 1 for writing, for reading | code; measured 27 Dec 2026 |
+| ST2 | `0x2D72` | writes a block | code; measured 27 Dec 2026 |
+| ST3 | `0x2CE0`, `0x2D0A` | asks for a block, then takes it | code; measured 27 Dec 2026 |
+| ST4 | `0x2D50` | is it done? `0x2D0A` waits without a limit, so this comes first | code; measured 27 Dec 2026 |
+| ST5 | `0xBFC4` | gives slot 1 back. It can leave the current program's settings changed until the next program change | code; measured 27 Dec 2026 (the giving back) |
 
 MB2 gives back its own argument when the host port is shut, so a value equal to the address proves nothing. [code]
 

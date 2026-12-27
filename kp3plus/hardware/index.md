@@ -139,10 +139,16 @@ What the H8S keeps of its own panel, read from RAM while a unit ran:
 | RP6 | `0xFFE209`, `0xFFE20A` | pad X and Y, 0–127; `0xFF` when not touched | measured 26 Dec 2026 |
 | RP7 | `0xFFE4B6` | tempo times 10 | measured 26 Dec 2026 |
 | RP8 | `0xFFE096` | program number, from 0 | measured 26 Dec 2026 |
+| RP9 | `0xFFBB80`, 256 bytes | the record of the program in use, unpacked at a program change, a recall and power-on ([dsp.md](https://wiki.jamtronix.com/kp3plus/dsp/index.md#pad-and-knobs)) | code |
+| RP10 | `0xFFBDAC` | the memory last recalled: program, then HOLD (`0xFFBDAD`, bit 0), pad X and Y (`0xFFBDAE`, `0xFFBDB0`), FX DEPTH (`0xFFBDB2`). Power-on recalls it (`0x76B2`, `0x76D8`) | code |
+| RP11 | `0xFFC095`, bit 0 | the option that runs the program's name over the pad | code |
 
 Each button has a number, and the routine at `0x5B22` acts on it through the table of the current mode (pointer at `0xFFE07A`): 0–7 SHIFT, WRITE,
 TAP/RANGE, AUTO BPM, one not named, power, CONNECTION, knob; 8–15 HOLD, PAD MOTION, MUTE, SAMPLING, SAMPLE BANK D, C, B, A; 16–23 PROGRAM MEMORY 1–8.
 Calling it with HOLD's number switched HOLD on and off. No MIDI message reaches it. [code; HOLD measured 26 Dec 2026]
+
+**The program's two names.** The display takes its word from a table at `0x267D2`, five bytes a program: four characters, then flags, of which bits 0–3 put a dot after a character. `0xA95C` draws it through the
+segment table at `0x26D5F`; a character without a pattern there leaves its digit as it was. The longer name that runs over the pad is the start of the program's record, up to ten characters, drawn by `0x98F4`. [code]
 
 ## Sources
 

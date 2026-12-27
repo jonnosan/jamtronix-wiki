@@ -4,6 +4,12 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C19 | 28 Dec 2026 | [menu-map.md](https://wiki.jamtronix.com/kp3plus/menu-map/index.md), [README.md](https://wiki.jamtronix.com/kp3plus/index.md) | What was seen on a unit |
+| C18 | 28 Dec 2026 | [midi-documented.md](https://wiki.jamtronix.com/kp3plus/midi-documented/index.md) | Identity revision, pad rounding, program change against recall, dumps |
+| C17 | 28 Dec 2026 | [file-formats.md](https://wiki.jamtronix.com/kp3plus/file-formats/index.md#storage) | What a card needs; factory program memories |
+| C16 | 28 Dec 2026 | [dsp.md](https://wiki.jamtronix.com/kp3plus/dsp/index.md#delay-memory) | Sample areas, sample transfer routines, transfer list DMA |
+| C15 | 28 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/kp3plus/hardware/index.md#the-panel-in-ram) | Program names; recalled memory and record in RAM |
+| C14 | 28 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/kp3plus/boot-and-firmware/index.md#firmware-update) | Power lost during an update; updating from a Mac |
 | C13 | 27 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/kp3plus/hardware/index.md#memory-map) | The settings memory and its bus |
 | C12 | 27 Dec 2026 | [dsp.md](https://wiki.jamtronix.com/kp3plus/dsp/index.md#fx-release) | How FX RELEASE works; memory above the samples |
 | C11 | 26 Dec 2026 | [dsp.md](https://wiki.jamtronix.com/kp3plus/dsp/index.md) | Looper: touch and slice words; slot input while untouched |

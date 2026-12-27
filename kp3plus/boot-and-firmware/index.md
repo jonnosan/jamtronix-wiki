@@ -29,14 +29,14 @@ switch are left out. With no match the unit starts normally. [code]
 
 | ID | Held | What it opens | Tag |
 |---|---|---|---|
-| P1 | SAMPLING + SAMPLE BANK C + D | the update loader at `0x334`, display "IPL" | documented (the updater's ReadMe); code |
+| P1 | SAMPLING + SAMPLE BANK C + D | the update loader at `0x334`, display "IPL" | documented (the updater's ReadMe); code; measured 26 Dec 2026 |
 | P2 | SHIFT | the auto power-off setting | documented (owner's manual); code |
 | P3 | TAP/RANGE + PROGRAM MEMORY 1 to 7 | the factory test program at `0xDA1A`, with seven choices of where it starts and what it leaves out; nothing happens until CONNECTION is at SEND | code |
-| P4 | TAP/RANGE + SAMPLING | the system version, with CONNECTION at SEND | code |
+| P4 | TAP/RANGE + SAMPLING | the system version, with CONNECTION at SEND | code; measured 26 Dec 2026 |
 | P5 | PROGRAM MEMORY 1 + 2 + SAMPLING | "PrLd": SAMPLE BANK D **writes the factory defaults**, including a standard touch pad calibration; C leaves without | code |
 | P6 | TAP/RANGE + PROGRAM MEMORY 8 | checks the touch pad's calibration, stores nothing | code |
 | P7 | PROGRAM MEMORY 7 + 8 + SAMPLING | calibrates the touch pad **and stores it** | code |
-| P8 | AUTO BPM + SAMPLING | the same, then shows the four values | code |
+| P8 | AUTO BPM + SAMPLING | the same, then shows the four values | code; measured 26 Dec 2026 (that it opens) |
 | P9 | PROGRAM MEMORY 1 | a test of the DSP's memory; ends only at power-off | code |
 | P10 | PROGRAM MEMORY 2 | a program for the DSP that shows "thru"; ends only at power-off | code |
 | P11 | HOLD + SAMPLE BANK A + B | LED patterns | code |
@@ -65,14 +65,16 @@ messages are SysEx-shaped all the same, `F0 42 23 00 01 1A <cmd> … F7`. [code;
 | UF1 | the first eight blocks stay in RAM until the end, so nothing is erased before the ninth arrives | code |
 | UF2 | an update to the version already there leaves the first 8 KB, with the loader, as it is. From another version the last step rewrites it, and power lost in that moment may leave no update mode | code; inferred (the loss) |
 | UF3 | a block with a wrong sum is refused, and the display says "Err6" | code; measured 26 Dec 2026 |
-| UF4 | the 256 blocks take about 65 seconds, and "End" on the display closes it | measured 26 Dec 2026 |
+| UF4 | the 256 blocks take 65 to 75 seconds, and "End" on the display closes it | measured 26 and 27 Dec 2026 |
 | UF5 | once the loader has been spoken to, the power button no longer works until the end; pulling the adapter does | code |
 | UF6 | `01`, `03` and `05` are answered with an error; the loader does not check the number of any other command and jumps to a stray address | code |
 | UF7 | on Windows 11, Korg's own updater could not be used: the system blocked its 2012 driver (Code 39) | measured 26 Dec 2026 |
+| UF8 | power lost in the middle (the adapter pulled at block 101 of 256) left a unit that no longer started, but its update mode still opened and a whole update brought it back. The eight program memories were kept | measured 27 Dec 2026 |
+| UF9 | a Mac needs no driver for it: the unit shows up as "KP3+ Version up mode" | measured 27 Dec 2026 |
 
 1.02 was updated to 1.04 this way on a unit. [measured 26 Dec 2026]
 
 ## Open questions
 
-- What the power-on combinations other than P1, P4 and P8 look like on a unit.
+- What the power-on combinations other than P1 and P4 look like on a unit.
 - The exact SD-card interface and its command path.

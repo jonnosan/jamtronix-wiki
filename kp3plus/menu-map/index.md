@@ -95,9 +95,9 @@ changed that can be saved. Texts in quotation marks are the display's; capitals 
 | S28 | `control.program` | "P." and a program number 1–128; pad: Ext.Ctrl Mode | SHIFT+8 | the program change to send; buttons, pad and knobs send MIDI | documented; code |
 | S29 | `control.bpm` | the tempo | PROGRAM/BPM press, SHIFT+8 | the tempo, by the knob or TAP/RANGE | documented; code |
 | S30 | `setup.auto-power-off` | "EnA" or "DiS" | power-on: SHIFT | switching itself off after four hours, on or off | documented; code |
-| S31 | `service.update` | "IPL" | power-on: SAMPLING+SAMPLE BANK C+SAMPLE BANK D | nothing; waits for Korg's updater over USB | documented; code |
+| S31 | `service.update` | "IPL" | power-on: SAMPLING+SAMPLE BANK C+SAMPLE BANK D | nothing; waits for Korg's updater over USB | documented; code; measured 26 Dec 2026 |
 | S32 | `service.tests` | the name of a test or of the control to move; "Er" and two digits after a failure. Nothing happens until CONNECTION is at SEND | power-on: TAP/RANGE+4 | the factory test program, see below | code |
-| S33 | `service.version` | the system version, "1.04", once CONNECTION is at SEND | power-on: TAP/RANGE+SAMPLING | nothing | code |
+| S33 | `service.version` | the system version, "1.04", once CONNECTION is at SEND | power-on: TAP/RANGE+SAMPLING | nothing | code; measured 26 Dec 2026 |
 | S34 | `service.defaults` | "PrLd"; SAMPLE BANK D blinks, C is lit | power-on: 1+2+SAMPLING | D writes the factory defaults, C doesn't | code |
 | S35 | `service.calibration-check` | "CAL1" to "CAL4", four pad LEDs lit at each; then "PASS" or "Err." | power-on: TAP/RANGE+8 | nothing is stored | code |
 | S36 | `service.calibration` | "CAL1" to "CAL4" | power-on: 7+8+SAMPLING | the touch pad's calibration | code |
@@ -219,12 +219,12 @@ other way round from the KP3+'s code.
 | M66 | `control.*` | SHIFT | `play.=` | | none | documented; code |
 | M67 | `off` | power-on: SHIFT | `setup.auto-power-off` | | none | documented; code |
 | M68 | `setup.auto-power-off` | WRITE | `play.program` | stores the choice and restarts | none | documented; code |
-| M69 | `off` | power-on: SAMPLING+SAMPLE BANK C+SAMPLE BANK D | `service.update` | | none | documented; code |
+| M69 | `off` | power-on: SAMPLING+SAMPLE BANK C+SAMPLE BANK D | `service.update` | | none | documented; code; measured 26 Dec 2026 |
 | M70 | `off` | power-on: TAP/RANGE+4 | `service.tests` | CONNECTION=SEND. From test 0; 1, 2, 3, 5, 6 or 7 in place of 4: see V1–V7 | none | code |
 | M71 | `service.tests` | SAMPLE BANK D | same | the next test, up to 15. C: the start of this test, or from there the previous one, but not back below 8. B or TAP/RANGE: the next step. A: the previous step. Some tests ignore B and TAP/RANGE; the button test and tests 14 and 15 ignore all of these | none | code |
 | M72 | `service.tests` | TAP/RANGE after "Er" | same | tries again; SAMPLE BANK A+TAP/RANGE goes on to the next test | none | code |
 | M73 | `service.tests` | SAMPLE BANK A+TAP/RANGE at "PrLd" | `play.*` | CONNECTION=DIRECT. **Writes the factory defaults**, then restarts | none | code |
-| M74 | `off` | power-on: TAP/RANGE+SAMPLING | `service.version` | CONNECTION=SEND | none | code |
+| M74 | `off` | power-on: TAP/RANGE+SAMPLING | `service.version` | CONNECTION=SEND | none | code; measured 26 Dec 2026 |
 | M75 | `service.version` | SAMPLE BANK D | `play.program` | restarts | none | code |
 | M76 | `off` | power-on: 1+2+SAMPLING | `service.defaults` | | none | code |
 | M77 | `service.defaults` | SAMPLE BANK C | `service.safe-to-switch-off` | nothing is written | none | code |
@@ -269,7 +269,7 @@ Samples are lost at power-off; save them to a card first [documented].
 | H5 | Switching on with a card in the slot | if it has a file `0.p3a`, that replaces the memories, the settings and the samples | documented |
 | H6 | M14 | the bank's old sample is gone as soon as recording starts | documented; inferred (the moment) |
 | H7 | M8 | overwrites the memory at once | documented |
-| H8 | `service.update` | Korg's updater rewrites the firmware from here; switching off during that can leave the unit without any. Leaving before the updater is run hasn't been tried | documented; inferred |
+| H8 | `service.update` | Korg's updater rewrites the firmware from here; switching off during that leaves a unit that doesn't start. Its update mode still opened after power was lost in the middle, and a new update put it right ([boot-and-firmware.md](https://wiki.jamtronix.com/kp3plus/boot-and-firmware/index.md#firmware-update), UF8); in the last moment it may not (UF2) | documented; measured 27 Dec 2026; inferred (the last moment) |
 | H9 | M62 | leaving while the computer is still writing can damage the files on the card | documented |
 
 ## Remote navigation
@@ -291,6 +291,6 @@ Samples are lost at power-off; save them to a card first [documented].
 
 | ID | Question |
 |---|---|
-| Q1 | Nothing here has been watched on a unit: least of all the power-on combinations and what each test shows |
+| Q1 | Most of this hasn't been watched on a unit, least of all the factory tests and what each shows. Seen: the update mode, the version page and that AUTO BPM+SAMPLING opens |
 | Q2 | After a format, whether TAP/RANGE goes back to the list, as the manual says; in the code only SHIFT works on "End " |
 | Q3 | When exactly a bank's old sample is lost (H6) |
