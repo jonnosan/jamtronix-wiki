@@ -73,8 +73,9 @@ flowchart LR
 
 ### Logical: inside the FPGA and DSP, stock firmware
 
-The control program has been read; the DSP program and the FPGA design have not, so the order of blocks inside them
-is inferred from the panel menus.
+The control program has been read, and the two FPGA bitstreams have since been decoded off line with an open-source
+Spartan-3E bit database (what that showed about MIDI is in [undocumented MIDI](https://wiki.jamtronix.com/motu-828mk3/midi-undocumented/index.md)); the DSP program
+has not, so the order of blocks inside it is inferred from the panel menus.
 
 ```mermaid
 flowchart LR

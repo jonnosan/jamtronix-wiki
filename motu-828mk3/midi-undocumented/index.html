@@ -31,17 +31,103 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#summary">Summary</a></li><li><a href="#messages">Messages</a></li><li><a href="#how-it-was-found">How it was found</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">828mk3 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/motu/">MOTU</a> › <a href="/motu-828mk3/">828mk3</a> › Undocumented MIDI · last changed 27 Dec 2026 (5055095) · <a id="report" data-title="828mk3 Undocumented MIDI" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/motu-828mk3/midi-undocumented.md">GitHub</a> · <a href="/motu-828mk3/midi-undocumented/index.md">Markdown</a> · <a id="cite" href="#" data-cite="MOTU 828mk3: Undocumented MIDI. jamtronix wiki, https://wiki.jamtronix.com/motu-828mk3/midi-undocumented/ (last changed 27 Dec 2026, 5055095). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/motu-828mk3/" >Overview</a><a href="/motu-828mk3/midi-documented/" >Documented MIDI</a><a href="/motu-828mk3/midi-undocumented/" class="on">Undocumented MIDI</a><a href="/motu-828mk3/hardware/" >Hardware</a><a href="/motu-828mk3/boot-and-firmware/" >Boot and firmware</a><a href="/motu-828mk3/file-formats/" >File formats</a><a href="/motu-828mk3/menu-map/" >Menu map</a><a href="/motu-828mk3/sources/" >Sources</a><a href="/motu-828mk3/changes/" >Changes</a></nav><h1 id="motu-828mk3-undocumented-midi">MOTU 828mk3: undocumented MIDI</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#summary">Summary</a></li><li><a href="#messages">Messages</a></li><li><a href="#what-the-fpga-does-with-a-received-byte">What the FPGA does with a received byte</a></li><li><a href="#could-custom-firmware-read-midi-in">Could custom firmware read MIDI in?</a></li><li><a href="#how-it-was-found">How it was found</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">828mk3 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/motu/">MOTU</a> › <a href="/motu-828mk3/">828mk3</a> › Undocumented MIDI · last changed 27 Dec 2026 (5055095) · <a id="report" data-title="828mk3 Undocumented MIDI" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/motu-828mk3/midi-undocumented.md">GitHub</a> · <a href="/motu-828mk3/midi-undocumented/index.md">Markdown</a> · <a id="cite" href="#" data-cite="MOTU 828mk3: Undocumented MIDI. jamtronix wiki, https://wiki.jamtronix.com/motu-828mk3/midi-undocumented/ (last changed 27 Dec 2026, 5055095). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/motu-828mk3/" >Overview</a><a href="/motu-828mk3/midi-documented/" >Documented MIDI</a><a href="/motu-828mk3/midi-undocumented/" class="on">Undocumented MIDI</a><a href="/motu-828mk3/hardware/" >Hardware</a><a href="/motu-828mk3/boot-and-firmware/" >Boot and firmware</a><a href="/motu-828mk3/file-formats/" >File formats</a><a href="/motu-828mk3/menu-map/" >Menu map</a><a href="/motu-828mk3/sources/" >Sources</a><a href="/motu-828mk3/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="motu-828mk3-undocumented-midi">MOTU 828mk3: undocumented MIDI</h1>
 <h2 id="summary">Summary</h2>
-<p>Nothing is listed yet. The Hybrid's v1.01 firmware has been read in part, but what it offers beyond the documents is
-not written up here, and nothing was sent to a unit. The open questions below cover a test or service mode, any MIDI
-the unit answers itself, and remote control of the front panel.</p>
+<p>The control processor <strong>only transmits</strong> MIDI: it writes a byte to one FPGA register to send, and reads back only
+activity and transmitter-status flags. To settle whether a received byte could reach it some other way, the two FPGA
+bitstreams (FireWire and USB) were decoded off line with an open-source Spartan-3E bit database. The MIDI receiver
+<em>is</em> in the FPGA, and it does hold each received byte in a register — but no read address exposes that register to
+the control processor, so <strong>in stock firmware the unit cannot act on MIDI it receives</strong>. Nothing was sent to a unit.
+[<span class="t t-code">code</span>]</p>
 <h2 id="messages">Messages</h2>
-<p>None listed.</p>
+<p>None received and acted on. On the send side the firmware has an "All Notes Off" panel action. [<span class="t t-code">code</span>]</p>
+<h2 id="what-the-fpga-does-with-a-received-byte">What the FPGA does with a received byte</h2>
+<p>The DIN ports reach the FPGA, not the control processor directly. Decoding the FireWire bitstream (and simulating the
+processor's serial register protocol) showed:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Stage</th>
+<th>What</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="R1" href="#R1">R1</a></td>
+<td>MIDI IN</td>
+<td>an input pin into a receiver — an input flip-flop, a bit-clock recovered from an oversampling clock, a shift register — and a thru switch to MIDI OUT, controlled by a bit the control processor sets</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R2" href="#R2">R2</a></td>
+<td>Byte register</td>
+<td>the receiver assembles the whole received byte into an 8-bit register in the FPGA</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R3" href="#R3">R3</a></td>
+<td>Where it goes</td>
+<td>into block RAM on the computer-audio side; <strong>neither the byte register nor that RAM is wired to any bit the control processor can read</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R4" href="#R4">R4</a></td>
+<td>What the processor learns</td>
+<td>one "activity" flag (register <code>0x75</code> bit 0), set for any byte except <code>FE</code>. Its send register <code>0x74</code> and the spare <code>0x77</code> read <code>0xFF</code>, like every unmapped address, and the stock firmware reads neither</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>So the received byte reaches the computer over the audio link (<span class="t t-documented">documented</span> MIDI-over-FireWire), and the DIN thru path,
+but <strong>not</strong> the control processor. Proved for the FireWire image; the USB image simulates the same. Nothing was tested
+on a unit. [<span class="t t-code">code</span>]</p>
+<h2 id="could-custom-firmware-read-midi-in">Could custom firmware read MIDI in?</h2>
+<p>Assessed and simulated <strong>off line only</strong> — nothing was built, flashed or tried on a unit. The point was to judge
+feasibility, not to make an image. [<span class="t t-code">code</span>; <span class="t t-inferred">inferred</span>]</p>
+<p>Because the FPGA already holds each received byte in a register (R2), exposing it would not need a UART added — only
+a path from that register into the control processor's read multiplexer, about ten logic cells (well inside the
+roughly 450 spare slices), readable at <code>0x74</code> with a "new byte" flag at <code>0x77</code>, plus a change to the ARM application
+(which has room) to poll, parse and send the mixer messages the panel already uses. Without a small FIFO (which also
+fits) the processor would have to read each byte within about 320 µs or lose it.</p>
+<p>The catches, in order of weight:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Catch</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="X1" href="#X1">X1</a></td>
+<td><strong>Recovery is the real risk.</strong> The FPGA image lives in the serial flash and is loaded by a boot loader that is not in the update file; no JTAG header is known; a bad image may not be recoverable over USB or FireWire. The serial flash would have to be dumped with a programmer (lid off) before any write</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X2" href="#X2">X2</a></td>
+<td>No off-the-shelf tool edits this bitstream, so the change means our own encoder on top of the decode, and there is <strong>no timing analysis</strong> — a long added path could still fail on real silicon</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X3" href="#X3">X3</a></td>
+<td>The bitstream carries a CRC (on), so an edited image needs its CRC recomputed, and the update file's byte sums with it</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X4" href="#X4">X4</a></td>
+<td>The FireWire and USB transports are separate FPGA placements, so the edit is done per image — or once, for whichever runs with no computer attached (the last-selected mode, FireWire by default; see <a href="/motu-828mk3/boot-and-firmware/">boot and firmware</a>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="how-it-was-found">How it was found</h2>
-<p>Not applicable. The FireWire control protocol (not MIDI) is described by the open-source drivers listed in
-<a href="/motu-828mk3/sources/">Sources</a>: register reads and writes for clock and optical modes, and a command-DSP message
-stream for the mixer.</p>
+<p>The FireWire control protocol (not MIDI) is described by the open-source drivers in <a href="/motu-828mk3/sources/">Sources</a>. The
+FPGA findings above come from decoding the two bitstreams in the v1.01 update with the
+<a href="https://codeberg.org/prjunnamed/prjcombine/">prjcombine</a> Spartan-3E bit database and simulating the control
+processor's register reads; the work products are kept off line (not published: they include the stock image).</p>
 <h2 id="open-questions">Open questions</h2>
 <div class="tw"><table>
 <thead>
@@ -53,19 +139,19 @@ stream for the mixer.</p>
 <tbody>
 <tr>
 <td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
-<td>Does the firmware answer any SysEx on MIDI IN (an identity request, a device inquiry)?</td>
+<td>Is there a test or service mode (a power-on key combination, or the board's USB header)?</td>
 </tr>
 <tr>
 <td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
-<td>Is there a test or service mode (power-on key combination, the board's USB header)?</td>
+<td>Can the front-panel display be read, or its keys pressed, over FireWire?</td>
 </tr>
 <tr>
 <td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
-<td>Can the front-panel display be read, or its keys pressed, over FireWire?</td>
+<td>What the unit answers on real hardware — nothing has been sent to one</td>
 </tr>
 </tbody>
 </table></div><div data-pagefind-ignore><h2 id="pages">828mk3 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/motu-828mk3/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/motu-828mk3/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><b>Undocumented MIDI</b></td><td>what the firmware accepts or sends beyond the documents</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/motu-828mk3/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/motu-828mk3/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/motu-828mk3/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/motu-828mk3/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/motu-828mk3/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/motu-828mk3/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>27 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 27 Dec 2026 from 46e38d7</footer>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 27 Dec 2026 from 46e38d7 + uncommitted changes</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

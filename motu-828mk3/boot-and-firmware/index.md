@@ -10,7 +10,15 @@
 
 ## Boot sequence
 
-Not known.
+| ID | Item | Value | Tag |
+|---|---|---|---|
+| S1 | FPGA image at power-on | the control processor loads whichever transport mode was last selected — **FireWire by default** — from a block it saves to flash when the choice changes and restores at boot, before loading the FPGA. Two sense pins (`PA21` FireWire, `PA19` USB) override the saved choice only when exactly one reads high; the front panel can also switch it, refusing while the other port's cable is sensed | code |
+| S2 | FPGA load failure | if the FPGA will not configure, the processor shows "Bad Spartan File / Please Update Firmware" | code |
+
+This is read from the Hybrid firmware. The **FireWire-only 828mk3** (model ID `0x000015`) has no USB port, so it
+always loads the FireWire image. Not proven from the code: that both sense pins read low with no cable (which would
+let a panel choice alone fix the Hybrid's standalone mode). `PA19`'s internal pull-up is switched off, but `PA21`'s
+is apparently left on. The boot loader itself is not in the update file. [code; inferred]
 
 ## Firmware update
 
