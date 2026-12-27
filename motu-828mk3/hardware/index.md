@@ -206,9 +206,16 @@ Read from a disassembly made with Ghidra and the C6000 module of
 | DS1 | Image | a TI boot script of 204,976 bytes once unpacked, 56 loads, entry `0x800e0800`. It sets the PLL and SDRAM first. It is not the Hybrid's DSP program: the structure is alike, the addresses differ | code |
 | DS2 | Where it runs | internal RAM `0x10001000`–`0x1001dc9f` and SDRAM `0x80000000`–`0x801009a0`. Written in C++ (29 static constructors) | code |
 | DS3 | Rate families | three overlays (1×, 2×, 4× rates), one of them copied to `0x1001dca0` at start. A change of rate restarts the whole DSP program | code |
-| DS4 | Audio path | one interrupt, from the dMAX transfer engine, calls a block function on 8 frames. The chain is a single function of fixed calls, not a table of blocks; the 4× overlay leaves out the reverb, EQ and dynamics calls | code; inferred (which call is which) |
+| DS4 | Audio path | one interrupt, from the dMAX transfer engine, calls a block function once per sample frame. The chain is a single function of fixed calls, not a table of blocks; the 4× overlay leaves out the reverb, EQ and dynamics calls | code; inferred (which call is which) |
 | DS5 | Messages from the ARM | first bytes `s b e i f I F`; replies `ML` and `XF`. A parameter id is block, item, parameter, element, one byte each, as on the ARM side; the parameters are 72 C++ objects, not a flat table | code |
 | DS6 | Reverb memory | the only large buffer: SDRAM `0x80200000`, 560 KB, run through dMAX with 28 write and 58 read taps a block. No code names the SDRAM above it | code; inferred (absence) |
+| DS7 | Audio buffers | all audio is floats (±1.0 full scale) in a ring of 16 frame vectors of 96 words at `0x10007620`. A vector ages through the stages: input section, meters and EQ at 4 frames old; dynamics, mixer, reverb sends and output stage at 9; sent at 10. So the chain has a fixed latency of 10 frames | code |
+| DS8 | One frame vector | words 0–15 the 8 stereo mix buses; 16–43 the 28 inputs; 44–73 the 15 output pairs (at 1× with both optical ports set to ADAT; the bases are variables that follow the optical modes) | code; inferred (order within the groups) |
+| DS9 | Mixer | a matrix of 8 mixes × 28 inputs × left and right gains at `0x10017000`, always computed in full | code |
+| DS10 | Link to the FPGA | one McASP through two dMAX transfers; 24-bit samples packed four to three words, one frame per transfer, channel after channel | code |
+| DS11 | Clock | CPU = 5 × the input clock (PLL settings). The input clock is not in the code; 50 MHz, so a 250 MHz CPU, fits the SDRAM refresh value | code; inferred (250 MHz) |
+| DS12 | Load | nothing in the program measures or reports its load, and a frame that takes too long is not detected | code |
+| DS13 | Replies to the ARM | two kinds, both unasked: meters (60 floats: 2 extra, the 28 inputs, the 30 outputs) and one carrying a float and a word. No reply carries status or errors | code |
 
 ## Sources
 
