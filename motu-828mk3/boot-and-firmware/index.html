@@ -31,7 +31,7 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#boot-sequence">Boot sequence</a></li><li><a href="#firmware-update">Firmware update</a></li><li><a href="#usb-boot-loader-and-its-flash-protocol">USB boot loader and its flash protocol</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">828mk3 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/motu/">MOTU</a> › <a href="/motu-828mk3/">828mk3</a> › Boot and firmware · last changed 27 Dec 2026 (d980ca6) · <a id="report" data-title="828mk3 Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/motu-828mk3/boot-and-firmware.md">GitHub</a> · <a href="/motu-828mk3/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="MOTU 828mk3: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/motu-828mk3/boot-and-firmware/ (last changed 27 Dec 2026, d980ca6). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/motu-828mk3/" >Overview</a><a href="/motu-828mk3/midi-documented/" >Documented MIDI</a><a href="/motu-828mk3/midi-undocumented/" >Undocumented MIDI</a><a href="/motu-828mk3/hardware/" >Hardware</a><a href="/motu-828mk3/boot-and-firmware/" class="on">Boot and firmware</a><a href="/motu-828mk3/file-formats/" >File formats</a><a href="/motu-828mk3/menu-map/" >Menu map</a><a href="/motu-828mk3/sources/" >Sources</a><a href="/motu-828mk3/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="motu-828mk3-boot-and-firmware">MOTU 828mk3: boot and firmware</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#boot-sequence">Boot sequence</a></li><li><a href="#firmware-update">Firmware update</a></li><li><a href="#usb-boot-loader-and-its-flash-protocol">USB boot loader and its flash protocol</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">828mk3 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/motu/">MOTU</a> › <a href="/motu-828mk3/">828mk3</a> › Boot and firmware · last changed 27 Dec 2026 (b50fc79) · <a id="report" data-title="828mk3 Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/motu-828mk3/boot-and-firmware.md">GitHub</a> · <a href="/motu-828mk3/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="MOTU 828mk3: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/motu-828mk3/boot-and-firmware/ (last changed 27 Dec 2026, b50fc79). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/motu-828mk3/" >Overview</a><a href="/motu-828mk3/midi-documented/" >Documented MIDI</a><a href="/motu-828mk3/midi-undocumented/" >Undocumented MIDI</a><a href="/motu-828mk3/hardware/" >Hardware</a><a href="/motu-828mk3/boot-and-firmware/" class="on">Boot and firmware</a><a href="/motu-828mk3/file-formats/" >File formats</a><a href="/motu-828mk3/menu-map/" >Menu map</a><a href="/motu-828mk3/sources/" >Sources</a><a href="/motu-828mk3/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="motu-828mk3-boot-and-firmware">MOTU 828mk3: boot and firmware</h1>
 <h2 id="firmware-images">Firmware images</h2>
 <div class="tw"><table>
 <thead>
@@ -172,7 +172,13 @@ on a model whose rear panel is FireWire only.</p>
 <tr>
 <td><a class="rid" id="H4" href="#H4">H4</a></td>
 <td>Verified link</td>
-<td>a read-only HID probe drove the boot loader on a real unit: the LCD-write opcode put a chosen string on the front panel; read-back returned the microcontroller's exception-vector table from memory; and a region's additive sum and CRC-16, computed on the host, matched the values the verify opcodes returned. Reads, verify and the LCD write are confirmed on hardware; a full reflash with the write/commit opcodes has not been performed</td>
+<td>the boot loader was driven on a real unit over this port: the LCD-write opcode put a chosen string on the front panel; read-back returned the microcontroller's exception-vector table from memory; and an internal region's additive sum and CRC-16, computed on the host, matched the values the internal verify opcodes returned</td>
+<td><span class="t t-measured">measured</span> 27 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="H5" href="#H5">H5</a></td>
+<td>Full reflash confirmed</td>
+<td>a unit that had lost its application flash was brought back by writing the maker's current image over this port — streaming each section with the write opcode, committing with the commit opcodes, with the internal application verified by sum, CRC and a byte-for-byte read-back. After a normal power-cycle the unit booted its application: a full write-commit-verify reflash and recovery over USB-HID, with no vendor driver, no vendor updater and no soldering</td>
 <td><span class="t t-measured">measured</span> 27 Dec 2026</td>
 </tr>
 </tbody>
@@ -215,13 +221,13 @@ on a model whose rear panel is FireWire only.</p>
 <tr>
 <td><a class="rid" id="P5" href="#P5">P5</a></td>
 <td>9, 0xA</td>
-<td>verify a region by additive byte-sum (internal, external)</td>
+<td>verify a region by additive byte-sum: 9 internal, 0xA external. Opcode 9 is confirmed on hardware; opcode 0xA (external) is <strong>not implemented by the boot loader</strong> (see P8)</td>
 <td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 27 Dec 2026</td>
 </tr>
 <tr>
 <td><a class="rid" id="P6" href="#P6">P6</a></td>
 <td>0xB, 0xC</td>
-<td>verify a region by CRC-16 (CCITT polynomial 0x1021, computed over the region as little-endian words)</td>
+<td>verify a region by CRC-16 (CCITT polynomial 0x1021, computed over the region as little-endian words): 0xB internal, 0xC external. 0xB is confirmed on hardware; 0xC (external) is not implemented (P8)</td>
 <td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 27 Dec 2026</td>
 </tr>
 <tr>
@@ -230,13 +236,22 @@ on a model whose rear panel is FireWire only.</p>
 <td>write a short status string to the front-panel LCD</td>
 <td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 27 Dec 2026</td>
 </tr>
+<tr>
+<td><a class="rid" id="P8" href="#P8">P8</a></td>
+<td>—</td>
+<td>the external verify opcodes (0xA, 0xC) are present in the updater but <strong>this boot loader does not answer them</strong>, and sending any opcode it does not implement <strong>wedges its command processor</strong>: the next command gets no reply and only a power-cycle recovers it. The external sections are instead taken as written once each block's commit (opcode 6) is acknowledged — the same write path the maker's updater uses</td>
+<td><span class="t t-measured">measured</span> 27 Dec 2026</td>
+</tr>
 </tbody>
 </table></div>
-<p>The updater flashes each section by streaming its data with opcode 4, committing each chunk with opcode 6 or 8, then
-verifying the section with a byte-sum and a CRC and re-writing it on a mismatch. On completion it writes "Update
-Complete Pls Power Cycle" to the LCD. Because the boot loader lives below the application and is not part of the
-update file, an interrupted application flash leaves the unit in the same "needs firmware" state — recoverable, not
-bricked.</p>
+<p>The updater flashes each section by streaming its data with opcode 4 and committing each chunk with opcode 6 or 8.
+The maker's updater then verifies each section with a byte-sum and a CRC; on this boot loader only the internal
+verify opcodes answer, so a reflash verifies the internal application by sum, CRC and read-back and relies on the
+per-block commit acknowledgements for the external sections (P8). On completion it writes "Update Complete Pls
+Power Cycle" to the LCD. Because the boot loader lives below the application and is not part of the update file, an
+interrupted application flash leaves the unit in the same "needs firmware" state — recoverable, not bricked. To
+force the boot loader at power-on, or to recover its command processor after an interrupted flash, hold the PAGE
+knob while powering on.</p>
 <h2 id="open-questions">Open questions</h2>
 <div class="tw"><table>
 <thead>
@@ -248,15 +263,11 @@ bricked.</p>
 <tbody>
 <tr>
 <td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
-<td>Whether the boot loader checks anything beyond the file's byte sums and CRC</td>
-</tr>
-<tr>
-<td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
-<td>Whether a full reflash over the USB-HID path succeeds end to end (write + commit + verify)</td>
+<td>Whether the boot loader checks anything beyond the file's byte sums and CRC. No separate "finalise" step is needed: a valid application image clears the "CPU not valid" state by itself at the next boot</td>
 </tr>
 </tbody>
 </table></div><div data-pagefind-ignore><h2 id="pages">828mk3 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/motu-828mk3/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/motu-828mk3/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/motu-828mk3/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/motu-828mk3/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/motu-828mk3/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/motu-828mk3/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>20 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/motu-828mk3/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/motu-828mk3/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>27 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 27 Dec 2026 from d980ca6</footer>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 27 Dec 2026 from b50fc79</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

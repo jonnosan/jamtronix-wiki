@@ -37,7 +37,8 @@ on a model whose rear panel is FireWire only.
 | H1 | Identity | in the boot loader the unit enumerates as `VID 0x07FD / PID 0x0003`, product string "828mk3 Bootloader", manufacturer "MOTU", USB version number `0x16`, vendor usage page `0xFF00` | measured 27 Dec 2026 |
 | H2 | Driver | class-compliant HID — it binds with a plain cross-platform HID library, no vendor driver. (MOTU's own updater does not offer this model over USB; it maps only the Hybrid models to an image by version number, so a custom tool speaking the protocol below is what reaches the FireWire model's boot loader) | measured 27 Dec 2026; code |
 | H3 | Report framing | report id 0, fixed 64-byte reports. A command is four 32-bit little-endian words (opcode, arg1, arg2, flags) followed by up to 48 data bytes. A reply is a 64-byte report: byte 0 report id, byte 1 `0x10 \| opcode`, bytes 2–4 zero, **payload from byte 5** (read-back data, or the verify value). Every command returns one reply, the LCD write included | code; measured 27 Dec 2026 |
-| H4 | Verified link | a read-only HID probe drove the boot loader on a real unit: the LCD-write opcode put a chosen string on the front panel; read-back returned the microcontroller's exception-vector table from memory; and a region's additive sum and CRC-16, computed on the host, matched the values the verify opcodes returned. Reads, verify and the LCD write are confirmed on hardware; a full reflash with the write/commit opcodes has not been performed | measured 27 Dec 2026 |
+| H4 | Verified link | the boot loader was driven on a real unit over this port: the LCD-write opcode put a chosen string on the front panel; read-back returned the microcontroller's exception-vector table from memory; and an internal region's additive sum and CRC-16, computed on the host, matched the values the internal verify opcodes returned | measured 27 Dec 2026 |
+| H5 | Full reflash confirmed | a unit that had lost its application flash was brought back by writing the maker's current image over this port — streaming each section with the write opcode, committing with the commit opcodes, with the internal application verified by sum, CRC and a byte-for-byte read-back. After a normal power-cycle the unit booted its application: a full write-commit-verify reflash and recovery over USB-HID, with no vendor driver, no vendor updater and no soldering | measured 27 Dec 2026 |
 
 Protocol opcodes (first command word), read from the updater and partly confirmed on hardware:
 
@@ -47,19 +48,22 @@ Protocol opcodes (first command word), read from the updater and partly confirme
 | P2 | 6 | commit/erase an external-flash region, addressed in 528-byte blocks | code |
 | P3 | 8 | commit/erase an internal-flash region, addressed in bytes | code |
 | P4 | 5, 7 | read back a region (paged, or linear) | code; measured 27 Dec 2026 |
-| P5 | 9, 0xA | verify a region by additive byte-sum (internal, external) | code; measured 27 Dec 2026 |
-| P6 | 0xB, 0xC | verify a region by CRC-16 (CCITT polynomial 0x1021, computed over the region as little-endian words) | code; measured 27 Dec 2026 |
+| P5 | 9, 0xA | verify a region by additive byte-sum: 9 internal, 0xA external. Opcode 9 is confirmed on hardware; opcode 0xA (external) is **not implemented by the boot loader** (see P8) | code; measured 27 Dec 2026 |
+| P6 | 0xB, 0xC | verify a region by CRC-16 (CCITT polynomial 0x1021, computed over the region as little-endian words): 0xB internal, 0xC external. 0xB is confirmed on hardware; 0xC (external) is not implemented (P8) | code; measured 27 Dec 2026 |
 | P7 | 0xD | write a short status string to the front-panel LCD | code; measured 27 Dec 2026 |
+| P8 | — | the external verify opcodes (0xA, 0xC) are present in the updater but **this boot loader does not answer them**, and sending any opcode it does not implement **wedges its command processor**: the next command gets no reply and only a power-cycle recovers it. The external sections are instead taken as written once each block's commit (opcode 6) is acknowledged — the same write path the maker's updater uses | measured 27 Dec 2026 |
 
-The updater flashes each section by streaming its data with opcode 4, committing each chunk with opcode 6 or 8, then
-verifying the section with a byte-sum and a CRC and re-writing it on a mismatch. On completion it writes "Update
-Complete Pls Power Cycle" to the LCD. Because the boot loader lives below the application and is not part of the
-update file, an interrupted application flash leaves the unit in the same "needs firmware" state — recoverable, not
-bricked.
+The updater flashes each section by streaming its data with opcode 4 and committing each chunk with opcode 6 or 8.
+The maker's updater then verifies each section with a byte-sum and a CRC; on this boot loader only the internal
+verify opcodes answer, so a reflash verifies the internal application by sum, CRC and read-back and relies on the
+per-block commit acknowledgements for the external sections (P8). On completion it writes "Update Complete Pls
+Power Cycle" to the LCD. Because the boot loader lives below the application and is not part of the update file, an
+interrupted application flash leaves the unit in the same "needs firmware" state — recoverable, not bricked. To
+force the boot loader at power-on, or to recover its command processor after an interrupted flash, hold the PAGE
+knob while powering on.
 
 ## Open questions
 
 | ID | Question |
 |---|---|
-| Q1 | Whether the boot loader checks anything beyond the file's byte sums and CRC |
-| Q3 | Whether a full reflash over the USB-HID path succeeds end to end (write + commit + verify) |
+| Q1 | Whether the boot loader checks anything beyond the file's byte sums and CRC. No separate "finalise" step is needed: a valid application image clears the "CPU not valid" state by itself at the next boot |
