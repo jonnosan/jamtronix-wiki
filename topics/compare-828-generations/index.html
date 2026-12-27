@@ -38,11 +38,13 @@ then Ethernet audio networking, then USB-C — and, alongside it, how much mixin
 This page sets the generations side by side. It is about the 828 line over time; the
 <a href="/topics/compare-motu-mk3/">mk3-family firmware comparison</a> instead compares the mk3-generation 828 with its mk3 siblings
 (896mk3, Traveler-mk3, UltraLite-mk3, Audio Express).</p>
-<p><strong>Only the two mk3-generation units had their firmware read</strong> (the 828mk3 and 828mk3 Hybrid; see
-<a href="/motu-828mk3/">motu-828mk3</a>). For every other generation here, the facts come from MOTU's own pages and press
-releases and from independent reviews, read on the web: <strong>no non-mk3 unit's firmware was read, and none was opened or
-probed for this page.</strong> Tags: <strong>documented</strong> (a maker's page or document), <strong>reported</strong> (a review or news item),
-<strong>code</strong> (read from mk3 firmware, in our own work), <strong>inferred</strong>. See the <a href="/about/#provenance">top-level README</a>.</p>
+<p><strong>Four of these generations have now had their firmware read off line</strong>: the two mk3-generation units (828mk3 and
+828mk3 Hybrid; see <a href="/motu-828mk3/">motu-828mk3</a>), the <a href="/motu-828x/">828x</a> and the
+<a href="/motu-828es/">828es</a>. For the original 828, the 828mkII and the 2024 USB-C 828, the facts come from MOTU's
+own pages and press releases and from independent reviews, read on the web; none of those three was opened, and <strong>no
+unit of any generation was opened or probed for this page.</strong> Tags: <strong>documented</strong> (a maker's page or document),
+<strong>reported</strong> (a review or news item), <strong>code</strong> (read from firmware, in our own work), <strong>inferred</strong>. See the
+<a href="/about/#provenance">top-level README</a>.</p>
 <h2 id="the-generations-at-a-glance">The generations at a glance</h2>
 <div class="tw"><table>
 <thead>
@@ -176,11 +178,23 @@ and their siblings, are compared in detail in the <a href="/topics/compare-motu-
 <p>The 828x carried the mk3-era feature set — the same 28-in / 30-out shape, CueMix FX with its effects, MIDI, up to
 192 kHz — and swapped the host connection: <strong>Thunderbolt</strong> (and USB 2.0), with FireWire dropped. [<span class="t t-reported">reported</span>] MOTU kept
 selling the FireWire 828mk3 for FireWire users at the time. [<span class="t t-reported">reported</span>]</p>
+<p>Its firmware confirms the 828x is the mk3 platform one generation on: the same Atmel AT91SAM7S256 ARM7 control
+processor and TI TMS320C6722 DSP — whose program is <strong>byte-identical</strong> to the 828mk3 Hybrid's — and the same MOTU
+update container and control/debug surface. [<span class="t t-code">code</span>] The one real change inside is the FPGA, from the mk3's
+Spartan-3E to a Xilinx Spartan-6 XC6SLX45T, whose hard PCIe block and GTP transceivers carry Thunderbolt; FireWire
+is gone (one FPGA configuration in the update file, no FireWire transport manager in the code). [<span class="t t-code">code</span>; <span class="t t-inferred">inferred</span>]
+MIDI is still transmit-only from the control processor. [<span class="t t-code">code</span>] See <a href="/motu-828x/">motu-828x</a>.</p>
 <h3 id="ethernet-audio-and-a-networked-box-828es-2017">Ethernet audio, and a networked box (828es, 2017)</h3>
 <p>The 828es kept Thunderbolt and USB but added a feature none of the earlier 828s had: a <strong>Gigabit AVB/TSN Ethernet</strong>
 port, so several interfaces can be joined over standard Cat-5e into one larger system, with Wi-Fi and web-app control
 of the mixer. [<span class="t t-documented">documented</span>] It is a 28-in / 32-out unit with ESS Sabre32 DACs, a 48-channel mixer and 32-bit
 floating-point effects, in one rack space. [<span class="t t-documented">documented</span>]</p>
+<p>Its firmware is a clean break from the mk3/828x bare-metal design: it runs <strong>embedded Linux 2.6.32</strong> on a TI DaVinci
+<strong>OMAP-L138</strong> (an ARM926EJ-S core plus an on-chip TMS320C674x DSP that runs the mixer), with a small Altera MAX CPLD
+for glue, a 32 MB Spansion SPI NOR flash, and Cirrus converters; a single image serves the 828ES, 8PreES and
+UltraLite AVB. [<span class="t t-code">code</span>] The mixer is driven by a web-server daemon (MOTU Pro Audio Control) on the Linux side —
+the "AVB / Pro Audio" platform shared across MOTU's networked interfaces; MOTU's own specs name an ESS Sabre32
+output DAC that the firmware's driver strings do not. [<span class="t t-code">code</span>; <span class="t t-documented">documented</span>] See <a href="/motu-828es/">motu-828es</a>.</p>
 <h3 id="usb-c-828-2024">USB-C (828, 2024)</h3>
 <p>The current model drops back to a single, simpler host connection — <strong>USB-C</strong> (USB 3, 5 Gbps; USB 2 compatible, class
 compliant so it needs no driver) — while keeping the 28-in / 32-out shape, two 5-pin MIDI DIN sockets with Thru, and a
@@ -241,13 +255,20 @@ full effects mixer. [<span class="t t-documented">documented</span>; <span class
 <li><strong>828mk3 and 828mk3 Hybrid:</strong> firmware read off line (the Hybrid's v1.01 update). Chips, the register file, the
   CueMix FX effects set and the MIDI transmit-only behaviour are <strong>code</strong>. See <a href="/motu-828mk3/">motu-828mk3</a> and
   the <a href="/topics/compare-motu-mk3/">mk3-family comparison</a>. No unit was probed.</li>
-<li><strong>828 (original), 828mkII, 828x, 828es, 828 USB-C:</strong> <strong>no firmware read, no unit opened or probed.</strong> Every figure in
-  their rows is <strong>documented</strong> (MOTU) or <strong>reported</strong> (a review or news item), with sources below.</li>
+<li><strong>828x:</strong> firmware read off line (the v1.03 update). The ARM7, the C6722 DSP (its program byte-identical to the mk3
+  Hybrid's), the Spartan-6 FPGA, the dropped FireWire and the transmit-only MIDI are <strong>code</strong> / <strong>code</strong>. See
+  <a href="/motu-828x/">motu-828x</a>. No unit was probed.</li>
+<li><strong>828es:</strong> firmware read off line (MOTU AVB 1.3.4+157). The OMAP-L138 SoC, its on-chip C674x DSP, the Altera CPLD,
+  the 32 MB SPI NOR flash, the Cirrus converters and the embedded-Linux/AVB design are <strong>code</strong>. See
+  <a href="/motu-828es/">motu-828es</a>. No unit was probed.</li>
+<li><strong>828 (original), 828mkII, 828 USB-C:</strong> <strong>no firmware read, no unit opened or probed.</strong> Every figure in their rows
+  is <strong>documented</strong> (MOTU) or <strong>reported</strong> (a review or news item), with sources below.</li>
 <li>Years differ from loose recollection: the 828mk3 Hybrid is <strong>2011</strong>, the 828x is <strong>2014</strong> (not 2012), and the 828es
   is <strong>2017</strong> (not 2018), on the dates of MOTU's and the press's own announcements. [<span class="t t-documented">documented</span>; <span class="t t-reported">reported</span>]</li>
 </ul>
 <h2 id="sources">Sources</h2>
-<p>Read on the web only. No firmware image, for any generation, is in this repository.</p>
+<p>The web sources below cover the generations not read from firmware; the 828mk3, 828x and 828es firmware sources are
+on their device pages. No firmware image, for any generation, is in this repository.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -330,21 +351,9 @@ full effects mixer. [<span class="t t-documented">documented</span>; <span class
 <td>KVR Audio, "MOTU ships redesigned 828", NAMM 2024</td>
 <td>https://www.kvraudio.com/news/motu-ships-redesigned-828-audio-interface-59768</td>
 </tr>
-<tr>
-<td></content></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td></invoke></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
 </tbody>
 </table></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 27 Dec 2026 from 35f40be</footer>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 27 Dec 2026 from 555e8aa</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

@@ -1,0 +1,501 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MOTU 828es: Hardware · jamtronix wiki</title><meta name="description" content="MOTU 828es: specifications, chips, memory map">
+<link rel="canonical" href="https://wiki.jamtronix.com/motu-828es/hardware/"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2215%22%20fill%3D%22%23222%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2212%22%20fill%3D%22none%22%20stroke%3D%22%23ddd%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2223.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2220.9%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2216.0%22%20cy%3D%229.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2211.1%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%229.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3C/svg%3E"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+footer{overflow-wrap:anywhere}header b a{text-decoration:none}nav a{margin-right:.8em;display:inline-block}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:has(:target){background:#ff03}[id]{scroll-margin-top:4.5rem}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{white-space:nowrap;text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em;padding:.1rem .4rem;border:1px solid var(--line);border-radius:.3rem;background:var(--bg);color:var(--fg);cursor:pointer}#filter button.on{outline:2px solid var(--fg)}#filter{position:sticky;top:0;background:var(--bg);padding:.3rem 0;z-index:1}
+.hide{display:none}.tw{overflow-x:auto}
+.tabs{display:flex;flex-wrap:wrap;gap:.2rem;margin:.5rem 0;border-bottom:1px solid var(--line)}
+.tabs a{padding:.2rem .55rem;text-decoration:none;border:1px solid transparent;border-bottom:none;border-radius:.3rem .3rem 0 0}
+.tabs a.on{border-color:var(--line);background:var(--hi);font-weight:600}.tabs a:hover{background:var(--hi)}
+.box{border:1px solid var(--line);border-radius:.4rem;padding:.4rem .8rem;margin:.6rem 0;background:var(--hi)}
+.hl{opacity:0;text-decoration:none;margin-left:.3em;font-weight:normal}h2:hover .hl,h3:hover .hl,h4:hover .hl{opacity:.6}
+.grid{display:block}@media(min-width:1150px){body.wide{max-width:90rem}.grid{display:grid;grid-template-columns:minmax(0,1fr) 15rem;gap:2rem}
+#toc{position:sticky;top:.5rem;max-height:96vh;overflow:auto;order:2}}#toc{font-size:.88em}#toc ul{padding-left:1em;margin:.2rem 0}
+#toc summary{cursor:pointer;color:var(--mut)}select{font:inherit;max-width:13em}.filters{margin:.4rem 0}.filters label{margin-right:.8em;display:inline-block}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:block;border:1px solid var(--line);margin:.4rem 0;padding:.2rem .4rem}.stack td{display:block;border:0;padding:.05rem 0}.stack td[data-h]:before{content:attr(data-h) ": ";color:var(--mut)}.stack td:empty{display:none}}
+th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}th[aria-sort=ascending] button:after{content:" ▲"}th[aria-sort=descending] button:after{content:" ▼"}
+.grid>main:only-child{grid-column:1/-1}
+.copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "MOTU 828es: Hardware", "url": "https://wiki.jamtronix.com/motu-828es/hardware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-27", "description": "MOTU 828es: specifications, chips, memory map"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="MOTU 828es: Hardware"><meta property="og:url" content="https://wiki.jamtronix.com/motu-828es/hardware/"><meta property="og:description" content="MOTU 828es: specifications, chips, memory map"><meta property="og:image" content="https://wiki.jamtronix.com/og/motu-828es.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#io">I/O</a></li><li><a href="#block-diagrams">Block diagrams</a></li><ul><li><a href="#physical-chips-and-sockets">Physical: chips and sockets</a></li><li><a href="#logical-inside-the-omap-l138-stock-firmware">Logical: inside the OMAP-L138, stock firmware</a></li><li><a href="#logical-modified-firmware">Logical: modified firmware</a></li><li><a href="#block-by-block">Block by block</a></li></ul><li><a href="#specifications">Specifications</a></li><li><a href="#chips">Chips</a></li><li><a href="#memory-map">Memory map</a></li><li><a href="#sources">Sources</a></li><li><a href="#pages">828es pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/motu/">MOTU</a> › <a href="/motu-828es/">828es</a> › Hardware · last changed 27 Dec 2026 (555e8aa) · <a id="report" data-title="828es Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/motu-828es/hardware.md">GitHub</a> · <a href="/motu-828es/hardware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="MOTU 828es: Hardware. jamtronix wiki, https://wiki.jamtronix.com/motu-828es/hardware/ (last changed 27 Dec 2026, 555e8aa). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/motu-828es/" >Overview</a><a href="/motu-828es/midi-documented/" >Documented MIDI</a><a href="/motu-828es/midi-undocumented/" >Undocumented MIDI</a><a href="/motu-828es/hardware/" class="on">Hardware</a><a href="/motu-828es/boot-and-firmware/" >Boot and firmware</a><a href="/motu-828es/file-formats/" >File formats</a><a href="/motu-828es/menu-map/" >Menu map</a><a href="/motu-828es/sources/" >Sources</a><a href="/motu-828es/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="motu-828es-hardware">MOTU 828es: hardware</h1>
+<p>From an initial off-line read of the MOTU AVB 1.3.4+157 firmware (828ES/8PreES). The chips are identified from
+kernel and root-filesystem strings and driver class names; the flash and memory map from the embedded U-Boot
+environment. No schematic, service manual or teardown was found, and no unit was examined. The audio connectors are
+MOTU's published figures, reported.</p>
+<h2 id="io">I/O</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Port</th>
+<th>Dir</th>
+<th>Connector</th>
+<th>Signal</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="IO1" href="#IO1">IO1</a></td>
+<td>MIDI IN</td>
+<td>in</td>
+<td>5-pin DIN</td>
+<td>MIDI</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="rid" id="IO2" href="#IO2">IO2</a></td>
+<td>MIDI OUT</td>
+<td>out</td>
+<td>5-pin DIN</td>
+<td>MIDI</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="rid" id="IO3" href="#IO3">IO3</a></td>
+<td>AVB / network</td>
+<td>in / out</td>
+<td>RJ45 (Gigabit)</td>
+<td>AVB/TSN audio networking and web control</td>
+<td>the generation's defining port</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO4" href="#IO4">IO4</a></td>
+<td>Thunderbolt</td>
+<td>in / out</td>
+<td>Thunderbolt</td>
+<td>audio and control to a computer</td>
+<td>reported; not covered by the firmware read</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO5" href="#IO5">IO5</a></td>
+<td>USB</td>
+<td>in / out</td>
+<td>USB 2.0</td>
+<td>audio and control to a computer</td>
+<td>the SoC's MUSB controller</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO6" href="#IO6">IO6</a></td>
+<td>Mic / guitar inputs</td>
+<td>in</td>
+<td>2 × XLR / 1/4" combo</td>
+<td>mic or instrument</td>
+<td>front</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO7" href="#IO7">IO7</a></td>
+<td>Analogue line inputs</td>
+<td>in</td>
+<td>1/4" TRS</td>
+<td>line, balanced</td>
+<td>rear</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO8" href="#IO8">IO8</a></td>
+<td>Analogue line outputs</td>
+<td>out</td>
+<td>1/4" TRS</td>
+<td>line, balanced</td>
+<td>rear</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO9" href="#IO9">IO9</a></td>
+<td>Main outputs</td>
+<td>out</td>
+<td>2 × XLR</td>
+<td>analogue</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="rid" id="IO10" href="#IO10">IO10</a></td>
+<td>Phones</td>
+<td>out</td>
+<td>jack</td>
+<td>stereo headphones</td>
+<td>front</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO11" href="#IO11">IO11</a></td>
+<td>S/PDIF coax</td>
+<td>in / out</td>
+<td>2 × RCA</td>
+<td>S/PDIF digital audio</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="rid" id="IO12" href="#IO12">IO12</a></td>
+<td>Optical A, B</td>
+<td>in / out</td>
+<td>2 optical sets, TOSLINK</td>
+<td>ADAT or S/PDIF</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="rid" id="IO13" href="#IO13">IO13</a></td>
+<td>Word clock</td>
+<td>in / out</td>
+<td>BNC</td>
+<td>word clock</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="rid" id="IO14" href="#IO14">IO14</a></td>
+<td>Power</td>
+<td>in</td>
+<td>not stated</td>
+<td>not stated</td>
+<td>polarity not stated</td>
+</tr>
+</tbody>
+</table></div>
+<p>MOTU's figure for the 828es is 28 in / 32 out, up to 192 kHz, with Gigabit AVB networking and Wi-Fi/web control
+[reported: <a href="https://www.kvraudio.com/news/38634">KVR</a>, <a href="https://motu.com/products/proaudio/828es/specs.html">MOTU specs</a>].
+The connector details were not confirmed against a MOTU user guide for this write-up.</p>
+<h2 id="block-diagrams">Block diagrams</h2>
+<pre class="mermaid">flowchart TB
+  k1[&quot;digital&quot;]:::dig
+  k2[&quot;analogue&quot;]:::ana
+  k3[&quot;converter&quot;]:::conv
+  k4([&quot;socket or control&quot;]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<p>Solid arrows carry sound, dotted arrows control.</p>
+<h3 id="physical-chips-and-sockets">Physical: chips and sockets</h3>
+<p>The chips are read from the firmware (driver class names, kernel board file, the U-Boot environment). The analogue
+stages and the audio wiring are inferred; the Thunderbolt controller is not in this Linux image.</p>
+<pre class="mermaid">flowchart LR
+  a([&quot;analogue inputs and outputs&quot;]):::ext &lt;--&gt; an[&quot;analogue stages: preamps, volume&quot;]:::ana &lt;--&gt; cv[&quot;converters: Cirrus CS4265, CS5368, CS5381, CS5346&quot;]:::conv &lt;--&gt; soc[&quot;SoC: TI OMAP-L138&quot;]:::dig
+  d([&quot;S/PDIF, optical, word clock&quot;]):::ext &lt;--&gt; soc
+  ddr[&quot;DDR SDRAM&quot;]:::dig &lt;--&gt; soc
+  fl[&quot;SPI NOR flash, Spansion S25FL256S, 32 MB&quot;]:::dig &lt;--&gt; soc
+  soc &lt;-. &quot;soft-JTAG at boot&quot; .-&gt; cpld[&quot;Altera MAX CPLD&quot;]:::dig
+  soc &lt;--&gt; phy[&quot;Ethernet PHY, SMSC LAN87xx&quot;]:::dig &lt;--&gt; net([&quot;AVB / network&quot;]):::ext
+  soc &lt;--&gt; usb([&quot;USB&quot;]):::ext
+  midi([&quot;MIDI IN, OUT&quot;]):::ext &lt;-.-&gt; soc
+  pan([&quot;front panel and LCD&quot;]):::ext &lt;-.-&gt; soc
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<h3 id="logical-inside-the-omap-l138-stock-firmware">Logical: inside the OMAP-L138, stock firmware</h3>
+<p>The OMAP-L138 holds two cores: an ARM926EJ-S running Linux and the control daemon, and an on-chip C674x DSP running
+the mixer. The mixer and effects code was not disassembled; its blocks are inferred from MOTU's mixer and the AVB
+stream configuration.</p>
+<pre class="mermaid">flowchart LR
+  subgraph soc[&quot;OMAP-L138 SoC&quot;]
+    direction LR
+    arm[&quot;ARM926EJ-S: Linux, MOTUAVBController, AVB stack&quot;]:::dig -. &quot;SysLink / Notify IPC&quot; .-&gt; dsp
+    dsp[&quot;C674x DSP: mixer, EQ, dynamics, reverb&quot;]:::dig
+  end
+  in([&quot;inputs, AVB streams&quot;]):::ext --&gt; dsp --&gt; out([&quot;outputs, AVB streams&quot;]):::ext
+  web([&quot;web app / OSC / host&quot;]):::ext &lt;-.-&gt; arm
+  net([&quot;AVB: up to 16 in / 16 out&quot;]):::ext &lt;--&gt; arm
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<h3 id="logical-modified-firmware">Logical: modified firmware</h3>
+<p>None known.</p>
+<h3 id="block-by-block">Block by block</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Block</th>
+<th>How it works</th>
+<th>Made in</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="BB1" href="#BB1">BB1</a></td>
+<td>Sound source</td>
+<td>none: it passes, mixes and networks audio</td>
+<td>—</td>
+<td><span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="BB2" href="#BB2">BB2</a></td>
+<td>Mixer</td>
+<td>on the SoC's on-chip C674x DSP, driven by the Linux control daemon over TI SysLink/Notify IPC</td>
+<td>digital, DSP (on the SoC)</td>
+<td><span class="t t-code">code</span> (the SysLink symbols); <span class="t t-inferred">inferred</span> (the mixer blocks)</td>
+</tr>
+<tr>
+<td><a class="rid" id="BB3" href="#BB3">BB3</a></td>
+<td>Effects</td>
+<td>EQ, compressor, reverb (MOTU's set); the DSP code was not read</td>
+<td>digital, DSP (on the SoC)</td>
+<td><span class="t t-documented">documented</span> (MOTU); <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="BB4" href="#BB4">BB4</a></td>
+<td>Control</td>
+<td><code>MOTUAVBController</code> on ARM-Linux serves the web app and OSC and drives the mixer and routing</td>
+<td>digital, SoC ARM</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="BB5" href="#BB5">BB5</a></td>
+<td>Networking</td>
+<td>AVB/TSN: gPTP, AVDECC and 1722 streams, up to 16 in / 16 out</td>
+<td>digital, SoC ARM</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="BB6" href="#BB6">BB6</a></td>
+<td>Glue logic</td>
+<td>a small Altera MAX CPLD, programmed from Linux at boot over soft-JTAG</td>
+<td>digital, CPLD</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="BB7" href="#BB7">BB7</a></td>
+<td>MIDI</td>
+<td>DIN MIDI; the read/tunnel path is in the daemon and kernel, not traced</td>
+<td>digital, SoC</td>
+<td><span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="BB8" href="#BB8">BB8</a></td>
+<td>Conversion</td>
+<td>Cirrus converters (the driver classes); MOTU's spec also names an ESS Sabre32 DAC</td>
+<td>converter</td>
+<td><span class="t t-code">code</span> (Cirrus); <span class="t t-documented">documented</span> (ESS, from MOTU)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="specifications">Specifications</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="H1" href="#H1">H1</a></td>
+<td>SoC</td>
+<td>TI DaVinci DA850 / OMAP-L138: an ARM926EJ-S core running Linux plus an on-chip TMS320C674x DSP</td>
+<td><span class="t t-code">code</span> (kernel board file <code>da850-tamio.c</code>, <code>ARM926EJ-S</code>, SysLink <code>OMAPL1XX</code> symbols)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H2" href="#H2">H2</a></td>
+<td>DSP</td>
+<td>the SoC's on-chip C674x core; runs the mixer, driven over TI SysLink/Notify IPC</td>
+<td><span class="t t-code">code</span> (SysLink symbols); <span class="t t-inferred">inferred</span> (the mixer role)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H3" href="#H3">H3</a></td>
+<td>Program and settings flash</td>
+<td>Spansion S25FL256S, 32 MB SPI NOR; partitions Boot ≈ 5.7 MB, Linux 8.13 MB, RootFs 8 MB, User_Data the rest</td>
+<td><span class="t t-code">code</span> (U-Boot <code>mtdparts</code>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H4" href="#H4">H4</a></td>
+<td>RAM</td>
+<td>DDR SDRAM, about 32–64 MB (part not identified)</td>
+<td><span class="t t-inferred">inferred</span> (<code>mem=32M</code> / <code>mem=55M</code> boot args)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H5" href="#H5">H5</a></td>
+<td>Glue logic</td>
+<td>Altera MAX CPLD (EPM series; density not read), programmed at boot from Linux</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H6" href="#H6">H6</a></td>
+<td>Converters</td>
+<td>Cirrus CS4265 codec; CS5381, CS5346, CS5368 ADCs</td>
+<td><span class="t t-code">code</span> (driver class names)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H7" href="#H7">H7</a></td>
+<td>Aux codec</td>
+<td>TI TLV320AIC3x (role inferred)</td>
+<td><span class="t t-code">code</span> (the string); <span class="t t-inferred">inferred</span> (role)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H8" href="#H8">H8</a></td>
+<td>Ethernet</td>
+<td>DaVinci EMAC in the SoC; SMSC LAN8710/8720 (or LAN8700) PHY (RealTek support also compiled in)</td>
+<td><span class="t t-code">code</span> (PHY driver strings)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H9" href="#H9">H9</a></td>
+<td>OS</td>
+<td>embedded Linux 2.6.32 (DaVinci build) with an ext2 RAM-disk root filesystem; serial console <code>ttyS0,115200n8</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H10" href="#H10">H10</a></td>
+<td>MIDI</td>
+<td>one IN, one OUT (DIN)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="chips">Chips</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Part</th>
+<th>Role</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="C1" href="#C1">C1</a></td>
+<td>TI DaVinci DA850 / OMAP-L138 (ARM926EJ-S + on-chip C674x DSP)</td>
+<td>the whole brain: the ARM runs Linux, the web app, the AVB stack and control; the on-chip C674x DSP runs the mixer</td>
+<td><span class="t t-code">code</span> (kernel paths <code>arch/arm/mach-davinci/da850-tamio.c</code>, <code>drivers/usb/musb/da830.c</code>, "DaVinci EMAC"; SysLink <code>OMAPL1XX</code>/<code>NotifySetupOmapl1xx</code>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C2" href="#C2">C2</a></td>
+<td>Altera MAX CPLD (EPM series; exact density not read)</td>
+<td>audio/AVB glue logic; programmed at boot from Linux over soft-JTAG by <code>ssjt</code> with <code>Avb828ES.jbc</code> / <code>Avb8PreES.jbc</code></td>
+<td><span class="t t-code">code</span> (<code>:EPM</code>, the Altera copyright string, <code>Avb828ES.jbc</code>, <code>/opt/ssjt -aPROGRAM</code>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C3" href="#C3">C3</a></td>
+<td>Spansion S25FL256S</td>
+<td>32 MB SPI NOR flash: Boot / Linux / RootFs / User_Data</td>
+<td><span class="t t-code">code</span> (U-Boot <code>mtdparts</code>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C4" href="#C4">C4</a></td>
+<td>DDR SDRAM, ~32–64 MB (part not identified)</td>
+<td>Linux + DSP memory</td>
+<td><span class="t t-inferred">inferred</span> (<code>mem=32M</code>/<code>55M</code>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C5" href="#C5">C5</a></td>
+<td>Cirrus CS4265, CS5381, CS5346, CS5368</td>
+<td>A/D and D/A</td>
+<td><span class="t t-code">code</span> (driver classes <code>CAudioPort_CS4265</code>, <code>CS5381</code>, <code>CS5346</code>, <code>CS5368</code>, plus I2C error strings)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C6" href="#C6">C6</a></td>
+<td>TI TLV320AIC3x</td>
+<td>an aux/headphone codec</td>
+<td><span class="t t-code">code</span> (the string <code>tlv320aic3x</code>); <span class="t t-inferred">inferred</span> (role)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C7" href="#C7">C7</a></td>
+<td>SMSC LAN8710/8720 (or LAN8700)</td>
+<td>AVB Ethernet PHY (the SoC's EMAC is the MAC)</td>
+<td><span class="t t-code">code</span> (PHY driver strings; a RealTek PHY driver is also compiled in)</td>
+</tr>
+</tbody>
+</table></div>
+<p>There is no large FPGA and no separate ARM7 / Spartan / C672x as in the mk3 and 828x: the mixing is on the SoC's
+on-chip C674x DSP, and the only external programmable logic is the small Altera MAX CPLD [<span class="t t-code">code</span>; <span class="t t-inferred">inferred</span>].</p>
+<h2 id="memory-map">Memory map</h2>
+<p>From the embedded U-Boot environment and the container carve.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Range / offset</th>
+<th>Contents</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="M1" href="#M1">M1</a></td>
+<td>SPI NOR partition 1, 5,963,776 bytes</td>
+<td>Boot</td>
+<td><span class="t t-code">code</span> (U-Boot <code>mtdparts</code>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M2" href="#M2">M2</a></td>
+<td>SPI NOR partition 2, 8,519,680 bytes</td>
+<td>Linux</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M3" href="#M3">M3</a></td>
+<td>SPI NOR partition 3, 8,388,608 bytes</td>
+<td>RootFs</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M4" href="#M4">M4</a></td>
+<td>SPI NOR partition 4, the remainder</td>
+<td>User_Data</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M5" href="#M5">M5</a></td>
+<td>RAM <code>0xC0008000</code></td>
+<td>kernel load/entry (U-Boot <code>bootm 0xc0007fc0</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M6" href="#M6">M6</a></td>
+<td>RAM <code>0xC1180000</code></td>
+<td>the 16 MB ext2 RAM disk (<code>initrd=0xC1180000,16M</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M7" href="#M7">M7</a></td>
+<td>RAM <code>0xC0700000</code></td>
+<td>TFTP load address for the network update script</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="sources">Sources</h2>
+<p><a href="/motu-828es/sources/">Sources</a>.</p><div data-pagefind-ignore><h2 id="pages">828es pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/motu-828es/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/motu-828es/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/motu-828es/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/motu-828es/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/motu-828es/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/motu-828es/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/motu-828es/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/motu-828es/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>27 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 27 Dec 2026 from 555e8aa</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+let shown=0,tagged=0,other=0;document.querySelectorAll('main table').forEach(tb=>{const rs=tb.querySelectorAll('tbody tr');
+if(!tb.querySelector('tbody .t')){other+=rs.length;return;}rs.forEach(r=>{const ok=!t||!!r.querySelector('.t-'+t);
+r.classList.toggle('hide',!ok);tagged++;shown+=ok;});});const n=document.getElementById('fcount');
+n.textContent=t?`showing ${shown} of ${tagged} tagged rows`+(other?` (${other} rows in tables without tags are left as they are)`:''):'';
+if(t){const first=[...document.querySelectorAll('main tbody tr')].find(r=>!r.classList.contains('hide')&&r.querySelector('.t-'+t));
+if(first)first.scrollIntoView({block:'center'});}});}
+document.querySelectorAll('main h2[id],main h3[id],main h4[id]').forEach(h=>{const a=document.createElement('a');
+a.className='hl';a.href='#'+h.id;a.textContent='¶';a.title='Copy a link to this section';h.appendChild(a);});
+document.addEventListener('click',e=>{const a=e.target.closest('a.hl,a.rid,#cite');if(!a)return;e.preventDefault();
+const txt=a.id==='cite'?a.dataset.cite:location.origin+location.pathname+a.getAttribute('href');
+if(a.id!=='cite')history.replaceState(null,'',a.getAttribute('href'));navigator.clipboard.writeText(txt).then(()=>{
+const t=document.createElement('div');t.className='copied';t.textContent=a.id==='cite'?'Citation copied':'Link copied';
+document.body.appendChild(t);setTimeout(()=>t.remove(),1500);});});
+const toc=document.getElementById('toc');if(toc&&matchMedia('(max-width:1149px)').matches)toc.open=false;
+const fl=document.querySelectorAll('.filters select');if(fl.length){const run=()=>{const want={};fl.forEach(x=>want[x.name]=x.value);let n=0;
+document.querySelectorAll('#devtable tbody tr').forEach(r=>{const ok=Object.entries(want).every(([k,v])=>!v||(' '+r.dataset[k]+' ').includes(' '+v+' '));
+r.classList.toggle('hide',!ok);n+=ok;});document.getElementById('devcount').textContent=n;};fl.forEach(x=>x.addEventListener('change',run));}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script><script type="module">import m from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";m.initialize({startOnLoad:true,securityLevel:"strict",deterministicIds:true,theme:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"default"});</script></body></html>

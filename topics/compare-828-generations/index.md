@@ -7,11 +7,13 @@ This page sets the generations side by side. It is about the 828 line over time;
 [mk3-family firmware comparison](https://wiki.jamtronix.com/topics/compare-motu-mk3/index.md) instead compares the mk3-generation 828 with its mk3 siblings
 (896mk3, Traveler-mk3, UltraLite-mk3, Audio Express).
 
-**Only the two mk3-generation units had their firmware read** (the 828mk3 and 828mk3 Hybrid; see
-[motu-828mk3](https://wiki.jamtronix.com/motu-828mk3/index.md)). For every other generation here, the facts come from MOTU's own pages and press
-releases and from independent reviews, read on the web: **no non-mk3 unit's firmware was read, and none was opened or
-probed for this page.** Tags: **documented** (a maker's page or document), **reported** (a review or news item),
-**code** (read from mk3 firmware, in our own work), **inferred**. See the [top-level README](https://wiki.jamtronix.com/about/index.md#provenance).
+**Four of these generations have now had their firmware read off line**: the two mk3-generation units (828mk3 and
+828mk3 Hybrid; see [motu-828mk3](https://wiki.jamtronix.com/motu-828mk3/index.md)), the [828x](https://wiki.jamtronix.com/motu-828x/index.md) and the
+[828es](https://wiki.jamtronix.com/motu-828es/index.md). For the original 828, the 828mkII and the 2024 USB-C 828, the facts come from MOTU's
+own pages and press releases and from independent reviews, read on the web; none of those three was opened, and **no
+unit of any generation was opened or probed for this page.** Tags: **documented** (a maker's page or document),
+**reported** (a review or news item), **code** (read from firmware, in our own work), **inferred**. See the
+[top-level README](https://wiki.jamtronix.com/about/index.md#provenance).
 
 ## The generations at a glance
 
@@ -65,12 +67,26 @@ The 828x carried the mk3-era feature set — the same 28-in / 30-out shape, CueM
 192 kHz — and swapped the host connection: **Thunderbolt** (and USB 2.0), with FireWire dropped. [reported] MOTU kept
 selling the FireWire 828mk3 for FireWire users at the time. [reported]
 
+Its firmware confirms the 828x is the mk3 platform one generation on: the same Atmel AT91SAM7S256 ARM7 control
+processor and TI TMS320C6722 DSP — whose program is **byte-identical** to the 828mk3 Hybrid's — and the same MOTU
+update container and control/debug surface. [code] The one real change inside is the FPGA, from the mk3's
+Spartan-3E to a Xilinx Spartan-6 XC6SLX45T, whose hard PCIe block and GTP transceivers carry Thunderbolt; FireWire
+is gone (one FPGA configuration in the update file, no FireWire transport manager in the code). [code; inferred]
+MIDI is still transmit-only from the control processor. [code] See [motu-828x](https://wiki.jamtronix.com/motu-828x/index.md).
+
 ### Ethernet audio, and a networked box (828es, 2017)
 
 The 828es kept Thunderbolt and USB but added a feature none of the earlier 828s had: a **Gigabit AVB/TSN Ethernet**
 port, so several interfaces can be joined over standard Cat-5e into one larger system, with Wi-Fi and web-app control
 of the mixer. [documented] It is a 28-in / 32-out unit with ESS Sabre32 DACs, a 48-channel mixer and 32-bit
 floating-point effects, in one rack space. [documented]
+
+Its firmware is a clean break from the mk3/828x bare-metal design: it runs **embedded Linux 2.6.32** on a TI DaVinci
+**OMAP-L138** (an ARM926EJ-S core plus an on-chip TMS320C674x DSP that runs the mixer), with a small Altera MAX CPLD
+for glue, a 32 MB Spansion SPI NOR flash, and Cirrus converters; a single image serves the 828ES, 8PreES and
+UltraLite AVB. [code] The mixer is driven by a web-server daemon (MOTU Pro Audio Control) on the Linux side —
+the "AVB / Pro Audio" platform shared across MOTU's networked interfaces; MOTU's own specs name an ESS Sabre32
+output DAC that the firmware's driver strings do not. [code; documented] See [motu-828es](https://wiki.jamtronix.com/motu-828es/index.md).
 
 ### USB-C (828, 2024)
 
@@ -110,14 +126,21 @@ timeline
 - **828mk3 and 828mk3 Hybrid:** firmware read off line (the Hybrid's v1.01 update). Chips, the register file, the
   CueMix FX effects set and the MIDI transmit-only behaviour are **code**. See [motu-828mk3](https://wiki.jamtronix.com/motu-828mk3/index.md) and
   the [mk3-family comparison](https://wiki.jamtronix.com/topics/compare-motu-mk3/index.md). No unit was probed.
-- **828 (original), 828mkII, 828x, 828es, 828 USB-C:** **no firmware read, no unit opened or probed.** Every figure in
-  their rows is **documented** (MOTU) or **reported** (a review or news item), with sources below.
+- **828x:** firmware read off line (the v1.03 update). The ARM7, the C6722 DSP (its program byte-identical to the mk3
+  Hybrid's), the Spartan-6 FPGA, the dropped FireWire and the transmit-only MIDI are **code** / **code**. See
+  [motu-828x](https://wiki.jamtronix.com/motu-828x/index.md). No unit was probed.
+- **828es:** firmware read off line (MOTU AVB 1.3.4+157). The OMAP-L138 SoC, its on-chip C674x DSP, the Altera CPLD,
+  the 32 MB SPI NOR flash, the Cirrus converters and the embedded-Linux/AVB design are **code**. See
+  [motu-828es](https://wiki.jamtronix.com/motu-828es/index.md). No unit was probed.
+- **828 (original), 828mkII, 828 USB-C:** **no firmware read, no unit opened or probed.** Every figure in their rows
+  is **documented** (MOTU) or **reported** (a review or news item), with sources below.
 - Years differ from loose recollection: the 828mk3 Hybrid is **2011**, the 828x is **2014** (not 2012), and the 828es
   is **2017** (not 2018), on the dates of MOTU's and the press's own announcements. [documented; reported]
 
 ## Sources
 
-Read on the web only. No firmware image, for any generation, is in this repository.
+The web sources below cover the generations not read from firmware; the 828mk3, 828x and 828es firmware sources are
+on their device pages. No firmware image, for any generation, is in this repository.
 
 | ID | Generation | Source | URL |
 |---|---|---|---|
@@ -133,5 +156,3 @@ Read on the web only. No firmware image, for any generation, is in this reposito
 | S10 | 828 (USB-C) | Sound On Sound news, "MOTU redesign 828 interface", Jan 2024 | https://www.soundonsound.com/news/motu-redesign-828-interface |
 | S11 | 828 (USB-C, specs) | MOTU 828 overview / specifications | https://motu.com/products/motuaudio/828x/specs.html |
 | S12 | 828 (USB-C, shipping) | KVR Audio, "MOTU ships redesigned 828", NAMM 2024 | https://www.kvraudio.com/news/motu-ships-redesigned-828-audio-interface-59768 |
-</content>
-</invoke>
