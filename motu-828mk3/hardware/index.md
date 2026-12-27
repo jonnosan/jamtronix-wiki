@@ -188,7 +188,7 @@ design; not on a unit. Pin numbers assume the PQ208 package.
 | ID | Pages (528 bytes each) | Contents | Tag |
 |---|---|---|---|
 | SF1 | `0x000` | machine information | code |
-| SF2 | `0x001`–`0x226` | no reference in the application | inferred (absence) |
+| SF2 | `0x001`–`0x21a` | the boot loader's own FPGA configuration, with the same two-word header as SF3 (see [boot-and-firmware.md](https://wiki.jamtronix.com/motu-828mk3/boot-and-firmware/index.md#inside-the-boot-loader)); the application never refers to it. `0x21b`–`0x226` read erased | measured 28 Dec 2026; code |
 | SF3 | `0x227`–`0x440` | FPGA configuration: length and byte sum (two words), then the bitstream | code |
 | SF4 | `0x44d`–`0x582` | DSP program, compressed, with the same two-word header | code |
 | SF5 | `0x60f`–`0x74e` | 16 presets | code |

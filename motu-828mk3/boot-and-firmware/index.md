@@ -13,9 +13,9 @@
 
 | ID | Item | Value | Tag |
 |---|---|---|---|
-| S1 | Normal | the boot loader validates the application and runs it | inferred |
+| S1 | Normal | the boot loader reads the PAGE knob's switch (a processor pin, PIOA bit 7, low when held), then compares the byte sum of the application (`0x4000`–`0x3BFFB`) with the word stored at `0x3FFFC`. Knob up and sum right: it jumps to the application at once, touching neither the display, the serial flash nor the FPGA | code |
 | S2 | Invalid application | if the application fails its check the unit shows **"CPU not valid, update firmware"** and stops in the boot loader (its screen reads "828 BootLoader v1.01"). An application whose flash has lost retention after years unpowered lands here | measured 27 Dec 2026 |
-| S3 | Forced update mode | holding the front-panel **Page** knob at power-on enters the boot loader | measured 27 Dec 2026; documented ([MOTU tech note](https://motu.com/techsupport/technotes/firmware)) |
+| S3 | Forced update mode | holding the front-panel **Page** knob at power-on enters the boot loader, with a valid application too | measured 28 Dec 2026; code; documented ([MOTU tech note](https://motu.com/techsupport/technotes/firmware)) |
 
 ## Firmware update
 
@@ -36,7 +36,7 @@ on a model whose rear panel is FireWire only.
 |---|---|---|---|
 | H1 | Identity | in the boot loader the unit enumerates as `VID 0x07FD / PID 0x0003`, product string "828mk3 Bootloader", manufacturer "MOTU", USB version number `0x16`, vendor usage page `0xFF00` | measured 27 Dec 2026 |
 | H2 | Driver | class-compliant HID — it binds with a plain cross-platform HID library, no vendor driver. (MOTU's own updater does not offer this model over USB; it maps only the Hybrid models to an image by version number, so a custom tool speaking the protocol below is what reaches the FireWire model's boot loader) | measured 27 Dec 2026; code |
-| H3 | Report framing | report id 0, fixed 64-byte reports. A command is four 32-bit little-endian words (opcode, arg1, arg2, flags) followed by up to 48 data bytes. A reply is a 64-byte report: byte 0 report id, byte 1 `0x10 \| opcode`, bytes 2–4 zero, **payload from byte 5** (read-back data, or the verify value). Every command returns one reply, the LCD write included | code; measured 27 Dec 2026 |
+| H3 | Report framing | report id 0, fixed 64-byte reports. A command is four 32-bit little-endian words (opcode with a sequence number in its second byte, arg1, arg2, arg3) followed by up to 48 data bytes. A reply is a 64-byte report: byte 0 report id, byte 1 `0x10 \| opcode`, bytes 2–4 zero, **payload from byte 5** (read-back data, or the verify value). Every command returns one reply, the LCD write included | code; measured 27 Dec 2026 |
 | H4 | Verified link | the boot loader was driven on a real unit over this port: the LCD-write opcode put a chosen string on the front panel; read-back returned the microcontroller's exception-vector table from memory; and an internal region's additive sum and CRC-16, computed on the host, matched the values the internal verify opcodes returned | measured 27 Dec 2026 |
 | H5 | Full reflash confirmed | a unit that had lost its application flash was brought back by writing the maker's current image over this port — streaming each section with the write opcode, committing with the commit opcodes, with the internal application verified by sum, CRC and a byte-for-byte read-back. After a normal power-cycle the unit booted its application: a full write-commit-verify reflash and recovery over USB-HID, with no vendor driver, no vendor updater and no soldering | measured 27 Dec 2026 |
 
@@ -44,23 +44,36 @@ Protocol opcodes (first command word), read from the updater and partly confirme
 
 | ID | Op | Meaning | Tag |
 |---|---|---|---|
-| P1 | 4 | write data (up to 48 bytes per report, at an offset within the current chunk) | code |
-| P2 | 6 | commit/erase an external-flash region, addressed in 528-byte blocks | code |
-| P3 | 8 | commit/erase an internal-flash region, addressed in bytes | code |
-| P4 | 5, 7 | read back a region (paged, or linear) | code; measured 27 Dec 2026 |
-| P5 | 9, 0xA | verify a region by additive byte-sum: 9 internal, 0xA external. Opcode 9 is confirmed on hardware; opcode 0xA (external) is **not implemented by the boot loader** (see P8) | code; measured 27 Dec 2026 |
-| P6 | 0xB, 0xC | verify a region by CRC-16 (CCITT polynomial 0x1021, computed over the region as little-endian words): 0xB internal, 0xC external. 0xB is confirmed on hardware; 0xC (external) is not implemented (P8) | code; measured 27 Dec 2026 |
+| P0 | 1, 2, 3 | 1: ping. 2: read serial-flash pages (first page, count, at most 15) into the loader's 8 KB buffer. 3: copy processor memory into the buffer | code |
+| P1 | 4 | write data into the loader's 8 KB buffer (up to 48 bytes per report, at a buffer offset) | code; measured 27 Dec 2026 |
+| P2 | 6 | program serial-flash pages from the buffer (first page, page count), each with the chip's erase-and-program command. The loader puts no bound on the count: more than 15 pages programs whatever lies after the buffer | code; measured 27 Dec 2026 |
+| P3 | 8 | program an internal-flash region from the buffer, addressed in bytes | code; measured 27 Dec 2026 |
+| P4 | 5, 7 | read back. 7: processor memory (address, length). 5: the serial flash straight into the reply (page, length, and the offset within the page as the third argument). The loader accepts a length up to 60 but a reply has room for 59 data bytes. A whole FPGA section was read back and compared byte for byte with opcode 5 | code; measured 27 and 28 Dec 2026 |
+| P5 | 9, 0xA | additive byte sum: 9 over processor memory (address, length), 0xA over whole serial-flash pages (first page, **page count**). Opcode 9 is confirmed on hardware; 0xA see P8 | code; measured 27 Dec 2026 |
+| P6 | 0xB, 0xC | verify a region by CRC-16 (CCITT polynomial 0x1021, computed over the region as little-endian words): 0xB over processor memory, 0xC over whole serial-flash pages (first page, page count). 0xB is confirmed on hardware; 0xC see P8 | code; measured 27 Dec 2026 |
 | P7 | 0xD | write a short status string to the front-panel LCD | code; measured 27 Dec 2026 |
-| P8 | — | the external verify opcodes (0xA, 0xC) are present in the updater but **this boot loader does not answer them**, and sending any opcode it does not implement **wedges its command processor**: the next command gets no reply and only a power-cycle recovers it. The external sections are instead taken as written once each block's commit (opcode 6) is acknowledged — the same write path the maker's updater uses | measured 27 Dec 2026 |
+| P8 | — | opcodes 0xA and 0xC take a page count, not a byte length. Sent with a byte length they left the boot loader silent: the next command got no reply and only a power-cycle recovered it (the loader runs one command at a time, and a count of some 280,000 pages is many minutes of reading). With a page count they have not been tried. An opcode outside 1–0xD gets an empty reply | measured 27 Dec 2026; code; inferred (the cause) |
 
 The updater flashes each section by streaming its data with opcode 4 and committing each chunk with opcode 6 or 8.
-The maker's updater then verifies each section with a byte-sum and a CRC; on this boot loader only the internal
-verify opcodes answer, so a reflash verifies the internal application by sum, CRC and read-back and relies on the
-per-block commit acknowledgements for the external sections (P8). On completion it writes "Update Complete Pls
-Power Cycle" to the LCD. Because the boot loader lives below the application and is not part of the update file, an
-interrupted application flash leaves the unit in the same "needs firmware" state — recoverable, not bricked. To
-force the boot loader at power-on, or to recover its command processor after an interrupted flash, hold the PAGE
-knob while powering on.
+The internal application can be verified by sum, CRC and read-back (opcodes 9, 0xB, 7); a serial-flash section can
+be read back with opcode 5. On completion the updater writes "Update Complete Pls Power Cycle" to the LCD. Because
+the boot loader lives below the application and is not part of the update file, an interrupted application flash
+leaves the unit in the same "needs firmware" state — recoverable, not bricked. To force the boot loader at
+power-on, or to recover its command processor after an interrupted flash, hold the PAGE knob while powering on.
+
+## Inside the boot loader
+
+Read from a dump of the loader (16 KB, taken over its own read-back opcode); the PAGE and FPGA-image rows are also measured.
+
+| ID | Item | Value | Tag |
+|---|---|---|---|
+| K1 | Its own FPGA image | when it stays (PAGE held, or a bad application sum) the loader configures the FPGA from **serial-flash page 1**: a second complete configuration, the same length as the application's at page `0x227` but different in content, in pages `0x001`–`0x21a` | code; measured 28 Dec 2026 |
+| K2 | What that image is for | a second update path over FireWire: the loader builds a configuration ROM and takes the same command words through FireWire registers that the USB port takes in a report. USB needs nothing from the FPGA | code |
+| K3 | A failed FPGA load | each failure shows a message ("No Flash", "Bad Spartan file", "NOT CfgDone", "Error: Bad CS", "FPGA Error"), waits, and goes on to bring up USB: none stops the loader. A length word that is neither 0 nor all ones is clocked out in full first | code |
+| K4 | Machine information | 28 bytes from page 0, which must start `01 01`; otherwise "ALERT! Machine Info not present" for a few seconds, then on as usual | code |
+| K5 | Order | clocks, pins, display; PAGE and the application sum; then either the application, or: title and version, FPGA from page 1, an FPGA register test, machine information, USB on, the command loop for ever | code |
+| K6 | What it never does | it never starts the application once it has stayed, never writes the serial flash unasked, never reads the application's FPGA image or the DSP program | code |
+| K7 | Exception vectors | the reset vector is the loader's; the other vectors branch to the application's table at `0x4004`–`0x401c` | code |
 
 ## How the application loads the FPGA and DSP (FireWire v1.06)
 
@@ -80,4 +93,4 @@ Read from code; not tried on a unit.
 | ID | Question |
 |---|---|
 | Q1 | Whether the boot loader checks anything beyond the file's byte sums and CRC. No separate "finalise" step is needed: a valid application image clears the "CPU not valid" state by itself at the next boot |
-| Q2 | Whether the boot loader itself reads the PAGE knob when the application is valid, and whether it gives up after a time. The knob's switch is a plain ARM pin (PIOA bit 7, low when held), so a loader can read it without the FPGA; the application cannot enter the loader, reset the processor or write its own flash (code), which suggests the loader does read it; the boot loader has only been seen on a unit with an invalid application |
+| Q2 | Whether opcodes 0xA and 0xC answer when given a page count |

@@ -4,6 +4,9 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C26 | 28 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/motu-828mk3/boot-and-firmware/index.md#inside-the-boot-loader) | Boot loader read: own FPGA image, PAGE, start order |
+| C25 | 28 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/motu-828mk3/boot-and-firmware/index.md#usb-boot-loader-and-its-flash-protocol) | Full opcode list; serial-flash read-back measured |
+| C24 | 28 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/motu-828mk3/hardware/index.md), [midi-undocumented.md](https://wiki.jamtronix.com/motu-828mk3/midi-undocumented/index.md) | Flash pages 1–0x21a identified; debug port measured |
 | C23 | 28 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/motu-828mk3/hardware/index.md#dsp-program-firewire-v106) | DSP audio buffers, mixer matrix, clock, meter replies |
 | C22 | 28 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/motu-828mk3/boot-and-firmware/index.md#how-the-application-loads-the-fpga-and-dsp-firewire-v106) | Start-up order; PAGE is an ARM pin; no path to loader |
 | C21 | 28 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/motu-828mk3/hardware/index.md#dsp-program-firewire-v106) | DSP program map from the v1.06 image |

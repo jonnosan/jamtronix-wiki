@@ -25,8 +25,8 @@ With the application running, the board's USB header is a HID device (`07FD:0003
 |---|---|---|---|
 | D1 | Report | 64 bytes: `01`, a tag, a length, `00`, then text. Tag 1 is a command line of at most 33 characters: one letter, then hexadecimal numbers. A letter with no number is ignored. Tag 2 carries two 16-character lines for the display | code |
 | D2 | Replies | `OK`, `OK` and a value, or `ERROR` and a code | code |
-| D3 | `H 5555 AAAA` | handshake; answers `OK V1HD` | code |
-| D4 | `S bus rw reg [value]` | read (rw 1) or write (rw 0) a register on one of the processor's SPI buses. Bus 3 is the FPGA's register file: `S 3 1 75` reads register `0x75`. Bus 0 is the serial flash | code |
+| D3 | `H 5555 AAAA` | handshake; answers `OK V1HD` | code; measured 28 Dec 2026 |
+| D4 | `S bus rw reg [value]` | read (rw 1) or write (rw 0) a register on one of the processor's SPI buses. Bus 3 is the FPGA's register file: `S 3 1 75` reads register `0x75` (answered `OK 20` on a unit). Bus 0 is the serial flash | code; measured 28 Dec 2026 (that read) |
 | D5 | `I dev rw sub [value]` | the same for an I2C device | code |
 | D6 | `F rw address [value]` | read or write one of the unit's host registers by its full address, e.g. `F 1 F0000B14` | code |
 | D7 | `D word` | send one word to the DSP | code |
@@ -54,5 +54,5 @@ clock and optical modes, and a command-DSP message stream for the mixer.
 
 | ID | Question |
 |---|---|
-| Q1 | Do the debug port and the debug menu behave on a unit as the code reads? |
+| Q1 | Do the debug menu and the debug port's other commands behave on a unit as the code reads? The handshake and one FPGA register read do |
 | Q2 | Can the front-panel display be read, or its keys pressed, over FireWire? The firmware keeps no copy of the screen, and the knobs are free-running counters read by polling, so nothing in v1.06 offers it |
