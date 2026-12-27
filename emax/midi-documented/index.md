@@ -47,6 +47,9 @@ From the chart of 16 Dec 1986.
 | D15 | Sequencer transmit | each track sends on the basic channel of its sequencer preset | [service manual](https://archive.org/details/e-mu_systems_emax_service_manual_searchable) | documented |
 | D16 | Clock in socket | 24, 48 or 96 pulses to the quarter note, at least 1 ms wide, 1–5 V; clock out at 24, a 5 V pulse of about 6 ms | [service manual](https://archive.org/details/e-mu_systems_emax_service_manual_searchable) | documented |
 | D17 | Sample Dump Standard (SE software) | samples can be taken from another sampler by the MIDI Sample Dump Standard | [Music Technology, Jun 1988](https://www.muzines.co.uk/articles/e-mu-emax-se-hd/1103) | reported |
+| D19 | SE: MIDI Master (Master, Special 2) | a global channel that puts the unit in poly mode on it, overriding the presets (Supermode still wins; off hands control back to the presets); overflow on or off; on HD units an HD bank key preset | [Emax SE update manual](https://archive.org/details/emax-se-update-manual-rev-c) | documented |
+| D20 | SE: load an HD bank by MIDI | set the key preset (00–99); program change to the key preset, then a second program change, loads that bank from the hard disk; 00 loads from floppy; an invalid number returns to normal preset changes | [Emax SE update manual](https://archive.org/details/emax-se-update-manual-rev-c) | documented |
+| D21 | SE: other MIDI changes | program change receive on or off per preset; the rack arpeggiates notes received over MIDI; overflow chains any number of units; Sample Dump fixed for SP-1200 files; Performer no longer loses the first notes | [Emax SE update manual](https://archive.org/details/emax-se-update-manual-rev-c) | documented |
 | D18 | Program change on an SE HD | can load a whole bank from the hard disk, in a few seconds | [Music Technology, Jun 1988](https://www.muzines.co.uk/articles/e-mu-emax-se-hd/1103) | reported |
 
 ### SysEx

@@ -22,19 +22,67 @@ is why a floppy holds about 0.5 MB of samples (reported: [Sound On Sound, Jul 19
 | B4 | the OS is read into RAM; a hard disk boot shows the SCSI ID it is checking and booting from | documented |
 | B5 | removable media can't be booted from | documented |
 
+### Power-on self-test
+
+The boot PROM tests the hardware at every power-on, using the panel LEDs as a status display: the hardware lights them all
+at reset, and each goes out when its part passes; a failure leaves its LED lit and the boot carries on (documented: [E-mu, Emax II Diagnostics and Trims, 1990](https://web.archive.org/web/2002/http://www.emulatorarchive.com/assets/PDF/Emax%20II%20Diagnostics.pdf)).
+
+| ID | LED | Goes out when | Tag |
+|---|---|---|---|
+| P1 | ENTER | the CPU runs its first instruction | documented |
+| P2 | SEQUENCER | CPU RAM basically works (no RAM is used before this) | documented |
+| P3 | TRANSPOSE | the analogue board's jack port is found | documented |
+| P4 | DRIVE SELECT | custom chip LSI 2 can be written and read | documented |
+| P5 | MASTER | LSI 1 can be written and read and sample memory is fitted (on a Turbo, the expansion board too) | documented |
+| P6 | SAMPLE | the 8254 timer works | documented |
+| P7 | DIGITAL PROC. | the MIDI/RS-422 UART works | documented |
+| P8 | PRESET MAN | the panel scanner is present and initialised | documented |
+| P9 | PRESET DEF. | the floppy controller seeks track 0 (chip and drive connected) | documented |
+| P10 | DYNAMIC PROC. | the OS has booted | documented |
+
+All LEDs lit means a dead CPU; the unit boots with the output board unplugged (documented).
 No key held at power-on is documented or reported.
+
+### A monitor in the boot ROM
+
+The 16 KB boot ROM holds a debug monitor besides the loader (strings: no code traced):
+
+| ID | Item | Tag |
+|---|---|---|
+| X1 | loader texts: checking the floppy, loading, a refusal of a disk that is not an Emax II disk, disk errors | strings |
+| X2 | "GMX Monitor 0.0", with one-letter commands (`h u z y b q v m t a f d l p c r w x i s g`) | strings |
+| X3 | dumps of the voice channels' state (address, increment, volume, start, last; loop and trigger flags) | strings |
+| X4 | a RAM test that reports address, XOR, test and memory values on a failure, by words or bytes, up or down | strings |
+| X5 | NS32000 register and trap names (NMI, abort, FPU, illegal, divide by zero, breakpoint, trace…) | strings |
+
+How the monitor is entered (a key, a trap, a serial byte) was not found. The [Emulator III](https://wiki.jamtronix.com/emulator-iii/boot-and-firmware/index.md)'s
+boot ROM 2.0 has the same monitor as "EMX Monitor", without the commands `h u z y`.
 
 ### Hidden modes
 
 | ID | Mode | How | Tag |
 |---|---|---|---|
-| K1 | **Diagnostics** | Master, 9 (Special), which lists 1 to 8; press 9, then the code 3629 | reported ([Sound On Sound, Jul 1998](https://www.soundonsound.com/reviews/emu-systems-emax-ii-retrozone); [Emax II FAQ, Feb 1993](https://synth-diy.org/yg-archives2/raw/emax/files/5_EMAX-SDSLOADER-Program/7_emax.faq.htm)) |
+| K1 | **Diagnostics** | Master, 9 (Special); press the number one past the last item listed (9), then the code 3629 (EMAX on a phone dial); tests 1–9 by keypad or slider and ENTER | documented ([E-mu, Emax II Diagnostics and Trims, 1990](https://web.archive.org/web/2002/http://www.emulatorarchive.com/assets/PDF/Emax%20II%20Diagnostics.pdf)); reported ([Sound On Sound, Jul 1998](https://www.soundonsound.com/reviews/emu-systems-emax-ii-retrozone); [Emax II FAQ, Feb 1993](https://synth-diy.org/yg-archives2/raw/emax/files/5_EMAX-SDSLOADER-Program/7_emax.faq.htm)) |
 | K2 | Bird Run | Master 7: a joke page, an emu crossing the display | documented |
 
-The diagnostics are a set of SCSI hard-disk, floppy, RAM and GRAM tests (reported: [Sound On Sound, Jul 1998](https://www.soundonsound.com/reviews/emu-systems-emax-ii-retrozone)); their pages, and which of them write to a disk, are not described in the sources found. The first Emax's are a RAM test, a sound-RAM
-test, an RS-422 loop-back, floppy write and verify tests, a panel test and filter trims (documented:
-[E-mu, Emax Diagnostics and Trims, 1987](https://synth-diy.org/yg-archives2/raw/emax/files/33_EmaxDiagnostics.pdf)); the
-Emax II's floppy and hard-disk tests may likewise write to the disk (inferred).
+The diagnostics, from E-mu's service document ([E-mu, Emax II Diagnostics and Trims, 1990](https://web.archive.org/web/2002/http://www.emulatorarchive.com/assets/PDF/Emax%20II%20Diagnostics.pdf)):
+
+| ID | Test | What it does | Tag |
+|---|---|---|---|
+| G1 | 1 Bank RAM | the NS32CG16's own RAM, which the diagnostics run from | documented |
+| G2 | 2 GRAM | sound RAM, two write-and-read passes; a failure shows the data found, the data expected and the address (the chip number it also shows never worked) | documented |
+| G3 | 3 RS-422 | writes `AA` and `55` through the RS-422 port and reads them back, with a loop-back plug (pins 4–8 and 5–9 joined); it also tests most of the MIDI circuit, which shares the UART | documented |
+| G4 | 4 Write/Verify floppy | worst-case patterns in a butterfly seek pattern, counting hard and soft errors; **destroys the floppy's data**; runs until the disk is taken out | documented |
+| G5 | 5 Verify floppy | the same read pass on a disk already written by G4 | documented |
+| G6 | 6 Panel | each button toggles its LED or shows its value; ENTER twice leaves | documented |
+| G7 | 7 Adjust Features | restores the options kept in the EEPROM (memory size, stereo sampling) after it is erased or damaged; E-mu gave the steps by phone | documented |
+| G8 | 8 HD Diagnostics | select drive; read only; read and reassign bad blocks (error correction off); write/read/reassign (**destroys all data**, the drive must then be formatted); error correction on/off; last SCSI sense key, code and sector; the defect list in hex | documented |
+| G9 | 9 Serial Number | meant to store the serial number in the EEPROM against theft; never implemented | documented |
+
+The 1990 document's screen picture shows the Special menu as items 1 to 6 while its text says to press 9, one past the
+last item; the same 1 to 6 picture appears on its nine-test diagnostics menu, so it is probably a generic illustration
+rather than the real item count, which the operation manual gives as eight (inferred). The first Emax's diagnostics are
+much the same set (documented: [E-mu, Emax Diagnostics and Trims, 1987](https://synth-diy.org/yg-archives2/raw/emax/files/33_EmaxDiagnostics.pdf)).
 
 ## Firmware update
 
@@ -45,13 +93,12 @@ Emax II's floppy and hard-disk tests may likewise write to the disk (inferred).
 | U3 | Master Special 8, Install Disk: installs new features from an E-mu kit disk, memory expansions above all | documented; reported ([Emax II FAQ](https://synth-diy.org/yg-archives2/raw/emax/files/5_EMAX-SDSLOADER-Program/7_emax.faq.htm)) |
 | U4 | Recovery: nothing is written to a chip, so any good OS disk boots the unit (inferred) | inferred |
 
-Memory upgrades need both the chips and the install disk; memory fitted without it is not used (reported: [Emax II FAQ](https://synth-diy.org/yg-archives2/raw/emax/files/5_EMAX-SDSLOADER-Program/7_emax.faq.htm)). Where the setting is kept is not stated; the serial EEPROM is a likely place (inferred).
+Memory upgrades need both the chips and the install disk; memory fitted without it is not used (reported: [Emax II FAQ](https://synth-diy.org/yg-archives2/raw/emax/files/5_EMAX-SDSLOADER-Program/7_emax.faq.htm)). The enabled memory size and stereo sampling are kept in the EEPROM, which the hidden Adjust Features test can rewrite (documented: [Diagnostics and Trims](https://web.archive.org/web/2002/http://www.emulatorarchive.com/assets/PDF/Emax%20II%20Diagnostics.pdf)).
 
 ## Open questions
 
 | ID | Question |
 |---|---|
-| Q1 | The diagnostics' pages, and whether the floppy and hard-disk tests overwrite the disk |
-| Q2 | What the boot PROM does before the OS loads, and whether it has a test mode of its own, like the first Emax's LED tests |
-| Q3 | What the install disk writes, and whether it is the EEPROM |
+| Q2 | How the boot ROM's monitor is entered, over which port, and what each command does |
+| Q3 | What exactly the install disk writes into the EEPROM, and what else the EEPROM holds |
 | Q4 | The OS versions between the first and 2.14, and their dates |

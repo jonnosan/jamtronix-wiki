@@ -7,16 +7,24 @@
 | D1 | E-mu, Emax II operation manual | 1989 | sections on synth-diy.org's Emax group archive: [contents](https://synth-diy.org/yg-archives2/raw/emax/files/18_Emax-II-manual/18_00-Contents.pdf), [introduction](https://synth-diy.org/yg-archives2/raw/emax/files/18_Emax-II-manual/16_01-Intro.pdf), [Master](https://synth-diy.org/yg-archives2/raw/emax/files/18_Emax-II-manual/11_06-Master.pdf), [appendix](https://synth-diy.org/yg-archives2/raw/emax/files/18_Emax-II-manual/1_14-Appendix.pdf) | panel, modules, Master and Special pages, connections, chart, specifications, memory |
 | D2 | E-mu, Emax MIDI and RS-422 specs | software 3.0, 16 Dec 1986 (for the first Emax) | [synth-diy.org](https://synth-diy.org/yg-archives2/raw/emax/files/32_EmaxMIDI.pdf) | the Emax SysEx command set the Emax II's messages match |
 | D3 | E-mu, Emax Diagnostics and Trims | 1987 (for the first Emax) | [synth-diy.org](https://synth-diy.org/yg-archives2/raw/emax/files/33_EmaxDiagnostics.pdf) | comparison with the first Emax's diagnostics |
+| D4 | E-mu, Emax II Diagnostics and Trims (Diagnostics and Functional Test Procedures) | 1990; the Emulator Archive's edition of 1999 | [Wayback copy of emulatorarchive.com](https://web.archive.org/web/2002/http://www.emulatorarchive.com/assets/PDF/Emax%20II%20Diagnostics.pdf) | power-on LED self-test, every hidden diagnostic test, EEPROM options, custom chips, sound-RAM layout |
+| D5 | Emax users' group threads: "EMAX2 Editor/Librarian" (Oct 2000) and "Emax sysex control success!" (Oct 2003) | 2000, 2003 | [thread 165](https://synth-diy.org/yg-archives2/group/emax/thread/165/), [thread 1567](https://synth-diy.org/yg-archives2/group/emax/thread/1567/) | that the SysEx has no all-parameter dump; the Emax voice-parameter edit working on an Emax II |
 
-Facts are paraphrased from these documents, not quoted. No Emax II service manual, schematic or SysEx document was found.
+Facts are paraphrased from these documents, not quoted. No Emax II schematic or SysEx document was found; the Emax users' group files, the Emulator Archive's Emax pages and the E-mu legacy mirror were searched for the SysEx document on 28 Dec 2026.
 
 ## Firmware builds read
 
-None. MAME lists the boot PROM set; no image was downloaded or read.
+Owners' EPROM dumps, from a public archive; both chips match the SHA-1 in [MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emax.cpp).
+
+| ID | Build | Size | SHA-256 | Where from |
+|---|---|---|---|---|
+| R1 | boot ROM IP43A (even bytes) | 8,192 bytes | `df88a6c718018ba2641ea7d127376f9b6da10913fdf60e0a17859404fd04bde5` | an owner's dump, from a public archive |
+| R2 | boot ROM IP43B (odd bytes) | 8,192 bytes | `51c65dc58c25574b5e01d2cfb10a0806e2640ec872df92f37e95ddc954bd6f35` | as R1 |
+| R3 | joined | 16,384 bytes | `0645553ae25c7f87523af43441ca7b20322e3ac2fb17129baa68bb04e8ad07a4` | R1 and R2 interleaved |
 
 ## Tools
 
-None.
+`strings` with offsets. No NS32000 code was traced.
 
 ## Prior art
 

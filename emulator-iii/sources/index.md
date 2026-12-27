@@ -5,9 +5,9 @@
 | ID | Title | Version and date | Where from | Used for |
 |---|---|---|---|---|
 | D1 | Emulator Three Reference Manual: Diagnostics and Trims | E-mu, 1988 | [Internet Archive](https://archive.org/details/e-mu_Emulator_III_Diagnostics); also [synthmania.com](https://synthmania.com/wp-content/uploads/2020/06/EmulatorIII_Diagnostics.pdf) | the hidden diagnostics, trims, serial ports, floppy geometry, analogue parts |
-| D2 | Emulator III service manual | E-mu, 1988 | [Internet Archive](https://archive.org/details/e-mu_Emulator_III_Service_Manual) | not read for these pages |
-| D3 | EIIIx operations manual | E-mu | [Internet Archive](https://archive.org/details/eiiix-operations-manual) | not read for these pages |
-| D4 | Emulator III memory upgrade manual | E-mu | [Internet Archive](https://archive.org/details/eiii-memory-upgrade) | not read; cited for the upgrade's existence |
+| D2 | Emulator Three Technical Manual (the service manual), by Riley B. Smith; with the 1.13 and 1.21 software notes and the 8 MB upgrade | E-mu, 1988, MAG 200 rev A; a 2003 distributor's scan with no text layer, OCR'd locally to read it | [Internet Archive](https://archive.org/details/e-mu_Emulator_III_Service_Manual) | MIDI chart, Supermode, theory of operation, memory locations, debug board and dbmon, troubleshooting, change orders, software versions and upgrade steps, Master module numbers |
+| D3 | Emulator IIIX Reference Manual (E3XP/S operation manual) | E-mu, 1992, MFI401 rev D | [Internet Archive](https://archive.org/details/eiiix-operations-manual) | EIIIX MIDI chart, specifications, Master/Globals menus, MIDI functions, Sample Dump, imports, error codes, troubleshooting, the 2.4 note |
+| D4 | Emulator III 8 megabyte memory upgrade (service centre procedure) | E-mu, BS631 rev B | [Internet Archive](https://archive.org/details/eiii-memory-upgrade) | upgrade kits, SIMMs, PALs and their sockets, the diagnostics entry rule |
 | D5 | "E-mu Systems Emulator III Version 1.21", review by Chris Meyer | Music Technology, August 1988 | [muzines.co.uk](https://www.muzines.co.uk/articles/e-mu-systems-emulator-iii-version-1-21/349) | specifications, I/O, voices, sequencer, prices |
 | D6 | "Emu EIIIX Roundup", by Mike Barnes | Sound On Sound, October 1994 | [soundonsound.com](https://www.soundonsound.com/node/4926530) | EIIIX 2.03 and 2.1, remote librarian, memory |
 | D7 | "30 Years Of Emu", by Rob Keeble | Sound On Sound, September 2002 | [soundonsound.com](https://www.soundonsound.com/music-business/30-years-emu) | dates, sales, recall, EIIIX |
@@ -16,11 +16,17 @@ Facts are paraphrased, not quoted.
 
 ## Firmware builds read
 
-None. [MAME's driver](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu3.cpp) lists the boot PROMs with their CRC and SHA-1.
+Owners' EPROM dumps of boot v2.0, from a public archive; both match the SHA-1 in [MAME's driver](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu3.cpp).
+
+| ID | Build | Size | SHA-256 | Where from |
+|---|---|---|---|---|
+| R1 | boot 2.0, low chip (IP381A) | 16,384 bytes | `48136b4bfa9b5f270a8ba3e774e1d9d09755b5a9ec3ad59340af1e5dc5f4d810` | an owner's dump, from a public archive |
+| R2 | boot 2.0, high chip (IP380A) | 16,384 bytes | `c17765bc643269b0607c2f1b855852795f1b6e18785de489ad284c1d027aecd1` | as R1 |
+| R3 | boot 2.0, joined | 32,768 bytes | `84e6c9be1126db311986eb93d01df2dfcf1767bd651848ca6d9ea0761b616696` | R1 even bytes, R2 odd |
 
 ## Tools
 
-None: desk research only.
+[MAME's NS32000 disassembler](https://github.com/mamedev/mame/blob/master/src/devices/cpu/ns32000/ns32000d.cpp), built on its own, for the reset path; `strings` with offsets.
 
 ## Prior art
 

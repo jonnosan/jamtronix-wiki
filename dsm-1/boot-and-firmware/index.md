@@ -5,7 +5,8 @@
 | ID | Item | Value | Tag |
 |---|---|---|---|
 | V1 | Where the program lives | internal; the unit starts and offers Get System before any disk is read, so the program is not loaded from disk | documented (start-up); inferred (in ROM) |
-| V2 | Versions | none listed in any source found | — |
+| V2 | Versions | none found: no Korg document names one, and the owner's manual has no version page | — |
+| V4 | Speed | Korg called the system faster than the DSS-1's: a DSM-1 system loads in under half the DSS-1 time, a full 1 M-word disk in under a minute | reported ([Music Technology, January 1988](https://www.muzines.co.uk/articles/this-years-model/2225)) |
 | V3 | Relative | the DSS-1 runs from ROM too; MAME lists DSS-1 program versions 31, 34 and 36 | reported ([MAME korgdss1.cpp](https://github.com/mamedev/mame/blob/master/src/mame/korg/korgdss1.cpp), [Wikipedia](https://en.wikipedia.org/wiki/Korg_DSS-1)) |
 
 No image was read, and none is linked: Korg never issued one for download.
@@ -34,6 +35,6 @@ No image was read, and none is linked: Korg never issued one for download.
 
 | ID | Question |
 |---|---|
-| Q1 | The program versions shipped, and how to show the version |
+| Q1 | The program versions shipped, which is the last (upgrade EPROMs labelled version 13 are mentioned in resale listings; no Korg or other checkable source found), and whether the unit shows its version anywhere (the manual's System mode has no such function) |
 | Q2 | Whether the DSM-1 has a test mode at power-on, as many Korg units of the time do |
 | Q3 | Whether Korg's SCSI upgrade was ever delivered |

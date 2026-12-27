@@ -21,7 +21,7 @@ MIDI functions ([appendix](https://synth-diy.org/yg-archives2/raw/emax/files/18_
 | N5 | Bank load by program change | Master Special 2 names a preset number; a program change to it means the next program change picks a hard-disk bank | documented |
 | N6 | Bank select | not obeyed: banks are reached by the program-change pair above | reported ([Sound On Sound, Jul 1998](https://www.soundonsound.com/reviews/emu-systems-emax-ii-retrozone)) |
 | N7 | Sample dump | the MIDI Sample Dump Standard, stereo samples included | reported ([Music Technology, Feb 1990](https://www.muzines.co.uk/articles/e-mu-systems-emax-ii/300)) |
-| N8 | SysEx | implemented both ways; E-mu supplied the document on request | documented |
+| N8 | SysEx | implemented both ways; E-mu supplied the document on request. No copy has been found; owners use the first Emax's document, whose voice-parameter edit works on an Emax II (reported: [Emax users' group, Oct 2003](https://synth-diy.org/yg-archives2/group/emax/thread/1567/)) | documented; reported |
 
 ## Messages
 

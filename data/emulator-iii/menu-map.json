@@ -6,10 +6,10 @@
  "panel": [
   {
    "ID": "C1",
-   "Control": "Module buttons (Master, Sample, Digital Processing, Preset Definition, Analog, Disk Utilities and others)",
+   "Control": "Module buttons: Master, Sample, Digital Processing, Preset Management, Preset Definition, Analog Processing, Sequencer Setup, Sequencer Management, Sequencer Edit; function buttons Load Bank, Save Bank, Enter, Transpose",
    "What it does": "open a module; pressing the open module's button again leaves it",
    "Remote": "none",
-   "Tag": "documented ([diagnostics manual](https://archive.org/details/e-mu_Emulator_III_Diagnostics)); reported ([Music Technology, Aug 1988](https://www.muzines.co.uk/articles/e-mu-systems-emulator-iii-version-1-21/349))"
+   "Tag": "documented ([technical manual](https://archive.org/details/e-mu_Emulator_III_Service_Manual))"
   },
   {
    "ID": "C2",
@@ -78,6 +78,46 @@
    "Path": "Master, 8",
    "Set here": "",
    "Tag": "documented"
+  },
+  "master.erase-all": {
+   "ID": "S3a",
+   "State": "`master.erase-all`",
+   "You see": "asks Yes to clear the whole bank from memory",
+   "Path": "Master, 3",
+   "Set here": "",
+   "Tag": "documented ([technical manual](https://archive.org/details/e-mu_Emulator_III_Service_Manual))"
+  },
+  "master.disk-utilities": {
+   "ID": "S3b",
+   "State": "`master.disk-utilities`",
+   "You see": "Disk Utilities",
+   "Path": "Master, 7",
+   "Set here": "",
+   "Tag": "documented ([technical manual](https://archive.org/details/e-mu_Emulator_III_Service_Manual))"
+  },
+  "master.mount-drives": {
+   "ID": "S3c",
+   "State": "`master.mount-drives`",
+   "You see": "Mount Drives: check for SCSI drives (1.21; Install Drive in 1.13)",
+   "Path": "Master, 7, 1",
+   "Set here": "",
+   "Tag": "documented ([technical manual](https://archive.org/details/e-mu_Emulator_III_Service_Manual))"
+  },
+  "master.backup": {
+   "ID": "S3d",
+   "State": "`master.backup`",
+   "You see": "Backup, interactive or automatic",
+   "Path": "Master, 7, 8",
+   "Set here": "",
+   "Tag": "documented ([technical manual](https://archive.org/details/e-mu_Emulator_III_Service_Manual))"
+  },
+  "master.midi-globals": {
+   "ID": "S3e",
+   "State": "`master.midi-globals`",
+   "You see": "MIDI Globals, overriding each preset's MIDI settings (1.21)",
+   "Path": "Master, 8, 7",
+   "Set here": "on or off, channel, mode",
+   "Tag": "documented ([technical manual](https://archive.org/details/e-mu_Emulator_III_Service_Manual))"
   },
   "master.calibrate": {
    "ID": "S4",
@@ -271,21 +311,53 @@
    "Set here": "channels on or off",
    "Tag": "documented"
   },
-  "disk-utilities.menu": {
-   "ID": "S28",
-   "State": "`disk-utilities.menu`",
-   "You see": "the Disk Utilities module",
-   "Path": "Disk Utilities",
-   "Set here": "",
+  "master.save-os": {
+   "ID": "S29",
+   "State": "`master.save-os`",
+   "You see": "copy the OS, with the trims, between hard disk and floppy",
+   "Path": "Master, 7, 4",
+   "Set here": "from, to",
    "Tag": "documented"
   },
-  "disk-utilities.save-os": {
-   "ID": "S29",
-   "State": "`disk-utilities.save-os`",
-   "You see": "save the OS and trims from hard disk to floppy",
-   "Path": "Disk Utilities, 4",
+  "x.globals": {
+   "ID": "S30",
+   "State": "`x.globals`",
+   "You see": "EIIIX Master/Globals: 1 master tune, 2 rename bank, 3 erase bank, 4 dynamic allocation, 5 save as EIII bank, 6 memory, 7 disk utilities, 8 special, 9 MIDI, 0 import",
+   "Path": "Master/Globals",
    "Set here": "",
-   "Tag": "documented"
+   "Tag": "documented ([EIIIX reference manual](https://archive.org/details/eiiix-operations-manual))"
+  },
+  "x.disk-utilities": {
+   "ID": "S31",
+   "State": "`x.disk-utilities`",
+   "You see": "0 SCSI set-up, 1 mount, 2 rename, 3 erase disk bank, 4 copy software, 5 lock, 6 status, 7 format, 8 backup, 9 erase software",
+   "Path": "Master/Globals, 7",
+   "Set here": "",
+   "Tag": "documented ([EIIIX reference manual](https://archive.org/details/eiiix-operations-manual))"
+  },
+  "x.special": {
+   "ID": "S32",
+   "State": "`x.special`",
+   "You see": "1 audition key, 2 recalibrate, 3 contrast, 4 headroom, 5 output format, 6 software version, 7 disable channels, 8 volume curve, 9 effects modes",
+   "Path": "Master/Globals, 8",
+   "Set here": "",
+   "Tag": "documented ([EIIIX reference manual](https://archive.org/details/eiiix-operations-manual))"
+  },
+  "x.midi": {
+   "ID": "S33",
+   "State": "`x.midi`",
+   "You see": "1 MIDI mix, 2 MIDI globals, 3 MIDI load bank, 4 volume pedal, 5 volume and pan, 6 multimode enable",
+   "Path": "Master/Globals, 9",
+   "Set here": "",
+   "Tag": "documented ([EIIIX reference manual](https://archive.org/details/eiiix-operations-manual))"
+  },
+  "x.import": {
+   "ID": "S34",
+   "State": "`x.import`",
+   "You see": "0 Akai S1000/S1100 import, 1 Emax II import, over SCSI",
+   "Path": "Master/Globals, 0",
+   "Set here": "",
+   "Tag": "documented ([EIIIX reference manual](https://archive.org/details/eiiix-operations-manual))"
   }
  },
  "moves": [
@@ -646,21 +718,21 @@
   {
    "id": "M33",
    "from": [
-    "play"
+    "master.menu"
    ],
-   "do": "Disk Utilities",
-   "to": "disk-utilities.menu",
+   "do": "7",
+   "to": "master.disk-utilities",
    "when": "",
    "remote": "none",
-   "tag": "documented"
+   "tag": "documented ([technical manual](https://archive.org/details/e-mu_Emulator_III_Service_Manual))"
   },
   {
    "id": "M34",
    "from": [
-    "disk-utilities.menu"
+    "master.disk-utilities"
    ],
    "do": "4",
-   "to": "disk-utilities.save-os",
+   "to": "master.save-os",
    "when": "",
    "remote": "none",
    "tag": "documented"
@@ -668,13 +740,112 @@
   {
    "id": "M35",
    "from": [
-    "disk-utilities.*"
+    "master.menu"
    ],
-   "do": "Disk Utilities",
+   "do": "3",
+   "to": "master.erase-all",
+   "when": "",
+   "remote": "none",
+   "tag": "documented ([technical manual](https://archive.org/details/e-mu_Emulator_III_Service_Manual))"
+  },
+  {
+   "id": "M36",
+   "from": [
+    "master.disk-utilities"
+   ],
+   "do": "1",
+   "to": "master.mount-drives",
+   "when": "",
+   "remote": "none",
+   "tag": "documented ([technical manual](https://archive.org/details/e-mu_Emulator_III_Service_Manual))"
+  },
+  {
+   "id": "M37",
+   "from": [
+    "master.disk-utilities"
+   ],
+   "do": "8",
+   "to": "master.backup",
+   "when": "",
+   "remote": "none",
+   "tag": "documented ([technical manual](https://archive.org/details/e-mu_Emulator_III_Service_Manual))"
+  },
+  {
+   "id": "M38",
+   "from": [
+    "master.special"
+   ],
+   "do": "7",
+   "to": "master.midi-globals",
+   "when": "software 1.21",
+   "remote": "none",
+   "tag": "documented ([technical manual](https://archive.org/details/e-mu_Emulator_III_Service_Manual))"
+  },
+  {
+   "id": "M39",
+   "from": [
+    "play"
+   ],
+   "do": "Master/Globals",
+   "to": "x.globals",
+   "when": "EIIIX",
+   "remote": "none",
+   "tag": "documented ([EIIIX reference manual](https://archive.org/details/eiiix-operations-manual))"
+  },
+  {
+   "id": "M40",
+   "from": [
+    "x.globals"
+   ],
+   "do": "7",
+   "to": "x.disk-utilities",
+   "when": "",
+   "remote": "none",
+   "tag": "documented ([EIIIX reference manual](https://archive.org/details/eiiix-operations-manual))"
+  },
+  {
+   "id": "M41",
+   "from": [
+    "x.globals"
+   ],
+   "do": "8",
+   "to": "x.special",
+   "when": "",
+   "remote": "none",
+   "tag": "documented ([EIIIX reference manual](https://archive.org/details/eiiix-operations-manual))"
+  },
+  {
+   "id": "M42",
+   "from": [
+    "x.globals"
+   ],
+   "do": "9",
+   "to": "x.midi",
+   "when": "",
+   "remote": "none",
+   "tag": "documented ([EIIIX reference manual](https://archive.org/details/eiiix-operations-manual))"
+  },
+  {
+   "id": "M43",
+   "from": [
+    "x.globals"
+   ],
+   "do": "0",
+   "to": "x.import",
+   "when": "",
+   "remote": "none",
+   "tag": "documented ([EIIIX reference manual](https://archive.org/details/eiiix-operations-manual))"
+  },
+  {
+   "id": "M44",
+   "from": [
+    "x.*"
+   ],
+   "do": "Master/Globals",
    "to": "play",
    "when": "",
    "remote": "none",
-   "tag": "inferred"
+   "tag": "documented ([EIIIX reference manual](https://archive.org/details/eiiix-operations-manual))"
   }
  ],
  "take_care": [
@@ -707,6 +878,12 @@
    "Where": "`diag.trims.auto`, `diag.trims.manual`",
    "What happens": "change the trims stored with the OS",
    "Tag": "documented"
+  },
+  {
+   "ID": "K7",
+   "Where": "`master.erase-all`, `x.disk-utilities` (format, erase software)",
+   "What happens": "erase memory, a disk or its OS",
+   "Tag": "documented ([technical manual](https://archive.org/details/e-mu_Emulator_III_Service_Manual); [EIIIX reference manual](https://archive.org/details/eiiix-operations-manual))"
   },
   {
    "ID": "K6",

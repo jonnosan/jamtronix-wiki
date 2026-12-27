@@ -7,9 +7,9 @@ Two kinds: ROMs on the board that start the machine and run the panel, and the o
 | ID | Item | Versions known | Tag |
 |---|---|---|---|
 | V1 | Main boot ROM, 8 KB (IC42) | 2.1 (an EII+ chip) and 2.3 | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu2.cpp)) |
-| V2 | **Debug ROM** for the same socket | E-mu, 1986, part IP341, for the EII+; MAME lists it as the diagnostics choice in place of the boot ROM | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu2.cpp)) |
+| V2 | **Debug EPROM** for the same socket | an optional E-mu service ROM, run with a terminal on the RS-232 port; MAME lists a 1986 version, part IP341, for the EII+ | documented ([service manual](https://archive.org/details/e-mu_Emulator_II_Service_Manual)); reported (version: [MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu2.cpp)) |
 | V3 | Scanner ROM, 8 KB (IC28) | 2.1 and 3.1 | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu2.cpp)) |
-| V4 | Operating system, on floppy or hard disk | 2.3, the last with a full E-mu manual (1985); 3.1 and 3.1 HD in late 1987. 3.1 needs a new scanner EPROM (3.0 in E-mu's notes, 3.1 in MAME's list), fitted by a service person | documented ([E-mu's OS 3.1 upgrade notes](https://web.archive.org/web/20030823192037/http://www.emulatorarchive.com:80/assets/PDF/EIIOS31.pdf): versions, scanner EPROM); reported ([EII+ owner's manual, restoration notes](https://www.manualslib.com/manual/630424/E-Mu-EiiPlus.html?page=13)) |
+| V4 | Operating system, on floppy or hard disk | 2.3, the last with a full E-mu manual (1985); 3.1 and 3.1 HD in late 1987. 3.1 needs a new scanner EPROM (3.0 in E-mu's notes, 3.1 in [MAME's list](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu2.cpp)), fitted by a service person | documented ([E-mu's OS 3.1 upgrade notes](https://web.archive.org/web/20030823192037/http://www.emulatorarchive.com:80/assets/PDF/EIIOS31.pdf): versions, scanner EPROM); reported ([EII+ owner's manual, restoration notes](https://www.manualslib.com/manual/630424/E-Mu-EiiPlus.html?page=13)) |
 | V5 | Boot ROM versions on a unit | under paper labels on the digital board; worth checking before adding a CD-ROM | reported ([synth-diy.org EII list archive](https://synth-diy.org/yg-archives2/group/emulatorII-list/thread/11)) |
 
 MAME's source gives each ROM's CRC and SHA-1 for checking a copy; no image is linked here.
@@ -18,13 +18,78 @@ MAME's source gives each ROM's CRC and SHA-1 for checking a copy; no image is li
 
 | ID | Step | Tag |
 |---|---|---|
-| B1 | the unit starts with no sounds and no operating system; a disk must be booted before it plays | documented ([owner's manual, MIDI set-up](https://www.manualslib.com/manual/630424/E-Mu-EiiPlus.html?page=127)) |
+| B1 | the unit starts with no sounds and no operating system: the ROMs hold only enough to scan the panel and read a disk, so a disk must be booted before it plays | documented ([owner's manual, MIDI set-up](https://www.manualslib.com/manual/630424/E-Mu-EiiPlus.html?page=127); [service manual](https://archive.org/details/e-mu_Emulator_II_Service_Manual)) |
 | B2 | the operating system loads from disk, taking about 25 s; library disks carry it with the samples | reported ([Electronics & Music Maker, Nov 1984](https://www.muzines.co.uk/articles/emulator-ii/7998)) |
 | B3 | modules not in memory load from the disk when chosen, so a system disk stays in the drive | reported ([Electronics & Music Maker, Nov 1984](https://www.muzines.co.uk/articles/emulator-ii/7998)) |
 | B4 | EII+HD: the floppy drive is tested first; **with no floppy in drive 1 it boots from the hard disk**, with one it boots from the floppy | documented ([owner's manual, hard disk supplement](https://www.manualslib.com/manual/630424/E-Mu-EiiPlus.html?page=151)) |
 | B5 | EII+HD: the hard disk tests itself for about 30 s, green light on, then shows its red ready light | documented ([owner's manual, hard disk supplement](https://www.manualslib.com/manual/630424/E-Mu-EiiPlus.html?page=151)) |
 
-No key held at power-on is documented in the pages read.
+No key held at power-on is documented, in the owner's manual or the [service manual](https://archive.org/details/e-mu_Emulator_II_Service_Manual).
+
+### Diagnostic disks
+
+E-mu's service manual describes two test disks that boot in place of the operating system:
+
+| ID | Disk | What it does | Tag |
+|---|---|---|---|
+| T1 | Scanner diagnostic disk | boots fast and shows, in hex, the last key and its velocity (keys `00`–`3C`, velocity `0`–`F`), the pedal, both wheels and the four sliders (`00`–`7F`), and button presses and releases (`pp`/`rp` and a button number `00`–`1F`); each button toggles its LED, and one without an LED beeps the metronome output. Used to trim the wheels: left centred at `40`, right at about `7E` | documented |
+| T2 | Memory test disk | tests all of the DRAM segment by segment and stops at the first fault, showing the address, the byte read and the byte expected | documented |
+| T3 | Wheel trim check | in Real Time Control, alternate 1:1 and 1:0 while holding a key: a pitch change means the left wheel is out | documented |
+| T4 | Sample offset trim | erase memory, press Sample twice to load the sample code, then adjust RT1 until the voltage at IC75 pin 1 moves less than 10 mV between Sample on and off | documented |
+
+Scanner button numbers on the test disk: keypad 0–9 are `00`–`09`; then Dynamic Allocation `0A`, Tune `0B`, Transpose `0C`,
+Filter `0D`, VCA/LFO `0E`, Voice Definition `0F`, Preset Definition `10`, Enter `11`, Real Time `12`, Disk `13`, Sample `14`,
+Special `15`, footswitch 1 `16`, footswitch 2 `17`, Setup `18`, Define `1A`, Edit `1B`, Record `1C`, Play `1D`, Select `1E`,
+Stop `1F` (documented). All rows: [service manual](https://archive.org/details/e-mu_Emulator_II_Service_Manual).
+
+### E-mu's debug ROM
+
+A service EPROM that takes the main boot ROM's socket ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu2.cpp) offers its 1986 version, IP341, as the "diag" BIOS).
+E-mu's [service manual](https://archive.org/details/e-mu_Emulator_II_Service_Manual) documents it; its texts agree:
+
+| ID | Item | Tag |
+|---|---|---|
+| D1 | **Terminal**: the rear RS-232 port (DB-25, pins 1–6 and 20 wired straight through), 9600 baud, 7 data bits, 1 stop bit, no parity, auto line feed. E-mu suggested a Radio Shack Model 100 | documented |
+| D2 | numbers are hex; commands end with Return; `HE` explains a command | documented |
+| D3 | `S M addr data` and `S reg data` set memory or a saved register (loaded into the Z80 by `CALL`); `D M`, `D P` display; `F` fill; `M` move; `CP` compare (same segment); `I port`, `O port byte`; `CALL addr`; `RE addr` runs a routine after an NMI or `RST 38` | documented |
+| D4 | `P track addr count`, `G track addr count` put and get floppy tracks: each track holds `0xE00` bytes, tracks `0`–`0x9F`, addresses `0 0000`–`7 FFFF` (the monitor works out the segment); keep above `0x8000` | documented |
+| D5 | `T D drive passes` disk test with counts of CRC errors, first-try CRC errors, wrong-track errors and transfer errors (255 passes take about 8 hours); `T B` index burst timing, `0x60`–`0x70` in spec; `T C` compatibility, with a special disk; `T M [segment]` memory | documented |
+| D6 | fatal disk errors: `C2` not ready or no sync, `C3` write protected, `C5` track number misread, `C6` CRC failed ten times, `C7` no drive | documented |
+| D7 | `E D` formats and verifies a whole disk repeatedly; `E M` writes `AA` and `55` to one address forever; `E I`, `E O`, `E IO` exercise a port until reboot | documented |
+
+It names itself the Emulator 2 main CPU debugging monitor, version 0.00 of 4 August 1984, and at start checks the
+static RAM, reporting the address and the data written and read on a failure, before offering help (strings).
+
+**Read from the image.** The IP341 EPROM runs from reset `0x0000` — it sits in the main-boot socket, so on a unit
+fitted with it the monitor *is* the firmware. It drives the rear serial port as a plain terminal — transmit
+`OUT 0x04`, receive `IN 0x00`, status `IN 0x01`, software XON/XOFF, CR turned into CR+LF — the same main-board UART
+the stock boot initialises, **not** a MIDI channel. A command loop at `0x0309` walks a table downward from `0x037A`
+(`0xFF`-terminated), decoding each one- or two-letter token to a `hi<<8 | lo` handler; an unknown token prints `?`.
+All fourteen handlers resolve inside the ROM (below `0x2000`) and line up with the help text one for one:
+
+| ID | Token | Command | Handler | Body | Tag |
+|---|---|---|---|---|---|
+| X1 | `S` | Set | `0x0B55` | sub `M` sets memory (`0x0B84`), else sets a named Z80 register | code |
+| X2 | `D` | Display | `0x09FA` | sub `M` memory, `P` 256-byte page, else a CPU-register dump (`0x0A8D`) | code |
+| X3 | `F` | Fill | `0x0C36` | START..LAST = DATA | code |
+| X4 | `M` | Move | `0x0C30` | SRC DEST SIZE | code |
+| X5 | `CP` | Compare | `0x0BF2` | SIZE bytes at two addresses, print the differences | code |
+| X6 | `I` / `O` | Input / Output port | `0x09DA` / `0x09E9` | `IN (C)` / `OUT (C)` | code |
+| X7 | `CA` / `RE` | Call / Return | `0x0ADA` / `0x0ADD` | call a routine; resume after an NMI or `RST 38` | code |
+| X8 | `P` / `G` | Put / Get disk track | `0x0C5E` / `0x0C62` | shared body `0x0C6B`; track `0`–`0x9F`, 19-bit address | code |
+| X9 | `T` | Test | `0x0CAB` | sub `M` memory / `D` disk / `B` burst / `C` compatibility (destructive) | code |
+| X10 | `E` | Exercise | `0x104F` | sub `M` / `D` disk / `O` / `I` (destructive) | code |
+| X11 | `HE` | Help | `0x037B` | lists the commands; `HElp CMD` for one | code |
+
+**Chip swap only, confirmed in the code.** The stock main boot ROMs — 2.1 and the hard-disk 2.3 — hold a floppy
+loader and the same terminal-UART initialisation, and **no** monitor code and no dispatch table at all. A stock
+Emulator II therefore never enters IP341: reaching the monitor means swapping the EPROM in the boot socket (code).
+
+**A second, dormant monitor in the scanner ROM.** The scanner ROM (both 2.1 and 3.1) carries its own IP341-style
+debug monitor off the normal boot path: a register-saving fault handler at `0x020C` and a Display-style line parser
+at `0x0103` that reads a command line from RAM buffer `0x8300` (`M` memory, `P` page, else a register dump). The
+boot code jumps over it at `0x008F`. How `0x8300` would be fed from outside is not pinned down, so whether this
+monitor can be reached on a running unit is unconfirmed (code; reachability inferred).
 
 ## Firmware update
 
@@ -35,11 +100,11 @@ No key held at power-on is documented in the pages read.
 | U3 | **Recovery** on the hard-disk model: boot from the hard-disk software floppy, which can also reformat the drive | documented ([owner's manual, hard disk supplement](https://www.manualslib.com/manual/630424/E-Mu-EiiPlus.html?page=151)) |
 | U4 | the boot and scanner ROMs are changed as chips | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu2.cpp): several versions); inferred (no loader) |
 | U5 | E-mu's procedure for 3.1: boot the new disk, Special 14 (Copy Software) clears memory and writes the OS to each sound disk, to avoid an overlay load error from older disks; hard-disk units use Special 17 | documented ([E-mu's OS 3.1 upgrade notes](https://web.archive.org/web/20030823192037/http://www.emulatorarchive.com:80/assets/PDF/EIIOS31.pdf)) |
+| U6 | hardware changes that went with software: an E-mu change order lets a new MIDI software update run (resistor changes and pin 15 of the 2651 USART bent out of its socket), from board serial 26; others in the manual improve SMPTE input, reset after power failures, display reset timing and the RS-232 lines (1985) | documented ([service manual](https://archive.org/details/e-mu_Emulator_II_Service_Manual), engineering change orders) |
 
 ## Open questions
 
 | ID | Question |
 |---|---|
-| Q1 | What the debug ROM tests, and whether it talks over a serial port |
 | Q2 | What each operating system version added between 2.3 and 3.1 |
 | Q3 | Which boot ROM a given OS or option (hard disk, CD-ROM) needs |

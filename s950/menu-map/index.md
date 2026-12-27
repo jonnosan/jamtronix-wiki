@@ -120,8 +120,10 @@ stateDiagram-v2
 
 ## Remote navigation
 
-No. No documented or reported message presses a key or reads the screen. The S900's reported peek message, if the
-S950 has it, would read memory, display buffer included (inferred, untried).
+No single documented message presses a key or reads the screen, but the S950's own ROM carries the poke/execute/peek
+memory interface read from the code: peek the screen-text buffer (around `0x7b62`) to follow the display, poke the
+key-code variable (`0x9194`) to inject a panel action. The mechanism is read from the code; the on-unit result is
+untried (inferred).
 
 ## Open questions
 

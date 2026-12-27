@@ -5,7 +5,7 @@
 | ID | Title | Version and date | Where from | Used for |
 |---|---|---|---|---|
 | D1 | EII+ owner's manual (EII, EII+, EII+HD), restored by the Emulator Archive | E-mu 1985–1987, up to OS 3.1; restored June 2002 | [manualslib.com](https://www.manualslib.com/manual/630424/E-Mu-EiiPlus.html) | MIDI set-up, hard-disk boot and special functions, module structure |
-| D2 | Emulator II service manual and schematics | E-mu, undated | [Internet Archive: service manual](https://archive.org/details/e-mu_Emulator_II_Service_Manual); [Internet Archive: schematics](https://archive.org/details/e-mu_Emulator_II_Schematics) | not read for these pages; listed for whoever continues |
+| D2 | Emulator II service manual (control summary, theory of operation, service procedures, diagnostics, specifications, schematics, ECOs, parts list), and the schematics alone | E-mu, 1985 (schematics dated June 1985, ECOs 1984–85); enhanced by the Emulator Archive, 2000; read in the Internet Archive's text versions | [Internet Archive: service manual](https://archive.org/details/e-mu_Emulator_II_Service_Manual); [Internet Archive: schematics](https://archive.org/details/e-mu_Emulator_II_Schematics) (the same sheets as the manual's section 7) | chips and block diagrams, specifications, the debug EPROM's settings and commands, test disks, trims, MIDI hardware, change orders |
 | D3 | Review by Paul Wiffen | Electronics & Music Maker, November 1984 | [muzines.co.uk](https://www.muzines.co.uk/articles/emulator-ii/7998) | sampling, panel, disks, prices of the first units |
 | D4 | Retrozone review by Paul Wiffen, part 2 | Sound On Sound, September 2000 | [soundonsound.com](https://www.soundonsound.com/reviews/emu-systems-emulator-ii) | voices, MIDI, hard disk, CD-ROM, power supplies |
 | D5 | "30 Years Of Emu", by Rob Keeble | Sound On Sound, September 2002 | [soundonsound.com](https://www.soundonsound.com/music-business/30-years-emu) | dates, price, sales, later additions |
@@ -16,11 +16,21 @@ Facts are paraphrased, not quoted.
 
 ## Firmware builds read
 
-None. [MAME's driver](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu2.cpp) lists the boot, debug and scanner ROMs with their CRC and SHA-1.
+Each one that [MAME's driver](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu2.cpp) lists matches its SHA-1 (R6 is not in MAME).
+
+| ID | Build | Size | SHA-256 | Where from |
+|---|---|---|---|---|
+| R1 | main boot 2.1 | 8,192 bytes | `5082f8f815e873803929dc570ab8e4083646c6d79368b17b931a0328f06de226` | owners' EPROM dumps, from a public archive |
+| R2 | main boot, hard-disk units | 8,192 bytes | `f559c0be681fd50eea21198eca8fc4b436822715a283c3926357d0e893f844e1` | as R1 |
+| R3 | scanner 2.1 | 8,192 bytes | `250d16517b93cc4294d195e006e8d3c63082e29df70f9698946f98df516e35d3` | as R1 |
+| R4 | scanner 3.1 | 8,192 bytes | `478cf8e0956aadf27c51c58a26f24926d4e6f2658a991877dd3d0f3aa98a6227` | as R1 |
+| R5 | debug ROM IP341 | 8,192 bytes | `6632df9a4be2a0cc84a804eede03d3a2c158357dedee67eb3eef6cf2c97f2d1e` | as R1 |
+| R6 | hard-disk / SCSI board ROM | 8,192 bytes | `30ede4ccc5a9909c9013ad65436b8e22d08468bdb44125ef86addfa5333525e2` | as R1 |
 
 ## Tools
 
-None: desk research only.
+`strings` with offsets; the images were compared byte for byte; the IP341 debug ROM and the scanner ROMs were
+disassembled off line (a headless disassembler run) to map the command dispatch and the dormant scanner monitor.
 
 ## Prior art
 

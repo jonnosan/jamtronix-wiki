@@ -2,7 +2,7 @@
 
 The S700's buttons and the screens they open on its one-line LCD, from the English operator's manual
 ([Internet Archive](https://archive.org/details/manual_S700_OM_AKAI_EN)), version not stated. **Nothing was watched on
-a unit and no firmware was read.** Complete at the level of buttons; where one button steps through several screens,
+a unit; the map is from the manual, not traced from the firmware.** Complete at the level of buttons; where one button steps through several screens,
 only those the manual names are listed. The X7000 has the same functions with more dedicated buttons (LFO SPEED,
 LFO DEPTH, LFO DELAY, FILTER, LEVEL, RELEASE, AUTO LOOP, SCAN MODE, SCAN DIRECTION, RESAMPLE, CONSTANT PITCH and others,
 reported: [MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/x7000.cpp)) and is not mapped separately.

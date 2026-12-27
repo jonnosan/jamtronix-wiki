@@ -2,14 +2,16 @@
 
 For EIII software 1.21 and later. The Master module's Special submodule and the hidden Diagnostics submodule are
 mapped in full from E-mu's [Emulator III Diagnostics and Trims](https://archive.org/details/e-mu_Emulator_III_Diagnostics) (1988);
-the other modules are named from [Music Technology, Aug 1988](https://www.muzines.co.uk/articles/e-mu-systems-emulator-iii-version-1-21/349)
-and not mapped. Nothing was watched on a unit. The EIIIX's menus are not covered.
+E-mu's 1988 [technical manual](https://archive.org/details/e-mu_Emulator_III_Service_Manual) adds the Master module's numbers (erase 3, Disk Utilities 7) and the 1.21 additions; the other
+modules are named from it and [Music Technology, Aug 1988](https://www.muzines.co.uk/articles/e-mu-systems-emulator-iii-version-1-21/349)
+but not mapped. Nothing was watched on a unit. The EIIIX's Master/Globals module is mapped briefly from its
+[EIIIX reference manual](https://archive.org/details/eiiix-operations-manual) (states `x.*`).
 
 ## Panel
 
 | ID | Control | What it does | Remote | Tag |
 |---|---|---|---|---|
-| C1 | Module buttons (Master, Sample, Digital Processing, Preset Definition, Analog, Disk Utilities and others) | open a module; pressing the open module's button again leaves it | none | documented ([diagnostics manual](https://archive.org/details/e-mu_Emulator_III_Diagnostics)); reported ([Music Technology, Aug 1988](https://www.muzines.co.uk/articles/e-mu-systems-emulator-iii-version-1-21/349)) |
+| C1 | Module buttons: Master, Sample, Digital Processing, Preset Management, Preset Definition, Analog Processing, Sequencer Setup, Sequencer Management, Sequencer Edit; function buttons Load Bank, Save Bank, Enter, Transpose | open a module; pressing the open module's button again leaves it | none | documented ([technical manual](https://archive.org/details/e-mu_Emulator_III_Service_Manual)) |
 | C2 | Keypad 0–9 | choose a submodule by number; enter values | none | documented |
 | C3 | Data slider, cursor and increment/decrement buttons (also yes and no) | move through choices and values | none | reported ([Music Technology, Aug 1988](https://www.muzines.co.uk/articles/e-mu-systems-emulator-iii-version-1-21/349)) |
 | C4 | ENTER | confirm; held down, stops a continuous disk test | none | documented |
@@ -26,8 +28,8 @@ stateDiagram-v2
     master --> play: Master
     master --> diag: Special, 8, code 1-3-5-8
     diag --> play: Master
-    play --> disk_utilities: Disk Utilities
-    disk_utilities --> play: Disk Utilities
+    play --> x_globals: Master/Globals (EIIIX)
+    x_globals --> play: Master/Globals
 ```
 
 ## States
@@ -37,6 +39,11 @@ stateDiagram-v2
 | S1 | `play` | the current preset | (home) | choose a preset | inferred |
 | S2 | `master.menu` | the Master module | Master | | documented |
 | S3 | `master.special` | Special, asking for a submodule; the menu does not offer 8 | Master, 8 | | documented |
+| S3a | `master.erase-all` | asks Yes to clear the whole bank from memory | Master, 3 | | documented ([technical manual](https://archive.org/details/e-mu_Emulator_III_Service_Manual)) |
+| S3b | `master.disk-utilities` | Disk Utilities | Master, 7 | | documented ([technical manual](https://archive.org/details/e-mu_Emulator_III_Service_Manual)) |
+| S3c | `master.mount-drives` | Mount Drives: check for SCSI drives (1.21; Install Drive in 1.13) | Master, 7, 1 | | documented ([technical manual](https://archive.org/details/e-mu_Emulator_III_Service_Manual)) |
+| S3d | `master.backup` | Backup, interactive or automatic | Master, 7, 8 | | documented ([technical manual](https://archive.org/details/e-mu_Emulator_III_Service_Manual)) |
+| S3e | `master.midi-globals` | MIDI Globals, overriding each preset's MIDI settings (1.21) | Master, 8, 7 | on or off, channel, mode | documented ([technical manual](https://archive.org/details/e-mu_Emulator_III_Service_Manual)) |
 | S4 | `master.calibrate` | slider calibration | Master, 8, 3 | slider ends | documented |
 | S5 | `master.disable` | channel disable for users | unknown | channels on or off | documented |
 | S6 | `diag.code` | Diagnostics, asking for a code | Master, 8, 8 | | documented |
@@ -61,8 +68,12 @@ stateDiagram-v2
 | S25 | `diag.disk.floppy-read` | continuous read of a test floppy | Master, 8, 8, 1-3-5-8, 8, 8 | | documented |
 | S26 | `diag.disk.floppy-write` | continuous write and verify of a floppy | Master, 8, 8, 1-3-5-8, 8, 9 | | documented |
 | S27 | `diag.disable` | Disable Channels | Master, 8, 8, 1-3-5-8, 9 | channels on or off | documented |
-| S28 | `disk-utilities.menu` | the Disk Utilities module | Disk Utilities | | documented |
-| S29 | `disk-utilities.save-os` | save the OS and trims from hard disk to floppy | Disk Utilities, 4 | | documented |
+| S29 | `master.save-os` | copy the OS, with the trims, between hard disk and floppy | Master, 7, 4 | from, to | documented |
+| S30 | `x.globals` | EIIIX Master/Globals: 1 master tune, 2 rename bank, 3 erase bank, 4 dynamic allocation, 5 save as EIII bank, 6 memory, 7 disk utilities, 8 special, 9 MIDI, 0 import | Master/Globals | | documented ([EIIIX reference manual](https://archive.org/details/eiiix-operations-manual)) |
+| S31 | `x.disk-utilities` | 0 SCSI set-up, 1 mount, 2 rename, 3 erase disk bank, 4 copy software, 5 lock, 6 status, 7 format, 8 backup, 9 erase software | Master/Globals, 7 | | documented ([EIIIX reference manual](https://archive.org/details/eiiix-operations-manual)) |
+| S32 | `x.special` | 1 audition key, 2 recalibrate, 3 contrast, 4 headroom, 5 output format, 6 software version, 7 disable channels, 8 volume curve, 9 effects modes | Master/Globals, 8 | | documented ([EIIIX reference manual](https://archive.org/details/eiiix-operations-manual)) |
+| S33 | `x.midi` | 1 MIDI mix, 2 MIDI globals, 3 MIDI load bank, 4 volume pedal, 5 volume and pan, 6 multimode enable | Master/Globals, 9 | | documented ([EIIIX reference manual](https://archive.org/details/eiiix-operations-manual)) |
+| S34 | `x.import` | 0 Akai S1000/S1100 import, 1 Emax II import, over SCSI | Master/Globals, 0 | | documented ([EIIIX reference manual](https://archive.org/details/eiiix-operations-manual)) |
 
 All "documented" rows: [E-mu, Emulator III Diagnostics and Trims, 1988](https://archive.org/details/e-mu_Emulator_III_Diagnostics).
 
@@ -102,9 +113,18 @@ All "documented" rows: [E-mu, Emulator III Diagnostics and Trims, 1988](https://
 | M30 | `diag.disk.hd-read`, `diag.disk.hd-reassign`, `diag.disk.hd-write` | hold ENTER | `diag.disk.menu` | stops the test; leaving the read test this way turns error correction on | none | documented; inferred (where it returns) |
 | M31 | `diag.*` | Master | `play` | | none | documented |
 | M32 | `master.*` | Master | `play` | | none | documented |
-| M33 | `play` | Disk Utilities | `disk-utilities.menu` | | none | documented |
-| M34 | `disk-utilities.menu` | 4 | `disk-utilities.save-os` | | none | documented |
-| M35 | `disk-utilities.*` | Disk Utilities | `play` | | none | inferred |
+| M33 | `master.menu` | 7 | `master.disk-utilities` | | none | documented ([technical manual](https://archive.org/details/e-mu_Emulator_III_Service_Manual)) |
+| M34 | `master.disk-utilities` | 4 | `master.save-os` | | none | documented |
+| M35 | `master.menu` | 3 | `master.erase-all` | | none | documented ([technical manual](https://archive.org/details/e-mu_Emulator_III_Service_Manual)) |
+| M36 | `master.disk-utilities` | 1 | `master.mount-drives` | | none | documented ([technical manual](https://archive.org/details/e-mu_Emulator_III_Service_Manual)) |
+| M37 | `master.disk-utilities` | 8 | `master.backup` | | none | documented ([technical manual](https://archive.org/details/e-mu_Emulator_III_Service_Manual)) |
+| M38 | `master.special` | 7 | `master.midi-globals` | software 1.21 | none | documented ([technical manual](https://archive.org/details/e-mu_Emulator_III_Service_Manual)) |
+| M39 | `play` | Master/Globals | `x.globals` | EIIIX | none | documented ([EIIIX reference manual](https://archive.org/details/eiiix-operations-manual)) |
+| M40 | `x.globals` | 7 | `x.disk-utilities` | | none | documented ([EIIIX reference manual](https://archive.org/details/eiiix-operations-manual)) |
+| M41 | `x.globals` | 8 | `x.special` | | none | documented ([EIIIX reference manual](https://archive.org/details/eiiix-operations-manual)) |
+| M42 | `x.globals` | 9 | `x.midi` | | none | documented ([EIIIX reference manual](https://archive.org/details/eiiix-operations-manual)) |
+| M43 | `x.globals` | 0 | `x.import` | | none | documented ([EIIIX reference manual](https://archive.org/details/eiiix-operations-manual)) |
+| M44 | `x.*` | Master/Globals | `play` | | none | documented ([EIIIX reference manual](https://archive.org/details/eiiix-operations-manual)) |
 
 ## Tasks
 
@@ -112,7 +132,7 @@ All "documented" rows: [E-mu, Emulator III Diagnostics and Trims, 1988](https://
 |---|---|---|---|---|
 | T1 | Test the buttons, LEDs, LCD and keys | `diag.panel` | press each; watch the name and LED | documented |
 | T2 | Find a dead or bad channel | `diag.freq` | patch mono mix to the right sample input, input level 0, ENTER | documented |
-| T3 | Back up the OS and trims | `disk-utilities.save-os` | insert a floppy | documented |
+| T3 | Back up the OS and trims | `master.save-os` | to floppy | documented |
 | T4 | Silence a faulty channel | `diag.disable` or `master.disable` | choose the channel | documented |
 | T5 | Read the last SCSI error | `diag.disk.result` | | documented |
 
@@ -127,6 +147,7 @@ All rows: [diagnostics manual](https://archive.org/details/e-mu_Emulator_III_Dia
 | K3 | `diag.disk.floppy-write` | overwrites the floppy | documented |
 | K4 | `diag.ram` | leaves test data in sound RAM; reboot before playing, or sounds may distort | documented |
 | K5 | `diag.trims.auto`, `diag.trims.manual` | change the trims stored with the OS | documented |
+| K7 | `master.erase-all`, `x.disk-utilities` (format, erase software) | erase memory, a disk or its OS | documented ([technical manual](https://archive.org/details/e-mu_Emulator_III_Service_Manual); [EIIIX reference manual](https://archive.org/details/eiiix-operations-manual)) |
 | K6 | `off` during M30's tests | switching off while a continuous hard-disk test runs leaves error correction off | documented |
 
 All rows: [diagnostics manual](https://archive.org/details/e-mu_Emulator_III_Diagnostics).
@@ -143,4 +164,4 @@ its messages are not known.
 |---|---|
 | Q1 | The other modules' submodules |
 | Q2 | Where users find channel disable in Master, Special (its number) |
-| Q3 | Whether the EIIIX keeps the same hidden code |
+| Q3 | Whether the EIIIX keeps the same hidden code (one past the last Special entry would be 0 or 10 there) |

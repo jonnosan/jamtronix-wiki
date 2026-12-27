@@ -31,7 +31,7 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#boot-sequence">Boot sequence</a></li><ul><li><a href="#hidden-diagnostics">Hidden diagnostics</a></li></ul><li><a href="#firmware-update">Firmware update</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">Emax (Emax, HD, SE) pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/e-mu-systems/">E-mu Systems</a> › <a href="/emax/">Emax (Emax, HD, SE)</a> › Boot and firmware · last changed 28 Dec 2026 (9de2c83) · <a id="report" data-title="Emax (Emax, HD, SE) Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/emax/boot-and-firmware.md">GitHub</a> · <a href="/emax/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="E-mu Systems Emax (Emax, HD, SE): Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/emax/boot-and-firmware/ (last changed 28 Dec 2026, 9de2c83). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/emax/" >Overview</a><a href="/emax/midi-documented/" >Documented MIDI</a><a href="/emax/midi-undocumented/" >Undocumented MIDI</a><a href="/emax/hardware/" >Hardware</a><a href="/emax/boot-and-firmware/" class="on">Boot and firmware</a><a href="/emax/file-formats/" >File formats</a><a href="/emax/menu-map/" >Menu map</a><a href="/emax/sources/" >Sources</a><a href="/emax/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="emax-boot-and-firmware">Emax: boot and firmware</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#boot-sequence">Boot sequence</a></li><ul><li><a href="#hidden-diagnostics">Hidden diagnostics</a></li></ul><li><a href="#firmware-update">Firmware update</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">Emax (Emax, HD, SE) pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/e-mu-systems/">E-mu Systems</a> › <a href="/emax/">Emax (Emax, HD, SE)</a> › Boot and firmware · last changed 28 Dec 2026 (ac73ab4) · <a id="report" data-title="Emax (Emax, HD, SE) Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/emax/boot-and-firmware.md">GitHub</a> · <a href="/emax/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="E-mu Systems Emax (Emax, HD, SE): Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/emax/boot-and-firmware/ (last changed 28 Dec 2026, ac73ab4). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/emax/" >Overview</a><a href="/emax/midi-documented/" >Documented MIDI</a><a href="/emax/midi-undocumented/" >Undocumented MIDI</a><a href="/emax/hardware/" >Hardware</a><a href="/emax/boot-and-firmware/" class="on">Boot and firmware</a><a href="/emax/file-formats/" >File formats</a><a href="/emax/menu-map/" >Menu map</a><a href="/emax/sources/" >Sources</a><a href="/emax/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="emax-boot-and-firmware">Emax: boot and firmware</h1>
 <h2 id="firmware-images">Firmware images</h2>
 <div class="tw"><table>
 <thead>
@@ -62,6 +62,12 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/emusys/emax.cpp">MAME</a>)</td>
 </tr>
 <tr>
+<td><a class="rid" id="V8" href="#V8">V8</a></td>
+<td>HD boot ROM</td>
+<td>the SCSI retrofit fits the HD boot EPROM, part IP355, in a 28-pin socket at IC13 in place of the 24-pin boot EPROM, with an HD timing PAL (IP356) at IC49</td>
+<td><span class="t t-documented">documented</span> (<a href="https://archive.org/details/EMAX-SCSI-Retrofit-Instructions">SCSI retrofit instructions</a>)</td>
+</tr>
+<tr>
 <td><a class="rid" id="V4" href="#V4">V4</a></td>
 <td>Scanner</td>
 <td>mask ROM IM368 inside the R6500/11; not dumped</td>
@@ -76,14 +82,14 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <tr>
 <td><a class="rid" id="V6" href="#V6">V6</a></td>
 <td>OS versions</td>
-<td>the owner's manual is version 2.0 (1986); E-mu's test disk had to carry 2.3 or later; the SE upgrade (1988) came as disks for £199</td>
-<td><span class="t t-documented">documented</span> (<a href="https://www.vintagesynth.com/sites/default/files/2017-05/EmaxManual.pdf">owner's manual</a>; <a href="https://archive.org/details/E-mu-EMAX-Diagnostics">diagnostics manual</a>); <span class="t t-reported">reported</span> (<a href="https://www.muzines.co.uk/articles/e-mu-emax-se-hd/1103">Music Technology, Jun 1988</a>)</td>
+<td>the owner's manual is version 2.0 (1986); E-mu's SysEx document is for 3.0 (December 1986); E-mu's test disk had to carry 2.3 or later; then the SE software (1988), sold as disks for £199; the SCSI "Emax Plus" software disk (ZD856) needs an SE</td>
+<td><span class="t t-documented">documented</span> (<a href="https://www.vintagesynth.com/sites/default/files/2017-05/EmaxManual.pdf">owner's manual</a>; <a href="https://synth-diy.org/yg-archives2/raw/emax/files/32_EmaxMIDI.pdf">SysEx document</a>; <a href="https://archive.org/details/E-mu-EMAX-Diagnostics">diagnostics manual</a>; <a href="https://archive.org/details/EMAX-SCSI-Retrofit-Instructions">SCSI retrofit instructions</a>); <span class="t t-reported">reported</span> (price: <a href="https://www.muzines.co.uk/articles/e-mu-emax-se-hd/1103">Music Technology, Jun 1988</a>)</td>
 </tr>
 <tr>
 <td><a class="rid" id="V7" href="#V7">V7</a></td>
 <td>SE "BIOS" upgrade</td>
-<td>E-mu instructions for an Emax SE BIOS upgrade and an SE update manual (revision C) are on the Internet Archive; not read</td>
-<td><span class="t t-documented">documented</span>, by title only (<a href="https://archive.org/details/EmaxSEBiosUpgrade">Internet Archive: SE BIOS upgrade</a>; <a href="https://archive.org/details/emax-se-update-manual-rev-c">Internet Archive: SE update manual</a>)</td>
+<td>the item titled so on the Internet Archive is E-mu's SE Update Manual (part FI349, rev A, 1988); rev C has the same text. No chip changes: the update is a disk that converts the unit once, then SE software runs from every disk (<a href="#firmware-update">Firmware update</a>)</td>
+<td><span class="t t-documented">documented</span> (<a href="https://archive.org/details/EmaxSEBiosUpgrade">Emax SE update manual rev A</a>; <a href="https://archive.org/details/emax-se-update-manual-rev-c">Emax SE update manual</a>)</td>
 </tr>
 </tbody>
 </table></div>
@@ -107,6 +113,16 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <td><a class="rid" id="B2" href="#B2">B2</a></td>
 <td>then the display asks for a disk; with one inserted it loads the software and the bank</td>
 <td><span class="t t-documented">documented</span> (<a href="https://www.vintagesynth.com/sites/default/files/2017-05/EmaxManual.pdf">owner's manual</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="B3" href="#B3">B3</a></td>
+<td>SCSI units: "E-mu Systems Inc. / Diagnostics" for a few seconds while the unit checks itself, then "Just a Moment", Loading Software, Loading Bank; the SCSI software disk will not boot a non-SE unit, or one with no SCSI device attached</td>
+<td><span class="t t-documented">documented</span> (<a href="https://archive.org/details/EMAX-SCSI-Retrofit-Instructions">SCSI retrofit instructions</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="B4" href="#B4">B4</a></td>
+<td>an SE-formatted disk loads sounds into a non-SE Emax but will not boot it ("Different Software Rev.")</td>
+<td><span class="t t-documented">documented</span> (<a href="https://archive.org/details/emax-se-update-manual-rev-c">Emax SE update manual</a>)</td>
 </tr>
 </tbody>
 </table></div>
@@ -228,7 +244,7 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 </tr>
 </tbody>
 </table></div>
-<p>All rows: <a href="https://archive.org/details/E-mu-EMAX-Diagnostics">Emax Diagnostics and Trims</a> (E-mu, 1987). The owner's
+<p>All rows: <a href="https://archive.org/details/E-mu-EMAX-Diagnostics">Emax Diagnostics and Trims</a> (E-mu, 1987; the Internet Archive's Emax <a href="https://archive.org/details/E-mu_Emax_service_notes">service notes</a> are another copy of it). The SE software makes test mode harder to enter, to prevent accidental recalibration, without saying how (<a href="https://archive.org/details/emax-se-update-manual-rev-c">Emax SE update manual</a>); the route above is for the earlier software. The owner's
 manual 2.0 lists Special functions 1 to 7, the last being Software Revision; the diagnostics manual shows the Special
 prompt as 1 to 6. Either way 8 is not on the menu.</p>
 <h2 id="firmware-update">Firmware update</h2>
@@ -263,8 +279,23 @@ prompt as 1 to 6. Either way 8 is not on the menu.</p>
 </tr>
 <tr>
 <td><a class="rid" id="U5" href="#U5">U5</a></td>
-<td>SCSI can be retrofitted to second- and third-revision main boards</td>
-<td><span class="t t-reported">reported</span> (<a href="https://en.wikipedia.org/wiki/E-mu_Emax">Wikipedia</a>); E-mu's <a href="https://archive.org/details/EMAX-SCSI-Retrofit-Instructions">SCSI retrofit instructions</a> (not read)</td>
+<td><strong>SE update</strong>: with the write tab closed, boot the SE Update disk; it updates the unit by itself and shows "SE updated. Please Re-boot"; switch off, boot the disk again, then Master, Special 1 (Copy Software) onto every library disk. HD units copy from floppy to the hard disk and should keep two SE floppies. Afterwards check the footswitch polarity in Recalibrate, which the update may change</td>
+<td><span class="t t-documented">documented</span> (<a href="https://archive.org/details/emax-se-update-manual-rev-c">Emax SE update manual</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="U6" href="#U6">U6</a></td>
+<td>the update converts one unit, and its disks then carry the SE software; where the unit keeps the "updated" state is not said (the calibration EEPROM is the likely place)</td>
+<td><span class="t t-documented">documented</span> (<a href="https://archive.org/details/emax-se-update-manual-rev-c">Emax SE update manual</a>); <span class="t t-inferred">inferred</span> (where)</td>
+</tr>
+<tr>
+<td><a class="rid" id="U7" href="#U7">U7</a></td>
+<td><strong>SCSI retrofit</strong> ("Emax Plus", service centres only, SE units only): kits 2007 (keyboard), 2008 (keyboard HD), 2009 (rack), 2011 (rack HD). CPU boards: Rev 1 cannot be converted and is replaced; Rev 2 needs cuts and jumpers, a 28-pin socket at IC13 and the PC335 adapter board on the 50-pin connector; PC333 boards need few changes and have their own SCSI connector. Fit IP355 at IC13, IP356 at IC49 and an NCR 5380 at IC6; a DB-25 goes on a plate cut into the case or on a new rack bottom panel</td>
+<td><span class="t t-documented">documented</span> (<a href="https://archive.org/details/EMAX-SCSI-Retrofit-Instructions">SCSI retrofit instructions</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="U8" href="#U8">U8</a></td>
+<td>if a retrofitted unit will not start, E-mu's check is to put the old boot PROM back: if it boots, the new PROM or its socket work is at fault</td>
+<td><span class="t t-documented">documented</span> (<a href="https://archive.org/details/EMAX-SCSI-Retrofit-Instructions">SCSI retrofit instructions</a>)</td>
 </tr>
 </tbody>
 </table></div>
@@ -283,7 +314,7 @@ prompt as 1 to 6. Either way 8 is not on the menu.</p>
 </tr>
 <tr>
 <td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
-<td>What the SE BIOS upgrade changes</td>
+<td>How the SE software's harder test-mode entry works</td>
 </tr>
 <tr>
 <td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
@@ -291,7 +322,7 @@ prompt as 1 to 6. Either way 8 is not on the menu.</p>
 </tr>
 </tbody>
 </table></div><div data-pagefind-ignore><h2 id="pages">Emax (Emax, HD, SE) pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/emax/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/emax/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/emax/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/emax/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/emax/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/emax/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/emax/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/emax/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>28 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 28 Dec 2026 from a63b71c</footer>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 28 Dec 2026 from ac73ab4</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

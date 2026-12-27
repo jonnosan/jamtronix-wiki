@@ -13,12 +13,20 @@ Facts are paraphrased from these documents, not quoted.
 
 ## Firmware builds read
 
-None. No image was read or downloaded for this page. [MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/s900.cpp)
-names ROM sets 1.2a and 1.2c (two 16 KB chips each) and a crossfade table ROM, with their checksums there.
+Owners' EPROM dumps, from a public archive; their checksums match [MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/s900.cpp)'s set. The two chips hold alternate bytes
+(low chip even); the joined image is what the CPU sees.
+
+| ID | Build | Size | SHA-256 | Where from |
+|---|---|---|---|---|
+| R1 | 1.2a, low chip (IC12) | 16,384 bytes | `c140cac742c885b4ef3c31536caefa4edfa9127c9319bc4ece16012ebe60c92e` | an owner's dump, from a public archive |
+| R2 | 1.2a, high chip (IC11) | 16,384 bytes | `19f15e7a41374167629826bd59f6c6a0a4367f8ee3ff35c4054ed1e03f83f0a0` | as R1 |
+| R3 | 1.2a, joined | 32,768 bytes | `78a0619a46a67bef41b49b95de1e52100d67b88554dd24e4b413238a2b09bec2` | R1 and R2 interleaved |
+
+1.2c was not found in a public archive.
 
 ## Tools
 
-None run.
+radare2 (x86 16-bit) for listings; Ghidra 12.2's real-mode x86 for a first pass; a byte search for each string's address.
 
 ## Prior art
 

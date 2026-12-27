@@ -18,7 +18,7 @@ theory of operation and parts list) unless marked; addresses beyond what the man
 | IO8 | Pedal | in | jack | 0–10 V, or a 10 kΩ variable resistance | documented |
 | IO9 | Floppy | in, out | built in | 3.5-inch DS/DD | documented |
 | IO10 | Hard disk (HD models) | — | internal | 20 MB, shock-mounted | reported ([Music Technology, Jun 1988](https://www.muzines.co.uk/articles/e-mu-emax-se-hd/1103)) |
-| IO11 | SCSI (Emax Plus, or retrofitted) | in, out | not stated | SCSI | reported ([Wikipedia](https://en.wikipedia.org/wiki/E-mu_Emax); [MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emax.cpp)); E-mu's [retrofit instructions](https://archive.org/details/EMAX-SCSI-Retrofit-Instructions) exist |
+| IO11 | SCSI (Emax Plus, or retrofitted) | in, out | DB-25, on a plate in the keyboard's case or the rack's bottom panel | SCSI; E-mu recommended a Data Technology 20 MB floppy-type (removable) drive, and the Rodime RO-652 also works | documented ([SCSI retrofit instructions](https://archive.org/details/EMAX-SCSI-Retrofit-Instructions)) |
 | IO12 | Mains | in | IEC with fuse drawer | AC, 110 or 220 V by a switch; a switching supply inside | documented |
 
 All "documented" rows: [Emax service manual](https://archive.org/details/e-mu_systems_emax_service_manual_searchable).
@@ -93,6 +93,7 @@ None known. The SE software adds sound-making functions that run on the CPU: tra
 | K8 | Sample input | dbx 2155 gain, a switched-capacitor 7-pole elliptic anti-alias filter whose cutoff a timer sets, then a successive-approximation converter built from a 12-bit DAC and an LM311 | analogue, converter | documented |
 | K9 | Chorus | detunes the extra oscillators against each other; amount fixed | digital | reported ([Music Technology, Jan 1987](https://www.muzines.co.uk/articles/e-mu-emax-sampler/226)) |
 | K10 | Effects | none beyond the chorus | — | reported |
+| K11 | E-chip clock | trimmed for duty cycle at IC54 pin 12: find the two settings where a busy sequence starts to distort and set the midpoint; a bad clock gives missing or wrong notes, crackle and false sound-RAM test failures | digital | documented ([service notes](https://archive.org/details/E-mu_Emax_service_notes); [diagnostics manual](https://archive.org/details/E-mu-EMAX-Diagnostics)) |
 
 Rows tagged documented without a link: [Emax service manual](https://archive.org/details/e-mu_systems_emax_service_manual_searchable).
 
@@ -124,16 +125,17 @@ Rows tagged documented without a link: [Emax service manual](https://archive.org
 | H5 | 2 × 4464 DRAM | program RAM, 64 KB, refreshed by a CPU interrupt | from `0x008000` | documented |
 | H6 | 16 × 41256 DRAM | sound RAM, 512 KB | E-chip only | documented |
 | H7 | NS 9306 EEPROM | calibration: filter trims, controller ranges | — | documented |
-| H8 | 8254 | timers: interrupts that refresh DRAM and update two channels each, the sync input, the sample clock | MAME `0x2C0000` | documented; reported (address) |
-| H9 | WD1772 | floppy controller | MAME `0x822000`–`0x823C00` | documented; reported (address) |
-| H10 | 6850 | MIDI and RS-422 | MAME `0x818048` (`0x818028` on the SCSI version) | documented; reported (address) |
+| H8 | 8254 | timers: interrupts that refresh DRAM and update two channels each, the sync input, the sample clock | MAME `0x2C0000` | documented; reported (address: [MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emax.cpp)) |
+| H9 | WD1772 | floppy controller | MAME `0x822000`–`0x823C00` | documented; reported (address: [MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emax.cpp)) |
+| H10 | 6850 | MIDI and RS-422 | MAME `0x818048` (`0x818028` on the SCSI version) | documented; reported (address: [MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emax.cpp)) |
 | H11 | R6500/11 (6502 core, 3 KB ROM, 192 B RAM), mask ROM IM368 | scanner: keys, buttons, and sliders read by timing a capacitor | — | documented; reported (ROM part: [MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emax.cpp)) |
 | H12 | 6012 | 12-bit output DAC | — | documented |
 | H13 | SSM2047 × 8, SSM2300 | filter and VCA; control-voltage sample-and-holds | — | documented |
 | H14 | dbx 2155, LM311 | sample-input gain; converter comparator | — | documented |
-| H15 | NCR 5380 (SCSI version) | SCSI, with an 8 KB boot ROM, part IP424A | MAME `0x0F8000` | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emax.cpp)) |
+| H15 | NCR 5380 (SCSI version, at IC6) | SCSI, with an 8 KB boot ROM, part IP424A in MAME | MAME `0x0F8000` | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emax.cpp)) |
 | H16 | HD44780-type controller | LCD | MAME `0x890000` | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emax.cpp)) |
 | H17 | PAL16R4 (IP345C; IP379A on SCSI units) | chip selects; timing | — | documented (chip-select PAL); reported (parts: [MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emax.cpp)) |
+| H18 | IP355 boot EPROM (28-pin, IC13), IP356 HD timing PAL (IC49) | the SCSI retrofit's boot ROM and PAL | — | documented ([SCSI retrofit instructions](https://archive.org/details/EMAX-SCSI-Retrofit-Instructions)) |
 
 Rows tagged documented without a link: [Emax service manual](https://archive.org/details/e-mu_systems_emax_service_manual_searchable).
 

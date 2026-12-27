@@ -3,7 +3,7 @@
 For the Emax II operating system described in the 1989 operation manual. The Master module, with its Special
 submodule, is mapped page by page from the manual's [Master chapter](https://synth-diy.org/yg-archives2/raw/emax/files/18_Emax-II-manual/11_06-Master.pdf);
 the other modules are listed by their numbered functions from the [contents](https://synth-diy.org/yg-archives2/raw/emax/files/18_Emax-II-manual/18_00-Contents.pdf)
-but not mapped inside. The diagnostics entry is reported by others. Nothing was watched on a unit.
+but not mapped inside. The diagnostics are from E-mu's service document ([E-mu, Emax II Diagnostics and Trims, 1990](https://web.archive.org/web/2002/http://www.emulatorarchive.com/assets/PDF/Emax%20II%20Diagnostics.pdf)). Nothing was watched on a unit.
 
 ## Panel
 
@@ -61,8 +61,8 @@ stateDiagram-v2
 | S18 | `special.headroom` | headroom, 0–15 dB | Master, 9, 7 | | documented |
 | S19 | `special.install` | Install Disk | Master, 9, 8 | | documented |
 | S20 | `special.version` | the operating system version | Master, 9, data slider to the top | | documented |
-| S21 | `diag.code` | a request for a code | Master, 9, 9 | | reported ([Emax II FAQ](https://synth-diy.org/yg-archives2/raw/emax/files/5_EMAX-SDSLOADER-Program/7_emax.faq.htm)) |
-| S22 | `diag.menu` | the diagnostics: SCSI hard-disk, floppy, RAM and GRAM tests (pages not described) | Master, 9, 9, 3629 | | reported ([Sound On Sound, Jul 1998](https://www.soundonsound.com/reviews/emu-systems-emax-ii-retrozone); [Emax II FAQ](https://synth-diy.org/yg-archives2/raw/emax/files/5_EMAX-SDSLOADER-Program/7_emax.faq.htm)) |
+| S21 | `diag.code` | Emax2Diagnostics, asking for a code | Master, 9, 9 | | documented ([E-mu, Emax II Diagnostics and Trims, 1990](https://web.archive.org/web/2002/http://www.emulatorarchive.com/assets/PDF/Emax%20II%20Diagnostics.pdf)) |
+| S22 | `diag.menu` | Emax2Diagnostics and a test number: 1 bank RAM, 2 GRAM, 3 RS-422, 4 floppy write/verify, 5 floppy verify, 6 panel, 7 adjust features, 8 HD diagnostics (its own list of 8), 9 serial number | Master, 9, 9, 3629 | the test, by keypad or by slider and ENTER | documented ([E-mu, Emax II Diagnostics and Trims, 1990](https://web.archive.org/web/2002/http://www.emulatorarchive.com/assets/PDF/Emax%20II%20Diagnostics.pdf)) |
 | S23 | `sample.menu` | Sample: 1 VU and gain, 2 place sample, 3 rate, 4 length, 5 threshold, 6 arm, 7 force, 8 stop, 0 change sample | Sample | | documented |
 | S24 | `digital.menu` | Digital Processing: 0 change voice, 1 truncate, 2 loop, 3 release loop, 4 loop mode, 5 taper, 6 splice, 7 combine, 8 crossfade loop, 9 digital effects | Digital Processing | | documented |
 | S25 | `preset-man.menu` | Preset Management: 1 load, 2 save compressed, 3 create, 4 erase, 5 copy, 6 rename, 7 size, 8 save all 16-bit | Preset Management | | documented |
@@ -95,8 +95,8 @@ stateDiagram-v2
 | M18 | `special.menu` | 7 | `special.headroom` | | none | documented |
 | M19 | `special.menu` | 8 | `special.install` | | none | documented |
 | M20 | `special.menu` | data slider to the top | `special.version` | | none | documented |
-| M21 | `special.menu` | 9 | `diag.code` | not offered on the menu | none | reported ([Emax II FAQ](https://synth-diy.org/yg-archives2/raw/emax/files/5_EMAX-SDSLOADER-Program/7_emax.faq.htm)) |
-| M22 | `diag.code` | 3629 | `diag.menu` | | none | reported ([Sound On Sound, Jul 1998](https://www.soundonsound.com/reviews/emu-systems-emax-ii-retrozone)) |
+| M21 | `special.menu` | 9 | `diag.code` | not offered on the menu: one past the last item | none | documented |
+| M22 | `diag.code` | 3629 | `diag.menu` | | none | documented |
 | M23 | `master.*`, `special.*` | ENTER | `master.menu` | after a function | none | documented |
 | M24 | `master.*`, `special.*`, `diag.*` | Master | `play` | | none | documented; for `diag.*` inferred |
 | M25 | `play` | Sample | `sample.menu` | | none | documented |
@@ -133,7 +133,7 @@ stateDiagram-v2
 | K3 | `master.erase-hd` | erases a hard-disk bank | documented |
 | K4 | `special.copy-software` | clears memory before loading the OS | documented |
 | K5 | `special.install` | changes what the unit enables; use only E-mu's disks | documented; inferred |
-| K6 | `diag.menu` | undocumented functions; the FAQ warns to experiment at your own risk | reported ([Emax II FAQ](https://synth-diy.org/yg-archives2/raw/emax/files/5_EMAX-SDSLOADER-Program/7_emax.faq.htm)) |
+| K6 | `diag.menu` | test 4 destroys the floppy's data; HD test 4 destroys the hard disk's; HD test 3 may; test 7 rewrites the enabled options; leaving the HD read test with ENTER turns error correction back on | documented |
 | K7 | `special.midi-master` | with HD Load set, a program change to that preset makes the next one load a hard-disk bank, replacing memory | documented |
 | K8 | `master.backup` | Floppy Restore overwrites hard-disk banks | documented |
 
@@ -146,6 +146,5 @@ SysEx on [midi-undocumented.md](https://wiki.jamtronix.com/emax-ii/midi-undocume
 
 | ID | Question |
 |---|---|
-| Q1 | The pages of the diagnostics module and the order of its tests |
 | Q2 | How the sequencer's Manage and Setup functions are reached from the panel |
 | Q3 | Whether the Emax command `00`–`08` requests (machine status included) work on the Emax II |

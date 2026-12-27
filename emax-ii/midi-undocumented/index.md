@@ -23,6 +23,13 @@ was tried on a unit.
 | X3 | `F0 18 02 1E pp F7` | choose preset `pp` (0–99) | reported ([CTRLR panel](https://synth-diy.org/yg-archives2/raw/emax/files/8_CTRLR-Panel-EmaxII/1_emaxII.panel)) |
 | X4 | `F0 18 02 16 10 36 vv F7` | the panel's "clock source" control. In E-mu's Emax document `16` is **Erase Preset**, with the next byte the preset number (`10` = 16): on a unit that follows that document this message erases preset 16. Don't send it | reported ([CTRLR panel](https://synth-diy.org/yg-archives2/raw/emax/files/8_CTRLR-Panel-EmaxII/1_emaxII.panel)); documented for the Emax ([E-mu, 1986](https://synth-diy.org/yg-archives2/raw/emax/files/32_EmaxMIDI.pdf)); effect on the Emax II inferred |
 | X5 | arpeggiator tempo edits | crashed the panel author's Emax II, so the panel leaves them out; its velocity-to-pitch and velocity-to-Q controls did not work | reported ([panel author's note](https://synth-diy.org/yg-archives2/raw/emax/files/8_CTRLR-Panel-EmaxII/2_Note.txt)) |
+| X6 | `F0 18 02 1A 00 57 02 1F vv F7` | filter cutoff of both voices over the whole keyboard, from a hardware fader box: **works on an Emax II**, but the change is heard only from the next note, and a running sequence or arpeggio stops when it arrives | reported ([Emax users' group, Oct 2003](https://synth-diy.org/yg-archives2/group/emax/thread/1567/)) |
+
+### What the Emax II lacks
+
+| ID | Item | Tag |
+|---|---|---|
+| L1 | No command sends or receives all of a preset's parameters at once, so an editor has to request and send each parameter on its own | reported ([Emax users' group, Oct 2000](https://synth-diy.org/yg-archives2/group/emax/thread/165/), by the group's FAQ keeper) |
 
 ### E-mu's command set for the first Emax
 
@@ -58,6 +65,6 @@ then looked up in E-mu's Emax document. No firmware was read.
 |---|---|
 | Q1 | Whether the Emax II answers the Emax requests `00`–`08`; the machine-status reply (E1) would report its software version |
 | Q2 | Which Emax commands the Emax II changed or dropped, and what X4 really does on it |
-| Q3 | Whether E-mu's Emax II SysEx document survives |
+| Q3 | Whether E-mu's Emax II SysEx document survives: it is not among the Emax users' group files, the [Emulator Archive's Emax pages](https://web.archive.org/web/2001/http://www.emulatorarchive.com/Manuals/ManualsEmax/manualsemax.html) (which hold the first Emax's document) or the [E-mu legacy mirror](http://francisfisher.me.uk/emulegacy/) |
 | Q4 | Whether the RS-422 port still takes the fast 500 kbaud sample transfer; [EMXP](https://www.emxp.net/) moves Emax II samples over RS-422 and MIDI |
-| Q5 | The pages of the hidden diagnostics (Master, Special, 9, code 3629; SCSI disk, floppy, RAM and GRAM tests, reported) and whether any is reached over MIDI |
+| Q5 | Whether any of the hidden diagnostics ([boot-and-firmware.md](https://wiki.jamtronix.com/emax-ii/boot-and-firmware/index.md#hidden-modes)) can be reached over MIDI |

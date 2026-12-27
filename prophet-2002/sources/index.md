@@ -4,9 +4,13 @@
 
 | ID | Title | Version, date | Where from | Used for |
 |---|---|---|---|---|
-| D1 | Prophet 2000/2002 owner's manual, with the SysEx specification | 1985–86 | not obtained; [soundprogramming.net](https://soundprogramming.net/synthesizers/sequential-circuits/sequential-circuits-prophet-2000/) lists a copy whose link did not work on 28 Dec 2026 | — |
+| D1 | Sequential, Prophet 2000 and Prophet 2002 operation manual, CM2000C, by Stanley Jungleib; with the 877/878 expansion addendum CN2000-2 and the System Exclusive document for V3.0 firmware (27 Jan 1986) | April 1986; scanned 2004 | [synthxl.com](https://www.synthxl.com/wp-content/uploads/2020/01/Sequential-Prophet-2000-Operation-Manual.pdf) (scanned, read by OCR) | the whole MIDI and SysEx implementation, software levels 2.1 and 3.0, disk compatibility, the panel and disk functions |
+| D4 | Sequential, Prophet-2000 technical manual TM2000A, by Rick Davies (including the 877/878 memory expansion) | December 1985 | [synthxl.com](https://www.synthxl.com/wp-content/uploads/2020/01/Sequential-Prophet-2000-Technical-Manual.pdf) (scanned, read by OCR) | CPU and every chip's role, interrupts, decoding, voice circuits, factory diagnostic disk, updates, software 2.1 |
+| D5 | Sequential, Prophet 2000 manuel d'instructions CM2000B, French translation | October 1985 | [Audiofanzine](https://medias.audiofanzine.com/files/prophet-2000-2002-manuel-fr-480435.pdf) | the display-code list (`rO`), MIDI options of the earlier software |
 | D2 | "MIDI Sample Dump Standard", Chris Meyer (Sequential), Music Technology | December 1986 | [muzines.co.uk](https://www.muzines.co.uk/articles/the-new-standard/211) | the sample dump, its history and the Prophet 2000's part in it |
 | D3 | MIDI 1.0 specification, Sample Dump Standard | MMA | [MIDI Association](https://midi.org/midi-1-0-core-specifications) | the SDS messages |
+
+Facts are paraphrased from these documents, not quoted. No copy was found on [soundprogramming.net](https://soundprogramming.net/synthesizers/sequential-circuits/sequential-circuits-prophet-2000/) (its links did not work on 28 Dec 2026); [ManualsLib](https://www.manualslib.com/manual/999433/Sequential-Prophet-2000.html) has the operation manual as images only.
 
 ## Firmware builds read
 
@@ -16,6 +20,7 @@ None, and none is linked: Sequential did not issue the EPROM images as files.
 
 | ID | Tool | What it does |
 |---|---|---|
+| L5 | Tesseract OCR | reading the scanned manuals |
 | L1 | [p2000floppy](https://sourceforge.net/projects/p2000floppy/), Klaus Michael Indlekofer | disk images to SysEx, WAV and listings, and SysEx back to images; the source of the disk format here. A sister project, [kmi9000/p2000floppyio](https://github.com/kmi9000/p2000floppyio), reads and writes the floppies themselves; its GitHub page holds only the licence |
 | L2 | [wusel76/Prophet2012](https://github.com/wusel76/Prophet2012) | editor and librarian over MIDI (macOS build; AGPL): samples by SDS, sounds, maps and presets by Sequential SysEx; WAV and SoundFont import |
 | L3 | [computerdisco/prophet-2012-plus](https://github.com/computerdisco/prophet-2012-plus) | a fork of it for Apple silicon, adding disk-image import and export (`.hfe`, `.img`) and Studio 440 tools |

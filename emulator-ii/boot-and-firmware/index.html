@@ -31,7 +31,7 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#boot-sequence">Boot sequence</a></li><li><a href="#firmware-update">Firmware update</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">Emulator II pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/e-mu-systems/">E-mu Systems</a> › <a href="/emulator-ii/">Emulator II</a> › Boot and firmware · last changed 28 Dec 2026 (9de2c83) · <a id="report" data-title="Emulator II Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/emulator-ii/boot-and-firmware.md">GitHub</a> · <a href="/emulator-ii/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="E-mu Systems Emulator II: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/emulator-ii/boot-and-firmware/ (last changed 28 Dec 2026, 9de2c83). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/emulator-ii/" >Overview</a><a href="/emulator-ii/midi-documented/" >Documented MIDI</a><a href="/emulator-ii/midi-undocumented/" >Undocumented MIDI</a><a href="/emulator-ii/hardware/" >Hardware</a><a href="/emulator-ii/boot-and-firmware/" class="on">Boot and firmware</a><a href="/emulator-ii/file-formats/" >File formats</a><a href="/emulator-ii/menu-map/" >Menu map</a><a href="/emulator-ii/sources/" >Sources</a><a href="/emulator-ii/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="emulator-ii-boot-and-firmware">Emulator II: boot and firmware</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#boot-sequence">Boot sequence</a></li><ul><li><a href="#diagnostic-disks">Diagnostic disks</a></li><li><a href="#e-mus-debug-rom">E-mu's debug ROM</a></li></ul><li><a href="#firmware-update">Firmware update</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">Emulator II pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/e-mu-systems/">E-mu Systems</a> › <a href="/emulator-ii/">Emulator II</a> › Boot and firmware · last changed 28 Dec 2026 (ac73ab4) · <a id="report" data-title="Emulator II Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/emulator-ii/boot-and-firmware.md">GitHub</a> · <a href="/emulator-ii/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="E-mu Systems Emulator II: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/emulator-ii/boot-and-firmware/ (last changed 28 Dec 2026, ac73ab4). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/emulator-ii/" >Overview</a><a href="/emulator-ii/midi-documented/" >Documented MIDI</a><a href="/emulator-ii/midi-undocumented/" >Undocumented MIDI</a><a href="/emulator-ii/hardware/" >Hardware</a><a href="/emulator-ii/boot-and-firmware/" class="on">Boot and firmware</a><a href="/emulator-ii/file-formats/" >File formats</a><a href="/emulator-ii/menu-map/" >Menu map</a><a href="/emulator-ii/sources/" >Sources</a><a href="/emulator-ii/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="emulator-ii-boot-and-firmware">Emulator II: boot and firmware</h1>
 <h2 id="firmware-images">Firmware images</h2>
 <p>Two kinds: ROMs on the board that start the machine and run the panel, and the operating system on disk.</p>
 <div class="tw"><table>
@@ -52,9 +52,9 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 </tr>
 <tr>
 <td><a class="rid" id="V2" href="#V2">V2</a></td>
-<td><strong>Debug ROM</strong> for the same socket</td>
-<td>E-mu, 1986, part IP341, for the EII+; MAME lists it as the diagnostics choice in place of the boot ROM</td>
-<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu2.cpp">MAME</a>)</td>
+<td><strong>Debug EPROM</strong> for the same socket</td>
+<td>an optional E-mu service ROM, run with a terminal on the RS-232 port; MAME lists a 1986 version, part IP341, for the EII+</td>
+<td><span class="t t-documented">documented</span> (<a href="https://archive.org/details/e-mu_Emulator_II_Service_Manual">service manual</a>); <span class="t t-reported">reported</span> (version: <a href="https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu2.cpp">MAME</a>)</td>
 </tr>
 <tr>
 <td><a class="rid" id="V3" href="#V3">V3</a></td>
@@ -65,7 +65,7 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <tr>
 <td><a class="rid" id="V4" href="#V4">V4</a></td>
 <td>Operating system, on floppy or hard disk</td>
-<td>2.3, the last with a full E-mu manual (1985); 3.1 and 3.1 HD in late 1987. 3.1 needs a new scanner EPROM (3.0 in E-mu's notes, 3.1 in MAME's list), fitted by a service person</td>
+<td>2.3, the last with a full E-mu manual (1985); 3.1 and 3.1 HD in late 1987. 3.1 needs a new scanner EPROM (3.0 in E-mu's notes, 3.1 in <a href="https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu2.cpp">MAME's list</a>), fitted by a service person</td>
 <td><span class="t t-documented">documented</span> (<a href="https://web.archive.org/web/20030823192037/http://www.emulatorarchive.com:80/assets/PDF/EIIOS31.pdf">E-mu's OS 3.1 upgrade notes</a>: versions, scanner EPROM); <span class="t t-reported">reported</span> (<a href="https://www.manualslib.com/manual/630424/E-Mu-EiiPlus.html?page=13">EII+ owner's manual, restoration notes</a>)</td>
 </tr>
 <tr>
@@ -89,8 +89,8 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <tbody>
 <tr>
 <td><a class="rid" id="B1" href="#B1">B1</a></td>
-<td>the unit starts with no sounds and no operating system; a disk must be booted before it plays</td>
-<td><span class="t t-documented">documented</span> (<a href="https://www.manualslib.com/manual/630424/E-Mu-EiiPlus.html?page=127">owner's manual, MIDI set-up</a>)</td>
+<td>the unit starts with no sounds and no operating system: the ROMs hold only enough to scan the panel and read a disk, so a disk must be booted before it plays</td>
+<td><span class="t t-documented">documented</span> (<a href="https://www.manualslib.com/manual/630424/E-Mu-EiiPlus.html?page=127">owner's manual, MIDI set-up</a>; <a href="https://archive.org/details/e-mu_Emulator_II_Service_Manual">service manual</a>)</td>
 </tr>
 <tr>
 <td><a class="rid" id="B2" href="#B2">B2</a></td>
@@ -114,7 +114,216 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 </tr>
 </tbody>
 </table></div>
-<p>No key held at power-on is documented in the pages read.</p>
+<p>No key held at power-on is documented, in the owner's manual or the <a href="https://archive.org/details/e-mu_Emulator_II_Service_Manual">service manual</a>.</p>
+<h3 id="diagnostic-disks">Diagnostic disks</h3>
+<p>E-mu's service manual describes two test disks that boot in place of the operating system:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Disk</th>
+<th>What it does</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="T1" href="#T1">T1</a></td>
+<td>Scanner diagnostic disk</td>
+<td>boots fast and shows, in hex, the last key and its velocity (keys <code>00</code>–<code>3C</code>, velocity <code>0</code>–<code>F</code>), the pedal, both wheels and the four sliders (<code>00</code>–<code>7F</code>), and button presses and releases (<code>pp</code>/<code>rp</code> and a button number <code>00</code>–<code>1F</code>); each button toggles its LED, and one without an LED beeps the metronome output. Used to trim the wheels: left centred at <code>40</code>, right at about <code>7E</code></td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T2" href="#T2">T2</a></td>
+<td>Memory test disk</td>
+<td>tests all of the DRAM segment by segment and stops at the first fault, showing the address, the byte read and the byte expected</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T3" href="#T3">T3</a></td>
+<td>Wheel trim check</td>
+<td>in Real Time Control, alternate 1:1 and 1:0 while holding a key: a pitch change means the left wheel is out</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T4" href="#T4">T4</a></td>
+<td>Sample offset trim</td>
+<td>erase memory, press Sample twice to load the sample code, then adjust RT1 until the voltage at IC75 pin 1 moves less than 10 mV between Sample on and off</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Scanner button numbers on the test disk: keypad 0–9 are <code>00</code>–<code>09</code>; then Dynamic Allocation <code>0A</code>, Tune <code>0B</code>, Transpose <code>0C</code>,
+Filter <code>0D</code>, VCA/LFO <code>0E</code>, Voice Definition <code>0F</code>, Preset Definition <code>10</code>, Enter <code>11</code>, Real Time <code>12</code>, Disk <code>13</code>, Sample <code>14</code>,
+Special <code>15</code>, footswitch 1 <code>16</code>, footswitch 2 <code>17</code>, Setup <code>18</code>, Define <code>1A</code>, Edit <code>1B</code>, Record <code>1C</code>, Play <code>1D</code>, Select <code>1E</code>,
+Stop <code>1F</code> (<span class="t t-documented">documented</span>). All rows: <a href="https://archive.org/details/e-mu_Emulator_II_Service_Manual">service manual</a>.</p>
+<h3 id="e-mus-debug-rom">E-mu's debug ROM</h3>
+<p>A service EPROM that takes the main boot ROM's socket (<a href="https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu2.cpp">MAME</a> offers its 1986 version, IP341, as the "diag" BIOS).
+E-mu's <a href="https://archive.org/details/e-mu_Emulator_II_Service_Manual">service manual</a> documents it; its texts agree:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="D1" href="#D1">D1</a></td>
+<td><strong>Terminal</strong>: the rear RS-232 port (DB-25, pins 1–6 and 20 wired straight through), 9600 baud, 7 data bits, 1 stop bit, no parity, auto line feed. E-mu suggested a Radio Shack Model 100</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D2" href="#D2">D2</a></td>
+<td>numbers are hex; commands end with Return; <code>HE</code> explains a command</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D3" href="#D3">D3</a></td>
+<td><code>S M addr data</code> and <code>S reg data</code> set memory or a saved register (loaded into the Z80 by <code>CALL</code>); <code>D M</code>, <code>D P</code> display; <code>F</code> fill; <code>M</code> move; <code>CP</code> compare (same segment); <code>I port</code>, <code>O port byte</code>; <code>CALL addr</code>; <code>RE addr</code> runs a routine after an NMI or <code>RST 38</code></td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D4" href="#D4">D4</a></td>
+<td><code>P track addr count</code>, <code>G track addr count</code> put and get floppy tracks: each track holds <code>0xE00</code> bytes, tracks <code>0</code>–<code>0x9F</code>, addresses <code>0 0000</code>–<code>7 FFFF</code> (the monitor works out the segment); keep above <code>0x8000</code></td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D5" href="#D5">D5</a></td>
+<td><code>T D drive passes</code> disk test with counts of CRC errors, first-try CRC errors, wrong-track errors and transfer errors (255 passes take about 8 hours); <code>T B</code> index burst timing, <code>0x60</code>–<code>0x70</code> in spec; <code>T C</code> compatibility, with a special disk; <code>T M [segment]</code> memory</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D6" href="#D6">D6</a></td>
+<td>fatal disk errors: <code>C2</code> not ready or no sync, <code>C3</code> write protected, <code>C5</code> track number misread, <code>C6</code> CRC failed ten times, <code>C7</code> no drive</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D7" href="#D7">D7</a></td>
+<td><code>E D</code> formats and verifies a whole disk repeatedly; <code>E M</code> writes <code>AA</code> and <code>55</code> to one address forever; <code>E I</code>, <code>E O</code>, <code>E IO</code> exercise a port until reboot</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>It names itself the Emulator 2 main CPU debugging monitor, version 0.00 of 4 August 1984, and at start checks the
+static RAM, reporting the address and the data written and read on a failure, before offering help (strings).</p>
+<p><strong>Read from the image.</strong> The IP341 EPROM runs from reset <code>0x0000</code> — it sits in the main-boot socket, so on a unit
+fitted with it the monitor <em>is</em> the firmware. It drives the rear serial port as a plain terminal — transmit
+<code>OUT 0x04</code>, receive <code>IN 0x00</code>, status <code>IN 0x01</code>, software XON/XOFF, CR turned into CR+LF — the same main-board UART
+the stock boot initialises, <strong>not</strong> a MIDI channel. A command loop at <code>0x0309</code> walks a table downward from <code>0x037A</code>
+(<code>0xFF</code>-terminated), decoding each one- or two-letter token to a <code>hi&lt;&lt;8 | lo</code> handler; an unknown token prints <code>?</code>.
+All fourteen handlers resolve inside the ROM (below <code>0x2000</code>) and line up with the help text one for one:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Token</th>
+<th>Command</th>
+<th>Handler</th>
+<th>Body</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="X1" href="#X1">X1</a></td>
+<td><code>S</code></td>
+<td>Set</td>
+<td><code>0x0B55</code></td>
+<td>sub <code>M</code> sets memory (<code>0x0B84</code>), else sets a named Z80 register</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X2" href="#X2">X2</a></td>
+<td><code>D</code></td>
+<td>Display</td>
+<td><code>0x09FA</code></td>
+<td>sub <code>M</code> memory, <code>P</code> 256-byte page, else a CPU-register dump (<code>0x0A8D</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X3" href="#X3">X3</a></td>
+<td><code>F</code></td>
+<td>Fill</td>
+<td><code>0x0C36</code></td>
+<td>START..LAST = DATA</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X4" href="#X4">X4</a></td>
+<td><code>M</code></td>
+<td>Move</td>
+<td><code>0x0C30</code></td>
+<td>SRC DEST SIZE</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X5" href="#X5">X5</a></td>
+<td><code>CP</code></td>
+<td>Compare</td>
+<td><code>0x0BF2</code></td>
+<td>SIZE bytes at two addresses, print the differences</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X6" href="#X6">X6</a></td>
+<td><code>I</code> / <code>O</code></td>
+<td>Input / Output port</td>
+<td><code>0x09DA</code> / <code>0x09E9</code></td>
+<td><code>IN (C)</code> / <code>OUT (C)</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X7" href="#X7">X7</a></td>
+<td><code>CA</code> / <code>RE</code></td>
+<td>Call / Return</td>
+<td><code>0x0ADA</code> / <code>0x0ADD</code></td>
+<td>call a routine; resume after an NMI or <code>RST 38</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X8" href="#X8">X8</a></td>
+<td><code>P</code> / <code>G</code></td>
+<td>Put / Get disk track</td>
+<td><code>0x0C5E</code> / <code>0x0C62</code></td>
+<td>shared body <code>0x0C6B</code>; track <code>0</code>–<code>0x9F</code>, 19-bit address</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X9" href="#X9">X9</a></td>
+<td><code>T</code></td>
+<td>Test</td>
+<td><code>0x0CAB</code></td>
+<td>sub <code>M</code> memory / <code>D</code> disk / <code>B</code> burst / <code>C</code> compatibility (destructive)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X10" href="#X10">X10</a></td>
+<td><code>E</code></td>
+<td>Exercise</td>
+<td><code>0x104F</code></td>
+<td>sub <code>M</code> / <code>D</code> disk / <code>O</code> / <code>I</code> (destructive)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X11" href="#X11">X11</a></td>
+<td><code>HE</code></td>
+<td>Help</td>
+<td><code>0x037B</code></td>
+<td>lists the commands; <code>HElp CMD</code> for one</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Chip swap only, confirmed in the code.</strong> The stock main boot ROMs — 2.1 and the hard-disk 2.3 — hold a floppy
+loader and the same terminal-UART initialisation, and <strong>no</strong> monitor code and no dispatch table at all. A stock
+Emulator II therefore never enters IP341: reaching the monitor means swapping the EPROM in the boot socket (<span class="t t-code">code</span>).</p>
+<p><strong>A second, dormant monitor in the scanner ROM.</strong> The scanner ROM (both 2.1 and 3.1) carries its own IP341-style
+debug monitor off the normal boot path: a register-saving fault handler at <code>0x020C</code> and a Display-style line parser
+at <code>0x0103</code> that reads a command line from RAM buffer <code>0x8300</code> (<code>M</code> memory, <code>P</code> page, else a register dump). The
+boot code jumps over it at <code>0x008F</code>. How <code>0x8300</code> would be fed from outside is not pinned down, so whether this
+monitor can be reached on a running unit is unconfirmed (<span class="t t-code">code</span>; reachability <span class="t t-inferred">inferred</span>).</p>
 <h2 id="firmware-update">Firmware update</h2>
 <div class="tw"><table>
 <thead>
@@ -150,6 +359,11 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <td>E-mu's procedure for 3.1: boot the new disk, Special 14 (Copy Software) clears memory and writes the OS to each sound disk, to avoid an overlay load error from older disks; hard-disk units use Special 17</td>
 <td><span class="t t-documented">documented</span> (<a href="https://web.archive.org/web/20030823192037/http://www.emulatorarchive.com:80/assets/PDF/EIIOS31.pdf">E-mu's OS 3.1 upgrade notes</a>)</td>
 </tr>
+<tr>
+<td><a class="rid" id="U6" href="#U6">U6</a></td>
+<td>hardware changes that went with software: an E-mu change order lets a new MIDI software update run (resistor changes and pin 15 of the 2651 USART bent out of its socket), from board serial 26; others in the manual improve SMPTE input, reset after power failures, display reset timing and the RS-232 lines (1985)</td>
+<td><span class="t t-documented">documented</span> (<a href="https://archive.org/details/e-mu_Emulator_II_Service_Manual">service manual</a>, engineering change orders)</td>
+</tr>
 </tbody>
 </table></div>
 <h2 id="open-questions">Open questions</h2>
@@ -162,10 +376,6 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 </thead>
 <tbody>
 <tr>
-<td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
-<td>What the debug ROM tests, and whether it talks over a serial port</td>
-</tr>
-<tr>
 <td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
 <td>What each operating system version added between 2.3 and 3.1</td>
 </tr>
@@ -175,7 +385,7 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 </tr>
 </tbody>
 </table></div><div data-pagefind-ignore><h2 id="pages">Emulator II pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/emulator-ii/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/emulator-ii/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/emulator-ii/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/emulator-ii/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/emulator-ii/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/emulator-ii/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/emulator-ii/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/emulator-ii/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>28 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 28 Dec 2026 from a63b71c</footer>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 28 Dec 2026 from ac73ab4</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

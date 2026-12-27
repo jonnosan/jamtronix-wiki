@@ -12,11 +12,27 @@ No E-mu owner's manual, service manual or schematic of the Emulator I was read. 
 
 ## Firmware builds read
 
-None.
+The 1 KB 2708 Z80 boot ROM, as a set of EPROM images from a public EPROM-dump archive ("Emu Emulator Boot ROMs,
+various, includes the rare WILDCARD"). Each image is the single 1 KB boot ROM; the 2 KB files hold that 1 KB image
+stored twice. No image was redistributed; only facts and tables are published here. SHA-256 of each image:
+
+| ID | Build | Size | SHA-256 |
+|---|---|---|---|
+| B1 | serialled unit image a | 1 KB (stored in a 2 KB file, twice) | `f262a0ee618ddb81d2862b431bedab34b8e8b0dabb88dbc297ab52bf642e67e1` |
+| B2 | serialled unit image b | 1 KB (stored in a 2 KB file, twice) | `1650cac25632c45ef44e35b946e1dd5867775b25a61eb611c6b41ed0af8f8af9` |
+| B3 | serialled unit image c | 1 KB (stored in a 2 KB file, twice) | `292674fc4bc67d3aada11d70de05854c0bfe4594f49cbd2232c1551fbddc022c` |
+| B4 | serialled unit image d | 1 KB (stored in a 2 KB file, twice) | `093d7f8fdfceb252fb10d18292ea1a0b00dabca3508191acec7c8dde8df485de` |
+| B5 | serialled unit image e (2708) | 1 KB | `27f74e3793e0f3725907fe9b7cb00b12fa3f6326eb4fc3a2408e009973ad8809` |
+| B6 | WILDCARD master image | 1 KB | `1db68cbfce47c4db053c7dd029d9255c14fd5dcf596805bfed2176ad40b157bd` |
+
+The six images are byte-identical except for three per-unit bytes (the serial low and high bytes and the
+copy-protection gate's branch opcode). They are not in MAME.
 
 ## Tools
 
-None: desk research only.
+A Z80 disassembler, and a short descramble script that applies the address- and data-line permutation from
+[unknown-technologies/emulator](https://github.com/unknown-technologies/emulator) to put the board-order dump into
+CPU order.
 
 ## Prior art
 
@@ -30,3 +46,4 @@ None: desk research only.
 | A6 | [sequencer.de: Emulator 1](https://sequencer.de/syns/emu/Emulator1_EmulatorI.html) | overview; a MIDI and filter retrofit |
 | A7 | [MAME source tree, emusys](https://github.com/mamedev/mame/tree/master/src/mame/emusys) | drivers for the later E-mu samplers; none for the Emulator I |
 | A8 | [git-moss/ConvertWithMoss](https://github.com/git-moss/ConvertWithMoss) | reads and writes Emulator disk images; its [Emulator disk notes](https://github.com/git-moss/ConvertWithMoss/blob/main/documentation/design/EMULATOR1_FORMAT.md) give the track layout, bank, zones and pitch table |
+| A9 | [unknown-technologies/emulator](https://github.com/unknown-technologies/emulator) | an Emulator I emulator; its source documents the boot-ROM address- and data-line descramble and the per-unit serial key, and offers a WILDCARD master mode |

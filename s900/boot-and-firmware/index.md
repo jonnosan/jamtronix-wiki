@@ -2,8 +2,8 @@
 
 ## Firmware images
 
-The OS is in two EPROMs, and from ROM version 1.2 a newer OS can be booted from floppy. No image was read for this
-page; versions and chip details are others' reports.
+The OS is in two EPROMs, and from ROM version 1.2 a newer OS can be booted from floppy. ROM 1.2a was read (below,
+and [sources.md](https://wiki.jamtronix.com/s900/sources/index.md#firmware-builds-read)); other versions and chip details are others' reports.
 
 | ID | Version | Where it lives | What is reported of it | Tag |
 |---|---|---|---|---|
@@ -13,7 +13,7 @@ page; versions and chip details are others' reports.
 | V4 | disk OS 2.0, 2.1 | system floppy | pre-trigger recording, a one-shot mode for drum machines, crossfade looping, filter envelope, automatic start point, velocity release by note on, combining two samples into a velocity crossfade, crossfade curve, velocity time skew, keygroup copy. Akai's SysEx document is written for 2.0 | reported ([R-Massive](https://zine.r-massive.com/akai-s900-archive/)); documented (the SysEx document's version) |
 | V5 | disk OS 4.0 | system floppy | all of 2.x, plus compressed samples on disk; reported to give most S950 functions, timestretch included. Akai's last known boot disk; an image travelled with the Atari utility AkaiSeX | reported ([R-Massive](https://zine.r-massive.com/akai-s900-archive/), [Wikipedia](https://en.wikipedia.org/wiki/Akai_S900), [mpc-forums](https://www.mpc-forums.com/viewtopic.php?p=358772)) |
 
-No release dates are known for any version. Size and SHA-256 of the images are not given here because none was read.
+No release dates are known for any version. Size and SHA-256 of the 1.2a set read are in [sources.md](https://wiki.jamtronix.com/s900/sources/index.md#firmware-builds-read).
 
 ## Boot sequence
 
@@ -25,9 +25,33 @@ No release dates are known for any version. Size and SHA-256 of the images are n
 | B4 | some owners found the 4.0 disk had to be loaded by hand rather than at power-on | reported ([mpc-forums](https://www.mpc-forums.com/viewtopic.php?p=358772)) |
 | B5 | without a disk the unit starts on MIDI channel 1, mode 1 | documented |
 | B6 | a fault: all eight function lights flash; a function button returns to normal | documented |
-| B7 | after a machine fault the stock OS can enter a service engineer's memory monitor | reported ([SuperOS303](https://superos303.com/doc/s900)) |
+| B7 | after a machine fault the stock OS can enter a service engineer's memory monitor | reported ([SuperOS303](https://superos303.com/doc/s900)); code (1.2a: trap vectors to a monitor, [below](#debug-monitor-on-cpu-traps)) |
 
-No key held at power-on is documented or reported.
+## Reset: a serial program loader
+
+The first code to run at reset (ROM `0x7F80`, reached from `FFFF:0000`) is a small loader that the manuals do not
+mention.
+
+| ID | Step | Tag |
+|---|---|---|
+| L1 | sets up the 8255 and reads its port B (`0x62`), the key-matrix columns | code; the port's wiring reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/s900.cpp)) |
+| L2 | port B all ones (no key down): copies the 32 KB ROM to RAM at `0000:0000` and runs it there | code |
+| L3 | anything else: sets up the RS-232 port's 8251 (8 data bits, no parity, 1 stop, ×16 clock), reads a 2-byte length (low byte first), then that many bytes into RAM from `0000:0000`, and jumps to `0000:0000` | code |
+| L4 | the 8251's clock is timer count 52, which gives 9,615 baud (9600) on the 8 MHz timer clock MAME gives | code (the count); inferred (the clock) |
+| L5 | to enter it: hold a panel key while switching on (any key pulls a column low in MAME's model of the matrix) | inferred |
+
+So a program of up to 64 KB can be sent over RS-232 at power-on and run in place of the ROM, with no disk and no
+SysEx. Nothing checks what arrives. Untried.
+
+## Debug monitor on CPU traps
+
+| ID | Item | Tag |
+|---|---|---|
+| D1 | the image's first bytes double as the interrupt table: single-step, breakpoint, overflow and bound traps (vectors 1, 3, 4, 5) go to one routine at `0x0AED`; NMI (vector 2), the MIDI and serial receive, goes to `0x0E2D` | code |
+| D2 | the routine saves every register to `0000:0100`–`0x0113` and waits for keys: one (internal code `0x0A`) runs a RAM test (`AAAA` then `5555`, reporting the bad bit), one (`0x0D`) returns to the interrupted program, one (`0x10`) calls a routine not identified | code |
+| D3 | nothing in the program raises those traps on purpose: the monitor appears after a CPU fault or a breakpoint, which fits the reported service engineer's monitor (B7) | code (vectors); inferred |
+
+No other key held at power-on is documented or reported.
 
 ## Firmware update
 
@@ -44,5 +68,5 @@ No key held at power-on is documented or reported.
 |---|---|
 | Q1 | What changed between 1.0, 1.1, 1.2a, 1.2b and 1.2c, and when each was issued |
 | Q2 | How the ROM decides to boot from disk: which file or block it looks for |
-| Q3 | Whether a key held at power-on skips the disk boot or starts a test |
+| Q3 | Which keys reach port B at reset, and the loader's real baud rate |
 | Q4 | Whether disk OS 2.0 existed beside 2.1, or 2.1 is the only 2.x disk in circulation |

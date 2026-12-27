@@ -7,17 +7,17 @@ an ARM), moved its sound from discrete DMA
 channels and DACs to custom voice chips, and moved its operating system from EPROM to disk, back to ROM, and finally
 to flash. This page sets the models side by side, with a table for the MPCs, which share some of the same parts.
 
-Each row comes from the model's own folder; follow the links for the evidence. **Nothing here was tried on a unit,
-and no firmware was read for this page**: the folders are written from Akai's documents, reviews, MAME's drivers and
+Each row comes from the model's own folder; follow the links for the evidence. **Nothing here was tried on a unit.** The S612, X7000/S700, S900 and S950 folders are now written from off-line
+firmware reads (their ROMs disassembled); the rest are written from Akai's documents, reviews, MAME's drivers and
 other people's tools. Tags: **documented** (Akai's own documents), **reported** (a review, MAME, a tool or a post),
 **inferred**. See the [top-level README](https://wiki.jamtronix.com/about/index.md#provenance).
 
 | ID | Folder | Models | Year | Study level |
 |---|---|---|---|---|
-| A1 | [s612](https://wiki.jamtronix.com/s612/index.md) | S612, with the MD280 drive | 1985 | documents only |
-| A2 | [x7000](https://wiki.jamtronix.com/x7000/index.md) | X7000 (keyboard), S700 (rack) | 1986 | documents only |
-| A3 | [s900](https://wiki.jamtronix.com/s900/index.md) | S900 | 1986 | documents only |
-| A4 | [s950](https://wiki.jamtronix.com/s950/index.md) | S950 | 1988 | documents only |
+| A1 | [s612](https://wiki.jamtronix.com/s612/index.md) | S612, with the MD280 drive | 1985 | firmware read |
+| A2 | [x7000](https://wiki.jamtronix.com/x7000/index.md) | X7000 (keyboard), S700 (rack) | 1986 | firmware read |
+| A3 | [s900](https://wiki.jamtronix.com/s900/index.md) | S900 | 1986 | firmware read |
+| A4 | [s950](https://wiki.jamtronix.com/s950/index.md) | S950 | 1988 | firmware read |
 | A5 | [s1000](https://wiki.jamtronix.com/s1000/index.md) | S1000, S1000HD, S1000KB, S1000PB, S1100 | 1988 (S1100 1990) | documents only |
 | A6 | [s01](https://wiki.jamtronix.com/s01/index.md) | S01 | 1992 | documents only |
 | A7 | [s3000](https://wiki.jamtronix.com/s3000/index.md) | S2800, S3000, S3200 (built on the XL hardware, by [MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/s3000.cpp)), CD3000, CD3000i | 1993 | documents only |
@@ -56,10 +56,10 @@ flowchart LR
 
 | ID | Model | Where the OS lives | Storage | Disk format | SysEx and MIDI surface | SCSI | Tag |
 |---|---|---|---|---|---|---|---|
-| O1 | [S612](https://wiki.jamtronix.com/s612/boot-and-firmware/index.md) | one 8 KB EPROM; updates were chip swaps (1.0, 1.1) | 2.8" Quick Disk in the MD280 (one sample a side); a Commodore cassette on early units | its own Quick Disk format, unlike the S700's | notes, bend, wheel, sustain, four MIDI modes; SysEx listed as received but not described | no | documented; reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/x7000.cpp), [HxC forum](https://hxc2001.com/floppy/forum/viewtopic.php?p=21288)) |
-| O2 | [X7000, S700](https://wiki.jamtronix.com/x7000/boot-and-firmware/index.md) | one 16 KB EPROM (X7000 1.2, 1.6; S700 1.6, 2.1) | built-in 2.8" Quick Disk, 128 KB over both sides | its own; reads S612 disks, not the other way | nine MIDI modes; SysEx received but not described; Akai says its sample dump is the S900's | no | documented; reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/x7000.cpp)) |
-| O3 | [S900](https://wiki.jamtronix.com/s900/boot-and-firmware/index.md) | two 16 KB EPROMs (ROM 1.2a, 1.2c); ROM 1.2 boots a newer OS from floppy (disk OS 2.x, 4.0) | 3.5" DD floppy, 800 KB; hard disk through an interface option | Akai's own: 1 KB blocks, 64-entry directory, a block map; not a PC format | `F0 47 cc ff 40 …`: programs, samples, settings, catalogue; a pre-standard sample dump; **peek, poke and call** messages reported | no; a hard-disk interface | documented (Akai's SysEx document); reported ([akaiutil](https://sourceforge.net/projects/akaiutil/), [SuperOS303](https://superos303.com/doc/s900)) |
-| O4 | [S950](https://wiki.jamtronix.com/s950/boot-and-firmware/index.md) | two 32 KB EPROMs (1.0a, 1.2a, 1.2b) | 3.5" floppy, DD 800 KB or HD 1.6 MB; hard disk or CD-ROM through the IB-105 or IB-109 | the S900's, plus an HD layout; reads S1000 disks with the extra bits dropped | through Akai's S900 document; the same model byte by inference | the IB-109 board (ROM 1.2b) | documented; reported ([akaiutil](https://sourceforge.net/projects/akaiutil/), [polynominal.com](https://polynominal.com/akai-s950)); inferred (model byte) |
+| O1 | [S612](https://wiki.jamtronix.com/s612/boot-and-firmware/index.md) | one 8 KB EPROM; updates were chip swaps (1.0, 1.1) | 2.8" Quick Disk in the MD280 (one sample a side); a Commodore cassette on early units | its own Quick Disk format, unlike the S700's | notes, bend, wheel, sustain, four MIDI modes; the Akai `@ A B D E` command set read from the image (pre-SDS; `@` overwrites sample RAM) | no | documented; reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/x7000.cpp), [HxC forum](https://hxc2001.com/floppy/forum/viewtopic.php?p=21288)) |
+| O2 | [X7000, S700](https://wiki.jamtronix.com/x7000/boot-and-firmware/index.md) | one 16 KB EPROM (X7000 1.2, 1.6; S700 1.6, 2.1) | built-in 2.8" Quick Disk, 128 KB over both sides | its own; reads S612 disks, not the other way | nine MIDI modes; the Akai `F0 47` command set (ops 01–0A) and full Sample Dump Standard read from the code; Akai says its sample dump is the S900's | no | documented; reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/x7000.cpp)) |
+| O3 | [S900](https://wiki.jamtronix.com/s900/boot-and-firmware/index.md) | two 16 KB EPROMs (ROM 1.2a, 1.2c); ROM 1.2 boots a newer OS from floppy (disk OS 2.x, 4.0) | 3.5" DD floppy, 800 KB; hard disk through an interface option | Akai's own: 1 KB blocks, 64-entry directory, a block map; not a PC format | `F0 47 cc ff 40 …`: programs, samples, settings, catalogue; a pre-standard sample dump; **peek, poke and call** memory messages, read from the code | no; a hard-disk interface | documented (Akai's SysEx document); reported ([akaiutil](https://sourceforge.net/projects/akaiutil/), [SuperOS303](https://superos303.com/doc/s900)) |
+| O4 | [S950](https://wiki.jamtronix.com/s950/boot-and-firmware/index.md) | two 32 KB EPROMs (1.0a, 1.2a, 1.2b) | 3.5" floppy, DD 800 KB or HD 1.6 MB; hard disk or CD-ROM through the IB-105 or IB-109 | the S900's, plus an HD layout; reads S1000 disks with the extra bits dropped | the S900's messages, confirmed in the S950's own code, plus a poke/execute/peek memory interface read from the code (ops 0C/0D/0E), reachable over MIDI and the shared ACIA's RS-232 | the IB-109 board (ROM 1.2b) | documented; code (memory interface); reported ([akaiutil](https://sourceforge.net/projects/akaiutil/), [polynominal.com](https://polynominal.com/akai-s950)); inferred (model byte) |
 | O5 | [S1000, S1100](https://wiki.jamtronix.com/s1000/boot-and-firmware/index.md) | two EPROMs (OS 2.00 to 4.40; S1100 to 4.30); a newer OS can load from floppy or hard disk | 3.5" DD or HD floppy; SCSI disks, magneto-optical, CD-ROM; DAT backups through the IB104 | Akai's own: 1 KB blocks, a 64-entry directory, an allocation table at `0x600`; partitions and volumes on hard disks | `F0 47 cc ff 48 …` (the exclusive channel after the maker byte): programs, keygroups, samples, deletes; the same messages **over SCSI** reported | IB103 card on the S1000; built into the S1100 | documented (Akai's notes, a transcription of Akai's SysEx document); reported ([yuyoi/Akai-S2000-Rosetta-OS](https://github.com/yuyoi/Akai-S2000-Rosetta-OS/blob/main/docs/FINDINGS.md), [HardwareSecurityModule/recycle-scsi-wifi-piscsi-akai](https://github.com/HardwareSecurityModule/recycle-scsi-wifi-piscsi-akai)) |
 | O6 | [S01](https://wiki.jamtronix.com/s01/boot-and-firmware/index.md) | not known; probably two EPROMs | 3.5" DD or HD floppy; numbered files, no names | its own; reads S1000 samples, and S900 floppies by one review and not by another | Sample Dump Standard, or its own SysEx (model `57`), never published | no | documented (chart, bulk dump); reported ([Music Technology](https://www.muzines.co.uk/articles/akai-s01-sampler/2362), [Recording Musician](https://www.muzines.co.uk/articles/steal-of-the-century/3001)); inferred (EPROMs) |
 | O7 | [S3000 family](https://wiki.jamtronix.com/s3000/boot-and-firmware/index.md) | two 128 KB EPROMs (1.50, 2.0; CD3000i 1.60, 2.00) | 3.5" DD or HD floppy; SCSI disks, magneto-optical, CD-ROM; DAT through the IB-302D | the S1000 layout with a 512-entry directory and S3000 file types | model `48` again, with **byte-offset reads and writes of every header** and flags that hold back the screen update | an IB-301S card on the S2800 and S3000; standard on the S3200 and CD3000 | documented (Akai's SysEx document, through a transcription); reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/s3000.cpp), [akaitools](https://lsnl.jp/~ohsaki/software/akaitools/S3000-format.html)) |
@@ -71,7 +71,7 @@ flowchart LR
 
 | ID | Model | What | Tag |
 |---|---|---|---|
-| T1 | [S900](https://wiki.jamtronix.com/s900/boot-and-firmware/index.md) | a service engineer's memory monitor after a machine fault; peek, poke and call over SysEx | reported ([SuperOS303](https://superos303.com/doc/s900)) |
+| T1 | [S900](https://wiki.jamtronix.com/s900/boot-and-firmware/index.md) | a service engineer's memory monitor after a machine fault (reported); peek, poke and call over SysEx (read from the code) | code; reported ([SuperOS303](https://superos303.com/doc/s900)) |
 | T2 | [S1100](https://wiki.jamtronix.com/s1000/boot-and-firmware/index.md) | after power-on, MARK/# with NAME, then +/<: CPU and wave memory tests, ADC trims; untried on an S1000 | documented (S1100 service manual) |
 | T3 | [S3000](https://wiki.jamtronix.com/s3000/boot-and-firmware/index.md) | the same keys run a wave memory test | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/s3000.cpp)) |
 | T4 | [S2000](https://wiki.jamtronix.com/s3000xl/boot-and-firmware/index.md) | PAGE UP held at power-on runs a wave memory test | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/s3000.cpp)) |
@@ -117,8 +117,8 @@ The MPCs are sequencers with a sampler built in, and the later ones share the S3
 |---|---|
 | Q1 | The CPU and voice chips of the S01 and the S5000/S6000 |
 | Q2 | Whether the S1000 has the S1100's hardware test, and whether the S3000XL has the S2000's SCSI front panel |
-| Q3 | Whether the S950 answers the S900's peek, poke and call messages |
-| Q4 | Whether the S612's and S700's SysEx exists beyond the charts' "received" |
+| Q3 | Whether a real S950 answers the poke, execute and peek messages found in its code (untried on a unit) |
+| Q4 | How the S612's `@ A B D E` set and the X7000/S700 `F0 47` set, both read from the code, behave on a real unit (untried) |
 
 ## Sources
 

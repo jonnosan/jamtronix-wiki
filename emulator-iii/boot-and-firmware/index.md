@@ -4,10 +4,10 @@
 
 | ID | Item | What is known | Tag |
 |---|---|---|---|
-| V1 | Boot PROMs | two 27128s, E-mu parts IP380A and IP381A (high and low bytes), 32 KB in all | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu3.cpp); [polynominal.com](https://www.polynominal.com/emu-emulator-iii/)) |
+| V1 | Boot PROMs | two 27128s at IC3 and IC4, 16 K × 16: the bootstrap, lookup tables and National's dbmon monitor; E-mu parts IP380A and IP381A (high and low bytes) | documented ([technical manual](https://archive.org/details/e-mu_Emulator_III_Service_Manual)); reported (part numbers: [MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu3.cpp)) |
 | V2 | Scanner | mask ROM IM368 inside the R6500/11; not dumped | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu3.cpp)) |
 | V3 | Operating system | on the hard disk, or a floppy; on an EMU3 disk it is a system file ([file-formats.md](https://wiki.jamtronix.com/emulator-iii/file-formats/index.md#formats)) | reported ([Music Technology, Aug 1988](https://www.muzines.co.uk/articles/e-mu-systems-emulator-iii-version-1-21/349); [emu3fs](https://github.com/dagargo/emu3fs)) |
-| V4 | EIII versions | 1.21, mid-1988; newer software already existed when that review went to print | reported ([Music Technology, Aug 1988](https://www.muzines.co.uk/articles/e-mu-systems-emulator-iii-version-1-21/349)) |
+| V4 | EIII versions | 1.01 (the first, with a hard-disk filesystem bug); 1.13 of 17 March 1988; 1.21 of 15 June 1988; 2.4, the first with SCSI bus arbitration (needed when a computer shares the bus) | documented ([technical manual](https://archive.org/details/e-mu_Emulator_III_Service_Manual), software update notes; 2.4: [EIIIX reference manual](https://archive.org/details/eiiix-operations-manual)) |
 | V5 | EIIIX versions | 2.03 (interim, first with Akai import) and 2.1 (free upgrade, by October 1994) | reported ([Sound On Sound, Oct 1994](https://www.soundonsound.com/node/4926530)) |
 
 MAME's source gives the boot PROMs' CRC and SHA-1 for checking a copy; no image is linked here.
@@ -19,12 +19,39 @@ MAME's source gives the boot PROMs' CRC and SHA-1 for checking a copy; no image 
 | B1 | the boot PROMs start the NS32016; the OS loads into 128 KB of DRAM and brings in further modules from disk as needed | reported ([polynominal.com](https://www.polynominal.com/emu-emulator-iii/)) |
 | B2 | running from the hard disk, module changes are almost instant | reported ([Music Technology, Aug 1988](https://www.muzines.co.uk/articles/e-mu-systems-emulator-iii-version-1-21/349)) |
 | B3 | the analogue trims are read from the hard disk with the OS | documented ([diagnostics manual](https://archive.org/details/e-mu_Emulator_III_Diagnostics)) |
+| B4 | if the hard disk will not boot, the OS can be booted from floppy and copied back to the hard disk; reformatting is the last resort | documented ([technical manual](https://archive.org/details/e-mu_Emulator_III_Service_Manual), troubleshooting; [EIIIX reference manual](https://archive.org/details/eiiix-operations-manual), troubleshooting) |
+
+### A monitor in the boot ROM
+
+E-mu documents it ([technical manual](https://archive.org/details/e-mu_Emulator_III_Service_Manual), "The Debug/Extender Board"): the boot PROMs hold **dbmon**, National Semiconductor's monitor for
+Series 32000 boards. It is reached with E-mu's Debug/Extender board, a card-cage extender with two buttons:
+
+| ID | Item | Tag |
+|---|---|---|
+| E1 | **NMI** stops whatever runs and enters dbmon, which shows `NMI` and a `*` prompt; RESET restarts the unit | documented |
+| E2 | the board's serial parts (6850 ACIA, 1489, clock) are not fitted by E-mu: a service centre stuffs them; a 16-pin socket cable to a DB-25 goes to the terminal | documented |
+| E3 | terminal: 9600 baud, full duplex, hardware handshake; the text says even parity, its Radio Shack Model 100 settings say none | documented |
+| E4 | E-mu's examples: `T2 addr count` memory test, `F start stop byte` fill, `CMB addr=byte` and `CMW addr=word` change memory (`CMW DB0000=FFFF` lights every LED), `D addr count` display | documented |
+| E5 | dbmon's own reference, bound into the manual: print and change registers and memory (`p…`, `c…`), MMU registers, `x` set configuration, move, fill, dump and load (with checksums), a binary image loader, single step and go, checksum, RAM probe and memory tests; numbers in hex | documented |
+| E6 | the [hardware.md](https://wiki.jamtronix.com/emulator-iii/hardware/index.md#memory-map) memory map is E-mu's table for use from this monitor | documented |
+
+From the boot ROM 2.0 image (strings, except the reset row):
+
+| ID | Item | Tag |
+|---|---|---|
+| X1 | reset: sets the module and static-base registers, waits, sets the configuration, puts the stack at `0x1A000`, loads the interrupt base, then boots | code |
+| X2 | the banner "EMULATOR", 1988, firmware v2.00; boots from floppy or SCSI, with floppy error texts | strings |
+| X3 | "EMX Monitor", with one-letter commands (`b q v m t a f d l p c r w x i s g`), NS32000 register and trap names, and a RAM test that reports address, XOR, test and memory values on a failure | strings |
+| X4 | [MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu3.cpp) maps the debug board's 6850 at `0xEF0001`–`0xEF0007`; the monitor talks over it | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu3.cpp)); documented (the board: [technical manual](https://archive.org/details/e-mu_Emulator_III_Service_Manual)) |
+
+The "EMX Monitor" name and the one-letter commands are dbmon's (inferred, from the match). The
+[Emax II](https://wiki.jamtronix.com/emax-ii/boot-and-firmware/index.md)'s boot ROM has the same monitor under another name.
 
 No key held at power-on is documented. The hidden mode is reached from the running OS:
 
 | ID | Do | Result | Tag |
 |---|---|---|---|
-| D1 | Master, then Special (8), then **8**, which the menu does not list (from software 1.21) | asks for a code | documented ([diagnostics manual](https://archive.org/details/e-mu_Emulator_III_Diagnostics)) |
+| D1 | Master, then Special (8), then **8**, which the menu does not list (from software 1.21): E-mu's rule is one past the last listed choice | asks for a code, "Enter Magic Code" | documented ([diagnostics manual](https://archive.org/details/e-mu_Emulator_III_Diagnostics); [memory upgrade manual](https://archive.org/details/eiii-memory-upgrade); [technical manual](https://archive.org/details/e-mu_Emulator_III_Service_Manual)) |
 | D2 | enter **1-3-5-8** | the Diagnostics submodule: nine pages, chosen with the data slider or keypad | documented ([diagnostics manual](https://archive.org/details/e-mu_Emulator_III_Diagnostics)) |
 | D3 | 1 Panel/Keyboard Test | all LCD pixels on; each button shows its name and toggles its LED; keys show note on, off and velocity | documented |
 | D4 | 2 Sound RAM Test | finds the RAM size, then tests address and data lines and combs the whole RAM; reboot afterwards, as memory is left with test data | documented |
@@ -46,12 +73,14 @@ D3 to D11: documented ([diagnostics manual](https://archive.org/details/e-mu_Emu
 | U2 | Disk Utilities 4 saves the OS, with the trims, from the hard disk to a floppy: E-mu advises a copy as backup against a disk failure | documented ([diagnostics manual](https://archive.org/details/e-mu_Emulator_III_Diagnostics)) |
 | U3 | loading the OS from floppy onto a disk that already has an OS keeps the disk's trims; onto a disk without one it brings the floppy's trims. So to restore trims, erase the OS on the disk first | documented ([diagnostics manual](https://archive.org/details/e-mu_Emulator_III_Diagnostics)) |
 | U4 | switching off during a continuous hard-disk test leaves the drive's error correction off | documented ([diagnostics manual](https://archive.org/details/e-mu_Emulator_III_Diagnostics)) |
-| U5 | the boot PROMs are changed as chips | inferred |
+| U5 | the boot PROMs are changed as chips; E-mu's change-order checklist names the boot PROMs (IC3, IC4), the CS PAL (IC27) and the serial PAL (IC32) to check, and change order 1131 fixes a MIDI crash (a chip select not qualified by read/write) | documented ([technical manual](https://archive.org/details/e-mu_Emulator_III_Service_Manual)) |
+| U6 | E-mu's steps for 1.21: do not Erase Software; Copy Software from floppy to hard disk, reboot, then copy the software and system back to a floppy, which then holds the unit's trims and becomes its master system disk | documented ([technical manual](https://archive.org/details/e-mu_Emulator_III_Service_Manual)) |
+| U7 | units made in December 1987 or January 1988 may not take 1.21 ("Drive Not Formatted" or "SCSI Hardware Error" after reboot): reformat, go back to 1.13 and have the hardware updated; on 8 MB units avoid Interactive Backup/Restore with 1.21 | documented ([technical manual](https://archive.org/details/e-mu_Emulator_III_Service_Manual)) |
+| U8 | EIIIX: Master/Globals 7 (Disk Utilities), 4 (Copy Software) copies a new OS from floppy to one hard disk; samples, presets and sequences are kept; Special 6 shows the version | documented ([EIIIX reference manual](https://archive.org/details/eiiix-operations-manual)) |
 
 ## Open questions
 
 | ID | Question |
 |---|---|
-| Q1 | How the unit boots with an empty or failed hard disk: from floppy alone? |
 | Q2 | The list of EIII versions after 1.21, and their dates |
-| Q3 | What MAME's debug board is, and whether production units have its connector |
+| Q3 | Whether any EIII version after 2.4 exists, and the EIIIX's versions before 2.03 |

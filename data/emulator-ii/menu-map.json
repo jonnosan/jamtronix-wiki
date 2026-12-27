@@ -6,10 +6,17 @@
  "panel": [
   {
    "ID": "C1",
-   "Control": "Module buttons (Sample, Digital Processing, Analog Processing, Preset Definition, Disk, Sequencer, Special and others)",
-   "What it does": "open a module",
+   "Control": "Module buttons: Filter, VCA/LFO, Voice Definition, Preset Definition, Real Time, Disk, Sample, Special; sequencer Setup, Define, Edit, Record, Play, Select, Stop",
+   "What it does": "open a module or run the sequencer",
    "Remote": "none",
-   "Tag": "documented ([owner's manual](https://www.manualslib.com/manual/630424/E-Mu-EiiPlus.html))"
+   "Tag": "documented ([service manual](https://archive.org/details/e-mu_Emulator_II_Service_Manual); [owner's manual](https://www.manualslib.com/manual/630424/E-Mu-EiiPlus.html))"
+  },
+  {
+   "ID": "C7",
+   "Control": "Dynamic Allocation, Tune, Transpose, Enter",
+   "What it does": "all channels to all voices; tune ±50 cents; transpose an octave either way (it wraps); confirm",
+   "Remote": "none",
+   "Tag": "documented ([service manual](https://archive.org/details/e-mu_Emulator_II_Service_Manual))"
   },
   {
    "ID": "C2",
@@ -35,9 +42,16 @@
   {
    "ID": "C5",
    "Control": "Backlit LCD",
-   "What it does": "shows the page",
+   "What it does": "shows the page; prompts or bar graphs",
    "Remote": "none",
-   "Tag": "reported ([Electronics & Music Maker, Nov 1984](https://www.muzines.co.uk/articles/emulator-ii/7998))"
+   "Tag": "documented ([service manual](https://archive.org/details/e-mu_Emulator_II_Service_Manual))"
+  },
+  {
+   "ID": "C6",
+   "Control": "Mix Out and Sample Gain pots",
+   "What it does": "analogue level controls, not read by the software",
+   "Remote": "none",
+   "Tag": "documented ([service manual](https://archive.org/details/e-mu_Emulator_II_Service_Manual))"
   }
  ],
  "states": {
@@ -56,6 +70,14 @@
    "Path": "Preset Definition",
    "Set here": "",
    "Tag": "documented"
+  },
+  "preset-definition.erase-bank": {
+   "ID": "S2a",
+   "State": "`preset-definition.erase-bank`",
+   "You see": "asks twice before erasing the whole bank in memory",
+   "Path": "Preset Definition, 16",
+   "Set here": "",
+   "Tag": "documented ([service manual](https://archive.org/details/e-mu_Emulator_II_Service_Manual): keys 1, 6, YES, YES)"
   },
   "preset-definition.midi": {
    "ID": "S3",
@@ -105,6 +127,14 @@
    "Set here": "",
    "Tag": "documented ([owner's manual](https://www.manualslib.com/manual/630424/E-Mu-EiiPlus.html?page=30))"
   },
+  "special.channel-disable": {
+   "ID": "S8a",
+   "State": "`special.channel-disable`",
+   "You see": "which channels are disabled; keypad 1–8 toggle each",
+   "Path": "Special, 1",
+   "Set here": "channels on or off",
+   "Tag": "documented ([service manual](https://archive.org/details/e-mu_Emulator_II_Service_Manual))"
+  },
   "special.copy-hd-software": {
    "ID": "S9",
    "State": "`special.copy-hd-software`",
@@ -152,6 +182,38 @@
    "Path": "Special, 22",
    "Set here": "",
    "Tag": "documented ([owner's manual](https://www.manualslib.com/manual/630424/E-Mu-EiiPlus.html))"
+  },
+  "filter.voice": {
+   "ID": "S14a",
+   "State": "`filter.voice`",
+   "You see": "asks for a key to choose the voice, then whether to add voices",
+   "Path": "Filter",
+   "Set here": "current voice",
+   "Tag": "documented ([service manual](https://archive.org/details/e-mu_Emulator_II_Service_Manual))"
+  },
+  "filter.menu": {
+   "ID": "S14b",
+   "State": "`filter.menu`",
+   "You see": "Filter, waiting for a page 0–3",
+   "Path": "Filter, a key then Enter then No",
+   "Set here": "",
+   "Tag": "documented ([service manual](https://archive.org/details/e-mu_Emulator_II_Service_Manual))"
+  },
+  "filter.freq": {
+   "ID": "S14c",
+   "State": "`filter.freq`",
+   "You see": "frequency, Q and envelope amount on sliders A–C",
+   "Path": "Filter, a key then Enter then No, 1",
+   "Set here": "cutoff, Q, envelope amount",
+   "Tag": "documented ([service manual](https://archive.org/details/e-mu_Emulator_II_Service_Manual))"
+  },
+  "filter.env": {
+   "ID": "S14d",
+   "State": "`filter.env`",
+   "You see": "filter attack, decay, sustain, release on sliders A–D",
+   "Path": "Filter, a key then Enter then No, 3",
+   "Set here": "envelope",
+   "Tag": "documented ([service manual](https://archive.org/details/e-mu_Emulator_II_Service_Manual))"
   },
   "sequencer.menu": {
    "ID": "S15",
@@ -373,6 +435,83 @@
    "tag": "documented"
   },
   {
+   "id": "M21",
+   "from": [
+    "preset-definition.menu"
+   ],
+   "do": "16",
+   "to": "preset-definition.erase-bank",
+   "when": "",
+   "remote": "none",
+   "tag": "documented ([service manual](https://archive.org/details/e-mu_Emulator_II_Service_Manual))"
+  },
+  {
+   "id": "M22",
+   "from": [
+    "special.menu"
+   ],
+   "do": "1",
+   "to": "special.channel-disable",
+   "when": "",
+   "remote": "none",
+   "tag": "documented ([service manual](https://archive.org/details/e-mu_Emulator_II_Service_Manual))"
+  },
+  {
+   "id": "M23",
+   "from": [
+    "play"
+   ],
+   "do": "Filter",
+   "to": "filter.voice",
+   "when": "",
+   "remote": "none",
+   "tag": "documented ([service manual](https://archive.org/details/e-mu_Emulator_II_Service_Manual))"
+  },
+  {
+   "id": "M24",
+   "from": [
+    "filter.voice"
+   ],
+   "do": "a key then Enter then No",
+   "to": "filter.menu",
+   "when": "",
+   "remote": "none",
+   "tag": "documented ([service manual](https://archive.org/details/e-mu_Emulator_II_Service_Manual))"
+  },
+  {
+   "id": "M25",
+   "from": [
+    "filter.menu"
+   ],
+   "do": "1",
+   "to": "filter.freq",
+   "when": "",
+   "remote": "none",
+   "tag": "documented ([service manual](https://archive.org/details/e-mu_Emulator_II_Service_Manual))"
+  },
+  {
+   "id": "M26",
+   "from": [
+    "filter.menu"
+   ],
+   "do": "3",
+   "to": "filter.env",
+   "when": "",
+   "remote": "none",
+   "tag": "documented ([service manual](https://archive.org/details/e-mu_Emulator_II_Service_Manual))"
+  },
+  {
+   "id": "M27",
+   "from": [
+    "filter.*"
+   ],
+   "do": "Filter",
+   "to": "play",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
    "id": "M20",
    "from": [
     "play"
@@ -408,6 +547,12 @@
    "Where": "`disk.save-bank`",
    "What happens": "overwrites the bank saved there",
    "Tag": "inferred"
+  },
+  {
+   "ID": "K6",
+   "Where": "`preset-definition.erase-bank`",
+   "What happens": "erases the bank in memory",
+   "Tag": "documented ([service manual](https://archive.org/details/e-mu_Emulator_II_Service_Manual))"
   },
   {
    "ID": "K5",

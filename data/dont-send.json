@@ -186,28 +186,55 @@
    "id": "D65-U2",
    "device": "s900",
    "message": "`F0 47 cc 0C 40 00 00 …`",
-   "effect": "Reported POKE: writes memory",
+   "effect": "POKE: writes memory anywhere in the segment (read from the code)",
    "kind": "writes flash or memory",
-   "tag": "reported (SuperOS303)",
+   "tag": "code (handler 0x26e8)",
    "source": "https://wiki.jamtronix.com/s900/midi-undocumented/#U2"
   },
   {
    "id": "D65-U3",
    "device": "s900",
    "message": "`F0 47 cc 0D 40 00 00 …`",
-   "effect": "Reported CALL: jumps to an address; can crash the unit",
+   "effect": "CALL: jumps to an address; can crash the unit",
    "kind": "hangs or crashes",
-   "tag": "reported (SuperOS303)",
+   "tag": "code (handler 0x26f8)",
    "source": "https://wiki.jamtronix.com/s900/midi-undocumented/#U3"
   },
   {
    "id": "D65-U1",
    "device": "s900",
    "message": "`F0 47 cc 0E 40 00 00` with length 0",
-   "effect": "Reported PEEK sends all 64 KB of a segment",
+   "effect": "PEEK with length 0 sends all 64 KB of a segment",
    "kind": "hangs or crashes",
-   "tag": "reported (SuperOS303)",
+   "tag": "code (handler 0x27f4)",
    "source": "https://wiki.jamtronix.com/s900/midi-undocumented/#U1"
+  },
+  {
+   "id": "D66-U10",
+   "device": "s950",
+   "message": "`F0 47 cc 0C 40 00 00 …`",
+   "effect": "POKE: writes memory anywhere in the segment; also reachable over RS-232",
+   "kind": "writes flash or memory",
+   "tag": "code (handler at 0x9306 in the 1.0a image)",
+   "source": "https://wiki.jamtronix.com/s950/midi-undocumented/#U10"
+  },
+  {
+   "id": "D66-U11",
+   "device": "s950",
+   "message": "`F0 47 cc 0D 40 …`",
+   "effect": "CALL: jumps to an address; can crash the unit; also over RS-232",
+   "kind": "hangs or crashes",
+   "tag": "code (0x930c)",
+   "source": "https://wiki.jamtronix.com/s950/midi-undocumented/#U11"
+  },
+  {
+   "id": "D66-U12",
+   "device": "s950",
+   "message": "`F0 47 cc 0E 40 …` with a large count",
+   "effect": "PEEK reads memory; a big count floods the reply",
+   "kind": "hangs or crashes",
+   "tag": "code",
+   "source": "https://wiki.jamtronix.com/s950/midi-undocumented/#U12"
   },
   {
    "id": "D75-D1",
@@ -867,22 +894,22 @@
    "source": "https://wiki.jamtronix.com/eos-ultra/menu-map/#K1"
   },
   {
-   "id": "D60-D4",
+   "id": "D60-D8",
    "device": "esi",
    "message": "Program change, with MIDI Load Bank on",
    "effect": "Loads a disk bank, replacing memory",
    "kind": "erases or overwrites",
    "tag": "documented",
-   "source": "https://wiki.jamtronix.com/esi/midi-documented/#D4"
+   "source": "https://wiki.jamtronix.com/esi/midi-documented/#D8"
   },
   {
-   "id": "D60-D7",
+   "id": "D60-D14",
    "device": "esi",
    "message": "Sample Dump Standard header and packets",
    "effect": "Writes a sample into the numbered location",
    "kind": "erases or overwrites",
    "tag": "documented",
-   "source": "https://wiki.jamtronix.com/esi/midi-documented/#D7"
+   "source": "https://wiki.jamtronix.com/esi/midi-documented/#D14"
   },
   {
    "id": "D2-D12",
@@ -1547,7 +1574,7 @@
    "message": "`F0 01 11 7E nn F7`",
    "effect": "Deletes a sample (00–0F), half A (10), half B (11) or all (12)",
    "kind": "erases or overwrites",
-   "tag": "reported (wusel76/Prophet2012)",
+   "tag": "documented",
    "source": "https://wiki.jamtronix.com/prophet-2002/midi-documented/#D6"
   },
   {
@@ -1556,17 +1583,17 @@
    "message": "`F0 01 11 3s …` sound dump",
    "effect": "Overwrites sound s with its sample addresses taken as given",
    "kind": "erases or overwrites",
-   "tag": "reported (p2000floppy, wusel76/Prophet2012)",
+   "tag": "documented",
    "source": "https://wiki.jamtronix.com/prophet-2002/midi-documented/#D3"
   },
   {
-   "id": "D81-U1",
+   "id": "D81-D8",
    "device": "prophet-2002",
    "message": "`F0 01 7A bb F7`",
-   "effect": "Sent by an editor to change the transfer rate; effect on a stock unit unknown",
-   "kind": "hangs or crashes",
-   "tag": "reported (wusel76/Prophet2012); effect unknown",
-   "source": "https://wiki.jamtronix.com/prophet-2002/midi-undocumented/#U1"
+   "effect": "Sequential's documented baud-rate command: sets MIDI to 500,000/bb baud (up to 3 times normal, 4 on some units); a device at the standard rate can no longer talk to it",
+   "kind": "other",
+   "tag": "documented",
+   "source": "https://wiki.jamtronix.com/prophet-2002/midi-documented/#D8"
   },
   {
    "id": "D22-H",

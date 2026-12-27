@@ -31,7 +31,7 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#boot-sequence">Boot sequence</a></li><li><a href="#firmware-update">Firmware update</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">Emulator III (EIII, EIIIX, EIII XP) pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/e-mu-systems/">E-mu Systems</a> › <a href="/emulator-iii/">Emulator III (EIII, EIIIX, EIII XP)</a> › Boot and firmware · last changed 28 Dec 2026 (9de2c83) · <a id="report" data-title="Emulator III (EIII, EIIIX, EIII XP) Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/emulator-iii/boot-and-firmware.md">GitHub</a> · <a href="/emulator-iii/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="E-mu Systems Emulator III (EIII, EIIIX, EIII XP): Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/emulator-iii/boot-and-firmware/ (last changed 28 Dec 2026, 9de2c83). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/emulator-iii/" >Overview</a><a href="/emulator-iii/midi-documented/" >Documented MIDI</a><a href="/emulator-iii/midi-undocumented/" >Undocumented MIDI</a><a href="/emulator-iii/hardware/" >Hardware</a><a href="/emulator-iii/boot-and-firmware/" class="on">Boot and firmware</a><a href="/emulator-iii/file-formats/" >File formats</a><a href="/emulator-iii/menu-map/" >Menu map</a><a href="/emulator-iii/sources/" >Sources</a><a href="/emulator-iii/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="emulator-iii-boot-and-firmware">Emulator III: boot and firmware</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#boot-sequence">Boot sequence</a></li><ul><li><a href="#a-monitor-in-the-boot-rom">A monitor in the boot ROM</a></li></ul><li><a href="#firmware-update">Firmware update</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">Emulator III (EIII, EIIIX, EIII XP) pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/e-mu-systems/">E-mu Systems</a> › <a href="/emulator-iii/">Emulator III (EIII, EIIIX, EIII XP)</a> › Boot and firmware · last changed 28 Dec 2026 (ac73ab4) · <a id="report" data-title="Emulator III (EIII, EIIIX, EIII XP) Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/emulator-iii/boot-and-firmware.md">GitHub</a> · <a href="/emulator-iii/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="E-mu Systems Emulator III (EIII, EIIIX, EIII XP): Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/emulator-iii/boot-and-firmware/ (last changed 28 Dec 2026, ac73ab4). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/emulator-iii/" >Overview</a><a href="/emulator-iii/midi-documented/" >Documented MIDI</a><a href="/emulator-iii/midi-undocumented/" >Undocumented MIDI</a><a href="/emulator-iii/hardware/" >Hardware</a><a href="/emulator-iii/boot-and-firmware/" class="on">Boot and firmware</a><a href="/emulator-iii/file-formats/" >File formats</a><a href="/emulator-iii/menu-map/" >Menu map</a><a href="/emulator-iii/sources/" >Sources</a><a href="/emulator-iii/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="emulator-iii-boot-and-firmware">Emulator III: boot and firmware</h1>
 <h2 id="firmware-images">Firmware images</h2>
 <div class="tw"><table>
 <thead>
@@ -46,8 +46,8 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <tr>
 <td><a class="rid" id="V1" href="#V1">V1</a></td>
 <td>Boot PROMs</td>
-<td>two 27128s, E-mu parts IP380A and IP381A (high and low bytes), 32 KB in all</td>
-<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu3.cpp">MAME</a>; <a href="https://www.polynominal.com/emu-emulator-iii/">polynominal.com</a>)</td>
+<td>two 27128s at IC3 and IC4, 16 K × 16: the bootstrap, lookup tables and National's dbmon monitor; E-mu parts IP380A and IP381A (high and low bytes)</td>
+<td><span class="t t-documented">documented</span> (<a href="https://archive.org/details/e-mu_Emulator_III_Service_Manual">technical manual</a>); <span class="t t-reported">reported</span> (part numbers: <a href="https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu3.cpp">MAME</a>)</td>
 </tr>
 <tr>
 <td><a class="rid" id="V2" href="#V2">V2</a></td>
@@ -64,8 +64,8 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <tr>
 <td><a class="rid" id="V4" href="#V4">V4</a></td>
 <td>EIII versions</td>
-<td>1.21, mid-1988; newer software already existed when that review went to print</td>
-<td><span class="t t-reported">reported</span> (<a href="https://www.muzines.co.uk/articles/e-mu-systems-emulator-iii-version-1-21/349">Music Technology, Aug 1988</a>)</td>
+<td>1.01 (the first, with a hard-disk filesystem bug); 1.13 of 17 March 1988; 1.21 of 15 June 1988; 2.4, the first with SCSI bus arbitration (needed when a computer shares the bus)</td>
+<td><span class="t t-documented">documented</span> (<a href="https://archive.org/details/e-mu_Emulator_III_Service_Manual">technical manual</a>, software update notes; 2.4: <a href="https://archive.org/details/eiiix-operations-manual">EIIIX reference manual</a>)</td>
 </tr>
 <tr>
 <td><a class="rid" id="V5" href="#V5">V5</a></td>
@@ -101,8 +101,91 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <td>the analogue trims are read from the hard disk with the OS</td>
 <td><span class="t t-documented">documented</span> (<a href="https://archive.org/details/e-mu_Emulator_III_Diagnostics">diagnostics manual</a>)</td>
 </tr>
+<tr>
+<td><a class="rid" id="B4" href="#B4">B4</a></td>
+<td>if the hard disk will not boot, the OS can be booted from floppy and copied back to the hard disk; reformatting is the last resort</td>
+<td><span class="t t-documented">documented</span> (<a href="https://archive.org/details/e-mu_Emulator_III_Service_Manual">technical manual</a>, troubleshooting; <a href="https://archive.org/details/eiiix-operations-manual">EIIIX reference manual</a>, troubleshooting)</td>
+</tr>
 </tbody>
 </table></div>
+<h3 id="a-monitor-in-the-boot-rom">A monitor in the boot ROM</h3>
+<p>E-mu documents it (<a href="https://archive.org/details/e-mu_Emulator_III_Service_Manual">technical manual</a>, "The Debug/Extender Board"): the boot PROMs hold <strong>dbmon</strong>, National Semiconductor's monitor for
+Series 32000 boards. It is reached with E-mu's Debug/Extender board, a card-cage extender with two buttons:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="E1" href="#E1">E1</a></td>
+<td><strong>NMI</strong> stops whatever runs and enters dbmon, which shows <code>NMI</code> and a <code>*</code> prompt; RESET restarts the unit</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E2" href="#E2">E2</a></td>
+<td>the board's serial parts (6850 ACIA, 1489, clock) are not fitted by E-mu: a service centre stuffs them; a 16-pin socket cable to a DB-25 goes to the terminal</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E3" href="#E3">E3</a></td>
+<td>terminal: 9600 baud, full duplex, hardware handshake; the text says even parity, its Radio Shack Model 100 settings say none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E4" href="#E4">E4</a></td>
+<td>E-mu's examples: <code>T2 addr count</code> memory test, <code>F start stop byte</code> fill, <code>CMB addr=byte</code> and <code>CMW addr=word</code> change memory (<code>CMW DB0000=FFFF</code> lights every LED), <code>D addr count</code> display</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E5" href="#E5">E5</a></td>
+<td>dbmon's own reference, bound into the manual: print and change registers and memory (<code>p…</code>, <code>c…</code>), MMU registers, <code>x</code> set configuration, move, fill, dump and load (with checksums), a binary image loader, single step and go, checksum, RAM probe and memory tests; numbers in hex</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E6" href="#E6">E6</a></td>
+<td>the <a href="/emulator-iii/hardware/#memory-map">Hardware</a> memory map is E-mu's table for use from this monitor</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>From the boot ROM 2.0 image (strings, except the reset row):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="X1" href="#X1">X1</a></td>
+<td>reset: sets the module and static-base registers, waits, sets the configuration, puts the stack at <code>0x1A000</code>, loads the interrupt base, then boots</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X2" href="#X2">X2</a></td>
+<td>the banner "EMULATOR", 1988, firmware v2.00; boots from floppy or SCSI, with floppy error texts</td>
+<td>strings</td>
+</tr>
+<tr>
+<td><a class="rid" id="X3" href="#X3">X3</a></td>
+<td>"EMX Monitor", with one-letter commands (<code>b q v m t a f d l p c r w x i s g</code>), NS32000 register and trap names, and a RAM test that reports address, XOR, test and memory values on a failure</td>
+<td>strings</td>
+</tr>
+<tr>
+<td><a class="rid" id="X4" href="#X4">X4</a></td>
+<td><a href="https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu3.cpp">MAME</a> maps the debug board's 6850 at <code>0xEF0001</code>–<code>0xEF0007</code>; the monitor talks over it</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu3.cpp">MAME</a>); <span class="t t-documented">documented</span> (the board: <a href="https://archive.org/details/e-mu_Emulator_III_Service_Manual">technical manual</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The "EMX Monitor" name and the one-letter commands are dbmon's (<span class="t t-inferred">inferred</span>, from the match). The
+<a href="/emax-ii/boot-and-firmware/">Emax II</a>'s boot ROM has the same monitor under another name.</p>
 <p>No key held at power-on is documented. The hidden mode is reached from the running OS:</p>
 <div class="tw"><table>
 <thead>
@@ -116,9 +199,9 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <tbody>
 <tr>
 <td><a class="rid" id="D1" href="#D1">D1</a></td>
-<td>Master, then Special (8), then <strong>8</strong>, which the menu does not list (from software 1.21)</td>
-<td>asks for a code</td>
-<td><span class="t t-documented">documented</span> (<a href="https://archive.org/details/e-mu_Emulator_III_Diagnostics">diagnostics manual</a>)</td>
+<td>Master, then Special (8), then <strong>8</strong>, which the menu does not list (from software 1.21): E-mu's rule is one past the last listed choice</td>
+<td>asks for a code, "Enter Magic Code"</td>
+<td><span class="t t-documented">documented</span> (<a href="https://archive.org/details/e-mu_Emulator_III_Diagnostics">diagnostics manual</a>; <a href="https://archive.org/details/eiii-memory-upgrade">memory upgrade manual</a>; <a href="https://archive.org/details/e-mu_Emulator_III_Service_Manual">technical manual</a>)</td>
 </tr>
 <tr>
 <td><a class="rid" id="D2" href="#D2">D2</a></td>
@@ -215,8 +298,23 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 </tr>
 <tr>
 <td><a class="rid" id="U5" href="#U5">U5</a></td>
-<td>the boot PROMs are changed as chips</td>
-<td><span class="t t-inferred">inferred</span></td>
+<td>the boot PROMs are changed as chips; E-mu's change-order checklist names the boot PROMs (IC3, IC4), the CS PAL (IC27) and the serial PAL (IC32) to check, and change order 1131 fixes a MIDI crash (a chip select not qualified by read/write)</td>
+<td><span class="t t-documented">documented</span> (<a href="https://archive.org/details/e-mu_Emulator_III_Service_Manual">technical manual</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="U6" href="#U6">U6</a></td>
+<td>E-mu's steps for 1.21: do not Erase Software; Copy Software from floppy to hard disk, reboot, then copy the software and system back to a floppy, which then holds the unit's trims and becomes its master system disk</td>
+<td><span class="t t-documented">documented</span> (<a href="https://archive.org/details/e-mu_Emulator_III_Service_Manual">technical manual</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="U7" href="#U7">U7</a></td>
+<td>units made in December 1987 or January 1988 may not take 1.21 ("Drive Not Formatted" or "SCSI Hardware Error" after reboot): reformat, go back to 1.13 and have the hardware updated; on 8 MB units avoid Interactive Backup/Restore with 1.21</td>
+<td><span class="t t-documented">documented</span> (<a href="https://archive.org/details/e-mu_Emulator_III_Service_Manual">technical manual</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="U8" href="#U8">U8</a></td>
+<td>EIIIX: Master/Globals 7 (Disk Utilities), 4 (Copy Software) copies a new OS from floppy to one hard disk; samples, presets and sequences are kept; Special 6 shows the version</td>
+<td><span class="t t-documented">documented</span> (<a href="https://archive.org/details/eiiix-operations-manual">EIIIX reference manual</a>)</td>
 </tr>
 </tbody>
 </table></div>
@@ -230,20 +328,16 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 </thead>
 <tbody>
 <tr>
-<td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
-<td>How the unit boots with an empty or failed hard disk: from floppy alone?</td>
-</tr>
-<tr>
 <td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
 <td>The list of EIII versions after 1.21, and their dates</td>
 </tr>
 <tr>
 <td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
-<td>What MAME's debug board is, and whether production units have its connector</td>
+<td>Whether any EIII version after 2.4 exists, and the EIIIX's versions before 2.03</td>
 </tr>
 </tbody>
 </table></div><div data-pagefind-ignore><h2 id="pages">Emulator III (EIII, EIIIX, EIII XP) pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/emulator-iii/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/emulator-iii/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/emulator-iii/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/emulator-iii/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/emulator-iii/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/emulator-iii/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/emulator-iii/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/emulator-iii/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>28 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 28 Dec 2026 from a63b71c</footer>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 28 Dec 2026 from ac73ab4</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

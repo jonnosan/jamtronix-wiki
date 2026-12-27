@@ -12,13 +12,19 @@ Facts are paraphrased from these documents, not quoted.
 
 ## Firmware builds read
 
-None. No image was read or downloaded for this page. [MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/x7000.cpp)
-names X7000 1.2 and 1.6, S700 1.6 and 2.1 (16 KB each) and the X7000's keyboard-processor mask ROM, with their
-checksums there.
+Owners' EPROM dumps, from a public archive; each one's checksum matches [MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/x7000.cpp)'s set.
+The X7000's keyboard-processor mask ROM has no dump.
+
+| ID | Build | Size | SHA-256 | Where from |
+|---|---|---|---|---|
+| R1 | X7000 1.2 | 16,384 bytes | `4abd5a445769dd368b5bf2a63ddd78f63bc6a77b3d4d0d91e382a670b89f677d` | an owner's dump, from a public archive |
+| R2 | X7000 1.6 | 16,384 bytes | `9103bf72278729b3f1707789040b12cc4ad5488b0102d0116b1d2bf4db7c160d` | as R1 |
+| R3 | S700 1.6 | 16,384 bytes | `54cf4ba63bd8910eeb1bb9e65ea6cd958641bb7bb8be5fd29648fa6472e33fa1` | as R1 |
+| R4 | S700 2.1 | 16,384 bytes | `4dba668ba319c6a7a6e60838e9afea8c02b92604406f1cda1ed532e2ed9dbfd1` | as R1 |
 
 ## Tools
 
-None run.
+Ghidra 12.2 (its Z80 module) and radare2, for listings; a byte search for each string's address.
 
 ## Prior art
 

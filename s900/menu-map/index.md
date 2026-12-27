@@ -180,9 +180,10 @@ Every function button works from every page; the diagram shows only the way out 
 
 ## Remote navigation
 
-No. No Akai message presses a key or reads the screen. The reported peek message
-([U1](https://wiki.jamtronix.com/s900/midi-undocumented/index.md#messages)) could read the display's text from memory if its address were known; that is
-untried and unmapped (inferred).
+No single Akai message presses a key or reads the screen, but the peek message
+([U1](https://wiki.jamtronix.com/s900/midi-undocumented/index.md#messages)), read from the code, reads any memory: the screen-text buffer (around `0x7b62`)
+can be read to follow the display, and a key code written to the variable at `0x9194` injects a panel action. The
+mechanism is read from the code; the on-unit result is untried (inferred).
 
 ## Open questions
 

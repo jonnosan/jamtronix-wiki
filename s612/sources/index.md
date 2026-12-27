@@ -11,12 +11,17 @@ Facts are paraphrased from these documents, not quoted.
 
 ## Firmware builds read
 
-None. No image was read or downloaded for this page. [MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/x7000.cpp)
-names versions 1.0 and 1.1 (8 KB each), with their checksums there.
+Both 8 KB Z80 EPROM images, from a public dump archive. [MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/x7000.cpp)
+names the same two versions; the SHA-1 of each matches MAME's.
+
+| ID | Version | Size | SHA-256 |
+|---|---|---|---|
+| F1 | 1.0 | 8 KB | `898ad03361de0bb4d85627326c922b14563e97c9c2b74bc1c36d2c6f9497d594` |
+| F2 | 1.1 | 8 KB | `8e6348050f9670e6b1645f78a170067332c7516032575ff752bf7152e053f4c3` |
 
 ## Tools
 
-None run.
+A headless disassembler (Z80), run off line over the two images.
 
 ## Prior art
 

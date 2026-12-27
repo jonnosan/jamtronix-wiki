@@ -2,8 +2,9 @@
 
 For the Emax operating system 2.0, from E-mu's [Emax owner's manual 2.0](https://www.vintagesynth.com/sites/default/files/2017-05/EmaxManual.pdf)
 (1986): every module and its numbered functions, as the panel prints them. The hidden diagnostics are from E-mu's
-[Emax Diagnostics and Trims](https://archive.org/details/E-mu-EMAX-Diagnostics) (1987). The SE software adds functions
-(transform multiplication, spectrum synthesis, digital sample processing) whose numbers are not mapped. Nothing was watched on a unit.
+[Emax Diagnostics and Trims](https://archive.org/details/E-mu-EMAX-Diagnostics) (1987). The SE software's additions
+(digital effects 3–6, stacked presets, MIDI Master) are from E-mu's [Emax SE update manual](https://archive.org/details/emax-se-update-manual-rev-c) (1988); spectrum synthesis's own options menu
+is named but not mapped. Nothing was watched on a unit.
 
 A module button activates its module (its LED lights); a number on the keypad picks a function; the same button, or
 another module's, leaves it (documented: [owner's manual 2.0](https://www.vintagesynth.com/sites/default/files/2017-05/EmaxManual.pdf)).
@@ -82,7 +83,11 @@ stateDiagram-v2
 | S28 | `digital.splice` | Splice | DIGITAL PROCESSING, 6 | crossfade time | documented ([owner's manual 2.0](https://www.vintagesynth.com/sites/default/files/2017-05/EmaxManual.pdf)) |
 | S29 | `digital.combine` | Combine voices | DIGITAL PROCESSING, 7 | mix | documented ([owner's manual 2.0](https://www.vintagesynth.com/sites/default/files/2017-05/EmaxManual.pdf)) |
 | S30 | `digital.xfade-loop` | Crossfade loop | DIGITAL PROCESSING, 8 | length | documented ([owner's manual 2.0](https://www.vintagesynth.com/sites/default/files/2017-05/EmaxManual.pdf)) |
-| S31 | `digital.effects` | Digital effects | DIGITAL PROCESSING, 9 | effect | documented ([owner's manual 2.0](https://www.vintagesynth.com/sites/default/files/2017-05/EmaxManual.pdf)) |
+| S31 | `digital.effects` | Digital Effects, 1–6 or slider: 1 gain/attenuate, 2 reverse (OS 2.0); 3 change sample rate, 4 change pitch, 5 transform multiplication, 6 spectrum synthesis (SE) | DIGITAL PROCESSING, 9 | effect | documented ([owner's manual 2.0](https://www.vintagesynth.com/sites/default/files/2017-05/EmaxManual.pdf); [Emax SE update manual](https://archive.org/details/emax-se-update-manual-rev-c)) |
+| S95 | `digital.fx-rate` | old and new rate: from 7–50 kHz to an Emax rate (22,050 and 44,100 Hz added); warns how many minutes it takes | DIGITAL PROCESSING, 9, 3 | rates | documented ([Emax SE update manual](https://archive.org/details/emax-se-update-manual-rev-c)) |
+| S96 | `digital.fx-pitch` | pitch change, ±35 semitones and 99 cents | DIGITAL PROCESSING, 9, 4 | semitones, cents | documented ([Emax SE update manual](https://archive.org/details/emax-se-update-manual-rev-c)) |
+| S97 | `digital.fx-transform` | asks for a preset, then a key for the second voice; both voices together must fit in 32K | DIGITAL PROCESSING, 9, 5 | voices | documented ([Emax SE update manual](https://archive.org/details/emax-se-update-manual-rev-c)) |
+| S98 | `digital.fx-spectrum` | spectrum synthesis: up to 24 spectra on time slices, from a palette of 100, with its own options menu (spectrum, time slice, amplitude and pitch contours, ratios, interpolate, load and save parameters, erase, synthesize) | DIGITAL PROCESSING, 9, 6 | sound | documented ([Emax SE update manual](https://archive.org/details/emax-se-update-manual-rev-c)) |
 | S32 | `preset-management.menu` | the module name on the top line; functions printed on the panel | PRESET MANAGEMENT |  | documented ([owner's manual 2.0](https://www.vintagesynth.com/sites/default/files/2017-05/EmaxManual.pdf)) |
 | S33 | `preset-management.load` | Load preset | PRESET MANAGEMENT, 1 | which | documented ([owner's manual 2.0](https://www.vintagesynth.com/sites/default/files/2017-05/EmaxManual.pdf)) |
 | S34 | `preset-management.save-all` | Save all to disk | PRESET MANAGEMENT, 2 | nothing | documented ([owner's manual 2.0](https://www.vintagesynth.com/sites/default/files/2017-05/EmaxManual.pdf)) |
@@ -92,6 +97,7 @@ stateDiagram-v2
 | S38 | `preset-management.rename` | Rename preset | PRESET MANAGEMENT, 6 | name | documented ([owner's manual 2.0](https://www.vintagesynth.com/sites/default/files/2017-05/EmaxManual.pdf)) |
 | S39 | `preset-management.size` | Preset size | PRESET MANAGEMENT, 7 | nothing | documented ([owner's manual 2.0](https://www.vintagesynth.com/sites/default/files/2017-05/EmaxManual.pdf)) |
 | S40 | `preset-definition.menu` | the module name on the top line; functions printed on the panel | PRESET DEFINITION |  | documented ([owner's manual 2.0](https://www.vintagesynth.com/sites/default/files/2017-05/EmaxManual.pdf)) |
+| S99 | `preset-definition.stack` | Stack Presets: current preset thru the last of up to three above it (SE) | PRESET DEFINITION, 0 | how many | documented ([Emax SE update manual](https://archive.org/details/emax-se-update-manual-rev-c)) |
 | S41 | `preset-definition.copy-voices` | Copy voices | PRESET DEFINITION, 1 | which | documented ([owner's manual 2.0](https://www.vintagesynth.com/sites/default/files/2017-05/EmaxManual.pdf)) |
 | S42 | `preset-definition.assign` | Edit assignment | PRESET DEFINITION, 2 | key ranges | documented ([owner's manual 2.0](https://www.vintagesynth.com/sites/default/files/2017-05/EmaxManual.pdf)) |
 | S43 | `preset-definition.erase-voice` | Erase voice | PRESET DEFINITION, 3 | which | documented ([owner's manual 2.0](https://www.vintagesynth.com/sites/default/files/2017-05/EmaxManual.pdf)) |
@@ -131,7 +137,7 @@ stateDiagram-v2
 | S77 | `seq-setup.super` | Super Mode | SEQUENCER SETUP, 6 | on or off | documented ([owner's manual 2.0](https://www.vintagesynth.com/sites/default/files/2017-05/EmaxManual.pdf)) |
 | S78 | `master.special` | Special, a number or the slider; the slider's top shows the OS version | MASTER, 8 |  | documented ([owner's manual 2.0](https://www.vintagesynth.com/sites/default/files/2017-05/EmaxManual.pdf)) |
 | S79 | `master.special-copy-software` | Copy Software: new OS onto other disks | MASTER, 8, 1 |  | documented ([owner's manual 2.0](https://www.vintagesynth.com/sites/default/files/2017-05/EmaxManual.pdf)) |
-| S80 | `master.special-overflow` | MIDI Overflow | MASTER, 8, 2 |  | documented ([owner's manual 2.0](https://www.vintagesynth.com/sites/default/files/2017-05/EmaxManual.pdf)) |
+| S80 | `master.special-overflow` | MIDI Overflow; on the SE renamed MIDI Master, with a global channel, overflow and (HD units) the HD bank key preset | MASTER, 8, 2 | SE: channel, overflow, HD bank | documented ([owner's manual 2.0](https://www.vintagesynth.com/sites/default/files/2017-05/EmaxManual.pdf); SE: [Emax SE update manual](https://archive.org/details/emax-se-update-manual-rev-c)) |
 | S81 | `master.special-disable` | Disable Channel | MASTER, 8, 3 |  | documented ([owner's manual 2.0](https://www.vintagesynth.com/sites/default/files/2017-05/EmaxManual.pdf)) |
 | S82 | `master.special-recalibrate` | Recalibrate wheels, pressure, pedal, sliders, footswitch type | MASTER, 8, 4 |  | documented ([owner's manual 2.0](https://www.vintagesynth.com/sites/default/files/2017-05/EmaxManual.pdf)) |
 | S83 | `master.special-audition` | Audition Note: play from the keypad | MASTER, 8, 5 |  | documented ([owner's manual 2.0](https://www.vintagesynth.com/sites/default/files/2017-05/EmaxManual.pdf)) |
@@ -186,6 +192,11 @@ stateDiagram-v2
 | M33 | `digital.menu` | 7 | `digital.combine` |  | none | documented ([owner's manual 2.0](https://www.vintagesynth.com/sites/default/files/2017-05/EmaxManual.pdf)) |
 | M34 | `digital.menu` | 8 | `digital.xfade-loop` |  | none | documented ([owner's manual 2.0](https://www.vintagesynth.com/sites/default/files/2017-05/EmaxManual.pdf)) |
 | M35 | `digital.menu` | 9 | `digital.effects` |  | none | documented ([owner's manual 2.0](https://www.vintagesynth.com/sites/default/files/2017-05/EmaxManual.pdf)) |
+| M109 | `digital.effects` | 3 | `digital.fx-rate` | SE | none | documented ([Emax SE update manual](https://archive.org/details/emax-se-update-manual-rev-c)) |
+| M110 | `digital.effects` | 4 | `digital.fx-pitch` | SE | none | documented ([Emax SE update manual](https://archive.org/details/emax-se-update-manual-rev-c)) |
+| M111 | `digital.effects` | 5 | `digital.fx-transform` | SE | none | documented ([Emax SE update manual](https://archive.org/details/emax-se-update-manual-rev-c)) |
+| M112 | `digital.effects` | 6 | `digital.fx-spectrum` | SE | none | documented ([Emax SE update manual](https://archive.org/details/emax-se-update-manual-rev-c)) |
+| M113 | `digital.fx-rate`, `digital.fx-pitch`, `digital.fx-transform` | ENTER, YES | `play` | rewrites the sample; NO returns without change | none | documented ([Emax SE update manual](https://archive.org/details/emax-se-update-manual-rev-c)); inferred (where it returns) |
 | M36 | `digital.*` | DIGITAL PROCESSING | `play` | de-activates the module; pressing another module's button opens that one instead | none | documented ([owner's manual 2.0](https://www.vintagesynth.com/sites/default/files/2017-05/EmaxManual.pdf)) |
 | M37 | `play` | PRESET MANAGEMENT | `preset-management.menu` | a disk must be in the drive | none | documented ([owner's manual 2.0](https://www.vintagesynth.com/sites/default/files/2017-05/EmaxManual.pdf)) |
 | M38 | `preset-management.menu` | 1 | `preset-management.load` |  | none | documented ([owner's manual 2.0](https://www.vintagesynth.com/sites/default/files/2017-05/EmaxManual.pdf)) |
@@ -197,6 +208,7 @@ stateDiagram-v2
 | M44 | `preset-management.menu` | 7 | `preset-management.size` |  | none | documented ([owner's manual 2.0](https://www.vintagesynth.com/sites/default/files/2017-05/EmaxManual.pdf)) |
 | M45 | `preset-management.*` | PRESET MANAGEMENT | `play` | de-activates the module; pressing another module's button opens that one instead | none | documented ([owner's manual 2.0](https://www.vintagesynth.com/sites/default/files/2017-05/EmaxManual.pdf)) |
 | M46 | `play` | PRESET DEFINITION | `preset-definition.menu` | a disk must be in the drive | none | documented ([owner's manual 2.0](https://www.vintagesynth.com/sites/default/files/2017-05/EmaxManual.pdf)) |
+| M114 | `preset-definition.menu` | 0 | `preset-definition.stack` | SE | none | documented ([Emax SE update manual](https://archive.org/details/emax-se-update-manual-rev-c)) |
 | M47 | `preset-definition.menu` | 1 | `preset-definition.copy-voices` |  | none | documented ([owner's manual 2.0](https://www.vintagesynth.com/sites/default/files/2017-05/EmaxManual.pdf)) |
 | M48 | `preset-definition.menu` | 2 | `preset-definition.assign` |  | none | documented ([owner's manual 2.0](https://www.vintagesynth.com/sites/default/files/2017-05/EmaxManual.pdf)) |
 | M49 | `preset-definition.menu` | 3 | `preset-definition.erase-voice` |  | none | documented ([owner's manual 2.0](https://www.vintagesynth.com/sites/default/files/2017-05/EmaxManual.pdf)) |
@@ -269,6 +281,7 @@ stateDiagram-v2
 | T3 | Chain two Emaxes for 16 voices | `master.special-overflow` | on in the first, off in the second | documented ([owner's manual 2.0](https://www.vintagesynth.com/sites/default/files/2017-05/EmaxManual.pdf)) |
 | T4 | Follow MIDI clock | `seq-manage.clock` | slider to MIDI | documented ([owner's manual 2.0](https://www.vintagesynth.com/sites/default/files/2017-05/EmaxManual.pdf)) |
 | T5 | Test every button and LED | `diag.panel` | press each; ENTER twice to leave | documented ([Emax Diagnostics and Trims](https://archive.org/details/E-mu-EMAX-Diagnostics)) |
+| T7 | Load a hard-disk bank from a sequencer (SE HD) | `master.special-overflow` | set HDbank to a key preset, then send it and the bank number as two program changes | documented ([Emax SE update manual](https://archive.org/details/emax-se-update-manual-rev-c)) |
 | T6 | Play a rack Emax without a keyboard | `master.special-audition` | slider picks the note, 0–9 play it | documented ([owner's manual 2.0](https://www.vintagesynth.com/sites/default/files/2017-05/EmaxManual.pdf)) |
 
 ## Take care
@@ -285,6 +298,7 @@ stateDiagram-v2
 | K8 | `sample.arm`, `sample.force` | record a new sample, which takes memory | documented |
 | K9 | `diag.floppy-write` | **destroys the disk's data**; runs until the disk is ejected | documented ([Emax Diagnostics and Trims](https://archive.org/details/E-mu-EMAX-Diagnostics)) |
 | K10 | `diag.filter-trims` | changes the trims stored in the EEPROM | documented ([Emax Diagnostics and Trims](https://archive.org/details/E-mu-EMAX-Diagnostics)) |
+| K12 | `digital.fx-rate`, `digital.fx-pitch`, `digital.fx-transform`, `digital.fx-spectrum` | rewrite or create samples, taking minutes and memory | documented ([Emax SE update manual](https://archive.org/details/emax-se-update-manual-rev-c)) |
 | K11 | `master.special-recalibrate` | a wrong calibration saved makes a wheel or slider misbehave until redone | documented |
 
 Rows tagged documented without a link: [owner's manual 2.0](https://www.vintagesynth.com/sites/default/files/2017-05/EmaxManual.pdf).
@@ -300,6 +314,6 @@ and stops the sequencer.
 
 | ID | Question |
 |---|---|
-| Q1 | The SE software's added function numbers |
+| Q1 | Spectrum synthesis's options menu numbers, and whether the SE moved other functions |
 | Q2 | The SEQUENCER SELECT module's pages |
-| Q3 | Whether a later OS (SE) added a key-press or display command to E-mu's set |
+| Q3 | Whether the SE added a key-press or display command to E-mu's set (its update manual lists none) |

@@ -12,12 +12,18 @@ Facts are paraphrased from these documents, not quoted.
 
 ## Firmware builds read
 
-None. No image was read or downloaded for this page. [MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/s900.cpp)
-names ROM sets 1.0a, 1.2a and 1.2b (two 32 KB chips each), with their checksums there.
+Owners' EPROM dumps, from a public archive; each chip's checksum matches [MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/s900.cpp)'s set. The two chips hold alternate
+bytes (low chip even); the SHA-256 is of the joined image the CPU sees.
+
+| ID | Build | Size | SHA-256 | Where from |
+|---|---|---|---|---|
+| R1 | 1.0a, joined | 65,536 bytes | `068205e03a3e2a9919c62c3f61e2ba46ac0e52267a1ff052b3407ad57a51fbe1` | an owner's two chips, from a public archive, interleaved |
+| R2 | 1.2a, joined | 65,536 bytes | `d6cf3cf69b4541d564ed12825022f9dfac5931a0354ecb6cf1843aa5c9d4b338` | as R1 |
+| R3 | 1.2b, joined | 65,536 bytes | `2eaf5dd347abbbe5ba4d556ebfbf3723983e25a6132ca8f6130db7a2bf690b4e` | as R1 |
 
 ## Tools
 
-None run.
+radare2 (x86 16-bit) for listings; a byte search for each string's address.
 
 ## Prior art
 
@@ -35,3 +41,4 @@ None run.
 | A10 | [matrixsynth: S900FX and S950FX](https://www.matrixsynth.com/2026/09/akai-s900-and-s950-with-custom.html) | announcement of the FX systems |
 | A11 | [Awave Studio](https://www.fmjsoft.com/awavestudio.html) | commercial converter: S950 floppy images and CDs |
 | A12 | [git-moss/ConvertWithMoss](https://github.com/git-moss/ConvertWithMoss) | reads S900 and S950 disk images (read only) |
+| A13 | [SuperOS303: SuperOS-900](https://superos303.com/doc/s900) | a replacement S900 OS whose manual documents the stock peek, poke and call SysEx commands — the same three our read finds in the S950 ROM |

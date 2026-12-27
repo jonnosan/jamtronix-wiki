@@ -6,38 +6,52 @@
  "panel": [
   {
    "ID": "C1",
-   "Control": "Row switches",
-   "What it does": "choose a row of the parameter grid (for example the analogue voice row)",
+   "Control": "PRESET switch",
+   "What it does": "on at power-up; on: presets and disk; off: the parameter matrix",
    "Remote": "none",
-   "Tag": "reported ([Sound On Sound](https://www.soundonsound.com/reviews/sequentials-prophet-2000-samplers))"
+   "Tag": "documented"
   },
   {
    "ID": "C2",
-   "Control": "Column (number) switches",
-   "What it does": "choose the parameter in that row; on the Prophet 2000 a 4 × 16 membrane matrix of 64 functions",
+   "Control": "Control Group (row) switches",
+   "What it does": "with PRESET off, choose a row of the matrix; they light as clip indicators while sampling",
    "Remote": "none",
-   "Tag": "reported ([Sound On Sound](https://www.soundonsound.com/reviews/sequentials-prophet-2000-samplers), [International Musician](https://www.muzines.co.uk/articles/sequential-circuits-prophet-2000/5102))"
+   "Tag": "documented"
   },
   {
    "ID": "C3",
-   "Control": "Data entry knob",
-   "What it does": "change the value shown",
+   "Control": "Column switches: PRESETS 1–12, ARP, STACK, SAVE, LOAD",
+   "What it does": "with PRESET on, their labelled functions; with PRESET off, the parameter in the row; while sampling, a level bar graph with peak hold",
    "Remote": "none",
-   "Tag": "reported ([International Musician](https://www.muzines.co.uk/articles/sequential-circuits-prophet-2000/5102))"
+   "Tag": "documented"
   },
   {
    "ID": "C4",
-   "Control": "Display",
-   "What it does": "three seven-segment digits, decimal; LEDs double as a level meter when sampling",
+   "Control": "PARAMETER VALUE knob, INC/DEC",
+   "What it does": "change the value or option shown; INC/DEC step finely, and move between edit points when editing a sample",
    "Remote": "none",
-   "Tag": "reported ([Sound On Sound](https://www.soundonsound.com/reviews/sequentials-prophet-2000-samplers), [International Musician](https://www.muzines.co.uk/articles/sequential-circuits-prophet-2000/5102))"
+   "Tag": "documented"
   },
   {
    "ID": "C5",
-   "Control": "Keyboard (Prophet 2000)",
-   "What it does": "plays; with velocity, and aftertouch after an update",
-   "Remote": "MIDI notes",
-   "Tag": "reported ([Wikipedia](https://en.wikipedia.org/wiki/Sequential_Circuits_Prophet_2000), [Sound On Sound](https://www.soundonsound.com/reviews/sequentials-prophet-2000-samplers))"
+   "Control": "EXECUTE",
+   "What it does": "starts disk operations, enters values, toggles on/off settings (shown as `+`)",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C6",
+   "Control": "Display",
+   "What it does": "short codes and values (for example `Fd`, `nd`, `Er`); `+` also stands for a sharp, a right channel or a leading 2",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C7",
+   "Control": "Keyboard, wheels (Prophet 2000)",
+   "What it does": "five-octave velocity keyboard; pitch wheel; mod wheel",
+   "Remote": "MIDI notes and wheels",
+   "Tag": "documented"
   }
  ],
  "states": {
@@ -46,16 +60,40 @@
    "State": "`preset`",
    "You see": "the preset number",
    "Path": "(home)",
-   "Set here": "the preset",
-   "Tag": "reported ([International Musician](https://www.muzines.co.uk/articles/sequential-circuits-prophet-2000/5102))"
+   "Set here": "the preset (1–12), arpeggiator and stack on/off",
+   "Tag": "documented"
+  },
+  "load": {
+   "ID": "S2",
+   "State": "`load`",
+   "You see": "a load option: `L` whole disk, `LA`/`Lb` one half, `-LA`/`-Lb` a disk half into the other memory half, `int` the built-in wavetable presets",
+   "Path": "LOAD",
+   "Set here": "what to load",
+   "Tag": "documented"
+  },
+  "save": {
+   "ID": "S3",
+   "State": "`save`",
+   "You see": "a save option: `Ss` whole, `SA`/`Sb` and `-SA`/`-Sb` halves, `Cc`/`CA`/`Cb` (and `-` forms) compare, `Fd` format",
+   "Path": "SAVE",
+   "Set here": "what to save, compare or format",
+   "Tag": "documented"
   },
   "parameter": {
-   "ID": "S2",
+   "ID": "S4",
    "State": "`parameter`",
    "You see": "the value of the chosen parameter",
-   "Path": "row then column",
-   "Set here": "that parameter",
-   "Tag": "reported ([Sound On Sound](https://www.soundonsound.com/reviews/sequentials-prophet-2000-samplers))"
+   "Path": "PRESET off",
+   "Set here": "that parameter, chosen by row and column switches",
+   "Tag": "documented"
+  },
+  "diagnostics": {
+   "ID": "S5",
+   "State": "`diagnostics`",
+   "You see": "`??`, then each test's codes",
+   "Path": "POWER off, power-on: 879 disk in and footswitch in AUX",
+   "Set here": "test 1–8 by preset switch",
+   "Tag": "documented ([technical manual](https://www.synthxl.com/wp-content/uploads/2020/01/Sequential-Prophet-2000-Technical-Manual.pdf))"
   }
  },
  "moves": [
@@ -68,21 +106,76 @@
    "to": "preset",
    "when": "a disk in the drive loads at once",
    "remote": "none",
-   "tag": "reported ([International Musician](https://www.muzines.co.uk/articles/sequential-circuits-prophet-2000/5102))"
+   "tag": "documented"
   },
   {
    "id": "M2",
    "from": [
-    "preset"
+    "off"
    ],
-   "do": "row then column",
-   "to": "parameter",
-   "when": "",
+   "do": "power-on: 879 disk in and footswitch in AUX",
+   "to": "diagnostics",
+   "when": "the disk autoloads",
    "remote": "none",
-   "tag": "reported ([Sound On Sound](https://www.soundonsound.com/reviews/sequentials-prophet-2000-samplers))"
+   "tag": "documented"
   },
   {
    "id": "M3",
+   "from": [
+    "preset"
+   ],
+   "do": "LOAD",
+   "to": "load",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "preset"
+   ],
+   "do": "SAVE",
+   "to": "save",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "load"
+   ],
+   "do": "EXECUTE",
+   "to": "preset",
+   "when": "after the load; any other switch leaves without loading",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "save"
+   ],
+   "do": "EXECUTE",
+   "to": "preset",
+   "when": "after the save, compare or format",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "preset"
+   ],
+   "do": "PRESET off",
+   "to": "parameter",
+   "when": "then a row and a column switch",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M8",
    "from": [
     "parameter"
    ],
@@ -90,21 +183,55 @@
    "to": "same",
    "when": "another parameter",
    "remote": "none",
-   "tag": "reported ([Sound On Sound](https://www.soundonsound.com/reviews/sequentials-prophet-2000-samplers))"
+   "tag": "documented"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "parameter"
+   ],
+   "do": "PRESET",
+   "to": "preset",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "any"
+   ],
+   "do": "POWER off",
+   "to": "off",
+   "when": "the only way out of `diagnostics`",
+   "remote": "none",
+   "tag": "documented"
   }
  ],
  "take_care": [
   {
    "ID": "K1",
-   "Where": "Loading a disk",
+   "Where": "`load`",
    "What happens": "replaces the sounds, presets, maps and sample memory of the half or halves it holds",
-   "Tag": "inferred (a disk is a whole memory image, [file-formats.md](file-formats.md))"
+   "Tag": "documented"
   },
   {
    "ID": "K2",
-   "Where": "SysEx delete, F0 01 11 7E and a number",
-   "What happens": "clears a sample, a half or all of sample memory; a recover message exists",
-   "Tag": "reported ([wusel76/Prophet2012](https://github.com/wusel76/Prophet2012))"
+   "Where": "`parameter` (DELETE), or the SysEx delete (F0 01 11 7E)",
+   "What happens": "clears a sample, a half or all of sample memory; a recover function exists",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K3",
+   "Where": "`save`",
+   "What happens": "formatting (Fd) erases the disk; it also writes the unit's software level on it",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K4",
+   "Where": "`load`, `save`",
+   "What happens": "the unit ignores the keyboard and MIDI meanwhile",
+   "Tag": "documented"
   }
  ],
  "traps": []

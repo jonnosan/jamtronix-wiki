@@ -26,11 +26,25 @@ A DSS-1 system holds up to 32 programs, 32 multisounds and about 520,000 words o
 
 Neither is a PC format. Owners make images with CopyQM on a PC drive and convert them for floppy emulators (reported: [HxC forum](https://hxc2001.com/floppy/forum/viewtopic.php?p=14899)); the [R-Massive archive](https://zine.r-massive.com/?p=6555) offers converters from CopyQM images to raw and HFE images, and a DSS-1 program lister.
 
-The manual advises reformatting Work disks from time to time because access slows after many saves (documented), which suggests the files fragment (inferred).
+The manual advises reformatting Work disks from time to time because access slows after many saves, and says Performance
+disks don't slow down (documented); so Work disks hold separately saved and deleted files that fragment, while a Performance
+disk is written whole (inferred).
+
+| ID | What the Disk Utility mode shows or sets | Disk | Tag |
+|---|---|---|---|
+| U1 | disk type (Performance, Work, DSS-1), and for a Work disk the unused space | any | documented |
+| U2 | a software protect flag, set or reset, which blocks saving and deleting but not formatting (the tab blocks formatting too) | DSM-1 disks | documented |
+| U3 | lists of combinations and programs | Performance | documented |
+| U4 | lists of programs in each of the four systems A–D | DSS-1 | documented |
+| U5 | list of multisounds | Work, Performance, DSS-1 | documented |
+| U6 | list of harmonics data; deleting a multisound or harmonics data | Work | documented |
+
+The protect flag must be stored on the disk itself, and a Work disk keeps a directory of named multisound and harmonics
+files (a missing name gives a "no file" error) (inferred from U1–U6).
 
 ### Directory and file layout
 
-Not decoded. No published description of the directory, the allocation table or the system file was found.
+Not decoded. No published description of the directory, the allocation table or the system file was found: not in the owner's manual, the [Music Technology, January 1988](https://www.muzines.co.uk/articles/this-years-model/2225) review or the owners' imaging notes on the [HxC forum](https://hxc2001.com/floppy/forum/viewtopic.php?p=14899).
 
 ### Data as sent over MIDI
 

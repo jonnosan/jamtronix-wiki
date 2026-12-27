@@ -44,7 +44,7 @@ flowchart LR
   panel([keyboard, panel, LCD]):::ext -.-> cpu["NS32CG16, 10 MHz; boot PROM"]:::dig
   disk([floppy, SCSI disk]):::ext -.-> cpu
   midi([MIDI, RS-422]):::ext -.-> cpu
-  cpu -.-> eng["voice engine: custom chips, not identified"]:::dig
+  cpu -.-> eng["voice engine: custom chips LSI 1 and LSI 2"]:::dig
   inp([Sample In]):::ext --> pre["input stage"]:::ana --> adc["16-bit ADC"]:::conv --> ram["sample DRAM, 1 to 8 MB"]:::dig
   ram --> eng --> dac["18-bit DACs"]:::conv --> out["output amplifiers"]:::ana --> outs([Main, Sub A–C, Mono, Phones]):::ext
   classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
@@ -117,12 +117,14 @@ None known.
 | H2 | 2 × Am27C64 (IC19, IC20) | boot PROM, 16-bit wide | `0x000000`–`0x003FFF` | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emax.cpp)) |
 | H3 | NCR 5380 | SCSI | `0x1F8000` | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emax.cpp)) |
 | H4 | WD1772 | floppy controller | `0xAE2000`–`0xAE3C00` | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emax.cpp)) |
-| H5 | 2 × 6850 ACIA | serial: MIDI and, presumably, RS-422 | `0x0A8018`, `0x0A8028` | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emax.cpp)); which is which inferred |
+| H5 | 2 × 6850 ACIA | serial: MIDI and RS-422; E-mu's service document says the two share one UART, so its RS-422 loop-back test also checks most of the MIDI circuit; the RS-422 clock is 500 kHz | `0x0A8018`, `0x0A8028` | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emax.cpp)); documented ([Diagnostics and Trims](https://web.archive.org/web/2002/http://www.emulatorarchive.com/assets/PDF/Emax%20II%20Diagnostics.pdf)); the two accounts not reconciled |
 | H6 | 8254 | timers | `0x3F8000` | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emax.cpp)) |
 | H7 | HD44780-type LCD controller | 2 × 16 display | `0x0B0000` | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emax.cpp)) |
-| H8 | NMC93C06 (IC24) | 256-bit serial EEPROM; probably the settings kept at power-off (calibration, boot drive, headroom, the memory enabled by an install disk) | — | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emax.cpp)); its use inferred |
+| H8 | NMC93C06 (IC24) | 256-bit serial EEPROM: the enabled options (memory size, stereo sampling), restorable from the hidden Adjust Features test; probably also calibration, boot drive and headroom | — | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emax.cpp)); options documented ([Diagnostics and Trims](https://web.archive.org/web/2002/http://www.emulatorarchive.com/assets/PDF/Emax%20II%20Diagnostics.pdf)); the rest inferred |
 | H9 | 64K, later 256K × 4 DRAMs (80 ns), in sockets | sample memory on the main board | — | reported ([Emax II FAQ](https://synth-diy.org/yg-archives2/raw/emax/files/5_EMAX-SDSLOADER-Program/7_emax.faq.htm)) |
-| H10 | voice and filter chips | not identified | — | — |
+| H10 | custom LSI 1 and LSI 2 | voice engine and sound-RAM access, surface-mounted; E-mu left their schematics out of its service document and swapped boards instead of repairing them. The power-on test checks that each can be written and read | — | documented ([Diagnostics and Trims](https://web.archive.org/web/2002/http://www.emulatorarchive.com/assets/PDF/Emax%20II%20Diagnostics.pdf)); part numbers not given |
+| H11 | panel scanner | reads the buttons; checked at power-on | — | documented ([Diagnostics and Trims](https://web.archive.org/web/2002/http://www.emulatorarchive.com/assets/PDF/Emax%20II%20Diagnostics.pdf)) |
+| H12 | sound RAM (GRAM) layout | main board: IC46–IC63 when fitted with 256 K parts, IC64–IC99 with 64 K parts, four chips across the 16 bits of each row; expansion board IC1–IC48 the same way; a failing bit in the GRAM test points to its column of chips | — | documented ([Diagnostics and Trims](https://web.archive.org/web/2002/http://www.emulatorarchive.com/assets/PDF/Emax%20II%20Diagnostics.pdf)) |
 
 ## Memory map
 
@@ -143,4 +145,4 @@ How the sample memory and the voice chips are reached is not known.
 
 ## Sources
 
-The Emax II operation manual (1989); [MAME's emax driver](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emax.cpp); reviews and an owners' FAQ. No service manual or schematic was found. Full list in [sources.md](https://wiki.jamtronix.com/emax-ii/sources/index.md).
+The Emax II operation manual (1989); [MAME's emax driver](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emax.cpp); reviews and an owners' FAQ; E-mu's service document [Diagnostics and Trims](https://web.archive.org/web/2002/http://www.emulatorarchive.com/assets/PDF/Emax%20II%20Diagnostics.pdf) (1990). No schematic was found. Full list in [sources.md](https://wiki.jamtronix.com/emax-ii/sources/index.md).

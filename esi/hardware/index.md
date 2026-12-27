@@ -109,7 +109,7 @@ None known.
 
 | ID | Part | Role | Address | Tag |
 |---|---|---|---|---|
-| H1 | not identified | CPU | — | — |
+| H1 | not identified; a 68000-family part, by the vector table at address 0 of the OS program | CPU | — | code ([boot-and-firmware.md](https://wiki.jamtronix.com/esi/boot-and-firmware/index.md)) |
 | H2 | PLCC-32 flash | operating system | — | reported ([soundprogramming.net](https://soundprogramming.net/samplers/e-mu/e-mu-esi-32/)) |
 | H3 | SIMMs | sample RAM | — | documented |
 | H4 | not identified | voices, filters | — | — |

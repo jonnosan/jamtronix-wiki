@@ -4,4 +4,6 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C3 | 28 Dec 2026 | [midi-undocumented.md](https://wiki.jamtronix.com/x7000/midi-undocumented/index.md#messages), [README.md](https://wiki.jamtronix.com/x7000/index.md) | Akai F0 47 SysEx state machine and SDS from code |
+| C2 | 28 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/x7000/boot-and-firmware/index.md#hidden-ram-test), [sources.md](https://wiki.jamtronix.com/x7000/sources/index.md), [README.md](https://wiki.jamtronix.com/x7000/index.md) | Hidden RAM test read from the four programs |
 | C1 | 28 Dec 2026 | All files | First published |

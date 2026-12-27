@@ -31,19 +31,82 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#summary">Summary</a></li><li><a href="#messages">Messages</a></li><li><a href="#how-it-was-found">How it was found</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">S900 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/akai/">Akai</a> › <a href="/s900/">S900</a> › Undocumented MIDI · last changed 28 Dec 2026 (9de2c83) · <a id="report" data-title="S900 Undocumented MIDI" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/s900/midi-undocumented.md">GitHub</a> · <a href="/s900/midi-undocumented/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Akai S900: Undocumented MIDI. jamtronix wiki, https://wiki.jamtronix.com/s900/midi-undocumented/ (last changed 28 Dec 2026, 9de2c83). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/s900/" >Overview</a><a href="/s900/midi-documented/" >Documented MIDI</a><a href="/s900/midi-undocumented/" class="on">Undocumented MIDI</a><a href="/s900/hardware/" >Hardware</a><a href="/s900/boot-and-firmware/" >Boot and firmware</a><a href="/s900/file-formats/" >File formats</a><a href="/s900/menu-map/" >Menu map</a><a href="/s900/sources/" >Sources</a><a href="/s900/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="akai-s900-undocumented-midi">Akai S900: undocumented MIDI</h1>
-<p>Everything the firmware accepts or sends that no Akai document read here describes. No firmware was read and no unit
-tried for this page: every row is someone else's report.</p>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#summary">Summary</a></li><li><a href="#messages">Messages</a></li><ul><li><a href="#the-sysex-state-machine">The SysEx state machine</a></li><li><a href="#arbitrary-memory-access">Arbitrary memory access</a></li><li><a href="#the-sample-dump-gate-and-the-device-match">The sample-dump gate and the device match</a></li></ul><li><a href="#how-it-was-found">How it was found</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">S900 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/akai/">Akai</a> › <a href="/s900/">S900</a> › Undocumented MIDI · last changed 28 Dec 2026 (ac73ab4) · <a id="report" data-title="S900 Undocumented MIDI" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/s900/midi-undocumented.md">GitHub</a> · <a href="/s900/midi-undocumented/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Akai S900: Undocumented MIDI. jamtronix wiki, https://wiki.jamtronix.com/s900/midi-undocumented/ (last changed 28 Dec 2026, ac73ab4). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/s900/" >Overview</a><a href="/s900/midi-documented/" >Documented MIDI</a><a href="/s900/midi-undocumented/" class="on">Undocumented MIDI</a><a href="/s900/hardware/" >Hardware</a><a href="/s900/boot-and-firmware/" >Boot and firmware</a><a href="/s900/file-formats/" >File formats</a><a href="/s900/menu-map/" >Menu map</a><a href="/s900/sources/" >Sources</a><a href="/s900/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="akai-s900-undocumented-midi">Akai S900: undocumented MIDI</h1>
+<p>Everything the firmware accepts or sends that no Akai document read here describes. Read off line from the ROM
+1.2a image; nothing was tried on a unit.</p>
 <h2 id="summary">Summary</h2>
-<p>The stock OS answers three <strong>service messages</strong> under the S900's own header: read up to 64 bytes of memory, write
-up to 16, and jump to an address. They are described by <a href="https://superos303.com/doc/s900">SuperOS303</a>, who keep
-them unchanged in their replacement OS, and so are present in the Akai OS they started from (<span class="t t-reported">reported</span>). With them a
-computer can read the running sampler's memory over MIDI, which is the start of any screen read or remote control;
-nothing like a key press or display message is known.</p>
+<p>The OS runs a table-driven SysEx state machine. A receive interrupt fills an input ring, a consumer drains it, and
+an opcode table of fourteen entries dispatches each frame. Eleven opcodes (<code>00</code>–<code>0a</code>) are a librarian — dump and
+load blocks, program common data, keygroups, the directory and sample headers — and match Akai's documented
+functions. Three more, carrying no documented name, are an <strong>arbitrary memory interface</strong>: write memory (poke),
+jump to an address (execute) and read memory (peek). They are gated by the SysEx device match alone, with no mode
+or service lock, so a computer can read and write the running sampler's memory and run code in it over MIDI. That
+is the whole basis of a screen read or remote control; the firmware has no first-class screen-read or key-press
+command. The same three service messages are independently documented by
+<a href="https://superos303.com/doc/s900">SuperOS303</a>, who keep them unchanged in their replacement OS.</p>
 <h2 id="messages">Messages</h2>
-<p><code>F0 47 cc op 40 00 00 payload checksum F7</code>, where <code>cc</code> is the basic MIDI channel less one (<code>00</code> at start-up).
-Each payload byte is sent as two, low seven bits then the top bit (the same as Akai's DB, <a href="/s900/midi-documented/#conventions">V4</a>),
-and the checksum is the exclusive-OR of the payload bytes as sent (<span class="t t-reported">reported</span>: <a href="https://superos303.com/doc/s900">SuperOS303</a>).</p>
+<p>The frames the OS accepts and sends, read from the ROM 1.2a image.</p>
+<h3 id="the-sysex-state-machine">The SysEx state machine</h3>
+<p>The receive interrupt stores each incoming byte in an input ring; a consumer (<code>0x1c2f</code>) drains the ring and feeds
+a table-driven state machine whose opcode table (<code>0x1279</code>, fourteen entries: opcodes <code>00</code>–<code>0a</code>, <code>0c</code>, <code>0d</code>, <code>0e</code>)
+dispatches each frame. Opcode <code>0b</code> has no table entry and does nothing.</p>
+<p>Frame: <code>F0 47 dev op 40 sel 00 &lt;payload&gt; xor F7</code>, where <code>dev</code> is the device/channel match byte and <code>sel</code> selects a
+block or program where the opcode needs one. Each payload byte travels as two seven-bit halves (low seven bits,
+then the top bit; the same encoding as Akai's documented messages, <a href="/s900/midi-documented/#conventions">V4</a>), both
+directions, under a running exclusive-OR checksum.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>op</th>
+<th>Role</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="M1" href="#M1">M1</a></td>
+<td><code>00</code>/<code>01</code>/<code>02</code>/<code>03</code>/<code>04</code></td>
+<td>dump request — block, program common, program + keygroups, directory, sample header (replies <code>07</code>/<code>08</code>/<code>09</code>/<code>0b</code>/<code>0a</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M2" href="#M2">M2</a></td>
+<td><code>05</code> / <code>06</code></td>
+<td>disable / enable Universal Sample Dump reception (see the gate below)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M3" href="#M3">M3</a></td>
+<td><code>07</code>/<code>08</code>/<code>09</code>/<code>0a</code></td>
+<td>write — block, program common, sample data, sample header</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M4" href="#M4">M4</a></td>
+<td><code>0c</code></td>
+<td><strong>POKE — arbitrary memory write</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M5" href="#M5">M5</a></td>
+<td><code>0d</code></td>
+<td><strong>CALL — arbitrary execute (jump)</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M6" href="#M6">M6</a></td>
+<td><code>0e</code></td>
+<td><strong>PEEK — arbitrary memory read</strong></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>M1 and M3 are the read and write sides of the documented librarian (<a href="/s900/midi-documented/#messages">Documented MIDI</a>),
+confirmed in the code.</p>
+<h3 id="arbitrary-memory-access">Arbitrary memory access</h3>
+<p>Three opcodes carry no documented name and read, write or run anything in memory. Each handler was disassembled in
+the ROM 1.2a image; the addresses reach one 64 KB segment (segment 0) of the V30's space.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -58,38 +121,82 @@ and the checksum is the exclusive-OR of the payload bytes as sent (<span class="
 <tbody>
 <tr>
 <td><a class="rid" id="U1" href="#U1">U1</a></td>
-<td><code>0E</code></td>
-<td>PEEK</td>
-<td>address low, high; length low, high</td>
-<td>the memory, as a message with op <code>0C</code>. At most 64 bytes a time; a length of 0 sends all 64 KB</td>
-<td><span class="t t-reported">reported</span> (<a href="https://superos303.com/doc/s900">SuperOS303</a>)</td>
+<td><code>0e</code></td>
+<td>PEEK (read)</td>
+<td>address, then a count</td>
+<td>op <code>0c</code>: the address and count, then that many bytes</td>
+<td><span class="t t-code">code</span> (handler <code>0x27f4</code>)</td>
 </tr>
 <tr>
 <td><a class="rid" id="U2" href="#U2">U2</a></td>
-<td><code>0C</code></td>
-<td>POKE</td>
-<td>address low, high; <code>00</code>, <code>00</code>; the data</td>
-<td>none. At most 16 bytes a message</td>
-<td><span class="t t-reported">reported</span> (<a href="https://superos303.com/doc/s900">SuperOS303</a>)</td>
+<td><code>0c</code></td>
+<td>POKE (write)</td>
+<td>a 4-byte address, then a stream of up to <code>0xffff</code> data bytes</td>
+<td>none</td>
+<td><span class="t t-code">code</span> (handler <code>0x26e8</code>)</td>
 </tr>
 <tr>
 <td><a class="rid" id="U3" href="#U3">U3</a></td>
-<td><code>0D</code></td>
-<td>CALL</td>
-<td>address low, high</td>
-<td>none: it jumps there</td>
-<td><span class="t t-reported">reported</span> (<a href="https://superos303.com/doc/s900">SuperOS303</a>)</td>
+<td><code>0d</code></td>
+<td>CALL (execute)</td>
+<td>a 2-byte address</td>
+<td>none; the OS jumps there in segment 0</td>
+<td><span class="t t-code">code</span> (handler <code>0x26f8</code>)</td>
 </tr>
 </tbody>
 </table></div>
-<p>The addresses are 16 bits, so they reach one 64 KB segment of the V30's memory; which segment is not stated
-(<span class="t t-inferred">inferred</span>). Function codes <code>00</code> to <code>0A</code> are Akai's documented ones (<a href="/s900/midi-documented/#messages">Documented MIDI</a>),
-so <code>0C</code> to <code>0E</code> follow straight on from them; whether <code>0B</code> does anything is not known.</p>
+<p>These three are <strong>ungated</strong>: the only test before a frame reaches its handler is the SysEx device match, and that
+match is fixed (below), so poke, execute and peek answer at power-on with no mode set, no service state and no key
+held. It is a developers' debug surface left in the shipping OS, in no published Akai chart.
+<a href="https://superos303.com/doc/s900">SuperOS303</a> independently document the same peek, poke and call messages in the
+stock OS and remove them in their replacement; our rows are read from the image.</p>
+<p>With peek and poke a computer can follow what the unit shows and push panel actions into it: the screen-text buffer
+can be read at around <code>0x7b62</code>, and a key code can be written to the variable at <code>0x9194</code>. That is the basis of a
+remote panel, but only through this generic memory interface — the firmware has no dedicated screen-read or
+key-inject command (<span class="t t-inferred">inferred</span>).</p>
+<h3 id="the-sample-dump-gate-and-the-device-match">The sample-dump gate and the device match</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="G1" href="#G1">G1</a></td>
+<td>Universal Sample Dump reception gate</td>
+<td>a flag at <code>0x12e6</code> holds <code>0xff</code> at power-on, so the <code>F0 7E</code> sample-dump path (parser <code>0x2108</code>) is <strong>on</strong>; opcode <code>06</code> writes <code>0xff</code> to enable it, <code>05</code> writes <code>0</code> to disable it</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G2" href="#G2">G2</a></td>
+<td>SysEx device match</td>
+<td>the device-match byte at <code>0x7b8b</code> holds <code>0x80</code> (omni) and no instruction in the image ever writes it, so the match is fixed omni — every unit on the line answers whatever the frame's <code>dev</code> byte is</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G3" href="#G3">G3</a></td>
+<td>Transmit port</td>
+<td>the "control by MIDI / RS-232" setting (<code>0x7b8d</code>) chooses where replies go; inbound parsing does not read it</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>On the S900 these messages come in over MIDI. Its RS-232 port is a separate 8251 used only by the boot loader
+(<a href="/s900/boot-and-firmware/#reset-a-serial-program-loader">Boot and firmware</a>); at runtime the firmware services the
+MIDI receive, so whether RS-232 <em>input</em> reaches the parser on a real unit is unconfirmed (output over RS-232 is in
+the documented settings). The <a href="/s950/midi-undocumented/">S950</a> differs: it shares one serial controller between
+MIDI and RS-232, so there the whole set is reachable over either.</p>
 <h2 id="how-it-was-found">How it was found</h2>
-<p>Read from <a href="https://superos303.com/doc/s900">SuperOS303's manual for SuperOS-900</a>, section 16, which says the S900
-answers these three messages and that SuperOS keeps them as they are. The same manual says that in the stock OS a
-machine fault leads to a service engineer's memory monitor, which SuperOS removes (<span class="t t-reported">reported</span>). Nothing here was read in
-an image or tried on a unit by us.</p>
+<p>The opcode table and each handler were read in a headless disassembler run over the ROM 1.2a image. The frame
+format and the two-halves payload encoding match Akai's documented messages, so the librarian opcodes
+(<code>00</code>–<code>0a</code>) line up with the public SysEx chart; the three memory opcodes (<code>0c</code>, <code>0d</code>, <code>0e</code>) are the ones with no
+documented name. <a href="https://superos303.com/doc/s900">SuperOS303</a>, who wrote a replacement OS for the unit,
+independently describe the same three service messages and the service monitor a fault drops into, which
+corroborates the memory interface. Nothing here was tried on a unit.</p>
 <h2 id="open-questions">Open questions</h2>
 <div class="tw"><table>
 <thead>
@@ -101,27 +208,23 @@ an image or tried on a unit by us.</p>
 <tbody>
 <tr>
 <td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
-<td>Which ROM and disk OS versions have the three service messages (1.2 ROM, disk 2.0, 4.0)</td>
+<td>Which other ROM and disk OS versions carry the three memory opcodes (1.2a is read; 1.2c and the disk systems are not)</td>
 </tr>
 <tr>
 <td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
-<td>Which segment PEEK and POKE address, and whether <code>0B</code> is a fourth command</td>
+<td>Whether RS-232 input reaches the parser on a real S900 at runtime, and whether a remote panel built on peek/poke works in practice</td>
 </tr>
 <tr>
 <td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
-<td>What the service memory monitor shows, whether it takes commands over MIDI or RS-232, and whether it can be reached without a fault</td>
+<td>Whether the <a href="/s950/midi-undocumented/">S950</a> answers the identical opcode set (its own folder has the read)</td>
 </tr>
 <tr>
 <td><a class="rid" id="Q4" href="#Q4">Q4</a></td>
-<td>Whether the <a href="/s950/midi-undocumented/">S950</a> answers the same messages</td>
-</tr>
-<tr>
-<td><a class="rid" id="Q5" href="#Q5">Q5</a></td>
-<td>Whether the CAT function code (illegible in the scan read) and the sample dump request code match the later <a href="/s950/">S950</a> and the MIDI Sample Dump Standard</td>
+<td>What the service memory monitor (reached on a CPU fault, <a href="/s900/boot-and-firmware/#debug-monitor-on-cpu-traps">Boot and firmware</a>) accepts from the keypad</td>
 </tr>
 </tbody>
 </table></div><div data-pagefind-ignore><h2 id="pages">S900 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/s900/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/s900/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><b>Undocumented MIDI</b></td><td>what the firmware accepts or sends beyond the documents</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/s900/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/s900/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/s900/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/s900/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/s900/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/s900/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>28 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 28 Dec 2026 from a63b71c</footer>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 28 Dec 2026 from ac73ab4</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

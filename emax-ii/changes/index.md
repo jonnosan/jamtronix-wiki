@@ -4,4 +4,6 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C3 | 28 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/emax-ii/boot-and-firmware/index.md#hidden-modes), [menu-map.md](https://wiki.jamtronix.com/emax-ii/menu-map/index.md), [hardware.md](https://wiki.jamtronix.com/emax-ii/hardware/index.md), [midi-undocumented.md](https://wiki.jamtronix.com/emax-ii/midi-undocumented/index.md), [midi-documented.md](https://wiki.jamtronix.com/emax-ii/midi-documented/index.md), [sources.md](https://wiki.jamtronix.com/emax-ii/sources/index.md), [README.md](https://wiki.jamtronix.com/emax-ii/index.md) | E-mu diagnostics document read: self-test, every hidden test |
+| C2 | 28 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/emax-ii/boot-and-firmware/index.md#a-monitor-in-the-boot-rom), [sources.md](https://wiki.jamtronix.com/emax-ii/sources/index.md), [README.md](https://wiki.jamtronix.com/emax-ii/index.md) | Boot ROM read: its debug monitor |
 | C1 | 28 Dec 2026 | All files | First published |

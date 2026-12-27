@@ -2,7 +2,7 @@
 
 The S612's modes, from the owner's manual ([Internet Archive](https://archive.org/details/synthmanual-akai-S612ownersmanual)),
 for either firmware version. There is no screen: one digit (MIDI CH) and the buttons' LEDs show the state.
-Complete at the level of modes; **nothing was watched on a unit and no firmware was read.**
+Complete at the level of modes; **nothing was watched on a unit** (there is no screen, so the firmware read adds no menu text).
 
 ## Panel
 

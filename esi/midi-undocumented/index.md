@@ -2,27 +2,97 @@
 
 ## Summary
 
-None found. E-mu's chart says SysEx is implemented, but no ESI SysEx document was found, nor any third-party
-description of its messages. The one report is a limit: zones can't be programmed by SysEx from a computer editor
-(reported: [Sound On Sound, Dec 2001](https://www.soundonsound.com/techniques/emu-esi-samplers-masterclass)).
+The ESI's MIDI command surface is larger than E-mu's chart, which marks System Exclusive "no" in both directions and
+lists only the sample dump ([midi-documented.md](https://wiki.jamtronix.com/esi/midi-documented/index.md)). A headless 68000 disassembly of OS 3.02 shows
+the unit receives two SysEx families behind a device-id gate — an E-mu manufacturer frame with a six-command set, and
+the full MIDI Sample Dump Standard — into a 511-byte bounded receive buffer (drop-on-overflow). One of the E-mu
+commands replies. A 2001 report of editing an ESI "over SysEx", zones excepted, is consistent with this
+([Sound On Sound, Dec 2001](https://www.soundonsound.com/techniques/emu-esi-samplers-masterclass)).
+
+The surface is structurally identical in OS 1.04, 2.10, 3.0 and 3.02; only addresses move. Two further undocumented
+items sit beside it: a Program-Change "REMOTE LOAD" bank load, and a debug monitor that is compiled in but dormant.
+
+**No remote front panel is exposed over MIDI**: nothing reads the display and nothing injects key presses, unlike EOS
+on the [E6400](https://wiki.jamtronix.com/e6400/index.md). The nearest is a partial "remote data knob" (cmd 2 below), which sets the value of whatever
+field is already selected on the unit, but cannot choose the field and returns nothing.
+
+Nothing was tried on a unit.
 
 ## Messages
 
-None decoded.
+The unit receives two SysEx families behind a device-id gate, and beside them sit a Program-Change bank load and
+a debug monitor that is present but never armed.
+
+### E-mu manufacturer SysEx and the Sample Dump Standard
+
+The SysEx dispatch at `0x671a0` routes an incoming System Exclusive message to one parser. For the E-mu family the
+frame is the manufacturer byte `18`, a product byte `20`, a device-id byte (compared with the stored device id at
+`0xf85264`), then a command number; the parser accepts command numbers 0 to 5 only (`buf[3] < 6`). The Sample Dump
+Standard arrives on the separate universal `F0 7E` path.
+
+| ID | Command | Bytes | Replies | What it does | Tag |
+|---|---|---|---|---|---|
+| M1 | cmd 0 / cmd 1 | `F0 18 20 dev 00` or `… 01` | no | accepted but do nothing; never implemented in any OS version | code |
+| M2 | cmd 2 — set selected field value ("remote data knob") | `F0 18 20 dev 02 lo hi` | no | sets the value of the field already selected on the unit; cannot select a field, no readback | code |
+| M3 | cmd 3 — master volume | `F0 18 20 dev 03 lo hi` | no | sets master volume | code |
+| M4 | cmd 4 — clear edit flag | `F0 18 20 dev 04` | no | clears the edit flag | code |
+| M5 | cmd 5 — catalogue / name dump | `F0 18 20 dev 05 sub …` | yes: `F0 18 20 dev 12 sub {name records} F7` | returns the names of drives, banks, presets or samples (by sub-command) | code |
+| M6 | Sample Dump Standard | `F0 7E ch {01 header / 02 data / 03 request / 7C–7F handshake}` | yes (a request is answered with `02` data packets) | universal MIDI SDS; the channel byte is not compared on this path | code |
+
+The catalogue dump (M5) is a transmit path, so "receive only" understates the unit: it answers a name request with a
+`12` reply frame.
+
+### MIDI Program-Change bank load ("REMOTE LOAD")
+
+Separate from SysEx, and not a host data push. A Program Change whose number equals a configurable magic value (the
+stored number at `0xf85279`, less one) arms a flag (`0xf8527c`); the next Program Change received then loads that bank
+number from the sampler's **own attached SCSI or floppy drive**. No SysEx, no host payload. It is entry 6 of the MIDI
+dispatch table (`0x34422` → the loader at `0x2fe08`), labelled by the string "REMOTE LOAD" at `0x2fde6`. In OS 1.04
+the string reads "REMOTE COMMAND" and the handler is different; the "REMOTE LOAD" form runs from OS 2.10 onward.
 
 | ID | Item | What is known | Tag |
 |---|---|---|---|
-| X1 | Editor SysEx | zone parameters can't be set by it; that other parameters can is our reading of the remark | reported ([Sound On Sound, Dec 2001](https://www.soundonsound.com/techniques/emu-esi-samplers-masterclass)); inferred |
-| X2 | Product byte | not found. The ESI derives from the Emulator IIIX; E-mu's ID is `18` on all its products (inferred) | inferred |
+| R1 | REMOTE LOAD | arm with a magic Program Change, then a Program Change loads that bank from the unit's own drive; no host transfer | code |
+
+### A dormant 68000 debug monitor
+
+The image carries a complete GDB-like debug monitor (help text at `0x64100`): read/write CPU registers, read memory in
+byte/word/long and write it back, continue, single-step, dump the two sound-chip register sets, dump sound memory, all
+with `$…#checksum` framing. It installs on the CPU exception vectors (several TRAPs, trace, the autovectors and the
+exception range) so that a trap would break into its REPL at `0x65252`. **It is never armed in shipping firmware**:
+its single arming routine at `0x63566` — which configures the mailbox, installs the vectors and breaks in — has zero
+references anywhere in the 512 KB image, confirmed by an exhaustive scan for every kind of reference (call, jump,
+pushed address, data pointer, immediate). So stock firmware enters it over no interface; only a development build, a
+debug-ROM variant or a RAM patch jumping to `0x63566` would reach it.
+
+Its transport would be a passive dual-port-RAM mailbox at physical address `0x7F000` (64-byte blocks, 60-byte payload,
+status words in shared RAM), which nothing else in the image touches — not the SCSI controller, not the sound chips.
+Which connector, if any, physically decodes `0x7F000` would need the schematic. The monitor code is present and
+byte-identical in all four OS versions. It is not reachable over MIDI.
+
+| ID | Item | What is known | Tag |
+|---|---|---|---|
+| D1 | Debug monitor | compiled in, installs on the exception vectors, but its only arming routine has no callers, so it is dormant in every shipping OS | code |
+| D2 | Mailbox | the monitor's transport is a dual-port-RAM window at `0x7F000`, untouched by the rest of the image | code; the hardware behind `0x7F000` is inferred |
+
+### Cross-version
+
+| ID | Item | What is known | Tag |
+|---|---|---|---|
+| V1 | Same surface everywhere | the SysEx command set (cmd 0–5 plus SDS), the device-id gate, the 511-byte buffer, the catalogue reply, REMOTE LOAD and the dormant monitor are all present in OS 1.04, 2.10, 3.0 and 3.02; only addresses move | code |
+| V2 | No growth | cmd 0 and cmd 1 are accepted no-ops in every version, and no command of 6 or higher exists in any version | code |
 
 ## How it was found
 
-From E-mu's manual, reviews and a 2001 tips article. No firmware was read.
+The SysEx dispatch, the command parser, the Program-Change handler and the debug-monitor code were read from a
+headless 68000 disassembly of OS 3.02, with the same regions in OS 1.04, 2.10 and 3.0 compared to confirm the
+surface does not change across versions. The monitor was shown to be dormant by scanning the whole 512 KB image
+for any reference to its arming routine and finding none. Nothing was tried on a unit.
 
 ## Open questions
 
 | ID | Question |
 |---|---|
-| Q1 | The SysEx header and command set, and whether it is the Emulator IIIX's |
-| Q2 | Whether any message presses keys or reads the display, as EOS's remote front panel does on the [E6400](https://wiki.jamtronix.com/e6400/index.md) |
-| Q3 | What the diagnostics module holds besides test tones |
+| Q1 | Which connector, if any, physically decodes the debug mailbox at `0x7F000` (needs the ESI schematic) |
+| Q2 | The full set of sub-commands the catalogue dump (cmd 5) answers, beyond drives, banks, presets and samples |
+| Q3 | Whether the diagnostics' serial test sends anything a connected device would act on |

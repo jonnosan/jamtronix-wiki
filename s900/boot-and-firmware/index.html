@@ -31,10 +31,10 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#boot-sequence">Boot sequence</a></li><li><a href="#firmware-update">Firmware update</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">S900 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/akai/">Akai</a> › <a href="/s900/">S900</a> › Boot and firmware · last changed 28 Dec 2026 (9de2c83) · <a id="report" data-title="S900 Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/s900/boot-and-firmware.md">GitHub</a> · <a href="/s900/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Akai S900: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/s900/boot-and-firmware/ (last changed 28 Dec 2026, 9de2c83). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/s900/" >Overview</a><a href="/s900/midi-documented/" >Documented MIDI</a><a href="/s900/midi-undocumented/" >Undocumented MIDI</a><a href="/s900/hardware/" >Hardware</a><a href="/s900/boot-and-firmware/" class="on">Boot and firmware</a><a href="/s900/file-formats/" >File formats</a><a href="/s900/menu-map/" >Menu map</a><a href="/s900/sources/" >Sources</a><a href="/s900/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="akai-s900-boot-and-firmware">Akai S900: boot and firmware</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#boot-sequence">Boot sequence</a></li><li><a href="#reset-a-serial-program-loader">Reset: a serial program loader</a></li><li><a href="#debug-monitor-on-cpu-traps">Debug monitor on CPU traps</a></li><li><a href="#firmware-update">Firmware update</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">S900 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/akai/">Akai</a> › <a href="/s900/">S900</a> › Boot and firmware · last changed 28 Dec 2026 (ac73ab4) · <a id="report" data-title="S900 Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/s900/boot-and-firmware.md">GitHub</a> · <a href="/s900/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Akai S900: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/s900/boot-and-firmware/ (last changed 28 Dec 2026, ac73ab4). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/s900/" >Overview</a><a href="/s900/midi-documented/" >Documented MIDI</a><a href="/s900/midi-undocumented/" >Undocumented MIDI</a><a href="/s900/hardware/" >Hardware</a><a href="/s900/boot-and-firmware/" class="on">Boot and firmware</a><a href="/s900/file-formats/" >File formats</a><a href="/s900/menu-map/" >Menu map</a><a href="/s900/sources/" >Sources</a><a href="/s900/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="akai-s900-boot-and-firmware">Akai S900: boot and firmware</h1>
 <h2 id="firmware-images">Firmware images</h2>
-<p>The OS is in two EPROMs, and from ROM version 1.2 a newer OS can be booted from floppy. No image was read for this
-page; versions and chip details are others' reports.</p>
+<p>The OS is in two EPROMs, and from ROM version 1.2 a newer OS can be booted from floppy. ROM 1.2a was read (below,
+and <a href="/s900/sources/#firmware-builds-read">Sources</a>); other versions and chip details are others' reports.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -83,7 +83,7 @@ page; versions and chip details are others' reports.</p>
 </tr>
 </tbody>
 </table></div>
-<p>No release dates are known for any version. Size and SHA-256 of the images are not given here because none was read.</p>
+<p>No release dates are known for any version. Size and SHA-256 of the 1.2a set read are in <a href="/s900/sources/#firmware-builds-read">Sources</a>.</p>
 <h2 id="boot-sequence">Boot sequence</h2>
 <div class="tw"><table>
 <thead>
@@ -127,11 +127,79 @@ page; versions and chip details are others' reports.</p>
 <tr>
 <td><a class="rid" id="B7" href="#B7">B7</a></td>
 <td>after a machine fault the stock OS can enter a service engineer's memory monitor</td>
-<td><span class="t t-reported">reported</span> (<a href="https://superos303.com/doc/s900">SuperOS303</a>)</td>
+<td><span class="t t-reported">reported</span> (<a href="https://superos303.com/doc/s900">SuperOS303</a>); <span class="t t-code">code</span> (1.2a: trap vectors to a monitor, <a href="#debug-monitor-on-cpu-traps">below</a>)</td>
 </tr>
 </tbody>
 </table></div>
-<p>No key held at power-on is documented or reported.</p>
+<h2 id="reset-a-serial-program-loader">Reset: a serial program loader</h2>
+<p>The first code to run at reset (ROM <code>0x7F80</code>, reached from <code>FFFF:0000</code>) is a small loader that the manuals do not
+mention.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Step</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="L1" href="#L1">L1</a></td>
+<td>sets up the 8255 and reads its port B (<code>0x62</code>), the key-matrix columns</td>
+<td><span class="t t-code">code</span>; the port's wiring <span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/akai/s900.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="L2" href="#L2">L2</a></td>
+<td>port B all ones (no key down): copies the 32 KB ROM to RAM at <code>0000:0000</code> and runs it there</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L3" href="#L3">L3</a></td>
+<td>anything else: sets up the RS-232 port's 8251 (8 data bits, no parity, 1 stop, ×16 clock), reads a 2-byte length (low byte first), then that many bytes into RAM from <code>0000:0000</code>, and jumps to <code>0000:0000</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L4" href="#L4">L4</a></td>
+<td>the 8251's clock is timer count 52, which gives 9,615 baud (9600) on the 8 MHz timer clock MAME gives</td>
+<td><span class="t t-code">code</span> (the count); <span class="t t-inferred">inferred</span> (the clock)</td>
+</tr>
+<tr>
+<td><a class="rid" id="L5" href="#L5">L5</a></td>
+<td>to enter it: hold a panel key while switching on (any key pulls a column low in MAME's model of the matrix)</td>
+<td><span class="t t-inferred">inferred</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>So a program of up to 64 KB can be sent over RS-232 at power-on and run in place of the ROM, with no disk and no
+SysEx. Nothing checks what arrives. Untried.</p>
+<h2 id="debug-monitor-on-cpu-traps">Debug monitor on CPU traps</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="D1" href="#D1">D1</a></td>
+<td>the image's first bytes double as the interrupt table: single-step, breakpoint, overflow and bound traps (vectors 1, 3, 4, 5) go to one routine at <code>0x0AED</code>; NMI (vector 2), the MIDI and serial receive, goes to <code>0x0E2D</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D2" href="#D2">D2</a></td>
+<td>the routine saves every register to <code>0000:0100</code>–<code>0x0113</code> and waits for keys: one (internal code <code>0x0A</code>) runs a RAM test (<code>AAAA</code> then <code>5555</code>, reporting the bad bit), one (<code>0x0D</code>) returns to the interrupted program, one (<code>0x10</code>) calls a routine not identified</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D3" href="#D3">D3</a></td>
+<td>nothing in the program raises those traps on purpose: the monitor appears after a CPU fault or a breakpoint, which fits the reported service engineer's monitor (B7)</td>
+<td><span class="t t-code">code</span> (vectors); <span class="t t-inferred">inferred</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>No other key held at power-on is documented or reported.</p>
 <h2 id="firmware-update">Firmware update</h2>
 <div class="tw"><table>
 <thead>
@@ -183,7 +251,7 @@ page; versions and chip details are others' reports.</p>
 </tr>
 <tr>
 <td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
-<td>Whether a key held at power-on skips the disk boot or starts a test</td>
+<td>Which keys reach port B at reset, and the loader's real baud rate</td>
 </tr>
 <tr>
 <td><a class="rid" id="Q4" href="#Q4">Q4</a></td>
@@ -191,7 +259,7 @@ page; versions and chip details are others' reports.</p>
 </tr>
 </tbody>
 </table></div><div data-pagefind-ignore><h2 id="pages">S900 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/s900/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/s900/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/s900/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/s900/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/s900/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/s900/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/s900/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/s900/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>28 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 28 Dec 2026 from a63b71c</footer>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 28 Dec 2026 from ac73ab4</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

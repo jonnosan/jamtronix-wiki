@@ -4,8 +4,8 @@
 
 | ID | Title | Version, date | Where from | Used for |
 |---|---|---|---|---|
-| D1 | E-mu, ESI-32 operation manual | undated; mentions software 1.04 | [ManualsLib](https://www.manualslib.com/manual/2450386/E-Mu-Esi-32.html) | modules, menu map, Special, MIDI functions, sample dump, specifications |
-| D2 | E-mu, ESI2000 operation manual | undated | [ManualsLib](https://www.manualslib.com/manual/1105146/Esi-Esi2000.html) | that the ESI-2000 has its own manual with a MIDI chart; not read in detail |
+| D1 | E-mu, ESI-32 operation manual | undated; mentions software 1.04 | [ManualsLib](https://www.manualslib.com/manual/2450386/E-Mu-Esi-32.html) | modules, menu map, Special, MIDI functions, sample dump, the MIDI implementation chart (read from the page's text layer), specifications |
+| D2 | E-mu, ESI operation manual (filed as ESI2000 on ManualsLib; covers the 64-voice ESI, Turbo option, OS 3.00, ©1997 on its version page) | undated | [ManualsLib](https://www.manualslib.com/manual/1105146/Esi-Esi2000.html) | MIDI implementation chart, software version page, RAM test, specifications |
 | D3 | E-mu, ESI-4000 brochure | 1999 | [Audiofanzine](https://medias.audiofanzine.com/files/brochure-esi-4000-480200.pdf) | ESI-4000 models, memory, panel, Turbo option, specifications |
 | D4 | E-mu, EOS 4.0 operation manual | 1998 | [Audiofanzine](https://medias.audiofanzine.com/files/e-mu-eos-4-manual-476441.pdf) | EOS samplers reading ESI-32 banks and drives |
 
@@ -13,11 +13,16 @@ Facts are paraphrased from these documents, not quoted.
 
 ## Firmware builds read
 
-None.
+| ID | Build | Size | SHA-256 | Where from |
+|---|---|---|---|---|
+| R1 | 1.04, joined | 524,288 bytes | `df91a617c276697314ac89e4711982721c11ff7c6439b1c56328f57089fa5870` | an owner's two chips (high and low bytes), from a public archive, interleaved |
+| R2 | 2.10, joined | 524,288 bytes | `7994a8fc89d9e509a84155f86baffe519f922ae0a103007fa9d7eeaab423428e` | as R1 |
+| R3 | 3.0, joined | 524,288 bytes | `c34ee4c720ee61c9860986c79e54680122fb283c42887316482b07171709957a` | as R1 |
+| R4 | 3.02, joined | 524,288 bytes | `048e2131f4fc26f21c61235f01329d7559f2183061fcb9fb0d6a56da9f5e7dc5` | as R1 |
 
 ## Tools
 
-None.
+Ghidra 12.2 (68000 family), headless: a full listing with cross-references and a decompile of 3.02.
 
 ## Prior art
 

@@ -4,7 +4,7 @@ For the ESI-32, from the menu map and Special pages of its operation manual
 ([ManualsLib](https://www.manualslib.com/manual/2450386/E-Mu-Esi-32.html)); the ESI-4000 and ESI-2000 keep the same
 interface (documented: [ESI-4000 brochure](https://medias.audiofanzine.com/files/brochure-esi-4000-480200.pdf)). Every
 module's numbered functions are listed, and the Master/Global submodules mapped; how a function's own pages run is
-not. The diagnostics entry is reported by others. Nothing was watched on a unit.
+not. The diagnostics entry is reported by others; its code check and items are read from OS 3.02. Nothing was watched on a unit.
 
 ## Panel
 
@@ -49,7 +49,7 @@ stateDiagram-v2
 | S7 | `special.ram-test` | a test of CPU and sample memory | Master/Global, 8, 8 | | documented |
 | S8 | `midi.menu` | MIDI: 1 MIDI mix, 2 globals (basic channel, mode, controllers), 3 MIDI load bank, 4 volume pedal, 5 volume and pan, 6 multimode enable | Master/Global, 9 | | documented |
 | S9 | `diag.code` | a request for a code | Master/Global, 8, 0 | | reported ([Sound On Sound, Dec 2001](https://www.soundonsound.com/techniques/emu-esi-samplers-masterclass)) |
-| S10 | `diag.tones` | the diagnostics, with 1 kHz and 19 kHz test tones on all outputs | Master/Global, 8, 0, 1358 | | reported ([Sound On Sound, Dec 2001](https://www.soundonsound.com/techniques/emu-esi-samplers-masterclass)) |
+| S10 | `diag.tones` | the diagnostics menu: panel and keyboard, RAM, serial, jack detection, effects RAM, EEPROM, sine-wave (1 kHz or 19 kHz on all outputs), autotest, disk diagnostics ([boot-and-firmware.md](https://wiki.jamtronix.com/esi/boot-and-firmware/index.md#the-diagnostics-module-from-os-302)) | Master/Global, 8, 0, 1358 | | reported ([Sound On Sound, Dec 2001](https://www.soundonsound.com/techniques/emu-esi-samplers-masterclass)); the items code (OS 3.02) |
 | S11 | `sample.menu` | Sample Management: 0 select, 1 load, 2 rename, 3 erase, 4 copy, 5 setup, 6 place, 7 arm sampling, 8 force sampling, 9 MIDI sample dump | Sample Management | | documented |
 | S12 | `preset-man.menu` | Preset Management: 1 load, 2 rename, 3 erase, 4 copy, 5 create, 6 size, 7 merge | Preset Management | | documented |
 | S13 | `digital.menu` | Digital Processing: 0 select sample, 1 setup, 2 loop, 3 truncation, 4 copy, 5 cut, 6 paste, 7 tools I (calculator, taper, gain, reverse, stereo/mono, left/right, DC filter, integrity), 8 tools II (rate conversion, tuning, compressor, EQ, time compression, pitch change, Transform Multiplication, Doppler/pan), 9 undo | Digital Processing | | documented |
@@ -69,7 +69,7 @@ stateDiagram-v2
 | M7 | `special.menu` | 5 | `special.version` | | none | documented |
 | M8 | `special.menu` | 8 | `special.ram-test` | | none | documented |
 | M9 | `special.menu` | 0 | `diag.code` | not on the menu | none | reported ([Sound On Sound, Dec 2001](https://www.soundonsound.com/techniques/emu-esi-samplers-masterclass)) |
-| M10 | `diag.code` | 1358 | `diag.tones` | | none | reported ([Sound On Sound, Dec 2001](https://www.soundonsound.com/techniques/emu-esi-samplers-masterclass)) |
+| M10 | `diag.code` | 1358 | `diag.tones` | | none | reported ([Sound On Sound, Dec 2001](https://www.soundonsound.com/techniques/emu-esi-samplers-masterclass)); code (OS 3.02 compares with `0x54E`, and asks only once per power-on) |
 | M11 | `play` | Sample Management | `sample.menu` | | none | documented |
 | M12 | `play` | Preset Management | `preset-man.menu` | | none | documented |
 | M13 | `play` | Digital Processing | `digital.menu` | | none | documented |
@@ -105,6 +105,6 @@ MIDI Load Bank on, loads disk banks.
 
 | ID | Question |
 |---|---|
-| Q1 | The other pages of the diagnostics module |
+| Q1 | How each diagnostics page is driven (its own keys), read in the code |
 | Q2 | Whether ESCAPE leaves a module at once or one level at a time |
 | Q3 | Any differences in the ESI-4000 and ESI-2000 menus, such as Turbo effects pages |

@@ -4,10 +4,10 @@
 |---|---|---|
 | I1 | Maker | Akai (Akai Professional) |
 | I2 | Model(s) covered | S950 MIDI Digital Sampler, 3U rack, with and without the IB-109 SCSI board. It is an updated [S900](https://wiki.jamtronix.com/s900/index.md), whose SysEx document, sample dump and disk format it shares |
-| I3 | Firmware studied | none read. ROM versions 1.0a, 1.2a and 1.2b are known from others' work; no addresses in this folder are ours, they are [MAME's](https://github.com/mamedev/mame/blob/master/src/mame/akai/s900.cpp) |
+| I3 | Firmware studied | ROM 1.0a, 1.2a and 1.2b, read off line (the reset loader, the trap monitor, the SysEx parser); other addresses in this folder are [MAME's](https://github.com/mamedev/mame/blob/master/src/mame/akai/s900.cpp) |
 | I4 | Units examined | none |
 | I5 | Findings as of | 28 Dec 2026 |
-| I6 | Study level | documents only |
+| I6 | Study level | firmware read |
 | I7 | Released | 1988 (reported: [MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/s900.cpp), [polynominal.com](https://polynominal.com/akai-s950)) |
 | I8 | Latest official firmware | ROM 1.2b, needed by the SCSI board (reported: [polynominal.com](https://polynominal.com/akai-s950), [MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/s900.cpp)); no dates found |
 
@@ -16,9 +16,9 @@
 | ID | Part | Status | File |
 |---|---|---|---|
 | S1 | Documented MIDI | the chart and the manual's MIDI pages; for SysEx, Akai points to the S900 document, which is restated in the [S900 folder](https://wiki.jamtronix.com/s900/midi-documented/index.md) | [midi-documented.md](https://wiki.jamtronix.com/s950/midi-documented/index.md) |
-| S2 | Undocumented MIDI | none found; the S900's reported service messages are untried here | [midi-undocumented.md](https://wiki.jamtronix.com/s950/midi-undocumented/index.md) |
+| S2 | Undocumented MIDI | the S900 librarian set plus an ungated poke / execute / peek memory interface, read from the ROMs; reachable over RS-232 as well as MIDI | [midi-undocumented.md](https://wiki.jamtronix.com/s950/midi-undocumented/index.md) |
 | S3 | Hardware and memory map | chips, banked memory and options, from [MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/s900.cpp) and reviews | [hardware.md](https://wiki.jamtronix.com/s950/hardware/index.md) |
-| S4 | Boot and firmware update | ROM versions, the boot disk route, two third-party systems | [boot-and-firmware.md](https://wiki.jamtronix.com/s950/boot-and-firmware/index.md) |
+| S4 | Boot and firmware update | ROM versions, the boot disk route, two third-party systems; the reset loader and trap monitor, read from the ROMs | [boot-and-firmware.md](https://wiki.jamtronix.com/s950/boot-and-firmware/index.md) |
 | S5 | File and filesystem formats | the S900 filesystem plus high-density floppies, from [akaiutil](https://sourceforge.net/projects/akaiutil/) | [file-formats.md](https://wiki.jamtronix.com/s950/file-formats/index.md) |
 | S6 | Menu map | functions, MIDI and DISK pages from the manual; the edit pages only in outline; no script can navigate it | [menu-map.md](https://wiki.jamtronix.com/s950/menu-map/index.md) |
 
@@ -33,6 +33,8 @@
 | F5 | It reads S900 disks and S1000 disks (the extra bits ignored), double or high density | documented; reported ([Music Technology, Jan 1989](https://www.muzines.co.uk/articles/akai-s950-digital-sampler/16)) |
 | F6 | A third-party system boots from floppy in place of the ROM OS: [S950FX](https://s950fx.com) turns it into a real-time 12-bit processor | reported ([S950FX](https://s950fx.com)) |
 | F7 | SCSI came by the IB-109 board, with ROM 1.2b | reported ([polynominal.com](https://polynominal.com/akai-s950)) |
+| F8 | **A program loader on the MIDI port at reset**: with a key held at power-on, every ROM version takes a length and up to 64 KB through the MIDI/RS-232 port into RAM and runs it; CPU faults open a debug monitor | code; the key inferred ([boot-and-firmware.md](https://wiki.jamtronix.com/s950/boot-and-firmware/index.md#reset-a-program-loader-on-the-midi-port)) |
+| F9 | **An ungated memory interface over SysEx**: poke, execute and peek any location in the first 64 KB, with no mode or password gate (the device field is fixed omni). The S950's one 6850 ACIA is shared, so the whole SysEx surface is reachable over RS-232 as well as MIDI — the basis for a remote panel (read the display, inject a key) | code ([midi-undocumented.md](https://wiki.jamtronix.com/s950/midi-undocumented/index.md#messages)) |
 
 Across models: [Akai samplers compared](https://wiki.jamtronix.com/topics/compare-akai-s-series/index.md); [sampler disk formats and their tools](https://wiki.jamtronix.com/topics/topic-sampler-disk-formats/index.md).
 
