@@ -67,7 +67,20 @@ flowchart LR
 
 ### Logical: modified firmware
 
-Not covered here.
+[kpand0ra](https://kpand0ra.jamtronix.com) ([boot-and-firmware.md](https://wiki.jamtronix.com/kp3plus/boot-and-firmware/index.md#an-unofficial-firmware-kpand0ra)) lends slot 1 to effects of the owner's. The rest of the sound path is the stock one.
+
+```mermaid
+flowchart LR
+  card(["SD card: 00.syx"]):::ext --> add["kpand0ra addition"]:::dig
+  host(["computer: SysEx"]):::ext <--> add
+  add --> store["spare SDRAM: up to 8 effects"]:::dig -->|"when its program is chosen"| slot["effect slot 1"]:::dig
+  in["input"]:::dig --> slot --> mix["output mix"]:::dig
+  pad["pad X and Y, tempo"]:::dig -.-> slot
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
 
 ### Block by block
 

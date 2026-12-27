@@ -31,7 +31,7 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#boot-sequence">Boot sequence</a></li><li><a href="#buttons-held-at-power-on">Buttons held at power-on</a></li><li><a href="#firmware-update">Firmware update</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">KP3+ pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/korg/">Korg</a> › <a href="/kp3plus/">KP3+</a> › Boot and firmware · last changed 28 Dec 2026 (bab358d) · <a id="report" data-title="KP3+ Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/kp3plus/boot-and-firmware.md">GitHub</a> · <a href="/kp3plus/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Korg KP3+: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/kp3plus/boot-and-firmware/ (last changed 28 Dec 2026, bab358d). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/kp3plus/" >Overview</a><a href="/kp3plus/midi-documented/" >Documented MIDI</a><a href="/kp3plus/midi-undocumented/" >Undocumented MIDI</a><a href="/kp3plus/hardware/" >Hardware</a><a href="/kp3plus/boot-and-firmware/" class="on">Boot and firmware</a><a href="/kp3plus/file-formats/" >File formats</a><a href="/kp3plus/menu-map/" >Menu map</a><a href="/kp3plus/sources/" >Sources</a><a href="/kp3plus/dsp/" >Inside the DSP</a><a href="/kp3plus/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="kp3-boot-and-firmware">KP3+: boot and firmware</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#boot-sequence">Boot sequence</a></li><li><a href="#buttons-held-at-power-on">Buttons held at power-on</a></li><li><a href="#firmware-update">Firmware update</a></li><li><a href="#an-unofficial-firmware-kpand0ra">An unofficial firmware: kpand0ra</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">KP3+ pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/korg/">Korg</a> › <a href="/kp3plus/">KP3+</a> › Boot and firmware · last changed 28 Dec 2026 (78f82ed) · <a id="report" data-title="KP3+ Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/kp3plus/boot-and-firmware.md">GitHub</a> · <a href="/kp3plus/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Korg KP3+: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/kp3plus/boot-and-firmware/ (last changed 28 Dec 2026, 78f82ed). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/kp3plus/" >Overview</a><a href="/kp3plus/midi-documented/" >Documented MIDI</a><a href="/kp3plus/midi-undocumented/" >Undocumented MIDI</a><a href="/kp3plus/hardware/" >Hardware</a><a href="/kp3plus/boot-and-firmware/" class="on">Boot and firmware</a><a href="/kp3plus/file-formats/" >File formats</a><a href="/kp3plus/menu-map/" >Menu map</a><a href="/kp3plus/sources/" >Sources</a><a href="/kp3plus/dsp/" >Inside the DSP</a><a href="/kp3plus/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="kp3-boot-and-firmware">KP3+: boot and firmware</h1>
 <h2 id="firmware-images">Firmware images</h2>
 <p>The update ships as a <strong><code>KORG SYSTEM FILE</code></strong> (a <code>.VSB</code> file inside the updater), and the device's own update
 function writes its payload to the on-chip flash.</p>
@@ -260,12 +260,62 @@ messages are SysEx-shaped all the same, <code>F0 42 23 00 01 1A &lt;cmd&gt; … 
 </tbody>
 </table></div>
 <p>1.02 was updated to 1.04 this way on a unit. [<span class="t t-measured">measured</span> 26 Dec 2026]</p>
+<h2 id="an-unofficial-firmware-kpand0ra">An unofficial firmware: kpand0ra</h2>
+<p><a href="https://kpand0ra.jamtronix.com">kpand0ra</a> (<a href="https://github.com/jonnosan/kpand0ra">source</a>), by the author of these pages, is an addition to Korg's 1.04. It is a <strong>patch for the owner's own copy
+of Korg's file, never an image</strong>: the page makes the firmware in the browser and sends it with the update protocol above.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>What</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="AF1" href="#AF1">AF1</a></td>
+<td>up to eight new effects take the place of programs of the owner's choice, until power-off. They come from a file <code>00.syx</code> on the SD card at power-on, or over MIDI. MUTE held at power-on leaves the card's effects alone</td>
+<td><span class="t t-measured">measured</span> 27 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="AF2" href="#AF2">AF2</a></td>
+<td>the display and the pad show the new effects' own names</td>
+<td><span class="t t-measured">measured</span> 27 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="AF3" href="#AF3">AF3</a></td>
+<td>ten effects come with it, and a <a href="https://github.com/jonnosan/kpand0ra/tree/main/effects">kit</a> in Python, with a simulator, for writing others</td>
+<td><span class="t t-measured">measured</span> 27 Dec 2026 (eight of the ten)</td>
+</tr>
+<tr>
+<td><a class="rid" id="AF4" href="#AF4">AF4</a></td>
+<td>it answers SysEx that reads flash and RAM, writes RAM and calls routines (<a href="https://github.com/jonnosan/kpand0ra/tree/main/firmware#what-it-answers">messages</a>); the stock firmware has nothing like it</td>
+<td><span class="t t-code">code</span>; <span class="t t-measured">measured</span> 26 Dec 2026 (reading)</td>
+</tr>
+<tr>
+<td><a class="rid" id="AF5" href="#AF5">AF5</a></td>
+<td>it fits in erased flash behind Korg's code and changes eleven places in it. The first 8 KB, with the update mode, stay Korg's</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="AF6" href="#AF6">AF6</a></td>
+<td>the page puts Korg's 1.04 back the same way, also on a unit that no longer starts</td>
+<td><span class="t t-measured">measured</span> 26 and 27 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="AF7" href="#AF7">AF7</a></td>
+<td>the page updates 1.02 to 1.04 as well, and has a demo unit that needs no hardware</td>
+<td><span class="t t-measured">measured</span> 26 Dec 2026 (the update)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tried on one unit, from Windows and from a Mac.</p>
 <h2 id="open-questions">Open questions</h2>
 <ul>
 <li>What the power-on combinations other than P1 and P4 look like on a unit.</li>
 <li>The exact SD-card interface and its command path.</li>
-</ul><div data-pagefind-ignore><h2 id="pages">KP3+ pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/kp3plus/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/kp3plus/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/kp3plus/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>26 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/kp3plus/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/kp3plus/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/kp3plus/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/kp3plus/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>17 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/kp3plus/dsp/">KP3+: inside the DSP</a></td><td>a page of its own</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P10" href="#page-P10">P10</a></td><td><a href="/kp3plus/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>28 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 28 Dec 2026 from bab358d</footer>
+</ul><div data-pagefind-ignore><h2 id="pages">KP3+ pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/kp3plus/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/kp3plus/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/kp3plus/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/kp3plus/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/kp3plus/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/kp3plus/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/kp3plus/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/kp3plus/dsp/">KP3+: inside the DSP</a></td><td>a page of its own</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P10" href="#page-P10">P10</a></td><td><a href="/kp3plus/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>28 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 28 Dec 2026 from 78f82ed</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

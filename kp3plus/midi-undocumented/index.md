@@ -21,6 +21,8 @@ Together they are a **DSP access channel tunnelled over MIDI**: they load and re
 parameters. **The whole path is write-only over MIDI** — none of its handlers reaches a MIDI-out path — so it can
 drive the DSP but cannot read anything back out over MIDI.
 
+All of this page is the stock firmware. With [kpand0ra](https://kpand0ra.jamtronix.com), our own addition, a unit also answers SysEx that reads its memory ([AF4](https://wiki.jamtronix.com/kp3plus/boot-and-firmware/index.md#an-unofficial-firmware-kpand0ra)).
+
 ## Messages
 
 **Service sub-commands** (after `F0 42 21 … 7F`):

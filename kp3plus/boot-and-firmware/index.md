@@ -74,6 +74,23 @@ messages are SysEx-shaped all the same, `F0 42 23 00 01 1A <cmd> … F7`. [code;
 
 1.02 was updated to 1.04 this way on a unit. [measured 26 Dec 2026]
 
+## An unofficial firmware: kpand0ra
+
+[kpand0ra](https://kpand0ra.jamtronix.com) ([source](https://github.com/jonnosan/kpand0ra)), by the author of these pages, is an addition to Korg's 1.04. It is a **patch for the owner's own copy
+of Korg's file, never an image**: the page makes the firmware in the browser and sends it with the update protocol above.
+
+| ID | What | Tag |
+|---|---|---|
+| AF1 | up to eight new effects take the place of programs of the owner's choice, until power-off. They come from a file `00.syx` on the SD card at power-on, or over MIDI. MUTE held at power-on leaves the card's effects alone | measured 27 Dec 2026 |
+| AF2 | the display and the pad show the new effects' own names | measured 27 Dec 2026 |
+| AF3 | ten effects come with it, and a [kit](https://github.com/jonnosan/kpand0ra/tree/main/effects) in Python, with a simulator, for writing others | measured 27 Dec 2026 (eight of the ten) |
+| AF4 | it answers SysEx that reads flash and RAM, writes RAM and calls routines ([messages](https://github.com/jonnosan/kpand0ra/tree/main/firmware#what-it-answers)); the stock firmware has nothing like it | code; measured 26 Dec 2026 (reading) |
+| AF5 | it fits in erased flash behind Korg's code and changes eleven places in it. The first 8 KB, with the update mode, stay Korg's | code |
+| AF6 | the page puts Korg's 1.04 back the same way, also on a unit that no longer starts | measured 26 and 27 Dec 2026 |
+| AF7 | the page updates 1.02 to 1.04 as well, and has a demo unit that needs no hardware | measured 26 Dec 2026 (the update) |
+
+Tried on one unit, from Windows and from a Mac.
+
 ## Open questions
 
 - What the power-on combinations other than P1 and P4 look like on a unit.

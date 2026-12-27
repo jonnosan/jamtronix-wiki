@@ -19,7 +19,7 @@
 | S2 | Undocumented MIDI | a channel-independent `F0 42 21 … 7F` service protocol — a DSP load/reset channel and a two-stage effect-parameter editor — write-only over MIDI; and the reports the factory test program sends; code-read, `0x59` also tried on a unit | [midi-undocumented.md](https://wiki.jamtronix.com/kp3plus/midi-undocumented/index.md) |
 | S7 | Inside the DSP | the kernel, five effect slots, 41 effect types, the pad mapping and the delay memory; slots and memory partly checked on a unit | [dsp.md](https://wiki.jamtronix.com/kp3plus/dsp/index.md) |
 | S3 | Hardware and memory map | H8S/2215 control CPU + a TMS320VC5501 DSP, from the code (no schematic) | [hardware.md](https://wiki.jamtronix.com/kp3plus/hardware/index.md) |
-| S4 | Boot and firmware update | the `KORG SYSTEM FILE` VSB container, a plain public updater, the DSP program streamed from the H8S flash at boot, 17 power-on button combinations | [boot-and-firmware.md](https://wiki.jamtronix.com/kp3plus/boot-and-firmware/index.md) |
+| S4 | Boot and firmware update | the `KORG SYSTEM FILE` VSB container, a plain public updater, the DSP program streamed from the H8S flash at boot, 17 power-on button combinations; our unofficial firmware, kpand0ra | [boot-and-firmware.md](https://wiki.jamtronix.com/kp3plus/boot-and-firmware/index.md) |
 | S5 | File and filesystem formats | the `.p3a` all-data file, the SysEx dump-payload maps and what the unit needs of a card | [file-formats.md](https://wiki.jamtronix.com/kp3plus/file-formats/index.md) |
 | S6 | Menu map | complete: every menu, page and power-on combination in the code, with the factory test program; little watched on a unit | [menu-map.md](https://wiki.jamtronix.com/kp3plus/menu-map/index.md) |
 
@@ -45,6 +45,8 @@
   remote control needs no SysEx. [documented; dumps validated on a unit, measured 15 Dec 2026]
 - **No remote front panel over MIDI**: the pad-LED display is not exposed to the host, and no message injects a key
   press; the only host-readable text is *stored* data returned by the documented dumps. [code]
+- **New effects can be added**: [kpand0ra](https://kpand0ra.jamtronix.com), by the author of these pages, is a patch for Korg's 1.04 that loads up to eight of them from the SD card or over MIDI,
+  installed and removed from a web page ([boot-and-firmware.md](https://wiki.jamtronix.com/kp3plus/boot-and-firmware/index.md#an-unofficial-firmware-kpand0ra)). [measured 27 Dec 2026]
 
 Provenance tags are explained in the [top-level README](https://wiki.jamtronix.com/about/index.md#provenance).
 

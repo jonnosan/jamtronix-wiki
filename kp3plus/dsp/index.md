@@ -55,6 +55,8 @@ unit running 1.04: a 7-word pass-through in slot 1 gave the input at its output 
 clipper with its limit taken from pad X gave the calculated level and third harmonic within 0.1 dB at three pad positions. A
 program change puts the stock effect back. [measured 26 Dec 2026]
 
+[kpand0ra](https://kpand0ra.jamtronix.com) builds on this: it loads whole effects into slot 1, and has a kit for writing them ([boot-and-firmware.md](https://wiki.jamtronix.com/kp3plus/boot-and-firmware/index.md#an-unofficial-firmware-kpand0ra)).
+
 ## Effect types
 
 A slot's type number picks its overlay, through the H8S table of start routines at `0x27994`. The names are inferred from the programs that use each type.
@@ -139,7 +141,7 @@ Above them:
 | ID | Words | What | Tag |
 |---|---|---|---|
 | DM6 | `0x7C4000`–`0x7E7FFF` | the kernel's own echo ring for FX RELEASE (below), 1.536 seconds. It is written every frame under every program | code; measured 27 Dec 2026 |
-| DM7 | `0x7E8000`–`0x7FFFFF` | no use found. 8,192 words written from `0x7E8000` were unchanged after three programs had run for 8 seconds each | inferred; measured 27 Dec 2026 |
+| DM7 | `0x7E8000`–`0x7FFFFF` | no use found. 8,192 words written from `0x7E8000` were unchanged after three programs had run for 8 seconds each. [kpand0ra](https://kpand0ra.jamtronix.com) keeps its effects here | inferred; measured 27 Dec 2026 |
 
 **Two ways in.** The delays, the looper, the vinyl brake and the pitch and grain shifters point a register straight at the SDRAM and move one 32-bit
 stereo frame at a time. The reverb has no such pointers and uses **transfer lists** that the kernel runs by DMA once per block. [code]

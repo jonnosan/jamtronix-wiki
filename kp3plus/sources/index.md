@@ -23,6 +23,8 @@ image is **never** stored in this repo.
   the raw payload (big-endian, advanced mode, base `0x0`, entry `0x210`).
 - A multi-target `objdump` for per-function cross-checks against the raw bytes.
 
+- [kpand0ra](https://github.com/jonnosan/kpand0ra), our own page and firmware addition: the updates measured here were made through it, and its SysEx read a unit's memory.
+
 ## Prior art
 
 | ID | Project | What it covers |
