@@ -4,9 +4,8 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
-| C17 | 27 Dec 2026 | [midi-undocumented.md](https://wiki.jamtronix.com/motu-828mk3/midi-undocumented/index.md) | FPGA decoded; received byte reaches no read address; custom-firmware feasibility |
-| C16 | 27 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/motu-828mk3/boot-and-firmware/index.md#boot-sequence) | Standalone image selection (last-selected, FireWire default; sense pins); FPGA-load failure message |
-| C15 | 27 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/motu-828mk3/hardware/index.md#logical-inside-the-fpga-and-dsp-stock-firmware) | FPGA bitstreams decoded (was "not read") |
+| C16 | 27 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/motu-828mk3/boot-and-firmware/index.md#usb-boot-loader-and-its-flash-protocol) | USB-HID boot loader, flash protocol, recovery |
+| C15 | 27 Dec 2026 | [sources.md](https://wiki.jamtronix.com/motu-828mk3/sources/index.md) | FireWire v1.06 firmware build added |
 | C14 | 27 Dec 2026 | [README.md](https://wiki.jamtronix.com/motu-828mk3/index.md) | Link to the 828 generations comparison |
 | C13 | 27 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/motu-828mk3/boot-and-firmware/index.md#firmware-images) | FireWire model's last release confirmed as 1.06 |
 | C12 | 27 Dec 2026 | [README.md](https://wiki.jamtronix.com/motu-828mk3/index.md) | FireWire firmware 1.06; link to mk3-family comparison |

@@ -4,34 +4,63 @@
 
 | ID | Item | Value | Tag |
 |---|---|---|---|
-| B1 | Where it lives | the application in the microcontroller's flash, above a 16 KB boot loader; the FPGA's two configurations and the DSP's program in the 2 MB serial flash | code; reported ([teardown](https://khronscave.blogspot.com/2021/07/72-motu-828-mk3-teardown.html), the chips) |
+| B1 | Where it lives | the application in the microcontroller's flash, above a 16 KB boot loader; the FPGA's configuration(s) and the DSP's program in the 2 MB serial flash | code; reported ([teardown](https://khronscave.blogspot.com/2021/07/72-motu-828-mk3-teardown.html), the chips) |
 | B2 | Latest release | v1.01 (29 Nov 2012) is the Hybrid's, per owners' posts; the FireWire 828mk3's last release is v1.06, offered by MOTU | reported ([MOTUnation forum](https://www.motunation.com/forum/viewtopic.php?p=342514)); documented ([MOTU download](https://motu.com/en-us/download-center/download/149)) |
-| B3 | Image read | the Hybrid's v1.01 ("PC v1.01"), `828mk3Hybrid.bin`, 998,296 bytes ([sources.md](https://wiki.jamtronix.com/motu-828mk3/sources/index.md)) | code |
+| B3 | Images read | the Hybrid's v1.01 (`828mk3Hybrid.bin`, 998,296 bytes) and the FireWire 828mk3's v1.06 (`828mk3.bin`, 693,612 bytes) — see [sources.md](https://wiki.jamtronix.com/motu-828mk3/sources/index.md) | code |
+| B4 | FireWire v1.06 layout | three sections, all byte-sum checks matching: the ARM application (245,760 bytes, to internal flash from `0x4000`); the FireWire FPGA bitstream (283,776 bytes, an XC3S500E configuration, to the serial flash); the DSP program (163,680 bytes, to the serial flash). **No USB FPGA section** — the FireWire-only model carries a single FPGA configuration, where the Hybrid carries two | code |
 
 ## Boot sequence
 
 | ID | Item | Value | Tag |
 |---|---|---|---|
-| S1 | FPGA image at power-on | the control processor loads whichever transport mode was last selected — **FireWire by default** — from a block it saves to flash when the choice changes and restores at boot, before loading the FPGA. Two sense pins (`PA21` FireWire, `PA19` USB) override the saved choice only when exactly one reads high; the front panel can also switch it, refusing while the other port's cable is sensed | code |
-| S2 | FPGA load failure | if the FPGA will not configure, the processor shows "Bad Spartan File / Please Update Firmware" | code |
-
-This is read from the Hybrid firmware. The **FireWire-only 828mk3** (model ID `0x000015`) has no USB port, so it
-always loads the FireWire image. Not proven from the code: that both sense pins read low with no cable (which would
-let a panel choice alone fix the Hybrid's standalone mode). `PA19`'s internal pull-up is switched off, but `PA21`'s
-is apparently left on. The boot loader itself is not in the update file. [code; inferred]
+| S1 | Normal | the boot loader validates the application and runs it | inferred |
+| S2 | Invalid application | if the application fails its check the unit shows **"CPU not valid, update firmware"** and stops in the boot loader (its screen reads "828 BootLoader v1.01"). An application whose flash has lost retention after years unpowered lands here | measured 27 Dec 2026 |
+| S3 | Forced update mode | holding the front-panel **Page** knob at power-on enters the boot loader | measured 27 Dec 2026; documented ([MOTU tech note](https://motu.com/techsupport/technotes/firmware)) |
 
 ## Firmware update
 
 | ID | Item | Value | Tag |
 |---|---|---|---|
-| U1 | Method | MOTU's firmware updater application, run on a computer connected by FireWire | documented ([MOTU tech note](https://motu.com/techsupport/technotes/firmware), [readme](https://cdn-data.motu.com/downloads/audio/MOTU_Audio_Interface_Firmware_README.html)) |
-| U2 | File format | a header (size, byte sum of all that follows, version), then four sections each with its own header: ARM application (for flash from `0x4000`), FPGA bitstream (FireWire), FPGA bitstream (USB), and the DSP program, Huffman-compressed, which unpacks to a TI boot image (AIS) | code |
-| U3 | Signing | only byte sums in the file; no signature seen. Whether the boot loader, which is not in the file, checks more is not known | code |
+| U1 | Documented method | MOTU's firmware updater application; the FireWire 828mk3 updates over FireWire, the Hybrid over USB | documented ([MOTU tech note](https://motu.com/techsupport/technotes/firmware), [readme](https://cdn-data.motu.com/downloads/audio/MOTU_Audio_Interface_Firmware_README.html)) |
+| U2 | How the updater actually talks | MOTU's updater (one unified "FX Updater" binary for the whole mk3 family) carries the per-model images and flashes **over USB-HID**, using the protocol in the table below; it selects the image file from the boot loader's reported USB version number | code |
+| U3 | File format | a 24-byte header (a magic word, the header length, the byte count that follows, an image checksum, a packed version number, a build date), then a list of sections. Each section record is five 32-bit little-endian words — id, header size, data length, type (internal/byte-addressed or external/block-addressed), load address (a byte address, or a 528-byte block number) — followed by its data | code |
+| U4 | Signing | only byte sums and a CRC-16 in the file and in the update protocol; no cryptographic signature seen. The boot loader itself is not in the update file | code |
+
+## USB boot loader and its flash protocol
+
+The board carries an internal USB Type-B socket wired to the microcontroller, and the microcontroller presents a
+class-compliant **USB-HID** interface on it. This is a flash and recovery path over USB that needs no vendor driver,
+on a model whose rear panel is FireWire only.
+
+| ID | Item | Value | Tag |
+|---|---|---|---|
+| H1 | Identity | in the boot loader the unit enumerates as `VID 0x07FD / PID 0x0003`, product string "828mk3 Bootloader", manufacturer "MOTU", USB version number `0x16`, vendor usage page `0xFF00` | measured 27 Dec 2026 |
+| H2 | Driver | class-compliant HID — it binds with a plain cross-platform HID library, no vendor driver. (MOTU's own updater does not offer this model over USB; it maps only the Hybrid models to an image by version number, so a custom tool speaking the protocol below is what reaches the FireWire model's boot loader) | measured 27 Dec 2026; code |
+| H3 | Report framing | report id 0, fixed 64-byte reports. A command is four 32-bit little-endian words (opcode, arg1, arg2, flags) followed by up to 48 data bytes; a reply is a 64-byte report with a small header then the payload | code; measured 27 Dec 2026 |
+| H4 | Verified link | a read-only HID probe drove the boot loader on a real unit: the LCD-write opcode put a chosen string on the front panel, and a read-back opcode returned the microcontroller's exception-vector table from memory. Reads and the LCD write are confirmed on hardware; a full reflash with the write/commit opcodes has not been performed | measured 27 Dec 2026 |
+
+Protocol opcodes (first command word), read from the updater and partly confirmed on hardware:
+
+| ID | Op | Meaning | Tag |
+|---|---|---|---|
+| P1 | 4 | write data (up to 48 bytes per report, at an offset within the current chunk) | code |
+| P2 | 6 | commit/erase an external-flash region, addressed in 528-byte blocks | code |
+| P3 | 8 | commit/erase an internal-flash region, addressed in bytes | code |
+| P4 | 5, 7 | read back a region (paged, or linear) | code; measured 27 Dec 2026 |
+| P5 | 9, 0xA | verify a region by additive byte-sum (internal, external) | code; measured 27 Dec 2026 |
+| P6 | 0xB, 0xC | verify a region by CRC-16 (CCITT polynomial 0x1021, computed over the region as little-endian words) | code; measured 27 Dec 2026 |
+| P7 | 0xD | write a short status string to the front-panel LCD | code; measured 27 Dec 2026 |
+
+The updater flashes each section by streaming its data with opcode 4, committing each chunk with opcode 6 or 8, then
+verifying the section with a byte-sum and a CRC and re-writing it on a mismatch. On completion it writes "Update
+Complete Pls Power Cycle" to the LCD. Because the boot loader lives below the application and is not part of the
+update file, an interrupted application flash leaves the unit in the same "needs firmware" state — recoverable, not
+bricked.
 
 ## Open questions
 
 | ID | Question |
 |---|---|
-| Q1 | Whether the boot loader checks anything beyond the file's byte sums |
-| Q2 | A recovery or boot-loader mode, and how it is entered |
-| Q3 | Whether the board's USB header gives access to the microcontroller (a boot or debug port) |
+| Q1 | Whether the boot loader checks anything beyond the file's byte sums and CRC |
+| Q2 | The exact byte offsets of the payload within each reply report, and confirmation of the CRC-16 word order, against a known-populated region |
+| Q3 | Whether a full reflash over the USB-HID path succeeds end to end (write + commit + verify) |

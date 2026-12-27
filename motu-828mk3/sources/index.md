@@ -17,6 +17,7 @@ MOTU's own download, unpacked and read off line; the updater was not run. Images
 | ID | Build | Size | SHA-256 | Where from |
 |---|---|---|---|---|
 | B1 | 828mk3 Hybrid "PC v1.01", `828mk3Hybrid.bin` | 998,296 bytes | `7242cf6230b11bfb0f81342268b002fe000dffd540949f9d952c19236cfc865d` | [MOTU's download page](https://motu.com/en-us/download-center/download/120) |
+| B2 | FireWire 828mk3 v1.06, `828mk3.bin` (extracted from MOTU's v1.06 updater) | 693,612 bytes | `89b55a3409211180112454a0da4aa1ce1185be7d6ef93bd369bdc7a67456d4e8` | [MOTU's download page](https://motu.com/en-us/download-center/download/149) |
 
 ## Tools
 

@@ -7,7 +7,7 @@ A FireWire audio interface with MIDI IN and OUT, made in two versions: FireWire 
 |---|---|---|
 | I1 | Maker | MOTU (Mark of the Unicorn) |
 | I2 | Model(s) covered | 828mk3 (FireWire) and 828mk3 Hybrid; compared with its mk3-family siblings in [the family firmware comparison](https://wiki.jamtronix.com/topics/compare-motu-mk3/index.md), and set against the other 828 generations in [the 828 generations comparison](https://wiki.jamtronix.com/topics/compare-828-generations/index.md) |
-| I3 | Firmware studied | the Hybrid's **v1.01** update ("PC v1.01"): the ARM application disassembled and decompiled; the DSP program unpacked but not disassembled; both FPGA bitstreams decoded off line [code] |
+| I3 | Firmware studied | the Hybrid's **v1.01** update ("PC v1.01"): the ARM application disassembled and decompiled; the DSP program unpacked but not disassembled; the FPGA design not decoded [code] |
 | I4 | Units examined | none for this write-up |
 | I5 | Findings as of | 27 Dec 2026 |
 | I6 | Study level | firmware read |
@@ -19,7 +19,7 @@ A FireWire audio interface with MIDI IN and OUT, made in two versions: FireWire 
 | ID | Part | Status | File |
 |---|---|---|---|
 | S1 | Documented MIDI | MIDI IN/OUT carried inside the FireWire audio stream; MOTU publishes no MIDI or control protocol | [midi-documented.md](https://wiki.jamtronix.com/motu-828mk3/midi-documented/index.md) |
-| S2 | Undocumented MIDI | the control processor only transmits MIDI; the FPGA holds each received byte in a register but no read address exposes it, so stock firmware cannot act on MIDI in. Custom-firmware feasibility assessed off line | [midi-undocumented.md](https://wiki.jamtronix.com/motu-828mk3/midi-undocumented/index.md) |
+| S2 | Undocumented MIDI | not yet written up from the firmware; the open-source Linux drivers are the reference for the FireWire protocol | [midi-undocumented.md](https://wiki.jamtronix.com/motu-828mk3/midi-undocumented/index.md) |
 | S3 | Hardware and memory map | chips from a published teardown and the firmware; internal areas from the firmware; block diagrams; control-register addresses from the Linux driver | [hardware.md](https://wiki.jamtronix.com/motu-828mk3/hardware/index.md) |
 | S4 | Boot and firmware update | MOTU's updater; the update file's sections and checksums; no signature seen in the file; the boot loader not read | [boot-and-firmware.md](https://wiki.jamtronix.com/motu-828mk3/boot-and-firmware/index.md) |
 | S5 | File and filesystem formats | nothing known | [file-formats.md](https://wiki.jamtronix.com/motu-828mk3/file-formats/index.md) |
