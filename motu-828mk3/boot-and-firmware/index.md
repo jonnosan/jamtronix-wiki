@@ -72,10 +72,12 @@ Read from code; not tried on a unit.
 | L2 | Check | the stored byte sum is compared only after the whole stream has gone in. On a mismatch the load is tried again for ever, with interrupts masked, so the USB header does not answer. DONE is read but does not stop the start | code |
 | L3 | The page is an argument | the loader takes the page number as a parameter; the start-up code passes `0x227` | code |
 | L4 | DSP | loaded from page `0x44d` after the FPGA. Its stored sum is never checked. A load that fails offers "Press PAGE to skip"; the start also waits on FPGA register `0x0C` bit 0 with no timeout | code |
+| L5 | Start-up order | clocks and pins; the kernel and five tasks; then the main task: display, a first PAGE read (held: the settings flash is not verified), the version for 2 s, a second PAGE read (held: settings are not restored), the FPGA load, the DSP load, and only then the USB task. A start that stops before that point has no USB | code |
+| L6 | No way back from the application | no branch below `0x4000`, no software reset, no flash-controller access, the watchdog off; none of the debug port's commands reaches the boot loader | code |
 
 ## Open questions
 
 | ID | Question |
 |---|---|
 | Q1 | Whether the boot loader checks anything beyond the file's byte sums and CRC. No separate "finalise" step is needed: a valid application image clears the "CPU not valid" state by itself at the next boot |
-| Q2 | Whether the boot loader itself reads the PAGE knob when the application is valid, or relies on the application. The knobs are read through the FPGA, and the boot loader has only been seen with an invalid application |
+| Q2 | Whether the boot loader itself reads the PAGE knob when the application is valid, and whether it gives up after a time. The knob's switch is a plain ARM pin (PIOA bit 7, low when held), so a loader can read it without the FPGA; the application cannot enter the loader, reset the processor or write its own flash (code), which suggests the loader does read it; the boot loader has only been seen on a unit with an invalid application |

@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C22 | 28 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/motu-828mk3/boot-and-firmware/index.md#how-the-application-loads-the-fpga-and-dsp-firewire-v106) | Start-up order; PAGE is an ARM pin; no path to loader |
 | C21 | 28 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/motu-828mk3/hardware/index.md#dsp-program-firewire-v106) | DSP program map from the v1.06 image |
 | C20 | 28 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/motu-828mk3/hardware/index.md#fpga-register-file-firewire-v106) | Application internals, FPGA register file, serial flash pages |
 | C19 | 28 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/motu-828mk3/boot-and-firmware/index.md#how-the-application-loads-the-fpga-and-dsp-firewire-v106) | How the application loads FPGA and DSP |
