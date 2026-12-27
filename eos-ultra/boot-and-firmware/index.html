@@ -1,0 +1,316 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-mu Systems EOS Ultra series (E4XT, E6400, E5000, E-Synth Ultra, E4 Platinum): Boot and firmware · jamtronix wiki</title><meta name="description" content="E-mu Systems EOS Ultra series (E4XT, E6400, E5000, E-Synth Ultra, E4 Platinum): flash layout, boot, power-on keys, update and recovery">
+<link rel="canonical" href="https://wiki.jamtronix.com/eos-ultra/boot-and-firmware/"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2215%22%20fill%3D%22%23222%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2212%22%20fill%3D%22none%22%20stroke%3D%22%23ddd%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2223.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2220.9%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2216.0%22%20cy%3D%229.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2211.1%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%229.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3C/svg%3E"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+footer{overflow-wrap:anywhere}header b a{text-decoration:none}nav a{margin-right:.8em;display:inline-block}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:has(:target){background:#ff03}[id]{scroll-margin-top:4.5rem}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{white-space:nowrap;text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em;padding:.1rem .4rem;border:1px solid var(--line);border-radius:.3rem;background:var(--bg);color:var(--fg);cursor:pointer}#filter button.on{outline:2px solid var(--fg)}#filter{position:sticky;top:0;background:var(--bg);padding:.3rem 0;z-index:1}
+.hide{display:none}.tw{overflow-x:auto}
+.tabs{display:flex;flex-wrap:wrap;gap:.2rem;margin:.5rem 0;border-bottom:1px solid var(--line)}
+.tabs a{padding:.2rem .55rem;text-decoration:none;border:1px solid transparent;border-bottom:none;border-radius:.3rem .3rem 0 0}
+.tabs a.on{border-color:var(--line);background:var(--hi);font-weight:600}.tabs a:hover{background:var(--hi)}
+.box{border:1px solid var(--line);border-radius:.4rem;padding:.4rem .8rem;margin:.6rem 0;background:var(--hi)}
+.hl{opacity:0;text-decoration:none;margin-left:.3em;font-weight:normal}h2:hover .hl,h3:hover .hl,h4:hover .hl{opacity:.6}
+.grid{display:block}@media(min-width:1150px){body.wide{max-width:90rem}.grid{display:grid;grid-template-columns:minmax(0,1fr) 15rem;gap:2rem}
+#toc{position:sticky;top:.5rem;max-height:96vh;overflow:auto;order:2}}#toc{font-size:.88em}#toc ul{padding-left:1em;margin:.2rem 0}
+#toc summary{cursor:pointer;color:var(--mut)}select{font:inherit;max-width:13em}.filters{margin:.4rem 0}.filters label{margin-right:.8em;display:inline-block}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:block;border:1px solid var(--line);margin:.4rem 0;padding:.2rem .4rem}.stack td{display:block;border:0;padding:.05rem 0}.stack td[data-h]:before{content:attr(data-h) ": ";color:var(--mut)}.stack td:empty{display:none}}
+th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}th[aria-sort=ascending] button:after{content:" ▲"}th[aria-sort=descending] button:after{content:" ▼"}
+.grid>main:only-child{grid-column:1/-1}
+.copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "E-mu Systems EOS Ultra series (E4XT, E6400, E5000, E-Synth Ultra, E4 Platinum): Boot and firmware", "url": "https://wiki.jamtronix.com/eos-ultra/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-28", "description": "E-mu Systems EOS Ultra series (E4XT, E6400, E5000, E-Synth Ultra, E4 Platinum): flash layout, boot, power-on keys, update and recovery"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="E-mu Systems EOS Ultra series (E4XT, E6400, E5000, E-Synth Ultra, E4 Platinum): Boot and firmware"><meta property="og:url" content="https://wiki.jamtronix.com/eos-ultra/boot-and-firmware/"><meta property="og:description" content="E-mu Systems EOS Ultra series (E4XT, E6400, E5000, E-Synth Ultra, E4 Platinum): flash layout, boot, power-on keys, update and recovery"><meta property="og:image" content="https://wiki.jamtronix.com/og/eos-ultra.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#boot-sequence">Boot sequence</a></li><li><a href="#firmware-update">Firmware update</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">EOS Ultra series (E4XT, E6400, E5000, E-Synth Ultra, E4 Platinum) pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/e-mu-systems/">E-mu Systems</a> › <a href="/eos-ultra/">EOS Ultra series (E4XT, E6400, E5000, E-Synth Ultra, E4 Platinum)</a> › Boot and firmware · last changed 28 Dec 2026 (9de2c83) · <a id="report" data-title="EOS Ultra series (E4XT, E6400, E5000, E-Synth Ultra, E4 Platinum) Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/eos-ultra/boot-and-firmware.md">GitHub</a> · <a href="/eos-ultra/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="E-mu Systems EOS Ultra series (E4XT, E6400, E5000, E-Synth Ultra, E4 Platinum): Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/eos-ultra/boot-and-firmware/ (last changed 28 Dec 2026, 9de2c83). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/eos-ultra/" >Overview</a><a href="/eos-ultra/midi-documented/" >Documented MIDI</a><a href="/eos-ultra/midi-undocumented/" >Undocumented MIDI</a><a href="/eos-ultra/hardware/" >Hardware</a><a href="/eos-ultra/boot-and-firmware/" class="on">Boot and firmware</a><a href="/eos-ultra/file-formats/" >File formats</a><a href="/eos-ultra/menu-map/" >Menu map</a><a href="/eos-ultra/sources/" >Sources</a><a href="/eos-ultra/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="e-mu-eos-ultra-series-boot-and-firmware">E-mu EOS Ultra series: boot and firmware</h1>
+<h2 id="firmware-images">Firmware images</h2>
+<p>The boot loader lives in the first 128 KB of the CPU flash and EOS from <code>0x20000</code>; EOS runs in place (<span class="t t-reported">reported</span>:
+<a href="https://github.com/rfidmusic/EOS-4.71-beta/blob/main/docs/TECHNICAL.md">rfidmusic/EOS-4.71-beta</a>). E-mu issued each OS as a DOS
+program that writes a 1.44 MB floppy, the floppy image appended to a 5,668-byte stub (<span class="t t-reported">reported</span> there; <span class="t t-code">code</span> in
+<a href="/e6400/boot-and-firmware/#firmware-images">e6400</a>), and from 4.7 also as a file to copy to a DOS floppy (<span class="t t-documented">documented</span>: EOS 4.7
+addendum). No image was read for this page; the files below are linked only where E-mu issued them.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Offset</th>
+<th>Field</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="M1" href="#M1">M1</a></td>
+<td><code>0x00</code></td>
+<td>magic <code>0x76543210</code> (raw image) or <code>0x76543211</code> (compressed, on floppy)</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/rfidmusic/EOS-4.71-beta/blob/main/docs/TECHNICAL.md">rfidmusic/EOS-4.71-beta</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M2" href="#M2">M2</a></td>
+<td><code>0x04</code>, <code>0x08</code></td>
+<td>checksum: the byte sum of the raw image, header included; then its complement</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M3" href="#M3">M3</a></td>
+<td><code>0x0C</code></td>
+<td>entry point (<code>0x00020602</code> in 4.70)</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M4" href="#M4">M4</a></td>
+<td><code>0x10</code></td>
+<td>length (on floppy, of the compressed stream)</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M5" href="#M5">M5</a></td>
+<td><code>0x18</code></td>
+<td>name, e.g. <code>EOS v4.70</code></td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M6" href="#M6">M6</a></td>
+<td><code>0x200</code></td>
+<td>the data: LZ77, MSB-first bits; a 0 bit then an 8-bit literal, or a 1 bit then 8-bit distance and 8-bit length into a 256-byte ring; distance 0 ends</td>
+<td><span class="t t-reported">reported</span>; <span class="t t-code">code</span> in <a href="/e6400/boot-and-firmware/#firmware-images">e6400</a></td>
+</tr>
+</tbody>
+</table></div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Version</th>
+<th>What is known</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="V1" href="#V1">V1</a></td>
+<td>4.01</td>
+<td>the version the Ultras shipped with in 1999; word clock (Ultra only), ADAT dither, Beat Munger, 24 cords, WAVE and AIFF</td>
+<td><span class="t t-documented">documented</span> (comparison chart, software history)</td>
+</tr>
+<tr>
+<td><a class="rid" id="V2" href="#V2">V2</a></td>
+<td>4.02</td>
+<td>an Ultra file <code>eos402ul</code> stood on E-mu's server (<a href="http://web.archive.org/web/20130206044251/http://www.emu.com/download/eos402ul.zip">Wayback capture</a>)</td>
+<td><span class="t t-inferred">inferred</span> from the file name</td>
+</tr>
+<tr>
+<td><a class="rid" id="V3" href="#V3">V3</a></td>
+<td>4.10</td>
+<td>Proteus Sound Authoring (Ultra only), Write SIMM, DVD and Orb drives, SMDI fixes; E-mu's Ultra writer <code>EOS410UL.EXE</code> (<a href="http://web.archive.org/web/20010622011006/http://www.emu.com:80/download/EOS410UL.EXE">Wayback capture</a>)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="V4" href="#V4">V4</a></td>
+<td>4.5</td>
+<td>supports the RFX-32 card</td>
+<td><span class="t t-reported">reported</span> (<a href="https://www.soundonsound.com/reviews/emu-rfx32">Sound On Sound, May 2002</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="V5" href="#V5">V5</a></td>
+<td>4.6, 4.61</td>
+<td>Multisetups; most 4.61 changes are for the RFX-32; E-mu's writer <code>EOS_V461.EXE</code> (<a href="http://web.archive.org/web/20010723152804id_/http://www.emu.com:80/download/EOS_V461.EXE">Wayback capture</a>)</td>
+<td><span class="t t-documented">documented</span> (4.6 addendum); <span class="t t-reported">reported</span> (<a href="https://www.soundonsound.com/reviews/emu-rfx32">Sound On Sound, May 2002</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="V6" href="#V6">V6</a></td>
+<td>4.7, 4.70</td>
+<td>EOS FAT disks, the RFX Compressor plug-in; the RFX plug-ins must be erased before installing; the last E-mu release (<code>EOS470.EXE</code>)</td>
+<td><span class="t t-documented">documented</span> (4.7 addendum); <span class="t t-reported">reported</span> (<a href="https://github.com/rfidmusic/EOS-4.71-beta">rfidmusic/EOS-4.71-beta</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="V7" href="#V7">V7</a></td>
+<td>4.71-beta2 (unofficial)</td>
+<td>builds 1–4 and b3+LfoCk, made by patching the owner's 4.70; E-mu's code is not distributed</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/rfidmusic/EOS-4.71-beta">rfidmusic/EOS-4.71-beta</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="V8" href="#V8">V8</a></td>
+<td>Ultra FLASH Prep v1.0</td>
+<td>installs the Ultra boot loader; E-mu's writer <code>FLASHPRP.EXE</code> (<a href="http://web.archive.org/web/20010622011552id_/http://www.emu.com:80/download/FLASHPRP.EXE">Wayback capture</a>)</td>
+<td><span class="t t-code">code</span> in <a href="/e6400/sources/#firmware-builds-read">e6400</a></td>
+</tr>
+<tr>
+<td><a class="rid" id="V9" href="#V9">V9</a></td>
+<td>Primary Loader 01f05</td>
+<td>an Ultra boot loader; it decompresses the floppy image, checks the checksum in RAM and writes flash</td>
+<td><span class="t t-code">code</span> in <a href="/e6400/sources/#firmware-builds-read">e6400</a>; <span class="t t-reported">reported</span> (<a href="https://github.com/rfidmusic/EOS-4.71-beta/blob/main/docs/TECHNICAL.md">rfidmusic/EOS-4.71-beta</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="boot-sequence">Boot sequence</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Step</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="B1" href="#B1">B1</a></td>
+<td>All front-panel LEDs on; each goes out as its test passes: Master (CPU, CPU flash), Preset Manage (DRAM), Preset Edit (FPGA loaded), Disk (G-chip registers and sound memory), Sample Manage (FPGA register), Sample Edit (LCD), MIDI (K-chip)</td>
+<td><span class="t t-documented">documented</span> (technical documents)</td>
+</tr>
+<tr>
+<td><a class="rid" id="B2" href="#B2">B2</a></td>
+<td>On some failures the loader enters a <strong>bus loop</strong>: it toggles data bits 16–31 and address bits 9–23 for checking with a scope. Removing the DRAM SIMM forces it</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B3" href="#B3">B3</a></td>
+<td>All passed: the boot screen; the floppy is checked for an OS, else EOS boots from flash, else it checks the floppy again</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B4" href="#B4">B4</a></td>
+<td>EOS prints "PC-AT Keyboard Enabled" when the keyboard controller answers</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/rfidmusic/EOS-4.71-beta/blob/main/notes/ascii_keyboard.md">rfidmusic/EOS-4.71-beta</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Keys held at power-on</th>
+<th>Result</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="K1" href="#K1">K1</a></td>
+<td>Enter</td>
+<td>the loader asks "Download OS from MIDI?" and waits for an OS by MIDI File Dump</td>
+<td><span class="t t-documented">documented</span> (E-Loader manual); <span class="t t-reported">reported</span> (<a href="https://github.com/rfidmusic/EOS-4.71-beta">rfidmusic/EOS-4.71-beta</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K2" href="#K2">K2</a></td>
+<td>none, with an OS floppy in</td>
+<td>"Update FLASH from floppy?"</td>
+<td><span class="t t-documented">documented</span> (4.7 addendum)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Diagnostics</strong> are as on the Classic: Master, Utils, Tests and the password 1358 (<span class="t t-documented">documented</span>: technical documents), with
+the same destructive hard-disk and AutoTest entries (<a href="/emulator-iv/boot-and-firmware/#boot-sequence">emulator-iv</a>); on an
+Ultra the serial test has an X-MIDI key for the second port.</p>
+<h2 id="firmware-update">Firmware update</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Route</th>
+<th>Steps</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="U1" href="#U1">U1</a></td>
+<td>Floppy</td>
+<td>insert the OS disk, power on; "Update FLASH from floppy?" Enter; "Loading OS…" for a minute or two; "Burn to flash?" Enter; then restart</td>
+<td><span class="t t-documented">documented</span> (4.7 addendum)</td>
+</tr>
+<tr>
+<td><a class="rid" id="U2" href="#U2">U2</a></td>
+<td>MIDI (E-Loader)</td>
+<td>a MIDI connection both ways; power on holding Enter ("Searching for OS…"); E-Loader sends the <code>.dli</code> file; the unit asks to commit to flash and shows a checksum to compare with the release notes</td>
+<td><span class="t t-documented">documented</span> (E-Loader manual)</td>
+</tr>
+<tr>
+<td><a class="rid" id="U3" href="#U3">U3</a></td>
+<td>MIDI, in a browser</td>
+<td><a href="https://www.emu.tools/">emu.tools</a> re-implements E-Loader, with the <code>.dli</code> header and its compression</td>
+<td><span class="t t-reported">reported</span> (<a href="https://www.emu.tools/">emu.tools</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="U4" href="#U4">U4</a></td>
+<td>MIDI, unofficial</td>
+<td><a href="https://github.com/rfidmusic/EOS-4.71-beta">rfidmusic/EOS-4.71-beta</a>'s EOS Flasher builds the image from the owner's EOS470.EXE and sends it the same way, about 9 minutes</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U5" href="#U5">U5</a></td>
+<td>Before 4.7</td>
+<td>erase all RFX plug-ins (Master, Bank, Flash, Erase); 4.7 reinstalls them</td>
+<td><span class="t t-documented">documented</span> (4.7 addendum)</td>
+</tr>
+<tr>
+<td><a class="rid" id="U6" href="#U6">U6</a></td>
+<td>After any update</td>
+<td>initialise the EEPROM and recalibrate</td>
+<td><span class="t t-documented">documented</span> (technical documents)</td>
+</tr>
+<tr>
+<td><a class="rid" id="U7" href="#U7">U7</a></td>
+<td>Classic images</td>
+<td>won't run: the Classic OS is 68020 code with another header</td>
+<td><span class="t t-code">code</span> in <a href="/e6400/boot-and-firmware/#firmware-images">e6400</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="open-questions">Open questions</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
+<td>Whether the Ultra loader has other power-on keys (the Classic's boot block has a debug monitor)</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
+<td>The release dates of 4.02 to 4.70</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
+<td>What the FPGA's configuration is, and where the loader keeps it</td>
+</tr>
+</tbody>
+</table></div><div data-pagefind-ignore><h2 id="pages">EOS Ultra series (E4XT, E6400, E5000, E-Synth Ultra, E4 Platinum) pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/eos-ultra/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/eos-ultra/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/eos-ultra/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/eos-ultra/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/eos-ultra/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/eos-ultra/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/eos-ultra/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/eos-ultra/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>28 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 28 Dec 2026 from 9de2c83</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+let shown=0,tagged=0,other=0;document.querySelectorAll('main table').forEach(tb=>{const rs=tb.querySelectorAll('tbody tr');
+if(!tb.querySelector('tbody .t')){other+=rs.length;return;}rs.forEach(r=>{const ok=!t||!!r.querySelector('.t-'+t);
+r.classList.toggle('hide',!ok);tagged++;shown+=ok;});});const n=document.getElementById('fcount');
+n.textContent=t?`showing ${shown} of ${tagged} tagged rows`+(other?` (${other} rows in tables without tags are left as they are)`:''):'';
+if(t){const first=[...document.querySelectorAll('main tbody tr')].find(r=>!r.classList.contains('hide')&&r.querySelector('.t-'+t));
+if(first)first.scrollIntoView({block:'center'});}});}
+document.querySelectorAll('main h2[id],main h3[id],main h4[id]').forEach(h=>{const a=document.createElement('a');
+a.className='hl';a.href='#'+h.id;a.textContent='¶';a.title='Copy a link to this section';h.appendChild(a);});
+document.addEventListener('click',e=>{const a=e.target.closest('a.hl,a.rid,#cite');if(!a)return;e.preventDefault();
+const txt=a.id==='cite'?a.dataset.cite:location.origin+location.pathname+a.getAttribute('href');
+if(a.id!=='cite')history.replaceState(null,'',a.getAttribute('href'));navigator.clipboard.writeText(txt).then(()=>{
+const t=document.createElement('div');t.className='copied';t.textContent=a.id==='cite'?'Citation copied':'Link copied';
+document.body.appendChild(t);setTimeout(()=>t.remove(),1500);});});
+const toc=document.getElementById('toc');if(toc&&matchMedia('(max-width:1149px)').matches)toc.open=false;
+const fl=document.querySelectorAll('.filters select');if(fl.length){const run=()=>{const want={};fl.forEach(x=>want[x.name]=x.value);let n=0;
+document.querySelectorAll('#devtable tbody tr').forEach(r=>{const ok=Object.entries(want).every(([k,v])=>!v||(' '+r.dataset[k]+' ').includes(' '+v+' '));
+r.classList.toggle('hide',!ok);n+=ok;});document.getElementById('devcount').textContent=n;};fl.forEach(x=>x.addEventListener('change',run));}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

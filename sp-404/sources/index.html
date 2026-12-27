@@ -1,0 +1,304 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roland SP-404 family (SP-404, SP-404SX, SP-404A, SP-404MKII): Sources · jamtronix wiki</title><meta name="description" content="Roland SP-404 family (SP-404, SP-404SX, SP-404A, SP-404MKII): documents, firmware builds read, prior art">
+<link rel="canonical" href="https://wiki.jamtronix.com/sp-404/sources/"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2215%22%20fill%3D%22%23222%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2212%22%20fill%3D%22none%22%20stroke%3D%22%23ddd%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2223.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2220.9%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2216.0%22%20cy%3D%229.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2211.1%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%229.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3C/svg%3E"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+footer{overflow-wrap:anywhere}header b a{text-decoration:none}nav a{margin-right:.8em;display:inline-block}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:has(:target){background:#ff03}[id]{scroll-margin-top:4.5rem}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{white-space:nowrap;text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em;padding:.1rem .4rem;border:1px solid var(--line);border-radius:.3rem;background:var(--bg);color:var(--fg);cursor:pointer}#filter button.on{outline:2px solid var(--fg)}#filter{position:sticky;top:0;background:var(--bg);padding:.3rem 0;z-index:1}
+.hide{display:none}.tw{overflow-x:auto}
+.tabs{display:flex;flex-wrap:wrap;gap:.2rem;margin:.5rem 0;border-bottom:1px solid var(--line)}
+.tabs a{padding:.2rem .55rem;text-decoration:none;border:1px solid transparent;border-bottom:none;border-radius:.3rem .3rem 0 0}
+.tabs a.on{border-color:var(--line);background:var(--hi);font-weight:600}.tabs a:hover{background:var(--hi)}
+.box{border:1px solid var(--line);border-radius:.4rem;padding:.4rem .8rem;margin:.6rem 0;background:var(--hi)}
+.hl{opacity:0;text-decoration:none;margin-left:.3em;font-weight:normal}h2:hover .hl,h3:hover .hl,h4:hover .hl{opacity:.6}
+.grid{display:block}@media(min-width:1150px){body.wide{max-width:90rem}.grid{display:grid;grid-template-columns:minmax(0,1fr) 15rem;gap:2rem}
+#toc{position:sticky;top:.5rem;max-height:96vh;overflow:auto;order:2}}#toc{font-size:.88em}#toc ul{padding-left:1em;margin:.2rem 0}
+#toc summary{cursor:pointer;color:var(--mut)}select{font:inherit;max-width:13em}.filters{margin:.4rem 0}.filters label{margin-right:.8em;display:inline-block}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:block;border:1px solid var(--line);margin:.4rem 0;padding:.2rem .4rem}.stack td{display:block;border:0;padding:.05rem 0}.stack td[data-h]:before{content:attr(data-h) ": ";color:var(--mut)}.stack td:empty{display:none}}
+th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}th[aria-sort=ascending] button:after{content:" ▲"}th[aria-sort=descending] button:after{content:" ▼"}
+.grid>main:only-child{grid-column:1/-1}
+.copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Roland SP-404 family (SP-404, SP-404SX, SP-404A, SP-404MKII): Sources", "url": "https://wiki.jamtronix.com/sp-404/sources/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-28", "description": "Roland SP-404 family (SP-404, SP-404SX, SP-404A, SP-404MKII): documents, firmware builds read, prior art"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Roland SP-404 family (SP-404, SP-404SX, SP-404A, SP-404MKII): Sources"><meta property="og:url" content="https://wiki.jamtronix.com/sp-404/sources/"><meta property="og:description" content="Roland SP-404 family (SP-404, SP-404SX, SP-404A, SP-404MKII): documents, firmware builds read, prior art"><meta property="og:image" content="https://wiki.jamtronix.com/og/sp-404.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#documents">Documents</a></li><li><a href="#firmware-builds-read">Firmware builds read</a></li><li><a href="#tools">Tools</a></li><li><a href="#prior-art">Prior art</a></li><li><a href="#pages">SP-404 family (SP-404, SP-404SX, SP-404A, SP-404MKII) pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/roland/">Roland</a> › <a href="/sp-404/">SP-404 family (SP-404, SP-404SX, SP-404A, SP-404MKII)</a> › Sources · last changed 28 Dec 2026 (9de2c83) · <a id="report" data-title="SP-404 family (SP-404, SP-404SX, SP-404A, SP-404MKII) Sources" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/sp-404/sources.md">GitHub</a> · <a href="/sp-404/sources/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Roland SP-404 family (SP-404, SP-404SX, SP-404A, SP-404MKII): Sources. jamtronix wiki, https://wiki.jamtronix.com/sp-404/sources/ (last changed 28 Dec 2026, 9de2c83). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/sp-404/" >Overview</a><a href="/sp-404/midi-documented/" >Documented MIDI</a><a href="/sp-404/midi-undocumented/" >Undocumented MIDI</a><a href="/sp-404/hardware/" >Hardware</a><a href="/sp-404/boot-and-firmware/" >Boot and firmware</a><a href="/sp-404/file-formats/" >File formats</a><a href="/sp-404/menu-map/" >Menu map</a><a href="/sp-404/sources/" class="on">Sources</a><a href="/sp-404/changes/" >Changes</a></nav><h1 id="roland-sp-404-family-sources">Roland SP-404 family: sources</h1>
+<h2 id="documents">Documents</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Title</th>
+<th>Version, date</th>
+<th>Where from</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="D1" href="#D1">D1</a></td>
+<td>SP-404MKII Reference Manual (HTML)</td>
+<td>5.50; MIDI chart version 5, 1 Jul 2025</td>
+<td><a href="https://static.roland.com/manuals/sp-404mk2_reference_v550/en-US/index.html">static.roland.com</a>; PDF edition <a href="https://static.roland.com/assets/media/pdf/SP-404mk2_v550_reference_eng04_W.pdf">SP-404mk2_v550_reference_eng04_W.pdf</a>; all editions on <a href="https://www.roland.com/global/support/by_product/sp-404mk2/owners_manuals/">Roland's manuals page</a></td>
+<td>MIDI chart, note map, CC effect numbers, system settings, card folders, image formats, specifications, panel and shortcuts</td>
+</tr>
+<tr>
+<td><a class="rid" id="D2" href="#D2">D2</a></td>
+<td>SP-404MKII System Program 5.52 page</td>
+<td>Jun 2026, with history back to 4.04</td>
+<td><a href="https://www.roland.com/global/support/by_product/sp-404mk2/updates_drivers/174cc2fc-ddb2-4128-87a0-848b882cdcea/">roland.com</a></td>
+<td>versions, update procedure, version check</td>
+</tr>
+<tr>
+<td><a class="rid" id="D3" href="#D3">D3</a></td>
+<td>SP-404MKII System Program 4.04 page</td>
+<td>Apr 2024, with history back to 3.00</td>
+<td><a href="https://tr.roland.com/support/by_product/sp-404mk2/updates_drivers/508400">tr.roland.com</a></td>
+<td>3.x versions</td>
+</tr>
+<tr>
+<td><a class="rid" id="D4" href="#D4">D4</a></td>
+<td>SP-404MKII System Program 3.02 page</td>
+<td>May 2023, with history back to 1.11</td>
+<td><a href="https://tw.roland.com/support/by_product/sp-404mk2/updates_drivers/507270">tw.roland.com</a></td>
+<td>1.x and 2.x versions</td>
+</tr>
+<tr>
+<td><a class="rid" id="D5" href="#D5">D5</a></td>
+<td>Roland press release, SP-404MKII</td>
+<td>13 Oct 2021</td>
+<td><a href="https://www.roland.com/us/company/press_releases/2021/Roland-Announces-SP-404MKII-Creative-Sampler-and-E/">roland.com</a></td>
+<td>release</td>
+</tr>
+<tr>
+<td><a class="rid" id="D6" href="#D6">D6</a></td>
+<td>SP-404SX Owner's Manual (seven languages)</td>
+<td>2009; MIDI chart 1.00, 1 Jul 2009</td>
+<td><a href="https://static.roland.com/assets/media/pdf/SP-404SX_egfsipd02_W.pdf">static.roland.com</a></td>
+<td>SX MIDI, card folders, functions, factory reset, power-on keys, specifications</td>
+</tr>
+<tr>
+<td><a class="rid" id="D7" href="#D7">D7</a></td>
+<td>SP-404SX System Update 1.07 page</td>
+<td>undated</td>
+<td><a href="https://www.roland.com/us/support/by_product/sp-404sx/updates_drivers/39ba2f11-6740-46d0-9286-0229f3c71bf7/">roland.com</a></td>
+<td>SX versions and update procedure</td>
+</tr>
+<tr>
+<td><a class="rid" id="D8" href="#D8">D8</a></td>
+<td>SP-404A support downloads</td>
+<td>—</td>
+<td><a href="https://www.roland.com/global/support/by_product/sp-404a/updates_drivers/">roland.com</a></td>
+<td>the Wave Converter for the SX and A</td>
+</tr>
+<tr>
+<td><a class="rid" id="D9" href="#D9">D9</a></td>
+<td>Roland press release, SP-404A</td>
+<td>2017</td>
+<td><a href="https://www.roland.com/us/company/press_releases/2017/ROLAND-INTRODUCES-SP-404A-LINEAR-WAVE-SAMPLER/">roland.com</a></td>
+<td>release</td>
+</tr>
+<tr>
+<td><a class="rid" id="D10" href="#D10">D10</a></td>
+<td>SP-404 Service Notes</td>
+<td>Sep 2005; Oct 2006 edition</td>
+<td><a href="https://music-electronics-forum.com/filedata/fetch?id=981354">a copy on music-electronics-forum.com</a></td>
+<td>SP-404 specifications, parts, version check, backup, factory initialisation, update, test mode</td>
+</tr>
+<tr>
+<td><a class="rid" id="D11" href="#D11">D11</a></td>
+<td>SP-404 System Update 1.04 page</td>
+<td>undated</td>
+<td><a href="https://www.roland.com/global/support/by_product/sp-404/updates_drivers/21b13e64-a247-438e-85bb-2589ce9fc656/">roland.com</a></td>
+<td>SP-404 latest version</td>
+</tr>
+<tr>
+<td><a class="rid" id="D12" href="#D12">D12</a></td>
+<td>Wikipedia: Roland SP-404</td>
+<td>—</td>
+<td><a href="https://en.wikipedia.org/wiki/Roland_SP-404">en.wikipedia.org</a></td>
+<td>release years of the SP-404 and SX</td>
+</tr>
+</tbody>
+</table></div>
+<p>Facts are paraphrased from these documents, not quoted.</p>
+<h2 id="firmware-builds-read">Firmware builds read</h2>
+<p>None. No firmware was downloaded or read for this folder.</p>
+<h2 id="tools">Tools</h2>
+<p>None run. The folder was written from documents and other people's published work.</p>
+<h2 id="prior-art">Prior art</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Project</th>
+<th>What it covers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="A1" href="#A1">A1</a></td>
+<td><a href="https://github.com/TuscanPL/SparkyMK2">TuscanPL/SparkyMK2</a> (<a href="https://github.com/TuscanPL/SparkyMK2/tree/main/docs/re">notes</a>)</td>
+<td>open editor and librarian for the MKII over USB; its notes give the USB topology, the serial link, and the <code>SMP</code> and <code>PADCONF.BIN</code> formats</td>
+</tr>
+<tr>
+<td><a class="rid" id="A2" href="#A2">A2</a></td>
+<td><a href="https://github.com/iare-digital/open404">iare-digital/open404</a> (<a href="https://github.com/iare-digital/open404/blob/main/docs/PROTOCOL.md">protocol</a>)</td>
+<td>Go library and command line for the MKII's serial protocol: short commands, parameters, the SysEx file channel, patterns to MIDI files</td>
+</tr>
+<tr>
+<td><a class="rid" id="A3" href="#A3">A3</a></td>
+<td><a href="https://github.com/moahbeatlab/404tui">moahbeatlab/404tui</a> (<a href="https://github.com/moahbeatlab/404tui/blob/main/docs/unit-messages.md">unit messages</a>)</td>
+<td>terminal app for the MKII, a port of <a href="https://github.com/TuscanPL/SparkyMK2">TuscanPL/SparkyMK2</a>; what the unit sends on USB MIDI and in its status reply</td>
+</tr>
+<tr>
+<td><a class="rid" id="A4" href="#A4">A4</a></td>
+<td><a href="https://github.com/jjjadeRRR/404Lab">jjjadeRRR/404Lab</a> (<a href="https://github.com/jjjadeRRR/404Lab/blob/main/knowledge/notes/hardware.md">hardware notes</a>, <a href="https://github.com/jjjadeRRR/404Lab/blob/main/docs/SAFETY.md">safety</a>)</td>
+<td>MKII firmware research and mod builder: chips, memory map, loader, dangerous update files, the BMC link</td>
+</tr>
+<tr>
+<td><a class="rid" id="A5" href="#A5">A5</a></td>
+<td><a href="https://github.com/nickpetty/dm-404">nickpetty/dm-404</a></td>
+<td>MKII emulator: Roland's 5.52 program on an emulated i.MX RT1060 in QEMU, with a DAW plug-in</td>
+</tr>
+<tr>
+<td><a class="rid" id="A6" href="#A6">A6</a></td>
+<td><a href="https://github.com/gsterlin/sp404mk2-tools">gsterlin/sp404mk2-tools</a></td>
+<td>early notes and scripts on the MKII's <code>PADCONF.BIN</code> and pattern files</td>
+</tr>
+<tr>
+<td><a class="rid" id="A7" href="#A7">A7</a></td>
+<td><a href="https://github.com/oblivia-simplex/404-stems">oblivia-simplex/404-stems</a></td>
+<td>MKII project files arranged as stems</td>
+</tr>
+<tr>
+<td><a class="rid" id="A8" href="#A8">A8</a></td>
+<td><a href="https://github.com/klangfeld-labs/doom-os">klangfeld-labs/doom-os</a> (<a href="https://klangfeldlabs.com/doom-os">site</a>)</td>
+<td>a modified 5.52 for the MKII with a sequencer, piano roll and instruments; web patcher</td>
+</tr>
+<tr>
+<td><a class="rid" id="A9" href="#A9">A9</a></td>
+<td><a href="https://github.com/tracelistener/SP-ETC">tracelistener/SP-ETC</a></td>
+<td>a fork of <a href="https://github.com/klangfeld-labs/doom-os">DOOM OS</a> for the MKII with a sound generator and drum kits</td>
+</tr>
+<tr>
+<td><a class="rid" id="A10" href="#A10">A10</a></td>
+<td><a href="https://freakierfirmware.com/sp-404mk2/">Side-Piece</a></td>
+<td>an added OS layer for the MKII built from the owner's 5.52 file</td>
+</tr>
+<tr>
+<td><a class="rid" id="A11" href="#A11">A11</a></td>
+<td><a href="https://github.com/izzieg-byte/tallfree">izzieg-byte/tallfree</a></td>
+<td>screen-reader firmware for the MKII, from 5.52</td>
+</tr>
+<tr>
+<td><a class="rid" id="A12" href="#A12">A12</a></td>
+<td><a href="https://github.com/littletools404/404busdriver">littletools404/404busdriver</a></td>
+<td>Web MIDI controller for the MKII's effect buses</td>
+</tr>
+<tr>
+<td><a class="rid" id="A13" href="#A13">A13</a></td>
+<td><a href="https://github.com/moahbeatlab/404jam">moahbeatlab/404jam</a></td>
+<td>fork of <a href="https://github.com/littletools404/404busdriver">littletools404/404busdriver</a> with more controls</td>
+</tr>
+<tr>
+<td><a class="rid" id="A14" href="#A14">A14</a></td>
+<td><a href="https://github.com/c023-DeV/SpTool">c023-DeV/SpTool</a></td>
+<td>Web MIDI effect controller for the MKII</td>
+</tr>
+<tr>
+<td><a class="rid" id="A15" href="#A15">A15</a></td>
+<td><a href="https://github.com/fxcircus/roland-sp404mkii-controller">fxcircus/roland-sp404mkii-controller</a></td>
+<td>Web MIDI controller and monitor for the MKII</td>
+</tr>
+<tr>
+<td><a class="rid" id="A16" href="#A16">A16</a></td>
+<td><a href="https://wftlrd.uk/sp404mk2fxctrl/">SP-404MKII FX CTRL</a></td>
+<td>closed-source browser effect controller for the MKII</td>
+</tr>
+<tr>
+<td><a class="rid" id="A17" href="#A17">A17</a></td>
+<td><a href="https://github.com/danielmcc123/doom-os-midi-conductor">danielmcc123/doom-os-midi-conductor</a></td>
+<td>a <a href="https://github.com/klangfeld-labs/doom-os">DOOM OS</a> add-on that plays external synths from the MKII</td>
+</tr>
+<tr>
+<td><a class="rid" id="A18" href="#A18">A18</a></td>
+<td><a href="https://github.com/alei1180/sp-404-audio-converter">alei1180/sp-404-audio-converter</a></td>
+<td>browser converter of audio to the WAV formats of the SX, A and MKII</td>
+</tr>
+<tr>
+<td><a class="rid" id="A19" href="#A19">A19</a></td>
+<td><a href="https://github.com/good-scoop-labs/sp-404sx-extrafirmware">good-scoop-labs/sp-404sx-extrafirmware</a> (<a href="https://github.com/good-scoop-labs/sp-404sx-extrafirmware/blob/main/docs/DEV_NOTES.md">developer notes</a>)</td>
+<td>custom firmware for the SX and A, patched from 1.07; the update container, memory map and test-mode entry</td>
+</tr>
+<tr>
+<td><a class="rid" id="A20" href="#A20">A20</a></td>
+<td><a href="https://github.com/jeromeboivin/404next">jeromeboivin/404next</a> (<a href="https://github.com/jeromeboivin/404next/tree/main/docs/hardware">hardware notes</a>)</td>
+<td>custom firmware for the SX and A, built on <a href="https://github.com/good-scoop-labs/sp-404sx-extrafirmware">EXTRAfirmware</a>, and an emulator of the whole machine; the SH7263, the WSP, the SD format, MIDI IN</td>
+</tr>
+<tr>
+<td><a class="rid" id="A21" href="#A21">A21</a></td>
+<td><a href="https://github.com/MatthewCallis/super-pads">MatthewCallis/super-pads</a></td>
+<td>desktop manager of SX cards: pad settings, samples, patterns to and from MIDI</td>
+</tr>
+<tr>
+<td><a class="rid" id="A22" href="#A22">A22</a></td>
+<td><a href="https://github.com/uttori/uttori-data-tools">uttori/uttori-data-tools</a></td>
+<td>the library behind <a href="https://github.com/MatthewCallis/super-pads">MatthewCallis/super-pads</a>: <code>PAD_INFO.BIN</code> and pattern parsers for the SX and MKII</td>
+</tr>
+<tr>
+<td><a class="rid" id="A23" href="#A23">A23</a></td>
+<td><a href="https://github.com/bobgonzalez/spEdit404">bobgonzalez/spEdit404</a></td>
+<td>reads, edits and writes SX pattern files</td>
+</tr>
+<tr>
+<td><a class="rid" id="A24" href="#A24">A24</a></td>
+<td><a href="https://github.com/TylerOderkirk/ptn2midi">TylerOderkirk/ptn2midi</a> (<a href="http://tyleroderkirk.github.io/ptn2midi/">write-up</a>)</td>
+<td>SX patterns and samples to MIDI and SoundFont files</td>
+</tr>
+<tr>
+<td><a class="rid" id="A25" href="#A25">A25</a></td>
+<td><a href="https://altstrument.org/devices/roland-sp-404-mkii">altstrument: SP-404MKII</a></td>
+<td>a directory of the third-party MKII firmware and tools above</td>
+</tr>
+<tr>
+<td><a class="rid" id="A26" href="#A26">A26</a></td>
+<td><a href="https://github.com/mamedev/mame/tree/master/src/mame/roland">MAME, Roland drivers</a></td>
+<td>none found: no SP-404 driver among them</td>
+</tr>
+</tbody>
+</table></div><div data-pagefind-ignore><h2 id="pages">SP-404 family (SP-404, SP-404SX, SP-404A, SP-404MKII) pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/sp-404/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/sp-404/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/sp-404/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/sp-404/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/sp-404/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/sp-404/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/sp-404/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><b>Sources</b></td><td>documents, firmware builds read, prior art</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/sp-404/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>28 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 28 Dec 2026 from 9de2c83</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+let shown=0,tagged=0,other=0;document.querySelectorAll('main table').forEach(tb=>{const rs=tb.querySelectorAll('tbody tr');
+if(!tb.querySelector('tbody .t')){other+=rs.length;return;}rs.forEach(r=>{const ok=!t||!!r.querySelector('.t-'+t);
+r.classList.toggle('hide',!ok);tagged++;shown+=ok;});});const n=document.getElementById('fcount');
+n.textContent=t?`showing ${shown} of ${tagged} tagged rows`+(other?` (${other} rows in tables without tags are left as they are)`:''):'';
+if(t){const first=[...document.querySelectorAll('main tbody tr')].find(r=>!r.classList.contains('hide')&&r.querySelector('.t-'+t));
+if(first)first.scrollIntoView({block:'center'});}});}
+document.querySelectorAll('main h2[id],main h3[id],main h4[id]').forEach(h=>{const a=document.createElement('a');
+a.className='hl';a.href='#'+h.id;a.textContent='¶';a.title='Copy a link to this section';h.appendChild(a);});
+document.addEventListener('click',e=>{const a=e.target.closest('a.hl,a.rid,#cite');if(!a)return;e.preventDefault();
+const txt=a.id==='cite'?a.dataset.cite:location.origin+location.pathname+a.getAttribute('href');
+if(a.id!=='cite')history.replaceState(null,'',a.getAttribute('href'));navigator.clipboard.writeText(txt).then(()=>{
+const t=document.createElement('div');t.className='copied';t.textContent=a.id==='cite'?'Citation copied':'Link copied';
+document.body.appendChild(t);setTimeout(()=>t.remove(),1500);});});
+const toc=document.getElementById('toc');if(toc&&matchMedia('(max-width:1149px)').matches)toc.open=false;
+const fl=document.querySelectorAll('.filters select');if(fl.length){const run=()=>{const want={};fl.forEach(x=>want[x.name]=x.value);let n=0;
+document.querySelectorAll('#devtable tbody tr').forEach(r=>{const ok=Object.entries(want).every(([k,v])=>!v||(' '+r.dataset[k]+' ').includes(' '+v+' '));
+r.classList.toggle('hide',!ok);n+=ok;});document.getElementById('devcount').textContent=n;};fl.forEach(x=>x.addEventListener('change',run));}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

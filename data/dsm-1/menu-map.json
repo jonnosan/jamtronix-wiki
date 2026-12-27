@@ -1,0 +1,368 @@
+{
+ "device": "dsm-1",
+ "home": [
+  "mode.system"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "PLAY, SYSTEM, COMBINATION, EDIT SYSTEM, EDIT M.SOUND, PROGRAM",
+   "What it does": "mode keys",
+   "Remote": "PLAY: Mode Data, mode 0",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C2",
+   "Control": "SAMPLE, HARMONIC SYNTHESIS, EDIT SOUND, MAKE/REMAKE M.SOUND, DISK UTILITY",
+   "What it does": "mode keys",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C3",
+   "Control": "0–9 numeric keys",
+   "What it does": "choose a function inside a mode",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C4",
+   "Control": "Data entry wheel, DEC, INC, RESOLUTION",
+   "What it does": "change a value; step ×1, ×100 or ×1000",
+   "Remote": "parameter change messages for programs",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C5",
+   "Control": "Cursor keys (also YES and NO), ENTER",
+   "What it does": "move the cursor, answer, confirm",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C6",
+   "Control": "Gain switch, record level, trigger level, mix level, contrast",
+   "What it does": "sampling input and output, display",
+   "Remote": "none",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "mode.system": {
+   "ID": "S1",
+   "State": "`mode.system`",
+   "You see": "F1 Get SYSTEM, asking for a Performance disk",
+   "Path": "(home)",
+   "Set here": "1 get system, 2 save system, 3 get DSS-1 system, 4 system MIDI channel, 5 play back, 6 audio trigger",
+   "Tag": "documented"
+  },
+  "mode.play": {
+   "ID": "S2",
+   "State": "`mode.play`",
+   "You see": "combination number and name, tuning",
+   "Path": "PLAY",
+   "Set here": "combination; ENTER shows programs or channels",
+   "Tag": "documented"
+  },
+  "mode.combination": {
+   "ID": "S3",
+   "State": "`mode.combination`",
+   "You see": "select function",
+   "Path": "COMBINATION",
+   "Set here": "combinations: timbres, type, write",
+   "Tag": "documented"
+  },
+  "mode.edit-system": {
+   "ID": "S4",
+   "State": "`mode.edit-system`",
+   "You see": "select function",
+   "Path": "EDIT SYSTEM",
+   "Set here": "system-wide settings",
+   "Tag": "documented"
+  },
+  "mode.edit-multisound": {
+   "ID": "S5",
+   "State": "`mode.edit-multisound`",
+   "You see": "select function",
+   "Path": "EDIT M.SOUND",
+   "Set here": "multisound names, keys, loading from Work disk",
+   "Tag": "documented"
+  },
+  "mode.program": {
+   "ID": "S6",
+   "State": "`mode.program`",
+   "You see": "select function (01–42)",
+   "Path": "PROGRAM",
+   "Set here": "program parameters, rename, write",
+   "Tag": "documented"
+  },
+  "mode.sample": {
+   "ID": "S7",
+   "State": "`mode.sample`",
+   "You see": "select bank, then function (0–9)",
+   "Path": "SAMPLE",
+   "Set here": "monitor, auto and manual sampling",
+   "Tag": "documented"
+  },
+  "mode.harmonic": {
+   "ID": "S8",
+   "State": "`mode.harmonic`",
+   "You see": "select function",
+   "Path": "HARMONIC SYNTHESIS",
+   "Set here": "1 monitor program, 2 get, 3 select, 4 edit and synthesize, 5 and 6 save",
+   "Tag": "documented"
+  },
+  "mode.edit-sound": {
+   "ID": "S9",
+   "State": "`mode.edit-sound`",
+   "You see": "select function",
+   "Path": "EDIT SOUND",
+   "Set here": "01 select multisound, 02 monitor program, 11–18 start/end/loop, reverse, link, mix, loops, pitch, data edit",
+   "Tag": "documented"
+  },
+  "mode.make-multisound": {
+   "ID": "S10",
+   "State": "`mode.make-multisound`",
+   "You see": "select function",
+   "Path": "MAKE/REMAKE M.SOUND",
+   "Set here": "build or rebuild a multisound",
+   "Tag": "documented"
+  },
+  "mode.disk-utility": {
+   "ID": "S11",
+   "State": "`mode.disk-utility`",
+   "You see": "select function (0–9)",
+   "Path": "DISK UTILITY",
+   "Set here": "0 format, 1 status, 2 protect, 3–7 directories, 8 and 9 delete",
+   "Tag": "documented"
+  },
+  "remote-edit": {
+   "ID": "S12",
+   "State": "`remote-edit`",
+   "You see": "not stated",
+   "Path": "SysEx Mode Data mode B",
+   "Set here": "nothing from the panel; only PLAY works",
+   "Tag": "documented"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power",
+   "to": "mode.system",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "mode.*"
+   ],
+   "do": "PLAY",
+   "to": "mode.play",
+   "when": "",
+   "remote": "`F0 42 3n 15 42 00 cc pp ff F7`",
+   "tag": "documented"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "mode.*"
+   ],
+   "do": "SYSTEM",
+   "to": "mode.system",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "mode.*"
+   ],
+   "do": "COMBINATION",
+   "to": "mode.combination",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "mode.*"
+   ],
+   "do": "EDIT SYSTEM",
+   "to": "mode.edit-system",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "mode.*"
+   ],
+   "do": "EDIT M.SOUND",
+   "to": "mode.edit-multisound",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "mode.*"
+   ],
+   "do": "PROGRAM",
+   "to": "mode.program",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "mode.*"
+   ],
+   "do": "SAMPLE",
+   "to": "mode.sample",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "mode.*"
+   ],
+   "do": "HARMONIC SYNTHESIS",
+   "to": "mode.harmonic",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "mode.*"
+   ],
+   "do": "EDIT SOUND",
+   "to": "mode.edit-sound",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "mode.*"
+   ],
+   "do": "MAKE/REMAKE M.SOUND",
+   "to": "mode.make-multisound",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "mode.*"
+   ],
+   "do": "DISK UTILITY",
+   "to": "mode.disk-utility",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "mode.*"
+   ],
+   "do": "SysEx Mode Data mode B",
+   "to": "remote-edit",
+   "when": "sent by a host",
+   "remote": "`F0 42 3n 15 42 0B cc pp ff F7`",
+   "tag": "documented"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "remote-edit"
+   ],
+   "do": "PLAY",
+   "to": "mode.play",
+   "when": "",
+   "remote": "`F0 42 3n 15 42 00 cc pp ff F7`",
+   "tag": "documented"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "mode.disk-utility"
+   ],
+   "do": "0, choose disk kind, ENTER, YES",
+   "to": "same",
+   "when": "formats the disk",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M16",
+   "from": [
+    "mode.system"
+   ],
+   "do": "2, ENTER, YES",
+   "to": "same",
+   "when": "saves over the system on the disk",
+   "remote": "none",
+   "tag": "documented"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "K1",
+   "Where": "M15",
+   "What happens": "the whole disk is erased",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K2",
+   "Where": "M16",
+   "What happens": "the system already on the disk is overwritten",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K3",
+   "Where": "`mode.disk-utility` functions 8 and 9",
+   "What happens": "delete multisounds or harmonics data from a Work disk",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K4",
+   "Where": "`remote-edit`",
+   "What happens": "the panel and non-SysEx MIDI are ignored until PLAY or a Mode Data message",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K5",
+   "Where": "power off",
+   "What happens": "wave memory is lost; save first",
+   "Tag": "documented"
+  }
+ ],
+ "traps": [
+  {
+   "ID": "R1",
+   "Trap": "`remote-edit`",
+   "Why": "the panel is locked",
+   "Can a script get in": "yes, M13",
+   "Way out": "Mode Data with mode 0, or PLAY on the panel",
+   "Tag": "documented"
+  }
+ ]
+}

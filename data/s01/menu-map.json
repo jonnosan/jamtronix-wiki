@@ -1,0 +1,255 @@
+{
+ "device": "s01",
+ "home": [
+  "play"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "BANK 1–8",
+   "What it does": "choose a bank; in Play mode, play its sample",
+   "Remote": "MIDI notes and program changes",
+   "Tag": "documented; reported ([Recording Musician](https://www.muzines.co.uk/articles/steal-of-the-century/3001))"
+  },
+  {
+   "ID": "C2",
+   "Control": "→ and ↓ cursor keys",
+   "What it does": "move across the matrix's columns and down its rows",
+   "Remote": "none",
+   "Tag": "documented; reported ([Music Technology](https://www.muzines.co.uk/articles/akai-s01-sampler/2362))"
+  },
+  {
+   "ID": "C3",
+   "Control": "data entry knob",
+   "What it does": "change the value; with REC held, opens bulk dump mode",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C4",
+   "Control": "REC",
+   "What it does": "start sampling; steps through the dump and disk prompts",
+   "Remote": "none",
+   "Tag": "documented; reported ([Music Technology](https://www.muzines.co.uk/articles/akai-s01-sampler/2362))"
+  },
+  {
+   "ID": "C5",
+   "Control": "REC LEVEL, REC GAIN, VOLUME",
+   "What it does": "input level, input range, output level",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C6",
+   "Control": "MIDI IN 1/2 switch",
+   "What it does": "which MIDI input is used",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C7",
+   "Control": "foot switch",
+   "What it does": "playback or sampling",
+   "Remote": "none",
+   "Tag": "reported ([Vintage Synth Explorer](https://www.vintagesynth.com/akai/s01))"
+  }
+ ],
+ "states": {
+  "play": {
+   "ID": "S1",
+   "State": "`play`",
+   "You see": "the bank number; samples play from the bank keys and MIDI",
+   "Path": "(home)",
+   "Set here": "the bank",
+   "Tag": "documented"
+  },
+  "edit.trim": {
+   "ID": "S2",
+   "State": "`edit.trim`",
+   "You see": "TRIM column lit",
+   "Path": "→",
+   "Set here": "start, end, truncate",
+   "Tag": "documented; reported ([Music Technology](https://www.muzines.co.uk/articles/akai-s01-sampler/2362))"
+  },
+  "edit.loop": {
+   "ID": "S3",
+   "State": "`edit.loop`",
+   "You see": "LOOP column lit",
+   "Path": "→, →",
+   "Set here": "loop point, loop on, off or one-shot",
+   "Tag": "documented; reported ([Music Technology](https://www.muzines.co.uk/articles/akai-s01-sampler/2362))"
+  },
+  "edit.level": {
+   "ID": "S4",
+   "State": "`edit.level`",
+   "You see": "LEVEL column lit",
+   "Path": "→, →, →",
+   "Set here": "level, release, velocity on or off",
+   "Tag": "documented; reported ([Music Technology](https://www.muzines.co.uk/articles/akai-s01-sampler/2362))"
+  },
+  "edit.pitch": {
+   "ID": "S5",
+   "State": "`edit.pitch`",
+   "You see": "PITCH column lit",
+   "Path": "→, →, →, →",
+   "Set here": "coarse and fine tune, constant pitch",
+   "Tag": "documented; reported ([Music Technology](https://www.muzines.co.uk/articles/akai-s01-sampler/2362))"
+  },
+  "edit.midi": {
+   "ID": "S6",
+   "State": "`edit.midi`",
+   "You see": "MIDI column lit",
+   "Path": "→, →, →, →, →",
+   "Set here": "key range, program number, MIDI channel",
+   "Tag": "documented"
+  },
+  "edit.setup": {
+   "ID": "S7",
+   "State": "`edit.setup`",
+   "You see": "SETUP column lit",
+   "Path": "→, →, →, →, →, →",
+   "Set here": "MIDI transpose, master tune, program change channel",
+   "Tag": "documented"
+  },
+  "edit.disk": {
+   "ID": "S8",
+   "State": "`edit.disk`",
+   "You see": "DISK column lit",
+   "Path": "→, →, →, →, →, →, →",
+   "Set here": "load, save, delete, format",
+   "Tag": "documented"
+  },
+  "record": {
+   "ID": "S9",
+   "State": "`record`",
+   "You see": "the four-LED level meter; recording starts at the trigger level",
+   "Path": "REC",
+   "Set here": "trigger level (100 = by hand)",
+   "Tag": "documented; reported ([Music Technology](https://www.muzines.co.uk/articles/akai-s01-sampler/2362))"
+  },
+  "dump": {
+   "ID": "S10",
+   "State": "`dump`",
+   "You see": "the MIDI channel (device number), then STA or SOI, S or A, then a prompt; blinks while sending",
+   "Path": "→, →, →, →, →, REC+knob",
+   "Set here": "what to send",
+   "Tag": "documented"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power",
+   "to": "play",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "play"
+   ],
+   "do": "→",
+   "to": "edit.trim",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "edit.*"
+   ],
+   "do": "→",
+   "to": "next, wraps",
+   "when": "the next column",
+   "remote": "none",
+   "tag": "documented; wrapping inferred"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "edit.*"
+   ],
+   "do": "↓",
+   "to": "same",
+   "when": "the next parameter in the column",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "play"
+   ],
+   "do": "REC",
+   "to": "record",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "record"
+   ],
+   "do": "REC",
+   "to": "play",
+   "when": "starts by hand, or the sample is taken",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "edit.midi"
+   ],
+   "do": "REC+knob",
+   "to": "dump",
+   "when": "with PROG. NO. chosen",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "dump"
+   ],
+   "do": "REC",
+   "to": "same",
+   "when": "the next prompt; at the last one, sends",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "dump"
+   ],
+   "do": "another key",
+   "to": "edit.midi",
+   "when": "leaves bulk dump mode",
+   "remote": "none",
+   "tag": "documented; where it lands, inferred"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "K1",
+   "Where": "DISK, format and delete",
+   "What happens": "what is on the disk is lost",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K2",
+   "Where": "a received bulk dump",
+   "What happens": "presumably replaces the sample or settings in memory; the manual page read gives no warning",
+   "Tag": "inferred"
+  }
+ ],
+ "traps": []
+}

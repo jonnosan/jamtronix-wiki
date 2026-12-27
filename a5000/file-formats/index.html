@@ -1,0 +1,304 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yamaha A3000, A4000 and A5000: File formats · jamtronix wiki</title><meta name="description" content="Yamaha A3000, A4000 and A5000: files and data the device stores or exchanges">
+<link rel="canonical" href="https://wiki.jamtronix.com/a5000/file-formats/"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2215%22%20fill%3D%22%23222%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2212%22%20fill%3D%22none%22%20stroke%3D%22%23ddd%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2223.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2220.9%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2216.0%22%20cy%3D%229.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2211.1%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%229.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3C/svg%3E"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+footer{overflow-wrap:anywhere}header b a{text-decoration:none}nav a{margin-right:.8em;display:inline-block}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:has(:target){background:#ff03}[id]{scroll-margin-top:4.5rem}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{white-space:nowrap;text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em;padding:.1rem .4rem;border:1px solid var(--line);border-radius:.3rem;background:var(--bg);color:var(--fg);cursor:pointer}#filter button.on{outline:2px solid var(--fg)}#filter{position:sticky;top:0;background:var(--bg);padding:.3rem 0;z-index:1}
+.hide{display:none}.tw{overflow-x:auto}
+.tabs{display:flex;flex-wrap:wrap;gap:.2rem;margin:.5rem 0;border-bottom:1px solid var(--line)}
+.tabs a{padding:.2rem .55rem;text-decoration:none;border:1px solid transparent;border-bottom:none;border-radius:.3rem .3rem 0 0}
+.tabs a.on{border-color:var(--line);background:var(--hi);font-weight:600}.tabs a:hover{background:var(--hi)}
+.box{border:1px solid var(--line);border-radius:.4rem;padding:.4rem .8rem;margin:.6rem 0;background:var(--hi)}
+.hl{opacity:0;text-decoration:none;margin-left:.3em;font-weight:normal}h2:hover .hl,h3:hover .hl,h4:hover .hl{opacity:.6}
+.grid{display:block}@media(min-width:1150px){body.wide{max-width:90rem}.grid{display:grid;grid-template-columns:minmax(0,1fr) 15rem;gap:2rem}
+#toc{position:sticky;top:.5rem;max-height:96vh;overflow:auto;order:2}}#toc{font-size:.88em}#toc ul{padding-left:1em;margin:.2rem 0}
+#toc summary{cursor:pointer;color:var(--mut)}select{font:inherit;max-width:13em}.filters{margin:.4rem 0}.filters label{margin-right:.8em;display:inline-block}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:block;border:1px solid var(--line);margin:.4rem 0;padding:.2rem .4rem}.stack td{display:block;border:0;padding:.05rem 0}.stack td[data-h]:before{content:attr(data-h) ": ";color:var(--mut)}.stack td:empty{display:none}}
+th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}th[aria-sort=ascending] button:after{content:" ▲"}th[aria-sort=descending] button:after{content:" ▼"}
+.grid>main:only-child{grid-column:1/-1}
+.copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Yamaha A3000, A4000 and A5000: File formats", "url": "https://wiki.jamtronix.com/a5000/file-formats/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-28", "description": "Yamaha A3000, A4000 and A5000: files and data the device stores or exchanges"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Yamaha A3000, A4000 and A5000: File formats"><meta property="og:url" content="https://wiki.jamtronix.com/a5000/file-formats/"><meta property="og:description" content="Yamaha A3000, A4000 and A5000: files and data the device stores or exchanges"><meta property="og:image" content="https://wiki.jamtronix.com/og/a5000.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#storage">Storage</a></li><li><a href="#formats">Formats</a></li><ul><li><a href="#objects">Objects</a></li><li><a href="#floppy">Floppy</a></li><li><a href="#hard-disk-sfs">Hard disk: SFS</a></li><li><a href="#cd-rom">CD-ROM</a></li><li><a href="#imports">Imports</a></li></ul><li><a href="#pages">Yamaha A3000, A4000 and A5000 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/yamaha/">Yamaha</a> › <a href="/a5000/">Yamaha A3000, A4000 and A5000</a> › File formats · last changed 28 Dec 2026 (9de2c83) · <a id="report" data-title="Yamaha A3000, A4000 and A5000 File formats" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/a5000/file-formats.md">GitHub</a> · <a href="/a5000/file-formats/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Yamaha A3000, A4000 and A5000: File formats. jamtronix wiki, https://wiki.jamtronix.com/a5000/file-formats/ (last changed 28 Dec 2026, 9de2c83). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/a5000/" >Overview</a><a href="/a5000/midi-documented/" >Documented MIDI</a><a href="/a5000/midi-undocumented/" >Undocumented MIDI</a><a href="/a5000/hardware/" >Hardware</a><a href="/a5000/boot-and-firmware/" >Boot and firmware</a><a href="/a5000/file-formats/" class="on">File formats</a><a href="/a5000/menu-map/" >Menu map</a><a href="/a5000/sources/" >Sources</a><a href="/a5000/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="yamaha-a3000-a4000-and-a5000-file-and-filesystem-formats">Yamaha A3000, A4000 and A5000: file and filesystem formats</h1>
+<p>Yamaha published the bulk dump layouts (see <a href="/a5000/midi-documented/#bulk-dump">Documented MIDI</a>) but not the disk formats. What is below comes
+from <a href="https://github.com/tphzz/axklib">tphzz/axklib</a>, whose <a href="https://tphzz.github.io/axklib/axklib/formats.html">format pages</a> describe all
+three media and were tested against A4000 and A5000 hardware, and from the <a href="https://github.com/finny76/A5005-FB/blob/main/docs/FINDINGS.md">A-Series emulator findings</a>.</p>
+<h2 id="storage">Storage</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Medium</th>
+<th>Holds</th>
+<th>Reached by</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="M1" href="#M1">M1</a></td>
+<td>Sample RAM (SIMMs)</td>
+<td>samples, banks, programs, sequences in use; lost at power-off</td>
+<td>the panel</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M2" href="#M2">M2</a></td>
+<td>EEPROM</td>
+<td>system settings</td>
+<td>the OS</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/finny76/A5005-FB/blob/main/docs/FINDINGS.md">A-Series emulator findings</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M3" href="#M3">M3</a></td>
+<td>Floppy, 1.44 MB or 720 KB</td>
+<td>volumes of objects, one file each</td>
+<td>DISK mode</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M4" href="#M4">M4</a></td>
+<td>Hard disk, ZIP, MO (SCSI or internal)</td>
+<td>up to 8 partitions of volumes</td>
+<td>DISK mode; FORMAT makes 2 to 8 partitions</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M5" href="#M5">M5</a></td>
+<td>CD-ROM</td>
+<td>factory and third-party libraries; reads only</td>
+<td>DISK mode</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M6" href="#M6">M6</a></td>
+<td>CD-R/RW (A4000/A5000)</td>
+<td>backups of up to 8 disks, or audio CDs</td>
+<td>DISK, COMMAND: BACKUP, CD-DA</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M7" href="#M7">M7</a></td>
+<td>MIDI</td>
+<td>every object as Yamaha bulk data; samples by SDS</td>
+<td>see <a href="/a5000/midi-documented/#bulk-dump">Documented MIDI</a></td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="formats">Formats</h2>
+<h3 id="objects">Objects</h3>
+<p>Every stored object is a file that starts with <code>FSFSDEV3SPLX</code> followed by four type letters: <code>SMPL</code> sample, <code>SBNK</code> sample bank, <code>PROG</code>
+program, <code>SEQU</code> sequence, and others (<span class="t t-reported">reported</span>: <a href="https://tphzz.github.io/axklib/axklib/sfs-filesystem.html">axklib</a>, <a href="https://github.com/finny76/A5005-FB/blob/main/docs/FINDINGS.md">A-Series emulator findings</a>).
+A volume groups them in folders named after the types (<code>PROG</code>, <code>SBNK</code>, <code>SMPL</code>, <code>SBAC</code>, <code>SEQU</code>).</p>
+<p>Sample parameters come in two generations (<span class="t t-reported">reported</span>: <a href="https://tphzz.github.io/axklib/axklib/sample-formats.html">axklib</a>):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Format</th>
+<th>Parameter bytes</th>
+<th>Written by</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="G1" href="#G1">G1</a></td>
+<td>A3000</td>
+<td>188</td>
+<td>A3000</td>
+<td><span class="t t-reported">reported</span> (<a href="https://tphzz.github.io/axklib/axklib/sample-formats.html">axklib</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="G2" href="#G2">G2</a></td>
+<td>A4000/A5000</td>
+<td>224: the A3000's 188 plus 36, some earlier fields widened or no longer used</td>
+<td>A4000, A5000</td>
+<td><span class="t t-reported">reported</span> (<a href="https://tphzz.github.io/axklib/axklib/sample-formats.html">axklib</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="floppy">Floppy</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="F1" href="#F1">F1</a></td>
+<td>Filesystem</td>
+<td>FAT12, MS-DOS layout; 1.44 MB: 512-byte sectors, 1 per cluster, 224 root entries, media byte <code>0xF0</code></td>
+<td><span class="t t-reported">reported</span> (<a href="https://tphzz.github.io/axklib/axklib/floppy.html">axklib</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="F2" href="#F2">F2</a></td>
+<td>File names</td>
+<td>8.3 names whose extension is a running number (<code>SMP_2555.004</code>); the real name and type are inside the file</td>
+<td><span class="t t-reported">reported</span> (<a href="https://tphzz.github.io/axklib/axklib/floppy.html">axklib</a>, <a href="https://github.com/finny76/A5005-FB/blob/main/docs/FINDINGS.md">A-Series emulator findings</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="F3" href="#F3">F3</a></td>
+<td><code>YAMAHA.SYM</code></td>
+<td>the catalogue: 9,766 bytes, 257 records of 38 bytes: the volume name, one record per file slot with its long path (<code>\SMPL\…</code>, <code>\PROG\001</code>), and the folders</td>
+<td><span class="t t-reported">reported</span> (<a href="https://tphzz.github.io/axklib/axklib/floppy.html">axklib</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="F4" href="#F4">F4</a></td>
+<td>Marker files</td>
+<td>empty <code>A3000_SY.0nn</code> files; on a set of floppies, <code>A3000F.SYM</code> on each but the last and <code>A3000E.SYM</code> on the last</td>
+<td><span class="t t-reported">reported</span> (<a href="https://tphzz.github.io/axklib/axklib/floppy.html">axklib</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="F5" href="#F5">F5</a></td>
+<td>Multi-floppy</td>
+<td>only wave data may run across disks; each disk has its own catalogue</td>
+<td><span class="t t-reported">reported</span> (<a href="https://tphzz.github.io/axklib/axklib/floppy.html">axklib</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The A4000 loads A3000 floppies; at power-on it loads one in the drive by itself (<span class="t t-reported">reported</span>: <a href="https://github.com/finny76/A5005-FB/blob/main/docs/FINDINGS.md">A-Series emulator findings</a>).</p>
+<h3 id="hard-disk-sfs">Hard disk: SFS</h3>
+<p>Yamaha's own filesystem; all numbers big-endian (<span class="t t-reported">reported</span>: <a href="https://tphzz.github.io/axklib/axklib/sfs-filesystem.html">axklib</a>).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="H1" href="#H1">H1</a></td>
+<td>Disk header</td>
+<td>sector 0, copy in sector 2: <code>YAMAHA_dev3</code>; sector size at <code>0x09C</code>, total sectors at <code>0x0A0</code>, 8 partition entries (start, length) from <code>0x0A8</code></td>
+<td><span class="t t-reported">reported</span> (<a href="https://tphzz.github.io/axklib/axklib/sfs-filesystem.html">axklib</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H2" href="#H2">H2</a></td>
+<td>Partition header</td>
+<td><code>YAMAHA_dev3</code>, name at <code>0x040</code> (16 bytes), sectors a cluster at <code>0x080</code>, cluster count at <code>0x090</code>, two bitmap locations, the index start and span; a copy one cluster on</td>
+<td><span class="t t-reported">reported</span> (<a href="https://tphzz.github.io/axklib/axklib/sfs-filesystem.html">axklib</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H3" href="#H3">H3</a></td>
+<td>Cluster</td>
+<td>usually 1,024 bytes; 4,096 also seen</td>
+<td><span class="t t-reported">reported</span> (<a href="https://tphzz.github.io/axklib/axklib/sfs-filesystem.html">axklib</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H4" href="#H4">H4</a></td>
+<td>Bitmap</td>
+<td>one bit a cluster, highest bit first; two copies that must agree</td>
+<td><span class="t t-reported">reported</span> (<a href="https://tphzz.github.io/axklib/axklib/sfs-filesystem.html">axklib</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H5" href="#H5">H5</a></td>
+<td>Index</td>
+<td>72-byte records: extent count, clusters, size, up to four extents (cluster, count, bytes) or a pointer to a list, times, a type word (<code>dir</code>, <code>lnk</code>, file) and a link count</td>
+<td><span class="t t-reported">reported</span> (<a href="https://tphzz.github.io/axklib/axklib/sfs-filesystem.html">axklib</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H6" href="#H6">H6</a></td>
+<td>Directories</td>
+<td>32-byte entries: entry size, name length, index number, name; deleted entries keep a marked number</td>
+<td><span class="t t-reported">reported</span> (<a href="https://tphzz.github.io/axklib/axklib/sfs-filesystem.html">axklib</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H7" href="#H7">H7</a></td>
+<td>Reserved records</td>
+<td>0 <code>sfserram</code>, 1 the root, 2 <code>sfserrlog</code>. A disk holding folders whose <code>sfserrlog</code> flag is still 0 hangs an A4000 when it lists the disk</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/finny76/A5005-FB/blob/main/docs/FINDINGS.md">A-Series emulator findings</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The A4000 loads and imports from FAT hard disks and CD-ROMs but saves only to SFS (<span class="t t-reported">reported</span>: <a href="https://github.com/finny76/A5005-FB/blob/main/docs/FINDINGS.md">A-Series emulator findings</a>).</p>
+<h3 id="cd-rom">CD-ROM</h3>
+<p>ISO 9660, with volumes as folders (<span class="t t-reported">reported</span>: <a href="https://tphzz.github.io/axklib/axklib/cdrom.html">axklib</a>, <a href="https://github.com/finny76/A5005-FB/blob/main/docs/FINDINGS.md">A-Series emulator findings</a>).</p>
+<h3 id="imports">Imports</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Format</th>
+<th>Models</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="X1" href="#X1">X1</a></td>
+<td>WAV, AIFF (8.3 names)</td>
+<td>all</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-reported">reported</span> (<a href="https://www.soundonsound.com/reviews/yamaha-a3000-v2">Sound On Sound</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="X2" href="#X2">X2</a></td>
+<td>Akai S1000/S3000</td>
+<td>all</td>
+<td><span class="t t-reported">reported</span> (<a href="https://www.soundonsound.com/reviews/yamaha-a3000">Sound On Sound</a>, <a href="https://www.soundonsound.com/reviews/yamaha-a5000">Sound On Sound</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="X3" href="#X3">X3</a></td>
+<td>E-mu (EIII, EIIIx)</td>
+<td>all</td>
+<td><span class="t t-reported">reported</span> (<a href="https://www.soundonsound.com/reviews/yamaha-a5000">Sound On Sound</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="X4" href="#X4">X4</a></td>
+<td>Roland S-700 series</td>
+<td>A3000 Version 2, A4000/A5000</td>
+<td><span class="t t-reported">reported</span> (<a href="https://www.soundonsound.com/reviews/yamaha-a3000-v2">Sound On Sound</a>, <a href="https://www.soundonsound.com/reviews/yamaha-a5000">Sound On Sound</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="X5" href="#X5">X5</a></td>
+<td>Yamaha <a href="/tx16w/file-formats/#wave-files">TX16W</a>, A7000, some synth waves</td>
+<td>A3000; A4000/A5000 some Yamaha synth data</td>
+<td><span class="t t-reported">reported</span> (<a href="https://www.soundonsound.com/reviews/yamaha-a3000">Sound On Sound</a>, <a href="https://www.soundonsound.com/reviews/yamaha-a5000">Sound On Sound</a>)</td>
+</tr>
+</tbody>
+</table></div><div data-pagefind-ignore><h2 id="pages">Yamaha A3000, A4000 and A5000 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/a5000/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/a5000/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/a5000/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/a5000/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/a5000/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><b>File formats</b></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/a5000/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/a5000/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/a5000/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>28 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 28 Dec 2026 from 9de2c83</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+let shown=0,tagged=0,other=0;document.querySelectorAll('main table').forEach(tb=>{const rs=tb.querySelectorAll('tbody tr');
+if(!tb.querySelector('tbody .t')){other+=rs.length;return;}rs.forEach(r=>{const ok=!t||!!r.querySelector('.t-'+t);
+r.classList.toggle('hide',!ok);tagged++;shown+=ok;});});const n=document.getElementById('fcount');
+n.textContent=t?`showing ${shown} of ${tagged} tagged rows`+(other?` (${other} rows in tables without tags are left as they are)`:''):'';
+if(t){const first=[...document.querySelectorAll('main tbody tr')].find(r=>!r.classList.contains('hide')&&r.querySelector('.t-'+t));
+if(first)first.scrollIntoView({block:'center'});}});}
+document.querySelectorAll('main h2[id],main h3[id],main h4[id]').forEach(h=>{const a=document.createElement('a');
+a.className='hl';a.href='#'+h.id;a.textContent='¶';a.title='Copy a link to this section';h.appendChild(a);});
+document.addEventListener('click',e=>{const a=e.target.closest('a.hl,a.rid,#cite');if(!a)return;e.preventDefault();
+const txt=a.id==='cite'?a.dataset.cite:location.origin+location.pathname+a.getAttribute('href');
+if(a.id!=='cite')history.replaceState(null,'',a.getAttribute('href'));navigator.clipboard.writeText(txt).then(()=>{
+const t=document.createElement('div');t.className='copied';t.textContent=a.id==='cite'?'Citation copied':'Link copied';
+document.body.appendChild(t);setTimeout(()=>t.remove(),1500);});});
+const toc=document.getElementById('toc');if(toc&&matchMedia('(max-width:1149px)').matches)toc.open=false;
+const fl=document.querySelectorAll('.filters select');if(fl.length){const run=()=>{const want={};fl.forEach(x=>want[x.name]=x.value);let n=0;
+document.querySelectorAll('#devtable tbody tr').forEach(r=>{const ok=Object.entries(want).every(([k,v])=>!v||(' '+r.dataset[k]+' ').includes(' '+v+' '));
+r.classList.toggle('hide',!ok);n+=ok;});document.getElementById('devcount').textContent=n;};fl.forEach(x=>x.addEventListener('change',run));}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

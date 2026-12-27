@@ -1,0 +1,45 @@
+# Akai S1000 family: sources
+
+## Documents
+
+| ID | Title | Version, date | Where from | Used for |
+|---|---|---|---|---|
+| D1 | Akai S1000 owner's manual | version 2.0 | [Internet Archive](https://archive.org/details/synthmanual-akai-s1000-owners-manual-v2.0) | listed; not read for these pages |
+| D2 | Akai UK, S1000 version 2.0 software notes | 1989 | [Internet Archive](https://archive.org/details/s-1000-software-update-features) | what 2.0 added, OS on disk, boot rules, MIDI additions |
+| D3 | Akai S1000 MIDI system exclusive document | undated | transcription by Frank Neumann, 25 Jan 2002, on [lakai](https://lakai.sourceforge.net/docs/s1000_sysex.html); scan on the [Internet Archive](https://archive.org/details/Akai_S1000_SysEx_format) | SysEx messages and encoding (read in the transcription) |
+| D4 | Akai S1100 service manual | undated | [Internet Archive](https://archive.org/details/akai_S1100_SERVICE_MANUAL) | specification, hardware test mode, parts list |
+| D5 | Akai S1100 service notes | undated | [Internet Archive](https://archive.org/details/Akai_S1100_service_notes) | listed; not read |
+| D6 | Akai S1000 brochure | undated | [Internet Archive](https://archive.org/details/Akai_S1000_brochure) | listed; not read |
+| D7 | Review: Akai S3000 and S2800 | Sound On Sound, March 1993, David Mellor | [muzines.co.uk](https://www.muzines.co.uk/articles/raising-the-standard/10525) | the planned S1000/S1100 update for S3000 disks |
+| D8 | Solving Akai sampler SCSI CD-ROM problems | Sound On Sound | [soundonsound.com](https://www.soundonsound.com/techniques/solving-akai-sampler-scsi-cd-rom-compatibility-problems) | SCSI connector types |
+
+Facts are paraphrased from these documents, not quoted.
+
+## Firmware builds read
+
+None. No image was read for these pages; the builds named in [boot-and-firmware.md](https://wiki.jamtronix.com/s1000/boot-and-firmware/index.md) are as listed by
+others.
+
+## Tools
+
+None: no tool was run.
+
+## Prior art
+
+| ID | Project | What it covers |
+|---|---|---|
+| A1 | [MAME's s1000 driver](https://github.com/mamedev/mame/blob/master/src/mame/akai/s1000.cpp) | by Devin Acker: a preliminary emulation of the S1000, S1000PB and S1100; memory and I/O map, key matrix, ROM sets (marked not working) |
+| A2 | [MAME's L6009 device](https://github.com/mamedev/mame/blob/master/src/devices/sound/l6009.cpp) | the ITP-L6009 and FLR-L6009 voice chips, partly verified |
+| A3 | [lakai](https://lakai.sourceforge.net/docs/s1000_sysex.html) | Frank Neumann's transcription of Akai's SysEx documents, a floppy note and a Linux SCSI library ([source](https://sources.debian.org/src/lakai/0.1-3/lakai.c/)) |
+| A4 | [HardwareSecurityModule/akai-s1000-enhanced](https://github.com/HardwareSecurityModule/akai-s1000-enhanced) | a patched OS 4.40 with more MIDI control, and SysEx and samples over SCSI tried on an S1000 |
+| A5 | [HardwareSecurityModule/akai-s1000-effect-delay](https://github.com/HardwareSecurityModule/akai-s1000-effect-delay) | an alternative OS, patched from 4.40, that makes the S1000 a delay unit |
+| A6 | [HardwareSecurityModule/recycle-scsi-wifi-piscsi-akai](https://github.com/HardwareSecurityModule/recycle-scsi-wifi-piscsi-akai) | a bridge from ReCycle to an S1000 over SCSI, through a Raspberry Pi |
+| A7 | [akaiutil](https://sourceforge.net/projects/akaiutil/) | by Klaus Michael Indlekofer: reads, writes and formats S900, S1000 and S3000 disks and images; WAV conversion |
+| A8 | [kmi9000/akaidatdecode](https://github.com/kmi9000/akaidatdecode) | the same author: decodes the S1000/S3000 DAT backup format |
+| A9 | [akaitools](https://lsnl.jp/~ohsaki/software/akaitools/) | by Hiroyuki Ohsaki: disk tools over SCSI and the [format summary](https://lsnl.jp/~ohsaki/software/akaitools/S3000-format.html) used here |
+| A10 | [akaifs](https://aeb.win.tue.nl/linux/fs/akaifs/akaifs.html) | a Linux kernel module for S1000, S2000 and S3000 media; credits Paul Kellett's format notes |
+| A11 | [lentferj/s3ked](https://github.com/lentferj/s3ked) | a terminal editor over SysEx for the family, with [hardware notes](https://github.com/lentferj/s3ked/blob/main/docs/RESOLUTION_NOTES.md) |
+| A12 | [yuyoi/Akai-S2000-Rosetta-OS](https://github.com/yuyoi/Akai-S2000-Rosetta-OS/blob/main/docs/FINDINGS.md) | the S2000's disk layout, shared with the S1000 floppy |
+| A13 | [KVR forum thread on Akai interpolation](https://www.kvraudio.com/forum/viewtopic.php?t=628777) | the interpolation in the S1000's voice chip |
+| A14 | [Wikipedia: Akai S1000](https://en.wikipedia.org/wiki/Akai_S1000) | models, dates, options |
+| A15 | [git-moss/ConvertWithMoss](https://github.com/git-moss/ConvertWithMoss) | reads and writes S1000 and S3000 volumes in disk and CD-ROM images |

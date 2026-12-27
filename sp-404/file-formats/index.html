@@ -1,0 +1,583 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roland SP-404 family (SP-404, SP-404SX, SP-404A, SP-404MKII): File formats · jamtronix wiki</title><meta name="description" content="Roland SP-404 family (SP-404, SP-404SX, SP-404A, SP-404MKII): files and data the device stores or exchanges">
+<link rel="canonical" href="https://wiki.jamtronix.com/sp-404/file-formats/"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2215%22%20fill%3D%22%23222%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2212%22%20fill%3D%22none%22%20stroke%3D%22%23ddd%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2223.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2220.9%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2216.0%22%20cy%3D%229.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2211.1%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%229.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3C/svg%3E"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+footer{overflow-wrap:anywhere}header b a{text-decoration:none}nav a{margin-right:.8em;display:inline-block}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:has(:target){background:#ff03}[id]{scroll-margin-top:4.5rem}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{white-space:nowrap;text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em;padding:.1rem .4rem;border:1px solid var(--line);border-radius:.3rem;background:var(--bg);color:var(--fg);cursor:pointer}#filter button.on{outline:2px solid var(--fg)}#filter{position:sticky;top:0;background:var(--bg);padding:.3rem 0;z-index:1}
+.hide{display:none}.tw{overflow-x:auto}
+.tabs{display:flex;flex-wrap:wrap;gap:.2rem;margin:.5rem 0;border-bottom:1px solid var(--line)}
+.tabs a{padding:.2rem .55rem;text-decoration:none;border:1px solid transparent;border-bottom:none;border-radius:.3rem .3rem 0 0}
+.tabs a.on{border-color:var(--line);background:var(--hi);font-weight:600}.tabs a:hover{background:var(--hi)}
+.box{border:1px solid var(--line);border-radius:.4rem;padding:.4rem .8rem;margin:.6rem 0;background:var(--hi)}
+.hl{opacity:0;text-decoration:none;margin-left:.3em;font-weight:normal}h2:hover .hl,h3:hover .hl,h4:hover .hl{opacity:.6}
+.grid{display:block}@media(min-width:1150px){body.wide{max-width:90rem}.grid{display:grid;grid-template-columns:minmax(0,1fr) 15rem;gap:2rem}
+#toc{position:sticky;top:.5rem;max-height:96vh;overflow:auto;order:2}}#toc{font-size:.88em}#toc ul{padding-left:1em;margin:.2rem 0}
+#toc summary{cursor:pointer;color:var(--mut)}select{font:inherit;max-width:13em}.filters{margin:.4rem 0}.filters label{margin-right:.8em;display:inline-block}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:block;border:1px solid var(--line);margin:.4rem 0;padding:.2rem .4rem}.stack td{display:block;border:0;padding:.05rem 0}.stack td[data-h]:before{content:attr(data-h) ": ";color:var(--mut)}.stack td:empty{display:none}}
+th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}th[aria-sort=ascending] button:after{content:" ▲"}th[aria-sort=descending] button:after{content:" ▼"}
+.grid>main:only-child{grid-column:1/-1}
+.copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Roland SP-404 family (SP-404, SP-404SX, SP-404A, SP-404MKII): File formats", "url": "https://wiki.jamtronix.com/sp-404/file-formats/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-28", "description": "Roland SP-404 family (SP-404, SP-404SX, SP-404A, SP-404MKII): files and data the device stores or exchanges"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Roland SP-404 family (SP-404, SP-404SX, SP-404A, SP-404MKII): File formats"><meta property="og:url" content="https://wiki.jamtronix.com/sp-404/file-formats/"><meta property="og:description" content="Roland SP-404 family (SP-404, SP-404SX, SP-404A, SP-404MKII): files and data the device stores or exchanges"><meta property="og:image" content="https://wiki.jamtronix.com/og/sp-404.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#storage">Storage</a></li><li><a href="#formats">Formats</a></li><ul><li><a href="#mkii-folders">MKII: folders</a></li><li><a href="#smp-sample-mkii">SMP sample (MKII)</a></li><li><a href="#padconfbin-mkii">PADCONF.BIN (MKII)</a></li><li><a href="#patterns-mkii-sx-and-a">Patterns (MKII, SX and A)</a></li><li><a href="#sx-and-a-folders">SX and A: folders</a></li><li><a href="#pad_infobin-sx-and-a">PAD_INFO.BIN (SX and A)</a></li><li><a href="#sp-404">SP-404</a></li></ul><li><a href="#pages">SP-404 family (SP-404, SP-404SX, SP-404A, SP-404MKII) pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/roland/">Roland</a> › <a href="/sp-404/">SP-404 family (SP-404, SP-404SX, SP-404A, SP-404MKII)</a> › File formats · last changed 28 Dec 2026 (9de2c83) · <a id="report" data-title="SP-404 family (SP-404, SP-404SX, SP-404A, SP-404MKII) File formats" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/sp-404/file-formats.md">GitHub</a> · <a href="/sp-404/file-formats/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Roland SP-404 family (SP-404, SP-404SX, SP-404A, SP-404MKII): File formats. jamtronix wiki, https://wiki.jamtronix.com/sp-404/file-formats/ (last changed 28 Dec 2026, 9de2c83). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/sp-404/" >Overview</a><a href="/sp-404/midi-documented/" >Documented MIDI</a><a href="/sp-404/midi-undocumented/" >Undocumented MIDI</a><a href="/sp-404/hardware/" >Hardware</a><a href="/sp-404/boot-and-firmware/" >Boot and firmware</a><a href="/sp-404/file-formats/" class="on">File formats</a><a href="/sp-404/menu-map/" >Menu map</a><a href="/sp-404/sources/" >Sources</a><a href="/sp-404/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="roland-sp-404-family-file-and-filesystem-formats">Roland SP-404 family: file and filesystem formats</h1>
+<p>What user data each model stores and how. The firmware files are in <a href="/sp-404/boot-and-firmware/">Boot and firmware</a>; the
+MKII's USB file channel is in <a href="/sp-404/midi-undocumented/#mkii-serial-link-file-channel-f0-41-7a-03-op">Undocumented MIDI</a>.
+Nothing here was checked by us on a card or a unit.</p>
+<h2 id="storage">Storage</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Model</th>
+<th>Medium</th>
+<th>What it holds</th>
+<th>How it is reached</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="M1" href="#M1">M1</a></td>
+<td>MKII</td>
+<td>16 GB internal eMMC</td>
+<td>16 projects, each 10 banks × 16 samples and 16 patterns, with pad settings, chains and pictures</td>
+<td>the panel; over USB by the serial file channel; never as a USB drive</td>
+<td><span class="t t-documented">documented</span>; the USB route <span class="t t-reported">reported</span> (<a href="https://github.com/TuscanPL/SparkyMK2/blob/main/docs/re/02-files.md">TuscanPL/SparkyMK2</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M2" href="#M2">M2</a></td>
+<td>MKII</td>
+<td>SD, SDHC, SDXC (FAT32; exFAT since 5.50)</td>
+<td>imports, exports, backups (up to 64 sets), firmware files, and projects that can be played straight from the card (since 4.04)</td>
+<td>a card reader; the serial file channel</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M3" href="#M3">M3</a></td>
+<td>SX and A</td>
+<td>SD or SDHC up to 32 GB, formatted by the unit</td>
+<td>every sample and pattern: the unit keeps only settings inside</td>
+<td>a card reader</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M4" href="#M4">M4</a></td>
+<td>SP-404</td>
+<td>internal flash (2 banks) and CompactFlash, 32 MB to 1 GB (8 more banks)</td>
+<td>samples and patterns</td>
+<td>a card reader</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="formats">Formats</h2>
+<h3 id="mkii-folders">MKII: folders</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Path</th>
+<th>Holds</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="G1" href="#G1">G1</a></td>
+<td><code>ROLAND/SP-404MKII/PROJECT_nn/</code> (nn = 01–16), internal</td>
+<td>one project</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/TuscanPL/SparkyMK2/blob/main/docs/re/02-files.md">TuscanPL/SparkyMK2</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="G2" href="#G2">G2</a></td>
+<td><code>…/PADCONF.BIN</code></td>
+<td>pad and project settings (<a href="#padconfbin-mkii">below</a>)</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/TuscanPL/SparkyMK2/blob/main/docs/re/02-files.md">TuscanPL/SparkyMK2</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="G3" href="#G3">G3</a></td>
+<td><code>…/SMPL/BANKb-pp.SMP</code> (b = 1–10 for A–J, pp = 01–16)</td>
+<td>one sample each (<a href="#smp-sample-mkii">below</a>)</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/TuscanPL/SparkyMK2/blob/main/docs/re/02-files.md">TuscanPL/SparkyMK2</a>, <a href="https://github.com/iare-digital/open404/blob/main/docs/PROTOCOL.md">iare-digital/open404</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="G4" href="#G4">G4</a></td>
+<td><code>…/PTN/PTNnnnnn.BIN</code> (00001–00160, bank A pad 1 first)</td>
+<td>one pattern each (<a href="#patterns-mkii-sx-and-a">below</a>)</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/TuscanPL/SparkyMK2/blob/main/docs/re/02-files.md">TuscanPL/SparkyMK2</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="G5" href="#G5">G5</a></td>
+<td><code>…/PTN/PATTERNCHAIN_nn.CHN</code> (00–15)</td>
+<td>pattern chains, as XML</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/TuscanPL/SparkyMK2/blob/main/docs/re/02-files.md">TuscanPL/SparkyMK2</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="G6" href="#G6">G6</a></td>
+<td><code>…/PICTURE/startup_1.bmp</code>, <code>startup_2.bmp</code>, <code>screen_saver_n.bmp</code></td>
+<td>opening images and screen-saver frames: BMP, 128 × 64, 1-, 4-, 8- or 24-bit, shown in one colour. Roland numbers screen-saver files 1–16; <a href="https://github.com/TuscanPL/SparkyMK2/blob/main/docs/re/02-files.md">TuscanPL/SparkyMK2</a> found four in a project, 1,086 bytes each</td>
+<td><span class="t t-documented">documented</span>; the folder <span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G7" href="#G7">G7</a></td>
+<td>card <code>IMPORT/</code></td>
+<td>WAV, AIFF or MP3 to import onto pads (the App adds FLAC and M4A), and project folders to import</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G8" href="#G8">G8</a></td>
+<td>card <code>EXPORT/</code> (<code>SAMPLE</code>, <code>PROJECT</code>; multipad stems)</td>
+<td>exported samples as WAV, exported projects as <code>PROJECT_nn</code> folders; a project in <code>EXPORT/PROJECT/PROJECT_01</code>–<code>16</code> can be loaded straight from the card</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G9" href="#G9">G9</a></td>
+<td>card backup folder (<code>BKUP</code>)</td>
+<td>backup sets 01–64</td>
+<td><span class="t t-documented">documented</span>; the name <span class="t t-reported">reported</span> (<a href="https://github.com/TuscanPL/SparkyMK2/blob/main/docs/re/02-files.md">TuscanPL/SparkyMK2</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="G10" href="#G10">G10</a></td>
+<td>card root</td>
+<td><code>SP404MKII_APP0.bin</code>, <code>SP404MKII_APP1.bin</code> for an update</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G11" href="#G11">G11</a></td>
+<td>card <code>IMPORT/</code> holding an SX card's <code>SP-404SX</code> folder</td>
+<td>an SX or A project, converted on import (since 4.04)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="smp-sample-mkii"><code>SMP</code> sample (MKII)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Offset</th>
+<th>Size</th>
+<th>Field</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="S1" href="#S1">S1</a></td>
+<td><code>0x00</code></td>
+<td>4</td>
+<td><code>RFWV</code></td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/TuscanPL/SparkyMK2/blob/main/docs/re/02-files.md">TuscanPL/SparkyMK2</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S2" href="#S2">S2</a></td>
+<td><code>0x04</code></td>
+<td>4</td>
+<td>file size − 8 (big-endian); <a href="https://github.com/iare-digital/open404/blob/main/docs/PROTOCOL.md">iare-digital/open404</a> calls it the frame count</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S3" href="#S3">S3</a></td>
+<td><code>0x08</code></td>
+<td>4</td>
+<td>sample rate, 48000</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/TuscanPL/SparkyMK2/blob/main/docs/re/02-files.md">TuscanPL/SparkyMK2</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S4" href="#S4">S4</a></td>
+<td><code>0x0C</code></td>
+<td>4</td>
+<td>channels: 2, or 1 for a mono import</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/TuscanPL/SparkyMK2/blob/main/docs/re/02-files.md">TuscanPL/SparkyMK2</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S5" href="#S5">S5</a></td>
+<td><code>0x10</code></td>
+<td>4</td>
+<td>bits per sample, 16</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/TuscanPL/SparkyMK2/blob/main/docs/re/02-files.md">TuscanPL/SparkyMK2</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S6" href="#S6">S6</a></td>
+<td><code>0x14</code></td>
+<td>12</td>
+<td>zero</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/TuscanPL/SparkyMK2/blob/main/docs/re/02-files.md">TuscanPL/SparkyMK2</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S7" href="#S7">S7</a></td>
+<td><code>0x20</code></td>
+<td>16</td>
+<td>MD5 of bytes <code>0x04</code>–<code>0x13</code>; the unit's "Hash Check Error" presumably refers to it</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/TuscanPL/SparkyMK2/blob/main/docs/re/02-files.md">TuscanPL/SparkyMK2</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S8" href="#S8">S8</a></td>
+<td><code>0x30</code></td>
+<td>464</td>
+<td>filler; Roland's app writes C-library <code>rand()</code> output</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/TuscanPL/SparkyMK2/blob/main/docs/re/02-files.md">TuscanPL/SparkyMK2</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="S9" href="#S9">S9</a></td>
+<td><code>0x200</code></td>
+<td>rest</td>
+<td>16-bit signed PCM, <strong>big-endian</strong>, interleaved</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/TuscanPL/SparkyMK2/blob/main/docs/re/02-files.md">TuscanPL/SparkyMK2</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="padconfbin-mkii"><code>PADCONF.BIN</code> (MKII)</h3>
+<p>52,000 bytes in version 3 (31,488 in version 2, from older firmware); big-endian 32-bit words.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Offset</th>
+<th>Size</th>
+<th>Field</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="C1" href="#C1">C1</a></td>
+<td><code>0x0000</code></td>
+<td>4</td>
+<td><code>RFPD</code></td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/TuscanPL/SparkyMK2/blob/main/docs/re/02-files.md">TuscanPL/SparkyMK2</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C2" href="#C2">C2</a></td>
+<td><code>0x0004</code></td>
+<td>4</td>
+<td>offset of the pad records, <code>0xA0</code></td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/TuscanPL/SparkyMK2/blob/main/docs/re/02-files.md">TuscanPL/SparkyMK2</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C3" href="#C3">C3</a></td>
+<td><code>0x0008</code></td>
+<td>4</td>
+<td>version, <code>03</code> (or <code>02</code>)</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/TuscanPL/SparkyMK2/blob/main/docs/re/02-files.md">TuscanPL/SparkyMK2</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C4" href="#C4">C4</a></td>
+<td><code>0x0010</code></td>
+<td>112</td>
+<td>project settings (28 words)</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/TuscanPL/SparkyMK2/blob/main/docs/re/02-files.md">TuscanPL/SparkyMK2</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C5" href="#C5">C5</a></td>
+<td><code>0x0080</code></td>
+<td>32</td>
+<td>project name (version 3 only)</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/TuscanPL/SparkyMK2/blob/main/docs/re/02-files.md">TuscanPL/SparkyMK2</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C6" href="#C6">C6</a></td>
+<td><code>0x00A0</code></td>
+<td>160 × 172</td>
+<td>pad records A1 to J16, 43 fields each (start, end, loop top, level, pan, gate, loop, tempo, stretch, pitch, envelope, bus, mute group, pad link and so on)</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/TuscanPL/SparkyMK2/blob/main/docs/re/02-files.md">TuscanPL/SparkyMK2</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C7" href="#C7">C7</a></td>
+<td><code>0x6C20</code></td>
+<td>160 × 24</td>
+<td>pad names</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/TuscanPL/SparkyMK2/blob/main/docs/re/02-files.md">TuscanPL/SparkyMK2</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C8" href="#C8">C8</a></td>
+<td><code>0x7B20</code></td>
+<td>160 × 128</td>
+<td>per pad: 16 chop points, then 16 reserved words (version 3 only)</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/TuscanPL/SparkyMK2/blob/main/docs/re/02-files.md">TuscanPL/SparkyMK2</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The file is a saved snapshot and can lag what the unit holds live (<span class="t t-reported">reported</span>, same source).</p>
+<h3 id="patterns-mkii-sx-and-a">Patterns (MKII, SX and A)</h3>
+<p>A pattern file is a run of 8-byte events followed by a 16-byte footer that holds the bar count, the same shape on both
+generations; timing is 480 ticks a quarter note on the MKII and 96 on the SX.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Byte</th>
+<th>Field</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="T1" href="#T1">T1</a></td>
+<td>0</td>
+<td>ticks since the previous event</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/uttori/uttori-data-tools/blob/master/src/audio/sp404-pattern.ts">uttori/uttori-data-tools</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="T2" href="#T2">T2</a></td>
+<td>1</td>
+<td>pad, as a note-like number</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/uttori/uttori-data-tools/blob/master/src/audio/sp404-pattern.ts">uttori/uttori-data-tools</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="T3" href="#T3">T3</a></td>
+<td>2</td>
+<td>bank selector (on the SX, A–E or F–J)</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/uttori/uttori-data-tools/blob/master/src/audio/sp404-pattern.ts">uttori/uttori-data-tools</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="T4" href="#T4">T4</a></td>
+<td>3</td>
+<td>pitch mode</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/uttori/uttori-data-tools/blob/master/src/audio/sp404-pattern.ts">uttori/uttori-data-tools</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="T5" href="#T5">T5</a></td>
+<td>4</td>
+<td>velocity</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/uttori/uttori-data-tools/blob/master/src/audio/sp404-pattern.ts">uttori/uttori-data-tools</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="T6" href="#T6">T6</a></td>
+<td>5</td>
+<td>not known</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/uttori/uttori-data-tools/blob/master/src/audio/sp404-pattern.ts">uttori/uttori-data-tools</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="T7" href="#T7">T7</a></td>
+<td>6–7</td>
+<td>note length in ticks; little-endian on the MKII, big-endian on the SX</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/uttori/uttori-data-tools/blob/master/src/audio/sp404-pattern.ts">uttori/uttori-data-tools</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="T8" href="#T8">T8</a></td>
+<td>footer</td>
+<td>16 bytes; the bar count sits at different offsets on the SX and the MKII</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/uttori/uttori-data-tools/blob/master/src/audio/sp404-pattern.ts">uttori/uttori-data-tools</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="https://github.com/iare-digital/open404/blob/main/docs/PROTOCOL.md">iare-digital/open404</a> reads the MKII event differently (pad as pad number + 47,
+velocity + 64, a 16-bit offset and a 16-bit gate); the two readings have not been reconciled (<span class="t t-reported">reported</span>). Tempo is not
+stored in an SX pattern (<a href="https://github.com/MatthewCallis/super-pads">MatthewCallis/super-pads</a>, reported). Pattern formats for the SX are
+also described by <a href="https://github.com/bobgonzalez/spEdit404">bobgonzalez/spEdit404</a> and <a href="https://github.com/TylerOderkirk/ptn2midi">TylerOderkirk/ptn2midi</a>.</p>
+<h3 id="sx-and-a-folders">SX and A: folders</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Path</th>
+<th>Holds</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="X1" href="#X1">X1</a></td>
+<td><code>ROLAND/SP-404SX/SMPL/A0000001.WAV</code> … <code>J0000012.WAV</code></td>
+<td>the 120 samples, WAV or AIFF, 16-bit 44.1 kHz; letter = bank, number = pad</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X2" href="#X2">X2</a></td>
+<td><code>ROLAND/SP-404SX/SMPL/PAD_INFO.BIN</code></td>
+<td>the pad table (<a href="#pad_infobin-sx-and-a">below</a>)</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/uttori/uttori-data-tools/blob/master/src/audio/sp404-padinfo.ts">uttori/uttori-data-tools</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="X3" href="#X3">X3</a></td>
+<td><code>ROLAND/SP-404SX/PTN/PTNnnnnn.BIN</code></td>
+<td>the 120 patterns; in each bank pad 12 comes first (A12 is <code>PTN00000.BIN</code>, A1 <code>PTN00001.BIN</code>, F1 <code>PTN00061.BIN</code>)</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/MatthewCallis/super-pads">MatthewCallis/super-pads</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="X4" href="#X4">X4</a></td>
+<td><code>ROLAND/IMPORT/</code></td>
+<td>WAV or AIFF files to import; deleted from the card once imported</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X5" href="#X5">X5</a></td>
+<td><code>FCTRY/</code> at the root</td>
+<td>the factory data, used by the factory reset</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X6" href="#X6">X6</a></td>
+<td><code>sp404sx_up.bin</code> at the root</td>
+<td>an update</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X7" href="#X7">X7</a></td>
+<td>card MBR</td>
+<td>the unit's own format writes a mark the updater looks for; other files and folders it creates must not be changed</td>
+<td><span class="t t-documented">documented</span>; the mark <span class="t t-reported">reported</span> (<a href="https://github.com/jeromeboivin/404next/blob/main/docs/hardware/sd.md">jeromeboivin/404next</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="X8" href="#X8">X8</a></td>
+<td><code>ROLAND/SP-404SX/SMPL/VARISPD.BIN</code>, <code>CHROMA.BIN</code>, <code>MUTEGRP.BIN</code>, <code>CHOP.BIN</code>, <code>PAN.BIN</code></td>
+<td>settings added by <a href="https://github.com/good-scoop-labs/sp-404sx-extrafirmware">EXTRAfirmware</a> (not stock)</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Roland's SP-404SX Wave Converter (Windows and macOS, on the <a href="https://www.roland.com/global/support/by_product/sp-404a/updates_drivers/">SP-404A support page</a>) writes WAV or AIFF files to these
+pads from a computer (<span class="t t-documented">documented</span>).</p>
+<h3 id="pad_infobin-sx-and-a"><code>PAD_INFO.BIN</code> (SX and A)</h3>
+<p>120 records of 32 bytes, bank A pad 1 first; big-endian.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Offset</th>
+<th>Size</th>
+<th>Field</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="R1" href="#R1">R1</a></td>
+<td><code>0x00</code></td>
+<td>4</td>
+<td>original sample start, a byte offset in the file (512 for a well-made WAV, the start of the data)</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/uttori/uttori-data-tools/blob/master/src/audio/sp404-padinfo.ts">uttori/uttori-data-tools</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="R2" href="#R2">R2</a></td>
+<td><code>0x04</code></td>
+<td>4</td>
+<td>original sample end</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/uttori/uttori-data-tools/blob/master/src/audio/sp404-padinfo.ts">uttori/uttori-data-tools</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="R3" href="#R3">R3</a></td>
+<td><code>0x08</code>, <code>0x0C</code></td>
+<td>4 each</td>
+<td>user start and end</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/uttori/uttori-data-tools/blob/master/src/audio/sp404-padinfo.ts">uttori/uttori-data-tools</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="R4" href="#R4">R4</a></td>
+<td><code>0x10</code></td>
+<td>1</td>
+<td>volume, 0–127</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/uttori/uttori-data-tools/blob/master/src/audio/sp404-padinfo.ts">uttori/uttori-data-tools</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="R5" href="#R5">R5</a></td>
+<td><code>0x11</code>–<code>0x14</code></td>
+<td>1 each</td>
+<td>lo-fi, loop, gate, reverse flags</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/uttori/uttori-data-tools/blob/master/src/audio/sp404-padinfo.ts">uttori/uttori-data-tools</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="R6" href="#R6">R6</a></td>
+<td><code>0x15</code></td>
+<td>1</td>
+<td>0 AIFF, 1 WAV</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/uttori/uttori-data-tools/blob/master/src/audio/sp404-padinfo.ts">uttori/uttori-data-tools</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="R7" href="#R7">R7</a></td>
+<td><code>0x16</code></td>
+<td>1</td>
+<td>channels, 1 or 2</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/uttori/uttori-data-tools/blob/master/src/audio/sp404-padinfo.ts">uttori/uttori-data-tools</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="R8" href="#R8">R8</a></td>
+<td><code>0x17</code></td>
+<td>1</td>
+<td>tempo mode: 0 off, 1 pattern, 2 user</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/uttori/uttori-data-tools/blob/master/src/audio/sp404-padinfo.ts">uttori/uttori-data-tools</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="R9" href="#R9">R9</a></td>
+<td><code>0x18</code>, <code>0x1C</code></td>
+<td>4 each</td>
+<td>original and user tempo, in tenths of a BPM</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/uttori/uttori-data-tools/blob/master/src/audio/sp404-padinfo.ts">uttori/uttori-data-tools</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="sp-404">SP-404</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Y1" href="#Y1">Y1</a></td>
+<td>Sample format</td>
+<td>Roland's own, at 44.1 kHz in STANDARD or LO-FI quality; WAV and AIFF can be imported and exported</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Y2" href="#Y2">Y2</a></td>
+<td>Card</td>
+<td>the unit formats it; a <code>ROLAND</code> folder holds the factory data (<code>FCTRY</code>) when one is copied there; <code>DCOAPL.BIN</code> at the root updates the system</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Y3" href="#Y3">Y3</a></td>
+<td>Backups</td>
+<td>up to 12 sets of the whole unit on one card</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Y4" href="#Y4">Y4</a></td>
+<td>Sample, pattern and pad-table layouts</td>
+<td>not decoded; no public tool for SP-404 (CompactFlash) data was found</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div><div data-pagefind-ignore><h2 id="pages">SP-404 family (SP-404, SP-404SX, SP-404A, SP-404MKII) pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/sp-404/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/sp-404/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/sp-404/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/sp-404/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/sp-404/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><b>File formats</b></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/sp-404/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/sp-404/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/sp-404/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>28 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 28 Dec 2026 from 9de2c83</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+let shown=0,tagged=0,other=0;document.querySelectorAll('main table').forEach(tb=>{const rs=tb.querySelectorAll('tbody tr');
+if(!tb.querySelector('tbody .t')){other+=rs.length;return;}rs.forEach(r=>{const ok=!t||!!r.querySelector('.t-'+t);
+r.classList.toggle('hide',!ok);tagged++;shown+=ok;});});const n=document.getElementById('fcount');
+n.textContent=t?`showing ${shown} of ${tagged} tagged rows`+(other?` (${other} rows in tables without tags are left as they are)`:''):'';
+if(t){const first=[...document.querySelectorAll('main tbody tr')].find(r=>!r.classList.contains('hide')&&r.querySelector('.t-'+t));
+if(first)first.scrollIntoView({block:'center'});}});}
+document.querySelectorAll('main h2[id],main h3[id],main h4[id]').forEach(h=>{const a=document.createElement('a');
+a.className='hl';a.href='#'+h.id;a.textContent='¶';a.title='Copy a link to this section';h.appendChild(a);});
+document.addEventListener('click',e=>{const a=e.target.closest('a.hl,a.rid,#cite');if(!a)return;e.preventDefault();
+const txt=a.id==='cite'?a.dataset.cite:location.origin+location.pathname+a.getAttribute('href');
+if(a.id!=='cite')history.replaceState(null,'',a.getAttribute('href'));navigator.clipboard.writeText(txt).then(()=>{
+const t=document.createElement('div');t.className='copied';t.textContent=a.id==='cite'?'Citation copied':'Link copied';
+document.body.appendChild(t);setTimeout(()=>t.remove(),1500);});});
+const toc=document.getElementById('toc');if(toc&&matchMedia('(max-width:1149px)').matches)toc.open=false;
+const fl=document.querySelectorAll('.filters select');if(fl.length){const run=()=>{const want={};fl.forEach(x=>want[x.name]=x.value);let n=0;
+document.querySelectorAll('#devtable tbody tr').forEach(r=>{const ok=Object.entries(want).every(([k,v])=>!v||(' '+r.dataset[k]+' ').includes(' '+v+' '));
+r.classList.toggle('hide',!ok);n+=ok;});document.getElementById('devcount').textContent=n;};fl.forEach(x=>x.addEventListener('change',run));}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

@@ -1,0 +1,625 @@
+{
+ "device": "sp-1200",
+ "home": [
+  "perform"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "Play buttons (8), SELECT (bank A–D)",
+   "What it does": "play the 32 sounds; with dynamics on, force sets loudness",
+   "Remote": "MIDI notes 36–67",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C2",
+   "Control": "Sliders 1–8, TUNE/DECAY · MIX · MULTI MODE",
+   "What it does": "levels, tuning or decay, multi-mode values; slider 1 also scrolls lists",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C3",
+   "Control": "RUN/STOP, RECORD, TAP/REPEAT",
+   "What it does": "transport, recording, tap tempo or repeat",
+   "Remote": "MIDI start, stop; footswitches",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C4",
+   "Control": "Module buttons: SET-UP, DISK, SYNC, SAMPLE",
+   "What it does": "open a module, which asks for a function number",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C5",
+   "Control": "SEGMENT/SONG and the programming buttons",
+   "What it does": "segment or song mode; erase, copy, swing, time signature, step program, song editing",
+   "Remote": "song select",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C6",
+   "Control": "Keypad 0–9, ENTER, YES, NO, ← → , TEMPO",
+   "What it does": "values, answers, cursor",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C7",
+   "Control": "Display",
+   "What it does": "2 lines of 16 characters, backlit",
+   "Remote": "none",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "boot": {
+   "ID": "S1",
+   "State": "`boot`",
+   "You see": "a request for a disk",
+   "Path": "power-on: no key",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "perform": {
+   "ID": "S2",
+   "State": "`perform`",
+   "You see": "the current segment or song and tempo",
+   "Path": "(home)",
+   "Set here": "play, record, choose segments",
+   "Tag": "documented; that it is the state after loading inferred"
+  },
+  "setup.menu": {
+   "ID": "S3",
+   "State": "`setup.menu`",
+   "You see": "a request for a function, 11 to 23",
+   "Path": "SET-UP",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "setup.function": {
+   "ID": "S4",
+   "State": "`setup.function`",
+   "You see": "the page of the function chosen: 11 multi-pitch, 12 multi-level, 13 exit multi mode, 14 dynamic buttons, 15 define mix, 16 select mix, 17 channel assign, 18 decay/tune select, 19 loop/truncate, 20 delete sound, 22 MIDI parameters",
+   "Path": "SET-UP, function number",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "special.catalog": {
+   "ID": "S5",
+   "State": "`special.catalog`",
+   "You see": "Catalog Functions, slider 1 to scroll; keying a number runs it: 12 clear all memory, 13 memory remaining, 14 write SMPTE, 15 clear sound memory, 16 clear sequences, 17 copy sound, 18 swap sounds, 19 default decay, 20 initial decay/tune, 21 name sound, 22 dynamic allocation, 23 send a sound dump, 24 request a sound dump, 25 reverse sound",
+   "Path": "SET-UP, 23",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "special.version": {
+   "ID": "S6",
+   "State": "`special.version`",
+   "You see": "the software version",
+   "Path": "SET-UP, 23, slider 1 to the end",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "disk.menu": {
+   "ID": "S7",
+   "State": "`disk.menu`",
+   "You see": "the Disk module",
+   "Path": "DISK",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "disk.format": {
+   "ID": "S8",
+   "State": "`disk.format`",
+   "You see": "Format Disk, asking yes or no; NO goes on to Copy Software",
+   "Path": "DISK, 9",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "sync.menu": {
+   "ID": "S9",
+   "State": "`sync.menu`",
+   "You see": "the Sync module: 1 internal, 2 MIDI, 3 SMPTE, 4 click",
+   "Path": "SYNC",
+   "Set here": "clock source",
+   "Tag": "documented"
+  },
+  "sample.vu": {
+   "ID": "S10",
+   "State": "`sample.vu`",
+   "You see": "a VU meter with peak hold; 1 and 3 gain, 2 assign, 4 threshold, 5 length, 7 arm, 9 force",
+   "Path": "SAMPLE",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "diag.cpu-ram": {
+   "ID": "S11",
+   "State": "`diag.cpu-ram`",
+   "You see": "test 1, CPU RAM, `0x2000`–`0xFFFF`; errors give the address and chip",
+   "Path": "power-on: SETUP",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "diag.rom": {
+   "ID": "S12",
+   "State": "`diag.rom`",
+   "You see": "test 2, the ROM checksum",
+   "Path": "power-on: SETUP, ENTER",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "diag.sound-ram": {
+   "ID": "S13",
+   "State": "`diag.sound-ram`",
+   "You see": "test 3, sound RAM, two passes, a few minutes",
+   "Path": "power-on: SETUP, ENTER x2",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "diag.button": {
+   "ID": "S14",
+   "State": "`diag.button`",
+   "You see": "test 4, the name of each button or footswitch pressed",
+   "Path": "power-on: SETUP, ENTER x3",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "diag.lcd": {
+   "ID": "S15",
+   "State": "`diag.lcd`",
+   "You see": "test 5, every dot lit",
+   "Path": "power-on: SETUP, ENTER x4",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "diag.led": {
+   "ID": "S16",
+   "State": "`diag.led`",
+   "You see": "test 6, an LED chase",
+   "Path": "power-on: SETUP, ENTER x5",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "diag.slider": {
+   "ID": "S17",
+   "State": "`diag.slider`",
+   "You see": "test 7, the eight slider values, 0–127",
+   "Path": "power-on: SETUP, ENTER x6",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "diag.sample-trim": {
+   "ID": "S18",
+   "State": "`diag.sample-trim`",
+   "You see": "test 8, the sample offset, to be trimmed with RT1 to about 800",
+   "Path": "power-on: SETUP, ENTER x7",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "diag.midi": {
+   "ID": "S19",
+   "State": "`diag.midi`",
+   "You see": "test 9, MIDI loop-back: In to Out, then ENTER; ← repeats",
+   "Path": "power-on: SETUP, ENTER x8",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "diag.smpte": {
+   "ID": "S20",
+   "State": "`diag.smpte`",
+   "You see": "test 10, SMPTE loop-back at 30 and 24 frames; ← repeats",
+   "Path": "power-on: SETUP, ENTER x9",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "diag.dynamic": {
+   "ID": "S21",
+   "State": "`diag.dynamic`",
+   "You see": "test 11, each play button's force, 0–200",
+   "Path": "power-on: SETUP, ENTER x10",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "diag.floppy": {
+   "ID": "S22",
+   "State": "`diag.floppy`",
+   "You see": "test 12: 1 verify only, 2 write and verify, 3 back",
+   "Path": "power-on: SETUP, ENTER x11",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "importer.source": {
+   "ID": "S23",
+   "State": "`importer.source`",
+   "You see": "1 cassette, 2 MidiDisk",
+   "Path": "power-on: DISK",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "importer.menu": {
+   "ID": "S24",
+   "State": "`importer.menu`",
+   "You see": "1 sequences, 2 sounds, 3 make disk",
+   "Path": "power-on: DISK, 1",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "reissue.eeprom": {
+   "ID": "S25",
+   "State": "`reissue.eeprom`",
+   "You see": "R: the EEPROM update prompts",
+   "Path": "power-on: SYNC",
+   "Set here": "",
+   "Tag": "documented ([Rossum](https://www.rossum-electro.com/pages/documentation))"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: no key",
+   "to": "boot",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "boot"
+   ],
+   "do": "insert the OS disk",
+   "to": "perform",
+   "when": "the OS loads",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: SETUP",
+   "to": "diag.cpu-ram",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "boot"
+   ],
+   "do": "SETUP",
+   "to": "diag.cpu-ram",
+   "when": "before a disk goes in",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "diag.*"
+   ],
+   "do": "ENTER",
+   "to": "next",
+   "when": "each test, in order",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "diag.floppy"
+   ],
+   "do": "3",
+   "to": "diag.button",
+   "when": "the manual also says it goes back to test 1",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "diag.floppy"
+   ],
+   "do": "1",
+   "to": "same",
+   "when": "verify passes until 3 is held",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "diag.floppy"
+   ],
+   "do": "2",
+   "to": "same",
+   "when": "write and verify passes",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: DISK",
+   "to": "importer.source",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "boot"
+   ],
+   "do": "DISK",
+   "to": "importer.source",
+   "when": "before a disk goes in",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "importer.source"
+   ],
+   "do": "1",
+   "to": "importer.menu",
+   "when": "cassette into SMPTE In",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "importer.source"
+   ],
+   "do": "2",
+   "to": "importer.menu",
+   "when": "MidiDisk",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "importer.menu"
+   ],
+   "do": "3",
+   "to": "same",
+   "when": "writes what was loaded to the disk in the drive",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "perform"
+   ],
+   "do": "SET-UP",
+   "to": "setup.menu",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "setup.menu"
+   ],
+   "do": "function number",
+   "to": "setup.function",
+   "when": "11 to 22",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M16",
+   "from": [
+    "setup.menu"
+   ],
+   "do": "23",
+   "to": "special.catalog",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M17",
+   "from": [
+    "special.catalog"
+   ],
+   "do": "slider 1 to the end",
+   "to": "special.version",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M18",
+   "from": [
+    "special.catalog"
+   ],
+   "do": "a function number",
+   "to": "same",
+   "when": "runs it, with a question first for the clearing functions",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M19",
+   "from": [
+    "perform"
+   ],
+   "do": "DISK",
+   "to": "disk.menu",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M20",
+   "from": [
+    "disk.menu"
+   ],
+   "do": "9",
+   "to": "disk.format",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M21",
+   "from": [
+    "disk.menu"
+   ],
+   "do": "0 to 8",
+   "to": "same",
+   "when": "load, save or catalog",
+   "remote": "none",
+   "tag": "documented; numbering partly inferred"
+  },
+  {
+   "id": "M22",
+   "from": [
+    "perform"
+   ],
+   "do": "SYNC",
+   "to": "sync.menu",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M23",
+   "from": [
+    "perform"
+   ],
+   "do": "SAMPLE",
+   "to": "sample.vu",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M24",
+   "from": [
+    "setup.*",
+    "special.*"
+   ],
+   "do": "SET-UP",
+   "to": "perform",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M25",
+   "from": [
+    "disk.*"
+   ],
+   "do": "DISK",
+   "to": "perform",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M26",
+   "from": [
+    "sync.menu"
+   ],
+   "do": "SYNC",
+   "to": "perform",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M27",
+   "from": [
+    "sample.vu"
+   ],
+   "do": "SAMPLE",
+   "to": "perform",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M28",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: TUNE/MIX/MULTI",
+   "to": "perform",
+   "when": "R: filter envelopes off; firmware 1.02 on",
+   "remote": "none",
+   "tag": "documented ([Rossum](https://www.rossum-electro.com/pages/documentation))"
+  },
+  {
+   "id": "M29",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: SYNC",
+   "to": "reissue.eeprom",
+   "when": "R only",
+   "remote": "none",
+   "tag": "documented ([Rossum](https://www.rossum-electro.com/pages/documentation))"
+  },
+  {
+   "id": "M30",
+   "from": [
+    "special.catalog"
+   ],
+   "do": "28",
+   "to": "same",
+   "when": "R: Update Software from the memory card; 26 sets the backlight",
+   "remote": "none",
+   "tag": "documented ([Rossum](https://www.rossum-electro.com/pages/documentation))"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "K1",
+   "Where": "M8",
+   "What happens": "write and verify destroys everything on the floppy; switching off during it may unformat the disk",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K2",
+   "Where": "M13",
+   "What happens": "overwrites both the sequences and the sounds on the disk, even if only one kind was loaded",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K3",
+   "Where": "M18",
+   "What happens": "12, 15 and 16 clear memory; 17 and 25 change sounds in place; 24 replaces a sound",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K4",
+   "Where": "`disk.format`",
+   "What happens": "YES formats the disk in the drive",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K5",
+   "Where": "`reissue.eeprom`",
+   "What happens": "updates the EEPROM; Rossum advises against doing it needlessly",
+   "Tag": "documented ([Rossum](https://www.rossum-electro.com/pages/documentation))"
+  }
+ ],
+ "traps": []
+}

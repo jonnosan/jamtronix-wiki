@@ -1,0 +1,462 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roland S-770, S-750 and S-760: Hardware · jamtronix wiki</title><meta name="description" content="Roland S-770, S-750 and S-760: specifications, chips, memory map">
+<link rel="canonical" href="https://wiki.jamtronix.com/s-700/hardware/"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2215%22%20fill%3D%22%23222%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2212%22%20fill%3D%22none%22%20stroke%3D%22%23ddd%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2223.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2220.9%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2216.0%22%20cy%3D%229.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2211.1%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%229.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3C/svg%3E"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+footer{overflow-wrap:anywhere}header b a{text-decoration:none}nav a{margin-right:.8em;display:inline-block}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:has(:target){background:#ff03}[id]{scroll-margin-top:4.5rem}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{white-space:nowrap;text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em;padding:.1rem .4rem;border:1px solid var(--line);border-radius:.3rem;background:var(--bg);color:var(--fg);cursor:pointer}#filter button.on{outline:2px solid var(--fg)}#filter{position:sticky;top:0;background:var(--bg);padding:.3rem 0;z-index:1}
+.hide{display:none}.tw{overflow-x:auto}
+.tabs{display:flex;flex-wrap:wrap;gap:.2rem;margin:.5rem 0;border-bottom:1px solid var(--line)}
+.tabs a{padding:.2rem .55rem;text-decoration:none;border:1px solid transparent;border-bottom:none;border-radius:.3rem .3rem 0 0}
+.tabs a.on{border-color:var(--line);background:var(--hi);font-weight:600}.tabs a:hover{background:var(--hi)}
+.box{border:1px solid var(--line);border-radius:.4rem;padding:.4rem .8rem;margin:.6rem 0;background:var(--hi)}
+.hl{opacity:0;text-decoration:none;margin-left:.3em;font-weight:normal}h2:hover .hl,h3:hover .hl,h4:hover .hl{opacity:.6}
+.grid{display:block}@media(min-width:1150px){body.wide{max-width:90rem}.grid{display:grid;grid-template-columns:minmax(0,1fr) 15rem;gap:2rem}
+#toc{position:sticky;top:.5rem;max-height:96vh;overflow:auto;order:2}}#toc{font-size:.88em}#toc ul{padding-left:1em;margin:.2rem 0}
+#toc summary{cursor:pointer;color:var(--mut)}select{font:inherit;max-width:13em}.filters{margin:.4rem 0}.filters label{margin-right:.8em;display:inline-block}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:block;border:1px solid var(--line);margin:.4rem 0;padding:.2rem .4rem}.stack td{display:block;border:0;padding:.05rem 0}.stack td[data-h]:before{content:attr(data-h) ": ";color:var(--mut)}.stack td:empty{display:none}}
+th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}th[aria-sort=ascending] button:after{content:" ▲"}th[aria-sort=descending] button:after{content:" ▼"}
+.grid>main:only-child{grid-column:1/-1}
+.copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Roland S-770, S-750 and S-760: Hardware", "url": "https://wiki.jamtronix.com/s-700/hardware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-28", "description": "Roland S-770, S-750 and S-760: specifications, chips, memory map"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Roland S-770, S-750 and S-760: Hardware"><meta property="og:url" content="https://wiki.jamtronix.com/s-700/hardware/"><meta property="og:description" content="Roland S-770, S-750 and S-760: specifications, chips, memory map"><meta property="og:image" content="https://wiki.jamtronix.com/og/s-700.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#io">I/O</a></li><li><a href="#block-diagrams">Block diagrams</a></li><ul><li><a href="#physical-chips-and-sockets">Physical: chips and sockets</a></li><li><a href="#logical-inside-the-sampler-chips-stock-firmware">Logical: inside the sampler chips, stock firmware</a></li><li><a href="#logical-modified-firmware">Logical: modified firmware</a></li><li><a href="#block-by-block">Block by block</a></li></ul><li><a href="#specifications">Specifications</a></li><li><a href="#chips">Chips</a></li><li><a href="#memory-map">Memory map</a></li><li><a href="#sources">Sources</a></li><li><a href="#pages">S-770, S-750 and S-760 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/roland/">Roland</a> › <a href="/s-700/">S-770, S-750 and S-760</a> › Hardware · last changed 28 Dec 2026 (9de2c83) · <a id="report" data-title="S-770, S-750 and S-760 Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/s-700/hardware.md">GitHub</a> · <a href="/s-700/hardware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Roland S-770, S-750 and S-760: Hardware. jamtronix wiki, https://wiki.jamtronix.com/s-700/hardware/ (last changed 28 Dec 2026, 9de2c83). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/s-700/" >Overview</a><a href="/s-700/midi-documented/" >Documented MIDI</a><a href="/s-700/midi-undocumented/" >Undocumented MIDI</a><a href="/s-700/hardware/" class="on">Hardware</a><a href="/s-700/boot-and-firmware/" >Boot and firmware</a><a href="/s-700/file-formats/" >File formats</a><a href="/s-700/menu-map/" >Menu map</a><a href="/s-700/sources/" >Sources</a><a href="/s-700/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="roland-s-770-s-750-and-s-760-hardware">Roland S-770, S-750 and S-760: hardware</h1>
+<h2 id="io">I/O</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Port</th>
+<th>Dir</th>
+<th>Connector</th>
+<th>Signal</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="IO1" href="#IO1">IO1</a></td>
+<td>Stereo out L/R</td>
+<td>out</td>
+<td>1/4" jack</td>
+<td>mono unbalanced each</td>
+<td>all models</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO2" href="#IO2">IO2</a></td>
+<td>Individual outputs</td>
+<td>out</td>
+<td>1/4" jack</td>
+<td>mono unbalanced each</td>
+<td>S-770/750: six, assignable; an Analogue Outs setting makes eight of the outputs separate (<span class="t t-reported">reported</span>: <a href="https://www.muzines.co.uk/articles/roland-s750-sampler/912">Music Technology</a>). S-760: four outputs in all, as two stereo pairs or four mono (<span class="t t-reported">reported</span>: <a href="https://www.soundonsound.com/reviews/roland-s760">Sound On Sound</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO3" href="#IO3">IO3</a></td>
+<td>Analogue inputs</td>
+<td>in</td>
+<td>XLR (S-770); jacks (S-750, S-760)</td>
+<td>balanced stereo, mic to line (S-770)</td>
+<td>documented (S-770 manual); reported for the others (<a href="https://www.muzines.co.uk/articles/roland-s750-sampler/912">Music Technology</a>, <a href="https://www.soundonsound.com/reviews/roland-s760">Sound On Sound</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO4" href="#IO4">IO4</a></td>
+<td>Digital in, out</td>
+<td>in, out</td>
+<td>coaxial and optical</td>
+<td>S/PDIF / AES-EBU format</td>
+<td>S-770 standard; S-750 none; S-760 with the OP-760-1 board (one stereo in, two stereo outs)</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO5" href="#IO5">IO5</a></td>
+<td>MIDI IN, OUT, THRU</td>
+<td>in, out, thru</td>
+<td>5-pin DIN</td>
+<td>MIDI</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="rid" id="IO6" href="#IO6">IO6</a></td>
+<td>RGB</td>
+<td>out</td>
+<td>8-pin DIN</td>
+<td>TTL digital RGB, separate syncs</td>
+<td>S-770/750 standard; S-760 with OP-760-1</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO7" href="#IO7">IO7</a></td>
+<td>Monochrome</td>
+<td>out</td>
+<td>RCA</td>
+<td>composite video</td>
+<td>S-770/750</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO8" href="#IO8">IO8</a></td>
+<td>EXT CTRL</td>
+<td>in</td>
+<td>9-pin</td>
+<td>mouse (MU-1) or RC-100</td>
+<td>S-760 with OP-760-1; a non-Roland mouse can short the port's 5 V line (<span class="t t-reported">reported</span>: <a href="https://llamamusic.com/s50s550/sinfo.html">llamamusic.com</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO9" href="#IO9">IO9</a></td>
+<td>SCSI</td>
+<td>in, out</td>
+<td>DB-25</td>
+<td>SCSI</td>
+<td>hard disks, CD-ROM, MO, removable drives</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO10" href="#IO10">IO10</a></td>
+<td>Floppy</td>
+<td>in, out</td>
+<td>built in</td>
+<td>3.5", 2HD (1.44 MB) and 2DD</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="rid" id="IO11" href="#IO11">IO11</a></td>
+<td>Internal hard disk</td>
+<td>—</td>
+<td>built in</td>
+<td>40 MB SCSI</td>
+<td>S-770 standard</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO12" href="#IO12">IO12</a></td>
+<td>Mains</td>
+<td>in</td>
+<td>IEC</td>
+<td>AC</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="block-diagrams">Block diagrams</h2>
+<pre class="mermaid">flowchart TB
+  k1[&quot;digital&quot;]:::dig
+  k2[&quot;analogue&quot;]:::ana
+  k3[&quot;converter&quot;]:::conv
+  k4([socket or control]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<p>Solid arrows carry sound, dotted arrows control.</p>
+<h3 id="physical-chips-and-sockets">Physical: chips and sockets</h3>
+<p>The S-770, from its service notes (<span class="t t-documented">documented</span>). Everything between the converters is digital.</p>
+<pre class="mermaid">flowchart LR
+  ai([analogue in]):::ext --&gt; adc[&quot;serial A/D&quot;]:::conv --&gt; io[&quot;MB87423 wave I/O&quot;]:::dig
+  di([digital in]):::ext --&gt; aes[&quot;MB653806 AES/EBU, PLL&quot;]:::dig --&gt; io
+  io &lt;--&gt; wram[&quot;wave RAM, 2-16 MB&quot;]:::dig
+  adr[&quot;MB87422 wave address&quot;]:::dig -.-&gt; wram
+  io --&gt; tvf[&quot;TVF gate array&quot;]:::dig --&gt; mix[&quot;TC23SC100AF mix&quot;]:::dig --&gt; dac[&quot;D/A&quot;]:::conv --&gt; o([outputs]):::ext
+  cpu[&quot;N80C196KB CPU&quot;]:::dig -.-&gt; adr &amp; io &amp; tvf
+  ga[&quot;HG62E33: DRAM, DMA, serial&quot;]:::dig -.-&gt; cpu
+  cpu -.-&gt; per[&quot;SCSI MB89352, FDC uPD72068, VDP RF5C16A&quot;]:::dig
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<p>The S-760 is a later, smaller board: an 80C196KB at 16 MHz with Roland sampler ICs (IC18, IC19, IC29), an output DSP
+(IC30, TC24SC220AF-007), an SED1335 LCD controller and a 93C46 EEPROM (<span class="t t-reported">reported</span>: <a href="https://github.com/JefroB/s760-Emulator">JefroB/s760-Emulator</a>).</p>
+<h3 id="logical-inside-the-sampler-chips-stock-firmware">Logical: inside the sampler chips, stock firmware</h3>
+<pre class="mermaid">flowchart LR
+  subgraph V[&quot;one voice, as the OS sets it&quot;]
+    direction LR
+    s[&quot;sample, 16-bit, up to 4 per partial&quot;]:::dig --&gt; p[&quot;pitch, loops&quot;]:::dig --&gt; f[&quot;TVF: low, band or high pass&quot;]:::dig --&gt; a[&quot;TVA&quot;]:::dig
+  end
+  l[&quot;LFO, envelopes&quot;]:::dig -.-&gt; p &amp; f &amp; a
+  a --&gt; m[&quot;mix, EQ (S-760)&quot;]:::dig --&gt; out([outputs]):::ext
+  class V box
+  classDef box fill:none,stroke:#6b7280,stroke-dasharray:4 3
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<h3 id="logical-modified-firmware">Logical: modified firmware</h3>
+<p>For the S-760, <a href="https://github.com/JefroB/s760-Emulator">JefroB/s760-Emulator</a> publishes "OS Next" (a 16-part sampler OS that
+also reads Akai programs, WAV on FAT16 and ISO 9660 discs) and "S-760FX" (the unit as a real-time effects processor:
+filter, delay, chorus, freeze through the sampler chips and the output DSP) (<span class="t t-reported">reported</span>). None known for the S-770 or S-750.</p>
+<h3 id="block-by-block">Block by block</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Block</th>
+<th>How it works</th>
+<th>Made in</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="K1" href="#K1">K1</a></td>
+<td>Sampling</td>
+<td>16-bit stereo at 48, 44.1, 24 or 22.05 kHz; on the S-770, 2 MB gives 22.5 s mono at 48 kHz</td>
+<td>converter, digital</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K2" href="#K2">K2</a></td>
+<td>Converters</td>
+<td>S-770: the manual gives a 16-bit A/D and a 20-bit D/A with 24-bit processing; <a href="https://www.muzines.co.uk/articles/roland-s750-sampler/912">Music Technology</a> gives a 20-bit A/D and a 16-bit D/A</td>
+<td>converter</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K3" href="#K3">K3</a></td>
+<td>Voices</td>
+<td>24</td>
+<td>digital</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K4" href="#K4">K4</a></td>
+<td>Structure</td>
+<td>sample, partial (up to four samples by velocity), patch, performance (32 parts), volume</td>
+<td>digital (software)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K5" href="#K5">K5</a></td>
+<td>Filter</td>
+<td>TVF per partial: low, band or high pass, with envelope and LFO</td>
+<td>digital</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K6" href="#K6">K6</a></td>
+<td>Equaliser</td>
+<td>S-760: eight two-band equalisers, by MIDI controller too</td>
+<td>digital</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K7" href="#K7">K7</a></td>
+<td>Resampling</td>
+<td>S-750 and later: a whole performance resampled internally</td>
+<td>digital</td>
+<td><span class="t t-reported">reported</span> (<a href="https://www.muzines.co.uk/articles/roland-s750-sampler/912">Music Technology</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K8" href="#K8">K8</a></td>
+<td>Effects</td>
+<td>none (no reverb or delay in stock OS)</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="specifications">Specifications</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>S-770</th>
+<th>S-750</th>
+<th>S-760</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="P1" href="#P1">P1</a></td>
+<td>CPU</td>
+<td>Intel N80C196KB, PLCC-68</td>
+<td>not stated</td>
+<td>Intel 80C196KB, 16 MHz</td>
+<td><span class="t t-documented">documented</span> (S-770 service notes); <span class="t t-reported">reported</span> (<a href="https://github.com/JefroB/s760-Emulator">JefroB/s760-Emulator</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P2" href="#P2">P2</a></td>
+<td>Wave memory</td>
+<td>2 MB, to 16 MB with RAS-770 (1 MB SIMMs)</td>
+<td>2 MB, to 18 MB with the RAS750E board and 4 MB Mac SIMMs, in 8 MB steps</td>
+<td>2 MB, to 32 MB with 72-pin SIMMs</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-reported">reported</span> (<a href="https://www.muzines.co.uk/articles/roland-s750-sampler/912">Music Technology</a>, <a href="https://llamamusic.com/s50s550/DIY_page.html">llamamusic.com</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P3" href="#P3">P3</a></td>
+<td>Hard disk</td>
+<td>40 MB internal</td>
+<td>none (by <a href="https://www.muzines.co.uk/articles/roland-s750-sampler/912">Music Technology</a>); its manual's precautions mention an internal hard disk</td>
+<td>none</td>
+<td><span class="t t-reported">reported</span>; <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P4" href="#P4">P4</a></td>
+<td>Display</td>
+<td>LCD; monitor for full editing</td>
+<td>LCD; graphic pages need a monitor</td>
+<td>160 × 64 backlit LCD; monitor with OP-760-1</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P5" href="#P5">P5</a></td>
+<td>Disk capacity</td>
+<td>the hard disk holds 128 volumes, 512 performances, 1,024 patches, 4,096 partials, 8,192 samples; memory one volume, 64, 128, 255 and 512</td>
+<td>the same</td>
+<td>the same</td>
+<td><span class="t t-documented">documented</span> (S-770 manual)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P6" href="#P6">P6</a></td>
+<td>SCSI drives</td>
+<td>up to 600 MB formatted per drive</td>
+<td>the same</td>
+<td>the same</td>
+<td><span class="t t-documented">documented</span> (<a href="https://www.sgroup.ca/archive/docs/Sampler_Compatibility_Guide.pdf">Compatibility Guide</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="chips">Chips</h2>
+<p>S-770, from its service notes' circuit description and parts list.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Part</th>
+<th>Role</th>
+<th>Address</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="H1" href="#H1">H1</a></td>
+<td>Intel N80C196KB</td>
+<td>CPU</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H2" href="#H2">H2</a></td>
+<td>Hitachi HG62E33</td>
+<td>gate array: DRAM, DMA, serial I/O, interrupts</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H3" href="#H3">H3</a></td>
+<td>Mitsubishi M5M44256</td>
+<td>256K × 4 DRAM for the system program, loaded from disk</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H4" href="#H4">H4</a></td>
+<td>Ricoh RP93C46</td>
+<td>EEPROM: system parameters such as the master clock</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H5" href="#H5">H5</a></td>
+<td>Fujitsu MB89352</td>
+<td>SCSI controller: internal disk, MO-7, CD-5 and others</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H6" href="#H6">H6</a></td>
+<td>Ricoh RF5C16A</td>
+<td>VDP: the monitor picture, with its own DRAM</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H7" href="#H7">H7</a></td>
+<td>NEC uPD72068</td>
+<td>floppy controller</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H8" href="#H8">H8</a></td>
+<td>NEC uPD6501</td>
+<td>I/O gate array: switches, LEDs, EXT CTRL</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H9" href="#H9">H9</a></td>
+<td>Fujitsu MB87422, MB87423</td>
+<td>wave gate arrays: wave RAM addressing; sample read and write, A/D interface</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H10" href="#H10">H10</a></td>
+<td>Fujitsu MB87424</td>
+<td>in the parts list beside MB87422 and MB87423; probably the time-variant filter, which the circuit text names as IC35</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span> (parts list); <span class="t t-inferred">inferred</span> (its role)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H11" href="#H11">H11</a></td>
+<td>Toshiba TC23SC100AF</td>
+<td>mix gate array: sums and assigns to outputs</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H12" href="#H12">H12</a></td>
+<td>Fujitsu MB653806</td>
+<td>AES/EBU receiver and PLL phase comparator</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H13" href="#H13">H13</a></td>
+<td>128 Kbit EPROM</td>
+<td>boot program</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span> (parts list)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="memory-map">Memory map</h2>
+<p>Not known: no schematic memory map or program image was read.</p>
+<h2 id="sources">Sources</h2>
+<p>The S-770 service notes (March 1990) and the owner's manuals; reviews and <a href="https://github.com/JefroB/s760-Emulator">JefroB/s760-Emulator</a> for the S-750 and S-760. Details in <a href="/s-700/sources/">Sources</a>.</p><div data-pagefind-ignore><h2 id="pages">S-770, S-750 and S-760 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/s-700/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/s-700/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/s-700/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/s-700/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/s-700/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/s-700/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/s-700/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/s-700/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>28 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 28 Dec 2026 from 9de2c83</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+let shown=0,tagged=0,other=0;document.querySelectorAll('main table').forEach(tb=>{const rs=tb.querySelectorAll('tbody tr');
+if(!tb.querySelector('tbody .t')){other+=rs.length;return;}rs.forEach(r=>{const ok=!t||!!r.querySelector('.t-'+t);
+r.classList.toggle('hide',!ok);tagged++;shown+=ok;});});const n=document.getElementById('fcount');
+n.textContent=t?`showing ${shown} of ${tagged} tagged rows`+(other?` (${other} rows in tables without tags are left as they are)`:''):'';
+if(t){const first=[...document.querySelectorAll('main tbody tr')].find(r=>!r.classList.contains('hide')&&r.querySelector('.t-'+t));
+if(first)first.scrollIntoView({block:'center'});}});}
+document.querySelectorAll('main h2[id],main h3[id],main h4[id]').forEach(h=>{const a=document.createElement('a');
+a.className='hl';a.href='#'+h.id;a.textContent='¶';a.title='Copy a link to this section';h.appendChild(a);});
+document.addEventListener('click',e=>{const a=e.target.closest('a.hl,a.rid,#cite');if(!a)return;e.preventDefault();
+const txt=a.id==='cite'?a.dataset.cite:location.origin+location.pathname+a.getAttribute('href');
+if(a.id!=='cite')history.replaceState(null,'',a.getAttribute('href'));navigator.clipboard.writeText(txt).then(()=>{
+const t=document.createElement('div');t.className='copied';t.textContent=a.id==='cite'?'Citation copied':'Link copied';
+document.body.appendChild(t);setTimeout(()=>t.remove(),1500);});});
+const toc=document.getElementById('toc');if(toc&&matchMedia('(max-width:1149px)').matches)toc.open=false;
+const fl=document.querySelectorAll('.filters select');if(fl.length){const run=()=>{const want={};fl.forEach(x=>want[x.name]=x.value);let n=0;
+document.querySelectorAll('#devtable tbody tr').forEach(r=>{const ok=Object.entries(want).every(([k,v])=>!v||(' '+r.dataset[k]+' ').includes(' '+v+' '));
+r.classList.toggle('hide',!ok);n+=ok;});document.getElementById('devcount').textContent=n;};fl.forEach(x=>x.addEventListener('change',run));}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script><script type="module">import m from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";m.initialize({startOnLoad:true,securityLevel:"strict",deterministicIds:true,theme:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"default"});</script></body></html>

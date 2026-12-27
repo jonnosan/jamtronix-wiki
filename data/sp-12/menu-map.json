@@ -1,0 +1,361 @@
+{
+ "device": "sp-12",
+ "home": [
+  "perform"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "Play buttons (8), bank select",
+   "What it does": "play the 32 sound locations in four banks",
+   "Remote": "MIDI notes",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C2",
+   "Control": "Sliders 1–8; TUNE/DECAY · MIX · MULTIMODE",
+   "What it does": "levels, tuning or decay, multi-mode values; slider 1 scrolls lists",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C3",
+   "Control": "RUN/STOP, RECORD/EDIT, TAP/REPEAT",
+   "What it does": "transport, recording, tap tempo, repeat",
+   "Remote": "footswitches; MIDI clock in",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C4",
+   "Control": "Module buttons: SET-UP, CASSETTE/DISK, SYNC, SAMPLE",
+   "What it does": "open a module",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C5",
+   "Control": "SEGMENT/SONG and the programming buttons",
+   "What it does": "segment and song editing",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C6",
+   "Control": "Keypad, ENTER, YES, NO, ← →, TEMPO",
+   "What it does": "values and answers",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C7",
+   "Control": "Display",
+   "What it does": "2 lines of 16 characters, backlit",
+   "Remote": "none",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "perform": {
+   "ID": "S1",
+   "State": "`perform`",
+   "You see": "the current segment or song and tempo",
+   "Path": "(home)",
+   "Set here": "play, record, choose segments",
+   "Tag": "documented; the start state inferred"
+  },
+  "setup.menu": {
+   "ID": "S2",
+   "State": "`setup.menu`",
+   "You see": "a request for a function, 11 to 23",
+   "Path": "SET-UP",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "setup.function": {
+   "ID": "S3",
+   "State": "`setup.function`",
+   "You see": "11 multi-pitch, 12 multi-level, 13 exit multi mode, 14 dynamic buttons, 15 define mix, 16 select mix, 17 channel assign, 18 decay/tune select, 19 loop/truncate, 20 delete sound, 21 first song step, 22 MIDI parameters",
+   "Path": "SET-UP, function number",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "special.catalog": {
+   "ID": "S4",
+   "State": "`special.catalog`",
+   "You see": "Catalog Functions, slider 1 to scroll; 12 clear all memory, 13 memory remaining, 14 write SMPTE, 15 clear sound memory, 16 clear sequences, 17 copy sound, 18 swap sounds, 19 default decay, 20 decay/tune range",
+   "Path": "SET-UP, 23",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "io.menu": {
+   "ID": "S5",
+   "State": "`io.menu`",
+   "You see": "the Cassette/Disk module: 1 cassette, 2 disk",
+   "Path": "CASSETTE/DISK",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "io.operation": {
+   "ID": "S6",
+   "State": "`io.operation`",
+   "You see": "the operation chosen, 0 to 9 ([file-formats.md](file-formats.md#cassette-and-disk-operations))",
+   "Path": "CASSETTE/DISK, 2",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "sync.menu": {
+   "ID": "S7",
+   "State": "`sync.menu`",
+   "You see": "1 internal, 2 MIDI, 3 SMPTE, 4 click",
+   "Path": "SYNC",
+   "Set here": "clock source",
+   "Tag": "documented"
+  },
+  "sample.vu": {
+   "ID": "S8",
+   "State": "`sample.vu`",
+   "You see": "a VU meter; gain, assign, threshold, length, arm, force",
+   "Path": "SAMPLE",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "debug.menu": {
+   "ID": "S9",
+   "State": "`debug.menu`",
+   "You see": "Diagnostic 1.6, asking for a test number",
+   "Path": "power-on: debug EPROM in IC114",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "debug.test": {
+   "ID": "S10",
+   "State": "`debug.test`",
+   "You see": "the test chosen, 01 to 17 ([boot-and-firmware.md](boot-and-firmware.md#the-debug-eprom))",
+   "Path": "power-on: debug EPROM in IC114, two digits",
+   "Set here": "",
+   "Tag": "documented"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power",
+   "to": "perform",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; inferred"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: debug EPROM in IC114",
+   "to": "debug.menu",
+   "when": "after its memory test",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "debug.menu"
+   ],
+   "do": "two digits",
+   "to": "debug.test",
+   "when": "leading zero needed",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "debug.test"
+   ],
+   "do": "ENTER",
+   "to": "debug.menu",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "perform"
+   ],
+   "do": "SET-UP",
+   "to": "setup.menu",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "setup.menu"
+   ],
+   "do": "function number",
+   "to": "setup.function",
+   "when": "11 to 22",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "setup.menu"
+   ],
+   "do": "23",
+   "to": "special.catalog",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "special.catalog"
+   ],
+   "do": "a function number",
+   "to": "same",
+   "when": "runs it; the clearing functions ask first",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "perform"
+   ],
+   "do": "CASSETTE/DISK",
+   "to": "io.menu",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "io.menu"
+   ],
+   "do": "1",
+   "to": "io.operation",
+   "when": "cassette",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "io.menu"
+   ],
+   "do": "2",
+   "to": "io.operation",
+   "when": "disk",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "io.operation"
+   ],
+   "do": "NO",
+   "to": "same",
+   "when": "stops the operation",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "perform"
+   ],
+   "do": "SYNC",
+   "to": "sync.menu",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "perform"
+   ],
+   "do": "SAMPLE",
+   "to": "sample.vu",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "setup.*",
+    "special.*"
+   ],
+   "do": "SET-UP",
+   "to": "perform",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; inferred"
+  },
+  {
+   "id": "M16",
+   "from": [
+    "io.*"
+   ],
+   "do": "CASSETTE/DISK",
+   "to": "perform",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; inferred"
+  },
+  {
+   "id": "M17",
+   "from": [
+    "sync.menu"
+   ],
+   "do": "SYNC",
+   "to": "perform",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; inferred"
+  },
+  {
+   "id": "M18",
+   "from": [
+    "sample.vu"
+   ],
+   "do": "SAMPLE",
+   "to": "perform",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; inferred"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "K1",
+   "Where": "M8",
+   "What happens": "12 clears all sequences and RAM sounds and puts the ROM sounds back in their places; 15 and 16 clear sounds or sequences",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K2",
+   "Where": "`io.operation`",
+   "What happens": "formatting erases a disk; loading replaces memory",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K3",
+   "Where": "`debug.*`",
+   "What happens": "needs the unit opened and the program EPROM taken out",
+   "Tag": "documented"
+  }
+ ],
+ "traps": []
+}

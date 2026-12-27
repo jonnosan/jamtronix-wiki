@@ -1,0 +1,44 @@
+# Emax (Emax, Emax HD, Emax SE)
+
+| ID | Item | Value |
+|---|---|---|
+| I1 | Maker | E-mu Systems |
+| I2 | Model(s) covered | Emax keyboard and rack (1986), Emax HD with a hard disk, Emax SE (new software), SE HD, and the SCSI-fitted "Emax Plus". The 16-bit Emax II (1989) is a different design and is not covered |
+| I3 | Firmware studied | none read. Boot ROM parts from [MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emax.cpp) and E-mu's service documents |
+| I4 | Units examined | none |
+| I5 | Findings as of | 28 Dec 2026 |
+| I6 | Study level | documents only |
+| I7 | Released | Summer NAMM 1986, keyboard and rack (reported: [Sound On Sound, Sep 2002](https://www.soundonsound.com/music-business/30-years-emu)); HD in 1987; SE in 1988; external SCSI in late 1988 (reported: [Sound On Sound, Sep 2002](https://www.soundonsound.com/music-business/30-years-emu); [Wikipedia](https://en.wikipedia.org/wiki/E-mu_Emax)) |
+| I8 | Latest official firmware | not found. The SE software was the last major upgrade found (reported: [Music Technology, Jun 1988](https://www.muzines.co.uk/articles/e-mu-emax-se-hd/1103)); E-mu's test disk had to be version 2.3 or later (documented: [Emax Diagnostics and Trims](https://archive.org/details/E-mu-EMAX-Diagnostics)) |
+
+## Status
+
+| ID | Part | Status | File |
+|---|---|---|---|
+| S1 | Documented MIDI | complete for channel messages: E-mu's chart of 16 Dec 1986, MIDI set-up, Supermode, overflow; and E-mu's SysEx command set from [E-mu's Emax MIDI and RS-422 specs](https://synth-diy.org/yg-archives2/raw/emax/files/32_EmaxMIDI.pdf) (software 3.0, 16 Dec 1986) | [midi-documented.md](https://wiki.jamtronix.com/emax/midi-documented/index.md) |
+| S2 | Undocumented MIDI | an owner's use of one documented command; song position, which the chart says is not received, is reported to work | [midi-undocumented.md](https://wiki.jamtronix.com/emax/midi-undocumented/index.md) |
+| S3 | Hardware and memory map | complete at block level from E-mu's service manual, with addresses from [MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emax.cpp) | [hardware.md](https://wiki.jamtronix.com/emax/hardware/index.md) |
+| S4 | Boot and firmware update | boot ROM self-tests and their LEDs, OS from floppy, **a hidden diagnostics page** | [boot-and-firmware.md](https://wiki.jamtronix.com/emax/boot-and-firmware/index.md) |
+| S5 | File and filesystem formats | the media; images and banks handled by other people's tools; byte layout not described here | [file-formats.md](https://wiki.jamtronix.com/emax/file-formats/index.md) |
+| S6 | Menu map | every module's functions from the owner's manual 2.0, the Special and diagnostics pages in full; no script can navigate it | [menu-map.md](https://wiki.jamtronix.com/emax/menu-map/index.md) |
+
+## Main findings
+
+| ID | Finding | Tag |
+|---|---|---|
+| F1 | **Hidden diagnostics**: Master 8 (Special), then 8, which the Special menu does not list, then Yes. Seven pages: bank RAM, sample RAM, RS-422 loop-back, floppy write and verify, panel test, filter trims | documented ([Emax Diagnostics and Trims](https://archive.org/details/E-mu-EMAX-Diagnostics)) |
+| F2 | **The boot ROM tests the unit with the panel LEDs**: all light at power-on and each goes out as its test passes; the one left lit names the fault | documented ([Emax Diagnostics and Trims](https://archive.org/details/E-mu-EMAX-Diagnostics)) |
+| F3 | E-mu's SysEx (`F0 18 02 cc …`) requests and sets voice, preset and sample parameters and machine status, loads banks, erases presets or everything, and moves samples fast at 500 kbaud over the RS-422 port. It has no key press or display read | documented ([E-mu's Emax MIDI and RS-422 specs](https://synth-diy.org/yg-archives2/raw/emax/files/32_EmaxMIDI.pdf)); the last sentence inferred |
+| F4 | A National NS32008 at 8 MHz runs a disk-loaded OS in 64 KB, with overlays; the E-chip, a 50,000-transistor custom chip, does all sample playback, data expansion and volume shaping | documented ([Emax service manual](https://archive.org/details/e-mu_systems_emax_service_manual_searchable)) |
+| F5 | Samples are 12-bit in and out, stored compressed about 2 to 1 by the E-chip; the default rate is 27.778 kHz | documented ([Emax service manual](https://archive.org/details/e-mu_systems_emax_service_manual_searchable)); reported ([Music Technology, Jun 1988](https://www.muzines.co.uk/articles/e-mu-emax-se-hd/1103)) |
+| F6 | The chart says song position is not implemented; a 1987 review found song pointers working with a tape synchroniser | documented ([Emax owner's manual 2.0](https://www.vintagesynth.com/sites/default/files/2017-05/EmaxManual.pdf)); reported ([Music Technology, Jan 1987](https://www.muzines.co.uk/articles/e-mu-emax-sampler/226)) |
+| F7 | An owner drove filter cutoff from a fader with command `1A` (change a voice parameter); the change is heard from the next note | reported ([synth-diy.org Emax list, 2003](https://synth-diy.org/yg-archives2/group/emax/message/1567/)) |
+| F8 | Floppy images (`.em1`, with the OS image `emaxos.emx` beside them) on the [HxC Floppy Emulator](https://hxc2001.com/floppy_drive_emulator/); banks read by [Awave Studio](https://www.kvraudio.com/news/fmj-software-updates-awave-studio-to-v12-9-63471); [EMXP](https://www.matrixsynth.com/2007/06/emxp.html) converts them | reported |
+
+Related: [Emulator II](https://wiki.jamtronix.com/emulator-ii/index.md), whose sound the E-chip was designed to resemble; [Emulator III](https://wiki.jamtronix.com/emulator-iii/index.md), with the same CPU family and diagnostics scheme.
+
+Across models: [E-mu samplers compared](https://wiki.jamtronix.com/topics/compare-emu-emulators/index.md); [sampler disk formats and their tools](https://wiki.jamtronix.com/topics/topic-sampler-disk-formats/index.md).
+
+## Sources
+
+[sources.md](https://wiki.jamtronix.com/emax/sources/index.md). Provenance tags are explained in the [top-level README](https://wiki.jamtronix.com/about/index.md#provenance).

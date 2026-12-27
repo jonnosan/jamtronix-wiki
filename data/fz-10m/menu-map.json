@@ -1,0 +1,348 @@
+{
+ "device": "fz-10m",
+ "home": [
+  "modify.menu"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "PLAY, MODIFY",
+   "What it does": "the two modes",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C2",
+   "Control": "Cursor keys, ENTER, ESCAPE",
+   "What it does": "move the cursor; go down a level; go up a level",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C3",
+   "Control": "Value slider, value keys (− / NO, + / YES), ten-keys",
+   "What it does": "values, answers, numbers",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C4",
+   "Control": "DISPLAY",
+   "What it does": "page the display; held at power-on, adds System Tools",
+   "Remote": "none",
+   "Tag": "documented (FZ-1 owner's and service manuals)"
+  },
+  {
+   "ID": "C5",
+   "Control": "TUNE, TRANSPOSE, CALL/SET MENU",
+   "What it does": "tuning; transposition; stored menu shortcuts",
+   "Remote": "none",
+   "Tag": "documented (FZ-1)"
+  },
+  {
+   "ID": "C6",
+   "Control": "Volume, sampling level sliders",
+   "What it does": "output, input",
+   "Remote": "none",
+   "Tag": "documented (FZ-1)"
+  }
+ ],
+ "states": {
+  "modify.menu": {
+   "ID": "S1",
+   "State": "`modify.menu`",
+   "You see": "MAIN MENU: SOURCE SELECT, VOICE EDIT, BANK EDIT, EFFECT/MIDI, DATA DUMP, OPT SOFTWARE",
+   "Path": "(home)",
+   "Set here": "nothing",
+   "Tag": "documented (service manual figure); inferred (the state at a normal power-on)"
+  },
+  "modify.source-select": {
+   "ID": "S2",
+   "State": "`modify.source-select`",
+   "You see": "functions",
+   "Path": "SOURCE SELECT then ENTER",
+   "Set here": "sampling, wave synthesis, mix write, cross-mix write, reverse write",
+   "Tag": "documented"
+  },
+  "modify.voice-edit": {
+   "ID": "S3",
+   "State": "`modify.voice-edit`",
+   "You see": "functions",
+   "Path": "VOICE EDIT then ENTER",
+   "Set here": "define voice, truncate, DCA and DCF envelopes, loop, LFO, velocity, tune, keyboard, dump, copy, delete, replace",
+   "Tag": "documented"
+  },
+  "modify.bank-edit": {
+   "ID": "S4",
+   "State": "`modify.bank-edit`",
+   "You see": "functions",
+   "Path": "BANK EDIT then ENTER",
+   "Set here": "define bank, areas: voice, original, highest, lowest key, touch, level, MIDI and output channel; dump, copy, delete",
+   "Tag": "documented"
+  },
+  "modify.effect-midi": {
+   "ID": "S5",
+   "State": "`modify.effect-midi`",
+   "You see": "functions",
+   "Path": "EFFECT/MIDI then ENTER",
+   "Set here": "bend range, mod wheel, aftertouch, foot volume, MIDI function, dump effect",
+   "Tag": "documented"
+  },
+  "modify.data-dump": {
+   "ID": "S6",
+   "State": "`modify.data-dump`",
+   "You see": "functions",
+   "Path": "DATA DUMP then ENTER",
+   "Set here": "full, bank, voice, effect dump (load, save, merge, verify, erase); select device (disk, MIDI, port; remote mode); format disk",
+   "Tag": "documented"
+  },
+  "modify.opt-software": {
+   "ID": "S7",
+   "State": "`modify.opt-software`",
+   "You see": "the loaded optional program's menu",
+   "Path": "OPT SOFTWARE then ENTER",
+   "Set here": "whatever the program offers (diagnostics, HDD Operator on the FZ-20M)",
+   "Tag": "documented (service manual)"
+  },
+  "play": {
+   "ID": "S8",
+   "State": "`play`",
+   "You see": "bank play, voice play, load execute",
+   "Path": "PLAY",
+   "Set here": "which bank or voice plays; load everything from disk",
+   "Tag": "documented"
+  },
+  "modify.menu-tools": {
+   "ID": "S9",
+   "State": "`modify.menu-tools`",
+   "You see": "MAIN MENU with SYSTEM TOOLS added",
+   "Path": "power-on: DISPLAY",
+   "Set here": "nothing",
+   "Tag": "documented (FZ-1 service manual)"
+  },
+  "system-tools": {
+   "ID": "S10",
+   "State": "`system-tools`",
+   "You see": "FLOPPY CHECK, LCD CHECK; the ROM version",
+   "Path": "power-on: DISPLAY, SYSTEM TOOLS then ENTER",
+   "Set here": "floppy read or write test by logical sector; LCD test",
+   "Tag": "documented (FZ-1 service manual)"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power",
+   "to": "modify.menu",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: DISPLAY",
+   "to": "modify.menu-tools",
+   "when": "",
+   "remote": "none",
+   "tag": "documented (FZ-1 service manual)"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "modify.menu",
+    "modify.menu-tools"
+   ],
+   "do": "SOURCE SELECT then ENTER",
+   "to": "modify.source-select",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "modify.menu",
+    "modify.menu-tools"
+   ],
+   "do": "VOICE EDIT then ENTER",
+   "to": "modify.voice-edit",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "modify.menu",
+    "modify.menu-tools"
+   ],
+   "do": "BANK EDIT then ENTER",
+   "to": "modify.bank-edit",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "modify.menu",
+    "modify.menu-tools"
+   ],
+   "do": "EFFECT/MIDI then ENTER",
+   "to": "modify.effect-midi",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "modify.menu",
+    "modify.menu-tools"
+   ],
+   "do": "DATA DUMP then ENTER",
+   "to": "modify.data-dump",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "modify.menu",
+    "modify.menu-tools"
+   ],
+   "do": "OPT SOFTWARE then ENTER",
+   "to": "modify.opt-software",
+   "when": "a program file is loaded",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "modify.menu-tools"
+   ],
+   "do": "SYSTEM TOOLS then ENTER",
+   "to": "system-tools",
+   "when": "",
+   "remote": "none",
+   "tag": "documented (FZ-1 service manual)"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "modify.source-select",
+    "modify.voice-edit",
+    "modify.bank-edit",
+    "modify.effect-midi",
+    "modify.data-dump"
+   ],
+   "do": "ESCAPE",
+   "to": "modify.menu",
+   "when": "from a function's top level",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "modify.*",
+    "system-tools"
+   ],
+   "do": "PLAY",
+   "to": "play",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "play"
+   ],
+   "do": "MODIFY",
+   "to": "modify.menu",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "system-tools"
+   ],
+   "do": "ESCAPE",
+   "to": "modify.menu-tools",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "play"
+   ],
+   "do": "LOAD EXECUTE, ENTER, YES",
+   "to": "same",
+   "when": "loads every item on the disk",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "modify.data-dump"
+   ],
+   "do": "FORMAT DISK, FORMAT EXEC, YES",
+   "to": "same",
+   "when": "erases the disk",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M16",
+   "from": [
+    "any"
+   ],
+   "do": "a computer sends a remote load or merge command",
+   "to": "same",
+   "when": "in remote mode, the unit loads what arrives",
+   "remote": "`F0 44 02 00 7n 7F …`",
+   "tag": "documented"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "K1",
+   "Where": "M15",
+   "What happens": "the disk is erased",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K2",
+   "Where": "M14",
+   "What happens": "what is in memory is replaced",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K3",
+   "Where": "`system-tools`",
+   "What happens": "the floppy check's write test destroys the disk in the drive",
+   "Tag": "documented (FZ-1 service manual)"
+  },
+  {
+   "ID": "K4",
+   "Where": "M16",
+   "What happens": "memory is replaced by what the computer sends",
+   "Tag": "documented"
+  }
+ ],
+ "traps": []
+}

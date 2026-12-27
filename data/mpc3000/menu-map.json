@@ -1,0 +1,493 @@
+{
+ "device": "mpc3000",
+ "home": [
+  "main"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "16 pads, PAD BANK, FULL LEVEL, 16 LEVELS, AFTER, ASSIGN",
+   "What it does": "play sounds; four banks; velocity and pressure",
+   "Remote": "MIDI notes 35–98",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C2",
+   "Control": "MAIN SCREEN",
+   "What it does": "back to the Play/Record screen from anywhere",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C3",
+   "Control": "DISK, PROGRAM/SOUNDS, MIXER/EFFECTS, MIDI, SONG, OTHER",
+   "What it does": "mode screens and menus",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C4",
+   "Control": "SEQ EDIT, STEP EDIT, EDIT LOOP, TRANSPOSE",
+   "What it does": "sequence editing",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C5",
+   "Control": "TEMPO/SYNC, TIMING CORRECT, SIMUL SEQ, AUTO PUNCH, COUNT IN, WAIT FOR",
+   "What it does": "recording and sync settings",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C6",
+   "Control": "PLAY, PLAY START, STOP, REC, OVER DUB, LOCATE, <<, <, >, >>",
+   "What it does": "transport and locate",
+   "Remote": "MIDI Start, Stop and Song Position when synced to MIDI (inferred from the chart)",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C7",
+   "Control": "ERASE, TAP TEMPO, HELP",
+   "What it does": "erase while playing, tap the tempo, help for the current field",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C8",
+   "Control": "Soft keys 1–4, numeric keys, cursor keys, data wheel, ENTER",
+   "What it does": "fields and actions on screen",
+   "Remote": "none",
+   "Tag": "documented; reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/mpc3000.cpp))"
+  },
+  {
+   "ID": "C9",
+   "Control": "Note Variation slider, footswitches 1–2",
+   "What it does": "real-time control",
+   "Remote": "a controller can be assigned to the slider",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "main": {
+   "ID": "S1",
+   "State": "`main`",
+   "You see": "the Play/Record screen: sequence, track, tempo, bar",
+   "Path": "(home)",
+   "Set here": "the sequence and track",
+   "Tag": "documented"
+  },
+  "playing": {
+   "ID": "S2",
+   "State": "`playing`",
+   "You see": "the bar counts",
+   "Path": "PLAY",
+   "Set here": "—",
+   "Tag": "documented"
+  },
+  "recording": {
+   "ID": "S3",
+   "State": "`recording`",
+   "You see": "the bar counts, metronome",
+   "Path": "REC+PLAY",
+   "Set here": "notes into the active track",
+   "Tag": "documented"
+  },
+  "screen.disk": {
+   "ID": "S4",
+   "State": "`screen.disk`",
+   "You see": "the disk menu: save, load, format, system parameters",
+   "Path": "DISK",
+   "Set here": "files",
+   "Tag": "documented"
+  },
+  "screen.program": {
+   "ID": "S5",
+   "State": "`screen.program`",
+   "You see": "programs and sounds",
+   "Path": "PROGRAM/SOUNDS",
+   "Set here": "assignments, sound editing, sample dump (3.1)",
+   "Tag": "documented"
+  },
+  "screen.mixer": {
+   "ID": "S6",
+   "State": "`screen.mixer`",
+   "You see": "the stereo mix and individual outputs mixer",
+   "Path": "MIXER/EFFECTS",
+   "Set here": "levels, pan, outputs",
+   "Tag": "documented"
+  },
+  "screen.midi": {
+   "ID": "S7",
+   "State": "`screen.midi`",
+   "You see": "MIDI settings",
+   "Path": "MIDI",
+   "Set here": "receive channel, local mode, soft thru, input filter, sustain processing",
+   "Tag": "documented"
+  },
+  "screen.song": {
+   "ID": "S8",
+   "State": "`screen.song`",
+   "You see": "Song mode",
+   "Path": "SONG",
+   "Set here": "the song's steps",
+   "Tag": "documented"
+  },
+  "screen.other": {
+   "ID": "S9",
+   "State": "`screen.other`",
+   "You see": "other settings",
+   "Path": "OTHER",
+   "Set here": "general settings",
+   "Tag": "documented"
+  },
+  "screen.seq-edit": {
+   "ID": "S10",
+   "State": "`screen.seq-edit`",
+   "You see": "the sequence edit menu",
+   "Path": "SEQ EDIT",
+   "Set here": "copy, delete, bar edits",
+   "Tag": "documented"
+  },
+  "screen.step-edit": {
+   "ID": "S11",
+   "State": "`screen.step-edit`",
+   "You see": "step edit",
+   "Path": "STEP EDIT",
+   "Set here": "events one by one, SysEx bytes included",
+   "Tag": "documented"
+  },
+  "screen.edit-loop": {
+   "ID": "S12",
+   "State": "`screen.edit-loop`",
+   "You see": "edit loop",
+   "Path": "EDIT LOOP",
+   "Set here": "the loop to edit",
+   "Tag": "documented"
+  },
+  "screen.transpose": {
+   "ID": "S13",
+   "State": "`screen.transpose`",
+   "You see": "transpose",
+   "Path": "TRANSPOSE",
+   "Set here": "transposition",
+   "Tag": "documented"
+  },
+  "screen.tempo": {
+   "ID": "S14",
+   "State": "`screen.tempo`",
+   "You see": "tempo and sync",
+   "Path": "TEMPO/SYNC",
+   "Set here": "tempo, sync source (MIDI clock, MTC, FSK24, SMPTE)",
+   "Tag": "documented"
+  },
+  "screen.timing": {
+   "ID": "S15",
+   "State": "`screen.timing`",
+   "You see": "timing correct",
+   "Path": "TIMING CORRECT",
+   "Set here": "quantise and swing",
+   "Tag": "documented"
+  },
+  "screen.simul": {
+   "ID": "S16",
+   "State": "`screen.simul`",
+   "You see": "simultaneous sequence",
+   "Path": "SIMUL SEQ",
+   "Set here": "a second sequence to play",
+   "Tag": "documented"
+  },
+  "screen.punch": {
+   "ID": "S17",
+   "State": "`screen.punch`",
+   "You see": "auto punch",
+   "Path": "AUTO PUNCH",
+   "Set here": "punch in and out",
+   "Tag": "documented"
+  },
+  "screen.erase": {
+   "ID": "S18",
+   "State": "`screen.erase`",
+   "You see": "the Erase screen, when stopped",
+   "Path": "ERASE",
+   "Set here": "events to erase by region, track and kind",
+   "Tag": "documented"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power",
+   "to": "main",
+   "when": "auto-loads files from floppy or hard disk ([boot](boot-and-firmware.md#boot-sequence))",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "main"
+   ],
+   "do": "PLAY",
+   "to": "playing",
+   "when": "",
+   "remote": "MIDI Start, when synced to MIDI clock (inferred)",
+   "tag": "documented"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "playing"
+   ],
+   "do": "STOP",
+   "to": "main",
+   "when": "",
+   "remote": "MIDI Stop, when synced (inferred)",
+   "tag": "documented"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "main"
+   ],
+   "do": "REC+PLAY",
+   "to": "recording",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "recording"
+   ],
+   "do": "STOP",
+   "to": "main",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "any"
+   ],
+   "do": "MAIN SCREEN",
+   "to": "main",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "any"
+   ],
+   "do": "DISK",
+   "to": "screen.disk",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "any"
+   ],
+   "do": "PROGRAM/SOUNDS",
+   "to": "screen.program",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "any"
+   ],
+   "do": "MIXER/EFFECTS",
+   "to": "screen.mixer",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "any"
+   ],
+   "do": "MIDI",
+   "to": "screen.midi",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "any"
+   ],
+   "do": "SONG",
+   "to": "screen.song",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "any"
+   ],
+   "do": "OTHER",
+   "to": "screen.other",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "any"
+   ],
+   "do": "SEQ EDIT",
+   "to": "screen.seq-edit",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "any"
+   ],
+   "do": "STEP EDIT",
+   "to": "screen.step-edit",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "any"
+   ],
+   "do": "EDIT LOOP",
+   "to": "screen.edit-loop",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M16",
+   "from": [
+    "any"
+   ],
+   "do": "TRANSPOSE",
+   "to": "screen.transpose",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M17",
+   "from": [
+    "any"
+   ],
+   "do": "TEMPO/SYNC",
+   "to": "screen.tempo",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M18",
+   "from": [
+    "any"
+   ],
+   "do": "TIMING CORRECT",
+   "to": "screen.timing",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M19",
+   "from": [
+    "any"
+   ],
+   "do": "SIMUL SEQ",
+   "to": "screen.simul",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M20",
+   "from": [
+    "any"
+   ],
+   "do": "AUTO PUNCH",
+   "to": "screen.punch",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M21",
+   "from": [
+    "screen.disk"
+   ],
+   "do": "Format Disk option",
+   "to": "same",
+   "when": "the floppy is formatted",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M22",
+   "from": [
+    "screen.erase"
+   ],
+   "do": "Delete All, then confirm",
+   "to": "same",
+   "when": "all 99 sequences are deleted",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M23",
+   "from": [
+    "main"
+   ],
+   "do": "ERASE",
+   "to": "screen.erase",
+   "when": "while stopped",
+   "remote": "none",
+   "tag": "documented"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "H1",
+   "Where": "M21",
+   "What happens": "everything on the floppy is erased",
+   "Tag": "documented"
+  },
+  {
+   "ID": "H2",
+   "Where": "M22",
+   "What happens": "every sequence is deleted",
+   "Tag": "documented"
+  },
+  {
+   "ID": "H3",
+   "Where": "M1",
+   "What happens": "power-on with a disk in the drive loads files over what is in memory",
+   "Tag": "documented"
+  }
+ ],
+ "traps": []
+}

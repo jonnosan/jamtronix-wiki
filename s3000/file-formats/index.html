@@ -1,0 +1,340 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Akai S3000 family (S2800, S3000, S3200, CD3000): File formats · jamtronix wiki</title><meta name="description" content="Akai S3000 family (S2800, S3000, S3200, CD3000): files and data the device stores or exchanges">
+<link rel="canonical" href="https://wiki.jamtronix.com/s3000/file-formats/"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2215%22%20fill%3D%22%23222%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2212%22%20fill%3D%22none%22%20stroke%3D%22%23ddd%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2223.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2220.9%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2216.0%22%20cy%3D%229.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2211.1%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%229.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3C/svg%3E"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+footer{overflow-wrap:anywhere}header b a{text-decoration:none}nav a{margin-right:.8em;display:inline-block}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:has(:target){background:#ff03}[id]{scroll-margin-top:4.5rem}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{white-space:nowrap;text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em;padding:.1rem .4rem;border:1px solid var(--line);border-radius:.3rem;background:var(--bg);color:var(--fg);cursor:pointer}#filter button.on{outline:2px solid var(--fg)}#filter{position:sticky;top:0;background:var(--bg);padding:.3rem 0;z-index:1}
+.hide{display:none}.tw{overflow-x:auto}
+.tabs{display:flex;flex-wrap:wrap;gap:.2rem;margin:.5rem 0;border-bottom:1px solid var(--line)}
+.tabs a{padding:.2rem .55rem;text-decoration:none;border:1px solid transparent;border-bottom:none;border-radius:.3rem .3rem 0 0}
+.tabs a.on{border-color:var(--line);background:var(--hi);font-weight:600}.tabs a:hover{background:var(--hi)}
+.box{border:1px solid var(--line);border-radius:.4rem;padding:.4rem .8rem;margin:.6rem 0;background:var(--hi)}
+.hl{opacity:0;text-decoration:none;margin-left:.3em;font-weight:normal}h2:hover .hl,h3:hover .hl,h4:hover .hl{opacity:.6}
+.grid{display:block}@media(min-width:1150px){body.wide{max-width:90rem}.grid{display:grid;grid-template-columns:minmax(0,1fr) 15rem;gap:2rem}
+#toc{position:sticky;top:.5rem;max-height:96vh;overflow:auto;order:2}}#toc{font-size:.88em}#toc ul{padding-left:1em;margin:.2rem 0}
+#toc summary{cursor:pointer;color:var(--mut)}select{font:inherit;max-width:13em}.filters{margin:.4rem 0}.filters label{margin-right:.8em;display:inline-block}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:block;border:1px solid var(--line);margin:.4rem 0;padding:.2rem .4rem}.stack td{display:block;border:0;padding:.05rem 0}.stack td[data-h]:before{content:attr(data-h) ": ";color:var(--mut)}.stack td:empty{display:none}}
+th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}th[aria-sort=ascending] button:after{content:" ▲"}th[aria-sort=descending] button:after{content:" ▼"}
+.grid>main:only-child{grid-column:1/-1}
+.copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Akai S3000 family (S2800, S3000, S3200, CD3000): File formats", "url": "https://wiki.jamtronix.com/s3000/file-formats/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-28", "description": "Akai S3000 family (S2800, S3000, S3200, CD3000): files and data the device stores or exchanges"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Akai S3000 family (S2800, S3000, S3200, CD3000): File formats"><meta property="og:url" content="https://wiki.jamtronix.com/s3000/file-formats/"><meta property="og:description" content="Akai S3000 family (S2800, S3000, S3200, CD3000): files and data the device stores or exchanges"><meta property="og:image" content="https://wiki.jamtronix.com/og/s3000.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#storage">Storage</a></li><li><a href="#formats">Formats</a></li><ul><li><a href="#directory">Directory</a></li><li><a href="#sample">Sample</a></li><li><a href="#program">Program</a></li><li><a href="#setups-cd3000">Setups (CD3000)</a></li><li><a href="#converters">Converters</a></li></ul><li><a href="#pages">S3000 family (S2800, S3000, S3200, CD3000) pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/akai/">Akai</a> › <a href="/s3000/">S3000 family (S2800, S3000, S3200, CD3000)</a> › File formats · last changed 28 Dec 2026 (9de2c83) · <a id="report" data-title="S3000 family (S2800, S3000, S3200, CD3000) File formats" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/s3000/file-formats.md">GitHub</a> · <a href="/s3000/file-formats/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Akai S3000 family (S2800, S3000, S3200, CD3000): File formats. jamtronix wiki, https://wiki.jamtronix.com/s3000/file-formats/ (last changed 28 Dec 2026, 9de2c83). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/s3000/" >Overview</a><a href="/s3000/midi-documented/" >Documented MIDI</a><a href="/s3000/midi-undocumented/" >Undocumented MIDI</a><a href="/s3000/hardware/" >Hardware</a><a href="/s3000/boot-and-firmware/" >Boot and firmware</a><a href="/s3000/file-formats/" class="on">File formats</a><a href="/s3000/menu-map/" >Menu map</a><a href="/s3000/sources/" >Sources</a><a href="/s3000/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="akai-s3000-family-file-and-filesystem-formats">Akai S3000 family: file and filesystem formats</h1>
+<p>What user data the samplers store and how. Akai published no disk format; the tables below are Hiroyuki Ohsaki's,
+from his 1993 analysis, as given in <a href="https://lsnl.jp/~ohsaki/software/akaitools/S3000-format.html">akaitools</a>, with other projects where they add to it. Nothing
+was checked against a disk here.</p>
+<h2 id="storage">Storage</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Medium</th>
+<th>Holds</th>
+<th>Reached by</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="M1" href="#M1">M1</a></td>
+<td>CPU RAM and wave memory</td>
+<td>programs, samples, effects, cue and take lists, while powered</td>
+<td>the panel; SysEx</td>
+<td><span class="t t-documented">documented</span> (SysEx document)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M2" href="#M2">M2</a></td>
+<td>3.5 inch floppy, DD or HD</td>
+<td>the same</td>
+<td>DISK mode</td>
+<td><span class="t t-reported">reported</span> (<a href="https://www.muzines.co.uk/articles/akai-cd3000/10709">Sound On Sound</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M3" href="#M3">M3</a></td>
+<td>SCSI hard disk, magneto-optical, CD-ROM</td>
+<td>the same, in partitions and volumes; hard-disk recording takes on the S3200</td>
+<td>DISK mode</td>
+<td><span class="t t-reported">reported</span> (<a href="https://www.muzines.co.uk/articles/akai-3000-series-samplers/2420">Music Technology</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M4" href="#M4">M4</a></td>
+<td>DAT, through the IB-302D</td>
+<td>a backup of programs and samples</td>
+<td>DISK mode</td>
+<td><span class="t t-reported">reported</span> (<a href="https://www.muzines.co.uk/articles/raising-the-standard/10525">Sound On Sound</a>); format <span class="t t-reported">reported</span> (<a href="https://github.com/kmi9000/akaidatdecode">kmi9000/akaidatdecode</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M5" href="#M5">M5</a></td>
+<td>older Akai disks</td>
+<td>S900, S950, S1000 and S1100 disks are read; the S1000 and S1100 could not read S3000 disks until an update</td>
+<td>DISK mode</td>
+<td><span class="t t-reported">reported</span> (<a href="https://www.muzines.co.uk/articles/raising-the-standard/10525">Sound On Sound</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="formats">Formats</h2>
+<p>The floppy and hard-disk layout is the S1000's with a larger directory (<a href="/s1000/file-formats/#formats">S1000 family</a>): numbers
+are little-endian, names use Akai's 40-character code, and a hard disk is in 8 KB blocks.</p>
+<h3 id="directory">Directory</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="L1" href="#L1">L1</a></td>
+<td>Entries</td>
+<td>two directory blocks a volume, for 512 entries (the S1000 has 128)</td>
+<td><span class="t t-reported">reported</span> (<a href="https://lsnl.jp/~ohsaki/software/akaitools/S3000-format.html">akaitools</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="L2" href="#L2">L2</a></td>
+<td>Floppy</td>
+<td>the 512-entry directory starts at <code>0x1400</code>, after the 64 entries the S1000 layout keeps in block 0</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/yuyoi/Akai-S2000-Rosetta-OS/blob/main/docs/FINDINGS.md">yuyoi/Akai-S2000-Rosetta-OS</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="L3" href="#L3">L3</a></td>
+<td>Types</td>
+<td><code>0xF0</code> S3000 program, <code>0xF3</code> S3000 sample, besides the S1000 types</td>
+<td><span class="t t-reported">reported</span> (<a href="https://lsnl.jp/~ohsaki/software/akaitools/S3000-format.html">akaitools</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="L4" href="#L4">L4</a></td>
+<td>Allocation</td>
+<td>the value <code>0x0080</code> reserved, on the S3000 only</td>
+<td><span class="t t-reported">reported</span> (<a href="https://lsnl.jp/~ohsaki/software/akaitools/S3000-format.html">akaitools</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="L5" href="#L5">L5</a></td>
+<td>Tags</td>
+<td>the CD3000 adds tags (user subfolders), on hard disks only</td>
+<td><span class="t t-reported">reported</span> (<a href="https://www.muzines.co.uk/articles/akai-cd3000/10709">Sound On Sound</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="sample">Sample</h3>
+<p>A header of <code>0x00</code>–<code>0xBD</code>, then the data from <code>0xBE</code> (<span class="t t-reported">reported</span>: <a href="https://lsnl.jp/~ohsaki/software/akaitools/S3000-format.html">akaitools</a>).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Offset</th>
+<th>Field</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="S1" href="#S1">S1</a></td>
+<td><code>0x00</code></td>
+<td>header ID: 1 = S1000, 3 = S3000</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S2" href="#S2">S2</a></td>
+<td><code>0x01</code></td>
+<td>bandwidth: 0 = 10 kHz, 1 = 20 kHz</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S3" href="#S3">S3</a></td>
+<td><code>0x02</code></td>
+<td>original pitch, 24–127 (C0 to G8)</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S4" href="#S4">S4</a></td>
+<td><code>0x03</code>–<code>0x0E</code></td>
+<td>name</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S5" href="#S5">S5</a></td>
+<td><code>0x13</code></td>
+<td>playback: 0 loop in release, 1 loop until release, 2 no loop, 3 play to end</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S6" href="#S6">S6</a></td>
+<td><code>0x1A</code>–<code>0x1D</code></td>
+<td>length, in sample frames</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S7" href="#S7">S7</a></td>
+<td><code>0x1E</code>–<code>0x25</code></td>
+<td>play start and end</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S8" href="#S8">S8</a></td>
+<td><code>0x26</code>–<code>0x87</code></td>
+<td>eight loops, each start, length and times</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S9" href="#S9">S9</a></td>
+<td><code>0x88</code>–<code>0x89</code></td>
+<td>stereo partner (internal)</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S10" href="#S10">S10</a></td>
+<td><code>0x8A</code>–<code>0x8B</code></td>
+<td>sample rate in Hz</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S11" href="#S11">S11</a></td>
+<td><code>0x8C</code></td>
+<td>hold loop tune offset</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="S12" href="#S12">S12</a></td>
+<td>data</td>
+<td>16-bit linear; <a href="https://lsnl.jp/~ohsaki/software/akaitools/S3000-format.html">akaitools</a> calls it unsigned</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="program">Program</h3>
+<p>A common part of <code>0xC0</code> bytes, then one <code>0xC0</code> slot per keygroup (<span class="t t-reported">reported</span>: <a href="https://lsnl.jp/~ohsaki/software/akaitools/S3000-format.html">akaitools</a>).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Offset</th>
+<th>Field</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="P1" href="#P1">P1</a></td>
+<td><code>0x00</code></td>
+<td>header ID, 1</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P2" href="#P2">P2</a></td>
+<td><code>0x03</code>–<code>0x0E</code></td>
+<td>name</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P3" href="#P3">P3</a></td>
+<td><code>0x0F</code>–<code>0x10</code></td>
+<td>MIDI program number and channel (<code>0xFF</code> = omni)</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P4" href="#P4">P4</a></td>
+<td><code>0x11</code></td>
+<td>polyphony, 1–32 (1–16 on the S1000)</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P5" href="#P5">P5</a></td>
+<td><code>0x13</code>–<code>0x14</code></td>
+<td>play range, low and high key</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P6" href="#P6">P6</a></td>
+<td><code>0x2A</code></td>
+<td>number of keygroups, 1–99</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P7" href="#P7">P7</a></td>
+<td><code>0x41</code>–<code>0x42</code></td>
+<td>tune offset</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G1" href="#G1">G1</a></td>
+<td>keygroup <code>0x00</code></td>
+<td>block ID, 2</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G2" href="#G2">G2</a></td>
+<td>keygroup <code>0x03</code>–<code>0x04</code></td>
+<td>key range</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G3" href="#G3">G3</a></td>
+<td>keygroup <code>0x07</code></td>
+<td>filter frequency</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G4" href="#G4">G4</a></td>
+<td>keygroup <code>0x0C</code>–<code>0x0F</code></td>
+<td>amplitude envelope: attack, decay, sustain, release</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G5" href="#G5">G5</a></td>
+<td>keygroup <code>0x22</code>–<code>0x2D</code></td>
+<td>sample name of the first zone</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G6" href="#G6">G6</a></td>
+<td>keygroup <code>0x2E</code>–<code>0x2F</code></td>
+<td>velocity range</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Many fields are left as unknown by the source. Over SysEx the S3000-family headers are 192 bytes (<span class="t t-reported">reported</span>: <a href="https://github.com/michaelsanois/mesa2-research">michaelsanois/mesa2-research</a>, for the S2000).</p>
+<h3 id="setups-cd3000">Setups (CD3000)</h3>
+<p>A Setup file keeps a list of marked CD-ROM files and the edits made to them, on floppy, and works only with named CD-ROMs (<span class="t t-reported">reported</span>: <a href="https://www.muzines.co.uk/articles/akai-cd3000/10709">Sound On Sound</a>). Not decoded.</p>
+<h3 id="converters">Converters</h3>
+<p><a href="https://github.com/git-moss/ConvertWithMoss">git-moss/ConvertWithMoss</a> reads and writes S1000 and S3000 volumes, programs and samples in disk and CD-ROM images (<code>.iso</code>, <code>.img</code>), and MESA <code>.S3P</code> programs (<span class="t t-reported">reported</span>: <a href="https://github.com/git-moss/ConvertWithMoss/blob/main/documentation/README-FORMATS.md#akai-s1000s3000-series-disk-image">ConvertWithMoss formats</a>).</p><div data-pagefind-ignore><h2 id="pages">S3000 family (S2800, S3000, S3200, CD3000) pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/s3000/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/s3000/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/s3000/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/s3000/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/s3000/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><b>File formats</b></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/s3000/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/s3000/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/s3000/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>28 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 28 Dec 2026 from 9de2c83</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+let shown=0,tagged=0,other=0;document.querySelectorAll('main table').forEach(tb=>{const rs=tb.querySelectorAll('tbody tr');
+if(!tb.querySelector('tbody .t')){other+=rs.length;return;}rs.forEach(r=>{const ok=!t||!!r.querySelector('.t-'+t);
+r.classList.toggle('hide',!ok);tagged++;shown+=ok;});});const n=document.getElementById('fcount');
+n.textContent=t?`showing ${shown} of ${tagged} tagged rows`+(other?` (${other} rows in tables without tags are left as they are)`:''):'';
+if(t){const first=[...document.querySelectorAll('main tbody tr')].find(r=>!r.classList.contains('hide')&&r.querySelector('.t-'+t));
+if(first)first.scrollIntoView({block:'center'});}});}
+document.querySelectorAll('main h2[id],main h3[id],main h4[id]').forEach(h=>{const a=document.createElement('a');
+a.className='hl';a.href='#'+h.id;a.textContent='¶';a.title='Copy a link to this section';h.appendChild(a);});
+document.addEventListener('click',e=>{const a=e.target.closest('a.hl,a.rid,#cite');if(!a)return;e.preventDefault();
+const txt=a.id==='cite'?a.dataset.cite:location.origin+location.pathname+a.getAttribute('href');
+if(a.id!=='cite')history.replaceState(null,'',a.getAttribute('href'));navigator.clipboard.writeText(txt).then(()=>{
+const t=document.createElement('div');t.className='copied';t.textContent=a.id==='cite'?'Citation copied':'Link copied';
+document.body.appendChild(t);setTimeout(()=>t.remove(),1500);});});
+const toc=document.getElementById('toc');if(toc&&matchMedia('(max-width:1149px)').matches)toc.open=false;
+const fl=document.querySelectorAll('.filters select');if(fl.length){const run=()=>{const want={};fl.forEach(x=>want[x.name]=x.value);let n=0;
+document.querySelectorAll('#devtable tbody tr').forEach(r=>{const ok=Object.entries(want).every(([k,v])=>!v||(' '+r.dataset[k]+' ').includes(' '+v+' '));
+r.classList.toggle('hide',!ok);n+=ok;});document.getElementById('devcount').textContent=n;};fl.forEach(x=>x.addEventListener('change',run));}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

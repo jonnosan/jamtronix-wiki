@@ -1,0 +1,50 @@
+# Ensoniq ASR-10 and EPS-16 Plus: sources
+
+## Documents
+
+| ID | Title | Version, date | Where from | Used for |
+|---|---|---|---|---|
+| D1 | Ensoniq ASR service manual (ASR-10, ASR-10R, ASR-88), P/N 9312001801 B | November 1995 | [deepsonic.ch](https://www.deepsonic.ch/deep/docs_manuals/ensoniq_asr_service_manual.pdf) | chips, SIMMs, test procedure, error codes, ROM and OS versions and dates |
+| D2 | Ensoniq External Command Specifications (EPS, June 1989; EPS-16 Plus v1.30; ASR-10) | 1989–1990s | listed in the [R-Massive Ensoniq archive](https://zine.r-massive.com/ensoniq-asr-eps-archive/); read here only through the projects below | the SysEx protocol |
+
+Facts are paraphrased from these documents, not quoted.
+
+## Firmware builds read
+
+| ID | Build | Size | SHA-256 | Where from |
+|---|---|---|---|---|
+| R1 | none | — | — | no image was read |
+
+## Tools
+
+| ID | Tool | Used for |
+|---|---|---|
+| T1 | pdftotext | reading the service manual |
+
+## Prior art
+
+| ID | Project | What it covers |
+|---|---|---|
+| A1 | [Ensoniq EPS/ASR knowledge base (Rubber Chicken Software)](https://ensoniqsamplers.com/epsasr/026.html) | OS versions and what each changed, hidden diagnostic pages ([article 21](https://ensoniqsamplers.com/epsasr/021.html)), remaining OS faults ([article 20](https://ensoniqsamplers.com/epsasr/020.html)), PC file formats ([article 12](https://ensoniqsamplers.com/epsasr/012.html)), transport over MIDI ([article 6](https://ensoniqsamplers.com/epsasr/006.html)) |
+| A2 | [Young Monkey: Ensoniq disk formats](https://www.youngmonkey.ca/nose/audio_tech/synth/Ensoniq-DiskFormats.html) | EPS and EPS-16 Plus disk layout, device ID and OS blocks, directory, FAT, file types |
+| A3 | [jforsten/epslin](https://github.com/jforsten/epslin) | EpsLin by Juha Forsten: disk and image tool; ASR geometry and file types |
+| A4 | [handsthatstrike/EpsLinNeo](https://github.com/handsthatstrike/EpsLinNeo) | a maintained fork of EpsLin |
+| A5 | [thoralt/ensoniqfs](https://github.com/thoralt/ensoniqfs) | EnsoniqFS file system plug-in for Total Commander ([SourceForge](https://sourceforge.net/projects/ensoniqfs/)) |
+| A6 | [mikewolak/epstool](https://github.com/mikewolak/epstool) | disk image tool, and a restatement of the EPS SysEx specification ([eps_sysex.md](https://github.com/mikewolak/epstool/blob/main/eps_sysex.md)) |
+| A7 | [kmi9000/asr10utils](https://github.com/kmi9000/asr10utils) | Klaus Michael Indlekofer's disk and file utilities |
+| A8 | [alfnot/asrepstool](https://github.com/alfnot/asrepstool) | samples to EFE, HFE images |
+| A9 | [EnDiskEx](https://sourceforge.net/projects/endiskex/) | bulk extractor for EPS, EPS-16 Plus and ASR images |
+| A10 | [Giebler Enterprises](https://www.giebler.com/) | EDE and EDM DOS utilities, sequence converters |
+| A11 | [Chicken Systems Translator](https://www.chickensys.com/translator/) | sample format converter |
+| A12 | [Awave Studio](https://www.fmjsoft.com/awavestudio.html) | reads EPS-16 Plus and ASR-10 media |
+| A13 | [R-Massive Ensoniq ASR/EPS archive](https://zine.r-massive.com/ensoniq-asr-eps-archive/) | conversion tools, list of documents |
+| A14 | [summitt/EnsoniqEPS16Plus](https://github.com/summitt/EnsoniqEPS16Plus) | browser sample transfer to the EPS-16 Plus over SysEx; header and status codes |
+| A15 | [alextalan/EPS16plusSmasher](https://github.com/alextalan/EPS16plusSmasher) | macOS sample transfer to the EPS-16 Plus, built on the above |
+| A16 | [martincurkovic/AKAISDS](https://github.com/martincurkovic/AKAISDS) | sample transfer tool whose notes compare the EPS, EPS-16 Plus and ASR-10 specifications |
+| A17 | [MAME esqasr.cpp](https://github.com/mamedev/mame/blob/master/src/mame/ensoniq/esqasr.cpp) | ASR-10 skeleton driver by R. Belmont: chips, boot ROM 1.5B, memory map |
+| A18 | [MAME esq5505.cpp](https://github.com/mamedev/mame/blob/master/src/mame/ensoniq/esq5505.cpp) | EPS and EPS-16 Plus driver |
+| A19 | [dudumil/Ensoniq-ASR-10-Emulator](https://github.com/dudumil/Ensoniq-ASR-10-Emulator) | emulator running the original ROM and OS, with notes on the chips |
+| A20 | [peroberg/OpenASR](https://github.com/peroberg/OpenASR) | MAME-based ASR-10 emulation and hardware research |
+| A21 | [Wikipedia: Ensoniq ASR-10](https://en.wikipedia.org/wiki/Ensoniq_ASR-10) | specifications, options |
+| A22 | [Wikipedia: Ensoniq EPS-16 Plus](https://en.wikipedia.org/wiki/Ensoniq_EPS-16_Plus) | specifications |
+| A23 | [Vintage Synth Explorer: ASR-10](https://www.vintagesynth.com/ensoniq/asr-10) | specifications, dates |

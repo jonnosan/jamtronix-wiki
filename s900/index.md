@@ -1,0 +1,42 @@
+# Akai S900
+
+| ID | Item | Value |
+|---|---|---|
+| I1 | Maker | Akai (Akai Professional) |
+| I2 | Model(s) covered | S900 MIDI Digital Sampler, 3U rack. Its successor the [S950](https://wiki.jamtronix.com/s950/index.md) shares the sample dump, disk format and SysEx header, and is described in its own folder |
+| I3 | Firmware studied | none read. ROM versions 1.2a and 1.2c and disk OS 2.0 to 4.0 are known from others' work (below); no addresses in this folder are ours, they are [MAME's](https://github.com/mamedev/mame/blob/master/src/mame/akai/s900.cpp) |
+| I4 | Units examined | none |
+| I5 | Findings as of | 28 Dec 2026 |
+| I6 | Study level | documents only |
+| I7 | Released | 1986 (reported: [MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/s900.cpp), [Wikipedia](https://en.wikipedia.org/wiki/Akai_S900)) |
+| I8 | Latest official firmware | ROM 1.2c, the last known EPROM set (reported: [R-Massive's S900 archive](https://zine.r-massive.com/akai-s900-archive/)); disk OS 4.0, the last known boot disk (reported: [Wikipedia](https://en.wikipedia.org/wiki/Akai_S900)) |
+
+## Status
+
+| ID | Part | Status | File |
+|---|---|---|---|
+| S1 | Documented MIDI | complete: Akai's SysEx document for disk version 2.0 (Akai exclusive and the pre-standard sample dump), the chart, and the addendum on sending a sample from the panel | [midi-documented.md](https://wiki.jamtronix.com/s900/midi-documented/index.md) |
+| S2 | Undocumented MIDI | three service messages (peek, poke, call) reported by [SuperOS303](https://superos303.com/doc/s900); nothing tried | [midi-undocumented.md](https://wiki.jamtronix.com/s900/midi-undocumented/index.md) |
+| S3 | Hardware and memory map | chips, I/O ports and the memory map, from [MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/s900.cpp) | [hardware.md](https://wiki.jamtronix.com/s900/hardware/index.md) |
+| S4 | Boot and firmware update | ROM versions and disk-booted OS versions, from others' reports | [boot-and-firmware.md](https://wiki.jamtronix.com/s900/boot-and-firmware/index.md) |
+| S5 | File and filesystem formats | floppy and hard disk filesystem, sample, program, drum and overall-settings files, from [akaiutil](https://sourceforge.net/projects/akaiutil/) | [file-formats.md](https://wiki.jamtronix.com/s900/file-formats/index.md) |
+| S6 | Menu map | the eight functions and their pages, from the manual; no script can navigate it | [menu-map.md](https://wiki.jamtronix.com/s900/menu-map/index.md) |
+
+## Main findings
+
+| ID | Finding | Tag |
+|---|---|---|
+| F1 | **Akai's own SysEx document is public**: header `F0 47 cc ff 40`, eleven functions that read and write programs, sample parameters, drum and overall settings, and a name catalogue. The S900 never sends unless asked | documented |
+| F2 | **Its sample dump is the Prophet 2000's, not the MIDI Sample Dump Standard**: no channel byte, so every sampler on the line answers; two Akai messages switch that reception on or off per unit. It talks directly to the S700, X7000 and S950 | documented |
+| F3 | **A sample can be sent from the panel** with a key chord in EDIT SAMPLE (0 + ON + OFF, then PAGE down), told only in an addendum | documented |
+| F4 | **The OS also answers peek, poke and call** messages (`F0 47 cc 0E/0C/0D 40 00 00 …`) that read and write memory and jump to an address; a fault drops into a service engineer's memory monitor | reported ([SuperOS303](https://superos303.com/doc/s900)) |
+| F5 | The 1.2 EPROMs boot a newer OS from floppy at power-on; Akai's last boot disk is 4.0, and two third-party systems boot the same way: [SuperOS-900](https://superos303.com/doc/s900) and [S900FX](https://s900fx.com) | reported ([Wikipedia](https://en.wikipedia.org/wiki/Akai_S900), [R-Massive](https://zine.r-massive.com/akai-s900-archive/)) |
+| F6 | **The CPU is an NEC V30** at 8 MHz; the boot ROM sits over the top half of RAM at reset and is switched out, so a loaded OS runs from RAM | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/s900.cpp)); the consequence inferred |
+| F7 | Velocity crossfade is done in hardware: soft and loud samples are read from two RAM banks at once and mixed by three lookup ROMs | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/s900.cpp)) |
+| F8 | The RS-232 port takes every Akai exclusive message too, at up to 100,000 baud | documented |
+
+Across models: [Akai samplers compared](https://wiki.jamtronix.com/topics/compare-akai-s-series/index.md); [sampler disk formats and their tools](https://wiki.jamtronix.com/topics/topic-sampler-disk-formats/index.md).
+
+## Sources
+
+[sources.md](https://wiki.jamtronix.com/s900/sources/index.md). Provenance tags are explained in the [top-level README](https://wiki.jamtronix.com/about/index.md#provenance).

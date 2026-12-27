@@ -1,0 +1,502 @@
+{
+ "device": "z4",
+ "home": [
+  "startup"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "SAMPLE, PROGRAM, MULTI, FX, RECORD, LOAD, SAVE, UTILITIES",
+   "What it does": "choose a mode; each key has a light",
+   "Remote": "SysEx `2C 01 <key>` then `2C 02 <key>`; the key codes were not found",
+   "Tag": "documented; reported ([watzo/aksy](https://github.com/watzo/aksy))"
+  },
+  {
+   "ID": "C2",
+   "Control": "F1–F6",
+   "What it does": "soft keys under the screen: pages and actions",
+   "Remote": "SysEx `2C 01`, `2C 02`, codes 1–6",
+   "Tag": "documented; reported ([watzo/aksy](https://github.com/watzo/aksy))"
+  },
+  {
+   "ID": "C3",
+   "Control": "CURSOR keys, JOG dial",
+   "What it does": "select a parameter, change it",
+   "Remote": "`2C 03` turns the dial",
+   "Tag": "documented; reported ([watzo/aksy](https://github.com/watzo/aksy))"
+  },
+  {
+   "ID": "C4",
+   "Control": "WINDOW",
+   "What it does": "open the window of the selected parameter",
+   "Remote": "as C1",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C5",
+   "Control": "SHIFT",
+   "What it does": "second functions",
+   "Remote": "as C1",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C6",
+   "Control": "PLAY",
+   "What it does": "play the current sample or program",
+   "Remote": "as C1",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C7",
+   "Control": "CLIPBOARD",
+   "What it does": "store and recall a sample, program or multi",
+   "Remote": "as C1",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C8",
+   "Control": "Q-LINK SETUP, Q-Link knobs (8 on the Z8, 4 on the Z4)",
+   "What it does": "assign and move the real-time controls",
+   "Remote": "`2C 04 <knob> <value>`",
+   "Tag": "documented; reported ([watzo/aksy](https://github.com/watzo/aksy))"
+  },
+  {
+   "ID": "C9",
+   "Control": "REC GAIN, MAIN VOLUME",
+   "What it does": "levels",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C10",
+   "Control": "Removable panel release (Z8)",
+   "What it does": "detach the panel",
+   "Remote": "none",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "startup": {
+   "ID": "S1",
+   "State": "`startup`",
+   "You see": "the Startup page, for a few seconds after power-on",
+   "Path": "(home)",
+   "Set here": "—",
+   "Tag": "documented"
+  },
+  "program.main": {
+   "ID": "S2",
+   "State": "`program.main`",
+   "You see": "PROGRAM lit, MAIN page",
+   "Path": "PROGRAM",
+   "Set here": "program, MIDI channel, level, polyphony",
+   "Tag": "documented"
+  },
+  "program.kgrp": {
+   "ID": "S3",
+   "State": "`program.kgrp`",
+   "You see": "KGRP page",
+   "Path": "PROGRAM, F2",
+   "Set here": "keygroups and their zones (ZONE, ZnTUNE, ZnMOD pages under it)",
+   "Tag": "documented"
+  },
+  "program.assign": {
+   "ID": "S4",
+   "State": "`program.assign`",
+   "You see": "ASSIGN page",
+   "Path": "unknown",
+   "Set here": "modulation sources and destinations",
+   "Tag": "documented"
+  },
+  "program.midi": {
+   "ID": "S5",
+   "State": "`program.midi`",
+   "You see": "MIDI page",
+   "Path": "unknown",
+   "Set here": "program MIDI options, pitch bend",
+   "Tag": "documented"
+  },
+  "program.lfo": {
+   "ID": "S6",
+   "State": "`program.lfo`",
+   "You see": "LFO page",
+   "Path": "unknown",
+   "Set here": "the two LFOs",
+   "Tag": "documented"
+  },
+  "program.filter": {
+   "ID": "S7",
+   "State": "`program.filter`",
+   "You see": "FILTER page",
+   "Path": "unknown",
+   "Set here": "the filter",
+   "Tag": "documented"
+  },
+  "program.envelp": {
+   "ID": "S8",
+   "State": "`program.envelp`",
+   "You see": "ENVELP page",
+   "Path": "unknown",
+   "Set here": "the three envelopes",
+   "Tag": "documented"
+  },
+  "multi.select": {
+   "ID": "S9",
+   "State": "`multi.select`",
+   "You see": "MULTI lit, SELECT page",
+   "Path": "MULTI",
+   "Set here": "which multi",
+   "Tag": "documented"
+  },
+  "multi.main": {
+   "ID": "S10",
+   "State": "`multi.main`",
+   "You see": "MAIN page: the parts",
+   "Path": "unknown",
+   "Set here": "parts, programs, channels",
+   "Tag": "documented"
+  },
+  "multi.tune": {
+   "ID": "S11",
+   "State": "`multi.tune`",
+   "You see": "TUNE page",
+   "Path": "unknown",
+   "Set here": "part tuning",
+   "Tag": "documented"
+  },
+  "multi.fx": {
+   "ID": "S12",
+   "State": "`multi.fx`",
+   "You see": "FX page",
+   "Path": "unknown",
+   "Set here": "part effects sends",
+   "Tag": "documented"
+  },
+  "multi.change": {
+   "ID": "S13",
+   "State": "`multi.change`",
+   "You see": "CHANGE page",
+   "Path": "unknown",
+   "Set here": "program changes for multis",
+   "Tag": "documented"
+  },
+  "multi.midi": {
+   "ID": "S14",
+   "State": "`multi.midi`",
+   "You see": "MIDI page",
+   "Path": "unknown",
+   "Set here": "MIDI filters per part",
+   "Tag": "documented"
+  },
+  "fx.patch": {
+   "ID": "S15",
+   "State": "`fx.patch`",
+   "You see": "FX lit, PATCH page",
+   "Path": "FX",
+   "Set here": "effect inputs, outputs, types",
+   "Tag": "documented"
+  },
+  "fx.mix": {
+   "ID": "S16",
+   "State": "`fx.mix`",
+   "You see": "MIX page",
+   "Path": "unknown",
+   "Set here": "effect levels",
+   "Tag": "documented"
+  },
+  "sample": {
+   "ID": "S17",
+   "State": "`sample`",
+   "You see": "SAMPLE lit: a Sample Edit page (TRIM, LOOP and REGION pages are reached by soft keys)",
+   "Path": "SAMPLE",
+   "Set here": "trim, loop, region, edit functions",
+   "Tag": "documented"
+  },
+  "record": {
+   "ID": "S18",
+   "State": "`record`",
+   "You see": "RECORD lit: source, mode, meters",
+   "Path": "RECORD",
+   "Set here": "sampling",
+   "Tag": "documented"
+  },
+  "load": {
+   "ID": "S19",
+   "State": "`load`",
+   "You see": "LOAD lit: disk, folder, file",
+   "Path": "LOAD",
+   "Set here": "what to load; UTILITY for delete and format",
+   "Tag": "documented"
+  },
+  "save": {
+   "ID": "S20",
+   "State": "`save`",
+   "You see": "SAVE lit",
+   "Path": "SAVE",
+   "Set here": "what to save; UTILITY for delete and format",
+   "Tag": "documented"
+  },
+  "utilities.global": {
+   "ID": "S21",
+   "State": "`utilities.global`",
+   "You see": "UTILITIES lit, GLOBAL page",
+   "Path": "UTILITIES",
+   "Set here": "master level, tuning, SCSI ID, MIDI OUT/THRU, contrast, date, system clock, digital sync, INIT",
+   "Tag": "documented"
+  },
+  "utilities.midi": {
+   "ID": "S22",
+   "State": "`utilities.midi`",
+   "You see": "MIDI page: activity per port and channel",
+   "Path": "unknown",
+   "Set here": "—",
+   "Tag": "documented"
+  },
+  "utilities.memory": {
+   "ID": "S23",
+   "State": "`utilities.memory`",
+   "You see": "MEMORY page: memory fitted, free wave and CPU memory, item counts",
+   "Path": "unknown",
+   "Set here": "CLEAR, TEST, COMPACT",
+   "Tag": "documented"
+  },
+  "qlink": {
+   "ID": "S24",
+   "State": "`qlink`",
+   "You see": "Q-LINK SETUP page",
+   "Path": "Q-LINK SETUP",
+   "Set here": "Q-Link assignments",
+   "Tag": "documented"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power",
+   "to": "startup",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "any"
+   ],
+   "do": "PROGRAM",
+   "to": "program.main",
+   "when": "",
+   "remote": "`2C 01`, `2C 02` with its code",
+   "tag": "documented"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "program.*"
+   ],
+   "do": "F2",
+   "to": "program.kgrp",
+   "when": "",
+   "remote": "`2C 01 02`, `2C 02 02` (inferred)",
+   "tag": "documented"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "any"
+   ],
+   "do": "MULTI",
+   "to": "multi.select",
+   "when": "",
+   "remote": "`2C 01`, `2C 02` with its code",
+   "tag": "documented"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "any"
+   ],
+   "do": "FX",
+   "to": "fx.patch",
+   "when": "",
+   "remote": "`2C 01`, `2C 02` with its code",
+   "tag": "documented"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "any"
+   ],
+   "do": "SAMPLE",
+   "to": "sample",
+   "when": "",
+   "remote": "`2C 01`, `2C 02` with its code",
+   "tag": "documented"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "any"
+   ],
+   "do": "RECORD",
+   "to": "record",
+   "when": "",
+   "remote": "`2C 01`, `2C 02` with its code",
+   "tag": "documented"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "any"
+   ],
+   "do": "LOAD",
+   "to": "load",
+   "when": "",
+   "remote": "`2C 01`, `2C 02` with its code",
+   "tag": "documented"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "any"
+   ],
+   "do": "SAVE",
+   "to": "save",
+   "when": "",
+   "remote": "`2C 01`, `2C 02` with its code",
+   "tag": "documented"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "any"
+   ],
+   "do": "UTILITIES",
+   "to": "utilities.global",
+   "when": "",
+   "remote": "`2C 01`, `2C 02` with its code",
+   "tag": "documented"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "any"
+   ],
+   "do": "Q-LINK SETUP",
+   "to": "qlink",
+   "when": "",
+   "remote": "`2C 01`, `2C 02` with its code",
+   "tag": "documented"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "utilities.memory"
+   ],
+   "do": "EXIT",
+   "to": "utilities.global",
+   "when": "",
+   "remote": "soft key",
+   "tag": "documented"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "utilities.global"
+   ],
+   "do": "INIT, DO IT",
+   "to": "same",
+   "when": "every parameter back to factory values",
+   "remote": "soft keys",
+   "tag": "documented"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "utilities.memory"
+   ],
+   "do": "CLEAR, CLEAR MEMORY, DO IT, YES",
+   "to": "same",
+   "when": "erases everything in memory",
+   "remote": "soft keys",
+   "tag": "documented"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "load",
+    "save"
+   ],
+   "do": "UTILITY, DISK FORMAT, DO IT, DO IT",
+   "to": "same",
+   "when": "formats the disk",
+   "remote": "soft keys",
+   "tag": "documented"
+  },
+  {
+   "id": "M16",
+   "from": [
+    "load",
+    "save"
+   ],
+   "do": "UTILITY, DELETE, DO IT",
+   "to": "same",
+   "when": "deletes the file or folder",
+   "remote": "soft keys",
+   "tag": "documented"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "H1",
+   "Where": "M13",
+   "What happens": "every parameter back to its factory value",
+   "Tag": "documented"
+  },
+  {
+   "ID": "H2",
+   "Where": "M14",
+   "What happens": "everything in memory is erased",
+   "Tag": "documented"
+  },
+  {
+   "ID": "H3",
+   "Where": "M15",
+   "What happens": "the disk is erased",
+   "Tag": "documented"
+  },
+  {
+   "ID": "H4",
+   "Where": "M16",
+   "What happens": "a folder is deleted with everything in it",
+   "Tag": "documented"
+  },
+  {
+   "ID": "H5",
+   "Where": "SysEx 06 10 01",
+   "What happens": "locks the front panel",
+   "Tag": "reported ([watzo/aksy](https://github.com/watzo/aksy))"
+  }
+ ],
+ "traps": [
+  {
+   "ID": "R1",
+   "Trap": "the panel locked by SysEx 06 10 01",
+   "Why": "the front panel stops responding",
+   "Can a script get in": "yes",
+   "Way out": "send `06 10 00`; whether a power cycle clears it is not known",
+   "Tag": "reported ([watzo/aksy](https://github.com/watzo/aksy))"
+  },
+  {
+   "ID": "R2",
+   "Trap": "a held key",
+   "Why": "a press needs its release",
+   "Can a script get in": "yes, if the release is lost",
+   "Way out": "send the release",
+   "Tag": "reported ([watzo/aksy](https://github.com/watzo/aksy))"
+  }
+ ]
+}

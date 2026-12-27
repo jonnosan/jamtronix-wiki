@@ -1,0 +1,40 @@
+# Yamaha TX16W
+
+| ID | Item | Value |
+|---|---|---|
+| I1 | Maker | Yamaha. The replacement OS Typhoon is by NuEdge Development, Sweden |
+| I2 | Model(s) covered | TX16W (rack sampler); Yamaha's OS and the third-party Typhoon OS, both loaded from floppy |
+| I3 | Firmware studied | none read; facts from documents and other people's published findings only |
+| I4 | Units examined | none |
+| I5 | Findings as of | 28 Dec 2026 |
+| I6 | Study level | documents only |
+| I7 | Released | 1988 (reported: [Wikipedia](https://en.wikipedia.org/wiki/Yamaha_TX16W), [Sound On Sound](https://www.soundonsound.com/reviews/typhoon-os-yamaha-tx16w)); its MIDI chart is dated 24 Oct 1987 (documented) |
+| I8 | Latest official firmware | Yamaha OS 2.06, offered by Yamaha with 1.1 and 2.04 (documented: [Yamaha's TX16W page, archived](https://web.archive.org/web/20070630034936/http://www.yamahasynth.com/products/tx16w/)); third-party: Typhoon 2000, the last Typhoon, free since 1 Jan 2000 (reported: [NuEdge](http://www.nuedge.net/typhoon2000/WhatIsTyphoon.htm)) |
+
+## Status
+
+| ID | Part | Status | File |
+|---|---|---|---|
+| S1 | Documented MIDI | partial: the chart and the manual's notes; Yamaha never published the SysEx layout to owners | [midi-documented.md](https://wiki.jamtronix.com/tx16w/midi-documented/index.md) |
+| S2 | Undocumented MIDI | none found; the panel-switch SysEx the manual mentions is open | [midi-undocumented.md](https://wiki.jamtronix.com/tx16w/midi-undocumented/index.md) |
+| S3 | Hardware and memory map | complete at block level, from a reverse-engineered description by [Oskar Enoksson and Magnus Lidström](https://web.archive.org/web/2025/http://www.dompselaar.org/Yamaha/TX16W/MP/tx/tx16w.tec) | [hardware.md](https://wiki.jamtronix.com/tx16w/hardware/index.md) |
+| S4 | Boot and firmware update | boot ROM, the system file and its format; both OS lines | [boot-and-firmware.md](https://wiki.jamtronix.com/tx16w/boot-and-firmware/index.md) |
+| S5 | File and filesystem formats | disk, wave file and file names, reported by others | [file-formats.md](https://wiki.jamtronix.com/tx16w/file-formats/index.md) |
+| S6 | Menu map | the eight modes and their jobs, from the manual; no script can navigate it | [menu-map.md](https://wiki.jamtronix.com/tx16w/menu-map/index.md) |
+
+## Main findings
+
+| ID | Finding | Tag |
+|---|---|---|
+| F1 | **The whole OS is a file on floppy**, `T8WSYS.SYS`; a 16 KB boot ROM only loads it. So the OS can be replaced by writing a disk, which is how Typhoon works | reported ([Enoksson and Lidström](https://web.archive.org/web/2025/http://www.dompselaar.org/Yamaha/TX16W/MP/tx/tx16w.tec)); documented (the OS loads from disk) |
+| F2 | **Typhoon**, a complete replacement OS by NuEdge Development (Magnus Lidström and others): 1.0 in December 1993, Typhoon 2000 as freeware from 1 January 2000, the last version. It frees about 500 KB of wave memory and changes voice allocation, modulation, editing and file handling | reported ([NuEdge](http://www.nuedge.net/typhoon2000/WhatIsTyphoon2000.htm), [Typhoon FAQ](http://www.pierregander.com/typhoon/), [Sound On Sound](https://www.soundonsound.com/reviews/typhoon-os-yamaha-tx16w)) |
+| F3 | **Cyclone** ([Sonic Charge downloads](https://soniccharge.com/download)), by Sonic Charge (Magnus Lidström again), emulates the whole machine (68000, Yamaha voice and filter chips, converters, floppy) and runs Typhoon 2000; it cannot run Yamaha's OS | reported ([Cyclone FAQ](https://soniccharge.com/forum/topic/431-cyclone-faq?page=all)) |
+| F4 | The disk is MSX-DOS FAT12 on 720 KB, with two sectors on track 0 side 1 numbered 0; Yamaha's OS refuses a disk without them | reported ([Enoksson and Lidström](https://web.archive.org/web/2025/http://www.dompselaar.org/Yamaha/TX16W/MP/tx/tx16w.tec)) |
+| F5 | The manual says the unit sends and receives SysEx for **front-panel switches**, parameters and bulk data, but leaves the format to Yamaha on request; no copy of that layout was found | documented |
+| F6 | Typhoon has no SysEx at all besides the Sample Dump Standard | reported ([Typhoon FAQ](http://www.pierregander.com/typhoon/typhoon1.html)) |
+
+Across models: [sampler disk formats and their tools](https://wiki.jamtronix.com/topics/topic-sampler-disk-formats/index.md).
+
+## Sources
+
+[sources.md](https://wiki.jamtronix.com/tx16w/sources/index.md). Provenance tags are explained in the [top-level README](https://wiki.jamtronix.com/about/index.md#provenance).

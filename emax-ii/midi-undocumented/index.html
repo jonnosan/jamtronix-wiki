@@ -1,0 +1,235 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-mu Systems Emax II (and Turbo): Undocumented MIDI · jamtronix wiki</title><meta name="description" content="E-mu Systems Emax II (and Turbo): what the firmware accepts or sends beyond the documents">
+<link rel="canonical" href="https://wiki.jamtronix.com/emax-ii/midi-undocumented/"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2215%22%20fill%3D%22%23222%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2212%22%20fill%3D%22none%22%20stroke%3D%22%23ddd%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2223.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2220.9%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2216.0%22%20cy%3D%229.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2211.1%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%229.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3C/svg%3E"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+footer{overflow-wrap:anywhere}header b a{text-decoration:none}nav a{margin-right:.8em;display:inline-block}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:has(:target){background:#ff03}[id]{scroll-margin-top:4.5rem}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{white-space:nowrap;text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em;padding:.1rem .4rem;border:1px solid var(--line);border-radius:.3rem;background:var(--bg);color:var(--fg);cursor:pointer}#filter button.on{outline:2px solid var(--fg)}#filter{position:sticky;top:0;background:var(--bg);padding:.3rem 0;z-index:1}
+.hide{display:none}.tw{overflow-x:auto}
+.tabs{display:flex;flex-wrap:wrap;gap:.2rem;margin:.5rem 0;border-bottom:1px solid var(--line)}
+.tabs a{padding:.2rem .55rem;text-decoration:none;border:1px solid transparent;border-bottom:none;border-radius:.3rem .3rem 0 0}
+.tabs a.on{border-color:var(--line);background:var(--hi);font-weight:600}.tabs a:hover{background:var(--hi)}
+.box{border:1px solid var(--line);border-radius:.4rem;padding:.4rem .8rem;margin:.6rem 0;background:var(--hi)}
+.hl{opacity:0;text-decoration:none;margin-left:.3em;font-weight:normal}h2:hover .hl,h3:hover .hl,h4:hover .hl{opacity:.6}
+.grid{display:block}@media(min-width:1150px){body.wide{max-width:90rem}.grid{display:grid;grid-template-columns:minmax(0,1fr) 15rem;gap:2rem}
+#toc{position:sticky;top:.5rem;max-height:96vh;overflow:auto;order:2}}#toc{font-size:.88em}#toc ul{padding-left:1em;margin:.2rem 0}
+#toc summary{cursor:pointer;color:var(--mut)}select{font:inherit;max-width:13em}.filters{margin:.4rem 0}.filters label{margin-right:.8em;display:inline-block}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:block;border:1px solid var(--line);margin:.4rem 0;padding:.2rem .4rem}.stack td{display:block;border:0;padding:.05rem 0}.stack td[data-h]:before{content:attr(data-h) ": ";color:var(--mut)}.stack td:empty{display:none}}
+th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}th[aria-sort=ascending] button:after{content:" ▲"}th[aria-sort=descending] button:after{content:" ▼"}
+.grid>main:only-child{grid-column:1/-1}
+.copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "E-mu Systems Emax II (and Turbo): Undocumented MIDI", "url": "https://wiki.jamtronix.com/emax-ii/midi-undocumented/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-28", "description": "E-mu Systems Emax II (and Turbo): what the firmware accepts or sends beyond the documents"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="E-mu Systems Emax II (and Turbo): Undocumented MIDI"><meta property="og:url" content="https://wiki.jamtronix.com/emax-ii/midi-undocumented/"><meta property="og:description" content="E-mu Systems Emax II (and Turbo): what the firmware accepts or sends beyond the documents"><meta property="og:image" content="https://wiki.jamtronix.com/og/emax-ii.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#summary">Summary</a></li><li><a href="#messages">Messages</a></li><ul><li><a href="#sent-by-the-ctrlr-panel">Sent by the CTRLR panel</a></li><li><a href="#e-mus-command-set-for-the-first-emax">E-mu's command set for the first Emax</a></li></ul><li><a href="#how-it-was-found">How it was found</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">Emax II (and Turbo) pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/e-mu-systems/">E-mu Systems</a> › <a href="/emax-ii/">Emax II (and Turbo)</a> › Undocumented MIDI · last changed 28 Dec 2026 (9de2c83) · <a id="report" data-title="Emax II (and Turbo) Undocumented MIDI" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/emax-ii/midi-undocumented.md">GitHub</a> · <a href="/emax-ii/midi-undocumented/index.md">Markdown</a> · <a id="cite" href="#" data-cite="E-mu Systems Emax II (and Turbo): Undocumented MIDI. jamtronix wiki, https://wiki.jamtronix.com/emax-ii/midi-undocumented/ (last changed 28 Dec 2026, 9de2c83). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/emax-ii/" >Overview</a><a href="/emax-ii/midi-documented/" >Documented MIDI</a><a href="/emax-ii/midi-undocumented/" class="on">Undocumented MIDI</a><a href="/emax-ii/hardware/" >Hardware</a><a href="/emax-ii/boot-and-firmware/" >Boot and firmware</a><a href="/emax-ii/file-formats/" >File formats</a><a href="/emax-ii/menu-map/" >Menu map</a><a href="/emax-ii/sources/" >Sources</a><a href="/emax-ii/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="emax-ii-undocumented-midi">Emax II: undocumented MIDI</h1>
+<p>What is known of the Emax II's SysEx without E-mu's Emax II document: the messages a third-party editor, an owner's <a href="https://synth-diy.org/yg-archives2/raw/emax/files/8_CTRLR-Panel-EmaxII/1_emaxII.panel">CTRLR panel for the Emax II</a>, sends, and
+the first Emax's documented command set, which they match.</p>
+<h2 id="summary">Summary</h2>
+<p>The <a href="https://synth-diy.org/yg-archives2/raw/emax/files/8_CTRLR-Panel-EmaxII/1_emaxII.panel">CTRLR panel for the Emax II</a>,
+shared by an owner in the Emax users' group, edits voice and preset parameters with <code>F0 18 02 …</code> messages. <code>18</code> is
+E-mu's ID and <code>02</code> the product byte E-mu gave the first Emax; the commands and their byte layout are those of E-mu's
+<a href="https://synth-diy.org/yg-archives2/raw/emax/files/32_EmaxMIDI.pdf">Emax MIDI and RS-422 specs</a> (software 3.0,
+16 Dec 1986). So the Emax II very probably answers to the Emax's command set, at least in part (<span class="t t-inferred">inferred</span>). Nothing here
+was tried on a unit.</p>
+<h2 id="messages">Messages</h2>
+<h3 id="sent-by-the-ctrlr-panel">Sent by the CTRLR panel</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Message</th>
+<th>What the panel uses it for</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="X1" href="#X1">X1</a></td>
+<td><code>F0 18 02 1A 00 57 00 pp vv F7</code></td>
+<td>change voice parameter <code>pp</code> to <code>vv</code>, keys 0 to 87 (<code>00</code>–<code>57</code>), primary voice, current preset. Parameters the panel names: two AHDSR envelopes (<code>00</code>–<code>04</code> and <code>27</code>–<code>2B</code>), LFO rate, delay and variation (<code>05</code>–<code>07</code>), vibrato <code>08</code>, tuning <code>09</code>, velocity amounts (<code>0A</code>–<code>10</code>), tremolo <code>0D</code>, filter cutoff, Q, envelope amount and tracking (<code>1F</code>–<code>21</code>, <code>2F</code>), Q <code>2C</code>, pan <code>30</code>–<code>32</code>, delay <code>33</code>, attenuation <code>34</code>, chorus <code>19</code>, <code>35</code></td>
+<td><span class="t t-reported">reported</span> (<a href="https://synth-diy.org/yg-archives2/raw/emax/files/8_CTRLR-Panel-EmaxII/1_emaxII.panel">CTRLR panel</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="X2" href="#X2">X2</a></td>
+<td><code>F0 18 02 1B 7F pp vv F7</code></td>
+<td>change parameter <code>pp</code> of the current preset (<code>7F</code>): realtime control destinations <code>18</code>–<code>1F</code> (wheels, pressure, pedal, MIDI controllers A and B, footswitches), the MIDI controller numbers they answer to <code>28</code>–<code>2D</code>, omni/poly <code>21</code>, pitch-bend range <code>3D</code>, velocity curve <code>40</code>, arpeggiator settings <code>2E</code>–<code>3C</code>, <code>43</code>, <code>44</code>, and twelve parameters at the even numbers <code>00</code>–<code>16</code></td>
+<td><span class="t t-reported">reported</span> (<a href="https://synth-diy.org/yg-archives2/raw/emax/files/8_CTRLR-Panel-EmaxII/1_emaxII.panel">CTRLR panel</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="X3" href="#X3">X3</a></td>
+<td><code>F0 18 02 1E pp F7</code></td>
+<td>choose preset <code>pp</code> (0–99)</td>
+<td><span class="t t-reported">reported</span> (<a href="https://synth-diy.org/yg-archives2/raw/emax/files/8_CTRLR-Panel-EmaxII/1_emaxII.panel">CTRLR panel</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="X4" href="#X4">X4</a></td>
+<td><code>F0 18 02 16 10 36 vv F7</code></td>
+<td>the panel's "clock source" control. In E-mu's Emax document <code>16</code> is <strong>Erase Preset</strong>, with the next byte the preset number (<code>10</code> = 16): on a unit that follows that document this message erases preset 16. Don't send it</td>
+<td><span class="t t-reported">reported</span> (<a href="https://synth-diy.org/yg-archives2/raw/emax/files/8_CTRLR-Panel-EmaxII/1_emaxII.panel">CTRLR panel</a>); <span class="t t-documented">documented</span> for the Emax (<a href="https://synth-diy.org/yg-archives2/raw/emax/files/32_EmaxMIDI.pdf">E-mu, 1986</a>); effect on the Emax II <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X5" href="#X5">X5</a></td>
+<td>arpeggiator tempo edits</td>
+<td>crashed the panel author's Emax II, so the panel leaves them out; its velocity-to-pitch and velocity-to-Q controls did not work</td>
+<td><span class="t t-reported">reported</span> (<a href="https://synth-diy.org/yg-archives2/raw/emax/files/8_CTRLR-Panel-EmaxII/2_Note.txt">panel author's note</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="e-mus-command-set-for-the-first-emax">E-mu's command set for the first Emax</h3>
+<p>From E-mu's <a href="https://synth-diy.org/yg-archives2/raw/emax/files/32_EmaxMIDI.pdf">Emax MIDI and RS-422 specs</a>, restated.
+Every message is <code>F0 18 02 cc … F7</code>. On the Emax II all of it is untried; X1 to X3 above show that <code>1A</code>, <code>1B</code> and <code>1E</code>
+are still understood.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Command</th>
+<th>Function</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="E1" href="#E1">E1</a></td>
+<td><code>00</code>–<code>08</code></td>
+<td>requests: voice parameter, preset parameter, machine status (current preset, tune, Supermode, overflow, clock source, free memory, the 16-character software version), sample info, crossfade, primary and secondary voice maps, one sample fast, ready</td>
+<td><span class="t t-documented">documented</span> for the Emax</td>
+</tr>
+<tr>
+<td><a class="rid" id="E2" href="#E2">E2</a></td>
+<td><code>30</code>–<code>38</code></td>
+<td>the replies to E1</td>
+<td><span class="t t-documented">documented</span> for the Emax</td>
+</tr>
+<tr>
+<td><a class="rid" id="E3" href="#E3">E3</a></td>
+<td><code>10</code></td>
+<td>load a bank from disk</td>
+<td><span class="t t-documented">documented</span> for the Emax</td>
+</tr>
+<tr>
+<td><a class="rid" id="E4" href="#E4">E4</a></td>
+<td><code>11</code>–<code>14</code></td>
+<td>get a voice from another preset, edit an assignment, a voice map, a crossfade</td>
+<td><span class="t t-documented">documented</span> for the Emax</td>
+</tr>
+<tr>
+<td><a class="rid" id="E5" href="#E5">E5</a></td>
+<td><code>15</code>, <code>16</code>, <code>17</code></td>
+<td>create preset (overwrites one that exists), <strong>erase preset</strong>, copy preset</td>
+<td><span class="t t-documented">documented</span> for the Emax</td>
+</tr>
+<tr>
+<td><a class="rid" id="E6" href="#E6">E6</a></td>
+<td><code>18</code>, <code>19</code></td>
+<td>accept or replace a sample, sent fast: over RS-422 the link switches to 500 kbaud for the transfer</td>
+<td><span class="t t-documented">documented</span> for the Emax</td>
+</tr>
+<tr>
+<td><a class="rid" id="E7" href="#E7">E7</a></td>
+<td><code>1A</code>, <code>1B</code>, <code>1C</code></td>
+<td>change a voice parameter, a preset parameter, sample info (rate, loops, direction)</td>
+<td><span class="t t-documented">documented</span> for the Emax</td>
+</tr>
+<tr>
+<td><a class="rid" id="E8" href="#E8">E8</a></td>
+<td><code>1D</code></td>
+<td><strong>erase all</strong>: presets, sequences, samples</td>
+<td><span class="t t-documented">documented</span> for the Emax</td>
+</tr>
+<tr>
+<td><a class="rid" id="E9" href="#E9">E9</a></td>
+<td><code>1E</code></td>
+<td>change the current preset, ignoring the MIDI channel settings</td>
+<td><span class="t t-documented">documented</span> for the Emax</td>
+</tr>
+<tr>
+<td><a class="rid" id="E10" href="#E10">E10</a></td>
+<td><code>1F</code>, <code>20</code></td>
+<td>shorten or lengthen a sample</td>
+<td><span class="t t-documented">documented</span> for the Emax</td>
+</tr>
+<tr>
+<td><a class="rid" id="E11" href="#E11">E11</a></td>
+<td><code>21</code></td>
+<td>sample-dump handshake time-out, 0–127 s (4 s by default)</td>
+<td><span class="t t-documented">documented</span> for the Emax</td>
+</tr>
+<tr>
+<td><a class="rid" id="E12" href="#E12">E12</a></td>
+<td><code>22</code></td>
+<td>change master tune, Supermode, overflow, clock source</td>
+<td><span class="t t-documented">documented</span> for the Emax</td>
+</tr>
+</tbody>
+</table></div>
+<p>The unit checks no value ranges and answers a slow command with a Ready message (<code>38</code>) when done (<span class="t t-documented">documented</span> for the Emax).</p>
+<h2 id="how-it-was-found">How it was found</h2>
+<p>The panel file was read as text and its SysEx formulas listed with the control names around them; the commands were
+then looked up in E-mu's Emax document. No firmware was read.</p>
+<h2 id="open-questions">Open questions</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
+<td>Whether the Emax II answers the Emax requests <code>00</code>–<code>08</code>; the machine-status reply (E1) would report its software version</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
+<td>Which Emax commands the Emax II changed or dropped, and what X4 really does on it</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
+<td>Whether E-mu's Emax II SysEx document survives</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q4" href="#Q4">Q4</a></td>
+<td>Whether the RS-422 port still takes the fast 500 kbaud sample transfer; <a href="https://www.emxp.net/">EMXP</a> moves Emax II samples over RS-422 and MIDI</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q5" href="#Q5">Q5</a></td>
+<td>The pages of the hidden diagnostics (Master, Special, 9, code 3629; SCSI disk, floppy, RAM and GRAM tests, reported) and whether any is reached over MIDI</td>
+</tr>
+</tbody>
+</table></div><div data-pagefind-ignore><h2 id="pages">Emax II (and Turbo) pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/emax-ii/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/emax-ii/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><b>Undocumented MIDI</b></td><td>what the firmware accepts or sends beyond the documents</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/emax-ii/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/emax-ii/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/emax-ii/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/emax-ii/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/emax-ii/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/emax-ii/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>28 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 28 Dec 2026 from 9de2c83</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+let shown=0,tagged=0,other=0;document.querySelectorAll('main table').forEach(tb=>{const rs=tb.querySelectorAll('tbody tr');
+if(!tb.querySelector('tbody .t')){other+=rs.length;return;}rs.forEach(r=>{const ok=!t||!!r.querySelector('.t-'+t);
+r.classList.toggle('hide',!ok);tagged++;shown+=ok;});});const n=document.getElementById('fcount');
+n.textContent=t?`showing ${shown} of ${tagged} tagged rows`+(other?` (${other} rows in tables without tags are left as they are)`:''):'';
+if(t){const first=[...document.querySelectorAll('main tbody tr')].find(r=>!r.classList.contains('hide')&&r.querySelector('.t-'+t));
+if(first)first.scrollIntoView({block:'center'});}});}
+document.querySelectorAll('main h2[id],main h3[id],main h4[id]').forEach(h=>{const a=document.createElement('a');
+a.className='hl';a.href='#'+h.id;a.textContent='¶';a.title='Copy a link to this section';h.appendChild(a);});
+document.addEventListener('click',e=>{const a=e.target.closest('a.hl,a.rid,#cite');if(!a)return;e.preventDefault();
+const txt=a.id==='cite'?a.dataset.cite:location.origin+location.pathname+a.getAttribute('href');
+if(a.id!=='cite')history.replaceState(null,'',a.getAttribute('href'));navigator.clipboard.writeText(txt).then(()=>{
+const t=document.createElement('div');t.className='copied';t.textContent=a.id==='cite'?'Citation copied':'Link copied';
+document.body.appendChild(t);setTimeout(()=>t.remove(),1500);});});
+const toc=document.getElementById('toc');if(toc&&matchMedia('(max-width:1149px)').matches)toc.open=false;
+const fl=document.querySelectorAll('.filters select');if(fl.length){const run=()=>{const want={};fl.forEach(x=>want[x.name]=x.value);let n=0;
+document.querySelectorAll('#devtable tbody tr').forEach(r=>{const ok=Object.entries(want).every(([k,v])=>!v||(' '+r.dataset[k]+' ').includes(' '+v+' '));
+r.classList.toggle('hide',!ok);n+=ok;});document.getElementById('devcount').textContent=n;};fl.forEach(x=>x.addEventListener('change',run));}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

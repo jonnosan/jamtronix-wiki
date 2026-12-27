@@ -1,0 +1,234 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ensoniq ASR-10 and EPS-16 Plus: Boot and firmware · jamtronix wiki</title><meta name="description" content="Ensoniq ASR-10 and EPS-16 Plus: flash layout, boot, power-on keys, update and recovery">
+<link rel="canonical" href="https://wiki.jamtronix.com/asr-10/boot-and-firmware/"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2215%22%20fill%3D%22%23222%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2212%22%20fill%3D%22none%22%20stroke%3D%22%23ddd%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2223.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2220.9%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2216.0%22%20cy%3D%229.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2211.1%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%229.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3C/svg%3E"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+footer{overflow-wrap:anywhere}header b a{text-decoration:none}nav a{margin-right:.8em;display:inline-block}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:has(:target){background:#ff03}[id]{scroll-margin-top:4.5rem}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{white-space:nowrap;text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em;padding:.1rem .4rem;border:1px solid var(--line);border-radius:.3rem;background:var(--bg);color:var(--fg);cursor:pointer}#filter button.on{outline:2px solid var(--fg)}#filter{position:sticky;top:0;background:var(--bg);padding:.3rem 0;z-index:1}
+.hide{display:none}.tw{overflow-x:auto}
+.tabs{display:flex;flex-wrap:wrap;gap:.2rem;margin:.5rem 0;border-bottom:1px solid var(--line)}
+.tabs a{padding:.2rem .55rem;text-decoration:none;border:1px solid transparent;border-bottom:none;border-radius:.3rem .3rem 0 0}
+.tabs a.on{border-color:var(--line);background:var(--hi);font-weight:600}.tabs a:hover{background:var(--hi)}
+.box{border:1px solid var(--line);border-radius:.4rem;padding:.4rem .8rem;margin:.6rem 0;background:var(--hi)}
+.hl{opacity:0;text-decoration:none;margin-left:.3em;font-weight:normal}h2:hover .hl,h3:hover .hl,h4:hover .hl{opacity:.6}
+.grid{display:block}@media(min-width:1150px){body.wide{max-width:90rem}.grid{display:grid;grid-template-columns:minmax(0,1fr) 15rem;gap:2rem}
+#toc{position:sticky;top:.5rem;max-height:96vh;overflow:auto;order:2}}#toc{font-size:.88em}#toc ul{padding-left:1em;margin:.2rem 0}
+#toc summary{cursor:pointer;color:var(--mut)}select{font:inherit;max-width:13em}.filters{margin:.4rem 0}.filters label{margin-right:.8em;display:inline-block}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:block;border:1px solid var(--line);margin:.4rem 0;padding:.2rem .4rem}.stack td{display:block;border:0;padding:.05rem 0}.stack td[data-h]:before{content:attr(data-h) ": ";color:var(--mut)}.stack td:empty{display:none}}
+th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}th[aria-sort=ascending] button:after{content:" ▲"}th[aria-sort=descending] button:after{content:" ▼"}
+.grid>main:only-child{grid-column:1/-1}
+.copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Ensoniq ASR-10 and EPS-16 Plus: Boot and firmware", "url": "https://wiki.jamtronix.com/asr-10/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-28", "description": "Ensoniq ASR-10 and EPS-16 Plus: flash layout, boot, power-on keys, update and recovery"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Ensoniq ASR-10 and EPS-16 Plus: Boot and firmware"><meta property="og:url" content="https://wiki.jamtronix.com/asr-10/boot-and-firmware/"><meta property="og:description" content="Ensoniq ASR-10 and EPS-16 Plus: flash layout, boot, power-on keys, update and recovery"><meta property="og:image" content="https://wiki.jamtronix.com/og/asr-10.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#boot-sequence">Boot sequence</a></li><ul><li><a href="#error-codes">Error codes</a></li></ul><li><a href="#firmware-update">Firmware update</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">ASR-10 and EPS-16 Plus pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/ensoniq/">Ensoniq</a> › <a href="/asr-10/">ASR-10 and EPS-16 Plus</a> › Boot and firmware · last changed 28 Dec 2026 (9de2c83) · <a id="report" data-title="ASR-10 and EPS-16 Plus Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/asr-10/boot-and-firmware.md">GitHub</a> · <a href="/asr-10/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Ensoniq ASR-10 and EPS-16 Plus: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/asr-10/boot-and-firmware/ (last changed 28 Dec 2026, 9de2c83). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/asr-10/" >Overview</a><a href="/asr-10/midi-documented/" >Documented MIDI</a><a href="/asr-10/midi-undocumented/" >Undocumented MIDI</a><a href="/asr-10/hardware/" >Hardware</a><a href="/asr-10/boot-and-firmware/" class="on">Boot and firmware</a><a href="/asr-10/file-formats/" >File formats</a><a href="/asr-10/menu-map/" >Menu map</a><a href="/asr-10/sources/" >Sources</a><a href="/asr-10/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="ensoniq-asr-10-and-eps-16-plus-boot-and-firmware">Ensoniq ASR-10 and EPS-16 Plus: boot and firmware</h1>
+<h2 id="firmware-images">Firmware images</h2>
+<p>Two parts: a boot ROM in EPROMs, which Ensoniq calls the O.S. EPROMs and owners the ROM BIOS, and the operating system, loaded from disk at every start (<span class="t t-documented">documented</span>: service manual).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Part</th>
+<th>Versions</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="V1" href="#V1">V1</a></td>
+<td>ASR-10 boot ROM</td>
+<td>1.00 (early keyboards), 1.50B (keyboards with SCSI, and every rack), 3.50 (ASR-88 only)</td>
+<td><span class="t t-documented">documented</span> (service manual)</td>
+</tr>
+<tr>
+<td><a class="rid" id="V2" href="#V2">V2</a></td>
+<td>ASR OS on disk</td>
+<td>1.25 (8 Feb 1993, for ROM 1.00 only), 1.50 (28 Jan 1993), 1.60 (25 Feb 1993), 1.61 (16 Apr 1993), 2.01, 2.07, 2.51, 3.00, 3.52, 3.53 (the last)</td>
+<td><span class="t t-documented">documented</span> (service manual, dates and notes to 3.00); <span class="t t-reported">reported</span> (<a href="https://ensoniqsamplers.com/epsasr/026.html">Ensoniq EPS/ASR knowledge base</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="V3" href="#V3">V3</a></td>
+<td>What changed</td>
+<td>2.01 adds audio tracks in RAM and on disk (and a larger OS); 3.00 adds Akai and Roland disk translation; 3.52 fixes a phaser-and-reverb fault brought in with 3.00</td>
+<td><span class="t t-reported">reported</span> (<a href="https://ensoniqsamplers.com/epsasr/026.html">Ensoniq EPS/ASR knowledge base</a>); <span class="t t-documented">documented</span> (service manual, for 2.00 and 3.00)</td>
+</tr>
+<tr>
+<td><a class="rid" id="V4" href="#V4">V4</a></td>
+<td>Sizes on disk</td>
+<td>173–174 blocks for 1.x, 222 for 2.x, 382 for 3.x</td>
+<td><span class="t t-reported">reported</span> (<a href="https://ensoniqsamplers.com/epsasr/026.html">Ensoniq EPS/ASR knowledge base</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="V5" href="#V5">V5</a></td>
+<td>EPS-16 Plus OS</td>
+<td>1.00, 1.10, 1.17 and 1.19 (unreleased betas with a load-file sequencer event), 1.30 (the last); boot ROM 1.00F in MAME's set</td>
+<td><span class="t t-reported">reported</span> (<a href="https://ensoniqsamplers.com/epsasr/026.html">Ensoniq EPS/ASR knowledge base</a>, <a href="https://github.com/mamedev/mame/blob/master/src/mame/ensoniq/esq5505.cpp">MAME esq5505.cpp</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="V6" href="#V6">V6</a></td>
+<td>Keyboard scanner</td>
+<td>keyboard software 2.40, then 2.41 from 16 March 1993 (fixes missed buttons and garbled display)</td>
+<td><span class="t t-documented">documented</span> (service manual)</td>
+</tr>
+</tbody>
+</table></div>
+<p>No image is linked: Ensoniq's OS disks were sent to owners, not published by Ensoniq for download.</p>
+<h2 id="boot-sequence">Boot sequence</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Step</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="B1" href="#B1">B1</a></td>
+<td>power on: the LEDs over the instrument buttons light; the display reads ENSONIQ ASR-10</td>
+<td><span class="t t-documented">documented</span> (service manual)</td>
+</tr>
+<tr>
+<td><a class="rid" id="B2" href="#B2">B2</a></td>
+<td>with SCSI fitted: SCSI INSTALLED, then SEARCHING FOR SCSI DEVICE; an OS on a SCSI drive can boot the unit without a floppy</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-reported">reported</span> (<a href="https://github.com/dudumil/Ensoniq-ASR-10-Emulator">dudumil/Ensoniq-ASR-10-Emulator</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="B3" href="#B3">B3</a></td>
+<td>PLEASE INSERT DISK; with an OS disk, LOADING SYSTEM</td>
+<td><span class="t t-documented">documented</span> (service manual)</td>
+</tr>
+<tr>
+<td><a class="rid" id="B4" href="#B4">B4</a></td>
+<td>keyboard models calibrate the keys: TUNING KBD - HANDS OFF</td>
+<td><span class="t t-documented">documented</span> (service manual)</td>
+</tr>
+<tr>
+<td><a class="rid" id="B5" href="#B5">B5</a></td>
+<td>a load failure of the ESP microcode shows as SYSTEM ERROR or dry outputs</td>
+<td><span class="t t-documented">documented</span> (service manual)</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Keys</th>
+<th>Result</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="K1" href="#K1">K1</a></td>
+<td>none known at power-on</td>
+<td>no power-on key combination was found in the sources</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a class="rid" id="K2" href="#K2">K2</a></td>
+<td>COMMAND, then ENV1, then the arrow keys (after start-up)</td>
+<td>hidden pages: SOFTWARE INFORMATION (OS, ROM and keyboard versions), CALIBRATE KEYBOARD, EXAMINE DOS STATUS, EXAMINE ANALOG INPUT, DC OFFSET, MIDI LOOP (with a loop cable), GPR MONITOR and INSTRUCTION MONITOR (read or write; can damage data), ESP TESTS (low voltage, high voltage, ESP RAM)</td>
+<td><span class="t t-documented">documented</span> (service manual: the first, fourth, fifth and sixth); <span class="t t-reported">reported</span> (<a href="https://ensoniqsamplers.com/epsasr/021.html">Ensoniq EPS/ASR knowledge base</a>): the rest, on the EPS, EPS-16 Plus and ASR alike</td>
+</tr>
+<tr>
+<td><a class="rid" id="K3" href="#K3">K3</a></td>
+<td>a jumper on the digital board (minus side of C83 to pin 1 of U64)</td>
+<td>forces the panel into its self-test: each button prints a character</td>
+<td><span class="t t-documented">documented</span> (service manual)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="error-codes">Error codes</h3>
+<p>The service manual lists system errors (for example 009, no LRCLK to the 68302; 040, an ESP fault; 144, out of buffers) and disk errors (00–22, SCSI 18–21, floppy controller 32–35 and 40–44) with their likely cause (<span class="t t-documented">documented</span>). It also names a Communication Test Board that replaces the keyboard to test the panel link (<span class="t t-documented">documented</span>).</p>
+<h2 id="firmware-update">Firmware update</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Step</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="U1" href="#U1">U1</a></td>
+<td>OS: boot from the new OS disk; COPY OS TO DISK copies the running OS to another disk, with limits: a destination must be empty, or of the same density, depending on the ROM and OS versions involved; COPY DISK has no such limits</td>
+<td><span class="t t-documented">documented</span> (service manual)</td>
+</tr>
+<tr>
+<td><a class="rid" id="U2" href="#U2">U2</a></td>
+<td>Boot ROM: replace the two EPROMs (U19 lower, U22 upper); OS 1.50 and later need ROM 1.50B, which came with the SCSI and DI-10 kits</td>
+<td><span class="t t-documented">documented</span> (service manual)</td>
+</tr>
+<tr>
+<td><a class="rid" id="U3" href="#U3">U3</a></td>
+<td>A bad OS disk leaves the boot ROM untouched: any good OS disk starts the unit again</td>
+<td><span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U4" href="#U4">U4</a></td>
+<td>Rack units run the same OS disk as keyboards; the ASR-88 has its own EPROMs</td>
+<td><span class="t t-documented">documented</span> (service manual)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="open-questions">Open questions</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
+<td>Dates and notes for OS 2.01 to 3.53 beyond the service manual's</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
+<td>Whether any key held at power-on does anything on the ASR-10</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
+<td>Whether 3.53 differs from 3.52 at all (the knowledge base does not know)</td>
+</tr>
+</tbody>
+</table></div><div data-pagefind-ignore><h2 id="pages">ASR-10 and EPS-16 Plus pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/asr-10/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/asr-10/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/asr-10/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/asr-10/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/asr-10/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/asr-10/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/asr-10/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/asr-10/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>28 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 28 Dec 2026 from 9de2c83</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+let shown=0,tagged=0,other=0;document.querySelectorAll('main table').forEach(tb=>{const rs=tb.querySelectorAll('tbody tr');
+if(!tb.querySelector('tbody .t')){other+=rs.length;return;}rs.forEach(r=>{const ok=!t||!!r.querySelector('.t-'+t);
+r.classList.toggle('hide',!ok);tagged++;shown+=ok;});});const n=document.getElementById('fcount');
+n.textContent=t?`showing ${shown} of ${tagged} tagged rows`+(other?` (${other} rows in tables without tags are left as they are)`:''):'';
+if(t){const first=[...document.querySelectorAll('main tbody tr')].find(r=>!r.classList.contains('hide')&&r.querySelector('.t-'+t));
+if(first)first.scrollIntoView({block:'center'});}});}
+document.querySelectorAll('main h2[id],main h3[id],main h4[id]').forEach(h=>{const a=document.createElement('a');
+a.className='hl';a.href='#'+h.id;a.textContent='¶';a.title='Copy a link to this section';h.appendChild(a);});
+document.addEventListener('click',e=>{const a=e.target.closest('a.hl,a.rid,#cite');if(!a)return;e.preventDefault();
+const txt=a.id==='cite'?a.dataset.cite:location.origin+location.pathname+a.getAttribute('href');
+if(a.id!=='cite')history.replaceState(null,'',a.getAttribute('href'));navigator.clipboard.writeText(txt).then(()=>{
+const t=document.createElement('div');t.className='copied';t.textContent=a.id==='cite'?'Citation copied':'Link copied';
+document.body.appendChild(t);setTimeout(()=>t.remove(),1500);});});
+const toc=document.getElementById('toc');if(toc&&matchMedia('(max-width:1149px)').matches)toc.open=false;
+const fl=document.querySelectorAll('.filters select');if(fl.length){const run=()=>{const want={};fl.forEach(x=>want[x.name]=x.value);let n=0;
+document.querySelectorAll('#devtable tbody tr').forEach(r=>{const ok=Object.entries(want).every(([k,v])=>!v||(' '+r.dataset[k]+' ').includes(' '+v+' '));
+r.classList.toggle('hide',!ok);n+=ok;});document.getElementById('devcount').textContent=n;};fl.forEach(x=>x.addEventListener('change',run));}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script></body></html>

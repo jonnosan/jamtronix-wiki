@@ -1,0 +1,312 @@
+{
+ "device": "s612",
+ "home": [
+  "play"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "NEW, OVERDUB",
+   "What it does": "sample afresh, or onto the sample in memory",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C2",
+   "Control": "REC TRIGGER",
+   "What it does": "start sampling at once, without waiting for sound",
+   "Remote": "the ext trigger socket",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C3",
+   "Control": "ONE SHOT, LOOPING, ALTERNATING",
+   "What it does": "replay mode",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C4",
+   "Control": "MANUAL SPLICE",
+   "What it does": "loop points from the START and END sliders instead of the automatic splice",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C5",
+   "Control": "KEY TRANSPOSE",
+   "What it does": "the next key played becomes the sample's own pitch; pressed twice, cancels",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C6",
+   "Control": "MONO/POLY, CHANNEL DOWN, CHANNEL UP",
+   "What it does": "MIDI mode and channel 1–9, or 0 for omni",
+   "Remote": "mode messages",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C7",
+   "Control": "SAVE, VERIFY, LOAD",
+   "What it does": "the MD280 or cassette",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C8",
+   "Control": "TUNE, START, END, LFO SPEED, DEPTH, DELAY, FILTER, DECAY",
+   "What it does": "sound and edit points, read continuously",
+   "Remote": "none on stock units; MIDI controllers with the [Front Panel Animator](https://soundgas.com/resources/akai-s612-front-panel-animator-fpa-info)",
+   "Tag": "documented; the board reported"
+  },
+  {
+   "ID": "C9",
+   "Control": "MONITOR, REC LEVEL, OUTPUT",
+   "What it does": "levels",
+   "Remote": "none",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "play": {
+   "ID": "S1",
+   "State": "`play`",
+   "You see": "the channel digit, the replay-mode LED",
+   "Path": "(home)",
+   "Set here": "replay mode, splice, transpose, MIDI channel and mode, all knobs",
+   "Tag": "documented"
+  },
+  "sampling.new": {
+   "ID": "S2",
+   "State": "`sampling.new`",
+   "You see": "NEW LED; it goes out when the sample is full",
+   "Path": "NEW",
+   "Set here": "nothing: the key played before sets the rate",
+   "Tag": "documented"
+  },
+  "sampling.overdub": {
+   "ID": "S3",
+   "State": "`sampling.overdub`",
+   "You see": "OVERDUB LED",
+   "Path": "OVERDUB",
+   "Set here": "nothing: the new sound is mixed in",
+   "Tag": "documented"
+  },
+  "save.confirm": {
+   "ID": "S4",
+   "State": "`save.confirm`",
+   "You see": "`d` blinking on the digit",
+   "Path": "SAVE",
+   "Set here": "SAVE again within a few seconds to save",
+   "Tag": "documented"
+  },
+  "save.running": {
+   "ID": "S5",
+   "State": "`save.running`",
+   "You see": "`d` lit, SAVE LED on",
+   "Path": "SAVE, SAVE",
+   "Set here": "nothing",
+   "Tag": "documented"
+  },
+  "verify": {
+   "ID": "S6",
+   "State": "`verify`",
+   "You see": "`d`, then `G` (good) or `E` (error) blinking",
+   "Path": "VERIFY",
+   "Set here": "nothing",
+   "Tag": "documented"
+  },
+  "load": {
+   "ID": "S7",
+   "State": "`load`",
+   "You see": "`d`, LOAD LED; `E` if it fails",
+   "Path": "LOAD",
+   "Set here": "nothing",
+   "Tag": "documented"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power",
+   "to": "play",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "play"
+   ],
+   "do": "NEW",
+   "to": "sampling.new",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "play"
+   ],
+   "do": "OVERDUB",
+   "to": "sampling.overdub",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "sampling.*"
+   ],
+   "do": "wait",
+   "to": "play",
+   "when": "the memory is full",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "play"
+   ],
+   "do": "SAVE",
+   "to": "save.confirm",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "save.confirm"
+   ],
+   "do": "SAVE",
+   "to": "save.running",
+   "when": "within a few seconds",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "save.confirm"
+   ],
+   "do": "wait",
+   "to": "play",
+   "when": "a few seconds: cancelled",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "save.running"
+   ],
+   "do": "wait",
+   "to": "play",
+   "when": "about 8 s with the MD280",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "play"
+   ],
+   "do": "VERIFY",
+   "to": "verify",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "verify"
+   ],
+   "do": "wait",
+   "to": "play",
+   "when": "after `G` or `E`",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "play"
+   ],
+   "do": "LOAD",
+   "to": "load",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "load"
+   ],
+   "do": "wait",
+   "to": "play",
+   "when": "about 8 s with the MD280",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "play"
+   ],
+   "do": "CHANNEL DOWN, CHANNEL UP, MONO/POLY",
+   "to": "same",
+   "when": "channel or mode",
+   "remote": "mode messages",
+   "tag": "documented"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "play"
+   ],
+   "do": "KEY TRANSPOSE, then a key",
+   "to": "same",
+   "when": "the transposition",
+   "remote": "none",
+   "tag": "documented"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "K1",
+   "Where": "`sampling.new`",
+   "What happens": "replaces the sample in memory",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K2",
+   "Where": "`sampling.overdub`",
+   "What happens": "mixes into the sample; it can't be undone",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K3",
+   "Where": "`load`",
+   "What happens": "replaces the sample in memory",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K4",
+   "Where": "connecting or removing the MD280 with the power on",
+   "What happens": "the sample can be lost",
+   "Tag": "documented"
+  }
+ ],
+ "traps": []
+}

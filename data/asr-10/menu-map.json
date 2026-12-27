@@ -1,0 +1,257 @@
+{
+ "device": "asr-10",
+ "home": [
+  "load"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "LOAD, EDIT, COMMAND",
+   "What it does": "the three page modes",
+   "Remote": "virtual button press (Load 20, Edit 19, Command 17 on the EPS)",
+   "Tag": "documented; reported ([mikewolak/epstool](https://github.com/mikewolak/epstool/blob/main/eps_sysex.md))"
+  },
+  {
+   "ID": "C2",
+   "Control": "INSTRUMENT, SEQ•SONG, SYSTEM•MIDI, EFFECTS, SAMPLE",
+   "What it does": "choose what a mode works on",
+   "Remote": "virtual button press (EPS numbers 21–24, 16)",
+   "Tag": "documented; reported ([mikewolak/epstool](https://github.com/mikewolak/epstool/blob/main/eps_sysex.md))"
+  },
+  {
+   "ID": "C3",
+   "Control": "0/TRACK, 1/ENV1, 2/ENV2, 3/ENV3, 4/PITCH, 5/FILTER, 6/AMP, 7/LFO, 8/WAVE, 9/LAYER",
+   "What it does": "page keys, and digits",
+   "Remote": "virtual button press (48–57)",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C4",
+   "Control": "Up, Down, Left, Right, CANCEL•NO, ENTER•YES",
+   "What it does": "move, answer",
+   "Remote": "virtual button press (32–37)",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C5",
+   "Control": "Instrument•Track 1–8",
+   "What it does": "choose an instrument or track",
+   "Remote": "virtual button press (0–7)",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C6",
+   "Control": "RECORD, STOP/CONTINUE, PLAY",
+   "What it does": "sequencer transport",
+   "Remote": "MIDI start, stop, continue when on MIDI clock; no button code",
+   "Tag": "documented; reported ([Ensoniq EPS/ASR knowledge base](https://ensoniqsamplers.com/epsasr/006.html))"
+  },
+  {
+   "ID": "C7",
+   "Control": "EFFECT SELECT•BYPASS",
+   "What it does": "effects",
+   "Remote": "none known",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C8",
+   "Control": "Data slider (keyboard) or up/down keys",
+   "What it does": "values",
+   "Remote": "PUT PARAMETER",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "load": {
+   "ID": "S1",
+   "State": "`load`",
+   "You see": "a file on the disk, e.g. FILE 1 TUTORIAL BNK",
+   "Path": "(home)",
+   "Set here": "which file to load; Enter•Yes loads it",
+   "Tag": "documented (service manual)"
+  },
+  "edit.system-midi": {
+   "ID": "S2",
+   "State": "`edit.system-midi`",
+   "You see": "system and MIDI parameters",
+   "Path": "EDIT then SYSTEM•MIDI",
+   "Set here": "foot switch functions, MIDI settings, SysEx enable",
+   "Tag": "documented (service manual)"
+  },
+  "edit.page": {
+   "ID": "S3",
+   "State": "`edit.page`",
+   "You see": "the parameters of the chosen page for the chosen instrument",
+   "Path": "EDIT then a page key",
+   "Set here": "envelope, pitch, filter, amp, LFO, wave or layer parameters",
+   "Tag": "documented"
+  },
+  "command.diagnostics": {
+   "ID": "S4",
+   "State": "`command.diagnostics`",
+   "You see": "NO COMMANDS ON PAGE, then with the arrows: SOFTWARE INFORMATION, DC OFFSET, MIDI LOOP, EXAMINE ANALOG INPUT and the others",
+   "Path": "COMMAND then ENV1",
+   "Set here": "see [boot-and-firmware.md](boot-and-firmware.md#boot-sequence)",
+   "Tag": "documented (service manual); reported ([Ensoniq EPS/ASR knowledge base](https://ensoniqsamplers.com/epsasr/021.html))"
+  },
+  "command.system-midi": {
+   "ID": "S5",
+   "State": "`command.system-midi`",
+   "You see": "system commands",
+   "Path": "COMMAND then SYSTEM•MIDI",
+   "Set here": "format SCSI drive, copy OS, configure audio tracks",
+   "Tag": "reported ([dudumil/Ensoniq-ASR-10-Emulator](https://github.com/dudumil/Ensoniq-ASR-10-Emulator)); documented (copy OS)"
+  },
+  "sample": {
+   "ID": "S6",
+   "State": "`sample`",
+   "You see": "the level page",
+   "Path": "SAMPLE then an empty instrument button",
+   "Set here": "sampling level, start",
+   "Tag": "reported ([dudumil/Ensoniq-ASR-10-Emulator](https://github.com/dudumil/Ensoniq-ASR-10-Emulator))"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power",
+   "to": "load",
+   "when": "an OS disk is in the drive, or on a SCSI drive",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "load",
+    "edit.*",
+    "command.*"
+   ],
+   "do": "EDIT then SYSTEM•MIDI",
+   "to": "edit.system-midi",
+   "when": "",
+   "remote": "virtual button press; reported unusable on 3.53",
+   "tag": "documented"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "load",
+    "edit.*",
+    "command.*"
+   ],
+   "do": "EDIT then a page key",
+   "to": "edit.page",
+   "when": "",
+   "remote": "the same",
+   "tag": "documented"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "load",
+    "edit.*",
+    "command.*"
+   ],
+   "do": "COMMAND then ENV1",
+   "to": "command.diagnostics",
+   "when": "",
+   "remote": "the same",
+   "tag": "documented (service manual)"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "load",
+    "edit.*",
+    "command.*"
+   ],
+   "do": "COMMAND then SYSTEM•MIDI",
+   "to": "command.system-midi",
+   "when": "",
+   "remote": "the same",
+   "tag": "reported ([dudumil/Ensoniq-ASR-10-Emulator](https://github.com/dudumil/Ensoniq-ASR-10-Emulator))"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "edit.*",
+    "command.*",
+    "sample"
+   ],
+   "do": "LOAD",
+   "to": "load",
+   "when": "",
+   "remote": "the same",
+   "tag": "documented"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "load"
+   ],
+   "do": "SAMPLE then an empty instrument button",
+   "to": "sample",
+   "when": "",
+   "remote": "the same",
+   "tag": "reported ([dudumil/Ensoniq-ASR-10-Emulator](https://github.com/dudumil/Ensoniq-ASR-10-Emulator))"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "sample"
+   ],
+   "do": "CANCEL•NO",
+   "to": "load",
+   "when": "before sampling",
+   "remote": "the same",
+   "tag": "reported ([dudumil/Ensoniq-ASR-10-Emulator](https://github.com/dudumil/Ensoniq-ASR-10-Emulator))"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "command.diagnostics"
+   ],
+   "do": "arrows to MIDI LOOP then ENTER•YES",
+   "to": "same",
+   "when": "counts passes and failures with a loop cable",
+   "remote": "none",
+   "tag": "documented (service manual)"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "command.system-midi"
+   ],
+   "do": "FORMAT SCSI DRIVE then YES",
+   "to": "same",
+   "when": "erases the drive",
+   "remote": "none",
+   "tag": "reported ([dudumil/Ensoniq-ASR-10-Emulator](https://github.com/dudumil/Ensoniq-ASR-10-Emulator))"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "K1",
+   "Where": "M10",
+   "What happens": "the SCSI drive is erased",
+   "Tag": "reported ([dudumil/Ensoniq-ASR-10-Emulator](https://github.com/dudumil/Ensoniq-ASR-10-Emulator))"
+  },
+  {
+   "ID": "K2",
+   "Where": "`command.diagnostics` GPR MONITOR in write mode",
+   "What happens": "can damage data in memory",
+   "Tag": "reported ([Ensoniq EPS/ASR knowledge base](https://ensoniqsamplers.com/epsasr/021.html))"
+  },
+  {
+   "ID": "K3",
+   "Where": "`command.diagnostics` CALIBRATE KEYBOARD",
+   "What happens": "redoes the key calibration; keep hands off the keys",
+   "Tag": "reported ([Ensoniq EPS/ASR knowledge base](https://ensoniqsamplers.com/epsasr/021.html))"
+  }
+ ],
+ "traps": []
+}

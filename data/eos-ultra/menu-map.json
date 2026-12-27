@@ -1,0 +1,417 @@
+{
+ "device": "eos-ultra",
+ "home": [
+  "main"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "Preset Manage, Sample Manage, Preset Edit, Sample Edit, Master, Disk",
+   "What it does": "the six modules",
+   "Remote": "remote-panel key press",
+   "Tag": "documented; reported ([lentferj/eosed](https://github.com/lentferj/eosed))"
+  },
+  {
+   "ID": "C2",
+   "Control": "F1–F6",
+   "What it does": "the soft keys",
+   "Remote": "remote-panel key press",
+   "Tag": "documented; reported"
+  },
+  {
+   "ID": "C3",
+   "Control": "Enter, Exit",
+   "What it does": "confirm, back; Enter held at power-on asks for an OS over MIDI",
+   "Remote": "remote-panel key press (not at power-on)",
+   "Tag": "documented; reported"
+  },
+  {
+   "ID": "C4",
+   "Control": "Cursor keys, data wheel, Inc, Dec, keypad",
+   "What it does": "fields and values",
+   "Remote": "remote-panel key press and wheel",
+   "Tag": "documented; reported"
+  },
+  {
+   "ID": "C5",
+   "Control": "Assignable keys, Audition",
+   "What it does": "jump to a chosen screen; play",
+   "Remote": "remote-panel key press",
+   "Tag": "documented; reported"
+  },
+  {
+   "ID": "C6",
+   "Control": "ASCII keyboard (D-WAM socket)",
+   "What it does": "the panel's functions and naming",
+   "Remote": "—",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "main": {
+   "ID": "S1",
+   "State": "`main`",
+   "You see": "the preset screen, or the multimode mixer",
+   "Path": "(home)",
+   "Set here": "preset, channel mix",
+   "Tag": "documented"
+  },
+  "loader-floppy": {
+   "ID": "S2",
+   "State": "`loader-floppy`",
+   "You see": "\"Update FLASH from floppy?\", then \"Loading OS…\", then \"Burn to flash?\"",
+   "Path": "power-on: OS floppy in",
+   "Set here": "–",
+   "Tag": "documented (4.7 addendum)"
+  },
+  "loader-midi": {
+   "ID": "S3",
+   "State": "`loader-midi`",
+   "You see": "\"Download OS from MIDI?\", then \"Searching for OS…\", progress, a checksum",
+   "Path": "power-on: Enter",
+   "Set here": "–",
+   "Tag": "documented (E-Loader manual); reported ([rfidmusic/EOS-4.71-beta](https://github.com/rfidmusic/EOS-4.71-beta))"
+  },
+  "master": {
+   "ID": "S4",
+   "State": "`master`",
+   "You see": "the Master module",
+   "Path": "Master",
+   "Set here": "–",
+   "Tag": "documented"
+  },
+  "tests": {
+   "ID": "S5",
+   "State": "`tests`",
+   "You see": "the diagnostics password, then the tests",
+   "Path": "Master, Utils, Tests",
+   "Set here": "the tests in [boot-and-firmware.md](boot-and-firmware.md#boot-sequence)",
+   "Tag": "documented"
+  },
+  "flash": {
+   "ID": "S6",
+   "State": "`flash`",
+   "You see": "Resident Flash: presets, sequences, RFX plug-ins; Erase",
+   "Path": "Master, Bank, Flash",
+   "Set here": "–",
+   "Tag": "documented (4.7 addendum)"
+  },
+  "disk": {
+   "ID": "S7",
+   "State": "`disk`",
+   "You see": "the disk browser",
+   "Path": "Disk",
+   "Set here": "–",
+   "Tag": "documented"
+  },
+  "format": {
+   "ID": "S8",
+   "State": "`format`",
+   "You see": "Format: FAT or E-mu file system",
+   "Path": "Disk, Utilities, Format",
+   "Set here": "file system type",
+   "Tag": "documented (4.7 addendum)"
+  },
+  "preset-manage": {
+   "ID": "S9",
+   "State": "`preset-manage`",
+   "You see": "preset list",
+   "Path": "Preset Manage",
+   "Set here": "–",
+   "Tag": "documented"
+  },
+  "preset-edit": {
+   "ID": "S10",
+   "State": "`preset-edit`",
+   "You see": "the preset editor",
+   "Path": "Preset Edit",
+   "Set here": "–",
+   "Tag": "documented"
+  },
+  "sample-manage": {
+   "ID": "S11",
+   "State": "`sample-manage`",
+   "You see": "sample list",
+   "Path": "Sample Manage",
+   "Set here": "–",
+   "Tag": "documented"
+  },
+  "sample-edit": {
+   "ID": "S12",
+   "State": "`sample-edit`",
+   "You see": "the waveform and tools",
+   "Path": "Sample Edit",
+   "Set here": "–",
+   "Tag": "documented"
+  },
+  "master.utils": {
+   "ID": "S13",
+   "State": "`master.utils`",
+   "You see": "the Master module's Utilities soft keys",
+   "Path": "Master, Utils",
+   "Set here": "–",
+   "Tag": "documented"
+  },
+  "master.bank": {
+   "ID": "S14",
+   "State": "`master.bank`",
+   "You see": "the Master module's Bank soft keys",
+   "Path": "Master, Bank",
+   "Set here": "–",
+   "Tag": "documented"
+  },
+  "disk.utils": {
+   "ID": "S15",
+   "State": "`disk.utils`",
+   "You see": "the Disk module's Utilities soft keys",
+   "Path": "Disk, Utilities",
+   "Set here": "–",
+   "Tag": "documented"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power",
+   "to": "main",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: OS floppy in",
+   "to": "loader-floppy",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: Enter",
+   "to": "loader-midi",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "loader-floppy"
+   ],
+   "do": "Enter, then Enter at \"Burn to flash?\"",
+   "to": "main",
+   "when": "the flash is rewritten",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "loader-midi"
+   ],
+   "do": "the download, then Enter to commit",
+   "to": "main",
+   "when": "the flash is rewritten",
+   "remote": "an OS by MIDI File Dump",
+   "tag": "documented"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "any"
+   ],
+   "do": "Master",
+   "to": "master",
+   "when": "",
+   "remote": "remote-panel key press",
+   "tag": "documented; reported"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "master"
+   ],
+   "do": "Utils",
+   "to": "master.utils",
+   "when": "",
+   "remote": "remote-panel key press",
+   "tag": "documented"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "master.utils"
+   ],
+   "do": "Tests",
+   "to": "tests",
+   "when": "",
+   "remote": "remote-panel key press",
+   "tag": "documented"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "master"
+   ],
+   "do": "Bank",
+   "to": "master.bank",
+   "when": "",
+   "remote": "remote-panel key press",
+   "tag": "documented"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "master.bank"
+   ],
+   "do": "Flash",
+   "to": "flash",
+   "when": "",
+   "remote": "remote-panel key press",
+   "tag": "documented"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "any"
+   ],
+   "do": "Disk",
+   "to": "disk",
+   "when": "",
+   "remote": "remote-panel key press",
+   "tag": "documented; reported"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "disk"
+   ],
+   "do": "Utilities",
+   "to": "disk.utils",
+   "when": "",
+   "remote": "remote-panel key press",
+   "tag": "documented"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "disk.utils"
+   ],
+   "do": "Format",
+   "to": "format",
+   "when": "",
+   "remote": "remote-panel key press",
+   "tag": "documented"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "any"
+   ],
+   "do": "Preset Manage",
+   "to": "preset-manage",
+   "when": "",
+   "remote": "remote-panel key press",
+   "tag": "documented"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "any"
+   ],
+   "do": "Preset Edit",
+   "to": "preset-edit",
+   "when": "",
+   "remote": "remote-panel key press",
+   "tag": "documented"
+  },
+  {
+   "id": "M16",
+   "from": [
+    "any"
+   ],
+   "do": "Sample Manage",
+   "to": "sample-manage",
+   "when": "",
+   "remote": "remote-panel key press",
+   "tag": "documented"
+  },
+  {
+   "id": "M17",
+   "from": [
+    "any"
+   ],
+   "do": "Sample Edit",
+   "to": "sample-edit",
+   "when": "",
+   "remote": "remote-panel key press",
+   "tag": "documented"
+  },
+  {
+   "id": "M18",
+   "from": [
+    "master",
+    "disk"
+   ],
+   "do": "Exit",
+   "to": "main",
+   "when": "",
+   "remote": "remote-panel key press",
+   "tag": "documented"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "K1",
+   "Where": "M4, M5",
+   "What happens": "the OS flash is rewritten; a failed transfer leaves the loader waiting for another",
+   "Tag": "documented; inferred"
+  },
+  {
+   "ID": "K2",
+   "Where": "`format`",
+   "What happens": "erases the disk",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K3",
+   "Where": "`flash`",
+   "What happens": "Erase removes the flash objects chosen",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K4",
+   "Where": "`tests`",
+   "What happens": "AutoTest and the hard-disk write test destroy the disk's data",
+   "Tag": "documented"
+  }
+ ],
+ "traps": [
+  {
+   "ID": "X1",
+   "Trap": "`tests`",
+   "Why": "on the Classic, a running test stops SysEx being read ([e6400](../e6400/menu-map.md#traps-for-a-script)); assumed the same here",
+   "Can a script get in": "yes, by key presses",
+   "Way out": "the panel or the power switch",
+   "Tag": "inferred"
+  },
+  {
+   "ID": "X2",
+   "Trap": "`loader-midi`",
+   "Why": "the loader waits for an OS",
+   "Can a script get in": "no: it needs Enter held at power-on",
+   "Way out": "power off",
+   "Tag": "documented"
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+# Yamaha A3000, A4000 and A5000
+
+| ID | Item | Value |
+|---|---|---|
+| I1 | Maker | Yamaha |
+| I2 | Model(s) covered | A3000 (1997) and A3000 Version 2 (1998); A4000 and A5000 (1999–2000), which share one manual and one OS file family. Where a row says "A4000/A5000" it holds for both; the A5000 adds a second CPU and tone generator, two MIDI inputs and more effects |
+| I3 | Firmware studied | none read; facts from Yamaha's documents and other people's published findings only. Firmware-derived facts are those of the [A-Series emulator](https://github.com/finny76/A5005-FB), for its A4000/A5000 build 1.50A |
+| I4 | Units examined | none |
+| I5 | Findings as of | 28 Dec 2026 |
+| I6 | Study level | documents only |
+| I7 | Released | A3000 1997 (reported: [Wikipedia](https://en.wikipedia.org/wiki/Yamaha_A3000), [Sound On Sound, July 1997](https://www.soundonsound.com/reviews/yamaha-a3000)); A4000/A5000 manual and MIDI data dated September–November 1999 (documented), reviewed April 2000 (reported: [Sound On Sound](https://www.soundonsound.com/reviews/yamaha-a5000)); [Wikipedia](https://en.wikipedia.org/wiki/Yamaha_A3000) gives 2000 |
+| I8 | Latest official firmware | A3000: Version 2, a 1998 upgrade kit (reported: [Sound On Sound](https://www.soundonsound.com/reviews/yamaha-a3000-v2), [Wikipedia](https://en.wikipedia.org/wiki/Yamaha_A3000)); A4000/A5000: 1.50 (reported: [Sweetwater](https://www.sweetwater.com/sweetcare/articles/what-current-os-for-a5000/), July 2002; the [A-Series emulator's](https://github.com/finny76/A5005-FB/blob/main/docs/FINDINGS.md) image reports `V1.50A`) |
+
+## Status
+
+| ID | Part | Status | File |
+|---|---|---|---|
+| S1 | Documented MIDI | complete at the level of message families, from Yamaha's MIDI data format | [midi-documented.md](https://wiki.jamtronix.com/a5000/midi-documented/index.md) |
+| S2 | Undocumented MIDI | one undescribed message in Yamaha's own chart (Test Entry); a debug monitor reported from the firmware | [midi-undocumented.md](https://wiki.jamtronix.com/a5000/midi-undocumented/index.md) |
+| S3 | Hardware and memory map | A4000/A5000 chips and map reported from the emulator project; A3000 chips not found | [hardware.md](https://wiki.jamtronix.com/a5000/hardware/index.md) |
+| S4 | Boot and firmware update | update paths for both generations; factory reset | [boot-and-firmware.md](https://wiki.jamtronix.com/a5000/boot-and-firmware/index.md) |
+| S5 | File and filesystem formats | floppy, hard disk (Yamaha's SFS) and CD-ROM, reported by [axklib](https://tphzz.github.io/axklib/) and the emulator | [file-formats.md](https://wiki.jamtronix.com/a5000/file-formats/index.md) |
+| S6 | Menu map | A4000/A5000 modes and functions from the manual; a script can press every key, but cannot read the display | [menu-map.md](https://wiki.jamtronix.com/a5000/menu-map/index.md) |
+
+## Main findings
+
+| ID | Finding | Tag |
+|---|---|---|
+| F1 | **Yamaha documents a remote panel**: a SysEx "switch remote" message presses any of the panel's keys and turns the five knobs, on the A3000 and the A4000/A5000. Nothing reads the display back | documented |
+| F2 | Yamaha's own chart lists a **Test Entry** message, `F0 43 10 58 7F 00 00 F7`, and describes it nowhere; on the related [QY70](https://wiki.jamtronix.com/qy70/index.md) a Yamaha test-entry message reboots into a factory test mode | documented (listed only); the comparison inferred |
+| F3 | The A4000/A5000 OS is in flash and updated from a file with the panel's LOAD OS command; the A3000's is in ROM chips, so Version 2 came as a kit | documented; reported ([Sound On Sound](https://www.soundonsound.com/reviews/yamaha-a3000-v2), [Wikipedia](https://en.wikipedia.org/wiki/Yamaha_A3000)) |
+| F4 | Hard disks use Yamaha's own filesystem (SFS, signature `YAMAHA_dev3`), not FAT; floppies are FAT12 with a `YAMAHA.SYM` catalogue | reported ([axklib](https://tphzz.github.io/axklib/axklib/sfs-filesystem.html), [A-Series emulator](https://github.com/finny76/A5005-FB/blob/main/docs/FINDINGS.md)) |
+| F5 | A4000/A5000: Hitachi SH7043A (SH-2) CPU and a SWP30B tone generator; the A5000 has two of each. A jumper byte turns on a serial debug monitor in the firmware | reported ([A-Series emulator](https://github.com/finny76/A5005-FB/blob/main/README_Technical.md)) |
+| F6 | **Software emulation** of the A4000/A5000 exists (the [A-Series emulator](https://github.com/finny76/A5005-FB), GPL), needing the owner's OS file; none of the A3000 was found | reported ([A-Series emulator](https://github.com/finny76/A5005-FB)) |
+
+Across models: [sampler disk formats and their tools](https://wiki.jamtronix.com/topics/topic-sampler-disk-formats/index.md).
+
+## Sources
+
+[sources.md](https://wiki.jamtronix.com/a5000/sources/index.md). Provenance tags are explained in the [top-level README](https://wiki.jamtronix.com/about/index.md#provenance).

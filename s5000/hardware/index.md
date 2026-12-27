@@ -1,0 +1,122 @@
+# Akai S5000 and S6000: hardware
+
+No schematic or service manual was read. The facts below are from reviews and other people's projects.
+
+## I/O
+
+| ID | Port | Dir | Connector | Signal | Notes |
+|---|---|---|---|---|---|
+| IO1 | Stereo out | out | XLR on the S6000; S5000 not stated | mono balanced each (S6000) | reported ([Sound On Sound](https://www.soundonsound.com/reviews/akai-s6000-s5000)) |
+| IO2 | Stereo record in | in | XLR on the S6000; S5000 not stated | mono balanced each (S6000); mic or line | reported ([Sound On Sound](https://www.soundonsound.com/reviews/akai-s6000-s5000)) |
+| IO3 | Individual outs | out | jack | mono unbalanced each, usable in pairs | 16 on the S6000; 8 on the S5000, 16 with the IBS508P board (reported: [Sound On Sound](https://www.soundonsound.com/reviews/akai-s6000-s5000)) |
+| IO4 | Digital in, out | in, out | balanced jacks or optical | S/PDIF or AES/EBU | reported ([Sound On Sound](https://www.soundonsound.com/reviews/akai-s6000-s5000)) |
+| IO5 | Word clock in | in | BNC | word clock | reported ([Sound On Sound](https://www.soundonsound.com/reviews/akai-s6000-s5000)) |
+| IO6 | ADAT | in, out | two optical | 16 outputs, one stereo input | the IB1616A board (reported: [Sound On Sound](https://www.soundonsound.com/reviews/akai-s6000-s5000)) |
+| IO7 | MIDI IN, OUT, THRU, two sets | in, out | 5-pin DIN | MIDI | 32 channels (reported: [Sound On Sound](https://www.soundonsound.com/reviews/akai-s6000-s5000)) |
+| IO8 | SCSI, two | both | 50-pin half-pitch | SCSI | a termination switch on the rear (reported: [Sound On Sound](https://www.soundonsound.com/reviews/akai-s6000-s5000)) |
+| IO9 | Floppy | both | 3.5-inch drive | data | also the OS update route (reported: [Sound On Sound](https://www.soundonsound.com/reviews/akai-s6000-s5000)) |
+| IO10 | USB | both | USB device port on the IB-S56USB board | the ak.Sys protocol | not stated whether it can power the unit; it is mains powered (inferred) (reported: [tbxx/s5000-tools](https://github.com/tbxx/s5000-tools/blob/main/docs/protocol.md)) |
+| IO11 | S6000 panel | both | multi-way cable | the detachable front panel | reported ([Sound On Sound](https://www.soundonsound.com/reviews/akai-s6000-s5000)) |
+| IO12 | Mains | in | IEC inlet (inferred) | AC | voltage not stated |
+
+## Block diagrams
+
+```mermaid
+flowchart TB
+  k1["digital"]:::dig
+  k2["analogue"]:::ana
+  k3["converter"]:::conv
+  k4([socket or control]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+Solid arrows carry sound, dotted arrows control.
+
+### Physical: chips and sockets
+
+Everything between the converters is digital. The chips are not identified in any source found, so the boxes are functions, not parts.
+
+```mermaid
+flowchart LR
+  in([record in]):::ext --> adc["A/D, 18-bit"]:::conv --> eng["voice engine, 64 or 128 voices"]:::dig
+  dig([digital in]):::ext --> eng
+  cpu["main processor, part not known"]:::dig -.-> eng
+  ram["sample RAM, 8 to 256 MB SIMMs"]:::dig --> eng
+  eng --> fx["EB20 effects board"]:::dig --> dac["D/A, 20-bit"]:::conv --> out([stereo and individual outs]):::ext
+  eng --> dac
+  panel([panel, MIDI, SCSI, floppy, USB board]):::ext -.-> cpu
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: inside the voice engine, stock firmware
+
+The engine's chip and program are not known; this is the voice as the panel presents it.
+
+```mermaid
+flowchart LR
+  subgraph V["one voice, chip not known"]
+    direction LR
+    z["up to 4 zones a keygroup"]:::dig --> f["filter, 26 types"]:::dig --> a["amplifier"]:::dig
+    l["2 LFOs"]:::dig -.-> f
+    e["3 envelopes: amp, filter, aux"]:::dig -.-> f
+    e -.-> a
+  end
+  a --> fx["effects: 2 multi-effects, 2 reverbs"]:::dig
+  class V box
+  classDef box fill:none,stroke:#6b7280,stroke-dasharray:4 3
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+### Logical: modified firmware
+
+The two third-party operating systems ([MADLABZ OS 2.15](https://github.com/nkrypth/madlabz-os-ak56) and
+[S56K Expanded Edition](https://github.com/Tubbritt/S56K-Expanded-Edition)) say they leave the sound engine unchanged (reported), so the diagram above stands for them too.
+
+### Block by block
+
+| ID | Block | How it works | Made in | Tag |
+|---|---|---|---|---|
+| K1 | Voices | 64 on the S5000, 128 with the VOX64 board; 128 on the S6000 | digital, chip not known | reported ([Sound On Sound](https://www.soundonsound.com/reviews/akai-s6000-s5000)) |
+| K2 | Keygroups and zones | up to 4 zones a keygroup in a program | digital | reported ([tbxx/s5000-tools](https://github.com/tbxx/s5000-tools/blob/main/docs/file-formats.md)) |
+| K3 | Filter | 26 resonant types | digital | reported ([Sound On Sound](https://www.soundonsound.com/reviews/akai-s6000-s5000)) |
+| K4 | LFOs | two, nine waveforms | digital | reported ([Sound On Sound](https://www.soundonsound.com/reviews/akai-s6000-s5000)) |
+| K5 | Envelopes | amp, filter and aux | digital | reported ([tbxx/s5000-tools](https://github.com/tbxx/s5000-tools/blob/main/docs/file-formats.md)) |
+| K6 | Effects | EB20 board: four effect channels, two multi-effects with reverb and two reverbs; standard on the S6000, an option on the S5000 | digital | reported ([Sound On Sound](https://www.soundonsound.com/reviews/akai-s6000-s5000), [tbxx/s5000-tools](https://github.com/tbxx/s5000-tools/blob/main/docs/effects.md)) |
+| K7 | Converters | A/D 18-bit, 64 times oversampled; D/A 20-bit, 128 times | converter | reported ([Sound On Sound](https://www.soundonsound.com/reviews/akai-s6000-s5000)) |
+| K8 | Oscillators | none: sample playback only | — | reported ([Sound On Sound](https://www.soundonsound.com/reviews/akai-s6000-s5000)) |
+
+## Specifications
+
+| ID | Item | Value | Tag |
+|---|---|---|---|
+| P1 | CPU | not identified; the OS was built with the Watcom compiler, so an x86-family processor | reported ([nkrypth/madlabz-os-ak56](https://github.com/nkrypth/madlabz-os-ak56)); inferred (the family) |
+| P2 | Program memory | flash ROM holding the OS; the OS image is 1,048,576 bytes | reported ([Sound On Sound](https://www.soundonsound.com/reviews/akai-s6000-s5000), [Tubbritt/S56K-Expanded-Edition](https://github.com/Tubbritt/S56K-Expanded-Edition/blob/main/docs/INSTALLATION.md)) |
+| P3 | Sample RAM | 8 MB, up to 256 MB in four SIMM slots | reported ([Sound On Sound](https://www.soundonsound.com/reviews/akai-s6000-s5000), [Vintage Synth Explorer](https://www.vintagesynth.com/akai/s5000)) |
+| P4 | Sample rates | 44.1 and 48 kHz | reported ([Sound On Sound](https://www.soundonsound.com/reviews/akai-s6000-s5000)) |
+| P5 | Display | 320 × 240 dots, 1 bit a pixel | reported ([tbxx/s5000-tools](https://github.com/tbxx/s5000-tools/blob/main/docs/protocol.md), [Vintage Synth Explorer](https://www.vintagesynth.com/akai/s5000)) |
+| P6 | Polyphony, parts | 64 or 128 voices; 32 MIDI channels; multis of up to 128 parts | reported ([Sound On Sound](https://www.soundonsound.com/reviews/akai-s6000-s5000), [tbxx/s5000-tools](https://github.com/tbxx/s5000-tools/blob/main/docs/protocol.md)) |
+| P7 | Options | VOX64 voices, EB20 effects, IBS508P outputs, IB1616A ADAT, IB-S56USB USB (OS 2.0 on) | reported ([Sound On Sound](https://www.soundonsound.com/reviews/akai-s6000-s5000)); documented (USB board, [OS 2.0 announcement](https://archive.org/details/akai-s-5000-s-6000-release-announcement-os-v-2.0-s-56k-v-20-8-25-2000)) |
+
+## Chips
+
+| ID | Part | Role | Address | Tag |
+|---|---|---|---|---|
+| H1 | not identified | main processor (x86 family) | — | inferred |
+| H2 | not identified | voice engine | — | inferred |
+
+## Memory map
+
+Not known: no schematic, service manual or firmware was read.
+
+## Sources
+
+No schematic or service manual. Reviews and projects listed in [sources.md](https://wiki.jamtronix.com/s5000/sources/index.md).

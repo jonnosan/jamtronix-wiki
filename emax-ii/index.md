@@ -1,0 +1,43 @@
+# Emax II (Emax II, Emax II Turbo)
+
+| ID | Item | Value |
+|---|---|---|
+| I1 | Maker | E-mu Systems |
+| I2 | Model(s) covered | Emax II keyboard and rack, mono (1 MB) and stereo (2 MB) models, and the Emax II Turbo with an internal hard disk; model numbers 2201 to 2214 (reported: [Sound On Sound, Jul 1998](https://www.soundonsound.com/reviews/emu-systems-emax-ii-retrozone); [Wikipedia](https://en.wikipedia.org/wiki/E-mu_Emax)). The 12-bit [Emax](https://wiki.jamtronix.com/emax/index.md) is a different design |
+| I3 | Firmware studied | none read. Boot PROM parts and the address map from [MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emax.cpp); operating system versions from reviews and an owners' FAQ |
+| I4 | Units examined | none |
+| I5 | Findings as of | 28 Dec 2026 |
+| I6 | Study level | documents only |
+| I7 | Released | autumn 1989; the Turbo in 1990 (reported: [Wikipedia](https://en.wikipedia.org/wiki/E-mu_Emax)); made until 1995 (reported: [Sound On Sound, Jul 1998](https://www.soundonsound.com/reviews/emu-systems-emax-ii-retrozone)) |
+| I8 | Latest official firmware | 2.14 (reported: [Sound On Sound, Jul 1998](https://www.soundonsound.com/reviews/emu-systems-emax-ii-retrozone); [Emax II FAQ, Feb 1993](https://synth-diy.org/yg-archives2/raw/emax/files/5_EMAX-SDSLOADER-Program/7_emax.faq.htm)) |
+
+## Status
+
+| ID | Part | Status | File |
+|---|---|---|---|
+| S1 | Documented MIDI | partial: E-mu's chart and MIDI functions from the operation manual; the Emax II SysEx document (offered on request) was not found | [midi-documented.md](https://wiki.jamtronix.com/emax-ii/midi-documented/index.md) |
+| S2 | Undocumented MIDI | the SysEx messages of a third-party editor, the [CTRLR panel for the Emax II](https://synth-diy.org/yg-archives2/raw/emax/files/8_CTRLR-Panel-EmaxII/1_emaxII.panel), which match E-mu's SysEx document for the first Emax | [midi-undocumented.md](https://wiki.jamtronix.com/emax-ii/midi-undocumented/index.md) |
+| S3 | Hardware and memory map | processor, peripherals and address map from the [MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emax.cpp) skeleton driver; the sound chips not identified | [hardware.md](https://wiki.jamtronix.com/emax-ii/hardware/index.md) |
+| S4 | Boot and firmware update | boot PROM, OS loaded from floppy or hard disk, OS copied to every formatted disk, **hidden diagnostics behind a code** | [boot-and-firmware.md](https://wiki.jamtronix.com/emax-ii/boot-and-firmware/index.md) |
+| S5 | File and filesystem formats | floppy geometry and bank file sizes from [emx](https://synth-diy.org/yg-archives2/raw/emax/files/3_EmaxUtil/2_emx.txt); hard disk banks; byte layout not decoded | [file-formats.md](https://wiki.jamtronix.com/emax-ii/file-formats/index.md) |
+| S6 | Menu map | every module's numbered functions and the Master Special submodule, from the operation manual; no script can navigate it | [menu-map.md](https://wiki.jamtronix.com/emax-ii/menu-map/index.md) |
+
+## Main findings
+
+| ID | Finding | Tag |
+|---|---|---|
+| F1 | **Hidden diagnostics**: Master, 9 (Special) offers 1 to 8; press 9, then enter the code 3629 (the letters EMAX on a phone keypad). They test the SCSI hard disk, the floppy, RAM and GRAM | reported ([Sound On Sound, Jul 1998](https://www.soundonsound.com/reviews/emu-systems-emax-ii-retrozone); [Emax II FAQ, Feb 1993](https://synth-diy.org/yg-archives2/raw/emax/files/5_EMAX-SDSLOADER-Program/7_emax.faq.htm)) |
+| F2 | The same scheme as the first Emax, whose hidden diagnostics are one number past the last Special item, and the Emulator III, which also asks for a code | inferred, from [Emax](https://wiki.jamtronix.com/emax/index.md) and [Emulator III](https://wiki.jamtronix.com/emulator-iii/index.md) |
+| F3 | A National NS32CG16 at 10 MHz with a 16 KB boot PROM, an NCR 5380 SCSI chip, a WD1772 floppy controller, two 6850 serial chips, an 8254 timer, a 2 × 16 character LCD and a small serial EEPROM | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emax.cpp)) |
+| F4 | The OS loads from disk at every power-on, and formatting a disk writes the running OS onto it; an install disk unlocks memory upgrades | documented ([operation manual, Master](https://synth-diy.org/yg-archives2/raw/emax/files/18_Emax-II-manual/11_06-Master.pdf)); reported ([Emax II FAQ, Feb 1993](https://synth-diy.org/yg-archives2/raw/emax/files/5_EMAX-SDSLOADER-Program/7_emax.faq.htm)) |
+| F5 | A third-party editor sends `F0 18 02 …`: E-mu's ID, the first Emax's product byte `02`, and commands `1A`, `1B` and `1E` laid out as in E-mu's 1986 Emax document. The Emax II apparently keeps the Emax command set | reported ([CTRLR panel for the Emax II](https://synth-diy.org/yg-archives2/raw/emax/files/8_CTRLR-Panel-EmaxII/1_emaxII.panel)); documented for the Emax ([E-mu, Emax MIDI and RS-422 specs, 1986](https://synth-diy.org/yg-archives2/raw/emax/files/32_EmaxMIDI.pdf)); inferred |
+| F6 | Floppies are 3.5-inch double density with 10 sectors of 512 bytes a track, 80 tracks, two sides; Emax I and II floppies share the format | reported ([emx](https://synth-diy.org/yg-archives2/raw/emax/files/3_EmaxUtil/2_emx.txt), [emaxio.h](https://synth-diy.org/yg-archives2/raw/emax/files/4_EMAX-SRC-FOLDER/9_EMAXIO.H)) |
+| F7 | Hard disks hold 100 banks; a bank is as large as the unit's memory, so a disk over 800 MB is wasted | reported ([Emax II FAQ, Feb 1993](https://synth-diy.org/yg-archives2/raw/emax/files/5_EMAX-SDSLOADER-Program/7_emax.faq.htm)) |
+
+Related: [Emax](https://wiki.jamtronix.com/emax/index.md), its 12-bit predecessor; [Emulator III](https://wiki.jamtronix.com/emulator-iii/index.md), with the same processor family; [ESI](https://wiki.jamtronix.com/esi/index.md), which replaced it and imports its banks.
+
+Across models: [E-mu samplers compared](https://wiki.jamtronix.com/topics/compare-emu-emulators/index.md); [sampler disk formats and their tools](https://wiki.jamtronix.com/topics/topic-sampler-disk-formats/index.md).
+
+## Sources
+
+[sources.md](https://wiki.jamtronix.com/emax-ii/sources/index.md). Provenance tags are explained in the [top-level README](https://wiki.jamtronix.com/about/index.md#provenance).

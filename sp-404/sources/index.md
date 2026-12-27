@@ -1,0 +1,59 @@
+# Roland SP-404 family: sources
+
+## Documents
+
+| ID | Title | Version, date | Where from | Used for |
+|---|---|---|---|---|
+| D1 | SP-404MKII Reference Manual (HTML) | 5.50; MIDI chart version 5, 1 Jul 2025 | [static.roland.com](https://static.roland.com/manuals/sp-404mk2_reference_v550/en-US/index.html); PDF edition [SP-404mk2_v550_reference_eng04_W.pdf](https://static.roland.com/assets/media/pdf/SP-404mk2_v550_reference_eng04_W.pdf); all editions on [Roland's manuals page](https://www.roland.com/global/support/by_product/sp-404mk2/owners_manuals/) | MIDI chart, note map, CC effect numbers, system settings, card folders, image formats, specifications, panel and shortcuts |
+| D2 | SP-404MKII System Program 5.52 page | Jun 2026, with history back to 4.04 | [roland.com](https://www.roland.com/global/support/by_product/sp-404mk2/updates_drivers/174cc2fc-ddb2-4128-87a0-848b882cdcea/) | versions, update procedure, version check |
+| D3 | SP-404MKII System Program 4.04 page | Apr 2024, with history back to 3.00 | [tr.roland.com](https://tr.roland.com/support/by_product/sp-404mk2/updates_drivers/508400) | 3.x versions |
+| D4 | SP-404MKII System Program 3.02 page | May 2023, with history back to 1.11 | [tw.roland.com](https://tw.roland.com/support/by_product/sp-404mk2/updates_drivers/507270) | 1.x and 2.x versions |
+| D5 | Roland press release, SP-404MKII | 13 Oct 2021 | [roland.com](https://www.roland.com/us/company/press_releases/2021/Roland-Announces-SP-404MKII-Creative-Sampler-and-E/) | release |
+| D6 | SP-404SX Owner's Manual (seven languages) | 2009; MIDI chart 1.00, 1 Jul 2009 | [static.roland.com](https://static.roland.com/assets/media/pdf/SP-404SX_egfsipd02_W.pdf) | SX MIDI, card folders, functions, factory reset, power-on keys, specifications |
+| D7 | SP-404SX System Update 1.07 page | undated | [roland.com](https://www.roland.com/us/support/by_product/sp-404sx/updates_drivers/39ba2f11-6740-46d0-9286-0229f3c71bf7/) | SX versions and update procedure |
+| D8 | SP-404A support downloads | — | [roland.com](https://www.roland.com/global/support/by_product/sp-404a/updates_drivers/) | the Wave Converter for the SX and A |
+| D9 | Roland press release, SP-404A | 2017 | [roland.com](https://www.roland.com/us/company/press_releases/2017/ROLAND-INTRODUCES-SP-404A-LINEAR-WAVE-SAMPLER/) | release |
+| D10 | SP-404 Service Notes | Sep 2005; Oct 2006 edition | [a copy on music-electronics-forum.com](https://music-electronics-forum.com/filedata/fetch?id=981354) | SP-404 specifications, parts, version check, backup, factory initialisation, update, test mode |
+| D11 | SP-404 System Update 1.04 page | undated | [roland.com](https://www.roland.com/global/support/by_product/sp-404/updates_drivers/21b13e64-a247-438e-85bb-2589ce9fc656/) | SP-404 latest version |
+| D12 | Wikipedia: Roland SP-404 | — | [en.wikipedia.org](https://en.wikipedia.org/wiki/Roland_SP-404) | release years of the SP-404 and SX |
+
+Facts are paraphrased from these documents, not quoted.
+
+## Firmware builds read
+
+None. No firmware was downloaded or read for this folder.
+
+## Tools
+
+None run. The folder was written from documents and other people's published work.
+
+## Prior art
+
+| ID | Project | What it covers |
+|---|---|---|
+| A1 | [TuscanPL/SparkyMK2](https://github.com/TuscanPL/SparkyMK2) ([notes](https://github.com/TuscanPL/SparkyMK2/tree/main/docs/re)) | open editor and librarian for the MKII over USB; its notes give the USB topology, the serial link, and the `SMP` and `PADCONF.BIN` formats |
+| A2 | [iare-digital/open404](https://github.com/iare-digital/open404) ([protocol](https://github.com/iare-digital/open404/blob/main/docs/PROTOCOL.md)) | Go library and command line for the MKII's serial protocol: short commands, parameters, the SysEx file channel, patterns to MIDI files |
+| A3 | [moahbeatlab/404tui](https://github.com/moahbeatlab/404tui) ([unit messages](https://github.com/moahbeatlab/404tui/blob/main/docs/unit-messages.md)) | terminal app for the MKII, a port of [TuscanPL/SparkyMK2](https://github.com/TuscanPL/SparkyMK2); what the unit sends on USB MIDI and in its status reply |
+| A4 | [jjjadeRRR/404Lab](https://github.com/jjjadeRRR/404Lab) ([hardware notes](https://github.com/jjjadeRRR/404Lab/blob/main/knowledge/notes/hardware.md), [safety](https://github.com/jjjadeRRR/404Lab/blob/main/docs/SAFETY.md)) | MKII firmware research and mod builder: chips, memory map, loader, dangerous update files, the BMC link |
+| A5 | [nickpetty/dm-404](https://github.com/nickpetty/dm-404) | MKII emulator: Roland's 5.52 program on an emulated i.MX RT1060 in QEMU, with a DAW plug-in |
+| A6 | [gsterlin/sp404mk2-tools](https://github.com/gsterlin/sp404mk2-tools) | early notes and scripts on the MKII's `PADCONF.BIN` and pattern files |
+| A7 | [oblivia-simplex/404-stems](https://github.com/oblivia-simplex/404-stems) | MKII project files arranged as stems |
+| A8 | [klangfeld-labs/doom-os](https://github.com/klangfeld-labs/doom-os) ([site](https://klangfeldlabs.com/doom-os)) | a modified 5.52 for the MKII with a sequencer, piano roll and instruments; web patcher |
+| A9 | [tracelistener/SP-ETC](https://github.com/tracelistener/SP-ETC) | a fork of [DOOM OS](https://github.com/klangfeld-labs/doom-os) for the MKII with a sound generator and drum kits |
+| A10 | [Side-Piece](https://freakierfirmware.com/sp-404mk2/) | an added OS layer for the MKII built from the owner's 5.52 file |
+| A11 | [izzieg-byte/tallfree](https://github.com/izzieg-byte/tallfree) | screen-reader firmware for the MKII, from 5.52 |
+| A12 | [littletools404/404busdriver](https://github.com/littletools404/404busdriver) | Web MIDI controller for the MKII's effect buses |
+| A13 | [moahbeatlab/404jam](https://github.com/moahbeatlab/404jam) | fork of [littletools404/404busdriver](https://github.com/littletools404/404busdriver) with more controls |
+| A14 | [c023-DeV/SpTool](https://github.com/c023-DeV/SpTool) | Web MIDI effect controller for the MKII |
+| A15 | [fxcircus/roland-sp404mkii-controller](https://github.com/fxcircus/roland-sp404mkii-controller) | Web MIDI controller and monitor for the MKII |
+| A16 | [SP-404MKII FX CTRL](https://wftlrd.uk/sp404mk2fxctrl/) | closed-source browser effect controller for the MKII |
+| A17 | [danielmcc123/doom-os-midi-conductor](https://github.com/danielmcc123/doom-os-midi-conductor) | a [DOOM OS](https://github.com/klangfeld-labs/doom-os) add-on that plays external synths from the MKII |
+| A18 | [alei1180/sp-404-audio-converter](https://github.com/alei1180/sp-404-audio-converter) | browser converter of audio to the WAV formats of the SX, A and MKII |
+| A19 | [good-scoop-labs/sp-404sx-extrafirmware](https://github.com/good-scoop-labs/sp-404sx-extrafirmware) ([developer notes](https://github.com/good-scoop-labs/sp-404sx-extrafirmware/blob/main/docs/DEV_NOTES.md)) | custom firmware for the SX and A, patched from 1.07; the update container, memory map and test-mode entry |
+| A20 | [jeromeboivin/404next](https://github.com/jeromeboivin/404next) ([hardware notes](https://github.com/jeromeboivin/404next/tree/main/docs/hardware)) | custom firmware for the SX and A, built on [EXTRAfirmware](https://github.com/good-scoop-labs/sp-404sx-extrafirmware), and an emulator of the whole machine; the SH7263, the WSP, the SD format, MIDI IN |
+| A21 | [MatthewCallis/super-pads](https://github.com/MatthewCallis/super-pads) | desktop manager of SX cards: pad settings, samples, patterns to and from MIDI |
+| A22 | [uttori/uttori-data-tools](https://github.com/uttori/uttori-data-tools) | the library behind [MatthewCallis/super-pads](https://github.com/MatthewCallis/super-pads): `PAD_INFO.BIN` and pattern parsers for the SX and MKII |
+| A23 | [bobgonzalez/spEdit404](https://github.com/bobgonzalez/spEdit404) | reads, edits and writes SX pattern files |
+| A24 | [TylerOderkirk/ptn2midi](https://github.com/TylerOderkirk/ptn2midi) ([write-up](http://tyleroderkirk.github.io/ptn2midi/)) | SX patterns and samples to MIDI and SoundFont files |
+| A25 | [altstrument: SP-404MKII](https://altstrument.org/devices/roland-sp-404-mkii) | a directory of the third-party MKII firmware and tools above |
+| A26 | [MAME, Roland drivers](https://github.com/mamedev/mame/tree/master/src/mame/roland) | none found: no SP-404 driver among them |

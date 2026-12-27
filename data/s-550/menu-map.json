@@ -1,0 +1,276 @@
+{
+ "device": "s-550",
+ "home": [
+  "play"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "MODE",
+   "What it does": "shows the mode list: PLAY, EDIT, UTILITY, FUNC, MIDI, DISK",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C2",
+   "Control": "MENU, SUB MENU",
+   "What it does": "the pages of a mode, and the choices on a page",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C3",
+   "Control": "COMMAND",
+   "What it does": "the commands of a page (load, save, sample, and so on)",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C4",
+   "Control": "EXECUTE",
+   "What it does": "carries out the selected item",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C5",
+   "Control": "Cursor keys (4)",
+   "What it does": "move the selection",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C6",
+   "Control": "DEC/NO, INC/YES",
+   "What it does": "change a value; answer a question",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C7",
+   "Control": "Ten keys 0–9, ENTER",
+   "What it does": "numbers and names; 1, 2 or 3 held at power-on picks the controller",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C8",
+   "Control": "Mouse (MU-1), RC-100",
+   "What it does": "the same, on screen; the RC-100 copies the panel keys at a distance",
+   "Remote": "none",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "boot": {
+   "ID": "S1",
+   "State": "`boot`",
+   "You see": "\"Please Insert System Disk\"",
+   "Path": "unknown",
+   "Set here": "the system disk; then a second sound disk for Block II",
+   "Tag": "documented"
+  },
+  "play": {
+   "ID": "S2",
+   "State": "`play`",
+   "You see": "the standard display; split and voice-group displays",
+   "Path": "(home)",
+   "Set here": "the patch in each part",
+   "Tag": "documented"
+  },
+  "edit": {
+   "ID": "S3",
+   "State": "`edit`",
+   "You see": "Tone PRM, Loop, LFO, TVF, TVA, Tone Map, Patch PRM, Split, Patch Map; Delete, Copy/Move, Disp Wave",
+   "Path": "MODE then EDIT",
+   "Set here": "tones and patches",
+   "Tag": "documented"
+  },
+  "utility": {
+   "ID": "S4",
+   "State": "`utility`",
+   "You see": "Wave Scope, Sampling, Truncate, Mix, Combine, D-Filter, Wave Loop, Wave Draw, Trig Play, UTL Backup, Convert",
+   "Path": "MODE then UTILITY",
+   "Set here": "sampling and wave edits",
+   "Tag": "documented"
+  },
+  "func": {
+   "ID": "S5",
+   "State": "`func`",
+   "You see": "Master (incl. controller mode), Initialize",
+   "Path": "MODE then FUNC",
+   "Set here": "master tune, voice mode, multi parts, outputs",
+   "Tag": "documented"
+  },
+  "midi": {
+   "ID": "S6",
+   "State": "`midi`",
+   "You see": "Message, Prog No., Monitor",
+   "Path": "MODE then MIDI",
+   "Set here": "receive channels and switches, SysEx switch and device ID, program table",
+   "Tag": "documented"
+  },
+  "disk": {
+   "ID": "S7",
+   "State": "`disk`",
+   "You see": "Load, Load P.PRM, Load Tone, DIR Patch, DIR Tone, Label Set, Save, Save P.PRM, Format, Backup, Save SYS, Change SYS",
+   "Path": "MODE then DISK",
+   "Set here": "load and save",
+   "Tag": "documented"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power",
+   "to": "boot",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: 2",
+   "to": "boot",
+   "when": "S-550: mouse chosen (S-330: Down)",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: 3",
+   "to": "boot",
+   "when": "S-550: RC-100 chosen (S-330: Right)",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: 1",
+   "to": "boot",
+   "when": "S-550: panel only (S-330: Left)",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "boot"
+   ],
+   "do": "system disk",
+   "to": "play",
+   "when": "the program and Block I loaded",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "play"
+   ],
+   "do": "MODE then EDIT",
+   "to": "edit",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "play"
+   ],
+   "do": "MODE then UTILITY",
+   "to": "utility",
+   "when": "the advanced utility pages need the system disk in the drive",
+   "remote": "none",
+   "tag": "documented; reported ([llamamusic.com](https://llamamusic.com/s50s550/sinfo.html))"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "play"
+   ],
+   "do": "MODE then FUNC",
+   "to": "func",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "play"
+   ],
+   "do": "MODE then MIDI",
+   "to": "midi",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "play"
+   ],
+   "do": "MODE then DISK",
+   "to": "disk",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "edit",
+    "utility",
+    "func",
+    "midi",
+    "disk"
+   ],
+   "do": "MODE then PLAY",
+   "to": "play",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "K1",
+   "Where": "`disk` Format, Save, Save SYS",
+   "What happens": "what is on the disk is replaced",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K2",
+   "Where": "`func` Initialize",
+   "What happens": "parameters reset",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K3",
+   "Where": "`off`",
+   "What happens": "switching off loses all of memory",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K4",
+   "Where": "`utility` Sampling",
+   "What happens": "recording over a tone replaces its wave, and any sub-tone using that wave is emptied",
+   "Tag": "documented ([supplemental notes](https://cdn.roland.com/assets/media/pdf/S330_550Basics.pdf))"
+  }
+ ],
+ "traps": []
+}
