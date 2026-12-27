@@ -7,11 +7,11 @@ This page sets the generations side by side. It is about the 828 line over time;
 [mk3-family firmware comparison](https://wiki.jamtronix.com/topics/compare-motu-mk3/index.md) instead compares the mk3-generation 828 with its mk3 siblings
 (896mk3, Traveler-mk3, UltraLite-mk3, Audio Express).
 
-**Four of these generations have now had their firmware read off line**: the two mk3-generation units (828mk3 and
-828mk3 Hybrid; see [motu-828mk3](https://wiki.jamtronix.com/motu-828mk3/index.md)), the [828x](https://wiki.jamtronix.com/motu-828x/index.md) and the
-[828es](https://wiki.jamtronix.com/motu-828es/index.md). For the original 828, the 828mkII and the 2024 USB-C 828, the facts come from MOTU's
-own pages and press releases and from independent reviews, read on the web; none of those three was opened, and **no
-unit of any generation was opened or probed for this page.** Tags: **documented** (a maker's page or document),
+**Five of these generations have now had their firmware read off line**: the two mk3-generation units (828mk3 and
+828mk3 Hybrid; see [motu-828mk3](https://wiki.jamtronix.com/motu-828mk3/index.md)), the [828x](https://wiki.jamtronix.com/motu-828x/index.md), the
+[828es](https://wiki.jamtronix.com/motu-828es/index.md) and the [2024 USB-C 828](https://wiki.jamtronix.com/motu-828-2024/index.md). For the original 828 and the
+828mkII, the facts come from MOTU's own pages and press releases and from independent reviews, read on the web;
+neither was opened, and **no unit of any generation was opened or probed for this page.** Tags: **documented** (a maker's page or document),
 **reported** (a review or news item), **code** (read from firmware, in our own work), **inferred**. See the
 [top-level README](https://wiki.jamtronix.com/about/index.md#provenance).
 
@@ -25,7 +25,7 @@ unit of any generation was opened or probed for this page.** Tags: **documented*
 | G4 | 828mk3 Hybrid | 2011 | FireWire **or** USB 2.0 | as 828mk3 | as 828mk3 | as 828mk3 | as 828mk3 | 1 IN, 1 OUT | adds a USB 2.0 host option (a second FPGA image); firmware read by us [code] |
 | G5 | 828x | 2014 | Thunderbolt **or** USB 2.0 | 2 mic/guitar + line in; line out, main, phones | S/PDIF, 2 optical banks | CueMix FX mixer (32-bit float) | EQ, compressor, reverb | 1 IN, 1 OUT | 28 in / 30 out; 24-bit to 192 kHz; FireWire dropped for Thunderbolt |
 | G6 | 828es | 2017 | Thunderbolt **or** USB 2.0, **plus** AVB/TSN Ethernet | 2 mic/guitar + 8 line in; 8 line out, 2 main, phones | S/PDIF, 2 optical banks, word clock, time code | CueMix 5 mixer (48-channel, 32-bit float) | EQ, compressor, reverb | 1 IN, 1 OUT | 28 in / 32 out; ESS Sabre32 DACs; Gigabit AVB networking, Wi-Fi/web control |
-| G7 | 828 (USB-C) | 2024 | USB-C (USB 3, 5 Gbps; USB 2 compatible) | 2 combo mic/guitar + line in; up to 10 analog out, 2 phones | S/PDIF, 2 optical banks | CueMix 5 mixer (24-channel) | 4-band EQ, compressor, reverb | 1 IN, 1 OUT (with Thru) | 28 in / 32 out; ESS DACs + AKM ADCs; 24-bit to 96 kHz; Wi-Fi control |
+| G7 | 828 (USB-C) | 2024 | USB-C (USB 3, 5 Gbps; USB 2 compatible) | 2 combo mic/guitar + line in; up to 10 analog out, 2 phones | S/PDIF, 2 optical banks | CueMix 5 mixer | 4-band EQ, compressor, reverb | 1 IN, 1 OUT (with Thru) | 28 in / 32 out; 24-bit to 96 kHz; Wi-Fi control. Firmware read: a **third, distinct architecture** — a TI Sitara DRA7/AM57xx SoC, bare-metal C++, Lattice iCE40 FPGA, no AVB [code]; see [motu-828-2024](https://wiki.jamtronix.com/motu-828-2024/index.md) |
 
 Where a cell repeats the row above ("as 828mk3"), the published figures are the same; the mk3 and Hybrid are the same
 hardware with different host options. [documented; code]
@@ -92,8 +92,18 @@ output DAC that the firmware's driver strings do not. [code; documented] See [mo
 
 The current model drops back to a single, simpler host connection — **USB-C** (USB 3, 5 Gbps; USB 2 compatible, class
 compliant so it needs no driver) — while keeping the 28-in / 32-out shape, two 5-pin MIDI DIN sockets with Thru, and a
-CueMix 5 mixer with four-band EQ, compression and reverb. [documented] Its converters are ESS DACs with AKM ADCs, at up
-to 96 kHz, and it is controlled over Wi-Fi as well as USB. [documented] MOTU dates it to NAMM, January 2024. [reported]
+CueMix 5 mixer with four-band EQ, compression and reverb. [documented] It runs at up to 96 kHz and is controlled over
+Wi-Fi as well as USB. [documented] MOTU dates it to NAMM, January 2024. [reported]
+
+Its firmware is a third clean break — neither the mk3/828x bare-metal ARM7-plus-Spartan platform nor the 828es
+embedded-Linux design. It is a **TI Sitara DRA7xx/AM57xx** application SoC (a dual Cortex-A15 MPU, an on-chip C66x DSP
+for the mixer, a PowerVR SGX GPU for the colour LCD, and a Cortex-M4 "IPU"), running a **bare-metal C++** program with
+no operating system, with a **Lattice iCE40 Ultra** FPGA for audio glue and a **USB-C** device interface — and, unlike
+the 828es, **no AVB networking stack**. The firmware ships as a brand-new `MOTU828` container wrapping one plaintext
+ARM ELF, with a 192-byte signature trailer. The converters are named only by board designator in the image, so their
+exact parts are not known from firmware. Control is a host SysEx "property" key/value surface. [code] This is MOTU's
+"Gen5" USB platform; so there are now three distinct 828 architectures at the firmware level — mk3/828x, 828es, and
+this one. See [motu-828-2024](https://wiki.jamtronix.com/motu-828-2024/index.md).
 
 ## The mixer's names, in order
 
@@ -132,7 +142,11 @@ timeline
 - **828es:** firmware read off line (MOTU AVB 1.3.4+157). The OMAP-L138 SoC, its on-chip C674x DSP, the Altera CPLD,
   the 32 MB SPI NOR flash, the Cirrus converters and the embedded-Linux/AVB design are **code**. See
   [motu-828es](https://wiki.jamtronix.com/motu-828es/index.md). No unit was probed.
-- **828 (original), 828mkII, 828 USB-C:** **no firmware read, no unit opened or probed.** Every figure in their rows
+- **828 (2024, USB-C):** firmware read off line (v1.1.8+2458f7dace00). The TI DRA7/AM57xx SoC, its on-chip C66x DSP and
+  PowerVR GPU, the Lattice iCE40 Ultra FPGA, the USB-C stack, the absence of AVB and the bare-metal C++ design are
+  **code**; the converter parts are not named in the image. See [motu-828-2024](https://wiki.jamtronix.com/motu-828-2024/index.md). No unit was
+  probed.
+- **828 (original), 828mkII:** **no firmware read, no unit opened or probed.** Every figure in their rows
   is **documented** (MOTU) or **reported** (a review or news item), with sources below.
 - Years differ from loose recollection: the 828mk3 Hybrid is **2011**, the 828x is **2014** (not 2012), and the 828es
   is **2017** (not 2018), on the dates of MOTU's and the press's own announcements. [documented; reported]

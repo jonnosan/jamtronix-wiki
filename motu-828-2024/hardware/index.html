@@ -1,0 +1,606 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MOTU 828 (2024, USB-C): Hardware · jamtronix wiki</title><meta name="description" content="MOTU 828 (2024, USB-C): specifications, chips, memory map">
+<link rel="canonical" href="https://wiki.jamtronix.com/motu-828-2024/hardware/"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2215%22%20fill%3D%22%23222%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2212%22%20fill%3D%22none%22%20stroke%3D%22%23ddd%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2223.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2220.9%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2216.0%22%20cy%3D%229.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2211.1%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%229.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3C/svg%3E"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+footer{overflow-wrap:anywhere}header b a{text-decoration:none}nav a{margin-right:.8em;display:inline-block}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:has(:target){background:#ff03}[id]{scroll-margin-top:4.5rem}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{white-space:nowrap;text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em;padding:.1rem .4rem;border:1px solid var(--line);border-radius:.3rem;background:var(--bg);color:var(--fg);cursor:pointer}#filter button.on{outline:2px solid var(--fg)}#filter{position:sticky;top:0;background:var(--bg);padding:.3rem 0;z-index:1}
+.hide{display:none}.tw{overflow-x:auto}
+.tabs{display:flex;flex-wrap:wrap;gap:.2rem;margin:.5rem 0;border-bottom:1px solid var(--line)}
+.tabs a{padding:.2rem .55rem;text-decoration:none;border:1px solid transparent;border-bottom:none;border-radius:.3rem .3rem 0 0}
+.tabs a.on{border-color:var(--line);background:var(--hi);font-weight:600}.tabs a:hover{background:var(--hi)}
+.box{border:1px solid var(--line);border-radius:.4rem;padding:.4rem .8rem;margin:.6rem 0;background:var(--hi)}
+.hl{opacity:0;text-decoration:none;margin-left:.3em;font-weight:normal}h2:hover .hl,h3:hover .hl,h4:hover .hl{opacity:.6}
+.grid{display:block}@media(min-width:1150px){body.wide{max-width:90rem}.grid{display:grid;grid-template-columns:minmax(0,1fr) 15rem;gap:2rem}
+#toc{position:sticky;top:.5rem;max-height:96vh;overflow:auto;order:2}}#toc{font-size:.88em}#toc ul{padding-left:1em;margin:.2rem 0}
+#toc summary{cursor:pointer;color:var(--mut)}select{font:inherit;max-width:13em}.filters{margin:.4rem 0}.filters label{margin-right:.8em;display:inline-block}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:block;border:1px solid var(--line);margin:.4rem 0;padding:.2rem .4rem}.stack td{display:block;border:0;padding:.05rem 0}.stack td[data-h]:before{content:attr(data-h) ": ";color:var(--mut)}.stack td:empty{display:none}}
+th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}th[aria-sort=ascending] button:after{content:" ▲"}th[aria-sort=descending] button:after{content:" ▼"}
+.grid>main:only-child{grid-column:1/-1}
+.copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "MOTU 828 (2024, USB-C): Hardware", "url": "https://wiki.jamtronix.com/motu-828-2024/hardware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-27", "description": "MOTU 828 (2024, USB-C): specifications, chips, memory map"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="MOTU 828 (2024, USB-C): Hardware"><meta property="og:url" content="https://wiki.jamtronix.com/motu-828-2024/hardware/"><meta property="og:description" content="MOTU 828 (2024, USB-C): specifications, chips, memory map"><meta property="og:image" content="https://wiki.jamtronix.com/og/motu-828-2024.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#io">I/O</a></li><li><a href="#block-diagrams">Block diagrams</a></li><ul><li><a href="#physical-chips-and-sockets">Physical: chips and sockets</a></li><li><a href="#logical-inside-the-soc-stock-firmware">Logical: inside the SoC, stock firmware</a></li><li><a href="#logical-modified-firmware">Logical: modified firmware</a></li><li><a href="#block-by-block">Block by block</a></li></ul><li><a href="#specifications">Specifications</a></li><li><a href="#chips">Chips</a></li><li><a href="#memory-map">Memory map</a></li><li><a href="#sources">Sources</a></li><li><a href="#pages">828 (2024, USB-C) pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/motu/">MOTU</a> › <a href="/motu-828-2024/">828 (2024, USB-C)</a> › Hardware · last changed 27 Dec 2026 (9e5c648) · <a id="report" data-title="828 (2024, USB-C) Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/motu-828-2024/hardware.md">GitHub</a> · <a href="/motu-828-2024/hardware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="MOTU 828 (2024, USB-C): Hardware. jamtronix wiki, https://wiki.jamtronix.com/motu-828-2024/hardware/ (last changed 27 Dec 2026, 9e5c648). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/motu-828-2024/" >Overview</a><a href="/motu-828-2024/midi-documented/" >Documented MIDI</a><a href="/motu-828-2024/midi-undocumented/" >Undocumented MIDI</a><a href="/motu-828-2024/hardware/" class="on">Hardware</a><a href="/motu-828-2024/boot-and-firmware/" >Boot and firmware</a><a href="/motu-828-2024/file-formats/" >File formats</a><a href="/motu-828-2024/menu-map/" >Menu map</a><a href="/motu-828-2024/sources/" >Sources</a><a href="/motu-828-2024/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="motu-828-2024-usb-c-hardware">MOTU 828 (2024, USB-C): hardware</h1>
+<p>From an initial off-line read of the v1.1.8+2458f7dace00 firmware update. The chips are identified from strings in
+the firmware, from the ELF section and program headers, and from the SoC register and clock names the code uses; the
+section addresses are the TI DRA7xx/AM57xx memory map. No schematic, service manual or teardown was found, and no
+unit was examined. The audio connectors are MOTU's published figures, reported; the USB-C host interface and MIDI are
+also seen in the firmware.</p>
+<h2 id="io">I/O</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Port</th>
+<th>Dir</th>
+<th>Connector</th>
+<th>Signal</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="IO1" href="#IO1">IO1</a></td>
+<td>MIDI IN</td>
+<td>in</td>
+<td>5-pin DIN</td>
+<td>MIDI</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="rid" id="IO2" href="#IO2">IO2</a></td>
+<td>MIDI OUT / Thru</td>
+<td>out</td>
+<td>5-pin DIN</td>
+<td>MIDI</td>
+<td>MOTU lists a Thru function</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO3" href="#IO3">IO3</a></td>
+<td>USB-C</td>
+<td>in / out</td>
+<td>USB-C</td>
+<td>audio and control to a computer (USB 3, 5 Gbps; USB 2 compatible; class compliant)</td>
+<td>the generation's one host port; whether it can power the unit: not stated</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO4" href="#IO4">IO4</a></td>
+<td>Mic / guitar inputs</td>
+<td>in</td>
+<td>2 × XLR / 1/4" combo</td>
+<td>mic or instrument</td>
+<td>front</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO5" href="#IO5">IO5</a></td>
+<td>Analogue line inputs</td>
+<td>in</td>
+<td>1/4" TRS</td>
+<td>line, balanced</td>
+<td>rear</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO6" href="#IO6">IO6</a></td>
+<td>Analogue line outputs</td>
+<td>out</td>
+<td>1/4" TRS</td>
+<td>line, balanced</td>
+<td>rear; up to 10 analogue outputs in all</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO7" href="#IO7">IO7</a></td>
+<td>Main outputs</td>
+<td>out</td>
+<td>2 × XLR</td>
+<td>analogue</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="rid" id="IO8" href="#IO8">IO8</a></td>
+<td>Phones</td>
+<td>out</td>
+<td>2 × jack</td>
+<td>stereo headphones, two independent</td>
+<td>front</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO9" href="#IO9">IO9</a></td>
+<td>S/PDIF coax</td>
+<td>in / out</td>
+<td>2 × RCA</td>
+<td>S/PDIF digital audio</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="rid" id="IO10" href="#IO10">IO10</a></td>
+<td>Optical A, B</td>
+<td>in / out</td>
+<td>2 optical sets, TOSLINK</td>
+<td>ADAT or S/PDIF</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="rid" id="IO11" href="#IO11">IO11</a></td>
+<td>Power</td>
+<td>in</td>
+<td>not stated</td>
+<td>not stated</td>
+<td>polarity not stated</td>
+</tr>
+</tbody>
+</table></div>
+<p>MOTU's figure for the 2024 828 is 28 in / 32 out, up to 96 kHz, over a single USB-C connection, with Wi-Fi/web control
+[reported: <a href="https://www.soundonsound.com/news/motu-redesign-828-interface">Sound On Sound</a>, <a href="https://www.kvraudio.com/news/motu-ships-redesigned-828-audio-interface-59768">KVR Audio</a>].
+No AVB Ethernet, no Thunderbolt and no word-clock BNC are listed for this generation, and none is seen in the
+firmware. The exact connector details were not confirmed against a MOTU user guide for this write-up; see
+<a href="/topics/compare-828-generations/">the 828 generations comparison</a> for the line in context.</p>
+<h2 id="block-diagrams">Block diagrams</h2>
+<pre class="mermaid">flowchart TB
+  k1[&quot;digital&quot;]:::dig
+  k2[&quot;analogue&quot;]:::ana
+  k3[&quot;converter&quot;]:::conv
+  k4([&quot;socket or control&quot;]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<p>Solid arrows carry sound, dotted arrows control.</p>
+<h3 id="physical-chips-and-sockets">Physical: chips and sockets</h3>
+<p>The SoC, DSP, GPU and FPGA are read from the firmware (strings, the ELF sections, the SoC register names, the FPGA
+bitstream header). The converters are named only by board designator (ADC0/1, DAC0/1); their exact part numbers are
+not in the image. The analogue stages and the audio wiring are inferred. The USB-C host connection uses a daughtercard
+the firmware calls the "Host Card".</p>
+<pre class="mermaid">flowchart LR
+  a([&quot;analogue inputs and outputs&quot;]):::ext &lt;--&gt; an[&quot;analogue stages: preamps, 48V, pad, volume&quot;]:::ana &lt;--&gt; cv[&quot;converters: ADC0, ADC1, DAC0, DAC1 (parts not identified)&quot;]:::conv &lt;--&gt; soc[&quot;SoC: TI DRA7xx/AM57xx&quot;]:::dig
+  d([&quot;S/PDIF, optical&quot;]):::ext &lt;--&gt; soc
+  ddr[&quot;DDR3 SDRAM, part not identified&quot;]:::dig &lt;--&gt; soc
+  fl[&quot;SPI NOR flash, part not identified&quot;]:::dig -.-&gt; soc
+  soc &lt;-. &quot;SPI at boot&quot; .-&gt; fpga[&quot;FPGA: Lattice iCE40 Ultra iCE5LP4K&quot;]:::dig
+  soc &lt;-. &quot;I2C&quot; .-&gt; an
+  soc &lt;--&gt; hc[&quot;Host Card controller&quot;]:::dig &lt;--&gt; usb([&quot;USB-C&quot;]):::ext
+  midi([&quot;MIDI IN, OUT&quot;]):::ext &lt;-.-&gt; soc
+  pan([&quot;front panel and colour LCD&quot;]):::ext &lt;-.-&gt; soc
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<h3 id="logical-inside-the-soc-stock-firmware">Logical: inside the SoC, stock firmware</h3>
+<p>The DRA7xx/AM57xx holds several cores. A <strong>Cortex-A15 MPU</strong> runs the bare-metal C++ application (<code>.text</code> at the entry
+address): boot, the clocks, PMIC and SmartReflex, I2C, the FPGA load, USB, the panel/UI and the SysEx control surface.
+An on-chip <strong>C66x DSP</strong> runs the audio mixer and effects (its image is <code>.dspimage</code>); a <strong>PowerVR SGX GPU</strong> renders the
+colour LCD (<code>.gpuimage</code>); a <strong>Cortex-M4 "IPU"</strong> is brought up (its MMU is configured) but its role was not determined.
+The mixer and effects code was not disassembled; its blocks are inferred from MOTU's CueMix 5.</p>
+<pre class="mermaid">flowchart LR
+  subgraph soc[&quot;TI DRA7xx/AM57xx SoC&quot;]
+    direction LR
+    mpu[&quot;Cortex-A15 MPU: boot, I2C, USB, FPGA load, panel/UI, SysEx&quot;]:::dig
+    dsp[&quot;C66x DSP: mixer, EQ, dynamics, reverb&quot;]:::dig
+    gpu[&quot;PowerVR SGX GPU: colour-LCD UI&quot;]:::dig
+    ipu[&quot;Cortex-M4 IPU (role not determined)&quot;]:::dig
+    mpu -. &quot;load + start&quot; .-&gt; dsp
+    mpu -. &quot;render&quot; .-&gt; gpu
+  end
+  in([&quot;inputs, USB streams&quot;]):::ext --&gt; dsp --&gt; out([&quot;outputs, USB streams&quot;]):::ext
+  host([&quot;USB-C host, Wi-Fi/web&quot;]):::ext &lt;-.-&gt; mpu
+  midiin([&quot;MIDI IN&quot;]):::ext -.-&gt; mpu -.-&gt; midiout([&quot;MIDI OUT&quot;]):::ext
+  lcd([&quot;colour LCD + front panel&quot;]):::ext &lt;-.-&gt; gpu
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<h3 id="logical-modified-firmware">Logical: modified firmware</h3>
+<p>None known.</p>
+<h3 id="block-by-block">Block by block</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Block</th>
+<th>How it works</th>
+<th>Made in</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="BB1" href="#BB1">BB1</a></td>
+<td>Sound source</td>
+<td>none: it converts, mixes and networks audio</td>
+<td>—</td>
+<td><span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="BB2" href="#BB2">BB2</a></td>
+<td>Mixer</td>
+<td>on the SoC's on-chip C66x DSP (the <code>.dspimage</code> the MPU loads and starts); CueMix 5</td>
+<td>digital, DSP (on the SoC)</td>
+<td><span class="t t-code">code</span> (the DSP image and load); <span class="t t-inferred">inferred</span> (the mixer blocks)</td>
+</tr>
+<tr>
+<td><a class="rid" id="BB3" href="#BB3">BB3</a></td>
+<td>Effects</td>
+<td>4-band EQ, compressor, reverb (MOTU's CueMix 5 set); the DSP code was not read</td>
+<td>digital, DSP (on the SoC)</td>
+<td><span class="t t-documented">documented</span> (MOTU); <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="BB4" href="#BB4">BB4</a></td>
+<td>Control</td>
+<td>the Cortex-A15 application: the panel/UI, USB, and a host SysEx property get/set surface</td>
+<td>digital, SoC MPU</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="BB5" href="#BB5">BB5</a></td>
+<td>Audio transport</td>
+<td>USB-C only (CDC + HID + WinUSB); no AVB, no Thunderbolt</td>
+<td>digital, SoC + Host Card</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="BB6" href="#BB6">BB6</a></td>
+<td>UI render</td>
+<td>the PowerVR SGX GPU drives the colour LCD (brightness, contrast, saturation)</td>
+<td>digital, SoC GPU</td>
+<td><span class="t t-code">code</span> (the GPU image and the menu); <span class="t t-inferred">inferred</span> (the render role)</td>
+</tr>
+<tr>
+<td><a class="rid" id="BB7" href="#BB7">BB7</a></td>
+<td>Glue logic</td>
+<td>a Lattice iCE40 Ultra FPGA, SPI-programmed by the MPU at boot: audio clock/reset/routing</td>
+<td>digital, FPGA</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="BB8" href="#BB8">BB8</a></td>
+<td>MIDI</td>
+<td>DIN MIDI; the path is in the MPU application, not traced</td>
+<td>digital, SoC</td>
+<td><span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="BB9" href="#BB9">BB9</a></td>
+<td>Conversion</td>
+<td>an analogue board with ADC0/1 and DAC0/1 (parts not identified); the MPU reports "No analog board detected" when absent</td>
+<td>converter</td>
+<td><span class="t t-code">code</span> (the designators); <span class="t t-inferred">inferred</span> (the stages)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="specifications">Specifications</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="H1" href="#H1">H1</a></td>
+<td>SoC</td>
+<td>TI Sitara DRA7xx / AM57xx: a dual <strong>Cortex-A15</strong> MPU, an on-chip <strong>C66x</strong> DSP, a <strong>PowerVR SGX</strong> GPU and a <strong>Cortex-M4</strong> "IPU"; exact part and speed grade not read</td>
+<td><span class="t t-code">code</span> (DRA7 register/clock strings; the ELF section map; ARMv7-A "7VE" attributes)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H2" href="#H2">H2</a></td>
+<td>Application code</td>
+<td>a <strong>bare-metal C++</strong> program (no Linux), entry <code>0x84000000</code>, built with Arm GNU Toolchain 13.2.rel1 and newlib</td>
+<td><span class="t t-code">code</span> (ELF headers, <code>.comment</code>, libstdc++ symbols)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H3" href="#H3">H3</a></td>
+<td>DSP</td>
+<td>the SoC's on-chip C66x core; runs the mixer, loaded and started by the MPU</td>
+<td><span class="t t-code">code</span> (<code>.dspimage</code>; "DSP Loaded", "INFO: DSP Sample Rate")</td>
+</tr>
+<tr>
+<td><a class="rid" id="H4" href="#H4">H4</a></td>
+<td>GPU</td>
+<td>the SoC's PowerVR SGX core; renders the colour LCD</td>
+<td><span class="t t-code">code</span> (the GPU image sections); <span class="t t-inferred">inferred</span> (the role)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H5" href="#H5">H5</a></td>
+<td>Glue logic</td>
+<td>Lattice iCE40 Ultra <code>iCE5LP4K-SWG36</code> FPGA, SPI-programmed at boot</td>
+<td><span class="t t-code">code</span> (the bitstream header, "Programming FPGA")</td>
+</tr>
+<tr>
+<td><a class="rid" id="H6" href="#H6">H6</a></td>
+<td>Converters</td>
+<td>an analogue board carrying ADC0, ADC1, DAC0 and DAC1; exact parts not in the image</td>
+<td><span class="t t-code">code</span> (board designators only)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H7" href="#H7">H7</a></td>
+<td>Program / boot flash</td>
+<td>SPI NOR, holding this image and the FPGA bitstream; exact part not read</td>
+<td><span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H8" href="#H8">H8</a></td>
+<td>RAM</td>
+<td>DDR3 SDRAM at <code>0x80000000</code>; part and size not read</td>
+<td><span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H9" href="#H9">H9</a></td>
+<td>Host connection</td>
+<td>USB-C (USB 3, 5 Gbps; USB 2 compatible; class compliant), via a "Host Card" daughtercard; a CDC + HID + WinUSB device</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H10" href="#H10">H10</a></td>
+<td>Network</td>
+<td>the SoC has an Ethernet MAC + MDIO PHY, but no AVB/gPTP/AVDECC/1722 stack is present</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H11" href="#H11">H11</a></td>
+<td>MIDI</td>
+<td>one IN, one OUT (DIN), with a Thru function</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="chips">Chips</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Part</th>
+<th>Role</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="C1" href="#C1">C1</a></td>
+<td>TI Sitara DRA7xx / AM57xx SoC (dual Cortex-A15 + C66x DSP + PowerVR SGX GPU + Cortex-M4 IPU)</td>
+<td>the whole brain</td>
+<td><span class="t t-code">code</span> (literal DRA7 register/clock strings — <code>RM_DSP1_RSTCTRL</code>, <code>CM_DSP1_DSP1_CLKCTRL</code>, <code>CTRL_CORE_CONTROL_DSP1_RST_VECT</code>, SmartReflex/ABB, <code>IODelayRecalibration</code>; the section map, OCMC <code>0x40300000</code>, L4_WKUP <code>0x4AE00000</code>, IPU1 MMU <code>0x58880800</code>; ARMv7-A "7VE" attributes = Cortex-A15); exact part/grade not read</td>
+</tr>
+<tr>
+<td><a class="rid" id="C2" href="#C2">C2</a></td>
+<td>on-chip C66x DSP (DSP1)</td>
+<td>audio mixer / DSP engine</td>
+<td><span class="t t-code">code</span> (<code>.dspimage</code> at <code>0x84034368</code>; "Enable DSP Clock", "DSP Loaded", "DSP: %s")</td>
+</tr>
+<tr>
+<td><a class="rid" id="C3" href="#C3">C3</a></td>
+<td>on-chip PowerVR SGX GPU</td>
+<td>colour-LCD UI rendering</td>
+<td><span class="t t-code">code</span> (<code>.gpuimage</code> / <code>.gpu_data</code> / <code>.gpu_shared</code>); <span class="t t-inferred">inferred</span> (the role, from the colour-LCD brightness/contrast/saturation menu)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C4" href="#C4">C4</a></td>
+<td>Lattice iCE40 Ultra <code>iCE5LP4K-SWG36</code> (36-ball WLCSP)</td>
+<td>audio clock/reset/routing glue, SPI-programmed at boot</td>
+<td><span class="t t-code">code</span> (bitstream header ASCII <code>Lattice / iCEcube2 2020.12.27943 / Part: iCE5LP4K-SWG36 / Date: Nov 8 2023</code>; iCE40 sync word <code>0x7EAA997E</code>; "Programming FPGA", "FPGA CDONE…")</td>
+</tr>
+<tr>
+<td><a class="rid" id="C5" href="#C5">C5</a></td>
+<td>analogue board: ADC0, ADC1, DAC0 (A/B), DAC1 (A/B)</td>
+<td>A/D and D/A conversion</td>
+<td><span class="t t-code">code</span> (designators only: "ADC 0 (IC790)", "ADC 1 (IC700)", "DAC 0 (IC800A)", "DAC 1 (IC800B)", "No analog board detected"); <strong>exact converter part numbers not in the image</strong> — no Cirrus/AKM/ESS strings, unlike the 828es</td>
+</tr>
+<tr>
+<td><a class="rid" id="C6" href="#C6">C6</a></td>
+<td>I2C expanders / mux / PMIC</td>
+<td>board control</td>
+<td><span class="t t-code">code</span> ("I2C Mux (IC4)", "Power I2C Expander (IC3)", "Jack Detect I2C Expander (IC5)", "pmic gpio")</td>
+</tr>
+<tr>
+<td><a class="rid" id="C7" href="#C7">C7</a></td>
+<td>SPI NOR flash</td>
+<td>holds this image and the FPGA bitstream</td>
+<td><span class="t t-inferred">inferred</span> ("Invalid SPI Channel", the FPGA over SPI); exact part not read</td>
+</tr>
+<tr>
+<td><a class="rid" id="C8" href="#C8">C8</a></td>
+<td>DDR3 SDRAM at <code>0x80000000</code></td>
+<td>MPU / DSP / GPU memory</td>
+<td><span class="t t-inferred">inferred</span> (the DDR base and the 4.7 MB GPU image placed there)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C9" href="#C9">C9</a></td>
+<td>"Host Card" / "USB3 Option Card" controller</td>
+<td>the USB-C host-connection daughtercard</td>
+<td><span class="t t-code">code</span> ("Host Card Controller", "USB3 Option Card", "No Host Card Present")</td>
+</tr>
+<tr>
+<td><a class="rid" id="C10" href="#C10">C10</a></td>
+<td>Ethernet MAC + MDIO PHY (on-SoC MAC)</td>
+<td>present but with no AVB stack; likely service/bring-up or unused on this USB model</td>
+<td><span class="t t-code">code</span> ("GMAC DPLL", "mdio read/write phy:…"); no AVB strings anywhere</td>
+</tr>
+</tbody>
+</table></div>
+<p>There is no Spartan FPGA and no separate ARM7 as in the mk3/828x, and no Altera CPLD and no embedded Linux as in the
+828es: the mixing is on the SoC's on-chip C66x DSP, the UI is rendered by the SoC's GPU, and the only external
+programmable logic is the Lattice iCE40 Ultra FPGA [<span class="t t-code">code</span>].</p>
+<h2 id="memory-map">Memory map</h2>
+<p>From the ELF section and program headers of the carved payload. The addresses <code>0x40300000</code> (OCMC on-chip SRAM),
+<code>0x4AE00000</code> (L4_WKUP interconnect), <code>0x58880800</code>/<code>0x58882000</code> (IPU1 MMU) and <code>0x80000000</code> (DDR) are the TI
+DRA7xx/AM57xx map; the carved sections confirm each.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Section</th>
+<th>VADDR</th>
+<th>Size</th>
+<th>Contents</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="M1" href="#M1">M1</a></td>
+<td><code>.boot</code></td>
+<td><code>0x40300000</code></td>
+<td><code>0x5B0</code></td>
+<td>boot stub in OCMC_RAM1 (on-chip SRAM)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M2" href="#M2">M2</a></td>
+<td><code>.constdata</code></td>
+<td><code>0x40304000</code></td>
+<td><code>0xDD59</code></td>
+<td>const / rodata (the readable strings)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M3" href="#M3">M3</a></td>
+<td><code>.data</code></td>
+<td><code>0x40311D60</code></td>
+<td><code>0x13980</code></td>
+<td>data and a <code>0x4000xxxx</code> pointer/vector table</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M4" href="#M4">M4</a></td>
+<td><code>.bss</code></td>
+<td><code>0x40325700</code></td>
+<td><code>0x13660</code></td>
+<td>zero-init</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M5" href="#M5">M5</a></td>
+<td><code>.gpu_shared</code></td>
+<td><code>0x40339000</code></td>
+<td><code>0x200</code></td>
+<td>GPU shared memory</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M6" href="#M6">M6</a></td>
+<td><code>.ram_nocache</code></td>
+<td><code>0x40375000</code></td>
+<td><code>0x900</code></td>
+<td>non-cached RAM</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M7" href="#M7">M7</a></td>
+<td><code>.stack</code></td>
+<td><code>0x40376000</code></td>
+<td><code>0xA000</code></td>
+<td>stack</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M8" href="#M8">M8</a></td>
+<td><code>.l4_wkup</code></td>
+<td><code>0x4AE00000</code></td>
+<td><code>0x200000</code></td>
+<td>L4_WKUP interconnect window (SoC fingerprint)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M9" href="#M9">M9</a></td>
+<td><code>.ipu1_unicache_mmu</code></td>
+<td><code>0x58880800</code></td>
+<td><code>0x800</code></td>
+<td>IPU1 (Cortex-M4) unicache MMU</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M10" href="#M10">M10</a></td>
+<td><code>.ipu1_mmu</code></td>
+<td><code>0x58882000</code></td>
+<td><code>0x1000</code></td>
+<td>IPU1 MMU</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M11" href="#M11">M11</a></td>
+<td><code>.gpuimage</code></td>
+<td><code>0x80000000</code></td>
+<td><code>0x48524C</code> (4.74 MB)</td>
+<td>PowerVR SGX GPU microcode + UI/display assets (in DDR)</td>
+<td><span class="t t-code">code</span> (placement); <span class="t t-inferred">inferred</span> (the role)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M12" href="#M12">M12</a></td>
+<td><code>.gpu_data</code></td>
+<td><code>0x83F00000</code></td>
+<td><code>0x1E340</code></td>
+<td>GPU data</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M13" href="#M13">M13</a></td>
+<td><code>.text</code></td>
+<td><code>0x84000000</code></td>
+<td><code>0x34368</code> (213 KB)</td>
+<td>the main Cortex-A15 application code (entry)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M14" href="#M14">M14</a></td>
+<td><code>.dspimage</code></td>
+<td><code>0x84034368</code></td>
+<td><code>0x20000</code> (128 KB)</td>
+<td>the C66x DSP image, loaded to DSP1</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M15" href="#M15">M15</a></td>
+<td><code>.fpgaimage</code></td>
+<td><code>0x84054368</code></td>
+<td><code>0x116AA</code> (71 KB)</td>
+<td>the Lattice iCE40 Ultra bitstream</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>The MPU, DSP, GPU and FPGA images all ship in the one ELF; the Cortex-A15 application programs the FPGA, loads and
+starts the DSP, and brings up the GPU at boot [<span class="t t-code">code</span>]. The SoC uses TI's McASP multichannel audio serial port between
+the converters and the digital side [<span class="t t-code">code</span>: "Digital McASP", "McASP Reset Timeout"].</p>
+<h2 id="sources">Sources</h2>
+<p><a href="/motu-828-2024/sources/">Sources</a>.</p><div data-pagefind-ignore><h2 id="pages">828 (2024, USB-C) pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/motu-828-2024/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/motu-828-2024/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/motu-828-2024/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/motu-828-2024/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/motu-828-2024/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/motu-828-2024/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/motu-828-2024/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/motu-828-2024/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>27 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 27 Dec 2026 from 9e5c648</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+let shown=0,tagged=0,other=0;document.querySelectorAll('main table').forEach(tb=>{const rs=tb.querySelectorAll('tbody tr');
+if(!tb.querySelector('tbody .t')){other+=rs.length;return;}rs.forEach(r=>{const ok=!t||!!r.querySelector('.t-'+t);
+r.classList.toggle('hide',!ok);tagged++;shown+=ok;});});const n=document.getElementById('fcount');
+n.textContent=t?`showing ${shown} of ${tagged} tagged rows`+(other?` (${other} rows in tables without tags are left as they are)`:''):'';
+if(t){const first=[...document.querySelectorAll('main tbody tr')].find(r=>!r.classList.contains('hide')&&r.querySelector('.t-'+t));
+if(first)first.scrollIntoView({block:'center'});}});}
+document.querySelectorAll('main h2[id],main h3[id],main h4[id]').forEach(h=>{const a=document.createElement('a');
+a.className='hl';a.href='#'+h.id;a.textContent='¶';a.title='Copy a link to this section';h.appendChild(a);});
+document.addEventListener('click',e=>{const a=e.target.closest('a.hl,a.rid,#cite');if(!a)return;e.preventDefault();
+const txt=a.id==='cite'?a.dataset.cite:location.origin+location.pathname+a.getAttribute('href');
+if(a.id!=='cite')history.replaceState(null,'',a.getAttribute('href'));navigator.clipboard.writeText(txt).then(()=>{
+const t=document.createElement('div');t.className='copied';t.textContent=a.id==='cite'?'Citation copied':'Link copied';
+document.body.appendChild(t);setTimeout(()=>t.remove(),1500);});});
+const toc=document.getElementById('toc');if(toc&&matchMedia('(max-width:1149px)').matches)toc.open=false;
+const fl=document.querySelectorAll('.filters select');if(fl.length){const run=()=>{const want={};fl.forEach(x=>want[x.name]=x.value);let n=0;
+document.querySelectorAll('#devtable tbody tr').forEach(r=>{const ok=Object.entries(want).every(([k,v])=>!v||(' '+r.dataset[k]+' ').includes(' '+v+' '));
+r.classList.toggle('hide',!ok);n+=ok;});document.getElementById('devcount').textContent=n;};fl.forEach(x=>x.addEventListener('change',run));}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script><script type="module">import m from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";m.initialize({startOnLoad:true,securityLevel:"strict",deterministicIds:true,theme:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"default"});</script></body></html>
