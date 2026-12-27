@@ -156,6 +156,60 @@ The device's FireWire register space, as far as the Linux driver uses it:
 [snd-firewire-ctl-services](https://github.com/alsa-project/snd-firewire-ctl-services) documents many more
 registers and the command-DSP messages; they are not repeated here.
 
+## Inside the v1.06 application (FireWire model)
+
+Read from code; nothing here was tried on a unit.
+
+| ID | Item | Value | Tag |
+|---|---|---|---|
+| AP1 | Kernel | a small pre-emptive kernel that looks like uC/OS-II. Tasks by priority: 4 FireWire, 5 USB, 6 time code, 8 audio, 11 the main task (panel, menus, mixer parameters, saving) | code; inferred (kernel name) |
+| AP2 | Display | 2 × 16 characters, HD44780 commands, on its own SPI chip select with the register-select line on PIOA bit 25: not behind the FPGA. Eight custom characters, loaded in sets for the meters. The firmware keeps no copy of the screen | code |
+| AP3 | LEDs and meters | 18 bytes written in one burst to FPGA registers `0x120`–`0x131`: `0x120`–`0x129` per-channel bars, `0x12A`–`0x12F` the mic and selectable meters, `0x130` and `0x131` flags | code; inferred (which flag is which) |
+| AP4 | Knobs and switches | eight free-running 8-bit counters at FPGA `0x100`–`0x107` and a switch byte at `0x108`, polled by the main task about every 41 ms; there is no event queue | code |
+| AP5 | Mixer parameters | one setter (block, item, parameter, element, value), called only from the main task. Block 2 is the eight mixes: item 0 holds the output assignment (0 MAIN, 1–4 the analogue pairs, 5 S/PDIF, 6 PHONES, 7–14 ADAT pairs, `FF` none; an output belongs to one mix), the mix mute and the master fader; items 2–29 are the 28 inputs (mute, solo, pan, fader). Faders are linear gain 0 to 1.0, pan −1 to +1 | code |
+| AP6 | Defaults and saving | inputs start muted and mixes 2–8 have no output, so a route is three settings. A change is saved to the serial flash about 17 s after the last one. 16 presets | code |
+| AP7 | Memory | data and zeroed data `0x200000`–`0x206124`, heap `0x206128`–`0x20FF27`, stacks above. Code ends at `0x32FA3`; `0x32FA4`–`0x3FFFB` is zero fill (53 KB); the word at `0x3FFFC` is the byte sum of the application, which the application itself never checks | code |
+
+## FPGA register file (FireWire v1.06)
+
+Read from the application and from the FPGA design decoded out of the update file, and seen in simulation of that
+design; not on a unit. Pin numbers assume the PQ208 package.
+
+| ID | Item | Value | Tag |
+|---|---|---|---|
+| FP1 | Link | SPI from the ARM, chip select 2 (PA10), 16-bit words, mode 0, MSB first | code |
+| FP2 | Word | bit 15 = read, bits 14–8 = register (`7F` selects the page register), bits 7–0 = data. Address = page × 128 + register. A read is three words: page, read, the same read again; the data comes back with the third | code |
+| FP3 | Pins | MISO P87, chip select P112, MOSI P102, SCK P103, reset P110 (active high), register clock P153; MIDI IN P132, MIDI OUT P133 (switched between MIDI IN, for thru, and the transmitter) | code (decoded design); inferred (package) |
+| FP4 | Reads after reset | `0x001` = `A5`; `0x074` and `0x07B`–`0x07E` = `FF` (unmapped); `0x077` reads back what was written. 1,646 of the 2,048 addresses are unmapped | code (simulation of the decoded design) |
+| FP5 | The ARM's other SPI buses | 0 the serial flash, 2 the display, 3 the FPGA; 1 and 4 share chip select 3 | code; inferred (2) |
+
+## Serial flash pages (FireWire v1.06)
+
+| ID | Pages (528 bytes each) | Contents | Tag |
+|---|---|---|---|
+| SF1 | `0x000` | machine information | code |
+| SF2 | `0x001`–`0x226` | no reference in the application | inferred (absence) |
+| SF3 | `0x227`–`0x440` | FPGA configuration: length and byte sum (two words), then the bitstream | code |
+| SF4 | `0x44d`–`0x582` | DSP program, compressed, with the same two-word header | code |
+| SF5 | `0x60f`–`0x74e` | 16 presets | code |
+| SF6 | `0x74f`–`0xffa` | saved settings, in rotating slots | code |
+
+The chip's two RAM buffers are both in use: one by the settings store, the other by the preset store.
+
+## DSP program (FireWire v1.06)
+
+Read from a disassembly made with Ghidra and the C6000 module of
+[aleph-void/Ghidra-Rare](https://github.com/aleph-void/Ghidra-Rare); not measured.
+
+| ID | Item | Value | Tag |
+|---|---|---|---|
+| DS1 | Image | a TI boot script of 204,976 bytes once unpacked, 56 loads, entry `0x800e0800`. It sets the PLL and SDRAM first. It is not the Hybrid's DSP program: the structure is alike, the addresses differ | code |
+| DS2 | Where it runs | internal RAM `0x10001000`–`0x1001dc9f` and SDRAM `0x80000000`–`0x801009a0`. Written in C++ (29 static constructors) | code |
+| DS3 | Rate families | three overlays (1×, 2×, 4× rates), one of them copied to `0x1001dca0` at start. A change of rate restarts the whole DSP program | code |
+| DS4 | Audio path | one interrupt, from the dMAX transfer engine, calls a block function on 8 frames. The chain is a single function of fixed calls, not a table of blocks; the 4× overlay leaves out the reverb, EQ and dynamics calls | code; inferred (which call is which) |
+| DS5 | Messages from the ARM | first bytes `s b e i f I F`; replies `ML` and `XF`. A parameter id is block, item, parameter, element, one byte each, as on the ARM side; the parameters are 72 C++ objects, not a flat table | code |
+| DS6 | Reverb memory | the only large buffer: SDRAM `0x80200000`, 560 KB, run through dMAX with 28 write and 58 read taps a block. No code names the SDRAM above it | code; inferred (absence) |
+
 ## Sources
 
 [sources.md](https://wiki.jamtronix.com/motu-828mk3/sources/index.md).

@@ -62,8 +62,20 @@ interrupted application flash leaves the unit in the same "needs firmware" state
 force the boot loader at power-on, or to recover its command processor after an interrupted flash, hold the PAGE
 knob while powering on.
 
+## How the application loads the FPGA and DSP (FireWire v1.06)
+
+Read from code; not tried on a unit.
+
+| ID | Item | Value | Tag |
+|---|---|---|---|
+| L1 | FPGA | at start the main task loads the configuration from serial-flash page `0x227`: it pulses PROG_B (PA27), then reads the flash without keeping the bytes, so the FPGA takes its configuration straight from the flash's output | code; inferred (the direct path) |
+| L2 | Check | the stored byte sum is compared only after the whole stream has gone in. On a mismatch the load is tried again for ever, with interrupts masked, so the USB header does not answer. DONE is read but does not stop the start | code |
+| L3 | The page is an argument | the loader takes the page number as a parameter; the start-up code passes `0x227` | code |
+| L4 | DSP | loaded from page `0x44d` after the FPGA. Its stored sum is never checked. A load that fails offers "Press PAGE to skip"; the start also waits on FPGA register `0x0C` bit 0 with no timeout | code |
+
 ## Open questions
 
 | ID | Question |
 |---|---|
 | Q1 | Whether the boot loader checks anything beyond the file's byte sums and CRC. No separate "finalise" step is needed: a valid application image clears the "CPU not valid" state by itself at the next boot |
+| Q2 | Whether the boot loader itself reads the PAGE knob when the application is valid, or relies on the application. The knobs are read through the FPGA, and the boot loader has only been seen with an invalid application |
