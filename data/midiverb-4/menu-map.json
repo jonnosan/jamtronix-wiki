@@ -1,0 +1,460 @@
+{
+ "device": "midiverb-4",
+ "home": [
+  "program"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "VALUE knob",
+   "What it does": "programs in Program mode; the flashing value elsewhere",
+   "Remote": "program change",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C2",
+   "Control": "PROG",
+   "What it does": "Program mode; again toggles Preset and User bank",
+   "Remote": "CC 0 then program change picks the bank",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C3",
+   "Control": "EDIT/PAGE",
+   "What it does": "Edit mode from Program mode; the next page in Edit or Utility, round to the first",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C4",
+   "Control": "UTIL",
+   "What it does": "Utility mode, on its last page; on page 6 it sends the dump",
+   "Remote": "SysEx requests send the same data",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C5",
+   "Control": "A/NAME, B/ESC, C/<, D/>",
+   "What it does": "pick parameter A–D on a page (held over a second: its help text); in Store, name editing",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C6",
+   "Control": "STORE",
+   "What it does": "first press: choose the slot and name; second press: store",
+   "Remote": "SysEx opcode `05` stores the edit buffer",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C7",
+   "Control": "INPUT, OUTPUT",
+   "What it does": "input and output levels; both together: automatic input level",
+   "Remote": "system info dump carries the levels",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C8",
+   "Control": "PROG+UTIL",
+   "What it does": "bypass on or off",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C9",
+   "Control": "POWER",
+   "What it does": "power",
+   "Remote": "none",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "program": {
+   "ID": "S1",
+   "State": "`program`",
+   "You see": "the program number, PRESET or USER, the name, the configuration's routing, the meters",
+   "Path": "(home)",
+   "Set here": "the program",
+   "Tag": "documented"
+  },
+  "edit.page1": {
+   "ID": "S2",
+   "State": "`edit.page1`",
+   "You see": "the parameter names of page 1, PAGE 1 boxed",
+   "Path": "EDIT/PAGE",
+   "Set here": "up to four parameters, A–D",
+   "Tag": "documented"
+  },
+  "edit.page2": {
+   "ID": "S3",
+   "State": "`edit.page2`",
+   "You see": "page 2",
+   "Path": "EDIT/PAGE, EDIT/PAGE to page",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "edit.page3": {
+   "ID": "S4",
+   "State": "`edit.page3`",
+   "You see": "page 3, where the configuration has one",
+   "Path": "EDIT/PAGE, EDIT/PAGE to page",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "edit.page4": {
+   "ID": "S5",
+   "State": "`edit.page4`",
+   "You see": "page 4, where the configuration has one",
+   "Path": "EDIT/PAGE, EDIT/PAGE to page",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "util.footswitch": {
+   "ID": "S6",
+   "State": "`util.footswitch`",
+   "You see": "`Foostwitch Dry Defeat`, page 1",
+   "Path": "UTIL, EDIT/PAGE to page",
+   "Set here": "footswitch mode (Adv, bYP, ctL); dry defeat",
+   "Tag": "documented"
+  },
+  "util.cascade": {
+   "ID": "S7",
+   "State": "`util.cascade`",
+   "You see": "`Dual Programs: Cascade`, page 2",
+   "Path": "UTIL, EDIT/PAGE to page",
+   "Set here": "cascade on or off",
+   "Tag": "documented"
+  },
+  "util.midi": {
+   "ID": "S8",
+   "State": "`util.midi`",
+   "You see": "`MIDI: Chan Thru PChg`, page 3",
+   "Path": "UTIL, EDIT/PAGE to page",
+   "Set here": "channel 01–16 or 00 omni; thru; program change Off, On, tbL",
+   "Tag": "documented"
+  },
+  "util.modulators": {
+   "ID": "S9",
+   "State": "`util.modulators`",
+   "You see": "`Mod#X AmpX Mod#Y AmpY`, page 4",
+   "Path": "UTIL, EDIT/PAGE to page",
+   "Set here": "modulator sources and amounts",
+   "Tag": "documented"
+  },
+  "util.program-table": {
+   "ID": "S10",
+   "State": "`util.program-table`",
+   "You see": "`Program Tbl: MIDI User` (or `Pset`), page 5",
+   "Path": "UTIL, EDIT/PAGE to page",
+   "Set here": "each incoming program number's target",
+   "Tag": "documented"
+  },
+  "util.sysex": {
+   "ID": "S11",
+   "State": "`util.sysex`",
+   "You see": "`Send MIDI Sysex: All`, page 6; UTIL flashes",
+   "Path": "UTIL, EDIT/PAGE to page",
+   "Set here": "All, Buffer or Table",
+   "Tag": "documented"
+  },
+  "store": {
+   "ID": "S12",
+   "State": "`store`",
+   "You see": "the target slot and name; STORE flashes",
+   "Path": "STORE",
+   "Set here": "slot, name",
+   "Tag": "documented"
+  },
+  "compare": {
+   "ID": "S13",
+   "State": "`compare`",
+   "You see": "`COMPARING EDITS` flashing",
+   "Path": "EDIT/PAGE, EDIT/PAGE+A",
+   "Set here": "—",
+   "Tag": "documented"
+  },
+  "version": {
+   "ID": "S14",
+   "State": "`version`",
+   "You see": "the software version, briefly",
+   "Path": "PROG+EDIT",
+   "Set here": "—",
+   "Tag": "documented"
+  },
+  "autoinput": {
+   "ID": "S15",
+   "State": "`autoinput`",
+   "You see": "the automatic input level, for about five seconds",
+   "Path": "INPUT+OUTPUT",
+   "Set here": "—",
+   "Tag": "documented"
+  },
+  "receiving": {
+   "ID": "S16",
+   "State": "`receiving`",
+   "You see": "`RECEIVING MIDI DATA...`",
+   "Path": "unknown",
+   "Set here": "—",
+   "Tag": "documented"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: no key",
+   "to": "program",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: PROG+D",
+   "to": "program",
+   "when": "reinitialised: user programs erased",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "program"
+   ],
+   "do": "EDIT/PAGE",
+   "to": "edit.page1",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; first page inferred"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "edit.*"
+   ],
+   "do": "EDIT/PAGE",
+   "to": "next, wraps",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "edit.*",
+    "util.*"
+   ],
+   "do": "PROG",
+   "to": "program",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "program",
+    "edit.*"
+   ],
+   "do": "UTIL",
+   "to": "util.footswitch",
+   "when": "page 1 shown here; in fact it opens on the last Utility page used, so step with EDIT/PAGE",
+   "remote": "none",
+   "tag": "documented; page 1 after a reinitialise inferred"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "util.*"
+   ],
+   "do": "EDIT/PAGE",
+   "to": "next, wraps",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "util.sysex"
+   ],
+   "do": "UTIL",
+   "to": "same",
+   "when": "sends the selected dump",
+   "remote": "the SysEx requests",
+   "tag": "documented"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "program",
+    "edit.*"
+   ],
+   "do": "STORE",
+   "to": "store",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "store"
+   ],
+   "do": "STORE",
+   "to": "program",
+   "when": "stores to the slot shown",
+   "remote": "opcode `05` does the same",
+   "tag": "documented"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "store"
+   ],
+   "do": "B/ESC",
+   "to": "same",
+   "when": "from the name back to the slot number",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "store"
+   ],
+   "do": "PROG",
+   "to": "program",
+   "when": "any button but STORE cancels",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "edit.*"
+   ],
+   "do": "EDIT/PAGE+A",
+   "to": "compare",
+   "when": "only after an edit",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "compare"
+   ],
+   "do": "PROG",
+   "to": "back",
+   "when": "any button leaves",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "program"
+   ],
+   "do": "PROG+EDIT",
+   "to": "version",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M16",
+   "from": [
+    "version"
+   ],
+   "do": "wait",
+   "to": "program",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; the return inferred"
+  },
+  {
+   "id": "M17",
+   "from": [
+    "program"
+   ],
+   "do": "INPUT+OUTPUT",
+   "to": "autoinput",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M18",
+   "from": [
+    "autoinput"
+   ],
+   "do": "wait",
+   "to": "program",
+   "when": "after about five seconds; a held footswitch keeps it listening",
+   "remote": "none",
+   "tag": "documented; the return inferred"
+  },
+  {
+   "id": "M19",
+   "from": [
+    "any"
+   ],
+   "do": "a MidiVerb 4 SysEx dump at MIDI IN",
+   "to": "receiving",
+   "when": "always",
+   "remote": "the dump",
+   "tag": "documented"
+  },
+  {
+   "id": "M20",
+   "from": [
+    "receiving"
+   ],
+   "do": "wait",
+   "to": "program",
+   "when": "when the dump ends",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M21",
+   "from": [
+    "program",
+    "edit.*",
+    "util.*"
+   ],
+   "do": "PROG+UTIL",
+   "to": "same",
+   "when": "bypass on or off",
+   "remote": "none",
+   "tag": "documented"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "K1",
+   "Where": "M2",
+   "What happens": "erases the 128 user programs and resets the Utility settings",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K2",
+   "Where": "M19",
+   "What happens": "a received all-programs dump replaces the user bank with no question asked",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K3",
+   "Where": "M10",
+   "What happens": "storing overwrites the user slot shown",
+   "Tag": "documented"
+  }
+ ],
+ "traps": []
+}

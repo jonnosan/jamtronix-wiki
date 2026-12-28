@@ -1,0 +1,312 @@
+{
+ "device": "dsp1424p",
+ "home": [
+  "preset"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "ULTRAMIZER",
+   "What it does": "density, then speed, then range, by repeated presses",
+   "Remote": "CC 73–75",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C2",
+   "Control": "DENOISER",
+   "What it does": "threshold, then sensitivity",
+   "Remote": "CC 76–77",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C3",
+   "Control": "EXCITER",
+   "What it does": "process, then tune; held 2 s mutes the high band; with SUPER BASS, the crossover",
+   "Remote": "CC 79–80, 85, 83",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C4",
+   "Control": "SUPER BASS",
+   "What it does": "process, then tune; held 2 s mutes the low band",
+   "Remote": "CC 81–82, 84",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C5",
+   "Control": "LEFT, RIGHT",
+   "What it does": "edit one channel; both together, couple",
+   "Remote": "CC 78",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C6",
+   "Control": "IN/OUT",
+   "What it does": "bypass; steps the MIDI menu's pages",
+   "Remote": "CC 87",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C7",
+   "Control": "PRESET",
+   "What it does": "shows the preset; again to choose one; a third time stores; starts a dump",
+   "Remote": "program change; CC 86",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C8",
+   "Control": "Jog wheel",
+   "What it does": "values and presets",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C9",
+   "Control": "POWER",
+   "What it does": "on and off; does not disconnect the mains",
+   "Remote": "none",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "preset": {
+   "ID": "S1",
+   "State": "`preset`",
+   "You see": "the preset number",
+   "Path": "(home)",
+   "Set here": "the preset",
+   "Tag": "documented"
+  },
+  "param": {
+   "ID": "S2",
+   "State": "`param`",
+   "You see": "a parameter value with its unit LED",
+   "Path": "ULTRAMIZER",
+   "Set here": "the value",
+   "Tag": "documented"
+  },
+  "midi.channel": {
+   "ID": "S3",
+   "State": "`midi.channel`",
+   "You see": "`c` and 1–16 or `-`",
+   "Path": "IN/OUT+PRESET",
+   "Set here": "channel",
+   "Tag": "documented"
+  },
+  "midi.omni": {
+   "ID": "S4",
+   "State": "`midi.omni`",
+   "You see": "`O` and 0 or 1",
+   "Path": "IN/OUT+PRESET, IN/OUT",
+   "Set here": "omni",
+   "Tag": "documented"
+  },
+  "midi.controller": {
+   "ID": "S5",
+   "State": "`midi.controller`",
+   "You see": "`C` and 0–3",
+   "Path": "IN/OUT+PRESET, IN/OUT x2",
+   "Set here": "controller mode",
+   "Tag": "documented"
+  },
+  "midi.program": {
+   "ID": "S6",
+   "State": "`midi.program`",
+   "You see": "`P` and 0–3",
+   "Path": "IN/OUT+PRESET, IN/OUT x3",
+   "Set here": "program-change mode",
+   "Tag": "documented"
+  },
+  "midi.store-enable": {
+   "ID": "S7",
+   "State": "`midi.store-enable`",
+   "You see": "`S` and 0 or 1",
+   "Path": "IN/OUT+PRESET, IN/OUT x4",
+   "Set here": "whether CC 86 may store",
+   "Tag": "documented"
+  },
+  "midi.dump": {
+   "ID": "S8",
+   "State": "`midi.dump`",
+   "You see": "`d` and 0, 1 or 2",
+   "Path": "IN/OUT+PRESET, IN/OUT x5",
+   "Set here": "off, receive, send",
+   "Tag": "documented"
+  },
+  "receive": {
+   "ID": "S9",
+   "State": "`receive`",
+   "You see": "waiting; the MIDI LED flashes as data arrives",
+   "Path": "IN/OUT+PRESET, IN/OUT x5, PRESET",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "sending": {
+   "ID": "S10",
+   "State": "`sending`",
+   "You see": "the dump going out; audio off",
+   "Path": "IN/OUT+PRESET, IN/OUT x5, PRESET",
+   "Set here": "",
+   "Tag": "documented"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: no key",
+   "to": "preset",
+   "when": "the last preset",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "preset"
+   ],
+   "do": "ULTRAMIZER",
+   "to": "param",
+   "when": "also DENOISER, EXCITER, SUPER BASS and the other parameter keys",
+   "remote": "the matching CC",
+   "tag": "documented"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "param"
+   ],
+   "do": "PRESET",
+   "to": "preset",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "preset"
+   ],
+   "do": "PRESET x2",
+   "to": "same",
+   "when": "the number flashes; the wheel picks a preset",
+   "remote": "program change",
+   "tag": "documented"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "preset",
+    "param"
+   ],
+   "do": "PRESET x3",
+   "to": "preset",
+   "when": "stores to the flashing number",
+   "remote": "CC 86",
+   "tag": "documented"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "preset"
+   ],
+   "do": "IN/OUT+PRESET",
+   "to": "midi.channel",
+   "when": "held about 2 s",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "midi.*"
+   ],
+   "do": "IN/OUT",
+   "to": "next",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "midi.omni",
+    "midi.controller",
+    "midi.program",
+    "midi.store-enable"
+   ],
+   "do": "PRESET",
+   "to": "prev",
+   "when": "steps back a page",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "midi.dump"
+   ],
+   "do": "IN/OUT",
+   "to": "preset",
+   "when": "leaves the MIDI menu",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "midi.dump"
+   ],
+   "do": "PRESET",
+   "to": "receive",
+   "when": "the page shows 1",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "midi.dump"
+   ],
+   "do": "PRESET",
+   "to": "sending",
+   "when": "the page shows 2",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "midi.*"
+   ],
+   "do": "ULTRAMIZER",
+   "to": "preset",
+   "when": "any other key leaves the menu",
+   "remote": "none",
+   "tag": "documented"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "K1",
+   "Where": "`receive`",
+   "What happens": "a received dump replaces the presets; on the DSP1000P nothing checks it",
+   "Tag": "documented; inferred (no check)"
+  },
+  {
+   "ID": "K2",
+   "Where": "`midi.store-enable`",
+   "What happens": "with 1 set, any CC 86 on the channel overwrites a preset",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K3",
+   "Where": "M5",
+   "What happens": "overwrites the chosen preset",
+   "Tag": "documented"
+  }
+ ],
+ "traps": []
+}

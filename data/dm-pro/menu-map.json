@@ -1,0 +1,276 @@
+{
+ "device": "dm-pro",
+ "home": [
+  "kit"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "KIT",
+   "What it does": "Drumkit Mode, the top level; load a kit",
+   "Remote": "program change",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C2",
+   "Control": "DRUM, EDIT",
+   "What it does": "pick a drum or note; Drum Edit Mode",
+   "Remote": "SysEx `18` (note chase)",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C3",
+   "Control": "TUNE, MIX, FX",
+   "What it does": "kit functions: pitch; level, pan, output and bus; the five effects",
+   "Remote": "SysEx `10`",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C4",
+   "Control": "TRIG, TRIGGER < >",
+   "What it does": "Trigger Mode; pick a trigger input",
+   "Remote": "SysEx `10` mode 4",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C5",
+   "Control": "MIDI",
+   "What it does": "channels, controllers, pedals",
+   "Remote": "SysEx `10` mode 0",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C6",
+   "Control": "STORE",
+   "What it does": "save, copy, initialise, send, card and restore functions",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C7",
+   "Control": "CHASE",
+   "What it does": "pick notes by playing them",
+   "Remote": "SysEx `18`",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C8",
+   "Control": "CURSOR < >",
+   "What it does": "functions and pages; both sides with KIT show the versions",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C9",
+   "Control": "VALUE encoder, PREVIEW, VOLUME",
+   "What it does": "values; audition; level",
+   "Remote": "none",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "kit": {
+   "ID": "S1",
+   "State": "`kit`",
+   "You see": "the kit's name and number",
+   "Path": "(home)",
+   "Set here": "kit; TUNE, MIX, FX, MIDI pages",
+   "Tag": "documented"
+  },
+  "drumedit": {
+   "ID": "S2",
+   "State": "`drumedit`",
+   "You see": "Drum Edit: sound number, function and value",
+   "Path": "DRUM, EDIT",
+   "Set here": "the drum's sounds",
+   "Tag": "documented"
+  },
+  "trigger": {
+   "ID": "S3",
+   "State": "`trigger`",
+   "You see": "Trigger Mode pages",
+   "Path": "TRIG",
+   "Set here": "gains, curves, crosstalk, thresholds",
+   "Tag": "documented"
+  },
+  "store": {
+   "ID": "S4",
+   "State": "`store`",
+   "You see": "Store functions, chosen with CURSOR",
+   "Path": "STORE",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "version": {
+   "ID": "S5",
+   "State": "`version`",
+   "You see": "DMPro version and trigger version",
+   "Path": "KIT+CURSOR",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "cardseq": {
+   "ID": "S6",
+   "State": "`cardseq`",
+   "You see": "Play Card Seq and a number 00–49",
+   "Path": "KIT+CURSOR >",
+   "Set here": "",
+   "Tag": "documented"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: no key",
+   "to": "kit",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: < CURSOR >",
+   "to": "kit",
+   "when": "re-initialised; user bank kept",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "kit"
+   ],
+   "do": "DRUM",
+   "to": "same",
+   "when": "the drum to edit",
+   "remote": "SysEx `18`",
+   "tag": "documented"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "kit"
+   ],
+   "do": "EDIT",
+   "to": "drumedit",
+   "when": "after DRUM",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "kit",
+    "drumedit"
+   ],
+   "do": "TRIG",
+   "to": "trigger",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "kit",
+    "drumedit",
+    "trigger"
+   ],
+   "do": "STORE",
+   "to": "store",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "drumedit",
+    "trigger",
+    "store",
+    "cardseq"
+   ],
+   "do": "KIT",
+   "to": "kit",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "kit"
+   ],
+   "do": "KIT+CURSOR",
+   "to": "version",
+   "when": "held",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "version"
+   ],
+   "do": "release CURSOR",
+   "to": "kit",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "kit"
+   ],
+   "do": "KIT+CURSOR >",
+   "to": "cardseq",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "cardseq"
+   ],
+   "do": "STORE",
+   "to": "same",
+   "when": "plays the chosen card sequence; KIT stops it",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "store"
+   ],
+   "do": "STORE",
+   "to": "kit",
+   "when": "runs the chosen function",
+   "remote": "none",
+   "tag": "documented"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "K1",
+   "Where": "M12",
+   "What happens": "Save USER to card overwrites that card bank",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K2",
+   "Where": "M12",
+   "What happens": "Load USER from a card bank or from the factory replaces all kits, drums and trigger setups",
+   "Tag": "documented"
+  }
+ ],
+ "traps": []
+}

@@ -1,0 +1,284 @@
+{
+ "device": "jamman",
+ "home": [
+  "echo"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "INPUT, MIX, OUTPUT",
+   "What it does": "analogue level, dry/wet balance, output level",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C2",
+   "Control": "MODE",
+   "What it does": "ECHO, SAMPLE, PUNCH IN LOOP and PHRASED LOOP with a loop length in beats (3, 4, 6, 8, 12, 16, 24 or MIDI); in diagnostics it picks the item",
+   "Remote": "none",
+   "Tag": "documented; reported (diagnostics)"
+  },
+  {
+   "ID": "C3",
+   "Control": "RESET/BYPASS",
+   "What it does": "reset or bypass, by mode",
+   "Remote": "program change 2, 3",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C4",
+   "Control": "FUNCTION",
+   "What it does": "steps through the mode's functions (layer, replace, mute; forward/reverse; divide)",
+   "Remote": "program changes 4–8",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C5",
+   "Control": "SELECT",
+   "What it does": "feedback, audio threshold, or which loop",
+   "Remote": "program changes 9–19",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C6",
+   "Control": "TAP",
+   "What it does": "tempo by two presses; record and play",
+   "Remote": "program change 1",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "echo": {
+   "ID": "S1",
+   "State": "`echo`",
+   "You see": "ECHO lit; TEMPO blinks at the echo rate",
+   "Path": "(home)",
+   "Set here": "rate, divide, feedback",
+   "Tag": "documented"
+  },
+  "sample": {
+   "ID": "S2",
+   "State": "`sample`",
+   "You see": "SAMPLE lit",
+   "Path": "MODE=SAMPLE",
+   "Set here": "direction, trigger threshold",
+   "Tag": "documented"
+  },
+  "loop.punch": {
+   "ID": "S3",
+   "State": "`loop.punch`",
+   "You see": "a PUNCH IN LOOP length lit",
+   "Path": "MODE=PUNCH IN LOOP",
+   "Set here": "loops, layer, replace, mute",
+   "Tag": "documented"
+  },
+  "loop.phrased": {
+   "ID": "S4",
+   "State": "`loop.phrased`",
+   "You see": "a PHRASED LOOP length lit",
+   "Path": "MODE=PHRASED LOOP",
+   "Set here": "the same, acting at the loop boundary",
+   "Tag": "documented"
+  },
+  "diag.menu": {
+   "ID": "S5",
+   "State": "`diag.menu`",
+   "You see": "\"d\"",
+   "Path": "power-on: RESET/BYPASS+FUNCTION",
+   "Set here": "",
+   "Tag": "documented; reported ([Looper's Delight](https://loopersdelight.com/tools/jamman/jamman_diagnostics.html))"
+  },
+  "diag.select": {
+   "ID": "S6",
+   "State": "`diag.select`",
+   "You see": "an item number that follows the MODE knob",
+   "Path": "power-on: RESET/BYPASS+FUNCTION, RESET/BYPASS",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "diag.test": {
+   "ID": "S7",
+   "State": "`diag.test`",
+   "You see": "\"r\" while it runs, then \"+\" or \"−\"",
+   "Path": "power-on: RESET/BYPASS+FUNCTION, RESET/BYPASS, MODE=0-8 or 10-14 then RESET/BYPASS",
+   "Set here": "",
+   "Tag": "reported ([Looper's Delight](https://loopersdelight.com/tools/jamman/jamman_diagnostics.html))"
+  },
+  "diag.midi": {
+   "ID": "S8",
+   "State": "`diag.midi`",
+   "You see": "\"1\" and the edit indicator: the program-change channel",
+   "Path": "power-on: RESET/BYPASS+FUNCTION, RESET/BYPASS, MODE=15 then RESET/BYPASS",
+   "Set here": "0 (off) or 1–16 with SELECT",
+   "Tag": "documented"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: no key",
+   "to": "echo",
+   "when": "with MODE at ECHO",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "echo",
+    "sample",
+    "loop.punch",
+    "loop.phrased"
+   ],
+   "do": "MODE=SAMPLE",
+   "to": "sample",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "echo",
+    "sample",
+    "loop.punch",
+    "loop.phrased"
+   ],
+   "do": "MODE=PUNCH IN LOOP",
+   "to": "loop.punch",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "echo",
+    "sample",
+    "loop.punch",
+    "loop.phrased"
+   ],
+   "do": "MODE=PHRASED LOOP",
+   "to": "loop.phrased",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "sample",
+    "loop.punch",
+    "loop.phrased"
+   ],
+   "do": "MODE=ECHO",
+   "to": "echo",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "echo",
+    "sample",
+    "loop.punch",
+    "loop.phrased"
+   ],
+   "do": "TAP",
+   "to": "same",
+   "when": "tempo, record or play by mode",
+   "remote": "program change 1",
+   "tag": "documented"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: RESET/BYPASS+FUNCTION",
+   "to": "diag.menu",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "diag.menu"
+   ],
+   "do": "RESET/BYPASS",
+   "to": "diag.select",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "diag.select"
+   ],
+   "do": "MODE=15 then RESET/BYPASS",
+   "to": "diag.midi",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "diag.midi"
+   ],
+   "do": "RESET/BYPASS",
+   "to": "diag.select",
+   "when": "the new channel is kept until power-off",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "diag.select"
+   ],
+   "do": "MODE=9 then RESET/BYPASS",
+   "to": "echo",
+   "when": "back to normal play, in the mode the knob then points at",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "diag.select"
+   ],
+   "do": "MODE=0-8 or 10-14 then RESET/BYPASS",
+   "to": "diag.test",
+   "when": "",
+   "remote": "none",
+   "tag": "reported ([Looper's Delight](https://loopersdelight.com/tools/jamman/jamman_diagnostics.html))"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "diag.test"
+   ],
+   "do": "RESET/BYPASS",
+   "to": "diag.select",
+   "when": "after the result; item 7 runs until a failure or power-off",
+   "remote": "none",
+   "tag": "inferred"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "K1",
+   "Where": "`diag.test`",
+   "What happens": "item 7 (burn-in) does not stop by itself until a test fails or power is removed",
+   "Tag": "reported ([Looper's Delight](https://loopersdelight.com/tools/jamman/jamman_diagnostics.html))"
+  }
+ ],
+ "traps": []
+}

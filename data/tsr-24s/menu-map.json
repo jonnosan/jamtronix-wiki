@@ -1,0 +1,446 @@
+{
+ "device": "tsr-24s",
+ "home": [
+  "perform"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "POWER",
+   "What it does": "on and off",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C2",
+   "Control": "Access 1–4",
+   "What it does": "soft keys: jump to a program's main parameters, or pick the option shown above them in menus",
+   "Remote": "`54 11`–`54 14` (S-DISC SysEx key codes)",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C3",
+   "Control": "Program +, Program −",
+   "What it does": "step through programs",
+   "Remote": "program change; `54 01`, `54 02`",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C4",
+   "Control": "STORE, COMPARE",
+   "What it does": "store a program; compare an edit with the stored one",
+   "Remote": "`54 04`, `54 03`",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C5",
+   "Control": "Parameter NEXT, PREV",
+   "What it does": "step through a program's parameters, or a menu's pages",
+   "Remote": "`54 08`, `54 07` (inferred which is which)",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C6",
+   "Control": "Parameter +, Parameter −",
+   "What it does": "change the value",
+   "Remote": "a linked controller; `54 05`, `54 06`; `63` sets the value",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C7",
+   "Control": "REVERB, DELAY, CHORUS, PITCH, SAMPLE, EQ, FLANGE, MOD, MORE, MIX, `<`, `>`",
+   "What it does": "the FX library: jump to a module, or insert one into an algorithm",
+   "Remote": "`54 21`–`54 29`, `54 33`; `<` `>` are `54 15`, `54 16` (inferred)",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C8",
+   "Control": "ADD, DELETE, ENTER, TEST, LINK, SAVE",
+   "What it does": "the algorithm editor",
+   "Remote": "`54 41`, `54 42`, `54 43`, `54 45`, `54 46`, `54 48`",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C9",
+   "Control": "NAME, UTILITY, MIDI, BYPASS",
+   "What it does": "global functions",
+   "Remote": "`54 51`, `54 52`, `54 53`, `54 54`",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C10",
+   "Control": "Data wheel",
+   "What it does": "values and programs",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C11",
+   "Control": "Input and output level knobs",
+   "What it does": "analogue levels",
+   "Remote": "none",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "perform": {
+   "ID": "S1",
+   "State": "`perform`",
+   "You see": "Performance mode: program number and name",
+   "Path": "(home)",
+   "Set here": "program",
+   "Tag": "documented"
+  },
+  "edit": {
+   "ID": "S2",
+   "State": "`edit`",
+   "You see": "a program's parameters, one per page",
+   "Path": "NEXT",
+   "Set here": "values",
+   "Tag": "documented"
+  },
+  "algorithm": {
+   "ID": "S3",
+   "State": "`algorithm`",
+   "You see": "the algorithm editor, Edit LED lit; Link LED in link mode",
+   "Path": "ADD",
+   "Set here": "modules and routing",
+   "Tag": "documented"
+  },
+  "name": {
+   "ID": "S4",
+   "State": "`name`",
+   "You see": "the name editor",
+   "Path": "NAME",
+   "Set here": "characters",
+   "Tag": "documented"
+  },
+  "bypass": {
+   "ID": "S5",
+   "State": "`bypass`",
+   "You see": "Bypass LED lit; effects off",
+   "Path": "BYPASS",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "utility.main": {
+   "ID": "S6",
+   "State": "`utility.main`",
+   "You see": "the Utility menu's first page (LCD contrast, restore)",
+   "Path": "UTILITY",
+   "Set here": "contrast",
+   "Tag": "documented"
+  },
+  "utility.banner": {
+   "ID": "S7",
+   "State": "`utility.banner`",
+   "You see": "the sales-banner page",
+   "Path": "UTILITY, NEXT",
+   "Set here": "on or off",
+   "Tag": "documented"
+  },
+  "utility.restore": {
+   "ID": "S8",
+   "State": "`utility.restore`",
+   "You see": "Restore Factory Programs?",
+   "Path": "UTILITY, Access 1",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "midi.channel": {
+   "ID": "S9",
+   "State": "`midi.channel`",
+   "You see": "MIDI Channel and Send Prg",
+   "Path": "MIDI",
+   "Set here": "channel, send program change",
+   "Tag": "documented"
+  },
+  "midi.maps": {
+   "ID": "S10",
+   "State": "`midi.maps`",
+   "You see": "Prg Send Map and Prg Rcv Map",
+   "Path": "MIDI, NEXT",
+   "Set here": "maps",
+   "Tag": "documented"
+  },
+  "midi.cc": {
+   "ID": "S11",
+   "State": "`midi.cc`",
+   "You see": "CC Assignments and Display CC's",
+   "Path": "MIDI, NEXT x2",
+   "Set here": "controller links",
+   "Tag": "documented; its position inferred"
+  },
+  "midi.dump": {
+   "ID": "S12",
+   "State": "`midi.dump`",
+   "You see": "Bulk Dump and Program Dump",
+   "Path": "MIDI, NEXT x3",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "midi.merge": {
+   "ID": "S13",
+   "State": "`midi.merge`",
+   "You see": "MIDI Merge",
+   "Path": "MIDI, NEXT x4",
+   "Set here": "on or off",
+   "Tag": "documented"
+  },
+  "hardreset": {
+   "ID": "S14",
+   "State": "`hardreset`",
+   "You see": "an asterisk beside the DigiTech logo",
+   "Path": "power-on: Access 1",
+   "Set here": "",
+   "Tag": "reported ([tube-tester.com](https://www.tube-tester.com/sites/tsr24/tsr24-main.htm))"
+  },
+  "tuner": {
+   "ID": "S15",
+   "State": "`tuner`",
+   "You see": "the chromatic tuner, reference A = 427–453 Hz and three flat tunings",
+   "Path": "unknown",
+   "Set here": "reference",
+   "Tag": "documented"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: no key",
+   "to": "perform",
+   "when": "the last program comes back",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: Access 1",
+   "to": "hardreset",
+   "when": "",
+   "remote": "none",
+   "tag": "reported ([tube-tester.com](https://www.tube-tester.com/sites/tsr24/tsr24-main.htm))"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "hardreset"
+   ],
+   "do": "Program +",
+   "to": "perform",
+   "when": "memory cleared",
+   "remote": "`F0 00 00 10 00 40 54 01 F7`",
+   "tag": "reported ([tube-tester.com](https://www.tube-tester.com/sites/tsr24/tsr24-main.htm))"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "perform"
+   ],
+   "do": "NEXT",
+   "to": "edit",
+   "when": "",
+   "remote": "`F0 00 00 10 00 40 54 08 F7`",
+   "tag": "documented"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "edit"
+   ],
+   "do": "NEXT",
+   "to": "same",
+   "when": "next parameter; wraps to the title page",
+   "remote": "`F0 00 00 10 00 40 54 08 F7`",
+   "tag": "documented"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "perform"
+   ],
+   "do": "ADD",
+   "to": "algorithm",
+   "when": "",
+   "remote": "`F0 00 00 10 00 40 54 41 F7`",
+   "tag": "documented"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "perform"
+   ],
+   "do": "NAME",
+   "to": "name",
+   "when": "",
+   "remote": "`F0 00 00 10 00 40 54 51 F7`",
+   "tag": "documented"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "perform"
+   ],
+   "do": "BYPASS",
+   "to": "bypass",
+   "when": "",
+   "remote": "`F0 00 00 10 00 40 54 54 F7`",
+   "tag": "documented"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "bypass"
+   ],
+   "do": "BYPASS",
+   "to": "perform",
+   "when": "",
+   "remote": "`F0 00 00 10 00 40 54 54 F7`",
+   "tag": "documented"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "perform"
+   ],
+   "do": "UTILITY",
+   "to": "utility.main",
+   "when": "",
+   "remote": "`F0 00 00 10 00 40 54 53 F7`",
+   "tag": "documented"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "utility.*"
+   ],
+   "do": "NEXT",
+   "to": "next",
+   "when": "",
+   "remote": "`F0 00 00 10 00 40 54 08 F7`",
+   "tag": "documented"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "utility.main"
+   ],
+   "do": "Access 1",
+   "to": "utility.restore",
+   "when": "",
+   "remote": "`F0 00 00 10 00 40 54 11 F7`",
+   "tag": "documented"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "utility.restore"
+   ],
+   "do": "Access 1",
+   "to": "same",
+   "when": "asks twice; Access 2 then resets, Access 4 aborts",
+   "remote": "`F0 00 00 10 00 40 54 11 F7`",
+   "tag": "documented"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "utility.*"
+   ],
+   "do": "UTILITY",
+   "to": "perform",
+   "when": "",
+   "remote": "`F0 00 00 10 00 40 54 53 F7`",
+   "tag": "documented"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "perform"
+   ],
+   "do": "MIDI",
+   "to": "midi.channel",
+   "when": "",
+   "remote": "`F0 00 00 10 00 40 54 52 F7`",
+   "tag": "documented"
+  },
+  {
+   "id": "M16",
+   "from": [
+    "midi.*"
+   ],
+   "do": "NEXT",
+   "to": "next",
+   "when": "",
+   "remote": "`F0 00 00 10 00 40 54 08 F7`",
+   "tag": "documented"
+  },
+  {
+   "id": "M17",
+   "from": [
+    "midi.*"
+   ],
+   "do": "MIDI",
+   "to": "perform",
+   "when": "",
+   "remote": "`F0 00 00 10 00 40 54 52 F7`",
+   "tag": "documented"
+  },
+  {
+   "id": "M18",
+   "from": [
+    "midi.dump"
+   ],
+   "do": "Access 1",
+   "to": "same",
+   "when": "sends the bulk dump",
+   "remote": "`F0 00 00 10 00 40 54 11 F7`",
+   "tag": "documented"
+  },
+  {
+   "id": "M19",
+   "from": [
+    "perform"
+   ],
+   "do": "Program +",
+   "to": "same",
+   "when": "next program",
+   "remote": "`F0 00 00 10 00 40 54 01 F7` or program change",
+   "tag": "documented"
+  },
+  {
+   "id": "M20",
+   "from": [
+    "edit",
+    "algorithm",
+    "name"
+   ],
+   "do": "STORE",
+   "to": "perform",
+   "when": "stores; the Store LED goes out",
+   "remote": "`F0 00 00 10 00 40 54 04 F7`",
+   "tag": "documented"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "K1",
+   "Where": "M3",
+   "What happens": "erases all user programs and algorithms",
+   "Tag": "reported ([tube-tester.com](https://www.tube-tester.com/sites/tsr24/tsr24-main.htm))"
+  },
+  {
+   "ID": "K2",
+   "Where": "M13, `utility.restore`",
+   "What happens": "replaces the user programs with the factory set, and optionally the global links",
+   "Tag": "documented"
+  }
+ ],
+ "traps": []
+}
