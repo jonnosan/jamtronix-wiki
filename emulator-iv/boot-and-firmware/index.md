@@ -2,10 +2,40 @@
 
 ## Firmware images
 
-The OS is kept in flash on the main board and runs from there; it arrives on a 1.44 MB floppy (documented: EIV manual). The boot
-program is separate and is not replaced by an OS update on the later board ([e6400](https://wiki.jamtronix.com/e6400/boot-and-firmware/index.md#firmware-images),
-code); the same is assumed here [inferred]. No image was read for this page. E-mu later issued each OS as a DOS program that
-writes the floppy (documented for EOS 4; see [e6400](https://wiki.jamtronix.com/e6400/boot-and-firmware/index.md#firmware-images)).
+The OS is kept in flash on the main board and runs from there; it arrives on a 1.44 MB floppy (documented: EIV manual). E-mu later
+issued each OS as a DOS program that writes the floppy (documented for EOS 4; see [e6400](https://wiki.jamtronix.com/e6400/boot-and-firmware/index.md#firmware-images)).
+One build was read for this page: **EOS 3.00b** (© 1997), from an image of its OS-update floppy, compared with the Classic EOS
+4.62 read in [e6400](https://wiki.jamtronix.com/e6400/boot-and-firmware/index.md) (sizes and SHA-256 in [sources.md](https://wiki.jamtronix.com/emulator-iv/sources/index.md#firmware-builds-read)).
+
+**Where it lives** (3.00b):
+
+| ID | Flash range | Contents | Tag |
+|---|---|---|---|
+| F1 | 0x0–0xFFFF | the boot block ("E-mu boot v2.0a" on the E6400 studied in [e6400](https://wiki.jamtronix.com/e6400/boot-and-firmware/index.md#firmware-images)). It is **not on the OS-update floppy**: the boot program does not depend on the OS version, and its self-tests, debug monitor and flash-update code could not be compared from this image. On the later board an OS update never rewrites it ([e6400](https://wiki.jamtronix.com/e6400/boot-and-firmware/index.md#firmware-images), code); the same is assumed here | code; inferred (not rewritten) |
+| F2 | 0x10000–0xFF400 | the 3.00b OS: 979,968 bytes (0xEF400), loaded by the boot program to flash 0x10000 | code |
+| F3 | (size) | 3.00b ends below 0x100000, so it **fits 1 MB of flash**; 4.62 (0x10000–0x140000) needs 2 MB. This agrees with E-mu's checklist, which asks for 2 MB of OS flash from 3.2 ([U6](#U6)) | code; documented (U6) |
+
+**The update-floppy format** is byte for byte the 4.62 layout ([e6400](https://wiki.jamtronix.com/e6400/boot-and-firmware/index.md#firmware-images)):
+
+| ID | Offset | Field | 3.00b | Tag |
+|---|---|---|---|---|
+| M1 | 0x00 (LBA 0) | magic, big-endian | `0x12345678` | code |
+| M2 | header | build name | `EOS v3.00b` | code |
+| M3 | header | payload length N in 512-byte sectors | 1912 (0x778); the OS payload is the first (N + 2) × 512 bytes of the floppy, 979,968 bytes | code |
+| M4 | header | checksum: 32-bit wrapping sum of N × 128 big-endian longs from offset 0x400 | `0x2DF72B2B`, which the computed sum matches | code |
+| M5 | header | RAM buffer address | `0x00E00000` | code |
+| M6 | 0x400 | the 68020 vector table, then code | uncompressed; CPU address = floppy offset + 0x10000 (the magic lands at 0x10000, the vectors at 0x10400) | code |
+| M7 | unused sectors | fill byte | `0x55`, where 4.62's PC-made images have `0xF6`: so this floppy was likely written by an EOS unit rather than by E-mu's DOS writer | code (fill byte); inferred (who wrote the disk) |
+
+**At reset** (3.00b, code): the vectors give a stack top of `0x00FFBFFE`, the same as 4.62, and a reset entry at `0x00034FD0` (4.62:
+`0x0012E408`). The entry copies 0x6000 bytes of initialised data from flash 0xF9400, the end of the OS image (0xF9400 + 0x6000 =
+0xFF400), to RAM 0xF00400. 4.62 copies 0x8000 bytes from 0x138000 to the **same** RAM address: the RAM-variable base and stack top
+are unchanged, and only the source and size scale with the build.
+
+**Hardware detection** (3.00b, code): the hardware-detect messages are all there: 64 and 128 Channel Card, Effects Installed, the
+MIDI and Output option cards, Code and Sound Flash Not Found, and the "…mb of Sound Memory Installed." message.
+
+**Versions named in the sources:**
 
 | ID | Version | What the sources say | Tag |
 |---|---|---|---|
@@ -33,6 +63,14 @@ writes the floppy (documented for EOS 4; see [e6400](https://wiki.jamtronix.com/
 **Power-on keys**: none in the EIV manual. On the E6400's boot v2.0a, Disk held at power-on skips the SCSI mount and auto-load
 and the cursor keys start a debug monitor ([e6400](https://wiki.jamtronix.com/e6400/boot-and-firmware/index.md#boot-sequence), code); whether the EIV's boot
 ROMs do the same is not known.
+
+**In-OS diagnostics in 3.00b**: none of 4.62's named Diagnostics strings are in the 3.00b image (Diagnostics, Tests, the
+disk, panel, jack, serial, CPU, sound and effects-RAM tests, Memory Line Tests, the bit, address-line and data-line FAILED messages,
+the "Diagnostics password:" prompt) [code]. 3.00b does carry a password-gated Utils area: its strings include "Master Utils",
+"Test Tones", "TESTING/QUALITY" and an "Incorrect Password" prompt [code]. So whether 3.00b has a test or service page under other
+wording, like the password-gated Tests page of the documents below, is open ([Q5](#Q5)); what was found is the difference between
+the two string sets, not that the tests arrived later. The boot program's self-tests are in the boot block, which is not on the
+update floppy ([F1](#F1)).
 
 **Diagnostics** (documented: EIV manual and technical documents). Master, Utils, Tests asks for a password, which the EIV manual
 replaces with a reversed-text joke and the technical documents give as `1358`. The tests:
@@ -62,7 +100,8 @@ replaces with a reversed-text joke and the technical documents give as `1358`. T
 
 | ID | Question |
 |---|---|
-| Q1 | How much OS flash an EIV or e64 board has as shipped (the schematic allows two sizes of part), and whether reaching 2 MB meant a board change |
-| Q2 | The boot ROM versions of these boards, and whether they have the power-on keys of boot v2.0a |
+| Q1 | How much OS flash an EIV or e64 board has as shipped (the schematic allows two sizes of part), and whether reaching 2 MB meant a board change; 3.00b itself fits 1 MB ([F3](#F3)) |
+| Q2 | The boot ROM versions of these boards, and whether they have the power-on keys of boot v2.0a; the 3.00-era boot block is not on the OS floppy, so comparing it needs a dump of flash 0x0–0xFFFF from a unit still on 3.00, or a boot ROM of that time |
 | Q3 | The release dates of each version before 4.0 |
 | Q4 | What the ".7" firmware in the update checklist is |
+| Q5 | Whether 3.00b has a password-gated test or service page under wording other than 4.62's "Diagnostics": it holds none of 4.62's Diagnostics strings but carries "Master Utils", "Test Tones", "TESTING/QUALITY" and an "Incorrect Password" prompt, and the 1994 manual describes a password-gated Tests page under Master, Utils. A trace of the Utils dispatch, or a unit on 3.00, would settle it |

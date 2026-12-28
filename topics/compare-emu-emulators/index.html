@@ -39,7 +39,7 @@ can be sent over MIDI. Between them the line went through two National NS32000-f
 then Emax II), a budget branch (ESI) and Motorola's 68020 (Emulator IV, e64, E6400 and its siblings). The SP-12 and
 SP-1200 drum machines, E-mu's other sampling line, are in a table of their own.</p>
 <p>Each row comes from the model's own folder; follow the links for the evidence. <strong>Nothing here but the <a href="/e6400/">E6400</a> was tried on a unit.</strong> The E6400 folder is the only one written from both a
-firmware read and a unit; the Emulator I, Emulator II, Emulator III, Emax II and ESI folders are written from off-line
+firmware read and a unit; the Emulator I, Emulator II, Emulator III, Emax II, ESI and Emulator IV folders are written from off-line
 firmware reads not yet tried on a unit; the rest are written from E-mu's documents, reviews, MAME's drivers and
 other people's tools. Tags: <strong>documented</strong>
 (E-mu's own documents), <strong>reported</strong> (a review, MAME, a tool or a post), <strong>code</strong> (read from a firmware image), <strong>measured</strong> (on a unit, the E6400's
@@ -102,7 +102,7 @@ folder only), <strong>inferred</strong>. See the <a href="/about/#provenance">to
 <td><a href="/emulator-iv/">emulator-iv</a></td>
 <td>Emulator IV, e64 (and their OS before EOS 4)</td>
 <td>1994, 1995</td>
-<td>documents only</td>
+<td>firmware read (EOS 3.00b)</td>
 </tr>
 <tr>
 <td><a class="rid" id="E8" href="#E8">E8</a></td>
@@ -125,7 +125,7 @@ dated).</p>
 <pre class="mermaid">flowchart LR
   e1[&quot;Emulator&lt;br/&gt;Z80, 8-bit&quot;] --&gt; e2[&quot;Emulator II&lt;br/&gt;2 × Z80A, 8-bit&quot;] --&gt; emax[&quot;Emax&lt;br/&gt;NS32008, 12-bit, E-chip&quot;]
   emax --&gt; e3[&quot;Emulator III&lt;br/&gt;NS32016, 16-bit&quot;] --&gt; e3x[&quot;EIIIX&quot;]
-  emax --&gt; emax2[&quot;Emax II&lt;br/&gt;NS32CG16, 16-bit&quot;] --&gt; esi[&quot;ESI&lt;br/&gt;CPU not identified&quot;]
+  emax --&gt; emax2[&quot;Emax II&lt;br/&gt;NS32CG16, 16-bit&quot;] --&gt; esi[&quot;ESI&lt;br/&gt;68000 family&quot;]
   e3x --&gt; esi
   e3 --&gt; e4[&quot;Emulator IV, e64&lt;br/&gt;68020, G-chip&quot;] --&gt; e6400[&quot;E6400 Classic family&lt;br/&gt;68020, G-chip&quot;] --&gt; ultra[&quot;Ultras&lt;br/&gt;ColdFire, G-chip&quot;]
 </pre>
@@ -296,12 +296,12 @@ EIII OS, the ESI is reviewed as its successor, and EOS reads EIII and ESI banks 
 <tr>
 <td><a class="rid" id="O6" href="#O6">O6</a></td>
 <td><a href="/esi/boot-and-firmware/">ESI</a></td>
-<td>flash, in a socketed PLCC-32 chip; boots without a disk (last OS 3.02)</td>
+<td>two OTP EPROMs (MSB and LSB), no flash and no boot ROM; an update is a chip swap; boots without a disk (last OS 3.02)</td>
 <td>3.5" floppy, 1.44 MB; SCSI disks, Zip, CD-ROM</td>
 <td>EMU3, one folder; banks start <code>EMU SI-32 v3</code>; imports Emax II, EIII and Akai S1000 data</td>
 <td>the chart marks SysEx "no", but the firmware receives an E-mu SysEx command set (cmd 0–5, read from the code) and the catalogue dump replies; plus Sample Dump Standard and SMDI</td>
 <td>an option board on the ESI-32; standard on the ESI-4000 and 2000; SMDI</td>
-<td><span class="t t-documented">documented</span> (manual, brochure); <span class="t t-reported">reported</span> (<a href="https://github.com/dagargo/emu3fs">dagargo/emu3fs</a>, <a href="https://github.com/FireNX70/sampler_doc/tree/master/E-MU">FireNX70/sampler_doc</a>)</td>
+<td><span class="t t-documented">documented</span> (manual, brochure); <span class="t t-code">code</span> (the EPROMs, the SysEx set); <span class="t t-reported">reported</span> (<a href="https://github.com/dagargo/emu3fs">dagargo/emu3fs</a>, <a href="https://github.com/FireNX70/sampler_doc/tree/master/E-MU">FireNX70/sampler_doc</a>)</td>
 </tr>
 <tr>
 <td><a class="rid" id="O7" href="#O7">O7</a></td>
@@ -309,9 +309,9 @@ EIII OS, the ESI is reviewed as its successor, and EOS reads EIII and ESI banks 
 <td>flash, written from a floppy at power-on; versions 1.4 to 3.2 before EOS 4</td>
 <td>SCSI disks, magneto-optical, CD-ROM; 3.5" HD floppy</td>
 <td>EMU3 with folders at the root</td>
-<td>EOS 4's SysEx when updated; identity member codes <code>00 05</code> (EIV) and <code>01 05</code> (e64); an ASCII keyboard reaches every panel function</td>
+<td>EOS 4's SysEx when updated; identity member codes <code>00 05</code> (EIV) and <code>01 05</code> (e64); on EOS 3.00b the input half of the remote front panel (keys, wheel, LEDs, LCD drawing) without the screen read-back; an ASCII keyboard reaches every panel function</td>
 <td>SCSI, two 50-pin</td>
-<td><span class="t t-documented">documented</span> (E-mu's technical documents, EOS SysEx Draft #30); <span class="t t-reported">reported</span> (<a href="https://github.com/lentferj/eosed">lentferj/eosed</a>)</td>
+<td><span class="t t-documented">documented</span> (E-mu's technical documents, EOS SysEx Draft #30); <span class="t t-code">code</span> (EOS 3.00b); <span class="t t-reported">reported</span> (<a href="https://github.com/lentferj/eosed">lentferj/eosed</a>)</td>
 </tr>
 <tr>
 <td><a class="rid" id="O8" href="#O8">O8</a></td>
@@ -393,16 +393,16 @@ EIII OS, the ESI is reviewed as its successor, and EOS reads EIII and ESI banks 
 <tr>
 <td><a class="rid" id="T6" href="#T6">T6</a></td>
 <td><a href="/esi/boot-and-firmware/">ESI</a></td>
-<td>Master/Global, Special, the unlisted 0, then 1358 (asked once per power-on)</td>
-<td>panel, RAM, serial, jack detection, effects RAM, EEPROM, 1 kHz or 19 kHz sine (destroys sample memory), autotest, disk diagnostics, checksums</td>
-<td><span class="t t-code">code</span> (read from OS 3.02); <span class="t t-reported">reported</span> (the way in: <a href="https://www.soundonsound.com/techniques/emu-esi-samplers-masterclass">Sound On Sound, Dec 2001</a>)</td>
+<td>Master/Global, Special, the unlisted 0, then 1358 (asked once per power-on in 3.02)</td>
+<td>panel, RAM, serial, jack detection, effects RAM (from 3.0), EEPROM, 1 kHz or 19 kHz sine (destroys sample memory), autotest, disk diagnostics, checksums</td>
+<td><span class="t t-code">code</span> (the <span class="t t-code">code</span> check and the menu, in all four versions, 1.04 to 3.02); <span class="t t-inferred">inferred</span> (once per power-on); <span class="t t-reported">reported</span> (the way in: <a href="https://www.soundonsound.com/techniques/emu-esi-samplers-masterclass">Sound On Sound, Dec 2001</a>)</td>
 </tr>
 <tr>
 <td><a class="rid" id="T7" href="#T7">T7</a></td>
 <td><a href="/emulator-iv/boot-and-firmware/">Emulator IV</a></td>
 <td>Master, Utils, Tests, password 1358</td>
-<td>diagnostics, some of which erase disks</td>
-<td><span class="t t-documented">documented</span> (E-mu's technical documents)</td>
+<td>diagnostics, some of which erase disks; the EOS 3.00b image holds none of 4.62's Diagnostics strings but carries "Test Tones", "TESTING/QUALITY" and an "Incorrect Password" prompt, so whether it has the page under other wording is open</td>
+<td><span class="t t-documented">documented</span> (E-mu's technical documents); <span class="t t-code">code</span> (EOS 3.00b)</td>
 </tr>
 <tr>
 <td><a class="rid" id="T8" href="#T8">T8</a></td>
@@ -519,7 +519,7 @@ EIII OS, the ESI is reviewed as its successor, and EOS reads EIII and ESI banks 
 <tr>
 <td><a class="rid" id="W5" href="#W5">W5</a></td>
 <td>EIIIX and Emax II to ESI</td>
-<td>the OS in flash, cheaper; the EIII's banks and diagnostics code kept</td>
+<td>the OS in two EPROMs, so it boots without a disk; cheaper; the EIII's banks and diagnostics code kept</td>
 </tr>
 <tr>
 <td><a class="rid" id="W6" href="#W6">W6</a></td>
@@ -610,7 +610,7 @@ EIII OS, the ESI is reviewed as its successor, and EOS reads EIII and ESI banks 
 <a href="https://github.com/FireNX70/sampler_doc">FireNX70/sampler_doc</a>, <a href="https://github.com/rfidmusic/EOS-4.71-beta">rfidmusic/EOS-4.71-beta</a>
 and the reviews in Sound On Sound and Music Technology. Disk formats and the tools for them are on
 <a href="/topics/topic-sampler-disk-formats/">Sampler disk formats</a>.</p></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 28 Dec 2026 from f8b21be · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 28 Dec 2026 from 913a932 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

@@ -4,7 +4,7 @@ For the ESI-32, from the menu map and Special pages of its operation manual
 ([ManualsLib](https://www.manualslib.com/manual/2450386/E-Mu-Esi-32.html)); the ESI-4000 and ESI-2000 keep the same
 interface (documented: [ESI-4000 brochure](https://medias.audiofanzine.com/files/brochure-esi-4000-480200.pdf)). Every
 module's numbered functions are listed, and the Master/Global submodules mapped; how a function's own pages run is
-not. The diagnostics entry is reported by others; its code check and items are read from OS 3.02. Nothing was watched on a unit.
+not. The diagnostics entry is reported by others; its code check and items are read from OS 3.02 and found in all four versions read. Nothing was watched on a unit.
 
 ## Panel
 
@@ -49,7 +49,7 @@ stateDiagram-v2
 | S7 | `special.ram-test` | a test of CPU and sample memory | Master/Global, 8, 8 | | documented |
 | S8 | `midi.menu` | MIDI: 1 MIDI mix, 2 globals (basic channel, mode, controllers), 3 MIDI load bank, 4 volume pedal, 5 volume and pan, 6 multimode enable | Master/Global, 9 | | documented |
 | S9 | `diag.code` | a request for a code | Master/Global, 8, 0 | | reported ([Sound On Sound, Dec 2001](https://www.soundonsound.com/techniques/emu-esi-samplers-masterclass)) |
-| S10 | `diag.tones` | the diagnostics menu: panel and keyboard, RAM, serial, jack detection, effects RAM, EEPROM, sine-wave (1 kHz or 19 kHz on all outputs), autotest, disk diagnostics ([boot-and-firmware.md](https://wiki.jamtronix.com/esi/boot-and-firmware/index.md#the-diagnostics-module-from-os-302)) | Master/Global, 8, 0, 1358 | | reported ([Sound On Sound, Dec 2001](https://www.soundonsound.com/techniques/emu-esi-samplers-masterclass)); the items code (OS 3.02) |
+| S10 | `diag.tones` | the diagnostics menu: panel and keyboard, RAM, serial, jack detection, effects RAM, EEPROM, sine-wave (1 kHz or 19 kHz on all outputs), autotest, disk diagnostics ([boot-and-firmware.md](https://wiki.jamtronix.com/esi/boot-and-firmware/index.md#the-diagnostics-module-from-os-302)) | Master/Global, 8, 0, 1358 | | reported ([Sound On Sound, Dec 2001](https://www.soundonsound.com/techniques/emu-esi-samplers-masterclass)); the items code (OS 3.02; the same menu in 1.04, 2.10 and 3.0, the effects-RAM item from 3.0) |
 | S11 | `sample.menu` | Sample Management: 0 select, 1 load, 2 rename, 3 erase, 4 copy, 5 setup, 6 place, 7 arm sampling, 8 force sampling, 9 MIDI sample dump | Sample Management | | documented |
 | S12 | `preset-man.menu` | Preset Management: 1 load, 2 rename, 3 erase, 4 copy, 5 create, 6 size, 7 merge | Preset Management | | documented |
 | S13 | `digital.menu` | Digital Processing: 0 select sample, 1 setup, 2 loop, 3 truncation, 4 copy, 5 cut, 6 paste, 7 tools I (calculator, taper, gain, reverse, stereo/mono, left/right, DC filter, integrity), 8 tools II (rate conversion, tuning, compressor, EQ, time compression, pitch change, Transform Multiplication, Doppler/pan), 9 undo | Digital Processing | | documented |
@@ -60,7 +60,7 @@ stateDiagram-v2
 
 | ID | From | Do | To | When | Remote | Tag |
 |---|---|---|---|---|---|---|
-| M1 | `off` | power | `play` | the OS starts from flash | none | reported ([Sound On Sound, Jan 1995](https://www.soundonsound.com/reviews/emu-esi32-1)) |
+| M1 | `off` | power | `play` | the OS starts from its EPROMs, with no disk | none | reported ([Sound On Sound, Jan 1995](https://www.soundonsound.com/reviews/emu-esi32-1)); code (reset vector into the EPROM window, [boot-and-firmware.md](https://wiki.jamtronix.com/esi/boot-and-firmware/index.md#F2)) |
 | M2 | `play` | Master/Global | `master.menu` | | none | documented |
 | M3 | `master.menu` | function number | `master.function` | 1–6 or 0 | none | documented |
 | M4 | `master.menu` | 7 | `disk.menu` | | none | documented |
@@ -69,7 +69,7 @@ stateDiagram-v2
 | M7 | `special.menu` | 5 | `special.version` | | none | documented |
 | M8 | `special.menu` | 8 | `special.ram-test` | | none | documented |
 | M9 | `special.menu` | 0 | `diag.code` | not on the menu | none | reported ([Sound On Sound, Dec 2001](https://www.soundonsound.com/techniques/emu-esi-samplers-masterclass)) |
-| M10 | `diag.code` | 1358 | `diag.tones` | | none | reported ([Sound On Sound, Dec 2001](https://www.soundonsound.com/techniques/emu-esi-samplers-masterclass)); code (OS 3.02 compares with `0x54E`, and asks only once per power-on) |
+| M10 | `diag.code` | 1358 | `diag.tones` | | none | reported ([Sound On Sound, Dec 2001](https://www.soundonsound.com/techniques/emu-esi-samplers-masterclass)); code (every version compares with `0x54E`); inferred (3.02 asks only once per power-on) |
 | M11 | `play` | Sample Management | `sample.menu` | | none | documented |
 | M12 | `play` | Preset Management | `preset-man.menu` | | none | documented |
 | M13 | `play` | Digital Processing | `digital.menu` | | none | documented |

@@ -6508,11 +6508,11 @@
   "name": "ESI (ESI-32, ESI-4000, ESI-2000)",
   "maker": "E-mu Systems",
   "cpu": "68000 family (by its vector table)",
-  "firmware": "OS 1.04, 2.10, 3.0, 3.02 in hand; 3.02 read (diagnostics, the SysEx command surface, a dormant monitor); 1.04/2.10/3.0 diffed",
+  "firmware": "OS 1.04, 2.10, 3.0, 3.02 read off line from their EPROM pairs; 3.02 disassembled (EPROM layout, reset path, diagnostics, the SysEx command surface, a dormant monitor); 1.04/2.10/3.0 diffed; one binary for the ESI-32 and ESI-4000",
   "documented": "yes: E-mu's chart (receive only; nothing sent but the sample dump; no SysEx listed), MIDI functions, Sample Dump Standard, SMDI",
-  "undocumented": "hidden diagnostics (Master/Global, Special, the unlisted 0, code 1358, as on the Emulator III): the code check and the module's items read from OS 3.02; and, against the chart's \"no SysEx\", an E-mu SysEx command set read from the code (cmd 0–5 + Sample Dump Standard, the catalogue dump replies), a Program-Change REMOTE LOAD from the unit's own drive, and a dormant 68000 debug monitor (compiled in, never armed) — all identical across OS versions",
-  "memory_map": "no: chips not identified; EMU3 filesystem and bank header from emu3fs and sampler_doc",
-  "boot": "OS in flash (a socketed PLCC-32 chip); update method not found",
+  "undocumented": "hidden diagnostics (Master/Global, Special, the unlisted 0, code 1358, as on the Emulator III): the code check and the module's items read from the code; and, against the chart's \"no SysEx\", an E-mu SysEx command set read from the code (cmd 0–5 + Sample Dump Standard, the catalogue dump replies), a Program-Change REMOTE LOAD from the unit's own drive, and a dormant 68000 debug monitor (compiled in; never armed in 3.02) — the diagnostics in all four OS versions, the SysEx surface unchanged across them",
+  "memory_map": "from the code: the program EPROMs at 0–0x7FFFF, the stack at the top of the 24-bit map, the RAM variables; chips not identified; EMU3 filesystem and bank header from emu3fs and sampler_doc",
+  "boot": "OS in two OTP EPROMs (MSB even bytes, LSB odd), no flash, no boot ROM: updated by chip swap",
   "study": [
    "firmware",
    null,
@@ -6521,8 +6521,8 @@
   "kind": "sampler",
   "form": "rack",
   "year": 1994,
-  "storage": "OS in flash, a socketed PLCC-32 chip by a parts listing (reported: V1, H2); it boots without a disk (reported: B1); the dumps read here are two 256 KB chips holding the high and low bytes of a 512 KB program (code)",
-  "update": "Upgrade kits and flash chips, which were sold (reported: U1); how E-mu delivered updates otherwise is not stated; E-mu's ESI 3.02 Installation Guide was not read (Q1)",
+  "storage": "Two OTP EPROMs per OS version, PLCC32, 2 Mbit each; one chip holds the even bytes (MSB) and the other the odd bytes (LSB) of a 512 KB 68000 program at address 0 (code: F1, F2); no in-system flash and no separate boot ROM (boot-and-firmware.md); the chips are socketed (inferred from the per-chip dumps; reported: soundprogramming.net); it boots without a disk (reported: B1)",
+  "update": "A swap or reburn of the two EPROMs (inferred: U1); there is no in-system flash (code); upgrade kits and OS chips were sold (reported: U2); E-mu's ESI 3.02 Installation Guide was not read (Q1)",
   "emulator": [],
   "custom_fw": [],
   "aliases": [
@@ -6536,12 +6536,13 @@
    "ESI-2000",
    "ESI2000"
   ],
-  "cpu_family": "Not identified",
+  "cpu_family": "Motorola 68k / ColdFire",
   "processors": {
    "cpu": {
-    "family": "Not identified",
-    "part": "",
+    "family": "Motorola 68k / ColdFire",
+    "part": "68000 family, by the vector table; exact part not identified",
     "rows": [
+     "P1",
      "H1"
     ],
     "chips": []
@@ -6557,10 +6558,10 @@
   },
   "capabilities": [
    "service-mode",
-   "not-yet-studied"
+   "rom-only"
   ],
   "last_changed": "2026-12-28",
-  "commit": "fb10951",
+  "commit": "9de2c83",
   "url": "https://wiki.jamtronix.com/esi/",
   "pages": [
    {
@@ -6617,21 +6618,21 @@
   "name": "Emulator IV and e64",
   "maker": "E-mu Systems",
   "cpu": "Motorola 68020 (68C020), 25 MHz",
-  "firmware": "none read: documents only; versions 1.10f to 3.2 named, with E-mu's software history 1.4–4.10; EOS 4 on these units as in e6400",
-  "documented": "the EIV manual's MIDI functions (no chart); identity codes from E-mu's EOS 4 SysEx document",
-  "undocumented": "none found for versions before 4; E-mu's unpublished 1996 remote-panel document for the EIV series is reported by lentferj/eosed",
-  "memory_map": "no; chips and boards from E-mu's parts lists and schematics",
-  "boot": "OS in flash, updated from floppy at power-on; diagnostics behind password 1358; flash and PAL requirements for updates",
+  "firmware": "EOS 3.00b (© 1997) read off line from its update floppy and compared with Classic EOS 4.62 (e6400); versions 1.10f to 3.2 named, with E-mu's software history 1.4–4.10",
+  "documented": "the EIV manual's MIDI functions (no chart); identity codes from E-mu's EOS 4 SysEx document; 3.00b honours the editor's Wait (55 7C), which 4.62 drops",
+  "undocumented": "the remote front panel (F0 18 7F) in 3.00b's code with every input command (keys, wheel, LEDs, LCD drawing, takeover) but no screen, LED or level read-back; the editor and catalogue protocol less the screen read; no SCSI F2xx extensions; none of 4.62's Diagnostics strings, though \"Test Tones\", \"TESTING/QUALITY\" and an \"Incorrect Password\" prompt are there",
+  "memory_map": "yes, from the 3.00b code: the same map and I/O windows as 4.62; chips and boards from E-mu's parts lists and schematics",
+  "boot": "OS in flash, updated from floppy at power-on; 3.00b's floppy format and checksum are 4.62's and it fits 1 MB of flash; diagnostics behind password 1358 in E-mu's documents; flash and PAL requirements for updates",
   "study": [
-   "documents",
+   "firmware",
    null,
    null
   ],
   "kind": "sampler",
   "form": "rack",
   "year": 1994,
-  "storage": "Intel boot-block flash on the main board, 28F200BX or 28F400BX parts (documented: schematic SK500); in pairs for a 32-bit bus, inferred (P3); a boot program separate from the OS is assumed (inferred, firmware images); settings in a 93C46 EEPROM (H8)",
-  "update": "An OS floppy in the drive at power-on, then Enter to write the flash (documented); samples and presets are not touched (U1); 3.2 and later need the Flash Prep disk and 2 MB of OS flash (U6); some boards need PAL revisions first (U5)",
+  "storage": "Intel boot-block flash on the main board, 28F200BX or 28F400BX parts (documented: schematic SK500); in pairs for a 32-bit bus, inferred (P3); the OS sits above a 64 KB boot block, at 0x10000; EOS 3.00b ends at 0xFF400 and so fits 1 MB of flash, where 4.62 needs 2 MB (F3, code); the boot block is not on the update floppy (F1, code); settings in a 93C46 EEPROM (H8)",
+  "update": "An OS floppy in the drive at power-on, then Enter to write the flash (documented); samples and presets are not touched (U1); the 3.00b floppy has the same header and 32-bit checksum as 4.62's (code, M1); 3.2 and later need the Flash Prep disk and 2 MB of OS flash (U6); some boards need PAL revisions first (U5)",
   "emulator": [],
   "custom_fw": [],
   "aliases": [
@@ -6668,11 +6669,12 @@
    }
   },
   "capabilities": [
+   "remote-panel",
    "service-mode",
    "field-update"
   ],
   "last_changed": "2026-12-28",
-  "commit": "fb10951",
+  "commit": "913a932",
   "url": "https://wiki.jamtronix.com/emulator-iv/",
   "pages": [
    {

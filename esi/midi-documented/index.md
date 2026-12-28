@@ -49,7 +49,7 @@ Nothing was tried on a unit. Sample dumps are reported as slow and mono only, so
 
 A 68000 disassembly of OS 3.02 shows the unit receives more SysEx than the chart admits: an E-mu manufacturer frame
 with a six-command set (one of which replies with a catalogue of names) and the full Sample Dump Standard, behind a
-device-id gate. So the System Exclusive "no" and the "transmit nothing but the sample dump" framing both understate
+device-id gate, and OS 1.04, 2.10 and 3.0 have the same surface. So the System Exclusive "no" and the "transmit nothing but the sample dump" framing both understate
 the unit. The command set is set out in [midi-undocumented.md](https://wiki.jamtronix.com/esi/midi-undocumented/index.md). The same 2001 article's mention
 of editing over SysEx, zones excepted, is consistent with it
 (reported: [Sound On Sound, Dec 2001](https://www.soundonsound.com/techniques/emu-esi-samplers-masterclass)).

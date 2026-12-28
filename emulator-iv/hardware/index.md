@@ -42,6 +42,7 @@ documents (documented).
 flowchart LR
   panel([panel, ASCII keyboard]):::ext -.-> kchip["K-chip, panel scan"]:::dig -.-> cpu["68C020, 25 MHz"]:::dig
   midi([MIDI, floppy, SCSI]):::ext -.-> io["68901 MFP, 82078, 85C80"]:::dig -.-> cpu
+  flash["Intel flash: boot block, OS (3.00b fits 1 MB)"]:::dig -.-> cpu
   cpu -.-> g["2 × G2.0 chip, 128 voices"]:::dig
   in([inputs]):::ext --> adc["16-bit sigma-delta ADC"]:::conv --> g
   dig([AES/EBU in]):::ext --> g
@@ -109,17 +110,17 @@ EIV or e64 board is not known.
 
 ## Chips
 
-From the EIV digital board parts list (documented). Addresses are not known.
+From the EIV digital board parts list (documented). Addresses from the EOS 3.00b code where it names them (see [memory map](#memory-map)).
 
 | ID | Part | Role | Address | Tag |
 |---|---|---|---|---|
 | H1 | Motorola 68C020, 25 MHz | CPU | — | documented |
 | H2 | 2 × E-mu G2.0-chip | sound engine | — | documented |
-| H3 | 4 × E-mu H1.5-chip | digital filters | — | documented |
-| H4 | E-mu K-chip | panel scanning (inferred from its role on the later board) | — | documented; inferred |
-| H5 | MC68901 MFP | MIDI, timers, UART | — | documented |
+| H3 | 4 × E-mu H1.5-chip | digital filters | 0x464000 (window referenced as in 4.62) | documented; code (address) |
+| H4 | E-mu K-chip | panel scanning (inferred from its role on the later board) | 0x500000 | documented; inferred (role); code (address) |
+| H5 | MC68901 MFP | MIDI, timers, UART | 0x5A0000 | documented; code (address) |
 | H6 | 82078 | floppy controller | — | documented |
-| H7 | 85C80 | SCSI controller | — | documented |
+| H7 | 85C80 | SCSI controller | data port 0x4A0000 | documented; code (address) |
 | H8 | 93C46 | 64 × 16 EEPROM: settings | — | documented |
 | H9 | 1 K × 9 FIFO | — | — | documented |
 | H10 | Digital audio transmitter and receiver | AES/EBU, S/PDIF | — | documented |
@@ -129,8 +130,32 @@ From the EIV digital board parts list (documented). Addresses are not known.
 
 ## Memory map
 
-Not known for these boards. The map of the later AP524 board, read from EOS 4.62, is in [e6400/hardware.md](https://wiki.jamtronix.com/e6400/hardware/index.md); this
-board's address decoding was not compared.
+From the EOS 3.00b code, compared with 4.62 [code unless tagged otherwise]. The memory map and the external-chip windows
+are **the same as 4.62's**, whose full map, read for the later AP524 board, is in [e6400/hardware.md](https://wiki.jamtronix.com/e6400/hardware/index.md#memory-map):
+the literal references to each I/O window occur as often in 3.00b as in 4.62 (106 in each to the SCSI data port, for example).
+That the EIV and e64 boards decode the same addresses is inferred from EOS 4 running on them unchanged (documented: EOS 4.0 manual);
+it was not checked against their schematics.
+
+| ID | Address | Contents | Tag |
+|---|---|---|---|
+| A1 | 0x0–0xFFFF | flash: the boot block; not on the OS-update floppy | code |
+| A2 | 0x10000–0xFF400 | flash: the 3.00b OS. Floppy header at 0x10000, vector table at 0x10400, initialised-data image at 0xF9400–0xFF400 (4.62: 0x10000–0x140000) | code |
+| A3 | 0x464000 | H-chip filter window | code |
+| A4 | 0x4A0000 | SCSI data port | code |
+| A5 | 0x500000, 0x580000, 0x5A0000 | K-chip (panel), LCD controller, 68901 MFP: literal references in the code (4, 1 and 2), the same counts as 4.62 | code |
+| A6 | 0x540000 | expansion bus | code |
+| A7 | 0x5E0000 | jack-detect latch | code |
+| A8 | 0x520000, 0x530000, 0x560000 | G-chip, floppy controller and EMU8000 windows: reached only through base pointers, with no literal addresses (as in 4.62); taken as identical from the identical board | inferred ([Q2](#Q2)) |
+| A9 | 0x00E00000 | the RAM buffer named in the update floppy's header ([M5](https://wiki.jamtronix.com/emulator-iv/boot-and-firmware/index.md#M5)) | code |
+| A10 | from 0xF00400 | RAM variables: 0x6000 bytes of initialised data copied from flash 0xF9400 at reset (4.62: 0x8000 bytes from 0x138000, to the same address) | code |
+| A11 | up to 0x00FFBFFE | stack (the same top as 4.62) | code |
+
+## Open questions
+
+| ID | Question |
+|---|---|
+| Q1 | Whether the EIV and e64 boards (AP413, AP437, AP500) decode the same addresses as the AP524 board, checked against their schematics |
+| Q2 | The G-chip, floppy-controller and EMU8000 windows are taken as identical to 4.62's; a trace of how the code sets up its base pointers to those chips would make them code facts |
 
 ## Sources
 

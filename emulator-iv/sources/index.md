@@ -14,11 +14,20 @@ Facts are paraphrased from these documents, not quoted.
 
 ## Firmware builds read
 
-None.
+| ID | Build | What | Size | SHA-256 | Origin |
+|---|---|---|---|---|---|
+| R1 | EOS 3.00b (© 1997) | the OS payload: the first (N + 2) × 512 bytes of the 1.44 MB update floppy, N = 1912 | 979,968 bytes | `7516429c7918d8bf1abdce2ce33cbf3fc32cf5fd7e236a0874498592744a4bca` | cut from the floppy image in [R3](#R3) |
+| R2 | EOS 4.62 (Classic) | the baseline for the comparison: its OS payload, cut from the floppy in [e6400 R2](https://wiki.jamtronix.com/e6400/sources/index.md#R2) | 1,245,184 bytes (payload) | the floppy's, in [e6400 R2](https://wiki.jamtronix.com/e6400/sources/index.md#R2) (that row's size and hash are of the whole 1,474,560-byte floppy) | the OS floppy of E-mu's 4.62 release ([e6400](https://wiki.jamtronix.com/e6400/sources/index.md#R2)) |
+| R3 | EOS 3.00b (© 1997), the whole update floppy | the 1.44 MB OS-update floppy image, read with OmniFlop, from which R1 is cut | 1,474,560 bytes | `19f50584a434d7a643cdf9a5cf69c44907571e68775f471b6669eace69c08eef` | a preservation image of the OS-update floppy, shared in a synth-preservation community; its fill bytes suggest a disk written by an EOS unit ([M7](https://wiki.jamtronix.com/emulator-iv/boot-and-firmware/index.md#M7)) |
+
+The images are not published or linked here. Addresses in this folder are CPU addresses (3.00b floppy offset + 0x10000).
 
 ## Tools
 
-None used beyond reading the documents.
+| ID | Tool | Used for |
+|---|---|---|
+| T1 | Ghidra 12.2, its built-in `68000:BE:32:MC68020` language (no extension) | disassembly and decompiling of the 3.00b OS: auto-analysis found 7,495 functions |
+| T2 | a short script of our own | cutting the payload from the floppy image and checking its 32-bit sum |
 
 ## Prior art
 

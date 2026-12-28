@@ -32,7 +32,7 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#documents">Documents</a></li><li><a href="#firmware-builds-read">Firmware builds read</a></li><li><a href="#tools">Tools</a></li><li><a href="#prior-art">Prior art</a></li><li><a href="#pages">Emulator IV and e64 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/e-mu-systems/">E-mu Systems</a> › <a href="/emulator-iv/">Emulator IV and e64</a> › Sources · last changed 28 Dec 2026 (b36a193) · <a id="report" data-title="Emulator IV and e64 Sources" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/emulator-iv/sources.md">GitHub</a> · <a href="/emulator-iv/sources/index.md">Markdown</a> · <a id="cite" href="#" data-cite="E-mu Systems Emulator IV and e64: Sources. jamtronix wiki, https://wiki.jamtronix.com/emulator-iv/sources/ (last changed 28 Dec 2026, b36a193). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/emulator-iv/" >Overview</a><a href="/emulator-iv/midi-documented/" >Documented MIDI</a><a href="/emulator-iv/midi-undocumented/" >Undocumented MIDI</a><a href="/emulator-iv/hardware/" >Hardware</a><a href="/emulator-iv/boot-and-firmware/" >Boot and firmware</a><a href="/emulator-iv/file-formats/" >File formats</a><a href="/emulator-iv/menu-map/" >Menu map</a><a href="/emulator-iv/sources/" class="on">Sources</a><a href="/emulator-iv/changes/" >Changes</a></nav><h1 id="e-mu-emulator-iv-and-e64-sources">E-mu Emulator IV and e64: sources</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#documents">Documents</a></li><li><a href="#firmware-builds-read">Firmware builds read</a></li><li><a href="#tools">Tools</a></li><li><a href="#prior-art">Prior art</a></li><li><a href="#pages">Emulator IV and e64 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/e-mu-systems/">E-mu Systems</a> › <a href="/emulator-iv/">Emulator IV and e64</a> › Sources · last changed 28 Dec 2026 (913a932) · <a id="report" data-title="Emulator IV and e64 Sources" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/emulator-iv/sources.md">GitHub</a> · <a href="/emulator-iv/sources/index.md">Markdown</a> · <a id="cite" href="#" data-cite="E-mu Systems Emulator IV and e64: Sources. jamtronix wiki, https://wiki.jamtronix.com/emulator-iv/sources/ (last changed 28 Dec 2026, 913a932). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/emulator-iv/" >Overview</a><a href="/emulator-iv/midi-documented/" >Documented MIDI</a><a href="/emulator-iv/midi-undocumented/" >Undocumented MIDI</a><a href="/emulator-iv/hardware/" >Hardware</a><a href="/emulator-iv/boot-and-firmware/" >Boot and firmware</a><a href="/emulator-iv/file-formats/" >File formats</a><a href="/emulator-iv/menu-map/" >Menu map</a><a href="/emulator-iv/sources/" class="on">Sources</a><a href="/emulator-iv/changes/" >Changes</a></nav><h1 id="e-mu-emulator-iv-and-e64-sources">E-mu Emulator IV and e64: sources</h1>
 <h2 id="documents">Documents</h2>
 <div class="tw"><table>
 <thead>
@@ -84,9 +84,67 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 </table></div>
 <p>Facts are paraphrased from these documents, not quoted.</p>
 <h2 id="firmware-builds-read">Firmware builds read</h2>
-<p>None.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Build</th>
+<th>What</th>
+<th>Size</th>
+<th>SHA-256</th>
+<th>Origin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="R1" href="#R1">R1</a></td>
+<td>EOS 3.00b (© 1997)</td>
+<td>the OS payload: the first (N + 2) × 512 bytes of the 1.44 MB update floppy, N = 1912</td>
+<td>979,968 bytes</td>
+<td><code>7516429c7918d8bf1abdce2ce33cbf3fc32cf5fd7e236a0874498592744a4bca</code></td>
+<td>cut from the floppy image in <a href="#R3">R3</a></td>
+</tr>
+<tr>
+<td><a class="rid" id="R2" href="#R2">R2</a></td>
+<td>EOS 4.62 (Classic)</td>
+<td>the baseline for the comparison: its OS payload, cut from the floppy in <a href="/e6400/sources/#R2">e6400 R2</a></td>
+<td>1,245,184 bytes (payload)</td>
+<td>the floppy's, in <a href="/e6400/sources/#R2">e6400 R2</a> (that row's size and hash are of the whole 1,474,560-byte floppy)</td>
+<td>the OS floppy of E-mu's 4.62 release (<a href="/e6400/sources/#R2">e6400</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="R3" href="#R3">R3</a></td>
+<td>EOS 3.00b (© 1997), the whole update floppy</td>
+<td>the 1.44 MB OS-update floppy image, read with OmniFlop, from which R1 is cut</td>
+<td>1,474,560 bytes</td>
+<td><code>19f50584a434d7a643cdf9a5cf69c44907571e68775f471b6669eace69c08eef</code></td>
+<td>a preservation image of the OS-update floppy, shared in a synth-preservation community; its fill bytes suggest a disk written by an EOS unit (<a href="/emulator-iv/boot-and-firmware/#M7">M7</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The images are not published or linked here. Addresses in this folder are CPU addresses (3.00b floppy offset + 0x10000).</p>
 <h2 id="tools">Tools</h2>
-<p>None used beyond reading the documents.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Tool</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="T1" href="#T1">T1</a></td>
+<td>Ghidra 12.2, its built-in <code>68000:BE:32:MC68020</code> language (no extension)</td>
+<td>disassembly and decompiling of the 3.00b OS: auto-analysis found 7,495 functions</td>
+</tr>
+<tr>
+<td><a class="rid" id="T2" href="#T2">T2</a></td>
+<td>a short script of our own</td>
+<td>cutting the payload from the floppy image and checking its 32-bit sum</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="prior-art">Prior art</h2>
 <p>EOS 4.62, read and tried on a unit, is in this repo's <a href="/e6400/">E6400 folder</a>.</p>
 <div class="tw"><table>
@@ -185,7 +243,7 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 </tr>
 </tbody>
 </table></div><div data-pagefind-ignore><h2 id="pages">Emulator IV and e64 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/emulator-iv/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/emulator-iv/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/emulator-iv/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/emulator-iv/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/emulator-iv/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/emulator-iv/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/emulator-iv/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><b>Sources</b></td><td>documents, firmware builds read, prior art</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/emulator-iv/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>28 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 28 Dec 2026 from f8b21be · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 28 Dec 2026 from 913a932 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

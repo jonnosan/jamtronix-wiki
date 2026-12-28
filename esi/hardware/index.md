@@ -2,7 +2,7 @@
 
 From E-mu's ESI-32 manual ([ManualsLib](https://www.manualslib.com/manual/2450386/E-Mu-Esi-32.html)) and ESI-4000
 brochure ([Audiofanzine](https://medias.audiofanzine.com/files/brochure-esi-4000-480200.pdf)), and reviews where a row says so.
-No service manual, schematic or emulator driver was found, so the processors are not known.
+No service manual, schematic or emulator driver was found. The CPU family, the program EPROMs and the addresses the code uses are read from the OS images; the exact CPU and the sound chips are not known.
 
 ## I/O
 
@@ -38,7 +38,8 @@ All voice processing is digital; only the converters' analogue sides and the out
 
 ```mermaid
 flowchart LR
-  panel([panel, 20 × 4 LCD, trigger keys]):::ext -.-> cpu["CPU, not identified; OS in flash"]:::dig
+  panel([panel, 20 × 4 LCD, trigger keys]):::ext -.-> cpu["68000-family CPU, part not identified"]:::dig
+  rom["OS: two OTP EPROMs, MSB and LSB"]:::dig -.-> cpu
   ext([MIDI, SCSI, floppy or Zip]):::ext -.-> cpu
   cpu -.-> eng["voice and filter chips, not identified"]:::dig
   inp([inputs L, R]):::ext --> adc["16-bit ADC"]:::conv --> ram["sample RAM on SIMMs"]:::dig
@@ -93,8 +94,8 @@ None known.
 
 | ID | Item | Value | Tag |
 |---|---|---|---|
-| P1 | CPU | not identified | — |
-| P2 | Operating system | in flash memory; boots without a disk | reported ([Sound On Sound, Jan 1995](https://www.soundonsound.com/reviews/emu-esi32-1)) |
+| P1 | CPU | a 68000-family part, by the vector table; the exact part not identified | code |
+| P2 | Operating system | in two OTP EPROMs (512 KB together), no in-system flash; boots without a disk | code ([boot-and-firmware.md](https://wiki.jamtronix.com/esi/boot-and-firmware/index.md#V1)); reported ([Sound On Sound, Jan 1995](https://www.soundonsound.com/reviews/emu-esi32-1)) |
 | P3 | Sample memory, ESI-32 | 2 MB standard, 32 MB at most, on two 30-pin SIMMs of the same size (2, 8, 16 or 32 MB in all) | documented; reported ([Sound On Sound, Jan 1995](https://www.soundonsound.com/reviews/emu-esi32-1)) |
 | P4 | Sample memory, ESI-4000 and 2000 | 128 MB at most on 72-pin SIMMs; 4 MB standard in 1998 and 2000 reviews, 16 MB in the 1999 brochure | documented (brochure); reported ([Sound On Sound, Jan 1998](https://www.soundonsound.com/reviews/emu-esi4000); [Sound On Sound, May 2000](https://www.soundonsound.com/reviews/emu-systems-esi2000)) |
 | P5 | Sample rates | 44.1 and 22.05 kHz, 16-bit, mono or stereo | documented |
@@ -110,15 +111,27 @@ None known.
 | ID | Part | Role | Address | Tag |
 |---|---|---|---|---|
 | H1 | not identified; a 68000-family part, by the vector table at address 0 of the OS program | CPU | — | code ([boot-and-firmware.md](https://wiki.jamtronix.com/esi/boot-and-firmware/index.md)) |
-| H2 | PLCC-32 flash | operating system | — | reported ([soundprogramming.net](https://soundprogramming.net/samplers/e-mu/e-mu-esi-32/)) |
+| H2 | two OTP EPROMs, PLCC32, 2 Mbit each, MSB and LSB: AMD AM27C020 (ESI-32, 2.10), ST M27C2001 (ESI-4000, 3.02), 27C2001 (1.04) | operating system, the whole program | 0 to `0x7FFFF`, MSB on the even bytes | code (the per-chip dumps; part numbers and date codes from the dump set's chip labels); inferred (socketed); reported (a PLCC-32 OS chip on sale, [soundprogramming.net](https://soundprogramming.net/samplers/e-mu/e-mu-esi-32/)) |
 | H3 | SIMMs | sample RAM | — | documented |
 | H4 | not identified | voices, filters | — | — |
 | H5 | 18-bit DACs, one for each channel | outputs | — | reported ([Sound On Sound, Nov 1994](https://www.soundonsound.com/reviews/emu-esi32)) |
 
 ## Memory map
 
-Not known.
+As the 3.02 code uses it; no schematic was found, so nothing here is from the board's decoding, and nothing was run.
+The map is 24-bit (16 MB).
+
+| ID | Range | What | Tag |
+|---|---|---|---|
+| A1 | `0x000000`–`0x07FFFF` | the OS, two `0x40000` EPROMs interleaved (MSB even bytes, LSB odd); the vector table at 0 | code |
+| A2 | `0x07F000` | the dormant debug monitor's dual-port-RAM mailbox (64-byte blocks, 60-byte payload); nothing else in the image touches it. It lies in the top 4 KB of the program window of A1, so it is a separate dual-port-RAM device rather than an EPROM decode; how the board decodes it, and how that relates to the EPROM space, is not known ([midi-undocumented.md](https://wiki.jamtronix.com/esi/midi-undocumented/index.md#Q1)) | code; inferred (the hardware behind it) |
+| A3 | `0xF85264` | the stored SysEx device id | code |
+| A4 | `0xF85279`, `0xF8527C` | REMOTE LOAD: the magic Program Change number (less one) and the armed flag | code |
+| A5 | `0xF875CA` | the flag set by the right diagnostics code | code |
+| A6 | up to `0xFFFFFF` | RAM at the top of the map: the initial stack pointer is `0x00FFFFFE` | code (vectors) |
+
+A3 to A5 are variables the code reads and writes, so they are RAM (inferred).
 
 ## Sources
 
-E-mu's ESI-32 manual and ESI-4000 brochure; reviews. No service documents were found. Full list in [sources.md](https://wiki.jamtronix.com/esi/sources/index.md).
+E-mu's ESI-32 manual and ESI-4000 brochure; reviews; the four OS images. No service documents were found. Full list in [sources.md](https://wiki.jamtronix.com/esi/sources/index.md).

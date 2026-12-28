@@ -13,16 +13,19 @@ Facts are paraphrased from these documents, not quoted.
 
 ## Firmware builds read
 
-| ID | Build | Size | SHA-256 | Where from |
-|---|---|---|---|---|
-| R1 | 1.04, joined | 524,288 bytes | `df91a617c276697314ac89e4711982721c11ff7c6439b1c56328f57089fa5870` | an owner's two chips (high and low bytes), from a public archive, interleaved |
-| R2 | 2.10, joined | 524,288 bytes | `7994a8fc89d9e509a84155f86baffe519f922ae0a103007fa9d7eeaab423428e` | as R1 |
-| R3 | 3.0, joined | 524,288 bytes | `c34ee4c720ee61c9860986c79e54680122fb283c42887316482b07171709957a` | as R1 |
-| R4 | 3.02, joined | 524,288 bytes | `048e2131f4fc26f21c61235f01329d7559f2183061fcb9fb0d6a56da9f5e7dc5` | as R1 |
+| ID | Build | EPROMs | Size | SHA-256 | Where from |
+|---|---|---|---|---|---|
+| R1 | 1.04, joined | two 27C2001, MSB (even bytes) and LSB (odd), interleaved | 524,288 bytes | `df91a617c276697314ac89e4711982721c11ff7c6439b1c56328f57089fa5870` | an owner's two chips, from a public archive |
+| R2 | 2.10, joined | ESI-32: AMD AM27C020, IP808 (MSB) and IP807 (LSB), interleaved; the ESI-4000 set is byte-identical | 524,288 bytes | `7994a8fc89d9e509a84155f86baffe519f922ae0a103007fa9d7eeaab423428e` | as R1 |
+| R3 | 3.0, joined | two chips, interleaved | 524,288 bytes | `c34ee4c720ee61c9860986c79e54680122fb283c42887316482b07171709957a` | as R1 |
+| R4 | 3.02, joined; the build disassembled | ESI-4000: ST M27C2001, IP1006 (MSB) and IP1005 (LSB), interleaved; the ESI-32 3.02 set is byte-identical | 524,288 bytes | `048e2131f4fc26f21c61235f01329d7559f2183061fcb9fb0d6a56da9f5e7dc5` | as R1 |
+
+The hashes are of the interleaved images. Interleaving each pair of 256 KB chip dumps, MSB first, reproduces the
+combined image byte for byte.
 
 ## Tools
 
-Ghidra 12.2 (68000 family), headless: a full listing with cross-references and a decompile of 3.02.
+Ghidra 12.2 (68000 family), headless: a full listing with cross-references and a decompile of 3.02; the same regions of 1.04, 2.10 and 3.0 compared with it; an exhaustive scan of the 3.02 image for any reference (call, jump, pushed address, data pointer, immediate) to the monitor's arming routine.
 
 ## Prior art
 
@@ -36,11 +39,11 @@ Ghidra 12.2 (68000 family), headless: a full listing with cross-references and a
 | A6 | [bmxcode/samplerdisc](https://github.com/bmxcode/samplerdisc) | converts EMU3 CD-ROM images (ESI-32/4000 among them) to WAV |
 | A7 | [EMXP](https://www.emxp.net/) | free Windows software for vintage E-mu samplers, ESI-32, 2000 and 4000 included |
 | A8 | [Sound On Sound, Nov 1994: ESi32 preview](https://www.soundonsound.com/reviews/emu-esi32) | first description, the EIII relation |
-| A9 | [Sound On Sound, Jan 1995: ESi32 review](https://www.soundonsound.com/reviews/emu-esi32-1) | OS in flash, SIMMs, SCSI board, imports |
+| A9 | [Sound On Sound, Jan 1995: ESi32 review](https://www.soundonsound.com/reviews/emu-esi32-1) | OS on board (no boot disk), SIMMs, SCSI board, imports |
 | A10 | [Sound On Sound, Jan 1998: ESI4000](https://www.soundonsound.com/reviews/emu-esi4000) | ESI-4000 review |
 | A11 | [Sound On Sound, May 2000: ESI2000](https://www.soundonsound.com/reviews/emu-systems-esi2000) | ESI-2000 review, Turbo board |
 | A12 | [Sound On Sound, Dec 2001: ESI samplers masterclass](https://www.soundonsound.com/techniques/emu-esi-samplers-masterclass) | the diagnostics code, SysEx limits, tips |
-| A13 | [soundprogramming.net: ESI-32](https://soundprogramming.net/samplers/e-mu/e-mu-esi-32/) | specifications; listings of an OS upgrade and a 3.02 flash chip |
+| A13 | [soundprogramming.net: ESI-32](https://soundprogramming.net/samplers/e-mu/e-mu-esi-32/) | specifications; listings of an OS upgrade and a 3.02 OS chip |
 | A14 | [Vintage Synth Explorer: ESI-32](https://www.vintagesynth.com/e-mu/esi-32) | years, options |
 | A15 | [HxC floppy emulator](https://hxc2001.com/) | an E-mu ESI/EOS interface mode |
 | A16 | [git-moss/ConvertWithMoss](https://github.com/git-moss/ConvertWithMoss) | reads and writes ESI banks (`.esi`) and EMU3 disk and CD images; [EIII bank notes](https://github.com/git-moss/ConvertWithMoss/blob/main/documentation/design/EIII_FORMAT.md) cover the ESI variant |

@@ -16,7 +16,8 @@ file is the data once it is off the wire or off the disk.
 
 A bank holds up to 1,000 samples and 1,000 presets (documented). The EIV reads Emulator III and IIIx, Emax II and Akai S1000/S1100
 libraries as well as its own, and imports them on loading (documented: EIV manual); Akai S3000 support came with 4.01
-(documented: software history).
+(documented: software history). EOS 3.00b's image holds no "Ensoniq" string, where 4.62's has eight: the Ensoniq EPS/ASR import of EOS 4 is not in 3.00b
+(code).
 
 ## Formats
 

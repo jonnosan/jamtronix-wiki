@@ -36,6 +36,14 @@ history; *Remote Preset Editing via MIDI SysEx*, Draft #30 (EOS 4.00, 17 Feb 199
 
 ## Where the unit differs from the documents
 
-Nothing was tried on a unit. On EOS 4.62 the E6400 stores a received sample one word late, and other differences from the
-documents are listed in [e6400/midi-documented.md](https://wiki.jamtronix.com/e6400/midi-documented/index.md#where-the-unit-differs-from-the-documents);
-whether versions before 4 do the same is not known.
+Nothing was tried on a unit. From the EOS 3.00b code, against E-mu's EOS 4 documents:
+
+| ID | Item | 3.00b | Tag |
+|---|---|---|---|
+| W1 | Identity Request `F0 7E dd 06 01` | handled, as in 4.62; the reply's family, member and version bytes were not traced ([Q3](https://wiki.jamtronix.com/emulator-iv/midi-undocumented/index.md#Q3)) | code |
+| W2 | Editor Wait `F0 18 21 dd 55 7C` | honoured; 4.62 drops it from its receive switch ([e6400](https://wiki.jamtronix.com/e6400/midi-documented/index.md#where-the-unit-differs-from-the-documents)) | code |
+| W3 | The rest of the editor protocol (`55 01`–`80`) | present as in 4.62, less `55 77`; payloads not decoded again ([midi-undocumented.md](https://wiki.jamtronix.com/emulator-iv/midi-undocumented/index.md#editor-protocol-on-300b-f0-18-21-dd-55-cc-)) | code |
+
+On EOS 4.62 the E6400 stores a received sample one word late, and other differences from the documents are listed in
+[e6400/midi-documented.md](https://wiki.jamtronix.com/e6400/midi-documented/index.md#where-the-unit-differs-from-the-documents); whether 3.00b does the same is
+not known.
