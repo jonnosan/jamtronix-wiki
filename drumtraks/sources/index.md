@@ -1,0 +1,32 @@
+# Drumtraks: sources
+
+## Documents
+
+| ID | Title | Version, date | Where from | Used for |
+|---|---|---|---|---|
+| D1 | Sequential Circuits, Drumtraks Model 400 operation manual, with "400 Drumtraks MIDI Implementation" | CM400A, November 1983 (display summary and hidden functions dated 12/83); MIDI implementation 17 December 1983 | [polynominal.com](https://polynominal.com/site/studio/gear/drum/sci_drumtraks/sequential-drumtraks-manual.pdf); [Vintage Synth Explorer](https://vintagesynth.com/sites/default/files/2017-05/DrumtraksOperationsManual.pdf) | panel, modes, hidden functions, specifications, MIDI, dump layout |
+| D2 | Sequential Circuits, Model 400 Drumtraks preliminary service data | TN400-0, December 1983 | [polynominal.com](https://polynominal.com/site/studio/gear/drum/sci_drumtraks/sequential-drumtraks-service-manual.pdf); [Internet Archive](https://archive.org/details/sequential_circuits_Drumtraks_SM) | theory of operation, chips, MIDI hardware, channels, EPROM replacement |
+| D3 | Oberheim, DMX Revision 4 addendum, interface guide | Revision 4 | [Electrongate](https://www.electrongate.com/dmxfiles/DMX_MIDI_addendum.pdf) | the Drumtraks' clock rates as seen by a DMX |
+
+Facts are paraphrased from these documents, not quoted. D1 and D2 are scans without a text layer, read by OCR, with
+the MIDI tables checked against the page images.
+
+## Firmware builds read
+
+None.
+
+## Tools
+
+| ID | Tool | Used for |
+|---|---|---|
+| T1 | [Tesseract](https://github.com/tesseract-ocr/tesseract) | reading the scanned manuals |
+
+## Prior art
+
+| ID | Project | What it covers |
+|---|---|---|
+| A1 | [Wikipedia: Drumtraks](https://en.wikipedia.org/wiki/Drumtraks) | release, price, designers (Chris Meyer wrote the MIDI software), units built, LinnDrum chips |
+| A2 | [Electronics & Music Maker, March 1984: Sequential Circuits Drumtraks](https://www.muzines.co.uk/articles/sequential-circuits-drumtraks/1581) | review by Warren Cann: MIDI with the Six-Trak and Prophet-T8, LinnDrum chips fitting, the select keys |
+| A3 | [Electronic Soundmaker, May 1984: D is for Drum](https://www.muzines.co.uk/articles/d-is-for-drum/3314) | survey with the Drumulator and DX |
+| A5 | [Vintage Synth Explorer: Drumtraks](https://vintagesynth.com/sequential-circuits/drumtraks) | overview |
+| A6 | [polynominal.com: Drumtraks](https://www.polynominal.com/site/studio/gear/drum/sci_drumtraks/index.html) | an owner's page with both manuals and photos |

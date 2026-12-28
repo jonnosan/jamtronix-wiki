@@ -1,0 +1,921 @@
+{
+ "device": "drumulator",
+ "home": [
+  "song.stopped"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "RUN/STOP",
+   "What it does": "start and stop; its light flashes at each segment's start",
+   "Remote": "Run/Stop footswitch",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C2",
+   "Control": "PLAY A–D",
+   "What it does": "play the sound assigned to each; hold one and press a sound key to assign",
+   "Remote": "Gate A–D; serial bytes in computer mode",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C3",
+   "Control": "PERC/DRUM",
+   "What it does": "switches the six sound keys between percussion (upper labels) and drums (lower)",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C4",
+   "Control": "Sound keys 1–6 (BASS/CLAVE, SNARE/COWBELL, CLAPS/RIM, HI-HAT/HI TOM, HI-HAT/MID TOM, RIDE/LOW TOM)",
+   "What it does": "choose sounds; also digits, auto-correct and metronome values, bank and segment numbers",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C5",
+   "Control": "MET/TRIG (7, LOAD in cassette mode), MEM (8, SAVE in cassette mode)",
+   "What it does": "metronome and trigger rate; memory left",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C6",
+   "Control": "LEVEL, ACCENT, TEMPO and the slider",
+   "What it does": "mix levels, accents, tempo",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C7",
+   "Control": "SONG/SEGMENT",
+   "What it does": "the mode; lights show which",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C8",
+   "Control": "Programming keys: AUTO CORRECT/SELECT, SWING/REPEAT, COPY/END, MEAS. LENGTH/<, SEG. LENGTH/>, ERASE/INSERT, RECORD/DELETE, ENTER",
+   "What it does": "segment functions (first label) or song functions (second)",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C9",
+   "Control": "CASSETTE, EXTERNAL CLOCK",
+   "What it does": "cassette mode; external clock on or off, and the divider while held",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C10",
+   "Control": "MIX VOLUME, METRONOME VOLUME",
+   "What it does": "levels",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C11",
+   "Control": "Footswitches: RUN/STOP, REPEAT",
+   "What it does": "start and stop; leave a repeat, or next song when stopped",
+   "Remote": "the sockets",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "song.stopped": {
+   "ID": "S1",
+   "State": "`song.stopped`",
+   "You see": "01 and a segment number: the song and its step",
+   "Path": "(home)",
+   "Set here": "song (SELECT + 1–8); steps with < and >, INSERT, DELETE, END, REPEAT; SELECT + LEVEL copies levels",
+   "Tag": "documented; that it is the power-on state inferred from the display"
+  },
+  "song.running": {
+   "ID": "S2",
+   "State": "`song.running`",
+   "You see": "the song playing",
+   "Path": "RUN/STOP",
+   "Set here": "REPEAT leaves a loop",
+   "Tag": "documented"
+  },
+  "segment.stopped": {
+   "ID": "S3",
+   "State": "`segment.stopped`",
+   "You see": "bank and segment, 11 to 66",
+   "Path": "SONG/SEGMENT",
+   "Set here": "segment by two digits; sound assignments",
+   "Tag": "documented"
+  },
+  "segment.running": {
+   "ID": "S4",
+   "State": "`segment.running`",
+   "You see": "the segment playing",
+   "Path": "SONG/SEGMENT, RUN/STOP",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "segment.recording": {
+   "ID": "S5",
+   "State": "`segment.recording`",
+   "You see": "rc and the segment number; metronome running",
+   "Path": "SONG/SEGMENT, RECORD+RUN/STOP",
+   "Set here": "play buttons record; ERASE with a play button erases notes while held",
+   "Tag": "documented"
+  },
+  "segment.assign": {
+   "ID": "S6",
+   "State": "`segment.assign`",
+   "You see": "AS",
+   "Path": "SONG/SEGMENT, RECORD+RUN/STOP, RECORD",
+   "Set here": "sound assignments, without recording",
+   "Tag": "documented"
+  },
+  "level": {
+   "ID": "S7",
+   "State": "`level`",
+   "You see": "LE",
+   "Path": "LEVEL",
+   "Set here": "per-sound level 0–15 with the slider",
+   "Tag": "documented"
+  },
+  "accent": {
+   "ID": "S8",
+   "State": "`accent`",
+   "You see": "AC",
+   "Path": "ACCENT",
+   "Set here": "per-sound accent 0–15",
+   "Tag": "documented"
+  },
+  "tempo": {
+   "ID": "S9",
+   "State": "`tempo`",
+   "You see": "T and the tempo, 40–240",
+   "Path": "TEMPO",
+   "Set here": "tempo with the slider",
+   "Tag": "documented"
+  },
+  "tempo-changes": {
+   "ID": "S10",
+   "State": "`tempo-changes`",
+   "You see": "tempo change amounts for keys 1–8",
+   "Path": "TEMPO, TEMPO",
+   "Set here": "up to eight percentages",
+   "Tag": "documented"
+  },
+  "met": {
+   "ID": "S11",
+   "State": "`met`",
+   "You see": "ME and the rate",
+   "Path": "MET/TRIG",
+   "Set here": "8, 8/3, 16, 16/3, 32, 32/3; MET/TRIG again for quarter notes",
+   "Tag": "documented"
+  },
+  "memory": {
+   "ID": "S12",
+   "State": "`memory`",
+   "You see": "MM and the percentage left",
+   "Path": "MEM",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "autocorrect": {
+   "ID": "S13",
+   "State": "`autocorrect`",
+   "You see": "AU and the value",
+   "Path": "SONG/SEGMENT, AUTO CORRECT",
+   "Set here": "six values; twice for high resolution",
+   "Tag": "documented"
+  },
+  "swing": {
+   "ID": "S14",
+   "State": "`swing`",
+   "You see": "SG 50",
+   "Path": "SONG/SEGMENT, SWING",
+   "Set here": "six swing settings by keys 1–6",
+   "Tag": "documented"
+  },
+  "copy": {
+   "ID": "S15",
+   "State": "`copy`",
+   "You see": "co, flashing",
+   "Path": "SONG/SEGMENT, COPY",
+   "Set here": "target segment, or the same one and 1–8 to append",
+   "Tag": "documented"
+  },
+  "meas-length": {
+   "ID": "S16",
+   "State": "`meas-length`",
+   "You see": "ML and the value",
+   "Path": "SONG/SEGMENT, MEAS. LENGTH",
+   "Set here": "denominator, then numerator, with < and >",
+   "Tag": "documented"
+  },
+  "seg-length": {
+   "ID": "S17",
+   "State": "`seg-length`",
+   "You see": "SL and the value",
+   "Path": "SONG/SEGMENT, SEG. LENGTH",
+   "Set here": "measures; or RUN/STOP to set it in real time",
+   "Tag": "documented"
+  },
+  "cassette.idle": {
+   "ID": "S18",
+   "State": "`cassette.idle`",
+   "You see": "CASS",
+   "Path": "CASSETTE",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "cassette.save": {
+   "ID": "S19",
+   "State": "`cassette.save`",
+   "You see": "SAVE; the light blinks",
+   "Path": "CASSETTE, SAVE",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "cassette.check": {
+   "ID": "S20",
+   "State": "`cassette.check`",
+   "You see": "CHEK",
+   "Path": "CASSETTE, SAVE+LOAD",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "cassette.load": {
+   "ID": "S21",
+   "State": "`cassette.load`",
+   "You see": "the light blinks, then GOOd or bAd",
+   "Path": "CASSETTE, LOAD",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "extclock": {
+   "ID": "S22",
+   "State": "`extclock`",
+   "You see": "EC and the divider, while held",
+   "Path": "EXTERNAL CLOCK held",
+   "Set here": "divider with < and >: 01 for 24, 02 for 48, 04 for 96 a quarter note",
+   "Tag": "documented"
+  },
+  "computer": {
+   "ID": "S23",
+   "State": "`computer`",
+   "You see": "everything dark",
+   "Path": "EXTERNAL CLOCK held, RUN/STOP",
+   "Set here": "serial bytes play sounds",
+   "Tag": "documented"
+  },
+  "pads": {
+   "ID": "S24",
+   "State": "`pads`",
+   "You see": "PADS",
+   "Path": "EXTERNAL CLOCK held, RECORD",
+   "Set here": "not implemented in this software",
+   "Tag": "documented"
+  },
+  "version": {
+   "ID": "S25",
+   "State": "`version`",
+   "You see": "the software revision",
+   "Path": "MEM, CASSETTE",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "poof": {
+   "ID": "S26",
+   "State": "`poof`",
+   "You see": "POOF, flashing",
+   "Path": "SONG/SEGMENT, ERASE+CASSETTE",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "bad": {
+   "ID": "S27",
+   "State": "`bad`",
+   "You see": "bAd",
+   "Path": "power-on: no key",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "debug.select": {
+   "ID": "S28",
+   "State": "`debug.select`",
+   "You see": "-- and a test number",
+   "Path": "power-on: no key",
+   "Set here": "PLAY A steps the test number, 00 to 13",
+   "Tag": "documented"
+  },
+  "debug.test": {
+   "ID": "S29",
+   "State": "`debug.test`",
+   "You see": "the test's own display",
+   "Path": "power-on: no key, RUN/STOP",
+   "Set here": "",
+   "Tag": "documented"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: no key",
+   "to": "song.stopped",
+   "when": "after about four seconds of all lights",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: no key",
+   "to": "bad",
+   "when": "the battery RAM changed while off",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: no key",
+   "to": "debug.select",
+   "when": "debug PROMs in 12K and 1E",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "bad"
+   ],
+   "do": "SONG/SEGMENT",
+   "to": "segment.stopped",
+   "when": "then clear with POOF",
+   "remote": "none",
+   "tag": "documented; the display after it inferred"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "song.stopped"
+   ],
+   "do": "SONG/SEGMENT",
+   "to": "segment.stopped",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "segment.stopped"
+   ],
+   "do": "SONG/SEGMENT",
+   "to": "song.stopped",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "segment.stopped"
+   ],
+   "do": "RUN/STOP",
+   "to": "segment.running",
+   "when": "an empty segment just beeps",
+   "remote": "footswitch",
+   "tag": "documented"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "segment.running"
+   ],
+   "do": "RUN/STOP",
+   "to": "segment.stopped",
+   "when": "",
+   "remote": "footswitch",
+   "tag": "documented"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "segment.stopped"
+   ],
+   "do": "RECORD+RUN/STOP",
+   "to": "segment.recording",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "segment.recording"
+   ],
+   "do": "RUN/STOP",
+   "to": "segment.stopped",
+   "when": "",
+   "remote": "footswitch",
+   "tag": "documented"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "segment.recording"
+   ],
+   "do": "RECORD",
+   "to": "segment.assign",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "segment.assign"
+   ],
+   "do": "RECORD",
+   "to": "segment.recording",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "song.stopped"
+   ],
+   "do": "RUN/STOP",
+   "to": "song.running",
+   "when": "",
+   "remote": "footswitch",
+   "tag": "documented"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "song.stopped"
+   ],
+   "do": "SELECT+RUN/STOP",
+   "to": "song.running",
+   "when": "from the step shown",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "song.running"
+   ],
+   "do": "RUN/STOP",
+   "to": "song.stopped",
+   "when": "",
+   "remote": "footswitch",
+   "tag": "documented"
+  },
+  {
+   "id": "M16",
+   "from": [
+    "song.stopped"
+   ],
+   "do": "SELECT+1",
+   "to": "same",
+   "when": "chooses song 1 (keys 1–8, songs 1–8)",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M17",
+   "from": [
+    "segment.stopped",
+    "song.stopped"
+   ],
+   "do": "LEVEL",
+   "to": "level",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M18",
+   "from": [
+    "segment.stopped",
+    "song.stopped"
+   ],
+   "do": "ACCENT",
+   "to": "accent",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M19",
+   "from": [
+    "segment.stopped",
+    "song.stopped"
+   ],
+   "do": "TEMPO",
+   "to": "tempo",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M20",
+   "from": [
+    "tempo"
+   ],
+   "do": "TEMPO",
+   "to": "tempo-changes",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M21",
+   "from": [
+    "segment.stopped",
+    "song.stopped"
+   ],
+   "do": "MET/TRIG",
+   "to": "met",
+   "when": "in song mode it programs a trigger step",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M22",
+   "from": [
+    "segment.stopped",
+    "song.stopped"
+   ],
+   "do": "MEM",
+   "to": "memory",
+   "when": "held",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M23",
+   "from": [
+    "segment.stopped"
+   ],
+   "do": "AUTO CORRECT",
+   "to": "autocorrect",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M24",
+   "from": [
+    "segment.stopped"
+   ],
+   "do": "SWING",
+   "to": "swing",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M25",
+   "from": [
+    "segment.stopped"
+   ],
+   "do": "COPY",
+   "to": "copy",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M26",
+   "from": [
+    "segment.stopped"
+   ],
+   "do": "MEAS. LENGTH",
+   "to": "meas-length",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M27",
+   "from": [
+    "segment.stopped"
+   ],
+   "do": "SEG. LENGTH",
+   "to": "seg-length",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M28",
+   "from": [
+    "level",
+    "accent",
+    "tempo",
+    "tempo-changes",
+    "met",
+    "autocorrect",
+    "swing",
+    "copy",
+    "seg-length"
+   ],
+   "do": "ENTER",
+   "to": "back",
+   "when": "stores the value",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M29",
+   "from": [
+    "meas-length"
+   ],
+   "do": "ENTER x2",
+   "to": "back",
+   "when": "denominator, then numerator",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M30",
+   "from": [
+    "memory"
+   ],
+   "do": "release MEM",
+   "to": "back",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M31",
+   "from": [
+    "memory"
+   ],
+   "do": "CASSETTE",
+   "to": "version",
+   "when": "MEM still held",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M32",
+   "from": [
+    "version"
+   ],
+   "do": "release both",
+   "to": "back",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M33",
+   "from": [
+    "segment.stopped",
+    "song.stopped"
+   ],
+   "do": "CASSETTE",
+   "to": "cassette.idle",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M34",
+   "from": [
+    "cassette.idle"
+   ],
+   "do": "CASSETTE",
+   "to": "back",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M35",
+   "from": [
+    "cassette.idle"
+   ],
+   "do": "SAVE",
+   "to": "cassette.save",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M36",
+   "from": [
+    "cassette.idle"
+   ],
+   "do": "SAVE+LOAD",
+   "to": "cassette.check",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M37",
+   "from": [
+    "cassette.idle"
+   ],
+   "do": "LOAD",
+   "to": "cassette.load",
+   "when": "LOAD held with a segment number loads only that one",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M38",
+   "from": [
+    "cassette.save",
+    "cassette.check",
+    "cassette.load"
+   ],
+   "do": "wait",
+   "to": "cassette.idle",
+   "when": "when the tape ends",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M39",
+   "from": [
+    "segment.stopped",
+    "song.stopped"
+   ],
+   "do": "EXTERNAL CLOCK held",
+   "to": "extclock",
+   "when": "a short press switches external clock on or off",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M40",
+   "from": [
+    "extclock"
+   ],
+   "do": "release EXTERNAL CLOCK",
+   "to": "back",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M41",
+   "from": [
+    "extclock"
+   ],
+   "do": "RUN/STOP",
+   "to": "computer",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M42",
+   "from": [
+    "computer"
+   ],
+   "do": "ENTER",
+   "to": "segment.stopped",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; the state returned to inferred"
+  },
+  {
+   "id": "M43",
+   "from": [
+    "extclock"
+   ],
+   "do": "RECORD",
+   "to": "pads",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M44",
+   "from": [
+    "pads"
+   ],
+   "do": "EXTERNAL CLOCK",
+   "to": "back",
+   "when": "or CASSETTE",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M45",
+   "from": [
+    "segment.stopped"
+   ],
+   "do": "ERASE+CASSETTE",
+   "to": "poof",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M46",
+   "from": [
+    "poof"
+   ],
+   "do": "ERASE+ENTER",
+   "to": "segment.stopped",
+   "when": "clears all data; a beep",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M47",
+   "from": [
+    "segment.stopped"
+   ],
+   "do": "ERASE+ENTER",
+   "to": "same",
+   "when": "after keying a segment while holding ERASE: erases it",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M48",
+   "from": [
+    "debug.select"
+   ],
+   "do": "PLAY A",
+   "to": "same",
+   "when": "next test number",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M49",
+   "from": [
+    "debug.select"
+   ],
+   "do": "RUN/STOP",
+   "to": "debug.test",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M50",
+   "from": [
+    "debug.test"
+   ],
+   "do": "RUN/STOP",
+   "to": "debug.select",
+   "when": "test 10 returns to test 00; test 13 can halt, needing a power cycle",
+   "remote": "none",
+   "tag": "documented"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "K1",
+   "Where": "M46",
+   "What happens": "every segment and song is erased",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K2",
+   "Where": "M47",
+   "What happens": "the segment is erased",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K3",
+   "Where": "`cassette.load`",
+   "What happens": "replaces the memory with the tape's",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K4",
+   "Where": "`computer`",
+   "What happens": "the panel stops working until ENTER",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K5",
+   "Where": "`debug.test`",
+   "What happens": "tests 6, 7 and 9 overwrite the battery RAM",
+   "Tag": "documented"
+  }
+ ],
+ "traps": []
+}

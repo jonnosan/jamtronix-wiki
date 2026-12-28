@@ -11,6 +11,8 @@ converters and clocks there are, and who sets the pitch**.
 
 Each folder holds the evidence. No unit was tested for this page.
 
+Rivals of the same years have their own folders: the [Oberheim DMX](https://wiki.jamtronix.com/dmx/index.md) (a clock and converter on each of eight voice cards, as on the LM-1), the [E-mu Drumulator](https://wiki.jamtronix.com/drumulator/index.md) (one shared converter) and the [Sequential Drumtraks](https://wiki.jamtronix.com/drumtraks/index.md) (six channels, a converter each).
+
 ## The sound path, side by side
 
 ```mermaid

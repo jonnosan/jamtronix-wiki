@@ -1,0 +1,474 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-mu Systems Drumulator: Hardware · jamtronix wiki</title><meta name="description" content="E-mu Systems Drumulator: specifications, chips, memory map">
+<link rel="canonical" href="https://wiki.jamtronix.com/drumulator/hardware/"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2215%22%20fill%3D%22%23222%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2212%22%20fill%3D%22none%22%20stroke%3D%22%23ddd%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2223.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2220.9%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2216.0%22%20cy%3D%229.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2211.1%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%229.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3C/svg%3E"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+footer{overflow-wrap:anywhere}header b a{text-decoration:none}nav a{margin-right:.8em;display:inline-block}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:has(:target){background:#ff03}[id]{scroll-margin-top:4.5rem}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{white-space:nowrap;text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em;padding:.1rem .4rem;border:1px solid var(--line);border-radius:.3rem;background:var(--bg);color:var(--fg);cursor:pointer}#filter button.on{outline:2px solid var(--fg)}#filter{position:sticky;top:0;background:var(--bg);padding:.3rem 0;z-index:1}
+.hide{display:none}.tw{overflow-x:auto}
+.tabs{display:flex;flex-wrap:wrap;gap:.2rem;margin:.5rem 0;border-bottom:1px solid var(--line)}
+.tabs a{padding:.2rem .55rem;text-decoration:none;border:1px solid transparent;border-bottom:none;border-radius:.3rem .3rem 0 0}
+.tabs a.on{border-color:var(--line);background:var(--hi);font-weight:600}.tabs a:hover{background:var(--hi)}
+.box{border:1px solid var(--line);border-radius:.4rem;padding:.4rem .8rem;margin:.6rem 0;background:var(--hi)}
+.hl{opacity:0;text-decoration:none;margin-left:.3em;font-weight:normal}h2:hover .hl,h3:hover .hl,h4:hover .hl{opacity:.6}
+.grid{display:block}@media(min-width:1150px){body.wide{max-width:90rem}.grid{display:grid;grid-template-columns:minmax(0,1fr) 15rem;gap:2rem}
+#toc{position:sticky;top:.5rem;max-height:96vh;overflow:auto;order:2}}#toc{font-size:.88em}#toc ul{padding-left:1em;margin:.2rem 0}
+#toc summary{cursor:pointer;color:var(--mut)}select{font:inherit;max-width:13em}.filters{margin:.4rem 0}.filters label{margin-right:.8em;display:inline-block}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:block;border:1px solid var(--line);margin:.4rem 0;padding:.2rem .4rem}.stack td{display:block;border:0;padding:.05rem 0}.stack td[data-h]:before{content:attr(data-h) ": ";color:var(--mut)}.stack td:empty{display:none}}
+th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}th[aria-sort=ascending] button:after{content:" ▲"}th[aria-sort=descending] button:after{content:" ▼"}
+.grid>main:only-child{grid-column:1/-1}
+.copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "E-mu Systems Drumulator: Hardware", "url": "https://wiki.jamtronix.com/drumulator/hardware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-28", "description": "E-mu Systems Drumulator: specifications, chips, memory map"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="E-mu Systems Drumulator: Hardware"><meta property="og:url" content="https://wiki.jamtronix.com/drumulator/hardware/"><meta property="og:description" content="E-mu Systems Drumulator: specifications, chips, memory map"><meta property="og:image" content="https://wiki.jamtronix.com/og/drumulator.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#io">I/O</a></li><li><a href="#block-diagrams">Block diagrams</a></li><ul><li><a href="#physical-chips-and-sockets">Physical: chips and sockets</a></li><li><a href="#logical-inside-the-register-file-controller-stock-firmware">Logical: inside the register-file controller, stock firmware</a></li><li><a href="#logical-modified-firmware">Logical: modified firmware</a></li><li><a href="#block-by-block">Block by block</a></li></ul><li><a href="#specifications">Specifications</a></li><li><a href="#chips">Chips</a></li><li><a href="#memory-map">Memory map</a></li><li><a href="#sources">Sources</a></li><li><a href="#pages">Drumulator pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/e-mu-systems/">E-mu Systems</a> › <a href="/drumulator/">Drumulator</a> › Hardware · last changed 28 Dec 2026 (7ad88b4) · <a id="report" data-title="Drumulator Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/drumulator/hardware.md">GitHub</a> · <a href="/drumulator/hardware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="E-mu Systems Drumulator: Hardware. jamtronix wiki, https://wiki.jamtronix.com/drumulator/hardware/ (last changed 28 Dec 2026, 7ad88b4). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/drumulator/" >Overview</a><a href="/drumulator/midi-documented/" >Documented MIDI</a><a href="/drumulator/midi-undocumented/" >Undocumented MIDI</a><a href="/drumulator/hardware/" class="on">Hardware</a><a href="/drumulator/boot-and-firmware/" >Boot and firmware</a><a href="/drumulator/file-formats/" >File formats</a><a href="/drumulator/menu-map/" >Menu map</a><a href="/drumulator/sources/" >Sources</a><a href="/drumulator/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="drumulator-hardware">Drumulator: hardware</h1>
+<p>From E-mu's Drumulator service manual, version 1.0 of 11 April 1983 with ECOs to March 1984
+(<a href="https://manuals.fdiskc.com/tree/EMU/EMU%20Drumulator%20Service%20Manual.pdf">manuals.fdiskc.com</a>), unless a row says otherwise. The scans have no text layer; they were read by OCR.</p>
+<h2 id="io">I/O</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Port</th>
+<th>Dir</th>
+<th>Connector</th>
+<th>Signal</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="IO1" href="#IO1">IO1</a></td>
+<td>Mix out</td>
+<td>out</td>
+<td>1/4" jack</td>
+<td>mono unbalanced</td>
+<td>MIX VOLUME sets it; the channel outputs are not affected</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO2" href="#IO2">IO2</a></td>
+<td>Channel outputs, eight</td>
+<td>out</td>
+<td>1/4" jack</td>
+<td>mono unbalanced</td>
+<td>bass, snare/rim, hi and mid toms, low tom, clave/cowbell, claps, open/closed hi-hat, ride; a 1 kΩ resistor in each</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO3" href="#IO3">IO3</a></td>
+<td>Met/Trig out</td>
+<td>out</td>
+<td>1/4" jack</td>
+<td>metronome or programmed trigger pulses</td>
+<td>level independent of the metronome volume</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO4" href="#IO4">IO4</a></td>
+<td>CLK/CASS IN, OUT</td>
+<td>in; out</td>
+<td>RCA phono</td>
+<td>cassette data, 24-a-quarter-note clock; RS-232 input in computer mode</td>
+<td>ECO 057 changed the outputs to suit other makers' gear</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO5" href="#IO5">IO5</a></td>
+<td>Gate A–D</td>
+<td>in</td>
+<td>1/4" jack</td>
+<td>positive pulse, threshold 1.5 V</td>
+<td>play buttons A–D</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO6" href="#IO6">IO6</a></td>
+<td>Footswitches: Run/Stop, Repeat</td>
+<td>in</td>
+<td>1/4" jack</td>
+<td>momentary</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="rid" id="IO7" href="#IO7">IO7</a></td>
+<td>Mains</td>
+<td>in</td>
+<td>cable; 115/230 V switch on the board</td>
+<td>115 or 230 V AC, 50/60 Hz, 42 W</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="rid" id="IO8" href="#IO8">IO8</a></td>
+<td>MIDI In</td>
+<td>in</td>
+<td>5-pin DIN</td>
+<td>MIDI</td>
+<td>retrofits only (<span class="t t-reported">reported</span>: <a href="https://hkadesign.org.uk/d8km.html">HKA Design</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="block-diagrams">Block diagrams</h2>
+<pre class="mermaid">flowchart TB
+  k1[&quot;digital&quot;]:::dig
+  k2[&quot;analogue&quot;]:::ana
+  k3[&quot;converter&quot;]:::conv
+  k4([socket or control]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<p>Solid arrows carry sound, dotted arrows control.</p>
+<h3 id="physical-chips-and-sockets">Physical: chips and sockets</h3>
+<p>One converter is shared by eight channels in turn, then split again by sample-and-holds; after that, filters and the mixer are analogue.</p>
+<pre class="mermaid">flowchart LR
+  panel([buttons, slider, gates, footswitches]):::ext -.-&gt; cpu[&quot;Z80, 2.5 MHz; Z80 CTC; 8 KB EPROM&quot;]:::dig
+  tape([CLK/CASS in]):::ext -.-&gt; cpu
+  cpu -.-&gt; rf[&quot;register-file controller: 2114 RAM, adders, microcode PROM&quot;]:::dig
+  rf -.-&gt; rom[&quot;sound ROM: 4 x 16 KB&quot;]:::dig
+  rom --&gt; dac[&quot;companding converter (6072)&quot;]:::conv
+  cpu -.-&gt; lvl[&quot;level RAM, log PROM, level converter&quot;]:::conv
+  dac --&gt; lvl
+  lvl --&gt; sh[&quot;demultiplexer, 8 sample-and-holds&quot;]:::ana
+  sh --&gt; flt[&quot;fixed filters; SSM2044 on the toms; none on ride, hi-hat&quot;]:::ana --&gt; mix[&quot;mixer&quot;]:::ana --&gt; out([mix, channel outs]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<h3 id="logical-inside-the-register-file-controller-stock-firmware">Logical: inside the register-file controller, stock firmware</h3>
+<p>The controller runs a fixed microcode; the Z80 writes a channel's start and length into it to make a sound.</p>
+<pre class="mermaid">flowchart LR
+  subgraph RF[&quot;register-file controller (microcode PROM)&quot;]
+    direction LR
+    req[&quot;input register: written by the Z80&quot;]:::dig -.-&gt; regs[&quot;16 registers: size and location for 8 channels&quot;]:::dig
+    regs -.-&gt; add[&quot;adder: count size down, address up&quot;]:::dig
+    add -.-&gt; mar[&quot;memory address register&quot;]:::dig
+  end
+  cpu[&quot;Z80 program&quot;]:::dig -.-&gt; req
+  mar -.-&gt; rom[&quot;sound ROM&quot;]:::dig
+  rom --&gt; dac[&quot;converter&quot;]:::conv
+  class RF box
+  classDef box fill:none,stroke:#6b7280,stroke-dasharray:4 3
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<h3 id="logical-modified-firmware">Logical: modified firmware</h3>
+<p>None as firmware. The <a href="https://hkadesign.org.uk/d8km.html">D8KM board</a> puts eight kits in one flash chip and a modified P3.00 program for each kit, because sample
+lengths, addresses and channels are fixed in the program; a microcontroller on it reads the panel to switch kits and turns MIDI clock into the external clock (<span class="t t-reported">reported</span>).
+Earlier switcher boards held three kits (<span class="t t-reported">reported</span>: <a href="https://hkadesign.org.uk/d8km.html">HKA Design</a>).</p>
+<h3 id="block-by-block">Block by block</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Block</th>
+<th>How it works</th>
+<th>Made in</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="K1" href="#K1">K1</a></td>
+<td>Controller</td>
+<td>19 registers of 16 bits: 16 in two 2114s, an input register, a sum register and a memory address register. Each channel's turn takes five state cycles; eight turns make a sample period</td>
+<td>digital (discrete, microcode PROM)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K2" href="#K2">K2</a></td>
+<td>Playback</td>
+<td>for each channel: if size is not zero, count it down and step the address; at the end the address rests on a zero sample</td>
+<td>digital</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K3" href="#K3">K3</a></td>
+<td>Sample rate</td>
+<td>five states of about 1.2 µs (the 833 kHz clock) for each of eight channels: about 48 µs, so about 20.8 kHz, the same for every sound</td>
+<td>digital</td>
+<td><span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K4" href="#K4">K4</a></td>
+<td>Converter</td>
+<td>one companding converter (a 6072) for all channels</td>
+<td>converter</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K5" href="#K5">K5</a></td>
+<td>Level</td>
+<td>4-bit levels per channel in two 74LS670s, turned into decibel steps by a log PROM, applied by a CMOS multiplying converter</td>
+<td>converter</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K6" href="#K6">K6</a></td>
+<td>Channel separation</td>
+<td>a DMX-88 demultiplexer into eight sample-and-holds, TL084 buffers</td>
+<td>analogue</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K7" href="#K7">K7</a></td>
+<td>Fixed filters</td>
+<td>five-pole Chebyshev low-pass on snare/rim, bass, claps and cowbell/clave; ride and hi-hat unfiltered</td>
+<td>analogue</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K8" href="#K8">K8</a></td>
+<td>Tom filters</td>
+<td>SSM2044 on the two tom channels, swept by an attack-release transient the Z80 starts by pulling a line low for about 5 ms; both set to 1.2 kHz by trimmers</td>
+<td>analogue</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K9" href="#K9">K9</a></td>
+<td>Mixer</td>
+<td>the eight channels summed to the mix output</td>
+<td>analogue</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K10" href="#K10">K10</a></td>
+<td>Metronome</td>
+<td>a 2 ms one-shot pulse; several for an accent, many for a beep</td>
+<td>analogue</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K11" href="#K11">K11</a></td>
+<td>Tuning, oscillators, LFO, effects</td>
+<td>none; no per-sound tuning</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-reported">reported</span> (<a href="https://www.muzines.co.uk/articles/e-mu-drumulator/6047">Electronics &amp; Music Maker, June 1983</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="specifications">Specifications</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="P1" href="#P1">P1</a></td>
+<td>CPU</td>
+<td>Z80, 2.5 MHz, from a 5 MHz crystal through a counter</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P2" href="#P2">P2</a></td>
+<td>Program memory</td>
+<td>one 2764 EPROM (8 KB), socket 12K</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P3" href="#P3">P3</a></td>
+<td>RAM</td>
+<td>two 2114 (scratchpad); two 6116, battery-backed with a lithium cell, in 28-pin sockets</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P4" href="#P4">P4</a></td>
+<td>Sound engine</td>
+<td>E-mu's register-file controller and one shared companding converter; no sound chip</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P5" href="#P5">P5</a></td>
+<td>Sound memory</td>
+<td>four 93128 mask ROMs, 16 KB each (64 KB), in sockets that take 27128 EPROMs; all of 1E is the ride</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P6" href="#P6">P6</a></td>
+<td>Sounds</td>
+<td>12: bass, snare, rim, high, mid and low tom, clave, cowbell, claps, open and closed hi-hat, ride</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P7" href="#P7">P7</a></td>
+<td>Memory</td>
+<td>36 segments (six banks of six), 8 songs (64 from P2.00), 10,088 notes</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P8" href="#P8">P8</a></td>
+<td>Tempo</td>
+<td>40–240 beats a minute; 24 clocks a quarter note</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P9" href="#P9">P9</a></td>
+<td>Display</td>
+<td>multiplexed LED digits and lamps, high-voltage drivers</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P10" href="#P10">P10</a></td>
+<td>Built</td>
+<td>over 10,000 in two years</td>
+<td><span class="t t-reported">reported</span> (<a href="https://en.wikipedia.org/wiki/E-mu_Drumulator">Wikipedia</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="chips">Chips</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Part</th>
+<th>Role</th>
+<th>Address</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="H1" href="#H1">H1</a></td>
+<td>Z80</td>
+<td>CPU</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H2" href="#H2">H2</a></td>
+<td>Z80 CTC</td>
+<td>display and key scan interrupt, sequencer timing, slider reading (a one-shot gating the 833 kHz clock), sync and cassette edges (also pad and computer modes)</td>
+<td>not stated</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H3" href="#H3">H3</a></td>
+<td>2764 (12K)</td>
+<td>program</td>
+<td>not stated</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H4" href="#H4">H4</a></td>
+<td>2 × 2114 (14J, 15J)</td>
+<td>scratchpad RAM</td>
+<td>not stated</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H5" href="#H5">H5</a></td>
+<td>2 × 6116</td>
+<td>battery-backed RAM; selected only while power is good (4023 gate)</td>
+<td>not stated</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H6" href="#H6">H6</a></td>
+<td>74LS138</td>
+<td>I/O write decode</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H7" href="#H7">H7</a></td>
+<td>74LS273, ULN2803, 74LS145</td>
+<td>display latch and drivers</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H8" href="#H8">H8</a></td>
+<td>74LS42</td>
+<td>key group select</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H9" href="#H9">H9</a></td>
+<td>2 × 2114, 74LS374 ×4, 74LS377 ×2, 74LS283 ×2, microcode PROM</td>
+<td>register-file controller</td>
+<td>not on the CPU's bus</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H10" href="#H10">H10</a></td>
+<td>4 × 93128 (1E, 3E, 4E, 5E)</td>
+<td>sound ROM</td>
+<td>not on the CPU's bus</td>
+<td><span class="t t-documented">documented</span>; sockets 3E–5E <span class="t t-reported">reported</span> (<a href="https://www.hkadesign.org.uk/d8km/d8km_manual.pdf">HKA Design, D8KM manual</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H11" href="#H11">H11</a></td>
+<td>6072, 2 × 74LS670, log PROM, multiplying converter</td>
+<td>converter and levels</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H12" href="#H12">H12</a></td>
+<td>DMX-88, TL084 ×2, SSM2044 ×2</td>
+<td>demultiplexer, buffers, tom filters</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H13" href="#H13">H13</a></td>
+<td>CA3086</td>
+<td>power-good detector: holds reset and blocks RAM writes</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H14" href="#H14">H14</a></td>
+<td>LM323; ±15 V regulators (a 7915 named)</td>
+<td>+5, +15, −15 V</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="memory-map">Memory map</h2>
+<p>Not given in the service manual. The debug tests name the RAM chips but no addresses (<span class="t t-documented">documented</span>); the D8KM
+manual's wiring names signals, not addresses (<span class="t t-reported">reported</span>: <a href="https://www.hkadesign.org.uk/d8km/d8km_manual.pdf">HKA Design, D8KM manual</a>).</p>
+<h2 id="sources">Sources</h2>
+<p>E-mu's Drumulator service manual (theory of operation, specifications, signal names, debug package, ECOs); the
+<a href="https://hkadesign.org.uk/d8km.html">HKA Design D8KM</a> page and manual. Full list in <a href="/drumulator/sources/">Sources</a>.</p><div data-pagefind-ignore><h2 id="pages">Drumulator pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/drumulator/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/drumulator/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/drumulator/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/drumulator/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/drumulator/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/drumulator/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/drumulator/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/drumulator/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>28 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 28 Dec 2026 from 7ad88b4 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+let shown=0,tagged=0,other=0;document.querySelectorAll('main table').forEach(tb=>{const rs=tb.querySelectorAll('tbody tr');
+if(!tb.querySelector('tbody .t')){other+=rs.length;return;}rs.forEach(r=>{const ok=!t||!!r.querySelector('.t-'+t);
+r.classList.toggle('hide',!ok);tagged++;shown+=ok;});});const n=document.getElementById('fcount');
+n.textContent=t?`showing ${shown} of ${tagged} tagged rows`+(other?` (${other} rows in tables without tags are left as they are)`:''):'';
+if(t){const first=[...document.querySelectorAll('main tbody tr')].find(r=>!r.classList.contains('hide')&&r.querySelector('.t-'+t));
+if(first)first.scrollIntoView({block:'center'});}});}
+document.querySelectorAll('main h2[id],main h3[id],main h4[id]').forEach(h=>{const a=document.createElement('a');
+a.className='hl';a.href='#'+h.id;a.textContent='¶';a.title='Copy a link to this section';h.appendChild(a);});
+document.addEventListener('click',e=>{const a=e.target.closest('a.hl,a.rid,#cite');if(!a)return;e.preventDefault();
+const txt=a.id==='cite'?a.dataset.cite:location.origin+location.pathname+a.getAttribute('href');
+if(a.id!=='cite')history.replaceState(null,'',a.getAttribute('href'));navigator.clipboard.writeText(txt).then(()=>{
+const t=document.createElement('div');t.className='copied';t.textContent=a.id==='cite'?'Citation copied':'Link copied';
+document.body.appendChild(t);setTimeout(()=>t.remove(),1500);});});
+const toc=document.getElementById('toc');if(toc&&matchMedia('(max-width:1149px)').matches)toc.open=false;
+const fl=document.querySelectorAll('.filters select');if(fl.length){const run=()=>{const want={};fl.forEach(x=>want[x.name]=x.value);let n=0;
+document.querySelectorAll('#devtable tbody tr').forEach(r=>{const ok=Object.entries(want).every(([k,v])=>!v||(' '+r.dataset[k]+' ').includes(' '+v+' '));
+r.classList.toggle('hide',!ok);n+=ok;});document.getElementById('devcount').textContent=n;};fl.forEach(x=>x.addEventListener('change',run));}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script><script type="module">import m from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";m.initialize({startOnLoad:true,securityLevel:"strict",deterministicIds:true,theme:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"default"});</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "187116da799c4072a3709d70a4f1ec6e"}'></script></body></html>

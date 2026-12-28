@@ -1,0 +1,335 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oberheim DMX: Boot and firmware · jamtronix wiki</title><meta name="description" content="Oberheim DMX: flash layout, boot, power-on keys, update and recovery">
+<link rel="canonical" href="https://wiki.jamtronix.com/dmx/boot-and-firmware/"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2215%22%20fill%3D%22%23222%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2212%22%20fill%3D%22none%22%20stroke%3D%22%23ddd%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2223.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2220.9%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2216.0%22%20cy%3D%229.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2211.1%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%229.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3C/svg%3E"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+footer{overflow-wrap:anywhere}header b a{text-decoration:none}nav a{margin-right:.8em;display:inline-block}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:has(:target){background:#ff03}[id]{scroll-margin-top:4.5rem}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{white-space:nowrap;text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em;padding:.1rem .4rem;border:1px solid var(--line);border-radius:.3rem;background:var(--bg);color:var(--fg);cursor:pointer}#filter button.on{outline:2px solid var(--fg)}#filter{position:sticky;top:0;background:var(--bg);padding:.3rem 0;z-index:1}
+.hide{display:none}.tw{overflow-x:auto}
+.tabs{display:flex;flex-wrap:wrap;gap:.2rem;margin:.5rem 0;border-bottom:1px solid var(--line)}
+.tabs a{padding:.2rem .55rem;text-decoration:none;border:1px solid transparent;border-bottom:none;border-radius:.3rem .3rem 0 0}
+.tabs a.on{border-color:var(--line);background:var(--hi);font-weight:600}.tabs a:hover{background:var(--hi)}
+.box{border:1px solid var(--line);border-radius:.4rem;padding:.4rem .8rem;margin:.6rem 0;background:var(--hi)}
+.hl{opacity:0;text-decoration:none;margin-left:.3em;font-weight:normal}h2:hover .hl,h3:hover .hl,h4:hover .hl{opacity:.6}
+.grid{display:block}@media(min-width:1150px){body.wide{max-width:90rem}.grid{display:grid;grid-template-columns:minmax(0,1fr) 15rem;gap:2rem}
+#toc{position:sticky;top:.5rem;max-height:96vh;overflow:auto;order:2}}#toc{font-size:.88em}#toc ul{padding-left:1em;margin:.2rem 0}
+#toc summary{cursor:pointer;color:var(--mut)}select{font:inherit;max-width:13em}.filters{margin:.4rem 0}.filters label{margin-right:.8em;display:inline-block}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:block;border:1px solid var(--line);margin:.4rem 0;padding:.2rem .4rem}.stack td{display:block;border:0;padding:.05rem 0}.stack td[data-h]:before{content:attr(data-h) ": ";color:var(--mut)}.stack td:empty{display:none}}
+th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}th[aria-sort=ascending] button:after{content:" ▲"}th[aria-sort=descending] button:after{content:" ▼"}
+.grid>main:only-child{grid-column:1/-1}
+.copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Oberheim DMX: Boot and firmware", "url": "https://wiki.jamtronix.com/dmx/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-28", "description": "Oberheim DMX: flash layout, boot, power-on keys, update and recovery"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Oberheim DMX: Boot and firmware"><meta property="og:url" content="https://wiki.jamtronix.com/dmx/boot-and-firmware/"><meta property="og:description" content="Oberheim DMX: flash layout, boot, power-on keys, update and recovery"><meta property="og:image" content="https://wiki.jamtronix.com/og/dmx.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#boot-sequence">Boot sequence</a></li><ul><li><a href="#power-on-keys-and-hidden-keys">Power-on keys and hidden keys</a></li><li><a href="#the-diagnostic-eprom">The diagnostic EPROM</a></li></ul><li><a href="#firmware-update">Firmware update</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">DMX pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/oberheim/">Oberheim</a> › <a href="/dmx/">DMX</a> › Boot and firmware · last changed 28 Dec 2026 (7ad88b4) · <a id="report" data-title="DMX Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/dmx/boot-and-firmware.md">GitHub</a> · <a href="/dmx/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Oberheim DMX: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/dmx/boot-and-firmware/ (last changed 28 Dec 2026, 7ad88b4). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/dmx/" >Overview</a><a href="/dmx/midi-documented/" >Documented MIDI</a><a href="/dmx/midi-undocumented/" >Undocumented MIDI</a><a href="/dmx/hardware/" >Hardware</a><a href="/dmx/boot-and-firmware/" class="on">Boot and firmware</a><a href="/dmx/file-formats/" >File formats</a><a href="/dmx/menu-map/" >Menu map</a><a href="/dmx/sources/" >Sources</a><a href="/dmx/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="dmx-boot-and-firmware">DMX: boot and firmware</h1>
+<h2 id="firmware-images">Firmware images</h2>
+<p>The program is in two 2732 EPROMs, U18 ("0") and U17 ("1"), labelled with the software's revision letter (<span class="t t-documented">documented</span>:
+<a href="https://polynominal.com/repair/oberheim-dmx/oberheim-dmx-service-manual.pdf">service manual, March 1982</a>).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Version</th>
+<th>Labels</th>
+<th>Date</th>
+<th>What changed</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="V1" href="#V1">V1</a></td>
+<td>DMX 1.00</td>
+<td>B0, B1</td>
+<td>1981</td>
+<td>first release; Oberheim says to update it</td>
+<td><span class="t t-documented">documented</span> (<a href="https://polynominal.com/repair/oberheim-dmx/oberheim-dmx-service-manual.pdf">service manual</a>); in <a href="https://github.com/mamedev/mame/blob/master/src/mame/oberheim/dmx.cpp">MAME</a> as "Revision B" (<span class="t t-reported">reported</span>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="V2" href="#V2">V2</a></td>
+<td>DMX 2.00 (Revision C)</td>
+<td>C0, C1</td>
+<td>February 1982</td>
+<td>new cassette routine (old tapes unreadable both ways), no pause between song parts, memory-loss fixes, DMX/DSX sync-to-tape compatibility, LENGTH shows memory left, punch-in removed, erase on the fly added; ECO 308, kits for units before serial B820801</td>
+<td><span class="t t-documented">documented</span> (<a href="https://polynominal.com/repair/oberheim-dmx/oberheim-dmx-service-manual.pdf">service manual</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="V3" href="#V3">V3</a></td>
+<td>DMX 2.21 (Revision F)</td>
+<td>F0, F1</td>
+<td>1982</td>
+<td>not described; MAME's default set</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/oberheim/dmx.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="V4" href="#V4">V4</a></td>
+<td>"Revision 2"</td>
+<td>—</td>
+<td>—</td>
+<td>the 2,000-note software; erase on the fly</td>
+<td><span class="t t-documented">documented</span> (<a href="https://www.electrongate.com/dmxfiles/DMX_MIDI_addendum.pdf">Revision 4 addendum</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="V5" href="#V5">V5</a></td>
+<td>"Revision 3"</td>
+<td>—</td>
+<td>—</td>
+<td>5,000 notes (with more RAM); length on the fly, record song on the fly, digital splicing, play flam and long flam, vamp, beep and fast-response options</td>
+<td><span class="t t-documented">documented</span> (<a href="https://www.electrongate.com/dmxfiles/DMX_MIDI_addendum.pdf">addendum</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="V6" href="#V6">V6</a></td>
+<td>"Revision 4"</td>
+<td>—</td>
+<td>1986 or earlier</td>
+<td>MIDI / Memory Expansion: 7,000 events, MIDI, cue tempo, frames-per-beat display, song time, sequence and song transfer over MIDI; drops several Revision 3 functions</td>
+<td><span class="t t-documented">documented</span> (<a href="https://www.electrongate.com/dmxfiles/DMX_MIDI_addendum.pdf">addendum</a>; date of the scan on the <a href="https://archive.org/details/JL10288">Internet Archive</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="V7" href="#V7">V7</a></td>
+<td>Diagnostic EPROM</td>
+<td>goes in U18 alone</td>
+<td>—</td>
+<td>the service test program (below)</td>
+<td><span class="t t-documented">documented</span> (<a href="https://polynominal.com/repair/oberheim-dmx/oberheim-dmx-service-manual.pdf">service manual</a>); a dump of it in <a href="https://github.com/mamedev/mame/blob/master/src/mame/oberheim/dmx.cpp">MAME</a> as "debug" (<span class="t t-reported">reported</span>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>How the letter revisions (B, C, F) line up with Revisions 2 to 4 is not stated; 2.00 and 2.21 are 2,000-note
+software, so probably "Revision 2" (<span class="t t-inferred">inferred</span>). No image is reproduced or linked here.</p>
+<h2 id="boot-sequence">Boot sequence</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Step</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="B1" href="#B1">B1</a></td>
+<td>a resistor-capacitor circuit holds the Z80 in reset until the supplies settle; RAM can't be selected until the power-up circuit sees mains</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B2" href="#B2">B2</a></td>
+<td>a RAM check runs at every power-on: bad data makes the DMX beep and show DATA MAY BE BAD, then a prompt to press both arrows to clear (Revision 4)</td>
+<td><span class="t t-documented">documented</span> (<a href="https://www.electrongate.com/dmxfiles/DMX_MIDI_addendum.pdf">addendum</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="B3" href="#B3">B3</a></td>
+<td>then a data check of every sequence and song; a bad one is offered for deletion with ERASE, any other key keeps it (Revision 4; also on leaving cassette mode)</td>
+<td><span class="t t-documented">documented</span> (<a href="https://www.electrongate.com/dmxfiles/DMX_MIDI_addendum.pdf">addendum</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="B4" href="#B4">B4</a></td>
+<td>the unit comes up in Select Sequence</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="power-on-keys-and-hidden-keys">Power-on keys and hidden keys</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Keys</th>
+<th>What happens</th>
+<th>Erases</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="K1" href="#K1">K1</a></td>
+<td><strong>ERASE held at power-on</strong></td>
+<td>"fail-safe erase": clears all memory and resets the edit parameters; the memory-protect switch is ignored</td>
+<td>everything</td>
+<td><span class="t t-documented">documented</span> (<a href="https://www.electrongate.com/dmxfiles/DMX_MIDI_addendum.pdf">addendum</a>); <span class="t t-reported">reported</span> as a cure for DATA MAY BE BAD (<a href="https://www.electrongate.com/dmxfiles/dmxfiles_faq.html">Electrongate DMX FAQ</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K2" href="#K2">K2</a></td>
+<td><strong>3 + 5 + 7</strong> on the keypad, held</td>
+<td>shows the software version while held</td>
+<td>no</td>
+<td><span class="t t-documented">documented</span> (<a href="https://polynominal.com/repair/oberheim-dmx/oberheim-dmx-service-manual.pdf">service manual</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K3" href="#K3">K3</a></td>
+<td>ERASE + both arrows, then both arrows again</td>
+<td>PRESS &lt; &gt; TO EMPTY, then clears memory but keeps the edit parameters (Revision 4)</td>
+<td>sequences and songs</td>
+<td><span class="t t-documented">documented</span> (<a href="https://www.electrongate.com/dmxfiles/DMX_MIDI_addendum.pdf">addendum</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K4" href="#K4">K4</a></td>
+<td>power-on with the diagnostic EPROM in U18</td>
+<td>SELECT TEST 0–8; STEP lists the tests; a digit runs one</td>
+<td>test 5 writes a pattern into RAM</td>
+<td><span class="t t-documented">documented</span> (<a href="https://polynominal.com/repair/oberheim-dmx/oberheim-dmx-service-manual.pdf">service manual</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="the-diagnostic-eprom">The diagnostic EPROM</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Test</th>
+<th>What it does</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="T0" href="#T0">T0</a></td>
+<td>Display</td>
+<td>a condensed character set on all displays; PLAY exits</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T1" href="#T1">T1</a></td>
+<td>Memory</td>
+<td>writes and reads each RAM chip, naming each socket; MEMORY OK, or MEMORY nn ERROR and a beep, waiting for RECORD</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T2" href="#T2">T2</a></td>
+<td>Switches</td>
+<td>names each switch pressed: panel, the rear Cassette Enable and Memory Protect, the trigger inputs; a plug in Sync In shows as SYNC FROM TAPE; PLAY exits</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T3" href="#T3">T3</a></td>
+<td>Interrupt</td>
+<td>a click on every interrupt; an oscillator into Clock In changes its rate; PLAY exits</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T4" href="#T4">T4</a></td>
+<td>Drum triggers</td>
+<td>all cards sound, from the bottom row up; keys 1–3 choose the variation</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T5" href="#T5">T5</a></td>
+<td>Battery</td>
+<td>RECORD writes a pattern and asks for power off for 10 s; COPY then checks it: BATTERY OK or BATTERY ERROR. The memory test leaves the same pattern, so it can pass falsely</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T6" href="#T6">T6</a></td>
+<td>Beep</td>
+<td>the metronome circuit beeps, to tell an interrupt fault from a metronome fault</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T7" href="#T7">T7</a></td>
+<td>Cassette</td>
+<td>the normal cassette routine; Cassette Enable on first, off to leave</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T8" href="#T8">T8</a></td>
+<td>Sync from tape</td>
+<td>clicks on each change of a recorded sync tone</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Some tests scan the keys only between runs, so a key may need holding a few seconds (<span class="t t-documented">documented</span>).</p>
+<h2 id="firmware-update">Firmware update</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Step</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="U1" href="#U1">U1</a></td>
+<td>replace the two program EPROMs; there is no loader. Oberheim sold update kits (ECO 308)</td>
+<td><span class="t t-documented">documented</span> (<a href="https://polynominal.com/repair/oberheim-dmx/oberheim-dmx-service-manual.pdf">service manual</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="U2" href="#U2">U2</a></td>
+<td>Revision 4 came with the MIDI / Memory Expansion hardware</td>
+<td><span class="t t-documented">documented</span> (<a href="https://www.electrongate.com/dmxfiles/DMX_MIDI_addendum.pdf">addendum</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="U3" href="#U3">U3</a></td>
+<td>sounds are changed by swapping a voice card's EPROM; 2732 and 2764 parts and their CMOS and EEPROM equivalents are used; replacement cards (<a href="https://www.electrongate.com/dmxfiles/dmx1554e.html">1554E</a>) take a switchable pair of samples</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-reported">reported</span> (<a href="https://www.electrongate.com/dmxfiles/dmxfiles_faq.html">Electrongate DMX FAQ</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="U4" href="#U4">U4</a></td>
+<td>recovery: nothing is written to a chip, so a failed update is undone by refitting the old EPROMs (<span class="t t-inferred">inferred</span>)</td>
+<td><span class="t t-inferred">inferred</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="open-questions">Open questions</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
+<td>The version numbers of Revisions 3 and 4, and how they relate to 2.21</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
+<td>What changed in 2.21</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
+<td>Where the expansion RAM is mapped, and whether the MIDI board adds its own program EPROM</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q4" href="#Q4">Q4</a></td>
+<td>Whether 3 + 5 + 7 still shows the version on Revision 4</td>
+</tr>
+</tbody>
+</table></div><div data-pagefind-ignore><h2 id="pages">DMX pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/dmx/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/dmx/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/dmx/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/dmx/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/dmx/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/dmx/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/dmx/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/dmx/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>28 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 28 Dec 2026 from 7ad88b4 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+let shown=0,tagged=0,other=0;document.querySelectorAll('main table').forEach(tb=>{const rs=tb.querySelectorAll('tbody tr');
+if(!tb.querySelector('tbody .t')){other+=rs.length;return;}rs.forEach(r=>{const ok=!t||!!r.querySelector('.t-'+t);
+r.classList.toggle('hide',!ok);tagged++;shown+=ok;});});const n=document.getElementById('fcount');
+n.textContent=t?`showing ${shown} of ${tagged} tagged rows`+(other?` (${other} rows in tables without tags are left as they are)`:''):'';
+if(t){const first=[...document.querySelectorAll('main tbody tr')].find(r=>!r.classList.contains('hide')&&r.querySelector('.t-'+t));
+if(first)first.scrollIntoView({block:'center'});}});}
+document.querySelectorAll('main h2[id],main h3[id],main h4[id]').forEach(h=>{const a=document.createElement('a');
+a.className='hl';a.href='#'+h.id;a.textContent='¶';a.title='Copy a link to this section';h.appendChild(a);});
+document.addEventListener('click',e=>{const a=e.target.closest('a.hl,a.rid,#cite');if(!a)return;e.preventDefault();
+const txt=a.id==='cite'?a.dataset.cite:location.origin+location.pathname+a.getAttribute('href');
+if(a.id!=='cite')history.replaceState(null,'',a.getAttribute('href'));navigator.clipboard.writeText(txt).then(()=>{
+const t=document.createElement('div');t.className='copied';t.textContent=a.id==='cite'?'Citation copied':'Link copied';
+document.body.appendChild(t);setTimeout(()=>t.remove(),1500);});});
+const toc=document.getElementById('toc');if(toc&&matchMedia('(max-width:1149px)').matches)toc.open=false;
+const fl=document.querySelectorAll('.filters select');if(fl.length){const run=()=>{const want={};fl.forEach(x=>want[x.name]=x.value);let n=0;
+document.querySelectorAll('#devtable tbody tr').forEach(r=>{const ok=Object.entries(want).every(([k,v])=>!v||(' '+r.dataset[k]+' ').includes(' '+v+' '));
+r.classList.toggle('hide',!ok);n+=ok;});document.getElementById('devcount').textContent=n;};fl.forEach(x=>x.addEventListener('change',run));}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "187116da799c4072a3709d70a4f1ec6e"}'></script></body></html>

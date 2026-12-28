@@ -1,0 +1,600 @@
+{
+ "device": "hr-16",
+ "home": [
+  "pattern"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "16 drum pads (KICK, SNARE, CLOSED HAT, MID HAT, OPEN HAT, CLAPS, PERC 1–4, TOM 1–4, RIDE, CRASH)",
+   "What it does": "play voices; force read by piezos; select a voice on editing pages",
+   "Remote": "notes, with RECEIVE MIDI DRUMS on",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C2",
+   "Control": "PATT, SONG",
+   "What it does": "pattern or song mode",
+   "Remote": "SysEx `01` selects a pattern or song",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C3",
+   "Control": "PLAY, STOP/CONTINUE, RECORD",
+   "What it does": "transport and record",
+   "Remote": "MIDI Start, Stop, Continue; SysEx `02` presses RECORD",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C4",
+   "Control": "TEMPO, QUANT, SWING, LENGTH, OFFSET",
+   "What it does": "timing pages",
+   "Remote": "SysEx `03` (quantize, swing), `04` (length)",
+   "Tag": "documented; OFFSET named by [MAME](https://github.com/mamedev/mame/blob/master/src/mame/alesis/alesis.cpp) (reported)"
+  },
+  {
+   "ID": "C5",
+   "Control": "VOICE, TUNE, MIX",
+   "What it does": "the current pattern's voice settings",
+   "Remote": "SysEx `08`",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C6",
+   "Control": "COPY, INSERT, DELETE, ERASE, FILL",
+   "What it does": "editing",
+   "Remote": "SysEx `05` (copy), `0A` (erase)",
+   "Tag": "documented; INSERT, DELETE, FILL named by [MAME](https://github.com/mamedev/mame/blob/master/src/mame/alesis/alesis.cpp) (reported)"
+  },
+  {
+   "ID": "C7",
+   "Control": "MIDI/UTIL",
+   "What it does": "the 15 global settings",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C8",
+   "Control": "TAPE",
+   "What it does": "held: the tape and dump pages",
+   "Remote": "SysEx `07` requests the dump",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C9",
+   "Control": "Keypad 0–9, `< -`, `> +`, data slider",
+   "What it does": "values and page steps",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C10",
+   "Control": "Display",
+   "What it does": "2 lines of 16 characters",
+   "Remote": "none",
+   "Tag": "reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/alesis/alesis.cpp))"
+  }
+ ],
+ "states": {
+  "pattern": {
+   "ID": "S1",
+   "State": "`pattern`",
+   "You see": "the pattern number and name",
+   "Path": "(home)",
+   "Set here": "play, record",
+   "Tag": "documented; that it is the start state inferred"
+  },
+  "song": {
+   "ID": "S2",
+   "State": "`song`",
+   "You see": "the song number",
+   "Path": "SONG",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "func.tempo": {
+   "ID": "S3",
+   "State": "`func.tempo`",
+   "You see": "the tempo",
+   "Path": "TEMPO",
+   "Set here": "20–255",
+   "Tag": "documented"
+  },
+  "func.quant": {
+   "ID": "S4",
+   "State": "`func.quant`",
+   "You see": "the quantize value",
+   "Path": "QUANT",
+   "Set here": "1/4 to 1/384",
+   "Tag": "documented"
+  },
+  "func.swing": {
+   "ID": "S5",
+   "State": "`func.swing`",
+   "You see": "the swing amount",
+   "Path": "SWING",
+   "Set here": "50 % up",
+   "Tag": "documented"
+  },
+  "func.length": {
+   "ID": "S6",
+   "State": "`func.length`",
+   "You see": "the pattern length",
+   "Path": "LENGTH",
+   "Set here": "beats, at the end or the top",
+   "Tag": "documented"
+  },
+  "func.voice": {
+   "ID": "S7",
+   "State": "`func.voice`",
+   "You see": "each pad's sound",
+   "Path": "VOICE",
+   "Set here": "sound 0–48 per pad",
+   "Tag": "documented"
+  },
+  "func.tune": {
+   "ID": "S8",
+   "State": "`func.tune`",
+   "You see": "each pad's pitch",
+   "Path": "TUNE",
+   "Set here": "−16 to +15",
+   "Tag": "documented"
+  },
+  "func.mix": {
+   "ID": "S9",
+   "State": "`func.mix`",
+   "You see": "each pad's level, pan and output",
+   "Path": "MIX",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "func.copy": {
+   "ID": "S10",
+   "State": "`func.copy`",
+   "You see": "a copy prompt",
+   "Path": "COPY",
+   "Set here": "pattern, drum or song",
+   "Tag": "documented"
+  },
+  "func.erase": {
+   "ID": "S11",
+   "State": "`func.erase`",
+   "You see": "an erase prompt",
+   "Path": "ERASE",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "midi.util": {
+   "ID": "S12",
+   "State": "`midi.util`",
+   "You see": "a function number and value",
+   "Path": "MIDI/UTIL",
+   "Set here": "01 channel, 02 receive drums, 03 transmit drums, 04 notes, 05 echo, 06 program change, 07 clock source, 08 clock out, 09 auto start, 10 click value, 11 click in play, 12 manual voice/tune/mix, 13 pad dynamics, 14 song loop, 15 SysEx enable",
+   "Tag": "documented; page 15 from the service manual only"
+  },
+  "tape.midi-dump": {
+   "ID": "S13",
+   "State": "`tape.midi-dump`",
+   "You see": "the SysEx dump page",
+   "Path": "TAPE, < -",
+   "Set here": "RECORD sends the dump",
+   "Tag": "documented"
+  },
+  "tape.save": {
+   "ID": "S14",
+   "State": "`tape.save`",
+   "You see": "save all patterns and songs to tape",
+   "Path": "TAPE",
+   "Set here": "RECORD starts",
+   "Tag": "documented"
+  },
+  "tape.verify": {
+   "ID": "S15",
+   "State": "`tape.verify`",
+   "You see": "check the tape",
+   "Path": "TAPE, > +",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "tape.load-all": {
+   "ID": "S16",
+   "State": "`tape.load-all`",
+   "You see": "load everything",
+   "Path": "TAPE, > + x2",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "tape.load-pattern": {
+   "ID": "S17",
+   "State": "`tape.load-pattern`",
+   "You see": "load one pattern",
+   "Path": "TAPE, > + x3",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "tape.load-song": {
+   "ID": "S18",
+   "State": "`tape.load-song`",
+   "You see": "load one song",
+   "Path": "TAPE, > + x4",
+   "Set here": "",
+   "Tag": "documented; the order inferred"
+  },
+  "diag.rom": {
+   "ID": "S19",
+   "State": "`diag.rom`",
+   "You see": "test 1, EPROM",
+   "Path": "power-on: QUANT+MIDI/UTIL",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "diag.ram": {
+   "ID": "S20",
+   "State": "`diag.ram`",
+   "You see": "test 2, SRAM",
+   "Path": "power-on: QUANT+MIDI/UTIL, wait",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "diag.midi": {
+   "ID": "S21",
+   "State": "`diag.midi`",
+   "You see": "test 3, MIDI loop-back",
+   "Path": "power-on: QUANT+MIDI/UTIL, wait x2",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "diag.tape": {
+   "ID": "S22",
+   "State": "`diag.tape`",
+   "You see": "test 4, tape loop-back",
+   "Path": "power-on: QUANT+MIDI/UTIL, wait x3",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "diag.led": {
+   "ID": "S23",
+   "State": "`diag.led`",
+   "You see": "test 5, each LED for a few seconds",
+   "Path": "power-on: QUANT+MIDI/UTIL, wait x4",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "diag.dac": {
+   "ID": "S24",
+   "State": "`diag.dac`",
+   "You see": "test 6, a tom once a second for trimming R90",
+   "Path": "power-on: QUANT+MIDI/UTIL, wait x5",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "dac-adjust": {
+   "ID": "S25",
+   "State": "`dac-adjust`",
+   "You see": "the same tom, from normal use",
+   "Path": "PATT+VOICE",
+   "Set here": "",
+   "Tag": "documented (1.07 on)"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: no key",
+   "to": "pattern",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: ERASE+DELETE+RECORD",
+   "to": "pattern",
+   "when": "memory cleared",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: QUANT+MIDI/UTIL",
+   "to": "diag.rom",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "diag.*"
+   ],
+   "do": "wait",
+   "to": "next",
+   "when": "each test runs and hands on to the next",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "diag.dac"
+   ],
+   "do": "STOP",
+   "to": "pattern",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; the state after it inferred"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "pattern"
+   ],
+   "do": "SONG",
+   "to": "song",
+   "when": "",
+   "remote": "SysEx `01`",
+   "tag": "documented"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "song",
+    "func.*",
+    "midi.*"
+   ],
+   "do": "PATT",
+   "to": "pattern",
+   "when": "",
+   "remote": "SysEx `01`",
+   "tag": "documented"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "pattern",
+    "song"
+   ],
+   "do": "TEMPO",
+   "to": "func.tempo",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "pattern"
+   ],
+   "do": "QUANT",
+   "to": "func.quant",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "pattern"
+   ],
+   "do": "SWING",
+   "to": "func.swing",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "pattern"
+   ],
+   "do": "LENGTH",
+   "to": "func.length",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "pattern"
+   ],
+   "do": "VOICE",
+   "to": "func.voice",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "pattern"
+   ],
+   "do": "TUNE",
+   "to": "func.tune",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "pattern"
+   ],
+   "do": "MIX",
+   "to": "func.mix",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "pattern",
+    "song"
+   ],
+   "do": "COPY",
+   "to": "func.copy",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M16",
+   "from": [
+    "pattern",
+    "song"
+   ],
+   "do": "ERASE",
+   "to": "func.erase",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M17",
+   "from": [
+    "pattern",
+    "song"
+   ],
+   "do": "MIDI/UTIL",
+   "to": "midi.util",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M18",
+   "from": [
+    "midi.util"
+   ],
+   "do": "keypad or `< -` `> +`",
+   "to": "same",
+   "when": "changes the value of the function shown",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M19",
+   "from": [
+    "pattern",
+    "song"
+   ],
+   "do": "TAPE",
+   "to": "tape.save",
+   "when": "keep TAPE held through the next moves",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M20",
+   "from": [
+    "tape.*"
+   ],
+   "do": "> +",
+   "to": "next",
+   "when": "TAPE held",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M21",
+   "from": [
+    "tape.*"
+   ],
+   "do": "< -",
+   "to": "prev",
+   "when": "TAPE held",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M22",
+   "from": [
+    "tape.*"
+   ],
+   "do": "RECORD",
+   "to": "same",
+   "when": "starts the save, verify, load or dump shown; STOP aborts",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M23",
+   "from": [
+    "tape.*"
+   ],
+   "do": "release TAPE",
+   "to": "back",
+   "when": "before RECORD",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M24",
+   "from": [
+    "pattern"
+   ],
+   "do": "PATT+VOICE",
+   "to": "dac-adjust",
+   "when": "stopped",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M25",
+   "from": [
+    "dac-adjust"
+   ],
+   "do": "STOP",
+   "to": "pattern",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "K1",
+   "Where": "M2",
+   "What happens": "erases all patterns, songs and settings",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K2",
+   "Where": "`diag.*`",
+   "What happens": "the self test erases all user memory",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K3",
+   "Where": "`func.erase`",
+   "What happens": "erases the pattern or song",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K4",
+   "Where": "`tape.load-all`",
+   "What happens": "replaces memory with the tape's contents",
+   "Tag": "documented"
+  }
+ ],
+ "traps": [
+  {
+   "ID": "R1",
+   "Trap": "after SysEx 05",
+   "Why": "the unit ignores MIDI for several seconds while it makes room",
+   "Can a script get in": "yes",
+   "Way out": "wait, then send `09` and wait for its answer",
+   "Tag": "documented"
+  }
+ ]
+}

@@ -1,0 +1,1039 @@
+{
+ "device": "dmx",
+ "home": [
+  "seq.select"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "24 drum buttons, three rows (BASS 1–3, SNARE 1–3, HI-HAT CLOSED/ACC/OPEN, TOM 1–6, CYMB 1–3, TAMB 1–2, RIMSHOT, SHAKE 1–2, CLAPS)",
+   "What it does": "play and record the drums; with RECORD or ERASE they also set things in edit pages",
+   "Remote": "Revision 4: MIDI notes; trigger inputs",
+   "Tag": "documented; reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/oberheim/dmx.cpp))"
+  },
+  {
+   "ID": "C2",
+   "Control": "Keypad 0–9",
+   "What it does": "sequence and song numbers (digits within a second of each other make one number), edit parameter numbers",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C3",
+   "Control": "< and >",
+   "What it does": "step through edit parameters, song parts, steps",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C4",
+   "Control": "PLAY (Play/Stop in the service manual)",
+   "What it does": "start and stop",
+   "Remote": "Start footswitch; Revision 4: MIDI Start, Stop",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C5",
+   "Control": "RECORD, ERASE, COPY",
+   "What it does": "record, erase, copy; held with other keys for many functions",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C6",
+   "Control": "SONG, EDIT, STEP",
+   "What it does": "song mode, edit (song edit when stopped in song mode, edit parameters otherwise), step mode",
+   "Remote": "Revision 4: MIDI song select",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C7",
+   "Control": "TEMPO, LENGTH, SIGN, QUANT, SWING",
+   "What it does": "show and set those values",
+   "Remote": "Revision 4: MIDI clock sets the pace",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C8",
+   "Control": "Faders: eight voices, metronome, volume",
+   "What it does": "the mix",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C9",
+   "Control": "Rear switches: CASSETTE ENABLE, MEMORY PROTECT",
+   "What it does": "cassette mode; write protection",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C10",
+   "Control": "Footswitches: START, NEXT",
+   "What it does": "start, pause and continue a song; next sequence or song; vamp",
+   "Remote": "the sockets",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "seq.select": {
+   "ID": "S1",
+   "State": "`seq.select`",
+   "You see": "the sequence number",
+   "Path": "(home)",
+   "Set here": "sequence number; holding RECORD shows memory free",
+   "Tag": "documented"
+  },
+  "seq.play": {
+   "ID": "S2",
+   "State": "`seq.play`",
+   "You see": "the playing sequence, and the next one if one is cued (SEQ 0/10)",
+   "Path": "PLAY",
+   "Set here": "the next sequence, by the keypad",
+   "Tag": "documented"
+  },
+  "seq.record": {
+   "ID": "S3",
+   "State": "`seq.record`",
+   "You see": "the sequence recording",
+   "Path": "RECORD+PLAY",
+   "Set here": "drums; ERASE with drums erases while held; RECORD with a drum records a flam",
+   "Tag": "documented"
+  },
+  "seq.step": {
+   "ID": "S4",
+   "State": "`seq.step`",
+   "You see": "the step",
+   "Path": "STEP",
+   "Set here": "drums on the step; ERASE with drums removes them; arrows step",
+   "Tag": "documented"
+  },
+  "song.select": {
+   "ID": "S5",
+   "State": "`song.select`",
+   "You see": "the song number",
+   "Path": "SONG",
+   "Set here": "song number",
+   "Tag": "documented"
+  },
+  "song.play": {
+   "ID": "S6",
+   "State": "`song.play`",
+   "You see": "part and sequence, or VAMPING PART nn",
+   "Path": "SONG, PLAY",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "song.edit": {
+   "ID": "S7",
+   "State": "`song.edit`",
+   "You see": "the song's parts",
+   "Path": "SONG, EDIT",
+   "Set here": "digits insert a sequence; RECORD+EDIT inserts, ERASE+EDIT deletes a part; LENGTH jumps to a part",
+   "Tag": "documented"
+  },
+  "edit.params": {
+   "ID": "S8",
+   "State": "`edit.params`",
+   "You see": "a parameter number and setting",
+   "Path": "EDIT",
+   "Set here": "parameters 0–23, chosen by the arrows or their number, changed with STEP: 0 auto start; 1 clock source (DMX, MIDI, external 24/48/96, sync to tape); 2 clock out rate; 3–4 count-ins; 5 click in the mix; 6 count style; 7 tempo as BPM or frames; 8 song loop; 9 programmed or manual tempo; 10 song time; 11 bar display; 12 click style; 13 programmable click; 14 drum outputs on/off; 15 trigger input assignments; 16 receive channel; 17 transmit channel; 18 omni; 19 send clock; 20 MIDI echo; 21 MIDI song select; 22 note-to-drum map; 23 bottom note of the map",
+   "Tag": "documented"
+  },
+  "tempo.show": {
+   "ID": "S9",
+   "State": "`tempo.show`",
+   "You see": "tempo, and the length in minutes and seconds",
+   "Path": "TEMPO",
+   "Set here": "tempo; TEMPO then EDIT sets frames a second",
+   "Tag": "documented"
+  },
+  "tempo.cue": {
+   "ID": "S10",
+   "State": "`tempo.cue`",
+   "You see": "cue tempo",
+   "Path": "RECORD+TEMPO",
+   "Set here": "tempo, by tapping STEP or a trigger in quarter notes",
+   "Tag": "documented"
+  },
+  "length": {
+   "ID": "S11",
+   "State": "`length`",
+   "You see": "length in bars (parts in a song)",
+   "Path": "LENGTH",
+   "Set here": "the new length, kept only when LENGTH is pressed again",
+   "Tag": "documented"
+  },
+  "signature": {
+   "ID": "S12",
+   "State": "`signature`",
+   "You see": "the time signature and click value",
+   "Path": "SIGN",
+   "Set here": "beats a bar 1–99; beat and click value 1/2 to 1/192",
+   "Tag": "documented"
+  },
+  "quantize": {
+   "ID": "S13",
+   "State": "`quantize`",
+   "You see": "the quantize value",
+   "Path": "QUANT",
+   "Set here": "1/2 to 1/192 (1/192 = off)",
+   "Tag": "documented"
+  },
+  "swing": {
+   "ID": "S14",
+   "State": "`swing`",
+   "You see": "the swing amount",
+   "Path": "SWING",
+   "Set here": "swing; reset to 50 % when quantize changes",
+   "Tag": "documented"
+  },
+  "cassette": {
+   "ID": "S15",
+   "State": "`cassette`",
+   "You see": "cassette mode",
+   "Path": "CASSETTE ENABLE=ON",
+   "Set here": "tape save, load and check; MIDI dumps",
+   "Tag": "documented"
+  },
+  "version": {
+   "ID": "S16",
+   "State": "`version`",
+   "You see": "the software version",
+   "Path": "3+5+7",
+   "Set here": "",
+   "Tag": "documented (service manual)"
+  },
+  "empty.confirm": {
+   "ID": "S17",
+   "State": "`empty.confirm`",
+   "You see": "PRESS < > TO EMPTY",
+   "Path": "ERASE+<+>",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "ram.bad": {
+   "ID": "S18",
+   "State": "`ram.bad`",
+   "You see": "DATA MAY BE BAD, then PRESS < > TO CLEAR",
+   "Path": "power-on: no key",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "datacheck": {
+   "ID": "S19",
+   "State": "`datacheck`",
+   "You see": "SEQUENCE nnn BAD or SONG nn BAD, alternating with ERASE DELETES",
+   "Path": "power-on: no key",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "diag.menu": {
+   "ID": "S20",
+   "State": "`diag.menu`",
+   "You see": "SELECT TEST 0-8",
+   "Path": "power-on: no key",
+   "Set here": "STEP lists the tests",
+   "Tag": "documented (service manual)"
+  },
+  "diag.display": {
+   "ID": "S21",
+   "State": "`diag.display`",
+   "You see": "test 0: characters on every display",
+   "Path": "power-on: no key, 0",
+   "Set here": "",
+   "Tag": "documented (service manual)"
+  },
+  "diag.memory": {
+   "ID": "S22",
+   "State": "`diag.memory`",
+   "You see": "test 1: socket numbers, MEMORY OK or MEMORY nn ERROR",
+   "Path": "power-on: no key, 1",
+   "Set here": "",
+   "Tag": "documented (service manual)"
+  },
+  "diag.switch": {
+   "ID": "S23",
+   "State": "`diag.switch`",
+   "You see": "test 2: the name of each switch pressed",
+   "Path": "power-on: no key, 2",
+   "Set here": "",
+   "Tag": "documented (service manual)"
+  },
+  "diag.interrupt": {
+   "ID": "S24",
+   "State": "`diag.interrupt`",
+   "You see": "test 3: fast clicks",
+   "Path": "power-on: no key, 3",
+   "Set here": "",
+   "Tag": "documented (service manual)"
+  },
+  "diag.triggers": {
+   "ID": "S25",
+   "State": "`diag.triggers`",
+   "You see": "test 4: all voices sounding",
+   "Path": "power-on: no key, 4",
+   "Set here": "1–3 choose the variation",
+   "Tag": "documented (service manual)"
+  },
+  "diag.battery": {
+   "ID": "S26",
+   "State": "`diag.battery`",
+   "You see": "test 5: a prompt for RECORD (write) or COPY (check)",
+   "Path": "power-on: no key, 5",
+   "Set here": "",
+   "Tag": "documented (service manual)"
+  },
+  "diag.beep": {
+   "ID": "S27",
+   "State": "`diag.beep`",
+   "You see": "test 6: a beep",
+   "Path": "power-on: no key, 6",
+   "Set here": "",
+   "Tag": "documented (service manual)"
+  },
+  "diag.cassette": {
+   "ID": "S28",
+   "State": "`diag.cassette`",
+   "You see": "test 7: the cassette routine",
+   "Path": "power-on: no key, 7",
+   "Set here": "",
+   "Tag": "documented (service manual)"
+  },
+  "diag.sync": {
+   "ID": "S29",
+   "State": "`diag.sync`",
+   "You see": "test 8: clicks with a sync tone",
+   "Path": "power-on: no key, 8",
+   "Set here": "",
+   "Tag": "documented (service manual)"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: no key",
+   "to": "seq.select",
+   "when": "memory good, program EPROMs fitted",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: no key",
+   "to": "ram.bad",
+   "when": "the RAM check finds bad data",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: no key",
+   "to": "datacheck",
+   "when": "a bad sequence or song is found",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: no key",
+   "to": "diag.menu",
+   "when": "diagnostic EPROM in U18",
+   "remote": "none",
+   "tag": "documented (service manual)"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: ERASE",
+   "to": "seq.select",
+   "when": "clears all memory and the edit parameters",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "ram.bad"
+   ],
+   "do": "< and > together",
+   "to": "seq.select",
+   "when": "clears memory and the edit parameters",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "datacheck"
+   ],
+   "do": "ERASE",
+   "to": "same",
+   "when": "deletes that item; the check goes on",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "datacheck"
+   ],
+   "do": "any other key",
+   "to": "seq.select",
+   "when": "keeps it; the check goes on, then normal running",
+   "remote": "none",
+   "tag": "documented; the end state inferred"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "seq.select"
+   ],
+   "do": "PLAY",
+   "to": "seq.play",
+   "when": "",
+   "remote": "Start footswitch; Revision 4: MIDI Start with AUTO START on",
+   "tag": "documented"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "seq.play"
+   ],
+   "do": "PLAY",
+   "to": "seq.select",
+   "when": "",
+   "remote": "Start footswitch; Revision 4: MIDI Stop",
+   "tag": "documented"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "seq.select"
+   ],
+   "do": "RECORD+PLAY",
+   "to": "seq.record",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "seq.record"
+   ],
+   "do": "PLAY",
+   "to": "seq.select",
+   "when": "",
+   "remote": "Start footswitch returns to Select Sequence",
+   "tag": "documented"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "seq.record"
+   ],
+   "do": "RECORD+PLAY",
+   "to": "seq.play",
+   "when": "punches out; again punches back in at the loop",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "seq.select"
+   ],
+   "do": "STEP",
+   "to": "seq.step",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "seq.step"
+   ],
+   "do": "STEP",
+   "to": "seq.select",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M16",
+   "from": [
+    "seq.select"
+   ],
+   "do": "SONG",
+   "to": "song.select",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M17",
+   "from": [
+    "song.select"
+   ],
+   "do": "SONG",
+   "to": "seq.select",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M18",
+   "from": [
+    "song.select"
+   ],
+   "do": "PLAY",
+   "to": "song.play",
+   "when": "",
+   "remote": "Start footswitch; Revision 4: MIDI Start",
+   "tag": "documented"
+  },
+  {
+   "id": "M19",
+   "from": [
+    "song.play"
+   ],
+   "do": "PLAY",
+   "to": "song.select",
+   "when": "",
+   "remote": "Revision 4: MIDI Stop",
+   "tag": "documented"
+  },
+  {
+   "id": "M20",
+   "from": [
+    "song.play"
+   ],
+   "do": "NEXT footswitch",
+   "to": "same",
+   "when": "vamps on the current part until pressed again",
+   "remote": "the socket",
+   "tag": "documented"
+  },
+  {
+   "id": "M21",
+   "from": [
+    "song.select"
+   ],
+   "do": "EDIT",
+   "to": "song.edit",
+   "when": "stopped",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M22",
+   "from": [
+    "song.edit"
+   ],
+   "do": "PLAY",
+   "to": "song.play",
+   "when": "starts the song at the part shown",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M23",
+   "from": [
+    "song.edit"
+   ],
+   "do": "EDIT",
+   "to": "song.select",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M24",
+   "from": [
+    "seq.select",
+    "song.play"
+   ],
+   "do": "EDIT",
+   "to": "edit.params",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M25",
+   "from": [
+    "edit.params"
+   ],
+   "do": ">",
+   "to": "same",
+   "when": "next parameter; a number jumps to it",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M26",
+   "from": [
+    "edit.params"
+   ],
+   "do": "EDIT",
+   "to": "back",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M27",
+   "from": [
+    "seq.select",
+    "song.select"
+   ],
+   "do": "TEMPO",
+   "to": "tempo.show",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M28",
+   "from": [
+    "tempo.show"
+   ],
+   "do": "TEMPO",
+   "to": "back",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M29",
+   "from": [
+    "seq.select"
+   ],
+   "do": "RECORD+TEMPO",
+   "to": "tempo.cue",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M30",
+   "from": [
+    "tempo.cue"
+   ],
+   "do": "TEMPO",
+   "to": "seq.select",
+   "when": "PLAY or RECORD start instead",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M31",
+   "from": [
+    "seq.select"
+   ],
+   "do": "LENGTH",
+   "to": "length",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M32",
+   "from": [
+    "length"
+   ],
+   "do": "LENGTH",
+   "to": "seq.select",
+   "when": "stores the new length; any other key leaves it unchanged",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M33",
+   "from": [
+    "seq.select"
+   ],
+   "do": "SIGN",
+   "to": "signature",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M34",
+   "from": [
+    "signature"
+   ],
+   "do": "SIGN",
+   "to": "seq.select",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M35",
+   "from": [
+    "seq.select"
+   ],
+   "do": "QUANT",
+   "to": "quantize",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M36",
+   "from": [
+    "quantize"
+   ],
+   "do": "QUANT",
+   "to": "seq.select",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M37",
+   "from": [
+    "seq.select"
+   ],
+   "do": "SWING",
+   "to": "swing",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M38",
+   "from": [
+    "swing"
+   ],
+   "do": "SWING",
+   "to": "seq.select",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M39",
+   "from": [
+    "seq.select"
+   ],
+   "do": "CASSETTE ENABLE=ON",
+   "to": "cassette",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M40",
+   "from": [
+    "cassette"
+   ],
+   "do": "CASSETTE ENABLE=OFF",
+   "to": "seq.select",
+   "when": "the data check runs",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M41",
+   "from": [
+    "cassette"
+   ],
+   "do": "TEMPO",
+   "to": "same",
+   "when": "MIDI SEND ALL: the whole memory out of MIDI Out",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M42",
+   "from": [
+    "cassette"
+   ],
+   "do": "SIGN",
+   "to": "same",
+   "when": "sends one sequence (source, target, SIGN again)",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M43",
+   "from": [
+    "cassette"
+   ],
+   "do": "COPY",
+   "to": "same",
+   "when": "loads one sequence from tape",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M44",
+   "from": [
+    "any"
+   ],
+   "do": "3+5+7",
+   "to": "version",
+   "when": "",
+   "remote": "none",
+   "tag": "documented (service manual)"
+  },
+  {
+   "id": "M45",
+   "from": [
+    "version"
+   ],
+   "do": "release 3, 5, 7",
+   "to": "back",
+   "when": "",
+   "remote": "none",
+   "tag": "documented (service manual)"
+  },
+  {
+   "id": "M46",
+   "from": [
+    "seq.select"
+   ],
+   "do": "ERASE+<+>",
+   "to": "empty.confirm",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M47",
+   "from": [
+    "empty.confirm"
+   ],
+   "do": "< and > together",
+   "to": "seq.select",
+   "when": "clears sequences and songs, keeps the edit parameters",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M48",
+   "from": [
+    "seq.select"
+   ],
+   "do": "ERASE+RECORD",
+   "to": "same",
+   "when": "first time erases the notes, second time deletes the sequence",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M49",
+   "from": [
+    "diag.menu"
+   ],
+   "do": "0",
+   "to": "diag.display",
+   "when": "",
+   "remote": "none",
+   "tag": "documented (service manual)"
+  },
+  {
+   "id": "M50",
+   "from": [
+    "diag.menu"
+   ],
+   "do": "1",
+   "to": "diag.memory",
+   "when": "",
+   "remote": "none",
+   "tag": "documented (service manual)"
+  },
+  {
+   "id": "M51",
+   "from": [
+    "diag.menu"
+   ],
+   "do": "2",
+   "to": "diag.switch",
+   "when": "",
+   "remote": "none",
+   "tag": "documented (service manual)"
+  },
+  {
+   "id": "M52",
+   "from": [
+    "diag.menu"
+   ],
+   "do": "3",
+   "to": "diag.interrupt",
+   "when": "",
+   "remote": "none",
+   "tag": "documented (service manual)"
+  },
+  {
+   "id": "M53",
+   "from": [
+    "diag.menu"
+   ],
+   "do": "4",
+   "to": "diag.triggers",
+   "when": "",
+   "remote": "none",
+   "tag": "documented (service manual)"
+  },
+  {
+   "id": "M54",
+   "from": [
+    "diag.menu"
+   ],
+   "do": "5",
+   "to": "diag.battery",
+   "when": "",
+   "remote": "none",
+   "tag": "documented (service manual)"
+  },
+  {
+   "id": "M55",
+   "from": [
+    "diag.menu"
+   ],
+   "do": "6",
+   "to": "diag.beep",
+   "when": "",
+   "remote": "none",
+   "tag": "documented (service manual)"
+  },
+  {
+   "id": "M56",
+   "from": [
+    "diag.menu"
+   ],
+   "do": "7",
+   "to": "diag.cassette",
+   "when": "CASSETTE ENABLE on first",
+   "remote": "none",
+   "tag": "documented (service manual)"
+  },
+  {
+   "id": "M57",
+   "from": [
+    "diag.menu"
+   ],
+   "do": "8",
+   "to": "diag.sync",
+   "when": "",
+   "remote": "none",
+   "tag": "documented (service manual)"
+  },
+  {
+   "id": "M58",
+   "from": [
+    "diag.display",
+    "diag.switch",
+    "diag.interrupt"
+   ],
+   "do": "PLAY",
+   "to": "diag.menu",
+   "when": "",
+   "remote": "none",
+   "tag": "documented (service manual)"
+  },
+  {
+   "id": "M59",
+   "from": [
+    "diag.memory"
+   ],
+   "do": "wait",
+   "to": "diag.menu",
+   "when": "after MEMORY OK; on an error, RECORD goes on",
+   "remote": "none",
+   "tag": "documented (service manual)"
+  },
+  {
+   "id": "M60",
+   "from": [
+    "diag.battery"
+   ],
+   "do": "RECORD",
+   "to": "same",
+   "when": "writes the pattern; then switch off for 10 s",
+   "remote": "none",
+   "tag": "documented (service manual)"
+  },
+  {
+   "id": "M61",
+   "from": [
+    "diag.battery"
+   ],
+   "do": "COPY",
+   "to": "diag.menu",
+   "when": "checks the pattern",
+   "remote": "none",
+   "tag": "documented (service manual)"
+  },
+  {
+   "id": "M62",
+   "from": [
+    "diag.cassette"
+   ],
+   "do": "CASSETTE ENABLE=OFF",
+   "to": "diag.menu",
+   "when": "",
+   "remote": "none",
+   "tag": "documented (service manual)"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "K1",
+   "Where": "M5",
+   "What happens": "everything is erased, memory protect or not",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K2",
+   "Where": "M6, M47",
+   "What happens": "memory is cleared",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K3",
+   "Where": "M7, M48",
+   "What happens": "deletes a sequence or song, or its notes",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K4",
+   "Where": "`cassette`",
+   "What happens": "when a tape leader arrives, memory is cleared to make room; a received MIDI SEND ALL replaces all memory",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K5",
+   "Where": "M41",
+   "What happens": "can't be stopped once started; a slave receiving it loses its memory",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K6",
+   "Where": "`datacheck`",
+   "What happens": "changing a bad sequence that was kept usually crashes the memory or locks up",
+   "Tag": "documented"
+  }
+ ],
+ "traps": []
+}

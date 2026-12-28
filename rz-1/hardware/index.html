@@ -1,0 +1,468 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Casio RZ-1: Hardware · jamtronix wiki</title><meta name="description" content="Casio RZ-1: specifications, chips, memory map">
+<link rel="canonical" href="https://wiki.jamtronix.com/rz-1/hardware/"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2215%22%20fill%3D%22%23222%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2212%22%20fill%3D%22none%22%20stroke%3D%22%23ddd%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2223.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2220.9%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2216.0%22%20cy%3D%229.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2211.1%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%229.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3C/svg%3E"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+footer{overflow-wrap:anywhere}header b a{text-decoration:none}nav a{margin-right:.8em;display:inline-block}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:has(:target){background:#ff03}[id]{scroll-margin-top:4.5rem}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{white-space:nowrap;text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em;padding:.1rem .4rem;border:1px solid var(--line);border-radius:.3rem;background:var(--bg);color:var(--fg);cursor:pointer}#filter button.on{outline:2px solid var(--fg)}#filter{position:sticky;top:0;background:var(--bg);padding:.3rem 0;z-index:1}
+.hide{display:none}.tw{overflow-x:auto}
+.tabs{display:flex;flex-wrap:wrap;gap:.2rem;margin:.5rem 0;border-bottom:1px solid var(--line)}
+.tabs a{padding:.2rem .55rem;text-decoration:none;border:1px solid transparent;border-bottom:none;border-radius:.3rem .3rem 0 0}
+.tabs a.on{border-color:var(--line);background:var(--hi);font-weight:600}.tabs a:hover{background:var(--hi)}
+.box{border:1px solid var(--line);border-radius:.4rem;padding:.4rem .8rem;margin:.6rem 0;background:var(--hi)}
+.hl{opacity:0;text-decoration:none;margin-left:.3em;font-weight:normal}h2:hover .hl,h3:hover .hl,h4:hover .hl{opacity:.6}
+.grid{display:block}@media(min-width:1150px){body.wide{max-width:90rem}.grid{display:grid;grid-template-columns:minmax(0,1fr) 15rem;gap:2rem}
+#toc{position:sticky;top:.5rem;max-height:96vh;overflow:auto;order:2}}#toc{font-size:.88em}#toc ul{padding-left:1em;margin:.2rem 0}
+#toc summary{cursor:pointer;color:var(--mut)}select{font:inherit;max-width:13em}.filters{margin:.4rem 0}.filters label{margin-right:.8em;display:inline-block}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:block;border:1px solid var(--line);margin:.4rem 0;padding:.2rem .4rem}.stack td{display:block;border:0;padding:.05rem 0}.stack td[data-h]:before{content:attr(data-h) ": ";color:var(--mut)}.stack td:empty{display:none}}
+th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}th[aria-sort=ascending] button:after{content:" ▲"}th[aria-sort=descending] button:after{content:" ▼"}
+.grid>main:only-child{grid-column:1/-1}
+.copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Casio RZ-1: Hardware", "url": "https://wiki.jamtronix.com/rz-1/hardware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-28", "description": "Casio RZ-1: specifications, chips, memory map"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Casio RZ-1: Hardware"><meta property="og:url" content="https://wiki.jamtronix.com/rz-1/hardware/"><meta property="og:description" content="Casio RZ-1: specifications, chips, memory map"><meta property="og:image" content="https://wiki.jamtronix.com/og/rz-1.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<header><b><a href="/">jamtronix wiki</a></b> — undocumented MIDI and hardware details
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#io">I/O</a></li><li><a href="#block-diagrams">Block diagrams</a></li><ul><li><a href="#physical-chips-and-sockets">Physical: chips and sockets</a></li><li><a href="#logical-inside-the-µpd934g-stock-firmware">Logical: inside the µPD934G, stock firmware</a></li><li><a href="#logical-modified-firmware">Logical: modified firmware</a></li><li><a href="#block-by-block">Block by block</a></li></ul><li><a href="#specifications">Specifications</a></li><li><a href="#chips">Chips</a></li><li><a href="#memory-map">Memory map</a></li><li><a href="#sources">Sources</a></li><li><a href="#pages">RZ-1 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/casio/">Casio</a> › <a href="/rz-1/">RZ-1</a> › Hardware · last changed 28 Dec 2026 (7ad88b4) · <a id="report" data-title="RZ-1 Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/rz-1/hardware.md">GitHub</a> · <a href="/rz-1/hardware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Casio RZ-1: Hardware. jamtronix wiki, https://wiki.jamtronix.com/rz-1/hardware/ (last changed 28 Dec 2026, 7ad88b4). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/rz-1/" >Overview</a><a href="/rz-1/midi-documented/" >Documented MIDI</a><a href="/rz-1/midi-undocumented/" >Undocumented MIDI</a><a href="/rz-1/hardware/" class="on">Hardware</a><a href="/rz-1/boot-and-firmware/" >Boot and firmware</a><a href="/rz-1/file-formats/" >File formats</a><a href="/rz-1/menu-map/" >Menu map</a><a href="/rz-1/sources/" >Sources</a><a href="/rz-1/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="casio-rz-1-hardware">Casio RZ-1: hardware</h1>
+<p>Connectors from Casio's owner's manual (<a href="https://manuals.fdiskc.com/flat/Casio%20RZ-1%20owners%20Manualpdf.pdf">typeset copy</a>);
+chips and addresses from the <a href="https://github.com/mamedev/mame/blob/master/src/mame/casio/rz1.cpp">MAME driver</a>, which runs the
+real program with sound, and from <a href="https://zine.r-massive.com/casio-rz-1-firmware-hacking/">R-Massive</a>'s write-ups. Casio's service
+manual (<a href="https://www.manualslib.com/manual/984885/Casio-Rz-1.html">ManualsLib</a>) was not read.</p>
+<h2 id="io">I/O</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Port</th>
+<th>Dir</th>
+<th>Connector</th>
+<th>Signal</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="IO1" href="#IO1">IO1</a></td>
+<td>Line out 1–10</td>
+<td>out</td>
+<td>jacks</td>
+<td>mono unbalanced; 1 kΩ, at most 0.4 V rms</td>
+<td>shared pairs: rim and snare, claps and ride, cowbell and crash, samples 1 and 2, samples 3 and 4 (<span class="t t-reported">reported</span>: <a href="https://github.com/mamedev/mame/blob/master/src/mame/casio/rz1.cpp">MAME</a>; <a href="https://www.vintagesynth.com/casio/rz-1">Vintage Synth Explorer</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO2" href="#IO2">IO2</a></td>
+<td>Left, right (mix)</td>
+<td>out</td>
+<td>jacks</td>
+<td>two mono unbalanced jacks making a stereo pair</td>
+<td>documented</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO3" href="#IO3">IO3</a></td>
+<td>Phones</td>
+<td>out</td>
+<td>jack</td>
+<td>stereo</td>
+<td>documented</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO4" href="#IO4">IO4</a></td>
+<td>Line in / mic</td>
+<td>in</td>
+<td>jack</td>
+<td>mono; 47 kΩ, sensitivity 0.5 mV; for sampling</td>
+<td>documented</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO5" href="#IO5">IO5</a></td>
+<td>MIDI In, Out, Thru</td>
+<td>in; out</td>
+<td>5-pin DIN</td>
+<td>MIDI from the CPU's serial port</td>
+<td>documented; reported (<a href="https://github.com/mamedev/mame/blob/master/src/mame/casio/rz1.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO6" href="#IO6">IO6</a></td>
+<td>MT</td>
+<td>in, out</td>
+<td>8-pin DIN, not MIDI wiring</td>
+<td>cassette save, verify, load, with motor control</td>
+<td>documented; connector reported (<a href="https://zine.r-massive.com/casio-rz-1-mt-jack/">R-Massive</a>); motor reported (<a href="https://github.com/mamedev/mame/blob/master/src/mame/casio/rz1.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO7" href="#IO7">IO7</a></td>
+<td>Foot switch</td>
+<td>in</td>
+<td>jack</td>
+<td>start/stop</td>
+<td>documented</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO8" href="#IO8">IO8</a></td>
+<td>Sample tone controls</td>
+<td>—</td>
+<td>rear knobs</td>
+<td>one low-pass control for each pair of samples</td>
+<td>reported (<a href="https://www.circuitbenders.co.uk/newsarchive/RZ1.html">Circuitbenders</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO9" href="#IO9">IO9</a></td>
+<td>Power</td>
+<td>in</td>
+<td>mains</td>
+<td>17 W</td>
+<td>documented; polarity not applicable to mains</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="block-diagrams">Block diagrams</h2>
+<pre class="mermaid">flowchart TB
+  k1[&quot;digital&quot;]:::dig
+  k2[&quot;analogue&quot;]:::ana
+  k3[&quot;converter&quot;]:::conv
+  k4([socket or control]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<p>Solid arrows carry sound, dotted arrows control.</p>
+<h3 id="physical-chips-and-sockets">Physical: chips and sockets</h3>
+<p>Digital up to the converters; the multiplexed outputs, tone controls and mixer are analogue. Line in is sampled by the CPU's own A/D converter.</p>
+<pre class="mermaid">flowchart LR
+  panel([keys, sliders, LCD]):::ext -.-&gt; cpu[&quot;µPD7811, 12 MHz; 4 KB ROM inside; 16 KB program ROM; 8 KB battery RAM&quot;]:::dig
+  io([MIDI, MT tape, foot switch]):::ext -.-&gt; cpu
+  lin([Line in / mic]):::ext --&gt; adc[&quot;CPU's A/D converter&quot;]:::conv --&gt; sram[&quot;2 x 8 KB sample RAM, battery&quot;]:::dig
+  cpu -.-&gt; pgb[&quot;µPD934G B: toms, BD, SD, rim, hats&quot;]:::dig
+  cpu -.-&gt; pgc[&quot;µPD934G C: claps, ride, cowbell, crash, samples&quot;]:::dig
+  rom[&quot;2 x 32 KB sample ROMs&quot;]:::dig --&gt; pgb
+  rom --&gt; pgc
+  sram --&gt; pgc
+  pgb --&gt; out[&quot;outputs, multiplexed pairs, tone controls&quot;]:::ana
+  pgc --&gt; out
+  out --&gt; jacks([Line out 1-10, L, R, phones]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<h3 id="logical-inside-the-µpd934g-stock-firmware">Logical: inside the µPD934G, stock firmware</h3>
+<p>A fixed-function percussion generator: four channels, each playing a stretch of its ROM or RAM when triggered, as <a href="https://github.com/mamedev/mame/blob/master/src/devices/sound/upd934g.cpp">MAME's model</a> has it; accents and mutes are modelled only as volume there. Where the 10-bit DAC sits between it and the outputs is not shown in the sources read.</p>
+<pre class="mermaid">flowchart LR
+  subgraph G[&quot;µPD934G (fixed function)&quot;]
+    direction LR
+    reg[&quot;4 channels: start address, trigger, accent or mute&quot;]:::dig -.-&gt; addr[&quot;address counter per channel&quot;]:::dig
+  end
+  cpu[&quot;µPD7811 program&quot;]:::dig -.-&gt; reg
+  addr -.-&gt; mem[&quot;sample ROM or RAM&quot;]:::dig
+  mem --&gt; conv[&quot;DAC (10-bit, per MAME)&quot;]:::conv
+  class G box
+  classDef box fill:none,stroke:#6b7280,stroke-dasharray:4 3
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<h3 id="logical-modified-firmware">Logical: modified firmware</h3>
+<p>Third-party firmware changes the CPU's program, not the µPD934G: pattern switching while playing, a trim for the
+sampler's start delay, accent lock, separate MIDI in and out channels, local off, sample reverse, metronome switch
+(<a href="https://zine.r-massive.com/casio-rz-1-custom-firmware/">R-Massive</a>, reported). Sound-ROM swaps with 27C256 EPROMs change the
+twelve built-in sounds (<a href="https://zine.r-massive.com/casio-rz-1-pcm-sound-rom-hacking/">R-Massive</a>, reported).</p>
+<h3 id="block-by-block">Block by block</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Block</th>
+<th>How it works</th>
+<th>Made in</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="K1" href="#K1">K1</a></td>
+<td>Playback</td>
+<td>two µPD934G, four channels each; one carries toms, BD, rim/snare and hats (toms 1/2 and tom 3/BD share a channel, switched by the CPU), the other claps/ride, cowbell/crash and the two sample pairs</td>
+<td>digital</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/casio/rz1.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K2" href="#K2">K2</a></td>
+<td>Samples</td>
+<td>8-bit signed, mono, 20 kHz; 12 sounds and the click in ROM, four user samples of 0.2 s in RAM, linkable to 0.4 or 0.8 s</td>
+<td>digital</td>
+<td><span class="t t-documented">documented</span> (counts, times, rate); format <span class="t t-reported">reported</span> (<a href="https://zine.r-massive.com/casio-rz-1-pcm-sound-rom-hacking/">R-Massive</a>); 12-bit <span class="t t-reported">reported</span> by <a href="https://www.circuitbenders.co.uk/newsarchive/RZ1.html">Circuitbenders</a></td>
+</tr>
+<tr>
+<td><a class="rid" id="K3" href="#K3">K3</a></td>
+<td>Converter</td>
+<td>a 10-bit DAC, EXK-F19Z2064</td>
+<td>converter</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/casio/rz1.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K4" href="#K4">K4</a></td>
+<td>Sampling</td>
+<td>the CPU's 8-bit A/D reads line in; about 12 ms of silence is kept before the trigger point</td>
+<td>converter</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/casio/rz1.cpp">MAME</a>; <a href="https://zine.r-massive.com/casio-rz-1-custom-firmware/">R-Massive</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K5" href="#K5">K5</a></td>
+<td>Tuning, envelopes, effects</td>
+<td>none; the samples can't be retuned</td>
+<td>—</td>
+<td><span class="t t-reported">reported</span> (<a href="https://www.muzines.co.uk/articles/sampling-perc/1561">Sound On Sound, May 1986</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K6" href="#K6">K6</a></td>
+<td>Dynamics</td>
+<td>accent and mute as three levels</td>
+<td>digital</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K7" href="#K7">K7</a></td>
+<td>Mixer</td>
+<td>ten line outs with a slider each, summed to left and right</td>
+<td>analogue</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="specifications">Specifications</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="P1" href="#P1">P1</a></td>
+<td>CPU</td>
+<td>NEC µPD7811G-120, 12 MHz, its 4 KB ROM in use (mode pins set for 7811)</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/casio/rz1.cpp">MAME</a>; <a href="https://zine.r-massive.com/casio-rz-1-firmware-hacking/">R-Massive</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P2" href="#P2">P2</a></td>
+<td>Program memory</td>
+<td>4 KB inside the CPU, and a 16 KB mask ROM</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P3" href="#P3">P3</a></td>
+<td>RAM</td>
+<td>8 KB data RAM and 2 × 8 KB sample RAM (µPD4364C), battery backed</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/casio/rz1.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P4" href="#P4">P4</a></td>
+<td>Sound ROM</td>
+<td>2 × 32 KB (HN613256P), about 1.49 s each</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/casio/rz1.cpp">MAME</a>; <a href="https://zine.r-massive.com/casio-rz-1-pcm-sound-rom-hacking/">R-Massive</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P5" href="#P5">P5</a></td>
+<td>Sequencer</td>
+<td>100 patterns of 1–99 bars, 20 songs of up to 99 steps; 1/96 resolution; tempo 40–250</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P6" href="#P6">P6</a></td>
+<td>Display</td>
+<td>16 characters, one line, backlit (HD44780)</td>
+<td><span class="t t-documented">documented</span>; controller <span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/casio/rz1.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P7" href="#P7">P7</a></td>
+<td>Size, weight</td>
+<td>430 × 292 × 75 mm, 3.7 kg</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="chips">Chips</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Part</th>
+<th>Role</th>
+<th>Address</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="H1" href="#H1">H1</a></td>
+<td>µPD7811G-120</td>
+<td>CPU; MIDI on its serial port; line in on its A/D</td>
+<td>internal ROM <code>0000</code>–<code>0FFF</code></td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/casio/rz1.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H2" href="#H2">H2</a></td>
+<td>Program mask ROM, 16 KB</td>
+<td>the rest of the program; MAME names an HN4872128G25, R-Massive a µPD23C128E-031</td>
+<td><code>4000</code>–<code>7FFF</code></td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/casio/rz1.cpp">MAME</a>; <a href="https://zine.r-massive.com/casio-rz-1-firmware-hacking/">R-Massive</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H3" href="#H3">H3</a></td>
+<td>µPD4364C</td>
+<td>data RAM, battery</td>
+<td><code>2000</code>–<code>3FFF</code></td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H4" href="#H4">H4</a></td>
+<td>µPD934G (C)</td>
+<td>percussion generator: claps, ride, cowbell, crash, samples</td>
+<td>written at <code>8000</code>–<code>8FFF</code></td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H5" href="#H5">H5</a></td>
+<td>µPD934G (B)</td>
+<td>percussion generator: toms, BD, rim, snare, hats</td>
+<td>written at <code>9000</code>–<code>9FFF</code> (reads there return the keys)</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H6" href="#H6">H6</a></td>
+<td>2 × µPD4364C-15L</td>
+<td>sample RAM, battery; shared with H4</td>
+<td><code>A000</code>–<code>BFFF</code>, <code>C000</code>–<code>DFFF</code></td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H7" href="#H7">H7</a></td>
+<td>2 × HN613256P (CM5, CM6)</td>
+<td>sound ROMs</td>
+<td>on the µPD934G buses</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H8" href="#H8">H8</a></td>
+<td>EXK-F19Z2064</td>
+<td>10-bit DAC</td>
+<td>—</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H9" href="#H9">H9</a></td>
+<td>HD44780</td>
+<td>LCD controller, on CPU port A</td>
+<td>—</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="memory-map">Memory map</h2>
+<p>From the <a href="https://github.com/mamedev/mame/blob/master/src/mame/casio/rz1.cpp">MAME driver</a> (<span class="t t-reported">reported</span>).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Range</th>
+<th>Contents</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="A1" href="#A1">A1</a></td>
+<td><code>0000</code>–<code>0FFF</code></td>
+<td>the CPU's internal ROM</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A2" href="#A2">A2</a></td>
+<td><code>2000</code>–<code>3FFF</code></td>
+<td>data RAM (battery)</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A3" href="#A3">A3</a></td>
+<td><code>4000</code>–<code>7FFF</code></td>
+<td>program mask ROM</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A4" href="#A4">A4</a></td>
+<td><code>8000</code>–<code>8FFF</code></td>
+<td>µPD934G C registers, by address bits 8 and up</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A5" href="#A5">A5</a></td>
+<td><code>9000</code>–<code>9FFF</code></td>
+<td>keypad read; µPD934G B registers on write</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A6" href="#A6">A6</a></td>
+<td><code>A000</code>–<code>BFFF</code>, <code>C000</code>–<code>DFFF</code></td>
+<td>sample RAM 1 and 2</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A7" href="#A7">A7</a></td>
+<td><code>E000</code>–<code>E001</code></td>
+<td>LEDs</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A8" href="#A8">A8</a></td>
+<td>port B</td>
+<td>LCD control, percussion generator reset, metronome trigger, power-on mute, the tom and BD channel switches</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A9" href="#A9">A9</a></td>
+<td>port C</td>
+<td>MIDI, tape in and out, tape motor, sample-RAM switch, foot switch</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="sources">Sources</h2>
+<p>Casio's owner's manual; the <a href="https://github.com/mamedev/mame/blob/master/src/mame/casio/rz1.cpp">MAME driver</a> and <a href="https://github.com/mamedev/mame/blob/master/src/devices/sound/upd934g.cpp">µPD934G device</a>; <a href="https://zine.r-massive.com/casio-rz-1-firmware-hacking/">R-Massive</a>'s pages. Full list in <a href="/rz-1/sources/">Sources</a>.</p><div data-pagefind-ignore><h2 id="pages">RZ-1 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/rz-1/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/rz-1/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/rz-1/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/rz-1/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/rz-1/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/rz-1/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/rz-1/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/rz-1/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>28 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 28 Dec 2026 from 7ad88b4 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+let shown=0,tagged=0,other=0;document.querySelectorAll('main table').forEach(tb=>{const rs=tb.querySelectorAll('tbody tr');
+if(!tb.querySelector('tbody .t')){other+=rs.length;return;}rs.forEach(r=>{const ok=!t||!!r.querySelector('.t-'+t);
+r.classList.toggle('hide',!ok);tagged++;shown+=ok;});});const n=document.getElementById('fcount');
+n.textContent=t?`showing ${shown} of ${tagged} tagged rows`+(other?` (${other} rows in tables without tags are left as they are)`:''):'';
+if(t){const first=[...document.querySelectorAll('main tbody tr')].find(r=>!r.classList.contains('hide')&&r.querySelector('.t-'+t));
+if(first)first.scrollIntoView({block:'center'});}});}
+document.querySelectorAll('main h2[id],main h3[id],main h4[id]').forEach(h=>{const a=document.createElement('a');
+a.className='hl';a.href='#'+h.id;a.textContent='¶';a.title='Copy a link to this section';h.appendChild(a);});
+document.addEventListener('click',e=>{const a=e.target.closest('a.hl,a.rid,#cite');if(!a)return;e.preventDefault();
+const txt=a.id==='cite'?a.dataset.cite:location.origin+location.pathname+a.getAttribute('href');
+if(a.id!=='cite')history.replaceState(null,'',a.getAttribute('href'));navigator.clipboard.writeText(txt).then(()=>{
+const t=document.createElement('div');t.className='copied';t.textContent=a.id==='cite'?'Citation copied':'Link copied';
+document.body.appendChild(t);setTimeout(()=>t.remove(),1500);});});
+const toc=document.getElementById('toc');if(toc&&matchMedia('(max-width:1149px)').matches)toc.open=false;
+const fl=document.querySelectorAll('.filters select');if(fl.length){const run=()=>{const want={};fl.forEach(x=>want[x.name]=x.value);let n=0;
+document.querySelectorAll('#devtable tbody tr').forEach(r=>{const ok=Object.entries(want).every(([k,v])=>!v||(' '+r.dataset[k]+' ').includes(' '+v+' '));
+r.classList.toggle('hide',!ok);n+=ok;});document.getElementById('devcount').textContent=n;};fl.forEach(x=>x.addEventListener('change',run));}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script><script type="module">import m from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";m.initialize({startOnLoad:true,securityLevel:"strict",deterministicIds:true,theme:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"default"});</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "187116da799c4072a3709d70a4f1ec6e"}'></script></body></html>

@@ -1,0 +1,40 @@
+# Casio RZ-1
+
+| ID | Item | Value |
+|---|---|---|
+| I1 | Maker | Casio |
+| I2 | Model(s) covered | the RZ-1 Digital Sampling Rhythm Composer |
+| I3 | Firmware studied | none read here. The program is a 4 KB mask ROM inside the CPU plus a 16 KB mask ROM beside it; both have been read by others ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/casio/rz1.cpp), [R-Massive](https://zine.r-massive.com/casio-rz-1-firmware-hacking/)) |
+| I4 | Units examined | none |
+| I5 | Findings as of | 28 Dec 2026 |
+| I6 | Study level | documents only |
+| I7 | Released | 1986 (reported: [MAME](https://github.com/mamedev/mame/blob/master/src/mame/casio/rz1.cpp); [Vintage Synth Explorer](https://www.vintagesynth.com/casio/rz-1); reviewed from Apr 1986, e.g. [Electronics & Music Maker](https://www.muzines.co.uk/articles/beauty-and-the-beat/9279)) |
+| I8 | Latest official firmware | not found: one mask-ROM program is known, with no version shown. Third-party firmware v2.0u exists ([R-Massive](https://zine.r-massive.com/casio-rz-1-custom-firmware/)) |
+
+## Status
+
+| ID | Part | Status | File |
+|---|---|---|---|
+| S1 | Documented MIDI | complete from the owner's manual: notes with three velocity bands, clock, start/stop, continue, song select | [midi-documented.md](https://wiki.jamtronix.com/rz-1/midi-documented/index.md) |
+| S2 | Undocumented MIDI | **a SysEx sample and rhythm dump with handshakes**, absent from Casio's owner's manual, reported by [R-Massive](https://zine.r-massive.com/casio-rz-1-midi-sysex/) | [midi-undocumented.md](https://wiki.jamtronix.com/rz-1/midi-undocumented/index.md) |
+| S3 | Hardware and memory map | complete at chip and address level, reported by [MAME](https://github.com/mamedev/mame/blob/master/src/mame/casio/rz1.cpp), which emulates it with sound | [hardware.md](https://wiki.jamtronix.com/rz-1/hardware/index.md) |
+| S4 | Boot and firmware update | a RAM test at power-on (reported); mask ROMs only; third-party firmware and a CPU swap | [boot-and-firmware.md](https://wiki.jamtronix.com/rz-1/boot-and-firmware/index.md) |
+| S5 | File and filesystem formats | the sample format in ROM, RAM, on tape and over SysEx, reported; rhythm data not decoded | [file-formats.md](https://wiki.jamtronix.com/rz-1/file-formats/index.md) |
+| S6 | Menu map | all seven modes from the owner's manual; no script can navigate it | [menu-map.md](https://wiki.jamtronix.com/rz-1/menu-map/index.md) |
+
+## Main findings
+
+| ID | Finding | Tag |
+|---|---|---|
+| F1 | **Sample and rhythm memory can be dumped and loaded over SysEx**, though Casio's owner's manual documents no SysEx: `F0 44 01 00 7n` with `10`/`14` to send samples or rhythms and `20`/`24` to receive, paced by `7n 31` and `7n 32` handshakes, data as nibbles. Worked out and tested by its author | reported ([R-Massive](https://zine.r-massive.com/casio-rz-1-midi-sysex/)) |
+| F2 | **Holding EDIT/RECORD, DELETE, INSERT/AUTO-COMPENSATE and CHAIN/BEAT at power-on starts a RAM test** | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/casio/rz1.cpp)) |
+| F3 | A NEC µPD7811 at 12 MHz runs a 4 KB program inside it and a 16 KB mask ROM outside; two NEC µPD934G percussion generators play 8-bit samples at 20 kHz from two 32 KB ROMs and two 8 KB battery RAMs into a 10-bit DAC | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/casio/rz1.cpp); [R-Massive](https://zine.r-massive.com/casio-rz-1-firmware-hacking/)) |
+| F4 | Third-party firmware on an EPROM in place of the program ROM adds pattern switching while playing, separate MIDI in and out channels, local off, sample reverse and OLED support; with a µPD7810 in place of the CPU, one EPROM carries both programs | reported ([R-Massive: firmware](https://zine.r-massive.com/casio-rz-1-custom-firmware/); [CPU replacement](https://zine.r-massive.com/casio-rz1-cpu-replacement/)) |
+| F5 | The tape format is FSK, 2.4 kHz for 1 and 1.2 kHz for 0, about 1,800 baud, 8 bits and even parity in 128-byte blocks with a checksum; MAME reads RZ-1 tapes with its TRS-80 cassette code | reported ([R-Massive](https://zine.r-massive.com/casio-rz-1-mt-jack/); [MAME](https://github.com/mamedev/mame/blob/master/src/mame/casio/rz1.cpp)) |
+| F6 | The owner's manual's note table seems to have its transmit and receive columns swapped: its pairs of notes fit the 35–64 receive range of the summary table, its single notes the 36–62 transmit range | documented (both tables); the swap inferred |
+
+Related: [TR-707](https://wiki.jamtronix.com/tr-707/index.md) and [DDD-1](https://wiki.jamtronix.com/ddd-1/index.md), drum machines of the same years; [FZ-10M](https://wiki.jamtronix.com/fz-10m/index.md), Casio's sampler.
+
+## Sources
+
+[sources.md](https://wiki.jamtronix.com/rz-1/sources/index.md). Provenance tags are explained in the [top-level README](https://wiki.jamtronix.com/about/index.md#provenance).

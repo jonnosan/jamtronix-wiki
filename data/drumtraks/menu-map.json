@@ -1,0 +1,760 @@
+{
+ "device": "drumtraks",
+ "home": [
+  "pattern.number"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "13 instrument keys",
+   "What it does": "play; record in record mode; with a knob turned, set that instrument's volume or tuning",
+   "Remote": "MIDI notes",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C2",
+   "Control": "ACCENT",
+   "What it does": "held, accents the instruments played",
+   "Remote": "MIDI velocity",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C3",
+   "Control": "RUN/STOP",
+   "What it does": "start and stop",
+   "Remote": "footswitch; MIDI Start (song mode), Stop",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C4",
+   "Control": "TEMPO SLOWER, FASTER",
+   "What it does": "tempo; both held show it",
+   "Remote": "MIDI clock",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C5",
+   "Control": "Keypad 0–9",
+   "What it does": "pattern and song numbers (two digits), values",
+   "Remote": "MIDI song select",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C6",
+   "Control": "INC, DEC",
+   "What it does": "next and previous number or value",
+   "Remote": "NEXT/REPEAT footswitch steps patterns and songs",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C7",
+   "Control": "SELECT PATTERN FUNCTIONS",
+   "What it does": "steps the pattern LEDs: PATTERN #, RECORD MODE, ERASE INSTRUMENT, ERROR CORRECT, SWING %, TIME SIGNATURE, # OF MEASURES, ERASE PATTERN, COPY / APPEND TO",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C8",
+   "Control": "SELECT SONG FUNCTIONS",
+   "What it does": "steps the song LEDs: SONG #, ERASE SONG, COPY / APPEND TO, BUILD MODE, and in build mode PATTERNS, VOL CHANGE, TEMPO CHANGE, INSERT, DELETE",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C9",
+   "Control": "ENTER",
+   "What it does": "confirms; with a digit, the hidden functions",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C10",
+   "Control": "CASSETTE SAVE, CASSETTE LOAD",
+   "What it does": "tape save; verify and load",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C11",
+   "Control": "Knobs: PER INSTRUMENT VOLUME, TUNING, METRONOME VOLUME, MASTER VOLUME",
+   "What it does": "levels and tuning",
+   "Remote": "none",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "pattern.number": {
+   "ID": "S1",
+   "State": "`pattern.number`",
+   "You see": "PATTERN # lit; the pattern number on the right",
+   "Path": "(home)",
+   "Set here": "pattern 00–98 by two digits or INC/DEC; while running, the next pattern is cued",
+   "Tag": "documented"
+  },
+  "pattern.record": {
+   "ID": "S2",
+   "State": "`pattern.record`",
+   "You see": "RECORD MODE",
+   "Path": "SELECT PATTERN FUNCTIONS",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "pattern.erase-instrument": {
+   "ID": "S3",
+   "State": "`pattern.erase-instrument`",
+   "You see": "ERASE INSTRUMENT, a symbol on the left",
+   "Path": "SELECT PATTERN FUNCTIONS x2",
+   "Set here": "instrument keys erase while held, during recording",
+   "Tag": "documented"
+  },
+  "pattern.error-correct": {
+   "ID": "S4",
+   "State": "`pattern.error-correct`",
+   "You see": "ERROR CORRECT and the note value",
+   "Path": "SELECT PATTERN FUNCTIONS x3",
+   "Set here": "1/2 to 1/96 with INC/DEC",
+   "Tag": "documented"
+  },
+  "pattern.swing": {
+   "ID": "S5",
+   "State": "`pattern.swing`",
+   "You see": "SWING % and the value",
+   "Path": "SELECT PATTERN FUNCTIONS x4",
+   "Set here": "50–70 % with INC/DEC, stopped, beat value 4 only",
+   "Tag": "documented"
+  },
+  "pattern.time-signature": {
+   "ID": "S6",
+   "State": "`pattern.time-signature`",
+   "You see": "TIME SIGNATURE, as 4/4",
+   "Path": "SELECT PATTERN FUNCTIONS x5",
+   "Set here": "only for an erased pattern",
+   "Tag": "documented"
+  },
+  "pattern.measures": {
+   "ID": "S7",
+   "State": "`pattern.measures`",
+   "You see": "# OF MEASURES and the count",
+   "Path": "SELECT PATTERN FUNCTIONS x6",
+   "Set here": "1–99 (100 in the specifications)",
+   "Tag": "documented"
+  },
+  "pattern.erase": {
+   "ID": "S8",
+   "State": "`pattern.erase`",
+   "You see": "ERASE PATTERN",
+   "Path": "SELECT PATTERN FUNCTIONS x7",
+   "Set here": "two digits: that pattern is cleared",
+   "Tag": "documented"
+  },
+  "pattern.copy": {
+   "ID": "S9",
+   "State": "`pattern.copy`",
+   "You see": "COPY / APPEND TO",
+   "Path": "SELECT PATTERN FUNCTIONS x8",
+   "Set here": "the destination's two digits",
+   "Tag": "documented"
+  },
+  "pattern.running": {
+   "ID": "S10",
+   "State": "`pattern.running`",
+   "You see": "RUN lit; the panel blinks on each loop's first beat",
+   "Path": "RUN/STOP",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "pattern.recording": {
+   "ID": "S11",
+   "State": "`pattern.recording`",
+   "You see": "RUN lit, metronome clicking",
+   "Path": "SELECT PATTERN FUNCTIONS, RUN/STOP",
+   "Set here": "instrument keys overdub",
+   "Tag": "documented"
+  },
+  "song.number": {
+   "ID": "S12",
+   "State": "`song.number`",
+   "You see": "SONG # and the song number",
+   "Path": "SELECT SONG FUNCTIONS",
+   "Set here": "song 00–98; while running, the next song is cued",
+   "Tag": "documented"
+  },
+  "song.erase": {
+   "ID": "S13",
+   "State": "`song.erase`",
+   "You see": "ERASE SONG",
+   "Path": "SELECT SONG FUNCTIONS x2",
+   "Set here": "two digits: that song is cleared; SELECT twice escapes after one digit",
+   "Tag": "documented"
+  },
+  "song.copy": {
+   "ID": "S14",
+   "State": "`song.copy`",
+   "You see": "COPY / APPEND TO",
+   "Path": "SELECT SONG FUNCTIONS x3",
+   "Set here": "destination",
+   "Tag": "documented"
+  },
+  "song.build": {
+   "ID": "S15",
+   "State": "`song.build`",
+   "You see": "BUILD MODE, before ENTER",
+   "Path": "SELECT SONG FUNCTIONS x4",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "song.running": {
+   "ID": "S16",
+   "State": "`song.running`",
+   "You see": "the song playing",
+   "Path": "SELECT SONG FUNCTIONS, RUN/STOP",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "build.patterns": {
+   "ID": "S17",
+   "State": "`build.patterns`",
+   "You see": "BUILD MODE and PATTERN #: step number left, pattern or E (end) right",
+   "Path": "SELECT SONG FUNCTIONS x4, ENTER",
+   "Set here": "each step's pattern; INC/DEC step through",
+   "Tag": "documented"
+  },
+  "build.vol-change": {
+   "ID": "S18",
+   "State": "`build.vol-change`",
+   "You see": "VOL CHANGE",
+   "Path": "SELECT SONG FUNCTIONS x4, ENTER, SELECT SONG FUNCTIONS",
+   "Set here": "relative volume ±16",
+   "Tag": "documented"
+  },
+  "build.tempo-change": {
+   "ID": "S19",
+   "State": "`build.tempo-change`",
+   "You see": "TEMPO CHANGE",
+   "Path": "SELECT SONG FUNCTIONS x4, ENTER, SELECT SONG FUNCTIONS x2",
+   "Set here": "relative tempo ±15, or the initial tempo at step 00",
+   "Tag": "documented"
+  },
+  "build.insert": {
+   "ID": "S20",
+   "State": "`build.insert`",
+   "You see": "INSERT",
+   "Path": "SELECT SONG FUNCTIONS x4, ENTER, SELECT SONG FUNCTIONS x3",
+   "Set here": "ENTER inserts a step",
+   "Tag": "documented"
+  },
+  "build.delete": {
+   "ID": "S21",
+   "State": "`build.delete`",
+   "You see": "DELETE",
+   "Path": "SELECT SONG FUNCTIONS x4, ENTER, SELECT SONG FUNCTIONS x4",
+   "Set here": "ENTER deletes the step",
+   "Tag": "documented"
+  },
+  "tempo.show": {
+   "ID": "S22",
+   "State": "`tempo.show`",
+   "You see": "T and the tempo, while both keys are held",
+   "Path": "both TEMPO",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "tempo.clock": {
+   "ID": "S23",
+   "State": "`tempo.clock`",
+   "You see": "decimal points showing the clock source",
+   "Path": "both TEMPO, ENTER",
+   "Set here": "INC/DEC: internal, 24, 48, 96, MIDI",
+   "Tag": "documented"
+  },
+  "memory": {
+   "ID": "S24",
+   "State": "`memory`",
+   "You see": "per cent free, on the left",
+   "Path": "INC+DEC",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "midi-channel": {
+   "ID": "S25",
+   "State": "`midi-channel`",
+   "You see": "the channel number",
+   "Path": "ENTER+0",
+   "Set here": "1–16 with INC/DEC",
+   "Tag": "documented"
+  },
+  "cassette.save": {
+   "ID": "S26",
+   "State": "`cassette.save`",
+   "You see": "a pilot tone, then the data",
+   "Path": "SELECT SONG FUNCTIONS, CASSETTE SAVE",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "cassette.verify": {
+   "ID": "S27",
+   "State": "`cassette.verify`",
+   "You see": "CASSETTE LOAD lit; off when good, blinking on error",
+   "Path": "SELECT SONG FUNCTIONS, CASSETTE SAVE, wait, CASSETTE LOAD",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "cassette.load": {
+   "ID": "S28",
+   "State": "`cassette.load`",
+   "You see": "CASSETTE LOAD lit; off when loaded, blinking on error",
+   "Path": "SELECT SONG FUNCTIONS, CASSETTE LOAD",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "test.midi": {
+   "ID": "S29",
+   "State": "`test.midi`",
+   "You see": "service: MIDI In looped to Out",
+   "Path": "ENTER+7",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "test.clock": {
+   "ID": "S30",
+   "State": "`test.clock`",
+   "You see": "service: Clock In looped to Out",
+   "Path": "ENTER+8",
+   "Set here": "",
+   "Tag": "documented"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: no key",
+   "to": "pattern.number",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "pattern.*"
+   ],
+   "do": "SELECT PATTERN FUNCTIONS",
+   "to": "next",
+   "when": "stopped",
+   "remote": "none",
+   "tag": "documented; what follows the last LED not stated"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "pattern.number"
+   ],
+   "do": "RUN/STOP",
+   "to": "pattern.running",
+   "when": "an empty pattern stops at once",
+   "remote": "footswitch",
+   "tag": "documented"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "pattern.running"
+   ],
+   "do": "RUN/STOP",
+   "to": "pattern.number",
+   "when": "",
+   "remote": "footswitch",
+   "tag": "documented"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "pattern.record"
+   ],
+   "do": "RUN/STOP",
+   "to": "pattern.recording",
+   "when": "",
+   "remote": "footswitch",
+   "tag": "documented"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "pattern.recording"
+   ],
+   "do": "RUN/STOP",
+   "to": "pattern.record",
+   "when": "",
+   "remote": "footswitch",
+   "tag": "documented"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "pattern.swing"
+   ],
+   "do": "RUN/STOP",
+   "to": "pattern.running",
+   "when": "returns to PATTERN # and starts",
+   "remote": "footswitch",
+   "tag": "documented"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "pattern.*"
+   ],
+   "do": "SELECT SONG FUNCTIONS",
+   "to": "song.number",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "song.*"
+   ],
+   "do": "SELECT PATTERN FUNCTIONS",
+   "to": "pattern.number",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "song.*"
+   ],
+   "do": "SELECT SONG FUNCTIONS",
+   "to": "next",
+   "when": "stopped",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "song.number"
+   ],
+   "do": "RUN/STOP",
+   "to": "song.running",
+   "when": "",
+   "remote": "footswitch; MIDI Start",
+   "tag": "documented"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "song.running"
+   ],
+   "do": "RUN/STOP",
+   "to": "song.number",
+   "when": "",
+   "remote": "footswitch; MIDI Stop",
+   "tag": "documented"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "song.number",
+    "pattern.number"
+   ],
+   "do": "0",
+   "to": "same",
+   "when": "the first of two digits; the second selects (shown with 0, any digit)",
+   "remote": "MIDI song select (songs)",
+   "tag": "documented"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "song.build"
+   ],
+   "do": "ENTER",
+   "to": "build.patterns",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "build.*"
+   ],
+   "do": "SELECT SONG FUNCTIONS",
+   "to": "next",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M16",
+   "from": [
+    "build.*"
+   ],
+   "do": "ENTER x2",
+   "to": "song.number",
+   "when": "at a step, writes an end and leaves build mode",
+   "remote": "none",
+   "tag": "documented; the state after it inferred"
+  },
+  {
+   "id": "M17",
+   "from": [
+    "build.insert",
+    "build.delete"
+   ],
+   "do": "ENTER",
+   "to": "same",
+   "when": "inserts or deletes a step",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M18",
+   "from": [
+    "pattern.number",
+    "song.number"
+   ],
+   "do": "both TEMPO",
+   "to": "tempo.show",
+   "when": "held",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M19",
+   "from": [
+    "tempo.show"
+   ],
+   "do": "ENTER",
+   "to": "tempo.clock",
+   "when": "both TEMPO still held",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M20",
+   "from": [
+    "tempo.show",
+    "tempo.clock"
+   ],
+   "do": "release both TEMPO",
+   "to": "back",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M21",
+   "from": [
+    "pattern.number",
+    "song.number"
+   ],
+   "do": "INC+DEC",
+   "to": "memory",
+   "when": "held",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M22",
+   "from": [
+    "memory"
+   ],
+   "do": "release INC+DEC",
+   "to": "back",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M23",
+   "from": [
+    "pattern.number",
+    "song.number"
+   ],
+   "do": "ENTER+0",
+   "to": "midi-channel",
+   "when": "held",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M24",
+   "from": [
+    "midi-channel"
+   ],
+   "do": "release ENTER and 0",
+   "to": "back",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M25",
+   "from": [
+    "song.number"
+   ],
+   "do": "CASSETTE SAVE",
+   "to": "cassette.save",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M26",
+   "from": [
+    "cassette.save"
+   ],
+   "do": "CASSETTE LOAD",
+   "to": "cassette.verify",
+   "when": "after CASSETTE LOAD starts blinking",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M27",
+   "from": [
+    "cassette.save"
+   ],
+   "do": "wait",
+   "to": "same",
+   "when": "when done, CASSETTE LOAD blinks",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M28",
+   "from": [
+    "song.number"
+   ],
+   "do": "CASSETTE LOAD",
+   "to": "cassette.load",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M29",
+   "from": [
+    "cassette.verify",
+    "cassette.load"
+   ],
+   "do": "wait",
+   "to": "song.number",
+   "when": "when the light goes out",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M30",
+   "from": [
+    "pattern.number",
+    "song.number"
+   ],
+   "do": "7+8+9+INC+DEC",
+   "to": "same",
+   "when": "clears all memory",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M31",
+   "from": [
+    "pattern.number",
+    "song.number"
+   ],
+   "do": "ENTER+3",
+   "to": "same",
+   "when": "sends a program dump request",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M32",
+   "from": [
+    "pattern.number",
+    "song.number"
+   ],
+   "do": "ENTER+4",
+   "to": "same",
+   "when": "key events out on (ENTER+5 off)",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M33",
+   "from": [
+    "pattern.number",
+    "song.number"
+   ],
+   "do": "ENTER+1",
+   "to": "same",
+   "when": "clock out 24, square (ENTER+2: 48, pulses)",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M34",
+   "from": [
+    "pattern.number",
+    "song.number"
+   ],
+   "do": "ENTER+7",
+   "to": "test.midi",
+   "when": "halts if the loop fails",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M35",
+   "from": [
+    "pattern.number",
+    "song.number"
+   ],
+   "do": "ENTER+8",
+   "to": "test.clock",
+   "when": "halts if the loop fails",
+   "remote": "none",
+   "tag": "documented"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "K1",
+   "Where": "M30",
+   "What happens": "all patterns and songs are erased",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K2",
+   "Where": "`pattern.erase`, `song.erase`",
+   "What happens": "the second digit erases at once",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K3",
+   "Where": "`cassette.load`",
+   "What happens": "replaces the whole memory",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K4",
+   "Where": "M31",
+   "What happens": "the other unit's dump replaces this unit's whole memory",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K5",
+   "Where": "`test.midi`, `test.clock`",
+   "What happens": "the unit halts if the loop fails; how to leave either is not given",
+   "Tag": "documented"
+  }
+ ],
+ "traps": []
+}
