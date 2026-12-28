@@ -3,7 +3,7 @@
 The connections are from Yamaha's manuals. The chips and addresses of the A4000/A5000 are those the
 [A-Series emulator](https://github.com/finny76/A5005-FB) project found in the firmware and in the service manual's parts list
 ([technical notes](https://github.com/finny76/A5005-FB/blob/main/README_Technical.md), [findings](https://github.com/finny76/A5005-FB/blob/main/docs/FINDINGS.md));
-none were checked here. Nothing comparable was found for the A3000.
+every I/O address below is referenced in the 1.50 master image read here (code). Nothing comparable was found for the A3000.
 
 ## I/O
 
@@ -100,7 +100,7 @@ None known.
 
 | ID | Item | Value | Tag |
 |---|---|---|---|
-| P1 | CPU | A4000: one Hitachi SH7043A (SH-2), whose clock they take as 28 MHz; A5000: two. A3000: not found | reported ([A-Series emulator](https://github.com/finny76/A5005-FB/blob/main/README_Technical.md), [findings](https://github.com/finny76/A5005-FB/blob/main/docs/FINDINGS.md)) |
+| P1 | CPU | A4000: one Hitachi SH7043A (SH-2), whose clock they take as 28 MHz; A5000: two. A3000: not found | reported ([A-Series emulator](https://github.com/finny76/A5005-FB/blob/main/README_Technical.md), [findings](https://github.com/finny76/A5005-FB/blob/main/docs/FINDINGS.md)); code (big-endian SH-2 images with an SH-2 vector table, one for each CPU) |
 | P2 | Program memory | flash, two 28F800B5 chips (A4000/A5000); EPROMs (A3000) | reported ([A-Series emulator findings](https://github.com/finny76/A5005-FB/blob/main/docs/FINDINGS.md), [Wikipedia](https://en.wikipedia.org/wiki/Yamaha_A3000)) |
 | P3 | Sample memory | A3000 2 MB, A4000/A5000 4 MB on board; 72-pin SIMMs in pairs to 128 MB | documented |
 | P4 | Sampling | 16-bit; 44.1, 22, 11 and 5 kHz, the lower three also as noisy "LoFi" variants; 32 MB the largest sample | documented; reported ([Sound On Sound](https://www.soundonsound.com/reviews/yamaha-a5000)) |
@@ -110,34 +110,37 @@ None known.
 
 ## Chips
 
-All rows are A4000/A5000 and come from the [A-Series emulator](https://github.com/finny76/A5005-FB/blob/main/docs/FINDINGS.md) project.
+All rows are A4000/A5000 and come from the [A-Series emulator](https://github.com/finny76/A5005-FB/blob/main/docs/FINDINGS.md) project; each address was found referenced in the 1.50 master image.
 
 | ID | Part | Role | Address | Tag |
 |---|---|---|---|---|
 | H1 | Hitachi SH7043A (HD6437043AE00F in the A5000 parts list) | master CPU; a second one on the A5000 | — | reported ([A-Series emulator](https://github.com/finny76/A5005-FB/blob/main/docs/FINDINGS.md)) |
-| H2 | Yamaha SWP30B | tone generator and effects; a second on the A5000 | — | reported ([A-Series emulator](https://github.com/finny76/A5005-FB/blob/main/docs/FINDINGS.md)) |
-| H3 | 2 × 28F800B5 | program flash, 32-bit wide | `0x000000`; the OS from `0x040000` | reported ([A-Series emulator](https://github.com/finny76/A5005-FB/blob/main/docs/FINDINGS.md)) |
-| H4 | Fujitsu MB89352 | SCSI controller | `0x800000` | reported ([A-Series emulator](https://github.com/finny76/A5005-FB/blob/main/docs/FINDINGS.md)) |
-| H5 | NEC D65636 ("SPF") | audio input gate array | `0x880000` | reported ([A-Series emulator](https://github.com/finny76/A5005-FB/blob/main/docs/FINDINGS.md)) |
-| H6 | NEC D65621 ("SMI") | sample memory interface | `0x980000` | reported ([A-Series emulator](https://github.com/finny76/A5005-FB/blob/main/docs/FINDINGS.md)) |
-| H7 | IDE / ATAPI interface | internal drive | `0xC80000` | reported ([A-Series emulator](https://github.com/finny76/A5005-FB/blob/main/docs/FINDINGS.md)) |
-| H8 | SED1335 | LCD controller | — | reported ([A-Series emulator](https://github.com/finny76/A5005-FB)) |
+| H2 | Yamaha SWP30B | tone generator and effects; a second on the A5000 | `0xD80000`–`0xD81FFF` | reported ([A-Series emulator](https://github.com/finny76/A5005-FB/blob/main/docs/FINDINGS.md)); code (referenced in the 1.50 image) |
+| H3 | 2 × 28F800B5 | program flash, 32-bit wide | `0x000000`; the OS from `0x040000` | reported ([A-Series emulator](https://github.com/finny76/A5005-FB/blob/main/docs/FINDINGS.md)); code (referenced in the 1.50 image) |
+| H4 | Fujitsu MB89352 | SCSI controller | `0x800000` | reported ([A-Series emulator](https://github.com/finny76/A5005-FB/blob/main/docs/FINDINGS.md)); code (referenced in the 1.50 image) |
+| H5 | NEC D65636 ("SPF") | audio input gate array | `0x880000` | reported ([A-Series emulator](https://github.com/finny76/A5005-FB/blob/main/docs/FINDINGS.md)); code (referenced in the 1.50 image) |
+| H6 | NEC D65621 ("SMI") | sample memory interface | `0x980000` | reported ([A-Series emulator](https://github.com/finny76/A5005-FB/blob/main/docs/FINDINGS.md)); code (referenced in the 1.50 image) |
+| H7 | IDE / ATAPI interface | internal drive | `0xC80000` | reported ([A-Series emulator](https://github.com/finny76/A5005-FB/blob/main/docs/FINDINGS.md)); code (referenced in the 1.50 image) |
+| H8 | SED1335 | LCD controller | `0xE80000` | reported ([A-Series emulator](https://github.com/finny76/A5005-FB)); code (referenced in the 1.50 image) |
 | H9 | PCM1800 | input A/D converter | — | reported ([A-Series emulator](https://github.com/finny76/A5005-FB/blob/main/docs/FINDINGS.md)) |
-| H10 | 2 × CY7C136 | dual-port RAM between the A5000's two CPUs | `0x400000` | reported ([A-Series emulator](https://github.com/finny76/A5005-FB/blob/main/docs/FINDINGS.md)) |
+| H10 | 2 × CY7C136 | dual-port RAM between the A5000's two CPUs | `0x400000` | reported ([A-Series emulator](https://github.com/finny76/A5005-FB/blob/main/docs/FINDINGS.md)); code (referenced in the 1.50 image) |
 
 ## Memory map
 
-The master CPU's map, A4000/A5000, as the emulator project reads the firmware.
+The master CPU's map, A4000/A5000, as the emulator project reads the firmware; every base below is referenced in the 1.50 master image.
 
 | ID | Range | Contents | Tag |
 |---|---|---|---|
-| A1 | `0x000000` up | flash; boot block below `0x040000`, the OS above | reported ([A-Series emulator](https://github.com/finny76/A5005-FB/blob/main/docs/FINDINGS.md)) |
-| A2 | `0x800000`, `0x880000`, `0x980000` | SCSI, audio input, sample memory interface | reported ([A-Series emulator](https://github.com/finny76/A5005-FB/blob/main/docs/FINDINGS.md)) |
-| A3 | `0xA00000`–`0xA00003` | panel keys (three rows) and encoder latches | reported ([A-Series emulator](https://github.com/finny76/A5005-FB/blob/main/docs/FINDINGS.md)) |
-| A4 | `0xB80000` | key LEDs, active low | reported ([A-Series emulator](https://github.com/finny76/A5005-FB/blob/main/docs/FINDINGS.md)) |
-| A5 | `0xC80000` | IDE / ATAPI | reported ([A-Series emulator](https://github.com/finny76/A5005-FB/blob/main/docs/FINDINGS.md)) |
-| A6 | `0xE00000`–`0xE00005` | floppy controller and its DMA port | reported ([A-Series emulator](https://github.com/finny76/A5005-FB/blob/main/docs/FINDINGS.md)) |
-| A7 | `0xF80003` | jumper or DIP byte: bit 3 debug console, bit 2 first serial channel | reported ([A-Series emulator](https://github.com/finny76/A5005-FB/blob/main/docs/FINDINGS.md)) |
+| A1 | `0x000000` up | flash; boot block below `0x040000`, the OS above | reported ([A-Series emulator](https://github.com/finny76/A5005-FB/blob/main/docs/FINDINGS.md)); code (referenced in the 1.50 image) |
+| A2 | `0x800000`, `0x880000`, `0x980000` | SCSI, audio input, sample memory interface | reported ([A-Series emulator](https://github.com/finny76/A5005-FB/blob/main/docs/FINDINGS.md)); code (referenced in the 1.50 image) |
+| A3 | `0xA00000`–`0xA00003` | panel keys (three rows) and encoder latches | reported ([A-Series emulator](https://github.com/finny76/A5005-FB/blob/main/docs/FINDINGS.md)); code (referenced in the 1.50 image) |
+| A4 | `0xB80000` | key LEDs, active low | reported ([A-Series emulator](https://github.com/finny76/A5005-FB/blob/main/docs/FINDINGS.md)); code (referenced in the 1.50 image) |
+| A5 | `0xC80000` | IDE / ATAPI | reported ([A-Series emulator](https://github.com/finny76/A5005-FB/blob/main/docs/FINDINGS.md)); code (referenced in the 1.50 image) |
+| A6 | `0xE00000`–`0xE00005` | floppy controller and its DMA port | reported ([A-Series emulator](https://github.com/finny76/A5005-FB/blob/main/docs/FINDINGS.md)); code (referenced in the 1.50 image) |
+| A7 | `0xF80003` | jumper or DIP byte: bit 3 debug console, bit 2 first serial channel | reported ([A-Series emulator](https://github.com/finny76/A5005-FB/blob/main/docs/FINDINGS.md)); code (referenced in the 1.50 image) |
+| A8 | `0x400000` | dual-port RAM to the A5000's second CPU | reported ([A-Series emulator](https://github.com/finny76/A5005-FB/blob/main/docs/FINDINGS.md)); code (referenced in the 1.50 image) |
+| A9 | `0xD80000`–`0xD81FFF` | SWP30B | reported ([A-Series emulator](https://github.com/finny76/A5005-FB/blob/main/docs/FINDINGS.md)); code (referenced in the 1.50 image) |
+| A10 | `0xE80000` | SED1335 LCD controller | reported ([A-Series emulator](https://github.com/finny76/A5005-FB/blob/main/docs/FINDINGS.md)); code (referenced in the 1.50 image) |
 
 Both MIDI ports are the SH-2's own serial channels, at 31,250 baud (reported: [A-Series emulator findings](https://github.com/finny76/A5005-FB/blob/main/docs/FINDINGS.md)).
 

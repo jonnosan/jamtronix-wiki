@@ -28,11 +28,11 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 .grid>main:only-child{grid-column:1/-1}
 .copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Yamaha A3000, A4000 and A5000: Boot and firmware", "url": "https://wiki.jamtronix.com/a5000/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-28", "description": "Yamaha A3000, A4000 and A5000: flash layout, boot, power-on keys, update and recovery"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Yamaha A3000, A4000 and A5000: Boot and firmware"><meta property="og:url" content="https://wiki.jamtronix.com/a5000/boot-and-firmware/"><meta property="og:description" content="Yamaha A3000, A4000 and A5000: flash layout, boot, power-on keys, update and recovery"><meta property="og:image" content="https://wiki.jamtronix.com/og/a5000.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Yamaha A3000, A4000 and A5000: Boot and firmware", "url": "https://wiki.jamtronix.com/a5000/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-29", "description": "Yamaha A3000, A4000 and A5000: flash layout, boot, power-on keys, update and recovery"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Yamaha A3000, A4000 and A5000: Boot and firmware"><meta property="og:url" content="https://wiki.jamtronix.com/a5000/boot-and-firmware/"><meta property="og:description" content="Yamaha A3000, A4000 and A5000: flash layout, boot, power-on keys, update and recovery"><meta property="og:image" content="https://wiki.jamtronix.com/og/a5000.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
 <header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><ul><li><a href="#what-a3000-version-2-changes">What A3000 Version 2 changes</a></li></ul><li><a href="#boot-sequence">Boot sequence</a></li><ul><li><a href="#power-on-keys">Power-on keys</a></li></ul><li><a href="#firmware-update">Firmware update</a></li><ul><li><a href="#a4000a5000">A4000/A5000</a></li><li><a href="#a3000">A3000</a></li><li><a href="#hardware-options">Hardware options</a></li></ul><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">Yamaha A3000, A4000 and A5000 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/yamaha/">Yamaha</a> › <a href="/a5000/">Yamaha A3000, A4000 and A5000</a> › Boot and firmware · last changed 28 Dec 2026 (b36a193) · <a id="report" data-title="Yamaha A3000, A4000 and A5000 Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/a5000/boot-and-firmware.md">GitHub</a> · <a href="/a5000/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Yamaha A3000, A4000 and A5000: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/a5000/boot-and-firmware/ (last changed 28 Dec 2026, b36a193). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/a5000/" >Overview</a><a href="/a5000/midi-documented/" >Documented MIDI</a><a href="/a5000/midi-undocumented/" >Undocumented MIDI</a><a href="/a5000/hardware/" >Hardware</a><a href="/a5000/boot-and-firmware/" class="on">Boot and firmware</a><a href="/a5000/file-formats/" >File formats</a><a href="/a5000/menu-map/" >Menu map</a><a href="/a5000/sources/" >Sources</a><a href="/a5000/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="yamaha-a3000-a4000-and-a5000-boot-and-firmware">Yamaha A3000, A4000 and A5000: boot and firmware</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><ul><li><a href="#what-the-a4000a5000-versions-change">What the A4000/A5000 versions change</a></li><li><a href="#what-a3000-version-2-changes">What A3000 Version 2 changes</a></li></ul><li><a href="#boot-sequence">Boot sequence</a></li><ul><li><a href="#power-on-keys">Power-on keys</a></li></ul><li><a href="#firmware-update">Firmware update</a></li><ul><li><a href="#a4000a5000">A4000/A5000</a></li><li><a href="#a3000">A3000</a></li><li><a href="#hardware-options">Hardware options</a></li></ul><li><a href="#ghidra-quick-start">Ghidra quick start</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">Yamaha A3000, A4000 and A5000 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/yamaha/">Yamaha</a> › <a href="/a5000/">Yamaha A3000, A4000 and A5000</a> › Boot and firmware · last changed 29 Dec 2026 (a76a6a5) · <a id="report" data-title="Yamaha A3000, A4000 and A5000 Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/a5000/boot-and-firmware.md">GitHub</a> · <a href="/a5000/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Yamaha A3000, A4000 and A5000: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/a5000/boot-and-firmware/ (last changed 29 Dec 2026, a76a6a5). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/a5000/" >Overview</a><a href="/a5000/midi-documented/" >Documented MIDI</a><a href="/a5000/midi-undocumented/" >Undocumented MIDI</a><a href="/a5000/hardware/" >Hardware</a><a href="/a5000/boot-and-firmware/" class="on">Boot and firmware</a><a href="/a5000/file-formats/" >File formats</a><a href="/a5000/menu-map/" >Menu map</a><a href="/a5000/sources/" >Sources</a><a href="/a5000/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="yamaha-a3000-a4000-and-a5000-boot-and-firmware">Yamaha A3000, A4000 and A5000: boot and firmware</h1>
 <h2 id="firmware-images">Firmware images</h2>
 <div class="tw"><table>
 <thead>
@@ -59,20 +59,52 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <tr>
 <td><a class="rid" id="V3" href="#V3">V3</a></td>
 <td>A4000/A5000 OS</td>
-<td>flash; issued as files, <code>0475mst1.pgm</code> for the master CPU and, on the A5000, <code>0475slv1.pgm</code> for the second</td>
-<td><span class="t t-documented">documented</span> (the update path); <span class="t t-reported">reported</span> (the names: <a href="https://github.com/finny76/A5005-FB">A-Series emulator</a>)</td>
+<td>flash; issued as files, <code>0475mst1.pgm</code> for the master CPU and, on the A5000, <code>0475slv1.pgm</code> for the second. The master file is the same, byte for byte, in the A4000 and A5000 downloads: one master OS for both models. The loader also takes and programs a third type, a boot or monitor file (<code>0475BOT1.PGM</code>); that such a file rewrites the boot block is inferred, and none is public</td>
+<td><span class="t t-documented">documented</span> (the update path); <span class="t t-code">code</span> (the names, the shared file, the third type); <span class="t t-inferred">inferred</span> (what a boot file writes)</td>
 </tr>
 <tr>
 <td><a class="rid" id="V4" href="#V4">V4</a></td>
 <td>A4000/A5000 OS 1.50</td>
-<td>the last version found; the image reports <code>V1.50A</code> for both CPUs</td>
-<td><span class="t t-reported">reported</span> (<a href="https://www.sweetwater.com/sweetcare/articles/what-current-os-for-a5000/">Sweetwater</a>, <a href="https://github.com/finny76/A5005-FB/blob/main/docs/FINDINGS.md">A-Series emulator findings</a>)</td>
+<td>the last version found; its files are dated May 2001 and their header reads <code>V1.50</code>; the emulator's image reports <code>V1.50A</code> for both CPUs</td>
+<td><span class="t t-reported">reported</span> (<a href="https://www.sweetwater.com/sweetcare/articles/what-current-os-for-a5000/">Sweetwater</a>, <a href="https://github.com/finny76/A5005-FB/blob/main/docs/FINDINGS.md">A-Series emulator findings</a>); <span class="t t-code">code</span> (the header)</td>
+</tr>
+<tr>
+<td><a class="rid" id="V6" href="#V6">V6</a></td>
+<td>A4000/A5000 OS 1.07</td>
+<td>the last version issued as MIDI files as well as for disk (<a href="/a5000/file-formats/#midi-update-file">the MIDI update files</a>)</td>
+<td><span class="t t-documented">documented</span> (Yamaha's readme); <span class="t t-code">code</span> (the files)</td>
 </tr>
 <tr>
 <td><a class="rid" id="V5" href="#V5">V5</a></td>
 <td>A4000/A5000 boot block</td>
 <td>flash below <code>0x040000</code>, with an 11-character version string that the OS prints at start-up</td>
 <td><span class="t t-reported">reported</span> (<a href="https://github.com/finny76/A5005-FB/blob/main/docs/FINDINGS.md">A-Series emulator findings</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="what-the-a4000a5000-versions-change">What the A4000/A5000 versions change</h3>
+<p>From the readme in Yamaha's 1.50 download (Japanese), restated.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Version</th>
+<th>Change</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="W6" href="#W6">W6</a></td>
+<td>1.07 to 1.50</td>
+<td>sample import bugs fixed; a freeze when the internal IDE disk was used in the first 40 seconds after power-on fixed; small fixes</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="W7" href="#W7">W7</a></td>
+<td>earlier to 1.07</td>
+<td>more hard disk and CD-R drive models; the unit's hardware version shown; Volume Copy and WAV import fixes</td>
+<td><span class="t t-documented">documented</span></td>
 </tr>
 </tbody>
 </table></div>
@@ -149,6 +181,11 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <td>Mounts a floppy in the drive. An A3000 floppy in the drive at power-on is loaded by itself</td>
 <td><span class="t t-reported">reported</span> (<a href="https://github.com/finny76/A5005-FB/blob/main/docs/FINDINGS.md">A-Series emulator findings</a>)</td>
 </tr>
+<tr>
+<td><a class="rid" id="B6" href="#B6">B6</a></td>
+<td>The boot log's first line, with the master, second-CPU and boot-block versions, is a format string at <code>0x197ADC</code> in the 1.50 master image</td>
+<td><span class="t t-code">code</span></td>
+</tr>
 </tbody>
 </table></div>
 <h3 id="power-on-keys">Power-on keys</h3>
@@ -173,13 +210,20 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <tr>
 <td><a class="rid" id="K2" href="#K2">K2</a></td>
 <td>COMMAND/EXIT + ASSIGNABLE + AUDITION (A4000/A5000)</td>
-<td>firmware update mode: the display shows FIRMWARE VERSION UP MODE and a loader in ROM takes an OS sent as MIDI files to MIDI IN-A, even when the installed OS is corrupt; the A5000's second CPU takes its own file in a second pass</td>
+<td>firmware update mode: the display shows FIRMWARE VERSION UP MODE and a loader in the boot block takes an OS sent as MIDI files to MIDI IN-A (<code>main.mid</code>, then <code>sub.mid</code> on the A5000), even when the installed OS is corrupt</td>
 <td>the OS, when one is sent</td>
-<td><span class="t t-reported">reported</span> (<a href="https://moddingfridays.bleu255.com/Unbrick_Yamaha_A4000_and_A5000_Samplers">Modding Fridays</a>)</td>
+<td><span class="t t-documented">documented</span> (Yamaha's readme for the 1.07 MIDI update); <span class="t t-reported">reported</span> (<a href="https://moddingfridays.bleu255.com/Unbrick_Yamaha_A4000_and_A5000_Samplers">Modding Fridays</a>); the loader not read (it is in the boot block, which no OS file holds)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K3" href="#K3">K3</a></td>
+<td>EDIT + REC + DISK (A4000/A5000)</td>
+<td>the master CPU's LOAD OS mode</td>
+<td>the OS, when one is loaded</td>
+<td><span class="t t-documented">documented</span> (the readme in Yamaha's 1.50 download)</td>
 </tr>
 </tbody>
 </table></div>
-<p>K2 is not in Yamaha's documents (<span class="t t-reported">reported</span>: <a href="https://moddingfridays.bleu255.com/Unbrick_Yamaha_A4000_and_A5000_Samplers">Modding Fridays</a>); no other key held at power-on is known. A test mode exists in the A4000 firmware (see <a href="/a5000/midi-undocumented/#messages">Undocumented MIDI</a>); how a unit enters it was not found.</p>
+<p>K2 and K3 are not in the owner's manual; Yamaha's update readmes give them. No other key held at power-on is known. The factory test program is entered through a flag in EEPROM, which the Test Entry message very probably sets (<a href="/a5000/midi-undocumented/#U1">Undocumented MIDI</a>).</p>
 <h2 id="firmware-update">Firmware update</h2>
 <h3 id="a4000a5000">A4000/A5000</h3>
 <div class="tw"><table>
@@ -212,9 +256,14 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <td><span class="t t-documented">documented</span></td>
 </tr>
 <tr>
+<td><a class="rid" id="U7" href="#U7">U7</a></td>
+<td>What the loader does (1.50): it reads the file's header and checks the <code>AOSF</code> tag and the CPU type (master, second CPU, or boot), decompresses the file block by block straight into flash from <code>0x040000</code>, and keeps an additive sum of the bytes and a count, which its last step writes into a record in flash (very probably for the boot block's own check at start-up; inferred). Nothing in the file is compared with them: the header holds no checksum, and no CRC or signature was found. The checks are the <code>AOSF</code> tag, the CPU type and sane load and end addresses. Routines in <a href="#ghidra-quick-start">the Ghidra quick start</a></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
 <td><a class="rid" id="U5" href="#U5">U5</a></td>
-<td>Recovery from an interrupted write: not documented by Yamaha. An owner's write-up recovers a unit with a corrupt OS through the update mode (<a href="#K2">K2</a>): the 1.07 update, the newest found as MIDI files, over MIDI IN-A, then 1.50 from floppy (<span class="t t-reported">reported</span>: <a href="https://moddingfridays.bleu255.com/Unbrick_Yamaha_A4000_and_A5000_Samplers">Modding Fridays</a>). The boot block is separate from the OS in the flash (<span class="t t-reported">reported</span>: <a href="https://github.com/finny76/A5005-FB/blob/main/docs/FINDINGS.md">A-Series emulator findings</a>), so it may survive one (<span class="t t-inferred">inferred</span>)</td>
-<td><span class="t t-reported">reported</span>; <span class="t t-inferred">inferred</span></td>
+<td>Recovery from an interrupted write: not documented by Yamaha. An owner's write-up recovers a unit with a corrupt OS through the update mode (<a href="#K2">K2</a>): the 1.07 update, the newest found as MIDI files, over MIDI IN-A, then 1.50 from floppy (<span class="t t-reported">reported</span>: <a href="https://moddingfridays.bleu255.com/Unbrick_Yamaha_A4000_and_A5000_Samplers">Modding Fridays</a>). A master or second-CPU file is written from <code>0x040000</code> up and never covers the boot block (<span class="t t-code">code</span>), so an interrupted disk update leaves the boot block and its MIDI loader as they were (<span class="t t-inferred">inferred</span>)</td>
+<td><span class="t t-reported">reported</span>; <span class="t t-code">code</span>; <span class="t t-inferred">inferred</span></td>
 </tr>
 </tbody>
 </table></div>
@@ -272,6 +321,59 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 </tr>
 </tbody>
 </table></div>
+<h2 id="ghidra-quick-start">Ghidra quick start</h2>
+<p>For your own session on your own copy of the 1.50 files (<a href="/a5000/sources/#firmware-builds-read">R1, R2</a>). There are two
+programs, one for each CPU, each with its labels file: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/a5000/ghidra-labels-main.csv">ghidra-labels-main.csv</a> (master) and
+<a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/a5000/ghidra-labels-sub.csv">ghidra-labels-sub.csv</a> (the A5000's second CPU), loaded by
+<a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py">import_labels.py</a> (<a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md">how</a>).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Step</th>
+<th>Detail</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="J1" href="#J1">J1</a></td>
+<td>Image</td>
+<td><code>0475mst1.pgm</code> (master) and <code>0475slv1.pgm</code> (second CPU) from Yamaha's 1.50 download. Each is compressed: decode it first (<a href="/a5000/file-formats/#os-update-file">the OS file</a>). The decoded master is 1,664,000 bytes and the second CPU's 489,472 bytes, hashes in <a href="/a5000/sources/#firmware-builds-read">Sources</a>; the <a href="https://github.com/finny76/A5005-FB">A-Series emulator</a> has a decoder too</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J2" href="#J2">J2</a></td>
+<td>Language</td>
+<td>Ghidra's built-in <code>SuperH:BE:32:SH-2</code>, raw binary loader</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J3" href="#J3">J3</a></td>
+<td>Memory blocks</td>
+<td>the decoded image at <code>0x040000</code>. For the master, add uninitialised blocks for the I/O the labels name: dual-port RAM <code>0x400000</code>, SCSI <code>0x800000</code>, SPF <code>0x880000</code>, SMI <code>0x980000</code>, panel <code>0xA00000</code>, LEDs <code>0xB80000</code>, IDE <code>0xC80000</code>, SWP30B <code>0xD80000</code>, floppy <code>0xE00000</code>, LCD <code>0xE80000</code>, DIP byte <code>0xF80000</code> (<a href="/a5000/hardware/#memory-map">Hardware</a>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J4" href="#J4">J4</a></td>
+<td>Entry points</td>
+<td>the SH-2 vector table at <code>0x040000</code>, 256 four-byte addresses; reset (vectors 0 and 2) <code>0x0451B4</code> on the master, <code>0x043D98</code> on the second CPU</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J5" href="#J5">J5</a></td>
+<td>Where to start</td>
+<td>master: LOAD OS <code>0x143962</code>, its header check <code>0x143810</code>, the byte sum <code>0x1437F0</code>, the DISK command dispatcher <code>0x142264</code>, the OS file types <code>0x140F14</code>; the test-entry routines <code>0x043A46</code> (read) and <code>0x043A82</code> (set), the test program's start <code>0x09733A</code>, its mode menu <code>0x0949A6</code> and loop <code>0x097CE0</code>; the system error handler <code>0x040D4C</code>. Second CPU: start from reset; it runs the second SWP30B and talks to the master through the dual-port RAM</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J6" href="#J6">J6</a></td>
+<td>Traps</td>
+<td>the boot block (<code>0x000000</code>–<code>0x03FFFF</code>) is in neither file, so calls into it go nowhere; decode before loading; both CPUs are big-endian</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="open-questions">Open questions</h2>
 <div class="tw"><table>
 <thead>
@@ -283,7 +385,7 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <tbody>
 <tr>
 <td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
-<td>The A4000/A5000 OS versions before 1.50 and what each changed</td>
+<td>The A4000/A5000 versions before 1.07, and their dates</td>
 </tr>
 <tr>
 <td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
@@ -291,15 +393,27 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 </tr>
 <tr>
 <td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
-<td>How to enter the factory test mode, and whether the Test Entry message does it</td>
+<td>Whether the Test Entry message is what sets the test-entry flag (the routine is found; the path from the message to it is not traced)</td>
 </tr>
 <tr>
 <td><a class="rid" id="Q4" href="#Q4">Q4</a></td>
 <td>The A3000's CPU and version numbering</td>
 </tr>
+<tr>
+<td><a class="rid" id="Q5" href="#Q5">Q5</a></td>
+<td>What reads the stored byte sum and count, and what it does when they disagree</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q7" href="#Q7">Q7</a></td>
+<td>What the header word at <code>0x2C</code> holds</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q6" href="#Q6">Q6</a></td>
+<td>The boot block's code, with the MIDI update loader: no public file holds it</td>
+</tr>
 </tbody>
-</table></div><div data-pagefind-ignore><h2 id="pages">Yamaha A3000, A4000 and A5000 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/a5000/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/a5000/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/a5000/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/a5000/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/a5000/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/a5000/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/a5000/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/a5000/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>29 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 29 Dec 2026 from 8f15ecf · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+</table></div><div data-pagefind-ignore><h2 id="pages">Yamaha A3000, A4000 and A5000 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/a5000/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/a5000/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/a5000/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/a5000/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/a5000/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/a5000/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/a5000/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/a5000/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>29 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 29 Dec 2026 from a76a6a5 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

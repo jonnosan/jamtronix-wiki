@@ -43,6 +43,29 @@ Sample parameters come in two generations (reported: [axklib](https://tphzz.gith
 
 The A4000 loads A3000 floppies; at power-on it loads one in the drive by itself (reported: [A-Series emulator findings](https://github.com/finny76/A5005-FB/blob/main/docs/FINDINGS.md)).
 
+### OS update file
+
+The A4000/A5000 `.pgm` files of the 1.50 update, as read here (code). Big-endian.
+
+| ID | Offset | Holds | Tag |
+|---|---|---|---|
+| O1 | `0x00` | 16 bytes of ASCII naming the product and CPU | code |
+| O2 | `0x10` | the version, `V1.50` | code |
+| O3 | `0x30` | the tag `AOSF`, then the file's CPU type at `0x34`: `01` master, `02` second CPU (the loader also takes `00`, a boot or monitor file) | code |
+| O7 | `0x2C` | a word, `0x23000000` in both files; its role is not known | code |
+| O4 | `0x78`, `0x7C` | load address (`0x040000`) and end address; the decoded size is end minus load | code |
+| O5 | `0x80` | a dictionary of 256 two-byte words | code |
+| O6 | `0x280` on | compressed blocks: a 16-bit length, then control bytes whose bits each pick a dictionary word or two literal bytes, so every token makes two bytes | code |
+
+The [A-Series emulator](https://github.com/finny76/A5005-FB) decodes the same format.
+
+### MIDI update file
+
+The 1.07 update's `main.mid` (master) and `sub.mid` (A5000 second CPU): Standard MIDI Files, format 0, sent into MIDI IN-A
+in the update mode ([K2](https://wiki.jamtronix.com/a5000/boot-and-firmware/index.md#K2)). Each holds Yamaha SysEx only: the OS as about 32,770 packets
+`F0 43 00 58 00 …` of about 69 bytes of 7-bit data, framed by the control messages `F0 43 10 58 08` to `0F`
+([U5](https://wiki.jamtronix.com/a5000/midi-undocumented/index.md#U5)) (code).
+
 ### Hard disk: SFS
 
 Yamaha's own filesystem; all numbers big-endian (reported: [axklib](https://tphzz.github.io/axklib/axklib/sfs-filesystem.html)).

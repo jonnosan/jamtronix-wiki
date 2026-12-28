@@ -1,0 +1,37 @@
+address,name,kind,note
+0x40000,vector_table,table,SH-2 vector table: 256 x 4-byte absolute addresses; vec0/2 = reset PC
+0x451b4,reset,function,SH-2 power-on reset PC (master; vectors 0 and 2)
+0x142264,disk_command_dispatch,function,DISK-mode command dispatcher; calls load_os
+0x143962,load_os,function,disk LOAD OS: parse header + dictionary-decompress to flash + byte-sum
+0x143810,os_file_header_parse,function,"reads AOSF header: magic at 0x30, CPU-id byte, load/end"
+0x1437f0,os_file_checksum,function,plain additive byte-sum over a buffer (no CRC/signature)
+0x140f14,os_file_type_detect,function,detect OS-file type (monitor/main/sub) from header char
+0x43a46,get_tst_entry_mode,function,read the test-entry-mode flag from EEPROM (24LC32)
+0x43a82,set_tst_entry_mode,function,write test-entry-mode flag 0-2 to EEPROM (Test Entry target)
+0x9490e,test_program_ui,function,draws A4000/A5000 TEST PROGRAM V1.02 banner
+0x9494e,test_program_menu,function,test-program top menu; calls test_program_ui
+0x949a6,test_mode_select,function,shows TEST MODE = MIDI / MANUAL
+0x97ce0,test_loop,function,test run loop: NOW TESTING / STOP
+0x40d4c,system_error,function,fatal error display (SYSTEM ERROR); reached from exceptions
+0x400000,io_dpram,io,dual-port RAM master<->slave (A5000; CY7C136 pair)
+0x800000,io_scsi,io,MB89352 SCSI controller (SPC)
+0x880000,io_spf,io,D65636 audio-input gate array (SPF)
+0x980000,io_smi,io,D65621 sample memory interface (SMI)
+0xa00000,io_panel,io,panel keys (3 rows) and encoder latches
+0xb80000,io_led,io,key LEDs (active low)
+0xc80000,io_ide,io,IDE / ATAPI internal drive
+0xd80000,io_swp30b,io,SWP30B tone generator and effects
+0xe00000,io_fdc,io,uPD765-type floppy controller
+0xe80000,io_lcd,io,SED1335 LCD controller
+0xf80000,io_dip,io,"jumper/DIP byte (0xF80003 bit3 console, bit2 serial)"
+0x197adc,s_boot_banner,data,"boot log format: MST:V.. SLV:V.. BOOT:.."
+0x1a8d9c,s_banner_model,data,A5000/A4000 boot banner model string
+0x1a8e94,s_test_program,data,A5000 TEST PROGRAM V1.02
+0x1a8edc,s_test_mode_midi,data,TEST MODE = MIDI
+0x1a8ef0,s_test_mode_manual,data,TEST MODE = MANUAL
+0x1977cc,s_get_tst_entry,data,getTstEntryMode() debug string
+0x1977f0,s_set_tst_entry,data,setTstEntryMode() debug string
+0x198040,s_write_to_flash,data,[WRITE TO FLASH ROM] status string
+0x1a1b98,s_fname_mst,data,0475MST1.PGM (main OS file name)
+0x1a1ba8,s_fname_slv,data,0475SLV1.PGM (sub OS file name)
+0x1a1bb8,s_fname_bot,data,0475BOT1.PGM (boot/monitor OS file name)
