@@ -22,3 +22,4 @@ None. Cyclone Studio 2.0 (the Mac app) was run and its MIDI traffic logged, and 
 | ID | Project | What it covers |
 |---|---|---|
 | Y1 | [baskooiker/rezosdrum-tools](https://github.com/baskooiker/rezosdrum-tools) (MIT) | the first decoding of the backup format: the 6-bit packing, packet layout and the pattern step bit map |
+| Y2 | [TuesdayNightMachines/Axoloti TT-606_Controller](https://github.com/TuesdayNightMachines/Axoloti/tree/master/TT-606_Controller) | a 2019 Axoloti patch that drives the TT-606's MIDI-controllable settings (flam, auto fill, shuffle, tone, cymbal and hi-hat choice) from an Akai Midimix |

@@ -35,6 +35,7 @@ is not answerable from this image yet.
 |---|---|---|
 | A1 | [Khron's Cave: MOTU 828 mk3 teardown](https://khronscave.blogspot.com/2021/07/72-motu-828-mk3-teardown.html) | the chips the 828x carries over from the mk3 (the ARM7, the C6722 DSP, the serial flash) |
 | A2 | [altstrument](https://altstrument.org/) ([its data](https://github.com/philmillman/altstrument)) | lists no custom firmware or tool for the 828x |
+| A3 | [rm2kdev/CuteMotu](https://github.com/rm2kdev/CuteMotu) (GPL-3.0) | an open-source native Apple-silicon USB audio driver, hardware mixer and analysis suite for the 828x (experimental) |
 
 We found no MOTU protocol document, firmware disassembly, update-file description, service manual or test-mode
 report for the 828x; the DSP program is byte-identical to the 828mk3 Hybrid's ([motu-828mk3](https://wiki.jamtronix.com/motu-828mk3/index.md)).

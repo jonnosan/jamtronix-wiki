@@ -28,3 +28,4 @@ None.
 | A5 | [awesome-music-gear-firmware: Akai](https://github.com/Lapin/awesome-music-gear-firmware#akai) | the list's Akai heading: MPC entries only (28 Dec 2026) |
 | A6 | [aleph-void/AV-Ghidra-SLEIGH-NEC-uPD78xx](https://github.com/aleph-void/AV-Ghidra-SLEIGH-NEC-uPD78xx) | a third-party Ghidra processor module for the µPD78C10 family; not run here |
 | A7 | [MAME upd7810_dasm.cpp](https://github.com/mamedev/mame/blob/master/src/devices/cpu/upd7810/upd7810_dasm.cpp) | MAME's µPD7810-family disassembler |
+| A8 | [Circuitbenders: Akai XE8](https://www.circuitbenders.co.uk/newsarchive/XE8.html) | circuit-bending mods for the XE8, with a patchbay and a pitch control |

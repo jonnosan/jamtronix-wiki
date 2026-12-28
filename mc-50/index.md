@@ -14,7 +14,7 @@
 | I10 | Update path | Mask ROM swap by a service centre only (inferred); the MC-50's one documented change is a new ROM from serial ZB74000 ([V3](https://wiki.jamtronix.com/mc-50/boot-and-firmware/index.md#V3), documented) |
 | I11 | Tools to start with | Ghidra Z80/Z180 for the HD64180 (documented CPU); [MAME roland_mc50](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_mc50.cpp) is a skeleton, not working (reported); [roland-super-mrc-tools](https://github.com/MaximilianWenzel/roland-super-mrc-tools) reads song files (reported) |
 | I12 | Hazards | Song memory is DRAM, lost at power-off (documented); see the [owner's manual](https://static.roland.com/assets/media/pdf/MC-50_MC-50MKII_OM.pdf). Restart erases all songs ([K5](https://wiki.jamtronix.com/mc-50/menu-map/index.md#K5)); disk Initialize erases a disk ([K3](https://wiki.jamtronix.com/mc-50/menu-map/index.md#K3)) |
-| I13 | How a custom build gets in | A system disk, booted with key 3 held at power-on (documented, [B3](https://wiki.jamtronix.com/mc-50/boot-and-firmware/index.md#B3)); Roland's MRB-500 boots this way. Roland still issues MC-series system disks (MRM-500 for the MC-50; MRC-300/500 for the older MCs) as SDISK images with its SDISK writer ([Roland's support downloads](https://www.roland.com/us/support/general_apps_tools/)), so maker-issued disks exist to study, but their layout and what the loader checks have not been read; the ROM is untouched, so a power cycle without the disk undoes it (inferred) |
+| I13 | How a custom build gets in | A system disk, booted with key 3 held at power-on (documented, [B3](https://wiki.jamtronix.com/mc-50/boot-and-firmware/index.md#B3)); Roland's MRB-500 boots this way. Roland still issues MC-series system disks (MRM-500 for the MC-50; MRC-300/500 for the older MCs) as SDISK images with its SDISK writer ([Roland's support downloads](https://www.roland.com/us/support/general_apps_tools/)), so maker-issued disks exist to study, and one third-party system disk has been announced ([QUALEA-500](https://github.com/bretikov/QUALEA-500), reported); their layout and what the loader checks have not been read; the ROM is untouched, so a power cycle without the disk undoes it (inferred) |
 
 ## Status
 
@@ -38,7 +38,9 @@
 | F5 | No SysEx of its own: SysEx is only recorded and played back. A setup reset (STOP + MIDI) and a tuning tone (UTIL 8) send fixed messages on all 16 channels | documented ([owner's manual](https://static.roland.com/assets/media/pdf/MC-50_MC-50MKII_OM.pdf)) |
 | F6 | Song files: a fixed header with 24-bit little-endian pointers, eight track streams of 6-byte events at 96 clocks a beat, a rhythm pattern table and a tempo stream, with a catalogue file `MC500DIR.TNB` | reported ([roland-super-mrc-tools](https://github.com/MaximilianWenzel/roland-super-mrc-tools/blob/main/docs/format-specification.md)) |
 
-No custom firmware for the MC-50 is listed on [altstrument](https://altstrument.org) or in the Roland section of
+One custom system disk exists: [QUALEA-500](https://github.com/bretikov/QUALEA-500), a generative loop sequencer for
+the MC-500 and MC-50, announced with its download still to come (reported, 29 Dec 2026). None is listed on
+[altstrument](https://altstrument.org) or in the Roland section of
 [Lapin/awesome-music-gear-firmware](https://github.com/Lapin/awesome-music-gear-firmware#roland) (checked 28 Dec 2026).
 
 Related: the [MPC60](https://wiki.jamtronix.com/mpc60/index.md) and [Linn 9000](https://wiki.jamtronix.com/linn-9000/index.md), other hardware sequencers of the time; the [QY70](https://wiki.jamtronix.com/qy70/index.md),

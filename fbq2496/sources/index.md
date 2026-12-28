@@ -28,6 +28,7 @@ None used: no firmware read, no unit examined.
 | P2 | [DIYAudio, "DEQ2496 firmware hacking"](https://www.diyaudio.com/community/threads/deq2496-firmware-hacking.348676/) | custom-firmware options for the DEQ2496, from the behringerctl author: uploading works, the boot loader is the recovery area, and the DSP code is the hard part |
 | P3 | [AV NIRVANA, "Bug in the FBQ2496 MIDI loader"](https://www.avnirvana.com/threads/bug-in-the-fbq2496-midi-loader.3522/) | owners and the author of [REW](https://www.roomeqwizard.com/), which sends its filters to the unit by control change: the 601-step frequency scale, and filters measured landing on other frequencies than sent |
 | P4 | [roblg/ghidra-sharc](https://github.com/roblg/ghidra-sharc) | a Ghidra processor module for the ADSP-214xx SHARC with a loader for Analog Devices boot streams; the nearest disassembler found for this chip's instruction set |
+| P5 | [REW: communicating with the DSP1124P and FBQ2496](https://www.roomeqwizard.com/help/help/html/bfdcomms.html) | REW's own help page on sending its filters to the FBQ2496 over MIDI, with the unit's MIDI set-up |
 
 The siblings' update formats, hardware and MIDI are in this repo's [DEQ2496](https://wiki.jamtronix.com/deq2496/index.md) and [REV2496](https://wiki.jamtronix.com/rev2496/index.md)
 folders.
