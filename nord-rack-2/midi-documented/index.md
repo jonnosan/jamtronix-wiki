@@ -42,4 +42,14 @@ Clavia, Nord Lead 2X user manual v1.0, edition 1.1, for the 2X's ten banks ([Nor
 
 ## Where the unit differs from the documents
 
-Nothing was tried on a unit. For the 2X, [Gearmulator's firmware analysis](https://github.com/dsp56300/gearmulator/blob/main/doc/n2x_firmware_sysex_analysis.md) reports that a multi dump never changes the global channel, program change and control switches, master tune, pedal type, local control, octave shift or arpeggiator MIDI out: the OS saves those bytes and puts them back (reported). It also reports start and continue as handled alike, and timing clock received; see [midi-undocumented.md](https://wiki.jamtronix.com/nord-rack-2/midi-undocumented/index.md).
+Nothing was tried on a unit. The rows below are for the Nord Lead 2X OS 1.00, from a read of its SysEx receiver (at `101660`), cross-checked against [Gearmulator](https://github.com/dsp56300/gearmulator/tree/main/source/claudia/n2x/n2xLib)'s n2x sources; the Nord Lead 2 and Rack 2's OS was not read.
+
+| ID | Item | In the 2X code | Tag |
+|---|---|---|---|
+| W1 | Header | `F0 33 dd 04 tt ss … F7`, as documented; the device ID `dd` is compared with a byte the OS keeps at A4 + `19ED` | code |
+| W2 | Patch dumps | type `00` the edit buffers, `01`–`04` banks 1–4 (A–D), `05`–`0A` banks 5–10 (E–J), as [X1](#X1) and [X2](#X2) | code |
+| W3 | Patch requests | in the receiver, types `0E`–`12` request the edit buffer and banks A–D, and `13`–`18` banks E–J, each answered with a dump; `0A` is a dump to bank J ([W2](#W2)), not a request. No SysEx type requests all controllers: controller and parameter changes move as ordinary control changes. This map is the code's, for OS 1.00. It does not line up with Clavia's manual, which gives `0A` for the edit buffer, `0B`–`0E` for banks 1–4 ([X4](#X4)) and `14` for the all-controllers request ([X7](#X7)); how the manual's numbers relate to the code's is open | code; the manual's numbers documented |
+| W4 | Performance dumps | type `1E` the edit buffer, `1F`–`22` the performance banks, as [X5](#X5) | code |
+| W5 | Performance requests | type `28` the edit buffer, `29`–`2C` the banks, answered, as [X6](#X6) | code |
+| W6 | System bytes | [Gearmulator's firmware analysis](https://github.com/dsp56300/gearmulator/blob/main/doc/n2x_firmware_sysex_analysis.md) reports that a multi dump never changes the global channel, program change and control switches, master tune, pedal type, local control, octave shift or arpeggiator MIDI out: the OS saves those bytes and puts them back | reported |
+| W7 | Real time | the same analysis reports start and continue as handled alike, and timing clock received; see [midi-undocumented.md](https://wiki.jamtronix.com/nord-rack-2/midi-undocumented/index.md) | reported |

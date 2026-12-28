@@ -102,7 +102,7 @@ stateDiagram-v2
 | M31 | `master.*` | C | `master.value` | | none | documented |
 | M32 | `master.value` | >> | `same` | YES: runs a READY? action (send, store to tape, load, initialise, calibrate) | none | documented |
 | M33 | `patchsel.number` | STORE+0–9 x2 | `same` | stores or copies to that number | none | documented |
-| M34 | any | `F0 10 06 05 F7` | `patchedit.quick` | 2.13 | the same SysEx | reported ([CMU](https://www.cs.cmu.edu/~eli/music/m6-sysex.html)) |
+| M34 | any | `F0 10 06 05 F7` | `patchedit.quick` | 2.13; taken once per one-shot flag (code) | the same SysEx | reported ([CMU](https://www.cs.cmu.edu/~eli/music/m6-sysex.html)); code (gate) |
 
 ## Tasks
 
@@ -125,8 +125,10 @@ stateDiagram-v2
 
 ## Remote navigation
 
-Over MIDI, only opcode 05 changes the panel's state (into PATCH EDIT QUICK); nothing reads the display. The REMOTE
-connector can press any key, but no display data comes back; a script driving it must keep track of the state itself
+Over MIDI, opcode 05 changes the panel's state (into PATCH EDIT QUICK), and the undocumented `F0 10 02 0D 01` or
+`02` steps the operating-mode state machine one way or the other, to a panel state not known ([U3](https://wiki.jamtronix.com/matrix-6r/midi-undocumented/index.md#U3)); Tune Request (F6)
+runs the autotune. By the 2.13 code, no message reads the display or presses a key (code). The REMOTE connector can
+press any key, but no display data comes back; a script driving it must keep track of the state itself
 ([Tauntek](http://www.tauntek.com/Matrix6Firmware.htm), reported).
 
 ### Traps for a script
@@ -134,6 +136,7 @@ connector can press any key, but no display data comes back; a script driving it
 | ID | Trap | Why | Can a script get in | Way out | Tag |
 |---|---|---|---|---|---|
 | R1 | `master.value` on 22 LOAD ALL | waits for a tape signal that never comes | through REMOTE, yes | MASTER, or a power cycle | inferred |
+| R2 | any state, SysEx opcode 07 | the program jumps into the middle of the voice-update routine ([U4](https://wiki.jamtronix.com/matrix-6r/midi-undocumented/index.md#U4)) | yes, by one message | not known | code (landing); inferred (effect) |
 
 ## Open questions
 
@@ -142,3 +145,5 @@ connector can press any key, but no display data comes back; a script driving it
 | Q1 | Which page each mode button returns to, the first or the last used |
 | Q2 | Whether PATCH EDIT's fourth column is COMPARE or another mode |
 | Q3 | What 2.13 changed on the panel besides the MIDI pages and SQUICK |
+| Q4 | Which state `F0 10 02 0D 01` and `02` leave the panel in |
+| Q5 | Which panel state the power-on diagnostic path ([K3](https://wiki.jamtronix.com/matrix-6r/boot-and-firmware/index.md#K3)) shows |

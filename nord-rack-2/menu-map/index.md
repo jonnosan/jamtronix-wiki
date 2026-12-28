@@ -92,7 +92,7 @@ stateDiagram-v2
 
 ## Remote navigation
 
-No. MIDI reaches every knob by CC and every memory by SysEx, and the all-controllers request reads the current settings, but nothing presses a button or reads the display.
+No. MIDI reaches every knob by CC and every memory by SysEx, and the all-controllers request reads the current settings, but nothing presses a button or reads the display. The read of the 2X's OS 1.00 confirms it: the firmware reads the buttons and knobs and drives the LEDs, but no SysEx message reads the display or injects a key or knob, and no hidden test or engineering menu was found ([S1](https://wiki.jamtronix.com/nord-rack-2/midi-undocumented/index.md#S1), [S2](https://wiki.jamtronix.com/nord-rack-2/midi-undocumented/index.md#S2); code).
 
 ## Open questions
 

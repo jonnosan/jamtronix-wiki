@@ -3,7 +3,9 @@
 Chips and addresses are from [MAME's Matrix-6 driver](https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp),
 written by m1macrophage from the Matrix-6 schematics (reported). Connectors are from the Matrix-6 owner's manual and
 [polynominal](https://www.polynominal.com/oberheim-matrix-6/Oberheim-matrix6R.html); calibration points from the
-Matrix-6 service manual (documented). The 6R has the 6's processor, display and voice boards and no keyboard.
+Matrix-6 service manual (documented). The memory map and interrupts were checked against a read of the 6R's OS 2.13
+([sources.md](https://wiki.jamtronix.com/matrix-6r/sources/index.md#firmware-builds-read)), which uses each range below (code); the rows say where its use was not
+traced. The 6R has the 6's processor, display and voice boards and no keyboard.
 
 ## I/O
 
@@ -63,9 +65,14 @@ flowchart LR
 The same engine as the Matrix-1000's, with splits and the editing panel added (reported:
 [Tauntek code notes](http://www.tauntek.com/codeinfo.txt)).
 
+The update stack is reported; the interrupt structure is from the 2.13 code: the ACIA's FIRQ only moves bytes into a
+ring, and the timer IRQ drains the ring into the MIDI parser, scans the panel and refreshes the voice DACs.
+
 ```mermaid
 flowchart LR
-  in["panel, REMOTE, MIDI"]:::dig -.-> edit["patch and split editing"]:::dig
+  acia["ACIA FIRQ: receive ring"]:::dig -.-> irq["timer IRQ: MIDI parser, panel scan, DAC refresh"]:::dig
+  irq -.-> edit["patch and split editing"]:::dig
+  in["panel, REMOTE"]:::dig -.-> irq
   edit -.-> build["update stack builder"]:::dig
   mods["3 envelopes, 2 LFOs, vibrato, 2 ramps, tracking"]:::dig -.-> stack
   build -.-> stack["per-voice update stack"]:::dig
@@ -124,29 +131,57 @@ flowchart LR
 | H4 | 6850 ACIA (U3) | MIDI, FIRQ | 1406–1407 | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp)) |
 | H5 | 6522 VIA (U9) | port A: keyboard data ready, PROTECT, footswitch, BSEL, cassette out, display clear, pedal rings; port B: keyboard clear, multiplexer, latches; CB1/CB2 display serial; IRQ | 1800–180F | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp)) |
 | H6 | 4 × 8254 (U727–U730, voice board) | DCO timers, write-only | 0000, 0400, 0800, 0C00 | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp)) |
-| H7 | 10937 and VFD (display board) | 16 characters, serial | via the VIA | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp)) |
+| H7 | 10937 and VFD (display board) | 16 characters, serial; write-only; the reset code sets the VIA's PCR to 0xA1, CB2 shifting out | via the VIA | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp)) |
 | H8 | 74LS174 latches (display board) | mode and column LEDs; bit 5 enables the footswitch | 1038, 1039 | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp)) |
 | H9 | 6 × CEM3396 | voices | — | reported ([polynominal](https://www.polynominal.com/oberheim-matrix-6/Oberheim-matrix6R.html)) |
 
 ## Memory map
 
 From the [MAME driver](https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp) (reported), decoded
-by a 74LS138 (U23) and sub-decoders.
+by a 74LS138 (U23) and sub-decoders; the last column is how the 6R's 2.13 program uses each range (code).
 
-| ID | Address range | Contents | Tag |
+| ID | Address range | Contents | In 2.13's code | Tag |
+|---|---|---|---|---|
+| A1 | 0000–0FFF | four 8254 timers, mirrored in each 1 KB; each one's control register at its base + 3 | the four timers, 0x0000–0x0C03; their control-word writes were not traced | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp)); code |
+| A2 | 1000–102F | sound control latches L1–L6 (voice board) | the CEM3396 parameter latches L1–L6; the reset code writes 0xFF to 0x1007, 0x100F and 0x1010 to set latches | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp)); code |
+| A3 | 1038, 1039 | mode LEDs, column LEDs | write-only; the VFD is fed through the VIA instead, and that routine was not traced | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp)); code |
+| A4 | 1406–1407 | ACIA | 0x1406 control and status, 0x1407 data; control 03 resets it, 95 enables the receive interrupt, B5 receive and transmit | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp)); code |
+| A5 | 1800–180F | VIA | bit 1 of 0x1801 is the memory-protect switch | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp)); code |
+| A6 | 1C00–1DFF | DAC | voice CVs | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp)); code |
+| A7 | 1F00, 1F40 | keyboard FIFOs (Matrix-6; the 6R reads FF) | read as the key matrix | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp)); code |
+| A8 | 1F80–1F82 | panel switches, three bytes | three switch rows, 0x1F80–0x1F82 | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp)); code |
+| A9 | 2000–3FFF | RAM0, always writable | work RAM, stack, MIDI rings, master data, mode state ([RAM0](#ram0)) | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp)); code |
+| A10 | 4000–5FFF | RAM1, read-only while Memory Protect is on | patches, first part: 80 bytes each | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp)); code |
+| A11 | 6000–7FFF | RAM2 (read-only while protected), or ROM0 when BSEL is set | patches, second part: 6 bytes each; splits, 14 bytes each in two areas ([L3](https://wiki.jamtronix.com/matrix-6r/file-formats/index.md#L3)) | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp)); code |
+| A12 | 8000–FFFF | program EPROM | the 32 KB program; reset enters at 0x8000 | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp)); code |
+
+### RAM0
+
+| ID | Address | Contents | Tag |
 |---|---|---|---|
-| A1 | 0000–0FFF | four 8254 timers, mirrored in each 1 KB | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp)) |
-| A2 | 1000–102F | sound control latches L1–L6 (voice board) | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp)) |
-| A3 | 1038, 1039 | mode LEDs, column LEDs | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp)) |
-| A4 | 1406–1407 | ACIA | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp)) |
-| A5 | 1800–180F | VIA | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp)) |
-| A6 | 1C00–1DFF | DAC | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp)) |
-| A7 | 1F00, 1F40 | keyboard FIFOs (Matrix-6; the 6R reads FF) | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp)) |
-| A8 | 1F80–1F82 | panel switches, three bytes | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp)) |
-| A9 | 2000–3FFF | RAM0, always writable | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp)) |
-| A10 | 4000–5FFF | RAM1, read-only while Memory Protect is on | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp)) |
-| A11 | 6000–7FFF | RAM2 (read-only while protected), or ROM0 when BSEL is set | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp)) |
-| A12 | 8000–FFFF | program EPROM | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp)) |
+| R1 | 0x3FFF | top of the stack | code |
+| R2 | 0x347F | master data, written by SysEx opcode 03 | code |
+| R3 | 0x348E | receive-SysEx flag: 0 ignores all SysEx | code |
+| R4 | 0x3490–0x3493 | the four assignable MIDI controllers | code |
+| R5 | 0x35CE–0x37CD | MIDI receive ring, 512 bytes | code |
+| R6 | 0x37CE–0x39CD | MIDI transmit ring, 512 bytes | code |
+| R7 | 0x39CE, 0x39D0, 0x39D2, 0x39D4 | the rings' four pointers | code |
+| R8 | 0x39F1, 0x39F2 | operating-mode bytes that gate SysEx opcode 06 | code |
+| R9 | 0x3A29 | the IRQ vector, a pointer in RAM | code |
+| R10 | 0x3AD1 | pointer to the current mode's input handler | code |
+| R11 | 0x3B24 | one-shot flag of SysEx opcode 05 | code |
+| R12 | 0x3B26 | power-on diagnostic flag ([K3](https://wiki.jamtronix.com/matrix-6r/boot-and-firmware/index.md#K3)) | code |
+| R13 | 0x3A1E | state flag that gates `F0 10 02 0D` ([U3](https://wiki.jamtronix.com/matrix-6r/midi-undocumented/index.md#U3)) | code |
+
+The patch and split layout in RAM1 and RAM2 is in [file-formats.md](https://wiki.jamtronix.com/matrix-6r/file-formats/index.md#memory-layout).
+
+## Interrupts
+
+| ID | Vector | Handler | Does | Tag |
+|---|---|---|---|---|
+| V1 | RESET | 0x8000 | initialisation | code |
+| V2 | FIRQ | 0x8356 | the ACIA only: moves bytes between the UART and the rings | code |
+| V3 | IRQ | 0x8474; the IRQ path jumps through a pointer in RAM at 0x3A29, so a program can re-point it | the VIA timer tick: voice DACs, panel scan, and the MIDI parser (0xC501) fed from the receive ring | code |
 
 ## Sources
 

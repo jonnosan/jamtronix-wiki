@@ -13,11 +13,18 @@ Facts are paraphrased from these documents, not quoted.
 
 ## Firmware builds read
 
-None.
+| ID | Build | Size | SHA-256 | Origin |
+|---|---|---|---|---|
+| B1 | Matrix-6R OS 2.13, the 27256 EPROM at U5 (6809, loaded at 0x8000) | 32,768 bytes | `9e37cbd383f6f7e2dc903fc39ecb1e5eba1fffd14158463e736dbdef3f36a474` | a copy of the EPROM from a public archive of Oberheim operating systems; byte for byte the same as the 6R 2.13 set [MAME](https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp) carries (SHA-1 `8cf86af681c6b01a337e8202b57beb1626ba5372`) |
+
+Oberheim's 2.11 for the 6R, the keyboard's 2.13a and [Tauntek](http://www.tauntek.com/Matrix6Firmware.htm)'s 2.14
+and 2.15 were not read.
 
 ## Tools
 
-None.
+| ID | Tool | Used for |
+|---|---|---|
+| T1 | [Ghidra](https://github.com/NationalSecurityAgency/ghidra) 12.2, with its built-in 6809 processor | disassembly of B1 |
 
 ## Prior art
 
@@ -35,6 +42,7 @@ None.
 | A10 | [fredconte-code/matrix-6000](https://github.com/fredconte-code/matrix-6000) | firmware for the M-VAVE FM-1 after the Matrix-6 and 1000, not for this unit |
 | A11 | [polynominal: Matrix 6R](https://www.polynominal.com/oberheim-matrix-6/Oberheim-matrix6R.html) and [Matrix 6](https://www.polynominal.com/oberheim-matrix-6/) | overview, panel and rear connectors |
 | A12 | [Vintage Synth Explorer: Matrix-6R](https://www.vintagesynth.com/oberheim/matrix-6r), [Music Technology: Matrix-6R](https://www.muzines.co.uk/articles/oberheim-matrix-6r-expander/1920), [Wikipedia: Oberheim Matrix synthesizers](https://en.wikipedia.org/wiki/Oberheim_Matrix_synthesizers) | overview and review |
+| A13 | [gligli's blog](https://gliglisynth.blogspot.com/) | GliGli's Matrix-1000 firmware work, the 6R's sibling |
 
 Neither [altstrument](https://altstrument.org/) nor the [awesome list](https://github.com/Lapin/awesome-music-gear-firmware)
 has a Matrix-6 or 6R entry (searched 28 Dec 2026).

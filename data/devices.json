@@ -10940,21 +10940,21 @@
   "name": "Matrix-6R",
   "maker": "Oberheim",
   "cpu": "6809, 2 MHz (reported)",
-  "firmware": "none read: documents only; 1.05, 2.11, 2.13 from documents and MAME, Tauntek 2.14/2.15",
-  "documented": "partial: MIDI and cassette pages, the 2.13 addendum, SysEx opcodes 01–06 from the Matrix-1000 manual and a summary of the 1987 spec",
-  "undocumented": "not yet studied; the front REMOTE connector is read by the stock program and can press any key (reported by Tauntek)",
-  "memory_map": "from MAME: VIA, ACIA, four 8254s, VFD, banked RAM gated by the protect switch",
-  "boot": "EPROM swaps; STORE at power-on resets; calibration key chords from the service manual",
+  "firmware": "OS 2.13 read (the 6R's last official); 2.11, 2.13a and Tauntek 2.14/2.15 known from documents and MAME",
+  "documented": "partial: MIDI and cassette pages, the 2.13 addendum, SysEx opcodes 01–06 from the Matrix-1000 manual and a summary of the 1987 spec; 2.13's handling of each from the code",
+  "undocumented": "from the code: a second SysEx path F0 10 02 0D, opcode 07 jumps mid-routine (don't send), Tune Request runs autotune, master data ignores the protect switch; no remote panel over MIDI; the front REMOTE connector can press any key (reported by Tauntek)",
+  "memory_map": "from MAME: VIA, ACIA, four 8254s, VFD, banked RAM gated by the protect switch, each range used in 2.13's code; RAM variables, interrupts, split patch store (code)",
+  "boot": "EPROM swaps, no loader, custom builds feasible; STORE at power-on resets; a power-on diagnostic path (code); calibration key chords from the service manual",
   "study": [
-   "documents",
+   "firmware",
    null,
    null
   ],
   "kind": "synth",
   "form": "rack",
   "year": 1986,
-  "storage": "One 32 KB 27256 EPROM at U5, socketed, seen at 8000–FFFF (reported: MAME); Oberheim's images differ by model (6: 2.13a; 6R: 2.11, 2.13, per MAME), Tauntek's 2.14/2.15 is one image for both (Tauntek, reported)",
-  "update": "EPROM swap; Oberheim sold updates through service centres (documented); no loader is known (U1)",
+  "storage": "One 32 KB 27256 EPROM at U5, socketed, seen at 8000–FFFF (reported: MAME); the 2.13 image is a flat 6809 program, no packing, reset at 0x8000 (V3, code). Oberheim's images differ by model (6: 2.13a; 6R: 2.11, 2.13, per MAME), Tauntek's 2.14/2.15 is one image for both (Tauntek, reported)",
+  "update": "EPROM swap; Oberheim sold updates through service centres (documented); 2.13 has no loader, and no message can write the program (U1, U4, code)",
   "emulator": [
    "MAME matrix6r"
   ],
@@ -10998,11 +10998,10 @@
   "capabilities": [
    "service-mode",
    "rom-only",
-   "alternative-firmware",
-   "not-yet-studied"
+   "alternative-firmware"
   ],
-  "last_changed": "2026-12-28",
-  "commit": "84a19b1",
+  "last_changed": "2026-12-29",
+  "commit": "bb3a870",
   "url": "https://wiki.jamtronix.com/matrix-6r/",
   "pages": [
    {
@@ -11544,22 +11543,22 @@
   "slug": "nord-rack-2",
   "name": "Nord Rack 2 (Nord Lead 2 family)",
   "maker": "Clavia",
-  "cpu": "2X: MC68331 with two DSP56362 (reported); Nord Lead 2: DSP56002 (reported)",
-  "firmware": "none read: documents only; Nord Lead 2 OS 1.06 the last; the 2X's image read by Gearmulator",
+  "cpu": "2X: MC68331 with two DSP56362 (code); Nord Lead 2: DSP56002 (reported)",
+  "firmware": "Nord Lead 2X / Rack 2X OS 1.00 read (68331 code and both DSP programs); the Nord Lead 2 and Rack 2's OS 1.06 not obtained",
   "documented": "Clavia's manuals: CCs for every control, patch, percussion-kit and performance dumps and requests, the all-controllers request",
-  "undocumented": "for the 2X, from Gearmulator's analysis: per-part dumps, a second multi dump, a controller-replay request, and system bytes a dump can't change",
-  "memory_map": "the 2X's chips, clocks and chip-select map from The Usual Suspects and MAME; the 2X OS runs in Gearmulator's Nodal Red 2x",
-  "boot": "the OS changed by fitting a chip; the 2X boot loader copies 96 KB of code into RAM",
+  "undocumented": "from the 2X code, cross-checked with Gearmulator's analysis: per-slot operations, a gated multi type, a type that sends a byte stream back; system bytes a dump can't change; no test mode or remote panel",
+  "memory_map": "the 2X's chip selects, panel, DSP host ports and on-chip modules from the code; both DSP programs' layout and host commands",
+  "boot": "the OS changed by fitting a chip; the 2X copies 96 KB of OS into RAM and has a MIDI bootstrap loader in ROM that loads into RAM (trigger, framing and persistence not read)",
   "study": [
-   "documents",
+   "firmware",
    null,
    null
   ],
   "kind": "synth",
   "form": "rack",
   "year": 1997,
-  "storage": "Nord Lead 2: an OS chip Clavia sold as a swap-in \"EEPROM\" (documented); 2X: a 512 KB ROM (reported); see V1",
-  "update": "Chip replacement only (documented); no MIDI or card update is documented for any model (U1)",
+  "storage": "Nord Lead 2: an OS chip Clavia sold as a swap-in \"EEPROM\" (documented); 2X: a 512 KB ROM, plain code with no encryption or packing, whose boot code copies 96 KB of OS into RAM and runs it there (code: B3); see V1, V2",
+  "update": "Rack 2: chip swap only; 2X: a MIDI bootstrap loader in ROM, and no update issued; in detail: Nord Lead 2 and Rack 2, chip replacement only (documented: U1). 2X: Clavia issued no update (documented), but the ROM holds a serial (MIDI) bootstrap loader that streams a new application into RAM and runs it, with no chip changed; it is entered from reset code with a magic value in a register, and the running OS can jump to it (code: U4, U5). What starts it over MIDI, its framing and its checksum were not read, and whether a loaded image persists was not examined, so the loader is not known to make a unit recoverable or to be an update path (Q5)",
   "emulator": [],
   "custom_fw": [],
   "aliases": [
@@ -11576,7 +11575,7 @@
   "processors": {
    "cpu": {
     "family": "Motorola 68k / ColdFire",
-    "part": "MC68331, CPU32 core (Nord Lead 2X); the Nord Lead 2's not confirmed",
+    "part": "MC68331, CPU32 core (Nord Lead 2X, code); the Nord Lead 2's not confirmed",
     "rows": [
      "P1",
      "H1"
@@ -11587,11 +11586,13 @@
    },
    "dsp": {
     "family": "Motorola DSP56k",
-    "part": "2 × DSP56362 (2X); DSP56002 on the Nord Lead 2, four reported",
+    "part": "2 × DSP56362 (2X: voice and output/mixer programs, code); DSP56002 on the Nord Lead 2, four reported",
     "rows": [
      "P2",
      "H2",
-     "H3"
+     "H3",
+     "D2",
+     "D3"
     ],
     "chips": [
      "dsp56362",
@@ -11600,11 +11601,11 @@
    }
   },
   "capabilities": [
-   "rom-only",
-   "not-yet-studied"
+   "reset-loader",
+   "rom-only"
   ],
-  "last_changed": "2026-12-28",
-  "commit": "84a19b1",
+  "last_changed": "2026-12-29",
+  "commit": "0a877fe",
   "url": "https://wiki.jamtronix.com/nord-rack-2/",
   "pages": [
    {

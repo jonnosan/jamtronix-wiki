@@ -13,11 +13,18 @@ Facts are paraphrased from these documents, not quoted.
 
 ## Firmware builds read
 
-None.
+| ID | Build | Image | Size | SHA-256 | Origin |
+|---|---|---|---|---|---|
+| B1 | Nord Lead 2X and Nord Rack 2X OS 1.00 (the version string in the image) | the whole 512 KB ROM as a raw image (no packing or encryption); the OS, the boot and bootstrap loader code, and both DSP programs | 524,288 bytes | `5256d2ebe23c39ef01590a78e2f9718ae3d356394f9a82f476ffecc302282f63` | an owner's dump of the ROM, shared in a public archive |
+
+The Nord Lead 2 and Rack 2's OS (1.06 the last) was not obtained, and was not read.
 
 ## Tools
 
-None.
+| ID | Tool | Used for |
+|---|---|---|
+| T1 | [Ghidra](https://github.com/NationalSecurityAgency/ghidra) | the 68331 code, with the OS relocated to RAM as the boot code places it |
+| T2 | a DSP56300 disassembler | the two DSP programs, extracted from the ROM |
 
 ## Prior art
 

@@ -20,7 +20,8 @@ nibbles (documented: Matrix-1000 manual; reported: [CMU patch format](https://ww
 
 ### Split
 
-36 data bytes in opcode 02 (documented: Matrix-1000 manual); the fields are not decoded here.
+36 data bytes in opcode 02 (documented: Matrix-1000 manual), 18 bytes unpacked; 2.13 stores 14 bytes a split
+([L3](#L3), code). The fields are not decoded here.
 
 ### Cassette
 
@@ -36,4 +37,15 @@ The tape signal is not described in the documents.
 
 ### Memory layout
 
-Not decoded.
+From the 6R's OS 2.13 (code). A patch is stored in two pieces, one in each protected RAM chip:
+
+| ID | What | Where | Tag |
+|---|---|---|---|
+| L1 | Patch n, first part | 80 bytes at 0x4000 + n × 0x50 (RAM1) | code |
+| L2 | Patch n, second part | 6 bytes at 0x6000 + n × 6 (RAM2) | code |
+| L3 | Split n | 14 bytes in two pieces in RAM2: 6 at 0x7CAD + n × 6 and 8 at 0x7E0B + n × 8 | code |
+| L4 | Master data | from 0x347F in RAM0, which the protect switch does not cover; 13 or 118 bytes by SysEx | code |
+
+A patch is 134 bytes on the wire and 86 stored (80 + 6). The routines that pack and unpack it are at 0xBEBA, 0xFC0B
+and 0xFC61 (code); the field-by-field layout of the stored patch, and the split fields, are not decoded. A custom
+program has to keep this split layout to read the patches already in a unit.
