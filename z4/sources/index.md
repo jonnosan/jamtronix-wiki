@@ -31,3 +31,5 @@ None: no tool was run for this page.
 | A6 | [Sonicstate: Z follows S for Akai's new samplers](https://www.sonicstate.com/news/2001/10/04/z-follows-s-for-akais-new-samplers/) | the October 2001 announcement |
 | A7 | [MAME's Akai notes](https://github.com/mamedev/mame/blob/master/src/mame/akai/mpc3000.cpp) | the MPC4000's chips, for comparison |
 | A8 | [git-moss/ConvertWithMoss](https://github.com/git-moss/ConvertWithMoss) | reads and writes `.akp`/`.akm`; [AKP notes](https://github.com/git-moss/ConvertWithMoss/blob/main/documentation/design/AKAI_AKP_FORMAT.md) |
+| A9 | [altstrument: Z4 / Z8](https://altstrument.org/devices/akai-z4-z8/) | the custom-firmware directory's page: no custom firmware, [watzo/aksy](https://github.com/watzo/aksy) only |
+| A10 | [Aksui on SourceForge](https://sourceforge.net/projects/aksui/) | the graphical front end of [watzo/aksy](https://github.com/watzo/aksy) for the Z4, Z8 and MPC4000, as its own project |

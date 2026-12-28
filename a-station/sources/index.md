@@ -40,4 +40,9 @@ None of these files are in this repo.
 | ID | Project | What it covers |
 |---|---|---|
 | Y1 | [Sound Quest MIDI Quest 13](https://www.squest.com/Products/MidiQuest13/Instruments/NovationA-Station/index.html) | an A-Station driver for the documented SysEx (it assumes OS 2.1.02) |
-| Y2 | none found | no public firmware analysis of the A-Station or K-Station |
+| Y2 | none found | no public firmware analysis of the A-Station; for the K-Station, [temaniak/Silver-K](https://github.com/temaniak/Silver-K) runs the firmware without describing it |
+| Y3 | [Edisyn's A-Station editor](https://github.com/eclab/edisyn/tree/master/edisyn/synth/novationastation) (Guy Rooms) | a patch editor and librarian over the documented SysEx and CCs, both ways; written and tested on OS 2.1.02, as reported in its notes |
+| Y4 | [Mariusz-Makowski/naseeditor](https://github.com/Mariusz-Makowski/naseeditor) | a VST3 editor: every patch parameter both ways, `.syx` bank import, dumps from the unit, a patch library |
+| Y5 | [kachine/A2Vstation](https://github.com/kachine/A2Vstation) | converts A-Station programs (`.syx`) into V-Station programs |
+| Y6 | [temaniak/Silver-K](https://github.com/temaniak/Silver-K) | an emulation of the K-Station and KS on [Gearmulator](https://github.com/dsp56300/gearmulator)'s DSP56300 core, running the owner's firmware (reported); the keyboard sibling, not the A-Station |
+| Y7 | [altstrument: A-Station](https://altstrument.org/devices/novation-a-station/) | the custom-firmware directory's page: lists OS 3.0.05 (ours) |

@@ -25,4 +25,10 @@ published as a separate file was not checked, and no image has been read.
 
 | ID | Project | What it covers |
 |---|---|---|
-| A1 | none found | A search on 9 Dec 2026, for display and LED-ring feedback and for custom firmware, found only the maker's own repository (D3). No search for undocumented MIDI has been made |
+| A1 | none found | no released custom firmware other than the maker's demo ([MusicTribeOpenSource/0715-AAW](https://github.com/MusicTribeOpenSource/0715-AAW)); Rotary Club is reported as not yet released ([plentyofnames/eyeofprovidence](https://github.com/plentyofnames/eyeofprovidence)). No search for undocumented MIDI has been made |
+| A2 | [TheLazyGeekGuy/bcr32-studio](https://github.com/TheLazyGeekGuy/bcr32-studio) | a browser editor: live front panel, assignments, MIDI Learn, presets, BCL import and export, Zaquencer step editing; reports controller firmware 1.0.2 and 1.0.3 and 82 controls of eight fields each |
+| A3 | [UniversalSyntropy/bcr32](https://github.com/UniversalSyntropy/bcr32) | unofficial documentation: the manual restructured as a reference, set-up guides and device data |
+| A4 | [plentyofnames/eyeofprovidence](https://github.com/plentyofnames/eyeofprovidence) | a browser editor for Rotary Club, a custom BCR32 firmware that its author reports as not yet released (0.23 or later needed): four pages of 32 knobs and 16 keys, read and written in 256-byte blocks |
+| A5 | [tijnisfijn/behringer-desktop-emulators](https://github.com/tijnisfijn/behringer-desktop-emulators) | runs the maker's demo firmware ([MusicTribeOpenSource/0715-AAW](https://github.com/MusicTribeOpenSource/0715-AAW)) on macOS with an emulated panel: OLED, LED rings, knobs, CV and gate, MIDI as virtual ports |
+| A6 | [altstrument: BCR32](https://altstrument.org/devices/behringer-bcr32/) | the custom-firmware directory's page: the maker's demo firmware and [BCR32 Studio](https://github.com/TheLazyGeekGuy/bcr32-studio) |
+| A7 | [GOONS: Behringer BCR32 custom firmware](https://djgoons.com/firmware/behringer-bcr32) | a firmware directory's page; it lists the maker's demo firmware |

@@ -17,6 +17,9 @@ None fully decoded. What was located in the strings:
 | U1 | SysEx property set | "INFO: Got SysEx Property Set (key: %u, idx: %u len: %u)", "DoSetProperty", "DoDecode" — a key/index/value write | code |
 | U2 | SysEx property errors | "unexpected host sysex request: %02x", "Malformed length field in sysex property set" — a request byte and a length-checked frame | code |
 | U3 | Patch apply | "INFO: Applying Patch" — a property write that reconfigures routing/mix | code |
+| U4 | Framing | `F0 00 00 3B 00 01 <req> … F7`; `<req>` is direction × 64 + id: `00` SetProperty, `01` probe (answered `41`), `02` enable reporting; values 7-bit packed | reported ([esazhin/motu-828-mixer](https://github.com/esazhin/motu-828-mixer/blob/main/PROTOCOL-SPEC.md)), firmware 1.1.8 |
+| U5 | After enable | the unit sends every property (about 5,970 messages, about 80 KB) in one burst, then each change as it happens | reported ([esazhin/motu-828-mixer](https://github.com/esazhin/motu-828-mixer/blob/main/PROTOCOL-SPEC.md)) |
+| U6 | Port | the second USB MIDI port ("828 COM") carries it; the first ("828 MIDI", the DIN jack) ignores control messages | reported ([esazhin/motu-828-mixer](https://github.com/esazhin/motu-828-mixer/blob/main/PROTOCOL-SPEC.md)) |
 
 The command byte values, the key/index numbering and the reply format were not extracted.
 

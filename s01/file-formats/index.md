@@ -13,5 +13,6 @@
 
 Not decoded. The disk tools that read the S1000 and S3000 filesystems, such as [akaiutil](https://sourceforge.net/projects/akaiutil/), do not list
 the S01. Whether S01 disks use the S1000 layout ([S1000 family](https://wiki.jamtronix.com/s1000/file-formats/index.md#formats)) is not known; that the S01
-reads S1000 disks makes it likely (inferred). The 1.44 MB figure for an HD disk in a review against the 1.6 MB of the
-S1000 format suggests a different low-level format, or a figure taken from the PC format (inferred).
+reads S1000 disks makes it likely (inferred). An owner gives the OS 1.0 floppy as two sides of 80 tracks, ten 1,024-byte
+sectors a track, 500 kbit/s MFM: 1,638,400 bytes (reported: [HxC forum](https://hxc2001.com/floppy/forum/viewtopic.php?p=12827)), the S1000's HD geometry; the 1.44 MB
+figure in a review is then the PC format's (inferred).

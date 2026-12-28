@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C6 | 28 Dec 2026 | [sources.md](https://wiki.jamtronix.com/orbit-9090/sources/index.md), [README.md](https://wiki.jamtronix.com/orbit-9090/index.md) | More related projects credited; MAME driver named |
 | C5 | 28 Dec 2026 | [README.md](https://wiki.jamtronix.com/orbit-9090/index.md) | Firmware-starter rows I9 to I13 |
 | C4 | 27 Dec 2026 | [file-formats.md](https://wiki.jamtronix.com/orbit-9090/file-formats/index.md) | Preset and beat records; LFO order; registers |
 | C3 | 26 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/orbit-9090/hardware/index.md#block-diagrams) | Added block diagrams |

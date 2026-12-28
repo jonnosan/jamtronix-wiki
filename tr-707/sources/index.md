@@ -53,6 +53,9 @@ or extracted sample is included in this repository.
 | P8 | [MatrixSynth, 31 Jul 2010](https://www.matrixsynth.com/2010/07/roland-tr-707-rhythm-composer-drum.html) | a unit offered with a Version 2 EPROM upgrade: OS revisions were sold as EPROMs |
 | P9 | [synthhacker: S-triggers from the TR-707](https://synthhacker.blogspot.com/2015/04/s-triggers-from-tr-707-drum-machine.html) | the internal voice triggers and the trigger-out circuit |
 | P10 | [midibox forum: Yamaha data cartridges](https://forum.midibox.org/t/yamaha-data-cartridges/6060) | a pointer to an M-64C schematic in the Yahoo tr-707 group's files |
+| P11 | [antoniograzioli/VintageEmulatorStudio](https://github.com/antoniograzioli/VintageEmulatorStudio) | Vintage Emulator Studio, a plug-in built on a patched MAME 0.289 with the TR-707 and TR-727 in its machine list; [download page](https://www.autodafe.net/vintage-emulator-studio.html) |
+| P12 | [Roland: TR-707 Software Rhythm Composer](https://www.roland.com/global/products/rc_tr-707/) | Roland's own plug-in: the original PCM wave data with the output stage modelled, the original sounds and patterns |
+| P13 | [Lemus ro-drums-707](https://github.com/lemus-dev/lemus/tree/main/machines/tr707) ([firmware notes](https://github.com/lemus-dev/lemus/blob/main/machines/tr707/docs/firmware.md)) | an emulator plug-in (AGPL-3.0) that runs the original program on an emulated HD6303X with the RAM, keys, LEDs, LCD, MIDI, cartridge slot and MB63H114; its notes give the vectors and memory map (reported) |
 
-No public disassembly of the TR-707 OS itself was found; [ostrich-7765](https://github.com/Helge666/ostrich-not-emu/tree/main/instruments/ostrich-7765)
-read the TR-727's.
+No public disassembly of the TR-707 OS itself was found; [Lemus's firmware notes](https://github.com/lemus-dev/lemus/blob/main/machines/tr707/docs/firmware.md) give its vectors and
+memory map, and [ostrich-7765](https://github.com/Helge666/ostrich-not-emu/tree/main/instruments/ostrich-7765) read the TR-727's.

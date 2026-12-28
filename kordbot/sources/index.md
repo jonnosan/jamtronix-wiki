@@ -34,6 +34,7 @@ One unit was examined, on 25 Dec 2026: its flash held B1 byte for byte.
 | A2 | [elektronauts: KordBot thread](https://www.elektronauts.com/t/kordbot/17755?page=13) | owner reports: an STM32F4, the old install script |
 | A3 | [Sound On Sound's review](https://www.soundonsound.com/reviews/isla-instruments-kordbot) | the hardware and ports |
 | A4 | [Synthtopia: ISLA Electronics update](https://www.synthtopia.com/content/2026/05/30/isla-electronics-update-on-caladan-s2400-kordbot/) and [new firmware preview](https://www.synthtopia.com/content/2026/06/06/isla-electronics-previews-new-kordbot-firmware/) | the company's return and KordBot+ |
+| A5 | [altstrument.org: KordBot](https://altstrument.org/devices/isla-kordbot/) | the custom-firmware directory's entry, which lists [disk0rd](https://altstrument.org/firmware/isla-kordbot/disk0rd) |
 
-Apart from our own [disk0rd](https://github.com/jonnosan/jtx-disk0rd) we found no alternative firmware, SysEx specification, schematic, teardown or reverse-engineering project. The device
-is not listed on [altstrument.org](https://altstrument.org/).
+Apart from our own [disk0rd](https://github.com/jonnosan/jtx-disk0rd) we found no alternative firmware, SysEx specification, schematic, teardown or reverse-engineering project. [altstrument.org](https://altstrument.org/devices/isla-kordbot/)
+lists disk0rd alone.

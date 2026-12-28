@@ -47,4 +47,7 @@ None of these files are in this repo. Check your own copy against the SHA-256.
 | ID | Project | What it covers |
 |---|---|---|
 | Y1 | [Sound Quest MIDI Quest 13](https://www.squest.com/Products/MidiQuest13/Instruments/AlesisSR-18/index.html) | lists the SR18 (the documented dump) |
-| Y2 | none found | no public firmware analysis, and no custom firmware, for the SR18, the XR20 or the LD32 board. The V2.07 monitor ([firmware-v2.07.md](https://wiki.jamtronix.com/sr18/firmware-v2.07/index.md)) is the first |
+| Y2 | none found | no other custom firmware for the SR18, the XR20 or the LD32 board than the V2.07 monitor ([firmware-v2.07.md](https://wiki.jamtronix.com/sr18/firmware-v2.07/index.md)) |
+| Y3 | [Weichwolf/sr18-emu](https://github.com/Weichwolf/sr18-emu) | an emulator in development that runs the V1.02 application on a Blackfin core, with a reconstructed sound ROM; MIDI in, WAV out |
+| Y4 | [altstrument: SR-18](https://altstrument.org/devices/alesis-sr-18/) | the custom-firmware directory's page: lists V2.07 and jtx-remote (ours) |
+| Y5 | [awesome-music-gear-firmware: Alesis](https://github.com/Lapin/awesome-music-gear-firmware#alesis) | the list's Alesis section: SR-18 V2.07 (ours) |

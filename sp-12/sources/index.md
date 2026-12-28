@@ -30,3 +30,4 @@ None.
 | A6 | [Wikipedia: E-mu SP-12](https://en.wikipedia.org/wiki/E-mu_SP-12) | history, memory, price |
 | A7 | [SP-1200 owners' forum: SP-12 OS upgrade](https://www.tapatalk.com/groups/sp1200/sp-12-os-upgrade-t1187.html) and [sample dump](https://www.tapatalk.com/groups/sp1200/sample-dump-for-both-sp-12-sp-1200-t289.html) | owners on versions 2.4 and 2.6 and on MIDI sample dumps |
 | A8 | [Sound On Sound, Sep 2002: 30 years of E-mu](https://www.soundonsound.com/music-business/30-years-emu) | company history and dates |
+| A9 | [Lemus em-drums-12](https://github.com/lemus-dev/lemus/tree/main/machines/sp12) | an emulator plug-in (AGPL-3.0) of the SP-12 Turbo that runs its operating system 2.6 on a Z-80 (MAME's core), with the board modelled from the service manual's 21 schematic sheets (reported) |

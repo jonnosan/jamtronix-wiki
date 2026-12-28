@@ -37,8 +37,9 @@ A4000/A5000, as the [A-Series emulator](https://github.com/finny76/A5005-FB/blob
 | ID | Keys | What happens | Erases | Tag |
 |---|---|---|---|---|
 | K1 | F1 + ASSIGNABLE (A4000/A5000) | factory reset: all memory and settings back to factory values; release when the confirmation shows | yes | documented |
+| K2 | COMMAND/EXIT + ASSIGNABLE + AUDITION (A4000/A5000) | firmware update mode: the display shows FIRMWARE VERSION UP MODE and a loader in ROM takes an OS sent as MIDI files to MIDI IN-A, even when the installed OS is corrupt; the A5000's second CPU takes its own file in a second pass | the OS, when one is sent | reported ([Modding Fridays](https://moddingfridays.bleu255.com/Unbrick_Yamaha_A4000_and_A5000_Samplers)) |
 
-No other key held at power-on is documented. A test mode exists in the A4000 firmware (see [midi-undocumented.md](https://wiki.jamtronix.com/a5000/midi-undocumented/index.md#messages)); how a unit enters it was not found.
+K2 is not in Yamaha's documents (reported: [Modding Fridays](https://moddingfridays.bleu255.com/Unbrick_Yamaha_A4000_and_A5000_Samplers)); no other key held at power-on is known. A test mode exists in the A4000 firmware (see [midi-undocumented.md](https://wiki.jamtronix.com/a5000/midi-undocumented/index.md#messages)); how a unit enters it was not found.
 
 ## Firmware update
 
@@ -50,7 +51,7 @@ No other key held at power-on is documented. A test mode exists in the A4000 fir
 | U2 | DISK, then COMMAND/EXIT, then LOAD OS; choose the OS file type and the disk, then run it. Everything in memory is erased | documented |
 | U3 | When the file has loaded, the unit asks whether to upgrade; NO leaves the OS as it was and asks for a restart | documented |
 | U4 | YES writes the flash; wait until the F1–F6 lamps are all lit red, then switch off and on | documented |
-| U5 | Recovery from an interrupted write: not documented. The boot block is separate from the OS in the flash (reported: [A-Series emulator findings](https://github.com/finny76/A5005-FB/blob/main/docs/FINDINGS.md)), so it may survive one (inferred) | inferred |
+| U5 | Recovery from an interrupted write: not documented by Yamaha. An owner's write-up recovers a unit with a corrupt OS through the update mode ([K2](#K2)): the 1.07 update, the newest found as MIDI files, over MIDI IN-A, then 1.50 from floppy (reported: [Modding Fridays](https://moddingfridays.bleu255.com/Unbrick_Yamaha_A4000_and_A5000_Samplers)). The boot block is separate from the OS in the flash (reported: [A-Series emulator findings](https://github.com/finny76/A5005-FB/blob/main/docs/FINDINGS.md)), so it may survive one (inferred) | reported; inferred |
 
 ### A3000
 

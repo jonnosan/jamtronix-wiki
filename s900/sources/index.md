@@ -34,7 +34,7 @@ radare2 (x86 16-bit) for listings; Ghidra 12.2's real-mode x86 for a first pass;
 |---|---|---|
 | A1 | [MAME's s900 driver](https://github.com/mamedev/mame/blob/master/src/mame/akai/s900.cpp) | by Devin Acker: an emulation of the S900 and S950 (not yet working), with the chips, I/O map, voice DMA and crossfade hardware |
 | A2 | [MAME's S900 floppy format](https://github.com/mamedev/mame/blob/master/src/lib/formats/s900_dsk.cpp) | the low-level floppy layout |
-| A3 | [akaiutil](https://sourceforge.net/projects/akaiutil/) | by Klaus Michael Indlekofer: reads, writes and formats S900 and S950 floppies and hard disks; converts samples, compressed ones too, to and from WAV. The source of our file formats |
+| A3 | [akaiutil](https://sourceforge.net/projects/akaiutil/) (also [kmi9000/akaiutil](https://github.com/kmi9000/akaiutil)) | by Klaus Michael Indlekofer: reads, writes and formats S900 and S950 floppies and hard disks; converts samples, compressed ones too, to and from WAV. The source of our file formats |
 | A4 | [SuperOS-900 manual](https://superos303.com/doc/s900) | SuperOS303's replacement OS on a boot disk; reports the stock OS's peek, poke and call messages and its service monitor |
 | A5 | [S900FX](https://s900fx.com) | Mike Feedback's free boot-disk OS that turns the unit into a real-time 12-bit processor |
 | A6 | [R-Massive: Akai S900 archive](https://zine.r-massive.com/akai-s900-archive/) | ROM and disk OS versions and what each adds, disk tools, manuals |
@@ -48,3 +48,12 @@ radare2 (x86 16-bit) for listings; Ghidra 12.2's real-mode x86 for a first pass;
 | A14 | [polynominal.com: Akai S900](https://www.polynominal.com/site/studio/gear/sampler/akai_s900) | owner's page; the 1.0 ROM can't boot newer OS disks |
 | A15 | [Awave Studio](https://www.fmjsoft.com/awavestudio.html) | commercial converter that reads S900 and S950 floppy images |
 | A16 | [git-moss/ConvertWithMoss](https://github.com/git-moss/ConvertWithMoss) | reads S900 and S950 disk images (read only) |
+| A17 | [nkrypth/madlabz-os-s900-s950](https://github.com/nkrypth/madlabz-os-s900-s950) | MADLABZ OS 5.0, a replacement OS on a boot floppy for the S900 and S950, written by reverse-engineering the stock OS; reports the stock S900's directory limits (66 objects, 32 samples, 65 keygroups a program) |
+| A18 | [simozzer/Mz950](https://github.com/simozzer/Mz950) | an independent player for S900 and S950 disk images whose voice (filter, envelopes, vibrato) is modelled from measurements of a real S950; VST3, standalone and a disk editor (AGPL-3.0) |
+| A19 | [martincurkovic/akaiutil-gui](https://github.com/martincurkovic/akaiutil-gui) | a cross-platform Qt front end for [akaiutil](https://sourceforge.net/projects/akaiutil/) |
+| A20 | [dialtr/akai-fs](https://github.com/dialtr/akai-fs) | access to S900, S1000 and S3000 filesystems (GPL-2.0) |
+| A21 | [chlorid/a_file_explorer](https://github.com/chlorid/a_file_explorer) | a web front end for S900, S950, S1000, S1100 and S3000 disk images and hard disks |
+| A22 | [benjineering/rakai](https://github.com/benjineering/rakai) | a Ruby gem that reads and writes Akai S900 to S6000 formats |
+| A23 | [dxzl/akai-s950](https://github.com/dxzl/akai-s950) | S900rs, a Windows program that sends WAV files to an S900 or S950 over RS-232 and saves samples and programs back |
+| A24 | [wertstahl/akais9con](https://github.com/wertstahl/akais9con) | AkaiS9con, a Windows librarian for the S900 and S950 (binary releases only) |
+| A25 | [HxC Floppy Emulator](https://hxc2001.com/floppy_drive_emulator/) | S900 and S950 floppies as raw sector images on HxC and Gotek drives |

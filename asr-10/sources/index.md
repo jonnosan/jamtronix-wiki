@@ -48,3 +48,6 @@ Facts are paraphrased from these documents, not quoted.
 | A21 | [Wikipedia: Ensoniq ASR-10](https://en.wikipedia.org/wiki/Ensoniq_ASR-10) | specifications, options |
 | A22 | [Wikipedia: Ensoniq EPS-16 Plus](https://en.wikipedia.org/wiki/Ensoniq_EPS-16_Plus) | specifications |
 | A23 | [Vintage Synth Explorer: ASR-10](https://www.vintagesynth.com/ensoniq/asr-10) | specifications, dates |
+| A24 | [I-Machine: Ensoniq ASR-10 reverse engineering](https://www.i-machine.fr/reverse/asr10) | a chapter series on an emulator built from the two boot EPROMs with Ghidra and a 68000 core: the boot ROM's relocation, a memory map, the floppy and the OS loading; its code is private |
+| A25 | [NutsoSix/asr-10-studio](https://github.com/NutsoSix/asr-10-studio) | a Windows recreation of the ASR-10 (VST3 and standalone) with a chop editor and sequencer; plays the original effect programs from the owner's own OS disk |
+| A26 | [raouldeejay/ensoniq-asr-filemanager](https://github.com/raouldeejay/ensoniq-asr-filemanager) | manages ASR disk images and ZuluSCSI card layouts |

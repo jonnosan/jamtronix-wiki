@@ -59,5 +59,8 @@ At 96 clocks a beat an empty 8-beat pattern is six waits of 126, one of 12, then
 
 ### Cassette
 
-Not decoded. Tape out is a pulse train from the 8031's P3.2; tape in passes an integrator and comparator to an interrupt
+Not decoded here. Tape out is a pulse train from the 8031's P3.2; tape in passes an integrator and comparator to an interrupt
 (documented). Alesis advises one channel of a stereo deck, normal-bias tape and no noise reduction (documented).
+[schlae/ProcessAlesisHR16Tape](https://github.com/schlae/ProcessAlesisHR16Tape) reports a 1200 Hz leader, a zero as one cycle of 1200 Hz and a one as one cycle of 2400 Hz, and blocks that start with
+about 32 zero bits and the sync bits `0101 0101`, then a block number and a two-byte length, low byte first (reported).
+[rogerkl/MMHR](https://github.com/rogerkl/MMHR) reads HR-16 tape WAVs and knows them by the bytes `55 81 01` (`55 80 01` on the MMT-8) (reported).

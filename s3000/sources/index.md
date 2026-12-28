@@ -39,3 +39,7 @@ None: no tool was run.
 | A9 | [michaelsanois/mesa2-research](https://github.com/michaelsanois/mesa2-research) | Akai's MESA II editor's SCSI traffic to an S2000, with header sizes |
 | A10 | [akaifs](https://aeb.win.tue.nl/linux/fs/akaifs/akaifs.html) | a Linux kernel module for S1000, S2000 and S3000 media |
 | A11 | [git-moss/ConvertWithMoss](https://github.com/git-moss/ConvertWithMoss) | reads and writes S1000 and S3000 volumes in disk and CD-ROM images; reads MESA `.S3P` |
+| A12 | [antoniograzioli/VintageEmulatorStudio](https://github.com/antoniograzioli/VintageEmulatorStudio) | Vintage Emulator Studio, a plug-in built on a patched MAME 0.289: its machine list includes the S2000, S3000, S3000XL, CD3000i and CD3000XL; [download page](https://www.autodafe.net/vintage-emulator-studio.html) |
+| A13 | [yuyoi/AKAI-CD-ISO-MAKER](https://github.com/yuyoi/AKAI-CD-ISO-MAKER) | builds, reads and edits S1000/S2000/S3000 sample CD images; its S3000 mode marked experimental and its discs untried on a sampler |
+| A14 | [egasimus/mpcemu](https://github.com/egasimus/mpcemu) | a NEC V53 emulator and disassembler written for the MPC2000XL's OS; the same CPU family as the S3000's |
+| A15 | [altstrument: S3000 / S3000XL](https://altstrument.org/devices/akai-s3000/) | the custom-firmware directory's entry: no custom firmware known; lists the Akai CD ISO Maker |

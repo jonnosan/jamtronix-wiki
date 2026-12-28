@@ -84,6 +84,7 @@ interpolating player if they are read that way [inferred].
 | O1 | SysEx command `04` writes these registers directly ([midi-undocumented.md](https://wiki.jamtronix.com/quadraverb/midi-undocumented/index.md) N14), but the running firmware also writes them, and the next program load replaces everything | code |
 | O2 | The CPU has no path to the delay memory. Data gets there from the A/D, or as a coefficient multiplied by something already in memory | inferred |
 | O3 | A program that keeps a sample in memory must turn instruction 94's write off, and keep moving its own output words, or the sample is overwritten | inferred |
+| O4 | The factory programs can be run on other hardware: a draft Octatrack module runs 89 of the 90 bit for bit on a model of the DSP, and 22 of the reverbs compiled to DSP56300 code, in an emulator only | reported ([repeat98/modwerk pull request #2203](https://github.com/repeat98/modwerk/pull/2203)) |
 
 ## Open questions
 

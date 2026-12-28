@@ -37,3 +37,12 @@ None: no tool was run for this page.
 | A13 | [MAME's L7A1045 emulation](https://github.com/mamedev/mame/blob/master/src/devices/sound/l7a1045_l6028_dsp_a.cpp) | the sound DSP shared with the MPC3000 and the S2000 and S3000 family |
 | A14 | [mpc-forums.com: MPC2000XL test mode](https://www.mpc-forums.com/viewtopic.php?p=1023040) | owners reaching the test mode on the XL |
 | A15 | [git-moss/ConvertWithMoss](https://github.com/git-moss/ConvertWithMoss) | reads `.PGM` programs and disk images (read only) |
+| A16 | [MAME's V53 core](https://github.com/mamedev/mame/blob/master/src/devices/cpu/nec/v5x.cpp) | the main CPU (V53A in the mpc2000 driver) |
+| A17 | [MAME's µPD7810 family core](https://github.com/mamedev/mame/blob/master/src/devices/cpu/upd7810/upd7810.cpp) | the µPD78C10 panel CPU |
+| A18 | [vubeatz, MPC2000 MODS](https://vubeatz.com/mpc-mods.html) | an installer that builds a modified OS from the owner's own Classic or XL OS file; the source of its first eight mods is [dariuszchynek/mpc2000_2000xl_mod_pack](https://github.com/dariuszchynek/mpc2000_2000xl_mod_pack) |
+| A19 | [2KXL PLUS (altstrument.org)](https://altstrument.org/firmware/akai-mpc2000/2kxl-plus/) | a paid third-party OS for the XL, built on OS 1.20: lazy chop, mute groups, re-sampling modes; no source |
+| A20 | [maseology/pyMPC2000xl](https://github.com/maseology/pyMPC2000xl) | Python reader and writer for `.PGM` and `.SND` files |
+| A21 | [p3r7/mpc-2000-floppy-extractor](https://github.com/p3r7/mpc-2000-floppy-extractor) | extracts files with their long names from floppies, images and Gotek drives |
+| A22 | [Killavic, MPC Extractor Classic](https://killaviccheatcodes.app/classic) | a closed-source app that opens and plays MPC2000 and XL beats from disks and images, and converts newer MPC projects back |
+| A23 | [altstrument: MPC2000 / 2000XL](https://altstrument.org/devices/akai-mpc2000/) | the custom-firmware directory's page: the mods, 2KXL PLUS, emulators and disk tools |
+| A24 | [awesome-music-gear-firmware: MPC2000 and MPC2000XL](https://github.com/Lapin/awesome-music-gear-firmware#mpc2000-and-mpc2000xl) | the list's heading for both models: the mod pack, emulators and disk tools |

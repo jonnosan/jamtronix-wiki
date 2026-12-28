@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C6 | 28 Dec 2026 | [sources.md](https://wiki.jamtronix.com/fcb1010/sources/index.md) | More related projects credited |
 | C5 | 28 Dec 2026 | [README.md](https://wiki.jamtronix.com/fcb1010/index.md) | Firmware-starter rows I9 to I13 |
 | C4 | 27 Dec 2026 | [midi-documented.md](https://wiki.jamtronix.com/fcb1010/midi-documented/index.md#where-the-unit-differs-from-the-documents) | Replacement firmware count, relay modes and remote control |
 | C3 | 26 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/fcb1010/hardware/index.md#block-diagrams) | Added block diagrams |

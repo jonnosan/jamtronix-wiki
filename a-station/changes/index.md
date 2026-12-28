@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C17 | 28 Dec 2026 | [sources.md](https://wiki.jamtronix.com/a-station/sources/index.md) | Other projects credited |
 | C16 | 28 Dec 2026 | [README.md](https://wiki.jamtronix.com/a-station/index.md) | Firmware-starter rows I9 to I13 |
 | C15 | 27 Dec 2026 | [os-3.0.03.md](https://wiki.jamtronix.com/a-station/os-3.0.03/index.md#3004-and-3005-dsp-programs-of-your-own) | OS 3.0.04, 3.0.05: DSP programs; tests through the page |
 | C14 | 27 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/a-station/hardware/index.md) | DSP part, sample rate, reset measured; modified-firmware diagram |

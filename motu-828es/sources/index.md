@@ -33,6 +33,17 @@ blob, the Altera `.jbc`) is a next pass, not done here.
 | ID | Project | What it covers |
 |---|---|---|
 | A1 | [Linux DaVinci / OMAP-L1 machine support](https://github.com/torvalds/linux/tree/master/arch/arm/mach-davinci) | the SoC family and the mainline board/driver code this firmware is built on |
+| A2 | [Drumfix/motu-avb-usb](https://github.com/Drumfix/motu-avb-usb) | a Linux USB audio driver for the MOTU AVB series: class-compliant mode (24 channels) and a vendor mode (64/32/24 by rate) chosen through the datastore's `host/mode` |
+| A3 | [delbeke/motujs](https://github.com/delbeke/motujs) | a JavaScript library for the AVB datastore and OSC API, from MOTU's document |
+| A4 | [alexanderson1993/Motu-Control](https://github.com/alexanderson1993/Motu-Control) | a JavaScript client of the HTTP/JSON API that long-polls the mixer and channel state |
+| A5 | [ChristopherJohnston/motu_server](https://github.com/ChristopherJohnston/motu_server) | a server that emulates an AVB interface's datastore (ETags, the 15 s long poll, writes, range clamping), with notes on what a real 1248 does beyond the document |
+| A6 | [coral/motu-avb-api](https://github.com/coral/motu-avb-api) | Rust wrappers for the HTTP interface: discovery, channel banks, trims |
+| A7 | [Hecsall/motu_simple_control_panel](https://github.com/Hecsall/motu_simple_control_panel) ([Tauri version](https://github.com/Hecsall/motu-simple-control-panel-tauri)) | unofficial desktop control panels over the datastore API |
+| A8 | [bitfocus/companion-module-motu-avb](https://github.com/bitfocus/companion-module-motu-avb) | a Bitfocus Companion module for MOTU AVB interfaces |
+| A9 | [Silhm/motu-mcu-control](https://github.com/Silhm/motu-mcu-control) | drives the mixer from a Mackie Control surface, from MOTU's OSC document |
+| A10 | [kepikoi/avb-bridge](https://github.com/kepikoi/avb-bridge) | a MIDI proxy app for MOTU AVB interfaces |
+| A11 | [FW//RADAR: MOTU 828es](https://fwradar.com/p/motu-828es) | a firmware tracker's page: MOTU's latest release 1.4.8 (July 2026) and its notes |
 
-We found no MOTU AVB protocol disassembly, 828es firmware teardown or service-mode report; the write-up here is our
-own read of the image.
+We found no MOTU AVB protocol disassembly, 828es firmware teardown or service-mode report; the projects above work
+through MOTU's documented HTTP datastore and OSC APIs, or the USB audio interface, and the write-up here is our own
+read of the image.

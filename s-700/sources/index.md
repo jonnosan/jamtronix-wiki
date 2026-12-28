@@ -39,3 +39,5 @@ None run.
 | A8 | [Sound On Sound, February 1994: Roland S760](https://www.soundonsound.com/reviews/roland-s760) | the S-760, OP-760-1, Akai reading |
 | A9 | [Chicken Systems Translator](https://www.chickensys.com/products2/translator/index.html) | commercial converter that reads and writes Roland S-7xx |
 | A10 | [Vintage Synth Explorer: Roland S-770](https://www.vintagesynth.com/roland/s-770) | overview of the series |
+| A11 | [llamamusic.com: SCSI projects](https://llamamusic.com/s50s550/SCSI_and_ZIP.html) | SCSI2SD and ZuluSCSI on the S-760, its SCSI ID, and the S-750 and S-770 not powering the SCSI bus |
+| A12 | [llamamusic.com: S-760 Gotek guide](https://llamamusic.com/s50s550/S-760_USBFDE.html) | a USB floppy emulator in the S-760: models, jumpers, image naming, the 1.44 MB limit |

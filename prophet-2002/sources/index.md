@@ -41,5 +41,6 @@ None, and none is linked: Sequential did not issue the EPROM images as files.
 | A9 | [HxC forum: old Prophet 2000](https://hxc2001.com/floppy/forum/viewtopic.php?p=11455) | OS 2.1 and 4.3B, one- and two-sided disks |
 | A10 | [Matrixsynth: Prophet 2002 Plus](https://www.matrixsynth.com/2021/10/sequential-circuits-prophet-2002-plus-w.html) | a Plus unit: eight-output expander, 1 M-word memory, OS 4.3B |
 | A11 | [Sound On Sound: Prophet 3000](https://www.soundonsound.com/reviews/sequential-prophet-3000-retrozone) | the 16-bit successor |
+| A12 | [p2ksyx](https://sourceforge.net/projects/p2ksyx/) | by Klaus Michael Indlekofer, the author of [p2000floppy](https://sourceforge.net/projects/p2000floppy/): converts between p2k files and SysEx files for the Prophet 2000/2002 (GPL, 2019) |
 
 No [MAME](https://github.com/mamedev/mame/tree/master/src/mame/sequential) driver for the Prophet 2000, 2002 or Studio 440 exists as of 28 Dec 2026.

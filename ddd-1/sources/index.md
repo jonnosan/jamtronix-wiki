@@ -34,3 +34,5 @@ None.
 | A9 | [Making Music, Aug 1987: Korg DDD5](https://www.muzines.co.uk/articles/korg-ddd5/13146) | the DDD-5: 29 sounds, presets, two card slots |
 | A10 | [Sound On Sound, Nov 2002: The History of Korg, part 2](https://www.soundonsound.com/music-business/history-korg-part-2) | company history |
 | A11 | [Vintage Synth Explorer: Korg DDD-1](https://www.vintagesynth.com/korg/ddd-1) | overview |
+| A12 | [R-Massive: Korg DDD Sound ROM Creator](https://zine.r-massive.com/korg-ddd-sound-rom-creator/) | builds sound-card ROM images for 27256 EPROMs from WAV files: about 1.5 s a ROM, split into up to eight samples |
+| A13 | [Deftaudio/DDD1_DDD5_custom_PCM_card](https://github.com/Deftaudio/DDD1_DDD5_custom_PCM_card) | an open-source programmable PCM card for the DDD-1, DDD-5 and DRM-1: eight banks chosen by DIP switch, loaded over USB-C, sound names shown on the unit's display |

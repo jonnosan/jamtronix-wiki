@@ -12,7 +12,7 @@
 | IO6 | RGB | out | 8-pin DIN | TTL digital RGB, separate syncs | S-770/750 standard; S-760 with OP-760-1 |
 | IO7 | Monochrome | out | RCA | composite video | S-770/750 |
 | IO8 | EXT CTRL | in | 9-pin | mouse (MU-1) or RC-100 | S-760 with OP-760-1; a non-Roland mouse can short the port's 5 V line (reported: [llamamusic.com](https://llamamusic.com/s50s550/sinfo.html)) |
-| IO9 | SCSI | in, out | DB-25 | SCSI | hard disks, CD-ROM, MO, removable drives |
+| IO9 | SCSI | in, out | DB-25 | SCSI | hard disks, CD-ROM, MO, removable drives; the S-760 powers the bus (5 V termination power) and the S-750 and S-770 do not, so a ZuluSCSI needs its own supply on those (reported: [llamamusic.com: SCSI projects](https://llamamusic.com/s50s550/SCSI_and_ZIP.html)) |
 | IO10 | Floppy | in, out | built in | 3.5", 2HD (1.44 MB) and 2DD | |
 | IO11 | Internal hard disk | — | built in | 40 MB SCSI | S-770 standard |
 | IO12 | Mains | in | IEC | AC | |

@@ -36,5 +36,9 @@ downloaded or read for these pages.
 | A6 | [Wikipedia: Yamaha A3000](https://en.wikipedia.org/wiki/Yamaha_A3000) | history, Version 2 kit |
 | A7 | [MusicTech: Vintage Rewind, A3000](https://musictech.com/reviews/vintage-rewind-yamaha-a3000/) | retrospective |
 | A8 | [Sweetwater: current A5000 OS](https://www.sweetwater.com/sweetcare/articles/what-current-os-for-a5000/) | the 1.50 version, July 2002 (the page refuses scripts; read through a search summary) |
+| A9 | [sneak-thief/A-Series](https://github.com/sneak-thief/A-Series) | the A-Series emulator's own repository, by sneak-thief and douglas-carmichael (reported: [altstrument](https://altstrument.org/devices/yamaha-a4000-a5000/)): the A4000/A5000 OS on emulated SH-2s with models of the SWP30B, LCD, panel, SCSI and AIEB1. [finny76/A5005-FB](https://github.com/finny76/A5005-FB) carries the same README and findings |
+| A10 | [A-Series open-firmware feasibility study](https://github.com/sneak-thief/A-Series/blob/main/docs/OPEN_FIRMWARE_FEASIBILITY.md) | the emulator author's study (21 Dec 2026) of open firmware for the A5000: the parts to replace, the MIDI update mode as the way in, the boot block not yet dumped |
+| A11 | [Modding Fridays: Unbrick Yamaha A4000 and A5000 Samplers](https://moddingfridays.bleu255.com/Unbrick_Yamaha_A4000_and_A5000_Samplers) | recovering a unit whose OS is corrupt: the power-on keys for the update mode, a 1.07 update over MIDI IN-A, then 1.50 from floppy |
+| A12 | [altstrument: A4000 / A5000](https://altstrument.org/devices/yamaha-a4000-a5000/) | the custom-firmware directory's entry: no custom firmware known; lists the A-Series emulator |
 
 No [MAME](https://github.com/mamedev/mame/tree/master/src/mame/yamaha) driver for any A-series sampler exists as of 28 Dec 2026.

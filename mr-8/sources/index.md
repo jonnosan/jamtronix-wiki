@@ -27,4 +27,5 @@ Images are never kept in this repo; the sizes and hashes let you check your own 
 
 | ID | Project | What it covers |
 |---|---|---|
-| P1 | none found | No teardown, CPU note or firmware project for the MR-8 turned up in a web search |
+| P1 | none found | No CPU note or firmware project for the MR-8 turned up in a web search; [oldmachinery](https://oldmachinery.blogspot.com/2022/12/another-time-another-fostex.html) (P2) is an owner's use and repair write-up |
+| P2 | [oldmachinery: Another time, another Fostex (12 Dec 2022)](https://oldmachinery.blogspot.com/2022/12/another-time-another-fostex.html) | an owner's write-up: the 1.21 update from the card (STOP held at power-on), a 2 GB card after it, MIDI clock out, and the panel's tactile switches re-soldered |

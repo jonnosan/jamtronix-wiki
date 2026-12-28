@@ -35,3 +35,6 @@ None.
 | A8 | [Electronic Soundmaker: Oberheim vs Drumulator](https://www.muzines.co.uk/articles/oberheim-vs-drumulator/3222) | the Drumulator against the DX |
 | A9 | [Sound On Sound: 30 years of E-mu](https://www.soundonsound.com/music-business/30-years-emu) | company history |
 | A10 | [Vintage Synth Explorer: Drumulator](https://vintagesynth.com/e-mu/drumulator) | overview |
+| A11 | [drumucass](https://sourceforge.net/projects/drumucass/) ([GitHub page](https://github.com/kmi9000/drumucass)) | Klaus Michael Indlekofer's tools for the Drumulator's data cassette format |
+| A12 | [BenZonneveld/DrumulatorRomEditor](https://github.com/BenZonneveld/DrumulatorRomEditor) | a Windows sound ROM editor working with WAV files; source only, no notes |
+| A13 | [Lemus em-drums-d](https://github.com/lemus-dev/lemus/tree/main/machines/drumulator) ([firmware notes](https://github.com/lemus-dev/lemus/blob/main/machines/drumulator/docs/firmware.md)) | an emulator plug-in (AGPL-3.0) that runs E-mu's operating system 3.00, with the MIDI IN board, on a Z-80 (MAME's core) and models the board from the service manual's schematics (reported) |

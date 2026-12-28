@@ -32,7 +32,7 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#storage">Storage</a></li><li><a href="#formats">Formats</a></li><ul><li><a href="#file-kinds">File kinds</a></li><li><a href="#object-file-krz-k25-k26">Object file (.KRZ, .K25, .K26)</a></li><li><a href="#tools">Tools</a></li></ul><li><a href="#pages">K2000R, K2500R, K2600R pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/kurzweil-young-chang/">Kurzweil (Young Chang)</a> › <a href="/k2000/">K2000R, K2500R, K2600R</a> › File formats · last changed 28 Dec 2026 (9de2c83) · <a id="report" data-title="K2000R, K2500R, K2600R File formats" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/k2000/file-formats.md">GitHub</a> · <a href="/k2000/file-formats/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Kurzweil (Young Chang) K2000R, K2500R, K2600R: File formats. jamtronix wiki, https://wiki.jamtronix.com/k2000/file-formats/ (last changed 28 Dec 2026, 9de2c83). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/k2000/" >Overview</a><a href="/k2000/midi-documented/" >Documented MIDI</a><a href="/k2000/midi-undocumented/" >Undocumented MIDI</a><a href="/k2000/hardware/" >Hardware</a><a href="/k2000/boot-and-firmware/" >Boot and firmware</a><a href="/k2000/file-formats/" class="on">File formats</a><a href="/k2000/menu-map/" >Menu map</a><a href="/k2000/sources/" >Sources</a><a href="/k2000/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="kurzweil-k2000r-k2500r-and-k2600r-file-and-filesystem-formats">Kurzweil K2000R, K2500R and K2600R: file and filesystem formats</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#storage">Storage</a></li><li><a href="#formats">Formats</a></li><ul><li><a href="#file-kinds">File kinds</a></li><li><a href="#object-file-krz-k25-k26">Object file (.KRZ, .K25, .K26)</a></li><li><a href="#os-file-kos">OS file (.KOS)</a></li><li><a href="#tools">Tools</a></li></ul><li><a href="#pages">K2000R, K2500R, K2600R pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/kurzweil-young-chang/">Kurzweil (Young Chang)</a> › <a href="/k2000/">K2000R, K2500R, K2600R</a> › File formats · last changed 28 Dec 2026 (b36a193) · <a id="report" data-title="K2000R, K2500R, K2600R File formats" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/k2000/file-formats.md">GitHub</a> · <a href="/k2000/file-formats/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Kurzweil (Young Chang) K2000R, K2500R, K2600R: File formats. jamtronix wiki, https://wiki.jamtronix.com/k2000/file-formats/ (last changed 28 Dec 2026, b36a193). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/k2000/" >Overview</a><a href="/k2000/midi-documented/" >Documented MIDI</a><a href="/k2000/midi-undocumented/" >Undocumented MIDI</a><a href="/k2000/hardware/" >Hardware</a><a href="/k2000/boot-and-firmware/" >Boot and firmware</a><a href="/k2000/file-formats/" class="on">File formats</a><a href="/k2000/menu-map/" >Menu map</a><a href="/k2000/sources/" >Sources</a><a href="/k2000/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="kurzweil-k2000r-k2500r-and-k2600r-file-and-filesystem-formats">Kurzweil K2000R, K2500R and K2600R: file and filesystem formats</h1>
 <p>What user data the device stores and how. The firmware image format is in
 <a href="/k2000/boot-and-firmware/">Boot and firmware</a>; how a dump travels over MIDI is in the midi-* files. This
 file is the data once it is off the wire or off the disk.</p>
@@ -126,7 +126,7 @@ file is the data once it is off the wire or off the disk.</p>
 <tr>
 <td><a class="rid" id="Y3" href="#Y3">Y3</a></td>
 <td><code>.KOS</code></td>
-<td>an operating system for the boot loader</td>
+<td>an operating system for the boot loader (<a href="#os-file-kos">layout</a>)</td>
 <td><span class="t t-documented">documented</span> (K2vx guide)</td>
 </tr>
 <tr>
@@ -181,6 +181,46 @@ file is the data once it is off the wire or off the disk.</p>
 </tbody>
 </table></div>
 <p>The writer credits <a href="https://sourceforge.net/projects/kurzfiler/">KurzFiler</a>, the older Java tool, for the format. Whether SysEx object data (WRITE messages) carries the same per-object bytes is not established here (<span class="t t-inferred">inferred</span>: likely, since both are the unit's object database).</p>
+<h3 id="os-file-kos">OS file (<code>.KOS</code>)</h3>
+<p>The layout as <a href="https://gist.github.com/psobot/bf50c2090bb0fbe5380aefaafea17eed">psobot's KOS packer</a> reads and writes it; not checked here against an OS file.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Part</th>
+<th>Contents</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="O1" href="#O1">O1</a></td>
+<td>Header</td>
+<td><code>SYS0</code> (K2500), or <code>SYS2</code> (K2600) followed by three 4-byte words: the number of files in the set, this file's index, its number of blocks</td>
+<td><span class="t t-reported">reported</span> (<a href="https://gist.github.com/psobot/bf50c2090bb0fbe5380aefaafea17eed">psobot's KOS packer</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="O2" href="#O2">O2</a></td>
+<td>Blocks</td>
+<td>each a 4-byte big-endian flash address, then 128 KB (<code>0x20000</code>) of data, then a 4-byte checksum</td>
+<td><span class="t t-reported">reported</span> (<a href="https://gist.github.com/psobot/bf50c2090bb0fbe5380aefaafea17eed">psobot's KOS packer</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="O3" href="#O3">O3</a></td>
+<td>Block checksum</td>
+<td>over the block's bytes: add the byte, then rotate the 32-bit sum left by one bit</td>
+<td><span class="t t-reported">reported</span> (<a href="https://gist.github.com/psobot/bf50c2090bb0fbe5380aefaafea17eed">psobot's KOS packer</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="O4" href="#O4">O4</a></td>
+<td>K2600 sets</td>
+<td>the OS is split over several <code>.KOS</code> files (A, B …), at most 11 blocks each</td>
+<td><span class="t t-reported">reported</span> (<a href="https://gist.github.com/psobot/bf50c2090bb0fbe5380aefaafea17eed">psobot's KOS packer</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The packer is reported to work for the K2500 and K2600 and not the K2661. <a href="https://petersobot.com/blog/patching-the-k2500/">Peter Sobot, "Patching the
+K2500"</a> describes flashing an OS changed this way.</p>
 <h3 id="tools">Tools</h3>
 <div class="tw"><table>
 <thead>
@@ -236,7 +276,7 @@ file is the data once it is off the wire or off the disk.</p>
 </tr>
 </tbody>
 </table></div><div data-pagefind-ignore><h2 id="pages">K2000R, K2500R, K2600R pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/k2000/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/k2000/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/k2000/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/k2000/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/k2000/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><b>File formats</b></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/k2000/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/k2000/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/k2000/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>28 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 28 Dec 2026 from fb10951 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 28 Dec 2026 from b36a193 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

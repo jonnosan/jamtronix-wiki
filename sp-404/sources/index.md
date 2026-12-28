@@ -57,3 +57,11 @@ None run. The folder was written from documents and other people's published wor
 | A24 | [TylerOderkirk/ptn2midi](https://github.com/TylerOderkirk/ptn2midi) ([write-up](http://tyleroderkirk.github.io/ptn2midi/)) | SX patterns and samples to MIDI and SoundFont files |
 | A25 | [altstrument: SP-404MKII](https://altstrument.org/devices/roland-sp-404-mkii) | a directory of the third-party MKII firmware and tools above |
 | A26 | [MAME, Roland drivers](https://github.com/mamedev/mame/tree/master/src/mame/roland) | none found: no SP-404 driver among them |
+| A27 | [altstrument: SP-404, SP-404SX and SP-404A](https://altstrument.org/devices/roland-sp-404) | the directory's page for the SX and A: the firmware and card tools above |
+| A28 | [Awesome Music Gear Firmware: SP-404, SP-404SX and SP-404A](https://github.com/Lapin/awesome-music-gear-firmware#sp-404-sp-404sx-and-sp-404a) and [SP-404MKII](https://github.com/Lapin/awesome-music-gear-firmware#sp-404mkii) | the list's two SP-404 sections |
+| A29 | [GOONS: SP-404MKII](https://djgoons.com/firmware/roland-sp-404mk2) and [SP-404SX](https://djgoons.com/firmware/roland-sp-404sx); [FW//RADAR: SP-404 MKII](https://fwradar.com/p/roland-sp-404-mkii/custom-firmware) | more directories of the firmware and tools |
+| A30 | [uttori/uttori-audio-padinfo](https://github.com/uttori/uttori-audio-padinfo) | reads and writes `PAD_INFO.BIN` for the SP-404, SX and A |
+| A31 | [jeromeboivin/SP404SXWaveConverter](https://github.com/jeromeboivin/SP404SXWaveConverter) | a Rust sample manager for SX and A cards |
+| A32 | [filouDeNesque/sp404-A_VST](https://github.com/filouDeNesque/sp404-A_VST) | a VST3 and AU companion plug-in for the SX and A |
+| A33 | [irpina/Sampson-Sample-Manager](https://github.com/irpina/Sampson-Sample-Manager) | a sample manager for several samplers, the MKII among them |
+| A34 | [joanroig/nitools](https://github.com/joanroig/nitools) | exports Native Instruments Maschine groups and sounds for the MKII |

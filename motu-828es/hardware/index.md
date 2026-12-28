@@ -13,7 +13,7 @@ MOTU's published figures, reported.
 | IO2 | MIDI OUT | out | 5-pin DIN | MIDI | |
 | IO3 | AVB / network | in / out | RJ45 (Gigabit) | AVB/TSN audio networking and web control | the generation's defining port |
 | IO4 | Thunderbolt | in / out | Thunderbolt | audio and control to a computer | reported; not covered by the firmware read |
-| IO5 | USB | in / out | USB 2.0 | audio and control to a computer | the SoC's MUSB controller |
+| IO5 | USB | in / out | USB 2.0 | audio and control to a computer | the SoC's MUSB controller; a class-compliant mode of 24 channels each way and a vendor mode (64/32/24 by rate), chosen through the datastore's `host/mode`, reported for the AVB series ([Drumfix/motu-avb-usb](https://github.com/Drumfix/motu-avb-usb)) |
 | IO6 | Mic / guitar inputs | in | 2 × XLR / 1/4" combo | mic or instrument | front |
 | IO7 | Analogue line inputs | in | 1/4" TRS | line, balanced | rear |
 | IO8 | Analogue line outputs | out | 1/4" TRS | line, balanced | rear |

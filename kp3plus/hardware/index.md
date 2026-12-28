@@ -105,6 +105,7 @@ flowchart LR
 | H5 | Display | an 8×8 grid of pad LEDs, driven from a RAM framebuffer by a scan routine writing external latches | code |
 | H6 | Storage | an SD/SDHC card over a FAT filesystem | code |
 | H7 | Ports | 5-pin DIN MIDI IN/OUT and a USB-B port carrying the same MIDI, plus SD-card mass storage in USB mode | documented |
+| H8 | Against the KP3 | a 9 V supply instead of 12 V with power switched digitally, some LEDs moved, and a jumper that tells the board from the KAOSSILATOR PRO+'s; a patched KP3+ image runs on a KP3 | reported ([PaoloEstorm/KP3toKP3Plus](https://github.com/PaoloEstorm/KP3toKP3Plus)) |
 
 The division of labour: the H8S is the **control** processor (panel, MIDI, SD, USB); the audio runs on the DSP,
 whose program the H8S loads over the host port (see [boot-and-firmware.md](https://wiki.jamtronix.com/kp3plus/boot-and-firmware/index.md)).

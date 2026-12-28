@@ -50,5 +50,7 @@ R4 is byte-identical to R2 below. For reference, the dump that
 | A5 | [Sound On Sound's review](https://www.soundonsound.com/reviews/novation-drumstation) (1996) | the original unit and its polyphony |
 | A6 | [drumstation-emulator](https://github.com/amorgan101010/drumstation-emulator) (Aileen Morgan) | a complete software Drum Station that runs the original ROMs |
 | A7 | [drumstation-emulator-plugin](https://github.com/invexis-live/drumstation-emulator-plugin) | VST3 and AU plugin of A6 |
+| A8 | [Edisyn's Drumstation / D Station editor](https://github.com/eclab/edisyn/tree/master/edisyn/synth/novationdstation) (Sean Luke) | a single-program editor and bank librarian over the documented dumps and CCs; notes that a unit on firmware 1.3 behaves as a D-Station, tested on a D-Station |
+| A9 | [altstrument: Drum Station](https://altstrument.org/devices/novation-drum-station/) | the custom-firmware directory's page: lists firmware 1.4 (ours) |
 
 We found no SysEx specification, firmware disassembly, service manual or test-mode report.

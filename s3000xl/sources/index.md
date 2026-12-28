@@ -38,7 +38,18 @@ None: no tool was run.
 | A8 | [michaelsanois/s2000-bridge](https://github.com/michaelsanois/s2000-bridge) | sends programs from a Mac to an S2000 over a SCSI emulator |
 | A9 | [Tuth/S3000XL-VST](https://github.com/Tuth/S3000XL-VST) | the MAME S3000XL emulation as a plug-in instrument; no ROMs included |
 | A10 | [HardwareSecurityModule/recycle-scsi-wifi-piscsi-akai](https://github.com/HardwareSecurityModule/recycle-scsi-wifi-piscsi-akai) | a ReCycle bridge with untested S2000 and S3000XL profiles |
-| A11 | [akaiutil](https://sourceforge.net/projects/akaiutil/) | Klaus Michael Indlekofer's disk tool; lists the S2000, S3000XL, CD3000XL and S3200XL |
+| A11 | [akaiutil](https://sourceforge.net/projects/akaiutil/) ([GitHub page](https://github.com/kmi9000/akaiutil)) | Klaus Michael Indlekofer's disk tool; lists the S2000, S3000XL, CD3000XL and S3200XL |
 | A12 | [akaitools](https://lsnl.jp/~ohsaki/software/akaitools/S3000-format.html) | Hiroyuki Ohsaki's format summary and tools |
 | A13 | [pageorge/Akai-S3000-Floppy-Disk-Editor](https://github.com/pageorge/Akai-S3000-Floppy-Disk-Editor) | reads and writes S3000-format floppy images |
 | A14 | [Wikipedia: Akai S3000XL](https://en.wikipedia.org/wiki/Akai_S3000) | models, options |
+| A15 | [altstrument: S3000 / S3000XL](https://altstrument.org/devices/akai-s3000/) and [S2000](https://altstrument.org/devices/akai-s2000/) | no custom firmware for the S3000XL; the S2000 page lists [Rosetta OS](https://github.com/yuyoi/Akai-S2000-Rosetta-OS), [Rosetta OS Legacy](https://github.com/yuyoi/Akai-S2000-Rosetta-OS-Legacy) and [Akai CD ISO Maker](https://github.com/yuyoi/AKAI-CD-ISO-MAKER) |
+| A16 | [yuyoi/AKAI-CD-ISO-MAKER](https://github.com/yuyoi/AKAI-CD-ISO-MAKER) | builds, reads and exports S1000, S2000 and S3000 sample CDs; not yet tried on hardware by its author |
+| A17 | [lakai](https://lakai.sourceforge.net/) | Frank Neumann's Linux tools for exchanging data with Akai samplers; hosts the SysEx transcriptions in D1 and D2 |
+| A18 | [Vintage Emulator Studio](https://github.com/antoniograzioli/VintageEmulatorStudio) | a MAME-based plug-in (AU, VST3) whose machines include the S2000, S3000, S3000XL and CD3000XL |
+| A19 | [stevereaver/S3000XL-VST3](https://github.com/stevereaver/S3000XL-VST3) | a CMake fork of [Tuth/S3000XL-VST](https://github.com/Tuth/S3000XL-VST); no ROMs included |
+| A20 | [martincurkovic/akaiutil-gui](https://github.com/martincurkovic/akaiutil-gui) | a Qt front end for [akaiutil](https://sourceforge.net/projects/akaiutil/) |
+| A21 | [dialtr/akai-fs](https://github.com/dialtr/akai-fs) | a FUSE file system for Akai disks, built on [akaiutil](https://sourceforge.net/projects/akaiutil/) |
+| A22 | [kmi9000/akaidatdecode](https://github.com/kmi9000/akaidatdecode) | Klaus Michael Indlekofer's tool for the S1000 and S3000 DAT backup format |
+| A23 | [oletizi/audio-tools](https://github.com/oletizi/audio-tools) (archived; continued in [oletizi/ol_dsp](https://github.com/oletizi/ol_dsp)) | TypeScript S3000XL program, keygroup and sample header structures generated from a written specification |
+| A24 | [Akainoid](https://atariuptodate.de/en/15510/akainoid) | an Atari ST editor for S-series samples, programs and multis, mainly for the S3000XL |
+| A25 | [egasimus/dawless](https://github.com/egasimus/dawless) | a viewer and editor for S3000XL binary formats, among other instruments' |

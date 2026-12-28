@@ -35,5 +35,7 @@ Both images 8-bit-sum to `0x00` exactly (the POST ROM Checksum Test). Neither im
 | R1 | [Cycling '74 "Lexicon PCM90 Editor + SysEx Tools"](https://cycling74.com/tools/lexicon-pcm90-editor) (Max/MSP, Olivier Sebillotte, 2013) | the only open prior art that encodes Lexicon's SysEx request/dump format, for the **PCM 90** (the PCM 80's sibling). Its patch files give the family frame `F0 06 08 00 7F <cmd> … F7` and the command bytes listed in [midi-undocumented.md](https://wiki.jamtronix.com/pcm80/midi-undocumented/index.md). Read as data, never run |
 | R2 | [MidiQuest](https://www.squest.com/Products/MidiQuest13/Instruments/LexiconPCM-80/index.html) / [PrimeBlue](https://payhip.com/PrimeBlue) (commercial librarians/editors) | list the PCM 80 among supported devices, so a fuller SysEx map exists in closed software; not consulted for bytes |
 | R3 | [MAME](https://github.com/mamedev/mame) | checked for an existing emulation of this hardware: MAME has **no Lexicon PCM driver**, so there was no prior low-level model to build on |
+| R4 | [andyweiss/LexiconPCM80displayReplacement](https://github.com/andyweiss/LexiconPCM80displayReplacement) | a replacement for the PCM 80's display: an ESP32 reads the unit's parallel display bus and drives an SSD1322 OLED |
+| R5 | [MattiaB01/LexiconPCM_Oled_AP](https://github.com/MattiaB01/LexiconPCM_Oled_AP) | ESP32 firmware for an OLED that replaces the display of the PCM 8x and 9x, updated over Wi-Fi (discontinued) |
 
 No earlier public write-up of the PCM 80's x86 host or its SysEx commands was found.

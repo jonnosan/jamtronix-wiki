@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C9 | 28 Dec 2026 | [sources.md](https://wiki.jamtronix.com/bass-station-2/sources/index.md) | More related projects credited |
 | C8 | 28 Dec 2026 | [README.md](https://wiki.jamtronix.com/bass-station-2/index.md) | Firmware-starter rows I9 to I13 |
 | C7 | 27 Dec 2026 | [file-formats.md](https://wiki.jamtronix.com/bass-station-2/file-formats/index.md#formats), [midi-undocumented.md](https://wiki.jamtronix.com/bass-station-2/midi-undocumented/index.md) | Overlay frame header and patch message lengths |
 | C6 | 27 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/bass-station-2/hardware/index.md#block-diagrams) | Distortion sits before the amplifier |

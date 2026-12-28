@@ -30,3 +30,6 @@ None.
 | A3 | [Electronic Soundmaker, May 1984: D is for Drum](https://www.muzines.co.uk/articles/d-is-for-drum/3314) | survey with the Drumulator and DX |
 | A5 | [Vintage Synth Explorer: Drumtraks](https://vintagesynth.com/sequential-circuits/drumtraks) | overview |
 | A6 | [polynominal.com: Drumtraks](https://www.polynominal.com/site/studio/gear/drum/sci_drumtraks/index.html) | an owner's page with both manuals and photos |
+| A7 | [Full Bucket Music: DrumTraqs](https://www.fullbucket.de/music/drumtraqs.html) | a free plug-in recreation of the Drumtraks that simulates its Z80 system, with SysEx import and export; whether it runs Sequential's own program is not stated |
+| A8 | [R-Massive: Drum Machine Sound ROM Decoder Suite](https://zine.r-massive.com/drum-machine-sound-rom-decoder-suite/) | a tool that decodes the sound EPROMs of several drum machines, the Drumtraks among them, to WAV |
+| A9 | [MAME's LinnDrum driver](https://github.com/mamedev/mame/blob/master/src/mame/linn/linndrum.cpp) | the LinnDrum's voice circuits, by m1macrophage; listed because the Drumtraks takes LinnDrum sound chips ([E&MM](https://www.muzines.co.uk/articles/sequential-circuits-drumtraks/1581)). No Drumtraks driver exists as of 28 Dec 2026 |

@@ -228,7 +228,7 @@ programming flash is the single most dangerous thing here; do it only on a spare
 
 ## Operating a unit remotely
 
-With the monitor and the flash writer above (ops 3-8), a unit can be loaded and played with nobody at it. Every
+With the monitor and the flash writer above (the writer's sub-ops 3 to 8, reached through the monitor's call, not monitor ops), a unit can be loaded and played with nobody at it. Every
 fact here is from the firmware and was checked on one unit on 19-20 Dec 2026 unless its tag says otherwise.
 
 **Do not put code or parameters in the app's data block** (`0x425270`–`0x42E6E2`), even where it looks like assert

@@ -42,3 +42,12 @@ radare2 (x86 16-bit) for listings; a byte search for each string's address.
 | A11 | [Awave Studio](https://www.fmjsoft.com/awavestudio.html) | commercial converter: S950 floppy images and CDs |
 | A12 | [git-moss/ConvertWithMoss](https://github.com/git-moss/ConvertWithMoss) | reads S900 and S950 disk images (read only) |
 | A13 | [SuperOS303: SuperOS-900](https://superos303.com/doc/s900) | a replacement S900 OS whose manual documents the stock peek, poke and call SysEx commands — the same three our read finds in the S950 ROM |
+| A14 | [nkrypth/madlabz-os-s900-s950](https://github.com/nkrypth/madlabz-os-s900-s950) | MADLABZ OS 5.0, a new OS for the S900 and S950 that boots from floppy or image, and for the S950 also from ROM and SCSI; its author reports the stock OS was reverse-engineered to make it |
+| A15 | [SuperOS-950](https://superos303.com/doc/s950) | a replacement S950 OS and its manual, from the makers of [SuperOS-900](https://superos303.com/doc/s900) |
+| A16 | [bjornlustic/s950-web-editor](https://github.com/bjornlustic/s950-web-editor) and [bjornlustic/s950-zuluscsi](https://github.com/bjornlustic/s950-zuluscsi) | loads audio into a running S950 on SuperOS-950 through a ZuluSCSI whose firmware reads and writes the disk image over Wi-Fi |
+| A17 | [bjornlustic/s900-midi-api](https://github.com/bjornlustic/s900-midi-api) | the S900 on SuperOS-900 over MIDI: SysEx peek and poke, controllers, key codes, a memory map |
+| A18 | [simozzer/Mz950](https://github.com/simozzer/Mz950) | plays S900 and S950 disk images through an emulation of the voice (filter, envelopes, vibrato) with constants measured on an S950, as reported; VST3, standalone and a disk editor |
+| A19 | [dxzl/akai-s950](https://github.com/dxzl/akai-s950) | Windows program that sends WAV files to the S900 and S950 over RS-232 and saves samples and programs |
+| A20 | [wertstahl/akais9con](https://github.com/wertstahl/akais9con) | a Windows librarian for the S900 and S950 |
+| A21 | [chlorid/a_file_explorer](https://github.com/chlorid/a_file_explorer) | a web front end for [akaiutil](https://sourceforge.net/projects/akaiutil/), S900 and S950 images included |
+| A22 | [martincurkovic/akaiutil-gui](https://github.com/martincurkovic/akaiutil-gui) | a Qt front end for [akaiutil](https://sourceforge.net/projects/akaiutil/) |

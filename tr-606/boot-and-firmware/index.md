@@ -63,12 +63,15 @@ unreached tail. They differ in three ways visible at boot and run time:
 (code; reported). The only loader in the image fills the pattern RAM, not the program. Changing the program means
 replacing the CPU.
 
-uPD650C-socket replacement boards, for comparison only (none examined here):
+uPD650C-socket replacement boards (none examined here):
 
 | ID | Product | Approach | Tag |
 |---|---|---|---|
 | U1 | [djphazer/OS-303](https://github.com/djphazer/OS-303) | replacement firmware in the µPD650C socket (a TB-303 project on the shared platform) | reported ([djphazer/OS-303](https://github.com/djphazer/OS-303)) |
 | U2 | [bjornlustic/SuperOS-808](https://github.com/bjornlustic/SuperOS-808) | an AT90USB1286 board in the µPD650C socket with new firmware; a TR-808 project whose scan-matrix maps and emulator notes apply to the shared platform | reported ([bjornlustic/SuperOS-808](https://github.com/bjornlustic/SuperOS-808)) |
+| U3 | [bjornlustic/SuperOS-606](https://github.com/bjornlustic/SuperOS-606) | an AT90USB1286 board in this machine's µPD650C socket with open firmware; a combined build also runs the stock program in an emulator, from the owner's own dump; updates over MIDI through a resident bootloader | reported ([bjornlustic/SuperOS-606](https://github.com/bjornlustic/SuperOS-606)) |
+| U4 | [sunflowr/recpu](https://github.com/sunflowr/recpu) (RE-CPU) | a D650C replacement board for the TB-303, TR-606 and TR-808 that emulates the original program (RE-Emu); firmware updates as SysEx | reported ([sunflowr/recpu](https://github.com/sunflowr/recpu)) |
+| U5 | [Tubbutec TR-6oh6](https://tubbutec.de/tr-6oh6/) | a commercial replacement CPU for this machine: the stock chip is desoldered and a socket fitted; adds MIDI and a larger sequencer, updates over SysEx | reported ([Tubbutec](https://tubbutec.de/tr-6oh6/)) |
 
 ## Open questions
 

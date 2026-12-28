@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C22 | 28 Dec 2026 | [sources.md](https://wiki.jamtronix.com/kp3plus/sources/index.md), [hardware.md](https://wiki.jamtronix.com/kp3plus/hardware/index.md#H8) | Other projects credited; facts they report added |
 | C21 | 28 Dec 2026 | [README.md](https://wiki.jamtronix.com/kp3plus/index.md) | Firmware-starter rows I9 to I13 |
 | C20 | 28 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/kp3plus/boot-and-firmware/index.md#an-unofficial-firmware-kpand0ra), [hardware.md](https://wiki.jamtronix.com/kp3plus/hardware/index.md) | New: kpand0ra, our unofficial firmware with loadable effects |
 | C19 | 28 Dec 2026 | [menu-map.md](https://wiki.jamtronix.com/kp3plus/menu-map/index.md), [README.md](https://wiki.jamtronix.com/kp3plus/index.md) | What was seen on a unit |

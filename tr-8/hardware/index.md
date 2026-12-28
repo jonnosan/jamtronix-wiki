@@ -105,7 +105,7 @@ flowchart LR
 
 ### Logical: modified firmware
 
-None known. The public reverse-engineering projects describe Roland's firmware.
+The patcher of [tr8-re](https://github.com/yo1frenchtoast/tr8-re) modifies Roland's 1.61: motion recording, per-instrument length, bar chain; [tr8-samples](https://github.com/andrdobr666/tr8-samples) plays the owner's WAV files as tones (reported; both listed on [altstrument](https://altstrument.org/devices/roland-tr-8/) and the [awesome list](https://github.com/Lapin/awesome-music-gear-firmware#tr-8)).
 
 ### Block by block
 

@@ -41,3 +41,7 @@ is not published (documented: [addendum](https://audiopro.r-massive.com/Oberheim
 
 Owners recommend HFE images for every format, IMG being enough for S900 disks; an Emulator II image cannot be loaded
 from an emulator fitted in the 3.5" bay, so Emulator II sounds are kept as DPX backups ([r-massive.com](https://zine.r-massive.com/oberheim-dpx-1-archive/)) (reported).
+
+The DPX-1's own disk format, presumably that of its backup disks (inferred), is 80 cylinders on two sides at
+250 kbit/s MFM, with six sectors a track of mixed sizes, five of 1,024 bytes and one of 512 (IDs 0 to 5), which a PC
+floppy controller does not write; [HxC Floppy Emulator](https://hxc2001.com/floppy_drive_emulator/) takes it as a `.DPX` image (reported: [HxC forum](https://hxc2001.com/floppy/forum/viewtopic.php?p=2669)).

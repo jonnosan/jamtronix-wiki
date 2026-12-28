@@ -37,3 +37,7 @@ None of these files are in this repo. Check your own copy against the SHA-256.
 | Y1 | [E-mu's Proteus SoundEngine MIDI specification](https://dosdays.co.uk/media/e-mu/Proteus%20technical.txt) (W3) | the remote panel commands themselves, for product `04` |
 | Y2 | [Sound Quest MIDI Quest](https://www.squest.com/Products/MidiQuest13/Instruments/E-MUOrbit/index.html) | a commercial librarian/editor listing the Orbit (the documented SysEx) |
 | Y3 | ["Orbedit" (discussed on Gearspace)](https://gearspace.com/threads/orbedit-software-for-e-mu-orbit.1272405/) | preset editing over the documented SysEx; no mention of the panel commands found |
+| Y4 | [Edisyn: Planet Phatt / Orbit editor](https://github.com/eclab/edisyn/tree/master/edisyn/synth/emuplanetphatt) | a patch editor for the Planet Phatt, Orbit V1 (9090) and V2 (9095), Carnaval and Vintage Keys, over the documented SysEx |
+| Y5 | [ppc (SourceForge)](https://sourceforge.net/projects/ppcontrol/) | a Linux remote and SysEx editor for the Planet Phatt, Orbit and Carnaval (GPL-2.0, 2013): global and preset parameters; whether its remote uses the panel commands is not stated |
+| Y6 | [altstrument.org: Orbit 9090](https://altstrument.org/devices/e-mu-orbit-9090/) | the custom-firmware directory's entry; no firmware listed |
+| Y7 | [MAME emu68k.cpp](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu68k.cpp) | a skeleton driver for the E-mu 68000 modules, the Orbit 9090 among them (V1.00 and V2.00 ROM sets, the same machine as the Planet Phatt and Carnaval); no sound, not working (reported) |

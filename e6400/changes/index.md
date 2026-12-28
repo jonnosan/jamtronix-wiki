@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C8 | 28 Dec 2026 | [sources.md](https://wiki.jamtronix.com/e6400/sources/index.md), [boot-and-firmware.md](https://wiki.jamtronix.com/e6400/boot-and-firmware/index.md#U12) | Other projects credited; facts they report added |
 | C7 | 28 Dec 2026 | [README.md](https://wiki.jamtronix.com/e6400/index.md) | Firmware-starter rows I9 to I13 |
 | C6 | 28 Dec 2026 | [README.md](https://wiki.jamtronix.com/e6400/index.md) | Linked the new Emulator IV and EOS Ultra folders |
 | C4 | 27 Dec 2026 | [midi-undocumented.md](https://wiki.jamtronix.com/e6400/midi-undocumented/index.md#remote-disk-product-21-commands-0507-f0-18-21-dd-cc-sub-) | Disk list commands tried; bank load did nothing |

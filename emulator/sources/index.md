@@ -47,3 +47,4 @@ CPU order.
 | A7 | [MAME source tree, emusys](https://github.com/mamedev/mame/tree/master/src/mame/emusys) | drivers for the later E-mu samplers; none for the Emulator I |
 | A8 | [git-moss/ConvertWithMoss](https://github.com/git-moss/ConvertWithMoss) | reads and writes Emulator disk images; its [Emulator disk notes](https://github.com/git-moss/ConvertWithMoss/blob/main/documentation/design/EMULATOR1_FORMAT.md) give the track layout, bank, zones and pitch table |
 | A9 | [unknown-technologies/emulator](https://github.com/unknown-technologies/emulator) | an Emulator I emulator; its source documents the boot-ROM address- and data-line descramble and the per-unit serial key, and offers a WILDCARD master mode |
+| A10 | [Tuth/eii-emu](https://github.com/Tuth/eii-emu) | an Emulator II emulator (the next model, not this one): two emulated Z80s run the original main and scanner firmware; owners supply the EPROMs and OS disk |

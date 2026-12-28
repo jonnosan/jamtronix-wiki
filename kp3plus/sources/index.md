@@ -31,3 +31,8 @@ image is **never** stored in this repo.
 |---|---|---|
 | PA1 | [JoseJX/KaossPad](https://github.com/JoseJX/KaossPad) | a C parser for the `.p3a` all-data card file: the `KP3F`/`GLOB`/`PROG`/`SMPL` block structure and the raw 48 kHz 16-bit stereo sample audio (it maps the samples and leaves the settings fields open) |
 | PA2 | [Korg KP3 service manual](https://www.manualslib.com/manual/1061558/Korg-Kp3.html?page=7) | the older KP3: its power-on combinations, the test program with its error codes and cables, the preset load and the pad calibration; the same scheme as in the KP3+, with differences |
+| PA3 | [PaoloEstorm/KP3toKP3Plus](https://github.com/PaoloEstorm/KP3toKP3Plus) | a guide and tool that patch the KP3+ firmware to run on the older KP3, installed with Korg's KP3 updater; reports the hardware differences between the two |
+| PA4 | [luna346290024/KP1-KP2-Library-for-KP3-Plus](https://github.com/luna346290024/KP1-KP2-Library-for-KP3-Plus) | maps the KP1 and KP2 programs onto the KP3+'s 150, with X/Y remapping for host software |
+| PA5 | [bangcorrupt/kaoss-part](https://github.com/bangcorrupt/kaoss-part) ([hackaday.io](https://hackaday.io/project/184899-kaoss-part)) | hacks on a bare KP3 main board: taps its serial MIDI lines with a microcontroller |
+| PA6 | [mgmacleod/KP3P4L](https://github.com/mgmacleod/KP3P4L) | a Max for Live controller for the KP3+ (archived) |
+| PA7 | [flowernert/korg-kp3-touch-osc](https://github.com/flowernert/korg-kp3-touch-osc) | a TouchOSC layout: program changes and a description of each program's parameters |

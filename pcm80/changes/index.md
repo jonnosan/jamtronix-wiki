@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C8 | 28 Dec 2026 | [sources.md](https://wiki.jamtronix.com/pcm80/sources/index.md) | Other projects credited |
 | C7 | 28 Dec 2026 | [README.md](https://wiki.jamtronix.com/pcm80/index.md) | Firmware-starter rows I9 to I13 |
 | C6 | 27 Dec 2026 | [sources.md](https://wiki.jamtronix.com/pcm80/sources/index.md) | Service manual source wording |
 | C4 | 26 Dec 2026 | [sound-chip.md](https://wiki.jamtronix.com/pcm80/sound-chip/index.md) | New page: DSP56002 programs, memory, block loading |

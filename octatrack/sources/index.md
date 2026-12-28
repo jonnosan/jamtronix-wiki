@@ -28,5 +28,12 @@ None of our own: this folder gathers other people's work.
 | A6 | [ot-tools](https://gitlab.com/ot-tools/ot-tools), [jhw/octapy](https://github.com/jhw/octapy), [slevental/octaslice](https://github.com/slevental/octaslice), [KaiDrange/OctaChainer2](https://github.com/KaiDrange/OctaChainer2) | file formats |
 | A7 | [altstrument: Octatrack](https://altstrument.org/devices/elektron-octatrack) | the catalogue: about 35 entries, listed in [boot-and-firmware.md](https://wiki.jamtronix.com/octatrack/boot-and-firmware/index.md) |
 | A8 | [elektronmods.com](https://elektronmods.com/), [modwerk.app](https://modwerk.app/) | where mod discussion moved |
+| A9 | [Awesome Music Gear Firmware: Octatrack](https://github.com/Lapin/awesome-music-gear-firmware#octatrack) | the list's Octatrack section; its [Elektron section](https://github.com/Lapin/awesome-music-gear-firmware#elektron) has the tools for the whole range |
+| A10 | [elekloader/elekloader](https://github.com/elekloader/elekloader) ([web builder](https://elekloader.github.io/elekloader/)) | a mod loader that builds a custom OS from the owner's stock file for several Elektron units; reported to have an Octatrack core and a settings mod |
+| A11 | [avocadev-labs/octamidsyx](https://github.com/avocadev-labs/octamidsyx) ([altstrument](https://altstrument.org/firmware/elektron-octatrack/octamidisyx)) | a macOS app that checks an OS `.syx` message by message and sends it to the startup menu's MIDI UPGRADE |
+| A12 | [roblg/ghidra-dsp56300](https://github.com/roblg/ghidra-dsp56300) | a Ghidra processor module for the DSP56300 family, for reading the DSP's code |
+| A13 | [brian3kb/digichain](https://github.com/brian3kb/digichain), [g-lok/chirashi](https://github.com/g-lok/chirashi), [pixelate/wavesync](https://github.com/pixelate/wavesync), [ClintH/gtbg](https://github.com/ClintH/gtbg) | sample chains, sliced-format conversion, library sync and sample preparation |
+| A14 | [GOONS: Octatrack](https://djgoons.com/firmware/elektron-octatrack), [FW//RADAR: Octatrack MKII](https://fwradar.com/p/elektron-octatrack-mkii/custom-firmware) | two more directories of the mods and tools |
+| A15 | [repeat98/modwerk pull request #2203](https://github.com/repeat98/modwerk/pull/2203) (draft) | the Alesis QuadraVerb's reverb programs as an effect on the Octatrack's DSP, run in an emulator only; see [quadraverb](https://wiki.jamtronix.com/quadraverb/index.md) |
 
 We found no official SysEx specification, service manual or schematic, and no confirmation of the MKI's chips.

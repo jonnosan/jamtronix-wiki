@@ -39,3 +39,4 @@ None used beyond reading the documents.
 | A11 | [polynominal.com: Akai MPC-60](https://www.polynominal.com/akai-mpc60/) | overview, converters, the 3.15 OS |
 | A12 | [mpc-forums.com](https://www.mpc-forums.com/) | owners' forum: 2.12, 2.14, 3.10 and 3.15 discussions (answers scripts with 403; not read in full) |
 | A13 | [git-moss/ConvertWithMoss](https://github.com/git-moss/ConvertWithMoss) | reads `.SET` files and floppy images, mainly samples and names (read only) |
+| A14 | [antoniograzioli/VintageEmulatorStudio](https://github.com/antoniograzioli/VintageEmulatorStudio) | a plug-in (AU, VST3) built on MAME that includes the MPC60 among its machines |

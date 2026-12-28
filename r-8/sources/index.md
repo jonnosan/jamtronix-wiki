@@ -39,3 +39,4 @@ None.
 | A11 | [Music Technology, Apr 1990: Roland R8M](https://www.muzines.co.uk/articles/roland-r8m/331) | review |
 | A12 | [Sound On Sound, Apr 1990: Roland R8M](https://www.muzines.co.uk/articles/roland-r8m/5789) | review |
 | A13 | [Music Technology, Jul 1993: Roland R-8 MKII](https://www.muzines.co.uk/articles/roland-r-8-mkii/5557) | review |
+| A14 | [hasibm1/r8-studio](https://github.com/hasibm1/r8-studio) | a desktop step sequencer that plays the R-8 with MIDI notes; no SysEx yet |

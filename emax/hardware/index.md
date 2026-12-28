@@ -77,7 +77,7 @@ The main CPU computes the envelopes and sends the control voltages, and has the 
 
 ### Logical: modified firmware
 
-None known. The SE software adds sound-making functions that run on the CPU: transform multiplication and a 24-oscillator spectrum synthesiser that writes samples (reported: [Music Technology, Jun 1988](https://www.muzines.co.uk/articles/e-mu-emax-se-hd/1103)).
+One unofficial OS, [EMAX 4.4 Loop Bar Seq](https://www.matrixsynth.com/2026/10/new-os-with-loop-bar-sequencer-for-emax.html), replaces the SE software's linear sequencer with a looping bar sequencer on an Emax I with the SE software (reported; not tried here). The SE software adds sound-making functions that run on the CPU: transform multiplication and a 24-oscillator spectrum synthesiser that writes samples (reported: [Music Technology, Jun 1988](https://www.muzines.co.uk/articles/e-mu-emax-se-hd/1103)).
 
 ### Block by block
 

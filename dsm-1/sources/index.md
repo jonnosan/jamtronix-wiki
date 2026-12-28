@@ -34,3 +34,6 @@ Facts are paraphrased from these documents, not quoted. No DSM-1 service manual 
 | A6 | [Vintage Synth Explorer: DSS-1 and DSM-1](https://www.vintagesynth.com/korg/dss-1) | dates |
 | A7 | [soundprogramming.net: Korg DSM-1](https://soundprogramming.net/samplers/korg/korg-dsm-1) | specifications |
 | A8 | [Sound On Sound: Korg DSS-1](https://www.soundonsound.com/reviews/korg-dss1) | retrospective on the keyboard |
+| A9 | [VSTizer DSS-1 (Kiss-Box)](https://www.kvraudio.com/product/vstizer-dss-1-by-kiss-box) | a plug-in editor and librarian for the DSS-1 (not the DSM-1) over RTP-MIDI, reported to move samples to and from the keyboard |
+| A10 | [ST-Log: Edit DSS](https://www.atarimagazines.com/st-log/issue29/08-1_ST_NEWS_KORG_DSS-1_EDITING_SOFTWARE.php) | news of Savant Audio's Atari ST patch editor and librarian for the DSS-1 |
+| A11 | [Vladistone/Arduino-MIDI-translator](https://github.com/Vladistone/Arduino-MIDI-translator) | an Arduino that turns MIDI CCs into the SysEx parameter changes of the DSS-1 and other early Korgs |

@@ -33,3 +33,4 @@ None.
 | A6 | [kvitekp/midigrids](https://github.com/kvitekp/midigrids) | MidiGrids for the MidiGAL, by the designer (source only) |
 | A7 | [kvitekp/midi2trigger](https://github.com/kvitekp/midi2trigger) | the designer's ATmega328 MIDI-to-trigger firmware |
 | A8 | [elektronauts: "Anybody using MidiGAL?"](https://www.elektronauts.com/t/anybody-using-midigal/50068) | owners' notes |
+| A9 | [fredguile/midipal](https://github.com/fredguile/midipal) | a MIDIpal fork, "custom firmware 1.5" (21 commits ahead): the channel filter also passes or blocks Start, Stop and Continue |

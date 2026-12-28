@@ -38,3 +38,4 @@ None.
 | A12 | [GForce Software, Oberheim DMX](https://www.gforcesoftware.com/products/oberheim-dmx/) | a software recreation |
 | A13 | [Electronics & Music Maker: Oberheim DX](https://www.muzines.co.uk/articles/oberheim-dx/6156) | review of the DX, the DMX's cut-down sibling |
 | A14 | [Electronic Soundmaker: Oberheim vs Drumulator](https://www.muzines.co.uk/articles/oberheim-vs-drumulator/3222) | the DX compared with the E-mu Drumulator |
+| A15 | [antoniograzioli/VintageEmulatorStudio](https://github.com/antoniograzioli/VintageEmulatorStudio) | Vintage Emulator Studio: a plug-in and app that embeds a patched MAME 0.289 and lists the DMX among its machines (bring your own ROMs) |

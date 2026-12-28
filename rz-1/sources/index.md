@@ -36,3 +36,6 @@ None.
 | A12 | [Sound On Sound, May 1986: Sampling Perc!](https://www.muzines.co.uk/articles/sampling-perc/1561) | review |
 | A13 | [Electronics & Music Maker, Apr 1986: Beauty and the Beat](https://www.muzines.co.uk/articles/beauty-and-the-beat/9279) | review |
 | A14 | [International Musician, Apr 1986: Casio RZ-1](https://www.muzines.co.uk/articles/casio-digital-sampling-rhythm-composer-rz-1/5164) | review |
+| A15 | [armandvedel/Casio-RZ-1](https://github.com/armandvedel/Casio-RZ-1) | [MAME's RZ-1 driver](https://github.com/mamedev/mame/blob/master/src/mame/casio/rz1.cpp) as a VST3 and AU instrument, with the panel drawn and played |
+| A16 | [Vintage Emulator Studio](https://github.com/antoniograzioli/VintageEmulatorStudio) | a MAME-based plug-in (AU, VST3) whose machines include the RZ-1 |
+| A17 | [jamiegrier7-alt/Drum-Rom-Designer-Casio-Rz-1](https://github.com/jamiegrier7-alt/Drum-Rom-Designer-Casio-Rz-1) | builds RZ-1 sample ROM images from synthesised or sampled sounds, and loads them live into a modified unit; early work |

@@ -79,7 +79,8 @@ flowchart LR
 ### Logical: modified firmware
 
 The Vailixi 3.50 OS (third party) replaces the main program; its maker's page lists sample editing, memory and SCSI changes but none to the voice
-(reported: [mpcstuff.com](https://mpcstuff.com/vailixi-upgraded-3-50-os-eprom-chip-set-akai-mpc3000)). None known beyond it.
+(reported: [mpcstuff.com](https://mpcstuff.com/vailixi-upgraded-3-50-os-eprom-chip-set-akai-mpc3000)). Later third-party OSes, on boot floppy or EPROM, add their
+own offline sample processing (a bit and rate crusher, time stretch, effects) (reported: [Deep88](https://www.deep88.com/vibecod/mpc3000/), [SPODMOD](https://www.mpc3000xl.com/)).
 
 ### Block by block
 

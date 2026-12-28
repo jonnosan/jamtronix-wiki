@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C29 | 28 Dec 2026 | [sources.md](https://wiki.jamtronix.com/motu-828mk3/sources/index.md) | More related projects credited |
 | C28 | 28 Dec 2026 | [README.md](https://wiki.jamtronix.com/motu-828mk3/index.md) | Firmware-starter rows I9 to I13 |
 | C27 | 28 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/motu-828mk3/hardware/index.md#dsp-program-firewire-v106) | DSP cache, stored form, multi-frame loop at 2× and 4× |
 | C26 | 28 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/motu-828mk3/boot-and-firmware/index.md#inside-the-boot-loader) | Boot loader read: own FPGA image, PAGE, start order |

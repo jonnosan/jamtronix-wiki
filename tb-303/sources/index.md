@@ -39,6 +39,10 @@ repository** — only the size and hashes above, so a copy can be checked. No im
 | R6 | [lmiori92/ucom43-tools](https://github.com/lmiori92/ucom43-tools) | a µCOM-43 disassembler and the finding that the related µPD553's TEST mode outputs ROM bytes and runs no code (bearing on the shared ROM tail) |
 | R7 | [notebook.zoeblade.com, µPD650](https://notebook.zoeblade.com/UPD650.html) | the µPD650 mask codes of the TR-606, TR-808 and TB-303, with technical notes |
 | R8 | [Robin Whittle, Devil Fish](http://www.firstpr.com.au/rwi/dfish/) | a long-standing technical analysis of the TB-303's circuit and sequencer design |
+| R9 | [Lemus ro-mono-303](https://github.com/lemus-dev/lemus/tree/main/machines/tb303) ([firmware notes](https://github.com/lemus-dev/lemus/blob/main/machines/tb303/docs/firmware.md)) | an emulator plug-in that runs the original µPD650C-133 program on an emulated µCOM-43 with the pattern RAM, key matrix, LEDs, DIN sync and the CV, gate, accent and slide latches; the voice is modelled from the service notes; the owner supplies the ROM |
+| R10 | [bjornlustic/SuperOS-303](https://github.com/bjornlustic/SuperOS-303) | replacement firmware for three socket boards, a fork of [djphazer/OS-303](https://github.com/djphazer/OS-303); its D650C mode runs the original program from the 303's mask ROM, uploaded once by the owner |
+| R11 | [x0xb0x](https://github.com/x0xb0x/x0xb0x.github.io) ([firmware code](https://github.com/a1k0n/x0xb0x)) | an open-source TB-303 clone with sequencer firmware of its own, not the original program |
+| R12 | [RobinSchmidt/Open303](https://github.com/RobinSchmidt/Open303) | an open-source emulation of the 303's voice; no sequencer firmware |
 
 See also the sibling [TR-808](https://wiki.jamtronix.com/tr-808/index.md) and the µPD650C family comparison,
 [compare-upd650c-tr808-tr606-tb303.md](https://wiki.jamtronix.com/topics/compare-upd650c-tr808-tr606-tb303/index.md).

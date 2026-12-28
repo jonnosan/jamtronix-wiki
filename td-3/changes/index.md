@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C9 | 28 Dec 2026 | [sources.md](https://wiki.jamtronix.com/td-3/sources/index.md), [README.md](https://wiki.jamtronix.com/td-3/index.md) | More related projects credited |
 | C8 | 28 Dec 2026 | [README.md](https://wiki.jamtronix.com/td-3/index.md) | Firmware-starter rows I9 to I13 |
 | C7 | 27 Dec 2026 | [midi-undocumented.md](https://wiki.jamtronix.com/td-3/midi-undocumented/index.md#messages) | Poly Chain mode and status: earlier publications credited |
 | C6 | 27 Dec 2026 | [compare-td-3-tb-303.md](https://wiki.jamtronix.com/td-3/compare-td-3-tb-303/index.md) | TB-303 release year 1981 |

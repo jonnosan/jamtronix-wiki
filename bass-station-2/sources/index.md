@@ -35,8 +35,14 @@ short script to split the SysEx stream and unpack the 7-bit payload per message.
 | P1 | [francoisgeorgy/BS2-SysEx](https://github.com/francoisgeorgy/BS2-SysEx) | the reverse-engineered **patch dump** format: the request `F0 00 20 29 00 33 00 40 F7`, a byte-by-byte parameter offset table (154-byte default dump), the two-byte value encoding, the constant bytes |
 | P2 | [francoisgeorgy/BS2-Web](https://github.com/francoisgeorgy/BS2-Web) | a browser patch editor built on P1's format |
 | P3 | [eclab/edisyn](https://github.com/eclab/edisyn) (Novation Bass Station II) | request/dump opcodes (`40`/`41`/`00`/`01`), the single 0–127 patch bank |
+| P4 | [KnobKraft Orm: Bass Station II adaptation](https://github.com/christofmuc/KnobKraft-orm/blob/master/adaptations/Novation_Bass_Station_II.py) | a patch adaptation (version 0.1, 2025) for the free KnobKraft Orm librarian, built on Novation's published SysEx frame |
+| P5 | [Patch Base: Bass Station II editor](https://coffeeshopped.com/patch-base/editor/novation/bass-station-ii) | a commercial editor and librarian for Mac and iPad; reported to edit every patch parameter, the Function settings and the AFX overlays, and to import patch and bank SysEx files |
+| P6 | [JoeMatt/BassStationIIMaxForLive](https://github.com/JoeMatt/BassStationIIMaxForLive) and [JoeMatt/Max4Live_BassStationII](https://github.com/JoeMatt/Max4Live_BassStationII) | Max for Live devices that control and show the synth's parameters |
+| P7 | [Cycling '74: Bass Station II Patch Editor](https://cycling74.com/projects/bass-station-ii-patch-editor) | a Max patch (2014) that reads the SysEx patch dump into an on-screen panel and sends CCs back |
+| P8 | [jakubthedeveloper/BS2LFO2](https://github.com/jakubthedeveloper/BS2LFO2) | a REAPER plug-in that steps LFO 2's waveform and speed over MIDI |
+| P9 | [altstrument.org: Bass Station II](https://altstrument.org/devices/novation-bass-station-ii/) | the custom-firmware directory's entry: no third-party firmware known; it lists [BS2-Web](https://altstrument.org/firmware/novation-bass-station-ii/bs2-web) |
 
 None of the prior art covers the firmware, the message-class architecture, the bootloader-entry command, the
-Identity Reply, the undocumented class-`0x33` commands, or the AFX overlay body — those are from the firmware read
-recorded here. The A-Station (a different Novation synth, in this repo) shares the `00 20 29` manufacturer ID but
+Identity Reply, the undocumented class-`0x33` commands, or the layout of the AFX overlay body ([Patch Base](https://coffeeshopped.com/patch-base/editor/novation/bass-station-ii)
+edits overlays but publishes no format) — those are from the firmware read recorded here. The A-Station (a different Novation synth, in this repo) shares the `00 20 29` manufacturer ID but
 **not** this SysEx format or CPU (it is an H8/300H; the BS2 is ARM Cortex-M3).

@@ -41,3 +41,6 @@ The Classic EOS, read and tried on a unit, with Ultra images compared, is in thi
 | A10 | [Vintage Synth Explorer: E-mu Emulator IV](https://www.vintagesynth.com/emu/emulator4) | the Ultra models |
 | A11 | [soundprogramming.net: E-Mu E4 Platinum](https://soundprogramming.net/samplers/e-mu/e-mu-e4-platinum/) | the Platinum's year |
 | A12 | [Wikipedia: E-mu Emulator](https://en.wikipedia.org/wiki/E-mu_Emulator) | the Ultra range |
+| A13 | [jake9050/emuCtrlr](https://github.com/jake9050/emuCtrlr) | a Ctrlr panel editor for EOS samplers, written on EOS 3.00b and reported to run on later versions up to 4.7 |
+| A14 | [jenlun/iso_to_samplers](https://github.com/jenlun/iso_to_samplers) | turns Akai, E-mu and Roland sample CDs into E4B banks on E-mu SCSI disk images for an E6400 Ultra, or one FAT disk for EOS 4.7 and later |
+| A15 | [altstrument: E6400](https://altstrument.org/devices/e-mu-e6400/) and the [awesome list: E-mu](https://github.com/Lapin/awesome-music-gear-firmware#e-mu) | both list Classic EOS items only; neither has an entry for the Ultra models |

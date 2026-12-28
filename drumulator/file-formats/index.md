@@ -23,7 +23,7 @@ What user data the Drumulator stores and how.
 | T4 | One segment | LOAD held with a segment number loads only that segment | documented |
 | T5 | Sound on the tape | a test tone like an insistent buzz | documented |
 
-The bit timing and the record layout are not given in the service manual and were not decoded.
+The bit timing and the record layout are not given in the service manual and were not decoded here; [drumucass](https://sourceforge.net/projects/drumucass/) is a set of tools for the format (reported).
 
 ### Memory
 

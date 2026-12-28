@@ -39,3 +39,8 @@ Facts are paraphrased from these documents, not quoted. Documents D1 to D3 are f
 | A8 | [Florian Anwander: Casio FZ-20M](http://www.florian-anwander.de/casio_fz20m/) | FZ-20M service manual and board scan |
 | A9 | [Vintage Synth Explorer: Casio FZ-1](https://www.vintagesynth.com/casio/fz-1) | specifications |
 | A10 | [soundprogramming.net: Casio FZ-10M](https://soundprogramming.net/samplers/casio/casio-fz-10m/) | specifications |
+| A11 | [filib.io: Notes on a 1987 Sampler's Firmware](https://filib.io/posts/2026-05-31-notes-on-a-1987-samplers-firmware.html) | a Ghidra read of the FZ-1 program: the interleave, the reset vector, voice allocation, one load and save path for disk, port and SysEx; and [the tools post](https://filib.io/posts/2026-05-29-tools-for-a-1987-sampler.html) |
+| A12 | [philipcunningham/fizzle](https://github.com/philipcunningham/fizzle) | a CLI and [browser editor](https://philipcunningham.github.io/fizzle/) that turns WAV and SFZ into FZ voices, full dumps and disk images; tested mainly on an FZ-10M |
+| A13 | [reubenfinger/FZED](https://github.com/reubenfinger/FZED) | optional software, loaded from disk, that puts the voice under real-time MIDI control (filter, envelopes, LFOs, a mod matrix), with a browser editor; tested on the FZ-1 |
+| A14 | [dean-musson/FZ-Editor-Librarian](https://github.com/dean-musson/FZ-Editor-Librarian) | a desktop editor and librarian for the FZ series over MIDI |
+| A15 | [DigitalArtDeco/FW_VZ_FZ_HS-XE](https://github.com/DigitalArtDeco/FW_VZ_FZ_HS-XE) | an ESP32 OLED replacement for the display of Casio VZ and FZ and Hohner HS models, hardware and firmware |

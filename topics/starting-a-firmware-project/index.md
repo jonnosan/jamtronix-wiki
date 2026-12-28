@@ -113,3 +113,18 @@ updating](https://wiki.jamtronix.com/e6400/boot-and-firmware/index.md#U3), so a 
 | H5 | **The only copy** | before writing anything, keep a copy of what will be overwritten: the original EPROMs, a dump of the flash, a backup of the user data |
 
 Each device's README gives its own hazards in row I12, and its Firmware starter box counts its messages not to send.
+
+## Where others have done this
+
+These sites collect other people's firmware work across many devices. Check them for your device before you start:
+someone may already have read its program, or replaced it.
+
+| ID | Resource | What it is |
+|---|---|---|
+| W1 | [altstrument](https://altstrument.org/) | a directory of custom firmware and tools for synths, grooveboxes, samplers, controllers and pedals, one page per device, with sources, licences and version history |
+| W2 | [Lapin/awesome-music-gear-firmware](https://github.com/Lapin/awesome-music-gear-firmware) | a curated list of custom firmware for music gear, links only, under brand and device headings |
+| W3 | [GOONS custom firmware directory](https://djgoons.com/firmware) | a directory of custom firmware, mods and tools for grooveboxes, samplers, synths and controllers, with licence, install method and latest release |
+| W4 | [FW//RADAR](https://fwradar.com/) | tracks makers' firmware releases per device, with custom-firmware pages for some devices |
+| W5 | [Modwerk](https://github.com/repeat98/modwerk) | a community workshop and module SDK for modding hardware, starting with the Elektron Octatrack |
+| W6 | [ajxs, "Introduction to Reverse-Engineering Vintage Synth Firmware"](https://ajxs.me/blog/Introduction_to_Reverse-Engineering_Vintage_Synth_Firmware.html) | a walk through reading a synth ROM in Ghidra, using the Yamaha DX7's firmware |
+| W7 | [The Usual Suspects](https://theusualsuspects.io/) | free emulation plug-ins of classic synths and effects that run their original firmware |

@@ -106,6 +106,7 @@ prints the clock and time constant, moves the vector base to 0xFFC000, and runs 
 | U9 | Over MIDI | **not on the Classic.** Boot v2.0a has no MIDI download, and EOS 4.62 drops MIDI File Dump. E-mu's E-Loader manual describes OS-over-MIDI for "EOS samplers" (hold ENTER at power-on, MIDI File Dump of a `.dli`), but the code for it ("Download OS from MIDI?", "Searching for OS…", File Dump of type `CEXE`/`EXE`) exists only in the **Ultra** loader that Ultra Flash Prep installs | code; documented (E-Loader manual) |
 | U10 | **A disk with bad sectors** | leaves the unit without a working OS: the boot block found the OS on it, erased the flash, then hit a read error during "Updating FLASH…" and asked "Try to boot from FLASH?" (not taken). Updating again from a good 4.62 disk restored the unit. Use only a disk that reads back without errors, and have a second good one ready | measured 17 Dec 2026 |
 | U11 | Size limit | the OS region ends where Resident Flash starts (0x140000); 4.62 is about 1.24 MB | code |
+| U12 | Smaller flash | a third-party 2 MB flash board (two 29F800BB, programmed off the unit with the image split in two) is made for Classic units whose flash is too small for EOS 4.x | reported ([nkrypth/emuclassic_2MB_eos_flashrom_clone](https://github.com/nkrypth/emuclassic_2MB_eos_flashrom_clone)) |
 
 ## Open questions
 

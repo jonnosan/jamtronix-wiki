@@ -43,3 +43,10 @@ None: no tool was run.
 | A13 | [KVR forum thread on Akai interpolation](https://www.kvraudio.com/forum/viewtopic.php?t=628777) | the interpolation in the S1000's voice chip |
 | A14 | [Wikipedia: Akai S1000](https://en.wikipedia.org/wiki/Akai_S1000) | models, dates, options |
 | A15 | [git-moss/ConvertWithMoss](https://github.com/git-moss/ConvertWithMoss) | reads and writes S1000 and S3000 volumes in disk and CD-ROM images |
+| A16 | [martincurkovic/akaiutil-gui](https://github.com/martincurkovic/akaiutil-gui) | a Qt front end for [akaiutil](https://sourceforge.net/projects/akaiutil/): S900, S1000 and S3000 disk images |
+| A17 | [chlorid/a_file_explorer](https://github.com/chlorid/a_file_explorer) | a web front end for [akaiutil](https://sourceforge.net/projects/akaiutil/): images, partitions, volumes and files of S900, S950, S1000, S1100 and S3000 |
+| A18 | [dialtr/akai-fs](https://github.com/dialtr/akai-fs) | a FUSE filesystem for S900, S1000 and S3000 disks, built from [akaiutil](https://sourceforge.net/projects/akaiutil/) (alpha) |
+| A19 | [yuyoi/AKAI-CD-ISO-MAKER](https://github.com/yuyoi/AKAI-CD-ISO-MAKER) | builds and reads S1000, S2000 and S3000 sample CDs; reading is reported tested, writing not |
+| A20 | [juanpc2018/Akai-S1000-Project](https://github.com/juanpc2018/Akai-S1000-Project) | an owner's collection of S1000 information, toward a recreation |
+| A21 | [reales/retromulator](https://github.com/reales/retromulator) | a plug-in whose "Akai S1000" is a sample engine that loads Akai disk images, not the S1000's firmware |
+| A22 | [altstrument: S1000](https://altstrument.org/devices/akai-s1000/) | the custom-firmware directory's page: no custom firmware listed, one CD tool |

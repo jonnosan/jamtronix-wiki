@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C17 | 28 Dec 2026 | [sources.md](https://wiki.jamtronix.com/drum-station/sources/index.md) | Other projects credited |
 | C16 | 28 Dec 2026 | [README.md](https://wiki.jamtronix.com/drum-station/index.md) | Firmware-starter rows I9 to I13 |
 | C15 | 27 Dec 2026 | [firmware-1.4.md](https://wiki.jamtronix.com/drum-station/firmware-1.4/index.md) | Key codes, restoring user memory, chip used |
 | C14 | 27 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/drum-station/hardware/index.md), [sound-chip.md](https://wiki.jamtronix.com/drum-station/sound-chip/index.md), [midi-documented.md](https://wiki.jamtronix.com/drum-station/midi-documented/index.md) | RAM end, AUDITION drum, voice start, program change |

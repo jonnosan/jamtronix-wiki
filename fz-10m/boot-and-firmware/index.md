@@ -8,6 +8,7 @@
 | V2 | FZ-1, FZ-10M | ROM version B; the two models have different images (FZ-1 "FZ1S/FZ2S", FZ-10M "MZ1B/MZ2B" by their dump names) | reported ([MAME fz1.cpp](https://github.com/mamedev/mame/blob/master/src/mame/casio/fz1.cpp)) |
 | V3 | FZ-20M | ROM version C, labelled for the hard disk | reported ([MAME fz1.cpp](https://github.com/mamedev/mame/blob/master/src/mame/casio/fz1.cpp)) |
 | V4 | Program files | a disk file of type 5 is loaded at 6000h and run; Casio's optional software (diagnostics, the FZ-20M's HDD Operator) is delivered this way | documented (programmer's reference, service manual); reported ([Sound On Sound, August 1989](https://www.muzines.co.uk/articles/casio-fz20m-sampler/5621)) |
+| V5 | FZ-1 program | the two EPROMs interleave even and odd bytes; the reset vector jumps to `F000:0650`; one routine resets the sound engine at power-on and at every mode change; LOAD and SAVE share one path for floppy, the external port and SysEx, so a voice has the same bytes on disk as in a dump | reported ([filib.io](https://filib.io/posts/2026-05-31-notes-on-a-1987-samplers-firmware.html)), for the FZ-1's image |
 
 No image is linked: Casio never issued one for download. A full disassembly of the FZ-1 OS (about 1 MB of source) and a help file on its ROM routines have been shared on an owners' site; they were not read for this page, and are not linked because they are made from the ROM image (reported).
 

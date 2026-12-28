@@ -40,3 +40,6 @@ EOS 4.62, read and tried on a unit, is in this repo's [E6400 folder](https://wik
 | A12 | [FireNX70/sampler_doc](https://github.com/FireNX70/sampler_doc) | `.E4B` and EMU3 field notes |
 | A13 | [emu.tools](https://www.emu.tools/) (Ray Bellis) | web tools for EOS samplers: a bank viewer and a remote front panel |
 | A14 | [HxC floppy emulator](https://hxc2001.com/) | a Gotek interface mode for E-mu ESI/EOS floppies |
+| A15 | [R-Massive: E-mu Emulator IV EOS CD-ROM Creation](https://zine.r-massive.com/e-mu-emulator-iv-eos-cd-rom-creation/) | making EOS CD-ROM images on a computer from `.E4B` banks; the classic (non-FAT) EOS disk format that computers cannot read |
+| A16 | [MAME's Emulator Three driver](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu3.cpp) | a skeleton of the EIII, the EIV's predecessor, by AJR; no EIV or e64 driver exists as of 28 Dec 2026 |
+| A17 | [awesome-music-gear-firmware: E-mu](https://github.com/Lapin/awesome-music-gear-firmware#e-mu) | the custom-firmware list's E-mu heading: our [EOS 4.63](https://wiki.jamtronix.com/e6400/eos-4.63/index.md) patch for classic EOS samplers, tried on the E6400 only |

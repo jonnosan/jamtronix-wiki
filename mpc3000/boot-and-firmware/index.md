@@ -17,9 +17,10 @@ No image was read here. The sizes and versions are those [MAME](https://github.c
 
 | ID | Step | Tag |
 |---|---|---|
-| B1 | the OS runs from the EPROMs; nothing is loaded from disk to start it | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/mpc3000.cpp)); inferred |
+| B1 | the OS runs from the EPROMs; Akai's own versions need no disk to start | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/mpc3000.cpp)); inferred |
 | B2 | with a floppy in the drive at power-on, the first `.APS` file is loaded with its sounds; with none, up to 24 `.PGM` files; then the first `.ALL` file | documented |
 | B3 | with no floppy and a SCSI hard disk, `STARTUP.APS` (with its sounds) and `STARTUP.ALL` are loaded from partition A | documented |
+| B4 | with a floppy (or Gotek image) holding an OS file (`STARTUP.SYS`) in the drive at power-on, that OS is loaded and run in place of the EPROMs' own; it is looked for on the floppy only, not on SCSI | reported ([3K PLUS on altstrument.org](https://altstrument.org/firmware/akai-mpc3000/3k-plus), [SPODMOD on altstrument.org](https://altstrument.org/firmware/akai-mpc3000/spodmod-mpc3000xl), [Deep88](https://www.deep88.com/vibecod/mpc3000/)) |
 
 No key held at power-on, test mode or diagnostics was found in the manual, the service manual or any other source read.
 
@@ -27,8 +28,9 @@ No key held at power-on, test mode or diagnostics was found in the manual, the s
 
 | ID | Step | Tag |
 |---|---|---|
-| U1 | replace the two OS EPROMs; there is no loader in any source read | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/mpc3000.cpp)); inferred |
-| U2 | third-party chip sets (Vailixi 3.50) are sold as EPROMs that go in place of Akai's | reported ([mpcstuff.com](https://mpcstuff.com/vailixi-upgraded-3-50-os-eprom-chip-set-akai-mpc3000)) |
+| U1 | replace the two OS EPROMs: Akai's only route; no Akai update disk is known | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/mpc3000.cpp)); inferred |
+| U2 | third-party OS chip sets go in place of Akai's: Vailixi 3.50, [SPODMOD](https://www.mpc3000xl.com/) EPROM 1.1, and the [Track Mute Edition](https://www.deep88.com/vibecod/mpc3000/)'s LS and MS pair | reported ([mpcstuff.com](https://mpcstuff.com/vailixi-upgraded-3-50-os-eprom-chip-set-akai-mpc3000), [SPODMOD](https://www.mpc3000xl.com/), [Deep88](https://www.deep88.com/vibecod/mpc3000/)) |
+| U3 | a third-party OS on a boot floppy or Gotek image, loaded at each power-on ([B4](#B4)) and gone when the disk is removed: the [Track Mute Edition](https://www.deep88.com/vibecod/mpc3000/), [SPODMOD](https://www.mpc3000xl.com/) Floppy 1.0 (on Vailixi 3.50 only) and [3K PLUS](https://altstrument.org/firmware/akai-mpc3000/3k-plus) | reported ([Deep88](https://www.deep88.com/vibecod/mpc3000/), [SPODMOD](https://www.mpc3000xl.com/), [3K PLUS on altstrument.org](https://altstrument.org/firmware/akai-mpc3000/3k-plus)) |
 
 ## Open questions
 

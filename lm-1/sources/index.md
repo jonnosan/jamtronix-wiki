@@ -33,3 +33,5 @@ None beyond a hex viewer and our own comparison scripts.
 | A5 | [Wikipedia: Linn LM-1](https://en.wikipedia.org/wiki/Linn_LM-1) | history, dates, numbers built |
 | A6 | [Synthesizer firmware collection, midisoft.de](https://www.midisoft.de/firmware/Synthesizer_Firmware_Update_Eproms.html) | a public archive with Linn sound chips |
 | A7 | [Synth EPROM dumps, dbwbp.com](https://dbwbp.com/index.php/9-misc/37-synth-eprom-dumps) | a public archive with Linn chips |
+| A8 | [Aly James Lab VProm](https://www.alyjameslab.com/alyjameslabvlinn.html) (first released as VLinn LM-1) | a commercial plug-in that models the LM-1's per-voice clocks and filters and plays sound-chip data, the owner's own chips included, in real time |
+| A9 | [MAME linndrum.cpp](https://github.com/mamedev/mame/blob/master/src/mame/linn/linndrum.cpp) | driver for the [LinnDrum](https://wiki.jamtronix.com/linndrum/index.md), the successor (not the LM-1): its Z80 firmware, voice cores and filters |

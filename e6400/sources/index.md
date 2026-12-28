@@ -66,3 +66,7 @@ None of these files are in this repo. Check your own copy against the SHA-256.
 | Y18 | [uweseimet/scsi2pi](https://github.com/uweseimet/scsi2pi) | SCSI2Pi, the successor to PiSCSI: a SCSI target daemon, `s2pctl`, and the `s2pexec` initiator that sends any SCSI command (FULLSPEC boards) |
 | Y19 | [PiSCSI/piscsi](https://github.com/PiSCSI/piscsi) and [PiSCSI/piscsi-hw](https://github.com/PiSCSI/piscsi-hw) | the Raspberry Pi SCSI interface boards, their schematics (including the termination power) and the original target software |
 | Y20 | [rdmark/OpenSMDI](https://github.com/rdmark/OpenSMDI) | an open implementation of SMDI, the message layouts the sample transfers follow |
+| Y21 | [nkrypth/emuclassic_2MB_eos_flashrom_clone](https://github.com/nkrypth/emuclassic_2MB_eos_flashrom_clone) | a 2 MB flash board for Classic EIV and E4 units, two 29F800BB programmed off the unit, so units with smaller flash can run EOS 4.x (a prototype, by its author's account) |
+| Y22 | [JohnnyGadget/E4_Open_Interface](https://github.com/JohnnyGadget/E4_Open_Interface) | a Python preset editor for EOS samplers over SysEx (pre-release) |
+| Y23 | [altstrument: E6400](https://altstrument.org/devices/e-mu-e6400/) | the custom-firmware directory's page for the E6400; no firmware listed on it |
+| Y24 | [awesome-music-gear-firmware: E-mu](https://github.com/Lapin/awesome-music-gear-firmware#e-mu) | the list's E-mu section: EOS 4.63 (ours) |

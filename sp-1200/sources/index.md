@@ -31,3 +31,12 @@ None.
 | A3 | [Sound On Sound, Sep 2002: 30 years of E-mu](https://www.soundonsound.com/music-business/30-years-emu) | company history |
 | A4 | [Sound On Sound, Oct 1987: E-mu SP1200](https://www.muzines.co.uk/articles/e-mu-sp1200/2517) | review when it was new |
 | A5 | [HxC forum: SP1200 with an HxC floppy emulator](https://hxc2001.com/floppy/forum/viewtopic.php?f=14&t=714) | owners fitting floppy emulators |
+| A6 | [mod_pr4x1s](https://sp1200.pr4x1s.fm/) ([altstrument](https://altstrument.org/firmware/rossum-electro-music-sp-1200/mod-pr4x1s)) | a mod of the Rossum reissue's firmware, built in the browser from Rossum's own 1.04 and run from memory only: a two-line display, count-in, pad output readout, undo |
+| A7 | [altstrument: Rossum SP-1200](https://altstrument.org/devices/rossum-electro-music-sp-1200/) and the [awesome list: SP-1200](https://github.com/Lapin/awesome-music-gear-firmware#sp-1200) | both list mod_pr4x1s; none for E-mu's units |
+| A8 | [altstrument: Behringer SP1200X](https://altstrument.org/devices/behringer-sp1200x/) | a clone of the SP-1200 announced with open firmware; a different machine |
+| A9 | [R-Massive: E-mu SP1200 floppy extractor](https://zine.r-massive.com/emu-sp1200-floppy-extractor/) | pulls WAV samples out of HFE and raw IMG images of 3.5" DD disks |
+| A10 | [R-Massive: Greaseweazle for E-mu SP1200](https://zine.r-massive.com/greaseweazle-for-emu-sp1200/) | reads SP-1200 floppies as flux with a Greaseweazle and writes HFE images |
+| A11 | [numerisch/sp1200-bank-creator](https://github.com/numerisch/sp1200-bank-creator) | a macOS kit editor for Rossum `.sp12` banks and E-mu HFE v1 images |
+| A12 | [Mudb0y/libmd12](https://github.com/Mudb0y/libmd12) | a C library of the SP-1200's and SP-12's audio path, built from the service manual schematics and E-mu's firmware |
+| A13 | [Lytrix/EMU-SP1200](https://github.com/Lytrix/EMU-SP1200) | a schematic and parts list of the original, as a base for clones |
+| A14 | [Lemus em-drums-12](https://github.com/lemus-dev/lemus/tree/main/machines/sp12) | an emulator plug-in (AGPL-3.0) of the sibling SP-12 Turbo that runs its operating system 2.6 on a Z-80 (MAME's core), with the board modelled from the service manual's schematics (reported) |

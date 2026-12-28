@@ -30,6 +30,8 @@ and [S-550 HD5-IF Hard Disk Utility](https://www.roland.com/us/support/by_produc
 | B5 | With the HD5-IF fitted, the S-550 looks for SCSI drives at start-up and can hang if a drive is not ready or the chain is wrongly terminated | documented ([supplemental notes](https://cdn.roland.com/assets/media/pdf/S330_550Basics.pdf)) |
 | B6 | The boot ROM's version can be shown: hold ten-key 1 at power-on, then follow a disk procedure the owner's page describes; the related W-30 shows its ROM version with F1 held at power-on | reported ([llamamusic.com](https://llamamusic.com/s50s550/DIY_page.html)) |
 | B7 | A hidden test mode is not documented for these units. The S-50's designer reportedly left test modes in its system software (a retrigger test and a note-number display) | reported ([llamamusic.com](https://llamamusic.com/s50s550/s50s550_updates_archive.html)) |
+| B8 | In MAME built from current source (26 Dec 2026), Roland's System Utility 1.13 disk boots the S-550 to the PLAY screen and the panel buttons change pages; sound was not tried, and the 0.289 release stays on the title screen | reported ([ChipLuxury-EWA/roland-s50](https://github.com/ChipLuxury-EWA/roland-s50/tree/main/other-samplers)) |
+| B9 | The related W-30 has a ROM monitor: hold USER at power-on, and it talks serial through the MIDI sockets | reported ([slittorin/roland-w30-midi-serial](https://github.com/slittorin/roland-w30-midi-serial)) |
 
 ## Firmware update
 

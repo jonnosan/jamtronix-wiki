@@ -41,6 +41,10 @@ meta events, byte counts):
 | A5 | [spgarbet/mioctl](https://codeberg.org/spgarbet/mioctl) | a command-line tool for the later mioXL/XM (TNG protocol), not these two |
 | A6 | [iConnectivity support site](https://iconnectivitysupport.zendesk.com/hc/en-us) | alternating LEDs mean the boot loader; which jack to update through |
 | A7 | [altstrument](https://altstrument.org/) ([its data](https://github.com/philmillman/altstrument)) | lists no custom firmware or tool for either unit |
+| A8 | [Vaultnaemsae/iconfig-modern](https://github.com/Vaultnaemsae/iconfig-modern) | a rebuild of [iConnectivity/iConfig](https://github.com/iConnectivity/iConfig) 4.2.7 with Qt 6 for current Macs |
+| A9 | [intelliriffer/iConfigMac26](https://github.com/intelliriffer/iConfigMac26) | another Qt 6 build of [iConnectivity/iConfig](https://github.com/iConnectivity/iConfig) for Apple Silicon Macs |
+| A10 | [Drumfix/mio-rtpdriver](https://github.com/Drumfix/mio-rtpdriver) | a Linux ALSA client for the Ethernet port of iConnectivity's mio and iConnectMIDI units; notes where their network MIDI departs from the specification ([midi-documented.md](https://wiki.jamtronix.com/iconnectivity/midi-documented/index.md#W11)) |
+| A11 | [g-s-k/mio-rtp-rust](https://github.com/g-s-k/mio-rtp-rust) | a Rust rewrite of [Drumfix/mio-rtpdriver](https://github.com/Drumfix/mio-rtpdriver), unfinished |
 
 We found no teardown, processor identification, decode of the update payload, description of test mode, or
 alternative firmware.

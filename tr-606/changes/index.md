@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C6 | 28 Dec 2026 | [sources.md](https://wiki.jamtronix.com/tr-606/sources/index.md), [boot-and-firmware.md](https://wiki.jamtronix.com/tr-606/boot-and-firmware/index.md#firmware-update), [README.md](https://wiki.jamtronix.com/tr-606/index.md), [hardware.md](https://wiki.jamtronix.com/tr-606/hardware/index.md) | More related projects credited; SuperOS-606, RE-CPU and TR-6oh6 boards |
 | C5 | 28 Dec 2026 | [README.md](https://wiki.jamtronix.com/tr-606/index.md) | Firmware-starter rows I9 to I13 |
 | C4 | 27 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/tr-606/hardware/index.md), [midi-documented.md](https://wiki.jamtronix.com/tr-606/midi-documented/index.md) | Trigger outputs and clock part fixed; tail questions, diagram updated |
 | C3 | 26 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/tr-606/hardware/index.md#block-diagrams) | Added block diagrams |

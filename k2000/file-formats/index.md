@@ -24,7 +24,7 @@ file is the data once it is off the wire or off the disk.
 |---|---|---|---|
 | Y1 | `.KRZ` | K2000 objects (programs, keymaps, samples …) | documented |
 | Y2 | `.K25`, `.K26` | the same for the K2500 and K2600; the newer models load older files, and compatibility files help the other way | documented ([Kurzweil K2500R page](https://kurzweil.com/k2500r/)) |
-| Y3 | `.KOS` | an operating system for the boot loader | documented (K2vx guide) |
+| Y3 | `.KOS` | an operating system for the boot loader ([layout](#os-file-kos)) | documented (K2vx guide) |
 | Y4 | `BOOT.MAC` | a macro the unit loads at start-up | documented ([Kurzweil K2500R page](https://kurzweil.com/k2500r/)); reported ([lentferj/k2kremote](https://github.com/lentferj/k2kremote)) |
 
 ### Object file (`.KRZ`, `.K25`, `.K26`)
@@ -38,6 +38,20 @@ file is the data once it is off the wire or off the disk.
 | F5 | Sample data | 16-bit big-endian PCM, one block after the objects | reported ([xrisw-aeae/wav2krz](https://github.com/xrisw-aeae/wav2krz)) |
 
 The writer credits [KurzFiler](https://sourceforge.net/projects/kurzfiler/), the older Java tool, for the format. Whether SysEx object data (WRITE messages) carries the same per-object bytes is not established here (inferred: likely, since both are the unit's object database).
+
+### OS file (`.KOS`)
+
+The layout as [psobot's KOS packer](https://gist.github.com/psobot/bf50c2090bb0fbe5380aefaafea17eed) reads and writes it; not checked here against an OS file.
+
+| ID | Part | Contents | Tag |
+|---|---|---|---|
+| O1 | Header | `SYS0` (K2500), or `SYS2` (K2600) followed by three 4-byte words: the number of files in the set, this file's index, its number of blocks | reported ([psobot's KOS packer](https://gist.github.com/psobot/bf50c2090bb0fbe5380aefaafea17eed)) |
+| O2 | Blocks | each a 4-byte big-endian flash address, then 128 KB (`0x20000`) of data, then a 4-byte checksum | reported ([psobot's KOS packer](https://gist.github.com/psobot/bf50c2090bb0fbe5380aefaafea17eed)) |
+| O3 | Block checksum | over the block's bytes: add the byte, then rotate the 32-bit sum left by one bit | reported ([psobot's KOS packer](https://gist.github.com/psobot/bf50c2090bb0fbe5380aefaafea17eed)) |
+| O4 | K2600 sets | the OS is split over several `.KOS` files (A, B …), at most 11 blocks each | reported ([psobot's KOS packer](https://gist.github.com/psobot/bf50c2090bb0fbe5380aefaafea17eed)) |
+
+The packer is reported to work for the K2500 and K2600 and not the K2661. [Peter Sobot, "Patching the
+K2500"](https://petersobot.com/blog/patching-the-k2500/) describes flashing an OS changed this way.
 
 ### Tools
 

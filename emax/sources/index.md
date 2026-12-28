@@ -35,7 +35,7 @@ None: desk research only.
 | A1 | [MAME emax driver](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emax.cpp) | skeleton driver by AJR for the Emax, the SCSI Emax and the Emax II: CPU, peripherals, addresses, ROM parts; no sound |
 | A2 | [HxC Floppy Emulator](https://hxc2001.com/floppy_drive_emulator/) | Emax and Emax II floppy images (`.em1`, `.em2`, with the OS image beside them) |
 | A3 | [HxC Gotek firmware: image loaders](https://hxc2001.com/docs/gotek-floppy-emulator-hxc-firmware/pages/emulation-from-images.html) | the EMAX EM1 and EM2 loader on Gotek drives |
-| A4 | [EMXP (MATRIXSYNTH post)](https://www.matrixsynth.com/2007/06/emxp.html) | Emax disk and file utility by Kris Van de Cappelle (named as its developer by [HxC](https://hxc2001.com/floppy_drive_emulator/)); its own site no longer answers |
+| A4 | [EMXP](https://www.emxp.net/) ([MATRIXSYNTH post](https://www.matrixsynth.com/2007/06/emxp.html)) | disk and file utility for the Emax, Emax II, Emulator I to III, ESI and SP-12, version 3.11.5; its developer named as Kris Van de Cappelle by [HxC](https://hxc2001.com/floppy_drive_emulator/) |
 | A5 | [HxC forum: HFE back to EM1](https://hxc2001.com/floppy/forum/viewtopic.php?p=10204) | owners converting between image formats with EMXP |
 | A6 | [Awave Studio 12.9 (KVR news)](https://www.kvraudio.com/news/fmj-software-updates-awave-studio-to-v12-9-63471) | reads `.EB1` and `.EM1` banks |
 | A7 | [EmuComBox / EMuSer USB-to-RS-422 adapter (sequencer.de)](https://sequencer.de/blog/usb-rss422-adapter-for-emu-emax-emax-ii-emulator-ii/8434) | do-it-yourself adapter for the Emax's computer port |
@@ -45,3 +45,6 @@ None: desk research only.
 | A11 | [Wikipedia: E-mu Emax](https://en.wikipedia.org/wiki/E-mu_Emax) | models, prices, dates; flagged as needing more citations |
 | A12 | [Vintage Synth Explorer: Emax](https://www.vintagesynth.com/e-mu/emax) | specifications |
 | A13 | [git-moss/ConvertWithMoss](https://github.com/git-moss/ConvertWithMoss) | reads and writes Emax and Emax II banks; its [Emax bank notes](https://github.com/git-moss/ConvertWithMoss/blob/main/documentation/design/EMAX_FORMAT.md) give the bank header, preset, voice and sample records |
+| A14 | [EMAX 4.4 Loop Bar Seq (MATRIXSYNTH post)](https://www.matrixsynth.com/2026/10/new-os-with-loop-bar-sequencer-for-emax.html) | an unofficial OS for the Emax I with the SE software, built on 4.2.2: a looping bar sequencer with overdub, track mutes, quantise and swing, count-in; beta, its author not named |
+| A15 | [futschikato/EMuSer](https://github.com/futschikato/EMuSer) ([EMXP's EMuSer page](https://www.emxp.net/EMuSer.htm)) | the USB-to-RS-422 adapter's design, forked from Kris Van de Cappelle's |
+| A16 | [aselstyne/E4B-Repair-Tool](https://github.com/aselstyne/E4B-Repair-Tool) | Emax II banks translated by an Emulator IV: which E4B fields the translation gets wrong, and their correction |

@@ -48,5 +48,7 @@ Each was read, none was run.
 | R7 | [R-Massive, the RZ-1 article](https://zine.r-massive.com/?p=4597) | the µPD7811 mode-pin table (MODE0/MODE1 high = ROM-less) |
 | R8 | [Attack Magazine, interview with Atsushi Hoshiai](https://www.attackmagazine.com/features/interview/atsushi-hoshiai-the-man-behind-the-tr-909/) | who wrote the program, and the design team |
 | R9 | [Addictive Instruments, Revolution 909](https://addictiveinstruments.fr/en/kits/1-revolution909.html) | an aftermarket replacement board (2024) with new firmware, keeping v1/v4 selectable |
+| R10 | [MAME's µPD7810 family core](https://github.com/mamedev/mame/blob/master/src/devices/cpu/upd7810/upd7810.cpp) | the CPU core the TR-909 driver uses (it models the µPD7811 too) |
+| R11 | [Roland, TR-909 Software Rhythm Composer](https://www.roland.com/us/products/rc_tr-909/) | Roland's own plug-in recreation, modelled from units and circuit diagrams (ACB) |
 
 On every other page, each of these is linked directly where it is mentioned.

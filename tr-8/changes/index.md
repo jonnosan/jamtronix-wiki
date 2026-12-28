@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C9 | 28 Dec 2026 | [sources.md](https://wiki.jamtronix.com/tr-8/sources/index.md), [README.md](https://wiki.jamtronix.com/tr-8/index.md), [hardware.md](https://wiki.jamtronix.com/tr-8/hardware/index.md) | More related projects credited |
 | C8 | 28 Dec 2026 | [README.md](https://wiki.jamtronix.com/tr-8/index.md) | Firmware-starter rows I9 to I13 |
 | C7 | 27 Dec 2026 | [midi-documented.md](https://wiki.jamtronix.com/tr-8/midi-documented/index.md), [hardware.md](https://wiki.jamtronix.com/tr-8/hardware/index.md) | Notes without 7X7, more messages, diagram fixes, Ghidra |
 | C6 | 26 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/tr-8/hardware/index.md#block-diagrams) | Added block diagrams |

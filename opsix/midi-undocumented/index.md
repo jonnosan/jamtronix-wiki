@@ -24,7 +24,7 @@ unit.**
 The server binds the rpcz request/reply socket on `tcp://*:50000` (every interface, so the USB network too) and a
 ZeroMQ PUB socket on `tcp://*:50001`. The port is the program's second argument; 50000 is the default [code:
 `main` at `0x004e8b40`, server at `0x00758060`]. Bonjour advertises the service as `_korg-synth._tcp` [code:
-`0x0098a050`].
+`0x0098a050`; also reported by [peterswimm/korg-cm3-research](https://github.com/peterswimm/korg-cm3-research)].
 
 | ID | Service | Methods | Notable methods | Tag |
 |---|---|---|---|---|

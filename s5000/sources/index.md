@@ -37,5 +37,6 @@ None: no tool was run for this page.
 | A11 | [Vintage Synth Explorer: Akai S5000](https://www.vintagesynth.com/akai/s5000) | the year and specifications |
 | A12 | [Harmony Central: S5000/S6000 V2.1](https://www.harmonycentral.com/news/uncategorized/akai-s5000s6000-v21-offers-extensive-new-features-r7634/) | the OS 2.1 announcement |
 | A13 | [git-moss/ConvertWithMoss](https://github.com/git-moss/ConvertWithMoss) | reads and writes `.akp`/`.akm`; [AKP notes](https://github.com/git-moss/ConvertWithMoss/blob/main/documentation/design/AKAI_AKP_FORMAT.md) |
+| A14 | [xplorer2716/XS56K](https://github.com/xplorer2716/XS56K) | a JUCE SysEx library aiming at every S5000/S6000 message, an MCP server and a partly built editor; reported run on an S5000 with OS 2.14 |
 
 On every other page, link a project or write-up directly wherever it is mentioned.

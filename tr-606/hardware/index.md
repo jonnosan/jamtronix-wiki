@@ -81,7 +81,9 @@ flowchart LR
 
 ### Logical: modified firmware
 
-None known. The program is in mask ROM.
+The program is in mask ROM, so a modified one means a replacement CPU: [bjornlustic/SuperOS-606](https://github.com/bjornlustic/SuperOS-606),
+[sunflowr/recpu](https://github.com/sunflowr/recpu) and [Tubbutec's TR-6oh6](https://tubbutec.de/tr-6oh6/) each put new firmware in the CPU's
+place (reported). None changes the stock program itself.
 
 ### Block by block
 

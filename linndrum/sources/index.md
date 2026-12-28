@@ -41,3 +41,4 @@ chip circulate, 73 bytes apart; every difference is a bit that reads 1 instead o
 | A7 | [thesynthdump.com](https://thesynthdump.com/) | public archive of synth ROMs |
 | A8 | [seriescircuits.com ROM archive](https://seriescircuits.com/vintage-synthesizer-rom-archive/) | public archive with Linn chips |
 | A9 | [Music Technologies Group EPROM list](http://www.musictechnologiesgroup.com/mtg_eproms.htm) | lists LinnDrum 3.1 and Linn 9000 versions |
+| A10 | [Vintage Emulator Studio](https://github.com/antoniograzioli/VintageEmulatorStudio) | a MAME-based plug-in (AU, VST3) whose machines include the LinnDrum |

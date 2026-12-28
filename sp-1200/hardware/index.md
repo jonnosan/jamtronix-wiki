@@ -81,7 +81,7 @@ flowchart LR
 
 ### Logical: modified firmware
 
-None known. Rossum's reissue keeps the original circuit and board layouts with few exceptions, expands the sample memory to the most the original sound engine can address, and adds memory-card functions to the OS (documented: [Rossum, SP-1200 product page](https://www.rossum-electro.com/products/sp-1200/)).
+None known for E-mu's units. For the reissue, [mod_pr4x1s](https://sp1200.pr4x1s.fm/) loads a modified build of Rossum's 1.04 into memory, so it is gone at power-off (reported: [altstrument](https://altstrument.org/devices/rossum-electro-music-sp-1200/)). Rossum's reissue keeps the original circuit and board layouts with few exceptions, expands the sample memory to the most the original sound engine can address, and adds memory-card functions to the OS (documented: [Rossum, SP-1200 product page](https://www.rossum-electro.com/products/sp-1200/)).
 
 ### Block by block
 

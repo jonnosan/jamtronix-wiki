@@ -48,6 +48,7 @@ All issued by Strymon. Read for their message framing only. The file-store links
 | A5 | [LeeAllenAF/cygnusX2 TimeLine notes](https://github.com/LeeAllenAF/cygnusX2/blob/main/docs/hardware/devices/strymon-timeline.md) | a TimeLine time-set SysEx from Strymon support and a request list quoted from a BigSky forum thread |
 | A6 | [levinelson/bigskymx-mcp](https://github.com/levinelson/bigskymx-mcp) | the **BigSky MX**'s USB SysEx protocol and preset format: a different platform, listed for comparison |
 | A7 | [gravestench/pd-bigsky-reverb](https://github.com/gravestench/pd-bigsky-reverb) | a Pure Data reverb modelled on the BigSky's sound: not about the firmware |
+| A8 | [FW//RADAR: Strymon BigSky](https://fwradar.com/p/strymon-bigsky) | a firmware tracker's page: the releases 1.15 (Feb 2014) to 1.49 (Mar 2019) with dates, and Strymon's notes for 1.49 |
 
 No teardown, board photo, service document or ROM dump of the BigSky was found (searched 20 Dec 2026, including
 [DBWBP's EPROM dumps](https://dbwbp.com/index.php/9-misc/37-synth-eprom-dumps) and

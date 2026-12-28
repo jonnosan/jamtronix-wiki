@@ -40,3 +40,6 @@ A headless disassembler (Z80), run off line over the two images.
 | A11 | [Zoe Blade's notebook: S612](https://notebook.zoeblade.com/S612.html) | a bibliography of reviews and users |
 | A12 | [Espen Kraft: S700 and S900 sample dumps, with the S612, via matrixsynth](https://www.matrixsynth.com/2022/05/akai-s700-s900-midi-sample-dumps.html) | a video tutorial on dumps between Akai samplers |
 | A13 | [git-moss/ConvertWithMoss](https://github.com/git-moss/ConvertWithMoss) | reads S612 Quick Disk images; its [S612 notes](https://github.com/git-moss/ConvertWithMoss/blob/main/documentation/design/AKAI_S612_FORMAT.md) give the disk block, the 32 parameters and the SysEx dump |
+| A14 | [opt-fx/s612rx](https://github.com/opt-fx/s612rx) | S612rx, a browser tool ([opt-fx.com/s612rx](https://opt-fx.com/s612rx/)) that sends a sound to the S612 and reads one back over MIDI, edits it, and keeps a library as Quick Disk images; tested on one unit by its own account |
+| A15 | [rogerkl/Axs7](https://github.com/rogerkl/Axs7) | a browser sample editor for the S700 and X7000 that also loads S612 Quick Disk images |
+| A16 | [altstrument: S700 / X7000](https://altstrument.org/devices/akai-s700-x7000/) | the custom-firmware directory's page for the S612's successors (no S612 page): no custom firmware, only Axs7 |

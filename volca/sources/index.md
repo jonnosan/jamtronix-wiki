@@ -60,6 +60,15 @@ correct decode gives 65,536 bytes for the bass and 32,768 for the beats, with ev
 | P15 | [pajen/volcafmpatchdecoder](https://github.com/pajen/volcafmpatchdecoder) | the fm's audio program export decoded to DX7 SysEx |
 | P16 | [hj-oja/vdcf](https://github.com/hj-oja/vdcf) | custom firmware for the volca drum; its update boot loader is separate and never overwritten |
 | P17 | [altstrument: volca fm](https://altstrument.org/devices/korg-volca-fm) | the catalogue of the fm's unofficial firmware and tools |
+| P18 | [altstrument: volca bass](https://altstrument.org/devices/korg-volca-bass/) and [volca beats](https://altstrument.org/devices/korg-volca-beats/) | bass: [REWORKD](https://github.com/labestiaroot/vbassreworkd), the [velocity and legato firmware](https://github.com/mpasserini/volca-bass-custom-firmware), [Volca.CC](https://github.com/JHAvrick/volcacc), [VolcaShare](https://github.com/waterjump/volca-share), [Volca Revival Studio](https://github.com/fantuz/KORG-VOLCA-revival); beats: [BEATROOTS](https://github.com/pauloricca/beatroots) and a [node.js driver](https://github.com/danielstern/volca-beats) |
+| P19 | [awesome list: Volca](https://github.com/Lapin/awesome-music-gear-firmware#volca) | [BEATROOTS](https://github.com/pauloricca/beatroots) for the beats, among items for the drum, fm and sample |
+| P20 | [FW//RADAR: volca bass custom firmware](https://fwradar.com/p/korg-volca-bass/custom-firmware) | lists the velocity and legato firmware |
+| P21 | [Edisyn's Korg Volca editor](https://github.com/eclab/edisyn/tree/master/edisyn/synth/korgvolca) | one CC editor for every volca, the bass and beats included, with its own SysEx format for saving patches |
+| P22 | [JHAvrick/volcacc](https://github.com/JHAvrick/volcacc) ([app](https://jhavrick.github.io/volcacc/)) | a web patch editor for the bass |
+| P23 | [waterjump/volca-share](https://github.com/waterjump/volca-share) ([site](https://www.volcashare.com)) | shared bass patches, sent as CCs |
+| P24 | [MosrednA/VolcaMos](https://github.com/MosrednA/VolcaMos) | a VST3 preset browser and patch editor for the keys and bass |
+| P25 | [netchose/volca_beat_editor](https://github.com/netchose/volca_beat_editor) | a browser editor for the beats' MIDI parameters |
+| P26 | [danielstern/volca-beats](https://github.com/danielstern/volca-beats) | a node.js driver for the beats |
 
 No published description of the SysEx pattern functions on these two models, of the beats pattern layout, or of
 the per-step bass layout was found; neither was a transcription of either model's factory patterns. Several forum

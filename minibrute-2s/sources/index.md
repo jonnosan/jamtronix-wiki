@@ -35,6 +35,7 @@ hashes above are of the `.led` so you can check your own download. Decoding: ASC
 | P1 | [soyersoyer/sysex-controls](https://github.com/soyersoyer/sysex-controls) | A Linux editor with a MiniBrute 2S control map (the `0x06..0x66` page-`0x41` ids). The firmware confirms every id and adds five more; the project marks its MB2/2S support untested. The repository is archived |
 | P2 | [HelgeSverre/minibrute-editor](https://github.com/HelgeSverre/minibrute-editor) | A web editor for the **original** MiniBrute / SE (device id `04`, a different, legacy frame) — useful background on the family, not the 2S frame |
 | P3 | [Jakub Matraszek, "How I reverse engineered a synthesizer protocol"](https://bulldogjob.com/readme/how-i-reverse-engineered-synthesizer-protocol) | Capturing Arturia MicroBrute SysEx from USB traffic — method, and the legacy per-model frame; the bytes are a different model |
+| P4 | [dagargo/microdude](https://github.com/dagargo/microdude) | A Linux editor for the MicroBrute's settings and sequences — the legacy per-model frame of a different model, not the 2S frame |
 
 The modern Arturia "MCC v2" frame (`00 20 6B … 42 …`) documented here is read from the MiniBrute 2S firmware and
 is consistent with what these editors use on other Arturia devices; the undocumented commands, the five extra

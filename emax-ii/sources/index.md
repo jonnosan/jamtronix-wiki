@@ -40,3 +40,6 @@ Owners' EPROM dumps, from a public archive; both chips match the SHA-1 in [MAME]
 | A8 | [Wikipedia: E-mu Emax](https://en.wikipedia.org/wiki/E-mu_Emax) | dates, models |
 | A9 | [Sound On Sound, Nov 1994: ESi32](https://www.soundonsound.com/reviews/emu-esi32) | the ESI-32 reads Emax II libraries |
 | A10 | [git-moss/ConvertWithMoss](https://github.com/git-moss/ConvertWithMoss) | reads and writes Emax II banks; its [Emax bank notes](https://github.com/git-moss/ConvertWithMoss/blob/main/documentation/design/EMAX_FORMAT.md) cover both models |
+| A11 | [senioradvisor2016-ux/EmaxForge](https://github.com/senioradvisor2016-ux/EmaxForge) | a macOS manager of Emax II disk images, for ZuluSCSI |
+| A12 | [futschikato/EMuSer](https://github.com/futschikato/EMuSer) | a USB to RS-422 adapter board for the Emax and Emax II, from [EMXP's EMuSer](https://www.emxp.net/EMuSer.htm) |
+| A13 | [aselstyne/E4B-Repair-Tool](https://github.com/aselstyne/E4B-Repair-Tool) | repairs Emax II banks converted by an Emulator IV, and lists the parameters the conversion gets wrong |

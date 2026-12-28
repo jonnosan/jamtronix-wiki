@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C10 | 28 Dec 2026 | [sources.md](https://wiki.jamtronix.com/volca/sources/index.md) | More related projects credited |
 | C9 | 28 Dec 2026 | [README.md](https://wiki.jamtronix.com/volca/index.md) | Firmware-starter rows I9 to I13 |
 | C8 | 27 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/volca/hardware/index.md#io) | volca bass headphone output is dual mono |
 | C7 | 27 Dec 2026 | [README.md](https://wiki.jamtronix.com/volca/index.md) | What was checked on units |

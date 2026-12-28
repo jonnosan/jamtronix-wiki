@@ -91,6 +91,7 @@ which ones these two answer is reported by the command list (D2).
 | W8 | mio4 | a DIN input that received a SysEx without its `F7` passed nothing more, including later messages starting with `F0`. A power cycle or Reset (W4) cleared it; the unit still answered SysEx on a network session with its routes intact | measured 17 Dec 2026 |
 | W9 | mio4 | a message sent **into** a network session is cut above about 1,460 bytes: 1,440 passed, 1,500 did not, and after some of 2,000 bytes the session accepted nothing more until a Reset sent on another session. 63,541 bytes passed in the other direction. Keep a message under 1,400 bytes; the likely cause is that only the first IP fragment is taken (inferred). Measured on one session, towards a USB-hosted device; not tried with segmented SysEx or on the iConnectMIDI4+ | measured 26 Dec 2026 |
 | W10 | mio4 | as a device on another unit's USB host jack (here an iConnectMIDI4+), its device jack 1 shows as USB ID `2321:0007` with 16 MIDI ins and 16 outs | measured 23 Dec 2026 |
+| W11 | mio and iConnectMIDI units with Ethernet (models not named) | network MIDI departs from RFC 6295 and Apple's specification: the RTP header's M bit is sent and expected as 0; the host must bind two consecutive UDP ports; after the host's first three clock synchronisations the unit starts two of its own and passes MIDI only once they are done | reported ([Drumfix/mio-rtpdriver](https://github.com/Drumfix/mio-rtpdriver)) |
 
 ### Port numbers
 

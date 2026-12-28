@@ -29,7 +29,7 @@ SysEx document and no MIDI implementation chart for this unit. Details in [sourc
 | M2 | CC 11 | select filter | 0–19 = filters 1–20 | manual, table 7.1 | documented |
 | M3 | CC 12 | number of Single-Shot filters | 0–20 | manual, table 7.1 | documented |
 | M4 | CC 13 | number of parametric filters | 0–20 | manual, table 7.1 | documented |
-| M5 | CC 14 | centre frequency, coarse | 0–75, 20 Hz upward on a logarithmic scale | manual, table 7.1 | documented; inferred (that 75 is 20 kHz: the table prints 20 Hz at both ends) |
+| M5 | CC 14 | centre frequency, coarse | 0–75, 20 Hz upward on a logarithmic scale | manual, table 7.1 | documented; reported ([AV NIRVANA thread](https://www.avnirvana.com/threads/bug-in-the-fbq2496-midi-loader.3522/): 601 frequencies, 200 a decade, f = 20 Hz × 10^(n/200), n = 0–600, n = 8 × coarse + fine step); inferred (so 75 is 20 kHz) |
 | M6 | CC 46 | centre frequency, fine: eight steps between coarse values | 0–15, 16–31, … 112–127 (all values in a band of 16 give the same step) | manual, table 7.1 | documented |
 | M7 | CC 15 | bandwidth | 0–24, 1/60 octave to 10 octaves | manual, table 7.1 | documented |
 | M8 | CC 16 | gain | 0–81, −36 dB to +15 dB | manual, table 7.1 | documented |
@@ -49,10 +49,11 @@ Only parametric filters can be set; Single-Shot and automatic filters can be sel
 
 ## Where the unit differs from the documents
 
-Not known: no unit was examined. Open points in the manual itself:
+No unit was examined here. Open points in the manual itself, and what owners report:
 
 | ID | Point |
 |---|---|
 | D1 | The table gives 20 Hz for both ends of CC 14 |
 | D2 | What MIDI OUT actually sends (C5) |
 | D3 | Whether the panel and display follow a controller, or only the audio changes |
+| D4 | Filters sent by control change from [REW](https://www.roomeqwizard.com/) are reported to land a few frequency steps from the target, and one owner measured CC 46 bands that differ from the manual's (reported: [AV NIRVANA thread](https://www.avnirvana.com/threads/bug-in-the-fbq2496-midi-loader.3522/)) |

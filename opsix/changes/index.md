@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C10 | 28 Dec 2026 | [sources.md](https://wiki.jamtronix.com/opsix/sources/index.md), [midi-undocumented.md](https://wiki.jamtronix.com/opsix/midi-undocumented/index.md#network-services) | More related projects credited |
 | C9 | 28 Dec 2026 | [README.md](https://wiki.jamtronix.com/opsix/index.md) | Firmware-starter rows I9 to I13 |
 | C8 | 27 Dec 2026 | [midi-documented.md](https://wiki.jamtronix.com/opsix/midi-documented/index.md) | Added Windows behaviour and CC switch exceptions; manual date |
 | C7 | 27 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/opsix/hardware/index.md) | USB network mode per OS; VOLUME in diagrams |

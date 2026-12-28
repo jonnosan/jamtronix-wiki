@@ -44,3 +44,4 @@ Ghidra 12.2 (68000 family), headless: a full listing with cross-references and a
 | A14 | [Vintage Synth Explorer: ESI-32](https://www.vintagesynth.com/e-mu/esi-32) | years, options |
 | A15 | [HxC floppy emulator](https://hxc2001.com/) | an E-mu ESI/EOS interface mode |
 | A16 | [git-moss/ConvertWithMoss](https://github.com/git-moss/ConvertWithMoss) | reads and writes ESI banks (`.esi`) and EMU3 disk and CD images; [EIII bank notes](https://github.com/git-moss/ConvertWithMoss/blob/main/documentation/design/EIII_FORMAT.md) cover the ESI variant |
+| A17 | [MAME emu3.cpp](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu3.cpp) | skeleton driver for the Emulator III (not the ESI): its floppy, SCSI (NCR 5380), timer and serial chips; not working |

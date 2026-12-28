@@ -39,6 +39,7 @@ need a teardown or FCC internal photos.
 | A1 | [Linux arch/arm/mach-omap2 (TI DRA7xx / AM57xx)](https://github.com/torvalds/linux/tree/master/arch/arm/mach-omap2) | the SoC family's register map, clock and reset names that this bare-metal firmware also uses |
 | A2 | [aleph-void/Ghidra-Rare](https://github.com/aleph-void/Ghidra-Rare) | a community Ghidra C6000 module, for reading the on-chip C66x DSP image in a later pass |
 | A3 | [YosysHQ/icestorm](https://github.com/YosysHQ/icestorm) | iCE40 bitstream tools, for the Lattice iCE40 Ultra FPGA image (iCE40-Ultra support is partial) |
+| A4 | [esazhin/motu-828-mixer](https://github.com/esazhin/motu-828-mixer) | a Linux web mixer for this unit; its [PROTOCOL-SPEC.md](https://github.com/esazhin/motu-828-mixer/blob/main/PROTOCOL-SPEC.md) gives the USB control protocol, read from CueMix 5's JavaScript (datastore API 9) and checked on firmware 1.1.8 |
 
 We found no MOTU 828 USB-C firmware teardown, protocol disassembly or service-mode report; the write-up here is our
 own read of the image.

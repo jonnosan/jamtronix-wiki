@@ -48,3 +48,5 @@ disassembled off line (a headless disassembler run) to map the command dispatch 
 | A10 | [Wikipedia: E-mu Emulator](https://en.wikipedia.org/wiki/E-mu_Emulator) | specifications and history; the filter part is flagged as needing a citation |
 | A11 | [Vintage Synth Explorer: Emulator II](https://www.vintagesynth.com/e-mu/emulator-ii) | specifications |
 | A12 | [git-moss/ConvertWithMoss](https://github.com/git-moss/ConvertWithMoss) | reads and writes Emulator II disk images; its [Emulator II disk notes](https://github.com/git-moss/ConvertWithMoss/blob/main/documentation/design/EMULATOR2_FORMAT.md) give the track layout, voice and preset records |
+| A13 | [emu2utils](https://sourceforge.net/projects/emu2utils/) | by Klaus Michael Indlekofer (GPL-2.0, 2019): `e2bank2wav`, `e2codec`, `sfil2wav` and `cds3list`, tools that convert Emulator II formats |
+| A14 | [Arturia Emulator II V](https://www.arturia.com/products/software-instruments/emulator-ii-v/overview) | a commercial software instrument modelled on the EII, with its factory sample bank; its page does not say it runs the EII's firmware |

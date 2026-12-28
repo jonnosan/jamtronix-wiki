@@ -33,3 +33,5 @@ Images are never in this repo.
 | A1 | [maarthome/mooer-ge100pro](https://github.com/maarthome/mooer-ge100pro) | the HID control protocol of Mooer's GE100 Pro, a guitar pedal on the same kind of platform; the AVE-100 has no such interface |
 | A2 | [dtnprt/OpenGE150](https://github.com/dtnprt/OpenGE150) | the update protocol of Mooer's GE150 and a WebHID flasher for it |
 | A3 | [jonnosan/ave100-midiplusplus](https://github.com/jonnosan/ave100-midiplusplus) | our custom firmware for the AVE-100: source, installer and panel |
+| A4 | [altstrument: AVE-100](https://altstrument.org/devices/audota-ave-100) | the directory's AVE-100 page; it lists [jonnosan/ave100-midiplusplus](https://github.com/jonnosan/ave100-midiplusplus) |
+| A5 | [k3ksi/audota4linux](https://github.com/k3ksi/audota4linux) | runs Audota's editor for the AME-200 Pro, a guitar pedal by the same maker, on Linux, with command-line tools that read, back up and write that pedal's presets over USB; not the AVE-100 |

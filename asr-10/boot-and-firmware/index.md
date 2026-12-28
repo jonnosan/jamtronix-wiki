@@ -24,6 +24,7 @@ No image is linked: Ensoniq's OS disks were sent to owners, not published by Ens
 | B3 | PLEASE INSERT DISK; with an OS disk, LOADING SYSTEM | documented (service manual) |
 | B4 | keyboard models calibrate the keys: TUNING KBD - HANDS OFF | documented (service manual) |
 | B5 | a load failure of the ESP microcode shows as SYSTEM ERROR or dry outputs | documented (service manual) |
+| B6 | before B1, at reset: the boot ROM runs from `0x000000`, copies a short stub into the 68302's internal RAM at `0xFC0800`, and the stub moves chip select 0 so the ROM sits at `0xFFF80000` and low memory becomes RAM, then continues at `0xFFF80210` | reported ([I-Machine](https://www.i-machine.fr/reverse/asr10)) |
 
 | ID | Keys | Result | Tag |
 |---|---|---|---|

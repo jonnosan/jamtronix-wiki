@@ -36,5 +36,8 @@ repo.
 |---|---|---|
 | P1 | [dbwbp.com's EPROM dumps](https://dbwbp.com/index.php/9-misc/37-synth-eprom-dumps) | a dump of the sibling DSP2024P, which confirmed the shared data-line scramble |
 | P2 | [Circuitbenders' Behringulizer 2000](https://www.circuitbenders.co.uk/newsarchive/behringulizer.html) | a hardware modification: the DSP1000P's and DSP1200P's programs on one switched EPROM, and a variable system clock; the source for how the [related models](https://wiki.jamtronix.com/dsp1000p/hardware/index.md#related-models) differ |
+| P3 | [bananu7/dsp1000p](https://github.com/bananu7/dsp1000p) | a desktop control app (Tauri, React) that sends Program Change and control changes; no SysEx |
+| P4 | [altstrument: DSP1000P Virtualizer Pro](https://altstrument.org/devices/behringer-dsp1000p/) | the custom-firmware directory's page for the unit: notes on the EPROM's crossed data lines and the [virtualizer-303](https://github.com/jonnosan/virtualizer-303) entry |
+| P5 | [awesome-music-gear-firmware: Behringer](https://github.com/Lapin/awesome-music-gear-firmware#behringer) | the list's Behringer heading, with an entry for [firmware 2.0](https://wiki.jamtronix.com/dsp1000p/firmware-2.0/index.md) |
 
 No public reverse-engineering of the DSP1000P's firmware or its SysEx was found.

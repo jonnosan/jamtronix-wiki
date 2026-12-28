@@ -25,3 +25,5 @@ None run.
 | A1 | [Sound On Sound, July 1987: Oberheim DPX1 Sample Player](https://www.muzines.co.uk/articles/oberheim-dpx1-sample-player/2478) | review: formats, loading, limits, the options |
 | A2 | [r-massive.com: Oberheim DPX-1 archive](https://zine.r-massive.com/oberheim-dpx-1-archive/) | an owners' archive of manuals, disks and floppy-emulator advice |
 | A3 | [ranum.dk: Oberheim DPX-1](https://ranum.dk/oberheim-dpx-1-sample-player/) | an owner's notes: formats, latency, the Optical Media library |
+| A4 | [HxC Floppy Emulator](https://hxc2001.com/floppy_drive_emulator/) | DPX-1 disk images (`.DPX`) on HxC and Gotek drives |
+| A5 | [HxC forum: Oberheim DPX1 floppy](https://hxc2001.com/floppy/forum/viewtopic.php?p=2669) | a 2010 description of the DPX-1's own track format, quoted from a disk utility's author |

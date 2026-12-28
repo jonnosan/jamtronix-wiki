@@ -34,7 +34,7 @@ A boot program in EPROM, and the system (OS) on disk, loaded into RAM at every s
 |---|---|---|
 | U1 | A new OS is a new system disk: write Roland's image to a floppy with [SDISK](https://www.roland.com/us/support/by_product/all/general_apps_tools/49358457-b7ba-46b3-b6ac-6f7bba9e2bf8/), boot from it, then save the system to the hard disk if one is used | documented |
 | U2 | Iomega ZIP and Jaz drives need 2.24 on the S-760 and 2.25 on the S-770/750 | documented ([Compatibility Guide](https://www.sgroup.ca/archive/docs/Sampler_Compatibility_Guide.pdf)) |
-| U3 | Floppy emulators (Gotek with FlashFloppy) and SCSI2SD or ZuluSCSI adapters replace the drives; owners publish hard-disk boot images of 2.24 for ZuluSCSI | reported ([llamamusic.com](https://llamamusic.com/s50s550/s50s550_updates_archive.html)) |
+| U3 | Floppy emulators (Gotek with FlashFloppy) and SCSI2SD or ZuluSCSI adapters replace the drives; owners publish hard-disk boot images of 2.24 for ZuluSCSI | reported ([llamamusic.com](https://llamamusic.com/s50s550/s50s550_updates_archive.html), [S-760 Gotek guide](https://llamamusic.com/s50s550/S-760_USBFDE.html), [SCSI projects](https://llamamusic.com/s50s550/SCSI_and_ZIP.html)) |
 | U4 | The boot EPROM is not written by an OS update, so a failed system disk cannot stop the unit booting from another | inferred |
 | U5 | The S-770's EEPROM holds system settings; after it is replaced, the Hacker Menu's EEPROM Initialize restores them | documented ([S-770 service notes](https://archive.org/details/roland_S-770_SERVICE_NOTES)) |
 

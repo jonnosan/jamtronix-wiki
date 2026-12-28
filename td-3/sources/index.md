@@ -38,3 +38,10 @@ Both are the maker's own files, from Music Tribe's public download bucket. Image
 | P5 | [echolevel/Acid-Injector](https://github.com/echolevel/Acid-Injector) | writes TD-3 `.syx` and SynthTribe `.seq` pattern files |
 | P6 | [beholder-d/td3-pattern](https://github.com/beholder-d/td3-pattern), [james-see/synthtribe2midi](https://github.com/james-see/synthtribe2midi) | pattern converters |
 | P7 | [rv0.be, "TD-3 bugs and thoughts"](https://rv0.be/articles/td3-bugs-thoughts/) | firmware-version behaviour, the 1.2.6 slide fix |
+| P8 | [mattWoolly/TD-3-Commander](https://github.com/mattWoolly/TD-3-Commander) | a Linux pattern editor and librarian measured on a TD-3-MO on firmware 2.0.1; reports the channel setter as `0E 01 <out> <in>` and 48 PPQ as rate `03` |
+| P9 | [garyburton/td3-base](https://github.com/garyburton/td3-base) | a clean-room C rewrite of firmware 1.3.7 checked against traces from the stock image, building for the board and for the browser ([emulator](https://garyburton.github.io/td3-base/)) |
+| P10 | [rOOmUSh/td3-control](https://github.com/rOOmUSh/td3-control) | a local pattern editor, librarian and format converter for the TD-3, TD-3-MO and Donner B1; its docs describe the formats |
+| P11 | [pzuzarte/td3-grid](https://github.com/pzuzarte/td3-grid) | a browser pattern grid, library and transfer tool |
+| P12 | [TD3 Studio](https://www.td3-studio.com) | a commercial pattern editor for desktop and iOS ([johannusNL/TD3Studio](https://github.com/johannusNL/TD3Studio) has its notes, not its source) |
+| P13 | [altstrument: TD-3](https://altstrument.org/devices/behringer-td-3/) | the custom-firmware directory's page: no custom firmware, host tools only |
+| P14 | [GOONS firmware directory: TD-3](https://djgoons.com/firmware/behringer-td-3) | lists the [subatomicglue editor](https://github.com/subatomicglue/behringer-td3-editor) |

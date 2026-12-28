@@ -48,3 +48,5 @@ Dumps of the sample chips were compared with each other and the LinnDrum's; the 
 | A10 | [Synthesizer firmware collection, midisoft.de](https://www.midisoft.de/firmware/Synthesizer_Firmware_Update_Eproms.html) | public archive with Linn 9000 chips |
 | A11 | [Synth EPROM dumps, dbwbp.com](https://dbwbp.com/index.php/9-misc/37-synth-eprom-dumps) | public archive with Linn 9000 chips |
 | A12 | [Music Technologies Group EPROM list](http://www.musictechnologiesgroup.com/mtg_eproms.htm) | lists versions 3.19 and 5.17 |
+| A13 | [R-Massive: Drum Machine Sound ROM Decoder Suite](https://zine.r-massive.com/drum-machine-sound-rom-decoder-suite/) | a tool that decodes the sound EPROMs of several drum machines, the Linn 9000 among them, to WAV |
+| A14 | [Wikipedia: Forat F9000](https://en.wikipedia.org/wiki/Forat_F9000) | Forat's rewritten Linn 9000: its OS (latest 7.09), more sounds and sequence memory, MIDI clock and song position |

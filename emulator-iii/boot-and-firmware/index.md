@@ -9,6 +9,7 @@
 | V3 | Operating system | on the hard disk, or a floppy; on an EMU3 disk it is a system file ([file-formats.md](https://wiki.jamtronix.com/emulator-iii/file-formats/index.md#formats)) | reported ([Music Technology, Aug 1988](https://www.muzines.co.uk/articles/e-mu-systems-emulator-iii-version-1-21/349); [emu3fs](https://github.com/dagargo/emu3fs)) |
 | V4 | EIII versions | 1.01 (the first, with a hard-disk filesystem bug); 1.13 of 17 March 1988; 1.21 of 15 June 1988; 2.4, the first with SCSI bus arbitration (needed when a computer shares the bus) | documented ([technical manual](https://archive.org/details/e-mu_Emulator_III_Service_Manual), software update notes; 2.4: [EIIIX reference manual](https://archive.org/details/eiiix-operations-manual)) |
 | V5 | EIIIX versions | 2.03 (interim, first with Akai import) and 2.1 (free upgrade, by October 1994) | reported ([Sound On Sound, Oct 1994](https://www.soundonsound.com/node/4926530)) |
+| V6 | OS 2.42 | an EIII version an emulator boots, unmodified, from a hard-disk image, with the boot ROMs from IC3 and IC4 | reported ([parguinsys/Emulated-3](https://github.com/parguinsys/Emulated-3), [challanger2000/125A-Emulator-III-Windows-VST3](https://github.com/challanger2000/125A-Emulator-III-Windows-VST3)) |
 
 MAME's source gives the boot PROMs' CRC and SHA-1 for checking a copy; no image is linked here.
 

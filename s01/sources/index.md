@@ -24,5 +24,8 @@ None: no tool was run.
 | ID | Project | What it covers |
 |---|---|---|
 | A1 | [Vintage Synth Explorer: Akai S01](https://www.vintagesynth.com/akai/s01) | specifications and the year |
+| A2 | [HxC Floppy Emulator](https://hxc2001.com/floppy_drive_emulator/) | lists the S01 among the machines whose floppies it emulates, from raw sector images |
+| A3 | [HxC forum: AKAI S01](https://hxc2001.com/floppy/forum/viewtopic.php?p=12827) | an owner's 2011 notes on the OS 1.0 floppy's low-level format and the emulator settings |
 
-No emulator, disk tool or SysEx project for the S01 was found; [akaiutil](https://sourceforge.net/projects/akaiutil/), which covers Akai's other samplers, does not list it.
+No emulator, SysEx project or file-level disk tool for the S01 was found; [akaiutil](https://sourceforge.net/projects/akaiutil/), which covers Akai's other samplers, does not list it,
+while [HxC Floppy Emulator](https://hxc2001.com/floppy_drive_emulator/) handles its floppies as raw images.

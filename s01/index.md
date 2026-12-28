@@ -12,7 +12,7 @@
 | I8 | Latest official firmware | not found |
 | I9 | Program storage | Probably two 27C256 EPROMs, 32 KB each (inferred: an owner's dump is described that way); the CPU is not known ([hardware.md](https://wiki.jamtronix.com/s01/hardware/index.md#P2)) |
 | I10 | Update path | not known: no maker's update was found; changing the program would mean changing EPROMs ([boot-and-firmware.md](https://wiki.jamtronix.com/s01/boot-and-firmware/index.md#U1), inferred) |
-| I11 | Tools to start with | not known: the CPU is not identified ([Q1](https://wiki.jamtronix.com/s01/boot-and-firmware/index.md#Q1)); no emulator or disk tool is listed here |
+| I11 | Tools to start with | not known: the CPU is not identified ([Q1](https://wiki.jamtronix.com/s01/boot-and-firmware/index.md#Q1)); no emulator or file-level disk tool is known; [HxC Floppy Emulator](https://hxc2001.com/floppy_drive_emulator/) takes its floppies as raw images (reported) |
 | I12 | Hazards | A received bulk dump presumably overwrites memory (inferred); the manual gives no warning; no firmware was read and no test mode is documented ([menu-map.md](https://wiki.jamtronix.com/s01/menu-map/index.md#K2)) |
 | I13 | How a custom build gets in | Likely new program EPROMs, if that is what the chips are (inferred: [U1](https://wiki.jamtronix.com/s01/boot-and-firmware/index.md#U1)); untried |
 

@@ -36,7 +36,8 @@ MOTU's own download, unpacked and read off line; the updater was not run. Images
 | A4 | [takaswie/hinawa-utils](https://github.com/takaswie/hinawa-utils) | older Python control tools from the same author |
 | A5 | [FFADO](https://en.wikipedia.org/wiki/FFADO) | an older user-space FireWire audio stack that supports MOTU units; one [report of its MIDI crashing](https://discourse.ardour.org/t/motu-828mkii-midi-issues/104556) on the earlier 828mkII |
 | A6 | [Khron's Cave: MOTU 828 mk3 teardown](https://khronscave.blogspot.com/2021/07/72-motu-828-mk3-teardown.html) | the chips and the board's USB header |
-| A7 | [altstrument](https://altstrument.org/) ([its data](https://github.com/philmillman/altstrument)) | lists no custom firmware or tool for the 828mk3 |
+| A7 | [altstrument](https://altstrument.org/) ([its data](https://github.com/philmillman/altstrument)) and the [awesome list](https://github.com/Lapin/awesome-music-gear-firmware) | list no custom firmware or tool for the 828mk3 |
+| A8 | [Khron's Cave: MOTU UltraLite mk3 Hybrid, part one](https://khronscave.blogspot.com/2021/09/77-motu-ultralite-mk3-hybrid-part-one.html) | the sibling UltraLite mk3 Hybrid taken apart: the same AT91SAM7S256, an AT45DB161 flash, a TMS320C6722 DSP and a Spartan-3E XC3S500E FPGA |
 
 We found no MOTU protocol document, firmware disassembly, update-file description, service manual or test-mode
 report.

@@ -42,5 +42,6 @@ issued as freeware by NuEdge ([download page](http://www.nuedge.net/typhoon2000/
 | A9 | [Vintage Synth Explorer: TX16W](https://www.vintagesynth.com/yamaha/tx16w) | overview |
 | A10 | [HxC forum: TX16W](https://hxc2001.com/floppy/forum/viewtopic.php?p=5938) | disk geometry and emulator set-up |
 | A11 | [SoX tx16w.c](https://sourceforge.net/p/sox/code/ci/master/tree/src/tx16w.c) | the wave format in working code, with its history from 1993 |
+| A12 | [bhamadicharef/Yamaha-TX16W-Schematics](https://github.com/bhamadicharef/Yamaha-TX16W-Schematics) | the TX16W's schematics as images and PDF |
 
 No [MAME](https://github.com/mamedev/mame/tree/master/src/mame/yamaha) driver for the TX16W exists as of 28 Dec 2026.

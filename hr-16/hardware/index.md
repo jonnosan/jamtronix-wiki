@@ -76,7 +76,8 @@ flowchart LR
 
 ### Logical: modified firmware
 
-None known. Swapping HR-16B sound ROMs into an HR-16 is reported by [Vintage Synth Explorer](https://www.vintagesynth.com/alesis/hr-16); that changes the samples, not the program.
+None known. Swapping HR-16B sound ROMs into an HR-16 is reported by [Vintage Synth Explorer](https://www.vintagesynth.com/alesis/hr-16); that changes the samples, not the program. [Jacob Vosmaer's switch](https://blog.jacobvosmaer.nl/0016-hr-16-rom-switcher/) puts both models' program and sound images in
+double-size EPROMs (a 27C512 for the program, 27C080s for the sounds) and picks one set with their top address line (reported).
 
 ### Block by block
 

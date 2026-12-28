@@ -29,9 +29,16 @@ an image is given; the versions, sizes and hashes are here so you can check a co
 
 | ID | Project | Relevance |
 |---|---|---|
-| R1 | [Bob Page, QuadraVerb SysEx / program format notes](https://discmaster.textfiles.com/view/5646/audioversion4.94knowledgemediaresourcelibraryoctober1994.iso/unix/midi_doc/qdrvrbsy) (1989) | the QuadraVerb SysEx program format and the 7-to-8 bit packing are well covered by this long-standing public document (D3). QuadraVerb SysEx editors exist that build on the same format |
+| R1 | [Bob Page, QuadraVerb SysEx / program format notes](https://discmaster.textfiles.com/view/5646/audioversion4.94knowledgemediaresourcelibraryoctober1994.iso/unix/midi_doc/qdrvrbsy) (1989) | the QuadraVerb SysEx program format and the 7-to-8 bit packing are well covered by this long-standing public document (D3). editors build on the same format: [jbeuckm/Ctrlr-Quadraverb](https://github.com/jbeuckm/Ctrlr-Quadraverb), [maik365hd/quadraverb_free_browser_editor](https://github.com/maik365hd/quadraverb_free_browser_editor), [AngusOfStockholm/aux-editors](https://github.com/AngusOfStockholm/aux-editors) |
 | R2 | [Lemus](https://github.com/lemus-dev/lemus) (AGPL-3.0; the [QuadraVerb plugin](https://lemusdev.org/al-fx-quad) and the [GT plugin](https://lemusdev.org/al-fx-quadgt)) | decoded the DASP 24's instruction set from firmware 1.07 and emulates the whole unit. The instruction format in [sound-chip.md](https://wiki.jamtronix.com/quadraverb/sound-chip/index.md) is its [DASP 24 document](https://github.com/lemus-dev/lemus/blob/al-fx-quadgt-v0.1.7/machines/qv/docs/dasp24.md), restated; its [research notes](https://github.com/lemus-dev/lemus/blob/al-fx-quadgt-v0.1.7/machines/qv/docs/research.md) also led us to the service manual. Read as documents; none of its code is used here |
 | R3 | [quadraverb.nl](http://quadraverb.nl/downloads.htm) | keeps the service manual and other QuadraVerb documents available |
+| R4 | [Temecula DSP QDV1](https://temeculadsp.com/qdv1) | a commercial plug-in: the eight configurations (the sampler among them), the factory algorithms and 90 factory programs, SysEx program and bank import, set beside recordings of a real unit |
+| R5 | [CPU Quad](https://cpurecords.net/software/cpu-quad/) | a commercial plug-in reported to emulate the original QuadraVerb with firmware 1.07, at the hardware's clock |
+| R6 | [repeat98/modwerk pull request #2203](https://github.com/repeat98/modwerk/pull/2203) (draft) | the factory programs on a model of the DSP, then 22 reverbs compiled for an Elektron Octatrack effect; emulator only ([sound-chip.md](https://wiki.jamtronix.com/quadraverb/sound-chip/index.md#O4)) |
+| R7 | [jbeuckm/Ctrlr-Quadraverb](https://github.com/jbeuckm/Ctrlr-Quadraverb) | an unfinished Ctrlr editor panel |
+| R8 | [maik365hd/quadraverb_free_browser_editor](https://github.com/maik365hd/quadraverb_free_browser_editor) | a single-file Web MIDI editor for the original and the Plus that reads written programs back to compare; tried on a simulated unit only |
+| R9 | [AngusOfStockholm/aux-editors](https://github.com/AngusOfStockholm/aux-editors) | a browser editor for the QuadraVerb Plus, beside one for a Zoom pedal |
+| R10 | [jlop/QuadraverbSysExTools](https://github.com/jlop/QuadraverbSysExTools) | an Android library of QuadraVerb SysEx commands |
 
 No earlier public write-up was found of the Plus firmware's note handling (the Note On dispatch behind the
 playable Resonators) or of its 8051 memory layout.

@@ -37,5 +37,7 @@
 | R1 | [korginc/wavestate_OSS](https://github.com/korginc/wavestate_OSS/tree/opsix), branch `opsix` | Korg's open-source list for the opsix: the Yocto package set (avahi, dropbear, openssh, rpcz, zeromq 4.1.4, protobuf …) and patches; no kernel or device tree |
 | R2 | [thesamet/rpcz](https://github.com/thesamet/rpcz) | the RPC library the API is built on (request header, status codes) |
 | R3 | [zeromq/libzmq](https://github.com/zeromq/libzmq) | the transport (4.1.4 in the program) |
+| R4 | [peterswimm/korg-cm3-research](https://github.com/peterswimm/korg-cm3-research) | notes and tools for custom firmware on the CM3-based wavestate and opsix, from the update files: the update zip (md5 only, no signature), the overlay, the USB gadget, rpcz over ZeroMQ with Bonjour `_korg-synth._tcp`, a Python client, and the USB Boot Mode recovery path. No Korg files in the repo |
+| R5 | [dukesrg/op6read](https://github.com/dukesrg/op6read) | an opsix patch reader; its author calls the format reverse-engineered and not complete |
 
-Two web searches (16 Dec 2026, for the API's identifiers and for the port with protobuf/rpcz/ZeroMQ) found no earlier public write-up of the opsix's network API or its power-on keys.
+[peterswimm/korg-cm3-research](https://github.com/peterswimm/korg-cm3-research) (October 2026) is the one other public study of the opsix's update files and network API found; it names the update format, the transport, the Bonjour type and some of the services, but not the power-on keys. Neither [altstrument](https://altstrument.org/) nor [awesome-music-gear-firmware](https://github.com/Lapin/awesome-music-gear-firmware#korg) lists the opsix (searched 28 Dec 2026).

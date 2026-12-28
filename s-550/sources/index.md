@@ -43,3 +43,6 @@ None run; everything here is from documents and other people's code.
 | A15 | [OmniFlop](http://www.shlock.co.uk/Utils/OmniFlop/OmniFlop.htm) | Windows floppy tool that reads and writes Roland 720 KB disks |
 | A16 | [PCtoS550](http://www.hitsquad.com/smm/programs/PCtoS550/) | a Windows tool, no longer offered, that turned WAV files into S-550/S-330 SysEx dumps |
 | A17 | [Wikipedia: Roland S-50](https://en.wikipedia.org/wiki/Roland_S-50) | the family, the S-550 and S-330 in brief |
+| A19 | [ChipLuxury-EWA/roland-s50](https://github.com/ChipLuxury-EWA/roland-s50) | S-50 notes, a SysEx map and scripts that run it in MAME; its [other-samplers page](https://github.com/ChipLuxury-EWA/roland-s50/tree/main/other-samplers) runs the S-550 in MAME ([B8](https://wiki.jamtronix.com/s-550/boot-and-firmware/index.md#B8)) |
+| A20 | [slittorin/roland-w30-midi-serial](https://github.com/slittorin/roland-w30-midi-serial) | an adapter that links a PC to the W-30's ROM monitor through its MIDI sockets ([B9](https://wiki.jamtronix.com/s-550/boot-and-firmware/index.md#B9)) |
+| A21 | [galchinsky/w30put](https://github.com/galchinsky/w30put) | an update of [wput.c](https://github.com/galchinsky/w30put/blob/master/wput.c), a script that stores samples as W-30 tones |
