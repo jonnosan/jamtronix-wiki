@@ -32,7 +32,7 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#steps">Steps</a></li><li><a href="#choose-a-target">Choose a target</a></li><li><a href="#get-the-image">Get the image</a></li><li><a href="#place-it">Place it</a></li><li><a href="#read-it-a-disassembler-and-an-emulator-for-your-cpu">Read it: a disassembler and an emulator for your CPU</a></li><li><a href="#get-a-build-back-in">Get a build back in</a></li><li><a href="#mind-the-hazards">Mind the hazards</a></li><li><a href="#where-others-have-done-this">Where others have done this</a></li></ul></details><main data-pagefind-body><h1 id="starting-a-firmware-project">Starting a firmware project</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#steps">Steps</a></li><li><a href="#choose-a-target">Choose a target</a></li><li><a href="#get-the-image">Get the image</a></li><li><a href="#place-it">Place it</a></li><li><a href="#read-it-a-disassembler-and-an-emulator-for-your-cpu">Read it: a disassembler and an emulator for your CPU</a></li><li><a href="#add-a-debug-monitor-first">Add a debug monitor first</a></li><li><a href="#get-a-build-back-in">Get a build back in</a></li><li><a href="#mind-the-hazards">Mind the hazards</a></li><li><a href="#where-others-have-done-this">Where others have done this</a></li></ul></details><main data-pagefind-body><h1 id="starting-a-firmware-project">Starting a firmware project</h1>
 <p>How to go from "I'd like this box to do something new" to a build of your own running on it: choosing a device, getting
 its program, placing it in memory, reading it, and getting a new build back in without harming the unit. Each step
 links to device pages that show it done. The facts on those pages carry their provenance tags; this page is a method,
@@ -69,11 +69,16 @@ and says only what they show.</p>
 </tr>
 <tr>
 <td><a class="rid" id="S5" href="#S5">S5</a></td>
+<td><a href="#add-a-debug-monitor-first">Add a debug monitor first</a></td>
+<td>a first patched build that answers ping, peek, poke and call over SysEx</td>
+</tr>
+<tr>
+<td><a class="rid" id="S6" href="#S6">S6</a></td>
 <td><a href="#get-a-build-back-in">Get a build back in</a></td>
 <td>a route for your own build, and a way back to the stock one</td>
 </tr>
 <tr>
-<td><a class="rid" id="S6" href="#S6">S6</a></td>
+<td><a class="rid" id="S7" href="#S7">S7</a></td>
 <td><a href="#mind-the-hazards">Mind the hazards</a></td>
 <td>a list of what not to send and not to do while you work</td>
 </tr>
@@ -255,6 +260,40 @@ lists the emulations of each exact part.</p>
 </table></div>
 <p>Start from what the firmware does that you can see: the strings on its display, the SysEx header from its MIDI
 documentation, the I/O addresses of its UART. Each leads into the code that handles it.</p>
+<h2 id="add-a-debug-monitor-first">Add a debug monitor first</h2>
+<p>Make the first patched build a small <strong>SysEx-callable monitor</strong> and nothing else: ping, peek, poke and call; then read
+the screen and press the keys. It is how you learn the rest without reflashing. A guess from the disassembly (this is
+the screen buffer, that routine presses a key, this RAM is free) then costs one SysEx message on a running unit, not a
+new build and a flash, and every later feature is tried by poke and call before it is built in. Keep it in every build
+after the first.</p>
+<p><a href="/topics/debug-monitor-spec/">A SysEx debug monitor: template spec</a> gives the common set (framing, encoding, ops, the ping,
+refusals, safety rules) and compares the ten monitors made for the devices here. Three to start from:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Device</th>
+<th>What its monitor shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="M1" href="#M1">M1</a></td>
+<td><a href="/e6400/eos-4.63/#the-monitor">E6400, EOS 4.63</a></td>
+<td>a monitor on a maker's command byte, with a poke floor that keeps the flash out of reach, hooks you point at uploaded routines, and 32 KB of RAM reserved for them</td>
+</tr>
+<tr>
+<td><a class="rid" id="M2" href="#M2">M2</a></td>
+<td><a href="/sr18/firmware-v2.07/#the-sysex-monitor-protocol">SR-18, V2.07</a></td>
+<td>four ops in 512 bytes, then everything else through them: a remote panel, and the application flash rewritten over MIDI</td>
+</tr>
+<tr>
+<td><a class="rid" id="M3" href="#M3">M3</a></td>
+<td><a href="/a-station/os-3.0.03/#messages">A-Station, OS 3.0.03</a></td>
+<td>refusal codes, panel ops (keys, display, knobs) and, in later builds, ops that load a DSP program</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="get-a-build-back-in">Get a build back in</h2>
 <div class="tw"><table>
 <thead>
@@ -386,7 +425,7 @@ someone may already have read its program, or replaced it.</p>
 </tr>
 </tbody>
 </table></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 28 Dec 2026 from b36a193 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 28 Dec 2026 from 3ac443d · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

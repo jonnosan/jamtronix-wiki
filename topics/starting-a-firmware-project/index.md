@@ -13,8 +13,9 @@ and says only what they show.
 | S2 | [Get the image](#get-the-image) | the bytes of one named firmware build, with its size and SHA-256 |
 | S3 | [Place it](#place-it) | the image in order, at its load address, with the memory map around it |
 | S4 | [Read it](#read-it-a-disassembler-and-an-emulator-for-your-cpu) | a disassembly you can navigate, and if you are lucky an emulator that runs it |
-| S5 | [Get a build back in](#get-a-build-back-in) | a route for your own build, and a way back to the stock one |
-| S6 | [Mind the hazards](#mind-the-hazards) | a list of what not to send and not to do while you work |
+| S5 | [Add a debug monitor first](#add-a-debug-monitor-first) | a first patched build that answers ping, peek, poke and call over SysEx |
+| S6 | [Get a build back in](#get-a-build-back-in) | a route for your own build, and a way back to the stock one |
+| S7 | [Mind the hazards](#mind-the-hazards) | a list of what not to send and not to do while you work |
 
 ## Choose a target
 
@@ -84,6 +85,23 @@ lists the emulations of each exact part.
 
 Start from what the firmware does that you can see: the strings on its display, the SysEx header from its MIDI
 documentation, the I/O addresses of its UART. Each leads into the code that handles it.
+
+## Add a debug monitor first
+
+Make the first patched build a small **SysEx-callable monitor** and nothing else: ping, peek, poke and call; then read
+the screen and press the keys. It is how you learn the rest without reflashing. A guess from the disassembly (this is
+the screen buffer, that routine presses a key, this RAM is free) then costs one SysEx message on a running unit, not a
+new build and a flash, and every later feature is tried by poke and call before it is built in. Keep it in every build
+after the first.
+
+[A SysEx debug monitor: template spec](https://wiki.jamtronix.com/topics/debug-monitor-spec/index.md) gives the common set (framing, encoding, ops, the ping,
+refusals, safety rules) and compares the ten monitors made for the devices here. Three to start from:
+
+| ID | Device | What its monitor shows |
+|---|---|---|
+| M1 | [E6400, EOS 4.63](https://wiki.jamtronix.com/e6400/eos-4.63/index.md#the-monitor) | a monitor on a maker's command byte, with a poke floor that keeps the flash out of reach, hooks you point at uploaded routines, and 32 KB of RAM reserved for them |
+| M2 | [SR-18, V2.07](https://wiki.jamtronix.com/sr18/firmware-v2.07/index.md#the-sysex-monitor-protocol) | four ops in 512 bytes, then everything else through them: a remote panel, and the application flash rewritten over MIDI |
+| M3 | [A-Station, OS 3.0.03](https://wiki.jamtronix.com/a-station/os-3.0.03/index.md#messages) | refusal codes, panel ops (keys, display, knobs) and, in later builds, ops that load a DSP program |
 
 ## Get a build back in
 
