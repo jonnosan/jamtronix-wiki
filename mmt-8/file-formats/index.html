@@ -1,0 +1,345 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alesis MMT-8: File formats · jamtronix wiki</title><meta name="description" content="Alesis MMT-8: files and data the device stores or exchanges">
+<link rel="canonical" href="https://wiki.jamtronix.com/mmt-8/file-formats/"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2215%22%20fill%3D%22%23222%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2212%22%20fill%3D%22none%22%20stroke%3D%22%23ddd%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2223.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2220.9%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2216.0%22%20cy%3D%229.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2211.1%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%229.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3C/svg%3E"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+footer{overflow-wrap:anywhere}header b a{text-decoration:none}nav a{margin-right:.8em;display:inline-block}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:has(:target){background:#ff03}[id]{scroll-margin-top:4.5rem}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{white-space:nowrap;text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em;padding:.1rem .4rem;border:1px solid var(--line);border-radius:.3rem;background:var(--bg);color:var(--fg);cursor:pointer}#filter button.on{outline:2px solid var(--fg)}#filter{position:sticky;top:0;background:var(--bg);padding:.3rem 0;z-index:1}
+.hide{display:none}.tw{overflow-x:auto}
+.tabs{display:flex;flex-wrap:wrap;gap:.2rem;margin:.5rem 0;border-bottom:1px solid var(--line)}
+.tabs a{padding:.2rem .55rem;text-decoration:none;border:1px solid transparent;border-bottom:none;border-radius:.3rem .3rem 0 0}
+.tabs a.on{border-color:var(--line);background:var(--hi);font-weight:600}.tabs a:hover{background:var(--hi)}
+.box{border:1px solid var(--line);border-radius:.4rem;padding:.4rem .8rem;margin:.6rem 0;background:var(--hi)}
+.fs{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.1rem .9rem;margin:.3rem 0}.fs dt{color:var(--mut)}.fs dd{margin:0}
+.hl{opacity:0;text-decoration:none;margin-left:.3em;font-weight:normal}h2:hover .hl,h3:hover .hl,h4:hover .hl{opacity:.6}
+.grid{display:block}@media(min-width:1150px){body.wide{max-width:90rem}.grid{display:grid;grid-template-columns:minmax(0,1fr) 15rem;gap:2rem}
+#toc{position:sticky;top:.5rem;max-height:96vh;overflow:auto;order:2}}#toc{font-size:.88em}#toc ul{padding-left:1em;margin:.2rem 0}
+#toc summary{cursor:pointer;color:var(--mut)}select{font:inherit;max-width:13em}.filters{margin:.4rem 0}.filters label{margin-right:.8em;display:inline-block}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:block;border:1px solid var(--line);margin:.4rem 0;padding:.2rem .4rem}.stack td{display:block;border:0;padding:.05rem 0}.stack td[data-h]:before{content:attr(data-h) ": ";color:var(--mut)}.stack td:empty{display:none}}
+th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}th[aria-sort=ascending] button:after{content:" ▲"}th[aria-sort=descending] button:after{content:" ▼"}
+.grid>main:only-child{grid-column:1/-1}
+.copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Alesis MMT-8: File formats", "url": "https://wiki.jamtronix.com/mmt-8/file-formats/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-28", "description": "Alesis MMT-8: files and data the device stores or exchanges"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Alesis MMT-8: File formats"><meta property="og:url" content="https://wiki.jamtronix.com/mmt-8/file-formats/"><meta property="og:description" content="Alesis MMT-8: files and data the device stores or exchanges"><meta property="og:image" content="https://wiki.jamtronix.com/og/mmt-8.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#storage">Storage</a></li><li><a href="#formats">Formats</a></li><ul><li><a href="#memory-layout">Memory layout</a></li><li><a href="#part-record">Part record</a></li><li><a href="#track-events">Track events</a></li><li><a href="#song-record">Song record</a></li><li><a href="#cassette">Cassette</a></li></ul><li><a href="#pages">MMT-8 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/alesis/">Alesis</a> › <a href="/mmt-8/">MMT-8</a> › File formats · last changed 28 Dec 2026 (e203e6c) · <a id="report" data-title="MMT-8 File formats" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/mmt-8/file-formats.md">GitHub</a> · <a href="/mmt-8/file-formats/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Alesis MMT-8: File formats. jamtronix wiki, https://wiki.jamtronix.com/mmt-8/file-formats/ (last changed 28 Dec 2026, e203e6c). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/mmt-8/" >Overview</a><a href="/mmt-8/midi-documented/" >Documented MIDI</a><a href="/mmt-8/midi-undocumented/" >Undocumented MIDI</a><a href="/mmt-8/hardware/" >Hardware</a><a href="/mmt-8/boot-and-firmware/" >Boot and firmware</a><a href="/mmt-8/file-formats/" class="on">File formats</a><a href="/mmt-8/menu-map/" >Menu map</a><a href="/mmt-8/sources/" >Sources</a><a href="/mmt-8/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="alesis-mmt-8-file-and-filesystem-formats">Alesis MMT-8: file and filesystem formats</h1>
+<p>What user data the MMT-8 stores and how. The SysEx wrapping is in <a href="/mmt-8/midi-documented/#sysex-memory-dump">Documented MIDI</a>.
+The layout is from the service manual's MIDI implementation (<a href="https://www.manualslib.com/manual/1846272/Alesis-Mmt-8.html?page=14">ManualsLib</a>, pages 14–19),
+also transcribed in <a href="https://gist.github.com/redconfetti/e10078eaf437b59d5c876bb1cd75deed">redconfetti's gist</a>; it is documented
+unless a row says otherwise. Offsets are in the decoded block; add <code>0400</code> for the CPU address.</p>
+<h2 id="storage">Storage</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Medium</th>
+<th>Holds</th>
+<th>Reached by</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="M1" href="#M1">M1</a></td>
+<td>Battery SRAM, 2 × 32 KB</td>
+<td>settings, 100 parts, 100 songs</td>
+<td>the panel</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M2" href="#M2">M2</a></td>
+<td>Cassette</td>
+<td>everything, or one part or one song loaded back; the unit checks the tape holds valid MMT-8 data but does not compare it with memory</td>
+<td>TAPE pages (<a href="/mmt-8/menu-map/#states">Menu map</a>)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M3" href="#M3">M3</a></td>
+<td>SysEx dump</td>
+<td>everything</td>
+<td>MIDI</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="formats">Formats</h2>
+<h3 id="memory-layout">Memory layout</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Offset</th>
+<th>Contents</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="L1" href="#L1">L1</a></td>
+<td><code>000</code>–<code>0C7</code></td>
+<td>pointers to parts 00–99, two bytes each, high byte first; a high byte of 0 means the part is empty</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L2" href="#L2">L2</a></td>
+<td><code>0C8</code>–<code>0CE</code></td>
+<td>not to be changed</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L3" href="#L3">L3</a></td>
+<td><code>0CF</code>–<code>0D0</code></td>
+<td>pointer to the first free byte, past song 99, low byte first</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L4" href="#L4">L4</a></td>
+<td><code>0D1</code>–<code>0D2</code></td>
+<td>not to be changed</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L5" href="#L5">L5</a></td>
+<td><code>0D3</code>–<code>0D4</code></td>
+<td>free length: <code>FF00</code> minus that pointer, low byte first</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L6" href="#L6">L6</a></td>
+<td><code>0D5</code>–<code>101</code></td>
+<td>not to be changed</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L7" href="#L7">L7</a></td>
+<td><code>102</code>–<code>1C9</code></td>
+<td>pointers to songs 00–99, high byte first</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L8" href="#L8">L8</a></td>
+<td><code>1CA</code>–<code>1FF</code></td>
+<td>not to be changed</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L9" href="#L9">L9</a></td>
+<td><code>200</code> on</td>
+<td>part records, then song records, in number order, empty ones skipped, no gaps</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>The bytes marked not to be changed hold system settings that are not described; <a href="https://github.com/rogerkl/MMHR">MMHR</a>
+keeps the first <code>200</code> bytes of a dump from the owner's own unit when it builds a new one (<span class="t t-reported">reported</span>).</p>
+<h3 id="part-record">Part record</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Offset</th>
+<th>Contents</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="P1" href="#P1">P1</a></td>
+<td><code>00</code>–<code>01</code></td>
+<td>length of the part with its header, low byte first</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P2" href="#P2">P2</a></td>
+<td><code>02</code>–<code>11</code></td>
+<td>offsets from the part's start to each track's data, track 8 first, low byte first</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P3" href="#P3">P3</a></td>
+<td><code>12</code>–<code>13</code></td>
+<td>length in beats, BCD, low byte first; 0 means empty</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P4" href="#P4">P4</a></td>
+<td><code>14</code>–<code>1B</code></td>
+<td>channel per track, track 8 first: 0 unchanged, 1–16</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P5" href="#P5">P5</a></td>
+<td><code>1C</code>–<code>29</code></td>
+<td>name, 14 ASCII characters</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P6" href="#P6">P6</a></td>
+<td><code>2A</code> on</td>
+<td>track data, track 8 first; an empty track is the seven bytes <code>80 xx xx 00 80 00 00</code> with the part's clock count (beats × 96)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="track-events">Track events</h3>
+<p>An event takes 7 bytes when it starts a new time and 5 when it shares the time of the 7-byte event before it; the top
+bit of the first byte tells which. A 7-byte event carries a 16-bit start time after its first byte, in 1/384 notes from
+the start of the part: 96 clocks a beat.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>First byte (low 7 bits)</th>
+<th>Event</th>
+<th>Remaining bytes</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="E1" href="#E1">E1</a></td>
+<td>0–127 with the next byte's top bit clear</td>
+<td>note</td>
+<td>velocity, channel, duration (two bytes)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E2" href="#E2">E2</a></td>
+<td>0–121 with the next byte's top bit set</td>
+<td>controller</td>
+<td>value, channel, two unused</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E3" href="#E3">E3</a></td>
+<td>122</td>
+<td>program change</td>
+<td>program (top bit set), channel, two unused</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E4" href="#E4">E4</a></td>
+<td>123</td>
+<td>channel pressure</td>
+<td>value (top bit set), channel, two unused</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E5" href="#E5">E5</a></td>
+<td>124</td>
+<td>pitch bend</td>
+<td>unused, channel, LSB, MSB</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E6" href="#E6">E6</a></td>
+<td>125</td>
+<td>SysEx</td>
+<td>two data bytes per event, a top bit marking the end</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E7" href="#E7">E7</a></td>
+<td><code>80</code> as a whole byte</td>
+<td>end of track: the time bytes hold the part's clock count (beats × 96, low byte first), then <code>00 80 00 00</code> follow</td>
+<td>none</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="song-record">Song record</h3>
+<p>From the service manual (<a href="https://www.manualslib.com/manual/1846272/Alesis-Mmt-8.html?page=19">page 19</a>) and <a href="https://gist.github.com/redconfetti/e10078eaf437b59d5c876bb1cd75deed">redconfetti's transcription</a>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Offset</th>
+<th>Contents</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="G1" href="#G1">G1</a></td>
+<td><code>00</code>–<code>01</code></td>
+<td>length of the song with its header, low byte first; the song's pointer plus this is one byte past its end</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G2" href="#G2">G2</a></td>
+<td><code>02</code></td>
+<td>tempo, in BPM</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G3" href="#G3">G3</a></td>
+<td><code>03</code>–<code>10</code></td>
+<td>name, 14 ASCII characters</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G4" href="#G4">G4</a></td>
+<td><code>11</code> on</td>
+<td>the steps, two bytes each: part number (0–99), then the tracks that play (bit 0 track 1 to bit 7 track 8, 1 = on)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G5" href="#G5">G5</a></td>
+<td>after the last step</td>
+<td><code>FF</code>, end of song; part numbers 100–254 are not allowed, and a song has at most 255 steps</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G6" href="#G6">G6</a></td>
+<td>song 99</td>
+<td>always present: when empty it holds a song named NO SONG NAME with no steps, and deleting it confuses the unit</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/polluxsynth/mmt8utils/blob/master/mmt8-utils.txt">polluxsynth/mmt8utils</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="https://github.com/rogerkl/MMHR">MMHR</a> edits a song's name, tempo, steps and track mutes (<span class="t t-reported">reported</span>).</p>
+<h3 id="cassette">Cassette</h3>
+<p><a href="https://github.com/rogerkl/MMHR">MMHR</a> reads MMT-8 cassette recordings, which it recognises by a header <code>55 80 01</code>
+(the HR-16's is <code>55 81 01</code>), with per-record checksums (<span class="t t-reported">reported</span>). <a href="https://github.com/brandock/mmt8">brandock/mmt8</a>
+decodes a WAV of a tape dump to MIDI files, finding a 1200 Hz carrier tone first, and
+<a href="https://github.com/rogerkl/mmt8-hr16-tape-sysex-dump">rogerkl/mmt8-hr16-tape-sysex-dump</a> turns one into the SysEx
+dump, as the tape holds the same bytes as memory, one checksummed record per part or song, without the first <code>200</code>
+settings bytes (both reported). The bit cells are not described by Alesis.</p><div data-pagefind-ignore><h2 id="pages">MMT-8 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/mmt-8/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/mmt-8/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/mmt-8/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/mmt-8/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/mmt-8/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><b>File formats</b></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/mmt-8/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/mmt-8/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/mmt-8/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>28 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 28 Dec 2026 from e203e6c · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+let shown=0,tagged=0,other=0;document.querySelectorAll('main table').forEach(tb=>{const rs=tb.querySelectorAll('tbody tr');
+if(!tb.querySelector('tbody .t')){other+=rs.length;return;}rs.forEach(r=>{const ok=!t||!!r.querySelector('.t-'+t);
+r.classList.toggle('hide',!ok);tagged++;shown+=ok;});});const n=document.getElementById('fcount');
+n.textContent=t?`showing ${shown} of ${tagged} tagged rows`+(other?` (${other} rows in tables without tags are left as they are)`:''):'';
+if(t){const first=[...document.querySelectorAll('main tbody tr')].find(r=>!r.classList.contains('hide')&&r.querySelector('.t-'+t));
+if(first)first.scrollIntoView({block:'center'});}});}
+document.querySelectorAll('main h2[id],main h3[id],main h4[id]').forEach(h=>{const a=document.createElement('a');
+a.className='hl';a.href='#'+h.id;a.textContent='¶';a.title='Copy a link to this section';h.appendChild(a);});
+document.addEventListener('click',e=>{const a=e.target.closest('a.hl,a.rid,#cite');if(!a)return;e.preventDefault();
+const txt=a.id==='cite'?a.dataset.cite:location.origin+location.pathname+a.getAttribute('href');
+if(a.id!=='cite')history.replaceState(null,'',a.getAttribute('href'));navigator.clipboard.writeText(txt).then(()=>{
+const t=document.createElement('div');t.className='copied';t.textContent=a.id==='cite'?'Citation copied':'Link copied';
+document.body.appendChild(t);setTimeout(()=>t.remove(),1500);});});
+const toc=document.getElementById('toc');if(toc&&matchMedia('(max-width:1149px)').matches)toc.open=false;
+const fl=[...document.querySelectorAll('.filters select,.filters input')];if(fl.length){const run=()=>{let n=0;
+document.querySelectorAll('#devtable tbody tr').forEach(r=>{const ok=fl.every(x=>x.type==='checkbox'?(!x.checked||(!!r.dataset.year&&+r.dataset.year<+x.value))
+:(!x.value||(' '+r.dataset[x.name]+' ').includes(' '+x.value+' ')));r.classList.toggle('hide',!ok);n+=ok;});
+document.getElementById('devcount').textContent=n;};const q=new URLSearchParams(location.search);
+fl.forEach(x=>{if(q.has(x.name)){if(x.type==='checkbox')x.checked=true;else x.value=q.get(x.name);}x.addEventListener('change',run);});
+if(fl.some(x=>q.has(x.name)))run();}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "187116da799c4072a3709d70a4f1ec6e"}'></script></body></html>

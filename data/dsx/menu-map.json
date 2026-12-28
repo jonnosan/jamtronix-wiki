@@ -1,0 +1,752 @@
+{
+ "device": "dsx",
+ "home": [
+  "stop"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "0–9",
+   "What it does": "sequence, track, merge or test numbers; options on SELECT OPTIONS; 3 + 5 + 7 shows the version",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C2",
+   "Control": "SEQUENCE",
+   "What it does": "steps the sequence pages: sequence, record track, voices or external CVs, play tracks",
+   "Remote": "none",
+   "Tag": "documented; the order inferred"
+  },
+  {
+   "ID": "C3",
+   "Control": "SELECT MODE",
+   "What it does": "the select-mode pages; the third press is SELECT OPTIONS (3.01 on)",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C4",
+   "Control": "EDIT MODE",
+   "What it does": "then a number: edit modes, among them 4 (with ERASE) and 5 to 8",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C5",
+   "Control": "MERGE",
+   "What it does": "merge mode, playing a list of sequences",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C6",
+   "Control": "PLAY, STOP/CONT, RECORD",
+   "What it does": "transport; RECORD while playing punches in (3.01 on)",
+   "Remote": "clock in starts and stops it with remote start on",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C7",
+   "Control": "LOOP, STEP, REWIND, FFWD, REPLACE, ERASE, TRANSPOSE",
+   "What it does": "sequencer functions; STEP also picks inverted tape reading in cassette mode (2.22 on)",
+   "Remote": "none",
+   "Tag": "documented; most of them not described in the pages read"
+  },
+  {
+   "ID": "C8",
+   "Control": "DISPLAY",
+   "What it does": "notes left in memory when stopped (3.01 on); the choices on multiple-choice pages",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C9",
+   "Control": "SPEED up, SPEED down",
+   "What it does": "tempo; on SELECT OPTIONS both together set the sync offset",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C10",
+   "Control": "CASSETTE, MEM PROTECT, SPEAKER (rear)",
+   "What it does": "cassette mode; memory protect; metronome speaker",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C11",
+   "Control": "Display, 16 characters",
+   "What it does": "messages and values",
+   "Remote": "none",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "stop": {
+   "ID": "S1",
+   "State": "`stop`",
+   "You see": "`* OBERHEIM DSX *` (`! OBERHEIM DSX !` without a synth, 3.01 on)",
+   "Path": "(home)",
+   "Set here": "DISPLAY shows notes left (3.01 on)",
+   "Tag": "documented"
+  },
+  "play": {
+   "ID": "S2",
+   "State": "`play`",
+   "You see": "the playing sequence on the 0–9 LEDs",
+   "Path": "PLAY",
+   "Set here": "a number cues the next sequence; PLAY then starts it at once",
+   "Tag": "documented"
+  },
+  "record": {
+   "ID": "S3",
+   "State": "`record`",
+   "You see": "recording on the selected track",
+   "Path": "PLAY, RECORD",
+   "Set here": "from stop, record-ready and a count-down come first unless turned off; the panel steps for that not in the pages read",
+   "Tag": "documented"
+  },
+  "seq.sequence": {
+   "ID": "S4",
+   "State": "`seq.sequence`",
+   "You see": "SELECT SEQUENCE",
+   "Path": "SEQUENCE",
+   "Set here": "sequence 0–9",
+   "Tag": "documented"
+  },
+  "seq.record-track": {
+   "ID": "S5",
+   "State": "`seq.record-track`",
+   "You see": "SELECT RECORD TRACK",
+   "Path": "SEQUENCE x2",
+   "Set here": "track 0–9",
+   "Tag": "documented; the order inferred"
+  },
+  "seq.voices": {
+   "ID": "S6",
+   "State": "`seq.voices`",
+   "You see": "SELECT VOICES or SELECT EXT CVS",
+   "Path": "SEQUENCE x3",
+   "Set here": "the synth voices or CVs the track plays; skipped with no record track (2.22 on)",
+   "Tag": "documented; the order inferred"
+  },
+  "seq.play-tracks": {
+   "ID": "S7",
+   "State": "`seq.play-tracks`",
+   "You see": "SELECT PLAY TRKS; the playing tracks on the LEDs",
+   "Path": "SEQUENCE x4",
+   "Set here": "tracks on or off; PLAY starts from here (3.01 on)",
+   "Tag": "documented; the order inferred"
+  },
+  "select.page1": {
+   "ID": "S8",
+   "State": "`select.page1`",
+   "You see": "the first select-mode page",
+   "Path": "SELECT MODE",
+   "Set here": "not stated in the pages read",
+   "Tag": "inferred"
+  },
+  "select.page2": {
+   "ID": "S9",
+   "State": "`select.page2`",
+   "You see": "the second select-mode page",
+   "Path": "SELECT MODE x2",
+   "Set here": "not stated in the pages read",
+   "Tag": "inferred"
+  },
+  "select.options": {
+   "ID": "S10",
+   "State": "`select.options`",
+   "You see": "SELECT OPTIONS (3.01 on)",
+   "Path": "SELECT MODE x3",
+   "Set here": "0 CV outputs in stop; 1 count-down; 2 click in play; 3 external clock; 4 sync to tape; 5 fast track select; 6 fast transpose; 7 program changes; 8 remote start; 9 punch footswitch; SPEED + SPEED sync offset 0–9/384; EDIT MODE the CVs sent to the OB-8's MIDI",
+   "Tag": "documented"
+  },
+  "select.cvs-to-midi": {
+   "ID": "S11",
+   "State": "`select.cvs-to-midi`",
+   "You see": "CVS TO OB-8 MIDI",
+   "Path": "SELECT MODE x3, EDIT MODE",
+   "Set here": "CVs 1–8 echoed to MIDI",
+   "Tag": "documented"
+  },
+  "edit.mode": {
+   "ID": "S12",
+   "State": "`edit.mode`",
+   "You see": "waiting for an edit-mode number",
+   "Path": "EDIT MODE",
+   "Set here": "",
+   "Tag": "inferred"
+  },
+  "edit.erase-all": {
+   "ID": "S13",
+   "State": "`edit.erase-all`",
+   "You see": "edit mode 4, waiting for ERASE",
+   "Path": "EDIT MODE, 4",
+   "Set here": "ERASE resets all memory",
+   "Tag": "documented"
+  },
+  "edit.copy-track": {
+   "ID": "S14",
+   "State": "`edit.copy-track`",
+   "You see": "COPY A TRACK, then COPY FROM TRK, TO SEQ, TRACK prompts (3.01 on)",
+   "Path": "EDIT MODE, 5",
+   "Set here": "source track, destination sequence and track; a synth key held transposes",
+   "Tag": "documented"
+  },
+  "edit.append-track": {
+   "ID": "S15",
+   "State": "`edit.append-track`",
+   "You see": "APPEND A TRACK and the same prompts (3.01 on)",
+   "Path": "EDIT MODE, 6",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "edit.copy-sequence": {
+   "ID": "S16",
+   "State": "`edit.copy-sequence`",
+   "You see": "COPY A SEQUENCE, COPY SEQ n TO (3.01 on)",
+   "Path": "EDIT MODE, 7",
+   "Set here": "destination sequence",
+   "Tag": "documented"
+  },
+  "edit.copy-merge": {
+   "ID": "S17",
+   "State": "`edit.copy-merge`",
+   "You see": "COPY A MERGE, COPY MERGE n TO (3.01 on)",
+   "Path": "EDIT MODE, 8",
+   "Set here": "destination merge",
+   "Tag": "documented"
+  },
+  "merge": {
+   "ID": "S18",
+   "State": "`merge`",
+   "You see": "merge mode",
+   "Path": "MERGE",
+   "Set here": "merge 0–9; while playing, a number cues the next merge (3.01 on)",
+   "Tag": "documented"
+  },
+  "cassette": {
+   "ID": "S19",
+   "State": "`cassette`",
+   "You see": "CASSETTE MODE; START DATA TAPE, PLAYING DATA, DATA COMPLETED or ERROR IN DATA",
+   "Path": "CASSETTE=ON",
+   "Set here": "RECORD saves, PLAY loads, CHECK verifies; a number (or MERGE and a number) before PLAY loads one sequence or merge (3.01 on); STEP inverts the input (2.22 on)",
+   "Tag": "documented"
+  },
+  "version": {
+   "ID": "S20",
+   "State": "`version`",
+   "You see": "`DSX n.nn (C)yyyy` while held",
+   "Path": "3+5+7",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "test.menu": {
+   "ID": "S21",
+   "State": "`test.menu`",
+   "You see": "DSX TEST PROGRAM",
+   "Path": "unknown",
+   "Set here": "buttons light when pressed",
+   "Tag": "documented"
+  },
+  "test.ram": {
+   "ID": "S22",
+   "State": "`test.ram`",
+   "You see": "each RAM chip, then 3000 or 6000 NOTES O.K., or ERROR MEMORY and a chip number",
+   "Path": "unknown",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "test.interrupt": {
+   "ID": "S23",
+   "State": "`test.interrupt`",
+   "You see": "INTERRUPT TEST, then INTERRUPT CHECKED or INTERRUPT ERROR",
+   "Path": "unknown",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "test.interface": {
+   "ID": "S24",
+   "State": "`test.interface`",
+   "You see": "INTERFACE TEST, or CONNECT SYNTH",
+   "Path": "unknown",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "test.leds": {
+   "ID": "S25",
+   "State": "`test.leds`",
+   "You see": "ALL LEDS ARE ON",
+   "Path": "unknown",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "test.display": {
+   "ID": "S26",
+   "State": "`test.display`",
+   "You see": "A/N DISPLAY TEST, then a moving character set",
+   "Path": "unknown",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "test.dac": {
+   "ID": "S27",
+   "State": "`test.dac`",
+   "You see": "DAC TEST n VOLTS",
+   "Path": "unknown",
+   "Set here": "SPEED up and down, 0–9 V",
+   "Tag": "documented"
+  },
+  "test.metronome": {
+   "ID": "S28",
+   "State": "`test.metronome`",
+   "You see": "METRONOME TEST, a click about every 0.3 s",
+   "Path": "unknown",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "test.keyboard": {
+   "ID": "S29",
+   "State": "`test.keyboard`",
+   "You see": "the lowest key held on an external keyboard",
+   "Path": "unknown",
+   "Set here": "",
+   "Tag": "documented"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: no key",
+   "to": "stop",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "stop",
+    "seq.play-tracks"
+   ],
+   "do": "PLAY",
+   "to": "play",
+   "when": "",
+   "remote": "clock in, with remote start on",
+   "tag": "documented"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "play",
+    "record"
+   ],
+   "do": "STOP/CONT",
+   "to": "stop",
+   "when": "recording punches out",
+   "remote": "clock stopping, with remote start on",
+   "tag": "documented"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "play"
+   ],
+   "do": "RECORD",
+   "to": "record",
+   "when": "a record track chosen, memory protect off (3.01 on)",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "record"
+   ],
+   "do": "RECORD",
+   "to": "play",
+   "when": "punches out",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "stop",
+    "play"
+   ],
+   "do": "SEQUENCE",
+   "to": "seq.sequence",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "seq.*"
+   ],
+   "do": "SEQUENCE",
+   "to": "next, wraps",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "stop"
+   ],
+   "do": "SELECT MODE",
+   "to": "select.page1",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "select.*"
+   ],
+   "do": "SELECT MODE",
+   "to": "next",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "select.options"
+   ],
+   "do": "EDIT MODE",
+   "to": "select.cvs-to-midi",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "stop"
+   ],
+   "do": "EDIT MODE",
+   "to": "edit.mode",
+   "when": "MERGE off",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "edit.mode"
+   ],
+   "do": "4",
+   "to": "edit.erase-all",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "edit.erase-all"
+   ],
+   "do": "ERASE",
+   "to": "stop",
+   "when": "all memory erased",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "edit.mode"
+   ],
+   "do": "5",
+   "to": "edit.copy-track",
+   "when": "3.01 on",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "edit.mode"
+   ],
+   "do": "6",
+   "to": "edit.append-track",
+   "when": "3.01 on",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M16",
+   "from": [
+    "edit.mode"
+   ],
+   "do": "7",
+   "to": "edit.copy-sequence",
+   "when": "3.01 on",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M17",
+   "from": [
+    "edit.mode"
+   ],
+   "do": "8",
+   "to": "edit.copy-merge",
+   "when": "3.01 on",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M18",
+   "from": [
+    "edit.*"
+   ],
+   "do": "STOP/CONT",
+   "to": "stop",
+   "when": "aborts a copy",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M19",
+   "from": [
+    "edit.copy-track",
+    "edit.append-track",
+    "edit.copy-sequence",
+    "edit.copy-merge"
+   ],
+   "do": "last number",
+   "to": "stop",
+   "when": "the copy is done",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M20",
+   "from": [
+    "stop"
+   ],
+   "do": "MERGE",
+   "to": "merge",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M21",
+   "from": [
+    "merge"
+   ],
+   "do": "MERGE",
+   "to": "stop",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M22",
+   "from": [
+    "stop"
+   ],
+   "do": "CASSETTE=ON",
+   "to": "cassette",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M23",
+   "from": [
+    "cassette"
+   ],
+   "do": "CASSETTE=OFF",
+   "to": "stop",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M24",
+   "from": [
+    "cassette"
+   ],
+   "do": "CASSETTE=OFF",
+   "to": "test.menu",
+   "when": "after DATA COMPLETED from the diagnostic tape",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M25",
+   "from": [
+    "stop"
+   ],
+   "do": "3+5+7",
+   "to": "version",
+   "when": "held",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M26",
+   "from": [
+    "version"
+   ],
+   "do": "release 3, 5 and 7",
+   "to": "stop",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M27",
+   "from": [
+    "test.menu"
+   ],
+   "do": "0",
+   "to": "test.ram",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M28",
+   "from": [
+    "test.menu"
+   ],
+   "do": "1",
+   "to": "test.interrupt",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M29",
+   "from": [
+    "test.menu"
+   ],
+   "do": "2",
+   "to": "test.interface",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M30",
+   "from": [
+    "test.menu"
+   ],
+   "do": "3",
+   "to": "test.leds",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M31",
+   "from": [
+    "test.menu"
+   ],
+   "do": "4",
+   "to": "test.display",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M32",
+   "from": [
+    "test.menu"
+   ],
+   "do": "5",
+   "to": "test.dac",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M33",
+   "from": [
+    "test.menu"
+   ],
+   "do": "6",
+   "to": "test.metronome",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M34",
+   "from": [
+    "test.menu"
+   ],
+   "do": "7",
+   "to": "test.keyboard",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M35",
+   "from": [
+    "test.*"
+   ],
+   "do": "STOP/CONT",
+   "to": "test.menu",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; the state after it inferred"
+  },
+  {
+   "id": "M36",
+   "from": [
+    "seq.*",
+    "select.*",
+    "merge"
+   ],
+   "do": "STOP/CONT",
+   "to": "stop",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "K1",
+   "Where": "M14",
+   "What happens": "erases all sequences and merges",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K2",
+   "Where": "`cassette`",
+   "What happens": "a full load replaces memory; a single-sequence load erases that sequence even if the load fails",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K3",
+   "Where": "`edit.copy-track`, `edit.copy-sequence`, `edit.copy-merge`",
+   "What happens": "the destination is overwritten",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K4",
+   "Where": "`test.*`",
+   "What happens": "the RAM test and loading the test program may overwrite user memory; not stated",
+   "Tag": "inferred"
+  }
+ ],
+ "traps": []
+}

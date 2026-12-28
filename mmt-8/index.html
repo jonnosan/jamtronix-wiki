@@ -1,0 +1,238 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alesis MMT-8 · jamtronix wiki</title><meta name="description" content="the MMT-8 multi-track MIDI recorder (an eight-track part-and-song sequencer). It shares its board design, its 8031 CPU and its tape and SysEx schemes with the HR-16 drum machine">
+<link rel="canonical" href="https://wiki.jamtronix.com/mmt-8/"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2215%22%20fill%3D%22%23222%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2212%22%20fill%3D%22none%22%20stroke%3D%22%23ddd%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2223.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2220.9%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2216.0%22%20cy%3D%229.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2211.1%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%229.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3C/svg%3E"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+footer{overflow-wrap:anywhere}header b a{text-decoration:none}nav a{margin-right:.8em;display:inline-block}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:has(:target){background:#ff03}[id]{scroll-margin-top:4.5rem}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{white-space:nowrap;text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em;padding:.1rem .4rem;border:1px solid var(--line);border-radius:.3rem;background:var(--bg);color:var(--fg);cursor:pointer}#filter button.on{outline:2px solid var(--fg)}#filter{position:sticky;top:0;background:var(--bg);padding:.3rem 0;z-index:1}
+.hide{display:none}.tw{overflow-x:auto}
+.tabs{display:flex;flex-wrap:wrap;gap:.2rem;margin:.5rem 0;border-bottom:1px solid var(--line)}
+.tabs a{padding:.2rem .55rem;text-decoration:none;border:1px solid transparent;border-bottom:none;border-radius:.3rem .3rem 0 0}
+.tabs a.on{border-color:var(--line);background:var(--hi);font-weight:600}.tabs a:hover{background:var(--hi)}
+.box{border:1px solid var(--line);border-radius:.4rem;padding:.4rem .8rem;margin:.6rem 0;background:var(--hi)}
+.fs{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.1rem .9rem;margin:.3rem 0}.fs dt{color:var(--mut)}.fs dd{margin:0}
+.hl{opacity:0;text-decoration:none;margin-left:.3em;font-weight:normal}h2:hover .hl,h3:hover .hl,h4:hover .hl{opacity:.6}
+.grid{display:block}@media(min-width:1150px){body.wide{max-width:90rem}.grid{display:grid;grid-template-columns:minmax(0,1fr) 15rem;gap:2rem}
+#toc{position:sticky;top:.5rem;max-height:96vh;overflow:auto;order:2}}#toc{font-size:.88em}#toc ul{padding-left:1em;margin:.2rem 0}
+#toc summary{cursor:pointer;color:var(--mut)}select{font:inherit;max-width:13em}.filters{margin:.4rem 0}.filters label{margin-right:.8em;display:inline-block}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:block;border:1px solid var(--line);margin:.4rem 0;padding:.2rem .4rem}.stack td{display:block;border:0;padding:.05rem 0}.stack td[data-h]:before{content:attr(data-h) ": ";color:var(--mut)}.stack td:empty{display:none}}
+th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}th[aria-sort=ascending] button:after{content:" ▲"}th[aria-sort=descending] button:after{content:" ▼"}
+.grid>main:only-child{grid-column:1/-1}
+.copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Alesis MMT-8", "url": "https://wiki.jamtronix.com/mmt-8/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-28", "description": "the MMT-8 multi-track MIDI recorder (an eight-track part-and-song sequencer). It shares its board design, its 8031 CPU and its tape and SysEx schemes with the HR-16 drum machine"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Alesis MMT-8"><meta property="og:url" content="https://wiki.jamtronix.com/mmt-8/"><meta property="og:description" content="the MMT-8 multi-track MIDI recorder (an eight-track part-and-song sequencer). It shares its board design, its 8031 CPU and its tape and SysEx schemes with the HR-16 drum machine"><meta property="og:image" content="https://wiki.jamtronix.com/og/mmt-8.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body>
+<header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<div class="grid"><main data-pagefind-body><p class="meta"><a href="/makers/alesis/">Alesis</a> › MMT-8 · last changed 28 Dec 2026 (e203e6c) · <a id="report" data-title="MMT-8 Overview" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/mmt-8/README.md">GitHub</a> · <a href="/mmt-8/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Alesis MMT-8. jamtronix wiki, https://wiki.jamtronix.com/mmt-8/ (last changed 28 Dec 2026, e203e6c). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/mmt-8/" class="on">Overview</a><a href="/mmt-8/midi-documented/" >Documented MIDI</a><a href="/mmt-8/midi-undocumented/" >Undocumented MIDI</a><a href="/mmt-8/hardware/" >Hardware</a><a href="/mmt-8/boot-and-firmware/" >Boot and firmware</a><a href="/mmt-8/file-formats/" >File formats</a><a href="/mmt-8/menu-map/" >Menu map</a><a href="/mmt-8/sources/" >Sources</a><a href="/mmt-8/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="alesis-mmt-8">Alesis MMT-8</h1><div class="box" id="firmware-starter"><b>○ Documents only</b> · 1987 · desktop · sequencer<div data-pagefind-ignore><b>Firmware starter</b><dl class="fs"><dt>CPU</dt><dd><a href="/mmt-8/hardware/#P1">80C31 (8031 in the service manual&#x27;s text), 12 MHz (Intel 8051 family)</a></dd><dt>Ghidra</dt><dd><a href="/processors/#P5">built in (8051 (also 80251, 80390))</a></dd><dt>Program</dt><dd><a href="#I9">27C256 EPROM (U12), 32 KB, on an 80C31</a></dd><dt>Update</dt><dd><a href="#I10">EPROM swap only</a></dd><dt>Emulator</dt><dd><a href="/mmt-8/sources/#A1">MAME alesis</a></dd><dt>Custom FW</dt><dd><a href="/mmt-8/sources/#A2">OpenMMT-8</a>, <a href="/mmt-8/sources/#A6">JAM-8</a>, <a href="/mmt-8/sources/#A3">SLOP-8</a></dd><dt>Build in</dt><dd><a href="#I13">a new 27C256 at U12, undone by refitting the original</a></dd><dt>Hazards</dt><dd><a href="#I12">A received SysEx dump replaces all memory without asking</a>; <a href="/tables/dont-send/?device=mmt-8">1 message not to send</a></dd><dt>Start here</dt><dd><a href="/mmt-8/boot-and-firmware/">Boot and firmware</a> · <a href="/mmt-8/hardware/">Hardware</a> · <a href="/mmt-8/midi-undocumented/">Undocumented MIDI</a></dd></dl></div>Related: <a href="/hr-16/">HR-16 and HR-16B</a> (same board design and CPU), <a href="/quadraverb/">QuadraVerb Plus</a> (same maker), <a href="/sr18/">SR18</a> (same maker), <a href="/sr-16/">SR-16</a> (same maker), <a href="/midiverb-4/">MidiVerb 4</a> (same maker), <a href="/dm-pro/">DM Pro</a> (same maker), <a href="/qsr/">QSR</a> (same maker), <a href="/d4/">D4 and DM5</a> (same maker), <a href="/mc-50/">MC-50 and MC-50mkII</a> (dedicated MIDI sequencers of the late 1980s), <a href="/qx5fd/">QX5FD</a> (dedicated MIDI sequencers of the late 1980s), <a href="/q-80/">Q-80</a> (dedicated MIDI sequencers of the late 1980s)<br><span class="meta">Also known as: MMT8, MMT 8, Alesis MMT-8, Alesis MMT8</span></div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="I1" href="#I1">I1</a></td>
+<td>Maker</td>
+<td>Alesis</td>
+</tr>
+<tr>
+<td><a class="rid" id="I2" href="#I2">I2</a></td>
+<td>Model(s) covered</td>
+<td>the MMT-8 multi-track MIDI recorder (an eight-track part-and-song sequencer). It shares its board design, its 8031 CPU and its tape and SysEx schemes with the <a href="/hr-16/">HR-16</a> drum machine</td>
+</tr>
+<tr>
+<td><a class="rid" id="I3" href="#I3">I3</a></td>
+<td>Firmware studied</td>
+<td>none read. Software history 1.02 to 1.11 from Alesis's MMT-8 service manual 1.00 (<a href="https://www.manualslib.com/manual/1846272/Alesis-Mmt-8.html">ManualsLib</a>); builds 1.08, 1.09 and 1.11 named by <a href="https://github.com/mamedev/mame/blob/master/src/mame/alesis/alesis.cpp">MAME</a>. A full disassembly and decompilation of 1.11 is public in <a href="https://github.com/audiodestrukt/mmt8">audiodestrukt/mmt8</a> (<span class="t t-reported">reported</span>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="I4" href="#I4">I4</a></td>
+<td>Units examined</td>
+<td>none</td>
+</tr>
+<tr>
+<td><a class="rid" id="I5" href="#I5">I5</a></td>
+<td>Findings as of</td>
+<td>28 Dec 2026</td>
+</tr>
+<tr>
+<td><a class="rid" id="I6" href="#I6">I6</a></td>
+<td>Study level</td>
+<td>documents only</td>
+</tr>
+<tr>
+<td><a class="rid" id="I7" href="#I7">I7</a></td>
+<td>Released</td>
+<td>1987 (<span class="t t-reported">reported</span>: <a href="https://github.com/mamedev/mame/blob/master/src/mame/alesis/alesis.cpp">MAME</a>); first production software dated 1 Nov 1987 (<span class="t t-documented">documented</span>: <a href="https://www.manualslib.com/manual/1846272/Alesis-Mmt-8.html?page=11">service manual</a>); reviewed with the HR-16 in <a href="https://www.muzines.co.uk/articles/alesis-hr16-drum-machine-and-mmt8-midi-recorder/2078">Music Technology, Sep 1987</a> and alone in <a href="https://www.muzines.co.uk/articles/alesis-mmt-8-midi-recorder/3459">Sound On Sound, Jan 1988</a></td>
+</tr>
+<tr>
+<td><a class="rid" id="I8" href="#I8">I8</a></td>
+<td>Latest official firmware</td>
+<td>1.11 (<span class="t t-documented">documented</span>: the service manual's parts list names the EPROM as V1.11, <a href="https://www.manualslib.com/manual/1846272/Alesis-Mmt-8.html?page=40">page</a>); its history page is dated 31 Oct 1990 (<a href="https://www.manualslib.com/manual/1846272/Alesis-Mmt-8.html?page=13">page</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="I9" href="#I9">I9</a></td>
+<td>Program storage</td>
+<td>27C256 EPROM (U12), 32 KB, on an 80C31; socketed by <a href="https://altstrument.org/devices/alesis-mmt-8/">altstrument</a> (<span class="t t-reported">reported</span>); part 2-19-0256, documented (<a href="/mmt-8/boot-and-firmware/#V1">V1</a>); the <a href="https://github.com/ewanuno/SLOP-8/blob/main/SLOP-8_2.09_manual.md#installing">SLOP-8 manual</a> allows that some may be soldered</td>
+</tr>
+<tr>
+<td><a class="rid" id="I10" href="#I10">I10</a></td>
+<td>Update path</td>
+<td>EPROM swap only (<span class="t t-inferred">inferred</span>: no loader is <span class="t t-documented">documented</span>); 1.11 is the last (<a href="/mmt-8/boot-and-firmware/#U1">U1</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="I11" href="#I11">I11</a></td>
+<td>Tools to start with</td>
+<td>Ghidra 8051 for the 80C31; <a href="https://github.com/audiodestrukt/mmt8">audiodestrukt/mmt8</a> has a Ghidra project, the 1.11 disassembly, decompiled C and a simulator that runs the unmodified image with the panel and MIDI (<span class="t t-reported">reported</span>); the <a href="https://github.com/uAdvanced/openmmt-8">OpenMMT-8</a> emulator and CLAP plug-in (emu8051) runs 32 KB images (<span class="t t-reported">reported</span>); <a href="https://github.com/mamedev/mame/blob/master/src/mame/alesis/alesis.cpp">MAME mmt8</a> is not working (<span class="t t-reported">reported</span>); <a href="https://github.com/uAdvanced/openmmt-8">OpenMMT-8</a>'s <code>hw.h</code> and <a href="https://github.com/audiodestrukt/mmt8">audiodestrukt/mmt8</a>'s I/O table are ready I/O maps (<a href="/mmt-8/hardware/#memory-map">Hardware</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="I12" href="#I12">I12</a></td>
+<td>Hazards</td>
+<td>A received SysEx dump replaces all memory without asking (<span class="t t-documented">documented</span>: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/mmt-8/midi-&lt;span class=&quot;t t-documented&quot;&gt;documented&lt;/span&gt;.md#D10">D10</a>); ERASE + PAGE UP + PAGE DOWN at power-on clears it (<a href="/mmt-8/boot-and-firmware/#K1">K1</a>); dumps carry no checksum (<span class="t t-reported">reported</span>: <a href="https://github.com/ewanuno/SLOP-8/blob/main/SLOP-8_2.09_manual.md#saving-and-loading-songs">SLOP-8 manual</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="I13" href="#I13">I13</a></td>
+<td>How a custom build gets in</td>
+<td>a new 27C256 at U12, undone by refitting the original (<span class="t t-reported">reported</span>); see <a href="https://altstrument.org/devices/alesis-mmt-8/">altstrument</a>. Three exist: <a href="https://github.com/uAdvanced/openmmt-8">OpenMMT-8</a>, <a href="https://altstrument.org/firmware/alesis-mmt-8/jam-8/">JAM-8</a> and <a href="https://github.com/ewanuno/SLOP-8">SLOP-8</a>; save memory first</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="status">Status</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Part</th>
+<th>Status</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="S1" href="#S1">S1</a></td>
+<td>Documented MIDI</td>
+<td>partial: the owner's manual's MIDI pages (chart poorly scanned) and the service manual's <strong>memory dump format</strong>, header <code>F0 00 00 0E 00</code></td>
+<td><a href="/mmt-8/midi-documented/">Documented MIDI</a></td>
+</tr>
+<tr>
+<td><a class="rid" id="S2" href="#S2">S2</a></td>
+<td>Undocumented MIDI</td>
+<td>none found on the stock software; <a href="https://github.com/ewanuno/SLOP-8">SLOP-8</a> adds a MIDI remote control</td>
+<td><a href="/mmt-8/midi-undocumented/">Undocumented MIDI</a></td>
+</tr>
+<tr>
+<td><a class="rid" id="S3" href="#S3">S3</a></td>
+<td>Hardware and memory map</td>
+<td>block level from the service manual; addresses from <a href="https://github.com/mamedev/mame/blob/master/src/mame/alesis/alesis.cpp">MAME</a> and <a href="https://github.com/uAdvanced/openmmt-8">OpenMMT-8</a></td>
+<td><a href="/mmt-8/hardware/">Hardware</a></td>
+</tr>
+<tr>
+<td><a class="rid" id="S4" href="#S4">S4</a></td>
+<td>Boot and firmware update</td>
+<td>software history 1.02–1.11 with dates; <strong>two power-on key combinations</strong> (clear memory; self test, reported); EPROM swaps</td>
+<td><a href="/mmt-8/boot-and-firmware/">Boot and firmware</a></td>
+</tr>
+<tr>
+<td><a class="rid" id="S5" href="#S5">S5</a></td>
+<td>File and filesystem formats</td>
+<td><strong>the whole user memory decoded by Alesis</strong>: pointer tables, part and song records, 5- and 7-byte events</td>
+<td><a href="/mmt-8/file-formats/">File formats</a></td>
+</tr>
+<tr>
+<td><a class="rid" id="S6" href="#S6">S6</a></td>
+<td>Menu map</td>
+<td>the mode, function and hold-key pages from the owner's manual; a script can't press keys on stock software</td>
+<td><a href="/mmt-8/menu-map/">Menu map</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="main-findings">Main findings</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Finding</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="F1" href="#F1">F1</a></td>
+<td><strong>Three replacement programs exist</strong> for the stock EPROM: <a href="https://github.com/uAdvanced/openmmt-8">OpenMMT-8</a>, a from-scratch C sequencer built with SDCC, with an emulator plug-in; <a href="https://altstrument.org/firmware/alesis-mmt-8/jam-8/">JAM-8</a>, a loop and pattern ROM from the same repository; and <a href="https://github.com/ewanuno/SLOP-8">SLOP-8</a>, a BPS patch for your own 1.11 image adding loop overdub and a MIDI remote control</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F2" href="#F2">F2</a></td>
+<td>The 80C31 sees 64 KB of battery SRAM in its data space with the panel I/O at the top: track LEDs <code>FF02</code>, mode LEDs <code>FF04</code>, key rows <code>FF06</code>, LCD <code>FF08</code>–<code>FF09</code>; user memory runs from <code>0400</code> to <code>FF00</code></td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/alesis/alesis.cpp">MAME</a>, <a href="https://github.com/audiodestrukt/mmt8">audiodestrukt/mmt8</a>); <a href="https://github.com/uAdvanced/openmmt-8">OpenMMT-8</a> reads <code>FF04</code> instead as a bank select for LED data written to <code>FF02</code> (<span class="t t-reported">reported</span>); the <code>0400</code> offset and <code>FF00</code> end <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F3" href="#F3">F3</a></td>
+<td>Alesis documented the dump for programmers: header <code>F0 00 00 0E 00</code>, seven bytes in eight, then pointers to 100 parts and 100 songs, the part, track-event and song records, with event times in 1/384 notes: 96 clocks a beat</td>
+<td><span class="t t-documented">documented</span> (<a href="https://www.manualslib.com/manual/1846272/Alesis-Mmt-8.html?page=14">service manual</a>, pages 14–19); also <a href="https://gist.github.com/redconfetti/e10078eaf437b59d5c876bb1cd75deed">redconfetti's copy</a></td>
+</tr>
+<tr>
+<td><a class="rid" id="F4" href="#F4">F4</a></td>
+<td>The dump has no request message: it is started from the panel (TAPE held, PAGE DOWN, RECORD), and a received one is loaded at any time, replacing memory</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F5" href="#F5">F5</a></td>
+<td>Version 1.10 senses the footswitch's polarity at power-on (<a href="https://www.manualslib.com/manual/1846272/Alesis-Mmt-8.html?page=12">page 12</a>); sustain off on every channel at stop came in 1.03, a version never released (<a href="https://www.manualslib.com/manual/1846272/Alesis-Mmt-8.html?page=11">page 11</a>)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F6" href="#F6">F6</a></td>
+<td>The HR-16's self test showed "MMT-8" until its 1.03, so the two shared test code</td>
+<td><span class="t t-documented">documented</span> (the <a href="https://www.manualsdir.com/manuals/46570/alesis-hr-16.html?page=26">HR-16 service manual's software history</a>; see the <a href="/hr-16/boot-and-firmware/#software-history">HR-16 folder</a>); the sharing <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="F7" href="#F7">F7</a></td>
+<td>The 1.11 program has been disassembled and runs in a simulator: <a href="https://github.com/audiodestrukt/mmt8">audiodestrukt/mmt8</a> finds both power-on combinations in the reset code, ERASE + PAGE UP + PAGE DOWN to clear memory and LOOP + QUANTIZE for the self test, whose steps are RAM, EPROM, LEDs, MIDI in/out and tape I/O</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Related: <a href="/hr-16/">HR-16</a>, Alesis's drum machine on the same board design; <a href="/mc-50/">MC-50</a>, <a href="/qx5fd/">QX5FD</a> and <a href="/q-80/">Q-80</a>, other late-1980s hardware sequencers.</p>
+<h2 id="sources">Sources</h2>
+<p><a href="/mmt-8/sources/">Sources</a>. Provenance tags are explained in the <a href="/about/#provenance">top-level README</a>.</p><div data-pagefind-ignore><h2 id="pages">MMT-8 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><b>Overview</b></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/mmt-8/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/mmt-8/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/mmt-8/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/mmt-8/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/mmt-8/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/mmt-8/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/mmt-8/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/mmt-8/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>28 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 28 Dec 2026 from e203e6c · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+let shown=0,tagged=0,other=0;document.querySelectorAll('main table').forEach(tb=>{const rs=tb.querySelectorAll('tbody tr');
+if(!tb.querySelector('tbody .t')){other+=rs.length;return;}rs.forEach(r=>{const ok=!t||!!r.querySelector('.t-'+t);
+r.classList.toggle('hide',!ok);tagged++;shown+=ok;});});const n=document.getElementById('fcount');
+n.textContent=t?`showing ${shown} of ${tagged} tagged rows`+(other?` (${other} rows in tables without tags are left as they are)`:''):'';
+if(t){const first=[...document.querySelectorAll('main tbody tr')].find(r=>!r.classList.contains('hide')&&r.querySelector('.t-'+t));
+if(first)first.scrollIntoView({block:'center'});}});}
+document.querySelectorAll('main h2[id],main h3[id],main h4[id]').forEach(h=>{const a=document.createElement('a');
+a.className='hl';a.href='#'+h.id;a.textContent='¶';a.title='Copy a link to this section';h.appendChild(a);});
+document.addEventListener('click',e=>{const a=e.target.closest('a.hl,a.rid,#cite');if(!a)return;e.preventDefault();
+const txt=a.id==='cite'?a.dataset.cite:location.origin+location.pathname+a.getAttribute('href');
+if(a.id!=='cite')history.replaceState(null,'',a.getAttribute('href'));navigator.clipboard.writeText(txt).then(()=>{
+const t=document.createElement('div');t.className='copied';t.textContent=a.id==='cite'?'Citation copied':'Link copied';
+document.body.appendChild(t);setTimeout(()=>t.remove(),1500);});});
+const toc=document.getElementById('toc');if(toc&&matchMedia('(max-width:1149px)').matches)toc.open=false;
+const fl=[...document.querySelectorAll('.filters select,.filters input')];if(fl.length){const run=()=>{let n=0;
+document.querySelectorAll('#devtable tbody tr').forEach(r=>{const ok=fl.every(x=>x.type==='checkbox'?(!x.checked||(!!r.dataset.year&&+r.dataset.year<+x.value))
+:(!x.value||(' '+r.dataset[x.name]+' ').includes(' '+x.value+' ')));r.classList.toggle('hide',!ok);n+=ok;});
+document.getElementById('devcount').textContent=n;};const q=new URLSearchParams(location.search);
+fl.forEach(x=>{if(q.has(x.name)){if(x.type==='checkbox')x.checked=true;else x.value=q.get(x.name);}x.addEventListener('change',run);});
+if(fl.some(x=>q.has(x.name)))run();}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "187116da799c4072a3709d70a4f1ec6e"}'></script></body></html>

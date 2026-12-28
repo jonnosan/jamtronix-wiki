@@ -1,0 +1,334 @@
+{
+ "device": "xe8",
+ "home": [
+  "sel.play"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "PLAY/EDIT SELECT",
+   "What it does": "an 11-position rotary switch: UTILITY, NOTE, TUN-MOD, TUNE, PROGRAM, PLAY, OUTPUT, VCA-MOD, VCA-ENV, SW-RANGE, SW-TIME",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C2",
+   "Control": "P-SEL",
+   "What it does": "steps PARAMETER 1, 2, 3 of the position (LEDs show which)",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C3",
+   "Control": "S-SEL",
+   "What it does": "sample source for the sound: INT, EXT1 (front card), EXT2 (rear card)",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C4",
+   "Control": "DATA (inner) / SOUND NO (outer)",
+   "What it does": "the value; the sound 1–16 being edited",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C5",
+   "Control": "VOLUME (inner) / VELOCITY (outer)",
+   "What it does": "mix and headphone level; the SHOT key's velocity",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C6",
+   "Control": "SHOT/COPY",
+   "What it does": "plays the selected sound; on PROGRAM it runs the copy",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C7",
+   "Control": "Displays",
+   "What it does": "DATA and SOUND NO, two digits each; 100–127 shown with a dot",
+   "Remote": "none",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "sel.play": {
+   "ID": "S1",
+   "State": "`sel.play`",
+   "You see": "PLAY: P1 assign mode (1 free, 2 fixed); P2 the sound's individual output 1–8; P3 MIDI monitor (incoming note, and the sound it plays)",
+   "Path": "(home)",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "sel.program": {
+   "ID": "S2",
+   "State": "`sel.program`",
+   "You see": "PROGRAM: P1 the program number 1–32; P2 the copy destination; P3 a factory program to restore from",
+   "Path": "PLAY/EDIT SELECT=PROGRAM",
+   "Set here": "",
+   "Tag": "documented; P3's number garbled in the copy read, inferred"
+  },
+  "sel.utility": {
+   "ID": "S3",
+   "State": "`sel.utility`",
+   "You see": "UTILITY: P1 memory protect (on, off); P2 MIDI channel (0 omni, 1–16); P3 MIDI exclusive: send the programs",
+   "Path": "PLAY/EDIT SELECT=UTILITY",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "sel.note": {
+   "ID": "S4",
+   "State": "`sel.note`",
+   "You see": "NOTE: the sound's sample (with S-SEL) and its key range; P3 the top key",
+   "Path": "PLAY/EDIT SELECT=NOTE",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "sel.tune": {
+   "ID": "S5",
+   "State": "`sel.tune`",
+   "You see": "TUNE: P1 coarse tune −8 to +7; P2 fine tune",
+   "Path": "PLAY/EDIT SELECT=TUNE",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "sel.tun-mod": {
+   "ID": "S6",
+   "State": "`sel.tun-mod`",
+   "You see": "TUN-MOD: P1 key or velocity; P2 its depth on pitch (15 = one semitone a key); P3 sweep direction, down or up",
+   "Path": "PLAY/EDIT SELECT=TUN-MOD",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "sel.sw-range": {
+   "ID": "S7",
+   "State": "`sel.sw-range`",
+   "You see": "SW-RANGE: P1 sweep depth; P2 key or velocity; P3 its depth",
+   "Path": "PLAY/EDIT SELECT=SW-RANGE",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "sel.sw-time": {
+   "ID": "S8",
+   "State": "`sel.sw-time`",
+   "You see": "SW-TIME: P1 sweep time; P2 key or velocity; P3 its depth",
+   "Path": "PLAY/EDIT SELECT=SW-TIME",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "sel.output": {
+   "ID": "S9",
+   "State": "`sel.output`",
+   "You see": "OUTPUT: P1 the sound's level (0 silent, 127 full); P2 forward or reverse",
+   "Path": "PLAY/EDIT SELECT=OUTPUT",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "sel.vca-mod": {
+   "ID": "S10",
+   "State": "`sel.vca-mod`",
+   "You see": "VCA-MOD: P1 key or velocity; P2 its depth on level; P3 hold time, 4 ms steps",
+   "Path": "PLAY/EDIT SELECT=VCA-MOD",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "sel.vca-env": {
+   "ID": "S11",
+   "State": "`sel.vca-env`",
+   "You see": "VCA-ENV: P1 decay; P2 key or velocity; P3 its depth",
+   "Path": "PLAY/EDIT SELECT=VCA-ENV",
+   "Set here": "",
+   "Tag": "documented"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: no key",
+   "to": "sel.play",
+   "when": "with the switch at PLAY; otherwise the switch's position",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "any"
+   ],
+   "do": "PLAY/EDIT SELECT=PLAY",
+   "to": "sel.play",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "any"
+   ],
+   "do": "PLAY/EDIT SELECT=PROGRAM",
+   "to": "sel.program",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "any"
+   ],
+   "do": "PLAY/EDIT SELECT=UTILITY",
+   "to": "sel.utility",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "any"
+   ],
+   "do": "PLAY/EDIT SELECT=NOTE",
+   "to": "sel.note",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "any"
+   ],
+   "do": "PLAY/EDIT SELECT=TUNE",
+   "to": "sel.tune",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "any"
+   ],
+   "do": "PLAY/EDIT SELECT=TUN-MOD",
+   "to": "sel.tun-mod",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "any"
+   ],
+   "do": "PLAY/EDIT SELECT=SW-RANGE",
+   "to": "sel.sw-range",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "any"
+   ],
+   "do": "PLAY/EDIT SELECT=SW-TIME",
+   "to": "sel.sw-time",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "any"
+   ],
+   "do": "PLAY/EDIT SELECT=OUTPUT",
+   "to": "sel.output",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "any"
+   ],
+   "do": "PLAY/EDIT SELECT=VCA-MOD",
+   "to": "sel.vca-mod",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "any"
+   ],
+   "do": "PLAY/EDIT SELECT=VCA-ENV",
+   "to": "sel.vca-env",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "any"
+   ],
+   "do": "P-SEL",
+   "to": "same",
+   "when": "the next parameter, 1 to 3",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "sel.program"
+   ],
+   "do": "SHOT/COPY",
+   "to": "same",
+   "when": "copies the P1 program over the P2 program (or the factory program in P3 over P1)",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "sel.utility"
+   ],
+   "do": "DATA",
+   "to": "same",
+   "when": "on P3, sends the programs as SysEx",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M16",
+   "from": [
+    "sel.play"
+   ],
+   "do": "program change",
+   "to": "same",
+   "when": "selects a program",
+   "remote": "program change 1–32",
+   "tag": "documented"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "K1",
+   "Where": "M14",
+   "What happens": "the destination program is overwritten at once, without a prompt",
+   "Tag": "documented"
+  }
+ ],
+ "traps": []
+}

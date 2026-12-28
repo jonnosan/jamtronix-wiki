@@ -1,0 +1,704 @@
+{
+ "device": "q-80",
+ "home": [
+  "song.select"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "COMMAND SELECT: CHORD, NOTE DELETE, TIE, REST",
+   "What it does": "each picks one column of the 4 × 4 command grid; pressing again moves its LED down one row. In step record they enter chords, delete notes, ties and rests",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C2",
+   "Control": "SELECT (red)",
+   "What it does": "moves the TRACK LEDs between the four rows of the track grid",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C3",
+   "Control": "TRACK/NOTE SELECT, 8 keys",
+   "What it does": "with SELECT, turn tracks 1–32 on or off or pick record tracks; note values in step record",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C4",
+   "Control": "Increment dial",
+   "What it does": "picks the function inside a command, and changes values",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C5",
+   "Control": "CURSOR, STEP BACK",
+   "What it does": "move between fields; both together show the memory left",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C6",
+   "Control": "RESET/DELETE, REW/REPLACE, FWD/INSERT",
+   "What it does": "back to the top of the song, bar by bar; delete, replace and insert in editing",
+   "Remote": "Song Position Pointer, as slave",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C7",
+   "Control": "REC, STOP/CANCEL, PLAY/ENTER",
+   "What it does": "transport; STOP and PLAY also answer no and yes on every prompt",
+   "Remote": "Start, Stop, Continue, as slave",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C8",
+   "Control": "EJECT",
+   "What it does": "ejects the disk",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C9",
+   "Control": "Display",
+   "What it does": "2 lines of 16 characters",
+   "Remote": "none",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "song.select": {
+   "ID": "S1",
+   "State": "`song.select`",
+   "You see": "`PLAY-SNG01`, tempo, song name, time signature",
+   "Path": "(home)",
+   "Set here": "song 01–10 with the dial; tracks on and off",
+   "Tag": "documented; that it is the start page inferred"
+  },
+  "song.locate": {
+   "ID": "S2",
+   "State": "`song.locate`",
+   "You see": "track, bar and beat counter",
+   "Path": "FWD",
+   "Set here": "bar with REW and FWD",
+   "Tag": "documented"
+  },
+  "song.play": {
+   "ID": "S3",
+   "State": "`song.play`",
+   "You see": "`PLAY-SNGnn` and the running bar",
+   "Path": "PLAY",
+   "Set here": "tempo with the dial",
+   "Tag": "documented"
+  },
+  "song.real-rec": {
+   "ID": "S4",
+   "State": "`song.real-rec`",
+   "You see": "`REAL-SNGnn`",
+   "Path": "REC",
+   "Set here": "record tracks, tempo; PLAY starts after a count-in",
+   "Tag": "documented"
+  },
+  "song.chain": {
+   "ID": "S5",
+   "State": "`song.chain`",
+   "You see": "`PLAY-CHAIN`",
+   "Path": "turn dial left past 01",
+   "Set here": "ten chain steps, repeat on or off",
+   "Tag": "documented"
+  },
+  "punch": {
+   "ID": "S6",
+   "State": "`punch`",
+   "You see": "punch in/out pages",
+   "Path": "CHORD",
+   "Set here": "real-time, footswitch or step punch",
+   "Tag": "documented"
+  },
+  "edit.bar-track": {
+   "ID": "S7",
+   "State": "`edit.bar-track`",
+   "You see": "bar edit for a track",
+   "Path": "CHORD x2",
+   "Set here": "14 functions by the dial: delete, insert, erase, mix, copy, transpose, move, quantize, note split, note shift, velocity, gate time, make motif, event extract",
+   "Tag": "documented"
+  },
+  "edit.event-track": {
+   "ID": "S8",
+   "State": "`edit.event-track`",
+   "You see": "event edit for a track",
+   "Path": "CHORD x3",
+   "Set here": "note, control change, mode, program change, pressure, bend, SysEx events",
+   "Tag": "documented"
+  },
+  "motif.select": {
+   "ID": "S9",
+   "State": "`motif.select`",
+   "You see": "motif select and play",
+   "Path": "NOTE DELETE",
+   "Set here": "motif 00–99; real-time and step record",
+   "Tag": "documented"
+  },
+  "motif.copy": {
+   "ID": "S10",
+   "State": "`motif.copy`",
+   "You see": "motif copy",
+   "Path": "NOTE DELETE x2",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "edit.bar-motif": {
+   "ID": "S11",
+   "State": "`edit.bar-motif`",
+   "You see": "bar edit for a motif",
+   "Path": "NOTE DELETE x3",
+   "Set here": "12 functions",
+   "Tag": "documented"
+  },
+  "edit.event-motif": {
+   "ID": "S12",
+   "State": "`edit.event-motif`",
+   "You see": "event edit for a motif",
+   "Path": "NOTE DELETE x4",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "track.ch": {
+   "ID": "S13",
+   "State": "`track.ch`",
+   "You see": "`TRACK CH 01-16` and the channel of each",
+   "Path": "TIE",
+   "Set here": "channel per track",
+   "Tag": "documented"
+  },
+  "track.repeat": {
+   "ID": "S14",
+   "State": "`track.repeat`",
+   "You see": "`REPEAT 01-16`, R under looped tracks",
+   "Path": "TIE x2",
+   "Set here": "loop per track",
+   "Tag": "documented"
+  },
+  "track.tempo": {
+   "ID": "S15",
+   "State": "`track.tempo`",
+   "You see": "`TEMPO TRACK`",
+   "Path": "TIE x3",
+   "Set here": "on or off, which track holds the tempo changes",
+   "Tag": "documented"
+  },
+  "track.open-motif": {
+   "ID": "S16",
+   "State": "`track.open-motif`",
+   "You see": "open motif",
+   "Path": "TIE x4",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "monitor": {
+   "ID": "S17",
+   "State": "`monitor`",
+   "You see": "`MONITOR Input` and the channels being received",
+   "Path": "REST",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "system.channel": {
+   "ID": "S18",
+   "State": "`system.channel`",
+   "You see": "`SYSTEM CHANNEL`",
+   "Path": "REST x2",
+   "Set here": "motif record channel",
+   "Tag": "documented"
+  },
+  "system.clock": {
+   "ID": "S19",
+   "State": "`system.clock`",
+   "You see": "`SYSTEM CLOCK`",
+   "Path": "REST x2, turn dial right",
+   "Set here": "INT, MIDI or TAPE",
+   "Tag": "documented"
+  },
+  "system.metronome": {
+   "ID": "S20",
+   "State": "`system.metronome`",
+   "You see": "the metronome",
+   "Path": "REST x2, turn dial right x2",
+   "Set here": "when it sounds",
+   "Tag": "documented"
+  },
+  "system.rec-data": {
+   "ID": "S21",
+   "State": "`system.rec-data`",
+   "You see": "`SYSTEM REC DATA`",
+   "Path": "REST x2, turn dial right x3",
+   "Set here": "velocity, pressure, bend, all controls, exclusive, one control",
+   "Tag": "documented"
+  },
+  "system.echo": {
+   "ID": "S22",
+   "State": "`system.echo`",
+   "You see": "`SYSTEM ECHO`",
+   "Path": "REST x2, turn dial right x4",
+   "Set here": "OFF, THRU or REC",
+   "Tag": "documented"
+  },
+  "system.pedal": {
+   "ID": "S23",
+   "State": "`system.pedal`",
+   "You see": "`SYSTEM PEDAL`",
+   "Path": "REST x2, turn dial right x5",
+   "Set here": "START/STOP, CONT/STOP or PUNCH IN/OUT",
+   "Tag": "documented"
+  },
+  "system.step": {
+   "ID": "S24",
+   "State": "`system.step`",
+   "You see": "step function",
+   "Path": "REST x2, turn dial right x6",
+   "Set here": "step record options",
+   "Tag": "documented"
+  },
+  "system.protect": {
+   "ID": "S25",
+   "State": "`system.protect`",
+   "You see": "`SYSTEM PROTECT`",
+   "Path": "REST x2, turn dial right x7",
+   "Set here": "memory protect on or off",
+   "Tag": "documented"
+  },
+  "dump.transmit": {
+   "ID": "S26",
+   "State": "`dump.transmit`",
+   "You see": "`DUMP TRANSMIT`",
+   "Path": "REST x3",
+   "Set here": "data file 01–10, track 01–16",
+   "Tag": "documented"
+  },
+  "dump.receive": {
+   "ID": "S27",
+   "State": "`dump.receive`",
+   "You see": "`DUMP RECEIVE`",
+   "Path": "REST x3, turn dial right",
+   "Set here": "file, track, first block; `Ready` while waiting",
+   "Tag": "documented"
+  },
+  "dump.delete": {
+   "ID": "S28",
+   "State": "`dump.delete`",
+   "You see": "`DUMP DELETE`",
+   "Path": "REST x3, turn dial right x2",
+   "Set here": "file, track or all, block or all",
+   "Tag": "documented"
+  },
+  "disk.load": {
+   "ID": "S29",
+   "State": "`disk.load`",
+   "You see": "`DISK LOAD`",
+   "Path": "REST x4",
+   "Set here": "destination song, then the file",
+   "Tag": "documented"
+  },
+  "disk.save": {
+   "ID": "S30",
+   "State": "`disk.save`",
+   "You see": "the internal song or data file to save",
+   "Path": "REST x4, turn dial right",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "disk.delete": {
+   "ID": "S31",
+   "State": "`disk.delete`",
+   "You see": "`DELETE SONG` or data",
+   "Path": "REST x4, turn dial right x2",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "disk.format": {
+   "ID": "S32",
+   "State": "`disk.format`",
+   "You see": "format",
+   "Path": "REST x4, turn dial right x3",
+   "Set here": "",
+   "Tag": "documented; the page's text not read"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: no key",
+   "to": "song.select",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: SELECT",
+   "to": "song.select",
+   "when": "reset",
+   "remote": "none",
+   "tag": "documented ([Kawai FAQ](https://kawaius.com/faq/how-do-i-upgrade-rom-or-reset-my-kawai-keyboard-models-m-through-z)); the page after it inferred"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "song.select"
+   ],
+   "do": "FWD",
+   "to": "song.locate",
+   "when": "",
+   "remote": "Song Position Pointer as slave",
+   "tag": "documented"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "song.select",
+    "song.locate"
+   ],
+   "do": "PLAY",
+   "to": "song.play",
+   "when": "CLOCK on INT",
+   "remote": "Start as slave",
+   "tag": "documented"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "song.play",
+    "song.real-rec"
+   ],
+   "do": "STOP",
+   "to": "song.select",
+   "when": "then RESET for the top of the song",
+   "remote": "Stop as slave",
+   "tag": "documented; the page after it inferred"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "song.select"
+   ],
+   "do": "REC",
+   "to": "song.real-rec",
+   "when": "memory protect off",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "song.select"
+   ],
+   "do": "turn dial left past 01",
+   "to": "song.chain",
+   "when": "cursor on the song number",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "song.select",
+    "song.locate",
+    "song.chain"
+   ],
+   "do": "CHORD",
+   "to": "punch",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "punch"
+   ],
+   "do": "CHORD",
+   "to": "edit.bar-track",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "edit.bar-track"
+   ],
+   "do": "CHORD",
+   "to": "edit.event-track",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "edit.event-track"
+   ],
+   "do": "CHORD",
+   "to": "song.select",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "motif.*",
+    "edit.bar-motif",
+    "edit.event-motif",
+    "track.*",
+    "monitor",
+    "system.*",
+    "dump.*",
+    "disk.*"
+   ],
+   "do": "CHORD",
+   "to": "song.select",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "song.*",
+    "punch",
+    "edit.bar-track",
+    "edit.event-track",
+    "track.*",
+    "monitor",
+    "system.*",
+    "dump.*",
+    "disk.*"
+   ],
+   "do": "NOTE DELETE",
+   "to": "motif.select",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "motif.select"
+   ],
+   "do": "NOTE DELETE",
+   "to": "motif.copy",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "motif.copy"
+   ],
+   "do": "NOTE DELETE",
+   "to": "edit.bar-motif",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M16",
+   "from": [
+    "edit.bar-motif"
+   ],
+   "do": "NOTE DELETE",
+   "to": "edit.event-motif",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M17",
+   "from": [
+    "song.*",
+    "punch",
+    "edit.*",
+    "motif.*",
+    "monitor",
+    "system.*",
+    "dump.*",
+    "disk.*"
+   ],
+   "do": "TIE",
+   "to": "track.ch",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M18",
+   "from": [
+    "track.ch"
+   ],
+   "do": "TIE",
+   "to": "track.repeat",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M19",
+   "from": [
+    "track.repeat"
+   ],
+   "do": "TIE",
+   "to": "track.tempo",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M20",
+   "from": [
+    "track.tempo"
+   ],
+   "do": "TIE",
+   "to": "track.open-motif",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M21",
+   "from": [
+    "song.*",
+    "punch",
+    "edit.*",
+    "motif.*",
+    "track.*"
+   ],
+   "do": "REST",
+   "to": "monitor",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M22",
+   "from": [
+    "monitor"
+   ],
+   "do": "REST",
+   "to": "system.channel",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M23",
+   "from": [
+    "system.*"
+   ],
+   "do": "REST",
+   "to": "dump.transmit",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M24",
+   "from": [
+    "dump.*"
+   ],
+   "do": "REST",
+   "to": "disk.load",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M25",
+   "from": [
+    "system.*",
+    "dump.*",
+    "disk.*"
+   ],
+   "do": "turn dial right",
+   "to": "next",
+   "when": "function order from the manual's function table",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M26",
+   "from": [
+    "system.*",
+    "dump.*",
+    "disk.*"
+   ],
+   "do": "turn dial left",
+   "to": "prev",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M27",
+   "from": [
+    "system.*",
+    "dump.*",
+    "disk.*"
+   ],
+   "do": "PLAY/ENTER",
+   "to": "same",
+   "when": "opens the function shown; ENTER again carries it out after `Sure?`",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M28",
+   "from": [
+    "dump.delete",
+    "disk.delete",
+    "disk.format"
+   ],
+   "do": "PLAY/ENTER",
+   "to": "same",
+   "when": "erases after `Sure?`",
+   "remote": "none",
+   "tag": "documented"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "K1",
+   "Where": "M2",
+   "What happens": "resets the unit; what it clears is not stated",
+   "Tag": "documented; the loss inferred"
+  },
+  {
+   "ID": "K2",
+   "Where": "M28, `dump.delete`, `disk.delete`, `disk.format`",
+   "What happens": "erase data files, disk files or the whole disk after one `Sure?`",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K3",
+   "Where": "`disk.load`",
+   "What happens": "replaces the destination song in memory",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K4",
+   "Where": "`edit.bar-track`",
+   "What happens": "ERASE and DELETE remove bars or whole tracks",
+   "Tag": "documented"
+  }
+ ],
+ "traps": []
+}

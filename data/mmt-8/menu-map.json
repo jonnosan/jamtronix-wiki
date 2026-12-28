@@ -1,0 +1,757 @@
+{
+ "device": "mmt-8",
+ "home": [
+  "part"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "PART, SONG, EDIT",
+   "What it does": "part mode, song mode, edit of the current part or song; each has an LED",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C2",
+   "Control": "PLAY, STOP/CONTINUE, RECORD, `<<`, `>>`",
+   "What it does": "transport; `<<` and `>>` rewind and fast-forward, and with a typed number locate to a beat (1.09 on)",
+   "Remote": "MIDI Start, Stop, Continue, with clock source MIDI & INTERNAL",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C3",
+   "Control": "TRACK 1–8",
+   "What it does": "mute or play a track; with RECORD held, choose the record track",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C4",
+   "Control": "LOOP, MIDI ECHO",
+   "What it does": "on/off, each with an LED",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C5",
+   "Control": "TEMPO, LENGTH, QUANT, TRANS, NAME, MERGE, MIDI CHAN",
+   "What it does": "part functions, held to show their page",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C6",
+   "Control": "COPY, ERASE",
+   "What it does": "copy or erase parts, tracks, songs or selected data",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C7",
+   "Control": "CLOCK, CLICK, MIDI FILTER, TAPE",
+   "What it does": "global pages, held, stepped with PAGE UP / PAGE DOWN",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C8",
+   "Control": "Keypad 0–9, `+`, `-`, PAGE UP, PAGE DOWN",
+   "What it does": "numbers and values; page steps",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C9",
+   "Control": "Display",
+   "What it does": "2 lines of 16 characters, backlit",
+   "Remote": "none",
+   "Tag": "reported ([Music Technology, Feb 1988](https://www.muzines.co.uk/articles/alesis-mmt8-sequencer/2238))"
+  },
+  {
+   "ID": "C10",
+   "Control": "Footswitch",
+   "What it does": "start and stop",
+   "Remote": "none",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "part": {
+   "ID": "S1",
+   "State": "`part`",
+   "You see": "the part number and name",
+   "Path": "(home)",
+   "Set here": "play; track mutes",
+   "Tag": "documented; that it is the start state inferred"
+  },
+  "song": {
+   "ID": "S2",
+   "State": "`song`",
+   "You see": "the song number",
+   "Path": "SONG",
+   "Set here": "play; track mutes",
+   "Tag": "documented"
+  },
+  "edit-part": {
+   "ID": "S3",
+   "State": "`edit-part`",
+   "You see": "each event of the part in turn: time, note, velocity, length, channel",
+   "Path": "EDIT",
+   "Set here": "move, change, erase or add events",
+   "Tag": "documented"
+  },
+  "edit-song": {
+   "ID": "S4",
+   "State": "`edit-song`",
+   "You see": "song, step and part number",
+   "Path": "SONG, EDIT",
+   "Set here": "the part, transpose and tracks of each step",
+   "Tag": "documented"
+  },
+  "recording": {
+   "ID": "S5",
+   "State": "`recording`",
+   "You see": "the beat count, RECORD lit",
+   "Path": "RECORD+TRACK 1 then PLAY",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "func.tempo": {
+   "ID": "S6",
+   "State": "`func.tempo`",
+   "You see": "the tempo",
+   "Path": "TEMPO held",
+   "Set here": "tempo",
+   "Tag": "documented"
+  },
+  "func.length": {
+   "ID": "S7",
+   "State": "`func.length`",
+   "You see": "the part length in beats",
+   "Path": "LENGTH held",
+   "Set here": "change the length, at the end or the top",
+   "Tag": "documented"
+  },
+  "func.memory": {
+   "ID": "S8",
+   "State": "`func.memory`",
+   "You see": "the memory left",
+   "Path": "RECORD+LENGTH",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "func.quant": {
+   "ID": "S9",
+   "State": "`func.quant`",
+   "You see": "the quantize value",
+   "Path": "QUANT held",
+   "Set here": "1/2 to 1/64 with triplets; note start, end, both, keep duration",
+   "Tag": "documented; the modes reported ([Sound On Sound, Jan 1988](https://www.muzines.co.uk/articles/alesis-mmt-8-midi-recorder/3459))"
+  },
+  "func.trans": {
+   "ID": "S10",
+   "State": "`func.trans`",
+   "You see": "the transpose amount",
+   "Path": "TRANS held",
+   "Set here": "transpose tracks",
+   "Tag": "documented"
+  },
+  "func.name": {
+   "ID": "S11",
+   "State": "`func.name`",
+   "You see": "the name",
+   "Path": "NAME held",
+   "Set here": "14 characters",
+   "Tag": "documented"
+  },
+  "func.merge": {
+   "ID": "S12",
+   "State": "`func.merge`",
+   "You see": "a merge prompt",
+   "Path": "MERGE held",
+   "Set here": "merge tracks",
+   "Tag": "documented"
+  },
+  "func.midi-chan": {
+   "ID": "S13",
+   "State": "`func.midi-chan`",
+   "You see": "a track's channel",
+   "Path": "MIDI CHAN held",
+   "Set here": "channel per track for this part",
+   "Tag": "documented"
+  },
+  "func.copy": {
+   "ID": "S14",
+   "State": "`func.copy`",
+   "You see": "a copy prompt",
+   "Path": "COPY held",
+   "Set here": "part, track, song or selected data",
+   "Tag": "documented"
+  },
+  "func.erase": {
+   "ID": "S15",
+   "State": "`func.erase`",
+   "You see": "an erase prompt",
+   "Path": "ERASE held",
+   "Set here": "part, track, song or selected data",
+   "Tag": "documented"
+  },
+  "clock.source": {
+   "ID": "S16",
+   "State": "`clock.source`",
+   "You see": "clock page 1",
+   "Path": "CLOCK held",
+   "Set here": "1 MIDI & INTERNAL, 2 INTERNAL ONLY, 3 TAPE SYNC",
+   "Tag": "documented"
+  },
+  "clock.out": {
+   "ID": "S17",
+   "State": "`clock.out`",
+   "You see": "clock page 2",
+   "Path": "CLOCK held, PAGE DOWN",
+   "Set here": "MIDI clock out",
+   "Tag": "documented; which page key inferred"
+  },
+  "clock.auto-start": {
+   "ID": "S18",
+   "State": "`clock.auto-start`",
+   "You see": "clock page 3",
+   "Path": "CLOCK held, PAGE DOWN x2",
+   "Set here": "AUTO START",
+   "Tag": "documented that there are three pages; the third's subject inferred"
+  },
+  "metronome.value": {
+   "ID": "S19",
+   "State": "`metronome.value`",
+   "You see": "the click value",
+   "Path": "CLICK held",
+   "Set here": "1/2 to 1/64, keypad 0–9",
+   "Tag": "documented"
+  },
+  "metronome.record": {
+   "ID": "S20",
+   "State": "`metronome.record`",
+   "You see": "record click",
+   "Path": "CLICK held, PAGE DOWN",
+   "Set here": "on/off",
+   "Tag": "documented; which page key inferred"
+  },
+  "metronome.play": {
+   "ID": "S21",
+   "State": "`metronome.play`",
+   "You see": "play click and count-in",
+   "Path": "CLICK held, PAGE DOWN x2",
+   "Set here": "on/off; count-in 0–99 beats",
+   "Tag": "documented"
+  },
+  "filter.notes": {
+   "ID": "S22",
+   "State": "`filter.notes`",
+   "You see": "a filter page",
+   "Path": "MIDI FILTER held",
+   "Set here": "`+` on, `-` off",
+   "Tag": "documented; order reported ([Music Technology, Feb 1988](https://www.muzines.co.uk/articles/alesis-mmt8-sequencer/2238))"
+  },
+  "filter.bend": {
+   "ID": "S23",
+   "State": "`filter.bend`",
+   "You see": "a filter page",
+   "Path": "MIDI FILTER held, PAGE DOWN",
+   "Set here": "on/off",
+   "Tag": "reported"
+  },
+  "filter.aftertouch": {
+   "ID": "S24",
+   "State": "`filter.aftertouch`",
+   "You see": "a filter page",
+   "Path": "MIDI FILTER held, PAGE DOWN x2",
+   "Set here": "on/off",
+   "Tag": "reported"
+  },
+  "filter.controllers": {
+   "ID": "S25",
+   "State": "`filter.controllers`",
+   "You see": "a filter page",
+   "Path": "MIDI FILTER held, PAGE DOWN x3",
+   "Set here": "on/off",
+   "Tag": "reported"
+  },
+  "filter.program": {
+   "ID": "S26",
+   "State": "`filter.program`",
+   "You see": "a filter page",
+   "Path": "MIDI FILTER held, PAGE DOWN x4",
+   "Set here": "on/off",
+   "Tag": "reported"
+  },
+  "filter.sysex": {
+   "ID": "S27",
+   "State": "`filter.sysex`",
+   "You see": "a filter page",
+   "Path": "MIDI FILTER held, PAGE DOWN x5",
+   "Set here": "on/off",
+   "Tag": "reported"
+  },
+  "filter.channel": {
+   "ID": "S28",
+   "State": "`filter.channel`",
+   "You see": "the channel to record",
+   "Path": "MIDI FILTER held, PAGE DOWN x6",
+   "Set here": "ALL (00) or 1–16",
+   "Tag": "documented (the last page)"
+  },
+  "tape.save": {
+   "ID": "S29",
+   "State": "`tape.save`",
+   "You see": "save all to tape",
+   "Path": "TAPE held",
+   "Set here": "RECORD starts",
+   "Tag": "documented"
+  },
+  "tape.midi-dump": {
+   "ID": "S30",
+   "State": "`tape.midi-dump`",
+   "You see": "send all parts and songs out MIDI",
+   "Path": "TAPE held, PAGE DOWN",
+   "Set here": "RECORD sends",
+   "Tag": "documented"
+  },
+  "tape.verify": {
+   "ID": "S31",
+   "State": "`tape.verify`",
+   "You see": "verify tape",
+   "Path": "TAPE held, PAGE UP",
+   "Set here": "RECORD starts",
+   "Tag": "documented; the order inferred"
+  },
+  "tape.load-all": {
+   "ID": "S32",
+   "State": "`tape.load-all`",
+   "You see": "load all parts and songs",
+   "Path": "TAPE held, PAGE UP x2",
+   "Set here": "RECORD starts",
+   "Tag": "documented; the order inferred"
+  },
+  "tape.load-part": {
+   "ID": "S33",
+   "State": "`tape.load-part`",
+   "You see": "load one part",
+   "Path": "TAPE held, PAGE UP x3",
+   "Set here": "keypad picks the part",
+   "Tag": "documented; the order inferred"
+  },
+  "tape.load-song": {
+   "ID": "S34",
+   "State": "`tape.load-song`",
+   "You see": "load one song",
+   "Path": "TAPE held, PAGE UP x4",
+   "Set here": "keypad picks the song",
+   "Tag": "documented; the order inferred"
+  },
+  "diag": {
+   "ID": "S35",
+   "State": "`diag`",
+   "You see": "factory self test: RAM, EPROM, LED test, MIDI in/out, tape I/O in turn",
+   "Path": "power-on: LOOP+QUANT",
+   "Set here": "",
+   "Tag": "reported ([SLOP-8 manual](https://github.com/ewanuno/SLOP-8/blob/main/SLOP-8_2.09_manual.md#if-something-goes-wrong), [audiodestrukt/mmt8](https://github.com/audiodestrukt/mmt8))"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: no key",
+   "to": "part",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: ERASE+PAGE UP+PAGE DOWN",
+   "to": "part",
+   "when": "memory cleared",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: LOOP+QUANT",
+   "to": "diag",
+   "when": "",
+   "remote": "none",
+   "tag": "reported"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "part",
+    "edit-part"
+   ],
+   "do": "SONG",
+   "to": "song",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "song",
+    "edit-song"
+   ],
+   "do": "PART",
+   "to": "part",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "part"
+   ],
+   "do": "EDIT",
+   "to": "edit-part",
+   "when": "the part is not empty (1.11)",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "song"
+   ],
+   "do": "EDIT",
+   "to": "edit-song",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "part"
+   ],
+   "do": "RECORD+TRACK 1 then PLAY",
+   "to": "recording",
+   "when": "after the count-in",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "recording"
+   ],
+   "do": "STOP/CONTINUE",
+   "to": "part",
+   "when": "",
+   "remote": "MIDI Stop",
+   "tag": "documented"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "part",
+    "song"
+   ],
+   "do": "TEMPO held",
+   "to": "func.tempo",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "part"
+   ],
+   "do": "LENGTH held",
+   "to": "func.length",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "part",
+    "song"
+   ],
+   "do": "RECORD+LENGTH",
+   "to": "func.memory",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "part"
+   ],
+   "do": "QUANT held",
+   "to": "func.quant",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "part"
+   ],
+   "do": "TRANS held",
+   "to": "func.trans",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "part",
+    "song"
+   ],
+   "do": "NAME held",
+   "to": "func.name",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M16",
+   "from": [
+    "part"
+   ],
+   "do": "MERGE held",
+   "to": "func.merge",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M17",
+   "from": [
+    "part"
+   ],
+   "do": "MIDI CHAN held",
+   "to": "func.midi-chan",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M18",
+   "from": [
+    "part",
+    "song"
+   ],
+   "do": "COPY held",
+   "to": "func.copy",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M19",
+   "from": [
+    "part",
+    "song"
+   ],
+   "do": "ERASE held",
+   "to": "func.erase",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M20",
+   "from": [
+    "part",
+    "song"
+   ],
+   "do": "CLOCK held",
+   "to": "clock.source",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M21",
+   "from": [
+    "part",
+    "song"
+   ],
+   "do": "CLICK held",
+   "to": "metronome.value",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M22",
+   "from": [
+    "part",
+    "song"
+   ],
+   "do": "MIDI FILTER held",
+   "to": "filter.notes",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M23",
+   "from": [
+    "part",
+    "song"
+   ],
+   "do": "TAPE held",
+   "to": "tape.save",
+   "when": "stopped",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M24",
+   "from": [
+    "clock.*",
+    "metronome.*",
+    "filter.*"
+   ],
+   "do": "PAGE DOWN",
+   "to": "next",
+   "when": "key still held",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M25",
+   "from": [
+    "clock.*",
+    "metronome.*",
+    "filter.*"
+   ],
+   "do": "PAGE UP",
+   "to": "prev",
+   "when": "key still held",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M26",
+   "from": [
+    "tape.save"
+   ],
+   "do": "PAGE DOWN",
+   "to": "tape.midi-dump",
+   "when": "TAPE held",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M27",
+   "from": [
+    "tape.midi-dump"
+   ],
+   "do": "PAGE UP",
+   "to": "tape.save",
+   "when": "TAPE held",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M28",
+   "from": [
+    "tape.save"
+   ],
+   "do": "PAGE UP",
+   "to": "tape.verify",
+   "when": "TAPE held",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M29",
+   "from": [
+    "tape.verify",
+    "tape.load-all",
+    "tape.load-part"
+   ],
+   "do": "PAGE UP",
+   "to": "next",
+   "when": "TAPE held",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M30",
+   "from": [
+    "tape.*"
+   ],
+   "do": "RECORD",
+   "to": "same",
+   "when": "starts the save, verify, load or dump shown; STOP/CONTINUE aborts",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M31",
+   "from": [
+    "func.*",
+    "clock.*",
+    "metronome.*",
+    "filter.*",
+    "tape.*"
+   ],
+   "do": "release the key",
+   "to": "back",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "K1",
+   "Where": "M2",
+   "What happens": "erases all parts, songs and settings",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K2",
+   "Where": "`func.erase`",
+   "What happens": "erases a part, track, song or selected data",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K3",
+   "Where": "M30, on the load-all page",
+   "What happens": "replaces memory with the tape's contents",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K4",
+   "Where": "any state, a SysEx dump arriving",
+   "What happens": "replaces memory without asking",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K5",
+   "Where": "`diag`",
+   "What happens": "what the self test does to memory is not known",
+   "Tag": "reported"
+  }
+ ],
+ "traps": []
+}

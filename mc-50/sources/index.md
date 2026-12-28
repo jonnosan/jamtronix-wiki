@@ -1,0 +1,36 @@
+# Roland MC-50 and MC-50mkII: sources
+
+## Documents
+
+| ID | Title | Version, date | Where from | Used for |
+|---|---|---|---|---|
+| D1 | Roland, MC-50 owner's manual II (Reference), Super-MRC and Super-MRP | MIDI implementation version 1.00; 208 pages | [Roland](https://static.roland.com/assets/media/pdf/MC-50_MC-50MKII_OM.pdf) ([support page](https://www.roland.com/global/support/by_product/mc-50mkii/owners_manuals/91dd85e6-04a0-41d9-afb4-27a704dc2b3b/)); also [ManualsLib](https://www.manualslib.com/manual/695303/Roland-Mc-50.html) | modes and functions, start-up and system disks, error messages, MIDI implementation, charts, specifications |
+| D2 | Roland, MC-50mkII addendum | 1992 | [Roland](https://static.roland.com/assets/media/pdf/MC-50MKII_AD.pdf) | REMOTE sync, Standard MIDI Files |
+| D3 | Roland, MC-50mkII TurboStart | 1999 | [Roland](https://static.roland.com/assets/media/pdf/MC50mkIIts.pdf) | key sequences for format, load and save |
+| D4 | Roland, MC-50 owner's manual I (User's Guide) and Quick Start | undated | [Roland, User's Guide](https://static.roland.com/assets/media/pdf/MC-50_MC-50MKII_UG.pdf); [Roland, Quick Start](https://static.roland.com/assets/media/pdf/MC-50_MC-50MKII_QS.pdf) | not read for this page |
+| D5 | Roland, MC-50 service notes | June 1990; 11 pages | [ManualsLib](https://www.manualslib.com/manual/3491626/Roland-Mc-50.html) | parts list, IC data, test program, ROM change, version keys |
+| D6 | Roland, MC-50mkII service notes | November 1992; 9 pages | [ManualsLib](https://www.manualslib.com/manual/4047596/Roland-Mc-50-Mk-Ii.html) | built-in test program, HD63266 floppy controller |
+| D7 | Roland, general apps and tools downloads | current page | [Roland's support downloads](https://www.roland.com/us/support/general_apps_tools/) | MRM-500 and MRC-300/500 system disks issued as SDISK images, and the SDISK program; not downloaded or read |
+
+Facts are paraphrased from these documents, not quoted. The ManualsLib pages were read as their OCR text; where a key
+name or IC number was garbled the row says so. ManualsLib refuses scripted downloads; the pages open in a browser.
+
+## Firmware builds read
+
+None.
+
+## Tools
+
+None.
+
+## Prior art
+
+| ID | Project | What it covers |
+|---|---|---|
+| A1 | [MAME roland_mc50.cpp](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_mc50.cpp) | skeleton driver for the MC-300, MC-50 and MC-50mkII (not working, no sound): CPU, ROM and RAM map, floppy controller, ROM labels |
+| A2 | [MaximilianWenzel/roland-super-mrc-tools](https://github.com/MaximilianWenzel/roland-super-mrc-tools) | converts Super-MRC song files (MC-50, MC-50mkII, MC-500) to Standard MIDI Files; [format notes](https://github.com/MaximilianWenzel/roland-super-mrc-tools/blob/main/docs/format-specification.md) on the catalogue and song file and [internals notes](https://github.com/MaximilianWenzel/roland-super-mrc-tools/blob/main/docs/internals.md) on the disk (MIT; written with an AI coding tool, its README says) |
+| A3 | [Music Technology, Jan 1991: Roland MC50 Micro Composer](https://www.muzines.co.uk/articles/roland-mc50-micro-composer/761) | review: system in ROM, compatibility with the older MCs, SysEx recording limits |
+| A4 | [Music Technology, Mar 1991: Roland MRM500](https://www.muzines.co.uk/articles/roland-mrm-500/788) | the MIDI file converter system disk for the MC-300, MC-500 and MC-50 |
+| A5 | [Music Technology, Feb 1987: Roland MC500 Microcomposer](https://www.muzines.co.uk/articles/roland-mc500-microcomposer/246) | the MC-500, which boots its system from disk |
+| A6 | [altstrument](https://altstrument.org) and [Lapin/awesome-music-gear-firmware, Roland](https://github.com/Lapin/awesome-music-gear-firmware#roland) | neither lists the MC-50 or any custom firmware for it (checked 28 Dec 2026) |
+| A7 | [ksmith211/Roland-MC500-AKAIXR10](https://github.com/ksmith211/Roland-MC500-AKAIXR10) | Python tools for MC-50 and MC-500 disk images and song files: extracts files from 720 KB images (reporting a FAT12 BIOS parameter block), converts SNG to and from MIDI files |

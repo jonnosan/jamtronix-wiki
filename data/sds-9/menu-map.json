@@ -1,0 +1,208 @@
+{
+ "device": "sds-9",
+ "home": [
+  "play"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "MODE",
+   "What it does": "steps play, prog, midi and back to play; an LED shows which",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C2",
+   "Control": "five function buttons",
+   "What it does": "their meaning is printed above each mode's LED: in play, Button Tap, Auto Trigger and others; in prog, Voice Select, Save Voice and others",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C3",
+   "Control": "BANK SELECT",
+   "What it does": "bank A–D (LEDs)",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C4",
+   "Control": "KIT SELECT, and the footswitch",
+   "What it does": "kit 1–5 in the bank, wrapping; the footswitch is wired to the same button",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C5",
+   "Control": "Programme Variable knobs 1–7",
+   "What it does": "the selected voice's parameters; in Auto Trigger, knob 5 is the trigger level and 6 the speed",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C6",
+   "Control": "Sensitivity knobs",
+   "What it does": "one per channel, two for the snare (head and rim)",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C7",
+   "Control": "Display",
+   "What it does": "one 7-segment digit, bank and mode LEDs",
+   "Remote": "none",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "play": {
+   "ID": "S1",
+   "State": "`play`",
+   "You see": "the kit number, its bank, the play LED",
+   "Path": "(home)",
+   "Set here": "kit",
+   "Tag": "documented"
+  },
+  "autotrig": {
+   "ID": "S2",
+   "State": "`autotrig`",
+   "You see": "voices triggered in turn",
+   "Path": "Auto Trigger",
+   "Set here": "speed, level (knobs 6, 5); kits can still be changed",
+   "Tag": "documented"
+  },
+  "prog": {
+   "ID": "S3",
+   "State": "`prog`",
+   "You see": "the prog LED: voice select, save and the other programming functions",
+   "Path": "MODE",
+   "Set here": "the voices' parameters",
+   "Tag": "documented"
+  },
+  "midi": {
+   "ID": "S4",
+   "State": "`midi`",
+   "You see": "the MIDI LED: enable, initialise, notes, modes, dumps",
+   "Path": "MODE x2",
+   "Set here": "",
+   "Tag": "documented"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: no key",
+   "to": "play",
+   "when": "always factory kit A1",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "play"
+   ],
+   "do": "MODE",
+   "to": "prog",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "prog"
+   ],
+   "do": "MODE",
+   "to": "midi",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "midi"
+   ],
+   "do": "MODE",
+   "to": "play",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "play"
+   ],
+   "do": "BANK SELECT",
+   "to": "same",
+   "when": "next bank",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "play",
+    "autotrig"
+   ],
+   "do": "KIT SELECT",
+   "to": "same",
+   "when": "next kit in the bank, 5 back to 1; also the footswitch",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "play"
+   ],
+   "do": "Auto Trigger",
+   "to": "autotrig",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "autotrig"
+   ],
+   "do": "Auto Trigger",
+   "to": "play",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "play"
+   ],
+   "do": "Button Tap",
+   "to": "same",
+   "when": "the buttons play the drums",
+   "remote": "none",
+   "tag": "documented"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "K1",
+   "Where": "`prog`",
+   "What happens": "initialising the user kits replaces them (the guide's contents name the function)",
+   "Tag": "inferred"
+  },
+  {
+   "ID": "K2",
+   "Where": "`midi`",
+   "What happens": "initialising the MIDI data resets every MIDI setting",
+   "Tag": "documented (the chapter); what it erases inferred"
+  }
+ ],
+ "traps": []
+}
