@@ -36,4 +36,5 @@ None.
 | A9 | [Wikipedia: Access Virus](https://en.wikipedia.org/wiki/Access_Virus) | model history |
 | A10 | [altstrument](https://altstrument.org/) | the custom-firmware directory: no Access device listed, 28 Dec 2026 |
 | A11 | [Lapin/awesome-music-gear-firmware](https://github.com/Lapin/awesome-music-gear-firmware) | the firmware list: no Access heading, 28 Dec 2026 |
-| A12 | [reales/retromulator](https://github.com/reales/retromulator) | discoDSP's GPL v3 plug-in; its Virus A, B and C core runs the original firmware on the dsp56300 emulator |
+| A12 | [reales/retromulator](https://github.com/reales/retromulator) | discoDSP's GPL v3 plug-in, built on [Gearmulator](https://github.com/dsp56300/gearmulator); its Virus A, B and C core is Gearmulator's, running the original firmware on the dsp56300 emulator |
+| A13 | [christofmuc/MidiKraft-access-virus](https://github.com/christofmuc/MidiKraft-access-virus) | the Virus B adaptation for KnobKraft Orm |

@@ -3,7 +3,7 @@
 | ID | Item | Value |
 |---|---|---|
 | I1 | Maker | Access Music Electronics, Germany |
-| I2 | Model(s) covered | the first three Virus generations: Virus A (desktop, 1997), Virus B (desktop, 1999, with a keyboard version), Virus Rack (2001, B hardware), Virus C (desktop, 2002; the kc keyboard and the Indigo share its OS), Virus Rack XL (2002, C hardware) and Virus Classic (2004, B hardware). The later Virus TI, TI2 and Snow use other chips and are outside this folder |
+| I2 | Model(s) covered | the first three Virus generations: Virus A (desktop, 1997), Virus B (desktop, 1999, with a keyboard version), Virus Rack (2001, B hardware), Virus C (desktop, 2002; the kc keyboard and the Indigo share its OS), Virus Rack XL (2002, C hardware) and Virus Classic (2004, B hardware). The later Virus TI, TI2 and Snow use other chips; their firmware read is on its own page, [Access Virus TI](https://wiki.jamtronix.com/virus-ti/index.md) |
 | I3 | Firmware studied | none read. OS versions named by [MAME](https://github.com/mamedev/mame/blob/master/src/mame/access/acvirus.cpp) and [Gearmulator](https://github.com/dsp56300/gearmulator/blob/main/source/axel/virusLib/romfile.cpp): A 2.8, B 4.9T, Rack 2.1T, C 6.5 and 6.6, Rack XL 6.5, Classic 4.9; addresses here are others' |
 | I4 | Units examined | none |
 | I5 | Findings as of | 28 Dec 2026 |
