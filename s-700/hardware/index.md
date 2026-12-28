@@ -161,15 +161,14 @@ for data and registers, so where a module is loaded does not change how it reads
 | M10 | `0xE000`, `0xE400`, `0xE800` | disk gate array, floppy and SCSI controllers (H16 to H18) | code |
 | M11 | `0xF000`–`0xF012`, `0xF800`/`0xF802` | LCD, key matrix and frame buffer (H21, H22) | code |
 
-The OS is about 526 KB, far more than the CPU's 64 KB address space. It is a resident kernel (reset, main loop,
-MIDI, key and display drivers, event queue, SysEx) plus overlays linked each at its own run-time base: one module
-makes 54 calls to a place that, in the file, is padding between two modules [code]. The OS writes no code-bank
-register, and the `0xc00c`/`0xc00e`/`0xc014` window is wave memory for the voices, not code paging [code]. The boot
-monitor's surviving code has no bank or memory-map latch among its I/O addresses either [code]. The likeliest model
-is software overlays: the monitor loads a resident kernel of about 58–64 KB and jumps to it, and the OS copies
-overlay modules from disk into a fixed window as they are needed; a latch on the main board outside the CPU's
-register window cannot be excluded (inferred). The window's base, which modules stay resident and the loader need a
-clean read of the boot EPROM or the schematic.
+The OS is about 526 KB, far more than the CPU's 64 KB address space. It is a resident kernel (reset, main loop, MIDI,
+key and display drivers, event queue, SysEx) plus overlays linked each at its own run-time base: one module makes 54
+calls to a place that, in the file, is padding between two modules [code]. The OS writes no code-bank register, and
+the `0xc00c`/`0xc00e`/`0xc014` window is wave memory for the voices, not code paging [code]. The boot monitor has no
+bank or memory-map latch either: every absolute store in the clean 1.11 image is accounted for [code]. So the large OS
+runs by software overlays (inferred from the absence of a latch): the monitor loads a resident kernel of about 58–64
+KB and jumps to it, and the OS copies overlay modules from disk into a fixed window as they are needed. The window's
+base, which modules stay resident and the monitor's OS loader are not yet traced in the 1.11 image.
 
 ## Interrupts
 

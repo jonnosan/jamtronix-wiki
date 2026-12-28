@@ -26,6 +26,7 @@ S-760 only; the S-770 and S-750 2.25 images were not read.
 |---|---|---|---|---|
 | R1 | S-760 System 2.24 (`S-760 System Disk Ver. 2.24`), a raw 1.44 MB floppy image; its OS region is `0x4800`–`0x84FFF` (526,336 bytes) | 1,474,560 bytes | `3827ed4c46fd48abbec3095266164853033141d7bd15afe8dda0050d00e073cd` | Roland's own floppy image of the system (the download in D8) |
 | R2 | S-760 boot monitor, `S-760 Monitor Ver. 1.01` (the image is labelled 1.0.1); a composite, of which the upper half of the monitor is usable ([boot-and-firmware.md](https://wiki.jamtronix.com/s-700/boot-and-firmware/index.md#V11)) | 32,768 bytes (27C256) | `40768985415c89136538195b4f836f6474cf4ff0f59dc2e6ea8502073fef8c1e` | a third-party archive of EPROM dumps |
+| R3 | S-760 boot monitor, `Monitor Ver. 1.11`, a clean read of the 27C256 | 32,768 bytes | `ef3b095445bbc1213e1b7ab38dc32a12dc2a0cb6aee3a7b845ff648c1941efc6` | a third-party archive of EPROM dumps |
 
 ## Tools
 
