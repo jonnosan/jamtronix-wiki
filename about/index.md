@@ -16,6 +16,16 @@ issue there ([Contributing](https://wiki.jamtronix.com/contributing/)).
 Each device page is also served as Markdown (`/<device>/index.md`), with a JSON device index at
 [/data/devices.json](https://wiki.jamtronix.com/data/devices.json) and a summary for AI agents at [/llms.txt](https://wiki.jamtronix.com/llms.txt).
 
+## Privacy
+
+Visits are counted with [Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/), to see which pages are
+used and where readers come from. It sets no cookies and doesn't follow you to other sites. To count a visit, your
+browser loads a small script from Cloudflare and tells it the page, the page you came from, and how fast it loaded;
+like any request, that shows Cloudflare your IP address. A content blocker stops it, and nothing here depends on it.
+
+The site is hosted on GitHub Pages, and [GitHub logs visitors' IP addresses](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection)
+for security. There are no accounts, forms or adverts here.
+
 ## Provenance
 
 Every fact carries one of these tags, in a table column or in brackets after the sentence:
