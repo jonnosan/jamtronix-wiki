@@ -11,7 +11,10 @@ Facts are paraphrased from these documents, not quoted. No Carnaval manual was f
 
 ## Firmware builds read
 
-None. MAME's ROM sets name Planet Phatt 1.01 and Carnaval 1.00; no image was downloaded.
+| ID | Build | Size | SHA-256 | Where from |
+|---|---|---|---|---|
+| R1 | Planet Phatt 1.01, the two 27C2001 EPROMs interleaved (high byte even) | 524,288 bytes | `efa50097cac76f422ef969524e88ccdad06b01657c6f54c08d51fc844a56d4f3` | a public collection of EPROM images on the Internet Archive; each chip matches the CRC32 and SHA-1 of [MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu68k.cpp)'s `phatt` set |
+| R2 | Carnaval 1.00, the same way | 524,288 bytes | `45f37986141b2f8b996a5f6561ef816f8e5d6d865a8a37fcaaf933d304392131` | the same collection; each chip matches MAME's `carnaval` set |
 
 ## Tools
 

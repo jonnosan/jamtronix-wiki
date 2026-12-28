@@ -1,0 +1,23 @@
+address,name,kind,note
+0x0029F0,reset,function,reset/boot; reads I/O 0x600112 nibble for diag entry
+0x005EE0,diag_exec,function,diagnostics executive (power-on nibble 0xC)
+0x003554,module_type_set,function,sets module-type byte 0x04 (0 if sound-hw probe fails)
+0x007A9E,sysex_dispatch,function,SysEx gate F0 18 (prod 0A/04) + cmd dispatch
+0x007AB2,sysex_cmd_table,table,52-slot SysEx command jump table (cmd<0x34)
+0x007FFE,sysex_h0A_version_req,function,Version Request -> reply 0B module-type+ver
+0x0080AA,sysex_h14_mastervol_set,function,Master Volume Set
+0x0080BC,sysex_h16_mastervol_req,function,Master Volume Request
+0x0080D8,sysex_h17_frontpanel_req,function,Front Panel Request -> reply 18 (32 LCD+cursor+LED)
+0x00812C,sysex_h19_switch_press,function,Switch Press 0s (s0-5)
+0x007B82,sysex_h30_userbeat_req,function,User Beat Data Request (manual ch.7)
+0x007BAA,sysex_h31_userbeat_load,function,User Beat Data load: beat/tempo/X-Factor/preset
+0x007C2A,sysex_h32_songbeat_req,function,Song Beat Data Request (Song 0-27)
+0x007C52,sysex_h33_songdata_load,function,Song Data load (10 events)
+0x000140,diag_checksum,data,diagnostics self-test checksum word (Orbit layout)
+0x000144,rom_length,data,ROM length for checksum = 0x00080000 (512 KB)
+0x000150,version_string,data,"ASCII ""mu v1.00"""
+0x600080,io_lcd,io,HD44780 LCD (cmd 0x600080 / data 0x600081)
+0x600102,io_ctrl,io,E-mu MFP-like I/O chip control (not a stock 68901)
+0x600112,io_input,io,E-mu MFP-like I/O chip input (diag-entry nibble)
+0x800000,sound_asic,io,custom sound ASIC(s) G/H-chip (Orbit map)
+0xFFFFD0FC,ram_module_type,ram,module-type byte for version reply (0x04)

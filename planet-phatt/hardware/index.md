@@ -107,8 +107,8 @@ None known.
 | H1 | 68000 (MC68HC000FN10) | CPU | — | reported |
 | H2 | 2 × 27C2001 (Carnaval: ST M27C2001) | program, high and low bytes | 0x000000–0x07FFFF | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu68k.cpp)) |
 | H3 | HD44780-type LCD controller | display | 0x600080–0x600083 | reported (MAME) |
-| H4 | I/O: modelled by MAME as an MC68901 MFP; on the Orbit, an E-mu custom chip that is MFP-like but not a plain 68901 | MIDI, timers, buttons | 0x600100–0x60012F | reported (MAME); [the Orbit's code](https://wiki.jamtronix.com/orbit-9090/hardware/index.md#chips) |
-| H5 | Voice chips | sample playback and filters | 0x800000 (MAME: writes ignored) | reported; the roles from the Orbit |
+| H4 | I/O: modelled by MAME as an MC68901 MFP; an E-mu chip that is MFP-like but not a plain 68901, as on the Orbit | MIDI, timers, buttons | 0x600100–0x60012F | reported (MAME); code (the offsets the code uses do not fit a 68901) |
+| H5 | Voice chips: the Orbit's pair, the G-chip (sample addresses, 32 voices) and the H-chip (filter, level) | sample playback and filters | 0x800000 (MAME: writes ignored) | reported; code (the diagnostics test a G-chip and an H-chip) |
 | H6 | 6 × AD1861 | DACs | — | reported ([polynominal.com](https://www.polynominal.com/emu-carnaval/index.html)) |
 
 ## Memory map
@@ -121,9 +121,9 @@ to the same board (inferred).
 |---|---|---|---|
 | A1 | 0x000000–0x07FFFF | program EPROMs | reported |
 | A2 | 0x600080–0x600083 | LCD | reported |
-| A3 | 0x600100–0x60012F | I/O chip, odd bytes | reported |
+| A3 | 0x600100–0x60012F | I/O chip, odd bytes; `0x600112` read at reset for the diagnostics test | reported; code |
 | A4 | 0x800000–0x8003FF | the first voice chip, writes ignored in MAME | reported |
-| A5 | 0xFFC000–0xFFFFFF | RAM in MAME's model | reported |
+| A5 | 0xFFC000–0xFFFFFF | RAM in MAME's model; the code keeps the device ID at `0xFFFFC84B`, the module type at `0xFFFFD0FC` and the current beat at `0xFFFFC9EE`, and sets the stack at `0xFFFFFE` | reported; code |
 
 ## Sources
 

@@ -11,7 +11,9 @@ Facts are paraphrased from these documents, not quoted.
 
 ## Firmware builds read
 
-None.
+| ID | Build | Size | SHA-256 | Where from |
+|---|---|---|---|---|
+| R1 | Procussion 1.01, the two program EPROMs (ip516a, ip517a) interleaved | 131,072 bytes | `b36821b4c2dfa2f007833b83171910dda2eac8732b9c61d642e384726563272b` | a public collection of EPROM images on the Internet Archive; each chip matches the CRC32 and SHA-1 of [MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu68k.cpp)'s `procuss` set |
 
 ## Tools
 

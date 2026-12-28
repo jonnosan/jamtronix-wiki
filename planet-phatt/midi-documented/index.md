@@ -70,8 +70,10 @@ Details in [sources.md](https://wiki.jamtronix.com/planet-phatt/sources/index.md
 | T6 | `31` | user beat data: beat 0–99, tempo 0–240, X-Factor −36 to +36, preset 0–639 | documented |
 | T7 | `33` | user Song data, 80 bytes, Songs 0–27 | documented |
 
-`31` and `33` are listed among the sent messages and are named "Set", so they very probably are received too
-(inferred).
+`31` and `33` are listed among the sent messages and are named "Set"; both builds' code receives them too, with these limits:
+`31` takes beat 0–99, tempo up to 254 (the manual says 0–240), X-Factor −36 to +36 and a preset up to the preset count;
+`33` takes a Song 0–27 as 10 events of four 14-bit values: tempo up to 254, X-Factor ±36, and two more clamped to 0–138
+and 1–64, very probably the repeats and the jump (code; the last two names inferred).
 
 ### From the panel
 
@@ -82,4 +84,4 @@ receiver must have the same device ID (R1, documented).
 ## Where the unit differs from the documents
 
 Nothing was tried on a unit. On the Orbit, whose code was read, the preset checksum is not checked and out-of-range
-values are clamped ([orbit-9090](https://wiki.jamtronix.com/orbit-9090/midi-documented/index.md)); the same is likely here (inferred).
+values are clamped ([orbit-9090](https://wiki.jamtronix.com/orbit-9090/midi-documented/index.md)); the same is likely here (inferred). The code takes a tempo up to 254 where the manual gives 0–240 (code).

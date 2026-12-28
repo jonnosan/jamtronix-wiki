@@ -1,0 +1,30 @@
+address,name,kind,note
+0x002980,reset,function,reset/boot; reads I/O 0x600112 nibble for diag entry
+0x005E70,diag_exec,function,diagnostics executive (power-on nibble 0xC)
+0x0034E2,module_type_set,function,sets module-type byte 0x03 (0 if sound-hw probe fails)
+0x007A20,sysex_dispatch,function,SysEx gate F0 18 (prod 0A/04 dev 0xFFFFC84B) + cmd dispatch
+0x007A42,sysex_cmd_table,table,52-slot SysEx command jump table (cmd<0x34)
+0x007F8E,sysex_h0A_version_req,function,Version Request -> reply 0B module-type+ver
+0x00803A,sysex_h14_mastervol_set,function,Master Volume Set
+0x00804C,sysex_h16_mastervol_req,function,Master Volume Request
+0x008068,sysex_h17_frontpanel_req,function,Front Panel Request -> reply 18 (32 LCD+cursor+LED)
+0x0080BC,sysex_h19_switch_press,function,Switch Press 0s (s0-5 Master/Edit/Enter/wheel/Cursor)
+0x007B12,sysex_h30_userbeat_req,function,User Beat Data Request (manual ch.7)
+0x007B3A,sysex_h31_userbeat_load,function,User Beat Data load: beat/tempo/X-Factor/preset
+0x007BBA,sysex_h32_songbeat_req,function,Song Beat Data Request (Song 0-27)
+0x007BE2,sysex_h33_songdata_load,function,Song Data load: 10 events x tempo/X-Factor/repeats/jumps
+0x04FA70,beat_impl_30,function,Phatt-specific Beats ROM: cmd 30 reply builder
+0x04FAD0,beat_impl_31,function,Phatt-specific Beats ROM: cmd 31 apply
+0x04FB3C,song_impl_32,function,Phatt-specific Beats ROM: cmd 32 reply builder
+0x04FBC4,song_impl_33,function,Phatt-specific Beats ROM: cmd 33 apply
+0x000140,diag_checksum,data,diagnostics self-test checksum word (Orbit layout)
+0x000144,rom_length,data,ROM length for checksum = 0x00080000 (512 KB)
+0x000150,version_string,data,"ASCII ""mu v1.01"""
+0x600080,io_lcd,io,HD44780 LCD (cmd 0x600080 / data 0x600081)
+0x600102,io_ctrl,io,E-mu MFP-like I/O chip control (not a stock 68901)
+0x600112,io_input,io,E-mu MFP-like I/O chip input (diag-entry nibble)
+0x800000,sound_asic,io,custom sound ASIC(s) G/H-chip (Orbit map)
+0xFFFFC84B,ram_device_id,ram,SysEx device-ID match byte
+0xFFFFC9EE,ram_current_beat,ram,current Beat index
+0xFFFFD0FC,ram_module_type,ram,module-type byte for version reply (0x03)
+0xFFFFF27E,ram_tx_buffer,ram,SysEx TX build buffer region

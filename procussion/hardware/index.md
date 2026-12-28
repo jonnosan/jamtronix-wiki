@@ -95,7 +95,7 @@ None known.
 |---|---|---|---|---|
 | H1 | MC68000P10 | CPU | — | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu68k.cpp)) |
 | H2 | two program EPROMs (MAME's labels ip516a and ip517a) | program, even and odd bytes | `0x000000`–`0x01FFFF` | reported |
-| H3 | MC68901 MFP | MIDI serial, timers, interrupts, the volume knob's pulse | `0x900000`–`0x90002F` | reported |
+| H3 | MC68901 MFP in MAME's model; E-mu's MFP-like I/O chip | MIDI serial, timers, interrupts, the volume knob's pulse, the panel | `0x900000`–`0x90002F` | reported; code (`0x900001` read at reset) |
 | H4 | E-mu Proteus/1 sound chip | 32 voices, registers | `0x800000`–`0x8003FF` | reported |
 | H5 | LCD controller | 2 × 16 display | `0x700000`–`0x700003` | reported |
 | H6 | 6850 ACIA | factory debug serial on the XR machine | `0xD00000`–`0xD00003` | reported; on the Procussion not known |
