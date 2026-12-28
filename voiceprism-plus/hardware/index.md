@@ -123,8 +123,8 @@ None known.
 
 | ID | Part | Role | Address | Tag |
 |---|---|---|---|---|
-| H1 | Philips XA (XA-G3 class) | host CPU: panel, menus, MIDI, loads and controls the card and the voice DSP | its OS in eight 64 KB banks ([M1](#M1)) | code (the opcode match); reported (TC's block diagram) |
-| H2 | Flash at U38 | the host program, the presets and the preferences; erased and written over MIDI | — | documented; reported (U38) |
+| H1 | Philips XA (XA-G3 class) | host CPU: panel, menus, MIDI, loads and controls the card and the voice DSP; programs its own flash | its OS in eight 64 KB banks ([M1](#M1)) | code (the opcode match); reported (TC's block diagram) |
+| H2 | Flash at U38 | the host program, the presets and the preferences; erased and written over MIDI, by the host's own routine with the JEDEC (AMD/SST) commands; part and size not known | — | documented; reported (U38); code (the commands) |
 | H3 | Xilinx FPGA | part not stated; checked by the self test | — | documented; reported (Xilinx) |
 | H4 | ADSP-2181 at U28 | IVL's voice DSP, running `vmx306`; checked by the self test | mailbox at its I/O `0x0`–`0x3` ([M10](#M10)) | documented (the part); code (the program); reported (U28) |
 | H5 | Audio ROM | checked by the self test; very probably the demo audio | — | documented; the contents inferred |
@@ -135,19 +135,21 @@ None known.
 
 ## Memory map
 
-From the three images' code ([R1](https://wiki.jamtronix.com/voiceprism-plus/sources/index.md#R1)–[R4](https://wiki.jamtronix.com/voiceprism-plus/sources/index.md#R4)). The host's addresses are image offsets, as the
-OS is not yet disassembled; the card's are DSP56300 word addresses in its P, X and Y spaces.
+From the three images' code ([R1](https://wiki.jamtronix.com/voiceprism-plus/sources/index.md#R1)–[R4](https://wiki.jamtronix.com/voiceprism-plus/sources/index.md#R4)). The host's code addresses are XA addresses,
+which equal offsets in its image (far calls land on routine starts at the same offsets), and its RAM addresses are as
+the code uses them; the card's are DSP56300 word addresses in its P, X and Y spaces.
 
 ### Host OS (Philips XA)
 
 | ID | Region | Contents | Tag |
 |---|---|---|---|
-| M1 | image = bank × `0x10000` | eight 64 KB banks, which map onto the XA's segmented 20-bit space | code |
-| M2 | bank 0 | preset and demo names | code |
-| M3 | bank 1, `0x10000` | the boot and the banner-print code | code |
-| M4 | banks 2–5 | application code with the UI, SysEx, MIDI DUMP and upgrade strings; the top menu's strings at `0x500F9` | code |
+| M1 | image = bank × `0x10000` | eight 64 KB banks, which map onto the XA's segmented 20-bit space; code runs at its file offset; the banks are reached through the segment registers `CS` (code-space table reads), `ES` and `SSEL` (data) | code |
+| M2 | bank 0 | preset and demo names; at its top, the MIDI receiver's type tables at `0xFFD6` and `0xFFDD` | code |
+| M3 | bank 1, `0x10000` | the boot and the banner-print code (`0x1144B`); the MIDI receive state machine `0x14C88` and channel-message dispatch `0x14E2C`; the flash writer at `0x18C32`, with the `A0` program command at `0x18C3E` | code |
+| M4 | banks 2–5 | application code with the UI, SysEx, MIDI DUMP and upgrade strings: the SysEx receiver `0x20000`–`0x29000` (classifier `0x203D0`, dispatch `0x204B6`), the flash unlock writes `0x23167`–`0x2326F`, the dump template `0x3E556`; the densest code `0x39000`–`0x4D000`; the SysEx transition table `0x4EB14` and handler table `0x4EB38`; the top menu's strings at `0x500F9` | code |
 | M5 | bank 6 | data tables and the credits | code |
 | M6 | bank 7 | more code, then `0xFF` fill; a four-byte word `5D B9 0A 54` at `0x7FFFC`, vector- or signature-like, not resolved | code |
+| M12 | RAM | MIDI receiver's SysEx state at `0x125A`, `0x125C`, `0x125E` (status, count, buffer); SysEx parser state `0x167`, byte class `0x46C`, flags and values at `0x15C`–`0x166` and `0x46D`, byte accumulators `0x41D`–`0x41F`; size not known | code |
 
 ### VoiceCraft card (DSP56362)
 

@@ -13,6 +13,7 @@
 | D7 | TC-Helicon, VoiceCraft service bulletins and installation notes | | [zZounds copy](https://cf3.zzounds.com/media/VC-Ins-man-494bfbc5b73286167a99124537724bad.pdf) | the board designations, U28 |
 | D8 | Philips, 80C51XA data handbook (XA-G3, P51XAG3x) | | [NXP product page](https://www.nxp.com/products/PXAG30KFA) | the XA family's architecture |
 | D9 | CMX Systems, CMX-RTX | | [cmx.com](https://www.cmx.com/) | the real-time kernel the host OS names |
+| D10 | Wireshark, MIDI SysEx maker-ID table | current | [data-midi-sysex-id.h](https://github.com/wireshark/wireshark/blob/master/epan/dissectors/data-midi-sysex-id.h) | whose IDs `00 00 0B` (IVL Technologies) and `00 01 38` (TC-Helicon) are |
 
 Facts are paraphrased from these documents, not quoted. TC's service host no longer answers, so its files are
 linked through the Wayback Machine.
@@ -34,7 +35,7 @@ TC distributed its updates as SysEx files; none of those was read.
 |---|---|---|
 | T1 | [Ghidra](https://github.com/NationalSecurityAgency/ghidra) 12.2, `DSP56300:LE:24:default` | the VoiceCraft card's program |
 | T2 | [Ghidra](https://github.com/NationalSecurityAgency/ghidra) 12.2 with the [Ghidra-Rare](https://github.com/aleph-void/Ghidra-Rare) ADSP-218x module, `ADSP218x:BE:16:default` | the voice engine |
-| T3 | [MAME's XA disassembler](https://github.com/mamedev/mame/tree/master/src/devices/cpu/xa) (`xadasm.cpp`) | identifying the host CPU from the OS's instructions |
+| T3 | [MAME's XA disassembler](https://github.com/mamedev/mame/blob/master/src/devices/cpu/xa/xadasm.cpp) (`xadasm.cpp`, in [mamedev/mame](https://github.com/mamedev/mame/tree/master/src/devices/cpu/xa)) | identifying the host CPU from the OS's instructions, then disassembling the OS's MIDI, SysEx and flash code |
 | T4 | [IDA Pro's processor list](https://docs.hex-rays.com/8.4/user-guide/disassembler/supported-processors) | a 51XA-G3 module exists; not used |
 
 ## Prior art

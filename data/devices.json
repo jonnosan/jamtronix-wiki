@@ -12159,11 +12159,11 @@
   "name": "VoicePrism Plus",
   "maker": "TC-Helicon",
   "cpu": "Philips XA (XA-G3 class) host; ADSP-2181 IVL voice DSP; DSP56362 on the VoiceCraft card",
-  "firmware": "host OS 1.05, IVL voice engine vmx306 and VoiceCraft 1.14 read: the card and the engine in code, the host at strings level (no Ghidra module for its CPU)",
+  "firmware": "host OS 1.05, IVL voice engine vmx306 and VoiceCraft 1.14 read: the card and the engine in Ghidra, the host with MAME's XA disassembler (no Ghidra module for its CPU)",
   "documented": "TC's chart and controller list, and the Plus's parameter-edit SysEx (maker ID 00 01 38)",
-  "undocumented": "the VoiceCraft card's HDI08 command protocol, with commands that patch, read and run its program memory (host-side, not MIDI); from the host's strings: packed dumps and a VoiceCraft upgrade over SysEx; TC's MIDI firmware upload and a service file that opens it on every chained unit",
-  "memory_map": "the card's P/X/Y map and host port, the voice engine's mailbox, the host OS's eight 64 KB banks",
-  "boot": "flash at U38, erased and written over MIDI; recovery by resending; a power-on self test",
+  "undocumented": "the host's table-driven SysEx receiver, which only sets parameters and never replies; the panel-only dump's header F0 00 00 0B 7C 20 10 (IVL's maker ID); no remote panel; the VoiceCraft card's HDI08 command protocol, with commands that patch, read and run its program memory (host-side, not MIDI); a VoiceCraft upgrade over SysEx; TC's MIDI firmware upload and a service file that opens it on every chained unit",
+  "memory_map": "the card's P/X/Y map and host port, the voice engine's mailbox, the host OS's eight 64 KB banks, MIDI and SysEx tables and parser RAM",
+  "boot": "flash at U38, erased and written over MIDI by the host's own JEDEC flash routine, so custom firmware is feasible (upload format not read); recovery by resending; a power-on self test",
   "study": [
    "firmware",
    null,
@@ -12189,7 +12189,7 @@
   "processors": {
    "cpu": {
     "family": "Philips XA",
-    "part": "Philips XA, XA-G3 class (opcode match and TC's service document)",
+    "part": "Philips XA, XA-G3 class (opcode match, the OS disassembled, and TC's service document)",
     "rows": [
      "P1",
      "H1"
@@ -12218,7 +12218,7 @@
    "recoverable"
   ],
   "last_changed": "2026-12-29",
-  "commit": "f904ed1",
+  "commit": "fcbbe07",
   "url": "https://wiki.jamtronix.com/voiceprism-plus/",
   "pages": [
    {

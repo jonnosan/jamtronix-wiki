@@ -1,6 +1,6 @@
 # TC-Helicon VoicePrism Plus: documented MIDI implementation
 
-What TC-Helicon documents, restated in our own words, with what the host OS's strings show of the same features
+What TC-Helicon documents, restated in our own words, with what the host OS's code and strings show of the same features
 ([R1](https://wiki.jamtronix.com/voiceprism-plus/sources/index.md#R1)). Nothing was tried on a unit.
 
 ## Sources
@@ -17,7 +17,7 @@ Details in [sources.md](https://wiki.jamtronix.com/voiceprism-plus/sources/index
 | ID | Item | Value | Tag |
 |---|---|---|---|
 | N1 | Channel | one global receive channel, 1–16, set on the Utility MIDI page; default 1; mode 3 (omni off, poly) | documented |
-| N2 | Maker ID | `00 01 38`, given as TC-Helicon's | documented |
+| N2 | Maker ID | `00 01 38`, given as TC-Helicon's; the host's dump goes out under another ID ([E6](#E6)) | documented |
 | N3 | Device ID | `01` is named the VoicePrism's device identifier; where it sits in a message is not stated | documented |
 | N4 | SysEx filter | a Utility setting; when on, every incoming SysEx message is ignored | documented |
 | N5 | Values | the parameter-edit message carries one 7-bit value; TC lists the ranges in decimal, to be converted to hex | documented |
@@ -66,13 +66,15 @@ Not received: aftertouch, clock, start and stop, song position and select, activ
 ## Where the unit differs from the documents
 
 Nothing was tried on a unit. R1 says all parameters are reachable by SysEx, while R2 covers only some and calls the
-rest not editable by SysEx (documented, both). The host OS 1.05 was read at the level of its strings only (its Philips
-XA code is not yet disassembled), so these rows confirm features, not bytes:
+rest not editable by SysEx (documented, both). The host OS 1.05 was disassembled for its MIDI receiver, its SysEx
+receiver and its dump template; the rows marked strings confirm features, not bytes:
 
 | ID | Feature | In the 1.05 host OS | Tag |
 |---|---|---|---|
 | E1 | SysEx filter (N4) | the Utility MIDI page offers two filter settings, SYSEX and SYSEX+PC: the second very probably also blocks program changes | code (strings); inferred (what SYSEX+PC does) |
 | E2 | Note input (D1, D2) | a MIDI chord recognition setting with NOTES, CHORDS and SCALES, per channel, drives the harmony | code (strings) |
-| E3 | Dumps (S11) | DUMP PRESET and DUMP SONG, with a progress counter; the payload is packed ([X8](https://wiki.jamtronix.com/voiceprism-plus/midi-undocumented/index.md#X8)) | code (strings) |
+| E3 | Dumps (S11) | DUMP PRESET and DUMP SONG, with a progress counter; the payload is packed ([X8](https://wiki.jamtronix.com/voiceprism-plus/midi-undocumented/index.md#X8)); started from the panel only: the SysEx receiver builds no reply, so no message asks for a dump ([X11](https://wiki.jamtronix.com/voiceprism-plus/midi-undocumented/index.md#X11)) | code (strings; the receiver) |
 | E4 | OS upload | the upgrade page's flow as TC's guide gives it: ENTER CODE, then the current OS erased, START UPLOAD, the SysEx sent, a restart; the update files named for TC's site | code (strings) |
 | E5 | Top menu | MIDI, PREFERENCES, AUDIO, DIGITAL I/O, ROUTING, FOOTSWITCH, GLOBAL, MIDI DUMP, RESTORE/ERASE, VERSION, UPGRADE | code (strings) |
+| E6 | Maker ID (N2) | the only SysEx the host builds, the dump, starts `F0 00 00 0B 7C 20 10`: maker ID `00 00 0B`, then `7C 20 10`. Both IDs stand: `00 01 38` is the one TC documents for the parameter edit, `00 00 0B` the one in the dump template's code; `00 00 0B` is IVL Technologies' ([X10](https://wiki.jamtronix.com/voiceprism-plus/midi-undocumented/index.md#X10)) | code (the header); reported (whose ID: [Wireshark's MIDI maker-ID table](https://github.com/wireshark/wireshark/blob/master/epan/dissectors/data-midi-sysex-id.h)) |
+| E7 | Channel messages (D1–D16) | the receiver decodes the status byte's high nibble and compares it with `80` to `E0` in turn: note off, note on, polyphonic aftertouch, controller, program change, channel aftertouch and pitch bend each go to a handler of their own; real-time bytes `F8`–`FF` are split off to a separate routine first. The chart's rows marking aftertouch and clock as not received are not contradicted: what those handlers do was not read ([H1](https://wiki.jamtronix.com/voiceprism-plus/midi-undocumented/index.md#H1), [H2](https://wiki.jamtronix.com/voiceprism-plus/midi-undocumented/index.md#H2)) | code |

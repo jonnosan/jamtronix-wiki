@@ -118,7 +118,8 @@ stateDiagram-v2
 ## Remote navigation
 
 No. Program changes and the documented controllers reach presets, levels, scale and song steps, and the Plus's SysEx
-sets 40 preset parameters, but no documented message presses a button or reads the screen. A script can put a unit
+sets 40 preset parameters, but no documented message presses a button or reads the screen, and the host's code has
+no such message either: its SysEx handlers set parameters only ([P1](https://wiki.jamtronix.com/voiceprism-plus/midi-undocumented/index.md#P1), code). A script can put a unit
 into the upload screen (M16), which is not a way to navigate.
 
 ### Traps for a script
