@@ -16,13 +16,17 @@ Facts are paraphrased from these documents, not quoted.
 
 | ID | Build | Size | SHA-256 | Where from |
 |---|---|---|---|---|
-| R1 | none | — | — | no image was read; Kurzweil's own K2500 and K2600 OS files are linked from [boot-and-firmware.md](https://wiki.jamtronix.com/k2000/boot-and-firmware/index.md#firmware-images) |
+| R1 | K2000 OS 2.0J, the two engine EPROMs (ENG HI and LO) interleaved into one big-endian image ([L1](https://wiki.jamtronix.com/k2000/boot-and-firmware/index.md#L1)) | 1,048,576 bytes | `db0ebaf2699970dfb911031de9573898c49b38c718a2f1bd2b96eb93242481ce` | a MAME ROM set (four EPROMs, interleaved here) |
+| R2 | K2000 setup v12ts, the two setup EPROMs (SU HI and LO) interleaved ([L2](https://wiki.jamtronix.com/k2000/boot-and-firmware/index.md#L2)) | 262,144 bytes | `e75f9254a87dc0ac6f1046d851f50f1e8a97e9ce96c03f908df1bf05655a995f` | the same MAME ROM set |
+
+The EPROM dumps match the CRC32 and SHA-1 values in [MAME krz2000.cpp](https://github.com/mamedev/mame/blob/master/src/mame/kurzweil/krz2000.cpp). The K2500 and K2600 OS were not read; Kurzweil's own files for them are linked from [boot-and-firmware.md](https://wiki.jamtronix.com/k2000/boot-and-firmware/index.md#firmware-images).
 
 ## Tools
 
 | ID | Tool | Used for |
 |---|---|---|
 | T1 | pdftotext | reading the guides |
+| T2 | [Ghidra](https://github.com/NationalSecurityAgency/ghidra) 12.2, built-in 68000 | disassembling the K2000 OS 2.0J at base `0x100000`, big-endian |
 
 ## Prior art
 
@@ -30,7 +34,7 @@ Facts are paraphrased from these documents, not quoted.
 |---|---|---|
 | A1 | [MAME krz2000.cpp](https://github.com/mamedev/mame/blob/master/src/mame/kurzweil/krz2000.cpp) | K2000 skeleton driver by R. Belmont and Peter Sobot: chips, memory map, ROM labels |
 | A2 | [rommix0/kurzweil-k2000-reborn](https://github.com/rommix0/kurzweil-k2000-reborn) | K2000 emulator running the original OS; hardware notes and memory map |
-| A3 | [psobot/k2000](https://github.com/psobot/k2000) | Python library for the whole K2 SysEx protocol, screen read included |
+| A3 | [psobot/k2000](https://github.com/psobot/k2000) | Python library for the whole K2 SysEx protocol, screen read included; its product ID `78` verified on a K2500 |
 | A4 | [lentferj/k2kremote](https://github.com/lentferj/k2kremote) | terminal remote and LCD mirror for the K2000, and a BOOT.MAC editor |
 | A5 | [lentferj/mpc2emu](https://github.com/lentferj/mpc2emu) | sample converter with K2000 output and disk images |
 | A6 | [KurzFiler](https://sourceforge.net/projects/kurzfiler/) | Java editor for KRZ, K25 and K26 files |

@@ -14,6 +14,17 @@ Kurzweil publishes the K2500 and K2600 OS updates and object files itself: [K260
 
 What 3.87 added over 3.54 on the K2000: twice-as-fast SCSI loads and saves, type 1 MIDI file export, ISO 9660 CD-ROMs, looped WAV import and export, loading K2500 programs (documented: [Kurzweil K2000 support page](https://kurzweil.com/k2000/)).
 
+## K2000 image layout
+
+The K2000 OS 2.0J and setup v12ts, as dumped from their four EPROMs in a MAME ROM set ([R1](https://wiki.jamtronix.com/k2000/sources/index.md#R1), [R2](https://wiki.jamtronix.com/k2000/sources/index.md#R2)).
+
+| ID | Part | Layout | Tag |
+|---|---|---|---|
+| L1 | OS | two TMS27C040 EPROMs, ENG HI (U6) and ENG LO (U3), each 512 KB, interleaved byte by byte into one 1 MB big-endian 68000 image: HI gives the even (high) bytes, LO the odd (low) bytes | reported ([MAME krz2000.cpp](https://github.com/mamedev/mame/blob/master/src/mame/kurzweil/krz2000.cpp)); the interleave checked in code (the vectors and code read cleanly) |
+| L2 | Setup | two M27C1001 EPROMs, SU HI (U5) and SU LO (U2), each 128 KB, interleaved the same way into 256 KB; seen by the CPU at `0x280000` | reported ([MAME krz2000.cpp](https://github.com/mamedev/mame/blob/master/src/mame/kurzweil/krz2000.cpp)) |
+| L3 | Chip labels | each EPROM is labelled with its half, the version (V2.0J for the OS, V12TS for the setup) and a four-hex-digit code | reported ([MAME krz2000.cpp](https://github.com/mamedev/mame/blob/master/src/mame/kurzweil/krz2000.cpp)) |
+| L4 | Sample ROMs | the factory sound ROMs are separate chips, not part of the OS or setup image | reported ([MAME krz2000.cpp](https://github.com/mamedev/mame/blob/master/src/mame/kurzweil/krz2000.cpp)) |
+
 ## Boot sequence
 
 | ID | Step | Tag |
@@ -21,6 +32,8 @@ What 3.87 added over 3.54 on the K2000: twice-as-fast SCSI loads and saves, type
 | B1 | power on: Please wait for about two seconds; the K2600 rack's LEDs flash three times | documented |
 | B2 | the boot loader checks that the OS and objects are intact and runs the OS; a missing part is reported | documented (K2vx guide) |
 | B3 | the sound-chip self-tests are in the engine ROM: version 0.4 in OS 1.0C (described as unreliable by the service manual), 2.1.15 in OS 3.87C | reported ([rommix0/kurzweil-k2000-reborn](https://github.com/rommix0/kurzweil-k2000-reborn)) |
+| B4 | K2000: the reset vectors are read at `0x0` with the swap bit clear (stack pointer `0x00020000`, start `0x12`); the boot then sets the swap bit, putting work RAM at `0x0` and the program ROM at `0x100000`, and the OS runs from there | code; the swap bit reported ([MAME krz2000.cpp](https://github.com/mamedev/mame/blob/master/src/mame/kurzweil/krz2000.cpp)) |
+| B5 | K2000: the real boot waits on hardware the emulator does not model; MAME jumps through the vector at `0x80` after two seconds to get past it, so an emulated boot trace is not the real one | reported ([MAME krz2000.cpp](https://github.com/mamedev/mame/blob/master/src/mame/kurzweil/krz2000.cpp)) |
 
 | ID | Keys | Result | Tag |
 |---|---|---|---|
@@ -29,6 +42,19 @@ What 3.87 added over 3.54 on the K2000: twice-as-fast SCSI loads and saves, type
 | K3 | 4, 5 and 6 together in Program mode | scanner diagnostics: battery voltage, wheel centre, the name of each button pressed, the alpha wheel's count; EXIT and ENTER leave | documented (K2600 guide, K2vx guide) |
 
 The boot loader's Hard Reset asks for the up and down cursor keys together before it erases user RAM; Run Diags runs diagnostics shipped with the OS, Fixed Diags those in the boot block; some tests erase user RAM and warn first (documented: K2vx guide). The K2vx loader of the 1999 guide reports itself as version 1.01.
+
+## Diagnostics in the K2000 2.0J code
+
+The strings start at `0x1A5080` (run-time address). What they show, restated (code):
+
+| ID | Item | What | Tag |
+|---|---|---|---|
+| D1 | Title | a K2000J diagnostic program, version 1.0 | code |
+| D2 | Modes | burn-in, run forever, or Enter for a single pass | code |
+| D3 | Tests | sound ROM, sound RAM, LCD; a test-item display, with pass and fail counts | code |
+| D4 | Abort | a test abort asks for a power reset | code |
+| D5 | Entry | 1, 2 and 3 held at power-on offer Diagnostics ([K2](#K2)); the key scan that leads there was not traced in the code | documented; not traced |
+| D6 | Other strings | the hidden game's welcome text ([Pong](https://wiki.jamtronix.com/k2000/menu-map/index.md#S15)), a check that warns of old keyscan software, and Akai sample-disk reading | code |
 
 ## Firmware update
 
@@ -42,10 +68,30 @@ The boot loader's Hard Reset asks for the up and down cursor keys together befor
 
 The 1999 K2000-series guide on Kurzweil's site describes this flash boot loader for the K2vx; Kurzweil's K2000 support page says the whole K2000 series updates by EPROM. Which K2vx units have flash is not settled here.
 
+## Ghidra quick start
+
+For your own session on your own copy of the K2000 OS 2.0J ([R1](https://wiki.jamtronix.com/k2000/sources/index.md#R1)). The labels file is
+[ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/k2000/ghidra-labels.csv) (20 entries for the OS image, functions and code sites: the SysEx receive code, its
+header checks, the object dispatcher and remote-panel handlers, the sample dump receiver, the VAST DSP-name lookup,
+the diagnostics strings), loaded by
+[import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)). Its addresses are run-time addresses,
+with the image at `0x100000`.
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | the 1,048,576-byte OS ([R1](https://wiki.jamtronix.com/k2000/sources/index.md#R1)): interleave the two engine EPROMs byte by byte, HI as the even (high) byte and LO as the odd (low) byte, for a big-endian 68000 ([L1](#L1)). The 262,144-byte setup image ([R2](https://wiki.jamtronix.com/k2000/sources/index.md#R2)) is made the same way from the setup EPROMs and is not needed to read the OS | code |
+| J2 | Language | Ghidra's built-in `68000:BE:32:default`, raw binary loader, big-endian; base `0x100000` (see J6). Auto-analysis then finds 1,801 functions | code |
+| J3 | Memory blocks | the OS image at `0x100000`–`0x1FFFFF`, read and execute; work RAM at `0x0` (after boot); setup ROM `0x280000`–`0x2BFFFF`; PRAM `0x400000`; Calvin `0x500000`–`0x5004FF`; the two Hobbes chips at `0x600000` and `0x680000`; LCD `0x700000`–`0x700003`, low byte lane; RAM `0x780000`–`0x78FFFF`; the swap-bit register `0x7E0000` (bit 4). The CPU is a TMP68301: its on-chip serial ports, timers, interrupt controller and DMA are memory-mapped and added by hand; MIDI is on its serial port | code (the base); reported, the other blocks ([MAME krz2000.cpp](https://github.com/mamedev/mame/blob/master/src/mame/kurzweil/krz2000.cpp)) |
+| J4 | Entry points | the reset vectors are read at `0x0` before the swap (stack `0x00020000`, start `0x12`), so they are not in a base-`0x100000` program at those addresses; the boot sets the swap bit and runs on from `0x100000` ([B4](#B4)). MAME's two-second jump through `0x80` is an emulator shortcut ([B5](#B5)) | code; reported ([MAME krz2000.cpp](https://github.com/mamedev/mame/blob/master/src/mame/kurzweil/krz2000.cpp)) |
+| J5 | Where to start | the SysEx receive code `0x15B1CC`–`0x15B788` (`0x15B1CC` itself is a byte-compare helper) and its byte reader `0x15B3E8`; the branch on the ID byte at `0x15B5E4`; the **object dispatcher `0x15B788`** with the remote-panel handlers `0x101722` (button events) and `0x15D1D0`–`0x15D23C` (screen replies); the **Sample Dump Standard receiver `0x160300`**; the diagnostics strings at `0x1A5080` | code |
+| J6 | Traps | **the base is `0x100000`, not `0x0`**: the vectors sit at `0x0`, but at base `0x0` every absolute reference dangles (2,085 of them land in `0x100000`–`0x1FFFFF`, none low) and fewer functions are found. **A `cmpi` chain is not a dispatcher until its cases are read**: the one at `0x115C48` compares values from `01` to `44`, which look like K2 message types and PANEL button codes, but each case loads a DSP block-name string | code |
+
 ## Open questions
 
 | ID | Question |
 |---|---|
-| Q1 | What the Fixed Diags and Run Diags menus contain |
+| Q1 | What the Fixed Diags and Run Diags menus contain (K2500, K2600, K2vx); on the K2000, which tests the diagnostics run beyond those named in [D3](#D3) |
 | Q2 | Which K2000 or K2vx boards, if any, have flash and the boot loader |
 | Q3 | The K2000 OS versions between 1.0 and 3.87, with dates |
+| Q4 | How the K2000 2.0J boot reaches the 1 + 2 + 3 menu: the power-on key scan is not traced |
+| Q5 | The K2000's CPU clock: 12 MHz or 16 MHz ([N3](https://wiki.jamtronix.com/k2000/hardware/index.md#N3)) |
