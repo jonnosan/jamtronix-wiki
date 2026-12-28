@@ -97,7 +97,7 @@ filter, delay, chorus, freeze through the sampler chips and the output DSP) (rep
 
 | ID | Item | S-770 | S-750 | S-760 | Tag |
 |---|---|---|---|---|---|
-| P1 | CPU | Intel N80C196KB, PLCC-68 | not stated | Intel 80C196KB, 16 MHz | documented (S-770 service notes); reported ([JefroB/s760-Emulator](https://github.com/JefroB/s760-Emulator)) |
+| P1 | CPU | Intel N80C196KB, PLCC-68 | not stated | Intel 80C196KB, 16 MHz; its OS uses instructions only the 80C196KB and KC have | documented (S-770 service notes); reported ([JefroB/s760-Emulator](https://github.com/JefroB/s760-Emulator)); code (S-760 KB/KC instructions) |
 | P2 | Wave memory | 2 MB, to 16 MB with RAS-770 (1 MB SIMMs) | 2 MB, to 18 MB with the RAS750E board and 4 MB Mac SIMMs, in 8 MB steps | 2 MB, to 32 MB with 72-pin SIMMs | documented; reported ([Music Technology](https://www.muzines.co.uk/articles/roland-s750-sampler/912), [llamamusic.com](https://llamamusic.com/s50s550/DIY_page.html)) |
 | P3 | Hard disk | 40 MB internal | none (by [Music Technology](https://www.muzines.co.uk/articles/roland-s750-sampler/912)); its manual's precautions mention an internal hard disk | none | reported; documented |
 | P4 | Display | LCD; monitor for full editing | LCD; graphic pages need a monitor | 160 × 64 backlit LCD; monitor with OP-760-1 | documented; reported |
@@ -124,10 +124,60 @@ S-770, from its service notes' circuit description and parts list.
 | H12 | Fujitsu MB653806 | AES/EBU receiver and PLL phase comparator | — | documented |
 | H13 | 128 Kbit EPROM | boot program | — | documented (parts list) |
 
+### S-760, from the code
+
+From the System 2.24 OS and the boot monitor (addresses as the CPU sees them). The peripheral types are read from
+how the code drives them; the part numbers are not on the image.
+
+| ID | Part | Role | Address | Tag |
+|---|---|---|---|---|
+| H14 | Intel 80C196KB/KC (MCS-96) | CPU; the code sets up IOS0, IOS1, INT_MASK, TIMER1, PORT1, PORT2 and SP | `0x0000`–`0x00FF` (registers) | code |
+| H15 | MIDI UART, memory-mapped | status (bit 1: transmit buffer empty), control (reset writes `0x50`), data; the CPU's own serial port is not used. Whether it is a separate ACIA or a gate-array register is not known | `0x0114` / `0x0115` / `0x0116` | code |
+| H16 | disk gate array | parallel interface to the disk: status (bits 7 and 6 ready, bit 4 busy) and data; command byte `0x4b` | `0xe000` / `0xe002` | code |
+| H17 | uPD765-class floppy controller | the monitor initialises it from a table at `0x8312` | `0xe400`–`0xe41c` | code |
+| H18 | MB89352-class SCSI controller | SCSI | `0xe800`–`0xe81e` | code |
+| H19 | 93C46-class Microwire EEPROM | 64 × 16 bits (128 bytes) of settings, bit-banged on Port 1's low three bits (chip select, clock, data); the standard opcodes `0x40` write, `0x80` read, `0xC0` write-enable; every word written is read back and checked | on Port 1 | code |
+| H20 | voice and wave-memory registers | `0xc000` voice control and trigger; `0xc00c` / `0xc00e` a 24-bit sample-memory address; `0xc014` address or length; further voice registers at `0xc0xx` and `0xd0xx` | `0xC000`–`0xCFFF`, `0xd0xx` | code |
+| H21 | LCD and front panel | `0xf000` LCD control (bit 7 strobe); `0xf00a` key-matrix read (4 × 6, 24 keys, active low); `0xf00c` column strobe | `0xF000`–`0xF012` | code |
+| H22 | display and monitor frame buffer | data and address; the display code's busiest registers (560 references) | `0xF800` / `0xF802` | code |
+
 ## Memory map
 
-Not known: no schematic memory map or program image was read.
+S-760, System 2.24, from the OS's absolute operands and its reset code [code]. The OS code itself is
+position-independent: every jump and call is relative or through a register, and absolute addresses are used only
+for data and registers, so where a module is loaded does not change how it reads.
+
+| ID | Region | Contents | Tag |
+|---|---|---|---|
+| M1 | `0x0000`–`0x00FF` | CPU register file and special-function registers | code |
+| M2 | `0x0100`–`0x0113` | fixed RAM words: call arguments and dispatch words set at boot (handler addresses stored to `0x108`, `0x10a`, `0x10c`, `0x10e`, `0x110` and `0x112`); `0x102` is the busiest word (~3,906 references), a call argument, not a bank select (the same routine is called with different values in it); `0x10c` a caller-saved context word. The next three addresses, `0x0114`–`0x0116`, are the MIDI UART's registers (H15), not call words | code |
+| M3 | `0x0120`–`0x1120` | working RAM, cleared at reset; the stack grows down from `0x1120` | code |
+| M4 | `0x1120`–`0x1FFF` | RAM variables, including the MIDI receive ring buffer `0x196c`–`0x1b6b` | code |
+| M5 | `0x2000`–`0x3FFF` | boot EPROM at reset, OS RAM once the OS runs: the CPU fetches its vectors (`0x2000`–`0x2080`) from the boot EPROM mapped here at reset; at run time this is the OS's largest RAM data and work area (~9,650 references), with the key-scan state (`0x2065`, `0x206c`, `0x2075`, `0x207d`), the display command queue at `0x21b0` (head `0x21ac`, tail `0x21ae`, 128 bytes) and a RAM jump table at `0x21de`. How the hardware switches the region from ROM to RAM needs the boot EPROM or the schematic | code; inferred (ROM/RAM split) |
+| M6 | `0x4000`–`0x7FFF` | code and lighter data | code |
+| M7 | `0x8000`–`0x8FFF` | **battery-backed RAM**: system and patch parameters, kept at power-off; device ID `0x8f9a`, basic channel and Exclusive-receive switch `0x8f9b`, controller mode `0x8f98`, boot flags | code |
+| M8 | `0x9000`–`0xBFFF` | code and overlay window, and work RAM: the SysEx receive buffer `0xb04f`, the command accumulator `0xb048` (command byte `0xb049`), the checksum `0xb04c`, the handshake sub-table from `0xb158`, the address-area table `0xafb6` | code |
+| M9 | `0xC000`–`0xCFFF` | voice and wave-memory registers (H20) | code |
+| M10 | `0xE000`, `0xE400`, `0xE800` | disk gate array, floppy and SCSI controllers (H16 to H18) | code |
+| M11 | `0xF000`–`0xF012`, `0xF800`/`0xF802` | LCD, key matrix and frame buffer (H21, H22) | code |
+
+The OS is about 526 KB, far more than the CPU's 64 KB address space. It is a resident kernel (reset, main loop,
+MIDI, key and display drivers, event queue, SysEx) plus overlays linked each at its own run-time base: one module
+makes 54 calls to a place that, in the file, is padding between two modules [code]. The OS writes no code-bank
+register, and the `0xc00c`/`0xc00e`/`0xc014` window is wave memory for the voices, not code paging [code]. The boot
+monitor's surviving code has no bank or memory-map latch among its I/O addresses either [code]. The likeliest model
+is software overlays: the monitor loads a resident kernel of about 58–64 KB and jumps to it, and the OS copies
+overlay modules from disk into a fixed window as they are needed; a latch on the main board outside the CPU's
+register window cannot be excluded (inferred). The window's base, which modules stay resident and the loader need a
+clean read of the boot EPROM or the schematic.
+
+## Interrupts
+
+The CPU's reset vector (`0x2080`) and interrupt vectors (`0x2000`–`0x2013`) are not on the system disk; they are in
+the boot EPROM, which loads the OS and jumps to it (inferred, from the MCS-96 architecture and the monitor's load
+path). They are not in the third-party boot image read either ([boot-and-firmware.md](https://wiki.jamtronix.com/s-700/boot-and-firmware/index.md#V11))
+[code]. The MIDI receive ring buffer is filled by an interrupt routine and emptied by the main loop [code].
 
 ## Sources
 
-The S-770 service notes (March 1990) and the owner's manuals; reviews and [JefroB/s760-Emulator](https://github.com/JefroB/s760-Emulator) for the S-750 and S-760. Details in [sources.md](https://wiki.jamtronix.com/s-700/sources/index.md).
+The S-770 service notes (March 1990) and the owner's manuals; reviews and [JefroB/s760-Emulator](https://github.com/JefroB/s760-Emulator) for the S-750 and S-760; the S-760's System 2.24 and boot-monitor code. Details in [sources.md](https://wiki.jamtronix.com/s-700/sources/index.md).

@@ -38,8 +38,22 @@ value as 48 kHz (reported). The parameter blocks follow the SysEx address map's 
 ### Floppies
 
 The S-770 and S-760 use 1.44 MB and 720 KB disks (documented). Roland's S-770 floppy libraries hold the same objects;
-[NutsoSix/sector9](https://github.com/NutsoSix/sector9) reads 54 of them (reported). The floppy layout is not
-written up publicly.
+[NutsoSix/sector9](https://github.com/NutsoSix/sector9) reads 54 of them (reported). The layout of sound floppies
+is not written up publicly.
+
+The S-760 System 2.24 floppy, from its image and the code that reads it (code):
+
+| ID | Offset | Contents | Tag |
+|---|---|---|---|
+| Y1 | `0x0`–`0x1FF` | volume header: the filesystem's magic and the text `S-760 System Disk Ver. 2.24` with Roland's copyright | code |
+| Y2 | `0x200`–`0x47FF` | allocation table; free entries hold `0x0F` | code |
+| Y3 | from `0x4800` | the OS: 526,336 bytes of MCS-96 code in 37 modules ([boot-and-firmware.md](https://wiki.jamtronix.com/s-700/boot-and-firmware/index.md#V9)) | code |
+| Y4 | from about `0x87000` | resource strings: page names, messages | code |
+| Y5 | near `0xF0000` | 1-bit font bitmaps | code |
+
+The S-760's boot monitor accepts a disk only if the sector it reads holds `00 00 00 00`, then `S770 MR25A`, `00`
+and a type byte, `0x40` or `0x50`, which selects one of two kinds of disk; after three failed tries it shows
+`Not S-760 System Disk !` ([B12](https://wiki.jamtronix.com/s-700/boot-and-firmware/index.md#B12)) (code).
 
 ### Other makers' and older formats
 

@@ -59,6 +59,13 @@
    "What it does": "with the further steps in [boot-and-firmware.md](boot-and-firmware.md), the Hacker Menu (S-770)",
    "Remote": "none",
    "Tag": "documented (service notes)"
+  },
+  {
+   "ID": "C9",
+   "Control": "Keys held at power-on (S-760)",
+   "What it does": "read by the boot monitor from the key matrix; lead to its Setup Menu, EEPROM Initialize and other boot paths ([B13](boot-and-firmware.md#B13)); which held-key bit leads to which is not traced. [llamamusic.com](https://llamamusic.com/s50s550/sinfo.html) reports PREVIEW (push) + F1 for the boot version and MODE held about 15 s for a setup mode ([B6, B7](boot-and-firmware.md#B6))",
+   "Remote": "none",
+   "Tag": "code; reported (the keys)"
   }
  ],
  "states": {
@@ -165,6 +172,70 @@
    "Path": "unknown",
    "Set here": "EEPROM initialise, wave memory check",
    "Tag": "documented (S-770 service notes)"
+  },
+  "monitor.setup": {
+   "ID": "S14",
+   "State": "`monitor.setup`",
+   "You see": "S-760 boot monitor: `>>Setup Menu<<` with Self SCSI ID, Boot Drive, Controller, LCD Contrast and `Press [EXIT] for Booting`",
+   "Path": "power-on: MODE held about 15 s",
+   "Set here": "the unit's SCSI ID, boot drive, controller (panel and LCD, mouse and monitor, RC-100 and monitor), LCD contrast, kept in the EEPROM",
+   "Tag": "code; reported (the keys, llamamusic.com)"
+  },
+  "monitor.selfcheck": {
+   "ID": "S15",
+   "State": "`monitor.selfcheck`",
+   "You see": "S-760 boot monitor: Self Check Mode with RAM Check, Peripheral Check, `waiting for MIDI`, `Now Initializing`",
+   "Path": "unknown",
+   "Set here": "—",
+   "Tag": "code"
+  },
+  "s760.hacker": {
+   "ID": "S16",
+   "State": "`s760.hacker`",
+   "You see": "S-760 OS: `!! Hacker Mode Enable !!` and an alternate main screen with the full Perform, Patch, Partial, Sample, Disk and System menu",
+   "Path": "unknown",
+   "Set here": "—",
+   "Tag": "code"
+  },
+  "s760.midi-monitor": {
+   "ID": "S17",
+   "State": "`s760.midi-monitor`",
+   "You see": "S-760 OS: MIDI Monitor, read-only",
+   "Path": "unknown",
+   "Set here": "—",
+   "Tag": "code (strings)"
+  },
+  "s760.module-monitor": {
+   "ID": "S18",
+   "State": "`s760.module-monitor`",
+   "You see": "S-760 OS: Module Monitor, read-only",
+   "Path": "unknown",
+   "Set here": "—",
+   "Tag": "code (strings)"
+  },
+  "s760.analog-monitor": {
+   "ID": "S19",
+   "State": "`s760.analog-monitor`",
+   "You see": "S-760 OS: Analog Input Monitor, read-only",
+   "Path": "unknown",
+   "Set here": "—",
+   "Tag": "code (strings)"
+  },
+  "s760.scsi-check": {
+   "ID": "S20",
+   "State": "`s760.scsi-check`",
+   "You see": "S-760 OS: SCSI Device check, read-only",
+   "Path": "unknown",
+   "Set here": "—",
+   "Tag": "code (strings)"
+  },
+  "s760.tape-check": {
+   "ID": "S21",
+   "State": "`s760.tape-check`",
+   "You see": "S-760 OS: Tape Streamer Check, read-only",
+   "Path": "unknown",
+   "Set here": "—",
+   "Tag": "code (strings)"
   }
  },
  "moves": [
@@ -346,6 +417,28 @@
    "when": "after power-on with F2 and a sample named \"Dragon\"",
    "remote": "none",
    "tag": "documented (S-770 service notes)"
+  },
+  {
+   "id": "M17",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: MODE held about 15 s",
+   "to": "monitor.setup",
+   "when": "S-760; the code branches on held keys; MODE held about 15 s is reported to open a setup mode with the same controller and LCD contrast settings ([llamamusic.com](https://llamamusic.com/s50s550/sinfo.html), [B7](boot-and-firmware.md#B7)); which held-key bit leads to which is not traced",
+   "remote": "none",
+   "tag": "code (the branch); reported (the keys, llamamusic.com)"
+  },
+  {
+   "id": "M18",
+   "from": [
+    "monitor.setup"
+   ],
+   "do": "EXIT",
+   "to": "perf.play",
+   "when": "the monitor boots the system from the chosen drive; `perf.play` stands for the S-760's first page, whose modes are not mapped",
+   "remote": "none",
+   "tag": "code"
   }
  ],
  "take_care": [
@@ -366,6 +459,18 @@
    "Where": "`off`",
    "What happens": "switching off loses memory",
    "Tag": "documented"
+  },
+  {
+   "ID": "K4",
+   "Where": "`monitor.setup`",
+   "What happens": "the S-760 monitor's EEPROM Initialize flow rewrites the stored settings",
+   "Tag": "code"
+  },
+  {
+   "ID": "K5",
+   "Where": "`s760.hacker`",
+   "What happens": "the S-760 OS's Clear Internal Memory, disk Format and EEPROM Initialize (on which pages is not traced)",
+   "Tag": "code"
   }
  ],
  "traps": []

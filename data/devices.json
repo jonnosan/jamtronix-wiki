@@ -8467,21 +8467,21 @@
   "slug": "s-700",
   "name": "S-770, S-750 and S-760",
   "maker": "Roland",
-  "cpu": "Intel 80C196KB (MCS-96) + Fujitsu wave and filter gate arrays (S-770)",
-  "firmware": "none read: documents only; OS 1.03 to 2.25 (S-770/750) and 2.24 (S-760) named, the last two still offered by Roland",
-  "documented": "yes: the S-760 MIDI implementation and the S-770 manual's (Roland 41, model 34 for both): SysEx address map, a sample-load request (S-760), the sample dump standard",
-  "undocumented": "none found. The S-770's service notes give a factory test mode, the \"Hacker Menu\" (F2 at power-on, a sample named \"Dragon\", a corner double-click); S-760 power-on keys for version and setup reported by llamamusic.com",
-  "memory_map": "S-770 chips from its service notes; no map",
-  "boot": "boot EPROM plus OS from disk; filesystem from samplerdisc; third-party S-760 OS from JefroB/s760-Emulator",
+  "cpu": "Intel 80C196KB (MCS-96; KB/KC instructions in the S-760 code) + Fujitsu wave and filter gate arrays (S-770)",
+  "firmware": "S-760 System 2.24 (Roland's floppy image: plain, uncompressed MCS-96 code in 37 modules) and the S-760 boot monitor 1.01 (a composite image: only its upper half is usable) read off line; S-770/750 2.25 not read",
+  "documented": "yes: the S-760 MIDI implementation and the S-770 manual's (Roland 41, model 34 for both): SysEx address map, a sample-load request (S-760), the sample dump standard; the S-760's handler for every command read from the code: it answers RQ1, RQD and WSD, and implements the sample dump standard",
+  "undocumented": "no command beyond Roland's set and no remote panel over MIDI (complete enumeration); a 21-record address-area table, a probable wave-load trigger, a Remote Mode (MIDI/SCSI). Service modes in both the S-760's boot monitor (Setup Menu, Self Check, keys at power-on) and its OS (\"Hacker Mode\"); the S-770's service notes give its factory \"Hacker Menu\" (F2 at power-on, a sample named \"Dragon\", a corner double-click); S-760 power-on keys for version and setup reported by llamamusic.com",
+  "memory_map": "S-770 chips from its service notes; the S-760's memory map and I/O addresses from the code (MIDI UART, disk, FDC, SCSI, EEPROM, LCD, wave memory); the overlay scheme bounded, not settled",
+  "boot": "boot EPROM plus OS from disk; the S-760 system disk's layout and the monitor's disk check from the code; filesystem from samplerdisc; third-party S-760 OS from JefroB/s760-Emulator",
   "study": [
-   "documents",
+   "firmware",
    null,
    null
   ],
   "kind": "sampler",
   "form": "rack",
   "year": 1990,
-  "storage": "OS loaded from floppy or hard disk at each start by a small boot EPROM (documented); S-770 128 Kbit, S-760 32 KB at IC15 (reported: JefroB/s760-Emulator); system settings sit in an EEPROM (V1, V2, B1, U5)",
+  "storage": "OS loaded from floppy or hard disk at each start by a small boot EPROM (documented); S-770 128 Kbit, S-760 32 KB at IC15 (reported: JefroB/s760-Emulator, llamamusic.com). The S-760 OS on disk is plain, uncompressed MCS-96 code in 37 modules [code] (V8, V9); system settings sit in an EEPROM, on the S-760 a 93C46-class part of 64 16-bit words holding the Setup Menu's settings [code] (V1, V2, B1, U5, B15)",
   "update": "A new system disk, written from Roland's floppy image with SDISK (documented); Roland still offers 2.25 and 2.24; owners boot from SCSI2SD or ZuluSCSI images too (reported, U1, V6, U3)",
   "emulator": [
    "s760-Emulator"
@@ -8508,10 +8508,11 @@
   "processors": {
    "cpu": {
     "family": "Intel MCS-96",
-    "part": "80C196KB (S-770 by its service notes; S-760, 16 MHz, reported)",
+    "part": "80C196KB (S-770 by its service notes); S-760: 80C196KB/KC by its OS code, 16 MHz reported",
     "rows": [
      "P1",
-     "H1"
+     "H1",
+     "H14"
     ],
     "chips": [
      "i80c196"
@@ -8533,11 +8534,10 @@
    "service-mode",
    "field-update",
    "recoverable",
-   "alternative-firmware",
-   "not-yet-studied"
+   "alternative-firmware"
   ],
   "last_changed": "2026-12-28",
-  "commit": "fb10951",
+  "commit": "d07118c",
   "url": "https://wiki.jamtronix.com/s-700/",
   "pages": [
    {

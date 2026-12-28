@@ -83,3 +83,40 @@ blocks and the sample-load request are not in it.
 
 Nothing was tried on a unit. The S-760's manual leaves out reading Akai S1000 media, which the unit does
 ([Sound On Sound](https://www.soundonsound.com/reviews/roland-s760)) (reported).
+
+The rest of this section is what the S-760's System 2.24 does with the documented messages, read from its code
+(addresses are of that build; the S-770 and S-750 systems were not read).
+
+### How SysEx is received and sent (S-760)
+
+| ID | Item | What the code does | Tag |
+|---|---|---|---|
+| W1 | Frame | `F0 41 <device ID> 34 <command> …`; the reply header is built by `FUN_a4ab`, which writes `34` literally | code |
+| W2 | Gates | a message is taken only when the device ID matches the one in battery-backed RAM (`0x8f9a`), the Exclusive-receive switch (`0x8f9b`) is on, and the unit is not busy (`0x2964` = 0) | code |
+| W3 | Receive path | an interrupt fills a ring buffer (`0x196c`–`0x1b6b`); the main loop drains it (`FUN_5d3a`); a status classifier (`FUN_5d74`) takes channel messages by a length table (`0x9c21`), opens the SysEx buffer on `F0` and dispatches on `F7` | code |
+| W4 | Receive buffer | `0xb04f`–`0xb157`, about 264 bytes; a longer message is an error (ERR) | code |
+| W5 | Checksum | Roland's additive sum, kept as the bytes arrive (`0xb04c`) | code |
+| W6 | Sending | one byte at a time to the MIDI data register (`0x0116`), waiting for the transmit-empty bit of the status register (`0x0114`, bit 1) | code |
+| W7 | Address map | the address is looked up in a table of **21 areas** built at start-up in RAM (`0xafb6`), each a 4-byte base and a 2-byte size; the documents list seven parameter blocks and a sample-load request ([A1 to A8](#A1)). Each 7-bit data byte carries one nibble, high or low by the address's parity. Bases include battery-backed RAM `0x8000` (area 0, system), `0x8bbd` (area 9), `0x57ce` (area 10) and `0xa7c0` (area 11), and nibble stores at base + `0x4000` for areas 1, 2 and `0xc` to `0x13` (performance, patch, partial, sample and wave groups). Which SysEx address range reaches each area is not traced: the table is built in RAM at start-up | code |
+| W8 | Sample dump standard | implemented: a tagged route (`0xb04a` = `0x10`) leads to its own accumulator (`0xa876`); a sub-ID dispatcher (`0xa8dd`) scans a RAM table from `0xb158` (ended by `0xff`) and jumps through a table at `0x6d02` to seven sub-handlers [code], presumably one for each standard message: dump header, data packet, dump request, ACK, NAK, Cancel and Wait ([U1 to U4](#U1)) [inferred]; which sub-ID reaches which handler is set up in RAM at run time and not traced | code; inferred (the handler names) |
+
+### Command handlers (S-760)
+
+The command byte goes at `F7` to one dispatcher, `FUN_9b6f` (`0x9b6f`), which jumps through a table of 4-byte
+`LJMP`s at `0x9bb0`. This is the whole table: every command byte the S-760 acts on is in it.
+
+| ID | Command | Handler | What it does | Tag |
+|---|---|---|---|---|
+| H1 | RQ1 `11` | `0x9c49` | reads the address and size and answers with one or more DT1 messages of 256 data bytes each (`FUN_9cf7`) | code |
+| H2 | DT1 `12` | `0x9e61` | writes the parameter store through the area table (W7) | code |
+| H3 | WSD `40` | `0xa28e` | checks the header, then answers ACK `43` (accepted) or RJC `4F` (rejected) | code |
+| H4 | RQD `41` | `0xa2b5` | sends DAT messages in 256-byte pieces (`FUN_a2da`) | code |
+| H5 | DAT `42` | `0xa394` | writes the store and answers | code |
+| H6 | ACK `43` | `0xa3d0` | acknowledge | code |
+| H7 | EOD `45` | `0xa3fe` | end of data | code |
+| H8 | ERR `4E` | `0xa423` | communication error | code |
+| H9 | RJC `4F` | `0xa43e` | rejection | code |
+| H10 | any other | `0x9c30` | rejected: a flag is set and nothing is sent | code |
+
+So the S-760 answers requests (RQ1 with DT1, RQD with DAT, WSD with ACK or RJC, errors with ERR or RJC): its
+parameter memory can be read back as well as written [code].

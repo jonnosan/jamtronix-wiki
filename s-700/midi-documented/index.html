@@ -32,7 +32,7 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#sources">Sources</a></li><li><a href="#conventions">Conventions</a></li><li><a href="#messages">Messages</a></li><ul><li><a href="#channel-messages">Channel messages</a></li><li><a href="#sysex-roland-format">SysEx: Roland format</a></li><li><a href="#address-map-s-760">Address map (S-760)</a></li><li><a href="#sample-dump-standard">Sample dump standard</a></li></ul><li><a href="#where-the-unit-differs-from-the-documents">Where the unit differs from the documents</a></li><li><a href="#pages">S-770, S-750 and S-760 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/roland/">Roland</a> › <a href="/s-700/">S-770, S-750 and S-760</a> › Documented MIDI · last changed 28 Dec 2026 (9de2c83) · <a id="report" data-title="S-770, S-750 and S-760 Documented MIDI" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/s-700/midi-documented.md">GitHub</a> · <a href="/s-700/midi-documented/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Roland S-770, S-750 and S-760: Documented MIDI. jamtronix wiki, https://wiki.jamtronix.com/s-700/midi-documented/ (last changed 28 Dec 2026, 9de2c83). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/s-700/" >Overview</a><a href="/s-700/midi-documented/" class="on">Documented MIDI</a><a href="/s-700/midi-undocumented/" >Undocumented MIDI</a><a href="/s-700/hardware/" >Hardware</a><a href="/s-700/boot-and-firmware/" >Boot and firmware</a><a href="/s-700/file-formats/" >File formats</a><a href="/s-700/menu-map/" >Menu map</a><a href="/s-700/sources/" >Sources</a><a href="/s-700/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="roland-s-770-s-750-and-s-760-documented-midi-implementation">Roland S-770, S-750 and S-760: documented MIDI implementation</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#sources">Sources</a></li><li><a href="#conventions">Conventions</a></li><li><a href="#messages">Messages</a></li><ul><li><a href="#channel-messages">Channel messages</a></li><li><a href="#sysex-roland-format">SysEx: Roland format</a></li><li><a href="#address-map-s-760">Address map (S-760)</a></li><li><a href="#sample-dump-standard">Sample dump standard</a></li></ul><li><a href="#where-the-unit-differs-from-the-documents">Where the unit differs from the documents</a></li><ul><li><a href="#how-sysex-is-received-and-sent-s-760">How SysEx is received and sent (S-760)</a></li><li><a href="#command-handlers-s-760">Command handlers (S-760)</a></li></ul><li><a href="#pages">S-770, S-750 and S-760 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/roland/">Roland</a> › <a href="/s-700/">S-770, S-750 and S-760</a> › Documented MIDI · last changed 28 Dec 2026 (d07118c) · <a id="report" data-title="S-770, S-750 and S-760 Documented MIDI" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/s-700/midi-documented.md">GitHub</a> · <a href="/s-700/midi-documented/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Roland S-770, S-750 and S-760: Documented MIDI. jamtronix wiki, https://wiki.jamtronix.com/s-700/midi-documented/ (last changed 28 Dec 2026, d07118c). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/s-700/" >Overview</a><a href="/s-700/midi-documented/" class="on">Documented MIDI</a><a href="/s-700/midi-undocumented/" >Undocumented MIDI</a><a href="/s-700/hardware/" >Hardware</a><a href="/s-700/boot-and-firmware/" >Boot and firmware</a><a href="/s-700/file-formats/" >File formats</a><a href="/s-700/menu-map/" >Menu map</a><a href="/s-700/sources/" >Sources</a><a href="/s-700/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="roland-s-770-s-750-and-s-760-documented-midi-implementation">Roland S-770, S-750 and S-760: documented MIDI implementation</h1>
 <p>What Roland documents, restated in our own words. Nothing was tried on a unit.</p>
 <h2 id="sources">Sources</h2>
 <div class="tw"><table>
@@ -370,8 +370,159 @@ blocks and the sample-load request are not in it.</p>
 </table></div>
 <h2 id="where-the-unit-differs-from-the-documents">Where the unit differs from the documents</h2>
 <p>Nothing was tried on a unit. The S-760's manual leaves out reading Akai S1000 media, which the unit does
-(<a href="https://www.soundonsound.com/reviews/roland-s760">Sound On Sound</a>) (<span class="t t-reported">reported</span>).</p><div data-pagefind-ignore><h2 id="pages">S-770, S-750 and S-760 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/s-700/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><b>Documented MIDI</b></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/s-700/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/s-700/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/s-700/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/s-700/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/s-700/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/s-700/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/s-700/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>28 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 28 Dec 2026 from 913a932 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+(<a href="https://www.soundonsound.com/reviews/roland-s760">Sound On Sound</a>) (<span class="t t-reported">reported</span>).</p>
+<p>The rest of this section is what the S-760's System 2.24 does with the documented messages, read from its code
+(addresses are of that build; the S-770 and S-750 systems were not read).</p>
+<h3 id="how-sysex-is-received-and-sent-s-760">How SysEx is received and sent (S-760)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>What the code does</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="W1" href="#W1">W1</a></td>
+<td>Frame</td>
+<td><code>F0 41 &lt;device ID&gt; 34 &lt;command&gt; …</code>; the reply header is built by <code>FUN_a4ab</code>, which writes <code>34</code> literally</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="W2" href="#W2">W2</a></td>
+<td>Gates</td>
+<td>a message is taken only when the device ID matches the one in battery-backed RAM (<code>0x8f9a</code>), the Exclusive-receive switch (<code>0x8f9b</code>) is on, and the unit is not busy (<code>0x2964</code> = 0)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="W3" href="#W3">W3</a></td>
+<td>Receive path</td>
+<td>an interrupt fills a ring buffer (<code>0x196c</code>–<code>0x1b6b</code>); the main loop drains it (<code>FUN_5d3a</code>); a status classifier (<code>FUN_5d74</code>) takes channel messages by a length table (<code>0x9c21</code>), opens the SysEx buffer on <code>F0</code> and dispatches on <code>F7</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="W4" href="#W4">W4</a></td>
+<td>Receive buffer</td>
+<td><code>0xb04f</code>–<code>0xb157</code>, about 264 bytes; a longer message is an error (ERR)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="W5" href="#W5">W5</a></td>
+<td>Checksum</td>
+<td>Roland's additive sum, kept as the bytes arrive (<code>0xb04c</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="W6" href="#W6">W6</a></td>
+<td>Sending</td>
+<td>one byte at a time to the MIDI data register (<code>0x0116</code>), waiting for the transmit-empty bit of the status register (<code>0x0114</code>, bit 1)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="W7" href="#W7">W7</a></td>
+<td>Address map</td>
+<td>the address is looked up in a table of <strong>21 areas</strong> built at start-up in RAM (<code>0xafb6</code>), each a 4-byte base and a 2-byte size; the documents list seven parameter blocks and a sample-load request (<a href="#A1">A1 to A8</a>). Each 7-bit data byte carries one nibble, high or low by the address's parity. Bases include battery-backed RAM <code>0x8000</code> (area 0, system), <code>0x8bbd</code> (area 9), <code>0x57ce</code> (area 10) and <code>0xa7c0</code> (area 11), and nibble stores at base + <code>0x4000</code> for areas 1, 2 and <code>0xc</code> to <code>0x13</code> (performance, patch, partial, sample and wave groups). Which SysEx address range reaches each area is not traced: the table is built in RAM at start-up</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="W8" href="#W8">W8</a></td>
+<td>Sample dump standard</td>
+<td>implemented: a tagged route (<code>0xb04a</code> = <code>0x10</code>) leads to its own accumulator (<code>0xa876</code>); a sub-ID dispatcher (<code>0xa8dd</code>) scans a RAM table from <code>0xb158</code> (ended by <code>0xff</code>) and jumps through a table at <code>0x6d02</code> to seven sub-handlers [<span class="t t-code">code</span>], presumably one for each standard message: dump header, data packet, dump request, ACK, NAK, Cancel and Wait (<a href="#U1">U1 to U4</a>) [<span class="t t-inferred">inferred</span>]; which sub-ID reaches which handler is set up in RAM at run time and not traced</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (the handler names)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="command-handlers-s-760">Command handlers (S-760)</h3>
+<p>The command byte goes at <code>F7</code> to one dispatcher, <code>FUN_9b6f</code> (<code>0x9b6f</code>), which jumps through a table of 4-byte
+<code>LJMP</code>s at <code>0x9bb0</code>. This is the whole table: every command byte the S-760 acts on is in it.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Command</th>
+<th>Handler</th>
+<th>What it does</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="H1" href="#H1">H1</a></td>
+<td>RQ1 <code>11</code></td>
+<td><code>0x9c49</code></td>
+<td>reads the address and size and answers with one or more DT1 messages of 256 data bytes each (<code>FUN_9cf7</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H2" href="#H2">H2</a></td>
+<td>DT1 <code>12</code></td>
+<td><code>0x9e61</code></td>
+<td>writes the parameter store through the area table (W7)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H3" href="#H3">H3</a></td>
+<td>WSD <code>40</code></td>
+<td><code>0xa28e</code></td>
+<td>checks the header, then answers ACK <code>43</code> (accepted) or RJC <code>4F</code> (rejected)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H4" href="#H4">H4</a></td>
+<td>RQD <code>41</code></td>
+<td><code>0xa2b5</code></td>
+<td>sends DAT messages in 256-byte pieces (<code>FUN_a2da</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H5" href="#H5">H5</a></td>
+<td>DAT <code>42</code></td>
+<td><code>0xa394</code></td>
+<td>writes the store and answers</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H6" href="#H6">H6</a></td>
+<td>ACK <code>43</code></td>
+<td><code>0xa3d0</code></td>
+<td>acknowledge</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H7" href="#H7">H7</a></td>
+<td>EOD <code>45</code></td>
+<td><code>0xa3fe</code></td>
+<td>end of data</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H8" href="#H8">H8</a></td>
+<td>ERR <code>4E</code></td>
+<td><code>0xa423</code></td>
+<td>communication error</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H9" href="#H9">H9</a></td>
+<td>RJC <code>4F</code></td>
+<td><code>0xa43e</code></td>
+<td>rejection</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H10" href="#H10">H10</a></td>
+<td>any other</td>
+<td><code>0x9c30</code></td>
+<td>rejected: a flag is set and nothing is sent</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>So the S-760 answers requests (RQ1 with DT1, RQD with DAT, WSD with ACK or RJC, errors with ERR or RJC): its
+parameter memory can be read back as well as written [<span class="t t-code">code</span>].</p><div data-pagefind-ignore><h2 id="pages">S-770, S-750 and S-760 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/s-700/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><b>Documented MIDI</b></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/s-700/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/s-700/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/s-700/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/s-700/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/s-700/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/s-700/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/s-700/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>28 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 28 Dec 2026 from d07118c · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
