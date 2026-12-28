@@ -1,6 +1,6 @@
 # Korg DSM-1: menu map
 
-The eleven mode keys and the numbered functions inside each, from the owner's manual (no version is named in it); no unit was watched. Complete at the level of modes; each function's fields are not mapped.
+The eleven mode keys and the numbered functions inside each, from the owner's manual (no version is named in it), and the factory TEST menu, from the Version 13 code; no unit was watched. Complete at the level of modes; each function's fields are not mapped, and the keys that open the TEST menu are not known.
 
 ## Panel
 
@@ -23,6 +23,7 @@ stateDiagram-v2
     mode_play --> mode: any mode key
     mode --> remote_edit: SysEx mode B
     remote_edit --> mode_play: PLAY
+    off --> test: power-on, keys not known
 ```
 
 ## States
@@ -40,7 +41,8 @@ stateDiagram-v2
 | S9 | `mode.edit-sound` | select function | EDIT SOUND | 01 select multisound, 02 monitor program, 11–18 start/end/loop, reverse, link, mix, loops, pitch, data edit | documented |
 | S10 | `mode.make-multisound` | select function | MAKE/REMAKE M.SOUND | build or rebuild a multisound | documented |
 | S11 | `mode.disk-utility` | select function (0–9) | DISK UTILITY | 0 format, 1 status, 2 protect, 3–7 directories, 8 and 9 delete | documented |
-| S12 | `remote-edit` | not stated | SysEx Mode Data mode B | nothing from the panel; only PLAY works | documented |
+| S12 | `remote-edit` | not stated | SysEx Mode Data mode B | nothing from the panel; only PLAY works | documented; code (the code names it `MIDI REMOTE EDIT`) |
+| S13 | `test` | the banner `'87. 8.21 ver.13 : TEST` and a list of tests | unknown | Panel Sw & LED, Foot Switch, Data Entry, Input Level, Output Jack, MIDI, HSI, FDD 2HD (Single), WAVE RAM, TRIGGER LEVEL, VR1 to VR3 adjust, NOISE LEVEL, Recover Memory ([T1](https://wiki.jamtronix.com/dsm-1/boot-and-firmware/index.md#T1) to [T13](https://wiki.jamtronix.com/dsm-1/boot-and-firmware/index.md#T13)) | code |
 
 ## Moves
 
@@ -82,10 +84,11 @@ stateDiagram-v2
 | K3 | `mode.disk-utility` functions 8 and 9 | delete multisounds or harmonics data from a Work disk | documented |
 | K4 | `remote-edit` | the panel and non-SysEx MIDI are ignored until PLAY or a Mode Data message | documented |
 | K5 | power off | wave memory is lost; save first | documented |
+| K6 | `test` | which tests write to wave memory or the disk, and what Recover Memory does, were not determined | code |
 
 ## Remote navigation
 
-Partly. A host can ask for the current mode (Mode Request, answered by Mode Data), set Play or Remote Edit mode and choose a combination and the program being edited; it cannot press keys or read the display. Remote Edit is a lock-out rather than a trap: PLAY or a Mode Data message with mode 0 leaves it.
+Partly. A host can ask for the current mode (Mode Request, answered by Mode Data), set Play or Remote Edit mode and choose a combination and the program being edited; it cannot press keys or read the display, and the code read found no message that does either. Remote Edit is a lock-out rather than a trap: PLAY or a Mode Data message with mode 0 leaves it.
 
 ### Traps for a script
 
@@ -99,3 +102,4 @@ Partly. A host can ask for the current mode (Mode Request, answered by Mode Data
 |---|---|
 | Q1 | The function lists of Combination, Edit System, Program and Make/Remake modes in full |
 | Q2 | What the display shows in remote edit mode |
+| Q3 | Which keys held at power-on open `test`, and how it is left |

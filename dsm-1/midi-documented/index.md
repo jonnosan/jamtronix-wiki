@@ -1,6 +1,6 @@
 # Korg DSM-1: documented MIDI implementation
 
-What Korg documents in the DSM-1 owner's manual, restated in our own words. No unit was tried.
+What Korg documents in the DSM-1 owner's manual, restated in our own words, then how the Version 13 code handles it. No unit was tried.
 
 ## Sources
 
@@ -65,4 +65,15 @@ The DSM-1 owner's manual, MIDI Implementation section ([polynominal.com copy](ht
 
 ## Where the unit differs from the documents
 
-Nothing measured or read from code. The owner's manual's System mode chapter says functions 1–5 can be chosen, but lists six (the sixth is audio trigger) (documented).
+Nothing measured on a unit. From the Version 13 code (addresses are offsets in the IC45 or IC44 image):
+
+| ID | Item | What the code does | Tag |
+|---|---|---|---|
+| W1 | Header checks | the resident parser compares a message's bytes with `42` (Korg) and `15`, then a function byte: `01` at IC45 `0x5E0A` and `02` at the next check, `0x5E27`; a third check, at IC45 `0x6B29`, takes `42`, `15` and any non-zero function. Where the documented format byte `3n`, which sits between `42` and `15`, is taken out before these checks was not traced | code; open (the `3n` byte) |
+| W2 | Replies | the transmit path writes `F0` (IC45 `0x776B`) and `F7` (`0x165B`); one reply, built at IC45 `0x12CC`–`0x12EC`, sends `42` (`LD A,0x42; CALL 0x1644`), then bytes from RAM at `0xF297` (channel and set-up), `0xDC70`, `0xF2AD` and `0xF298`, then `F7`. Which request it answers was not traced | code |
+| W3 | Parameter changes | after a header match the dispatch looks up a table of 18-byte (`0x12`) records at IC45 `0xED31` and a table of 3-byte parameter definitions at IC45 `0x5EB4`, and applies the change | code |
+| W4 | Gate | no mode flag guards the header match: the header is accepted in any mode. The full per-function gate and reply matrix was not traced | code (partial) |
+| W5 | Channel messages | a running-status parser in the IC45 overlay (`0xECC0`–`0xED28`) splits status from data bytes and keeps the channel (status & `0x0F`) at RAM `0xF297` | code |
+| W6 | Remote Edit mode | the main program names it `MIDI REMOTE EDIT` (IC44 `0x18A9`) | code |
+
+The owner's manual's System mode chapter says functions 1–5 can be chosen, but lists six (the sixth is audio trigger) (documented).

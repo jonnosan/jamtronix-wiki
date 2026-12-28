@@ -33,14 +33,18 @@ Solid arrows carry sound, dotted arrows control.
 
 ### Physical: chips and sockets
 
-No chip is identified. The manual's signal diagram, restated: an input stage with gain, a 16-bit ADC, sample memory, an
-8 times oversampling filter and a DAC, two outputs and headphones (documented).
+The CPU is a Mitsubishi MELPS 740 running from two EPROMs (code); the sound chips are not identified. The manual's
+signal diagram, restated: an input stage with gain, a 16-bit ADC, sample memory, an 8 times oversampling filter and a
+DAC, two outputs and headphones (documented).
 
 ```mermaid
 flowchart LR
   inp([input]):::ext --> pre["input stage, gain switch"]:::ana --> adc["16-bit ADC"]:::conv --> eng["sample playback, 8 voices: chips not identified"]:::dig
   mem["1 MB sample memory, 2 MB with EXM01"]:::dig --> eng
-  ctl([keys, knob, floppy, MIDI]):::ext -.-> eng
+  midi([MIDI IN 1 or 2]):::ext -.-> uart["serial port"]:::dig -.-> cpu["MELPS 740 CPU"]:::dig
+  rom["two 27C256: program, data"]:::dig -.-> cpu
+  ctl([keys, knob, floppy]):::ext -.-> cpu
+  cpu -.-> eng
   eng --> os["8 times oversampling filter"]:::dig --> dac["DAC"]:::conv --> out["output stage"]:::ana --> o([out, headphones]):::ext
   classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
   classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
@@ -87,8 +91,8 @@ None known.
 
 | ID | Item | Value | Tag |
 |---|---|---|---|
-| P1 | CPU | not identified | — |
-| P2 | Program memory | probably two 27C256 EPROMs (32 KB each): an owner's dump on a public archive is described that way | inferred |
+| P1 | CPU | Mitsubishi MELPS 740 (a 6502 derivative with its own instructions); exact part and clock not identified | code |
+| P2 | Program memory | two 27C256 EPROMs, 32 KB each, not interleaved: the program at `0x8000`–`0xFFFF` in one, data tables in the other | code |
 | P3 | Sample memory | 1 MB; 2 MB with the EXM01 board | documented |
 | P4 | Sampling time | 15.625 s, 31.25 s expanded (the reviews); the copy of the manual read gives a first figure that does not match | reported ([Music Technology](https://www.muzines.co.uk/articles/akai-s01-sampler/2362)) |
 | P5 | Voices, samples | 8, 8 | documented |
@@ -100,13 +104,45 @@ None known.
 
 | ID | Part | Role | Address | Tag |
 |---|---|---|---|---|
-| H1 | not identified | CPU | — | — |
+| H1 | Mitsubishi MELPS 740 family, part not identified | CPU; MIDI comes in through a serial receive register at `0x0018` | I/O registers in zero page | code |
 | H2 | not identified | sound generation | — | — |
+| H3 | 27C256 EPROM (the second chip of the dump) | program and vectors | `0x8000`–`0xFFFF` | code |
+| H4 | 27C256 EPROM (the first chip of the dump) | data tables: its head is a run of records with a rising index byte (`0x14`, `0x15`, `0x16`, `0x17`, `0x19` …) and a value each | not found | code |
 
 ## Memory map
 
-Not known: no schematic, service manual or emulation was found.
+From the code of OS 1.0; no schematic, service manual or emulation was found. The program chip's 32 KB fit only at
+`0x8000`, under the vectors.
+
+| ID | Range | Contents | Tag |
+|---|---|---|---|
+| A1 | `0x06`–`0x0F` | I/O registers set at reset by `LDM`; the voice timer writes `0x0A` and `0x0C` | code |
+| A2 | `0x0018` | the serial port's receive register, read by the MIDI interrupt | code |
+| A3 | `0x0044`, `0x0045`, `0x0050` | MIDI running status, the SysEx manufacturer ID, the data-byte count | code |
+| A4 | `0x005b`/`0x005c`, `0x0069`, `0x008d`, `0x0096`, `0x0105` | the current-value registers SysEx and control changes write, the SysEx selector, the Akai command byte | code |
+| A5 | `0x007A` | the voice counter, 0–5, of the voice timer interrupt | code |
+| A6 | `0x0100` page | the stack, cleared at reset | code |
+| A7 | `0x0106` | the unit's device ID for the Sample Dump Standard | code |
+| A8 | `0x010f` on | the parameter records, with BCD bounds at `0x0112` and `0x0113`; 23-byte (`0x17`) records from `0x11F`, set up at reset | code |
+| A9 | `0x8000`–`0xFFFF` | the program EPROM; reset enters at `0x8002`; about 40 % is used, the rest erased (`0xFF`) | code |
+| A10 | `0xB30E` | the 24-entry table from SysEx selector to parameter slot | code |
+| A11 | `0xFFD0`–`0xFFFF` | the interrupt vectors | code |
+| A12 | the data EPROM | where the CPU sees it (a banked window or a data port) was not found | code |
+
+## Interrupts
+
+| ID | Vector | Handler | What it does | Tag |
+|---|---|---|---|---|
+| V1 | `0xFFFC` (reset) | `0x8002` | the reset path ([boot-and-firmware.md](https://wiki.jamtronix.com/s01/boot-and-firmware/index.md#boot-sequence)) | code |
+| V2 | `0xFFF6` | `0xA748` | MIDI receive: running status, System Real-Time dropped, dispatch by status class through `0xA786` | code |
+| V3 | `0xFFEE` | `0xB18A` | the voice and envelope timer, counting six voices, writing I/O `0x0A` and `0x0C`; the manual gives eight voices, and how the two counts relate was not found | code |
+| V4 | two timer vectors | `0xB27F`, `0xB276` | timer interrupts, not decoded | code |
+| V5 | `0xFFFA` (NMI) and most spare vectors | `0xB30D` | a bare `RTI`: the default for unused interrupts | code |
+| V6 | `0xFFFE` (IRQ, BRK) | `0xFFFF` | erased: no handler | code |
+| V7 | six vectors, `0xFFD0`–`0xFFDA` | `0xFFFF` | erased: no handler, not the `RTI` default | code |
+| V8 | `0xFFDE` | `0x8002` | points into the reset and start-up code | code |
 
 ## Sources
 
-The S01 operator's manual and the 1992 reviews; no service manual was found. Details in [sources.md](https://wiki.jamtronix.com/s01/sources/index.md).
+The S01 operator's manual and the 1992 reviews; no service manual was found. The CPU, the chips' roles, the memory map
+and the interrupts are from the OS 1.0 code. Details in [sources.md](https://wiki.jamtronix.com/s01/sources/index.md).

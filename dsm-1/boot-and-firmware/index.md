@@ -4,24 +4,53 @@
 
 | ID | Item | Value | Tag |
 |---|---|---|---|
-| V1 | Where the program lives | internal; the unit starts and offers Get System before any disk is read, so the program is not loaded from disk | documented (start-up); inferred (in ROM) |
-| V2 | Versions | none found: no Korg document names one, and the owner's manual has no version page | — |
+| V1 | Where the program lives | three EPROMs, IC45, IC44 and IC9 ([H4](https://wiki.jamtronix.com/dsm-1/hardware/index.md#H4) to [H6](https://wiki.jamtronix.com/dsm-1/hardware/index.md#H6)); the unit starts and offers Get System before any disk is read, so the program is not loaded from disk | code (the images); documented (start-up) |
+| V2 | Version | Version 13: IC45 names itself in its TEST banner, `'87. 8.21 ver.13 : TEST` (`0xDBF3`). The images' file names carry the dates 13 May (IC45), 13 Jun (IC44) and 13 Aug 1987 (IC9). No Korg document names a version, and the owner's manual has no version page; resale listings also name upgrade EPROMs labelled version 13 | code (the banner); reported (the file-name dates; the resale listings, unchecked) |
+| V5 | Image layout | IC45, 64 KB: the two 32 KB halves differ; the low half is the resident code, the upper half the TEST overlay. IC44, 64 KB: 32 KB of content, written twice. IC9, 32 KB: content only at `0x4000`–`0x78FF`, the rest erased (`0xFF`), holding two display character tables and serial and interrupt code | code; inferred (IC9's role) |
 | V4 | Speed | Korg called the system faster than the DSS-1's: a DSM-1 system loads in under half the DSS-1 time, a full 1 M-word disk in under a minute | reported ([Music Technology, January 1988](https://www.muzines.co.uk/articles/this-years-model/2225)) |
 | V3 | Relative | the DSS-1 runs from ROM too; MAME lists DSS-1 program versions 31, 34 and 36 | reported ([MAME korgdss1.cpp](https://github.com/mamedev/mame/blob/master/src/mame/korg/korgdss1.cpp), [Wikipedia](https://en.wikipedia.org/wiki/Korg_DSS-1)) |
 
-No image was read, and none is linked: Korg never issued one for download.
+No image is published or linked: Korg never issued one for download. The build read is listed with its sizes and hashes in [sources.md](https://wiki.jamtronix.com/dsm-1/sources/index.md#firmware-builds-read).
 
 ## Boot sequence
 
 | ID | Step | Tag |
 |---|---|---|
+| B4 | reset: `DI; JP 0x1000` in the resident area of IC45 | code |
+| B5 | the MMU is set (IC45 `0x10F6`–`0x1105`): CBR = `0x00`, BBR = `0x00`, CBAR = `0x81`, ICR = `0x1F`; the latches at `0x8400`–`0x8403` and `0x8800`–`0x8803` are written | code |
+| B6 | work RAM `0xA000`–`0xFFB3` is cleared and the stack set at `0xFFE0`; the panel is read at `0x8800` | code |
+| B7 | the main program in IC44 is entered by bank `0x10`, at logical `0x1003` (a jump table); its main loop is at IC44 `0x142B` | code |
 | B1 | power on: the display shows the KORG DSM-1 banner | documented |
 | B2 | after a few seconds: System mode, function 1 (Get System), asking for a Performance disk and ENTER | documented |
 | B3 | ENTER loads the system (programs, combinations, multisounds, samples) into wave memory; nothing is kept over power-off | documented |
 
+The order of B4 to B7 is the code's; how they line up with the banner of B1 was not traced.
+
 | ID | Keys | Result | Tag |
 |---|---|---|---|
-| K1 | none known | no power-on key combination or test mode was found in public sources | — |
+| K1 | a panel key held at power-on, read through the latch at `0x8800`–`0x8803`; which key or keys was not pinned from the code | the factory TEST menu ([T1](#T1)): mode 7, TESTMODE, of the main program's mode table | code |
+
+## Test menu
+
+The items are listed by their names in the image. The factory TEST menu is the 8th record (index 7, TESTMODE) of the mode table in IC44 at `0x3A3`: 8 records of `0x4E` bytes, SINGLE = 0 to MULTI = 6, TESTMODE = 7. Its code and the banner are in IC45's upper half; a table of 18 handler pointers (`0x54xx`–`0x5Axx`) is at IC45 `0xDB28`, and the order the items come in, `01` to `12` then `FF`, at `0xDB4A` (code).
+
+| ID | Item | Notes | Tag |
+|---|---|---|---|
+| T1 | Panel Sw & LED | — | code |
+| T2 | Foot Switch | — | code |
+| T3 | Data Entry | — | code |
+| T4 | Input Level | — | code |
+| T5 | Output Jack | — | code |
+| T6 | MIDI | asks for MIDI OUT to be connected to IN, then loops a byte through the serial port | code |
+| T7 | HSI | asks for the HSI to be connected | code |
+| T8 | FDD 2HD (Single) | — | code |
+| T9 | WAVE RAM | — | code |
+| T10 | TRIGGER LEVEL | — | code |
+| T11 | VR1, VR2, VR3 adjust | — | code |
+| T12 | NOISE LEVEL | — | code |
+| T13 | Recover Memory | what it does was not traced | code |
+
+Which items write to wave memory or the disk was not determined. Wave memory is lost at power-off anyway ([B3](#B3)).
 
 ## Firmware update
 
@@ -29,12 +58,14 @@ No image was read, and none is linked: Korg never issued one for download.
 |---|---|---|
 | U1 | no owner update route found; a change of program would mean changing chips | inferred |
 | U2 | a third-party upgrade (new board, faster CPU, more memory, SCSI) was offered for a short time | reported ([polynominal.com](https://www.polynominal.com/Korg-DSM-1/index.html)) |
+| U4 | for the DSS-1, MAME documents a Korg / Sound Logic "Memory/SCSI Retrofit": a µPD70208 (V40) board with an NCR 53C80 SCSI controller and its own 64 KB ROM, the original 2764 replaced by RAM; whether it, or the upgrade credited to Tom Virostek, was offered for the DSM-1 is not known | reported ([MAME korgdss1.cpp](https://github.com/mamedev/mame/blob/master/src/mame/korg/korgdss1.cpp), [polynominal.com](https://www.polynominal.com/Korg-DSM-1/index.html)) |
 | U3 | Korg announced a SCSI hard-disk upgrade that would not add memory | reported ([Music Technology, January 1988](https://www.muzines.co.uk/articles/this-years-model/2225)) |
 
 ## Open questions
 
 | ID | Question |
 |---|---|
-| Q1 | The program versions shipped, which is the last (upgrade EPROMs labelled version 13 are mentioned in resale listings; no Korg or other checkable source found), and whether the unit shows its version anywhere (the manual's System mode has no such function) |
-| Q2 | Whether the DSM-1 has a test mode at power-on, as many Korg units of the time do |
+| Q2 | Which keys held at power-on open the TEST menu: the DSM-1 service manual, or a unit watched for the `ver.13 : TEST` banner, would settle it |
 | Q3 | Whether Korg's SCSI upgrade was ever delivered |
+| Q4 | Whether any build later than Version 13 shipped |
+| Q5 | Which TEST items write to wave memory or a disk, and what Recover Memory does |

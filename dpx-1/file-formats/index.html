@@ -32,9 +32,10 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#storage">Storage</a></li><li><a href="#formats">Formats</a></li><ul><li><a href="#what-it-reads">What it reads</a></li><li><a href="#the-dpx-backup-disk">The DPX backup disk</a></li><li><a href="#floppy-emulators">Floppy emulators</a></li></ul><li><a href="#pages">DPX-1 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/oberheim/">Oberheim</a> › <a href="/dpx-1/">DPX-1</a> › File formats · last changed 28 Dec 2026 (b36a193) · <a id="report" data-title="DPX-1 File formats" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/dpx-1/file-formats.md">GitHub</a> · <a href="/dpx-1/file-formats/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Oberheim DPX-1: File formats. jamtronix wiki, https://wiki.jamtronix.com/dpx-1/file-formats/ (last changed 28 Dec 2026, b36a193). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/dpx-1/" >Overview</a><a href="/dpx-1/midi-documented/" >Documented MIDI</a><a href="/dpx-1/midi-undocumented/" >Undocumented MIDI</a><a href="/dpx-1/hardware/" >Hardware</a><a href="/dpx-1/boot-and-firmware/" >Boot and firmware</a><a href="/dpx-1/file-formats/" class="on">File formats</a><a href="/dpx-1/menu-map/" >Menu map</a><a href="/dpx-1/sources/" >Sources</a><a href="/dpx-1/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="oberheim-dpx-1-file-and-filesystem-formats">Oberheim DPX-1: file and filesystem formats</h1>
-<p>What user data the device stores and how. The DPX-1 reads other makers' disks and converts them; none of the formats
-is decoded here. The source machines' own formats are described in their folders where they exist.</p>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#storage">Storage</a></li><li><a href="#formats">Formats</a></li><ul><li><a href="#what-it-reads">What it reads</a></li><li><a href="#the-dpx-backup-disk">The DPX backup disk</a></li><li><a href="#floppy-emulators">Floppy emulators</a></li></ul><li><a href="#how-the-22-code-reads-each-format">How the 2.2 code reads each format</a></li><ul><li><a href="#emulator-ii">Emulator II</a></li><li><a href="#midi-sample-dump-standard">MIDI sample dump standard</a></li><li><a href="#oberheim-dpx-1-backup">Oberheim DPX-1 backup</a></li><li><a href="#akai-s900">Akai S900</a></li><li><a href="#prophet-2000-2002-2002">Prophet 2000, 2002, 2002+</a></li><li><a href="#ensoniq-mirage">Ensoniq Mirage</a></li><li><a href="#load-errors">Load errors</a></li></ul><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">DPX-1 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/oberheim/">Oberheim</a> › <a href="/dpx-1/">DPX-1</a> › File formats · last changed 28 Dec 2026 (63f3642) · <a id="report" data-title="DPX-1 File formats" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/dpx-1/file-formats.md">GitHub</a> · <a href="/dpx-1/file-formats/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Oberheim DPX-1: File formats. jamtronix wiki, https://wiki.jamtronix.com/dpx-1/file-formats/ (last changed 28 Dec 2026, 63f3642). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/dpx-1/" >Overview</a><a href="/dpx-1/midi-documented/" >Documented MIDI</a><a href="/dpx-1/midi-undocumented/" >Undocumented MIDI</a><a href="/dpx-1/hardware/" >Hardware</a><a href="/dpx-1/boot-and-firmware/" >Boot and firmware</a><a href="/dpx-1/file-formats/" class="on">File formats</a><a href="/dpx-1/menu-map/" >Menu map</a><a href="/dpx-1/sources/" >Sources</a><a href="/dpx-1/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="oberheim-dpx-1-file-and-filesystem-formats">Oberheim DPX-1: file and filesystem formats</h1>
+<p>What user data the device stores and how. The DPX-1 reads other makers' disks and converts them. How the 2.2
+program tells the formats apart, and what it reads from each, is <a href="#how-the-22-code-reads-each-format">below</a>, read
+from the code with no unit; the source machines' own formats are described in their folders where they exist.</p>
 <h2 id="storage">Storage</h2>
 <div class="tw"><table>
 <thead>
@@ -168,8 +169,363 @@ is not published (<span class="t t-documented">documented</span>: <a href="https
 from an emulator fitted in the 3.5" bay, so Emulator II sounds are kept as DPX backups (<a href="https://zine.r-massive.com/oberheim-dpx-1-archive/">r-massive.com</a>) (<span class="t t-reported">reported</span>).</p>
 <p>The DPX-1's own disk format, presumably that of its backup disks (<span class="t t-inferred">inferred</span>), is 80 cylinders on two sides at
 250 kbit/s MFM, with six sectors a track of mixed sizes, five of 1,024 bytes and one of 512 (IDs 0 to 5), which a PC
-floppy controller does not write; <a href="https://hxc2001.com/floppy_drive_emulator/">HxC Floppy Emulator</a> takes it as a <code>.DPX</code> image (<span class="t t-reported">reported</span>: <a href="https://hxc2001.com/floppy/forum/viewtopic.php?p=2669">HxC forum</a>).</p><div data-pagefind-ignore><h2 id="pages">DPX-1 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/dpx-1/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/dpx-1/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/dpx-1/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/dpx-1/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/dpx-1/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><b>File formats</b></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/dpx-1/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/dpx-1/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/dpx-1/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>28 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 28 Dec 2026 from 555ed00 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+floppy controller does not write; <a href="https://hxc2001.com/floppy_drive_emulator/">HxC Floppy Emulator</a> takes it as a <code>.DPX</code> image (<span class="t t-reported">reported</span>: <a href="https://hxc2001.com/floppy/forum/viewtopic.php?p=2669">HxC forum</a>).</p>
+<h2 id="how-the-22-code-reads-each-format">How the 2.2 code reads each format</h2>
+<p>Read from the 2.2 program; nothing was loaded on a unit. Six format objects, numbered 0 to 5, sit in two method arrays
+(<code>0x4029a8</code> and <code>0x4029f0</code>), each record 18 bytes: a format ID byte, then a load method, a detect method and two more
+operations. The dispatcher <code>FUN_0040374a</code> asks each detect method in turn whether the first sector of the disk, or the
+SysEx buffer at <code>0x1370</code> for MIDI, is its format; the first to answer yes loads it (<span class="t t-code">code</span>). The Mirage detector always
+says yes, so it is in effect the fallback, tried last (<span class="t t-code">code</span>). The CD-ROM is read as if it were a floppy (<span class="t t-documented">documented</span>).</p>
+<p>The code identifies three of the six formats outright, the sample dump standard, Oberheim's backup and the E-mu
+frame. The other three are named here by what their detectors look for and by what the documents say the unit
+reads; the label is tagged inferred until each format's directory code is read end to end.</p>
+<p>Every loader fills one internal recording form, the one the voice code plays (<span class="t t-code">code</span>):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Offset</th>
+<th>Field</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="E1" href="#E1">E1</a></td>
+<td><code>+0x06</code></td>
+<td>sample start, an address in sample memory (<code>0x800000</code> up)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E2" href="#E2">E2</a></td>
+<td><code>+0x0a</code></td>
+<td>sample end; the length in words is (end − start) / 2 + 1</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E3" href="#E3">E3</a></td>
+<td><code>+0x0e</code></td>
+<td>direction: 0 forward, anything else reverse</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E4" href="#E4">E4</a></td>
+<td><code>+0x0f</code>, <code>+0x11</code>, <code>+0x1a</code></td>
+<td>loop-mode flags</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E5" href="#E5">E5</a></td>
+<td><code>+0x12</code>, <code>+0x16</code></td>
+<td>loop 1 start and end</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="E6" href="#E6">E6</a></td>
+<td><code>+0x1c</code>, <code>+0x20</code></td>
+<td>loop 2 start and end</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Presets and key zones go into a buffer in work RAM from about <code>0xa266</code>: a header, then preset records of <code>0x271</code> bytes
+from <code>0xa282</code> and zone records of <code>0x24</code> bytes from <code>0xa463</code>, indexed by preset number 0 to <code>0x2f</code> (<span class="t t-code">code</span>). A sample's
+playback rate is not among the fields traced.</p>
+<h3 id="emulator-ii">Emulator II</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>What the code does</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="G1" href="#G1">G1</a></td>
+<td>Format ID, label</td>
+<td><code>0x07</code>; E-mu (the frame carries E-mu's maker ID <code>0x18</code>); its loader is the one for Emulator II sounds</td>
+<td><span class="t t-code">code</span>; <span class="t t-reported">reported</span> (the label)</td>
+</tr>
+<tr>
+<td><a class="rid" id="G2" href="#G2">G2</a></td>
+<td>Detect</td>
+<td>the buffer starts <code>F0 18</code> and ends <code>F7</code>; tested on the SysEx buffer at <code>0x1370</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G3" href="#G3">G3</a></td>
+<td>Directory, headers</td>
+<td>parsed by the format's own load method, inside the E-mu frame; the fields are not traced</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G4" href="#G4">G4</a></td>
+<td>Samples</td>
+<td>8-bit companded on the source; expanded into the 12-bit word store; the expansion routine is not traced</td>
+<td><span class="t t-inferred">inferred</span> (the source's depth, from the format's label; the routine)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The same detector is what makes the unit take an <code>F0 18</code> SysEx without complaint
+(<a href="/dpx-1/midi-undocumented/#U1">Undocumented MIDI</a>).</p>
+<h3 id="midi-sample-dump-standard">MIDI sample dump standard</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>What the code does</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="G5" href="#G5">G5</a></td>
+<td>Format ID, label</td>
+<td><code>0x06</code>; the MIDI sample dump standard, shown as <code>UF</code></td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span> (the display)</td>
+</tr>
+<tr>
+<td><a class="rid" id="G6" href="#G6">G6</a></td>
+<td>Detect</td>
+<td>the buffer starts <code>F0 7E</code>; the byte at <code>+3</code>, <code>0x01</code> or <code>0x03</code>, picks the dump-header or data-packet handling (tables at <code>0x403104</code> and <code>0x40310a</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G7" href="#G7">G7</a></td>
+<td>Headers</td>
+<td>the standard's own dump header: sample format, period, length and loop points</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span> (the standard)</td>
+</tr>
+<tr>
+<td><a class="rid" id="G8" href="#G8">G8</a></td>
+<td>Samples</td>
+<td>the standard allows any resolution; the unit keeps 12 bits in each 16-bit word</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="oberheim-dpx-1-backup">Oberheim DPX-1 backup</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>What the code does</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="G9" href="#G9">G9</a></td>
+<td>Format ID, label</td>
+<td><code>0x0a</code>; Oberheim's own backup disk</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G10" href="#G10">G10</a></td>
+<td>Detect</td>
+<td>the first sector holds the 27-byte text <code>(c)1987 Oberheim/ECC DPX-1</code> (the copy in ROM is at <code>0x4152a6</code>); a second routine also scans the raw track for <code>A1 A1 FE</code> address marks</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G11" href="#G11">G11</a></td>
+<td>Headers</td>
+<td>the original format's code in the byte at sector <code>+0x1c</code> (the one shown with the decimal point lit); sample pointers in the bytes at <code>+0x52</code> and <code>+0x5a</code>; a disk-type byte of <code>0x09</code> takes a path of its own</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G12" href="#G12">G12</a></td>
+<td>Samples</td>
+<td>already in the unit's own 12-bit form, so loaded almost as they are</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="akai-s900">Akai S900</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>What the code does</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="G13" href="#G13">G13</a></td>
+<td>Format ID, label</td>
+<td><code>0x03</code>; Akai S900 by the detector's test and the directory's shape</td>
+<td><span class="t t-code">code</span> (the ID); <span class="t t-inferred">inferred</span> (the label, strongly)</td>
+</tr>
+<tr>
+<td><a class="rid" id="G14" href="#G14">G14</a></td>
+<td>Detect</td>
+<td>11 spaces (<code>0x20</code>) at offset <code>0x17b</code>, a space-padded directory name; needs at least <code>0xE00</code> bytes read</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G15" href="#G15">G15</a></td>
+<td>Directory</td>
+<td>read in blocks of <code>0xE00</code> (3,584) bytes, addressed from a base of <code>0x9600</code>; an allocation map at buffer <code>+0x2CF</code>, each byte times <code>0x100</code> giving a 256-byte block address; the directory at <code>+0x332</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G16" href="#G16">G16</a></td>
+<td>Sample start, length</td>
+<td>the data pointer little-endian at <code>+0x4C0</code>–<code>+0x4C1</code>, the length or end as 24 bits at <code>+0x4C2</code>–<code>+0x4C4</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G17" href="#G17">G17</a></td>
+<td>Samples</td>
+<td>12-bit on the source; repacked into the 12-bit word store; the repacking routine is not traced</td>
+<td><span class="t t-inferred">inferred</span> (the source's depth, from the format's label; the routine)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="prophet-2000-2002-2002">Prophet 2000, 2002, 2002+</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>What the code does</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="G18" href="#G18">G18</a></td>
+<td>Format ID, label</td>
+<td><code>0x01</code>; the Prophet 2000 series, the format left once the others are placed</td>
+<td><span class="t t-code">code</span> (the ID); <span class="t t-inferred">inferred</span> (the label)</td>
+</tr>
+<tr>
+<td><a class="rid" id="G19" href="#G19">G19</a></td>
+<td>Detect</td>
+<td>the byte at sector offset 6 is <code>0x00</code> and the byte at <code>0x0e</code> is <code>0x7e</code> (<code>~</code>); needs at least <code>0x400</code> bytes</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G20" href="#G20">G20</a></td>
+<td>Headers</td>
+<td>fields around offsets 6 and <code>0x0e</code>; the full directory parse is not traced</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G21" href="#G21">G21</a></td>
+<td>Samples</td>
+<td>12-bit on the source; repacked almost directly</td>
+<td><span class="t t-inferred">inferred</span> (the source's depth, from the format's label; the repacking)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="ensoniq-mirage">Ensoniq Mirage</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>What the code does</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="G22" href="#G22">G22</a></td>
+<td>Format ID, label</td>
+<td><code>0x05</code>; the Mirage, whose disks carry no signature to test</td>
+<td><span class="t t-code">code</span> (the ID); <span class="t t-inferred">inferred</span> (the label)</td>
+</tr>
+<tr>
+<td><a class="rid" id="G23" href="#G23">G23</a></td>
+<td>Detect</td>
+<td>none: the method always matches, so it is the fallback, tried last</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G24" href="#G24">G24</a></td>
+<td>Directory</td>
+<td>voice and allocation methods at <code>0x40b562</code> and <code>0x40b292</code> walk a list; the directory parse is not traced</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G25" href="#G25">G25</a></td>
+<td>Samples</td>
+<td>8-bit linear on the source; shifted up to 12 bits</td>
+<td><span class="t t-inferred">inferred</span> (the source's depth, from the format's label; the shift)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="load-errors">Load errors</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Display</th>
+<th>Meaning</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="G26" href="#G26">G26</a></td>
+<td><code>bS</code></td>
+<td>bad sample: an error in the sample data</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G27" href="#G27">G27</a></td>
+<td><code>dE</code></td>
+<td>disk error, in the control data</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G28" href="#G28">G28</a></td>
+<td><code>SE</code></td>
+<td>MIDI sample error</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="G29" href="#G29">G29</a></td>
+<td><code>IE</code></td>
+<td>internal error, in the conversion</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="open-questions">Open questions</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
+<td>Each format's conversion loop, from disk to <code>0x800000</code>: the expansion of the 8-bit Emulator II and Mirage data and the repacking of the 12-bit Prophet and Akai data</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
+<td>The Akai S900, Prophet and Mirage labels, by reading each format's directory code end to end</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
+<td>How an Emulator II performance disk reaches the detector that tests for an E-mu SysEx frame</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q4" href="#Q4">Q4</a></td>
+<td>Where each format's sample rate lands in the recording form</td>
+</tr>
+</tbody>
+</table></div><div data-pagefind-ignore><h2 id="pages">DPX-1 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/dpx-1/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/dpx-1/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/dpx-1/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/dpx-1/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/dpx-1/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><b>File formats</b></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/dpx-1/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/dpx-1/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/dpx-1/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>28 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 28 Dec 2026 from f8b21be · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

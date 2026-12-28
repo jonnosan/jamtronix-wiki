@@ -32,7 +32,7 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#io">I/O</a></li><li><a href="#block-diagrams">Block diagrams</a></li><ul><li><a href="#physical-chips-and-sockets">Physical: chips and sockets</a></li><li><a href="#logical-inside-the-68000-stock-firmware">Logical: inside the 68000, stock firmware</a></li><li><a href="#logical-modified-firmware">Logical: modified firmware</a></li><li><a href="#block-by-block">Block by block</a></li></ul><li><a href="#specifications">Specifications</a></li><li><a href="#chips">Chips</a></li><li><a href="#memory-map">Memory map</a></li><li><a href="#sources">Sources</a></li><li><a href="#pages">DPX-1 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/oberheim/">Oberheim</a> › <a href="/dpx-1/">DPX-1</a> › Hardware · last changed 28 Dec 2026 (9de2c83) · <a id="report" data-title="DPX-1 Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/dpx-1/hardware.md">GitHub</a> · <a href="/dpx-1/hardware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Oberheim DPX-1: Hardware. jamtronix wiki, https://wiki.jamtronix.com/dpx-1/hardware/ (last changed 28 Dec 2026, 9de2c83). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/dpx-1/" >Overview</a><a href="/dpx-1/midi-documented/" >Documented MIDI</a><a href="/dpx-1/midi-undocumented/" >Undocumented MIDI</a><a href="/dpx-1/hardware/" class="on">Hardware</a><a href="/dpx-1/boot-and-firmware/" >Boot and firmware</a><a href="/dpx-1/file-formats/" >File formats</a><a href="/dpx-1/menu-map/" >Menu map</a><a href="/dpx-1/sources/" >Sources</a><a href="/dpx-1/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="oberheim-dpx-1-hardware">Oberheim DPX-1: hardware</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#io">I/O</a></li><li><a href="#block-diagrams">Block diagrams</a></li><ul><li><a href="#physical-chips-and-sockets">Physical: chips and sockets</a></li><li><a href="#logical-inside-the-68000-stock-firmware">Logical: inside the 68000, stock firmware</a></li><li><a href="#logical-modified-firmware">Logical: modified firmware</a></li><li><a href="#block-by-block">Block by block</a></li></ul><li><a href="#specifications">Specifications</a></li><li><a href="#chips">Chips</a></li><li><a href="#memory-map">Memory map</a></li><li><a href="#memory-map-as-the-22-code-uses-it">Memory map as the 2.2 code uses it</a></li><li><a href="#interrupts">Interrupts</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#sources">Sources</a></li><li><a href="#pages">DPX-1 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/oberheim/">Oberheim</a> › <a href="/dpx-1/">DPX-1</a> › Hardware · last changed 28 Dec 2026 (63f3642) · <a id="report" data-title="DPX-1 Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/dpx-1/hardware.md">GitHub</a> · <a href="/dpx-1/hardware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Oberheim DPX-1: Hardware. jamtronix wiki, https://wiki.jamtronix.com/dpx-1/hardware/ (last changed 28 Dec 2026, 63f3642). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/dpx-1/" >Overview</a><a href="/dpx-1/midi-documented/" >Documented MIDI</a><a href="/dpx-1/midi-undocumented/" >Undocumented MIDI</a><a href="/dpx-1/hardware/" class="on">Hardware</a><a href="/dpx-1/boot-and-firmware/" >Boot and firmware</a><a href="/dpx-1/file-formats/" >File formats</a><a href="/dpx-1/menu-map/" >Menu map</a><a href="/dpx-1/sources/" >Sources</a><a href="/dpx-1/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="oberheim-dpx-1-hardware">Oberheim DPX-1: hardware</h1>
 <h2 id="io">I/O</h2>
 <div class="tw"><table>
 <thead>
@@ -112,14 +112,18 @@ How the HDX-20 hard disk connects is not stated in either.</p>
 </pre>
 <p>Solid arrows carry sound, dotted arrows control.</p>
 <h3 id="physical-chips-and-sockets">Physical: chips and sockets</h3>
-<p>Digital up to the voice converters, analogue after. Only the processor, the EPROM sockets, an SSM2013 and the per-voice
-output points are named in the documents seen; the rest is from the manuals' descriptions.</p>
+<p>Digital up to the voice converters, analogue after. The digital board's chips are from the service manual's schematic
+(drawing 2114, sheets 1 to 4); the analogue side is from the manuals' descriptions and the service manual.</p>
 <pre class="mermaid">flowchart LR
-  d([3.5&quot; and 5.25&quot; drives]):::ext -.-&gt; cpu[&quot;68000 processor&quot;]:::dig
-  m([MIDI, CD-ROM]):::ext -.-&gt; cpu
-  rom[&quot;2 EPROMs, H and L&quot;]:::dig -.-&gt; cpu
-  cpu -.-&gt; ram[&quot;sample RAM, 1 MB&quot;]:::dig
-  ram --&gt; v[&quot;8 voices, 12-bit&quot;]:::dig --&gt; dac[&quot;D/A per voice&quot;]:::conv --&gt; f[&quot;filter, VCA&quot;]:::ana
+  d([3.5&quot; and 5.25&quot; drives]):::ext -.-&gt; fdc[&quot;1770 floppy controller&quot;]:::dig -.-&gt; cpu[&quot;68000, 10 MHz&quot;]:::dig
+  m([MIDI]):::ext -.-&gt; mfp[&quot;68901 MFP&quot;]:::dig -.-&gt; cpu
+  cd([CD-ROM]):::ext -.-&gt; uart[&quot;2 x 2661 UART&quot;]:::dig -.-&gt; cpu
+  rom[&quot;2 EPROMs, H and L: 27256 or 27512&quot;]:::dig -.-&gt; cpu
+  cpu -.-&gt; dram[&quot;work RAM, 8 x 4464&quot;]:::dig
+  cpu -.-&gt; tmr[&quot;6 x 8254 timers&quot;]:::dig
+  cpu -.-&gt; ram[&quot;sample RAM, 1 MB: 16-bit words, 12 bits used&quot;]:::dig
+  ram --&gt; v[&quot;8 voices, 12-bit&quot;]:::dig --&gt; dac[&quot;one 12-bit D/A, shared in turn by the voices&quot;]:::conv --&gt; sh[&quot;sample-and-hold per voice&quot;]:::ana --&gt; f[&quot;filter, VCA&quot;]:::ana
+  tmr -.-&gt; v
   f --&gt; mix[&quot;mix&quot;]:::ana --&gt; o([mono out]):::ext
   f --&gt; ivo([8 voice outputs, option]):::ext
   classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
@@ -127,14 +131,18 @@ output points are named in the documents seen; the rest is from the manuals' des
   classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
   classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
 </pre>
-<p>The converter and filter boxes are inferred: the documents give a filter per sound and eight voice signals on the
-analogue board, but name no converter or filter chip.</p>
+<p>The analogue board has a single 12-bit converter (U505), shared in turn by the eight voices through sample-and-hold
+stages, each voice with its own analogue filter set by latched control voltages (<span class="t t-reported">reported</span>: service manual,
+analogue-board sheets). The control voltages come from two latches on the digital board (<a href="#A14">A14</a>, documented). That
+samples are 16-bit words with 12 bits used is read from the code (<a href="#C4">C4</a>). The 8254 timers' outputs are labelled
+PCLK1 to PCLK8, the voices' pitch clocks (<span class="t t-documented">documented</span>: schematic 2114, sheet 4).</p>
 <h3 id="logical-inside-the-68000-stock-firmware">Logical: inside the 68000, stock firmware</h3>
 <pre class="mermaid">flowchart LR
-  subgraph CPU[&quot;68000 program&quot;]
+  subgraph CPU[&quot;68000 program, 2.2&quot;]
     direction LR
-    ld[&quot;disk loader: E-II, P2000, Mirage, S900, DPX&quot;]:::dig --&gt; cv[&quot;convert to 12-bit linear&quot;]:::dig --&gt; map[&quot;presets, key maps, voice assignment&quot;]:::dig
-    mi[&quot;MIDI in, sample dump&quot;]:::dig -.-&gt; map
+    dsk[&quot;first sector of a disk&quot;]:::dig --&gt; det[&quot;six format detectors, tried in turn&quot;]:::dig
+    mi[&quot;MIDI in: sample dump or E-mu SysEx&quot;]:::dig --&gt; det
+    det --&gt; ld[&quot;the matching format's loader&quot;]:::dig --&gt; rec[&quot;one internal recording form&quot;]:::dig --&gt; map[&quot;presets, key maps, voice assignment&quot;]:::dig
   end
   map -.-&gt; v[&quot;voice playback, filter, envelopes&quot;]:::dig
   class CPU box
@@ -164,6 +172,20 @@ analogue board, but name no converter or filter chip.</p>
 <td>reads another sampler's disk, works out its format in about a second, converts all samples to 12-bit linear and rebuilds the presets, key maps and per-sample filter settings</td>
 <td>digital (68000)</td>
 <td><span class="t t-documented">documented</span>; <span class="t t-reported">reported</span> (<a href="https://www.muzines.co.uk/articles/oberheim-dpx1-sample-player/2478">Sound On Sound</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K8" href="#K8">K8</a></td>
+<td>Format detection</td>
+<td>six format objects, each with a detect and a load method; the detectors test the first sector (or the SysEx buffer) in turn and the first to match loads (<a href="/dpx-1/file-formats/#how-the-22-code-reads-each-format">File formats</a>)</td>
+<td>digital (68000)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K9" href="#K9">K9</a></td>
+<td>Voice addressing</td>
+<td>a state machine of adders, registers and a small static RAM steps each voice's sample address through the sample memory at its own pitch</td>
+<td>digital (logic)</td>
+<td><span class="t t-reported">reported</span> (service manual)</td>
 </tr>
 <tr>
 <td><a class="rid" id="K2" href="#K2">K2</a></td>
@@ -223,14 +245,14 @@ analogue board, but name no converter or filter chip.</p>
 <tr>
 <td><a class="rid" id="P1" href="#P1">P1</a></td>
 <td>CPU</td>
-<td>Motorola 68000</td>
-<td><span class="t t-documented">documented</span> (service manual, ECO 1117 drawing)</td>
+<td>Motorola 68000 (U311), clocked at 10 MHz: a 20 MHz oscillator (U511) halved by a 74LS393</td>
+<td><span class="t t-documented">documented</span> (service manual, ECO 1117 drawing; schematic 2114); <span class="t t-inferred">inferred</span> (the frequency, from the divider)</td>
 </tr>
 <tr>
 <td><a class="rid" id="P2" href="#P2">P2</a></td>
 <td>Program memory</td>
-<td>two 28-pin EPROMs, H in socket U413 and L in U310 (high and low bytes, inferred)</td>
-<td><span class="t t-documented">documented</span></td>
+<td>two 28-pin EPROMs, L in socket U310 on data lines D0–D7 and H in U413 on D8–D15; a jumper wires pin 1 for 27256 (32 KB each, 64 KB in all) or 27512 (64 KB each, 128 KB in all)</td>
+<td><span class="t t-documented">documented</span> (schematic 2114, sheet 2)</td>
 </tr>
 <tr>
 <td><a class="rid" id="P3" href="#P3">P3</a></td>
@@ -268,6 +290,18 @@ analogue board, but name no converter or filter chip.</p>
 <td>an Oberheim rack SCSI hard disk, 20 MB in 19 banks, supported from 2.1</td>
 <td><span class="t t-documented">documented</span></td>
 </tr>
+<tr>
+<td><a class="rid" id="P9" href="#P9">P9</a></td>
+<td>Work RAM</td>
+<td>eight 4464 DRAMs (64K × 4) in two banks of four, chosen by A17: 256 KB, refreshed from a 78 kHz clock</td>
+<td><span class="t t-documented">documented</span> (schematic 2114, sheet 2); <span class="t t-inferred">inferred</span> (the size)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P10" href="#P10">P10</a></td>
+<td>Clocks</td>
+<td>a 20 MHz oscillator for the CPU (also sent to the analogue board) and a 16 MHz one divided down to 8 MHz … 62 kHz</td>
+<td><span class="t t-documented">documented</span> (schematic 2114)</td>
+</tr>
 </tbody>
 </table></div>
 <h2 id="chips">Chips</h2>
@@ -286,15 +320,15 @@ analogue board, but name no converter or filter chip.</p>
 <td><a class="rid" id="H1" href="#H1">H1</a></td>
 <td>Motorola 68000</td>
 <td>CPU</td>
-<td>—</td>
-<td><span class="t t-documented">documented</span> (service manual)</td>
+<td>U311</td>
+<td><span class="t t-documented">documented</span> (service manual, schematic 2114)</td>
 </tr>
 <tr>
 <td><a class="rid" id="H2" href="#H2">H2</a></td>
-<td>2 × 28-pin EPROM</td>
-<td>program, labelled "DPX-1 x.x H" and "x.x L"</td>
-<td>U413, U310</td>
-<td><span class="t t-documented">documented</span> (service manual)</td>
+<td>2 × 28-pin EPROM, 27256 or 27512</td>
+<td>program, labelled "DPX-1 x.x H" (U413, D8–D15) and "x.x L" (U310, D0–D7)</td>
+<td><code>0x400000</code></td>
+<td><span class="t t-documented">documented</span> (service manual, schematic 2114)</td>
 </tr>
 <tr>
 <td><a class="rid" id="H3" href="#H3">H3</a></td>
@@ -303,13 +337,351 @@ analogue board, but name no converter or filter chip.</p>
 <td>U102</td>
 <td><span class="t t-documented">documented</span> (service manual)</td>
 </tr>
+<tr>
+<td><a class="rid" id="H4" href="#H4">H4</a></td>
+<td>8 × 4464</td>
+<td>work RAM, U111–U114 and U214–U217</td>
+<td><code>0x000000</code></td>
+<td><span class="t t-documented">documented</span> (schematic 2114, sheet 2)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H5" href="#H5">H5</a></td>
+<td>68901 (U105)</td>
+<td>multi-function peripheral (timers, interrupts, serial), with its own DTACK and interrupt acknowledge; <strong>it carries MIDI</strong>: MIDI IN reaches its serial input through an optocoupler (U104), its serial output drives MIDI OUT, and both directions are clocked at 500 kHz (31.25 kbaud at its ×16 rate)</td>
+<td><code>0xE00000</code></td>
+<td><span class="t t-documented">documented</span> (schematic 2114, sheets 1 and 3); <span class="t t-inferred">inferred</span> (Motorola MC68901 by the number; the ×16 rate)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H6" href="#H6">H6</a></td>
+<td>6 × 8254-2 (U501–U506)</td>
+<td>programmable counter/timers, A to F; U504–U506 are in a group marked optional; outputs labelled PCLK1 to PCLK8, the voices' pitch clocks</td>
+<td><code>0xE00200</code>–<code>0xE00C00</code></td>
+<td><span class="t t-documented">documented</span> (schematic 2114, sheets 1 and 4); <span class="t t-inferred">inferred</span> (Intel 8254 by the number)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H7" href="#H7">H7</a></td>
+<td>2 × 2661: A (U206), B (U205)</td>
+<td>serial ports; B runs from a 5 MHz baud clock to a connector, presumably the CD-ROM port; A's job is not known</td>
+<td><code>0xE01000</code>, <code>0xE01200</code></td>
+<td><span class="t t-documented">documented</span> (schematic 2114, sheets 1 and 3); <span class="t t-inferred">inferred</span> (Signetics SCN2661 by the number; B's port)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H8" href="#H8">H8</a></td>
+<td>2653 (U101)</td>
+<td>named by number only on the sheet; a polynomial generator and checker, for disk or serial CRCs</td>
+<td><code>0xE01080</code></td>
+<td><span class="t t-documented">documented</span> (schematic 2114, sheets 1 and 3); <span class="t t-reported">reported</span> (its job: service manual)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H9" href="#H9">H9</a></td>
+<td>1770 (U302)</td>
+<td>floppy disk controller for both drives, clocked at 8 MHz; its interrupt goes to the 68901, its data-request line is not connected</td>
+<td><code>0xE01400</code></td>
+<td><span class="t t-documented">documented</span> (schematic 2114, sheets 1 and 4: the select line is labelled 1770); <span class="t t-inferred">inferred</span> (Western Digital WD1770; a WD1772 has the same pins, <a href="#Q1">Q1</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H10" href="#H10">H10</a></td>
+<td>74LS138 × 3 (U308, U507, U407), 74LS139 (U406)</td>
+<td>address decoders</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span> (schematic 2114)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H11" href="#H11">H11</a></td>
+<td>12-bit D/A converter (U505)</td>
+<td>the one converter, time-shared by the eight voices through sample-and-holds</td>
+<td>analogue board</td>
+<td><span class="t t-reported">reported</span> (service manual)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H12" href="#H12">H12</a></td>
+<td>4256 DRAMs (256K × 1)</td>
+<td>sample memory, 16 bits wide in two banks, about 1 MB</td>
+<td><code>0x800000</code></td>
+<td><span class="t t-reported">reported</span> (service manual); <span class="t t-code">code</span> (the address)</td>
+</tr>
 </tbody>
 </table></div>
 <h2 id="memory-map">Memory map</h2>
-<p>Not known.</p>
+<p>Decoded by hand from the digital board's schematic (drawing 2114, sheet 1): U308 splits the 16 MB space by A21–A23;
+inside the I/O block U507 and U407 decode A9–A12 and U406 A7–A8. Lines not decoded leave each device mirrored
+through its block. 8-bit devices sit on the low data byte (BD0–BD7, through buffer U309), so their registers are at odd
+addresses [<span class="t t-inferred">inferred</span>]. Nothing here was checked against a running unit or an image.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Range</th>
+<th>Contents</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="A1" href="#A1">A1</a></td>
+<td><code>0x000000</code>–<code>0x1FFFFF</code></td>
+<td>work RAM, 256 KB, mirrored; while the start-up latch is set the EPROMs answer at every address (RAM is disabled), so the 68000 finds its reset vectors</td>
+<td><span class="t t-documented">documented</span> (schematic: U308 output 0, START gating); <span class="t t-inferred">inferred</span> (the start-up overlay)</td>
+</tr>
+<tr>
+<td><a class="rid" id="A2" href="#A2">A2</a></td>
+<td><code>0x200000</code>–<code>0x3FFFFF</code></td>
+<td>not used</td>
+<td><span class="t t-documented">documented</span> (schematic)</td>
+</tr>
+<tr>
+<td><a class="rid" id="A3" href="#A3">A3</a></td>
+<td><code>0x400000</code>–<code>0x5FFFFF</code></td>
+<td>program EPROMs, mirrored; the first access here clears the start-up latch</td>
+<td><span class="t t-documented">documented</span> (schematic: ROMX); <span class="t t-inferred">inferred</span> (the latch's job)</td>
+</tr>
+<tr>
+<td><a class="rid" id="A4" href="#A4">A4</a></td>
+<td><code>0x600000</code>–<code>0x7FFFFF</code></td>
+<td>not used</td>
+<td><span class="t t-documented">documented</span> (schematic)</td>
+</tr>
+<tr>
+<td><a class="rid" id="A5" href="#A5">A5</a></td>
+<td><code>0x800000</code>–<code>0x9FFFFF</code></td>
+<td>SAMPLE select: the 1 MB sample memory; its layout is on a sheet not read here</td>
+<td><span class="t t-documented">documented</span> (schematic); <span class="t t-inferred">inferred</span> (that it is the sample memory)</td>
+</tr>
+<tr>
+<td><a class="rid" id="A6" href="#A6">A6</a></td>
+<td><code>0xA00000</code>–<code>0xBFFFFF</code></td>
+<td>not used</td>
+<td><span class="t t-documented">documented</span> (schematic)</td>
+</tr>
+<tr>
+<td><a class="rid" id="A7" href="#A7">A7</a></td>
+<td><code>0xC00000</code>–<code>0xDFFFFF</code></td>
+<td>AG select: a block on another sheet, not read here</td>
+<td><span class="t t-documented">documented</span> (schematic)</td>
+</tr>
+<tr>
+<td><a class="rid" id="A8" href="#A8">A8</a></td>
+<td><code>0xE00000</code></td>
+<td>68901</td>
+<td><span class="t t-documented">documented</span> (schematic: U507 output 0)</td>
+</tr>
+<tr>
+<td><a class="rid" id="A9" href="#A9">A9</a></td>
+<td><code>0xE00200</code>, <code>0xE00400</code>, <code>0xE00600</code>, <code>0xE00800</code>, <code>0xE00A00</code>, <code>0xE00C00</code></td>
+<td>8254 timers A to F</td>
+<td><span class="t t-documented">documented</span> (schematic: U507)</td>
+</tr>
+<tr>
+<td><a class="rid" id="A10" href="#A10">A10</a></td>
+<td><code>0xE01000</code> / <code>0xE01080</code></td>
+<td>2661 A / 2653</td>
+<td><span class="t t-documented">documented</span> (schematic: U407 output 0, U406)</td>
+</tr>
+<tr>
+<td><a class="rid" id="A11" href="#A11">A11</a></td>
+<td><code>0xE01200</code></td>
+<td>2661 B</td>
+<td><span class="t t-documented">documented</span> (schematic: U407)</td>
+</tr>
+<tr>
+<td><a class="rid" id="A12" href="#A12">A12</a></td>
+<td><code>0xE01400</code></td>
+<td>1770 floppy controller</td>
+<td><span class="t t-documented">documented</span> (schematic: U407)</td>
+</tr>
+<tr>
+<td><a class="rid" id="A13" href="#A13">A13</a></td>
+<td><code>0xE01600</code></td>
+<td>disk latch (DSKLAT, U303): drive motor, the two drive selects, side select, and the audio MUTE line</td>
+<td><span class="t t-documented">documented</span> (schematic: U407; sheet 4)</td>
+</tr>
+<tr>
+<td><a class="rid" id="A14" href="#A14">A14</a></td>
+<td><code>0xE01800</code>, <code>0xE01A00</code></td>
+<td>control-voltage latches 1 and 2 (CVLAT1, CVLAT2; U203, U204): twelve control-voltage lines, CVL0 to CVL11</td>
+<td><span class="t t-documented">documented</span> (schematic: U407; sheet 4)</td>
+</tr>
+<tr>
+<td><a class="rid" id="A15" href="#A15">A15</a></td>
+<td><code>0xE01C00</code>, <code>0xE01C80</code>, <code>0xE01D00</code>, <code>0xE01D80</code></td>
+<td>switch read (SWS, U402: seven panel lines and a ready line) and three 8-bit latches to the panel connector (LLAT, MLAT, NLAT; U403–U405)</td>
+<td><span class="t t-documented">documented</span> (schematic: U407 output 6, U406; sheet 4); <span class="t t-inferred">inferred</span> (that the latches drive the display and LEDs)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The I/O block answers only with A13 and A14 low, so <code>0xE00000</code>–<code>0xE01FFF</code> repeats every 32 KB up to <code>0xFFFFFF</code>
+[<span class="t t-documented">documented</span>]. RAM is acknowledged by the refresh logic, the EPROMs and I/O after one wait state, and the 68901 by
+itself [<span class="t t-documented">documented</span>: schematic].</p>
+<h2 id="memory-map-as-the-22-code-uses-it">Memory map as the 2.2 code uses it</h2>
+<p>Read from the 2.2 program (Ghidra, base <code>0x400000</code>); nothing run. The code reaches its I/O at the top of the address
+space, <code>0xFF8000</code>–<code>0xFFFFFF</code>, writing some addresses in both a <code>0x00FF…</code> and a <code>0xFFFF…</code> form (the 68000 ignores the
+top byte). By the decode above that is the last copy of the I/O block, so an address there is the same device as the
+same offset from <code>0xE00000</code> (<span class="t t-inferred">inferred</span>); the last column gives that row.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Range</th>
+<th>Contents, as the code uses it</th>
+<th>Schematic row at the same offset</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="C1" href="#C1">C1</a></td>
+<td><code>0x000000</code>–<code>0x03FFFF</code></td>
+<td>work RAM: the 68000's vector table, built here at boot; the reset stack at <code>0x1e8c</code>; the MIDI receive ring <code>0x0e6a</code>–<code>0x1269</code>; the SysEx and parse buffer at <code>0x1370</code>; the directory and preset buffer from about <code>0xa266</code> to <code>0x13e66</code></td>
+<td><a href="#A1">A1</a></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C2" href="#C2">C2</a></td>
+<td><code>0x200001</code>, <code>0x20000F</code></td>
+<td><code>0x20000F</code> is read as the drive and jumper setting (the drive number is <code>0xFF</code> minus the byte); <code>0x200001</code> is strobed while the disk code waits (a watchdog, inferred)</td>
+<td><a href="#A2">A2</a> (shown there as not used)</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (the watchdog)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C3" href="#C3">C3</a></td>
+<td>from <code>0x400000</code>, 128 KB</td>
+<td>the program, 128 KB; copyright text <code>(C)1988,ECC DEVELOPMENT</code> at <code>0x4000cc</code></td>
+<td><a href="#A3">A3</a></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C4" href="#C4">C4</a></td>
+<td><code>0x800000</code>–<code>0x8FFFFF</code></td>
+<td>sample memory, about 1 MB: 16-bit words, the 12 significant bits in bits 15–4 (the reset memory test masks with <code>0xfff0</code>); 512 K samples</td>
+<td><a href="#A5">A5</a></td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span> (512 K)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C5" href="#C5">C5</a></td>
+<td><code>0xFF8001</code>–<code>0xFF801F</code></td>
+<td>registers at odd addresses, written at start-up and around MIDI; service test 03 clears the interrupt registers here and sets the vector register (<code>0xFF8017</code>)</td>
+<td><a href="#A8">A8</a> (the 68901)</td>
+<td><span class="t t-code">code</span> (the use); <span class="t t-inferred">inferred</span> (the 68901's registers, by offset)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C6" href="#C6">C6</a></td>
+<td><code>0xFF802B</code>, <code>0xFF802F</code></td>
+<td>MIDI: <code>0xFF802F</code> is the received and sent byte, <code>0xFF802B</code> its status (bit 7 set when a byte is waiting); these are the 68901's receiver status and data registers (21 and 23) at odd addresses</td>
+<td><a href="#A8">A8</a> (the 68901)</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span> (MIDI is wired to the 68901, <a href="#H5">H5</a>); <span class="t t-inferred">inferred</span> (the register match)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C7" href="#C7">C7</a></td>
+<td><code>0xFF8201</code> and the registers above it</td>
+<td>worked by the disk driver: drive select written as one bit per drive at <code>0xFF8201</code>, a control latch at <code>0xFF8205</code>, data and status at <code>0xFF8209</code> and the odd registers above it</td>
+<td><a href="#A9">A9</a> (timer A)</td>
+<td><span class="t t-code">code</span> (the use); <span class="t t-inferred">inferred</span> (which chip, open: <a href="#Q2">Q2</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C8" href="#C8">C8</a></td>
+<td><code>0xFF9001</code> and the three registers above it</td>
+<td>a serial or disk-data port</td>
+<td><a href="#A10">A10</a> (2661 A, 2653)</td>
+<td><span class="t t-code">code</span> (the use); <span class="t t-inferred">inferred</span> (which chip)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C9" href="#C9">C9</a></td>
+<td><code>0xFF9401</code></td>
+<td>used in each floppy byte transfer: bit 1 ready, bit 0 error</td>
+<td><a href="#A12">A12</a> (the floppy controller)</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (the 1770's status register: data request and busy)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C10" href="#C10">C10</a></td>
+<td><code>0xFF9601</code></td>
+<td>a strobe or mute, written by the voice code</td>
+<td><a href="#A13">A13</a> (the disk latch, which holds the mute line)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C11" href="#C11">C11</a></td>
+<td><code>0xFF9800</code>–<code>0xFF986C</code></td>
+<td>voice and sample-playback control, 16-bit at even addresses</td>
+<td><a href="#A14">A14</a> (control-voltage latch 1)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C12" href="#C12">C12</a></td>
+<td><code>0xFF9A00</code></td>
+<td>a second voice-engine strobe or mute</td>
+<td><a href="#A14">A14</a> (control-voltage latch 2)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C13" href="#C13">C13</a></td>
+<td><code>0xFF9C01</code></td>
+<td>front-panel keys, read; at power-on the value <code>0x44</code> opens the service menu (<a href="/dpx-1/boot-and-firmware/#B7">Boot and firmware</a>)</td>
+<td><a href="#A15">A15</a> (switch read)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C14" href="#C14">C14</a></td>
+<td><code>0xFF9C81</code>, <code>0xFF9D01</code>, <code>0xFF9D81</code></td>
+<td>the two-digit display and the LEDs, written only</td>
+<td><a href="#A15">A15</a> (the three latches)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>The program's first <code>0xBF</code> bytes are not a vector table: past the stack and reset addresses (<code>0x00001e8c</code>,
+<code>0x0040054e</code>) they are a run-length-packed image of start-up RAM, each run a count, a flag (0 for a fill) and data,
+which the reset code unpacks into low RAM (<span class="t t-code">code</span>).</p>
+<h2 id="interrupts">Interrupts</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Source</th>
+<th>Handler</th>
+<th>Does</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="V1" href="#V1">V1</a></td>
+<td>MIDI byte received</td>
+<td>the trap at <code>0x40f996</code></td>
+<td>reads <code>0xFF802F</code> into the receive ring; with MIDI echo on, writes the byte straight back out</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="open-questions">Open questions</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
+<td>Whether U302 is a WD1770 or a WD1772: the two share a pinout, and the schematic names it only by its select line, <code>1770</code></td>
+</tr>
+<tr>
+<td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
+<td>Which chip answers at <code>0xFF8201</code> and the registers above it, worked by the disk driver at the offset of 8254 A (one of the optional timers) in the decode</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
+<td>What 2661 A (U206) does, and whether 2661 B's connector is the CD-ROM port (<span class="t t-inferred">inferred</span>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q4" href="#Q4">Q4</a></td>
+<td>What answers at <code>0x200001</code> and <code>0x20000F</code>, which the code reads and strobes in a block the decode shows as not used (a sheet not read, or an option board, inferred)</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="sources">Sources</h2>
-<p>The DPX-1 owner's manual, the 2.1/2.2 addendum and the service manual with its engineering change orders. Details in <a href="/dpx-1/sources/">Sources</a>.</p><div data-pagefind-ignore><h2 id="pages">DPX-1 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/dpx-1/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/dpx-1/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/dpx-1/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/dpx-1/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/dpx-1/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/dpx-1/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/dpx-1/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/dpx-1/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>28 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 28 Dec 2026 from 555ed00 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+<p>The DPX-1 owner's manual, the 2.1/2.2 addendum and the service manual with its engineering change orders and its digital-board schematic (drawing 2114, of which sheets 1 to 4 were read for this page). Details in <a href="/dpx-1/sources/">Sources</a>.</p><div data-pagefind-ignore><h2 id="pages">DPX-1 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/dpx-1/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/dpx-1/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/dpx-1/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/dpx-1/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/dpx-1/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/dpx-1/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/dpx-1/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/dpx-1/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>28 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 28 Dec 2026 from f8b21be · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

@@ -32,7 +32,7 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#io">I/O</a></li><li><a href="#block-diagrams">Block diagrams</a></li><ul><li><a href="#physical-chips-and-sockets">Physical: chips and sockets</a></li><li><a href="#logical-inside-the-cpu-stock-firmware">Logical: inside the CPU, stock firmware</a></li><li><a href="#logical-modified-firmware">Logical: modified firmware</a></li><li><a href="#block-by-block">Block by block</a></li></ul><li><a href="#specifications">Specifications</a></li><li><a href="#chips">Chips</a></li><li><a href="#memory-map">Memory map</a></li><li><a href="#sources">Sources</a></li><li><a href="#pages">DSM-1 (DSS-1) pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/korg/">Korg</a> › <a href="/dsm-1/">DSM-1 (DSS-1)</a> › Hardware · last changed 28 Dec 2026 (9de2c83) · <a id="report" data-title="DSM-1 (DSS-1) Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/dsm-1/hardware.md">GitHub</a> · <a href="/dsm-1/hardware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Korg DSM-1 (DSS-1): Hardware. jamtronix wiki, https://wiki.jamtronix.com/dsm-1/hardware/ (last changed 28 Dec 2026, 9de2c83). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/dsm-1/" >Overview</a><a href="/dsm-1/midi-documented/" >Documented MIDI</a><a href="/dsm-1/midi-undocumented/" >Undocumented MIDI</a><a href="/dsm-1/hardware/" class="on">Hardware</a><a href="/dsm-1/boot-and-firmware/" >Boot and firmware</a><a href="/dsm-1/file-formats/" >File formats</a><a href="/dsm-1/menu-map/" >Menu map</a><a href="/dsm-1/sources/" >Sources</a><a href="/dsm-1/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="korg-dsm-1-hardware">Korg DSM-1: hardware</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#io">I/O</a></li><li><a href="#block-diagrams">Block diagrams</a></li><ul><li><a href="#physical-chips-and-sockets">Physical: chips and sockets</a></li><li><a href="#logical-inside-the-cpu-stock-firmware">Logical: inside the CPU, stock firmware</a></li><li><a href="#logical-modified-firmware">Logical: modified firmware</a></li><li><a href="#block-by-block">Block by block</a></li></ul><li><a href="#specifications">Specifications</a></li><li><a href="#chips">Chips</a></li><li><a href="#memory-map">Memory map</a></li><ul><li><a href="#cpu-logical-map">CPU logical map</a></li><li><a href="#banks">Banks</a></li><li><a href="#on-chip-registers-used">On-chip registers used</a></li><li><a href="#dss-1-for-comparison">DSS-1, for comparison</a></li></ul><li><a href="#open-questions">Open questions</a></li><li><a href="#sources">Sources</a></li><li><a href="#pages">DSM-1 (DSS-1) pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/korg/">Korg</a> › <a href="/dsm-1/">DSM-1 (DSS-1)</a> › Hardware · last changed 28 Dec 2026 (63f3642) · <a id="report" data-title="DSM-1 (DSS-1) Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/dsm-1/hardware.md">GitHub</a> · <a href="/dsm-1/hardware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Korg DSM-1 (DSS-1): Hardware. jamtronix wiki, https://wiki.jamtronix.com/dsm-1/hardware/ (last changed 28 Dec 2026, 63f3642). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/dsm-1/" >Overview</a><a href="/dsm-1/midi-documented/" >Documented MIDI</a><a href="/dsm-1/midi-undocumented/" >Undocumented MIDI</a><a href="/dsm-1/hardware/" class="on">Hardware</a><a href="/dsm-1/boot-and-firmware/" >Boot and firmware</a><a href="/dsm-1/file-formats/" >File formats</a><a href="/dsm-1/menu-map/" >Menu map</a><a href="/dsm-1/sources/" >Sources</a><a href="/dsm-1/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="korg-dsm-1-hardware">Korg DSM-1: hardware</h1>
 <h2 id="io">I/O</h2>
 <div class="tw"><table>
 <thead>
@@ -140,7 +140,8 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
   mem --&gt; osc[&quot;16 digital oscillators&quot;]:::dig --&gt; dac[&quot;D/A, 12-bit&quot;]:::conv --&gt; vcf[&quot;16 VCFs (NJM2069)&quot;]:::ana --&gt; vca[&quot;16 VCAs&quot;]:::ana
   vca --&gt; ind([16 outs]):::ext
   vca --&gt; mix[&quot;mixer&quot;]:::ana --&gt; mo([mix, phones]):::ext
-  cpu[&quot;CPU (HD64180 or Z80, reported)&quot;]:::dig -.-&gt; osc &amp; vcf &amp; vca
+  cpu[&quot;CPU, HD64180/Z180 family (code)&quot;]:::dig -.-&gt; osc &amp; vcf &amp; vca
+  rom[&quot;3 EPROMs, 160 KB&quot;]:::dig -.-&gt; cpu
   midi([MIDI, HSI, panel]):::ext -.-&gt; cpu
   fdd([floppy]):::ext -.-&gt; cpu
   classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
@@ -150,11 +151,16 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 </pre>
 <p>Where the converters sit and how many there are is inferred from the specifications; no schematic of the DSM-1 was found.</p>
 <h3 id="logical-inside-the-cpu-stock-firmware">Logical: inside the CPU, stock firmware</h3>
-<p>The program is not known; one box.</p>
+<p>Version 13, from the code; which chip sits in banks <code>0x20</code> and <code>0x40</code> is not known.</p>
 <pre class="mermaid">flowchart LR
-  p[&quot;DSM-1 program (not read)&quot;]:::dig
-  m([MIDI, HSI, panel, disk]):::ext -.-&gt; p
-  p -.-&gt; v[&quot;voices&quot;]:::dig
+  midi([MIDI in]):::ext -.-&gt; asci[&quot;ASCI serial&quot;]:::dig -.-&gt; par[&quot;resident MIDI parser, SysEx header checks (IC45)&quot;]:::dig
+  par -.-&gt; tab[&quot;parameter tables&quot;]:::dig -.-&gt; ram[&quot;work RAM&quot;]:::dig
+  panel([panel keys]):::ext -.-&gt; latch[&quot;panel latch 0x8800&quot;]:::dig -.-&gt; app
+  res[&quot;resident code, RST far-call thunks (IC45, common area 0)&quot;]:::dig -.-&gt; app[&quot;main program: modes, UI, MIDI monitor, remote edit (IC44, bank 0x10)&quot;]:::dig
+  res -.-&gt; test[&quot;TEST overlay (IC45 upper half)&quot;]:::dig
+  app -.-&gt; ram
+  app -.-&gt; io([floppy, converters, display: I/O ports]):::ext
+  par -.-&gt; tx[&quot;reply builder&quot;]:::dig -.-&gt; out([MIDI out]):::ext
   classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
   classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
 </pre>
@@ -237,8 +243,8 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <tr>
 <td><a class="rid" id="P1" href="#P1">P1</a></td>
 <td>CPU</td>
-<td>8-bit HD64180 by one statement, Z80 by another, on the same page</td>
-<td><span class="t t-reported">reported</span> (<a href="https://www.polynominal.com/Korg-DSM-1/index.html">polynominal.com</a>)</td>
+<td>8-bit HD64180 / Z180 family: the code uses that family's extended opcodes (356 in IC45, 62 in IC44, 17 in IC9) and its on-chip register ports; the HD64180 and Z180 can't be told apart from code, so the exact part and speed grade are not determined. <a href="https://www.polynominal.com/Korg-DSM-1/index.html">polynominal.com</a> names the HD64180 and a Z80 on the same page. The DSS-1 keyboard it was developed from has a µPD8085 main CPU and an HD63B03X instead (see <a href="#D1">D1</a>)</td>
+<td><span class="t t-code">code</span>; <span class="t t-code">code</span> (negative: the part); <span class="t t-reported">reported</span> (<a href="https://www.polynominal.com/Korg-DSM-1/index.html">polynominal.com</a>; <a href="https://github.com/mamedev/mame/blob/master/src/mame/korg/korgdss1.cpp">MAME korgdss1.cpp</a> for the DSS-1)</td>
 </tr>
 <tr>
 <td><a class="rid" id="P2" href="#P2">P2</a></td>
@@ -298,10 +304,45 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <tbody>
 <tr>
 <td><a class="rid" id="H1" href="#H1">H1</a></td>
-<td>HD64180 or Z80</td>
-<td>CPU</td>
-<td>—</td>
-<td><span class="t t-reported">reported</span> (<a href="https://www.polynominal.com/Korg-DSM-1/index.html">polynominal.com</a>)</td>
+<td>HD64180 / Z180 family; part not determined. Hitachi's HD64180 is the likelier for a 1987 Japanese design, Zilog's Z180 second source being later: history, not proof</td>
+<td>CPU, with on-chip MMU, two ASCI serial channels, PRT timers, DMA controller and CSI/O</td>
+<td>on-chip registers at I/O <code>0x00</code>–<code>0x3F</code></td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span>/<span class="t t-reported">reported</span> (the maker)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H4" href="#H4">H4</a></td>
+<td>EPROM IC45, 64 KB</td>
+<td>boot and resident code: reset, MMU set-up, far-call thunks, MIDI parser and SysEx; the upper 32 KB is the TEST overlay with the version banner. The two halves differ</td>
+<td>physical bank <code>0x00</code> (low half)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H5" href="#H5">H5</a></td>
+<td>EPROM IC44, 64 KB</td>
+<td>main program: modes, menus, MIDI monitor, remote edit, SYSTEM mode, fixed-point maths (<code>MLT</code>). 32 KB of content, the two halves identical</td>
+<td>physical bank <code>0x10</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H6" href="#H6">H6</a></td>
+<td>EPROM IC9, 32 KB</td>
+<td>further code and data: content only at <code>0x4000</code>–<code>0x78FF</code>, the rest erased (<code>0xFF</code>); its role is not pinned</td>
+<td>not known</td>
+<td><span class="t t-code">code</span> (extent); <span class="t t-inferred">inferred</span> (role)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H7" href="#H7">H7</a></td>
+<td>gate array or latches</td>
+<td>control, and the panel switches: written at boot at <code>0x8400</code>–<code>0x8403</code> and <code>0x8800</code>–<code>0x8803</code>; the panel read at <code>0x8800</code> (boot) and <code>0x8802</code> (main program)</td>
+<td>memory <code>0x8400</code>–<code>0x8403</code>, <code>0x8800</code>–<code>0x8803</code></td>
+<td><span class="t t-code">code</span> (the accesses); <span class="t t-inferred">inferred</span> (gate array, panel)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H8" href="#H8">H8</a></td>
+<td>off-chip devices: floppy controller, converters, sample-address latches, display</td>
+<td>reached by direct I/O ports above <code>0x3F</code>: IC45 uses ports in <code>0x54</code>–<code>0xFC</code>, IC44 in <code>0x45</code>–<code>0xF1</code>, IC9 in <code>0x40</code>–<code>0xC1</code>; which port is which device needs the schematic</td>
+<td>I/O above <code>0x3F</code></td>
+<td><span class="t t-code">code</span> (ports); <span class="t t-inferred">inferred</span> (devices)</td>
 </tr>
 <tr>
 <td><a class="rid" id="H2" href="#H2">H2</a></td>
@@ -316,6 +357,62 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <td>floppy drive</td>
 <td>—</td>
 <td><span class="t t-reported">reported</span> (<a href="https://hxc2001.com/floppy/forum/viewtopic.php?p=14899">HxC forum</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The DSS-1's chips, for comparison only: nothing below has been checked on a DSM-1. <a href="https://github.com/mamedev/mame/blob/master/src/mame/korg/korgdss1.cpp">MAME korgdss1.cpp</a> names them from a DSS-1 board.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>DSS-1 part</th>
+<th>Role</th>
+<th>DSS-1 board</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="D1" href="#D1">D1</a></td>
+<td>NEC µPD8085AC-2, 10 MHz crystal</td>
+<td>main CPU: panel, display, disk, voices</td>
+<td>KLM-780</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/korg/korgdss1.cpp">MAME korgdss1.cpp</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="D2" href="#D2">D2</a></td>
+<td>Hitachi HD63B03X, 8 MHz</td>
+<td>second CPU: MIDI, keyboard, the filter, VCA and envelope controls, the A/D select</td>
+<td>KLM-781</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/korg/korgdss1.cpp">MAME korgdss1.cpp</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="D3" href="#D3">D3</a></td>
+<td>6 × 8253</td>
+<td>counter/timers on the voice board</td>
+<td>KLM-782</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/korg/korgdss1.cpp">MAME korgdss1.cpp</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="D4" href="#D4">D4</a></td>
+<td>NEC µPD765A, µPD8155, µPD8255</td>
+<td>floppy controller, display and panel ports, mode select</td>
+<td>KLM-780</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/korg/korgdss1.cpp">MAME korgdss1.cpp</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="D5" href="#D5">D5</a></td>
+<td>2 × 27256, banked, and a 2764</td>
+<td>main CPU program, versions 31, 34 and 36 known; the HD63B03X runs from its own 16 KB EPROM (IC15)</td>
+<td>KLM-780, KLM-781</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/korg/korgdss1.cpp">MAME korgdss1.cpp</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="D6" href="#D6">D6</a></td>
+<td>NEC µPD70208 (V40) and NCR 53C80</td>
+<td>the CPU and SCSI controller of a Memory/SCSI retrofit board for the DSS-1, credited to Korg and Sound Logic</td>
+<td>retrofit</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/korg/korgdss1.cpp">MAME korgdss1.cpp</a>)</td>
 </tr>
 </tbody>
 </table></div>
@@ -338,10 +435,220 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 </tr>
 </tbody>
 </table></div>
-<p>The CPU's own memory map is not known: no schematic or firmware was read.</p>
+<h3 id="cpu-logical-map">CPU logical map</h3>
+<p>From the MMU set-up at IC45 <code>0x10F6</code>–<code>0x1105</code>, which writes CBR = <code>0x00</code>, BBR = <code>0x00</code>, CBAR = <code>0x81</code> and ICR = <code>0x1F</code> (<span class="t t-code">code</span>).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Range</th>
+<th>MMU area</th>
+<th>Contents</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="M1" href="#M1">M1</a></td>
+<td><code>0x0000</code>–<code>0x0FFF</code></td>
+<td>common area 0, fixed</td>
+<td>resident ROM: reset (<code>DI; JP 0x1000</code>) and the RST far-call thunks</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M2" href="#M2">M2</a></td>
+<td><code>0x1000</code>–<code>0x7FFF</code></td>
+<td>bank area, physical = logical + BBR × <code>0x1000</code></td>
+<td>a switched 28 KB ROM window</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M3" href="#M3">M3</a></td>
+<td><code>0x8000</code>–<code>0x9FFF</code></td>
+<td>common area 1 (CBR = <code>0x00</code>)</td>
+<td>memory-mapped latches (<a href="#H7">H7</a>)</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (what they are)</td>
+</tr>
+<tr>
+<td><a class="rid" id="M4" href="#M4">M4</a></td>
+<td><code>0xA000</code>–<code>0xFFFF</code></td>
+<td>common area 1</td>
+<td>work RAM: cleared <code>0xA000</code>–<code>0xFFB3</code> at boot; stack at <code>0xFFE0</code>; SysEx buffer near <code>0xECB0</code>; state at <code>0xDCxx</code>, <code>0xECxx</code>, <code>0xF2xx</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="M5" href="#M5">M5</a></td>
+<td>I/O <code>0x00</code>–<code>0x3F</code></td>
+<td>on-chip</td>
+<td>the CPU's own registers (ICR = <code>0x1F</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="banks">Banks</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>BBR</th>
+<th>Holds</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="N1" href="#N1">N1</a></td>
+<td><code>0x00</code></td>
+<td>IC45 low half, the resident code</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N2" href="#N2">N2</a></td>
+<td><code>0x10</code></td>
+<td>IC44, the main program, entered at logical <code>0x1003</code> (a jump table); its main loop at IC44 <code>0x142B</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N3" href="#N3">N3</a></td>
+<td><code>0x20</code>, <code>0x40</code></td>
+<td>further ROM pages (IC45's upper half, IC9) and the sample WAVE RAM; which is which needs the schematic</td>
+<td><span class="t t-code">code</span> (the BBR values); <span class="t t-inferred">inferred</span> (the chips)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The RST thunks set BBR before a far call: RST 18 → <code>0x20</code>, RST 20 → <code>0x00</code>, RST 28 → <code>0x10</code>, RST 30 → <code>0x40</code>. CBAR (port <code>0x3A</code>) is rewritten while running (IC45 <code>0x7D3D</code>, <code>0xFCD7</code>) to resize the bank window, for example for bulk sample or DMA moves (<span class="t t-code">code</span>).</p>
+<h3 id="on-chip-registers-used">On-chip registers used</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Block</th>
+<th>Ports</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="R1" href="#R1">R1</a></td>
+<td>ASCI serial, two channels</td>
+<td>CNTLA0 <code>0x00</code>, CNTLB0 <code>0x02</code>, STAT0 <code>0x04</code>, TDR0 <code>0x06</code>, RDR0 <code>0x08</code>; both channels set up with CNTLB = <code>0x07</code>. One carries MIDI at 31,250 baud; the other is a second MIDI port or a host or debug link</td>
+<td><span class="t t-code">code</span> (set-up); <span class="t t-inferred">inferred</span> (which is MIDI)</td>
+</tr>
+<tr>
+<td><a class="rid" id="R2" href="#R2">R2</a></td>
+<td>PRT timers</td>
+<td>TCR <code>0x10</code>; ITC <code>0x34</code>, used often</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R3" href="#R3">R3</a></td>
+<td>DMA controller</td>
+<td>SAR0 <code>0x20</code>, DSTAT <code>0x30</code>, DMODE <code>0x31</code>, DCNTL <code>0x32</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R4" href="#R4">R4</a></td>
+<td>CSI/O</td>
+<td>CNTR <code>0x0A</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R5" href="#R5">R5</a></td>
+<td>MMU</td>
+<td>CBR <code>0x38</code>, BBR <code>0x39</code>, CBAR <code>0x3A</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="R6" href="#R6">R6</a></td>
+<td>control</td>
+<td>OMCR <code>0x3E</code>, ICR <code>0x3F</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="dss-1-for-comparison">DSS-1, for comparison</h3>
+<p>The DSS-1's main CPU map, from
+<a href="https://github.com/mamedev/mame/blob/master/src/mame/korg/korgdss1.cpp">MAME korgdss1.cpp</a>, for comparison only:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>DSS-1 range</th>
+<th>Contents</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="A2" href="#A2">A2</a></td>
+<td><code>0x0000</code>–<code>0x7FFF</code></td>
+<td>program ROM, two 32 KB banks switched by a write to <code>0xC800</code></td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/korg/korgdss1.cpp">MAME korgdss1.cpp</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="A3" href="#A3">A3</a></td>
+<td><code>0x8000</code>–<code>0x9FFF</code></td>
+<td>program ROM, not banked (the 2764)</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/korg/korgdss1.cpp">MAME korgdss1.cpp</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="A4" href="#A4">A4</a></td>
+<td><code>0xA000</code>–<code>0xBFFF</code>, <code>0xE000</code>–<code>0xFFFF</code></td>
+<td>RAM</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/korg/korgdss1.cpp">MAME korgdss1.cpp</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="A5" href="#A5">A5</a></td>
+<td><code>0xC000</code>–<code>0xC7FF</code></td>
+<td>µPD8155 (RAM and ports) and µPD8255</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/korg/korgdss1.cpp">MAME korgdss1.cpp</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="A6" href="#A6">A6</a></td>
+<td><code>0xD000</code>–<code>0xD0FF</code></td>
+<td>six 8253 timers, the sample-DMA address latches and the voice gate arrays</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/korg/korgdss1.cpp">MAME korgdss1.cpp</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="A7" href="#A7">A7</a></td>
+<td><code>0xD400</code>, <code>0xD800</code></td>
+<td>latches to and from the second CPU</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/korg/korgdss1.cpp">MAME korgdss1.cpp</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="A8" href="#A8">A8</a></td>
+<td><code>0xDC00</code>–<code>0xDC01</code></td>
+<td>floppy controller</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/korg/korgdss1.cpp">MAME korgdss1.cpp</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="open-questions">Open questions</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
+<td>The CPU's exact part and speed grade, HD64180 or Z180: read the chip</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
+<td>Which chip (IC45's upper half, IC9, wave RAM) sits in banks <code>0x20</code> and <code>0x40</code></td>
+</tr>
+<tr>
+<td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
+<td>Which I/O port is which device: floppy controller, converters, display, sample-address latches</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="sources">Sources</h2>
-<p>The owner's manual's specifications; <a href="https://www.polynominal.com/Korg-DSM-1/index.html">polynominal.com</a> and a <a href="https://www.muzines.co.uk/articles/this-years-model/2225">Music Technology review</a>. No service manual was found (<a href="https://www.polynominal.com/Korg-DSM-1/index.html">polynominal.com</a> asks for one). Details in <a href="/dsm-1/sources/">Sources</a>.</p><div data-pagefind-ignore><h2 id="pages">DSM-1 (DSS-1) pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/dsm-1/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/dsm-1/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/dsm-1/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/dsm-1/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/dsm-1/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/dsm-1/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/dsm-1/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/dsm-1/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>28 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 28 Dec 2026 from 555ed00 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+<p>The Version 13 code (<a href="/dsm-1/sources/#firmware-builds-read">Sources</a>); the owner's manual's specifications; <a href="https://www.polynominal.com/Korg-DSM-1/index.html">polynominal.com</a> and a <a href="https://www.muzines.co.uk/articles/this-years-model/2225">Music Technology review</a>. No service manual was found (<a href="https://www.polynominal.com/Korg-DSM-1/index.html">polynominal.com</a> asks for one). Details in <a href="/dsm-1/sources/">Sources</a>.</p><div data-pagefind-ignore><h2 id="pages">DSM-1 (DSS-1) pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/dsm-1/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/dsm-1/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/dsm-1/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/dsm-1/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/dsm-1/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/dsm-1/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/dsm-1/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/dsm-1/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>28 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 28 Dec 2026 from f8b21be · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

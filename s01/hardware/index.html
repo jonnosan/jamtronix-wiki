@@ -32,7 +32,7 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#io">I/O</a></li><li><a href="#block-diagrams">Block diagrams</a></li><ul><li><a href="#physical-chips-and-sockets">Physical: chips and sockets</a></li><li><a href="#logical-inside-the-unknown-sound-chip-stock-firmware">Logical: inside the unknown sound chip, stock firmware</a></li><li><a href="#logical-modified-firmware">Logical: modified firmware</a></li><li><a href="#block-by-block">Block by block</a></li></ul><li><a href="#specifications">Specifications</a></li><li><a href="#chips">Chips</a></li><li><a href="#memory-map">Memory map</a></li><li><a href="#sources">Sources</a></li><li><a href="#pages">S01 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/akai/">Akai</a> › <a href="/s01/">S01</a> › Hardware · last changed 28 Dec 2026 (9de2c83) · <a id="report" data-title="S01 Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/s01/hardware.md">GitHub</a> · <a href="/s01/hardware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Akai S01: Hardware. jamtronix wiki, https://wiki.jamtronix.com/s01/hardware/ (last changed 28 Dec 2026, 9de2c83). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/s01/" >Overview</a><a href="/s01/midi-documented/" >Documented MIDI</a><a href="/s01/midi-undocumented/" >Undocumented MIDI</a><a href="/s01/hardware/" class="on">Hardware</a><a href="/s01/boot-and-firmware/" >Boot and firmware</a><a href="/s01/file-formats/" >File formats</a><a href="/s01/menu-map/" >Menu map</a><a href="/s01/sources/" >Sources</a><a href="/s01/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="akai-s01-hardware">Akai S01: hardware</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#io">I/O</a></li><li><a href="#block-diagrams">Block diagrams</a></li><ul><li><a href="#physical-chips-and-sockets">Physical: chips and sockets</a></li><li><a href="#logical-inside-the-unknown-sound-chip-stock-firmware">Logical: inside the unknown sound chip, stock firmware</a></li><li><a href="#logical-modified-firmware">Logical: modified firmware</a></li><li><a href="#block-by-block">Block by block</a></li></ul><li><a href="#specifications">Specifications</a></li><li><a href="#chips">Chips</a></li><li><a href="#memory-map">Memory map</a></li><li><a href="#interrupts">Interrupts</a></li><li><a href="#sources">Sources</a></li><li><a href="#pages">S01 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/akai/">Akai</a> › <a href="/s01/">S01</a> › Hardware · last changed 28 Dec 2026 (f8b21be) · <a id="report" data-title="S01 Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/s01/hardware.md">GitHub</a> · <a href="/s01/hardware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Akai S01: Hardware. jamtronix wiki, https://wiki.jamtronix.com/s01/hardware/ (last changed 28 Dec 2026, f8b21be). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/s01/" >Overview</a><a href="/s01/midi-documented/" >Documented MIDI</a><a href="/s01/midi-undocumented/" >Undocumented MIDI</a><a href="/s01/hardware/" class="on">Hardware</a><a href="/s01/boot-and-firmware/" >Boot and firmware</a><a href="/s01/file-formats/" >File formats</a><a href="/s01/menu-map/" >Menu map</a><a href="/s01/sources/" >Sources</a><a href="/s01/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="akai-s01-hardware">Akai S01: hardware</h1>
 <h2 id="io">I/O</h2>
 <p>From the manual's specification page and the reviews. The copy of the specification read is partly garbled; the
 reviews settle the number of outputs.</p>
@@ -119,12 +119,16 @@ reviews settle the number of outputs.</p>
 </pre>
 <p>Solid arrows carry sound, dotted arrows control.</p>
 <h3 id="physical-chips-and-sockets">Physical: chips and sockets</h3>
-<p>No chip is identified. The manual's signal diagram, restated: an input stage with gain, a 16-bit ADC, sample memory, an
-8 times oversampling filter and a DAC, two outputs and headphones (<span class="t t-documented">documented</span>).</p>
+<p>The CPU is a Mitsubishi MELPS 740 running from two EPROMs (<span class="t t-code">code</span>); the sound chips are not identified. The manual's
+signal diagram, restated: an input stage with gain, a 16-bit ADC, sample memory, an 8 times oversampling filter and a
+DAC, two outputs and headphones (<span class="t t-documented">documented</span>).</p>
 <pre class="mermaid">flowchart LR
   inp([input]):::ext --&gt; pre[&quot;input stage, gain switch&quot;]:::ana --&gt; adc[&quot;16-bit ADC&quot;]:::conv --&gt; eng[&quot;sample playback, 8 voices: chips not identified&quot;]:::dig
   mem[&quot;1 MB sample memory, 2 MB with EXM01&quot;]:::dig --&gt; eng
-  ctl([keys, knob, floppy, MIDI]):::ext -.-&gt; eng
+  midi([MIDI IN 1 or 2]):::ext -.-&gt; uart[&quot;serial port&quot;]:::dig -.-&gt; cpu[&quot;MELPS 740 CPU&quot;]:::dig
+  rom[&quot;two 27C256: program, data&quot;]:::dig -.-&gt; cpu
+  ctl([keys, knob, floppy]):::ext -.-&gt; cpu
+  cpu -.-&gt; eng
   eng --&gt; os[&quot;8 times oversampling filter&quot;]:::dig --&gt; dac[&quot;DAC&quot;]:::conv --&gt; out[&quot;output stage&quot;]:::ana --&gt; o([out, headphones]):::ext
   classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
   classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
@@ -219,14 +223,14 @@ reviews settle the number of outputs.</p>
 <tr>
 <td><a class="rid" id="P1" href="#P1">P1</a></td>
 <td>CPU</td>
-<td>not identified</td>
-<td>—</td>
+<td>Mitsubishi MELPS 740 (a 6502 derivative with its own instructions); exact part and clock not identified</td>
+<td><span class="t t-code">code</span></td>
 </tr>
 <tr>
 <td><a class="rid" id="P2" href="#P2">P2</a></td>
 <td>Program memory</td>
-<td>probably two 27C256 EPROMs (32 KB each): an owner's dump on a public archive is described that way</td>
-<td><span class="t t-inferred">inferred</span></td>
+<td>two 27C256 EPROMs, 32 KB each, not interleaved: the program at <code>0x8000</code>–<code>0xFFFF</code> in one, data tables in the other</td>
+<td><span class="t t-code">code</span></td>
 </tr>
 <tr>
 <td><a class="rid" id="P3" href="#P3">P3</a></td>
@@ -280,10 +284,10 @@ reviews settle the number of outputs.</p>
 <tbody>
 <tr>
 <td><a class="rid" id="H1" href="#H1">H1</a></td>
-<td>not identified</td>
-<td>CPU</td>
-<td>—</td>
-<td>—</td>
+<td>Mitsubishi MELPS 740 family, part not identified</td>
+<td>CPU; MIDI comes in through a serial receive register at <code>0x0018</code></td>
+<td>I/O registers in zero page</td>
+<td><span class="t t-code">code</span></td>
 </tr>
 <tr>
 <td><a class="rid" id="H2" href="#H2">H2</a></td>
@@ -292,13 +296,183 @@ reviews settle the number of outputs.</p>
 <td>—</td>
 <td>—</td>
 </tr>
+<tr>
+<td><a class="rid" id="H3" href="#H3">H3</a></td>
+<td>27C256 EPROM (the second chip of the dump)</td>
+<td>program and vectors</td>
+<td><code>0x8000</code>–<code>0xFFFF</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H4" href="#H4">H4</a></td>
+<td>27C256 EPROM (the first chip of the dump)</td>
+<td>data tables: its head is a run of records with a rising index byte (<code>0x14</code>, <code>0x15</code>, <code>0x16</code>, <code>0x17</code>, <code>0x19</code> …) and a value each</td>
+<td>not found</td>
+<td><span class="t t-code">code</span></td>
+</tr>
 </tbody>
 </table></div>
 <h2 id="memory-map">Memory map</h2>
-<p>Not known: no schematic, service manual or emulation was found.</p>
+<p>From the code of OS 1.0; no schematic, service manual or emulation was found. The program chip's 32 KB fit only at
+<code>0x8000</code>, under the vectors.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Range</th>
+<th>Contents</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="A1" href="#A1">A1</a></td>
+<td><code>0x06</code>–<code>0x0F</code></td>
+<td>I/O registers set at reset by <code>LDM</code>; the voice timer writes <code>0x0A</code> and <code>0x0C</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A2" href="#A2">A2</a></td>
+<td><code>0x0018</code></td>
+<td>the serial port's receive register, read by the MIDI interrupt</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A3" href="#A3">A3</a></td>
+<td><code>0x0044</code>, <code>0x0045</code>, <code>0x0050</code></td>
+<td>MIDI running status, the SysEx manufacturer ID, the data-byte count</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A4" href="#A4">A4</a></td>
+<td><code>0x005b</code>/<code>0x005c</code>, <code>0x0069</code>, <code>0x008d</code>, <code>0x0096</code>, <code>0x0105</code></td>
+<td>the current-value registers SysEx and control changes write, the SysEx selector, the Akai command byte</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A5" href="#A5">A5</a></td>
+<td><code>0x007A</code></td>
+<td>the voice counter, 0–5, of the voice timer interrupt</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A6" href="#A6">A6</a></td>
+<td><code>0x0100</code> page</td>
+<td>the stack, cleared at reset</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A7" href="#A7">A7</a></td>
+<td><code>0x0106</code></td>
+<td>the unit's device ID for the Sample Dump Standard</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A8" href="#A8">A8</a></td>
+<td><code>0x010f</code> on</td>
+<td>the parameter records, with BCD bounds at <code>0x0112</code> and <code>0x0113</code>; 23-byte (<code>0x17</code>) records from <code>0x11F</code>, set up at reset</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A9" href="#A9">A9</a></td>
+<td><code>0x8000</code>–<code>0xFFFF</code></td>
+<td>the program EPROM; reset enters at <code>0x8002</code>; about 40 % is used, the rest erased (<code>0xFF</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A10" href="#A10">A10</a></td>
+<td><code>0xB30E</code></td>
+<td>the 24-entry table from SysEx selector to parameter slot</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A11" href="#A11">A11</a></td>
+<td><code>0xFFD0</code>–<code>0xFFFF</code></td>
+<td>the interrupt vectors</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A12" href="#A12">A12</a></td>
+<td>the data EPROM</td>
+<td>where the CPU sees it (a banked window or a data port) was not found</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="interrupts">Interrupts</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Vector</th>
+<th>Handler</th>
+<th>What it does</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="V1" href="#V1">V1</a></td>
+<td><code>0xFFFC</code> (reset)</td>
+<td><code>0x8002</code></td>
+<td>the reset path (<a href="/s01/boot-and-firmware/#boot-sequence">Boot and firmware</a>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="V2" href="#V2">V2</a></td>
+<td><code>0xFFF6</code></td>
+<td><code>0xA748</code></td>
+<td>MIDI receive: running status, System Real-Time dropped, dispatch by status class through <code>0xA786</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="V3" href="#V3">V3</a></td>
+<td><code>0xFFEE</code></td>
+<td><code>0xB18A</code></td>
+<td>the voice and envelope timer, counting six voices, writing I/O <code>0x0A</code> and <code>0x0C</code>; the manual gives eight voices, and how the two counts relate was not found</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="V4" href="#V4">V4</a></td>
+<td>two timer vectors</td>
+<td><code>0xB27F</code>, <code>0xB276</code></td>
+<td>timer interrupts, not decoded</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="V5" href="#V5">V5</a></td>
+<td><code>0xFFFA</code> (NMI) and most spare vectors</td>
+<td><code>0xB30D</code></td>
+<td>a bare <code>RTI</code>: the default for unused interrupts</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="V6" href="#V6">V6</a></td>
+<td><code>0xFFFE</code> (IRQ, BRK)</td>
+<td><code>0xFFFF</code></td>
+<td>erased: no handler</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="V7" href="#V7">V7</a></td>
+<td>six vectors, <code>0xFFD0</code>–<code>0xFFDA</code></td>
+<td><code>0xFFFF</code></td>
+<td>erased: no handler, not the <code>RTI</code> default</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="V8" href="#V8">V8</a></td>
+<td><code>0xFFDE</code></td>
+<td><code>0x8002</code></td>
+<td>points into the reset and start-up code</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="sources">Sources</h2>
-<p>The S01 operator's manual and the 1992 reviews; no service manual was found. Details in <a href="/s01/sources/">Sources</a>.</p><div data-pagefind-ignore><h2 id="pages">S01 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/s01/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/s01/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/s01/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/s01/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/s01/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/s01/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/s01/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/s01/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>28 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 28 Dec 2026 from 555ed00 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+<p>The S01 operator's manual and the 1992 reviews; no service manual was found. The CPU, the chips' roles, the memory map
+and the interrupts are from the OS 1.0 code. Details in <a href="/s01/sources/">Sources</a>.</p><div data-pagefind-ignore><h2 id="pages">S01 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/s01/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/s01/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/s01/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/s01/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/s01/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/s01/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/s01/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/s01/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>28 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 28 Dec 2026 from f8b21be · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

@@ -176,6 +176,22 @@
    "Path": "LOAD DISK",
    "Set here": "—",
    "Tag": "documented"
+  },
+  "service.menu": {
+   "ID": "S18",
+   "State": "`service.menu`",
+   "You see": "a two-digit test number, 00 to 15",
+   "Path": "unknown",
+   "Set here": "which test to run",
+   "Tag": "code"
+  },
+  "service.test": {
+   "ID": "S19",
+   "State": "`service.test`",
+   "You see": "the test running; test 00 lights LEDs as keys are pressed",
+   "Path": "unknown",
+   "Set here": "—",
+   "Tag": "code"
   }
  },
  "moves": [
@@ -398,6 +414,72 @@
    "when": "",
    "remote": "none",
    "tag": "documented"
+  },
+  {
+   "id": "M21",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: the keys read as `0x44`",
+   "to": "service.menu",
+   "when": "which keys is not known (probably two held together)",
+   "remote": "none",
+   "tag": "code; inferred (two keys)"
+  },
+  {
+   "id": "M22",
+   "from": [
+    "service.menu"
+   ],
+   "do": "up key (bit 1)",
+   "to": "same",
+   "when": "the number goes up, to 15 at most",
+   "remote": "none",
+   "tag": "code; inferred (which panel key)"
+  },
+  {
+   "id": "M23",
+   "from": [
+    "service.menu"
+   ],
+   "do": "down key (bit 0)",
+   "to": "same",
+   "when": "the number goes down, to 00 at least",
+   "remote": "none",
+   "tag": "code; inferred (which panel key)"
+  },
+  {
+   "id": "M24",
+   "from": [
+    "service.menu"
+   ],
+   "do": "select key (bit 2)",
+   "to": "service.test",
+   "when": "",
+   "remote": "none",
+   "tag": "code; inferred (which panel key)"
+  },
+  {
+   "id": "M25",
+   "from": [
+    "service.test"
+   ],
+   "do": "test ends",
+   "to": "service.menu",
+   "when": "",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M26",
+   "from": [
+    "service.menu"
+   ],
+   "do": "exit key (bit 3)",
+   "to": "patch",
+   "when": "start-up RAM rebuilt, then a normal start",
+   "remote": "none",
+   "tag": "code; inferred (which panel key)"
   }
  ],
  "take_care": [
@@ -424,6 +506,12 @@
    "Where": "`off`",
    "What happens": "switching off loses memory",
    "Tag": "documented"
+  },
+  {
+   "ID": "K5",
+   "Where": "`service.test`",
+   "What happens": "the memory tests write patterns over work RAM or sample memory, so loaded sounds are lost; test 15 writes an Oberheim header and 19 bank entries, to a disk by inference",
+   "Tag": "code; inferred (that it writes a disk)"
   }
  ],
  "traps": []

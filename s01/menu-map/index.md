@@ -75,7 +75,7 @@ stateDiagram-v2
 
 ## Remote navigation
 
-No. MIDI plays notes, changes programs and carries dumps; nothing presses a key or reads the display.
+No. MIDI plays notes, changes programs and carries dumps, and Akai SysEx sets any of 24 panel parameters directly; by the OS 1.0 code, no message presses a key or reads the display (code: [midi-undocumented.md](https://wiki.jamtronix.com/s01/midi-undocumented/index.md#summary)).
 
 ## Open questions
 

@@ -1,6 +1,6 @@
 # Oberheim DPX-1: documented MIDI implementation
 
-What Oberheim documents, restated in our own words. Nothing was tried on a unit.
+What Oberheim documents, restated in our own words, and how the 2.2 program handles it. Nothing was tried on a unit.
 
 ## Sources
 
@@ -36,3 +36,19 @@ The DPX-1 owner's manual, 1st edition, and the Software Revision 2.1 and 2.2 own
 Nothing was tried on a unit. [Sound On Sound](https://www.muzines.co.uk/articles/oberheim-dpx1-sample-player/2478) found that
 asking for single samples needed outside software, and found only Oberheim's Prommer able to do it at the time
 (reported); version 2.2 added that request to the panel (documented).
+
+## The 2.2 code as it parses MIDI
+
+Read from the 2.2 program. The unit is a player, not a thin receiver: it takes the whole channel-voice set and the
+mode messages.
+
+| ID | Message | Handling | Tag |
+|---|---|---|---|
+| P1 | `80`, `90` note off and on; `A0` poly pressure; `C0` program change; `D0` channel pressure; `E0` pitch bend | all parsed, with running status, by the routine `FUN_0040f76a`: they play notes, bend and select presets | code |
+| P2 | `B0` control change, with the mode messages `7A`–`7F` (local, all notes off, omni off, omni on, mono, poly) | parsed; the mode messages go through a table at `0x40f958` | code |
+| P3 | `F1`–`F7` system common | through a table at `0x40f938` | code |
+| P4 | `F8` and above, real time | passed to a routine that does nothing (`FUN_0040fc98`): clock, start, stop and active sensing are ignored | code |
+| P5 | `F0` SysEx | the header is read into the buffer at `0x1370` and offered to the format detectors; only the sample dump standard (`F0 7E`) and an E-mu frame (`F0 18`, [midi-undocumented.md](https://wiki.jamtronix.com/dpx-1/midi-undocumented/index.md#U1)) are taken; anything else is dropped at `F7` | code |
+| P6 | Sample dump standard | the only SysEx that replies; dump header and data packet are told apart by the byte at `+3` ([file-formats.md](https://wiki.jamtronix.com/dpx-1/file-formats/index.md#midi-sample-dump-standard)); detector `FUN_0040afda` | code; documented (both directions) |
+| P7 | MIDI echo | done in the receive interrupt at `0x40f996`: with echo on, each byte received is written straight back to MIDI OUT | code |
+| P8 | Device inquiry | none: there is no handler for a universal identity request | code |

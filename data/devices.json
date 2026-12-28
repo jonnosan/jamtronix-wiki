@@ -7534,22 +7534,22 @@
   "slug": "s01",
   "name": "S01",
   "maker": "Akai",
-  "cpu": "not identified",
-  "firmware": "none; no version known",
-  "documented": "yes: the MIDI chart (Sep 1992) and bulk dump procedure",
-  "undocumented": "none found: its own SysEx (model 57) was never published",
-  "memory_map": "no",
-  "boot": "not known; probably two EPROMs",
+  "cpu": "Mitsubishi MELPS 740 (code; part not identified)",
+  "firmware": "OS 1.0 read off line (two 27C256 EPROMs, not interleaved: program and data)",
+  "documented": "yes: the MIDI chart (Sep 1992) and bulk dump procedure; its own SysEx (model 57) was never published",
+  "undocumented": "the Akai SysEx command set read from the code: seven write-only real-time edits of 24 parameters shared with the panel, the rest refused; the Sample Dump Standard by device ID; no remote panel, memory access or test mode found in the commands decoded",
+  "memory_map": "from the code: vectors, the MIDI parser's RAM, the parameter table; the data chip's window not found",
+  "boot": "reset path with no self-test or power-on keys; ALL1 from disk or a default program with a test tone; updates are EPROM swaps",
   "study": [
-   "documents",
+   "firmware",
    null,
    null
   ],
   "kind": "sampler",
   "form": "rack",
   "year": 1992,
-  "storage": "Probably two 27C256 EPROMs, 32 KB each (inferred: an owner's dump is described that way); the CPU is not known (hardware.md)",
-  "update": "not known: no maker's update was found; changing the program would mean changing EPROMs (boot-and-firmware.md, inferred)",
+  "storage": "Two 27C256 EPROMs, 32 KB each, not interleaved [code]; the CPU program at 0x8000–0xFFFF in one, data tables in the other (boot-and-firmware.md) [code]; with no disk the unit plays a default program from them (documented: operator's manual, p. 20)",
+  "update": "New EPROMs [inferred]; no maker's update was found, and no loader over MIDI or from disk was found in the code (boot-and-firmware.md) [code]",
   "emulator": [],
   "custom_fw": [],
   "aliases": [
@@ -7557,15 +7557,18 @@
    "S 01",
    "Akai S01"
   ],
-  "cpu_family": "Not identified",
+  "cpu_family": "Mitsubishi MELPS 740",
   "processors": {
    "cpu": {
-    "family": "Not identified",
-    "part": "",
+    "family": "Mitsubishi MELPS 740",
+    "part": "MELPS 740 family, part and clock not identified",
     "rows": [
+     "P1",
      "H1"
     ],
-    "chips": []
+    "chips": [
+     "m740"
+    ]
    },
    "dsp": {
     "family": "Not identified",
@@ -7577,10 +7580,10 @@
    }
   },
   "capabilities": [
-   "not-yet-studied"
+   "rom-only"
   ],
   "last_changed": "2026-12-28",
-  "commit": "b36a193",
+  "commit": "f8b21be",
   "url": "https://wiki.jamtronix.com/s01/",
   "pages": [
    {
@@ -9071,20 +9074,20 @@
   "name": "DPX-1",
   "maker": "Oberheim",
   "cpu": "Motorola 68000",
-  "firmware": "none read: documents only; versions 1.0, 1.1, 1.3, 1.4, 1.5, 2.1 and 2.2 named in Oberheim's change orders",
-  "documented": "yes: owner's manual and the 2.1/2.2 addendum: channel, modes, controllers, MIDI echo, the sample dump standard; no SysEx of its own",
-  "undocumented": "none found. Reads Emulator II, Prophet 2000-series, Mirage and (from 2.1) Akai S900 disks and converts them to 12-bit; from 2.2 writes its own backup disks; test tones in ROM on patches 01–04 with no disk",
-  "memory_map": "no; 68000 and EPROM sockets from the service manual",
-  "boot": "EPROM swaps by service centres; CD-ROM and voice-output kit, HDX-20 hard disk",
+  "firmware": "2.2 read (disassembled); 1.4 kept, not disassembled; versions 1.0, 1.1, 1.3, 1.4, 1.5, 2.1 and 2.2 named in Oberheim's change orders",
+  "documented": "yes: owner's manual and the 2.1/2.2 addendum: channel, modes, controllers, MIDI echo, the sample dump standard; no SysEx of its own; the 2.2 parser ignores real-time bytes",
+  "undocumented": "an E-mu F0 18 SysEx accepted silently as sample data; no other SysEx, no device inquiry, no remote panel. How the code detects and reads its six formats (Emulator II, sample dump, DPX backup, S900, Prophet 2000, Mirage); a 16-test service menu at power-on (keys not known); test tones in ROM on patches 01–04",
+  "memory_map": "yes: decoded from the service manual's schematic, and as the 2.2 code uses it (sample memory 12 bits in 16, MIDI, disk, panel, voice registers)",
+  "boot": "EPROM swaps by service centres, no check on the program; CD-ROM and voice-output kit, HDX-20 hard disk",
   "study": [
-   "documents",
+   "firmware",
    null,
    null
   ],
   "kind": "sampler",
   "form": "rack",
   "year": 1987,
-  "storage": "Two 28-pin EPROMs, H and L, in sockets U413 and U310 (documented); the whole program, with no loader (hardware.md); ROM test tones play with no disk loaded (B2)",
+  "storage": "Two socketed EPROMs, H (U413) and L (U310), 27256 or 27512 (documented); the whole program, no loader; the board's jumper takes either size, up to 128 KB (hardware.md); a plain big-endian 68000 program, H the even bytes, loaded at 0x400000, with a packed start-up RAM table where vectors would be (code: F1 to F3); ROM test tones play with no disk loaded (B2)",
   "update": "EPROM swap by a service centre, versions 1.0 to 2.2 (documented); going from 1.x to 2.2 also moves a jumper by C409 (boot-and-firmware.md)",
   "emulator": [],
   "custom_fw": [],
@@ -9098,29 +9101,33 @@
   "processors": {
    "cpu": {
     "family": "Motorola 68k / ColdFire",
-    "part": "68000",
+    "part": "MC68000, 10 MHz, with a 68901 MFP for MIDI",
     "rows": [
-     "P1"
+     "P1",
+     "H1",
+     "H5"
     ],
     "chips": [
      "m68000"
     ]
    },
    "dsp": {
-    "family": "Not identified",
-    "part": "eight voice circuits; no converter or filter chip named in the documents",
+    "family": "None (analogue or discrete circuits)",
+    "part": "eight voices from logic-stepped sample addresses, 8254 pitch clocks and one shared 12-bit converter",
     "rows": [
-     "P4"
+     "K9",
+     "H6",
+     "H11"
     ],
     "chips": []
    }
   },
   "capabilities": [
-   "rom-only",
-   "not-yet-studied"
+   "service-mode",
+   "rom-only"
   ],
   "last_changed": "2026-12-28",
-  "commit": "fb10951",
+  "commit": "63f3642",
   "url": "https://wiki.jamtronix.com/dpx-1/",
   "pages": [
    {
@@ -9552,22 +9559,22 @@
   "slug": "dsm-1",
   "name": "DSM-1 (DSS-1)",
   "maker": "Korg",
-  "cpu": "HD64180 or Z80 (reported; the source says both)",
-  "firmware": "none read (documents only); no version list found",
-  "documented": "yes: the owner's manual's SysEx set, F0 42 3n 15: mode, lists, parameter and PCM dumps, write requests, PCM move/fill/reverse",
-  "undocumented": "none found; the documented Mode Data message reports the mode and can lock the panel in a Remote Edit mode",
-  "memory_map": "no",
-  "boot": "ROM (EPROM swap); disks 1,024-byte sectors, 10 a track, reported; directories and a soft protect flag documented",
+  "cpu": "HD64180 / Z180 family, confirmed from the code; exact part not determined. The DSS-1 runs a µPD8085 and an HD63B03X",
+  "firmware": "Version 13 read (three EPROMs, IC45, IC44 and IC9); the owner's manual and others' work",
+  "documented": "yes: the owner's manual's SysEx set, F0 42 3n 15: mode, lists, parameter and PCM dumps, write requests, PCM move/fill/reverse; the header checks, replies and parameter tables as the code has them",
+  "undocumented": "none decoded; a factory TEST menu in the code (panel, MIDI loop-back, HSI, floppy, WAVE RAM, trims, Recover Memory), keys not pinned; a MIDI data monitor; no screen read or key press found. The documented Mode Data message reports the mode and can lock the panel in a Remote Edit mode",
+  "memory_map": "yes: the CPU's logical map, MMU banks and on-chip registers (code); the DSS-1's map from MAME korgdss1.cpp, for comparison",
+  "boot": "three EPROMs, 160 KB (EPROM swap); disks 1,024-byte sectors, 10 a track, reported; directories and a soft protect flag documented",
   "study": [
-   "documents",
+   "firmware",
    null,
    null
   ],
   "kind": "sampler",
   "form": "rack",
   "year": 1987,
-  "storage": "internal, probably ROM: the unit starts before any disk is read (documented, inferred: V1); which chips and whether socketed is not known; resale listings mention upgrade EPROMs, unchecked (Q1)",
-  "update": "none found for owners; a change of program would mean changing chips (inferred: U1); a third-party board upgrade was offered for a short time (reported: U2)",
+  "storage": "three EPROMs, IC45, IC44 and IC9, 160 KB in all; the unit starts before any disk is read (documented: V1); IC44 holds 32 KB twice and IC9 is mostly blank (code: V5); whether the chips are socketed is not known",
+  "update": "none found for owners; a change of program means changing chips (inferred: U1); a third-party board upgrade was offered for a short time (reported: U2)",
   "emulator": [],
   "custom_fw": [],
   "aliases": [
@@ -9581,13 +9588,12 @@
   "processors": {
    "cpu": {
     "family": "Zilog Z80",
-    "part": "HD64180 or Z80 (one source says both)",
+    "part": "HD64180 / Z180 family, confirmed from the code; exact part not determined",
     "rows": [
      "P1",
      "H1"
     ],
     "chips": [
-     "z80",
      "z180"
     ]
    },
@@ -9602,11 +9608,11 @@
    }
   },
   "capabilities": [
-   "rom-only",
-   "not-yet-studied"
+   "service-mode",
+   "rom-only"
   ],
   "last_changed": "2026-12-28",
-  "commit": "fb10951",
+  "commit": "63f3642",
   "url": "https://wiki.jamtronix.com/dsm-1/",
   "pages": [
    {

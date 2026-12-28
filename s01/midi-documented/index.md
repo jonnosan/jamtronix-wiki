@@ -45,9 +45,14 @@ copy used, and are marked so. Details in [sources.md](https://wiki.jamtronix.com
 
 ## Where the unit differs from the documents
 
-Nothing measured or read from code. The 1992 reviews add that the per-sample MIDI settings allow up to eight parts on
-separate channels or key ranges (reported: [Recording Musician](https://www.muzines.co.uk/articles/steal-of-the-century/3001)).
+Read from the code of OS 1.0 (off line, untried on a unit), with what the 1992 reviews add. The reviews say the
+per-sample MIDI settings allow up to eight parts on separate channels or key ranges (reported: [Recording Musician](https://www.muzines.co.uk/articles/steal-of-the-century/3001)).
 
-| ID | The document | Reported | Tag |
+| ID | The document | The unit | Tag |
 |---|---|---|---|
 | X1 | velocity | can be switched off for each sample | reported ([Music Technology](https://www.muzines.co.uk/articles/akai-s01-sampler/2362)) |
+| X2 | clock, start, stop not recognised (D9) | the receive interrupt drops every System Real-Time byte (`0xF8` and above) before parsing, so these and active sensing are ignored | code |
+| X3 | the channel messages of the chart | one handler for each status class through an 8-entry table at `0xA786`: note off (`0xA7EF`), note on (`0xA815`), control change (`0xA796`), program change (`0xA898`), pitch bend (`0xA856`), system (`0xA8CA`); poly and channel pressure share one handler (`0xA8C9`). What each handler does was not decoded; running status is kept | code |
+| X4 | the SysEx IDs (V1) and a format sent to Akai dealers (V3) | the byte after `F0` is held as the manufacturer ID and two are taken: Akai `47`, whose command set is in [midi-undocumented.md](https://wiki.jamtronix.com/s01/midi-undocumented/index.md#messages), and the universal non-real-time `7E` | code |
+| X5 | STA, the Sample Dump Standard (D11) | taken only for the unit's own device ID (held at `0x0106`) or the broadcast ID `0x7F`; the sub-IDs matched (table at `0xA9F1`) are `01` dump header, `02` data packet, `03` dump request and `7C`–`7F` wait, cancel, NAK and ACK. No other universal message is matched, so an Identity Request presumably goes unanswered (inferred) | code |
+| X6 | a dump request is answered with the SOI data (D15) | none of the seven live Akai commands sends anything; the reply path was not found. Command 0's end-of-message routine (`0x89B2`) may be the dump request, not decoded | code |

@@ -108,7 +108,7 @@ Libraries on these disks are usually the makers' or third parties' copyrighted s
 
 | ID | Format | Models | Medium | Layout in brief | Tag |
 |---|---|---|---|---|---|
-| F46 | [DPX backup disk](https://wiki.jamtronix.com/dpx-1/file-formats/index.md#the-dpx-backup-disk) | DPX-1, from 2.2 | 3.5" DS/DD, formatted in the unit | the samples and playback settings in Oberheim's own layout, with the panel settings if asked; read only by a DPX-1; not published | documented ([DPX-1 2.1 and 2.2 addendum](https://audiopro.r-massive.com/Oberheim/DPX/Oberheim%20DPX-1%20OS%20Firmware%202.1%20%26%202.2%20Addendum.pdf)) |
+| F46 | [DPX backup disk](https://wiki.jamtronix.com/dpx-1/file-formats/index.md#the-dpx-backup-disk) | DPX-1, from 2.2 | 3.5" DS/DD, formatted in the unit | the samples and playback settings in Oberheim's own layout, with the panel settings if asked; read only by a DPX-1; not published. The first sector carries the text `(c)1987 Oberheim/ECC DPX-1` and, at `+0x1c`, the code of the format the sounds came from | documented ([DPX-1 2.1 and 2.2 addendum](https://audiopro.r-massive.com/Oberheim/DPX/Oberheim%20DPX-1%20OS%20Firmware%202.1%20%26%202.2%20Addendum.pdf)); code (the [signature and header bytes](https://wiki.jamtronix.com/dpx-1/file-formats/index.md#oberheim-dpx-1-backup)) |
 
 ## The tools
 
@@ -261,7 +261,7 @@ What each tool does with each format, as its own pages say (reported). Links go 
 | X15 | [ASR-10](https://wiki.jamtronix.com/asr-10/file-formats/index.md) | Akai and Roland sample disks, from OS 3.00 | reported ([Ensoniq EPS/ASR knowledge base](https://ensoniqsamplers.com/epsasr/026.html)) |
 | X16 | [K2000, K2500, K2600](https://wiki.jamtronix.com/k2000/file-formats/index.md) | Akai, Roland, Ensoniq and other sampler formats; WAV, AIFF and MIDI files | documented ([Kurzweil](https://kurzweil.com/k2000/)) |
 | X17 | [DSM-1](https://wiki.jamtronix.com/dsm-1/file-formats/index.md) | DSS-1 disks, up to four systems each; only oscillator 1's multisounds play | documented; reported ([Music Technology, Jan 1988](https://www.muzines.co.uk/articles/this-years-model/2225)) |
-| X18 | [DPX-1](https://wiki.jamtronix.com/dpx-1/file-formats/index.md#what-it-reads) | Emulator II performance disks, Prophet 2000-series, Ensoniq Mirage and (from 2.1) Akai S900 disks, converted to 12-bit; Optical Media CD-ROMs | documented; reported ([Sound On Sound](https://www.muzines.co.uk/articles/oberheim-dpx1-sample-player/2478)) |
+| X18 | [DPX-1](https://wiki.jamtronix.com/dpx-1/file-formats/index.md#how-the-22-code-reads-each-format) | Emulator II performance disks, Prophet 2000-series, Ensoniq Mirage and (from 2.1) Akai S900 disks, converted to 12-bit; Optical Media CD-ROMs. In the 2.2 code, six format objects (those four, the sample dump standard and its own backup) each test the first sector or the SysEx buffer for a signature, the Mirage's being the fallback that always matches; all fill one internal recording form of start, end, two loops and direction | documented; reported ([Sound On Sound](https://www.muzines.co.uk/articles/oberheim-dpx1-sample-player/2478)); code (the detectors); inferred (the S900, Prophet and Mirage labels) |
 
 ## Sources
 

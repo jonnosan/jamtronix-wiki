@@ -32,43 +32,106 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#summary">Summary</a></li><li><a href="#messages">Messages</a></li><li><a href="#how-it-was-found">How it was found</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">DPX-1 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/oberheim/">Oberheim</a> › <a href="/dpx-1/">DPX-1</a> › Undocumented MIDI · last changed 28 Dec 2026 (9de2c83) · <a id="report" data-title="DPX-1 Undocumented MIDI" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/dpx-1/midi-undocumented.md">GitHub</a> · <a href="/dpx-1/midi-undocumented/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Oberheim DPX-1: Undocumented MIDI. jamtronix wiki, https://wiki.jamtronix.com/dpx-1/midi-undocumented/ (last changed 28 Dec 2026, 9de2c83). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/dpx-1/" >Overview</a><a href="/dpx-1/midi-documented/" >Documented MIDI</a><a href="/dpx-1/midi-undocumented/" class="on">Undocumented MIDI</a><a href="/dpx-1/hardware/" >Hardware</a><a href="/dpx-1/boot-and-firmware/" >Boot and firmware</a><a href="/dpx-1/file-formats/" >File formats</a><a href="/dpx-1/menu-map/" >Menu map</a><a href="/dpx-1/sources/" >Sources</a><a href="/dpx-1/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="oberheim-dpx-1-undocumented-midi">Oberheim DPX-1: undocumented MIDI</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#summary">Summary</a></li><li><a href="#messages">Messages</a></li><li><a href="#standing-hunts">Standing hunts</a></li><li><a href="#how-it-was-found">How it was found</a></li><li><a href="#practical-notes">Practical notes</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">DPX-1 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/oberheim/">Oberheim</a> › <a href="/dpx-1/">DPX-1</a> › Undocumented MIDI · last changed 28 Dec 2026 (63f3642) · <a id="report" data-title="DPX-1 Undocumented MIDI" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/dpx-1/midi-undocumented.md">GitHub</a> · <a href="/dpx-1/midi-undocumented/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Oberheim DPX-1: Undocumented MIDI. jamtronix wiki, https://wiki.jamtronix.com/dpx-1/midi-undocumented/ (last changed 28 Dec 2026, 63f3642). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/dpx-1/" >Overview</a><a href="/dpx-1/midi-documented/" >Documented MIDI</a><a href="/dpx-1/midi-undocumented/" class="on">Undocumented MIDI</a><a href="/dpx-1/hardware/" >Hardware</a><a href="/dpx-1/boot-and-firmware/" >Boot and firmware</a><a href="/dpx-1/file-formats/" >File formats</a><a href="/dpx-1/menu-map/" >Menu map</a><a href="/dpx-1/sources/" >Sources</a><a href="/dpx-1/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="oberheim-dpx-1-undocumented-midi">Oberheim DPX-1: undocumented MIDI</h1>
 <p>Everything the firmware accepts or sends that no maker's document for this device describes.</p>
 <h2 id="summary">Summary</h2>
-<p><strong>None found.</strong> No program image was read and no unit tried, and no public source reports a message beyond the
-documented set (<a href="/dpx-1/midi-documented/">Documented MIDI</a>). Oberheim gives the unit no SysEx of its own, so the sample
-dump standard is the only data path, and nothing presses a key or reads the display over MIDI.</p>
+<p><strong>One message: an E-mu SysEx frame, <code>F0 18 … F7</code>, is taken in silently as Emulator II sample data</strong> (<span class="t t-code">code</span>, 2.2).
+Oberheim documents no SysEx of its own, and the code has none: besides that frame, only the sample dump standard
+(<code>F0 7E</code>) is recognised, and it is the only SysEx that answers. There is no device inquiry and no vendor command set,
+and <strong>no remote panel</strong>: the display is write-only latches that no SysEx reads back, and the keys are read from the
+panel's own matrix, which no SysEx feeds. Everything else that is received is handled as documented
+(<a href="/dpx-1/midi-documented/#the-22-code-as-it-parses-midi">Documented MIDI</a>). Read from the 2.2 program; nothing was tried on a unit.</p>
 <h2 id="messages">Messages</h2>
-<p>None found.</p>
-<h2 id="how-it-was-found">How it was found</h2>
-<p>Not studied. Where to look first:</p>
 <div class="tw"><table>
 <thead>
 <tr>
 <th>ID</th>
-<th>What</th>
-<th>Why</th>
+<th>Message</th>
+<th>Direction</th>
+<th>What it does</th>
 <th>Tag</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><a class="rid" id="L1" href="#L1">L1</a></td>
-<td>the MIDI receive routine in the 2.2 EPROMs</td>
-<td>the only firmware; a 68000 program, so its SysEx test is easy to find</td>
-<td><span class="t t-inferred">inferred</span></td>
+<td><a class="rid" id="U1" href="#U1">U1</a></td>
+<td><code>F0 18 … F7</code> (<code>18</code> is E-mu Systems' maker ID)</td>
+<td>in</td>
+<td>accepted as Emulator II sample data: the detector for format <code>0x07</code> tests the SysEx buffer for <code>F0 18</code> and a closing <code>F7</code>, and that format's loader takes it (<a href="/dpx-1/file-formats/#emulator-ii">File formats</a>); in no published chart. Whether it clears memory first, as a sample dump does, is not traced</td>
+<td><span class="t t-code">code</span></td>
 </tr>
 <tr>
-<td><a class="rid" id="L2" href="#L2">L2</a></td>
-<td>whether a SysEx with Oberheim's ID (<code>10</code>) is parsed</td>
-<td>Oberheim's other products of the time use SysEx; this one is documented without</td>
-<td><span class="t t-inferred">inferred</span></td>
+<td><a class="rid" id="U2" href="#U2">U2</a></td>
+<td>any other SysEx</td>
+<td>in</td>
+<td>read to its <code>F7</code> and dropped, with no reply; this includes Oberheim's own maker ID, <code>10</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="standing-hunts">Standing hunts</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Hunt</th>
+<th>Result</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="H1" href="#H1">H1</a></td>
+<td>Test, service or factory mode</td>
+<td>present: a service menu of 16 tests, entered by holding keys at power-on (<a href="/dpx-1/boot-and-firmware/#B7">Boot and firmware</a>, <a href="/dpx-1/menu-map/#service-tests">Menu map</a>); not reachable over MIDI</td>
+<td><span class="t t-code">code</span></td>
 </tr>
 <tr>
-<td><a class="rid" id="L3" href="#L3">L3</a></td>
-<td>how the HDX-20 and the CDS3 CD-ROM talk to it</td>
-<td>the CD-ROM drive starts the load itself, as if dumping data; the link may be MIDI-like serial over the DB-9</td>
-<td><span class="t t-inferred">inferred</span></td>
+<td><a class="rid" id="H2" href="#H2">H2</a></td>
+<td>Remote panel, reading the display</td>
+<td>absent: the display is write-only latches and no SysEx returns it</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H3" href="#H3">H3</a></td>
+<td>Remote panel, pressing keys</td>
+<td>absent: keys are read from the panel matrix, and no SysEx feeds the key scan</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H4" href="#H4">H4</a></td>
+<td>Anything else</td>
+<td>the E-mu frame (U1); nothing else hidden</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="how-it-was-found">How it was found</h2>
+<p>Read off line from the 2.2 EPROMs with Ghidra's 68000 module (<a href="/dpx-1/sources/#tools">Sources</a>). The MIDI receive
+interrupt (<code>0x40f996</code>) fills a ring buffer; the parser <code>FUN_0040f76a</code> is a running-status state machine; on <code>F0</code> the
+SysEx routine <code>FUN_0040fc4c</code> reads the header into the buffer at <code>0x1370</code> and the routine <code>FUN_004038fc</code> runs the six
+format detectors against it (<a href="/dpx-1/file-formats/#how-the-22-code-reads-each-format">File formats</a>). The two that test
+the SysEx buffer are the sample dump standard's (<code>F0 7E</code>) and the E-mu frame's (<code>F0 18</code>); a message neither claims is
+flushed to <code>F7</code>.</p>
+<h2 id="practical-notes">Practical notes</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Note</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="N1" href="#N1">N1</a></td>
+<td>A script can select presets and move samples, and nothing else: there is no message to press a key, read the display or ask the unit what it is</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N2" href="#N2">N2</a></td>
+<td>Sending an <code>F0 18</code> frame from an Emulator II tool to a DPX-1 is a sample load, not a no-op; treat it like a sample dump</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (its effect on memory)</td>
 </tr>
 </tbody>
 </table></div>
@@ -83,7 +146,7 @@ dump standard is the only data path, and nothing presses a key or reads the disp
 <tbody>
 <tr>
 <td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
-<td>Does the unit answer any SysEx other than the sample dump standard?</td>
+<td>The layout the E-mu frame must have for the loader to accept it, and whether it clears memory as it starts</td>
 </tr>
 <tr>
 <td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
@@ -95,7 +158,7 @@ dump standard is the only data path, and nothing presses a key or reads the disp
 </tr>
 </tbody>
 </table></div><div data-pagefind-ignore><h2 id="pages">DPX-1 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/dpx-1/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/dpx-1/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><b>Undocumented MIDI</b></td><td>what the firmware accepts or sends beyond the documents</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/dpx-1/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/dpx-1/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/dpx-1/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/dpx-1/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/dpx-1/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/dpx-1/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>28 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 28 Dec 2026 from 555ed00 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 28 Dec 2026 from f8b21be · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

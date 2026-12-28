@@ -32,11 +32,15 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#summary">Summary</a></li><li><a href="#messages">Messages</a></li><li><a href="#how-it-was-found">How it was found</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">S01 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/akai/">Akai</a> › <a href="/s01/">S01</a> › Undocumented MIDI · last changed 28 Dec 2026 (9de2c83) · <a id="report" data-title="S01 Undocumented MIDI" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/s01/midi-undocumented.md">GitHub</a> · <a href="/s01/midi-undocumented/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Akai S01: Undocumented MIDI. jamtronix wiki, https://wiki.jamtronix.com/s01/midi-undocumented/ (last changed 28 Dec 2026, 9de2c83). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/s01/" >Overview</a><a href="/s01/midi-documented/" >Documented MIDI</a><a href="/s01/midi-undocumented/" class="on">Undocumented MIDI</a><a href="/s01/hardware/" >Hardware</a><a href="/s01/boot-and-firmware/" >Boot and firmware</a><a href="/s01/file-formats/" >File formats</a><a href="/s01/menu-map/" >Menu map</a><a href="/s01/sources/" >Sources</a><a href="/s01/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="akai-s01-undocumented-midi">Akai S01: undocumented MIDI</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#summary">Summary</a></li><li><a href="#messages">Messages</a></li><li><a href="#how-it-was-found">How it was found</a></li><li><a href="#practical-notes">Practical notes</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">S01 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/akai/">Akai</a> › <a href="/s01/">S01</a> › Undocumented MIDI · last changed 28 Dec 2026 (f8b21be) · <a id="report" data-title="S01 Undocumented MIDI" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/s01/midi-undocumented.md">GitHub</a> · <a href="/s01/midi-undocumented/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Akai S01: Undocumented MIDI. jamtronix wiki, https://wiki.jamtronix.com/s01/midi-undocumented/ (last changed 28 Dec 2026, f8b21be). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/s01/" >Overview</a><a href="/s01/midi-documented/" >Documented MIDI</a><a href="/s01/midi-undocumented/" class="on">Undocumented MIDI</a><a href="/s01/hardware/" >Hardware</a><a href="/s01/boot-and-firmware/" >Boot and firmware</a><a href="/s01/file-formats/" >File formats</a><a href="/s01/menu-map/" >Menu map</a><a href="/s01/sources/" >Sources</a><a href="/s01/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="akai-s01-undocumented-midi">Akai S01: undocumented MIDI</h1>
 <p>Everything accepted or sent that the documents leave out.</p>
 <h2 id="summary">Summary</h2>
-<p>None found. The S01's own SysEx (model byte <code>57</code>) is documented to exist but its byte layout was never published, so
-the whole format is undocumented; nobody is known to have decoded it, and no firmware was read here.</p>
+<p>Akai documented that the S01 has its own SysEx (model byte <code>57</code>) but never published the format. The OS 1.0 code,
+read off line, gives its command set: a command byte below <code>0x0E</code> after the Akai header, of which seven commands
+are live, each a <strong>real-time edit of one of 24 parameters</strong> that the front panel edits too. They are <strong>write-only</strong>:
+none sends a reply. The other seven command numbers are refused. Among the commands decoded, none reads the display,
+presses a key, or reads, writes or runs arbitrary memory; command 0's end-of-message routine and the Sample Dump
+handlers are not decoded. Nothing here was tried on a unit.</p>
 <h2 id="messages">Messages</h2>
 <div class="tw"><table>
 <thead>
@@ -51,14 +55,62 @@ the whole format is undocumented; nobody is known to have decoded it, and no fir
 <tr>
 <td><a class="rid" id="U1" href="#U1">U1</a></td>
 <td><code>F0 47 … 57 …</code></td>
-<td>the S01's own sample and settings dumps (SOI). Layout not known</td>
+<td>the S01's own sample and settings dumps (SOI). Layout not known; where the unit takes them in its command set was not found</td>
 <td><span class="t t-documented">documented</span> (that it exists); layout not found</td>
+</tr>
+<tr>
+<td><a class="rid" id="U2" href="#U2">U2</a></td>
+<td><code>F0 47</code>, header, command, data, <code>F7</code></td>
+<td>after the header a command byte below <code>0x0E</code> (held at <code>0x0096</code>) picks a handler twice: one per data byte from a table at <code>0xAAF8</code>, as the bytes arrive, and one at <code>F7</code> from a table at <code>0xABB0</code>. An edit takes effect as its bytes arrive, then sets a "changed" flag (bit 6 of <code>0x0075</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U3" href="#U3">U3</a></td>
+<td>commands 4, 5, 6, 7, 9, 10, 13</td>
+<td>the live ones: each stores a selector and a value into the engine's current-value registers (selector <code>0x0069</code>, <code>0x008d</code>, a 14-bit value in <code>0x005b</code>/<code>0x005c</code>, <code>0x0105</code>), within its own range: command 4 a block of up to <code>0x5D</code> bytes; 5 and 7 a value below 8 at index 5; 6 up to <code>0x16</code> bytes; 9 a value below <code>0xC</code>; 13 a value below <code>0x30</code>; 10's range not read. None replies</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U4" href="#U4">U4</a></td>
+<td>commands 0, 1, 2, 3, 8, 11, 12</td>
+<td>refused: each per-byte handler goes to a common abort (<code>0xACD4</code>). Command 0 alone has an end-of-message routine, a far one at <code>0x89B2</code>, not decoded</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U5" href="#U5">U5</a></td>
+<td>the 24 parameters</td>
+<td>the selector indexes a 24-entry table at <code>0xB30E</code> (<code>0x00</code>–<code>0x17</code>; <code>0x18</code> up read as <code>0xFF</code>, no slot) giving a slot in a parameter record array at <code>0x010f</code>; the value is clamped to that parameter's minimum and maximum, held as BCD (<code>0x0112</code>, <code>0x0113</code>). Selectors 0–7 step through records 23 bytes (<code>0x17</code>) apart, which the reset code sets up; selectors 8 to <code>0x17</code> are 16 single settings. The control-change handler writes the same value registers, and the panel edits the same table. Which musical parameter each slot is was not found: the operator's manual (<a href="https://archive.org/details/synthmanual-akai-S01ownersmanual">Internet Archive</a>) gives only the SysEx IDs, with no parameter numbers</td>
+<td><span class="t t-code">code</span>; <span class="t t-documented">documented</span> (the manual)</td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="how-it-was-found">How it was found</h2>
-<p>Not studied: no firmware read, no unit tried, and no third-party work on the S01's MIDI was found in searches of the
-usual archives and code hosts.</p>
+<p>The two EPROM images of OS 1.0 were read in Ghidra with a MELPS 740 processor module (<a href="https://github.com/aleph-void/AV-Ghidra-SLEIGH-Mitsubishi-M740">Ghidra-Rare's M740</a>),
+starting from the interrupt vectors. The serial receive interrupt leads to the status-class table, its system
+entry to the SysEx parser, and that to the two Akai command tables. No third-party work on the S01's MIDI was found
+in searches of the usual archives and code hosts.</p>
+<h2 id="practical-notes">Practical notes</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Note</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="N1" href="#N1">N1</a></td>
+<td>An edit is applied as each data byte arrives, so a message cut short may still have changed a parameter</td>
+<td><span class="t t-code">code</span> (per-byte handlers); <span class="t t-inferred">inferred</span> (the effect)</td>
+</tr>
+<tr>
+<td><a class="rid" id="N2" href="#N2">N2</a></td>
+<td>A Sample Dump Standard message is ignored unless it carries the unit's device ID or <code>0x7F</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="open-questions">Open questions</h2>
 <div class="tw"><table>
 <thead>
@@ -70,19 +122,27 @@ usual archives and code hosts.</p>
 <tbody>
 <tr>
 <td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
-<td>The layout of the SOI dumps and of the dump request (the manual says a request is answered: <a href="/s01/midi-documented/#bulk-dump">D15</a>)</td>
+<td>The layout of the SOI dumps and of the dump request (the manual says a request is answered: <a href="/s01/midi-documented/#bulk-dump">D15</a>); whether command 0's routine is that request</td>
 </tr>
 <tr>
 <td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
-<td>Whether the S01 answers a Universal Identity Request</td>
+<td>Whether the S01 answers a Universal Identity Request: the code matches only the Sample Dump Standard's sub-IDs (<a href="/s01/midi-documented/#where-the-unit-differs-from-the-documents">X5</a>)</td>
 </tr>
 <tr>
 <td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
 <td>Which of the two MIDI inputs a dump goes to, or both</td>
 </tr>
+<tr>
+<td><a class="rid" id="Q4" href="#Q4">Q4</a></td>
+<td>The bytes of the Akai header between <code>47</code> and the command byte, and whether <code>57</code> is checked there</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q5" href="#Q5">Q5</a></td>
+<td>Which of the 24 parameters each selector edits</td>
+</tr>
 </tbody>
 </table></div><div data-pagefind-ignore><h2 id="pages">S01 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/s01/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/s01/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><b>Undocumented MIDI</b></td><td>what the firmware accepts or sends beyond the documents</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/s01/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/s01/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/s01/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/s01/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/s01/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/s01/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>28 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 28 Dec 2026 from 555ed00 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 28 Dec 2026 from f8b21be · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

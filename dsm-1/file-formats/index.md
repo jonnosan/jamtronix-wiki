@@ -44,7 +44,7 @@ files (a missing name gives a "no file" error) (inferred from U1–U6).
 
 ### Directory and file layout
 
-Not decoded. No published description of the directory, the allocation table or the system file was found: not in the owner's manual, the [Music Technology, January 1988](https://www.muzines.co.uk/articles/this-years-model/2225) review or the owners' imaging notes on the [HxC forum](https://hxc2001.com/floppy/forum/viewtopic.php?p=14899).
+Not decoded. The firmware read did not trace the disk code, and no published description of the directory, the allocation table or the system file was found: not in the owner's manual, the [Music Technology, January 1988](https://www.muzines.co.uk/articles/this-years-model/2225) review or the owners' imaging notes on the [HxC forum](https://hxc2001.com/floppy/forum/viewtopic.php?p=14899).
 
 ### Data as sent over MIDI
 

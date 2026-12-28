@@ -2,7 +2,7 @@
 
 ## Firmware images
 
-The whole program is in two 28-pin EPROMs; there is no loader. Versions, from the service manual's engineering change
+The whole program is in two 28-pin EPROMs, 27256 or 27512 by a jumper (documented: schematic 2114, sheet 2); there is no loader. Versions, from the service manual's engineering change
 orders (ECOs) and the 2.1/2.2 addendum:
 
 | ID | Version | What changed | Kit, ECO | Tag |
@@ -18,6 +18,16 @@ orders (ECOs) and the 2.1/2.2 addendum:
 The addendum says 2.1 includes much of 1.3, 1.4 and 1.5, so a unit updated from 1.0 or 1.1 gets all of it new
 (documented).
 
+## Image format
+
+| ID | Item | Value | Tag |
+|---|---|---|---|
+| F1 | Layout | a plain 68000 program, big-endian: the H EPROM holds the even bytes (the high byte of each word), the L EPROM the odd ones; interleaved, 2.2 is 128 KB (two 27512s) and 1.4 64 KB (two 27256s) | code |
+| F2 | Load address | `0x400000`; the stack and reset addresses at the start are `0x00001e8c` and `0x0040054e` | code |
+| F3 | Start-up table | the bytes from `0x08` to `0xBF` are not vectors but a run-length-packed image of start-up RAM (a count, a flag, 0 for a fill, and data); the reset code unpacks it and builds the working vector table in RAM at 0 | code |
+| F4 | Markings | `(C)1988,ECC DEVELOPMENT` at `0x4000cc`; no symbols, file names or assertion texts (849 strings in all), so the program is read by its structure | code |
+| F5 | Integrity check | none found on the program itself: no checksum or signature test of the EPROMs | inferred (none seen in the read) |
+
 ## Boot sequence
 
 | ID | Step | Tag |
@@ -26,7 +36,10 @@ The addendum says 2.1 includes much of 1.3, 1.4 and 1.5, so a unit updated from 
 | B2 | With no disk loaded, **patch 01 plays a sawtooth from ROM and 02–04 sine waves**: Oberheim's own test of the outputs after an upgrade | documented ([service manual](https://audiopro.r-massive.com/Oberheim/DPX/Oberheim%20DPX-1%20Service%20Manual.pdf)) |
 | B3 | Volume (CC 7) starts at full from 2.2 | documented |
 | B4 | The software version is shown under EXTENDED FUNCTIONS | documented |
-| B5 | No power-on key combination is documented or reported | documented; reported (none in [Sound On Sound](https://www.muzines.co.uk/articles/oberheim-dpx1-sample-player/2478) or the owners' pages) |
+| B5 | No power-on key combination is documented or reported; the code has one, for the service menu ([B7](#B7)) | documented; reported (none in [Sound On Sound](https://www.muzines.co.uk/articles/oberheim-dpx1-sample-player/2478) or the owners' pages); code (B7) |
+| B6 | At reset a start-up latch makes the EPROMs answer at every address (RAM is disabled), so the 68000 reads its vectors from them; the first access to the EPROMs' own block at `0x400000` clears it and work RAM appears at 0 | documented (schematic 2114: the START latch and U308); inferred (the sequence) |
+| B7 | **Service menu at power-on.** The reset code reads the front-panel key latch (`0xFF9C01`); if it reads `0x44` (ASCII `D`: bits 2 and 6) it enters a service menu of 16 numbered tests instead of starting normally ([menu-map.md](https://wiki.jamtronix.com/dpx-1/menu-map/index.md#service-tests)). The service code reads those two bits as separate keys, so two keys held together probably give that value; which keys is not known ([Q4](#Q4)) | code; inferred (two keys) |
+| B8 | Otherwise the reset code unpacks start-up RAM ([F3](#F3)), runs its start-up routines and starts the player; leaving the service menu takes the same path | code |
 
 ## Firmware update
 
@@ -36,11 +49,19 @@ The addendum says 2.1 includes much of 1.3, 1.4 and 1.5, so a unit updated from 
 | U2 | Going to 2.2 from anything but 2.1 (that is, from 1.x) also needs a jumper by C409 moved | documented (ECO 1117) |
 | U3 | 2.1 or 2.2 must be in before the CD-ROM / voice outputs kit; the earliest units also need a 13-conductor cable added to the analogue board (kit 770107) | documented |
 | U4 | No third-party firmware is known | reported (none found) |
+| U5 | The board takes 27256 or 27512 EPROMs, chosen by a jumper on pin 1 (+5 V for the 27256, CPU address line A16 for the 27512): up to 128 KB of program without changing the board | documented (schematic 2114, sheet 2) |
+
+## Custom firmware
+
+| ID | Item | Value | Tag |
+|---|---|---|---|
+| C1 | Feasibility | the program is plain 68000 code in socketed EPROMs with no check on it ([F5](#F5)), and Ghidra reads it cleanly; a new build would have to reproduce the start-up RAM table, the disk-transfer routines the program copies into RAM, the voice-engine timing and the format loaders. Possible to study, a large job to build; none is known | inferred |
 
 ## Open questions
 
 | ID | Question |
 |---|---|
-| Q1 | The EPROM size of each version, and what the C409 jumper selects |
+| Q1 | Which versions other than 1.4 (27256s) and 2.2 (27512s, [F1](#F1)) ship on which size; whether the jumper ECO 1117 moves by C409 is the board's 27256/27512 jumper (not stated in either document) |
 | Q2 | How the unit tells the HDX-20 and the CD-ROM drive apart from a floppy |
 | Q3 | What 1.5 changed |
+| Q4 | Which front-panel keys, held at power-on, make the key latch read `0x44` and open the service menu |
