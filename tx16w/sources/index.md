@@ -43,5 +43,8 @@ issued as freeware by NuEdge ([download page](http://www.nuedge.net/typhoon2000/
 | A10 | [HxC forum: TX16W](https://hxc2001.com/floppy/forum/viewtopic.php?p=5938) | disk geometry and emulator set-up |
 | A11 | [SoX tx16w.c](https://sourceforge.net/p/sox/code/ci/master/tree/src/tx16w.c) | the wave format in working code, with its history from 1993 |
 | A12 | [bhamadicharef/Yamaha-TX16W-Schematics](https://github.com/bhamadicharef/Yamaha-TX16W-Schematics) | the TX16W's schematics as images and PDF |
+| A13 | [jacobvosmaer/dwvw](https://github.com/jacobvosmaer/dwvw) | DWVW encoder/decoder converting to/from AIFF; Typhoon's lossless wave codec |
+| A14 | [The DWVW audio compression format](https://blog.jacobvosmaer.nl/0055-dwvw/) | bit-level description: (width delta, sample delta) pairs, width delta unary coded with stop bit, sign omitted for zero delta, implied leading 1 dropped, widths wrap mod 16, deltas mod 65536, ratio about 50% |
+| A15 | [Converting AKWF waveforms to TX16W format](https://blog.jacobvosmaer.nl/0042-akwf-tx16w/) | worked conversion into the native Yamaha wave format on disk |
 
 No [MAME](https://github.com/mamedev/mame/tree/master/src/mame/yamaha) driver for the TX16W exists as of 28 Dec 2026.

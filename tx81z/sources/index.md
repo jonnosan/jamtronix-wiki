@@ -42,3 +42,4 @@ Text extraction and OCR of the scanned documents; nothing else.
 | A17 | [BobanSpasic/MiniTX81z](https://github.com/BobanSpasic/MiniTX81z) | a bare-metal Raspberry Pi TX81Z engine on MiniDexed's base, using the YM2414 low-level emulation |
 | A18 | [Wikipedia: Yamaha TX81Z](https://en.wikipedia.org/wiki/Yamaha_TX81Z) | history |
 | A19 | [altstrument](https://altstrument.org/) and the [awesome firmware list: Yamaha](https://github.com/Lapin/awesome-music-gear-firmware#yamaha) | neither lists firmware or a page for the TX81Z, as of 28 Dec 2026 |
+| A20 | [masanaohayashi/vgm2syx](https://github.com/masanaohayashi/vgm2syx) | MIT Python script converting YM2151 voices from VGM/VGZ into TX81Z SysEx banks; encodes the operator ordering, the firmware's frequency lookup, output-level curve and algorithm-dependent carrier compensation |

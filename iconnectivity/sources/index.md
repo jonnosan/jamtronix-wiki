@@ -45,6 +45,7 @@ meta events, byte counts):
 | A9 | [intelliriffer/iConfigMac26](https://github.com/intelliriffer/iConfigMac26) | another Qt 6 build of [iConnectivity/iConfig](https://github.com/iConnectivity/iConfig) for Apple Silicon Macs |
 | A10 | [Drumfix/mio-rtpdriver](https://github.com/Drumfix/mio-rtpdriver) | a Linux ALSA client for the Ethernet port of iConnectivity's mio and iConnectMIDI units; notes where their network MIDI departs from the specification ([midi-documented.md](https://wiki.jamtronix.com/iconnectivity/midi-documented/index.md#W11)) |
 | A11 | [g-s-k/mio-rtp-rust](https://github.com/g-s-k/mio-rtp-rust) | a Rust rewrite of [Drumfix/mio-rtpdriver](https://github.com/Drumfix/mio-rtpdriver), unfinished |
+| A12 | [iConnectivity/user-guides](https://github.com/iConnectivity/user-guides) | maker's own GitHub repo: the classic and TNG SysEx command guides as Markdown (guides/sysex-classic, guides/sysex-tng) and tools/sysex_check.py |
 
 We found no teardown, processor identification, decode of the update payload, description of test mode, or
 alternative firmware.

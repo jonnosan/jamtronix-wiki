@@ -44,6 +44,7 @@ blob, the Altera `.jbc`) is a next pass, not done here.
 | A10 | [kepikoi/avb-bridge](https://github.com/kepikoi/avb-bridge) | a MIDI proxy app for MOTU AVB interfaces |
 | A11 | [FW//RADAR: MOTU 828es](https://fwradar.com/p/motu-828es) | a firmware tracker's page: MOTU's latest release 1.4.8 (July 2026) and its notes |
 | A12 | [Bonsembiante, "Reverse engineering a dead MOTU audio interface"](https://bonsembiante.hashnode.dev/reverse-engineering-a-dead-motu-audio-interface-to-detect-its-failure) | an UltraLite AVB, which shares this firmware: its serial console, U-Boot log, SPI flash dump and the flash layout found by binwalk |
+| A13 | [VincentLoy/motu-828es-linux](https://github.com/VincentLoy/motu-828es-linux) | Linux (PipeWire, Rust) support for the 828es over USB with measured behaviours: clock reports invalid for ~1.5 s after a rate change (kernel `snd-usb-audio` needs the MOTU clock quirk, in 7.1 stable, absent from 6.12) |
 
 We found no MOTU AVB protocol disassembly, 828es firmware teardown or service-mode report; the projects above work
 through MOTU's documented HTTP datastore and OSC APIs, or the USB audio interface, and the write-up here is our own

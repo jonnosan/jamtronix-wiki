@@ -43,3 +43,5 @@ None: no tool was run.
 | A13 | [yuyoi/AKAI-CD-ISO-MAKER](https://github.com/yuyoi/AKAI-CD-ISO-MAKER) | builds, reads and edits S1000/S2000/S3000 sample CD images; its S3000 mode marked experimental and its discs untried on a sampler |
 | A14 | [egasimus/mpcemu](https://github.com/egasimus/mpcemu) | a NEC V53 emulator and disassembler written for the MPC2000XL's OS; the same CPU family as the S3000's |
 | A15 | [altstrument: S3000 / S3000XL](https://altstrument.org/devices/akai-s3000/) | the custom-firmware directory's entry: no custom firmware known; lists the Akai CD ISO Maker |
+| A17 | [Lakai: S2000/S3000XL/S3200XL SysEx notes](https://lakai.sourceforge.net/docs/s2000_sysex.html) | Frank Neumann's 2002 notes (typed from a printout): multi-part layout with 16 parts, program change channel selects the multi part, multi header and part byte offsets |
+| A18 | [Akai S3000 Floppy Disk Editor](https://github.com/pageorge/Akai-S3000-Floppy-Disk-Editor) | SwiftUI macOS app to read and write S3000XL floppy .img images (programs, keyzones, filter/loop settings), using Greaseweazle to get the images |

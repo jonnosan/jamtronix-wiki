@@ -48,3 +48,4 @@ The Microwave I's EPROMs were not read.
 | A13 | [Wikipedia: Waldorf Music](https://en.wikipedia.org/wiki/Waldorf_Music) | model years, the OS 2.0 upgrade, hardware revisions |
 | A14 | [Lapin/awesome-music-gear-firmware](https://github.com/Lapin/awesome-music-gear-firmware) | the firmware list: no Waldorf heading, 28 Dec 2026; [puxenia](https://github.com/Szphynx/puxenia) appears under Ableton |
 | A15 | [reales/retromulator](https://github.com/reales/retromulator) | discoDSP's GPL v3 plug-in ([product page](https://www.discodsp.com/retromulator/)), built on [Gearmulator](https://github.com/dsp56300/gearmulator): its Microwave XT core is Gearmulator's Xenia, running the original OS |
+| A16 | [mw1utils](https://sourceforge.net/projects/mw1utils/) | Microwave I tools: mw1cardlist, mw1wav, mw1userwaves, USERWAV4 (card listing, wave to/from WAV, user waves); GitHub mirror kmi9000/mw1utils is a stub |

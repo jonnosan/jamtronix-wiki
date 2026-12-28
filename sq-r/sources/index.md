@@ -32,3 +32,4 @@ None.
 | A7 | [Vintage Synth Explorer: SQ-R](https://www.vintagesynth.com/ensoniq/sq-R) | the three models, voices, effects |
 | A8 | [altstrument](https://altstrument.org/) | the custom-firmware directory: no SQ page |
 | A9 | [awesome-music-gear-firmware](https://github.com/Lapin/awesome-music-gear-firmware) | the list: no Ensoniq heading |
+| A10 | [lentferj/ensqsqed](https://github.com/lentferj/ensqsqed) | Terminal SysEx browser for the SQ-R Plus (340 sounds, 80 presets, MULTI): documents that the SQ-R has no Bank Select and the group (Internal/ROM/Card A/Card B) is chosen by program changes 124-127 |

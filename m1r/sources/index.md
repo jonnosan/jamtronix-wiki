@@ -34,3 +34,6 @@ None.
 | A8 | [Syntaur forum: M1 self-test](https://forums.syntaur.com/t/does-the-korg-m1-have-a-self-test-diagnostic-mode/7941) | no self-test mode found in the M1 service manual |
 | A9 | [altstrument: M1](https://altstrument.org/devices/korg-m1/) | the custom-firmware directory's page: no firmware, the za0 emulator and a librarian |
 | A10 | [awesome-music-gear-firmware: Korg](https://github.com/Lapin/awesome-music-gear-firmware#korg) | the list's Korg heading; no M1 entry |
+| A11 | [KnobKraft Orm Korg M1 adaptation](https://github.com/christofmuc/KnobKraft-orm/blob/master/adaptations/Korg_M1.py) | working Python SysEx adaptation (Korg 0x42, M1 id 0x19; program, bank 0x1c/0x4c and all-data 0x50 dump request/response, generic device-detect) |
+| A12 | [Korg-M1-Loader](https://github.com/jdowson/Korg-M1-Loader) | Arduino Mega sketch (MIT) that streams factory-reset SysEx to an M1; a code reference for sending a whole-memory dump with pacing |
+| A13 | [korgutils](https://sourceforge.net/projects/korgutils/) | includes m1pcmcard2t, a converter from M1 PCM card data to the T-series format, plus tfloppylist/wav2t/tformat for T1/T2/T3 floppies (GitHub mirror kmi9000/korgutils is a stub, code is on SourceForge) |

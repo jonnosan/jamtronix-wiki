@@ -53,3 +53,5 @@ None: no tool was run.
 | A23 | [oletizi/audio-tools](https://github.com/oletizi/audio-tools) (archived; continued in [oletizi/ol_dsp](https://github.com/oletizi/ol_dsp)) | TypeScript S3000XL program, keygroup and sample header structures generated from a written specification |
 | A24 | [Akainoid](https://atariuptodate.de/en/15510/akainoid) | an Atari ST editor for S-series samples, programs and multis, mainly for the S3000XL |
 | A25 | [egasimus/dawless](https://github.com/egasimus/dawless) | a viewer and editor for S3000XL binary formats, among other instruments' |
+| A26 | [michaelsanois/recycle2-akai-s2000-research](https://github.com/michaelsanois/recycle2-akai-s2000-research) | Same author as the already-linked mesa2-research: static analysis of ReCycle 2's S2000 SCSI path. Concrete: 6-byte CDBs with MODE 09, SEND 0C, STATUS 0D, RECEIVE 0E; STATUS returns a 3-byte big-endian available count |
+| A27 | [S3000XL-VST](https://github.com/Tuth/S3000XL-VST) | GPLv3 VST3/AU that runs the user's own S3000XL firmware in headless MAME 0.288 (panel from MAME artwork, UART MIDI, ten outputs, working A/D sampling); no ROMs included |

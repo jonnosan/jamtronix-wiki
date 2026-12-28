@@ -45,3 +45,4 @@ Both are plain images with no wrapper. No Roland JP-8080 OS file is known; no MA
 | A13 | [altstrument](https://altstrument.org/) | the custom-firmware directory: no JP-8000 or JP-8080 entry, 28 Dec 2026 |
 | A14 | [awesome-music-gear-firmware: Roland](https://github.com/Lapin/awesome-music-gear-firmware#roland) | the list's Roland heading: no JP entry, 28 Dec 2026 |
 | A15 | [reales/retromulator](https://github.com/reales/retromulator) | discoDSP's GPL v3 plug-in, built on [Gearmulator](https://github.com/dsp56300/gearmulator) (the same upstream, not a separate effort); its JP-8000 core (JE-8086) runs the JP-8000 program on the emulated H8/3002 and four ESP chips; not the JP-8080 |
+| A16 | [ÜBERSAW](https://github.com/house-of-houses/ubersaw) | MIT Eurorack (Daisy Patch Init) implementation of the supersaw from the 39C3 reverse engineering: seven phase accumulators, an asymmetric detune table {0, 128, -128, 816, -824, 1408, -1440} |

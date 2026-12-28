@@ -46,3 +46,4 @@ None: no tool was run for this page.
 | A22 | [Killavic, MPC Extractor Classic](https://killaviccheatcodes.app/classic) | a closed-source app that opens and plays MPC2000 and XL beats from disks and images, and converts newer MPC projects back |
 | A23 | [altstrument: MPC2000 / 2000XL](https://altstrument.org/devices/akai-mpc2000/) | the custom-firmware directory's page: the mods, 2KXL PLUS, emulators and disk tools |
 | A24 | [awesome-music-gear-firmware: MPC2000 and MPC2000XL](https://github.com/Lapin/awesome-music-gear-firmware#mpc2000-and-mpc2000xl) | the list's heading for both models: the mod pack, emulators and disk tools |
+| A25 | [egasimus/mpcemu](https://github.com/egasimus/mpcemu) | Same repo as P1: its repo description names the MPC2000XL; V53 emulator/disassembler with an `mpc2kxl` run target (user-supplied `mpc2000xl.bin`). Half of the V53/V53A instruction set implemented (per README) |

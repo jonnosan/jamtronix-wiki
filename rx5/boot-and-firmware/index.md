@@ -4,8 +4,9 @@
 
 The program is on two EPROMs, labelled 512AV100 (IC21) and 512BV100 (IC77), each mapped as 32 KB into the top half
 of the 6809's space and switched by a ROMS line; ROM #1 is selected at reset (documented:
-[circuit diagram](https://www.polynominal.com/site/studio/gear/drum/yamaha_rx5/yamaha-rx5-service-manual.pdf)). No
-version number, update or dump is known, and none was read.
+[circuit diagram](https://www.polynominal.com/site/studio/gear/drum/yamaha_rx5/yamaha-rx5-service-manual.pdf)). A
+third-party dump of both EPROMs is listed in an archive of EPROM images, as an IC21 set (marked XB722) and an IC77
+27C256 (XB723) (reported); it was not read, and no version number or update is known.
 
 | ID | Version | Date | Source | Tag |
 |---|---|---|---|---|

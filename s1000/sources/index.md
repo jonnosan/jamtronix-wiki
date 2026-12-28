@@ -50,3 +50,4 @@ None: no tool was run.
 | A20 | [juanpc2018/Akai-S1000-Project](https://github.com/juanpc2018/Akai-S1000-Project) | an owner's collection of S1000 information, toward a recreation |
 | A21 | [reales/retromulator](https://github.com/reales/retromulator) | a plug-in whose "Akai S1000" is a sample engine that loads Akai disk images, not the S1000's firmware |
 | A22 | [altstrument: S1000](https://altstrument.org/devices/akai-s1000/) | the custom-firmware directory's page: no custom firmware listed, one CD tool |
+| A23 | [VinSamLib](https://github.com/lentferj/VinSamLib) | GUI librarian that reads E-mu E4B/EIII/ESI-32, Kurzweil KRZ and Akai S1000/S3000 content with its own parsers and builds loadable images |

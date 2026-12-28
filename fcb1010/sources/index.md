@@ -39,5 +39,6 @@ None.
 | A10 | [ludij/fcb1010](https://github.com/ludij/fcb1010) | a Web MIDI simulation of the panel; sending its state to a unit as SysEx is not yet done |
 | A11 | [mackatack/FCBInfinity](https://github.com/mackatack/FCBInfinity) | a rebuild of the internals around a Teensy, with an LCD, extra buttons and LEDs; source and schematics (2013) |
 | A12 | [JamesRyanATX/fcbnerd](https://github.com/JamesRyanATX/fcbnerd) | a macOS tool that maps the pedals' MIDI messages to computer actions |
+| A13 | [fcbtool](https://github.com/trafficpest/fcbtool) | ncurses tool that receives/sends the FCB1010 SysEx dump, parses it, converts to/from CSV; says it ports Brian Walton's Python dump functions to C |
 
 We found no published stock firmware image, disassembly, schematic or service manual.

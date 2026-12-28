@@ -43,6 +43,7 @@ repository** — only the size and hashes above, so a copy can be checked. No im
 | R10 | [bjornlustic/SuperOS-303](https://github.com/bjornlustic/SuperOS-303) | replacement firmware for three socket boards, a fork of [djphazer/OS-303](https://github.com/djphazer/OS-303); its D650C mode runs the original program from the 303's mask ROM, uploaded once by the owner |
 | R11 | [x0xb0x](https://github.com/x0xb0x/x0xb0x.github.io) ([firmware code](https://github.com/a1k0n/x0xb0x)) | an open-source TB-303 clone with sequencer firmware of its own, not the original program |
 | R12 | [RobinSchmidt/Open303](https://github.com/RobinSchmidt/Open303) | an open-source emulation of the 303's voice; no sequencer firmware |
+| R13 | [a1k0n/303](https://github.com/a1k0n/303) | Author's measurements against a real circuit-equivalent (x0xb0x analog section) while fitting a 303 resynthesis: the diode-ladder filter matches theory except a high-pass element in the resonance feedback loop |
 
 See also the sibling [TR-808](https://wiki.jamtronix.com/tr-808/index.md) and the µPD650C family comparison,
 [compare-upd650c-tr808-tr606-tb303.md](https://wiki.jamtronix.com/topics/compare-upd650c-tr808-tr606-tb303/index.md).

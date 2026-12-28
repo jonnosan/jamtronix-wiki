@@ -33,3 +33,5 @@ None.
 | A9 | [Vintage Synth Explorer: Yamaha RX5](https://www.vintagesynth.com/yamaha/rx5) | overview, voices, cartridges |
 | A10 | [Sound On Sound, Apr 1987: Yamaha RX5](https://www.muzines.co.uk/articles/yamaha-rx5/1956) | review |
 | A11 | [Music Technology, Apr 1987: Yamaha RX5](https://www.muzines.co.uk/articles/yamaha-rx5/1993) | review |
+| A12 | [Solving two RX5 mysteries](https://blog.jacobvosmaer.nl/0065-rx5-mysteries/) | (1) 12-bit samples are packed two words to three bytes, and the ROM header sets an extra flag bit on sample addresses to tell even from odd word addresses; without it, reverse playback of even-length samples is noise |
+| A13 | [Circuitbenders: Yamaha RX5](https://circuitbenders.co.uk/newsarchive/RX5.html) | circuit-bending mod: 24-way patchbay in an external box over a 25-pin D-sub; notes the RX5's internals differ greatly from the RX7's; functional only, no IC or pin detail |

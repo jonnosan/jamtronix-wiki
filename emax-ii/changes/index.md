@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C6 | 29 Dec 2026 | [sources.md](https://wiki.jamtronix.com/emax-ii/sources/index.md) | More related projects credited |
 | C5 | 28 Dec 2026 | [sources.md](https://wiki.jamtronix.com/emax-ii/sources/index.md) | More related projects credited |
 | C4 | 28 Dec 2026 | [README.md](https://wiki.jamtronix.com/emax-ii/index.md) | Firmware-starter rows I9 to I13 |
 | C3 | 28 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/emax-ii/boot-and-firmware/index.md#hidden-modes), [menu-map.md](https://wiki.jamtronix.com/emax-ii/menu-map/index.md), [hardware.md](https://wiki.jamtronix.com/emax-ii/hardware/index.md), [midi-undocumented.md](https://wiki.jamtronix.com/emax-ii/midi-undocumented/index.md), [midi-documented.md](https://wiki.jamtronix.com/emax-ii/midi-documented/index.md), [sources.md](https://wiki.jamtronix.com/emax-ii/sources/index.md), [README.md](https://wiki.jamtronix.com/emax-ii/index.md) | E-mu diagnostics document read: self-test, every hidden test |

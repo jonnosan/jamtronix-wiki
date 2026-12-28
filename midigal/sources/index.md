@@ -34,3 +34,4 @@ None.
 | A7 | [kvitekp/midi2trigger](https://github.com/kvitekp/midi2trigger) | the designer's ATmega328 MIDI-to-trigger firmware |
 | A8 | [elektronauts: "Anybody using MidiGAL?"](https://www.elektronauts.com/t/anybody-using-midigal/50068) | owners' notes |
 | A9 | [fredguile/midipal](https://github.com/fredguile/midipal) | a MIDIpal fork, "custom firmware 1.5" (21 commits ahead): the channel filter also passes or blocks Start, Stop and Continue |
+| A10 | [Midipal on the Arduino Nano](https://handeyeco.github.io/tech-blog/nano-midipal) | Independent write-up of porting MIDIpal firmware: ATmega328P with 20 MHz assumed vs 16 MHz Nano, the `muboot.hex` MIDI bootloader needs ICSP, fuse changes |

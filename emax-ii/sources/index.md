@@ -43,3 +43,4 @@ Owners' EPROM dumps, from a public archive; both chips match the SHA-1 in [MAME]
 | A11 | [senioradvisor2016-ux/EmaxForge](https://github.com/senioradvisor2016-ux/EmaxForge) | a macOS manager of Emax II disk images, for ZuluSCSI |
 | A12 | [futschikato/EMuSer](https://github.com/futschikato/EMuSer) | a USB to RS-422 adapter board for the Emax and Emax II, from [EMXP's EMuSer](https://www.emxp.net/EMuSer.htm) |
 | A13 | [aselstyne/E4B-Repair-Tool](https://github.com/aselstyne/E4B-Repair-Tool) | repairs Emax II banks converted by an Emulator IV, and lists the parameters the conversion gets wrong |
+| A14 | [E-mu Emax II Memory Upgrade Unlocked](https://zine.r-massive.com/?p=5817) | a bootable disk that makes the "Adjust Features" service menu accept any diagnostics code (3629) and any authorization challenge; the second screen then takes upgrade codes (for example 00050 = 8 MB mono |

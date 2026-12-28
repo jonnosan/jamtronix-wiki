@@ -38,3 +38,4 @@ None.
 | A13 | [Vintage Synth Explorer: D-110](https://www.vintagesynth.com/roland/d-110) | overview |
 | A14 | [gmcnaught/synthcores: MT-32 core](https://github.com/gmcnaught/synthcores/tree/main/cores/mt32) | an FPGA (MiSTer) second-generation MT-32: the 8098 CPU, LA32 and reverb, checked against Nuked-MT32 instruction for instruction and sample for sample; not the D-110 |
 | A15 | [Ostrich 32](https://github.com/Helge666/ostrich-not-emu/tree/main/instruments/ostrich-32) | a plug-in MT-32, CM-32L and CM-32LN in [Helge666/ostrich-not-emu](https://github.com/Helge666/ostrich-not-emu), on gearmulator's 88emu: the unit's firmware with the LA32 and reverb emulated; not the D-110 |
+| A16 | [D-110 to CM-32L ROM patch](https://github.com/richb93/d-110_to_cm-32l_patch) | bspatch binary patch that adapts the CM-32L v1.02 control firmware to run on a modified D-110: gate-array, reverb-return and audio routing changed so sound stays on the stereo Mix outs, 16x2 LCD init |

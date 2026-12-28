@@ -43,6 +43,8 @@ and 2.15 were not read.
 | A11 | [polynominal: Matrix 6R](https://www.polynominal.com/oberheim-matrix-6/Oberheim-matrix6R.html) and [Matrix 6](https://www.polynominal.com/oberheim-matrix-6/) | overview, panel and rear connectors |
 | A12 | [Vintage Synth Explorer: Matrix-6R](https://www.vintagesynth.com/oberheim/matrix-6r), [Music Technology: Matrix-6R](https://www.muzines.co.uk/articles/oberheim-matrix-6r-expander/1920), [Wikipedia: Oberheim Matrix synthesizers](https://en.wikipedia.org/wiki/Oberheim_Matrix_synthesizers) | overview and review |
 | A13 | [gligli's blog](https://gliglisynth.blogspot.com/) | GliGli's Matrix-1000 firmware work, the 6R's sibling |
+| A14 | [KnobKraft Orm "Matrix 6/6R" adaptation](https://github.com/christofmuc/KnobKraft-orm/blob/master/adaptations/Matrix%206.py) | explicit 6/6R SysEx adaptation: the unit must be put in QuickEdit mode (F0 10 06 05 F7) before any other SysEx and loses it on MIDI reset; master-data request used for device detect |
+| A15 | [Edisyn Oberheim Matrix 1000 editor](https://github.com/eclab/edisyn/tree/master/edisyn/synth/oberheimmatrix1000) | open-source Java patch + global editor (Matrix-1000 family; same patch format as the 6/6R) |
 
 Neither [altstrument](https://altstrument.org/) nor the [awesome list](https://github.com/Lapin/awesome-music-gear-firmware)
 has a Matrix-6 or 6R entry (searched 28 Dec 2026).

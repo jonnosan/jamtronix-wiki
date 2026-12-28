@@ -70,3 +70,4 @@ None of these files are in this repo. Check your own copy against the SHA-256.
 | Y22 | [JohnnyGadget/E4_Open_Interface](https://github.com/JohnnyGadget/E4_Open_Interface) | a Python preset editor for EOS samplers over SysEx (pre-release) |
 | Y23 | [altstrument: E6400](https://altstrument.org/devices/e-mu-e6400/) | the custom-firmware directory's page for the E6400; no firmware listed on it |
 | Y24 | [awesome-music-gear-firmware: E-mu](https://github.com/Lapin/awesome-music-gear-firmware#e-mu) | the list's E-mu section: EOS 4.63 (ours) |
+| Y25 | [iso_to_samplers](https://github.com/jenlun/iso_to_samplers) | converts Akai S1000/S3000, EIII, EOS and Roland S-750/760/770 CDs and Emulator X banks into E6400 Ultra hard-disk images (E4B banks on EMU-fs SCSI images, or one FAT disk for EOS 4.7+) |

@@ -2,8 +2,10 @@
 
 ## Firmware images
 
-Both programs are inside the CPU. No image of either is public, and none was read for this page; the TR-505's is
-listed as not dumped by [MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr505.cpp) (reported).
+Both programs are inside the CPU. None was read for this page. The TR-505's is listed as not dumped by
+[MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr505.cpp) (reported), but an archive of EPROM
+images lists a file named as TR-505 firmware beside its sound ROM; what it holds was not checked (reported). None is
+known for the TR-626.
 
 | ID | Model | CPU part | Units | Program | Tag |
 |---|---|---|---|---|---|

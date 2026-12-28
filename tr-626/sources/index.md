@@ -37,3 +37,4 @@ None.
 | A11 | [Making Music, Dec 1987: Roland TR-626](https://www.muzines.co.uk/articles/roland-tr626-drums/13276) | review |
 | A12 | [Sound On Sound, Nov 1998: Roland TR-626](https://www.soundonsound.com/reviews/roland-tr626) | retrospective: launch, trigger out, voice groups, SysEx dump |
 | A13 | [Sound On Sound, Apr 1986: Beat Box](https://www.muzines.co.uk/articles/beat-box/1393) | TR-505 review |
+| A14 | [R-Massive: Roland TR-505 Sound ROM Creator](https://zine.r-massive.com/roland-tr-505-sound-rom-creator/) | decoder/encoder tools (v0.50) for TR-505 sound-ROM content, aimed at authoring 512 KB images for HKA's 4x bank expansion; page only (link to the tool, not to a ROM image) |

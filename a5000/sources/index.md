@@ -40,5 +40,7 @@ downloaded or read for these pages.
 | A10 | [A-Series open-firmware feasibility study](https://github.com/sneak-thief/A-Series/blob/main/docs/OPEN_FIRMWARE_FEASIBILITY.md) | the emulator author's study (21 Dec 2026) of open firmware for the A5000: the parts to replace, the MIDI update mode as the way in, the boot block not yet dumped |
 | A11 | [Modding Fridays: Unbrick Yamaha A4000 and A5000 Samplers](https://moddingfridays.bleu255.com/Unbrick_Yamaha_A4000_and_A5000_Samplers) | recovering a unit whose OS is corrupt: the power-on keys for the update mode, a 1.07 update over MIDI IN-A, then 1.50 from floppy |
 | A12 | [altstrument: A4000 / A5000](https://altstrument.org/devices/yamaha-a4000-a5000/) | the custom-firmware directory's entry: no custom firmware known; lists the A-Series emulator |
+| A13 | [stephenn/pyakdisk](https://github.com/stephenn/pyakdisk) | Independent (2011, zlib) Python reader for A4000/A5000 sample discs exporting WAVs; a second implementation to cross-check tphzz/axklib's CD-ROM format notes |
+| A14 | [michael02022/yamahaAseries2wav](https://github.com/michael02022/yamahaAseries2wav) | Java converter of A3000/A4000/A5000 CD libraries (mounted ISO tree) to WAV; GPL-3.0, 2022; covers the A3000 CD layout which axklib may not |
 
 No [MAME](https://github.com/mamedev/mame/tree/master/src/mame/yamaha) driver for any A-series sampler exists as of 28 Dec 2026.

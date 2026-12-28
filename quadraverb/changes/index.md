@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C11 | 29 Dec 2026 | [sources.md](https://wiki.jamtronix.com/quadraverb/sources/index.md) | More related projects credited |
 | C10 | 28 Dec 2026 | [README.md](https://wiki.jamtronix.com/quadraverb/index.md), [sources.md](https://wiki.jamtronix.com/quadraverb/sources/index.md) | Release year and its sources |
 | C9 | 28 Dec 2026 | [sources.md](https://wiki.jamtronix.com/quadraverb/sources/index.md), [sound-chip.md](https://wiki.jamtronix.com/quadraverb/sound-chip/index.md) | More earlier projects credited |
 | C8 | 28 Dec 2026 | [README.md](https://wiki.jamtronix.com/quadraverb/index.md) | Firmware-starter rows I9 to I13 |

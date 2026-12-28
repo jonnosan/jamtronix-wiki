@@ -42,6 +42,8 @@ an image is given; the versions, sizes and hashes are here so you can check a co
 | R8 | [maik365hd/quadraverb_free_browser_editor](https://github.com/maik365hd/quadraverb_free_browser_editor) | a single-file Web MIDI editor for the original and the Plus that reads written programs back to compare; tried on a simulated unit only |
 | R9 | [AngusOfStockholm/aux-editors](https://github.com/AngusOfStockholm/aux-editors) | a browser editor for the QuadraVerb Plus, beside one for a Zoom pedal |
 | R10 | [jlop/QuadraverbSysExTools](https://github.com/jlop/QuadraverbSysExTools) | an Android library of QuadraVerb SysEx commands |
+| R11 | [quadraverb-docs](https://github.com/tymcode/quadraverb-docs) | OCR-corrected HTML transcription of the original QuadraVerb user manual (live site tymcode.github.io/quadraverb-docs); a readable alternative to the poor scans of the archive.org V1 manual already cited |
+| R12 | [QuadEdit](https://sourceforge.net/projects/quadedit/) | C++ MIDI patch editor for the QuadraVerb GT (the page already cites the lemus GT work); BSD licence, source on SourceForge, alpha, last update Sep 2016; loads patches from the unit or raw SysEx and writes them back |
 
 No earlier public write-up was found of the Plus firmware's note handling (the Note On dispatch behind the
 playable Resonators) or of its 8051 memory layout.

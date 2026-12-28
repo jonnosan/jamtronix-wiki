@@ -4,7 +4,7 @@
 |---|---|---|
 | I1 | Maker | Yamaha Corporation |
 | I2 | Model(s) covered | the **RX5** Digital Rhythm Programmer: 24 internal 12-bit voices, a Waveform Data Cartridge slot (28 more), 12 RAM copies, 24 pads, 12 individual outputs, a RAM4 data cartridge. The **RX11** and **RX15** (1984, per [MAME](https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymrx15.cpp)) are earlier, different machines and appear only as related models |
-| I3 | Firmware studied | none read. The program is on two EPROMs; no version number or dump is known |
+| I3 | Firmware studied | none read. The program is on two EPROMs; a third-party dump of both exists in an archive of EPROM images (reported), not read; no version number is known |
 | I4 | Units examined | none |
 | I5 | Findings as of | 28 Dec 2026 |
 | I6 | Study level | documents only |

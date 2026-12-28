@@ -32,3 +32,4 @@ None.
 | A9 | [Wikipedia: E-mu Proteus](https://en.wikipedia.org/wiki/E-mu_Proteus) | release years |
 | A10 | [altstrument](https://altstrument.org/) | no entry for either model |
 | A11 | [awesome-music-gear-firmware, E-mu](https://github.com/Lapin/awesome-music-gear-firmware#e-mu) | no entry for either model |
+| A12 | [KnobKraft Orm Emu_Morpheus.py](https://github.com/christofmuc/KnobKraft-orm/blob/master/adaptations/Emu_Morpheus.py) | Open-source (AGPL) librarian adaptation: device-detect via version request `F0 18 0C <id> 0A F7` (reply 0B), preset request/data cmds 00/01, bank map RAM 0-127 / ROM 128-255 / CARD 256-319, with a second |

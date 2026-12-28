@@ -46,3 +46,4 @@ Facts are paraphrased from these documents, not quoted.
 | A16 | [psobot's KOS packer](https://gist.github.com/psobot/bf50c2090bb0fbe5380aefaafea17eed) | unpacks and repacks `.KOS` OS files (K2500 and K2600, not the K2661); the source of the [`.KOS` layout](https://wiki.jamtronix.com/k2000/file-formats/index.md#os-file-kos) here |
 | A17 | [leonardolopezchavira/kurzfiler-arm-macos](https://github.com/leonardolopezchavira/kurzfiler-arm-macos) | a native macOS rewrite of [KurzFiler](https://sourceforge.net/projects/kurzfiler/): KRZ, K25 and K26 files, with program, keymap and sample editors |
 | A18 | [MAME's TMP68301 core](https://github.com/mamedev/mame/blob/master/src/devices/cpu/m68000/tmp68301.cpp) | the K2000's CPU with its on-chip peripherals, as the krz2000 driver uses it |
+| A19 | [VinSamLib](https://github.com/lentferj/VinSamLib) | same repo; reads and writes KRZ banks, a second independent KRZ parser besides krz2wav/wav2krz |
