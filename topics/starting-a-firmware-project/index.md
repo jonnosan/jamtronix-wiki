@@ -86,6 +86,11 @@ lists the emulations of each exact part.
 Start from what the firmware does that you can see: the strings on its display, the SysEx header from its MIDI
 documentation, the I/O addresses of its UART. Each leads into the code that handles it.
 
+Where we have read a device's firmware, its folder may carry a **Ghidra kit**: a quick start in
+`boot-and-firmware.md` (language, memory blocks, entry points, where to begin) and a `ghidra-labels.csv` of the
+routines and tables we named, which [`ghidra/import_labels.py`](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) loads into your own
+session ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)). The device page's Firmware starter box links it.
+
 ## Add a debug monitor first
 
 Make the first patched build a small **SysEx-callable monitor** and nothing else: ping, peek, poke and call; then read

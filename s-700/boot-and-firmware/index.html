@@ -32,7 +32,7 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#boot-sequence">Boot sequence</a></li><li><a href="#firmware-update">Firmware update</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">S-770, S-750 and S-760 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/roland/">Roland</a> › <a href="/s-700/">S-770, S-750 and S-760</a> › Boot and firmware · last changed 29 Dec 2026 (a95f1b6) · <a id="report" data-title="S-770, S-750 and S-760 Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/s-700/boot-and-firmware.md">GitHub</a> · <a href="/s-700/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Roland S-770, S-750 and S-760: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/s-700/boot-and-firmware/ (last changed 29 Dec 2026, a95f1b6). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/s-700/" >Overview</a><a href="/s-700/midi-documented/" >Documented MIDI</a><a href="/s-700/midi-undocumented/" >Undocumented MIDI</a><a href="/s-700/hardware/" >Hardware</a><a href="/s-700/boot-and-firmware/" class="on">Boot and firmware</a><a href="/s-700/file-formats/" >File formats</a><a href="/s-700/menu-map/" >Menu map</a><a href="/s-700/sources/" >Sources</a><a href="/s-700/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="roland-s-770-s-750-and-s-760-boot-and-firmware">Roland S-770, S-750 and S-760: boot and firmware</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#boot-sequence">Boot sequence</a></li><li><a href="#firmware-update">Firmware update</a></li><li><a href="#ghidra-quick-start">Ghidra quick start</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">S-770, S-750 and S-760 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/roland/">Roland</a> › <a href="/s-700/">S-770, S-750 and S-760</a> › Boot and firmware · last changed 29 Dec 2026 (809abf0) · <a id="report" data-title="S-770, S-750 and S-760 Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/s-700/boot-and-firmware.md">GitHub</a> · <a href="/s-700/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Roland S-770, S-750 and S-760: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/s-700/boot-and-firmware/ (last changed 29 Dec 2026, 809abf0). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/s-700/" >Overview</a><a href="/s-700/midi-documented/" >Documented MIDI</a><a href="/s-700/midi-undocumented/" >Undocumented MIDI</a><a href="/s-700/hardware/" >Hardware</a><a href="/s-700/boot-and-firmware/" class="on">Boot and firmware</a><a href="/s-700/file-formats/" >File formats</a><a href="/s-700/menu-map/" >Menu map</a><a href="/s-700/sources/" >Sources</a><a href="/s-700/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="roland-s-770-s-750-and-s-760-boot-and-firmware">Roland S-770, S-750 and S-760: boot and firmware</h1>
 <h2 id="firmware-images">Firmware images</h2>
 <p>A boot program in EPROM, and the system (OS) on disk, loaded into RAM at every start.</p>
 <div class="tw"><table>
@@ -271,6 +271,59 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 </tr>
 </tbody>
 </table></div>
+<h2 id="ghidra-quick-start">Ghidra quick start</h2>
+<p>For your own session on your own copies of the S-760 System 2.24 disk and the boot monitor 1.11
+(<a href="/s-700/sources/#R1">R1</a>, <a href="/s-700/sources/#R3">R3</a>). The labels file is <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/s-700/ghidra-labels.csv">ghidra-labels.csv</a> (61 routines,
+tables, RAM and I/O addresses of the OS and the monitor), loaded by <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py">import_labels.py</a>
+(<a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md">how</a>).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Step</th>
+<th>Detail</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="J1" href="#J1">J1</a></td>
+<td>Images</td>
+<td><strong>OS:</strong> from the 1,474,560-byte 2.24 floppy image, take <code>0x4800</code>–<code>0x84FFF</code> (526,336 bytes): 37 modules, each aligned to <code>0x400</code> and padded with zeros, plain MCS-96 code, nothing compressed (<a href="#V8">V8</a>, <a href="#V9">V9</a>). <strong>Boot monitor:</strong> the clean 1.11 EPROM, CPU address = file offset (<a href="#V12">V12</a>). Don't start from the 1.01 image: it is a composite with its vectors overwritten (<a href="#V11">V11</a>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J2" href="#J2">J2</a></td>
+<td>Language</td>
+<td><code>MCS96:LE:16:default</code>; the 80C196KB/KC instructions (<code>PUSHA</code>, <code>POPA</code>, <code>DJNZW</code>, <code>CMPL</code>) decode. To check the module split, import with auto-analysis off and sweep linearly; for reading, turn it on</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J3" href="#J3">J3</a></td>
+<td>Memory blocks</td>
+<td>the OS is position-independent, so its load base is free for code, but data and I/O operands are real addresses. RAM: <code>0x0000</code>–<code>0x00FF</code> the CPU's registers, <code>0x0100</code>–<code>0x011F</code> fixed call words (<code>0x0114</code>–<code>0x0116</code> is the MIDI UART), <code>0x0120</code>–<code>0x1120</code> cleared RAM and the stack, <code>0x1120</code>–<code>0x1FFF</code> variables, <code>0x2000</code>–<code>0x3FFF</code> OS work RAM (the monitor's EPROM at reset); battery RAM <code>0x8000</code>–<code>0x8FFF</code>; I/O: voice and DSP <code>0xC000</code>–<code>0xCFFF</code> (and <code>0xd010</code>, <code>0xd012</code>, <code>0xdc00</code>–<code>0xdc0a</code> from the monitor), disk gate array <code>0xE000</code>/<code>0xE002</code>, FDC <code>0xE400</code>–<code>0xE41C</code>, SCSI <code>0xE800</code>–<code>0xE81E</code>, LCD and panel <code>0xF000</code>–<code>0xF012</code>, framebuffer <code>0xF800</code>/<code>0xF802</code>. <strong>Overlays</strong>: each module not resident is linked at its own run-time base, and the table of those bases is not worked out yet (<a href="#Q4">Q4</a>), so map the resident kernel and leave overlay call targets unresolved</td>
+<td><span class="t t-code">code</span>; the overlay bases open</td>
+</tr>
+<tr>
+<td><a class="rid" id="J4" href="#J4">J4</a></td>
+<td>Entry points</td>
+<td><strong>monitor:</strong> reset <code>0x2080</code>, interrupt vectors <code>0x2000</code>–<code>0x201F</code> (<a href="#V13">V13</a>). <strong>OS:</strong> no reset vector of its own (the monitor loads it and jumps in); module 0, at image <code>0x4800</code>, is the cold start and ends in a long jump to the main loop at <code>0x07b1</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J5" href="#J5">J5</a></td>
+<td>Where to start</td>
+<td>MIDI service <code>0x08a3</code>, which drains the receive ring at <code>0x196c</code>–<code>0x1b6b</code> through <code>0x5d3a</code>; the status classifier <code>0x5d74</code> with its length table <code>0x9c21</code>; the <strong>SysEx dispatcher <code>0x9b6f</code> and its jump table <code>0x9bb0</code></strong>, with handlers RQ1 <code>0x9c49</code>, DT1 <code>0x9e61</code>, WSD <code>0xa28e</code>, RQD <code>0xa2b5</code>, DAT <code>0xa394</code>, ACK <code>0xa3d0</code>, EOD <code>0xa3fe</code>, ERR <code>0xa423</code>, RJC <code>0xa43e</code> and the reject <code>0x9c30</code>; the address-area table <code>0xafb6</code> (21 records); sending: header <code>0xa4ab</code>, byte <code>0xa49d</code>; sample dump: <code>0xa876</code>, and the sub-ID dispatch <code>0xa8dd</code> with its table <code>0x6d02</code>; display: <code>0x3468</code> drains the queue at <code>0x21b0</code>; keys: <code>0xf00a</code> read, handled at <code>0x7a14</code>. Monitor: the held-key read <code>0x6008</code> and the Setup Menu branch <code>0x655f</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J6" href="#J6">J6</a></td>
+<td>Traps</td>
+<td>overlay targets are run-time addresses, not file offsets: one module calls into 812 bytes of padding between modules; <code>0x102</code>, <code>0x10a</code> and <code>0x10c</code> are fixed-RAM call arguments, not bank registers, and there is no code-bank latch at all (<a href="#V15">V15</a>); the 1.01 boot image is a composite, read at file + <code>0x2400</code> (<a href="#V11">V11</a>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="open-questions">Open questions</h2>
 <div class="tw"><table>
 <thead>
@@ -306,7 +359,7 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 </tr>
 </tbody>
 </table></div><div data-pagefind-ignore><h2 id="pages">S-770, S-750 and S-760 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/s-700/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/s-700/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/s-700/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/s-700/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/s-700/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/s-700/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/s-700/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/s-700/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>29 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 29 Dec 2026 from 4d2d96a · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 29 Dec 2026 from 51a5626 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

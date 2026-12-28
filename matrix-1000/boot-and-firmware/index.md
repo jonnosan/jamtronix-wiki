@@ -24,6 +24,7 @@ Vectors on 1.11: RESET 8003, IRQ 85E3 (the system tick), FIRQ 84B4 (MIDI), the r
 | W2 | 1.16 | GliGli | Nordcore's fixes, an NRPN fix, faster handling of changes that rebuild the matrix (the last of a burst is applied), unison detune on CC 94 (0–127, always active) | reported ([GliGli's blog](https://gliglisynth.blogspot.com/2014/11/matrix-1000-rom-only-upgrade-v116.html)) |
 | W3 | 1.23 r2 | GliGli | for a unit with an HD63C09 at twice the clock: MIDI read four times per update, then one synth update per tick; a "turbo" mode doubling envelope and LFO speed, on **+** held at power-on | reported ([GliGli's blog](https://gliglisynth.blogspot.com/2014/08/new-synth-hacking-project-faster-cpu.html)) |
 | W4 | 1.20 (1.21) | Bob Grieb, Tauntek | rebuilt from a source that assembles byte-identical to Oberheim's: parameter changes patch only the part of the update stack that changed, NRPN addressing and increment/decrement fixed, values shown on the display, GliGli's detune added; nothing dropped | reported ([Tauntek](http://www.tauntek.com/Matrix1000Firmware.htm), [Tauntek code notes](http://www.tauntek.com/codeinfo.txt)) |
+| W5 | 1.16 against 1.11 | GliGli | 174 bytes differ, in 16 places: the IRQ entry and the head of the MIDI handler (`0x85E3`–`0x8619`) and one- to five-byte fixes at `0x8043`, `0x8948`, `0x8B5F`, `0x8DC1`, `0x8F34` and `0x97CA`; two spots in the SysEx engine's region (`0xC607`–`0xC609`, `0xC694`); the sustain byte at `0xDE48` (`0x38` in 1.11, `0x2D` in 1.16); and the largest change, about 139 bytes of new code at `0xE200`–`0xE350` (unison detune, the NRPN fix and the faster matrix rebuild) | code (the places); which change is which, inferred from GliGli's list |
 
 [altstrument](https://altstrument.org/devices/oberheim-matrix-1000/) lists Tauntek's 1.20 and two tools for the
 Matrix-1000; the [awesome list](https://github.com/Lapin/awesome-music-gear-firmware) has no Oberheim heading
@@ -37,6 +38,7 @@ Matrix-1000; the [awesome list](https://github.com/Lapin/awesome-music-gear-firm
 | B2 | Reset at 8003 clears the bank latch, mutes the voices through 1D00, writes mid-scale to the six DAC channels, programs the four DCO timer chips as square-wave dividers and the system tick timer at 1600, builds six 300-byte voice blocks at 6000, initialises the ACIA (control 95) and loads the power-on patch, then releases the mute | reported ([ugufru, boot](https://github.com/ugufru/oberheim-matrix-1000/blob/main/docs/firmware/boot-init.md)) |
 | B3 | During init the next step's address is kept at 7FFD, so a hung boot shows where it stopped | reported ([ugufru, boot](https://github.com/ugufru/oberheim-matrix-1000/blob/main/docs/firmware/boot-init.md)) |
 | B4 | The calibration program reads a comparator on the voice output through the ACIA's CTS input; units shipped with 1.03 lack that connection (ECO 1207) and do not run later firmware until it is added | reported ([Tauntek](http://www.tauntek.com/Matrix1000Firmware.htm)) |
+| B5 | Vectors in 1.11: reset `0xFFFE` → `0x8003`, IRQ `0xFFF8` → `0x85E3`, FIRQ `0xFFF6` → `0x84B4` (the ACIA); NMI and SWI unused. The IRQ code is reached through a RAM vector at `0x79F9`, set during init at `0x806B` | code |
 
 ### Power-on keys
 
@@ -67,6 +69,21 @@ Extended Function 7 (display `tst`), then ENTER: + and − choose a test, ENTER 
 | U3 | Back up RAM patches 000–199 by Data Dump first; the RAM battery is a soldered CR2032 | documented (dump); reported ([ugufru](https://github.com/ugufru/oberheim-matrix-1000)) |
 | U4 | A faster CPU (HD63C09) needs a socket and clock changes, and the firmware adapted to it | reported ([GliGli](https://gliglisynth.blogspot.com/2014/08/new-synth-hacking-project-faster-cpu.html), [untergeek](https://www.untergeek.de/2014/09/matrix-1000-brain-surgery/)) |
 | U5 | Development without burning chips: GliGli replaced the system EPROM with RAM loaded by a microcontroller; Tauntek ran a Verilog simulation of the board | reported ([GliGli](https://gliglisynth.blogspot.com/2014/08/new-synth-hacking-project-faster-cpu.html), [Tauntek](http://www.tauntek.com/Matrix1000Firmware.htm)) |
+
+## Ghidra quick start
+
+For your own session on your own copy of 1.11 ([R1](https://wiki.jamtronix.com/matrix-1000/sources/index.md#R1)). The labels file is
+[ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/matrix-1000/ghidra-labels.csv) (45 routines, tables, RAM and I/O addresses), loaded by
+[import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)).
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | the 32,768-byte system EPROM, Oberheim 1.11; a flat image, loaded as it is, no unpacking | code |
+| J2 | Language | Ghidra's built-in `6809:BE:16:default`, raw binary loader | code |
+| J3 | Memory blocks | ROM: file `0x0000`–`0x7FFF` at `0x8000`–`0xFFFF`, read and execute; RAM `0x0000`–`0x7FFF`, uninitialised, for the I/O and RAM below; I/O: ACIA `0x1406` (control and status) and `0x1407` (data), timer control words at `0x0003`, `0x0403`, `0x0803`, `0x0C03`, the panel at `0x1600`–`0x1603`. The factory patches are in the other EPROM, not this image | code |
+| J4 | Entry points | vectors at `0xFFF0`–`0xFFFF`: reset → `0x8003`, IRQ → `0x85E3`, FIRQ → `0x84B4` (the ACIA); the IRQ entry jumps through the RAM vector `0x79F9`, which init sets to `0x85E7`, the real IRQ code | code |
+| J5 | Where to start | the SysEx engine `0xC87D` and its opcode table `0xC9E6` (16 words), the request table `0xCB57` (5 words), the byte readers `0xC457` and `0xC43D`, the pass-on routine `0xC9C9`, the Identity Reply builder `0xC8CE`, the MIDI send primitives `0x8561`, `0x857E`, `0x85C3`; globals: patch base `0x7AD7`, edit buffer `0x7237`, Bank Lock `0x752A` | code |
+| J6 | Traps | gap-filling disassembly turns the jump tables at `0xC9E6` and `0xCB57` into nonsense instructions: read them as big-endian words; there is no string table to name anything; `0xC9C9` passes bytes on, it is not a plain reject | code |
 
 ## Open questions
 

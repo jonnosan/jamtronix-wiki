@@ -50,7 +50,7 @@ The manual refers to a separate Matrix-6 MIDI specification for the split format
 | B3 | `F0 10 06 03 03 <344 nibbles> cs F7` | global (master) parameters; 03 is the version byte for the Matrix-1000. 351 bytes | ch. 5 | documented |
 | B4 | `F0 10 06 04 tt nn F7` | request: tt 0 all patches of the current bank and the globals, 1 patch nn, 3 the globals, 4 the edit buffer | ch. 5 | documented |
 | B5 | `F0 10 06 06 pp vv F7` | remote parameter edit: patch parameter pp 0–99 to value vv | ch. 5 | documented |
-| B6 | `F0 10 06 07 nn id F7` | group mode: nn units (2–6), id 0 master or 1–5 slave; the unit passes it on with id+1 | ch. 5 | documented |
+| B6 | `F0 10 06 07 nn id F7` | group mode: nn units (2–6), id 0 master or 1–5 slave; the unit passes it on with id+1 | ch. 5 | documented; **not acted on by 1.11**, only passed on unchanged ([X1](https://wiki.jamtronix.com/matrix-1000/midi-undocumented/index.md#X1), code) |
 | B7 | `F0 10 06 0A bb F7` | select bank bb 0–9 and turn Bank Lock on | ch. 5 | documented |
 | B8 | `F0 10 06 0B pp ss vv dd F7` | one matrix modulation bus pp 0–9: source ss (0 deletes), signed amount vv, destination dd (0 deletes) | ch. 5 | documented |
 | B9 | `F0 10 06 0C F7` | Bank Lock off | ch. 5 | documented |
@@ -58,7 +58,7 @@ The manual refers to a separate Matrix-6 MIDI specification for the split format
 | B11 | `F0 10 06 0E nn bb id F7` | store the edit buffer as patch nn of bank bb; id 0 without group mode, the unit's ID in group mode, 7F any unit | ch. 5 | documented |
 | B12 | `F0 7F id 02 01 ch xx xx xx xx bl bh F7` | bank select in a universal-style message: id 7F or the unit ID 0–5, four don't-care bytes, bank 0–9 | ch. 5 | documented |
 | B13 | `F0 7E ch 06 01 F7` | Identity Request; ch 7F any, or the basic channel 0–15 | ch. 5 | documented |
-| B14 | `F0 7E ch 06 02 10 06 00 02 00 r0 r1 r2 r3 F7` | Identity Reply: Oberheim, family 06, member 02 (Matrix-1000), version as four right-justified ASCII characters (1.10 is `20 31 31 30`) | ch. 5 | documented |
+| B14 | `F0 7E ch 06 02 10 06 00 02 00 r0 r1 r2 r3 F7` | Identity Reply: Oberheim, family 06, member 02 (Matrix-1000), version as four right-justified ASCII characters (1.10 is `20 31 31 30`) | ch. 5 | documented; in 1.11 the version is a space and the EPROM's first three bytes ([H7](https://wiki.jamtronix.com/matrix-1000/midi-undocumented/index.md#H7), code) |
 
 ### Panel dumps
 

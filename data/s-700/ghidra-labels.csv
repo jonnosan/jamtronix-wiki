@@ -1,0 +1,62 @@
+address,name,kind,note
+0x2080,monitor_reset,function,v1.11 boot-monitor reset vector / cold-start
+0x2000,monitor_vectors,data,v1.11 interrupt vector table 0x2000-0x201F
+0x6008,monitor_keyread,function,writes 0xf00a reads ~0xf00a x4 - held-key scan at power-on
+0x655f,monitor_setup_branch,function,branches on held-key bits to the Setup Menu
+0x6540,monitor_setup_branch2,function,held-key decision - setup / EEPROM init / alt-boot
+0x4800,os_module0_reset,function,disk-OS cold-start ZR_AD; ends LJMP 0x07b1 to main loop
+0x07b1,os_main_loop,function,OS infinite main loop (FUN_07b1)
+0x3468,display_drain,function,drains the display draw-command queue
+0x08a3,midi_service,function,MIDI service entry from the main loop
+0x5d3a,midi_rx_drain,function,drains the MIDI RX ring in the main loop
+0x5d74,midi_status_classifier,function,"status byte: F0 sets SysEx buffer, F7 dispatches"
+0x5dbb,midi_data_handler,function,MIDI data-byte handler
+0x196c,midi_rx_ring,ram,MIDI RX ring buffer 0x196c-0x1b6b (ISR fills it)
+0x9c21,channel_voice_len_table,table,channel-voice message length table
+0x9b6f,sysex_dispatch,function,at EOX routes the command byte via LJMP table 0x9bb0
+0x9bb0,sysex_jump_table,table,4-byte LJMP table keyed on the SysEx command byte
+0x9c49,handler_RQ1,function,"RQ1 0x11 - read addr+count, reply DT1 packets"
+0x9cf7,dt1_packet_tx,function,sends DT1 data packets (256 bytes each)
+0x9e61,handler_DT1,function,DT1 0x12 - write parameter store via the area decoder
+0xa28e,handler_WSD,function,"WSD 0x40 - validate header, ACK 0x43 or RJC 0x4f"
+0xa2b5,handler_RQD,function,RQD 0x41 - send DAT packets
+0xa2da,dat_packet_tx,function,sends DAT 256-byte chunks
+0xa394,handler_DAT,function,DAT 0x42 - write store and reply
+0xa3d0,handler_ACK,function,ACK 0x43
+0xa3fe,handler_EOD,function,EOD 0x45
+0xa423,handler_ERR,function,ERR 0x4e communication error
+0xa43e,handler_RJC,function,RJC 0x4f rejection
+0x9c30,handler_reject,function,"unknown command - set flag, no reply"
+0xafb6,area_table,table,"21-record SysEx area table (4B base + 2B size), RAM-built"
+0xa7c0,area11_base,data,area-11 parameter base; DT1 here = Load-Wave-by-Exclusive
+0x3ac2,load_wave_flag,ram,DAT_3ac2 set 0xff by a DT1 write to area 11
+0xa4ab,sysex_tx_header,function,builds F0 41 <dev> 34 <cmd>
+0xa49d,sysex_tx_byte,function,writes 0x0116 then waits on 0x0114 bit1
+0xa876,sds_accumulator,function,MIDI Sample Dump (F0 7E) accumulator; tag 0xb04a=0x10
+0xa8dd,sds_subid_dispatch,function,"scans RAM table 0xb158, jumps via 0x6d02 (7 handlers)"
+0x6d02,sds_handler_table,table,SDS sub-handler jump table (7 entries)
+0xb158,sds_subid_table,table,"RAM-built, 0xff-terminated SDS sub-id table"
+0xb04f,sysex_rx_buffer,ram,"SysEx RX buffer 0xb04f-0xb157 (~264 B, overflow -> ERR)"
+0xb049,sysex_cmd_byte,ram,received SysEx command byte
+0xb04c,sysex_checksum,ram,Roland additive running checksum
+0xb048,sysex_cmd_accum,ram,SysEx command accumulator
+0x7a14,key_path,function,"front-panel key handler, fed by the hardware matrix scan"
+0x2065,keyscan_state,ram,key-scan state (0x2065/0x206c/0x2075/0x207d)
+0x21b0,display_queue,ram,"display draw-command queue (head 0x21ac / tail 0x21ae, 128 B)"
+0xf800,framebuffer,io,display/CRT framebuffer - data 0xf800 / address 0xf802
+0xf00a,key_matrix,io,"4x6 key-matrix row read (24-key, active-low)"
+0xf00c,key_col_strobe,io,key-matrix column strobe
+0xf000,lcd_control,io,LCD control (bit7 strobe)
+0x0114,midi_uart_status,io,memory-mapped MIDI UART status (bit1 TX empty)
+0x0115,midi_uart_control,io,MIDI UART control (reset writes 0x50)
+0x0116,midi_uart_data,io,MIDI UART data
+0xc000,voice_control,io,voice control / trigger
+0xc00c,wave_mem_addr,io,24-bit sample-memory address (0xc00c / 0xc00e)
+0xc014,wave_mem_addrlen,io,wave-memory address / length
+0xe000,disk_gatearray,io,disk gate-array PIO - status 0xe000 / data 0xe002
+0xe400,fdc,io,uPD765-class FDC 0xe400-0xe41c
+0xe800,scsi,io,MB89352-class SCSI 0xe800-0xe81e
+0x8f9a,device_id,ram,battery-RAM SysEx device id
+0x8f9b,exclusive_rx_gate,ram,battery-RAM Exclusive-RX enable gate
+0x8f98,controller_mode,ram,battery-RAM controller mode
+0x102,call_arg_global,ram,"PL/M-96 call-arg global (~3906 refs), not a bank register"

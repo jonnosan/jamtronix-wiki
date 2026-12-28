@@ -54,6 +54,22 @@ A boot program in EPROM, and the system (OS) on disk, loaded into RAM at every s
 | U4 | The boot EPROM is not written by an OS update, so a failed system disk cannot stop the unit booting from another | inferred |
 | U5 | The S-770's EEPROM holds system settings; after it is replaced, the Hacker Menu's EEPROM Initialize restores them | documented ([S-770 service notes](https://archive.org/details/roland_S-770_SERVICE_NOTES)) |
 
+## Ghidra quick start
+
+For your own session on your own copies of the S-760 System 2.24 disk and the boot monitor 1.11
+([R1](https://wiki.jamtronix.com/s-700/sources/index.md#R1), [R3](https://wiki.jamtronix.com/s-700/sources/index.md#R3)). The labels file is [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/s-700/ghidra-labels.csv) (61 routines,
+tables, RAM and I/O addresses of the OS and the monitor), loaded by [import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py)
+([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)).
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Images | **OS:** from the 1,474,560-byte 2.24 floppy image, take `0x4800`–`0x84FFF` (526,336 bytes): 37 modules, each aligned to `0x400` and padded with zeros, plain MCS-96 code, nothing compressed ([V8](#V8), [V9](#V9)). **Boot monitor:** the clean 1.11 EPROM, CPU address = file offset ([V12](#V12)). Don't start from the 1.01 image: it is a composite with its vectors overwritten ([V11](#V11)) | code |
+| J2 | Language | `MCS96:LE:16:default`; the 80C196KB/KC instructions (`PUSHA`, `POPA`, `DJNZW`, `CMPL`) decode. To check the module split, import with auto-analysis off and sweep linearly; for reading, turn it on | code |
+| J3 | Memory blocks | the OS is position-independent, so its load base is free for code, but data and I/O operands are real addresses. RAM: `0x0000`–`0x00FF` the CPU's registers, `0x0100`–`0x011F` fixed call words (`0x0114`–`0x0116` is the MIDI UART), `0x0120`–`0x1120` cleared RAM and the stack, `0x1120`–`0x1FFF` variables, `0x2000`–`0x3FFF` OS work RAM (the monitor's EPROM at reset); battery RAM `0x8000`–`0x8FFF`; I/O: voice and DSP `0xC000`–`0xCFFF` (and `0xd010`, `0xd012`, `0xdc00`–`0xdc0a` from the monitor), disk gate array `0xE000`/`0xE002`, FDC `0xE400`–`0xE41C`, SCSI `0xE800`–`0xE81E`, LCD and panel `0xF000`–`0xF012`, framebuffer `0xF800`/`0xF802`. **Overlays**: each module not resident is linked at its own run-time base, and the table of those bases is not worked out yet ([Q4](#Q4)), so map the resident kernel and leave overlay call targets unresolved | code; the overlay bases open |
+| J4 | Entry points | **monitor:** reset `0x2080`, interrupt vectors `0x2000`–`0x201F` ([V13](#V13)). **OS:** no reset vector of its own (the monitor loads it and jumps in); module 0, at image `0x4800`, is the cold start and ends in a long jump to the main loop at `0x07b1` | code |
+| J5 | Where to start | MIDI service `0x08a3`, which drains the receive ring at `0x196c`–`0x1b6b` through `0x5d3a`; the status classifier `0x5d74` with its length table `0x9c21`; the **SysEx dispatcher `0x9b6f` and its jump table `0x9bb0`**, with handlers RQ1 `0x9c49`, DT1 `0x9e61`, WSD `0xa28e`, RQD `0xa2b5`, DAT `0xa394`, ACK `0xa3d0`, EOD `0xa3fe`, ERR `0xa423`, RJC `0xa43e` and the reject `0x9c30`; the address-area table `0xafb6` (21 records); sending: header `0xa4ab`, byte `0xa49d`; sample dump: `0xa876`, and the sub-ID dispatch `0xa8dd` with its table `0x6d02`; display: `0x3468` drains the queue at `0x21b0`; keys: `0xf00a` read, handled at `0x7a14`. Monitor: the held-key read `0x6008` and the Setup Menu branch `0x655f` | code |
+| J6 | Traps | overlay targets are run-time addresses, not file offsets: one module calls into 812 bytes of padding between modules; `0x102`, `0x10a` and `0x10c` are fixed-RAM call arguments, not bank registers, and there is no code-bank latch at all ([V15](#V15)); the 1.01 boot image is a composite, read at file + `0x2400` ([V11](#V11)) | code |
+
 ## Open questions
 
 | ID | Question |

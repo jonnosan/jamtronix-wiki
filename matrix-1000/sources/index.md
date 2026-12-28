@@ -12,11 +12,16 @@ Facts are paraphrased from these documents, not quoted.
 
 ## Firmware builds read
 
-None.
+| ID | Build | Size | SHA-256 | Where from |
+|---|---|---|---|---|
+| R1 | Oberheim 1.11, the system EPROM (27C256); its sustain byte at `0xDE48` holds the factory value given by [sequencer.de](https://www.sequencer.de/syns/oberheim/Matrix1000.html), so it is unmodified | 32,768 bytes | `5bdb7f842479b10ddf1f781a6356baef8fc52df5fe3781fba1c74ed21e2a31c2` | a third-party archive of Matrix-1000 builds |
+| R2 | GliGli 1.16, for the comparison only | 32,768 bytes | `dccc94aee2fdafc625e9658e3543416bf754a75fb6e43a81f92b55b9eee12c31` | the same archive |
 
 ## Tools
 
-None.
+| ID | Tool | Used for |
+|---|---|---|
+| T1 | [Ghidra](https://github.com/NationalSecurityAgency/ghidra) 12.2, built-in 6809 | disassembling and decompiling 1.11, loaded at 8000, big-endian |
 
 ## Prior art
 

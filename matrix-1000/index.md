@@ -4,17 +4,17 @@
 |---|---|---|
 | I1 | Maker | Oberheim (a division of ECC Development Corporation) |
 | I2 | Model(s) covered | the Matrix-1000, a 1U six-voice analogue module with 1000 patches and almost no panel editing. Its sound engine and program come from the [Matrix-6 and 6R](https://wiki.jamtronix.com/matrix-6r/index.md), whose editing it leaves out (documented) |
-| I3 | Firmware studied | none read. Oberheim's 1.03 and 1.11 and the third-party 1.13, 1.14, 1.16 and 1.20 named by others ([ugufru/oberheim-matrix-1000](https://github.com/ugufru/oberheim-matrix-1000), [Tauntek](http://www.tauntek.com/Matrix1000Firmware.htm)); addresses here are others' readings of 1.11 |
+| I3 | Firmware studied | **Oberheim's 1.11 read** (its SysEx engine and opcode table, the interrupt and reset vectors, the Identity Reply) and compared byte by byte with GliGli's 1.16 [code]; 1.03, Nordcore's 1.13 and 1.14 and Tauntek's 1.20 known from others ([ugufru/oberheim-matrix-1000](https://github.com/ugufru/oberheim-matrix-1000)). Program addresses in this folder are of 1.11 |
 | I4 | Units examined | none |
-| I5 | Findings as of | 28 Dec 2026 |
-| I6 | Study level | documents only |
+| I5 | Findings as of | 29 Dec 2026 |
+| I6 | Study level | firmware read |
 | I7 | Released | 1987 (reported: [ugufru/oberheim-matrix-1000](https://github.com/ugufru/oberheim-matrix-1000), [gprmusicproject/mtrx-1k](https://github.com/gprmusicproject/mtrx-1k)); owner's manual second edition July 1988 (documented) |
 | I8 | Latest official firmware | 1.11 is the last Oberheim build by others' accounts (reported: [ugufru/oberheim-matrix-1000](https://github.com/ugufru/oberheim-matrix-1000), [untergeek](https://www.untergeek.de/howto/oberheim-matrix-1000/)); no date found |
 | I9 | Program storage | 32 KB 27C256 EPROM in a socket, beside a 64 KB patch EPROM (reported); see [V1](https://wiki.jamtronix.com/matrix-1000/boot-and-firmware/index.md#V1); the CPU is soldered in ([untergeek](https://www.untergeek.de/2014/09/matrix-1000-brain-surgery/), reported) |
 | I10 | Update path | EPROM swap only (reported); no loader or MIDI update exists in the stock program ([ugufru](https://github.com/ugufru/oberheim-matrix-1000), reported); see [U1](https://wiki.jamtronix.com/matrix-1000/boot-and-firmware/index.md#U1) |
-| I11 | Tools to start with | 6809 disassembly, and [MTRX-1K](https://github.com/gprmusicproject/mtrx-1k), which runs the original 1.20 program (reported); [gligli/m1k-emu](https://github.com/gligli/m1k-emu) is a silent debugging emulator, [ugufru's Ghidra scripts](https://github.com/ugufru/oberheim-matrix-1000) seed a 1.11 analysis (reported) |
+| I11 | Tools to start with | Ghidra's built-in 6809, big-endian, the EPROM loaded at 8000 (code); [MTRX-1K](https://github.com/gprmusicproject/mtrx-1k), which runs the original 1.20 program (reported); [gligli/m1k-emu](https://github.com/gligli/m1k-emu) is a silent debugging emulator, [ugufru's Ghidra scripts](https://github.com/ugufru/oberheim-matrix-1000) seed a 1.11 analysis (reported) |
 | I12 | Hazards | Patch dumps are stored at once unless Memory Protect is on (documented); ENTER held at power-on resets the globals ([K1](https://wiki.jamtronix.com/matrix-1000/boot-and-firmware/index.md#K1)); early units need ECO 1207 to run any firmware after 1.03 ([Tauntek](http://www.tauntek.com/Matrix1000Firmware.htm), reported) |
-| I13 | How a custom build gets in | A programmed 27C256 in place of the system EPROM, undone by refitting the old chip (reported); how [Tauntek](http://www.tauntek.com/Matrix1000Firmware.htm) 1.20 and GliGli's 1.16 are installed; see [U2](https://wiki.jamtronix.com/matrix-1000/boot-and-firmware/index.md#U2) |
+| I13 | How a custom build gets in | A programmed 27C256 in place of the system EPROM, undone by refitting the old chip (reported); the image has no wrapper, checksum or signature to satisfy (code, [F12](#F12)); how [Tauntek](http://www.tauntek.com/Matrix1000Firmware.htm) 1.20 and GliGli's 1.16 are installed; see [U2](https://wiki.jamtronix.com/matrix-1000/boot-and-firmware/index.md#U2) |
 
 Rows I9 to I13 are the device's firmware starter: the wiki shows each one's first clause, up to the first `;`, in a box
 at the top of the device page.
@@ -24,7 +24,7 @@ at the top of the device page.
 | ID | Part | Status | File |
 |---|---|---|---|
 | S1 | Documented MIDI | complete for Oberheim's owner's manual: notes, controllers, NRPN and RPN editing, the bank change by controller, and nine SysEx opcodes with the patch and global layouts, an Identity Reply | [midi-documented.md](https://wiki.jamtronix.com/matrix-1000/midi-documented/index.md) |
-| S2 | Undocumented MIDI | not yet studied first hand: others' readings of the parser, the 50 Hz update stack, and what the custom firmwares change | [midi-undocumented.md](https://wiki.jamtronix.com/matrix-1000/midi-undocumented/index.md) |
+| S2 | Undocumented MIDI | the 1.11 SysEx engine read: its sixteen-entry opcode table, the opcodes it only passes on to MIDI Out (among them the documented group mode), three undocumented opcodes, where the Identity Reply's version comes from, and no Tune Request; others' readings of the parser and the custom builds | [midi-undocumented.md](https://wiki.jamtronix.com/matrix-1000/midi-undocumented/index.md) |
 | S3 | Hardware and memory map | complete at block level from others' code readings and emulators: 6809 at 2 MHz, four DCO timer chips, a system timer, ACIA, the DAC and CV multiplexers, banked patch EPROM and RAM | [hardware.md](https://wiki.jamtronix.com/matrix-1000/hardware/index.md) |
 | S4 | Boot and firmware update | EPROM versions and lineages, the reset key, test mode and calibration, ECO 1207, the reset and IRQ vectors | [boot-and-firmware.md](https://wiki.jamtronix.com/matrix-1000/boot-and-firmware/index.md) |
 | S5 | File and filesystem formats | the 134-byte patch and 172-byte global layouts from the manual; the patch EPROM's 80-byte record by others | [file-formats.md](https://wiki.jamtronix.com/matrix-1000/file-formats/index.md) |
@@ -42,6 +42,10 @@ at the top of the device page.
 | F6 | The slow response to parameter changes comes from the program's per-voice "update stack" of code pointers, rebuilt (60–90 ms for six voices) whenever a change can alter its length | reported ([Tauntek code notes](http://www.tauntek.com/codeinfo.txt)) |
 | F7 | The **reassign-rob keyboard mode does not work in any version** examined; one byte fixes it | reported ([Tauntek](http://www.tauntek.com/Matrix1000Firmware.htm)) |
 | F8 | ENTER held at power-on reinitialises the global settings and keeps the patches; Extended Function 7 holds factory tests and the auto-calibration | documented ([owner's manual](https://medias.audiofanzine.com/files/oberheim-matrix-1000-om-2nd-edition-uk-ocr-472950.pdf)) |
+| F9 | **The 1.11 SysEx engine takes sixteen opcodes**, 00 to 0F, through a jump table; 00, 02, 05 and 07 go to a routine that passes the rest of the message on to MIDI Out, when the thru flags are set, and acts on nothing. So the documented group-mode message 07 is forwarded unchanged (without the documented id + 1) and takes no group action, and the Matrix-6 split 02 is not taken ([X1](https://wiki.jamtronix.com/matrix-1000/midi-undocumented/index.md#X1)) | code |
+| F10 | **Three opcodes the manual leaves out have handlers**: 08 and 09 enter and leave an edit state, 0F forces a change of operating mode ([U5](https://wiki.jamtronix.com/matrix-1000/midi-undocumented/index.md#U5)–[U7](https://wiki.jamtronix.com/matrix-1000/midi-undocumented/index.md#U7)) | code; the purposes inferred |
+| F11 | **Tune Request (F6) is not handled**, unlike the Matrix-6R, where it starts the auto-tune; calibration runs at power-on and from Extended Function 7 only. No message reads the display or presses a key | code |
+| F12 | **A custom build is a plain EPROM image**: 1.11 is 32 KB of 6809 code at 8000–FFFF with no wrapper, checksum or signature; GliGli's 1.16 differs from it in 174 bytes, in 16 places ([W5](https://wiki.jamtronix.com/matrix-1000/boot-and-firmware/index.md#W5)) | code |
 
 ### Matrix-1000 and Matrix-6R compared
 

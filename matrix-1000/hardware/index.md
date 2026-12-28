@@ -148,6 +148,10 @@ two differ it is said.
 | A8 | 4000–7FFF | battery RAM: [MTRX-1K](https://github.com/gprmusicproject/mtrx-1k/blob/main/source/matrixLib/matrixHardware.cpp) puts a fixed 8 KB at 4000 and a page chosen by the bank latch at 6000; [ugufru](https://github.com/ugufru/oberheim-matrix-1000/blob/main/docs/hardware/memory-map.md) places RAM at 6000 in four pages and an empty expansion EPROM socket at 4000 | reported; the two readings differ |
 | A9 | 8000–FFFF | system EPROM; vectors at FFF0 | reported |
 | A10 | 6000 + n×300 | six voice blocks built at reset | reported ([ugufru, boot](https://github.com/ugufru/oberheim-matrix-1000/blob/main/docs/firmware/boot-init.md)) |
+| A11 | `0x7237` | the edit buffer, where opcode 0D loads a patch; a matrix bus written by 0B lands at offset 60 hex + bus × 3 | code |
+| A12 | `0x74A5`, `0x752A`, `0x752D` | SysEx receive and edit flags; `0x752D` is the edit state set by opcode 08 | code; the roles inferred |
+| A13 | `0x79F9` | RAM vector for the IRQ code, set at init | code |
+| A14 | `0x7AD7` | the current patch base, bank × 100 | code |
 
 ## Sources
 

@@ -1,0 +1,46 @@
+address,name,kind,note
+0x8003,reset_entry,function,RESET vector target; power-on init
+0x828C,pit_init,function,programs the 4 PIT timers (control words at 0x0003/0403/0803/0c03)
+0x84B4,firq_acia_uart,function,FIRQ vector target; 6850 ACIA receive/transmit UART
+0x85E3,irq_vector_stub,function,IRQ vector target; does JMP [0x79F9]
+0x85E7,irq_body,function,real IRQ handler; address stored into 0x79F9 at init 0x806B
+0x8561,miditx_begin,function,MIDI TX ring: load write pointer from 0x7999
+0x857E,miditx_put,function,MIDI TX ring: queue one byte; wraps 0x7793-0x7992
+0x85C3,miditx_kick,function,MIDI TX ring: flush/kick ACIA transmit (0x1406)
+0xB29A,midi_chan_classifier,function,MIDI channel-message classifier (ANDB #0xf0)
+0xB356,midi_chan_dispatch,function,MIDI channel-message dispatch (second classifier site)
+0xC43D,sysex_read_byte_pair,function,"read two nibbles into one byte, low nibble first"
+0xC457,sysex_read_byte,function,read one 7-bit SysEx byte; skips realtime >=0xf8
+0xC87D,sysex_engine,function,SysEx frame parser: F0 10 06 opcode; dispatch via 0xC9E6
+0xC8CE,identity_reply_build,function,build Universal Identity Reply (documented); version+ROM bytes
+0xC94F,universal_bankselect,function,Universal 0x7F bank-select path (documented)
+0xC9C9,sysex_drain_forward,function,drain rest of message and forward to MIDI OUT (thru); else exit
+0xCA04,op0D_single_to_edit,function,op 0x0D: single patch into edit buffer 0x7237 (documented)
+0xCA32,op0E_store_patch,function,op 0x0E: store edit buffer to patch nn bank bb (documented)
+0xCA75,op01_single_patch,function,op 0x01: Single Patch Data 0-99 134B+cksum (documented)
+0xCAEF,op03_master_params,function,op 0x03: Master Parameters 172B nibble-pairs (documented)
+0xCB43,op04_request,function,op 0x04: Request/dump sub 0-4 via 0xCB57; device->host (documented)
+0xCD75,op08_edit_enter,function,op 0x08: enter/select edit mode; sets 0x752D (undocumented)
+0xCDC6,op09_edit_exit,function,op 0x09: exit/recall edit mode (undocumented)
+0xCE03,op0A_bank_select,function,op 0x0A: Bank Select bank*100+0x7AD7 = 1000 patches (documented)
+0xCE8F,op0C_bank_lock_off,function,op 0x0C: Bank Lock off; clears 0x752A (documented)
+0xCEE6,op06_remote_param_edit,function,op 0x06: remote parameter edit pp vv (documented); attr table 0xDE13
+0xCF21,op0B_matrix_slot,function,op 0x0B: set mod-matrix routing slot 0-9 (documented)
+0xBDCA,op0F_mode_activate,function,op 0x0F: operating-mode transition/activate (undocumented)
+0xC9E6,sysex_opcode_table,table,16 big-endian handler addresses for opcodes 0x00-0x0F
+0xCB57,request_subtable,table,5 big-endian addresses for op 0x04 request sub-commands 0-4
+0xDE13,param_attr_table,table,per-parameter attribute table used by op 0x06
+0xFFF0,cpu_vectors,table,6809 vectors 0xFFF0-0xFFFF; RESET/IRQ/FIRQ big-endian words
+0x1406,acia_ctrl_status,io,6850 ACIA control (write) / status (read)
+0x1407,acia_data,io,6850 ACIA transmit/receive data register
+0x1601,panel_port,io,front-panel/VIA port read (buttons); init sets 0x1602/0x1603
+0x7237,edit_buffer,ram,current patch edit buffer (134 bytes)
+0x7490,device_number,ram,SysEx device/unit number
+0x74A5,sysex_thru_flag,ram,gate for SysEx drain-and-forward (thru) at 0xC9C9/0xC43D
+0x752A,bank_lock_flag,ram,Bank Lock flag; cleared by op 0x0C
+0x752D,edit_state_flag,ram,edit-mode/receive state; set 0x80 by op 0x08
+0x7793,miditx_ring,ram,MIDI TX ring buffer base (0x7793-0x7992)
+0x7999,miditx_wptr,ram,MIDI TX ring write pointer
+0x79F9,irq_vector_ram,ram,RAM indirect IRQ vector; holds 0x85E7 after init
+0x7AD7,cur_patch_bank,ram,current patch/bank base for bank-select math
+0x7C32,sysex_scratch,ram,SysEx receive scratch (0x7C32-0x7C36)
