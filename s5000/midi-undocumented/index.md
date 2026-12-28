@@ -1,7 +1,8 @@
 # Akai S5000 and S6000: undocumented MIDI
 
-Everything the firmware accepts or sends that no maker's document for this device describes. Nothing here was read in the
-firmware or tried on a unit for this page; all of it is other people's finding.
+Everything the firmware accepts or sends that no maker's document for this device describes. Nothing here was tried on a
+unit for this page. The commands below are other people's findings; the OS v2.14 image was read off line for the USB
+surface behind them and for the SysEx dispatcher (tagged code), but the command handlers were not decoded.
 
 ## Summary
 
@@ -12,6 +13,15 @@ ordinary **MIDI notes carried over USB**. With the documented key presses ([midi
 full remote front panel. The same project found one documented disk command that restarts the sampler.
 
 [watzo/aksy](https://github.com/watzo/aksy), a Python library for these samplers and the Z4/Z8, first documented the transfer framing.
+
+The OS v2.14 code has the matching surface: a general USB-device stack with `ak.Sys Mode` as its vendor application,
+file transfers of the sampler's file types, USB tasks, and a PC-host task with debug and key resources
+([K1 to K6](#the-aksys-usb-surface-in-os-214)). The vendor-request dispatcher that would map each command to its handler
+was not located, so none of the commands above is yet tied to code.
+
+The SysEx side has no counterpart to the [Z4 and Z8](https://wiki.jamtronix.com/z4/midi-documented/index.md#X2)'s `5F` request and object protocol:
+the code's SysEx dispatcher handles `F0 47 5E` only, and no `5F` class exists anywhere in the image
+([J1 to J3](#the-sysex-dispatcher-in-os-214)). Bulk transfer goes over USB and SCSI instead.
 
 ## Messages
 
@@ -34,6 +44,25 @@ full remote front panel. The same project found one documented disk command that
 | X3 | `50` | **level meters**: 32 bytes; record input L and R at bytes 12–13, outputs 1–16 at 16–31, each in dB below full scale (`60` = silence) | reported ([tbxx/s5000-tools](https://github.com/tbxx/s5000-tools/blob/main/docs/protocol.md)) |
 | X4 | `20`–`29`, `40`–`41` | file transfers between memory, disk and the computer in the sampler's own file formats; indexes here are plain 16-bit big-endian | reported ([tbxx/s5000-tools](https://github.com/tbxx/s5000-tools/blob/main/docs/protocol.md)); reported ([watzo/aksy](https://github.com/watzo/aksy), framing) |
 
+### The ak.Sys USB surface in OS 2.14
+
+| ID | Item | What the image holds | Tag |
+|---|---|---|---|
+| K1 | Mode | an `ak.Sys Mode` setting, with `USB SETUP`, `USB/MIDI Name` and `USB Read/Write Timeout` among the USB pages and messages | code |
+| K2 | USB stack | a general USB-device stack whose debug labels are the standard-request names (`GET_STATUS` to `SYNC_FRAME`) and the request-type fields: `Device`, `Interface`, `Endpoint(0)`, `Standard`, `Class`, `Vendor`, `Host_to_device`, `Device_to_host`. `ak.Sys Mode` ([K1](#K1)) is the vendor application on it | code |
+| K3 | File transfers | ak.Sys transfers of `.AKP`, `.AKM`, `.ASC`, `.MID`, `.WAV`, `.CFG` and `.SET` files, and `S56k Settings` ([file-formats.md](https://wiki.jamtronix.com/s5000/file-formats/index.md#files-moved-over-usb)) | code |
+| K4 | Tasks | `TCB_USB`, `TCB_USB_MIDITX`, `TCB_USBMONITOR` and the resource `RCB_USBTX` ([K6](https://wiki.jamtronix.com/s5000/boot-and-firmware/index.md#K6)) | code |
+| K5 | PC host | `TCB_PCOMMAND` with `RCB_PCDEBUG` and `RCB_PCKEY` ([K7](https://wiki.jamtronix.com/s5000/boot-and-firmware/index.md#K7)); `RCB_PCKEY` is the likely way keys are pressed from a computer, not traced | code; inferred (the role) |
+| K6 | Not located | the ak.Sys vendor-request dispatcher and its command set. Two `cmp` sites with `0xC0` and `0x40` (at `0x2890f` and `0x3deae`) are MIDI status tests in the MIDI song file player ([Y2](https://wiki.jamtronix.com/s5000/midi-documented/index.md#Y2)), not USB request types | code |
+
+### The SysEx dispatcher in OS 2.14
+
+| ID | Item | What the code does | Tag |
+|---|---|---|---|
+| J1 | `5E` only | the SysEx processor (`0x8d4dc`) takes `F0 47 5E …` and nothing else; the frame is checked byte by byte at `0x8d5a8` and `0x8d5b1` ([X5](https://wiki.jamtronix.com/s5000/midi-documented/index.md#X5)) | code |
+| J2 | No `5F` | a whole-image scan finds `0x5e` as a command class only in that dispatcher and `0x5f` nowhere. Unlike the [Z4 and Z8](https://wiki.jamtronix.com/z4/midi-documented/index.md#X2), this model has no `5F` request and object protocol over SysEx; bulk transfer of programs, samples and multis goes over USB with ak.Sys ([K1 to K6](#the-aksys-usb-surface-in-os-214)) and over SCSI | code; inferred (the `5E`-only conclusion, from the absence scan) |
+| J3 | Handlers | at least 17 sub-command workers behind a jump table are located, each distinct, with a nested sub-dispatch at `0x8d89b` and a default at `0x8d9d6`; the handlers build 7-bit replies, so `5E` is a query and reply surface, not write-only ([X6](https://wiki.jamtronix.com/s5000/midi-documented/index.md#X6)). The sub-command byte values are not yet keyed to the workers, so whether any goes beyond Akai's specification is open | code |
+
 ### Behaviour of documented commands
 
 | ID | Message | What happens | Tag |
@@ -54,7 +83,9 @@ full remote front panel. The same project found one documented disk command that
 
 By others: [tbxx/s5000-tools](https://github.com/tbxx/s5000-tools/blob/main/docs/protocol.md) recorded ak.Sys's USB traffic with USBPcap and checked the results against files the
 sampler saved, on one S5000 with OS 2.14, from October to December 2026. Its [capture notes](https://github.com/tbxx/s5000-tools/blob/main/docs/capturing.md) describe the method.
-Nothing was read in a firmware image or tried on a unit for this page.
+For this page the OS v2.14 image was read off line (strings, the task names, and the code of the MIDI parser and the
+SysEx dispatcher, with a scan of the whole image for command classes); the USB command handlers were not reached, and
+nothing was tried on a unit.
 
 ## Open questions
 
@@ -64,3 +95,5 @@ Nothing was read in a firmware image or tried on a unit for this page.
 | Q2 | What the S6000's three user keys (`6C`–`6E`) do on an S5000, which has none |
 | Q3 | Whether the sampler answers a Universal Identity Request |
 | Q4 | Whether OS versions before 2.14 restart on `10 01` too |
+| Q5 | Where the ak.Sys vendor requests are dispatched in the code, and which handler returns the screen ([X1](#X1)) |
+| Q6 | Which `5E` sub-command byte reaches each located worker of the SysEx dispatcher, and whether any is beyond Akai's specification ([X6](https://wiki.jamtronix.com/s5000/midi-documented/index.md#X6)) |

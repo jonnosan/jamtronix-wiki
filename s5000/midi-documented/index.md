@@ -2,7 +2,9 @@
 
 Akai published a SysEx specification for these samplers, the *S5000/S6000 MIDI System Exclusive Protocol Specification*,
 version 2.10. No copy of it was read for this page: what follows is what [tbxx/s5000-tools](https://github.com/tbxx/s5000-tools/blob/main/docs/protocol.md)
-reports of it, with that project's table references, so every row here is tagged *reported*. No MIDI implementation chart was read.
+reports of it, with that project's table references, so those rows are tagged *reported*. No MIDI implementation chart was read.
+The OS v2.14 image was read off line: what its code shows about these messages is under
+[Where the unit differs](#where-the-unit-differs-from-the-documents), tagged *code*.
 
 ## Sources
 
@@ -17,7 +19,7 @@ Details in [sources.md](https://wiki.jamtronix.com/s5000/sources/index.md).
 
 | ID | Item | Value | Tag |
 |---|---|---|---|
-| V1 | Header | `F0 47 5E 20 00 00 <section> <item> <data…> [checksum] F7`: `47` Akai, `5E` the S5000/S6000, `20` a two-byte user reference (`00 00`) follows | reported ([tbxx/s5000-tools](https://github.com/tbxx/s5000-tools/blob/main/docs/protocol.md)) |
+| V1 | Header | `F0 47 5E 20 00 00 <section> <item> <data…> [checksum] F7`: `47` Akai, `5E` the S5000/S6000, `20` a two-byte user reference (`00 00`) follows | reported ([tbxx/s5000-tools](https://github.com/tbxx/s5000-tools/blob/main/docs/protocol.md)); code (`20` read as a flags byte, [X5](#X5)) |
 | V2 | Reply | `F0 47 5E 20 00 00 <status> <section> <item> <data…> F7`; status `52` data, `44` done, `45` error (two 7-bit bytes, low first), `4F` OK. Replies carry no checksum | reported ([tbxx/s5000-tools](https://github.com/tbxx/s5000-tools/blob/main/docs/protocol.md)) |
 | V3 | Checksum | (section + item + data) & `7F`, optional and off by default; with it off, a trailing checksum byte is taken as data | reported ([tbxx/s5000-tools](https://github.com/tbxx/s5000-tools/blob/main/docs/protocol.md)) |
 | V4 | Values | 7-bit bytes; memory indexes are 14-bit (`hi lo`); signed values are a sign byte then the magnitude; 28- and 56-bit values as four or eight 7-bit groups; strings end in `00` | reported ([tbxx/s5000-tools](https://github.com/tbxx/s5000-tools/blob/main/docs/protocol.md)) |
@@ -64,9 +66,27 @@ Details in [sources.md](https://wiki.jamtronix.com/s5000/sources/index.md).
 
 | ID | Message | Function | Source | Tag |
 |---|---|---|---|---|
-| Y1 | MIDI clock, Start, Stop, Song Position | not stated in any source read here; the sampler plays MIDI song files in its set lists | — | reported ([tbxx/s5000-tools](https://github.com/tbxx/s5000-tools/blob/main/docs/protocol.md), song files only) |
+| Y1 | MIDI clock, Start, Stop, Song Position | not stated in any document read here; the sampler plays MIDI song files in its set lists, and the OS has `MIDI CLOCK` and `MIDI SONG FILE` pages. The MIDI input parser recognises Song Position and Song Select ([X1](#X1)); what the sampler does with them was not traced | — | reported ([tbxx/s5000-tools](https://github.com/tbxx/s5000-tools/blob/main/docs/protocol.md), song files only); code (the pages, the parser) |
+| Y2 | MIDI song file player | at about `0x288c0` in the image, reached through a MIDI-engine global at `0xa6150`: it compares status bytes with `0xC0` and `0xE0` to tell one data byte from two, decodes variable-length delta times at `0x28a74` (seven bits a byte, up to four bytes) and keeps tempo and tick counts (fields `+0x38b` to `+0x392`). It goes with the `TCB_SMFPLAY` and `TCB_SMFSERVICE` tasks ([K5](https://wiki.jamtronix.com/s5000/boot-and-firmware/index.md#K5)) | — | code |
 
 ## Where the unit differs from the documents
+
+### The `F0 47` frame as OS 2.14 parses it
+
+Read in the code of the v2.14 image. It is the same Akai envelope as the [Z4 and Z8](https://wiki.jamtronix.com/z4/midi-documented/index.md#X1)
+parse, one generation older; the Z4/Z8 pages are the fuller account of that family.
+
+| ID | Item | What the code does | Tag |
+|---|---|---|---|
+| X1 | Parser | one MIDI receive state machine per port, at `0x84502`. Its context holds the current status (`+9`), the number of data bytes expected (`+0xb`), an array of buffer pointers (`+0x11`), the capacity (`+0x15`), the index (`+0x17`), the buffer count (`+0x19`) and a round-robin buffer (`+0x1a`). Channel messages `8n`–`En` take one or two data bytes by their high nibble (at `0x84577`); `F0` opens a SysEx; `F2` and `F3` are Song Position and Song Select | code |
+| X2 | Akai only | inside a SysEx, the first byte after `F0` is compared with `0x47` (at `0x845ca`); anything else drops the message, clearing the status and index (at `0x8449c`). So every SysEx taken at the MIDI ports is `F0 47 …`, Akai's manufacturer ID, as [V1](#V1) says | code |
+| X3 | Buffering | accepted bytes collect in a buffer that is handed to the SysEx task | code |
+| X4 | Processing | the SysEx pipeline is named end to end: `TCB_SYSEX` and `TCB_SYSEXMONITOR` feed the queue `QCB_SYSEX`, `RCB_SYSEXPROC` processes and `RCB_SYSEXREPLY` replies ([K4](https://wiki.jamtronix.com/s5000/boot-and-firmware/index.md#K4)) | code |
+| X5 | Dispatcher | the SysEx processor is at `0x8d4dc`, reached from the SysEx task indirectly (no direct call). It handles only `F0 47 5E …`: `cmp cl,0x47` at `0x8d5a8`, then `cmp ch,0x5e` at `0x8d5b1`, and anything else branches to `0x8da32`. There is no device-ID byte. The byte after `5E` is a flags byte (read from `0x8d510` on): bits 5 and 6 give the number of reference bytes minus 1, and bits 0 to 4 a unit number, checked against the configured unit and skipped when either is 0 (broadcast). Akai's documented `20` ([V1](#V1)) is this byte: two reference bytes, unit 0, so the check passes. The frame is `F0 47 5E <flags> <reference bytes> <sub-command> <data…> F7`, the same shape as the [Z4 and Z8](https://wiki.jamtronix.com/z4/midi-documented/index.md#X1). The globals the code reads, as it addresses them, are the configured unit (`0x5720c`), the reference-byte count (`0x5720d`) and `0x5720e`. The parameter bytes are masked to 7 bits | code |
+| X6 | Sub-commands | the sub-command byte is first classified (compares with `0x2a`, `0x2c`, `0x2e`, `0x38`, `0x3a`, `0x3c` and `0x3e` from `0x8d557` on mark the ones that take an extra data byte), then found in a value table by `repne scasb` (the table at `0x8940c` as the code addresses it) and dispatched through a jump table (at `0x89421` as the code addresses it). At least 17 sub-command cases each call a distinct worker: `0x86a9c`, `0x86bd8`, `0x86f3c`, `0x870dc`, `0x878a8`, `0x88c10`, `0x8a604`, `0x8af34`, `0x8b6ea`, `0x8ba25`, `0x8c0a8`, `0x8cbb6`, `0x8cea4`, `0x8cf4a`, `0x8cfa9`, `0x8d00d` and `0x8d05a`, with a nested sub-dispatch at `0x8d89b` and a default at `0x8d9d6`. The handlers build 7-bit-encoded SysEx replies (the worker at `0x869ec` packs 28-bit values into four 7-bit bytes each, sent through `RCB_SYSEXREPLY`), so `5E` is a query and reply surface, not write-only. The sub-command byte values are not yet keyed to the workers: where the value table sits in the file is not established | code |
+| X7 | `5E` only | a scan of the whole image finds `0x5e` used as a command class only in this dispatcher, and `0x5f` nowhere. So, unlike the [Z4 and Z8](https://wiki.jamtronix.com/z4/midi-documented/index.md#X2), whose code adds a `5F` request and object protocol, this model's SysEx is the `5E` class alone, the one Akai's specification describes ([V1](#V1)); bulk transfer of programs, samples and multis goes over USB with ak.Sys ([midi-undocumented.md](https://wiki.jamtronix.com/s5000/midi-undocumented/index.md#the-aksys-usb-surface-in-os-214)) and over SCSI | code; inferred (the `5E`-only conclusion, from the absence scan) |
+
+### Reported from a unit
 
 Reported by [tbxx/s5000-tools](https://github.com/tbxx/s5000-tools/blob/main/docs/protocol.md) from an S5000 with OS 2.14; not tried here.
 

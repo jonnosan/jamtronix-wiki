@@ -14,11 +14,21 @@ Facts are paraphrased from these documents, not quoted.
 
 ## Firmware builds read
 
-None. No image was downloaded or read for this page.
+| ID | Build | Models | Size | SHA-256 | Origin |
+|---|---|---|---|---|---|
+| R1 | OS v2.14 (with Akai's release note for it) | S5000 and S6000, one image | 1,048,576 bytes | `05e466a7a19e5abde1e53660e0069bf2fb34bb33f705841185883a78b5369402` | a community firmware collection |
+
+The image itself is not published or linked here. All addresses in this folder are file offsets in this image, read
+as relative x86-32 structure: functions, `call rel32` targets and jumps within a function resolve consistently when a
+file offset is taken as the address. The run-time load base is not established, and neither is where the data the
+code uses (value tables, strings, descriptors) sits in the file. Where an address is given as the code uses it (an
+operand pointing at a global or a table), the row says so.
 
 ## Tools
 
-None: no tool was run for this page.
+[Capstone](https://github.com/capstone-engine/capstone) in 32-bit x86 mode for the disassembly, with our own scripts
+that place the code and strings in the image, list cross-references and opcode patterns, and extract tables. Ghidra's built-in
+`x86:LE:32` language covers the code but was not used for this read.
 
 ## Prior art
 

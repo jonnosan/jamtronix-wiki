@@ -3,7 +3,8 @@
 For OS 2.x. Only the mode level: the eight mode keys and the boot-time OS prompt. The key names and codes come from Akai's SysEx
 specification as cited by [tbxx/s5000-tools](https://github.com/tbxx/s5000-tools/blob/main/docs/protocol.md), the boot prompt from
 [Tubbritt/S56K-Expanded-Edition](https://github.com/Tubbritt/S56K-Expanded-Edition/blob/main/docs/INSTALLATION.md); the owner's manual was not read and no unit was watched. The pages inside each
-mode, reached by the soft keys F1–F16 around the screen, are not mapped.
+mode, reached by the soft keys F1–F16 around the screen, are not mapped. A few pages named in the OS v2.14 image are listed
+by name (tagged code); where they sit in the menus was not found.
 
 ## Panel
 
@@ -41,6 +42,12 @@ stateDiagram-v2
 | S8 | `mode.utilities` | UTILITIES lit | UTILITIES | global settings, save settings to flash | reported ([tbxx/s5000-tools](https://github.com/tbxx/s5000-tools/blob/main/docs/protocol.md), [Tubbritt/S56K-Expanded-Edition](https://github.com/Tubbritt/S56K-Expanded-Edition/blob/main/docs/INSTALLATION.md)) |
 | S9 | `mode.load` | LOAD lit: disks, folders and files | LOAD | what to load | reported ([tbxx/s5000-tools](https://github.com/tbxx/s5000-tools/blob/main/docs/protocol.md)) |
 | S10 | `mode.save` | SAVE lit | SAVE | what to save, where | reported ([tbxx/s5000-tools](https://github.com/tbxx/s5000-tools/blob/main/docs/protocol.md)) |
+| S11 | `memory-test` | `MEMORY TEST`; `Testing SIMM memory slots…`, then `SIMMs memory test complete` | unknown | — | code |
+| S12 | `test-tone` | `TEST TONE` | unknown | — | code |
+| S13 | `usb-setup` | `USB SETUP`; the image also names `ak.Sys Mode`, `USB/MIDI Name` and `USB Read/Write Timeout`, page not found | unknown | — | code |
+| S14 | `midi-setup` | `MIDI SETUP`; the image also names `Midi Channel`, `Midi Control` and `MIDI CLOCK`, page not found | unknown | — | code |
+| S15 | `midi-song-file` | `MIDI SONG FILE` | unknown | — | code |
+| S16 | `scsi-copy` | `SCSI COPY`, `SCSI Disk Copy`, `SCSI ID#` | unknown | — | code |
 
 ## Moves
 
@@ -84,14 +91,15 @@ Yes. Akai's specification gives every key a press and a release message, the dat
 (section `20`); over the USB board the whole screen and the mode-key lights can be read back with raw `01`, so a script can always see
 where it is (reported: [tbxx/s5000-tools](https://github.com/tbxx/s5000-tools/blob/main/docs/protocol.md)). A mode key always leads to
 its mode, which is the way back from anywhere known. Panel commands are queued: "done" means queued, not processed, so a script should
-read the screen before the next step.
+read the screen before the next step. In the OS v2.14 code the PC-host task has a key resource (`RCB_PCKEY`), the likely
+route for these presses; its handler was not traced (code; inferred).
 
 ### Traps for a script
 
 | ID | Trap | Why | Can a script get in | Way out | Tag |
 |---|---|---|---|---|---|
 | R1 | the restart after SysEx 10 01 | no reply comes, and the boot can hang | yes, by sending `10 01` | switch off and on | reported ([tbxx/s5000-tools](https://github.com/tbxx/s5000-tools/blob/main/docs/protocol.md)) |
-| R2 | "USB Write Timeout" on the screen | the host stopped in the middle of a transfer or screen read | yes | press OK on the panel | reported ([tbxx/s5000-tools](https://github.com/tbxx/s5000-tools)) |
+| R2 | "USB Write Timeout" on the screen | the host stopped in the middle of a transfer or screen read | yes | press OK on the panel | reported ([tbxx/s5000-tools](https://github.com/tbxx/s5000-tools)); code (a `USB Read/Write Timeout` string) |
 | R3 | a held key | every press must be followed by its release | yes, if the release is lost | send the release | reported ([tbxx/s5000-tools](https://github.com/tbxx/s5000-tools/blob/main/docs/protocol.md)) |
 
 ## Open questions
@@ -101,3 +109,4 @@ read the screen before the next step.
 | Q1 | Which mode the sampler starts in |
 | Q2 | The pages in each mode and their soft keys; from the owner's manual ([Internet Archive](https://archive.org/details/manualzilla-id-7334038)), not read here |
 | Q3 | Whether the screen can be read over the MIDI sockets |
+| Q4 | Where the pages S11 to S16 sit in the menus |

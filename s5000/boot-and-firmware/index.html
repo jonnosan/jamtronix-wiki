@@ -32,9 +32,10 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#boot-sequence">Boot sequence</a></li><li><a href="#firmware-update">Firmware update</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">S5000 and S6000 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/akai/">Akai</a> › <a href="/s5000/">S5000 and S6000</a> › Boot and firmware · last changed 28 Dec 2026 (9de2c83) · <a id="report" data-title="S5000 and S6000 Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/s5000/boot-and-firmware.md">GitHub</a> · <a href="/s5000/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Akai S5000 and S6000: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/s5000/boot-and-firmware/ (last changed 28 Dec 2026, 9de2c83). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/s5000/" >Overview</a><a href="/s5000/midi-documented/" >Documented MIDI</a><a href="/s5000/midi-undocumented/" >Undocumented MIDI</a><a href="/s5000/hardware/" >Hardware</a><a href="/s5000/boot-and-firmware/" class="on">Boot and firmware</a><a href="/s5000/file-formats/" >File formats</a><a href="/s5000/menu-map/" >Menu map</a><a href="/s5000/sources/" >Sources</a><a href="/s5000/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="akai-s5000-and-s6000-boot-and-firmware">Akai S5000 and S6000: boot and firmware</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><ul><li><a href="#the-os-v214-image">The OS v2.14 image</a></li><li><a href="#tasks-in-the-os">Tasks in the OS</a></li><li><a href="#test-surface-in-the-image">Test surface in the image</a></li></ul><li><a href="#boot-sequence">Boot sequence</a></li><li><a href="#firmware-update">Firmware update</a></li><ul><li><a href="#custom-builds">Custom builds</a></li></ul><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">S5000 and S6000 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/akai/">Akai</a> › <a href="/s5000/">S5000 and S6000</a> › Boot and firmware · last changed 28 Dec 2026 (7860678) · <a id="report" data-title="S5000 and S6000 Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/s5000/boot-and-firmware.md">GitHub</a> · <a href="/s5000/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Akai S5000 and S6000: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/s5000/boot-and-firmware/ (last changed 28 Dec 2026, 7860678). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/s5000/" >Overview</a><a href="/s5000/midi-documented/" >Documented MIDI</a><a href="/s5000/midi-undocumented/" >Undocumented MIDI</a><a href="/s5000/hardware/" >Hardware</a><a href="/s5000/boot-and-firmware/" class="on">Boot and firmware</a><a href="/s5000/file-formats/" >File formats</a><a href="/s5000/menu-map/" >Menu map</a><a href="/s5000/sources/" >Sources</a><a href="/s5000/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="akai-s5000-and-s6000-boot-and-firmware">Akai S5000 and S6000: boot and firmware</h1>
 <h2 id="firmware-images">Firmware images</h2>
-<p>No image was read for this page.</p>
+<p>OS v2.14 was read off line (<a href="/s5000/sources/#firmware-builds-read">Sources</a>); addresses in this folder are file offsets
+in the v2.14 image, read as relative code structure (<a href="#L7">L7</a>). The other versions below are known from documents and reports.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -78,8 +79,8 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <td><a class="rid" id="V5" href="#V5">V5</a></td>
 <td>2.14</td>
 <td>not found</td>
-<td>the last Akai release; both third-party systems build on it</td>
-<td><span class="t t-reported">reported</span> (<a href="https://github.com/nkrypth/madlabz-os-ak56">nkrypth/madlabz-os-ak56</a>, <a href="https://github.com/Tubbritt/S56K-Expanded-Edition">Tubbritt/S56K-Expanded-Edition</a>)</td>
+<td>the last Akai release; both third-party systems build on it. A maintenance release fixing a crash on MIDI Continue, by the release note that comes with it; the image read here</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/nkrypth/madlabz-os-ak56">nkrypth/madlabz-os-ak56</a>, <a href="https://github.com/Tubbritt/S56K-Expanded-Edition">Tubbritt/S56K-Expanded-Edition</a>); <span class="t t-reported">reported</span> (the release note); <span class="t t-code">code</span> (the image)</td>
 </tr>
 <tr>
 <td><a class="rid" id="V6" href="#V6">V6</a></td>
@@ -98,7 +99,160 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 </tbody>
 </table></div>
 <p>The image is one 1,048,576-byte file for both models, written to flash (<span class="t t-reported">reported</span>:
-<a href="https://github.com/Tubbritt/S56K-Expanded-Edition/blob/main/docs/INSTALLATION.md">Tubbritt/S56K-Expanded-Edition</a>). Its format was not looked at here.</p>
+<a href="https://github.com/Tubbritt/S56K-Expanded-Edition/blob/main/docs/INSTALLATION.md">Tubbritt/S56K-Expanded-Edition</a>).</p>
+<h3 id="the-os-v214-image">The OS v2.14 image</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="L1" href="#L1">L1</a></td>
+<td>Size, start</td>
+<td>1,048,576 bytes (1 MiB). The first word is <code>0x00000400</code>; an ASCII banner at <code>0x10</code> calls the file a self-loading, MS-DOS-compatible recovery disk for the "AKAI S4000/S6000"</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L2" href="#L2">L2</a></td>
+<td>What it is</td>
+<td>the whole file is the self-loading OS, not a disk with a filesystem: there is no FAT volume in it to extract files from. The <code>FAT12</code>, <code>FAT16</code>, <code>FAT32</code>, <code>NO NAME</code>, <code>AKAI PRO</code> and <code>S5000DISK-A</code> strings are the OS's own constants for handling DOS disks (<code>S5000DISK-A</code> is the volume label it writes to DOS media), and an <code>MZ</code> at <code>0x36898</code> is data that happens to read that way: its header fields are meaningless and no executable follows</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L3" href="#L3">L3</a></td>
+<td>Layout</td>
+<td>a header at <code>0x0</code>; a 386 interrupt descriptor table at <code>0x400</code> (<a href="/s5000/hardware/#interrupts">Hardware</a>); a dense code and data block from about <code>0x8000</code> to <code>0x98000</code>; a resource and string region from about <code>0xa0000</code> to <code>0xe8000</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L4" href="#L4">L4</a></td>
+<td>Packing</td>
+<td>none: the code block is plain, uncompressed 32-bit x86 code. "Self-loading" means it copies itself to RAM</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L5" href="#L5">L5</a></td>
+<td>Build</td>
+<td>a debug build of a C/C++ program: source paths <code>c\common.c</code>, <code>c\alloc.c</code>, <code>c\diskcmd.c</code>, <code>c\diskdma.c</code>, <code>c\dosdisk.c</code>, <code>c\cpluslib.c</code>, <code>c\dos_boot.c</code> and <code>cpp\new_del.cpp</code> (DOS-style paths, a C++ runtime), and the markers <code>**DebugSegment**</code>, <code>Debug exception</code> and <code>Untested</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L6" href="#L6">L6</a></td>
+<td>Names</td>
+<td>internal codename <code>AKAI S56K</code>; product strings <code>AKAI S5000</code>, <code>AKAI S6000</code>, <code>AKAI S5000 Midi Stereo Digital Sampler</code>, <code>AKAI S6000 Midi Stereo Digital Sampler</code>, <code>AKAI Professional M.I. Corp</code>, <code>AKAI EMI</code>; <code>S4000   BINFAT12</code>, the OS file's 8.3 name and the FAT type label on a DOS recovery disk</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L7" href="#L7">L7</a></td>
+<td>Addresses</td>
+<td>addresses in this folder are file offsets in the image. Read as relative x86-32 structure, the code is consistent: functions, <code>call rel32</code> targets and jumps within a function resolve when a file offset is taken as the address. Relative control flow does not depend on the load base, and the interrupt table's offsets are relative to a segment, so the run-time load base is not established; nor is where the data the code uses (value tables, strings, USB descriptors) sits in the file</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="tasks-in-the-os">Tasks in the OS</h3>
+<p>The OS runs on a real-time kernel with named task control blocks (<code>TCB_</code>), queues (<code>QCB_</code>), resources (<code>RCB_</code>) and a
+mailbox (<code>TMB_</code>). The names are in the image; what each task does is read from its name, except where another row
+says so.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Group</th>
+<th>Names</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="K1" href="#K1">K1</a></td>
+<td>Start, editing, control</td>
+<td><code>TCB_STARTUP</code>, <code>TCB_EDIT</code>, <code>TCB_CONTROL</code>, <code>TCB_DISPATCH</code>, <code>TCB_XDISPATCH</code>, <code>TCB_AUX1</code>, <code>TCB_LEDFLASH</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K2" href="#K2">K2</a></td>
+<td>Sound and samples</td>
+<td><code>TCB_WAVESCRUNGE</code>, <code>TCB_WAVECOMPACT</code>, <code>TCB_FILTER</code>, <code>TCB_FXSERVICE</code>, <code>TCB_DBSR</code>, <code>TCB_VBSR</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K3" href="#K3">K3</a></td>
+<td>MIDI</td>
+<td><code>TCB_MIDI</code>, <code>TCB_MIDIMONITOR</code>, <code>QCB_MIDIMONITOR</code>, <code>RCB_MIDI</code>, <code>RCB_MIDITX</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K4" href="#K4">K4</a></td>
+<td>SysEx pipeline</td>
+<td><code>TCB_SYSEX</code> and <code>TCB_SYSEXMONITOR</code> feed <code>QCB_SYSEX</code>; <code>RCB_SYSEXPROC</code> processes, <code>RCB_SYSEXREPLY</code> replies (<a href="/s5000/midi-documented/#X4">Documented MIDI</a>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K5" href="#K5">K5</a></td>
+<td>MIDI song files</td>
+<td><code>TCB_SMFPLAY</code>, <code>TCB_SMFSERVICE</code>, <code>QCB_SMFSERVICE</code> (<a href="/s5000/midi-documented/#Y2">Documented MIDI</a>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K6" href="#K6">K6</a></td>
+<td>USB</td>
+<td><code>TCB_USB</code>, <code>TCB_USB_MIDITX</code>, <code>TCB_USBMONITOR</code>, <code>RCB_USBTX</code> (<a href="/s5000/midi-undocumented/#the-aksys-usb-surface-in-os-214">Undocumented MIDI</a>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K7" href="#K7">K7</a></td>
+<td>PC host</td>
+<td><code>TCB_PCOMMAND</code> with <code>RCB_PCDEBUG</code> and <code>RCB_PCKEY</code>: the channel the ak.Sys editor-librarian uses</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (its use by ak.Sys)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K8" href="#K8">K8</a></td>
+<td>Disks, memory</td>
+<td><code>TCB_SCSI_BACKUP</code>, <code>RCB_SCSI</code>, <code>TMB_SCSI</code>, <code>RCB_MALLOC</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="test-surface-in-the-image">Test surface in the image</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>What it is</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="T1" href="#T1">T1</a></td>
+<td><code>MEMORY TEST</code>, <code>Testing SIMM memory slots…</code>, <code>SIMMs memory test complete</code></td>
+<td>a memory test of the SIMM slots, reached from a menu</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T2" href="#T2">T2</a></td>
+<td><code>TEST TONE</code></td>
+<td>a test tone, reached from a menu</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T3" href="#T3">T3</a></td>
+<td><code>RCB_PCDEBUG</code>, <code>**DebugSegment**</code>, <code>Debug exception</code>, <code>TCB_SYSEXMONITOR</code>, <code>TCB_USBMONITOR</code></td>
+<td>a developer debug surface, separate from the menus</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>The memory test and test tone are user pages reached from the menus, not a gated service mode. There is no hidden
+service mode: no key held at power-on and no service SysEx was found. The handlers behind these pages and monitors
+were not traced.</p>
 <h2 id="boot-sequence">Boot sequence</h2>
 <div class="tw"><table>
 <thead>
@@ -124,9 +278,18 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <td>without a floppy, the OS in flash starts</td>
 <td><span class="t t-reported">reported</span> (<a href="https://github.com/Tubbritt/S56K-Expanded-Edition/blob/main/docs/INSTALLATION.md">Tubbritt/S56K-Expanded-Edition</a>)</td>
 </tr>
+<tr>
+<td><a class="rid" id="B4" href="#B4">B4</a></td>
+<td><strong>how B1 works</strong>: a message in the image describes a signature at the start of sector 0 of a recovery disk: when the boot block in the flash ROM is intact and such a disk is in the drive at power-up, the boot block finds the signature and runs the OS code from the disk's sectors 1, 2, 3 and on instead of the code in flash. The boot block is not in the 1 MiB image; the image is the payload it loads from such a disk</td>
+<td><span class="t t-code">code</span> (the message in the image)</td>
+</tr>
+<tr>
+<td><a class="rid" id="B5" href="#B5">B5</a></td>
+<td>the OS runs in 32-bit protected mode, with its own interrupt descriptor table (<a href="/s5000/hardware/#interrupts">Hardware</a>)</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (from the table)</td>
+</tr>
 </tbody>
 </table></div>
-<p>No key held at power-on, test mode or service mode was found in any source read.</p>
 <h2 id="firmware-update">Firmware update</h2>
 <div class="tw"><table>
 <thead>
@@ -164,8 +327,40 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 </tr>
 </tbody>
 </table></div>
-<p>Since a floppy-booted OS runs without touching flash (B2), an OS that fails in flash can be started again from a floppy (<span class="t t-inferred">inferred</span>), but
-no source says what protects the code that reads the floppy.</p>
+<p>Since a floppy-booted OS can run without being written to flash (B2), and the code that looks for it is a boot block that the OS
+image does not contain (B4), an OS that fails in flash can be started again from a floppy as long as the boot block
+is intact (<span class="t t-inferred">inferred</span>). Whether Write Flash OS or the ak.Sys loader ever rewrites the boot block was not found.</p>
+<h3 id="custom-builds">Custom builds</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="C1" href="#C1">C1</a></td>
+<td>Route in</td>
+<td>a custom OS could plausibly be delivered the same way, as a recovery disk booted by the flash boot block (B4), apparently without rewriting the boot block; written to flash only if the user answers YES (B2). Whether a normal flash update ever rewrites the boot block is not established (<a href="#Q2">Q2</a>)</td>
+<td><span class="t t-code">code</span> (the message); <span class="t t-inferred">inferred</span> (the route)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C2" href="#C2">C2</a></td>
+<td>Toolchain</td>
+<td>the code is plain 32-bit x86 (L4); Ghidra's built-in <code>x86:LE:32</code> language covers it. The OS was built with Watcom (<a href="/s5000/hardware/#P1">P1</a>)</td>
+<td><span class="t t-code">code</span>; <span class="t t-reported">reported</span> (<a href="https://github.com/nkrypth/madlabz-os-ak56">nkrypth/madlabz-os-ak56</a>, the compiler)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C3" href="#C3">C3</a></td>
+<td>Existing builds</td>
+<td>MADLABZ OS 2.15 and S56K Expanded Edition already install this way (<a href="#V6">V6</a>, <a href="#V7">V7</a>)</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/nkrypth/madlabz-os-ak56">nkrypth/madlabz-os-ak56</a>, <a href="https://github.com/Tubbritt/S56K-Expanded-Edition">Tubbritt/S56K-Expanded-Edition</a>)</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="open-questions">Open questions</h2>
 <div class="tw"><table>
 <thead>
@@ -177,11 +372,11 @@ no source says what protects the code that reads the floppy.</p>
 <tbody>
 <tr>
 <td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
-<td>The main processor and the voice-engine chip</td>
+<td>The main processor's part number (32-bit x86, <a href="/s5000/hardware/#P1">Hardware</a>) and the voice-engine chip</td>
 </tr>
 <tr>
 <td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
-<td>Whether a boot loader stays untouched by a flash update</td>
+<td>Whether a flash update ever rewrites the boot block (B4), and what the boot block checks besides the sector-0 message</td>
 </tr>
 <tr>
 <td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
@@ -191,9 +386,13 @@ no source says what protects the code that reads the floppy.</p>
 <td><a class="rid" id="Q4" href="#Q4">Q4</a></td>
 <td>Whether any key held at power-on does something</td>
 </tr>
+<tr>
+<td><a class="rid" id="Q5" href="#Q5">Q5</a></td>
+<td>The handlers behind the memory test, the test tone and the debug surface (T1 to T3)</td>
+</tr>
 </tbody>
 </table></div><div data-pagefind-ignore><h2 id="pages">S5000 and S6000 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/s5000/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/s5000/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/s5000/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/s5000/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/s5000/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/s5000/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/s5000/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/s5000/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>28 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 28 Dec 2026 from dd9c147 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 28 Dec 2026 from 7860678 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

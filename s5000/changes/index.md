@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C4 | 28 Dec 2026 | All files | Firmware read: OS 2.14 x86 code, boot, 5E-only SysEx, tasks |
 | C3 | 28 Dec 2026 | [sources.md](https://wiki.jamtronix.com/s5000/sources/index.md) | More earlier projects credited |
 | C2 | 28 Dec 2026 | [README.md](https://wiki.jamtronix.com/s5000/index.md) | Firmware-starter rows I9 to I13 |
 | C1 | 28 Dec 2026 | All files | First published |

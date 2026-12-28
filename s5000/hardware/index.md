@@ -1,6 +1,7 @@
 # Akai S5000 and S6000: hardware
 
-No schematic or service manual was read. The facts below are from reviews and other people's projects.
+No schematic or service manual was read. The facts below are from reviews and other people's projects, and from an
+off-line read of the OS v2.14 image (tagged code).
 
 ## I/O
 
@@ -37,13 +38,14 @@ Solid arrows carry sound, dotted arrows control.
 
 ### Physical: chips and sockets
 
-Everything between the converters is digital. The chips are not identified in any source found, so the boxes are functions, not parts.
+Everything between the converters is digital. The chips are not identified in any source found, so the boxes are functions, not parts; the main processor's
+instruction set is known from the OS code.
 
 ```mermaid
 flowchart LR
   in([record in]):::ext --> adc["A/D, 18-bit"]:::conv --> eng["voice engine, 64 or 128 voices"]:::dig
   dig([digital in]):::ext --> eng
-  cpu["main processor, part not known"]:::dig -.-> eng
+  cpu["main processor, 32-bit x86, part not known"]:::dig -.-> eng
   ram["sample RAM, 8 to 256 MB SIMMs"]:::dig --> eng
   eng --> fx["EB20 effects board"]:::dig --> dac["D/A, 20-bit"]:::conv --> out([stereo and individual outs]):::ext
   eng --> dac
@@ -98,7 +100,7 @@ The two third-party operating systems ([MADLABZ OS 2.15](https://github.com/nkry
 
 | ID | Item | Value | Tag |
 |---|---|---|---|
-| P1 | CPU | not identified; the OS was built with the Watcom compiler, so an x86-family processor | reported ([nkrypth/madlabz-os-ak56](https://github.com/nkrypth/madlabz-os-ak56)); inferred (the family) |
+| P1 | CPU | a 32-bit x86 (i386 class) running in protected mode; the part is not identified. The OS is 32-bit x86 code throughout: frame prologues `push ebp; mov ebp, esp` (`55 89 E5`) about 1,584 times, `ret` about 6,407, `call` with a 32-bit offset about 19,804 (1,675 of 2,000 sampled targets inside the code), while ARM, MIPS, PowerPC, 68k and SuperH score at noise. That prologue is common to many C compilers; the toolchain was Watcom, as the MADLABZ rebuild reports | code; inferred (protected mode, from the interrupt table); reported ([nkrypth/madlabz-os-ak56](https://github.com/nkrypth/madlabz-os-ak56), the compiler) |
 | P2 | Program memory | flash ROM holding the OS; the OS image is 1,048,576 bytes | reported ([Sound On Sound](https://www.soundonsound.com/reviews/akai-s6000-s5000), [Tubbritt/S56K-Expanded-Edition](https://github.com/Tubbritt/S56K-Expanded-Edition/blob/main/docs/INSTALLATION.md)) |
 | P3 | Sample RAM | 8 MB, up to 256 MB in four SIMM slots | reported ([Sound On Sound](https://www.soundonsound.com/reviews/akai-s6000-s5000), [Vintage Synth Explorer](https://www.vintagesynth.com/akai/s5000)) |
 | P4 | Sample rates | 44.1 and 48 kHz | reported ([Sound On Sound](https://www.soundonsound.com/reviews/akai-s6000-s5000)) |
@@ -110,13 +112,24 @@ The two third-party operating systems ([MADLABZ OS 2.15](https://github.com/nkry
 
 | ID | Part | Role | Address | Tag |
 |---|---|---|---|---|
-| H1 | not identified | main processor (x86 family) | — | inferred |
+| H1 | not identified | main processor: 32-bit x86, protected mode ([P1](#P1)); a PC-architecture design, with DOS disk handling in the OS | — | code; inferred (protected mode, from the interrupt table) |
 | H2 | not identified | voice engine | — | inferred |
 
 ## Memory map
 
-Not known: no schematic, service manual or firmware was read.
+Not known: no schematic or service manual was read, and the addresses of RAM and the chips were not mapped. The code
+runs at its offsets in the image, with its data in a separate section ([L7](https://wiki.jamtronix.com/s5000/boot-and-firmware/index.md#L7)). The layout of the
+OS image is in [boot-and-firmware.md](https://wiki.jamtronix.com/s5000/boot-and-firmware/index.md#the-os-v214-image).
+
+## Interrupts
+
+| ID | Item | Value | Tag |
+|---|---|---|---|
+| N1 | Table | a 386 interrupt descriptor table at `0x400` in the OS image, about 129 entries or more | code; inferred (the decode of the descriptors) |
+| N2 | Entries | 8 bytes each: code selector `0x0048` and the low half of the handler offset, then a high half of 0 and type `0x8E` (present, privilege level 0, 32-bit interrupt gate) | code; inferred (the decode of the descriptors) |
+| N3 | Handlers | offsets step by about `0x25`: one short stub a vector, each pushing its number and jumping to common code | code; inferred |
+| N4 | Mode | so the OS runs in 32-bit protected mode under code selector `0x48`, not in real-mode DOS. Addresses are file offsets in the image; the run-time load base is not established ([L7](https://wiki.jamtronix.com/s5000/boot-and-firmware/index.md#L7)) | code; inferred |
 
 ## Sources
 
-No schematic or service manual. Reviews and projects listed in [sources.md](https://wiki.jamtronix.com/s5000/sources/index.md).
+No schematic or service manual. Reviews, projects and the OS image read are listed in [sources.md](https://wiki.jamtronix.com/s5000/sources/index.md).

@@ -8130,21 +8130,21 @@
   "slug": "s5000",
   "name": "S5000 and S6000",
   "maker": "Akai",
-  "cpu": "not identified; x86 family by inference (Watcom-built OS)",
-  "firmware": "none read; documents and others' USB captures (OS 2.14)",
-  "documented": "partial: Akai's SysEx specification v2.10 as cited by tbxx/s5000-tools; no chart read",
-  "undocumented": "reported by tbxx/s5000-tools: a screen dump and level meters over USB beside Akai's documented key presses (a full remote panel), MIDI notes over USB, and a documented disk command (10 01) that restarts the sampler. Two third-party OSes on 2.14: MADLABZ OS 2.15 and S56K Expanded Edition",
-  "memory_map": "no",
-  "boot": "OS from floppy at power-on (boot only, or written to flash) or over USB with ak.Sys; a 1 MB image",
+  "cpu": "32-bit x86 in protected mode (a 386 interrupt table), part not identified; Watcom-built OS (reported)",
+  "firmware": "OS v2.14 read (one image, both models); documents and others' USB captures",
+  "documented": "partial: Akai's SysEx specification v2.10 as cited by tbxx/s5000-tools; no chart read; in the code, SysEx gated to Akai F0 47 in the MIDI parser, and a dispatcher for F0 47 5E only, no 5F class (unlike the Z4/Z8): the byte after 5E is a flags byte (reference-byte count, unit number), not a device ID; at least 17 sub-command workers build 7-bit replies, so 5E is a query and reply surface, not yet keyed to sub-command bytes",
+  "undocumented": "reported by tbxx/s5000-tools: a screen dump and level meters over USB beside Akai's documented key presses (a full remote panel), MIDI notes over USB, and a documented disk command (10 01) that restarts the sampler. In the code: the ak.Sys USB surface and a PC-host task with debug and key resources (the vendor dispatch not located); a debug build with its task map; memory test and test tone pages. Two third-party OSes on 2.14: MADLABZ OS 2.15 and S56K Expanded Edition",
+  "memory_map": "no; the OS image's layout and its interrupt table (code)",
+  "boot": "OS from floppy at power-on (boot only, or written to flash) or over USB with ak.Sys; a 1 MB self-loading image; a flash boot block runs a recovery disk instead of the flash OS, so a custom OS could plausibly start that way without rewriting the boot block",
   "study": [
-   "documents",
+   "firmware",
    null,
    null
   ],
   "kind": "sampler",
   "form": "rack",
   "year": 1998,
-  "storage": "OS in flash ROM, a 1,048,576-byte image for both models (reported: P2); an OS file on a floppy at power-on is booted instead of the flash one (reported: B1); the chips are not known",
+  "storage": "OS in flash ROM, a 1,048,576-byte image for both models (reported: P2); an OS file on a floppy at power-on is booted instead of the flash one (reported: B1), by a flash boot block that is not in the image and looks for a recovery-disk message in sector 0 of the disk (code: B4); the chips are not known",
   "update": "an OS file on a floppy at power-on, then Write Flash OS (reported: U1); from OS 2.0 also over USB with the IB-S56USB board and ak.Sys (documented: U2), or a third-party Windows updater (reported: U3)",
   "emulator": [],
   "custom_fw": [
@@ -8159,11 +8159,11 @@
    "Akai S5000",
    "Akai S6000"
   ],
-  "cpu_family": "Not identified",
+  "cpu_family": "x86",
   "processors": {
    "cpu": {
-    "family": "Not identified",
-    "part": "x86 family by inference (the OS was built with Watcom)",
+    "family": "x86",
+    "part": "32-bit x86 (i386 class) in protected mode, part not identified",
     "rows": [
      "H1",
      "P1"
@@ -8182,11 +8182,11 @@
   "capabilities": [
    "remote-panel",
    "field-update",
-   "alternative-firmware",
-   "not-yet-studied"
+   "recoverable",
+   "alternative-firmware"
   ],
   "last_changed": "2026-12-28",
-  "commit": "fb10951",
+  "commit": "7860678",
   "url": "https://wiki.jamtronix.com/s5000/",
   "pages": [
    {
