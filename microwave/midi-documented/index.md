@@ -1,6 +1,6 @@
 # Waldorf Microwave: documented MIDI implementation
 
-What Waldorf documents, restated in our own words. Nothing was tried on a unit.
+What Waldorf documents, restated in our own words, and, for the Microwave II, how OS 2.33's code handles it ([below](#where-the-unit-differs-from-the-documents)). Nothing was tried on a unit.
 
 ## Sources
 
@@ -76,4 +76,18 @@ Microwave II/XT/XTk: Waldorf's SysEx specification for software 2.16 and the use
 
 ## Where the unit differs from the documents
 
-Nothing was tried on a unit. The 2.16 document lists the global request as `14`, the same number as the dump, and labels the information request `07` in its heading but `08` in its table; which is right is not settled here.
+Nothing was tried on a unit. For the Microwave II, OS 2.33's code was read: its SysEx dispatcher matches Waldorf's
+2.16 document, and settles the document's two doubtful numbers.
+
+| ID | Point | What the code does | Tag |
+|---|---|---|---|
+| D1 | Dispatcher | the handler at 0x1161A4 takes `F0 3E 0E`, then the unit's device ID or `7F`, then the message byte; the low four bits pick the data type through a jump table at 0x116232, bits 4–6 the operation (`0x` request, `1x` dump, `2x` parameter change, `3x` store, `4x` recall, `5x` compare), as N4 | code |
+| D2 | Checksum | the sum of the data bytes, masked to 7 bits, as N3 | code |
+| D3 | Data types | `0` sound (`00`, `10`, `20`), `1` multi (`01`, `11`, `21`), `2` wave (`02`, `12`), `3` wavetable (`03`, `13`), `4` global (`04`, `14`, `24`), `5` display (`05`, `15`, `25`, `45`), `6` remote (`26`), `7` mode (`07`, `17`), `8` information (`08`, `18`) | code |
+| D4 | Global request | `04`: the document's `14` for the request is the dump's number | code |
+| D5 | Information | type `8` (`08` / `18`); type `7` is the mode message (M6) | code |
+| D6 | Display request and dump (Waldorf's DISR, DISD) | handled: `05` is answered by `15` with the 80 characters of both LCD rows and the LED byte at byte 85 of the message, as R1 and R3 | code |
+| D7 | Remote (Waldorf's RMTP) | handled: `26` takes the element `00`–`0B` and the movement, as R2, the power button included | code |
+| D8 | Universal Device Inquiry | `F0 7E ch 06 01`, the documented universal inquiry, is answered, with family code `00 00` for the Microwave II, `03 00` for the XT, `19 00` for the 30-voice version | documented (the inquiry); code (the family and version bytes) |
+| D9 | Microwave I compatibility | `F0 3E 00 dd 42 …`, with the Microwave I's model byte `00` and command `42`, is the Microwave I's documented sound (BPR) dump ([W3](#W3)), which the II's manual says it converts on arrival ([M9](#M9)). Its handler copies a 256-byte template into the edit buffer and parses the received sound into it | documented, confirmed in code |
+| D10 | Information type `04` | `F0 3E 0E dd 18 04 F7`, with no checksum byte, opens the Frontpanel Test ([X2](https://wiki.jamtronix.com/microwave/midi-undocumented/index.md#X2)); Waldorf does not list it | code |

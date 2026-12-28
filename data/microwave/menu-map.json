@@ -243,6 +243,22 @@
    "Path": "power-on: Mode, OK, Mode x7",
    "Set here": "",
    "Tag": "documented"
+  },
+  "test": {
+   "ID": "S22",
+   "State": "`test`",
+   "You see": "Microwave II Frontpanel Test: button, LED, keyboard, DSP RAM, main and sub output, analogue input tests (their order and screens not characterised)",
+   "Path": "power-on: scan code 0x14",
+   "Set here": "",
+   "Tag": "code"
+  },
+  "diag": {
+   "ID": "S23",
+   "State": "`diag`",
+   "You see": "Microwave II second boot-time diagnostic, at 0x11758C (what it shows not read)",
+   "Path": "power-on: scan code 0x18",
+   "Set here": "",
+   "Tag": "code"
   }
  },
  "moves": [
@@ -493,6 +509,39 @@
    "when": "each press runs the next step: RAM check, init, card test, card copy",
    "remote": "`… 76 05 00 05 …`",
    "tag": "documented"
+  },
+  {
+   "id": "M21",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: scan code 0x14",
+   "to": "test",
+   "when": "Microwave II; the button that gives scan code 0x14 is not resolved off line",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M22",
+   "from": [
+    "any"
+   ],
+   "do": "SysEx information dump, type 04",
+   "to": "test",
+   "when": "Microwave II; the message has no checksum byte",
+   "remote": "`F0 3E 0E dd 18 04 F7`",
+   "tag": "code"
+  },
+  {
+   "id": "M23",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: scan code 0x18",
+   "to": "diag",
+   "when": "Microwave II; button not resolved off line",
+   "remote": "none",
+   "tag": "code"
   }
  ],
  "take_care": [
@@ -519,6 +568,12 @@
    "Where": "`mw1.warning`",
    "What happens": "the service mode warns that it destroys stored data",
    "Tag": "documented"
+  },
+  {
+   "ID": "K5",
+   "Where": "`test`",
+   "What happens": "a hardware test mode; whether any test writes to the flash, and how it is left, were not characterised",
+   "Tag": "code (entry); the rest not read"
   }
  ],
  "traps": [
@@ -545,6 +600,14 @@
    "Can a script get in": "no",
    "Way out": "power off",
    "Tag": "documented"
+  },
+  {
+   "ID": "R4",
+   "Trap": "`test`",
+   "Why": "a test mode with no known exit",
+   "Can a script get in": "yes, by M22",
+   "Way out": "unknown; a power cycle (inferred)",
+   "Tag": "code (entry); the way out inferred"
   }
  ]
 }

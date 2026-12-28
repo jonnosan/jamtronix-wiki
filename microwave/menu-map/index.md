@@ -2,8 +2,9 @@
 
 For the Microwave II/XT/XTk running OS 2.18, from Waldorf's [user's manual](https://waldorfmusic.com/legacy-microwave-ii-xt-xtk-series/), and for the
 Microwave I's service mode, from Waldorf's [service documentation](https://www.polynominal.com/site/studio/gear/synth/waldorf_microwave/waldorf_microwave-service-manual.pdf); states of the Microwave I are in the `mw1` group.
+The Microwave II's test states (`test`, `diag`) are from a read of OS 2.33's code: their entries are known, their pages and exits are not.
 Complete at the level of the Microwave II's page groups and functions (the pages inside a group are turned with the Page dial and not listed one by one); the Microwave I's play pages are not mapped, only its service mode.
-Every row is from Waldorf's documents; nothing was watched on a unit.
+The other rows are from Waldorf's documents; nothing was watched on a unit.
 
 ## Panel
 
@@ -33,6 +34,9 @@ stateDiagram-v2
     utility --> dump: Page dial
     play --> receiving: OS file at MIDI In
     off --> mw1: power-on, Mode held
+    off --> test: power-on, scan code 0x14
+    play --> test: SysEx 18 04
+    off --> diag: power-on, scan code 0x18
 ```
 
 ## States
@@ -60,6 +64,8 @@ stateDiagram-v2
 | S19 | `mw1.midi` | Midi Test | power-on: Mode, OK, Mode x5 | | documented |
 | S20 | `mw1.voices` | Voice Test, voice to output | power-on: Mode, OK, Mode x6 | | documented |
 | S21 | `mw1.filter` | Filter Freq. Adj, voice | power-on: Mode, OK, Mode x7 | | documented |
+| S22 | `test` | Microwave II Frontpanel Test: button, LED, keyboard, DSP RAM, main and sub output, analogue input tests (their order and screens not characterised) | power-on: scan code 0x14 | | code |
+| S23 | `diag` | Microwave II second boot-time diagnostic, at 0x11758C (what it shows not read) | power-on: scan code 0x18 | | code |
 
 ## Moves
 
@@ -85,6 +91,9 @@ stateDiagram-v2
 | M18 | `mw1.warning` | OK | `mw1.version` | | `F0 3E 00 dd 76 05 00 05 F7` | documented |
 | M19 | `mw1.*` | Mode | next, wraps | | `F0 3E 00 dd 76 04 00 04 F7` | documented |
 | M20 | `mw1.memory` | OK | same | each press runs the next step: RAM check, init, card test, card copy | `… 76 05 00 05 …` | documented |
+| M21 | `off` | power-on: scan code 0x14 | `test` | Microwave II; the button that gives scan code 0x14 is not resolved off line | none | code |
+| M22 | any | SysEx information dump, type 04 | `test` | Microwave II; the message has no checksum byte | `F0 3E 0E dd 18 04 F7` | code |
+| M23 | `off` | power-on: scan code 0x18 | `diag` | Microwave II; button not resolved off line | none | code |
 
 ## Tasks
 
@@ -104,12 +113,15 @@ stateDiagram-v2
 | K2 | M15 | the remote power button can switch the unit off from MIDI | documented (the element exists); the countdown over MIDI inferred |
 | K3 | `mw1.memory` | re-initialises the Microwave I's sound RAM; without a card the OS crashes | documented |
 | K4 | `mw1.warning` | the service mode warns that it destroys stored data | documented |
+| K5 | `test` | a hardware test mode; whether any test writes to the flash, and how it is left, were not characterised | code (entry); the rest not read |
 
 ## Remote navigation
 
 **Microwave II: yes, by Waldorf's own messages.** Every encoder and button, the power button included, can be pressed or turned with
 `F0 3E 0E dd 26 uu mm cs F7`, and the display dump (`… 05 …` asked, `… 15 …` answered) returns both rows of the LCD and the LEDs, so a script can see where it is and recover by pressing Play.
 [jeanette-c/mwsd](https://github.com/jeanette-c/mwsd) reads the display this way.
+
+The Microwave II's SysEx dispatcher in OS 2.33 has handlers for both, `26` for the panel and `05` / `15` for the display, and it also opens the Frontpanel Test by message (M22), so a script can enter the test mode, press its buttons and read its screens (code; untried).
 
 **Microwave I: keys only.** `F0 3E 00 dd 76 bb dd cs F7` presses the six keys and turns the dial, but nothing reads the display: Waldorf notes that a script can only know the page right after power-up.
 
@@ -120,6 +132,7 @@ stateDiagram-v2
 | R1 | `countdown` and `off` | the remote power button switches the unit off | yes, with element `0B` held | a hand on Power, or the remote power button again (untried) | documented; the way out inferred |
 | R2 | `receiving` | the unit writes its flash and answers nothing | yes, by sending an update | wait | documented |
 | R3 | `mw1.*` | the service mode is entered only with a hand at power-on | no | power off | documented |
+| R4 | `test` | a test mode with no known exit | yes, by M22 | unknown; a power cycle (inferred) | code (entry); the way out inferred |
 
 ## Open questions
 
@@ -128,3 +141,5 @@ stateDiagram-v2
 | Q1 | The page lists inside each Microwave II group, and where the dump page sits among the utilities |
 | Q2 | Whether the remote power element can switch the unit on from standby |
 | Q3 | The Microwave I's play pages and what Mode steps through outside the service mode |
+| Q4 | The Microwave II test pages in order, how each is left, whether any writes to the flash, and whether the display dump reads them |
+| Q5 | Which panel buttons give the Microwave II's scan codes 0x14 and 0x18 at power-on |

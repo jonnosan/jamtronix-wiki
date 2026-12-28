@@ -11414,22 +11414,22 @@
   "slug": "microwave",
   "name": "Microwave (I and II)",
   "maker": "Waldorf",
-  "cpu": "MC68000 with a Waldorf ASIC (I); MC68331 with a DSP56303 (II)",
-  "firmware": "none read: documents only; Microwave I OS 2.00 (the last, on EPROMs); Microwave II/XT/XTk OS 2.18 in the manual, 2.33 the last",
-  "documented": "complete for both: Waldorf's SysEx documents for the Microwave I (2.00) and II (2.16), with the II's remote control and display dump and the I's button message",
-  "undocumented": "none found; the II's update format, patched by Tallent Edition",
-  "memory_map": "the I's chips from Waldorf's service documentation; the II's chips and memory map from The Usual Suspects; the II's OS runs in Gearmulator's Xenia",
-  "boot": "Mode at power-on: the I's service mode; the I by EPROM swap, the II by a MIDI file at any time",
+  "cpu": "MC68000 with a Waldorf ASIC (I); MC68331 with one or three DSP56303 (II)",
+  "firmware": "Microwave II/XT/XTk OS 2.33 read (the last), decoded from Waldorf's update file; Microwave I: none read, OS 2.00 (the last, on EPROMs) from documents",
+  "documented": "complete for both: Waldorf's SysEx documents for the Microwave I (2.00) and II (2.16), with the II's remote control and display dump (its handlers in 2.33's code), the I's sound dump that the II converts, and the I's button message",
+  "undocumented": "in the II's code: a SysEx message that opens the Frontpanel Test, the update file's packet format",
+  "memory_map": "the I's chips from Waldorf's service documentation; the II's memory map from 2.33's code: 68331 RAM, flash OS bank (run in place) and factory region, the main and two expansion DSP56303 host ports; the II's OS runs in Gearmulator's Xenia",
+  "boot": "Mode at power-on: the I's service mode; a held key at boot: the II's Frontpanel Test; the I by EPROM swap, the II by a MIDI file at any time (a RAM loader, then the OS, five bytes to four; the DSP program XOR-encoded)",
   "study": [
-   "documents",
+   "firmware",
    null,
    null
   ],
   "kind": "synth",
   "form": "rack",
   "year": 1989,
-  "storage": "Two socketed 64 KB EPROMs on the I, a 512 KB flash on the II holding a 256 KB OS image plus presets (documented, reported); the II's is an MX29F400 (The Usual Suspects); see V1, V3",
-  "update": "EPROM swap on the I, a MIDI file of SysEx on the II (documented); the II takes it at any time, with no receive mode (U2)",
+  "storage": "Flash on the II, two socketed 64 KB EPROMs on the I; the II's 512 KB MX29F400 (The Usual Suspects) holds a 256 KB image: a 128 KB OS bank at 0x100000, which the OS runs from in place, and a 128 KB factory region of waves and sounds at 0x120000 (code); see V1, V3",
+  "update": "A MIDI file of SysEx on the II, EPROM swap on the I; the II takes the file at any time, with no receive mode (documented: U2); the file sends a 1,000-byte RAM loader, then the OS in 200-byte packets, five wire bytes to four (code: F1–F4)",
   "emulator": [
    "Gearmulator Xenia",
    "puxenia",
@@ -11455,7 +11455,7 @@
   "processors": {
    "cpu": {
     "family": "Motorola 68k / ColdFire",
-    "part": "MC68000 (Microwave I); MC68331, CPU32 core (Microwave II, XT, XTk)",
+    "part": "MC68000 (Microwave I); MC68331, CPU32 core (Microwave II, XT, XTk; from the OS 2.33 code)",
     "rows": [
      "P1",
      "H1",
@@ -11468,10 +11468,11 @@
    },
    "dsp": {
     "family": "Motorola DSP56k",
-    "part": "DSP56303, one or three (Microwave II); the Microwave I has a Waldorf ASIC and CEM analogue filters instead",
+    "part": "DSP56303, one or three on HDI08 host ports: the main DSP at 0xFFFFE000, the two expansion DSPs at 0xFFFFD000, 0xFFFFC000 (Microwave II); the Microwave I has a Waldorf ASIC and CEM analogue filters instead",
     "rows": [
      "P2",
      "H7",
+     "A5",
      "H4"
     ],
     "chips": [
@@ -11484,11 +11485,10 @@
    "remote-panel",
    "service-mode",
    "field-update",
-   "alternative-firmware",
-   "not-yet-studied"
+   "alternative-firmware"
   ],
-  "last_changed": "2026-12-28",
-  "commit": "84a19b1",
+  "last_changed": "2026-12-29",
+  "commit": "f03c35d",
   "url": "https://wiki.jamtronix.com/microwave/",
   "pages": [
    {

@@ -4,4 +4,5 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C2 | 29 Dec 2026 | [README.md](https://wiki.jamtronix.com/microwave/index.md), [midi-documented.md](https://wiki.jamtronix.com/microwave/midi-documented/index.md), [midi-undocumented.md](https://wiki.jamtronix.com/microwave/midi-undocumented/index.md), [hardware.md](https://wiki.jamtronix.com/microwave/hardware/index.md), [boot-and-firmware.md](https://wiki.jamtronix.com/microwave/boot-and-firmware/index.md), [menu-map.md](https://wiki.jamtronix.com/microwave/menu-map/index.md), [sources.md](https://wiki.jamtronix.com/microwave/sources/index.md) | Firmware read: remote panel, test mode, memory map, update file format |
 | C1 | 28 Dec 2026 | All files | First published |
