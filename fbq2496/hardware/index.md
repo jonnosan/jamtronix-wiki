@@ -123,8 +123,21 @@ FBQ2496 shares the CS4272 (reported) with the REV2496 but uses a later SHARC tha
 
 ## Memory map
 
-Not known: no firmware has been read and no schematic found. The ADSP-21261's own internal memory and I/O map is in
-its datasheet and hardware reference.
+No firmware has been read and no schematic found, so only the DSP's own map is known: it is fixed by the chip and
+the same in every ADSP-2126x [documented: [ADSP-2126x Hardware Reference, rev. 5.1](https://docs.ampnuts.ru/analog.com.datasheet/adsp-21261/related_data/ADSP-21262_hwr_rev5.1.pdf)]. Where the board puts anything outside the chip is not known.
+
+| ID | Range | Contents | Tag |
+|---|---|---|---|
+| A1 | `0x00000000`–`0x0003FFFF` | the I/O processor's registers: serial ports, SPI, parallel port, DMA, the routing unit for the audio pins | documented ([ADSP-2126x Hardware Reference, rev. 5.1](https://docs.ampnuts.ru/analog.com.datasheet/adsp-21261/related_data/ADSP-21262_hwr_rev5.1.pdf)) |
+| A2 | from `0x00040000` | internal memory, block 0, by long-word (64-bit) addresses; the same cells again by normal-word addresses from `0x00080000` and short-word ones from `0x00100000`; block 1 follows each | documented ([ADSP-2126x Hardware Reference, rev. 5.1](https://docs.ampnuts.ru/analog.com.datasheet/adsp-21261/related_data/ADSP-21262_hwr_rev5.1.pdf)) |
+| A3 | `0x00080000` | the interrupt vector table after a boot from SPI flash, EPROM or a host: where a loaded program starts | documented ([ADSP-2126x Hardware Reference, rev. 5.1](https://docs.ampnuts.ru/analog.com.datasheet/adsp-21261/related_data/ADSP-21262_hwr_rev5.1.pdf)) |
+| A4 | `0x000A0000` | Analog Devices' internal ROM, run directly only in ROM boot mode (`BOOT_CFG` = 11, not on every model) | documented ([ADSP-2126x Hardware Reference, rev. 5.1](https://docs.ampnuts.ru/analog.com.datasheet/adsp-21261/related_data/ADSP-21262_hwr_rev5.1.pdf)) |
+| A5 | up to `0x001FFFFF` | the end of internal memory space | documented ([ADSP-2126x Hardware Reference, rev. 5.1](https://docs.ampnuts.ru/analog.com.datasheet/adsp-21261/related_data/ADSP-21262_hwr_rev5.1.pdf)) |
+| A6 | external | memory on the parallel port (16 multiplexed address and data pins with ALE), reached by DMA only; if the parallel port is off, the same pins are flags | documented ([ADSP-2126x Hardware Reference, rev. 5.1](https://docs.ampnuts.ru/analog.com.datasheet/adsp-21261/related_data/ADSP-21262_hwr_rev5.1.pdf)); not known whether the board uses it |
+
+The ADSP-21261 has 1 Mbit of RAM and 3 Mbit of ROM in these blocks (see H3). The boot memory, an SPI flash or an
+8-bit EPROM, is not mapped: the DSP copies its program into internal RAM at reset [documented: [ADSP-2126x Hardware Reference, rev. 5.1](https://docs.ampnuts.ru/analog.com.datasheet/adsp-21261/related_data/ADSP-21262_hwr_rev5.1.pdf); inferred: which
+one this board has].
 
 ## Sources
 

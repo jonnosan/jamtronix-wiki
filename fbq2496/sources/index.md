@@ -10,6 +10,7 @@
 | D4 | [BEHRINGER FBQ DESTROYER 2496 REPAIR](https://www.youtube.com/watch?v=ZhZ46HVf6Nw) (Gel TV, YouTube) | — | a repair video, the only footage found with the lid off | the chips on the top side of the board: the DSP's marking, relays, crystals, jacks, the unpopulated pads |
 | D5 | gearspace, "Audio interfaces and their AD/DA chips listed", page 22 | — | [gearspace.com](https://gearspace.com/threads/audio-interfaces-and-their-ad-da-chips-listed.542009/page-22) | the CS4272 codec |
 | D6 | seventrumpet.com, resetting the Feedback Destroyer Pro / DSP1124P | — | [seventrumpet.com](https://seventrumpet.com/resetting-behringer-feedback-destroyer-pro-dsp-1124p/) | a power-on reset reported for the FBQ family |
+| D7 | Analog Devices, ADSP-2126x SHARC Processor Hardware Reference | revision 5.1, April 2013 | a copy at [docs.ampnuts.ru](https://docs.ampnuts.ru/analog.com.datasheet/adsp-21261/related_data/ADSP-21262_hwr_rev5.1.pdf); Analog Devices' own is linked from the [ADSP-21261 page](https://www.analog.com/en/products/adsp-21261.html) | the internal memory map, the vector table, the boot modes, the parallel port |
 
 ## Firmware builds read
 
@@ -26,6 +27,7 @@ None used: no firmware read, no unit examined.
 | P1 | [Malvineous/behringerctl](https://github.com/Malvineous/behringerctl) and its [DEQ2496 notes](https://github.com/Malvineous/behringerctl/blob/master/doc/behringer-deq2496.md) | the DEQ2496's SysEx boot loader, firmware ciphers and upload; the FBQ1000's firmware with the same keys. Nothing on the FBQ2496 |
 | P2 | [DIYAudio, "DEQ2496 firmware hacking"](https://www.diyaudio.com/community/threads/deq2496-firmware-hacking.348676/) | custom-firmware options for the DEQ2496, from the behringerctl author: uploading works, the boot loader is the recovery area, and the DSP code is the hard part |
 | P3 | [AV NIRVANA, "Bug in the FBQ2496 MIDI loader"](https://www.avnirvana.com/threads/bug-in-the-fbq2496-midi-loader.3522/) | owners and the author of [REW](https://www.roomeqwizard.com/), which sends its filters to the unit by control change: the 601-step frequency scale, and filters measured landing on other frequencies than sent |
+| P4 | [roblg/ghidra-sharc](https://github.com/roblg/ghidra-sharc) | a Ghidra processor module for the ADSP-214xx SHARC with a loader for Analog Devices boot streams; the nearest disassembler found for this chip's instruction set |
 
 The siblings' update formats, hardware and MIDI are in this repo's [DEQ2496](https://wiki.jamtronix.com/deq2496/index.md) and [REV2496](https://wiki.jamtronix.com/rev2496/index.md)
 folders.

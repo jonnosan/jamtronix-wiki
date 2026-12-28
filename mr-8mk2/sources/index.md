@@ -5,6 +5,7 @@
 | ID | Title | Version / date | Where from | Used for |
 |---|---|---|---|---|
 | D1 | Fostex International support page | captured 28 Jul 2024 | [Wayback](http://web.archive.org/web/20240728010758/https://fostexinternational.com/docs/tech_support/multitracker_software_updates.shtml) | the firmware versions (MR-8mkII v1.05; MR-8HD v1.31) |
+| D2 | Music Thing post on the MR-8mkII | 4 Jun 2006 | [Music Thing](https://musicthing.blogspot.com/2006/06/8-track-portable-recording-with.html) | the release year, price and phantom power (README I7) |
 
 No MIDI implementation chart or service manual was obtained.
 

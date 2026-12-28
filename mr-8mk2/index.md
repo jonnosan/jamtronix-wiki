@@ -6,9 +6,9 @@
 | I2 | Model(s) covered | MR-8mkII (CompactFlash) and MR-8HD (hard disk); the v1.05 image carries both product names |
 | I3 | Firmware studied | v1.05 (`MR8MV105.MOT`, build `07/11/01 V1.05`, 1 Nov 2007). Addresses are for the image as loaded/run at `0x60000000` |
 | I4 | Units examined | none — a firmware-only read of the public update image |
-| I5 | Findings as of | 22 Dec 2026 (firmware read; the MIDI surface is traced, the service-mode entry is not — see below) |
+| I5 | Findings as of | 28 Dec 2026 (firmware read; the MIDI surface is traced, the service-mode entry is not — see below) |
 | I6 | Study level | firmware read |
-| I7 | Released | not found |
+| I7 | Released | 2006 (reported: [Music Thing, 4 June 2006](https://musicthing.blogspot.com/2006/06/8-track-portable-recording-with.html), on the new model at $249 with phantom power) |
 | I8 | Latest official firmware | MR-8mkII 1.05, MR-8HD 1.31 (documented: [Fostex, archived](http://web.archive.org/web/20240728010758/https://fostexinternational.com/docs/tech_support/multitracker_software_updates.shtml)) |
 | I9 | Program storage | Flash, executed in place at `0x60000000` (code: [H2](https://wiki.jamtronix.com/mr-8mk2/hardware/index.md#H2)); the chip is not identified ([Q2](https://wiki.jamtronix.com/mr-8mk2/boot-and-firmware/index.md#Q2)) |
 | I10 | Update path | A `.MOT` file on the card, which the unit writes to flash (code: [U1](https://wiki.jamtronix.com/mr-8mk2/boot-and-firmware/index.md#U1)); its name must match `MR8M*.MOT`; one v1.05 image carries both model names ([G1](https://wiki.jamtronix.com/mr-8mk2/boot-and-firmware/index.md#G1)) |

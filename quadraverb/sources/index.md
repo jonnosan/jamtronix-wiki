@@ -8,6 +8,9 @@
 | D2 | Alesis QuadraVerb Plus users manual addendum | 25 pp. | ManualsLib: https://www.manualslib.com/manual/207550/Alesis-Plus.html | the Plus configurations (resonators, ring modulator, sampling, multi-tap delay, auto-pan/tremolo) and their parameters |
 | D3 | Bob Page, QuadraVerb SysEx / program format notes | 1989 | public document (textfiles.com mirror): https://discmaster.textfiles.com/view/5646/audioversion4.94knowledgemediaresourcelibraryoctober1994.iso/unix/midi_doc/qdrvrbsy | commands `01`–`03`, the SysEx program dump format and the 7-to-8 bit packing. Credited to Bob Page, who published it under his name and asked to be credited |
 | D4 | Alesis QuadraVerb Service Manual | 1.00, 28 Jun 1994, 46 pp. | quadraverb.nl: http://quadraverb.nl/manuals/Quadraverb%20service%20manual.pdf (found through [Lemus's source list](https://github.com/lemus-dev/lemus/blob/al-fx-quadgt-v0.1.7/machines/qv/docs/sources.md)) | the circuit description, schematic, parts list, board revisions and software history |
+| D5 | Music Technology review of the QuadraVerb Plus | April 1991 | [muzines](https://www.muzines.co.uk/articles/alesis-quadraverb-plus/813) | the Plus's release year and chip upgrade (README I7) |
+| D6 | Sound On Sound competition offering the QuadraVerb Plus | February 1991 | [muzines](https://www.muzines.co.uk/articles/win-an-alesis-quadraverb-plus/7378) | the Plus's release year (README I7) |
+| D7 | Home & Studio Recording review of the QuadraVerb | March 1989 | [muzines](https://www.muzines.co.uk/articles/alesis-quadraverb/1377) | the original's release year (README I7) |
 
 ## Firmware builds read
 

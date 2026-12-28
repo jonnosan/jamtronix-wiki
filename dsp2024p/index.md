@@ -15,9 +15,9 @@ DSP2024P's own manual was not in hand. Nothing here was tried on a unit.
 | I2 | Model(s) covered | the DSP2024P Virtualizer Pro, a 1U dual-engine multi-effects processor (reverb, delay, modulation, pitch, dynamics, filters, lo-fi, combinations) (reported) |
 | I3 | Firmware studied | the program EPROM **version 1.01** (128 KB, two 8051 banks), read off line. Addresses in this folder are for that build (code) |
 | I4 | Units examined | none: nothing was sent to a unit |
-| I5 | Findings as of | 23 December 2026 |
+| I5 | Findings as of | 28 December 2026 |
 | I6 | Study level | firmware read |
-| I7 | Released | not found |
+| I7 | Released | 2002 (inferred from the December 2002 review; reported: [Sound On Sound reviewed the Virtualizer Pro in December 2002](https://www.soundonsound.com/reviews/behringer-virtualizer-pro); that this is the DSP2024P is inferred from the review's four-character display and two independent channels) |
 | I8 | Latest official firmware | none issued (inferred) |
 | I9 | Program storage | A socketed 128 KB EPROM (HT27C010) with data lines D3 and D4 crossed (code, reported: the part); two 64 KB 8051 banks, code in bank 0 and data in bank 1 ([hardware.md](https://wiki.jamtronix.com/dsp2024p/hardware/index.md#H3), [the data-line scramble](https://wiki.jamtronix.com/dsp2024p/hardware/index.md#the-data-line-scramble)); presets and settings in a 1 KB I²C EEPROM ([H6](https://wiki.jamtronix.com/dsp2024p/hardware/index.md#H6)) |
 | I10 | Update path | None: no flash, no loader and no update file (code, inferred); Behringer issued no firmware for it, and the SysEx carries presets and settings only ([boot-and-firmware.md](https://wiki.jamtronix.com/dsp2024p/boot-and-firmware/index.md#U2)) |

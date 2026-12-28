@@ -22,6 +22,8 @@ Not yet. The places to look first, by analogy with the siblings:
 | L1 | a Behringer SysEx frame (`F0 00 20 32 …`) with an identify command | the [DEQ2496](https://wiki.jamtronix.com/deq2496/midi-documented/index.md) and [REV2496](https://wiki.jamtronix.com/rev2496/midi-documented/index.md) both answer one | inferred |
 | L2 | a firmware-write command like the DEQ2496's `34` | the manual's promise of MIDI updates; [Malvineous/behringerctl](https://github.com/Malvineous/behringerctl) handles the FBQ1000's firmware the DEQ2496's way | inferred; reported ([Malvineous/behringerctl](https://github.com/Malvineous/behringerctl)) |
 | L3 | a settings dump or read-back | the manual says MIDI OUT sends program data and status information, without saying what | documented; inferred |
+| L4 | model bytes to try | the siblings' are documented or known: DEQ2496 `12`, REV2496 `16`, FBQ1000 `1F` (by [Malvineous/behringerctl](https://github.com/Malvineous/behringerctl)); `7F` reaches any Behringer product, so an identify sent to model `7F` should name the unit and its software version in its answer (`02` and ASCII text) | documented (the [REV2496](https://wiki.jamtronix.com/rev2496/midi-documented/index.md), `7F` included, and the [DEQ2496](https://wiki.jamtronix.com/deq2496/midi-documented/index.md) model `12`); code (the DEQ2496's `7F` wildcard); reported ([Malvineous/behringerctl](https://github.com/Malvineous/behringerctl)); inferred (that the FBQ2496 answers) |
+| L5 | power-on keys | the siblings' boot loaders listen with a key held at power-on (UTILITY, SETUP); the FBQ2496's twelve keys are untried | reported (sibling pages); inferred |
 
 ## Open questions
 

@@ -10,9 +10,9 @@ MIDIpal firmware, or one of MidiSizer's own (MidiArp, MidiSeq, MidiDisp and othe
 | I2 | Model(s) covered | MidiGAL; the stock [MIDIpal](https://pichenettes.github.io/mutable-instruments-diy-archive/midipal/manual) firmware it runs |
 | I3 | Firmware studied | **none read.** Everything here comes from the designer's pages and the MIDIpal manual and source |
 | I4 | Units examined | none for this write-up: nothing was sent to a unit |
-| I5 | Findings as of | 20 Dec 2026 |
+| I5 | Findings as of | 28 Dec 2026 |
 | I6 | Study level | documents only |
-| I7 | Released | not found |
+| I7 | Released | 2015: the designer announced it as a new project on 16 March 2015 (documented: [MidiSizer](https://midisizer.com/2015/03/16/new-project-midigal/)); assembled units have been surface-mount since March 2018 (documented: [MidiSizer](https://midisizer.com/midigal/)) |
 | I8 | Latest official firmware | one version per application: MidiArp 1.14 (April 2026), MidiSeq 1.16 (December 2025) (documented: [midisizer.com](https://midisizer.com/)) |
 | I9 | Program storage | The ATmega328P's own flash, with a boot loader (documented); how boot loader and app divide it is not published; settings sit in the CPU's EEPROM, with an optional external 24LC128 ([H5](https://wiki.jamtronix.com/midigal/hardware/index.md#H5), [P1](https://wiki.jamtronix.com/midigal/hardware/index.md#P1), [U5](https://wiki.jamtronix.com/midigal/boot-and-firmware/index.md#U5)) |
 | I10 | Update path | SysEx update file over MIDI IN, with the encoder held at power-on (documented); a [Web MIDI updater](https://www.kvitek.com/midisizer/midigal) sends it; two boot loaders take different files ([K2](https://wiki.jamtronix.com/midigal/boot-and-firmware/index.md#K2), [U1 to U4](https://wiki.jamtronix.com/midigal/boot-and-firmware/index.md#firmware-update)) |

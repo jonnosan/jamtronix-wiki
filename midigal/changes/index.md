@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C6 | 28 Dec 2026 | [README.md](https://wiki.jamtronix.com/midigal/index.md) | Release year |
 | C5 | 28 Dec 2026 | [sources.md](https://wiki.jamtronix.com/midigal/sources/index.md) | More related projects credited |
 | C4 | 28 Dec 2026 | [README.md](https://wiki.jamtronix.com/midigal/index.md) | Firmware-starter rows I9 to I13 |
 | C3 | 26 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/midigal/hardware/index.md#block-diagrams) | Added block diagrams |

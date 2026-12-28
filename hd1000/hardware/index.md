@@ -133,8 +133,22 @@ The latest date codes read are early 1984.
 
 ## Memory map
 
-None. The CPU's program and data memory are on the chip, and its program has not been read. The two delay RAMs are most likely driven by
-the gate array rather than addressed by the CPU [inferred].
+The CPU's program and data memory are on the chip, and its program has not been read; the map below is the
+µPD7502's own, from NEC's data sheet [documented: [NEC 1987 data book](https://ftp.mirrorservice.org/sites/www.bitsavers.org/components/nec/_dataBooks/1987_Microcomputer_Products_Vol_1.pdf), pp. 3-59 to 3-62]. The two delay RAMs are most likely driven
+by the gate array rather than addressed by the CPU [inferred].
+
+| ID | Space | Range | Contents | Tag |
+|---|---|---|---|---|
+| A1 | program | `000H` | reset vector: execution starts here | documented ([NEC 1987 data book](https://ftp.mirrorservice.org/sites/www.bitsavers.org/components/nec/_dataBooks/1987_Microcomputer_Products_Vol_1.pdf)) |
+| A2 | program | `010H`, `020H`, `030H` | vectors for the timer/event counter, for INT0 or the serial interface, and for INT1 | documented ([NEC 1987 data book](https://ftp.mirrorservice.org/sites/www.bitsavers.org/components/nec/_dataBooks/1987_Microcomputer_Products_Vol_1.pdf)) |
+| A3 | program | `0C0H`–`0CFH` | table used by the LHLT instruction | documented ([NEC 1987 data book](https://ftp.mirrorservice.org/sites/www.bitsavers.org/components/nec/_dataBooks/1987_Microcomputer_Products_Vol_1.pdf)) |
+| A4 | program | `0D0H`–`0FFH` | table used by the CALT instruction (one-byte calls) | documented ([NEC 1987 data book](https://ftp.mirrorservice.org/sites/www.bitsavers.org/components/nec/_dataBooks/1987_Microcomputer_Products_Vol_1.pdf)) |
+| A5 | program | up to `7FFH` | the rest of the 2 KB mask ROM | documented ([NEC 1987 data book](https://ftp.mirrorservice.org/sites/www.bitsavers.org/components/nec/_dataBooks/1987_Microcomputer_Products_Vol_1.pdf)) |
+| A6 | data | `00H`–`17H` | LCD segment data, one 4-bit cell per segment line, 24 lines driven on up to four backplanes | documented (the LCD data area at the bottom of data memory; 24 segment lines); inferred (the end address, from the stack area) |
+| A7 | data | `18H`–`7FH` | general RAM, also the stack area (the stack pointer at most `80H`) | documented ([NEC 1987 data book](https://ftp.mirrorservice.org/sites/www.bitsavers.org/components/nec/_dataBooks/1987_Microcomputer_Products_Vol_1.pdf), table 6) |
+
+The CPU reads the buttons and footswitch and sets the gate array through its ports: 3-bit and 4-bit input ports, a
+4-bit output port and three 4-bit I/O ports [documented: the ports; inferred: what each is wired to].
 
 ## Sources
 
