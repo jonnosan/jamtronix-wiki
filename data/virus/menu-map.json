@@ -1,0 +1,333 @@
+{
+ "device": "virus",
+ "home": [
+  "single"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "SINGLE, MULTI",
+   "What it does": "single mode, multi mode; held with VALUE to step programs, MULTI held with VALUE for parts",
+   "Remote": "program change, SysEx program change ([P6](midi-documented.md#P6))",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C2",
+   "Control": "EDIT (display section)",
+   "What it does": "the main EDIT menu; its second labels include GLOBAL, RANDOM and MULTI EDIT",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C3",
+   "Control": "PARAMETERS < >",
+   "What it does": "step through a menu's parameters; one held and the other pressed jumps by groups",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C4",
+   "Control": "VALUE − +",
+   "What it does": "change the value; both together set the default; both held speed up",
+   "Remote": "SysEx parameter change ([P1](midi-documented.md#P1))",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C5",
+   "Control": "STORE",
+   "What it does": "store; held at power-on for the SYSTEM UPDATE screen",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C6",
+   "Control": "Section EDIT buttons and knobs",
+   "What it does": "each section's local EDIT menu and its sound parameters",
+   "Remote": "CC, poly pressure, SysEx",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C7",
+   "Control": "TRANSPOSE − + together",
+   "What it does": "panic; a double press resets controllers",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C8",
+   "Control": "Oscillator EDIT + SYNC",
+   "What it does": "audition: plays C3",
+   "Remote": "none",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "single": {
+   "ID": "S1",
+   "State": "`single`",
+   "You see": "the MIDI channel, bank letter, number and name of the single",
+   "Path": "(home)",
+   "Set here": "single program",
+   "Tag": "documented"
+  },
+  "multi": {
+   "ID": "S2",
+   "State": "`multi`",
+   "You see": "the multi and its current part",
+   "Path": "MULTI",
+   "Set here": "multi program, part",
+   "Tag": "documented"
+  },
+  "edit": {
+   "ID": "S3",
+   "State": "`edit`",
+   "You see": "the main EDIT menu of the current single",
+   "Path": "EDIT",
+   "Set here": "sound parameters",
+   "Tag": "documented"
+  },
+  "system": {
+   "ID": "S4",
+   "State": "`system`",
+   "You see": "the SYSTEM (global) menu: MIDI, system and dump pages",
+   "Path": "unknown",
+   "Set here": "globals",
+   "Tag": "documented; the button not given in the text read"
+  },
+  "system.dump-tx": {
+   "ID": "S5",
+   "State": "`system.dump-tx`",
+   "You see": "MIDI DUMP TX",
+   "Path": "unknown",
+   "Set here": "what to send",
+   "Tag": "documented"
+  },
+  "system.dump-rx": {
+   "ID": "S6",
+   "State": "`system.dump-rx`",
+   "You see": "MIDI DUMP RX",
+   "Path": "unknown",
+   "Set here": "store or verify",
+   "Tag": "documented"
+  },
+  "system.device-id": {
+   "ID": "S7",
+   "State": "`system.device-id`",
+   "You see": "MIDI DEVICE ID",
+   "Path": "unknown",
+   "Set here": "00–0F, omni",
+   "Tag": "documented"
+  },
+  "system.memory-protect": {
+   "ID": "S8",
+   "State": "`system.memory-protect`",
+   "You see": "MEMORY PROTECT",
+   "Path": "unknown",
+   "Set here": "on, off",
+   "Tag": "documented"
+  },
+  "update": {
+   "ID": "S9",
+   "State": "`update`",
+   "You see": "SYSTEM UPDATE, [STORE] Receive",
+   "Path": "unknown",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "update.send": {
+   "ID": "S10",
+   "State": "`update.send`",
+   "You see": "the OS going out of MIDI Out; high block numbers",
+   "Path": "unknown",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "receiving": {
+   "ID": "S11",
+   "State": "`receiving`",
+   "You see": "received blocks counting up while an OS file plays in",
+   "Path": "unknown",
+   "Set here": "",
+   "Tag": "documented"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: no key",
+   "to": "single",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: STORE",
+   "to": "update",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: LFO 1 SHAPE",
+   "to": "single",
+   "when": "resets some globals, such as the global channel; no programs lost",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "single"
+   ],
+   "do": "MULTI",
+   "to": "multi",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "multi"
+   ],
+   "do": "SINGLE",
+   "to": "single",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "single",
+    "multi"
+   ],
+   "do": "EDIT",
+   "to": "edit",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "edit"
+   ],
+   "do": "SINGLE",
+   "to": "single",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "system.*"
+   ],
+   "do": "PARAMETERS >",
+   "to": "next",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "system.*"
+   ],
+   "do": "PARAMETERS <",
+   "to": "prev",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "update"
+   ],
+   "do": "VALUE +, STORE, STORE, then VALUE +",
+   "to": "update.send",
+   "when": "the receiving unit already waiting",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "single",
+    "multi"
+   ],
+   "do": "an OS update file arrives at MIDI In",
+   "to": "receiving",
+   "when": "B, C, Rack, Rack XL",
+   "remote": "the update file",
+   "tag": "documented"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "update"
+   ],
+   "do": "STORE, then an OS file arrives",
+   "to": "receiving",
+   "when": "Virus A",
+   "remote": "the update file",
+   "tag": "documented"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "receiving"
+   ],
+   "do": "STORE",
+   "to": "single",
+   "when": "all blocks in: burns the flash for about 30 s and resets",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "receiving"
+   ],
+   "do": "any key, then STORE",
+   "to": "receiving",
+   "when": "after RECEPTION FAILED: arms the receiver again",
+   "remote": "none",
+   "tag": "documented"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "K1",
+   "Where": "M13",
+   "What happens": "writes the flash; power loss here can leave the unit unable to boot",
+   "Tag": "documented (the warning); the result inferred"
+  },
+  {
+   "ID": "K2",
+   "Where": "`system.dump-rx` and any received bank or total dump",
+   "What happens": "replaces the RAM banks named, no question asked",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K3",
+   "Where": "M3",
+   "What happens": "resets global settings",
+   "Tag": "documented"
+  }
+ ],
+ "traps": []
+}

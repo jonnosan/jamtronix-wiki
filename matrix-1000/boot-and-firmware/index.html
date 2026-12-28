@@ -1,0 +1,321 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oberheim Matrix-1000: Boot and firmware · jamtronix wiki</title><meta name="description" content="Oberheim Matrix-1000: flash layout, boot, power-on keys, update and recovery">
+<link rel="canonical" href="https://wiki.jamtronix.com/matrix-1000/boot-and-firmware/"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2215%22%20fill%3D%22%23222%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2212%22%20fill%3D%22none%22%20stroke%3D%22%23ddd%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2223.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2220.9%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2216.0%22%20cy%3D%229.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2211.1%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%229.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3C/svg%3E"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+footer{overflow-wrap:anywhere}header b a{text-decoration:none}nav a{margin-right:.8em;display:inline-block}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:has(:target){background:#ff03}[id]{scroll-margin-top:4.5rem}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{white-space:nowrap;text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em;padding:.1rem .4rem;border:1px solid var(--line);border-radius:.3rem;background:var(--bg);color:var(--fg);cursor:pointer}#filter button.on{outline:2px solid var(--fg)}#filter{position:sticky;top:0;background:var(--bg);padding:.3rem 0;z-index:1}
+.hide{display:none}.tw{overflow-x:auto}
+.tabs{display:flex;flex-wrap:wrap;gap:.2rem;margin:.5rem 0;border-bottom:1px solid var(--line)}
+.tabs a{padding:.2rem .55rem;text-decoration:none;border:1px solid transparent;border-bottom:none;border-radius:.3rem .3rem 0 0}
+.tabs a.on{border-color:var(--line);background:var(--hi);font-weight:600}.tabs a:hover{background:var(--hi)}
+.box{border:1px solid var(--line);border-radius:.4rem;padding:.4rem .8rem;margin:.6rem 0;background:var(--hi)}
+.fs{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.1rem .9rem;margin:.3rem 0}.fs dt{color:var(--mut)}.fs dd{margin:0}
+.hl{opacity:0;text-decoration:none;margin-left:.3em;font-weight:normal}h2:hover .hl,h3:hover .hl,h4:hover .hl{opacity:.6}
+.grid{display:block}@media(min-width:1150px){body.wide{max-width:90rem}.grid{display:grid;grid-template-columns:minmax(0,1fr) 15rem;gap:2rem}
+#toc{position:sticky;top:.5rem;max-height:96vh;overflow:auto;order:2}}#toc{font-size:.88em}#toc ul{padding-left:1em;margin:.2rem 0}
+#toc summary{cursor:pointer;color:var(--mut)}select{font:inherit;max-width:13em}.filters{margin:.4rem 0}.filters label{margin-right:.8em;display:inline-block}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:block;border:1px solid var(--line);margin:.4rem 0;padding:.2rem .4rem}.stack td{display:block;border:0;padding:.05rem 0}.stack td[data-h]:before{content:attr(data-h) ": ";color:var(--mut)}.stack td:empty{display:none}}
+th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}th[aria-sort=ascending] button:after{content:" ▲"}th[aria-sort=descending] button:after{content:" ▼"}
+.grid>main:only-child{grid-column:1/-1}
+.copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Oberheim Matrix-1000: Boot and firmware", "url": "https://wiki.jamtronix.com/matrix-1000/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-28", "description": "Oberheim Matrix-1000: flash layout, boot, power-on keys, update and recovery"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Oberheim Matrix-1000: Boot and firmware"><meta property="og:url" content="https://wiki.jamtronix.com/matrix-1000/boot-and-firmware/"><meta property="og:description" content="Oberheim Matrix-1000: flash layout, boot, power-on keys, update and recovery"><meta property="og:image" content="https://wiki.jamtronix.com/og/matrix-1000.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><ul><li><a href="#custom-firmware">Custom firmware</a></li></ul><li><a href="#boot-sequence">Boot sequence</a></li><ul><li><a href="#power-on-keys">Power-on keys</a></li><li><a href="#test-mode">Test mode</a></li></ul><li><a href="#firmware-update">Firmware update</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">Matrix-1000 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/oberheim/">Oberheim</a> › <a href="/matrix-1000/">Matrix-1000</a> › Boot and firmware · last changed 28 Dec 2026 (84a19b1) · <a id="report" data-title="Matrix-1000 Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/matrix-1000/boot-and-firmware.md">GitHub</a> · <a href="/matrix-1000/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Oberheim Matrix-1000: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/matrix-1000/boot-and-firmware/ (last changed 28 Dec 2026, 84a19b1). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/matrix-1000/" >Overview</a><a href="/matrix-1000/midi-documented/" >Documented MIDI</a><a href="/matrix-1000/midi-undocumented/" >Undocumented MIDI</a><a href="/matrix-1000/hardware/" >Hardware</a><a href="/matrix-1000/boot-and-firmware/" class="on">Boot and firmware</a><a href="/matrix-1000/file-formats/" >File formats</a><a href="/matrix-1000/menu-map/" >Menu map</a><a href="/matrix-1000/sources/" >Sources</a><a href="/matrix-1000/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="oberheim-matrix-1000-boot-and-firmware">Oberheim Matrix-1000: boot and firmware</h1>
+<h2 id="firmware-images">Firmware images</h2>
+<p>No image was read here. Oberheim never published one; the custom firmwares below are published by their authors as
+EPROM images on their own pages (not linked here as files).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Part</th>
+<th>Where it lives</th>
+<th>Versions</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="V1" href="#V1">V1</a></td>
+<td>System EPROM, 32 KB (27C256)</td>
+<td>socket U804 on the processor board; seen at 8000–FFFF</td>
+<td>Oberheim 1.03, 1.10 (the manual's Identity Reply example), 1.11; Nordcore 1.13, 1.14; GliGli 1.16 (also a 1.23 r2 beta for a faster CPU); Tauntek 1.20, 1.21</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/ugufru/oberheim-matrix-1000">ugufru/oberheim-matrix-1000</a>, <a href="https://gliglisynth.blogspot.com/2014/11/matrix-1000-rom-only-upgrade-v116.html">GliGli</a>, <a href="http://www.tauntek.com/Matrix1000Firmware.htm">Tauntek</a>); 1.10 <span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="V2" href="#V2">V2</a></td>
+<td>Patch EPROM, 64 KB (27C512)</td>
+<td>socketed; banks 2–9, the 800 factory patches, as eight 8 KB pages of 100 records of 80 bytes</td>
+<td>one image, the same on black and white units</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/ugufru/oberheim-matrix-1000">ugufru/oberheim-matrix-1000</a>, <a href="https://github.com/gprmusicproject/mtrx-1k">gprmusicproject/mtrx-1k</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="V3" href="#V3">V3</a></td>
+<td>Expansion socket (U802)</td>
+<td>empty; would be seen at 4000–5FFF by the schematic</td>
+<td>none known</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/ugufru/oberheim-matrix-1000">ugufru/oberheim-matrix-1000</a>, <a href="https://www.untergeek.de/2014/09/matrix-1000-brain-surgery/">untergeek</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every Matrix-1000 release starts at its reset vector with an instruction that clears the bank latch at 1D80; a loader
+can use that to recognise a system image (<span class="t t-reported">reported</span>: <a href="https://github.com/gprmusicproject/mtrx-1k/blob/main/source/matrixLib/romloader.cpp">MTRX-1K's ROM loader</a>).
+Vectors on 1.11: RESET 8003, IRQ 85E3 (the system tick), FIRQ 84B4 (MIDI), the rest unused (<span class="t t-reported">reported</span>:
+<a href="https://github.com/ugufru/oberheim-matrix-1000">ugufru/oberheim-matrix-1000</a>).</p>
+<h3 id="custom-firmware">Custom firmware</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Build</th>
+<th>By</th>
+<th>What it changes</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="W1" href="#W1">W1</a></td>
+<td>1.13, 1.14</td>
+<td>Nordcore</td>
+<td>three and four bug fixes over 1.11, one of them NRPN; shipped with a byte-patch list</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/ugufru/oberheim-matrix-1000">ugufru/oberheim-matrix-1000</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W2" href="#W2">W2</a></td>
+<td>1.16</td>
+<td>GliGli</td>
+<td>Nordcore's fixes, an NRPN fix, faster handling of changes that rebuild the matrix (the last of a burst is applied), unison detune on CC 94 (0–127, always active)</td>
+<td><span class="t t-reported">reported</span> (<a href="https://gliglisynth.blogspot.com/2014/11/matrix-1000-rom-only-upgrade-v116.html">GliGli's blog</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W3" href="#W3">W3</a></td>
+<td>1.23 r2</td>
+<td>GliGli</td>
+<td>for a unit with an HD63C09 at twice the clock: MIDI read four times per update, then one synth update per tick; a "turbo" mode doubling envelope and LFO speed, on <strong>+</strong> held at power-on</td>
+<td><span class="t t-reported">reported</span> (<a href="https://gliglisynth.blogspot.com/2014/08/new-synth-hacking-project-faster-cpu.html">GliGli's blog</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W4" href="#W4">W4</a></td>
+<td>1.20 (1.21)</td>
+<td>Bob Grieb, Tauntek</td>
+<td>rebuilt from a source that assembles byte-identical to Oberheim's: parameter changes patch only the part of the update stack that changed, NRPN addressing and increment/decrement fixed, values shown on the display, GliGli's detune added; nothing dropped</td>
+<td><span class="t t-reported">reported</span> (<a href="http://www.tauntek.com/Matrix1000Firmware.htm">Tauntek</a>, <a href="http://www.tauntek.com/codeinfo.txt">Tauntek <span class="t t-code">code</span> notes</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="https://altstrument.org/devices/oberheim-matrix-1000/">altstrument</a> lists Tauntek's 1.20 and two tools for the
+Matrix-1000; the <a href="https://github.com/Lapin/awesome-music-gear-firmware">awesome list</a> has no Oberheim heading
+(both searched 28 Dec 2026).</p>
+<h2 id="boot-sequence">Boot sequence</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Step</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="B1" href="#B1">B1</a></td>
+<td>The version is shown on switching on (an early unit shows 1.03)</td>
+<td><span class="t t-reported">reported</span> (<a href="https://www.untergeek.de/howto/oberheim-matrix-1000/">untergeek</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="B2" href="#B2">B2</a></td>
+<td>Reset at 8003 clears the bank latch, mutes the voices through 1D00, writes mid-scale to the six DAC channels, programs the four DCO timer chips as square-wave dividers and the system tick timer at 1600, builds six 300-byte voice blocks at 6000, initialises the ACIA (control 95) and loads the power-on patch, then releases the mute</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/ugufru/oberheim-matrix-1000/blob/main/docs/firmware/boot-init.md">ugufru, boot</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="B3" href="#B3">B3</a></td>
+<td>During init the next step's address is kept at 7FFD, so a hung boot shows where it stopped</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/ugufru/oberheim-matrix-1000/blob/main/docs/firmware/boot-init.md">ugufru, boot</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="B4" href="#B4">B4</a></td>
+<td>The calibration program reads a comparator on the voice output through the ACIA's CTS input; units shipped with 1.03 lack that connection (ECO 1207) and do not run later firmware until it is added</td>
+<td><span class="t t-reported">reported</span> (<a href="http://www.tauntek.com/Matrix1000Firmware.htm">Tauntek</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="power-on-keys">Power-on keys</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Keys</th>
+<th>What happens</th>
+<th>Erases</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="K1" href="#K1">K1</a></td>
+<td><strong>ENTER</strong> held at power-on</td>
+<td>reinitialises the globals: patch 000 shown with a test tone until a patch is chosen, channel 1 omni on, poly, fine tune 0, units off, unison and transpose off, echo off, volume on CC 7, pedal 1 on CC 4, memory protect off. Patches are kept</td>
+<td>settings, not patches</td>
+<td><span class="t t-documented">documented</span> (<a href="https://medias.audiofanzine.com/files/oberheim-matrix-1000-om-2nd-edition-uk-ocr-472950.pdf">owner's manual</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K2" href="#K2">K2</a></td>
+<td>the key read at 1801 bit 2 (ENTER, by <a href="https://github.com/gligli/m1k-emu">gligli/m1k-emu</a>'s key map)</td>
+<td>arms the default reset: globals to defaults and the built-in init patch at B11D loaded</td>
+<td>settings</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/ugufru/oberheim-matrix-1000/blob/main/docs/firmware/autotune-selftest.md">ugufru, autotune and self-test</a>); the key <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K3" href="#K3">K3</a></td>
+<td>keys read as 1801 bit 1 with 1800 = 24: by the same key map 9 with 2 and 5</td>
+<td>gates a calibration wait loop at boot</td>
+<td>not known</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/ugufru/oberheim-matrix-1000/blob/main/docs/firmware/boot-init.md">ugufru, boot</a>); the keys <span class="t t-inferred">inferred</span>, untried</td>
+</tr>
+<tr>
+<td><a class="rid" id="K4" href="#K4">K4</a></td>
+<td><strong>+</strong> held at power-on, GliGli's 1.23 r2 only</td>
+<td>turbo: envelopes and LFOs twice as fast</td>
+<td>no</td>
+<td><span class="t t-reported">reported</span> (<a href="https://gliglisynth.blogspot.com/2014/08/new-synth-hacking-project-faster-cpu.html">GliGli</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="test-mode">Test mode</h3>
+<p>Extended Function 7 (display <code>tst</code>), then ENTER: + and − choose a test, ENTER runs it (<span class="t t-documented">documented</span>: <a href="https://medias.audiofanzine.com/files/oberheim-matrix-1000-om-2nd-edition-uk-ocr-472950.pdf">owner's manual</a>).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Test</th>
+<th>What it does</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="T1" href="#T1">T1</a></td>
+<td>0</td>
+<td>auto-calibration of oscillators, filters and VCAs; shows <code>CAL</code> for several seconds</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T2" href="#T2">T2</a></td>
+<td>1</td>
+<td>voice display: shows the highest gated voice, until test 1 is entered again or the power is cycled</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T3" href="#T3">T3</a></td>
+<td>2</td>
+<td>DAC zero: a service adjustment of VR701 at the DACOUT test point; any key ends it</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T4" href="#T4">T4</a></td>
+<td>voice self-test</td>
+<td>messages BAD OSC, BAD VCF, BAD RES, BAD WAVE at B1C4 name a failing stage; the driver is not traced</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/ugufru/oberheim-matrix-1000/blob/main/docs/firmware/autotune-selftest.md">ugufru, autotune and self-test</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="firmware-update">Firmware update</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Step</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="U1" href="#U1">U1</a></td>
+<td>No loader: the system EPROM is reprogrammed or replaced; the CPU itself is soldered, the EPROMs, timer chips and CEM3396s are socketed</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/ugufru/oberheim-matrix-1000">ugufru</a>, <a href="https://www.untergeek.de/2014/09/matrix-1000-brain-surgery/">untergeek</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="U2" href="#U2">U2</a></td>
+<td>A custom build is burned to a 27C256 and fitted in U804 in place of the system EPROM; keeping the old chip undoes it</td>
+<td><span class="t t-reported">reported</span> (<a href="https://gliglisynth.blogspot.com/2014/11/matrix-1000-rom-only-upgrade-v116.html">GliGli</a>, <a href="http://www.tauntek.com/Matrix1000Firmware.htm">Tauntek</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="U3" href="#U3">U3</a></td>
+<td>Back up RAM patches 000–199 by Data Dump first; the RAM battery is a soldered CR2032</td>
+<td><span class="t t-documented">documented</span> (dump); <span class="t t-reported">reported</span> (<a href="https://github.com/ugufru/oberheim-matrix-1000">ugufru</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="U4" href="#U4">U4</a></td>
+<td>A faster CPU (HD63C09) needs a socket and clock changes, and the firmware adapted to it</td>
+<td><span class="t t-reported">reported</span> (<a href="https://gliglisynth.blogspot.com/2014/08/new-synth-hacking-project-faster-cpu.html">GliGli</a>, <a href="https://www.untergeek.de/2014/09/matrix-1000-brain-surgery/">untergeek</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="U5" href="#U5">U5</a></td>
+<td>Development without burning chips: GliGli replaced the system EPROM with RAM loaded by a microcontroller; Tauntek ran a Verilog simulation of the board</td>
+<td><span class="t t-reported">reported</span> (<a href="https://gliglisynth.blogspot.com/2014/08/new-synth-hacking-project-faster-cpu.html">GliGli</a>, <a href="http://www.tauntek.com/Matrix1000Firmware.htm">Tauntek</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="open-questions">Open questions</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
+<td>Which keys K3 really are, and what the calibration wait loop does</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
+<td>Whether 1.03 and 1.11 differ in anything besides the calibration input</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
+<td>The full list of changes in Nordcore 1.13 and 1.14; and whether 1.13 is Nordcore's or Oberheim's: <a href="https://cdn.shopify.com/s/files/1/0024/2352/1341/files/Stereoping_1016R_Manual_Addendum_Oberheim_Matrix.pdf">Stereoping</a> calls 1.13 the last original OS</td>
+</tr>
+</tbody>
+</table></div><div data-pagefind-ignore><h2 id="pages">Matrix-1000 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/matrix-1000/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/matrix-1000/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/matrix-1000/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/matrix-1000/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/matrix-1000/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/matrix-1000/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/matrix-1000/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/matrix-1000/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>28 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 28 Dec 2026 from 84a19b1 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+let shown=0,tagged=0,other=0;document.querySelectorAll('main table').forEach(tb=>{const rs=tb.querySelectorAll('tbody tr');
+if(!tb.querySelector('tbody .t')){other+=rs.length;return;}rs.forEach(r=>{const ok=!t||!!r.querySelector('.t-'+t);
+r.classList.toggle('hide',!ok);tagged++;shown+=ok;});});const n=document.getElementById('fcount');
+n.textContent=t?`showing ${shown} of ${tagged} tagged rows`+(other?` (${other} rows in tables without tags are left as they are)`:''):'';
+if(t){const first=[...document.querySelectorAll('main tbody tr')].find(r=>!r.classList.contains('hide')&&r.querySelector('.t-'+t));
+if(first)first.scrollIntoView({block:'center'});}});}
+document.querySelectorAll('main h2[id],main h3[id],main h4[id]').forEach(h=>{const a=document.createElement('a');
+a.className='hl';a.href='#'+h.id;a.textContent='¶';a.title='Copy a link to this section';h.appendChild(a);});
+document.addEventListener('click',e=>{const a=e.target.closest('a.hl,a.rid,#cite');if(!a)return;e.preventDefault();
+const txt=a.id==='cite'?a.dataset.cite:location.origin+location.pathname+a.getAttribute('href');
+if(a.id!=='cite')history.replaceState(null,'',a.getAttribute('href'));navigator.clipboard.writeText(txt).then(()=>{
+const t=document.createElement('div');t.className='copied';t.textContent=a.id==='cite'?'Citation copied':'Link copied';
+document.body.appendChild(t);setTimeout(()=>t.remove(),1500);});});
+const toc=document.getElementById('toc');if(toc&&matchMedia('(max-width:1149px)').matches)toc.open=false;
+const fl=[...document.querySelectorAll('.filters select,.filters input')];if(fl.length){const run=()=>{let n=0;
+document.querySelectorAll('#devtable tbody tr').forEach(r=>{const ok=fl.every(x=>x.type==='checkbox'?(!x.checked||(!!r.dataset.year&&+r.dataset.year<+x.value))
+:(!x.value||(' '+r.dataset[x.name]+' ').includes(' '+x.value+' ')));r.classList.toggle('hide',!ok);n+=ok;});
+document.getElementById('devcount').textContent=n;};const q=new URLSearchParams(location.search);
+fl.forEach(x=>{if(q.has(x.name)){if(x.type==='checkbox')x.checked=true;else x.value=q.get(x.name);}x.addEventListener('change',run);});
+if(fl.some(x=>q.has(x.name)))run();}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "187116da799c4072a3709d70a4f1ec6e"}'></script></body></html>

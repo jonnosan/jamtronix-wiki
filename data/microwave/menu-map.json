@@ -1,0 +1,550 @@
+{
+ "device": "microwave",
+ "home": [
+  "play"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "Power",
+   "What it does": "Microwave II: switch on from standby; held, a ten-second countdown switches off",
+   "Remote": "`F0 3E 0E dd 26 0B mm cs F7`",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C2",
+   "Control": "Play / Shift",
+   "What it does": "the play page; again, the Play Access page; held, Shift for the second labels",
+   "Remote": "`… 26 05 mm …`",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C3",
+   "Control": "Sound par 1 / Store",
+   "What it does": "the first sound parameter group; with Shift, store",
+   "Remote": "`… 26 06 mm …`",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C4",
+   "Control": "Sound par 2 / Recall",
+   "What it does": "the second group; with Shift, recall (undo an edit)",
+   "Remote": "`… 26 07 mm …`",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C5",
+   "Control": "Sound par 3 / Compare",
+   "What it does": "the third group; with Shift, compare",
+   "Remote": "`… 26 08 mm …`",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C6",
+   "Control": "Multi par / Undo",
+   "What it does": "the multi and instrument pages; with Shift, undo",
+   "Remote": "`… 26 09 mm …`",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C7",
+   "Control": "Global / Utility",
+   "What it does": "the global pages (MIDI channel, program change, bend range, device ID); with Shift, the utility functions (initialise, dump)",
+   "Remote": "`… 26 0A mm …`",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C8",
+   "Control": "Value dials 1–4",
+   "What it does": "the four values on a page; with Shift, dial 3 switches sound and multi mode",
+   "Remote": "`… 26 00`–`03 mm …`",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C9",
+   "Control": "Page dial (encoder 5)",
+   "What it does": "programs on the play page; pages within a group",
+   "Remote": "`… 26 04 mm …`",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C10",
+   "Control": "Microwave I: Shift, Store, Compare, Recall, Mode, OK, dial",
+   "What it does": "the six keys and the dial",
+   "Remote": "`F0 3E 00 dd 76 bb dd cs F7`",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "play": {
+   "ID": "S1",
+   "State": "`play`",
+   "You see": "Play Sound A001 (or Play Multi), the name, Mode and Main Vol.",
+   "Path": "(home)",
+   "Set here": "program, mode, volume",
+   "Tag": "documented"
+  },
+  "access": {
+   "ID": "S2",
+   "State": "`access`",
+   "You see": "Play Access: four sound parameters of your choice",
+   "Path": "Play",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "soundpar.1": {
+   "ID": "S3",
+   "State": "`soundpar.1`",
+   "You see": "the first sound parameter group",
+   "Path": "Sound par 1/Store",
+   "Set here": "oscillators and the rest of that group",
+   "Tag": "documented"
+  },
+  "soundpar.2": {
+   "ID": "S4",
+   "State": "`soundpar.2`",
+   "You see": "the second group",
+   "Path": "Sound par 2/Recall",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "soundpar.3": {
+   "ID": "S5",
+   "State": "`soundpar.3`",
+   "You see": "the third group",
+   "Path": "Sound par 3/Compare",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "multipar": {
+   "ID": "S6",
+   "State": "`multipar`",
+   "You see": "the multi and instrument pages",
+   "Path": "Multi par/Undo",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "global": {
+   "ID": "S7",
+   "State": "`global`",
+   "You see": "Channel, PrgChange, BendRange, Device ID",
+   "Path": "Global/Utility",
+   "Set here": "MIDI settings",
+   "Tag": "documented"
+  },
+  "utility": {
+   "ID": "S8",
+   "State": "`utility`",
+   "You see": "the utility functions, Init Sound or Init Multi first",
+   "Path": "Shift+Global/Utility",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "dump": {
+   "ID": "S9",
+   "State": "`dump`",
+   "You see": "the dump type: all sounds, all multis, wavetables and waves, globals, everything, sound controllers, system, reorganise memory",
+   "Path": "unknown",
+   "Set here": "",
+   "Tag": "documented; the page's place among the utilities not given"
+  },
+  "store": {
+   "ID": "S10",
+   "State": "`store`",
+   "You see": "the store page, flashing, with a target number",
+   "Path": "Shift+Sound par 1/Store",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "receiving": {
+   "ID": "S11",
+   "State": "`receiving`",
+   "You see": "Receiving System Update..., then Updating System...",
+   "Path": "unknown",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "countdown": {
+   "ID": "S12",
+   "State": "`countdown`",
+   "You see": "Switching myself off and a count from 10",
+   "Path": "unknown",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "mw1.warning": {
+   "ID": "S13",
+   "State": "`mw1.warning`",
+   "You see": "Microwave I: a warning that the mode will destroy all stored data",
+   "Path": "power-on: Mode",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "mw1.version": {
+   "ID": "S14",
+   "State": "`mw1.version`",
+   "You see": "Software Version, V X.XX and its date",
+   "Path": "power-on: Mode, OK",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "mw1.runtime": {
+   "ID": "S15",
+   "State": "`mw1.runtime`",
+   "You see": "System Runtime, hours and minutes",
+   "Path": "power-on: Mode, OK, Mode",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "mw1.memory": {
+   "ID": "S16",
+   "State": "`mw1.memory`",
+   "You see": "Memory Init and Test, WRAM status",
+   "Path": "power-on: Mode, OK, Mode, Mode",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "mw1.keys": {
+   "ID": "S17",
+   "State": "`mw1.keys`",
+   "You see": "Keyboard Test",
+   "Path": "power-on: Mode, OK, Mode x3",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "mw1.leds": {
+   "ID": "S18",
+   "State": "`mw1.leds`",
+   "You see": "LED Test",
+   "Path": "power-on: Mode, OK, Mode x4",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "mw1.midi": {
+   "ID": "S19",
+   "State": "`mw1.midi`",
+   "You see": "Midi Test",
+   "Path": "power-on: Mode, OK, Mode x5",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "mw1.voices": {
+   "ID": "S20",
+   "State": "`mw1.voices`",
+   "You see": "Voice Test, voice to output",
+   "Path": "power-on: Mode, OK, Mode x6",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "mw1.filter": {
+   "ID": "S21",
+   "State": "`mw1.filter`",
+   "You see": "Filter Freq. Adj, voice",
+   "Path": "power-on: Mode, OK, Mode x7",
+   "Set here": "",
+   "Tag": "documented"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: no key",
+   "to": "play",
+   "when": "Microwave II, after Power",
+   "remote": "`… 26 0B 01 …`",
+   "tag": "documented"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "play"
+   ],
+   "do": "Play",
+   "to": "access",
+   "when": "",
+   "remote": "`… 26 05 01 …`",
+   "tag": "documented"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "access",
+    "soundpar.*",
+    "multipar",
+    "global",
+    "utility",
+    "store",
+    "dump"
+   ],
+   "do": "Play",
+   "to": "play",
+   "when": "",
+   "remote": "`… 26 05 01 …`",
+   "tag": "documented"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "play",
+    "access",
+    "soundpar.*",
+    "multipar",
+    "global"
+   ],
+   "do": "Sound par 1/Store",
+   "to": "soundpar.1",
+   "when": "",
+   "remote": "`… 26 06 01 …`",
+   "tag": "documented"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "play",
+    "access",
+    "soundpar.*",
+    "multipar",
+    "global"
+   ],
+   "do": "Sound par 2/Recall",
+   "to": "soundpar.2",
+   "when": "",
+   "remote": "`… 26 07 01 …`",
+   "tag": "documented"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "play",
+    "access",
+    "soundpar.*",
+    "multipar",
+    "global"
+   ],
+   "do": "Sound par 3/Compare",
+   "to": "soundpar.3",
+   "when": "",
+   "remote": "`… 26 08 01 …`",
+   "tag": "documented"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "play",
+    "access",
+    "soundpar.*",
+    "global"
+   ],
+   "do": "Multi par/Undo",
+   "to": "multipar",
+   "when": "",
+   "remote": "`… 26 09 01 …`",
+   "tag": "documented"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "play",
+    "access",
+    "soundpar.*",
+    "multipar"
+   ],
+   "do": "Global/Utility",
+   "to": "global",
+   "when": "",
+   "remote": "`… 26 0A 01 …`",
+   "tag": "documented"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "play",
+    "soundpar.*",
+    "multipar",
+    "global"
+   ],
+   "do": "Shift+Global/Utility",
+   "to": "utility",
+   "when": "",
+   "remote": "`… 26 05 01`, `… 26 0A 01 …`",
+   "tag": "documented"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "play",
+    "soundpar.*"
+   ],
+   "do": "Shift+Sound par 1/Store",
+   "to": "store",
+   "when": "",
+   "remote": "`… 26 05 01`, `… 26 06 01 …`",
+   "tag": "documented"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "store"
+   ],
+   "do": "Shift+Sound par 1/Store",
+   "to": "play",
+   "when": "stores the program",
+   "remote": "as M10",
+   "tag": "documented"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "utility"
+   ],
+   "do": "Shift+Global/Utility",
+   "to": "play",
+   "when": "runs the function shown (initialise, dump)",
+   "remote": "as M9",
+   "tag": "documented"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "any"
+   ],
+   "do": "an OS update file arrives",
+   "to": "receiving",
+   "when": "",
+   "remote": "the update file",
+   "tag": "documented"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "receiving"
+   ],
+   "do": "wait",
+   "to": "play",
+   "when": "a few seconds after Updating System",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "any"
+   ],
+   "do": "Power held",
+   "to": "countdown",
+   "when": "",
+   "remote": "`… 26 0B 01 …`",
+   "tag": "documented"
+  },
+  {
+   "id": "M16",
+   "from": [
+    "countdown"
+   ],
+   "do": "Power held to 0",
+   "to": "off",
+   "when": "released early: nothing happens",
+   "remote": "`… 26 0B 01 …`",
+   "tag": "documented"
+  },
+  {
+   "id": "M17",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: Mode",
+   "to": "mw1.warning",
+   "when": "Microwave I; release at the welcome message",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M18",
+   "from": [
+    "mw1.warning"
+   ],
+   "do": "OK",
+   "to": "mw1.version",
+   "when": "",
+   "remote": "`F0 3E 00 dd 76 05 00 05 F7`",
+   "tag": "documented"
+  },
+  {
+   "id": "M19",
+   "from": [
+    "mw1.*"
+   ],
+   "do": "Mode",
+   "to": "next, wraps",
+   "when": "",
+   "remote": "`F0 3E 00 dd 76 04 00 04 F7`",
+   "tag": "documented"
+  },
+  {
+   "id": "M20",
+   "from": [
+    "mw1.memory"
+   ],
+   "do": "OK",
+   "to": "same",
+   "when": "each press runs the next step: RAM check, init, card test, card copy",
+   "remote": "`… 76 05 00 05 …`",
+   "tag": "documented"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "K1",
+   "Where": "`receiving`",
+   "What happens": "rewrites the flash; power lost here can't be recovered",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K2",
+   "Where": "M15",
+   "What happens": "the remote power button can switch the unit off from MIDI",
+   "Tag": "documented (the element exists); the countdown over MIDI inferred"
+  },
+  {
+   "ID": "K3",
+   "Where": "`mw1.memory`",
+   "What happens": "re-initialises the Microwave I's sound RAM; without a card the OS crashes",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K4",
+   "Where": "`mw1.warning`",
+   "What happens": "the service mode warns that it destroys stored data",
+   "Tag": "documented"
+  }
+ ],
+ "traps": [
+  {
+   "ID": "R1",
+   "Trap": "`countdown` and `off`",
+   "Why": "the remote power button switches the unit off",
+   "Can a script get in": "yes, with element `0B` held",
+   "Way out": "a hand on Power, or the remote power button again (untried)",
+   "Tag": "documented; the way out inferred"
+  },
+  {
+   "ID": "R2",
+   "Trap": "`receiving`",
+   "Why": "the unit writes its flash and answers nothing",
+   "Can a script get in": "yes, by sending an update",
+   "Way out": "wait",
+   "Tag": "documented"
+  },
+  {
+   "ID": "R3",
+   "Trap": "`mw1.*`",
+   "Why": "the service mode is entered only with a hand at power-on",
+   "Can a script get in": "no",
+   "Way out": "power off",
+   "Tag": "documented"
+  }
+ ]
+}

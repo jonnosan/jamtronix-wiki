@@ -1,0 +1,477 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oberheim Matrix-6R: Hardware · jamtronix wiki</title><meta name="description" content="Oberheim Matrix-6R: specifications, chips, memory map">
+<link rel="canonical" href="https://wiki.jamtronix.com/matrix-6r/hardware/"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2215%22%20fill%3D%22%23222%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2212%22%20fill%3D%22none%22%20stroke%3D%22%23ddd%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2223.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2220.9%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2216.0%22%20cy%3D%229.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2211.1%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%229.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3C/svg%3E"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+footer{overflow-wrap:anywhere}header b a{text-decoration:none}nav a{margin-right:.8em;display:inline-block}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:has(:target){background:#ff03}[id]{scroll-margin-top:4.5rem}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{white-space:nowrap;text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em;padding:.1rem .4rem;border:1px solid var(--line);border-radius:.3rem;background:var(--bg);color:var(--fg);cursor:pointer}#filter button.on{outline:2px solid var(--fg)}#filter{position:sticky;top:0;background:var(--bg);padding:.3rem 0;z-index:1}
+.hide{display:none}.tw{overflow-x:auto}
+.tabs{display:flex;flex-wrap:wrap;gap:.2rem;margin:.5rem 0;border-bottom:1px solid var(--line)}
+.tabs a{padding:.2rem .55rem;text-decoration:none;border:1px solid transparent;border-bottom:none;border-radius:.3rem .3rem 0 0}
+.tabs a.on{border-color:var(--line);background:var(--hi);font-weight:600}.tabs a:hover{background:var(--hi)}
+.box{border:1px solid var(--line);border-radius:.4rem;padding:.4rem .8rem;margin:.6rem 0;background:var(--hi)}
+.fs{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.1rem .9rem;margin:.3rem 0}.fs dt{color:var(--mut)}.fs dd{margin:0}
+.hl{opacity:0;text-decoration:none;margin-left:.3em;font-weight:normal}h2:hover .hl,h3:hover .hl,h4:hover .hl{opacity:.6}
+.grid{display:block}@media(min-width:1150px){body.wide{max-width:90rem}.grid{display:grid;grid-template-columns:minmax(0,1fr) 15rem;gap:2rem}
+#toc{position:sticky;top:.5rem;max-height:96vh;overflow:auto;order:2}}#toc{font-size:.88em}#toc ul{padding-left:1em;margin:.2rem 0}
+#toc summary{cursor:pointer;color:var(--mut)}select{font:inherit;max-width:13em}.filters{margin:.4rem 0}.filters label{margin-right:.8em;display:inline-block}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:block;border:1px solid var(--line);margin:.4rem 0;padding:.2rem .4rem}.stack td{display:block;border:0;padding:.05rem 0}.stack td[data-h]:before{content:attr(data-h) ": ";color:var(--mut)}.stack td:empty{display:none}}
+th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}th[aria-sort=ascending] button:after{content:" ▲"}th[aria-sort=descending] button:after{content:" ▼"}
+.grid>main:only-child{grid-column:1/-1}
+.copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Oberheim Matrix-6R: Hardware", "url": "https://wiki.jamtronix.com/matrix-6r/hardware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-28", "description": "Oberheim Matrix-6R: specifications, chips, memory map"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Oberheim Matrix-6R: Hardware"><meta property="og:url" content="https://wiki.jamtronix.com/matrix-6r/hardware/"><meta property="og:description" content="Oberheim Matrix-6R: specifications, chips, memory map"><meta property="og:image" content="https://wiki.jamtronix.com/og/matrix-6r.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#io">I/O</a></li><li><a href="#block-diagrams">Block diagrams</a></li><ul><li><a href="#physical-chips-and-sockets">Physical: chips and sockets</a></li><li><a href="#logical-inside-the-6809-stock-firmware">Logical: inside the 6809, stock firmware</a></li><li><a href="#logical-modified-firmware">Logical: modified firmware</a></li><li><a href="#block-by-block">Block by block</a></li></ul><li><a href="#specifications">Specifications</a></li><li><a href="#chips">Chips</a></li><li><a href="#memory-map">Memory map</a></li><li><a href="#sources">Sources</a></li><li><a href="#pages">Matrix-6R pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/oberheim/">Oberheim</a> › <a href="/matrix-6r/">Matrix-6R</a> › Hardware · last changed 28 Dec 2026 (84a19b1) · <a id="report" data-title="Matrix-6R Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/matrix-6r/hardware.md">GitHub</a> · <a href="/matrix-6r/hardware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Oberheim Matrix-6R: Hardware. jamtronix wiki, https://wiki.jamtronix.com/matrix-6r/hardware/ (last changed 28 Dec 2026, 84a19b1). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/matrix-6r/" >Overview</a><a href="/matrix-6r/midi-documented/" >Documented MIDI</a><a href="/matrix-6r/midi-undocumented/" >Undocumented MIDI</a><a href="/matrix-6r/hardware/" class="on">Hardware</a><a href="/matrix-6r/boot-and-firmware/" >Boot and firmware</a><a href="/matrix-6r/file-formats/" >File formats</a><a href="/matrix-6r/menu-map/" >Menu map</a><a href="/matrix-6r/sources/" >Sources</a><a href="/matrix-6r/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="oberheim-matrix-6r-hardware">Oberheim Matrix-6R: hardware</h1>
+<p>Chips and addresses are from <a href="https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp">MAME's Matrix-6 driver</a>,
+written by m1macrophage from the Matrix-6 schematics (<span class="t t-reported">reported</span>). Connectors are from the Matrix-6 owner's manual and
+<a href="https://www.polynominal.com/oberheim-matrix-6/Oberheim-matrix6R.html">polynominal</a>; calibration points from the
+Matrix-6 service manual (<span class="t t-documented">documented</span>). The 6R has the 6's processor, display and voice boards and no keyboard.</p>
+<h2 id="io">I/O</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Port</th>
+<th>Dir</th>
+<th>Connector</th>
+<th>Signal</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="IO1" href="#IO1">IO1</a></td>
+<td>Outputs</td>
+<td>out</td>
+<td>1/4" jacks</td>
+<td>two mono unbalanced outputs; a split can put its two patches left and right (STEREO, master 56)</td>
+<td>documented (Matrix-6 manual); reported (<a href="https://www.polynominal.com/oberheim-matrix-6/Oberheim-matrix6R.html">polynominal</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO2" href="#IO2">IO2</a></td>
+<td>Headphones</td>
+<td>out</td>
+<td>1/4" jack, front</td>
+<td>stereo</td>
+<td>reported (<a href="https://www.polynominal.com/oberheim-matrix-6/Oberheim-matrix6R.html">polynominal</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO3" href="#IO3">IO3</a></td>
+<td>MIDI In, Out, Thru</td>
+<td>in; out</td>
+<td>5-pin DIN</td>
+<td>MIDI</td>
+<td>Thru is a hardware copy of In (<span class="t t-reported">reported</span>: <a href="https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO4" href="#IO4">IO4</a></td>
+<td>Pedal 1</td>
+<td>in</td>
+<td>1/4" TRS</td>
+<td>continuous pedal; the ring is read as a switch</td>
+<td>reported (<a href="https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO5" href="#IO5">IO5</a></td>
+<td>Pedal 2</td>
+<td>in</td>
+<td>1/4" TRS</td>
+<td>footswitch or a trigger, invertible (master 42)</td>
+<td>documented; reported (<a href="https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO6" href="#IO6">IO6</a></td>
+<td>Cassette To, From</td>
+<td>out; in</td>
+<td>1/4" jacks</td>
+<td>tape data</td>
+<td>documented</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO7" href="#IO7">IO7</a></td>
+<td>Memory Protect</td>
+<td>—</td>
+<td>rear switch</td>
+<td>cuts the write line of RAM1 and RAM2 and tells the program</td>
+<td>reported (<a href="https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO8" href="#IO8">IO8</a></td>
+<td>REMOTE</td>
+<td>in</td>
+<td>front connector</td>
+<td>serial: the unit clocks about 32 bits in and ORs them with the panel switches</td>
+<td>reported (<a href="http://www.tauntek.com/Matrix6Firmware.htm">Tauntek</a>); connector type not stated</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO9" href="#IO9">IO9</a></td>
+<td>Mains</td>
+<td>in</td>
+<td>cable</td>
+<td>AC, set at the factory</td>
+<td>documented</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="block-diagrams">Block diagrams</h2>
+<pre class="mermaid">flowchart TB
+  k1[&quot;digital&quot;]:::dig
+  k2[&quot;analogue&quot;]:::ana
+  k3[&quot;converter&quot;]:::conv
+  k4([socket or control]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<p>Solid arrows carry sound, dotted arrows control.</p>
+<h3 id="physical-chips-and-sockets">Physical: chips and sockets</h3>
+<p>Digital control, analogue voices: the same voice architecture as the <a href="/matrix-1000/hardware/">Matrix-1000</a>
+(<span class="t t-reported">reported</span>).</p>
+<pre class="mermaid">flowchart LR
+  midi([MIDI In]):::ext -.-&gt; acia[&quot;6850 ACIA&quot;]:::dig
+  panel([buttons, REMOTE]):::ext -.-&gt; cpu[&quot;6809, 2 MHz; 27256 EPROM; 3 x 8 KB battery RAM&quot;]:::dig
+  acia -.-&gt; cpu
+  cpu -.-&gt; via[&quot;6522 VIA: banking, cassette, pedals&quot;]:::dig
+  via -.-&gt; vfd[&quot;10937 driver, 16-character VFD&quot;]:::dig
+  cpu -.-&gt; tmr[&quot;4 x 8254 timers&quot;]:::dig
+  cpu -.-&gt; dac[&quot;DAC, multiplexed CVs&quot;]:::conv
+  tmr -.-&gt; v[&quot;6 x CEM3396 voices&quot;]:::ana
+  dac -.-&gt; v
+  v --&gt; out([Outputs, Headphones]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<h3 id="logical-inside-the-6809-stock-firmware">Logical: inside the 6809, stock firmware</h3>
+<p>The same engine as the Matrix-1000's, with splits and the editing panel added (<span class="t t-reported">reported</span>:
+<a href="http://www.tauntek.com/codeinfo.txt">Tauntek <span class="t t-code">code</span> notes</a>).</p>
+<pre class="mermaid">flowchart LR
+  in[&quot;panel, REMOTE, MIDI&quot;]:::dig -.-&gt; edit[&quot;patch and split editing&quot;]:::dig
+  edit -.-&gt; build[&quot;update stack builder&quot;]:::dig
+  mods[&quot;3 envelopes, 2 LFOs, vibrato, 2 ramps, tracking&quot;]:::dig -.-&gt; stack
+  build -.-&gt; stack[&quot;per-voice update stack&quot;]:::dig
+  stack -.-&gt; out[&quot;DCO timers, DAC CVs&quot;]:::dig
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<h3 id="logical-modified-firmware">Logical: modified firmware</h3>
+<p><a href="http://www.tauntek.com/Matrix6Firmware.htm">Tauntek's 2.14/2.15</a> keeps the blocks and rebuilds only the changed part
+of a voice's update stack (<span class="t t-reported">reported</span>).</p>
+<pre class="mermaid">flowchart LR
+  in[&quot;MIDI, panel&quot;]:::dig -.-&gt; chk[&quot;range check, signed amounts&quot;]:::dig
+  chk -.-&gt; part[&quot;partial stack rebuild&quot;]:::dig
+  part -.-&gt; stack[&quot;per-voice update stack&quot;]:::dig
+  stack -.-&gt; out[&quot;timers, DAC&quot;]:::dig
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<h3 id="block-by-block">Block by block</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Block</th>
+<th>How it works</th>
+<th>Made in</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="K1" href="#K1">K1</a></td>
+<td>Oscillators</td>
+<td>two DCOs a voice, pitch from 8254 counters; the service manual calibrates three high-frequency oscillators (L1–L3, 3.500–3.505 MHz)</td>
+<td>analogue, digital timers</td>
+<td><span class="t t-documented">documented</span> (HFOs); <span class="t t-reported">reported</span> (8254s: <a href="https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K2" href="#K2">K2</a></td>
+<td>Filter, VCAs</td>
+<td>4-pole low-pass and two VCAs a voice in the CEM3396</td>
+<td>analogue</td>
+<td><span class="t t-reported">reported</span> (<a href="https://www.polynominal.com/oberheim-matrix-6/Oberheim-matrix6R.html">polynominal</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K3" href="#K3">K3</a></td>
+<td>Modulation</td>
+<td>envelopes, LFOs, vibrato, ramps, tracking and the matrix computed by the 6809</td>
+<td>digital (6809)</td>
+<td><span class="t t-documented">documented</span> (parameters); <span class="t t-reported">reported</span> (method)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K4" href="#K4">K4</a></td>
+<td>CV path</td>
+<td>DAC at U712 into multiplexers and sample-and-holds; not emulated in MAME</td>
+<td>converter, analogue</td>
+<td><span class="t t-documented">documented</span> (U712); <span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K5" href="#K5">K5</a></td>
+<td>Effects</td>
+<td>none</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="specifications">Specifications</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="P1" href="#P1">P1</a></td>
+<td>CPU</td>
+<td>MC6809, 8 MHz crystal, 2 MHz E clock</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P2" href="#P2">P2</a></td>
+<td>Program memory</td>
+<td>27256 (32 KB) at U5; a 2764 socket at U47 unpopulated</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P3" href="#P3">P3</a></td>
+<td>RAM</td>
+<td>three 6264 (8 KB), battery backed</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P4" href="#P4">P4</a></td>
+<td>Sound engine</td>
+<td>six analogue voices, one CEM3396 each; 100 patches, 50 splits</td>
+<td><span class="t t-documented">documented</span> (voices, memory); <span class="t t-reported">reported</span> (chip)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P5" href="#P5">P5</a></td>
+<td>Display, panel</td>
+<td>16-character VFD, 23 membrane buttons, volume</td>
+<td><span class="t t-reported">reported</span> (<a href="https://www.polynominal.com/oberheim-matrix-6/Oberheim-matrix6R.html">polynominal</a>, <a href="https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P6" href="#P6">P6</a></td>
+<td>Size</td>
+<td>3U rack</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp">MAME</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="chips">Chips</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Part</th>
+<th>Role</th>
+<th>Address</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="H1" href="#H1">H1</a></td>
+<td>MC6809 (U16)</td>
+<td>CPU</td>
+<td>—</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H2" href="#H2">H2</a></td>
+<td>27256 (U5)</td>
+<td>program</td>
+<td>8000–FFFF</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H3" href="#H3">H3</a></td>
+<td>6264 (U8, U7, U6)</td>
+<td>RAM0, RAM1, RAM2</td>
+<td>2000, 4000, 6000</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H4" href="#H4">H4</a></td>
+<td>6850 ACIA (U3)</td>
+<td>MIDI, FIRQ</td>
+<td>1406–1407</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H5" href="#H5">H5</a></td>
+<td>6522 VIA (U9)</td>
+<td>port A: keyboard data ready, PROTECT, footswitch, BSEL, cassette out, display clear, pedal rings; port B: keyboard clear, multiplexer, latches; CB1/CB2 display serial; IRQ</td>
+<td>1800–180F</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H6" href="#H6">H6</a></td>
+<td>4 × 8254 (U727–U730, voice board)</td>
+<td>DCO timers, write-only</td>
+<td>0000, 0400, 0800, 0C00</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H7" href="#H7">H7</a></td>
+<td>10937 and VFD (display board)</td>
+<td>16 characters, serial</td>
+<td>via the VIA</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H8" href="#H8">H8</a></td>
+<td>74LS174 latches (display board)</td>
+<td>mode and column LEDs; bit 5 enables the footswitch</td>
+<td>1038, 1039</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H9" href="#H9">H9</a></td>
+<td>6 × CEM3396</td>
+<td>voices</td>
+<td>—</td>
+<td><span class="t t-reported">reported</span> (<a href="https://www.polynominal.com/oberheim-matrix-6/Oberheim-matrix6R.html">polynominal</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="memory-map">Memory map</h2>
+<p>From the <a href="https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp">MAME driver</a> (<span class="t t-reported">reported</span>), decoded
+by a 74LS138 (U23) and sub-decoders.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Address range</th>
+<th>Contents</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="A1" href="#A1">A1</a></td>
+<td>0000–0FFF</td>
+<td>four 8254 timers, mirrored in each 1 KB</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="A2" href="#A2">A2</a></td>
+<td>1000–102F</td>
+<td>sound control latches L1–L6 (voice board)</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="A3" href="#A3">A3</a></td>
+<td>1038, 1039</td>
+<td>mode LEDs, column LEDs</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="A4" href="#A4">A4</a></td>
+<td>1406–1407</td>
+<td>ACIA</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="A5" href="#A5">A5</a></td>
+<td>1800–180F</td>
+<td>VIA</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="A6" href="#A6">A6</a></td>
+<td>1C00–1DFF</td>
+<td>DAC</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="A7" href="#A7">A7</a></td>
+<td>1F00, 1F40</td>
+<td>keyboard FIFOs (Matrix-6; the 6R reads FF)</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="A8" href="#A8">A8</a></td>
+<td>1F80–1F82</td>
+<td>panel switches, three bytes</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="A9" href="#A9">A9</a></td>
+<td>2000–3FFF</td>
+<td>RAM0, always writable</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="A10" href="#A10">A10</a></td>
+<td>4000–5FFF</td>
+<td>RAM1, read-only while Memory Protect is on</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="A11" href="#A11">A11</a></td>
+<td>6000–7FFF</td>
+<td>RAM2 (read-only while protected), or ROM0 when BSEL is set</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="A12" href="#A12">A12</a></td>
+<td>8000–FFFF</td>
+<td>program EPROM</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp">MAME</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="sources">Sources</h2>
+<p><a href="https://github.com/mamedev/mame/blob/master/src/mame/oberheim/matrix6.cpp">MAME's driver</a> for chips and addresses; the
+Matrix-6 manuals for connectors and calibration. Full list in <a href="/matrix-6r/sources/">Sources</a>.</p><div data-pagefind-ignore><h2 id="pages">Matrix-6R pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/matrix-6r/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/matrix-6r/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/matrix-6r/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/matrix-6r/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/matrix-6r/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/matrix-6r/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/matrix-6r/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/matrix-6r/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>28 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 28 Dec 2026 from 84a19b1 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+let shown=0,tagged=0,other=0;document.querySelectorAll('main table').forEach(tb=>{const rs=tb.querySelectorAll('tbody tr');
+if(!tb.querySelector('tbody .t')){other+=rs.length;return;}rs.forEach(r=>{const ok=!t||!!r.querySelector('.t-'+t);
+r.classList.toggle('hide',!ok);tagged++;shown+=ok;});});const n=document.getElementById('fcount');
+n.textContent=t?`showing ${shown} of ${tagged} tagged rows`+(other?` (${other} rows in tables without tags are left as they are)`:''):'';
+if(t){const first=[...document.querySelectorAll('main tbody tr')].find(r=>!r.classList.contains('hide')&&r.querySelector('.t-'+t));
+if(first)first.scrollIntoView({block:'center'});}});}
+document.querySelectorAll('main h2[id],main h3[id],main h4[id]').forEach(h=>{const a=document.createElement('a');
+a.className='hl';a.href='#'+h.id;a.textContent='¶';a.title='Copy a link to this section';h.appendChild(a);});
+document.addEventListener('click',e=>{const a=e.target.closest('a.hl,a.rid,#cite');if(!a)return;e.preventDefault();
+const txt=a.id==='cite'?a.dataset.cite:location.origin+location.pathname+a.getAttribute('href');
+if(a.id!=='cite')history.replaceState(null,'',a.getAttribute('href'));navigator.clipboard.writeText(txt).then(()=>{
+const t=document.createElement('div');t.className='copied';t.textContent=a.id==='cite'?'Citation copied':'Link copied';
+document.body.appendChild(t);setTimeout(()=>t.remove(),1500);});});
+const toc=document.getElementById('toc');if(toc&&matchMedia('(max-width:1149px)').matches)toc.open=false;
+const fl=[...document.querySelectorAll('.filters select,.filters input')];if(fl.length){const run=()=>{let n=0;
+document.querySelectorAll('#devtable tbody tr').forEach(r=>{const ok=fl.every(x=>x.type==='checkbox'?(!x.checked||(!!r.dataset.year&&+r.dataset.year<+x.value))
+:(!x.value||(' '+r.dataset[x.name]+' ').includes(' '+x.value+' ')));r.classList.toggle('hide',!ok);n+=ok;});
+document.getElementById('devcount').textContent=n;};const q=new URLSearchParams(location.search);
+fl.forEach(x=>{if(q.has(x.name)){if(x.type==='checkbox')x.checked=true;else x.value=q.get(x.name);}x.addEventListener('change',run);});
+if(fl.some(x=>q.has(x.name)))run();}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script><script type="module">import m from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";m.initialize({startOnLoad:true,securityLevel:"strict",deterministicIds:true,theme:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"default"});</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "187116da799c4072a3709d70a4f1ec6e"}'></script></body></html>

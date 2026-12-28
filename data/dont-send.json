@@ -3,6 +3,24 @@
  "about": "MIDI, SysEx and USB messages that erase, reboot, recalibrate or write flash",
  "rows": [
   {
+   "id": "D101-D7",
+   "device": "virus",
+   "message": "Bank and total dumps `F0 00 20 33 01 dd 10`/`11` … to RAM banks",
+   "effect": "Replace the RAM banks they name without asking",
+   "kind": "erases or overwrites",
+   "tag": "documented",
+   "source": "https://wiki.jamtronix.com/virus/midi-documented/#D7"
+  },
+  {
+   "id": "D101-X1",
+   "device": "virus",
+   "message": "OS update packets `F0 00 20 33 01 dd 50`–`59` …",
+   "effect": "Load an OS image; STORE then burns it to flash",
+   "kind": "writes flash or memory",
+   "tag": "reported (Gearmulator)",
+   "source": "https://wiki.jamtronix.com/virus/midi-undocumented/#X1"
+  },
+  {
    "id": "D68-E14",
    "device": "s1000",
    "message": "`F0 47 cc 12 48 …`, `13`, `14`",
@@ -678,6 +696,24 @@
    "source": "https://wiki.jamtronix.com/rz-1/file-formats/#F4"
   },
   {
+   "id": "D103-X2",
+   "device": "nord-rack-2",
+   "message": "`F0 33 dd 04 01`–`04` (2X: to `0A`) `pp …` sent as a whole bank",
+   "effect": "A received bank replaces the selected bank without asking",
+   "kind": "erases or overwrites",
+   "tag": "documented",
+   "source": "https://wiki.jamtronix.com/nord-rack-2/midi-documented/#X2"
+  },
+  {
+   "id": "D103-U1",
+   "device": "nord-rack-2",
+   "message": "`F0 33 dd 04 33`–`36 ss …` (2X, undocumented)",
+   "effect": "Writes a dump straight into part 0–3 (reported, untried)",
+   "kind": "erases or overwrites",
+   "tag": "reported (Gearmulator)",
+   "source": "https://wiki.jamtronix.com/nord-rack-2/midi-undocumented/#U1"
+  },
+  {
    "id": "D6-K4",
    "device": "tt606",
    "message": "Button query `13` with `42` in place of `40`",
@@ -1018,6 +1054,24 @@
    "kind": "erases or overwrites",
    "tag": "reported (mikewolak/epstool)",
    "source": "https://wiki.jamtronix.com/asr-10/midi-documented/#X9"
+  },
+  {
+   "id": "D107-D5",
+   "device": "h3000",
+   "message": "an Eventide preset dump (`F0 1C 60 dd 00 …`)",
+   "effect": "Replaces every user program",
+   "kind": "erases or overwrites",
+   "tag": "documented",
+   "source": "https://wiki.jamtronix.com/h3000/midi-documented/#D5"
+  },
+  {
+   "id": "D107-U1",
+   "device": "h3000",
+   "message": "`F0 1C 60 dd 00 7C` with an address other than FE42–FE46",
+   "effect": "Appears to call that OS address (inferred); could crash the unit",
+   "kind": "hangs or crashes",
+   "tag": "inferred (from the documented bytes); untried",
+   "source": "https://wiki.jamtronix.com/h3000/midi-undocumented/#U1"
   },
   {
    "id": "D32-D5",
@@ -1506,6 +1560,87 @@
    "source": "https://wiki.jamtronix.com/dpx-1/midi-documented/#D8"
   },
   {
+   "id": "D97-B1",
+   "device": "matrix-1000",
+   "message": "`F0 10 06 01 nn …` (single patch)",
+   "effect": "Stored at once into patch nn of the current bank, unless Memory Protect is on",
+   "kind": "erases or overwrites",
+   "tag": "documented",
+   "source": "https://wiki.jamtronix.com/matrix-1000/midi-documented/#B1"
+  },
+  {
+   "id": "D97-B11",
+   "device": "matrix-1000",
+   "message": "`F0 10 06 0E nn bb id F7` (store edit buffer)",
+   "effect": "Overwrites RAM patch nn of bank bb with the edit buffer",
+   "kind": "erases or overwrites",
+   "tag": "documented",
+   "source": "https://wiki.jamtronix.com/matrix-1000/midi-documented/#B11"
+  },
+  {
+   "id": "D97-B6",
+   "device": "matrix-1000",
+   "message": "`F0 10 06 07 nn id F7` (set group mode)",
+   "effect": "Enters group mode, changes the unit's receive channel and passes the message on",
+   "kind": "other",
+   "tag": "documented",
+   "source": "https://wiki.jamtronix.com/matrix-1000/midi-documented/#B6"
+  },
+  {
+   "id": "D98-B1",
+   "device": "matrix-6r",
+   "message": "`F0 10 06 01 nn …` (single patch)",
+   "effect": "Replaces patch nn when SysEx is on and memory is unprotected",
+   "kind": "erases or overwrites",
+   "tag": "reported; documented (format)",
+   "source": "https://wiki.jamtronix.com/matrix-6r/midi-documented/#B1"
+  },
+  {
+   "id": "D104-A3",
+   "device": "jp-8080",
+   "message": "`F0 41 dev 00 06 12 02 …` or `… 12 03 …` (DT1 to the user area)",
+   "effect": "Overwrites user patches or performances; a bulk dump ALL replaces the whole user area",
+   "kind": "erases or overwrites",
+   "tag": "documented",
+   "source": "https://wiki.jamtronix.com/jp-8080/midi-documented/#A3"
+  },
+  {
+   "id": "D106-B7",
+   "device": "jv-1080",
+   "message": "`F0 41 dev 6A 12 11 …` (DT1 to user patches)",
+   "effect": "Overwrites a JV-1080 user patch at once",
+   "kind": "erases or overwrites",
+   "tag": "documented",
+   "source": "https://wiki.jamtronix.com/jv-1080/midi-documented/#B7"
+  },
+  {
+   "id": "D106-A6",
+   "device": "jv-1080",
+   "message": "`F0 41 dev 46 12 01 …` (DT1 to internal memory)",
+   "effect": "Overwrites a JV-880 internal patch or performance",
+   "kind": "erases or overwrites",
+   "tag": "documented (the entries); the exact starts not legible in the scan read, inferred from the card rows",
+   "source": "https://wiki.jamtronix.com/jv-1080/midi-documented/#A6"
+  },
+  {
+   "id": "D100-X6",
+   "device": "mks-70",
+   "message": "`F0 41 37 0n 24 …` (BLD bulk dump)",
+   "effect": "Overwrites internal patches and tones; blocks playing while it loads",
+   "kind": "erases or overwrites",
+   "tag": "documented",
+   "source": "https://wiki.jamtronix.com/mks-70/midi-documented/#X6"
+  },
+  {
+   "id": "D100-V6",
+   "device": "mks-70",
+   "message": "A Vecoven firmware SysEx file, in the bootloader",
+   "effect": "Rewrites the application in the flash module",
+   "kind": "writes flash or memory",
+   "tag": "reported (flash manual)",
+   "source": "https://wiki.jamtronix.com/mks-70/midi-undocumented/#V6"
+  },
+  {
    "id": "D91-X2",
    "device": "r-8",
    "message": "`F0 41 dev 28 12 …` (R-8), `… 5E 12 …` (MkII) with EXCLSV on",
@@ -1848,6 +1983,42 @@
    "source": "https://wiki.jamtronix.com/studio-bridge/menu-map/#N4"
   },
   {
+   "id": "D102-R2",
+   "device": "microwave",
+   "message": "`F0 3E 0E dd 26 0B 01 cs F7` (Microwave II)",
+   "effect": "Remote press of the power button; held, it counts down and switches off",
+   "kind": "other",
+   "tag": "documented",
+   "source": "https://wiki.jamtronix.com/microwave/midi-documented/#R2"
+  },
+  {
+   "id": "D102-U3",
+   "device": "microwave",
+   "message": "Microwave II update file (SysEx in a MIDI file)",
+   "effect": "Taken at any time and written to flash; power loss there can't be recovered",
+   "kind": "writes flash or memory",
+   "tag": "documented",
+   "source": "https://wiki.jamtronix.com/microwave/boot-and-firmware/#U3"
+  },
+  {
+   "id": "D102-M1",
+   "device": "microwave",
+   "message": "`F0 3E 0E dd 10 10 00 …` (Microwave II all sounds)",
+   "effect": "Replaces all 256 sounds; any dump also clears the edit buffers",
+   "kind": "erases or overwrites",
+   "tag": "documented",
+   "source": "https://wiki.jamtronix.com/microwave/midi-documented/#M1"
+  },
+  {
+   "id": "D102-W10",
+   "device": "microwave",
+   "message": "`F0 3E 00 dd 50`, `51`, `4A` … (Microwave I)",
+   "effect": "Replace the sound bank, the multi bank or the globals",
+   "kind": "erases or overwrites",
+   "tag": "documented",
+   "source": "https://wiki.jamtronix.com/microwave/midi-documented/#W10"
+  },
+  {
    "id": "D80-U1",
    "device": "a5000",
    "message": "`F0 43 10 58 7F 00 00 F7`",
@@ -1954,6 +2125,33 @@
    "kind": "erases or overwrites",
    "tag": "reported (Typhoon FAQ)",
    "source": "https://wiki.jamtronix.com/tx16w/midi-undocumented/#U2"
+  },
+  {
+   "id": "D105-K1",
+   "device": "tx81z",
+   "message": "`F0 43 1n 13 40 7F F7` (remote switch 64)",
+   "effect": "Presses POWER ON: the unit resets",
+   "kind": "reboots or enters loader",
+   "tag": "documented",
+   "source": "https://wiki.jamtronix.com/tx81z/midi-documented/#K1"
+  },
+  {
+   "id": "D105-B3",
+   "device": "tx81z",
+   "message": "`F0 43 0n 04 20 00 …` (VMEM, 32 voices)",
+   "effect": "Replaces bank I when memory protect is off",
+   "kind": "erases or overwrites",
+   "tag": "documented",
+   "source": "https://wiki.jamtronix.com/tx81z/midi-documented/#B3"
+  },
+  {
+   "id": "D105-B5",
+   "device": "tx81z",
+   "message": "`F0 43 0n 7E 13 0A LM  8976PM …` (PMEM)",
+   "effect": "Replaces PF01–PF24 when memory protect is off",
+   "kind": "erases or overwrites",
+   "tag": "documented",
+   "source": "https://wiki.jamtronix.com/tx81z/midi-documented/#B5"
   }
  ]
 }

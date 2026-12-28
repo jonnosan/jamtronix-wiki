@@ -1,0 +1,473 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yamaha TX81Z: Hardware · jamtronix wiki</title><meta name="description" content="Yamaha TX81Z: specifications, chips, memory map">
+<link rel="canonical" href="https://wiki.jamtronix.com/tx81z/hardware/"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2215%22%20fill%3D%22%23222%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2212%22%20fill%3D%22none%22%20stroke%3D%22%23ddd%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2223.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2220.9%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2216.0%22%20cy%3D%229.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2211.1%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%229.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3C/svg%3E"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+footer{overflow-wrap:anywhere}header b a{text-decoration:none}nav a{margin-right:.8em;display:inline-block}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:has(:target){background:#ff03}[id]{scroll-margin-top:4.5rem}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{white-space:nowrap;text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em;padding:.1rem .4rem;border:1px solid var(--line);border-radius:.3rem;background:var(--bg);color:var(--fg);cursor:pointer}#filter button.on{outline:2px solid var(--fg)}#filter{position:sticky;top:0;background:var(--bg);padding:.3rem 0;z-index:1}
+.hide{display:none}.tw{overflow-x:auto}
+.tabs{display:flex;flex-wrap:wrap;gap:.2rem;margin:.5rem 0;border-bottom:1px solid var(--line)}
+.tabs a{padding:.2rem .55rem;text-decoration:none;border:1px solid transparent;border-bottom:none;border-radius:.3rem .3rem 0 0}
+.tabs a.on{border-color:var(--line);background:var(--hi);font-weight:600}.tabs a:hover{background:var(--hi)}
+.box{border:1px solid var(--line);border-radius:.4rem;padding:.4rem .8rem;margin:.6rem 0;background:var(--hi)}
+.fs{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.1rem .9rem;margin:.3rem 0}.fs dt{color:var(--mut)}.fs dd{margin:0}
+.hl{opacity:0;text-decoration:none;margin-left:.3em;font-weight:normal}h2:hover .hl,h3:hover .hl,h4:hover .hl{opacity:.6}
+.grid{display:block}@media(min-width:1150px){body.wide{max-width:90rem}.grid{display:grid;grid-template-columns:minmax(0,1fr) 15rem;gap:2rem}
+#toc{position:sticky;top:.5rem;max-height:96vh;overflow:auto;order:2}}#toc{font-size:.88em}#toc ul{padding-left:1em;margin:.2rem 0}
+#toc summary{cursor:pointer;color:var(--mut)}select{font:inherit;max-width:13em}.filters{margin:.4rem 0}.filters label{margin-right:.8em;display:inline-block}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:block;border:1px solid var(--line);margin:.4rem 0;padding:.2rem .4rem}.stack td{display:block;border:0;padding:.05rem 0}.stack td[data-h]:before{content:attr(data-h) ": ";color:var(--mut)}.stack td:empty{display:none}}
+th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}th[aria-sort=ascending] button:after{content:" ▲"}th[aria-sort=descending] button:after{content:" ▼"}
+.grid>main:only-child{grid-column:1/-1}
+.copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Yamaha TX81Z: Hardware", "url": "https://wiki.jamtronix.com/tx81z/hardware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-28", "description": "Yamaha TX81Z: specifications, chips, memory map"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Yamaha TX81Z: Hardware"><meta property="og:url" content="https://wiki.jamtronix.com/tx81z/hardware/"><meta property="og:description" content="Yamaha TX81Z: specifications, chips, memory map"><meta property="og:image" content="https://wiki.jamtronix.com/og/tx81z.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#io">I/O</a></li><li><a href="#block-diagrams">Block diagrams</a></li><ul><li><a href="#physical-chips-and-sockets">Physical: chips and sockets</a></li><li><a href="#logical-inside-the-ym2414-stock-firmware">Logical: inside the YM2414, stock firmware</a></li><li><a href="#logical-modified-firmware">Logical: modified firmware</a></li><li><a href="#block-by-block">Block by block</a></li></ul><li><a href="#specifications">Specifications</a></li><li><a href="#chips">Chips</a></li><li><a href="#memory-map">Memory map</a></li><ul><li><a href="#port-wiring">Port wiring</a></li></ul><li><a href="#sources">Sources</a></li><li><a href="#pages">TX81Z pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/yamaha/">Yamaha</a> › <a href="/tx81z/">TX81Z</a> › Hardware · last changed 28 Dec 2026 (84a19b1) · <a id="report" data-title="TX81Z Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tx81z/hardware.md">GitHub</a> · <a href="/tx81z/hardware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Yamaha TX81Z: Hardware. jamtronix wiki, https://wiki.jamtronix.com/tx81z/hardware/ (last changed 28 Dec 2026, 84a19b1). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/tx81z/" >Overview</a><a href="/tx81z/midi-documented/" >Documented MIDI</a><a href="/tx81z/midi-undocumented/" >Undocumented MIDI</a><a href="/tx81z/hardware/" class="on">Hardware</a><a href="/tx81z/boot-and-firmware/" >Boot and firmware</a><a href="/tx81z/file-formats/" >File formats</a><a href="/tx81z/menu-map/" >Menu map</a><a href="/tx81z/sources/" >Sources</a><a href="/tx81z/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="yamaha-tx81z-hardware">Yamaha TX81Z: hardware</h1>
+<p>From Yamaha's 1987 service manual (<a href="https://archive.org/details/TX-81Z_service_notes">Internet Archive</a>): the chip
+list, block diagram and test program. The memory map and the port wiring are from
+<a href="https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymtx81z.cpp">MAME's tx81z driver</a> and
+<a href="https://github.com/raybellis/TX81Z">raybellis/TX81Z</a>; the battery RAM's contents from
+<a href="https://github.com/alanmarcero/OpenAM-TX81Z/blob/main/docs/ARCHITECTURE.md">OpenAM-TX81Z</a>. No schematic was read
+closely and nothing was measured.</p>
+<h2 id="io">I/O</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Port</th>
+<th>Dir</th>
+<th>Connector</th>
+<th>Signal</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="IO1" href="#IO1">IO1</a></td>
+<td>OUTPUT I/MIX</td>
+<td>out</td>
+<td>1/4" jack</td>
+<td>mono unbalanced (<span class="t t-inferred">inferred</span>); balancing not stated</td>
+<td>carries both outputs mixed when OUTPUT II is not plugged</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO2" href="#IO2">IO2</a></td>
+<td>OUTPUT II</td>
+<td>out</td>
+<td>1/4" jack</td>
+<td>mono, balancing not stated</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="rid" id="IO3" href="#IO3">IO3</a></td>
+<td>PHONES</td>
+<td>out</td>
+<td>1/4" jack</td>
+<td>stereo</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="rid" id="IO4" href="#IO4">IO4</a></td>
+<td>MIDI IN, OUT, THRU</td>
+<td>in, out</td>
+<td>5-pin DIN</td>
+<td>MIDI</td>
+<td>IN through an opto-coupler (TLP552, IC8)</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO5" href="#IO5">IO5</a></td>
+<td>CASSETTE</td>
+<td>in, out</td>
+<td>DIN</td>
+<td>tape data</td>
+<td>save and load to a cassette recorder</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO6" href="#IO6">IO6</a></td>
+<td>AC</td>
+<td>in</td>
+<td>mains cable</td>
+<td>110–120 V or 220–240 V AC by model</td>
+<td>no DC input</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="block-diagrams">Block diagrams</h2>
+<pre class="mermaid">flowchart TB
+  k1[&quot;digital&quot;]:::dig
+  k2[&quot;analogue&quot;]:::ana
+  k3[&quot;converter&quot;]:::conv
+  k4([socket or control]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<p>Solid arrows carry sound, dotted arrows control.</p>
+<h3 id="physical-chips-and-sockets">Physical: chips and sockets</h3>
+<p>All sound is made digitally in one Yamaha chip; only the output stages after the DAC are analogue.</p>
+<pre class="mermaid">flowchart LR
+  keys([11 keys, MIDI IN, cassette]):::ext -.-&gt; cpu[&quot;HD63B03XP, 7.16 MHz&quot;]:::dig
+  rom[&quot;64 KB ROM, two banks&quot;]:::dig -.-&gt; cpu
+  ram[&quot;8 KB battery RAM&quot;]:::dig -.-&gt; cpu
+  cpu -.-&gt; lcd[&quot;16 x 2 LCD&quot;]:::dig
+  cpu -.-&gt; opz[&quot;YM2414 (OPZ), 8 voices&quot;]:::dig
+  opz --&gt; dac[&quot;YM3012 DAC, 2 ch&quot;]:::conv --&gt; amp[&quot;filters, output amps&quot;]:::ana
+  amp --&gt; out([OUTPUT I, II, PHONES]):::ext
+  cpu -.-&gt; mout([MIDI OUT, THRU]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<h3 id="logical-inside-the-ym2414-stock-firmware">Logical: inside the YM2414, stock firmware</h3>
+<pre class="mermaid">flowchart LR
+  subgraph OPZ[&quot;YM2414 (OPZ)&quot;]
+    direction LR
+    op[&quot;4 operators, 8 waveforms each&quot;]:::dig --&gt; alg[&quot;8 algorithms, feedback&quot;]:::dig
+    eg[&quot;envelopes, EG shift&quot;]:::dig -.-&gt; op
+    lfo[&quot;two LFOs: pitch, amplitude&quot;]:::dig -.-&gt; op
+  end
+  fw[&quot;CPU program: voices, performances, micro tuning, delay, pan, chord&quot;]:::dig -.-&gt; eg
+  fw -.-&gt; lfo
+  alg --&gt; dac[&quot;YM3012 DAC&quot;]:::conv
+  class OPZ box
+  classDef box fill:none,stroke:#6b7280,stroke-dasharray:4 3
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<h3 id="logical-modified-firmware">Logical: modified firmware</h3>
+<p>None known.</p>
+<h3 id="block-by-block">Block by block</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Block</th>
+<th>How it works</th>
+<th>Made in</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="K1" href="#K1">K1</a></td>
+<td>Oscillators</td>
+<td>four FM operators per voice, each with one of eight waveforms, fixed or ratio frequency</td>
+<td>digital, YM2414</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K2" href="#K2">K2</a></td>
+<td>Voices</td>
+<td>eight, shared among up to eight instruments in a performance</td>
+<td>digital, YM2414</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K3" href="#K3">K3</a></td>
+<td>Envelopes</td>
+<td>one per operator: attack, two decays, release, with EG shift</td>
+<td>digital, YM2414</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K4" href="#K4">K4</a></td>
+<td>LFO</td>
+<td>two in the chip, one chosen per instrument in a performance</td>
+<td>digital, YM2414</td>
+<td><span class="t t-documented">documented</span> (the choice); <span class="t t-reported">reported</span> (two in the chip: <a href="https://github.com/aaronsgiles/ymfm">ymfm</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K5" href="#K5">K5</a></td>
+<td>Effects</td>
+<td>delay, pan and chord, set in Utility; made by the program, not by a DSP</td>
+<td>digital, CPU and YM2414</td>
+<td><span class="t t-documented">documented</span> (the effects); <span class="t t-inferred">inferred</span> (how)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K6" href="#K6">K6</a></td>
+<td>Filter, drive</td>
+<td>none</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K7" href="#K7">K7</a></td>
+<td>Output</td>
+<td>one stereo DAC, then two outputs and phones</td>
+<td>converter, analogue</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="specifications">Specifications</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="P1" href="#P1">P1</a></td>
+<td>CPU</td>
+<td>Hitachi HD63B03XP (HD6303X core), 7.15909 MHz crystal</td>
+<td><span class="t t-documented">documented</span> (the part); <span class="t t-reported">reported</span> (the clock: <a href="https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymtx81z.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P2" href="#P2">P2</a></td>
+<td>Program memory</td>
+<td>one 64 KB ROM (IC15), seen through a 32 KB window in two banks</td>
+<td><span class="t t-documented">documented</span> (the part); <span class="t t-reported">reported</span> (the banks: <a href="https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymtx81z.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P3" href="#P3">P3</a></td>
+<td>RAM</td>
+<td>8 KB TC5564 (IC14), kept by a CR2032 cell; 192 bytes inside the CPU</td>
+<td><span class="t t-documented">documented</span> (the part); <span class="t t-reported">reported</span> (the cell and the CPU's RAM: <a href="https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymtx81z.cpp">MAME</a>, <a href="https://github.com/alanmarcero/OpenAM-TX81Z/blob/main/docs/ARCHITECTURE.md">OpenAM-TX81Z</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P4" href="#P4">P4</a></td>
+<td>Sound engine</td>
+<td>YM2414 (OPZ), 8 voices of 4 operators, at 3.58 MHz; YM3012 DAC</td>
+<td><span class="t t-documented">documented</span> (parts); <span class="t t-reported">reported</span> (clock: <a href="https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymtx81z.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P5" href="#P5">P5</a></td>
+<td>Memory</td>
+<td>128 preset voices (banks A–D), 32 user voices (bank I), 24 performances</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P6" href="#P6">P6</a></td>
+<td>Display</td>
+<td>16 characters × 2 lines, HD44780 controller</td>
+<td><span class="t t-documented">documented</span> (size); <span class="t t-reported">reported</span> (controller: <a href="https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymtx81z.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P7" href="#P7">P7</a></td>
+<td>MIDI port</td>
+<td>the CPU's own serial port, clocked by a separate 500 kHz crystal</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymtx81z.cpp">MAME</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="chips">Chips</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Part</th>
+<th>Role</th>
+<th>Address</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="H1" href="#H1">H1</a></td>
+<td>HD63B03XP (IC16)</td>
+<td>CPU</td>
+<td>registers <code>0x0000</code>–<code>0x001F</code></td>
+<td><span class="t t-documented">documented</span>; address <span class="t t-reported">reported</span> (<a href="https://github.com/raybellis/TX81Z">raybellis/TX81Z</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H2" href="#H2">H2</a></td>
+<td>64 KB ROM, 27512 type (IC15)</td>
+<td>program, two 32 KB banks</td>
+<td><code>0x8000</code>–<code>0xFFFF</code></td>
+<td><span class="t t-documented">documented</span>; address <span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymtx81z.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H3" href="#H3">H3</a></td>
+<td>TC5564PL (IC14)</td>
+<td>8 KB battery RAM</td>
+<td><code>0x6000</code>–<code>0x7FFF</code></td>
+<td><span class="t t-documented">documented</span>; address <span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymtx81z.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H4" href="#H4">H4</a></td>
+<td>YM2414 (IC13)</td>
+<td>FM operator chip; its IRQ goes to the CPU</td>
+<td><code>0x2000</code>–<code>0x2001</code>, mirrored to <code>0x3FFF</code></td>
+<td><span class="t t-documented">documented</span>; address <span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymtx81z.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H5" href="#H5">H5</a></td>
+<td>YM3012 (IC12)</td>
+<td>two-channel DAC fed serially by the YM2414</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H6" href="#H6">H6</a></td>
+<td>HD44780-type</td>
+<td>LCD controller</td>
+<td><code>0x4000</code> command, <code>0x4001</code> data, mirrored to <code>0x5FFF</code></td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymtx81z.cpp">MAME</a>, <a href="https://github.com/raybellis/TX81Z">raybellis/TX81Z</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H7" href="#H7">H7</a></td>
+<td>TLP552 (IC8)</td>
+<td>MIDI IN opto-coupler</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H8" href="#H8">H8</a></td>
+<td>PST518B (IC6)</td>
+<td>reset</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H9" href="#H9">H9</a></td>
+<td>SN74HC138 (IC11)</td>
+<td>address decoder</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="memory-map">Memory map</h2>
+<p>From <a href="https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymtx81z.cpp">MAME</a> and
+<a href="https://github.com/raybellis/TX81Z">raybellis/TX81Z</a>, not checked against a schematic.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Range</th>
+<th>Contents</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="A1" href="#A1">A1</a></td>
+<td><code>0x0000</code>–<code>0x001F</code></td>
+<td>HD6303X registers: ports 2, 5, 6, the timers, the serial port (MIDI)</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/raybellis/TX81Z">raybellis/TX81Z</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="A2" href="#A2">A2</a></td>
+<td><code>0x0040</code>–<code>0x00FF</code></td>
+<td>internal RAM, 192 bytes</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/raybellis/TX81Z">raybellis/TX81Z</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="A3" href="#A3">A3</a></td>
+<td><code>0x2000</code>–<code>0x3FFF</code></td>
+<td>YM2414, two registers mirrored</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymtx81z.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="A4" href="#A4">A4</a></td>
+<td><code>0x4000</code>–<code>0x5FFF</code></td>
+<td>LCD, two registers mirrored</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymtx81z.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="A5" href="#A5">A5</a></td>
+<td><code>0x6000</code>–<code>0x7FFF</code></td>
+<td>battery RAM: user voices from <code>0x6001</code>, edit buffers, performances from <code>0x6E45</code>, system, program change table, effects, micro tuning, the greeting at <code>0x7740</code></td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/raybellis/TX81Z">raybellis/TX81Z</a>, <a href="https://github.com/alanmarcero/OpenAM-TX81Z/blob/main/docs/ARCHITECTURE.md">OpenAM-TX81Z</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="A6" href="#A6">A6</a></td>
+<td><code>0x8000</code>–<code>0xFFFF</code></td>
+<td>one 32 KB half of the ROM, chosen by port 6 bit 3 (P63); both halves keep their own vectors and trampolines</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymtx81z.cpp">MAME</a>, <a href="https://github.com/raybellis/TX81Z">raybellis/TX81Z</a>); the trampolines <span class="t t-reported">reported</span> (<a href="https://github.com/alanmarcero/OpenAM-TX81Z/blob/main/docs/ARCHITECTURE.md">OpenAM-TX81Z</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="port-wiring">Port wiring</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Port bits</th>
+<th>Use</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="W1" href="#W1">W1</a></td>
+<td>P20, P21</td>
+<td>cassette out, in</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/raybellis/TX81Z">raybellis/TX81Z</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W2" href="#W2">W2</a></td>
+<td>P22, P23, P24</td>
+<td>500 kHz serial clock in, MIDI in, MIDI out</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/raybellis/TX81Z">raybellis/TX81Z</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W3" href="#W3">W3</a></td>
+<td>P25, P26, P27</td>
+<td>CURSOR, MASTER VOLUME up, down</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/raybellis/TX81Z">raybellis/TX81Z</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W4" href="#W4">W4</a></td>
+<td>P50; P51, P54–P57</td>
+<td>YM2414 interrupt; STORE, INC, DEC, PARAMETER keys</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/raybellis/TX81Z">raybellis/TX81Z</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="W5" href="#W5">W5</a></td>
+<td>P60–P62; P63; P64–P67</td>
+<td>PLAY, EDIT, UTILITY keys; ROM bank; the four LEDs</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/raybellis/TX81Z">raybellis/TX81Z</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="sources">Sources</h2>
+<p>The service manual (chips, block diagram); <a href="https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymtx81z.cpp">MAME's driver</a>,
+<a href="https://github.com/raybellis/TX81Z">raybellis/TX81Z</a> and <a href="https://github.com/alanmarcero/OpenAM-TX81Z/blob/main/docs/ARCHITECTURE.md">OpenAM-TX81Z</a>
+(map, ports). Full list in <a href="/tx81z/sources/">Sources</a>.</p><div data-pagefind-ignore><h2 id="pages">TX81Z pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/tx81z/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/tx81z/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/tx81z/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/tx81z/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/tx81z/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/tx81z/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/tx81z/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/tx81z/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>28 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 28 Dec 2026 from 84a19b1 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+let shown=0,tagged=0,other=0;document.querySelectorAll('main table').forEach(tb=>{const rs=tb.querySelectorAll('tbody tr');
+if(!tb.querySelector('tbody .t')){other+=rs.length;return;}rs.forEach(r=>{const ok=!t||!!r.querySelector('.t-'+t);
+r.classList.toggle('hide',!ok);tagged++;shown+=ok;});});const n=document.getElementById('fcount');
+n.textContent=t?`showing ${shown} of ${tagged} tagged rows`+(other?` (${other} rows in tables without tags are left as they are)`:''):'';
+if(t){const first=[...document.querySelectorAll('main tbody tr')].find(r=>!r.classList.contains('hide')&&r.querySelector('.t-'+t));
+if(first)first.scrollIntoView({block:'center'});}});}
+document.querySelectorAll('main h2[id],main h3[id],main h4[id]').forEach(h=>{const a=document.createElement('a');
+a.className='hl';a.href='#'+h.id;a.textContent='¶';a.title='Copy a link to this section';h.appendChild(a);});
+document.addEventListener('click',e=>{const a=e.target.closest('a.hl,a.rid,#cite');if(!a)return;e.preventDefault();
+const txt=a.id==='cite'?a.dataset.cite:location.origin+location.pathname+a.getAttribute('href');
+if(a.id!=='cite')history.replaceState(null,'',a.getAttribute('href'));navigator.clipboard.writeText(txt).then(()=>{
+const t=document.createElement('div');t.className='copied';t.textContent=a.id==='cite'?'Citation copied':'Link copied';
+document.body.appendChild(t);setTimeout(()=>t.remove(),1500);});});
+const toc=document.getElementById('toc');if(toc&&matchMedia('(max-width:1149px)').matches)toc.open=false;
+const fl=[...document.querySelectorAll('.filters select,.filters input')];if(fl.length){const run=()=>{let n=0;
+document.querySelectorAll('#devtable tbody tr').forEach(r=>{const ok=fl.every(x=>x.type==='checkbox'?(!x.checked||(!!r.dataset.year&&+r.dataset.year<+x.value))
+:(!x.value||(' '+r.dataset[x.name]+' ').includes(' '+x.value+' ')));r.classList.toggle('hide',!ok);n+=ok;});
+document.getElementById('devcount').textContent=n;};const q=new URLSearchParams(location.search);
+fl.forEach(x=>{if(q.has(x.name)){if(x.type==='checkbox')x.checked=true;else x.value=q.get(x.name);}x.addEventListener('change',run);});
+if(fl.some(x=>q.has(x.name)))run();}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script><script type="module">import m from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";m.initialize({startOnLoad:true,securityLevel:"strict",deterministicIds:true,theme:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"default"});</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "187116da799c4072a3709d70a4f1ec6e"}'></script></body></html>

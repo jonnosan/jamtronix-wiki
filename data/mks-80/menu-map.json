@@ -1,0 +1,327 @@
+{
+ "device": "mks-80",
+ "home": [
+  "play"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "BANK 1–8, NUMBER 1–8",
+   "What it does": "choose a patch or tone 11–88; with MIDI CH held, a bank button sets the channel; with SAVE or LOAD held, banks to move",
+   "Remote": "program change (by function switch)",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C2",
+   "Control": "TONE",
+   "What it does": "enters editing and tone selection; again returns to play",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C3",
+   "Control": "PARAMETER FORWARD, BACKWARD",
+   "What it does": "next and previous parameter",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C4",
+   "Control": "VALUE UP, DOWN",
+   "What it does": "change the value",
+   "Remote": "IPR",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C5",
+   "Control": "WRITE/EXECUTE",
+   "What it does": "stores an edit; carries out SAVE and LOAD",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C6",
+   "Control": "SAVE, LOAD",
+   "What it does": "held, choose a transfer (to MIDI or the cartridge, by the S/L Mode switch)",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C7",
+   "Control": "MIDI CH",
+   "What it does": "held with a bank button: the channel; also lifts the protect switch while held",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C8",
+   "Control": "AUTO TUNE",
+   "What it does": "tunes all 16 VCOs",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C9",
+   "Control": "Switches",
+   "What it does": "Memory Area, Protect, S/L Mode, MIDI Function, Input Selector",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C10",
+   "Control": "Knobs",
+   "What it does": "Volume, Tune (±50 cents), Contrast, Dynamics Sens",
+   "Remote": "none",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "play": {
+   "ID": "S1",
+   "State": "`play`",
+   "You see": "channel, memory area, patch number, key mode, lower and upper tone numbers",
+   "Path": "(home)",
+   "Set here": "patch",
+   "Tag": "documented"
+  },
+  "version": {
+   "ID": "S2",
+   "State": "`version`",
+   "You see": "PROM A's version",
+   "Path": "power-on: AUTO TUNE+WRITE",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "edit": {
+   "ID": "S3",
+   "State": "`edit`",
+   "You see": "a tone and its parameter, by number",
+   "Path": "TONE",
+   "Set here": "tone, parameters",
+   "Tag": "documented"
+  },
+  "channel": {
+   "ID": "S4",
+   "State": "`channel`",
+   "You see": "the MIDI channel",
+   "Path": "MIDI CH",
+   "Set here": "channel, with a bank button",
+   "Tag": "documented"
+  },
+  "save": {
+   "ID": "S5",
+   "State": "`save`",
+   "You see": "SAVE and the banks chosen",
+   "Path": "SAVE",
+   "Set here": "banks",
+   "Tag": "documented"
+  },
+  "load": {
+   "ID": "S6",
+   "State": "`load`",
+   "You see": "LOAD and the banks chosen",
+   "Path": "LOAD",
+   "Set here": "banks",
+   "Tag": "documented"
+  },
+  "tune": {
+   "ID": "S7",
+   "State": "`tune`",
+   "You see": "AUTO TUNE",
+   "Path": "AUTO TUNE",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "test": {
+   "ID": "S8",
+   "State": "`test`",
+   "You see": "adjustment readings",
+   "Path": "unknown",
+   "Set here": "trims",
+   "Tag": "documented (by SW-1 on the CPU board, not a key)"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: no key",
+   "to": "tune",
+   "when": "tunes, then play",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "tune"
+   ],
+   "do": "wait",
+   "to": "play",
+   "when": "a few seconds",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: AUTO TUNE+WRITE",
+   "to": "version",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "version"
+   ],
+   "do": "wait",
+   "to": "tune",
+   "when": "then normal start",
+   "remote": "none",
+   "tag": "documented; order inferred"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "play"
+   ],
+   "do": "TONE",
+   "to": "edit",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "edit"
+   ],
+   "do": "TONE",
+   "to": "play",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "play"
+   ],
+   "do": "AUTO TUNE",
+   "to": "tune",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "play"
+   ],
+   "do": "MIDI CH",
+   "to": "channel",
+   "when": "held",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "channel"
+   ],
+   "do": "MIDI CH",
+   "to": "play",
+   "when": "released",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "play"
+   ],
+   "do": "SAVE",
+   "to": "save",
+   "when": "held",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "play"
+   ],
+   "do": "LOAD",
+   "to": "load",
+   "when": "held",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "save",
+    "load"
+   ],
+   "do": "WRITE/EXECUTE",
+   "to": "play",
+   "when": "carries out the transfer, then back",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "play"
+   ],
+   "do": "BANK, NUMBER",
+   "to": "same",
+   "when": "another patch",
+   "remote": "program change, function III",
+   "tag": "documented"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "edit"
+   ],
+   "do": "PARAMETER FORWARD",
+   "to": "same",
+   "when": "next parameter",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "edit"
+   ],
+   "do": "VALUE UP",
+   "to": "same",
+   "when": "",
+   "remote": "IPR",
+   "tag": "documented; IPR reported ([MidiKraft-roland-mks80](https://github.com/christofmuc/MidiKraft-roland-mks80))"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "K1",
+   "Where": "`load`",
+   "What happens": "replaces the chosen banks of memory",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K2",
+   "Where": "`test`",
+   "What happens": "trims meant for a technician with a meter",
+   "Tag": "documented"
+  }
+ ],
+ "traps": []
+}

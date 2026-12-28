@@ -1,0 +1,412 @@
+{
+ "device": "mks-70",
+ "home": [
+  "play"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "PATCH, TONE, MIDI (edit buttons)",
+   "What it does": "enter that edit mode; the same button again returns to play",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C2",
+   "Control": "PARAM, VALUE",
+   "What it does": "in edit, the alpha dial chooses the parameter or changes its value; in play, PARAM steps the display (channels, tone names, key mode)",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C3",
+   "Control": "Alpha dial",
+   "What it does": "values",
+   "Remote": "IPR",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C4",
+   "Control": "Patch memory/number buttons A–H, 1–8 (also 0–9)",
+   "What it does": "patches A1–H8; parameter numbers in edit; tone numbers with SHIFT",
+   "Remote": "program change",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C5",
+   "Control": "<, > (Back, Forward)",
+   "What it does": "choose tone A or B",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C6",
+   "Control": "SHIFT",
+   "What it does": "patch buttons A–F choose the key mode, or 0–9 a tone number",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C7",
+   "Control": "CHASE",
+   "What it does": "chase play on or off",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C8",
+   "Control": "TUNE (M. Tune)",
+   "What it does": "master tune, A = 437–446 Hz",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C9",
+   "Control": "WRITE, ENTER",
+   "What it does": "write prompts; ENTER confirms",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C10",
+   "Control": "Cartridge button",
+   "What it does": "internal or cartridge",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C11",
+   "Control": "Protect switch",
+   "What it does": "memory protect",
+   "Remote": "none",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "play": {
+   "ID": "S1",
+   "State": "`play`",
+   "You see": "memory area, patch number and name, tone A and B numbers",
+   "Path": "(home)",
+   "Set here": "patch",
+   "Tag": "documented"
+  },
+  "keymode": {
+   "ID": "S2",
+   "State": "`keymode`",
+   "You see": "the SHIFT light; then the key mode chosen",
+   "Path": "SHIFT",
+   "Set here": "key mode, a tone number",
+   "Tag": "documented"
+  },
+  "tune": {
+   "ID": "S3",
+   "State": "`tune`",
+   "You see": "MASTER TUNE and the pitch",
+   "Path": "TUNE",
+   "Set here": "master tune",
+   "Tag": "documented"
+  },
+  "edit.patch": {
+   "ID": "S4",
+   "State": "`edit.patch`",
+   "You see": "a patch factor's number, name and value",
+   "Path": "PATCH",
+   "Set here": "factors 1–54",
+   "Tag": "documented"
+  },
+  "edit.tone": {
+   "ID": "S5",
+   "State": "`edit.tone`",
+   "You see": "a tone parameter's number, name and value",
+   "Path": "TONE",
+   "Set here": "tone parameters",
+   "Tag": "documented"
+  },
+  "edit.midi": {
+   "ID": "S6",
+   "State": "`edit.midi`",
+   "You see": "a MIDI function's number, name and value",
+   "Path": "MIDI",
+   "Set here": "MIDI functions",
+   "Tag": "documented"
+  },
+  "write.patch": {
+   "ID": "S7",
+   "State": "`write.patch`",
+   "You see": "WRITE PATCH TO … OK?",
+   "Path": "PATCH, WRITE",
+   "Set here": "destination",
+   "Tag": "documented"
+  },
+  "write.tone": {
+   "ID": "S8",
+   "State": "`write.tone`",
+   "You see": "WRITE TONE …",
+   "Path": "TONE, WRITE",
+   "Set here": "tone number 1–50",
+   "Tag": "documented"
+  },
+  "write.midi": {
+   "ID": "S9",
+   "State": "`write.midi`",
+   "You see": "WRITE MIDI; the dial reaches MIDI BULK DUMP",
+   "Path": "MIDI, WRITE",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "write.tune": {
+   "ID": "S10",
+   "State": "`write.tune`",
+   "You see": "WRITE TUNE",
+   "Path": "TUNE, WRITE",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "bootloader": {
+   "ID": "S11",
+   "State": "`bootloader`",
+   "You see": "BOOTLOADER READY (Vecoven flash module only)",
+   "Path": "power-on: B",
+   "Set here": "",
+   "Tag": "reported ([flash manual](https://www.vecoven.com/superjx/downloads/files/SuperJX-flash.pdf))"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: no key",
+   "to": "play",
+   "when": "after a muted start message",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: B",
+   "to": "bootloader",
+   "when": "Vecoven flash module",
+   "remote": "none",
+   "tag": "reported ([flash manual](https://www.vecoven.com/superjx/downloads/files/SuperJX-flash.pdf))"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "bootloader"
+   ],
+   "do": "A",
+   "to": "play",
+   "when": "if the application is valid",
+   "remote": "none",
+   "tag": "reported ([flash manual](https://www.vecoven.com/superjx/downloads/files/SuperJX-flash.pdf))"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "play"
+   ],
+   "do": "SHIFT",
+   "to": "keymode",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "keymode"
+   ],
+   "do": "SHIFT",
+   "to": "play",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "play"
+   ],
+   "do": "TUNE",
+   "to": "tune",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "tune"
+   ],
+   "do": "WRITE",
+   "to": "write.tune",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "play"
+   ],
+   "do": "PATCH",
+   "to": "edit.patch",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "play"
+   ],
+   "do": "TONE",
+   "to": "edit.tone",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "play"
+   ],
+   "do": "MIDI",
+   "to": "edit.midi",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "edit.patch"
+   ],
+   "do": "PATCH",
+   "to": "play",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "edit.tone"
+   ],
+   "do": "TONE",
+   "to": "play",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "edit.midi"
+   ],
+   "do": "MIDI",
+   "to": "play",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "edit.patch"
+   ],
+   "do": "WRITE",
+   "to": "write.patch",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "edit.tone"
+   ],
+   "do": "WRITE",
+   "to": "write.tone",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M16",
+   "from": [
+    "edit.midi"
+   ],
+   "do": "WRITE",
+   "to": "write.midi",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M17",
+   "from": [
+    "write.*"
+   ],
+   "do": "ENTER",
+   "to": "play",
+   "when": "writes, shows WRITTEN, returns",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M18",
+   "from": [
+    "tune"
+   ],
+   "do": "TUNE",
+   "to": "play",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M19",
+   "from": [
+    "play"
+   ],
+   "do": "CHASE",
+   "to": "same",
+   "when": "chase play on or off",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M20",
+   "from": [
+    "play"
+   ],
+   "do": "A–H, 1–8",
+   "to": "same",
+   "when": "another patch",
+   "remote": "program change",
+   "tag": "documented"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "K1",
+   "Where": "M17",
+   "What happens": "overwrites the patch, tone or settings at the destination",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K2",
+   "Where": "`bootloader`",
+   "What happens": "a sent file replaces the application",
+   "Tag": "reported ([flash manual](https://www.vecoven.com/superjx/downloads/files/SuperJX-flash.pdf))"
+  }
+ ],
+ "traps": []
+}

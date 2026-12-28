@@ -1,0 +1,408 @@
+{
+ "device": "jp-8080",
+ "home": [
+  "perform"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "PERFORM/PATCH SELECT",
+   "What it does": "switches between the performance and patch select screens",
+   "Remote": "program change",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C2",
+   "Control": "GROUP DOWN/UP, BANK 1–8, NUMBER 1–8",
+   "What it does": "choose group, bank and number; with EDIT lit, BANK 1–8 open the edit groups",
+   "Remote": "program change, bank select",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C3",
+   "Control": "EDIT",
+   "What it does": "lights, and the BANK buttons blink: they now pick an edit group",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C4",
+   "Control": "DEC, INC",
+   "What it does": "change the value; one held and the other pressed for fast steps",
+   "Remote": "DT1 to the parameter",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C5",
+   "Control": "WRITE, EXIT, SHIFT",
+   "What it does": "store or execute; cancel; second functions (SHIFT + EXIT plays the demos)",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C6",
+   "Control": "PANEL SELECT (UPPER, LOWER), KEY MODE",
+   "What it does": "which part the panel edits; single, dual, split",
+   "Remote": "DT1",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C7",
+   "Control": "Sliders and knobs",
+   "What it does": "sound parameters",
+   "Remote": "CC or DT1 per Tx/Rx Edit mode",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C8",
+   "Control": "PREVIEW, MOTION CONTROL 1/2, ARPEGGIATOR/RPS",
+   "What it does": "play from the panel; motion playback and recording; arpeggio and patterns",
+   "Remote": "REMOTE KBD IN notes for arpeggio and RPS",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C9",
+   "Control": "Power switch",
+   "What it does": "on and off",
+   "Remote": "none",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "perform": {
+   "ID": "S1",
+   "State": "`perform`",
+   "You see": "the performance select screen",
+   "Path": "(home)",
+   "Set here": "group, bank, number",
+   "Tag": "documented"
+  },
+  "patch": {
+   "ID": "S2",
+   "State": "`patch`",
+   "You see": "the patch select screen for the part PANEL SELECT picks",
+   "Path": "PERFORM/PATCH SELECT",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "edit.pfm-common": {
+   "ID": "S3",
+   "State": "`edit.pfm-common`",
+   "You see": "[PFM COMMON]: performance name, key mode, arpeggio and other common settings",
+   "Path": "EDIT, BANK 1",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "edit.voice-mod": {
+   "ID": "S4",
+   "State": "`edit.voice-mod`",
+   "You see": "[VOICE MOD]: the voice modulator",
+   "Path": "EDIT, BANK 2",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "edit.part": {
+   "ID": "S5",
+   "State": "`edit.part`",
+   "You see": "[PART]: per-part settings such as part MIDI channel and detune",
+   "Path": "EDIT, BANK 3",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "edit.patch": {
+   "ID": "S6",
+   "State": "`edit.patch`",
+   "You see": "[PATCH]: patch name, multi-effects type and the rest of the patch",
+   "Path": "EDIT, BANK 4",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "edit.midi": {
+   "ID": "S7",
+   "State": "`edit.midi`",
+   "You see": "[MIDI]: MIDI sync, Rx exclusive, Tx/Rx edit, program change, remote keyboard channel, device ID",
+   "Path": "EDIT, BANK 5",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "edit.setup": {
+   "ID": "S8",
+   "State": "`edit.setup`",
+   "You see": "[SETUP]: power-up mode, master tune, metronomes and other system settings",
+   "Path": "EDIT, BANK 6",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "edit.init-util": {
+   "ID": "S9",
+   "State": "`edit.init-util`",
+   "You see": "[INIT/UTIL]: initialise, factory reset, bulk dump, card functions",
+   "Path": "EDIT, BANK 7",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "edit.scope": {
+   "ID": "S10",
+   "State": "`edit.scope`",
+   "You see": "[SCOPE]: which data an edit or operation applies to",
+   "Path": "EDIT, BANK 8",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "write": {
+   "ID": "S11",
+   "State": "`write`",
+   "You see": "the confirmation of a store or an operation",
+   "Path": "unknown",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "demo": {
+   "ID": "S12",
+   "State": "`demo`",
+   "You see": "DEMO, the demo songs playing in turn",
+   "Path": "SHIFT+EXIT",
+   "Set here": "",
+   "Tag": "documented"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: no key",
+   "to": "perform",
+   "when": "Power Up Mode: performance U-11 or the last used",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "perform"
+   ],
+   "do": "PERFORM/PATCH SELECT",
+   "to": "patch",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "patch"
+   ],
+   "do": "PERFORM/PATCH SELECT",
+   "to": "perform",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "perform",
+    "patch"
+   ],
+   "do": "EDIT",
+   "to": "same",
+   "when": "EDIT lights; BANK buttons blink",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "perform",
+    "patch",
+    "edit.*"
+   ],
+   "do": "BANK 1",
+   "to": "edit.pfm-common",
+   "when": "with EDIT lit",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "perform",
+    "patch",
+    "edit.*"
+   ],
+   "do": "BANK 2",
+   "to": "edit.voice-mod",
+   "when": "with EDIT lit",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "perform",
+    "patch",
+    "edit.*"
+   ],
+   "do": "BANK 3",
+   "to": "edit.part",
+   "when": "with EDIT lit",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "perform",
+    "patch",
+    "edit.*"
+   ],
+   "do": "BANK 4",
+   "to": "edit.patch",
+   "when": "with EDIT lit",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "perform",
+    "patch",
+    "edit.*"
+   ],
+   "do": "BANK 5",
+   "to": "edit.midi",
+   "when": "with EDIT lit",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "perform",
+    "patch",
+    "edit.*"
+   ],
+   "do": "BANK 6",
+   "to": "edit.setup",
+   "when": "with EDIT lit",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "perform",
+    "patch",
+    "edit.*"
+   ],
+   "do": "BANK 7",
+   "to": "edit.init-util",
+   "when": "with EDIT lit; again for the next page",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "perform",
+    "patch",
+    "edit.*"
+   ],
+   "do": "BANK 8",
+   "to": "edit.scope",
+   "when": "with EDIT lit",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "edit.*"
+   ],
+   "do": "EXIT",
+   "to": "back",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "edit.init-util"
+   ],
+   "do": "REC",
+   "to": "write",
+   "when": "on the Factory Reset page: asks to confirm",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "write"
+   ],
+   "do": "WRITE",
+   "to": "perform",
+   "when": "runs it; Completed, then the previous screen",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M16",
+   "from": [
+    "write"
+   ],
+   "do": "EXIT",
+   "to": "back",
+   "when": "cancels",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M17",
+   "from": [
+    "perform",
+    "patch"
+   ],
+   "do": "SHIFT+EXIT",
+   "to": "demo",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M18",
+   "from": [
+    "demo"
+   ],
+   "do": "EXIT",
+   "to": "perform",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "K1",
+   "Where": "M15 after M14",
+   "What happens": "a factory reset returns the user area (or the chosen data type) to factory settings",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K2",
+   "Where": "`edit.init-util`",
+   "What happens": "card formatting erases the card",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K3",
+   "Where": "any received bulk dump",
+   "What happens": "replaces what it addresses, with Rx Exclusive on",
+   "Tag": "documented"
+  }
+ ],
+ "traps": []
+}

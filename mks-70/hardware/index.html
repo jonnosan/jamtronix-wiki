@@ -1,0 +1,487 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roland MKS-70: Hardware · jamtronix wiki</title><meta name="description" content="Roland MKS-70: specifications, chips, memory map">
+<link rel="canonical" href="https://wiki.jamtronix.com/mks-70/hardware/"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2215%22%20fill%3D%22%23222%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2212%22%20fill%3D%22none%22%20stroke%3D%22%23ddd%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2223.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2220.9%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2216.0%22%20cy%3D%229.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2211.1%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%229.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3C/svg%3E"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+footer{overflow-wrap:anywhere}header b a{text-decoration:none}nav a{margin-right:.8em;display:inline-block}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:has(:target){background:#ff03}[id]{scroll-margin-top:4.5rem}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{white-space:nowrap;text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em;padding:.1rem .4rem;border:1px solid var(--line);border-radius:.3rem;background:var(--bg);color:var(--fg);cursor:pointer}#filter button.on{outline:2px solid var(--fg)}#filter{position:sticky;top:0;background:var(--bg);padding:.3rem 0;z-index:1}
+.hide{display:none}.tw{overflow-x:auto}
+.tabs{display:flex;flex-wrap:wrap;gap:.2rem;margin:.5rem 0;border-bottom:1px solid var(--line)}
+.tabs a{padding:.2rem .55rem;text-decoration:none;border:1px solid transparent;border-bottom:none;border-radius:.3rem .3rem 0 0}
+.tabs a.on{border-color:var(--line);background:var(--hi);font-weight:600}.tabs a:hover{background:var(--hi)}
+.box{border:1px solid var(--line);border-radius:.4rem;padding:.4rem .8rem;margin:.6rem 0;background:var(--hi)}
+.fs{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.1rem .9rem;margin:.3rem 0}.fs dt{color:var(--mut)}.fs dd{margin:0}
+.hl{opacity:0;text-decoration:none;margin-left:.3em;font-weight:normal}h2:hover .hl,h3:hover .hl,h4:hover .hl{opacity:.6}
+.grid{display:block}@media(min-width:1150px){body.wide{max-width:90rem}.grid{display:grid;grid-template-columns:minmax(0,1fr) 15rem;gap:2rem}
+#toc{position:sticky;top:.5rem;max-height:96vh;overflow:auto;order:2}}#toc{font-size:.88em}#toc ul{padding-left:1em;margin:.2rem 0}
+#toc summary{cursor:pointer;color:var(--mut)}select{font:inherit;max-width:13em}.filters{margin:.4rem 0}.filters label{margin-right:.8em;display:inline-block}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:block;border:1px solid var(--line);margin:.4rem 0;padding:.2rem .4rem}.stack td{display:block;border:0;padding:.05rem 0}.stack td[data-h]:before{content:attr(data-h) ": ";color:var(--mut)}.stack td:empty{display:none}}
+th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}th[aria-sort=ascending] button:after{content:" ▲"}th[aria-sort=descending] button:after{content:" ▼"}
+.grid>main:only-child{grid-column:1/-1}
+.copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Roland MKS-70: Hardware", "url": "https://wiki.jamtronix.com/mks-70/hardware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-28", "description": "Roland MKS-70: specifications, chips, memory map"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Roland MKS-70: Hardware"><meta property="og:url" content="https://wiki.jamtronix.com/mks-70/hardware/"><meta property="og:description" content="Roland MKS-70: specifications, chips, memory map"><meta property="og:image" content="https://wiki.jamtronix.com/og/mks-70.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#io">I/O</a></li><li><a href="#block-diagrams">Block diagrams</a></li><ul><li><a href="#physical-chips-and-sockets">Physical: chips and sockets</a></li><li><a href="#logical-inside-the-sound-board-8031-stock-firmware">Logical: inside the sound board 8031, stock firmware</a></li><li><a href="#logical-modified-firmware">Logical: modified firmware</a></li><li><a href="#block-by-block">Block by block</a></li></ul><li><a href="#specifications">Specifications</a></li><li><a href="#chips">Chips</a></li><li><a href="#memory-map">Memory map</a></li><li><a href="#sources">Sources</a></li><li><a href="#pages">MKS-70 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/roland/">Roland</a> › <a href="/mks-70/">MKS-70</a> › Hardware · last changed 28 Dec 2026 (84a19b1) · <a id="report" data-title="MKS-70 Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/mks-70/hardware.md">GitHub</a> · <a href="/mks-70/hardware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Roland MKS-70: Hardware. jamtronix wiki, https://wiki.jamtronix.com/mks-70/hardware/ (last changed 28 Dec 2026, 84a19b1). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/mks-70/" >Overview</a><a href="/mks-70/midi-documented/" >Documented MIDI</a><a href="/mks-70/midi-undocumented/" >Undocumented MIDI</a><a href="/mks-70/hardware/" class="on">Hardware</a><a href="/mks-70/boot-and-firmware/" >Boot and firmware</a><a href="/mks-70/file-formats/" >File formats</a><a href="/mks-70/menu-map/" >Menu map</a><a href="/mks-70/sources/" >Sources</a><a href="/mks-70/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="roland-mks-70-hardware">Roland MKS-70: hardware</h1>
+<p>No service notes were read. Chips and addresses are from <a href="https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_jx8p.cpp">MAME's JX-8P family driver</a>
+and its <a href="https://github.com/mamedev/mame/blob/master/src/mame/roland/jx8p_synth.cpp">sound board device</a>, a skeleton
+by AJR that boots no sound (<span class="t t-reported">reported</span>); connectors from the <a href="https://cdn.roland.com/assets/media/pdf/MKS-70_OM.pdf">owner's manual</a>
+(<span class="t t-documented">documented</span>).</p>
+<h2 id="io">I/O</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Port</th>
+<th>Dir</th>
+<th>Connector</th>
+<th>Signal</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="IO1" href="#IO1">IO1</a></td>
+<td>Mix output</td>
+<td>out</td>
+<td>1/4" jack</td>
+<td>mono unbalanced, presumably; the manual names a mix output and a level switch</td>
+<td>documented; the signal inferred</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO2" href="#IO2">IO2</a></td>
+<td>Parallel outputs</td>
+<td>out</td>
+<td>1/4" jacks</td>
+<td>the two sound boards separately; the manual counts five output jacks in all</td>
+<td>documented</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO3" href="#IO3">IO3</a></td>
+<td>Output level switch</td>
+<td>—</td>
+<td>switch</td>
+<td>matches the amplifier type</td>
+<td>documented</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO4" href="#IO4">IO4</a></td>
+<td>Headphones</td>
+<td>out</td>
+<td>jack, front</td>
+<td>stereo</td>
+<td>documented; stereo inferred</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO5" href="#IO5">IO5</a></td>
+<td>MIDI In, Out, Thru</td>
+<td>in; out</td>
+<td>5-pin DIN</td>
+<td>MIDI</td>
+<td>documented</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO6" href="#IO6">IO6</a></td>
+<td>Programmer connector</td>
+<td>in, out</td>
+<td>DIN</td>
+<td>PG-800 programmer</td>
+<td>documented</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO7" href="#IO7">IO7</a></td>
+<td>Cartridge</td>
+<td>—</td>
+<td>slot</td>
+<td>M-64C</td>
+<td>documented</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO8" href="#IO8">IO8</a></td>
+<td>Protect switch</td>
+<td>—</td>
+<td>rear switch</td>
+<td>memory protect</td>
+<td>documented</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO9" href="#IO9">IO9</a></td>
+<td>Mains</td>
+<td>in</td>
+<td>cable</td>
+<td>AC, 32 W</td>
+<td>documented</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="block-diagrams">Block diagrams</h2>
+<pre class="mermaid">flowchart TB
+  k1[&quot;digital&quot;]:::dig
+  k2[&quot;analogue&quot;]:::ana
+  k3[&quot;converter&quot;]:::conv
+  k4([socket or control]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<p>Solid arrows carry sound, dotted arrows control.</p>
+<h3 id="physical-chips-and-sockets">Physical: chips and sockets</h3>
+<p>Digital control on three CPUs, analogue voices with DCOs (<span class="t t-reported">reported</span>: <a href="https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_jx8p.cpp">MAME</a>).</p>
+<pre class="mermaid">flowchart LR
+  midi([MIDI, PG-800]):::ext -.-&gt; a[&quot;assigner: HD63B03RP, ROM A 32 KB, 8 KB RAM&quot;]:::dig
+  panel([panel, cartridge]):::ext -.-&gt; a
+  a -.-&gt; d[&quot;µPD7538A, display&quot;]:::dig
+  a -.-&gt; sa[&quot;sound board A: 8031, ROM, 8155, 4 x 8254&quot;]:::dig
+  a -.-&gt; sb[&quot;sound board B: 8031, ROM, 8155, 4 x 8254&quot;]:::dig
+  sa -.-&gt; va[&quot;6 voices: DCOs, VCF, VCA&quot;]:::ana
+  sb -.-&gt; vb[&quot;6 voices: DCOs, VCF, VCA&quot;]:::ana
+  va --&gt; o([Mix, parallel outputs]):::ext
+  vb --&gt; o
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<h3 id="logical-inside-the-sound-board-8031-stock-firmware">Logical: inside the sound board 8031, stock firmware</h3>
+<p>From Vecoven's account: a loop of about 10 ms, no interrupts but the serial port (<span class="t t-reported">reported</span>:
+<a href="https://www.vecoven.com/superjx/superjx/history.html">Vecoven, history</a>).</p>
+<pre class="mermaid">flowchart LR
+  rx[&quot;serial from the assigner&quot;]:::dig -.-&gt; loop[&quot;10 ms loop: envelopes, LFO, key follow&quot;]:::dig
+  loop -.-&gt; pit[&quot;8254 counts: DCO pitch&quot;]:::dig
+  loop -.-&gt; dac[&quot;DAC, CVs&quot;]:::conv
+  pit -.-&gt; dco[&quot;DCOs&quot;]:::ana
+  dac -.-&gt; vcf[&quot;VCF, VCA&quot;]:::ana
+  dco --&gt; vcf
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<h3 id="logical-modified-firmware">Logical: modified firmware</h3>
+<p><a href="https://www.vecoven.com/superjx/superjx.html">Vecoven's 4.x</a> replaces each 8031 with a DS80C320, which runs the same
+timing on timer 2 and idles half the time, and drives a PWM board (an FPGA in the newer kit) for real pulse-width
+modulation (<span class="t t-reported">reported</span>).</p>
+<pre class="mermaid">flowchart LR
+  a[&quot;Vecoven assigner&quot;]:::dig -.-&gt; c[&quot;DS80C320: new envelopes, LFOs&quot;]:::dig
+  c -.-&gt; pit[&quot;8254 counts&quot;]:::dig
+  c -.-&gt; pwm[&quot;PWM board&quot;]:::dig
+  c -.-&gt; dac[&quot;DAC, CVs&quot;]:::conv
+  pit -.-&gt; dco[&quot;DCOs&quot;]:::ana
+  pwm -.-&gt; dco
+  dac -.-&gt; vcf[&quot;VCF, VCA&quot;]:::ana
+  dco --&gt; vcf
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<h3 id="block-by-block">Block by block</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Block</th>
+<th>How it works</th>
+<th>Made in</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="K1" href="#K1">K1</a></td>
+<td>DCOs</td>
+<td>two a voice, 24 in all; pitch from 8254 counters, prescaled by the 8155's port A</td>
+<td>analogue, digital timers</td>
+<td><span class="t t-documented">documented</span> (24 DCOs); <span class="t t-reported">reported</span> (counters: <a href="https://github.com/mamedev/mame/blob/master/src/mame/roland/jx8p_synth.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K2" href="#K2">K2</a></td>
+<td>VCF, VCA</td>
+<td>one each a voice; the filter the same generation as the MKS-80 Rev 5</td>
+<td>analogue</td>
+<td><span class="t t-documented">documented</span> (per voice); <span class="t t-reported">reported</span> (<a href="https://en.wikipedia.org/wiki/Roland_MKS-80">Wikipedia: MKS-80</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K3" href="#K3">K3</a></td>
+<td>Envelopes, LFO</td>
+<td>two envelopes and one LFO a tone, made by the 8031</td>
+<td>digital (8031)</td>
+<td><span class="t t-documented">documented</span> (parameters); <span class="t t-reported">reported</span> (where: <a href="https://www.vecoven.com/superjx/superjx/history.html">Vecoven</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K4" href="#K4">K4</a></td>
+<td>Chorus</td>
+<td>a tone parameter</td>
+<td>analogue</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K5" href="#K5">K5</a></td>
+<td>Pulse wave</td>
+<td>made by overdriving the ramp in Roland's design; true PWM only with Vecoven's kit</td>
+<td>analogue</td>
+<td><span class="t t-reported">reported</span> (<a href="https://www.vecoven.com/superjx/superjx/release.html">Vecoven release notes</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="specifications">Specifications</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="P1" href="#P1">P1</a></td>
+<td>CPU</td>
+<td>assigner HD63B03RP (HD6303R family), 8 MHz clock input; two MBL8031AH at 12 MHz on the sound boards</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_jx8p.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P2" href="#P2">P2</a></td>
+<td>Program memory</td>
+<td>ROM A 32 KB (assigner); 16 KB on each sound board</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_jx8p.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P3" href="#P3">P3</a></td>
+<td>RAM</td>
+<td>8 KB battery RAM (assigner); 256 bytes in each 8155</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/roland/jx8p_synth.cpp">MAME</a>, <a href="https://www.vecoven.com/superjx/superjx/history.html">Vecoven</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P4" href="#P4">P4</a></td>
+<td>Sound engine</td>
+<td>twelve voices, two DCOs each, in two blocks of six (tone A and tone B)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P5" href="#P5">P5</a></td>
+<td>Display</td>
+<td>32-character fluorescent display</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P6" href="#P6">P6</a></td>
+<td>Weight</td>
+<td>7.6 kg</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="chips">Chips</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Part</th>
+<th>Role</th>
+<th>Address</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="H1" href="#H1">H1</a></td>
+<td>HD63B03RP</td>
+<td>assigner CPU</td>
+<td>—</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_jx8p.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H2" href="#H2">H2</a></td>
+<td>ROM A (IC6), 32 KB</td>
+<td>assigner program</td>
+<td>8000–FFFF</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H3" href="#H3">H3</a></td>
+<td>8 KB SRAM</td>
+<td>battery RAM</td>
+<td>6000–7FFF</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H4" href="#H4">H4</a></td>
+<td>MB63H149</td>
+<td>key and switch scanner (on the MKS-70 for panel switches)</td>
+<td>1000–17FF</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H5" href="#H5">H5</a></td>
+<td>switch inputs</td>
+<td>panel</td>
+<td>4000–4007</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H6" href="#H6">H6</a></td>
+<td>LED latch</td>
+<td>panel LEDs</td>
+<td>5000</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H7" href="#H7">H7</a></td>
+<td>cartridge</td>
+<td>M-64C</td>
+<td>2000–3FFF</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H8" href="#H8">H8</a></td>
+<td>µPD7538A</td>
+<td>display controller, its own mask ROM</td>
+<td>—</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H9" href="#H9">H9</a></td>
+<td>MBL8031AH, each sound board</td>
+<td>voice CPU, EA tied low</td>
+<td>—</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/roland/jx8p_synth.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H10" href="#H10">H10</a></td>
+<td>EPROM (IC1), 16 KB of data; an M5L27128 on the JX-10</td>
+<td>sound board program</td>
+<td>program 0000–3FFF</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H11" href="#H11">H11</a></td>
+<td>µPD8155HC-2</td>
+<td>256 bytes RAM, ports; port A prescales the timers</td>
+<td>data 0000–00FF, ports 0100</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H12" href="#H12">H12</a></td>
+<td>4 × M5M82C54</td>
+<td>DCO timers</td>
+<td>data 0200, 0300, 0400, 0500</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H13" href="#H13">H13</a></td>
+<td>converter</td>
+<td>CV writes</td>
+<td>data 0600</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="memory-map">Memory map</h2>
+<p>Assigner, from <a href="https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_jx8p.cpp">MAME</a> (<span class="t t-reported">reported</span>); the
+HD6303R's own registers and RAM sit at the bottom of its space.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Address range</th>
+<th>Contents</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="A1" href="#A1">A1</a></td>
+<td>0000–00FF</td>
+<td>HD6303R internal registers and RAM</td>
+<td><span class="t t-inferred">inferred</span> (the part)</td>
+</tr>
+<tr>
+<td><a class="rid" id="A2" href="#A2">A2</a></td>
+<td>1000–17FF</td>
+<td>MB63H149 scanner</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A3" href="#A3">A3</a></td>
+<td>2000–3FFF</td>
+<td>cartridge</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A4" href="#A4">A4</a></td>
+<td>4000–4007</td>
+<td>switches</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A5" href="#A5">A5</a></td>
+<td>5000</td>
+<td>LEDs</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A6" href="#A6">A6</a></td>
+<td>6000–7FFF</td>
+<td>battery RAM</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A7" href="#A7">A7</a></td>
+<td>8000–FFFF</td>
+<td>ROM A</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A8" href="#A8">A8</a></td>
+<td>1200–127F (Vecoven 3.24)</td>
+<td>display buffers and comparison copies</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/houtson/mks-70_control">houtson/mks-70_control</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Sound board 8031: program 0000–3FFF the ROM; external data 0000–00FF 8155 RAM, 0100 8155 ports, 0200–0500 the four
+timers, 0600 the converter, each mirrored (<span class="t t-reported">reported</span>: <a href="https://github.com/mamedev/mame/blob/master/src/mame/roland/jx8p_synth.cpp">MAME</a>).</p>
+<h2 id="sources">Sources</h2>
+<p><a href="https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_jx8p.cpp">MAME</a> for chips and addresses; the owner's
+manual for connectors. Full list in <a href="/mks-70/sources/">Sources</a>.</p><div data-pagefind-ignore><h2 id="pages">MKS-70 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/mks-70/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/mks-70/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/mks-70/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/mks-70/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/mks-70/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/mks-70/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/mks-70/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/mks-70/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>28 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 28 Dec 2026 from 84a19b1 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+let shown=0,tagged=0,other=0;document.querySelectorAll('main table').forEach(tb=>{const rs=tb.querySelectorAll('tbody tr');
+if(!tb.querySelector('tbody .t')){other+=rs.length;return;}rs.forEach(r=>{const ok=!t||!!r.querySelector('.t-'+t);
+r.classList.toggle('hide',!ok);tagged++;shown+=ok;});});const n=document.getElementById('fcount');
+n.textContent=t?`showing ${shown} of ${tagged} tagged rows`+(other?` (${other} rows in tables without tags are left as they are)`:''):'';
+if(t){const first=[...document.querySelectorAll('main tbody tr')].find(r=>!r.classList.contains('hide')&&r.querySelector('.t-'+t));
+if(first)first.scrollIntoView({block:'center'});}});}
+document.querySelectorAll('main h2[id],main h3[id],main h4[id]').forEach(h=>{const a=document.createElement('a');
+a.className='hl';a.href='#'+h.id;a.textContent='¶';a.title='Copy a link to this section';h.appendChild(a);});
+document.addEventListener('click',e=>{const a=e.target.closest('a.hl,a.rid,#cite');if(!a)return;e.preventDefault();
+const txt=a.id==='cite'?a.dataset.cite:location.origin+location.pathname+a.getAttribute('href');
+if(a.id!=='cite')history.replaceState(null,'',a.getAttribute('href'));navigator.clipboard.writeText(txt).then(()=>{
+const t=document.createElement('div');t.className='copied';t.textContent=a.id==='cite'?'Citation copied':'Link copied';
+document.body.appendChild(t);setTimeout(()=>t.remove(),1500);});});
+const toc=document.getElementById('toc');if(toc&&matchMedia('(max-width:1149px)').matches)toc.open=false;
+const fl=[...document.querySelectorAll('.filters select,.filters input')];if(fl.length){const run=()=>{let n=0;
+document.querySelectorAll('#devtable tbody tr').forEach(r=>{const ok=fl.every(x=>x.type==='checkbox'?(!x.checked||(!!r.dataset.year&&+r.dataset.year<+x.value))
+:(!x.value||(' '+r.dataset[x.name]+' ').includes(' '+x.value+' ')));r.classList.toggle('hide',!ok);n+=ok;});
+document.getElementById('devcount').textContent=n;};const q=new URLSearchParams(location.search);
+fl.forEach(x=>{if(q.has(x.name)){if(x.type==='checkbox')x.checked=true;else x.value=q.get(x.name);}x.addEventListener('change',run);});
+if(fl.some(x=>q.has(x.name)))run();}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script><script type="module">import m from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";m.initialize({startOnLoad:true,securityLevel:"strict",deterministicIds:true,theme:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"default"});</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "187116da799c4072a3709d70a4f1ec6e"}'></script></body></html>

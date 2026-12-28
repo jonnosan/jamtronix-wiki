@@ -1,0 +1,425 @@
+{
+ "device": "nord-rack-2",
+ "home": [
+  "program"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "Slot A, B, C, D",
+   "What it does": "select the program slot to play and edit",
+   "Remote": "each slot has its MIDI channel",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C2",
+   "Control": "Program Up/Down",
+   "What it does": "select programs; on Shift pages, set the value",
+   "Remote": "program change",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C3",
+   "Control": "Shift",
+   "What it does": "held, the second labels; pressed again, back to normal",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C4",
+   "Control": "Store",
+   "What it does": "store; pressed twice in Manual mode, keeps its settings as the default",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C5",
+   "Control": "Performance (Shift: Manual)",
+   "What it does": "performance mode; with Shift, Manual mode (the panel as it is)",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C6",
+   "Control": "Oct Shift + / − (Shift: Dump One, Dump All)",
+   "What it does": "octave; with Shift, send SysEx",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C7",
+   "Control": "Tune, Out Mode, Local, Prog. Ctrl, MIDI Ch, Special, System (with Shift)",
+   "What it does": "the Shift functions; pressing again steps through that button's pages",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C8",
+   "Control": "Knobs and switches",
+   "What it does": "sound parameters",
+   "Remote": "CCs (see [C1](midi-documented.md#C1))",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "program": {
+   "ID": "S1",
+   "State": "`program`",
+   "You see": "the program number of the selected slot",
+   "Path": "(home)",
+   "Set here": "programs per slot",
+   "Tag": "documented"
+  },
+  "performance": {
+   "ID": "S2",
+   "State": "`performance`",
+   "You see": "the performance number; Performance lit",
+   "Path": "Performance",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "manual": {
+   "ID": "S3",
+   "State": "`manual`",
+   "You see": "Manual mode: the sound follows the panel",
+   "Path": "Shift+Performance",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "store": {
+   "ID": "S4",
+   "State": "`store`",
+   "You see": "the display flashing a program number",
+   "Path": "Store",
+   "Set here": "target",
+   "Tag": "documented"
+  },
+  "shift.tune": {
+   "ID": "S5",
+   "State": "`shift.tune`",
+   "You see": "master tune in cents, a dot for flat",
+   "Path": "Shift+Tune",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "shift.out-ab": {
+   "ID": "S6",
+   "State": "`shift.out-ab`",
+   "You see": "out mode for slots A and B",
+   "Path": "Shift+Out Mode",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "shift.out-cd": {
+   "ID": "S7",
+   "State": "`shift.out-cd`",
+   "You see": "out mode for slots C and D",
+   "Path": "Shift+Out Mode, Shift+Out Mode",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "shift.local": {
+   "ID": "S8",
+   "State": "`shift.local`",
+   "You see": "local on or off",
+   "Path": "Shift+Local",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "shift.prog-ctrl": {
+   "ID": "S9",
+   "State": "`shift.prog-ctrl`",
+   "You see": "program change on/off, controllers on/off, arpeggiator MIDI out",
+   "Path": "Shift+Prog. Ctrl",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "shift.midi-ch": {
+   "ID": "S10",
+   "State": "`shift.midi-ch`",
+   "You see": "slot MIDI channel, then global channel",
+   "Path": "Shift+MIDI Ch",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "shift.special": {
+   "ID": "S11",
+   "State": "`shift.special`",
+   "You see": "the Special pages: LFO 1 sync, LFO 2/arp sync, envelope triggers, velocity morph, aftertouch, control pedal; the left digit names the page",
+   "Path": "Shift+Special",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "shift.system": {
+   "ID": "S12",
+   "State": "`shift.system`",
+   "You see": "sustain pedal polarity, bend range, unison detune",
+   "Path": "Shift+System",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "card-format": {
+   "ID": "S13",
+   "State": "`card-format`",
+   "You see": "the card's request to format, or UP to update it",
+   "Path": "unknown",
+   "Set here": "",
+   "Tag": "documented"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: no key",
+   "to": "program",
+   "when": "Local on, Special functions off",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "program"
+   ],
+   "do": "Performance",
+   "to": "performance",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "performance"
+   ],
+   "do": "Performance",
+   "to": "program",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "program",
+    "performance"
+   ],
+   "do": "Shift+Performance",
+   "to": "manual",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "manual"
+   ],
+   "do": "Shift+Performance",
+   "to": "program",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "program",
+    "performance",
+    "manual"
+   ],
+   "do": "Store",
+   "to": "store",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "store"
+   ],
+   "do": "Store",
+   "to": "program",
+   "when": "overwrites the program; only 01–40 internally",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "store"
+   ],
+   "do": "Slot A",
+   "to": "back",
+   "when": "cancels",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "program",
+    "performance"
+   ],
+   "do": "Shift+Tune",
+   "to": "shift.tune",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "program",
+    "performance"
+   ],
+   "do": "Shift+Out Mode",
+   "to": "shift.out-ab",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "shift.out-ab"
+   ],
+   "do": "Shift+Out Mode",
+   "to": "shift.out-cd",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "program",
+    "performance"
+   ],
+   "do": "Shift+Local",
+   "to": "shift.local",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "program",
+    "performance"
+   ],
+   "do": "Shift+Prog. Ctrl",
+   "to": "shift.prog-ctrl",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "program",
+    "performance"
+   ],
+   "do": "Shift+MIDI Ch",
+   "to": "shift.midi-ch",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "program",
+    "performance"
+   ],
+   "do": "Shift+Special",
+   "to": "shift.special",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M16",
+   "from": [
+    "program",
+    "performance"
+   ],
+   "do": "Shift+System",
+   "to": "shift.system",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M17",
+   "from": [
+    "shift.*"
+   ],
+   "do": "Shift",
+   "to": "program",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M18",
+   "from": [
+    "program",
+    "performance"
+   ],
+   "do": "Shift+Oct Shift +",
+   "to": "same",
+   "when": "Dump One: the current program or performance",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M19",
+   "from": [
+    "program",
+    "performance"
+   ],
+   "do": "Shift+Oct Shift −",
+   "to": "same",
+   "when": "Dump All: the bank",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M20",
+   "from": [
+    "any"
+   ],
+   "do": "a bank dump arrives",
+   "to": "same",
+   "when": "replaces the selected bank",
+   "remote": "the dump",
+   "tag": "documented"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "K1",
+   "Where": "M7",
+   "What happens": "overwrites a program",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K2",
+   "Where": "M20",
+   "What happens": "a received bank replaces the selected bank without asking",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K3",
+   "Where": "`card-format`",
+   "What happens": "formatting or updating a card erases what is on it (programs 1–11 of bank 1 when updating)",
+   "Tag": "documented"
+  }
+ ],
+ "traps": []
+}

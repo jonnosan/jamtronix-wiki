@@ -1,0 +1,511 @@
+{
+ "device": "h3000",
+ "home": [
+  "program.load"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "PROGRAM",
+   "What it does": "load a program; pressed again, save or remove",
+   "Remote": "program change",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C2",
+   "Control": "FUNCTION",
+   "What it does": "soft functions, display contrast, modulation, MIDI, sequencing and dumps, one menu per press",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C3",
+   "Control": "PARAMETER",
+   "What it does": "edit the loaded program's parameters, one menu per press",
+   "Remote": "NRPN per parameter",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C4",
+   "Control": "LEVELS",
+   "What it does": "input levels; pressed again, output levels",
+   "Remote": "NRPN",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C5",
+   "Control": "BYPASS",
+   "What it does": "relay bypass on and off",
+   "Remote": "NRPN",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C6",
+   "Control": "four softkeys",
+   "What it does": "the functions named on the display's bottom line",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C7",
+   "Control": "knob, up and down keys",
+   "What it does": "change the selected value; scroll programs",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C8",
+   "Control": "keypad 0–9, point, minus, ENT, CXL",
+   "What it does": "type a number; CXL undoes a keystroke or steps back a menu",
+   "Remote": "none",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "program.load": {
+   "ID": "S1",
+   "State": "`program.load`",
+   "You see": "the program number and name; (Load), (Origin)",
+   "Path": "(home)",
+   "Set here": "choose and load a program",
+   "Tag": "documented; home inferred"
+  },
+  "program.save": {
+   "ID": "S2",
+   "State": "`program.save`",
+   "You see": "(Save), (Remove), (Info) and the like",
+   "Path": "PROGRAM",
+   "Set here": "save the edit, remove a program, show free memory",
+   "Tag": "documented"
+  },
+  "program.name": {
+   "ID": "S3",
+   "State": "`program.name`",
+   "You see": "the name with a cursor; (Save It)",
+   "Path": "PROGRAM, (Save)",
+   "Set here": "number and name of the new program",
+   "Tag": "documented"
+  },
+  "parameter.basic": {
+   "ID": "S4",
+   "State": "`parameter.basic`",
+   "You see": "the loaded algorithm's parameter pages",
+   "Path": "PARAMETER",
+   "Set here": "its parameters; PARAMETER for the next page, CXL for the last",
+   "Tag": "documented"
+  },
+  "parameter.expert": {
+   "ID": "S5",
+   "State": "`parameter.expert`",
+   "You see": "the algorithm's expert pages",
+   "Path": "PARAMETER, (expert)",
+   "Set here": "extra parameters; (return) leaves",
+   "Tag": "documented"
+  },
+  "function.soft": {
+   "ID": "S6",
+   "State": "`function.soft`",
+   "You see": "the program's soft functions; the knob sets contrast when nothing else is selected",
+   "Path": "FUNCTION",
+   "Set here": "four user-defined controls",
+   "Tag": "documented"
+  },
+  "function.modulation": {
+   "ID": "S7",
+   "State": "`function.modulation`",
+   "You see": "Modulation of Parameters: (Patch), (SoftFunc), (FuncGen), (Control)",
+   "Path": "FUNCTION x2",
+   "Set here": "patch controllers to parameters; the function generator",
+   "Tag": "documented"
+  },
+  "function.midi": {
+   "ID": "S8",
+   "State": "`function.midi`",
+   "You see": "(Rcv=On), (Base=…), (Omni=…), (Expert)",
+   "Path": "FUNCTION x3",
+   "Set here": "MIDI receive, channel, omni",
+   "Tag": "documented"
+  },
+  "function.program-load": {
+   "ID": "S9",
+   "State": "`function.program-load`",
+   "You see": "the MIDI program load keys: (Pgm=…) and the map",
+   "Path": "FUNCTION x4",
+   "Set here": "program change off, ID or map; edit the map",
+   "Tag": "documented"
+  },
+  "function.compute": {
+   "ID": "S10",
+   "State": "`function.compute`",
+   "You see": "MIDI Compute: (Seq=…), (Dumps)",
+   "Path": "FUNCTION x5",
+   "Set here": "sequencing mode",
+   "Tag": "documented"
+  },
+  "function.dumps": {
+   "ID": "S11",
+   "State": "`function.dumps`",
+   "You see": "(Dump Pre), (DumpEdit), (Dump Map)",
+   "Path": "FUNCTION x5, (Dumps)",
+   "Set here": "send a dump",
+   "Tag": "documented"
+  },
+  "midi-expert.sysex": {
+   "ID": "S12",
+   "State": "`midi-expert.sysex`",
+   "You see": "Expert MIDI: (Dev = …), (SysX=…)",
+   "Path": "FUNCTION x3, (Expert)",
+   "Set here": "device number, SysEx enable",
+   "Tag": "documented"
+  },
+  "midi-expert.monitor": {
+   "ID": "S13",
+   "State": "`midi-expert.monitor`",
+   "You see": "Expert MIDI Functions: (MIDI-mon), (Err= …)",
+   "Path": "FUNCTION x3, (Expert), (more)",
+   "Set here": "lost-byte flag",
+   "Tag": "documented"
+  },
+  "midi-expert.fixes": {
+   "ID": "S14",
+   "State": "`midi-expert.fixes`",
+   "You see": "(Off=…), (Bank=…)",
+   "Path": "FUNCTION x3, (Expert), (more), (more)",
+   "Set here": "note-off form, bank select form",
+   "Tag": "documented"
+  },
+  "midi-monitor": {
+   "ID": "S15",
+   "State": "`midi-monitor`",
+   "You see": "MIDI Input in Hex, the last 13 bytes, a clock count T=",
+   "Path": "FUNCTION x3, (Expert), (more), (MIDI-mon)",
+   "Set here": "nothing",
+   "Tag": "documented"
+  },
+  "levels.input": {
+   "ID": "S16",
+   "State": "`levels.input`",
+   "You see": "input levels",
+   "Path": "LEVELS",
+   "Set here": "both inputs by the knob, each by a softkey",
+   "Tag": "documented"
+  },
+  "levels.output": {
+   "ID": "S17",
+   "State": "`levels.output`",
+   "You see": "output levels",
+   "Path": "LEVELS, LEVELS",
+   "Set here": "both outputs, or each",
+   "Tag": "documented"
+  },
+  "power-on.remove": {
+   "ID": "S18",
+   "State": "`power-on.remove`",
+   "You see": "Remove all presets ? (Yes) (No)",
+   "Path": "power-on: FUNCTION",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "power-on.reset-os": {
+   "ID": "S19",
+   "State": "`power-on.reset-os`",
+   "You see": "Reset the Operating System ? (Yes) (No)",
+   "Path": "power-on: FUNCTION, (No)",
+   "Set here": "",
+   "Tag": "documented"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power",
+   "to": "program.load",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; the landing state inferred"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: FUNCTION",
+   "to": "power-on.remove",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "power-on.remove"
+   ],
+   "do": "(No)",
+   "to": "power-on.reset-os",
+   "when": "the third softkey",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "power-on.remove"
+   ],
+   "do": "(Yes)",
+   "to": "power-on.reset-os",
+   "when": "every user preset is removed",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "power-on.reset-os"
+   ],
+   "do": "(Yes)",
+   "to": "parameter.basic",
+   "when": "settings to factory; program 100 loaded",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "power-on.reset-os"
+   ],
+   "do": "(No)",
+   "to": "program.load",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "any"
+   ],
+   "do": "PROGRAM",
+   "to": "program.load",
+   "when": "from any other mode",
+   "remote": "program change",
+   "tag": "documented"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "program.load"
+   ],
+   "do": "PROGRAM",
+   "to": "program.save",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "program.save"
+   ],
+   "do": "(Save)",
+   "to": "program.name",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "program.name"
+   ],
+   "do": "(Save It)",
+   "to": "same",
+   "when": "writes the program to user memory",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "program.load"
+   ],
+   "do": "(Load)",
+   "to": "parameter.basic",
+   "when": "loads the program shown",
+   "remote": "program change",
+   "tag": "documented"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "any"
+   ],
+   "do": "PARAMETER",
+   "to": "parameter.basic",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "parameter.basic"
+   ],
+   "do": "(expert)",
+   "to": "parameter.expert",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "parameter.expert"
+   ],
+   "do": "(return)",
+   "to": "parameter.basic",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "any"
+   ],
+   "do": "FUNCTION",
+   "to": "function.soft",
+   "when": "from outside the FUNCTION menus",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M16",
+   "from": [
+    "function.*"
+   ],
+   "do": "FUNCTION",
+   "to": "next",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M17",
+   "from": [
+    "function.compute"
+   ],
+   "do": "(Dumps)",
+   "to": "function.dumps",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M18",
+   "from": [
+    "function.dumps"
+   ],
+   "do": "(Dump Pre), (DumpEdit), (Dump Map)",
+   "to": "same",
+   "when": "sends the dump",
+   "remote": "the dump requests",
+   "tag": "documented"
+  },
+  {
+   "id": "M19",
+   "from": [
+    "function.midi"
+   ],
+   "do": "(Expert)",
+   "to": "midi-expert.sysex",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M20",
+   "from": [
+    "midi-expert.*"
+   ],
+   "do": "(more)",
+   "to": "next",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M21",
+   "from": [
+    "midi-expert.monitor"
+   ],
+   "do": "(MIDI-mon)",
+   "to": "midi-monitor",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M22",
+   "from": [
+    "midi-monitor"
+   ],
+   "do": "BYPASS x2",
+   "to": "midi-expert.monitor",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M23",
+   "from": [
+    "any"
+   ],
+   "do": "LEVELS",
+   "to": "levels.input",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M24",
+   "from": [
+    "levels.input"
+   ],
+   "do": "LEVELS",
+   "to": "levels.output",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "K1",
+   "Where": "M4",
+   "What happens": "every user preset is removed",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K2",
+   "Where": "M5",
+   "What happens": "every setting returns to the factory state; on S models user memory is cleared too",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K3",
+   "Where": "M10",
+   "What happens": "overwrites the program number chosen",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K4",
+   "Where": "`function.dumps`",
+   "What happens": "a dump received in return replaces the user programs, map or edit",
+   "Tag": "documented"
+  }
+ ],
+ "traps": []
+}

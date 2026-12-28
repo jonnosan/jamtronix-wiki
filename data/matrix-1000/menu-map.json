@@ -1,0 +1,452 @@
+{
+ "device": "matrix-1000",
+ "home": [
+  "patch"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "Select",
+   "What it does": "steps through the six modes; the mode LEDs show which",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C2",
+   "Control": "Bank Lock",
+   "What it does": "in Patch, Bank Lock on and off; held with a digit, changes bank; in any other mode, back to Patch; also mutes at once",
+   "Remote": "bank by `F0 10 06 0A bb F7`, unlock by `0C`",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C3",
+   "Control": "ENTER",
+   "What it does": "stores (Patch Copy), toggles a function, starts dumps, tests and calibration",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C4",
+   "Control": "+, −",
+   "What it does": "value up and down, repeating when held; on and off in Extended Functions",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C5",
+   "Control": "0–9",
+   "What it does": "type values; in Extended Functions they pick the function",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C6",
+   "Control": "Volume",
+   "What it does": "output level",
+   "Remote": "CC 7",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "patch": {
+   "ID": "S1",
+   "State": "`patch`",
+   "You see": "the patch number 000–999; a dot after the first digit with Bank Lock on",
+   "Path": "(home)",
+   "Set here": "patch, bank",
+   "Tag": "documented"
+  },
+  "channel": {
+   "ID": "S2",
+   "State": "`channel`",
+   "You see": "1–16, `on` (omni) or G1–G9 (mono)",
+   "Path": "Select",
+   "Set here": "basic channel and mode",
+   "Tag": "documented"
+  },
+  "finetune": {
+   "ID": "S3",
+   "State": "`finetune`",
+   "You see": "−31 to +31, 0 is A-440",
+   "Path": "Select x2",
+   "Set here": "fine tune",
+   "Tag": "documented"
+  },
+  "units": {
+   "ID": "S4",
+   "State": "`units`",
+   "You see": "`off` or 2–6; a dot when group mode is on for this patch",
+   "Path": "Select x3",
+   "Set here": "group mode",
+   "Tag": "documented"
+  },
+  "dump": {
+   "ID": "S5",
+   "State": "`dump`",
+   "You see": "`0db`, `1do` or `2dA`",
+   "Path": "Select x4",
+   "Set here": "which dump",
+   "Tag": "documented"
+  },
+  "ext.unison": {
+   "ID": "S6",
+   "State": "`ext.unison`",
+   "You see": "`Uon` or `Uof`",
+   "Path": "Select x5, 0",
+   "Set here": "unison",
+   "Tag": "documented"
+  },
+  "ext.transpose": {
+   "ID": "S7",
+   "State": "`ext.transpose`",
+   "You see": "`tm`, ENTER shows the semitones",
+   "Path": "Select x5, 1",
+   "Set here": "transpose ±24",
+   "Tag": "documented"
+  },
+  "ext.echo": {
+   "ID": "S8",
+   "State": "`ext.echo`",
+   "You see": "`Eon` or `Eof`",
+   "Path": "Select x5, 2",
+   "Set here": "MIDI echo",
+   "Tag": "documented"
+  },
+  "ext.invert": {
+   "ID": "S9",
+   "State": "`ext.invert`",
+   "You see": "`ion` or `iof`",
+   "Path": "Select x5, 3",
+   "Set here": "invert MIDI volume",
+   "Tag": "documented"
+  },
+  "ext.pedal": {
+   "ID": "S10",
+   "State": "`ext.pedal`",
+   "You see": "`PEd`, ENTER shows the controller",
+   "Path": "Select x5, 4",
+   "Set here": "pedal 1 controller 0–121",
+   "Tag": "documented"
+  },
+  "ext.unit": {
+   "ID": "S11",
+   "State": "`ext.unit`",
+   "You see": "`G` and the unit number",
+   "Path": "Select x5, 5",
+   "Set here": "group unit number",
+   "Tag": "documented"
+  },
+  "ext.protect": {
+   "ID": "S12",
+   "State": "`ext.protect`",
+   "You see": "`Pon` or `Pof`",
+   "Path": "Select x5, 6",
+   "Set here": "memory protect",
+   "Tag": "documented"
+  },
+  "ext.test": {
+   "ID": "S13",
+   "State": "`ext.test`",
+   "You see": "`tst`",
+   "Path": "Select x5, 7",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "ext.bend": {
+   "ID": "S14",
+   "State": "`ext.bend`",
+   "You see": "`bnd`, ENTER shows the range",
+   "Path": "Select x5, 8",
+   "Set here": "bend range",
+   "Tag": "documented"
+  },
+  "test": {
+   "ID": "S15",
+   "State": "`test`",
+   "You see": "the test number",
+   "Path": "Select x5, 7, ENTER",
+   "Set here": "test 0–2",
+   "Tag": "documented"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: no key",
+   "to": "patch",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: ENTER",
+   "to": "patch",
+   "when": "globals reinitialised; patches kept",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "patch"
+   ],
+   "do": "Select",
+   "to": "channel",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "channel"
+   ],
+   "do": "Select",
+   "to": "finetune",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "finetune"
+   ],
+   "do": "Select",
+   "to": "units",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "units"
+   ],
+   "do": "Select",
+   "to": "dump",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "dump"
+   ],
+   "do": "Select",
+   "to": "ext.*",
+   "when": "the function last used",
+   "remote": "none",
+   "tag": "documented; which function inferred"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "ext.*"
+   ],
+   "do": "Select",
+   "to": "patch",
+   "when": "the LEDs loop",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "ext.*"
+   ],
+   "do": "0",
+   "to": "ext.unison",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "ext.*"
+   ],
+   "do": "1",
+   "to": "ext.transpose",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "ext.*"
+   ],
+   "do": "2",
+   "to": "ext.echo",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "ext.*"
+   ],
+   "do": "3",
+   "to": "ext.invert",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "ext.*"
+   ],
+   "do": "4",
+   "to": "ext.pedal",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "ext.*"
+   ],
+   "do": "5",
+   "to": "ext.unit",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "ext.*"
+   ],
+   "do": "6",
+   "to": "ext.protect",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M16",
+   "from": [
+    "ext.*"
+   ],
+   "do": "7",
+   "to": "ext.test",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M17",
+   "from": [
+    "ext.*"
+   ],
+   "do": "8",
+   "to": "ext.bend",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M18",
+   "from": [
+    "ext.test"
+   ],
+   "do": "ENTER",
+   "to": "test",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M19",
+   "from": [
+    "test"
+   ],
+   "do": "ENTER",
+   "to": "same",
+   "when": "runs the test shown; test 0 calibrates",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M20",
+   "from": [
+    "channel",
+    "finetune",
+    "units",
+    "dump",
+    "ext.*"
+   ],
+   "do": "Bank Lock",
+   "to": "patch",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M21",
+   "from": [
+    "dump"
+   ],
+   "do": "ENTER",
+   "to": "same",
+   "when": "sends the dump shown",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M22",
+   "from": [
+    "patch"
+   ],
+   "do": "ENTER, then a number",
+   "to": "same",
+   "when": "Patch Copy: stores the current patch at that number, unless protected",
+   "remote": "`F0 10 06 0E …`",
+   "tag": "documented"
+  },
+  {
+   "id": "M23",
+   "from": [
+    "any"
+   ],
+   "do": "MIDI program change",
+   "to": "same",
+   "when": "the patch changes in every mode",
+   "remote": "program change",
+   "tag": "documented"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "K1",
+   "Where": "M2",
+   "What happens": "resets every global setting",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K2",
+   "Where": "M22",
+   "What happens": "overwrites a RAM patch",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K3",
+   "Where": "`test`",
+   "What happens": "tests 1 and 2 are service functions; test 2 expects a trimmer adjustment",
+   "Tag": "documented"
+  }
+ ],
+ "traps": []
+}
