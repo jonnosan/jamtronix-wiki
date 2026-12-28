@@ -2,7 +2,7 @@
 
 For the JP-8080 as Roland's [owner's manual](https://static.roland.com/assets/media/pdf/JP-8080_OM.pdf) describes it (MIDI implementation version 1.00). Complete at the level of the select screens and the
 eight EDIT groups, each a list of pages turned by pressing its BANK button again (the pages are not listed one by one); the sound parameters on the
-sliders and knobs are not listed. The JP-8000 has the same select screens and fewer groups. Every row is from the manual; nothing was watched on a unit.
+sliders and knobs are not listed. The JP-8000 has the same select screens and fewer groups. The power-on self-test and the factory test (`selftest`, `test`) are from a read of the JP-8000 1.05 and JP-8080 1.04 code: their entries and pages are known, the buttons that open the factory test and how its pages are left are not. Every other row is from the manual; nothing was watched on a unit.
 
 ## Panel
 
@@ -29,6 +29,8 @@ stateDiagram-v2
     edit --> perform: EXIT
     perform --> demo: SHIFT+EXIT
     edit --> write: WRITE
+    off --> test: power-on, matrix keys
+    off --> selftest: power-on, self-test fault
 ```
 
 ## States
@@ -47,6 +49,8 @@ stateDiagram-v2
 | S10 | `edit.scope` | [SCOPE]: which data an edit or operation applies to | EDIT, BANK 8 | | documented |
 | S11 | `write` | the confirmation of a store or an operation | unknown | | documented |
 | S12 | `demo` | DEMO, the demo songs playing in turn | SHIFT+EXIT | | documented |
+| S13 | `selftest` | the power-on self-test's results: CPU, DSP, SRAM and BAT, each OK or NG, or a flash ROM error, a call-service message or a low-battery warning | power-on: self-test fault | | code |
+| S14 | `test` | the factory test menu: MIDI, Sw&LED, Bend, Ribbon, A-D (NG per converter channel), Hold, LCD, Sound Test; the JP-8080 adds Card and Input Test; and Factory Preset/Reset, run with WRITE (the order and screens not characterised); entered by [K1](https://wiki.jamtronix.com/jp-8080/boot-and-firmware/index.md#K1) or [K2](https://wiki.jamtronix.com/jp-8080/boot-and-firmware/index.md#K2) | power-on: matrix keys row 0 bit 0 + row 0 bit 2 | | code |
 
 ## Moves
 
@@ -70,6 +74,9 @@ stateDiagram-v2
 | M16 | `write` | EXIT | back | cancels | none | documented |
 | M17 | `perform`, `patch` | SHIFT+EXIT | `demo` | | none | documented |
 | M18 | `demo` | EXIT | `perform` | | none | inferred |
+| M19 | `off` | power-on: matrix keys row 0 bit 0 + row 2 bit 4 + row 3 bit 4 | `test` | the buttons at those positions are not resolved off line | none | code |
+| M20 | `off` | power-on: matrix keys row 0 bit 0 + row 0 bit 2 | `test` | a second entry; buttons not resolved | none | code |
+| M21 | `off` | power-on: self-test fault | `selftest` | when the self-test finds a fault; otherwise the unit goes on to `perform` | none | code |
 
 ## Tasks
 
@@ -87,10 +94,18 @@ stateDiagram-v2
 | K1 | M15 after M14 | a factory reset returns the user area (or the chosen data type) to factory settings | documented |
 | K2 | `edit.init-util` | card formatting erases the card | documented |
 | K3 | any received bulk dump | replaces what it addresses, with Rx Exclusive on | documented |
+| K4 | `test` | the Factory Preset/Reset page rewrites the user area, run with WRITE; whether the whole area or a chosen range was not read; that it restores the factory user data, as its name says, is inferred | code; the factory data inferred |
+| K5 | `test` | how the factory test is left was not found | code (entry); the rest not read |
 
 ## Remote navigation
 
-No. Roland's DT1 messages reach every parameter and setting, and RQ1 reads them back, but nothing presses a button or reads the LCD. [Gearmulator](https://github.com/dsp56300/gearmulator/tree/main/source/ronaldo/je8086/jeLib) adds panel messages for its own emulation only.
+No. Roland's DT1 messages reach every parameter and setting, and RQ1 reads them back, but nothing presses a button or reads the LCD: in the code the LCD data port is write-only, there is no display-dump message, and no SysEx reaches the key scan (code). REMOTE KBD is note and controller playing, not a panel. [Gearmulator](https://github.com/dsp56300/gearmulator/tree/main/source/ronaldo/je8086/jeLib) adds panel messages for its own emulation only.
+
+### Traps for a script
+
+| ID | Trap | Why | Can a script get in | Way out | Tag |
+|---|---|---|---|---|---|
+| R1 | `test` | a factory test with a destructive Factory Preset/Reset page | no: only by keys at power-on | unknown; a power cycle (inferred) | code (entry); the way out inferred |
 
 ## Open questions
 
@@ -98,3 +113,4 @@ No. Roland's DT1 messages reach every parameter and setting, and RQ1 reads them 
 |---|---|
 | Q1 | The page order inside each EDIT group |
 | Q2 | The JP-8000's edit groups and how they differ |
+| Q3 | Which buttons are the factory test's key-matrix positions, the test pages in order, and how each is left |

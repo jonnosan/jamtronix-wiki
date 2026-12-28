@@ -3,6 +3,7 @@
 No service manual was found. Sockets are from Roland's [JP-8080 owner's manual](https://static.roland.com/assets/media/pdf/JP-8080_OM.pdf). Chips, clocks and addresses are from
 [Gearmulator's JE-8086](https://github.com/dsp56300/gearmulator/tree/main/source/ronaldo/je8086/jeLib), which emulates both models, and [The Usual Suspects' notes](https://theusualsuspects.io/technical/je8086);
 the ESP chip's part number from [giulioz's 39C3 talk](https://media.ccc.de/v/39c3-from-silicon-to-darude-sand-storm-breaking-famous-synthesizer-dsps).
+The code-read memory map is from a read of the JP-8000 1.05 and JP-8080 1.04 builds ([sources.md](https://wiki.jamtronix.com/jp-8080/sources/index.md#firmware-builds-read)).
 
 ## I/O
 
@@ -94,9 +95,9 @@ None known.
 
 | ID | Item | Value | Tag |
 |---|---|---|---|
-| P1 | CPU | Hitachi H8/3002 at 16 MHz; [The Usual Suspects](https://theusualsuspects.io/technical/je8086) call it an H8S | reported ([Gearmulator](https://github.com/dsp56300/gearmulator/blob/main/source/ronaldo/je8086/jeLib/je8086.h)) |
+| P1 | CPU | Hitachi H8/3002 (H8/300H family), run in advanced mode, big-endian, at 16 MHz; [Gearmulator](https://github.com/dsp56300/gearmulator/tree/main/source/cpu/h8300h) runs the program on an H8/300H core with H8/3002 peripherals; [The Usual Suspects](https://theusualsuspects.io/technical/je8086) call it an H8S. The code was disassembled with an H8S advanced-mode decoder, which also decodes H8/300H code, and no H8S-only instruction or register was found | reported ([Gearmulator](https://github.com/dsp56300/gearmulator/blob/main/source/ronaldo/je8086/jeLib/je8086.h)); the code consistent with it |
 | P2 | Sound chips | Roland ESP, made by Toshiba as TC170C140: four on the JP-8000, five on the JP-8080 | reported ([39C3 talk](https://media.ccc.de/v/39c3-from-silicon-to-darude-sand-storm-breaking-famous-synthesizer-dsps), [Gearmulator](https://github.com/dsp56300/gearmulator/blob/main/source/ronaldo/je8086/jeLib/je8086devices.h)) |
-| P3 | Program memory | 512 KB (JP-8000), 1 MB (JP-8080), at address 0 | reported ([Gearmulator](https://github.com/dsp56300/gearmulator/tree/main/source/ronaldo/je8086/jeLib)) |
+| P3 | Program memory | 512 KB (JP-8000), 1 MB (JP-8080), at address 0; the JP-8080 image read is 917,504 bytes, so whether its top 128 KB is blank or was not read is open | reported ([Gearmulator](https://github.com/dsp56300/gearmulator/tree/main/source/ronaldo/je8086/jeLib)) |
 | P4 | RAM | 256 KB SRAM at `200000`, kept by a backup battery | reported ([Gearmulator](https://github.com/dsp56300/gearmulator/blob/main/source/ronaldo/je8086/jeLib/je8086.h)); the battery documented |
 | P5 | Voices | 8 (JP-8000), 10 (JP-8080) | reported ([The Usual Suspects](https://theusualsuspects.io/technical/je8086)) |
 | P6 | Memory | JP-8000: 128 patches, 64 performances; JP-8080: 512 patches, 256 performances in ROM and RAM banks | reported ([Gearmulator](https://github.com/dsp56300/gearmulator/blob/main/source/ronaldo/je8086/jeLib/rom.cpp)) |
@@ -106,11 +107,11 @@ None known.
 
 | ID | Part | Role | Address | Tag |
 |---|---|---|---|---|
-| H1 | Hitachi H8/3002 | CPU: MIDI on its serial ports (REMOTE KBD IN on SCI1), sliders on its A/D, panel on ports A and B | — | reported ([Gearmulator](https://github.com/dsp56300/gearmulator/blob/main/source/ronaldo/je8086/jeLib/je8086.h)) |
+| H1 | Hitachi H8/3002 | CPU: MIDI on its serial ports (REMOTE KBD IN on SCI1), sliders on its A/D, panel on ports A and B; on-chip registers and RAM at `0xFFFC00`–`0xFFFFFF` | — | registers: code; the part and ports reported ([Gearmulator](https://github.com/dsp56300/gearmulator/blob/main/source/ronaldo/je8086/jeLib/je8086.h)) |
 | H2 | Roland ESP (TC170C140) × 4 or 5 | sound: each has a 16 KB host window; some have external delay RAM (two of the JP-8000's four, all five of the JP-8080's) | `400000`, `4000` apart | reported ([Gearmulator](https://github.com/dsp56300/gearmulator/blob/main/source/ronaldo/je8086/jeLib/je8086devices.h)) |
 | H3 | Program ROM | 512 KB or 1 MB | `000000` | reported |
 | H4 | SRAM, 256 KB | user memory, battery-backed | `200000` | reported |
-| H5 | LCD controller | 2 × 20 display | `41C004` (JP-8080), `600004` (JP-8000) | reported |
+| H5 | LCD controller | 2 × 20 display, HD44780-type; the JP-8000's data port is write-only | `41C004` (JP-8080), `600004` (JP-8000) | reported; the controller type and the JP-8000 port from the code |
 | H6 | Key scanner (JP-8000) | keyboard and panel | `600000` | reported |
 
 ## Memory map
@@ -127,6 +128,29 @@ From [Gearmulator](https://github.com/dsp56300/gearmulator/blob/main/source/rona
 | A6 | `600000`–`600005` | JP-8000: key scanner and LCD | reported |
 | A7 | `FFFFE0`–`FFFFE9`, `FFFFCB`, `FFFFD3`, `FFFFD6` | the H8's A/D, port 6 (slider multiplexer) and ports A and B (switches, LEDs) | reported |
 
+### From the firmware read
+
+The JP-8000 1.05 image's code, read in advanced mode.
+
+| ID | Address | Contents | Tag |
+|---|---|---|---|
+| R1 | `0x000000`–`0xFF` | H8/300H vector table, 32-bit big-endian; reset to `0x200`; interrupt vectors to jump trampolines at `0x4000` | code |
+| R2 | `0x000200` | reset entry: self-test and updater, then the main program | code |
+| R3 | `0x000200`–about `0x80000` | program ROM: code with preset, wavetable and parameter data (about a quarter is code) | code |
+| R4 | about `0x50000`–`0x7FFFF` | string, menu and preset tables | code |
+| R5 | `0x200000`–`0x23FFFF` | external work RAM, 256 KB SRAM; the code touches up to about `0x220000`; the fitted size is open | the size reported ([Gearmulator](https://github.com/dsp56300/gearmulator/blob/main/source/ronaldo/je8086/jeLib/je8086.h)); the extent used: code |
+| R6 | `0x20042E` | MIDI receive ring buffer, 2 KB (index mask `0x7FF`); head and tail at `0x200C2E` and `0x200C30` | code |
+| R7 | `0x20581A` | 16 bytes: the key matrix latched at power-on, which opens the factory test | code |
+| R8 | `0x205840` | SysEx transmit buffer | code |
+| R9 | from `0x2067DA` | 240-byte (`0xF0`) runtime structures per voice or patch | code |
+| R10 | `0x210000` | staging area for an OS received by SysEx | code |
+| R11 | `0x210085` | the MIDI device ID byte, used when sending; it lies inside R10's staging area, so an OS update overwrites it, which fits the updater's `Erase your data!` screen | code; the loss in an update inferred |
+| R12 | `0x600000`, four bytes | JP-8000: panel I/O latch (bit 7 busy) | code |
+| R13 | `0x600004`, `0x600005` | JP-8000: LCD command and data; the code initialises it with `38 38 38 38 08 01 06 0C`; the data port is write-only, with no read-back | code |
+| R14 | `0xFFFC00`–`0xFFFFFF` | H8/300H on-chip registers and RAM: key-scan row select at `0xFFFFD3`, column read at `0xFFFFD6`, the serial port for MIDI | code |
+
+The RAM rows (R5–R11) were not separately confirmed on the JP-8080. The panel and LCD rows (R12, R13) are the JP-8000's: the JP-8080's LCD is at `41C004` (A5, H5), and its SysEx receive header differs ([W1](https://wiki.jamtronix.com/jp-8080/midi-documented/index.md#W1)).
+
 ## Sources
 
-Roland's owner's manual for the sockets; [Gearmulator](https://github.com/dsp56300/gearmulator/tree/main/source/ronaldo/je8086/jeLib), [The Usual Suspects](https://theusualsuspects.io/technical/je8086) and the [39C3 talk](https://media.ccc.de/v/39c3-from-silicon-to-darude-sand-storm-breaking-famous-synthesizer-dsps) for the chips. Full list in [sources.md](https://wiki.jamtronix.com/jp-8080/sources/index.md).
+Roland's owner's manual for the sockets; the firmware read for the CPU and the code-read memory map; [Gearmulator](https://github.com/dsp56300/gearmulator/tree/main/source/ronaldo/je8086/jeLib), [The Usual Suspects](https://theusualsuspects.io/technical/je8086) and the [39C3 talk](https://media.ccc.de/v/39c3-from-silicon-to-darude-sand-storm-breaking-famous-synthesizer-dsps) for the chips. Full list in [sources.md](https://wiki.jamtronix.com/jp-8080/sources/index.md).

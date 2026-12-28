@@ -164,6 +164,22 @@
    "Path": "SHIFT+EXIT",
    "Set here": "",
    "Tag": "documented"
+  },
+  "selftest": {
+   "ID": "S13",
+   "State": "`selftest`",
+   "You see": "the power-on self-test's results: CPU, DSP, SRAM and BAT, each OK or NG, or a flash ROM error, a call-service message or a low-battery warning",
+   "Path": "power-on: self-test fault",
+   "Set here": "",
+   "Tag": "code"
+  },
+  "test": {
+   "ID": "S14",
+   "State": "`test`",
+   "You see": "the factory test menu: MIDI, Sw&LED, Bend, Ribbon, A-D (NG per converter channel), Hold, LCD, Sound Test; the JP-8080 adds Card and Input Test; and Factory Preset/Reset, run with WRITE (the order and screens not characterised); entered by [K1](boot-and-firmware.md#K1) or [K2](boot-and-firmware.md#K2)",
+   "Path": "power-on: matrix keys row 0 bit 0 + row 0 bit 2",
+   "Set here": "",
+   "Tag": "code"
   }
  },
  "moves": [
@@ -382,6 +398,39 @@
    "when": "",
    "remote": "none",
    "tag": "inferred"
+  },
+  {
+   "id": "M19",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: matrix keys row 0 bit 0 + row 2 bit 4 + row 3 bit 4",
+   "to": "test",
+   "when": "the buttons at those positions are not resolved off line",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M20",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: matrix keys row 0 bit 0 + row 0 bit 2",
+   "to": "test",
+   "when": "a second entry; buttons not resolved",
+   "remote": "none",
+   "tag": "code"
+  },
+  {
+   "id": "M21",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: self-test fault",
+   "to": "selftest",
+   "when": "when the self-test finds a fault; otherwise the unit goes on to `perform`",
+   "remote": "none",
+   "tag": "code"
   }
  ],
  "take_care": [
@@ -402,7 +451,28 @@
    "Where": "any received bulk dump",
    "What happens": "replaces what it addresses, with Rx Exclusive on",
    "Tag": "documented"
+  },
+  {
+   "ID": "K4",
+   "Where": "`test`",
+   "What happens": "the Factory Preset/Reset page rewrites the user area, run with WRITE; whether the whole area or a chosen range was not read; that it restores the factory user data, as its name says, is inferred",
+   "Tag": "code; the factory data inferred"
+  },
+  {
+   "ID": "K5",
+   "Where": "`test`",
+   "What happens": "how the factory test is left was not found",
+   "Tag": "code (entry); the rest not read"
   }
  ],
- "traps": []
+ "traps": [
+  {
+   "ID": "R1",
+   "Trap": "`test`",
+   "Why": "a factory test with a destructive Factory Preset/Reset page",
+   "Can a script get in": "no: only by keys at power-on",
+   "Way out": "unknown; a power cycle (inferred)",
+   "Tag": "code (entry); the way out inferred"
+  }
+ ]
 }

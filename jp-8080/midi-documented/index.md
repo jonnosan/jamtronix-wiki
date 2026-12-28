@@ -54,4 +54,14 @@ Roland, JP-8080 owner's manual, appendix: MIDI implementation (model JP-8080, ve
 
 ## Where the unit differs from the documents
 
-Nothing was tried on a unit.
+Nothing was tried on a unit. A read of the JP-8000 1.05 and JP-8080 1.04 builds ([sources.md](https://wiki.jamtronix.com/jp-8080/sources/index.md#firmware-builds-read)) shows how the documented messages are handled; nothing in it contradicts Roland's tables.
+
+| ID | Point | Tag |
+|---|---|---|
+| W1 | The header the receiver compares is `F0 41 00 00 06 12` in the JP-8000 image (at `0x2C1A`) and `F0 41 10 00 06 12` in the JP-8080 image (at `0x4E5DB`); the receiver matches the incoming device byte against that fixed header byte (00 on the JP-8000, 10 on the JP-8080), not against the user's Device ID setting, which only sets the byte the unit transmits | code |
+| W2 | Sent SysEx carries the Device ID setting (held at `0x210085`), factory `10` | code; the factory value documented |
+| W3 | RQ1 is answered with DT1, so the whole address map can be read back, as documented | code |
+| W4 | The model ID `00 06` is shared across the family; patch, performance, pattern, motion and system data are all written by DT1 | code |
+| W5 | The running-mode parser handles note on and off, control change, program change, aftertouch, pitch bend and SysEx, and also `FF`-style meta events from standard MIDI files, used inside for RPS and pattern playback | code |
+| W6 | The same DT1 framing also carries the operating-system update ([midi-undocumented.md](https://wiki.jamtronix.com/jp-8080/midi-undocumented/index.md#X3)) | code |
+| W7 | REMOTE KBD and its REMOTE WAITING screen are note and controller playing only: no message reads the panel or presses its keys | code |

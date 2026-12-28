@@ -1,24 +1,41 @@
 # Roland JP-8080: boot and firmware
 
+From a read of two builds, JP-8000 1.05 (the main target) and JP-8080 1.04 (cross-checked), and from the documents and projects named in each row. The two models share one firmware family: the same internal codename (`JD-4 VER1.00 '96`), the same interface string tables and the same self-test (code). Addresses are the JP-8000 1.05 image's unless a row says otherwise. Builds are in [sources.md](https://wiki.jamtronix.com/jp-8080/sources/index.md#firmware-builds-read).
+
 ## Firmware images
 
 | ID | Part | Where it lives | Versions | Tag |
 |---|---|---|---|---|
-| V1 | Program | one 512 KB image (JP-8000) or 1 MB image (JP-8080) at address 0 of the H8/3002; the chip type is not stated in the sources; the JP-8000's is rewritable, since Roland updates it over MIDI | JP-8000: 1.05 the last; JP-8080: 1.04 the newest named | sizes reported ([Gearmulator](https://github.com/dsp56300/gearmulator/tree/main/source/ronaldo/je8086/jeLib)); 1.05 documented ([Roland](https://www.roland.com/us/support/by_product/jp-8000/updates_drivers/)); 1.04 reported ([jp8080-plugin](https://github.com/williamhayesyoung/jp8080-plugin)); rewritable inferred |
+| V1 | Program | one image at address 0 of the H8/3002: 512 KB on the JP-8000; on the JP-8080, 1 MB of program space (reported) and a 917,504-byte image read (`0xE0000`), so whether the top 128 KB is blank or was not read is open; plain code and data, with no wrapper, packing or encryption; the self-test names a flash ROM, and the code holds strings for exchanging the ROM | JP-8000: 1.05 the last; JP-8080: 1.04 the newest named | image read: code; 1 MB reported ([Gearmulator](https://github.com/dsp56300/gearmulator/tree/main/source/ronaldo/je8086/jeLib)); 1.05 documented ([Roland](https://www.roland.com/us/support/by_product/jp-8000/updates_drivers/)); 1.04 reported ([jp8080-plugin](https://github.com/williamhayesyoung/jp8080-plugin)) |
 | V2 | Factory sounds | inside the program image: the patches, then the performances (JP-8000); the JP-8080 keeps its performances apart | | reported ([Gearmulator](https://github.com/dsp56300/gearmulator/blob/main/source/ronaldo/je8086/jeLib/rom.cpp)) |
-| V3 | ESP programs | loaded by the H8 into the ESPs' host windows; where in the image they sit is not published | | inferred |
+| V3 | ESP programs | loaded by the H8/3002 into the ESPs' host windows; where in the image they sit was not examined | | inferred |
+| V4 | Layout of the JP-8000 image | vector table `0x000000`–`0xFF`, program from `0x000200` to about `0x80000` (code, preset, wavetable and parameter data; about a quarter is code), string, menu and preset tables from about `0x50000` | 1.05 | code |
 
 ## Boot sequence
 
 | ID | Step | Tag |
 |---|---|---|
-| B1 | The H8/3002 runs from address 0; the battery SRAM keeps user data across power-off | reported ([Gearmulator](https://github.com/dsp56300/gearmulator/blob/main/source/ronaldo/je8086/jeLib/je8086.h)); battery documented |
-| B2 | With blank SRAM the unit reports damaged memory and makes no sound until a factory reset is run | reported ([jp8080-plugin](https://github.com/williamhayesyoung/jp8080-plugin)) |
-| B3 | Power Up Mode chooses whether it starts on performance U-11 or the last one used | documented |
+| B1 | The CPU starts in advanced mode, big-endian: the reset vector at 0 (`00 00 02 00`) sends it to `0x200`; the interrupt vectors jump through trampolines at `0x4000`; the battery SRAM keeps user data across power-off | code; battery documented |
+| B2 | From `0x200` the reset code runs a power-on self-test and updater routine (at `00161C`), then the main program (at `004100`); the updater is reached through this path | code |
+| B3 | The self-test checks CPU, DSP, SRAM and battery and shows each as OK or NG; on a failure it shows a flash ROM error, a call-service message or a low-battery warning | code |
+| B4 | The reset code latches the panel key matrix as it stands at power-on (16 bytes at `0x20581A`); this snapshot decides whether the factory test opens (K1, K2) | code |
+| B5 | With blank SRAM the unit reports damaged memory and makes no sound until a factory reset is run | reported ([jp8080-plugin](https://github.com/williamhayesyoung/jp8080-plugin)) |
+| B6 | Power Up Mode chooses whether it starts on performance U-11 or the last one used | documented |
 
 ### Power-on keys
 
-None documented or reported. The demo songs are SHIFT + EXIT, not a power-on key (documented).
+None documented or reported. The demo songs are SHIFT + EXIT, not a power-on key (documented). The code has two key combinations that open the factory test, known only as positions in the key matrix (scan row and bit): which buttons they are has not been worked out.
+
+| ID | Keys held at power-on | Result | Tag |
+|---|---|---|---|
+| K1 | the keys at row 0 bit 0, row 2 bit 4 and row 3 bit 4 of the key matrix | factory test menu (the routine at `036F6C`) | code |
+| K2 | the keys at row 0 bit 0 and row 0 bit 2 | factory test menu (the routine at `037EB2`) | code |
+
+The factory test's pages are in [menu-map.md](https://wiki.jamtronix.com/jp-8080/menu-map/index.md#states): MIDI, Sw&LED, Bend, Ribbon, A-D (an NG per converter channel), Hold, LCD and Sound Test, with Card and Input Test on the JP-8080, and a Factory Preset/Reset page that rewrites the user area on WRITE (code); whether it rewrites the whole area or a chosen range was not read.
+
+### Other hidden content
+
+An `Introduce` screen of developer credits sits in the JP-8000 image at `0x75A93` (code); how it is called up was not found.
 
 ## Firmware update
 
@@ -27,11 +44,31 @@ None documented or reported. The demo songs are SHIFT + EXIT, not a power-on key
 | U1 | JP-8000: Roland's operating system 1.05 is a standard MIDI file of SysEx, played from a sequencer (or Roland's SMF update application on a PC) into MIDI In; the readme with it gives the steps | documented ([Roland](https://www.roland.com/us/support/by_product/jp-8000/updates_drivers/)) |
 | U2 | JP-8080: Roland's support pages list no update; no update route is documented | documented (none listed) |
 | U3 | Back up the user area with a bulk dump (ALL) or to a SmartMedia card before any update or reset | documented (the dump and card) |
+| U4 | The updater is in the JP-8000's boot code, beside the self-test: its strings are `JP-8000 Updater Ver.`, `Erase your data!`, `[Power off]` and `Your data erased` | code |
+| U5 | The update comes in Roland's DT1 framing, the same as parameter data: `F0 41 dev 00 06 12`. The receiver (at `001346`) drains the MIDI receive buffer, matches the header, stores the payload from `0x210000`, keeps a running byte checksum at `0x200000`, and refuses a size of `0x80000` or more. The JP-8080's size limit was not checked; its `0xE0000` image is larger than this one | code |
+| U6 | The exact condition that selects the updater over a normal start (a key at power-on, an arriving update, or a flag in SRAM), the address and length layout of the update stream, and the checksum's exact algorithm were not worked out | open |
+| U7 | Recovery from a failed update is not established: the read did not determine whether the boot and updater code sit in a part of the program that an update leaves alone | open |
+| U8 | The strings read are the JP-8000's; whether the JP-8080 1.04 build carries the same updater was not checked | open |
+
+## Custom firmware
+
+| ID | Point | Tag |
+|---|---|---|
+| CF1 | The OS is meant to be replaced: the code has strings for exchanging the ROM, and the updater (U4, U5) takes a new one over MIDI | code |
+| CF2 | No encryption or signature was seen: the image is plain code and data | code |
+| CF3 | The delivery format is known in outline: DT1 `F0 41 dev 00 06 12`, payload to `0x210000`, below `0x80000` bytes on the JP-8000 (the JP-8080's limit not checked), a byte checksum | code |
+| CF4 | The CPU is an H8/3002 (H8/300H family) in advanced mode, big-endian; [Ghidra](https://github.com/NationalSecurityAgency/ghidra)'s H8 support (12.2) decompiles the code cleanly, and a build would use `h8300-elf` with `-mh` (H8/300H), not `-ms` | CPU reported; the decompile code |
+| CF5 | Not solved and not tried: the stream's address and length layout, the checksum algorithm, and whether the updater checks anything beyond a plain checksum. No image was built | open |
+| CF6 | The sound engine runs on the ESPs, whose instruction set was worked out by giulioz and The Usual Suspects ([39C3 talk](https://media.ccc.de/v/39c3-from-silicon-to-darude-sand-storm-breaking-famous-synthesizer-dsps), [JE-8086 notes](https://theusualsuspects.io/technical/je8086)); [Gearmulator](https://github.com/dsp56300/gearmulator/tree/main/source/ronaldo/custom_chips/esp) ships a bit-accurate ESP interpreter; the ESP programs were not analysed in this read | reported; the gap open |
+
+So a custom H8/300H build looks feasible in principle; the open points in CF5, and recovery from a failed update (U7), stand between it and a unit.
 
 ## Open questions
 
 | ID | Question |
 |---|---|
 | Q1 | The program chip on each model, socketed or not |
-| Q2 | The JP-8000 update's packet format and whether the JP-8080 has the same loader |
-| Q3 | Whether a JP-8080 test mode exists |
+| Q2 | How the updater is entered, its stream layout and checksum, and whether the JP-8080 build has it (U6, U8) |
+| Q3 | Which panel buttons are the factory test's key-matrix positions (K1, K2); the Sw&LED test's key table or a unit would settle it |
+| Q4 | Whether a failed update can be recovered from (U7) |
+| Q5 | How the `Introduce` credits screen is called up |

@@ -11661,22 +11661,22 @@
   "slug": "jp-8080",
   "name": "JP-8080 (JP-8000 family)",
   "maker": "Roland",
-  "cpu": "Hitachi H8/3002, 16 MHz (reported)",
-  "firmware": "none read: documents only; JP-8080 1.04 named by jp8080-plugin, JP-8000 1.05 from Roland",
-  "documented": "complete: Roland's implementation 1.00, the address map from system to motion data, RQ1 and DT1, the Identity Reply, CCs, clock",
-  "undocumented": "none found",
-  "memory_map": "the H8 map and five Roland ESP chips (TC170C140), reverse-engineered to bit accuracy (39C3 talk); both models run in Gearmulator's JE-8086",
-  "boot": "JP-8000: OS 1.05 as an SMF; none published for the JP-8080",
+  "cpu": "Hitachi H8/3002 (H8/300H, advanced mode), 16 MHz (reported)",
+  "firmware": "JP-8000 1.05 and JP-8080 1.04 read (one firmware family); JP-8000 1.05 is Roland's last, 1.04 the newest JP-8080 named by jp8080-plugin",
+  "documented": "complete: Roland's implementation 1.00, the address map from system to motion data, RQ1 and DT1, the Identity Reply, CCs, clock; the code's receiver agrees",
+  "undocumented": "in the JP-8000 code: an OS updater on DT1's own framing (F0 41 dev 00 06 12, payload to RAM, byte checksum); no display read or key press",
+  "memory_map": "a memory map from the JP-8000 code beside Gearmulator's H8 map, and five Roland ESP chips (TC170C140), reverse-engineered to bit accuracy (39C3 talk); both models run in Gearmulator's JE-8086",
+  "boot": "a factory test by keys held at power-on (key-matrix positions, buttons not resolved); a power-on self-test; JP-8000: OS 1.05 as an SMF; none published for the JP-8080",
   "study": [
-   "documents",
+   "firmware",
    null,
    null
   ],
   "kind": "synth",
   "form": "rack",
   "year": 1996,
-  "storage": "One program image, 512 KB on the JP-8000, 1 MB on the JP-8080 (reported); flash on the JP-8000 (inferred); see V1",
-  "update": "JP-8000: an SMF of SysEx played into MIDI In (documented); JP-8080: none published (U2)",
+  "storage": "One plain program image at address 0: 512 KB on the JP-8000; on the JP-8080 a 917,504-byte image (code) in 1 MB of program space (reported), so whether the top 128 KB is blank or was not read is open; the self-test names a flash ROM (code); see V1",
+  "update": "JP-8000: an SMF of SysEx played into MIDI In (documented); in the boot code, an updater takes the OS in DT1 framing F0 41 dev 00 06 12 into RAM at 0x210000, under 0x80000 bytes on the JP-8000, with a byte checksum (code: U4, U5); how it is entered, whether the JP-8080 build has it, and whether a failed update can be redone, are open; JP-8080: no update published (U2)",
   "emulator": [
    "Gearmulator JE-8086",
    "jp8080-plugin"
@@ -11695,7 +11695,7 @@
   "processors": {
    "cpu": {
     "family": "Hitachi H8",
-    "part": "H8/3002, 16 MHz",
+    "part": "H8/3002, advanced mode, 16 MHz",
     "rows": [
      "P1",
      "H1"
@@ -11718,11 +11718,11 @@
   },
   "capabilities": [
    "any-page-by-message",
-   "field-update",
-   "not-yet-studied"
+   "service-mode",
+   "field-update"
   ],
-  "last_changed": "2026-12-28",
-  "commit": "84a19b1",
+  "last_changed": "2026-12-29",
+  "commit": "54b0b1b",
   "url": "https://wiki.jamtronix.com/jp-8080/",
   "pages": [
    {

@@ -28,11 +28,12 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 .grid>main:only-child{grid-column:1/-1}
 .copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Roland JP-8080 (JP-8000 family): Boot and firmware", "url": "https://wiki.jamtronix.com/jp-8080/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-28", "description": "Roland JP-8080 (JP-8000 family): flash layout, boot, power-on keys, update and recovery"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Roland JP-8080 (JP-8000 family): Boot and firmware"><meta property="og:url" content="https://wiki.jamtronix.com/jp-8080/boot-and-firmware/"><meta property="og:description" content="Roland JP-8080 (JP-8000 family): flash layout, boot, power-on keys, update and recovery"><meta property="og:image" content="https://wiki.jamtronix.com/og/jp-8080.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Roland JP-8080 (JP-8000 family): Boot and firmware", "url": "https://wiki.jamtronix.com/jp-8080/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-29", "description": "Roland JP-8080 (JP-8000 family): flash layout, boot, power-on keys, update and recovery"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Roland JP-8080 (JP-8000 family): Boot and firmware"><meta property="og:url" content="https://wiki.jamtronix.com/jp-8080/boot-and-firmware/"><meta property="og:description" content="Roland JP-8080 (JP-8000 family): flash layout, boot, power-on keys, update and recovery"><meta property="og:image" content="https://wiki.jamtronix.com/og/jp-8080.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
 <header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#boot-sequence">Boot sequence</a></li><ul><li><a href="#power-on-keys">Power-on keys</a></li></ul><li><a href="#firmware-update">Firmware update</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">JP-8080 (JP-8000 family) pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/roland/">Roland</a> › <a href="/jp-8080/">JP-8080 (JP-8000 family)</a> › Boot and firmware · last changed 28 Dec 2026 (84a19b1) · <a id="report" data-title="JP-8080 (JP-8000 family) Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/jp-8080/boot-and-firmware.md">GitHub</a> · <a href="/jp-8080/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Roland JP-8080 (JP-8000 family): Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/jp-8080/boot-and-firmware/ (last changed 28 Dec 2026, 84a19b1). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/jp-8080/" >Overview</a><a href="/jp-8080/midi-documented/" >Documented MIDI</a><a href="/jp-8080/midi-undocumented/" >Undocumented MIDI</a><a href="/jp-8080/hardware/" >Hardware</a><a href="/jp-8080/boot-and-firmware/" class="on">Boot and firmware</a><a href="/jp-8080/file-formats/" >File formats</a><a href="/jp-8080/menu-map/" >Menu map</a><a href="/jp-8080/sources/" >Sources</a><a href="/jp-8080/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="roland-jp-8080-boot-and-firmware">Roland JP-8080: boot and firmware</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#boot-sequence">Boot sequence</a></li><ul><li><a href="#power-on-keys">Power-on keys</a></li><li><a href="#other-hidden-content">Other hidden content</a></li></ul><li><a href="#firmware-update">Firmware update</a></li><li><a href="#custom-firmware">Custom firmware</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">JP-8080 (JP-8000 family) pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/roland/">Roland</a> › <a href="/jp-8080/">JP-8080 (JP-8000 family)</a> › Boot and firmware · last changed 29 Dec 2026 (54b0b1b) · <a id="report" data-title="JP-8080 (JP-8000 family) Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/jp-8080/boot-and-firmware.md">GitHub</a> · <a href="/jp-8080/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Roland JP-8080 (JP-8000 family): Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/jp-8080/boot-and-firmware/ (last changed 29 Dec 2026, 54b0b1b). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/jp-8080/" >Overview</a><a href="/jp-8080/midi-documented/" >Documented MIDI</a><a href="/jp-8080/midi-undocumented/" >Undocumented MIDI</a><a href="/jp-8080/hardware/" >Hardware</a><a href="/jp-8080/boot-and-firmware/" class="on">Boot and firmware</a><a href="/jp-8080/file-formats/" >File formats</a><a href="/jp-8080/menu-map/" >Menu map</a><a href="/jp-8080/sources/" >Sources</a><a href="/jp-8080/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="roland-jp-8080-boot-and-firmware">Roland JP-8080: boot and firmware</h1>
+<p>From a read of two builds, JP-8000 1.05 (the main target) and JP-8080 1.04 (cross-checked), and from the documents and projects named in each row. The two models share one firmware family: the same internal codename (<code>JD-4 VER1.00 '96</code>), the same interface string tables and the same self-test (<span class="t t-code">code</span>). Addresses are the JP-8000 1.05 image's unless a row says otherwise. Builds are in <a href="/jp-8080/sources/#firmware-builds-read">Sources</a>.</p>
 <h2 id="firmware-images">Firmware images</h2>
 <div class="tw"><table>
 <thead>
@@ -48,9 +49,9 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <tr>
 <td><a class="rid" id="V1" href="#V1">V1</a></td>
 <td>Program</td>
-<td>one 512 KB image (JP-8000) or 1 MB image (JP-8080) at address 0 of the H8/3002; the chip type is not stated in the sources; the JP-8000's is rewritable, since Roland updates it over MIDI</td>
+<td>one image at address 0 of the H8/3002: 512 KB on the JP-8000; on the JP-8080, 1 MB of program space (<span class="t t-reported">reported</span>) and a 917,504-byte image read (<code>0xE0000</code>), so whether the top 128 KB is blank or was not read is open; plain code and data, with no wrapper, packing or encryption; the self-test names a flash ROM, and the code holds strings for exchanging the ROM</td>
 <td>JP-8000: 1.05 the last; JP-8080: 1.04 the newest named</td>
-<td>sizes <span class="t t-reported">reported</span> (<a href="https://github.com/dsp56300/gearmulator/tree/main/source/ronaldo/je8086/jeLib">Gearmulator</a>); 1.05 <span class="t t-documented">documented</span> (<a href="https://www.roland.com/us/support/by_product/jp-8000/updates_drivers/">Roland</a>); 1.04 <span class="t t-reported">reported</span> (<a href="https://github.com/williamhayesyoung/jp8080-plugin">jp8080-plugin</a>); rewritable <span class="t t-inferred">inferred</span></td>
+<td>image read: <span class="t t-code">code</span>; 1 MB <span class="t t-reported">reported</span> (<a href="https://github.com/dsp56300/gearmulator/tree/main/source/ronaldo/je8086/jeLib">Gearmulator</a>); 1.05 <span class="t t-documented">documented</span> (<a href="https://www.roland.com/us/support/by_product/jp-8000/updates_drivers/">Roland</a>); 1.04 <span class="t t-reported">reported</span> (<a href="https://github.com/williamhayesyoung/jp8080-plugin">jp8080-plugin</a>)</td>
 </tr>
 <tr>
 <td><a class="rid" id="V2" href="#V2">V2</a></td>
@@ -62,9 +63,16 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <tr>
 <td><a class="rid" id="V3" href="#V3">V3</a></td>
 <td>ESP programs</td>
-<td>loaded by the H8 into the ESPs' host windows; where in the image they sit is not published</td>
+<td>loaded by the H8/3002 into the ESPs' host windows; where in the image they sit was not examined</td>
 <td></td>
 <td><span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="V4" href="#V4">V4</a></td>
+<td>Layout of the JP-8000 image</td>
+<td>vector table <code>0x000000</code>–<code>0xFF</code>, program from <code>0x000200</code> to about <code>0x80000</code> (<span class="t t-code">code</span>, preset, wavetable and parameter data; about a quarter is <span class="t t-code">code</span>), string, menu and preset tables from about <code>0x50000</code></td>
+<td>1.05</td>
+<td><span class="t t-code">code</span></td>
 </tr>
 </tbody>
 </table></div>
@@ -80,23 +88,65 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <tbody>
 <tr>
 <td><a class="rid" id="B1" href="#B1">B1</a></td>
-<td>The H8/3002 runs from address 0; the battery SRAM keeps user data across power-off</td>
-<td><span class="t t-reported">reported</span> (<a href="https://github.com/dsp56300/gearmulator/blob/main/source/ronaldo/je8086/jeLib/je8086.h">Gearmulator</a>); battery <span class="t t-documented">documented</span></td>
+<td>The CPU starts in advanced mode, big-endian: the reset vector at 0 (<code>00 00 02 00</code>) sends it to <code>0x200</code>; the interrupt vectors jump through trampolines at <code>0x4000</code>; the battery SRAM keeps user data across power-off</td>
+<td><span class="t t-code">code</span>; battery <span class="t t-documented">documented</span></td>
 </tr>
 <tr>
 <td><a class="rid" id="B2" href="#B2">B2</a></td>
+<td>From <code>0x200</code> the reset code runs a power-on self-test and updater routine (at <code>00161C</code>), then the main program (at <code>004100</code>); the updater is reached through this path</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B3" href="#B3">B3</a></td>
+<td>The self-test checks CPU, DSP, SRAM and battery and shows each as OK or NG; on a failure it shows a flash ROM error, a call-service message or a low-battery warning</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B4" href="#B4">B4</a></td>
+<td>The reset code latches the panel key matrix as it stands at power-on (16 bytes at <code>0x20581A</code>); this snapshot decides whether the factory test opens (K1, K2)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B5" href="#B5">B5</a></td>
 <td>With blank SRAM the unit reports damaged memory and makes no sound until a factory reset is run</td>
 <td><span class="t t-reported">reported</span> (<a href="https://github.com/williamhayesyoung/jp8080-plugin">jp8080-plugin</a>)</td>
 </tr>
 <tr>
-<td><a class="rid" id="B3" href="#B3">B3</a></td>
+<td><a class="rid" id="B6" href="#B6">B6</a></td>
 <td>Power Up Mode chooses whether it starts on performance U-11 or the last one used</td>
 <td><span class="t t-documented">documented</span></td>
 </tr>
 </tbody>
 </table></div>
 <h3 id="power-on-keys">Power-on keys</h3>
-<p>None documented or reported. The demo songs are SHIFT + EXIT, not a power-on key (<span class="t t-documented">documented</span>).</p>
+<p>None documented or reported. The demo songs are SHIFT + EXIT, not a power-on key (<span class="t t-documented">documented</span>). The code has two key combinations that open the factory test, known only as positions in the key matrix (scan row and bit): which buttons they are has not been worked out.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Keys held at power-on</th>
+<th>Result</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="K1" href="#K1">K1</a></td>
+<td>the keys at row 0 bit 0, row 2 bit 4 and row 3 bit 4 of the key matrix</td>
+<td>factory test menu (the routine at <code>036F6C</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K2" href="#K2">K2</a></td>
+<td>the keys at row 0 bit 0 and row 0 bit 2</td>
+<td>factory test menu (the routine at <code>037EB2</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>The factory test's pages are in <a href="/jp-8080/menu-map/#states">Menu map</a>: MIDI, Sw&amp;LED, Bend, Ribbon, A-D (an NG per converter channel), Hold, LCD and Sound Test, with Card and Input Test on the JP-8080, and a Factory Preset/Reset page that rewrites the user area on WRITE (<span class="t t-code">code</span>); whether it rewrites the whole area or a chosen range was not read.</p>
+<h3 id="other-hidden-content">Other hidden content</h3>
+<p>An <code>Introduce</code> screen of developer credits sits in the JP-8000 image at <code>0x75A93</code> (<span class="t t-code">code</span>); how it is called up was not found.</p>
 <h2 id="firmware-update">Firmware update</h2>
 <div class="tw"><table>
 <thead>
@@ -122,8 +172,76 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <td>Back up the user area with a bulk dump (ALL) or to a SmartMedia card before any update or reset</td>
 <td><span class="t t-documented">documented</span> (the dump and card)</td>
 </tr>
+<tr>
+<td><a class="rid" id="U4" href="#U4">U4</a></td>
+<td>The updater is in the JP-8000's boot code, beside the self-test: its strings are <code>JP-8000 Updater Ver.</code>, <code>Erase your data!</code>, <code>[Power off]</code> and <code>Your data erased</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U5" href="#U5">U5</a></td>
+<td>The update comes in Roland's DT1 framing, the same as parameter data: <code>F0 41 dev 00 06 12</code>. The receiver (at <code>001346</code>) drains the MIDI receive buffer, matches the header, stores the payload from <code>0x210000</code>, keeps a running byte checksum at <code>0x200000</code>, and refuses a size of <code>0x80000</code> or more. The JP-8080's size limit was not checked; its <code>0xE0000</code> image is larger than this one</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U6" href="#U6">U6</a></td>
+<td>The exact condition that selects the updater over a normal start (a key at power-on, an arriving update, or a flag in SRAM), the address and length layout of the update stream, and the checksum's exact algorithm were not worked out</td>
+<td>open</td>
+</tr>
+<tr>
+<td><a class="rid" id="U7" href="#U7">U7</a></td>
+<td>Recovery from a failed update is not established: the read did not determine whether the boot and updater code sit in a part of the program that an update leaves alone</td>
+<td>open</td>
+</tr>
+<tr>
+<td><a class="rid" id="U8" href="#U8">U8</a></td>
+<td>The strings read are the JP-8000's; whether the JP-8080 1.04 build carries the same updater was not checked</td>
+<td>open</td>
+</tr>
 </tbody>
 </table></div>
+<h2 id="custom-firmware">Custom firmware</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Point</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="CF1" href="#CF1">CF1</a></td>
+<td>The OS is meant to be replaced: the code has strings for exchanging the ROM, and the updater (U4, U5) takes a new one over MIDI</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="CF2" href="#CF2">CF2</a></td>
+<td>No encryption or signature was seen: the image is plain code and data</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="CF3" href="#CF3">CF3</a></td>
+<td>The delivery format is known in outline: DT1 <code>F0 41 dev 00 06 12</code>, payload to <code>0x210000</code>, below <code>0x80000</code> bytes on the JP-8000 (the JP-8080's limit not checked), a byte checksum</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="CF4" href="#CF4">CF4</a></td>
+<td>The CPU is an H8/3002 (H8/300H family) in advanced mode, big-endian; <a href="https://github.com/NationalSecurityAgency/ghidra">Ghidra</a>'s H8 support (12.2) decompiles the code cleanly, and a build would use <code>h8300-elf</code> with <code>-mh</code> (H8/300H), not <code>-ms</code></td>
+<td>CPU <span class="t t-reported">reported</span>; the decompile <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="CF5" href="#CF5">CF5</a></td>
+<td>Not solved and not tried: the stream's address and length layout, the checksum algorithm, and whether the updater checks anything beyond a plain checksum. No image was built</td>
+<td>open</td>
+</tr>
+<tr>
+<td><a class="rid" id="CF6" href="#CF6">CF6</a></td>
+<td>The sound engine runs on the ESPs, whose instruction set was worked out by giulioz and The Usual Suspects (<a href="https://media.ccc.de/v/39c3-from-silicon-to-darude-sand-storm-breaking-famous-synthesizer-dsps">39C3 talk</a>, <a href="https://theusualsuspects.io/technical/je8086">JE-8086 notes</a>); <a href="https://github.com/dsp56300/gearmulator/tree/main/source/ronaldo/custom_chips/esp">Gearmulator</a> ships a bit-accurate ESP interpreter; the ESP programs were not analysed in this read</td>
+<td><span class="t t-reported">reported</span>; the gap open</td>
+</tr>
+</tbody>
+</table></div>
+<p>So a custom H8/300H build looks feasible in principle; the open points in CF5, and recovery from a failed update (U7), stand between it and a unit.</p>
 <h2 id="open-questions">Open questions</h2>
 <div class="tw"><table>
 <thead>
@@ -139,15 +257,23 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 </tr>
 <tr>
 <td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
-<td>The JP-8000 update's packet format and whether the JP-8080 has the same loader</td>
+<td>How the updater is entered, its stream layout and checksum, and whether the JP-8080 build has it (U6, U8)</td>
 </tr>
 <tr>
 <td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
-<td>Whether a JP-8080 test mode exists</td>
+<td>Which panel buttons are the factory test's key-matrix positions (K1, K2); the Sw&amp;LED test's key table or a unit would settle it</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q4" href="#Q4">Q4</a></td>
+<td>Whether a failed update can be recovered from (U7)</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q5" href="#Q5">Q5</a></td>
+<td>How the <code>Introduce</code> credits screen is called up</td>
 </tr>
 </tbody>
-</table></div><div data-pagefind-ignore><h2 id="pages">JP-8080 (JP-8000 family) pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/jp-8080/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/jp-8080/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/jp-8080/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/jp-8080/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/jp-8080/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/jp-8080/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/jp-8080/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/jp-8080/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>28 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 29 Dec 2026 from 0a877fe · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+</table></div><div data-pagefind-ignore><h2 id="pages">JP-8080 (JP-8000 family) pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/jp-8080/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/jp-8080/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/jp-8080/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/jp-8080/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/jp-8080/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/jp-8080/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/jp-8080/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/jp-8080/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>29 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 29 Dec 2026 from 54b0b1b · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
