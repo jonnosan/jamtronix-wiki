@@ -1,0 +1,117 @@
+{
+ "device": "morpheus",
+ "home": [
+  "play"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "Eight buttons, among them PRESET and two cursor keys",
+   "What it does": "modes and navigation; the other buttons' names are not in the sources read",
+   "Remote": "not known ([U2](midi-undocumented.md#U2))",
+   "Tag": "reported"
+  },
+  {
+   "ID": "C2",
+   "Control": "Data wheel",
+   "What it does": "values and selection",
+   "Remote": "not known",
+   "Tag": "reported"
+  },
+  {
+   "ID": "C3",
+   "Control": "Volume knob, headphones, power switch",
+   "What it does": "",
+   "Remote": "none",
+   "Tag": "reported"
+  },
+  {
+   "ID": "C4",
+   "Control": "Card slot",
+   "What it does": "presets, hyperpresets and midimaps on a memory card",
+   "Remote": "none",
+   "Tag": "reported"
+  }
+ ],
+ "states": {
+  "play": {
+   "ID": "S1",
+   "State": "`play`",
+   "You see": "the current preset, hyperpreset or midimap",
+   "Path": "(home)",
+   "Set here": "the selection, by the wheel",
+   "Tag": "reported"
+  },
+  "preset": {
+   "ID": "S2",
+   "State": "`preset`",
+   "You see": "the preset view an editor needs before its changes take effect",
+   "Path": "PRESET",
+   "Set here": "",
+   "Tag": "reported ([Morphedit](https://github.com/SaintFlipper/morphedit), [Edisyn](https://github.com/eclab/edisyn/tree/master/edisyn/synth/emumorpheus))"
+  },
+  "diag": {
+   "ID": "S3",
+   "State": "`diag`",
+   "You see": "diagnostics; initialise and reboot among its items",
+   "Path": "power-on: CURSOR LEFT+CURSOR RIGHT",
+   "Set here": "",
+   "Tag": "reported ([polynominal](http://www.polynominal.com/site/studio/gear/synth/emu-ultraproteus/index.html), UltraProteus)"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power-on",
+   "to": "play",
+   "when": "no key held",
+   "remote": "none",
+   "tag": "reported"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: CURSOR LEFT+CURSOR RIGHT",
+   "to": "diag",
+   "when": "UltraProteus; Morpheus inferred",
+   "remote": "none",
+   "tag": "reported"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "play"
+   ],
+   "do": "PRESET",
+   "to": "preset",
+   "when": "",
+   "remote": "none",
+   "tag": "reported"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "preset"
+   ],
+   "do": "wheel",
+   "to": "same",
+   "when": "another preset",
+   "remote": "Bank Select CC 32 and a program change",
+   "tag": "reported"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "K1",
+   "Where": "`diag`",
+   "What happens": "initialise clears user memory; use only initialise and reboot there",
+   "Tag": "reported ([polynominal](http://www.polynominal.com/site/studio/gear/synth/emu-ultraproteus/index.html))"
+  }
+ ],
+ "traps": []
+}

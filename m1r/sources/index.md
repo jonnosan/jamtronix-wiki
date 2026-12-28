@@ -1,0 +1,36 @@
+# Korg M1R: sources
+
+## Documents
+
+| ID | Title | Version, date | Where from | Used for |
+|---|---|---|---|---|
+| D1 | Korg, M1R owner's manual (English) | 1988 | [soundprogramming.net](https://soundprogramming.net/synthesizers/korg/korg-m1r/) | panels, modes, Global functions, MIDI implementation, specifications |
+| D2 | Korg, M1R owner's manual (Japanese) | Korg library, 2016 upload | [korg.com](https://www.korg.com/jp/support/download/manual/1/198/3164/) | the maker's own copy; listed for completeness |
+| D3 | Korg, M1 owner's manual | — | [korg.com](https://cdn.korg.com/us/support/download/files/e223761dc7dee38a7c3c76983ddf2ea1.pdf) | the keyboard, for comparison |
+| D4 | Korg, M1/PCM card list | — | [korg.com](https://cdn.korg.com/us/support/download/files/d2bc9ad55e2fec9e5084f522d230cd41.pdf) | which cards go together |
+| D5 | Korg, M1 factory preload | — | [korg.com](https://www.korg.com/us/support/download/software/1/139/3374/) | the factory data as SysEx |
+
+Facts are paraphrased from these documents, not quoted.
+
+## Firmware builds read
+
+None. MAME lists the M1R 1.06 and M1R EX 1.12 EPROM pairs with their checksums in its
+[driver](https://github.com/mamedev/mame/blob/master/src/mame/korg/korgm1.cpp); Korg never published an image.
+
+## Tools
+
+None.
+
+## Prior art
+
+| ID | Project | What it covers |
+|---|---|---|
+| A1 | [MAME korgm1.cpp](https://github.com/mamedev/mame/blob/master/src/mame/korg/korgm1.cpp) | M1, M1 EX, M1R, M1R EX and M1 Plus+1 drivers, not working: V50, the I/O map in comments, panel keys, EPROM sets |
+| A2 | [tfraudet/za0](https://github.com/tfraudet/za0) | M1 emulator plug-in running OS Rev 19 on an emulated V50 with modelled sound chips; cards; the M1 only |
+| A3 | [Lemus: Korg M1](https://github.com/lemus-dev/lemus/tree/main/machines/korgm1) | M1 emulator in the Lemus plug-in set: MAME's V50 core and rebuilt TG, VDF and MDE chips |
+| A4 | [luginf/Me-1-synth](https://github.com/luginf/Me-1-synth) | the M1 engine of [Michi71/PicoVintageSynthCollection](https://github.com/Michi71/PicoVintageSynthCollection) as a plug-in: a reimplementation, not a chip emulation; all 33 effects |
+| A5 | [hsiboy/Korg-Librarian](https://github.com/hsiboy/Korg-Librarian) | early browser librarian for the M1's SysEx; notes on Korg's MIDI implementation |
+| A7 | [Sweetwater: M1R and M1R EX initialising](https://www.sweetwater.com/sweetcare/articles/initialize-reset-preload-korg-m1r-m1rex/) | power-on initialise and ROM check keys |
+| A8 | [Syntaur forum: M1 self-test](https://forums.syntaur.com/t/does-the-korg-m1-have-a-self-test-diagnostic-mode/7941) | no self-test mode found in the M1 service manual |
+| A9 | [altstrument: M1](https://altstrument.org/devices/korg-m1/) | the custom-firmware directory's page: no firmware, the za0 emulator and a librarian |
+| A10 | [awesome-music-gear-firmware: Korg](https://github.com/Lapin/awesome-music-gear-firmware#korg) | the list's Korg heading; no M1 entry |

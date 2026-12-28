@@ -1,0 +1,568 @@
+{
+ "device": "m1r",
+ "home": [
+  "prog"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "COMBI, EDIT COMBI, PROG, EDIT PROG, SEQ, GLOBAL",
+   "What it does": "the six modes",
+   "Remote": "SysEx mode change (`4B` is sent; mode data `42` on request)",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C2",
+   "Control": "INT, CARD",
+   "What it does": "internal or card memory",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C3",
+   "Control": "Number keys 0–9",
+   "What it does": "numbers; in an edit or Global mode, the function",
+   "Remote": "program change in PROG and COMBI",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C4",
+   "Control": "PAGE +, PAGE −",
+   "What it does": "the pages of a function",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C5",
+   "Control": "Cursor keys A–H",
+   "What it does": "the parameter under each display field",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C6",
+   "Control": "UP, DOWN, VALUE dial",
+   "What it does": "change a value",
+   "Remote": "SysEx parameter change (`41`) with Exclusive enabled",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C7",
+   "Control": "START/STOP, REC",
+   "What it does": "sequencer transport, recording",
+   "Remote": "MIDI Start, Stop on external clock",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C8",
+   "Control": "COMPARE, BANK HOLD",
+   "What it does": "compare an edit with the stored one; hold the tens digit",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C9",
+   "Control": "MASTER VOLUME, CONTRAST",
+   "What it does": "level, display contrast",
+   "Remote": "none",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "prog": {
+   "ID": "S1",
+   "State": "`prog`",
+   "You see": "Program mode: number and name",
+   "Path": "(home)",
+   "Set here": "program number",
+   "Tag": "documented; the unit returns to the mode it was in at power-off, taken here as Program"
+  },
+  "combi": {
+   "ID": "S2",
+   "State": "`combi`",
+   "You see": "Combination mode",
+   "Path": "COMBI",
+   "Set here": "combination number",
+   "Tag": "documented"
+  },
+  "edit-prog": {
+   "ID": "S3",
+   "State": "`edit-prog`",
+   "You see": "Edit Program: functions 0–9 (oscillators, VDF, VDA, pitch, effects…)",
+   "Path": "EDIT PROG",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "edit-combi": {
+   "ID": "S4",
+   "State": "`edit-combi`",
+   "You see": "Edit Combination: type, timbres, effects",
+   "Path": "COMBI, EDIT COMBI",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "seq": {
+   "ID": "S5",
+   "State": "`seq`",
+   "You see": "Sequencer mode: song, tracks, transport",
+   "Path": "SEQ",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "version": {
+   "ID": "S6",
+   "State": "`version`",
+   "You see": "the ROM check; what it shows not found",
+   "Path": "power-on: INT",
+   "Set here": "",
+   "Tag": "reported ([Sweetwater](https://www.sweetwater.com/sweetcare/articles/initialize-reset-preload-korg-m1r-m1rex/))"
+  },
+  "global.master-tune": {
+   "ID": "S7",
+   "State": "`global.master-tune`",
+   "You see": "F 0-1 Master Tune",
+   "Path": "GLOBAL",
+   "Set here": "",
+   "Tag": "documented; that GLOBAL opens here inferred"
+  },
+  "global.transpose": {
+   "ID": "S8",
+   "State": "`global.transpose`",
+   "You see": "F 1-1 Key Transpose",
+   "Path": "GLOBAL, 1",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "global.pedal": {
+   "ID": "S9",
+   "State": "`global.pedal`",
+   "You see": "F 2-1 Pedal Assign",
+   "Path": "GLOBAL, 2",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "global.scale": {
+   "ID": "S10",
+   "State": "`global.scale`",
+   "You see": "F 3-1 Scale Type",
+   "Path": "GLOBAL, 3",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "global.user-scale": {
+   "ID": "S11",
+   "State": "`global.user-scale`",
+   "You see": "F 3-2 User Scale",
+   "Path": "GLOBAL, 3, PAGE +",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "global.drum-kit-1": {
+   "ID": "S12",
+   "State": "`global.drum-kit-1`",
+   "You see": "F 4-1 Drum Kit 1",
+   "Path": "GLOBAL, 4",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "global.drum-kit-2": {
+   "ID": "S13",
+   "State": "`global.drum-kit-2`",
+   "You see": "F 4-2 Drum Kit 2",
+   "Path": "GLOBAL, 4, PAGE +",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "global.drum-kit-3": {
+   "ID": "S14",
+   "State": "`global.drum-kit-3`",
+   "You see": "F 4-3 Drum Kit 3",
+   "Path": "GLOBAL, 4, PAGE + x2",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "global.drum-kit-4": {
+   "ID": "S15",
+   "State": "`global.drum-kit-4`",
+   "You see": "F 4-4 Drum Kit 4",
+   "Path": "GLOBAL, 4, PAGE + x3",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "global.midi": {
+   "ID": "S16",
+   "State": "`global.midi`",
+   "You see": "F 5-1 MIDI global channel, clock, overflow",
+   "Path": "GLOBAL, 5",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "global.midi-filter": {
+   "ID": "S17",
+   "State": "`global.midi-filter`",
+   "You see": "F 5-2 MIDI Filtering: program change, aftertouch, control change, exclusive",
+   "Path": "GLOBAL, 5, PAGE +",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "global.protect-prog": {
+   "ID": "S18",
+   "State": "`global.protect-prog`",
+   "You see": "F 6-1 Program Memory Protect, internal and card",
+   "Path": "GLOBAL, 6",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "global.protect-combi": {
+   "ID": "S19",
+   "State": "`global.protect-combi`",
+   "You see": "F 6-2 Combination Memory Protect",
+   "Path": "GLOBAL, 6, PAGE +",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "global.protect-seq": {
+   "ID": "S20",
+   "State": "`global.protect-seq`",
+   "You see": "F 6-3 SEQ Data Memory Protect",
+   "Path": "GLOBAL, 6, PAGE + x2",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "global.allocation": {
+   "ID": "S21",
+   "State": "`global.allocation`",
+   "You see": "F 6-4 Memory Allocation",
+   "Path": "GLOBAL, 6, PAGE + x3",
+   "Set here": "100/100 or 50/50",
+   "Tag": "documented"
+  },
+  "global.dump": {
+   "ID": "S22",
+   "State": "`global.dump`",
+   "You see": "F 7-1 MIDI Data Dump",
+   "Path": "GLOBAL, 7",
+   "Set here": "which data",
+   "Tag": "documented"
+  },
+  "global.load-card": {
+   "ID": "S23",
+   "State": "`global.load-card`",
+   "You see": "F 8-1 Load from CARD",
+   "Path": "GLOBAL, 8",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "global.save-card": {
+   "ID": "S24",
+   "State": "`global.save-card`",
+   "You see": "F 9-1 Save to CARD",
+   "Path": "GLOBAL, 9",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "global.format-card": {
+   "ID": "S25",
+   "State": "`global.format-card`",
+   "You see": "F 9-2 Format CARD",
+   "Path": "GLOBAL, 9, PAGE +",
+   "Set here": "",
+   "Tag": "documented"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: no key",
+   "to": "prog",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: INT",
+   "to": "version",
+   "when": "",
+   "remote": "none",
+   "tag": "reported ([Sweetwater](https://www.sweetwater.com/sweetcare/articles/initialize-reset-preload-korg-m1r-m1rex/))"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "version"
+   ],
+   "do": "wait",
+   "to": "prog",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: INT+COMBI+PROG",
+   "to": "prog",
+   "when": "memory initialised",
+   "remote": "none",
+   "tag": "reported ([Sweetwater](https://www.sweetwater.com/sweetcare/articles/initialize-reset-preload-korg-m1r-m1rex/))"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "any"
+   ],
+   "do": "PROG",
+   "to": "prog",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "any"
+   ],
+   "do": "COMBI",
+   "to": "combi",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "any"
+   ],
+   "do": "EDIT PROG",
+   "to": "edit-prog",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "any"
+   ],
+   "do": "EDIT COMBI",
+   "to": "edit-combi",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "any"
+   ],
+   "do": "SEQ",
+   "to": "seq",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "any"
+   ],
+   "do": "GLOBAL",
+   "to": "global.master-tune",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; the page inferred"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "global.*"
+   ],
+   "do": "0",
+   "to": "global.master-tune",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "global.*"
+   ],
+   "do": "1",
+   "to": "global.transpose",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "global.*"
+   ],
+   "do": "2",
+   "to": "global.pedal",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "global.*"
+   ],
+   "do": "3",
+   "to": "global.scale",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "global.*"
+   ],
+   "do": "4",
+   "to": "global.drum-kit-1",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M16",
+   "from": [
+    "global.*"
+   ],
+   "do": "5",
+   "to": "global.midi",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M17",
+   "from": [
+    "global.*"
+   ],
+   "do": "6",
+   "to": "global.protect-prog",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M18",
+   "from": [
+    "global.*"
+   ],
+   "do": "7",
+   "to": "global.dump",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M19",
+   "from": [
+    "global.*"
+   ],
+   "do": "8",
+   "to": "global.load-card",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M20",
+   "from": [
+    "global.*"
+   ],
+   "do": "9",
+   "to": "global.save-card",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M21",
+   "from": [
+    "global.*"
+   ],
+   "do": "PAGE +",
+   "to": "next",
+   "when": "within a function; whether it runs on into the next is not stated",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M22",
+   "from": [
+    "global.*"
+   ],
+   "do": "PAGE −",
+   "to": "prev",
+   "when": "the same",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M23",
+   "from": [
+    "global.dump"
+   ],
+   "do": "cursor H (DUMP)",
+   "to": "same",
+   "when": "sends the chosen data as SysEx",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M24",
+   "from": [
+    "global.load-card",
+    "global.save-card",
+    "global.format-card"
+   ],
+   "do": "cursor key of the command",
+   "to": "same",
+   "when": "asks before acting",
+   "remote": "none",
+   "tag": "documented"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "K1",
+   "Where": "M4",
+   "What happens": "erases programs, combinations, sequences and global settings",
+   "Tag": "reported"
+  },
+  {
+   "ID": "K2",
+   "Where": "`global.load-card`",
+   "What happens": "replaces internal memory with the card's",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K3",
+   "Where": "`global.format-card`",
+   "What happens": "erases a RAM card",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K4",
+   "Where": "`global.allocation`",
+   "What happens": "changing the allocation clears memory the new split no longer holds (inferred)",
+   "Tag": "inferred"
+  }
+ ],
+ "traps": []
+}

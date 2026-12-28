@@ -1,0 +1,373 @@
+{
+ "device": "u-220",
+ "home": [
+  "main"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "EDIT, DATA, EXIT, ENTER",
+   "What it does": "the two menus; back; confirm",
+   "Remote": "none",
+   "Tag": "reported"
+  },
+  {
+   "ID": "C2",
+   "Control": "PART/INST ◀◀, ▶▶",
+   "What it does": "part, instrument",
+   "Remote": "none",
+   "Tag": "reported"
+  },
+  {
+   "ID": "C3",
+   "Control": "MARK, JUMP",
+   "What it does": "shortcuts; held with other keys for ROM Play and test mode",
+   "Remote": "none",
+   "Tag": "reported"
+  },
+  {
+   "ID": "C4",
+   "Control": "CURSOR ◀, ▶",
+   "What it does": "field; on the main page the five second-row views (RX, OUT, EFT, PAN, RSV)",
+   "Remote": "none",
+   "Tag": "reported"
+  },
+  {
+   "ID": "C5",
+   "Control": "VALUE ▼, ▲",
+   "What it does": "value; patch on the main page",
+   "Remote": "program change on the control channel",
+   "Tag": "reported"
+  },
+  {
+   "ID": "C6",
+   "Control": "VOLUME, PHONES, MIDI lamp, two card slots",
+   "What it does": "the lamp follows MIDI In directly",
+   "Remote": "none",
+   "Tag": "reported"
+  }
+ ],
+ "states": {
+  "main": {
+   "ID": "S1",
+   "State": "`main`",
+   "You see": "the patch, P-nn and its name; a second row of five views",
+   "Path": "(home)",
+   "Set here": "patch; parts",
+   "Tag": "reported"
+  },
+  "edit.setup": {
+   "ID": "S2",
+   "State": "`edit.setup`",
+   "You see": "Setup: master tune, effects, LCD, MIDI, map",
+   "Path": "EDIT",
+   "Set here": "",
+   "Tag": "reported"
+  },
+  "edit.patch": {
+   "ID": "S3",
+   "State": "`edit.patch`",
+   "You see": "Patch",
+   "Path": "EDIT, CURSOR ▶",
+   "Set here": "",
+   "Tag": "reported"
+  },
+  "edit.timbre": {
+   "ID": "S4",
+   "State": "`edit.timbre`",
+   "You see": "Timbre",
+   "Path": "EDIT, CURSOR ▶ x2",
+   "Set here": "",
+   "Tag": "reported"
+  },
+  "edit.rhythm": {
+   "ID": "S5",
+   "State": "`edit.rhythm`",
+   "You see": "Rhythm",
+   "Path": "EDIT, CURSOR ▶ x3",
+   "Set here": "",
+   "Tag": "reported"
+  },
+  "data.write": {
+   "ID": "S6",
+   "State": "`data.write`",
+   "You see": "Write",
+   "Path": "DATA",
+   "Set here": "",
+   "Tag": "reported"
+  },
+  "data.bulk": {
+   "ID": "S7",
+   "State": "`data.bulk`",
+   "You see": "Bulk: All, Setup, Temp, Memory",
+   "Path": "DATA, CURSOR ▶",
+   "Set here": "sends a dump",
+   "Tag": "reported"
+  },
+  "data.init": {
+   "ID": "S8",
+   "State": "`data.init`",
+   "You see": "Init: All, Setup, Temp, Memory",
+   "Path": "DATA, CURSOR ▶ x2",
+   "Set here": "",
+   "Tag": "reported"
+  },
+  "data.util": {
+   "ID": "S9",
+   "State": "`data.util`",
+   "You see": "Util: ROM Play, MIDI Monitor",
+   "Path": "DATA, CURSOR ▶ x3",
+   "Set here": "",
+   "Tag": "reported"
+  },
+  "romplay": {
+   "ID": "S10",
+   "State": "`romplay`",
+   "You see": "ROM Play demo songs",
+   "Path": "JUMP+VALUE ▲",
+   "Set here": "",
+   "Tag": "reported"
+  },
+  "test": {
+   "ID": "S11",
+   "State": "`test`",
+   "You see": "test mode, the ROM version first",
+   "Path": "JUMP+VALUE ▲, MARK+JUMP+ENTER",
+   "Set here": "",
+   "Tag": "reported"
+  },
+  "test.battery": {
+   "ID": "S12",
+   "State": "`test.battery`",
+   "You see": "BATTERY CHECK, 2.8 to 3.5 V is good",
+   "Path": "JUMP+VALUE ▲, MARK+JUMP+ENTER, JUMP+DATA",
+   "Set here": "",
+   "Tag": "reported"
+  },
+  "test.memory-init": {
+   "ID": "S13",
+   "State": "`test.memory-init`",
+   "You see": "11. Memory Initialize",
+   "Path": "JUMP+VALUE ▲, MARK+JUMP+ENTER, MARK+PART/INST ◀◀",
+   "Set here": "",
+   "Tag": "reported"
+  },
+  "u110.test": {
+   "ID": "S14",
+   "State": "`u110.test`",
+   "You see": "U-110 test mode: the ROM version, then the tests in turn",
+   "Path": "power-on: DEC+INC",
+   "Set here": "",
+   "Tag": "reported"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power-on",
+   "to": "main",
+   "when": "",
+   "remote": "none",
+   "tag": "reported"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "main"
+   ],
+   "do": "EDIT",
+   "to": "edit.setup",
+   "when": "the first time; the menu remembers its last choice",
+   "remote": "none",
+   "tag": "reported; the first item inferred"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "main"
+   ],
+   "do": "DATA",
+   "to": "data.write",
+   "when": "as M2",
+   "remote": "none",
+   "tag": "reported; the first item inferred"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "edit.*",
+    "data.*"
+   ],
+   "do": "CURSOR ▶",
+   "to": "next",
+   "when": "stops at the menu's end",
+   "remote": "none",
+   "tag": "reported"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "edit.*",
+    "data.*"
+   ],
+   "do": "CURSOR ◀",
+   "to": "prev",
+   "when": "",
+   "remote": "none",
+   "tag": "reported"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "edit.*",
+    "data.*"
+   ],
+   "do": "EXIT",
+   "to": "main",
+   "when": "",
+   "remote": "none",
+   "tag": "reported"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "main"
+   ],
+   "do": "JUMP+VALUE ▲",
+   "to": "romplay",
+   "when": "",
+   "remote": "none",
+   "tag": "reported"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "data.util"
+   ],
+   "do": "ENTER",
+   "to": "romplay",
+   "when": "ROM Play chosen",
+   "remote": "none",
+   "tag": "reported; the choice step inferred"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "romplay"
+   ],
+   "do": "MARK+JUMP+ENTER",
+   "to": "test",
+   "when": "soft reset",
+   "remote": "none",
+   "tag": "reported"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "test"
+   ],
+   "do": "JUMP+DATA",
+   "to": "test.battery",
+   "when": "",
+   "remote": "none",
+   "tag": "reported"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "test"
+   ],
+   "do": "MARK+PART/INST ◀◀",
+   "to": "test.memory-init",
+   "when": "",
+   "remote": "none",
+   "tag": "reported"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "test.memory-init"
+   ],
+   "do": "ENTER, VALUE ▲",
+   "to": "same",
+   "when": "clears memory; Function Complete",
+   "remote": "none",
+   "tag": "reported"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "test.*",
+    "test"
+   ],
+   "do": "MARK+JUMP+EXIT",
+   "to": "main",
+   "when": "",
+   "remote": "none",
+   "tag": "reported"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "romplay"
+   ],
+   "do": "EXIT",
+   "to": "main",
+   "when": "the current patch is reloaded; unsaved edits lost",
+   "remote": "none",
+   "tag": "reported; the key inferred"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: DEC+INC",
+   "to": "u110.test",
+   "when": "U-110 only",
+   "remote": "none",
+   "tag": "reported"
+  },
+  {
+   "id": "M16",
+   "from": [
+    "u110.test"
+   ],
+   "do": "DEC+INC",
+   "to": "same",
+   "when": "the next test",
+   "remote": "none",
+   "tag": "reported"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "K1",
+   "Where": "M9",
+   "What happens": "entering test mode does a soft reset: back up first",
+   "Tag": "reported ([llamamusic](https://llamamusic.com/u20/u-20_battery_replacement.html))"
+  },
+  {
+   "ID": "K2",
+   "Where": "M12",
+   "What happens": "memory is cleared; the factory patches come back only by SysEx",
+   "Tag": "reported"
+  },
+  {
+   "ID": "K3",
+   "Where": "`data.init`",
+   "What happens": "initialises memory",
+   "Tag": "reported"
+  },
+  {
+   "ID": "K4",
+   "Where": "M14",
+   "What happens": "unsaved temporary edits are lost",
+   "Tag": "reported ([Helge666/ostrich220](https://github.com/Helge666/ostrich220/blob/main/analysis/U220-HARDWARE.md))"
+  }
+ ],
+ "traps": []
+}

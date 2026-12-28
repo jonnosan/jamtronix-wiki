@@ -1,0 +1,443 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-mu Systems Proteus/1, /2, /3 and XR: Hardware · jamtronix wiki</title><meta name="description" content="E-mu Systems Proteus/1, /2, /3 and XR: specifications, chips, memory map">
+<link rel="canonical" href="https://wiki.jamtronix.com/proteus/hardware/"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2215%22%20fill%3D%22%23222%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2212%22%20fill%3D%22none%22%20stroke%3D%22%23ddd%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2223.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2220.9%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2216.0%22%20cy%3D%229.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2211.1%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%229.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3C/svg%3E"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+footer{overflow-wrap:anywhere}header b a{text-decoration:none}nav a{margin-right:.8em;display:inline-block}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:has(:target){background:#ff03}[id]{scroll-margin-top:4.5rem}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{white-space:nowrap;text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em;padding:.1rem .4rem;border:1px solid var(--line);border-radius:.3rem;background:var(--bg);color:var(--fg);cursor:pointer}#filter button.on{outline:2px solid var(--fg)}#filter{position:sticky;top:0;background:var(--bg);padding:.3rem 0;z-index:1}
+.hide{display:none}.tw{overflow-x:auto}
+.tabs{display:flex;flex-wrap:wrap;gap:.2rem;margin:.5rem 0;border-bottom:1px solid var(--line)}
+.tabs a{padding:.2rem .55rem;text-decoration:none;border:1px solid transparent;border-bottom:none;border-radius:.3rem .3rem 0 0}
+.tabs a.on{border-color:var(--line);background:var(--hi);font-weight:600}.tabs a:hover{background:var(--hi)}
+.box{border:1px solid var(--line);border-radius:.4rem;padding:.4rem .8rem;margin:.6rem 0;background:var(--hi)}
+.fs{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.1rem .9rem;margin:.3rem 0}.fs dt{color:var(--mut)}.fs dd{margin:0}
+.hl{opacity:0;text-decoration:none;margin-left:.3em;font-weight:normal}h2:hover .hl,h3:hover .hl,h4:hover .hl{opacity:.6}
+.grid{display:block}@media(min-width:1150px){body.wide{max-width:90rem}.grid{display:grid;grid-template-columns:minmax(0,1fr) 15rem;gap:2rem}
+#toc{position:sticky;top:.5rem;max-height:96vh;overflow:auto;order:2}}#toc{font-size:.88em}#toc ul{padding-left:1em;margin:.2rem 0}
+#toc summary{cursor:pointer;color:var(--mut)}select{font:inherit;max-width:13em}.filters{margin:.4rem 0}.filters label{margin-right:.8em;display:inline-block}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:block;border:1px solid var(--line);margin:.4rem 0;padding:.2rem .4rem}.stack td{display:block;border:0;padding:.05rem 0}.stack td[data-h]:before{content:attr(data-h) ": ";color:var(--mut)}.stack td:empty{display:none}}
+th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}th[aria-sort=ascending] button:after{content:" ▲"}th[aria-sort=descending] button:after{content:" ▼"}
+.grid>main:only-child{grid-column:1/-1}
+.copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "E-mu Systems Proteus/1, /2, /3 and XR: Hardware", "url": "https://wiki.jamtronix.com/proteus/hardware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-28", "description": "E-mu Systems Proteus/1, /2, /3 and XR: specifications, chips, memory map"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="E-mu Systems Proteus/1, /2, /3 and XR: Hardware"><meta property="og:url" content="https://wiki.jamtronix.com/proteus/hardware/"><meta property="og:description" content="E-mu Systems Proteus/1, /2, /3 and XR: specifications, chips, memory map"><meta property="og:image" content="https://wiki.jamtronix.com/og/proteus.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#io">I/O</a></li><li><a href="#block-diagrams">Block diagrams</a></li><ul><li><a href="#physical-chips-and-sockets">Physical: chips and sockets</a></li><li><a href="#logical-inside-the-sound-chip-stock-firmware">Logical: inside the sound chip, stock firmware</a></li><li><a href="#logical-modified-firmware">Logical: modified firmware</a></li><li><a href="#block-by-block">Block by block</a></li></ul><li><a href="#specifications">Specifications</a></li><li><a href="#chips">Chips</a></li><li><a href="#memory-map">Memory map</a></li><li><a href="#sources">Sources</a></li><li><a href="#pages">Proteus/1, /2, /3 and XR pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/e-mu-systems/">E-mu Systems</a> › <a href="/proteus/">Proteus/1, /2, /3 and XR</a> › Hardware · last changed 28 Dec 2026 (555ed00) · <a id="report" data-title="Proteus/1, /2, /3 and XR Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/proteus/hardware.md">GitHub</a> · <a href="/proteus/hardware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="E-mu Systems Proteus/1, /2, /3 and XR: Hardware. jamtronix wiki, https://wiki.jamtronix.com/proteus/hardware/ (last changed 28 Dec 2026, 555ed00). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/proteus/" >Overview</a><a href="/proteus/midi-documented/" >Documented MIDI</a><a href="/proteus/midi-undocumented/" >Undocumented MIDI</a><a href="/proteus/hardware/" class="on">Hardware</a><a href="/proteus/boot-and-firmware/" >Boot and firmware</a><a href="/proteus/file-formats/" >File formats</a><a href="/proteus/menu-map/" >Menu map</a><a href="/proteus/sources/" >Sources</a><a href="/proteus/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="e-mu-proteus-hardware">E-mu Proteus: hardware</h1>
+<p>No schematic was read for this page, including E-mu's Proteus/1 technical manual schematics (rev D, June
+1989); the chips, clocks and addresses below come
+from others who read them and the firmware: <a href="https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu68k.cpp">MAME's emu68k driver</a>
+and the hardware notes of <a href="https://github.com/gmcnaught/synthcores/blob/main/cores/proteus/docs/hardware-notes.md">gmcnaught/synthcores</a>.
+The sockets are from the <a href="https://www.manualslib.com/manual/895817/E-Mu-Proteus.html">operation manual</a>.</p>
+<h2 id="io">I/O</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Port</th>
+<th>Dir</th>
+<th>Connector</th>
+<th>Signal</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="IO1" href="#IO1">IO1</a></td>
+<td>Main L, R</td>
+<td>out</td>
+<td>2 × 1/4" jack</td>
+<td>mono unbalanced each</td>
+<td>+4 dB into 600 Ω at most, 100 Ω out (<span class="t t-documented">documented</span>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO2" href="#IO2">IO2</a></td>
+<td>Sub 1, Sub 2</td>
+<td>in, out</td>
+<td>1/4" TRS each</td>
+<td>tip: mono send; ring: mono return summed into Main</td>
+<td>an instrument routed to a Sub with no plug falls back to Main: the firmware reads the jacks (<a href="#A7">A7</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO3" href="#IO3">IO3</a></td>
+<td>MIDI In, Out, Thru</td>
+<td>in, out</td>
+<td>5-pin DIN</td>
+<td>MIDI</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="rid" id="IO4" href="#IO4">IO4</a></td>
+<td>Power</td>
+<td>in</td>
+<td>mains, switching supply, no voltage selector</td>
+<td>AC</td>
+<td>25 W (<span class="t t-documented">documented</span>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO5" href="#IO5">IO5</a></td>
+<td>Debug serial</td>
+<td>in, out</td>
+<td>not stated</td>
+<td>serial UART on the XR board</td>
+<td><a href="#A9">A9</a>; no connector documented</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="block-diagrams">Block diagrams</h2>
+<pre class="mermaid">flowchart TB
+  k1[&quot;digital&quot;]:::dig
+  k2[&quot;analogue&quot;]:::ana
+  k3[&quot;converter&quot;]:::conv
+  k4([socket or control]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<p>Solid arrows carry sound, dotted arrows control.</p>
+<h3 id="physical-chips-and-sockets">Physical: chips and sockets</h3>
+<p>Digital up to six 16-bit DACs, analogue after them (<span class="t t-reported">reported</span>).</p>
+<pre class="mermaid">flowchart LR
+  midi([MIDI, buttons, knob]):::ext -.-&gt; mfp[&quot;MC68901 MFP&quot;]:::dig -.-&gt; cpu[&quot;68000, 10 MHz&quot;]:::dig
+  eprom[&quot;2 x 64 KB program EPROMs&quot;]:::dig -.-&gt; cpu
+  cpu -.-&gt; lcd[&quot;2 x 16 LCD&quot;]:::dig
+  cpu -.-&gt; snd[&quot;E-mu sound chip, 32 voices&quot;]:::dig
+  rom[&quot;4 MB sample ROM per sound set&quot;]:::dig --&gt; snd
+  snd --&gt; dac[&quot;6 x PCM56P DAC&quot;]:::conv --&gt; flt[&quot;3-pole filters&quot;]:::ana --&gt; out([Main, Sub 1, Sub 2]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<h3 id="logical-inside-the-sound-chip-stock-firmware">Logical: inside the sound chip, stock firmware</h3>
+<p>The chip plays and interpolates samples; envelopes, LFOs and modulation are in the 68000 program, which writes a level
+target and rate per voice (<span class="t t-reported">reported</span>: <a href="https://github.com/mamedev/mame/blob/master/src/mame/emusys/proteus_snd.cpp">MAME proteus_snd</a>).</p>
+<pre class="mermaid">flowchart LR
+  subgraph CHIP[&quot;sound chip, per voice&quot;]
+    direction LR
+    a[&quot;address and loop counter&quot;]:::dig --&gt; i[&quot;7-point interpolation, filter kernel by tone&quot;]:::dig --&gt; e[&quot;level slewed to a target&quot;]:::dig --&gt; p[&quot;output pair, pan&quot;]:::dig
+  end
+  rom[&quot;sample ROM&quot;]:::dig --&gt; a
+  cpu[&quot;68000: envelopes, LFOs, modulation&quot;]:::dig -.-&gt; a
+  cpu -.-&gt; e
+  p --&gt; dac[&quot;DACs&quot;]:::conv
+  class CHIP box
+  classDef box fill:none,stroke:#6b7280,stroke-dasharray:4 3
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<h3 id="logical-modified-firmware">Logical: modified firmware</h3>
+<p>None known.</p>
+<h3 id="block-by-block">Block by block</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Block</th>
+<th>How it works</th>
+<th>Made in</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="K1" href="#K1">K1</a></td>
+<td>Voices</td>
+<td>32, each a sample player with its own address, loop and pitch increment (18-bit signed, 12 fraction bits; negated for reverse)</td>
+<td>digital, sound chip</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/emusys/proteus_snd.cpp">MAME proteus_snd</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K2" href="#K2">K2</a></td>
+<td>Interpolation</td>
+<td>7 points with a stored impulse response, as in <a href="https://patents.google.com/patent/US5111727A/en">US 5,111,727</a>; a "tone" value 0–5 chooses a darker kernel for some instruments and for upward transposition</td>
+<td>digital, sound chip</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/emusys/proteus_snd.cpp">MAME proteus_snd</a>); tones 1–5 <span class="t t-inferred">inferred</span> there</td>
+</tr>
+<tr>
+<td><a class="rid" id="K3" href="#K3">K3</a></td>
+<td>Envelopes, LFOs</td>
+<td>in the 68000 program; the chip slews each voice's level toward the target it is given</td>
+<td>digital</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/gmcnaught/synthcores/blob/main/cores/proteus/docs/hardware-notes.md">gmcnaught/synthcores</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K4" href="#K4">K4</a></td>
+<td>Filters</td>
+<td>none (no resonant filter); only the interpolation kernel shapes tone</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span> (no filter parameter); <span class="t t-reported">reported</span> (the kernel)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K5" href="#K5">K5</a></td>
+<td>Effects</td>
+<td>none; the Sub jacks are send and return points</td>
+<td>—</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K6" href="#K6">K6</a></td>
+<td>Outputs</td>
+<td>six PCM56P DACs, one per output, fed serially; 3-pole Chebyshev reconstruction filters</td>
+<td>converter, analogue</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/gmcnaught/synthcores/tree/main/cores/proteus">gmcnaught/synthcores</a>, from the schematics)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="specifications">Specifications</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="P1" href="#P1">P1</a></td>
+<td>CPU</td>
+<td>Motorola 68000 (MC68000P10), 10 MHz from a 40 MHz crystal</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu68k.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P2" href="#P2">P2</a></td>
+<td>Program memory</td>
+<td>128 KB, two 27C512 EPROMs (even and odd bytes)</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu68k.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P3" href="#P3">P3</a></td>
+<td>RAM</td>
+<td>16 KB at <code>0xFFC000</code> on the base unit; the XR has more at <code>0xFF0000</code> (size not verified)</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/gmcnaught/synthcores/blob/main/cores/proteus/docs/hardware-notes.md">gmcnaught/synthcores</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P4" href="#P4">P4</a></td>
+<td>Sound engine</td>
+<td>custom chip, 32 voices, 39,062.5 Hz (10 MHz / 256), 16-bit linear samples</td>
+<td><span class="t t-documented">documented</span> (39 kHz, 16-bit, 32 channels); <span class="t t-reported">reported</span> (the exact rate)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P5" href="#P5">P5</a></td>
+<td>Sample ROM</td>
+<td>4 MB a sound set: eight 512 KB mask ROMs, word-interleaved four ways</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu68k.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P6" href="#P6">P6</a></td>
+<td>Presets</td>
+<td>64 user + 128 factory (192); the XR 256 user (384 in all)</td>
+<td><span class="t t-documented">documented</span>; <span class="t t-reported">reported</span> (<a href="https://en.wikipedia.org/wiki/E-mu_Proteus">Wikipedia</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P7" href="#P7">P7</a></td>
+<td>Display</td>
+<td>2 lines of 16 characters, HD44780-type controller</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu68k.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P8" href="#P8">P8</a></td>
+<td>Size, weight</td>
+<td>1U, 19" × 8.5" deep, about 2 kg</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="chips">Chips</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Part</th>
+<th>Role</th>
+<th>Address</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="H1" href="#H1">H1</a></td>
+<td>MC68000P10</td>
+<td>CPU</td>
+<td>—</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu68k.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H2" href="#H2">H2</a></td>
+<td>2 × 27C512</td>
+<td>program EPROMs; on the XR at IC37 (odd bytes) and IC38 (even bytes)</td>
+<td><code>0x000000</code>–<code>0x01FFFF</code></td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu68k.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H3" href="#H3">H3</a></td>
+<td>MC68901 MFP</td>
+<td>MIDI serial, button inputs, timers (one measures the volume knob)</td>
+<td><code>0x900001</code>–<code>0x90002F</code>, odd bytes</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/gmcnaught/synthcores/blob/main/cores/proteus/docs/hardware-notes.md">gmcnaught/synthcores</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H4" href="#H4">H4</a></td>
+<td>E-mu sound chip (one of the board's LSI parts)</td>
+<td>32 voices, 32 bytes of registers each</td>
+<td><code>0x800000</code>–<code>0x8003FF</code></td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/emusys/proteus_snd.cpp">MAME proteus_snd</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H5" href="#H5">H5</a></td>
+<td>LSI #2 (IC367)</td>
+<td>clock maker: 20, 10 and 2.5 MHz and 500 kHz from 40 MHz; serial data to the DACs</td>
+<td>—</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/gmcnaught/synthcores/tree/main/cores/proteus">gmcnaught/synthcores</a>, from the schematics)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H6" href="#H6">H6</a></td>
+<td>8 × 512 KB mask ROMs (IP382–IP385, IP402–IP405 on the Proteus/1)</td>
+<td>samples</td>
+<td>sound chip's bus</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu68k.cpp">MAME</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H7" href="#H7">H7</a></td>
+<td>HD44780-type</td>
+<td>LCD controller</td>
+<td><code>0x700001</code> / <code>0x700003</code></td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/gmcnaught/synthcores/blob/main/cores/proteus/docs/hardware-notes.md">gmcnaught/synthcores</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H8" href="#H8">H8</a></td>
+<td>6 × PCM56P</td>
+<td>16-bit DACs</td>
+<td>—</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/gmcnaught/synthcores/tree/main/cores/proteus">gmcnaught/synthcores</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H9" href="#H9">H9</a></td>
+<td>2 × CXK5864 (expected), DS1210 and a battery</td>
+<td>SRAM and its battery switch</td>
+<td><code>0xFFC000</code>–</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu68k.cpp">MAME</a>, as a to-do note)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="memory-map">Memory map</h2>
+<p>Proteus/1 XR, firmware 2.00, from <a href="https://github.com/gmcnaught/synthcores/blob/main/cores/proteus/docs/hardware-notes.md">gmcnaught/synthcores</a>
+and <a href="https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu68k.cpp">MAME</a>, not checked against the schematic here.
+MAME's base <code>proteus1</code> set uses an older, different map (LCD at <code>0x600080</code>, MFP at <code>0x600100</code>) that is not verified.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Range</th>
+<th>Contents</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="A1" href="#A1">A1</a></td>
+<td><code>0x000000</code>–<code>0x01FFFF</code></td>
+<td>program EPROMs; reset vector stack <code>0xFFFFFE</code>, start <code>0x494A</code> (2.00), <code>0x4B78</code> (2.30), <code>0x5092</code> (Proteus/1 2.05)</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A2" href="#A2">A2</a></td>
+<td><code>0x400001</code></td>
+<td>a latch written <code>0x0D</code> on every main-loop pass (perhaps a watchdog)</td>
+<td><span class="t t-reported">reported</span>; the role unknown</td>
+</tr>
+<tr>
+<td><a class="rid" id="A3" href="#A3">A3</a></td>
+<td><code>0x500009 + 2 × voice</code></td>
+<td>per-voice output pair and pan</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A4" href="#A4">A4</a></td>
+<td><code>0x700001</code>, <code>0x700003</code></td>
+<td>LCD command, data</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A5" href="#A5">A5</a></td>
+<td><code>0x800000</code>–<code>0x8003FF</code></td>
+<td>sound chip, voice n at <code>+ n × 0x20</code></td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A6" href="#A6">A6</a></td>
+<td><code>0x900001</code>–<code>0x90002F</code></td>
+<td>MFP (odd addresses)</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A7" href="#A7">A7</a></td>
+<td><code>0xA00000</code>; <code>0xC00001</code></td>
+<td>volume-knob strobe (a pulse timed by the MFP); Sub output jack sense</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A8" href="#A8">A8</a></td>
+<td><code>0xB00001</code></td>
+<td>LED latch, active low: MASTER, EDIT, ENTER, MIDI</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A9" href="#A9">A9</a></td>
+<td><code>0xD00001</code>, <code>0xD00003</code></td>
+<td>debug serial status, data</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A10" href="#A10">A10</a></td>
+<td><code>0xFF0000</code>–<code>0xFFFFFF</code></td>
+<td>RAM; the base unit's 16 KB at <code>0xFFC000</code>; the firmware probes <code>0xFF0000</code> to find an XR</td>
+<td><span class="t t-reported">reported</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="sources">Sources</h2>
+<p>Others' reading of the schematics and firmware, cited row by row; the operation manual for the sockets. Full list in
+<a href="/proteus/sources/">Sources</a>.</p><div data-pagefind-ignore><h2 id="pages">Proteus/1, /2, /3 and XR pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/proteus/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/proteus/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/proteus/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/proteus/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/proteus/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/proteus/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/proteus/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/proteus/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>28 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 28 Dec 2026 from 555ed00 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+let shown=0,tagged=0,other=0;document.querySelectorAll('main table').forEach(tb=>{const rs=tb.querySelectorAll('tbody tr');
+if(!tb.querySelector('tbody .t')){other+=rs.length;return;}rs.forEach(r=>{const ok=!t||!!r.querySelector('.t-'+t);
+r.classList.toggle('hide',!ok);tagged++;shown+=ok;});});const n=document.getElementById('fcount');
+n.textContent=t?`showing ${shown} of ${tagged} tagged rows`+(other?` (${other} rows in tables without tags are left as they are)`:''):'';
+if(t){const first=[...document.querySelectorAll('main tbody tr')].find(r=>!r.classList.contains('hide')&&r.querySelector('.t-'+t));
+if(first)first.scrollIntoView({block:'center'});}});}
+document.querySelectorAll('main h2[id],main h3[id],main h4[id]').forEach(h=>{const a=document.createElement('a');
+a.className='hl';a.href='#'+h.id;a.textContent='¶';a.title='Copy a link to this section';h.appendChild(a);});
+document.addEventListener('click',e=>{const a=e.target.closest('a.hl,a.rid,#cite');if(!a)return;e.preventDefault();
+const txt=a.id==='cite'?a.dataset.cite:location.origin+location.pathname+a.getAttribute('href');
+if(a.id!=='cite')history.replaceState(null,'',a.getAttribute('href'));navigator.clipboard.writeText(txt).then(()=>{
+const t=document.createElement('div');t.className='copied';t.textContent=a.id==='cite'?'Citation copied':'Link copied';
+document.body.appendChild(t);setTimeout(()=>t.remove(),1500);});});
+const toc=document.getElementById('toc');if(toc&&matchMedia('(max-width:1149px)').matches)toc.open=false;
+const fl=[...document.querySelectorAll('.filters select,.filters input')];if(fl.length){const run=()=>{let n=0;
+document.querySelectorAll('#devtable tbody tr').forEach(r=>{const ok=fl.every(x=>x.type==='checkbox'?(!x.checked||(!!r.dataset.year&&+r.dataset.year<+x.value))
+:(!x.value||(' '+r.dataset[x.name]+' ').includes(' '+x.value+' ')));r.classList.toggle('hide',!ok);n+=ok;});
+document.getElementById('devcount').textContent=n;};const q=new URLSearchParams(location.search);
+fl.forEach(x=>{if(q.has(x.name)){if(x.type==='checkbox')x.checked=true;else x.value=q.get(x.name);}x.addEventListener('change',run);});
+if(fl.some(x=>q.has(x.name)))run();}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script><script type="module">import m from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";m.initialize({startOnLoad:true,securityLevel:"strict",deterministicIds:true,theme:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"default"});</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "187116da799c4072a3709d70a4f1ec6e"}'></script></body></html>

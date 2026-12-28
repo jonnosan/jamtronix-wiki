@@ -1,0 +1,514 @@
+{
+ "device": "qsr",
+ "home": [
+  "prog"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "PROG, MIX",
+   "What it does": "Program Play and Mix Play",
+   "Remote": "SysEx mode select (`0D`)",
+   "Tag": "documented; SysEx reported ([jbryan/claude-qsr-control](https://github.com/jbryan/claude-qsr-control))"
+  },
+  {
+   "ID": "C2",
+   "Control": "EDIT SELECT",
+   "What it does": "the edit modes; again to step through them",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C3",
+   "Control": "BANK SELECT UP (GLOBAL), DOWN (COMPARE)",
+   "What it does": "banks; in edit, Global and Compare",
+   "Remote": "bank select CC 0 and 32",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C4",
+   "Control": "STORE",
+   "What it does": "Store mode; carries out a store page",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C5",
+   "Control": "CURSOR left, CURSOR right",
+   "What it does": "parameter; in Store, the page; both together show the version",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C6",
+   "Control": "VALUE knob",
+   "What it does": "value; in Global, the page",
+   "Remote": "direct parameter edit (`10`)",
+   "Tag": "documented; SysEx reported"
+  },
+  {
+   "ID": "C7",
+   "Control": "MIDI channel keys, number keys (00–120, 0–9)",
+   "What it does": "channel; program number",
+   "Remote": "program change",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C8",
+   "Control": "VOLUME",
+   "What it does": "analogue output level",
+   "Remote": "none",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "prog": {
+   "ID": "S1",
+   "State": "`prog`",
+   "You see": "Program Play: PROG, bank, number and name",
+   "Path": "(home)",
+   "Set here": "program",
+   "Tag": "documented; the unit returns to its last program or mix, taken here as a program"
+  },
+  "mix": {
+   "ID": "S2",
+   "State": "`mix`",
+   "You see": "Mix Play",
+   "Path": "MIX",
+   "Set here": "mix",
+   "Tag": "documented"
+  },
+  "prog-edit": {
+   "ID": "S3",
+   "State": "`prog-edit`",
+   "You see": "Program Edit: the four sounds' pages",
+   "Path": "EDIT SELECT",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "fx-edit": {
+   "ID": "S4",
+   "State": "`fx-edit`",
+   "You see": "Effects Edit: configuration and the four buses",
+   "Path": "EDIT SELECT, EDIT SELECT",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "mix-edit": {
+   "ID": "S5",
+   "State": "`mix-edit`",
+   "You see": "Mix Edit: the 16 channels' level, pan, effects, program",
+   "Path": "MIX, EDIT SELECT",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "compare": {
+   "ID": "S6",
+   "State": "`compare`",
+   "You see": "the stored version of the edited program or mix",
+   "Path": "EDIT SELECT, BANK SELECT DOWN",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "demo": {
+   "ID": "S7",
+   "State": "`demo`",
+   "You see": "Play Autodemo and a song number",
+   "Path": "MIX+BANK SELECT UP",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "version": {
+   "ID": "S8",
+   "State": "`version`",
+   "You see": "the software version, for a moment",
+   "Path": "CURSOR left+CURSOR right",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "global.master-pitch": {
+   "ID": "S9",
+   "State": "`global.master-pitch`",
+   "You see": "GLOBAL EDIT, Master Pch, page 1",
+   "Path": "EDIT SELECT, BANK SELECT UP",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "global.master-tune": {
+   "ID": "S10",
+   "State": "`global.master-tune`",
+   "You see": "page 2, Master Tune",
+   "Path": "EDIT SELECT, BANK SELECT UP, VALUE right",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "global.gm": {
+   "ID": "S11",
+   "State": "`global.gm`",
+   "You see": "page 3, General MIDI mode",
+   "Path": "EDIT SELECT, BANK SELECT UP, VALUE right x2",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "global.controller-a": {
+   "ID": "S12",
+   "State": "`global.controller-a`",
+   "You see": "page 4, controller A",
+   "Path": "EDIT SELECT, BANK SELECT UP, VALUE right x3",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "global.controller-b": {
+   "ID": "S13",
+   "State": "`global.controller-b`",
+   "You see": "page 5, controller B",
+   "Path": "EDIT SELECT, BANK SELECT UP, VALUE right x4",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "global.controller-c": {
+   "ID": "S14",
+   "State": "`global.controller-c`",
+   "You see": "page 6, controller C",
+   "Path": "EDIT SELECT, BANK SELECT UP, VALUE right x5",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "global.controller-d": {
+   "ID": "S15",
+   "State": "`global.controller-d`",
+   "You see": "page 7, controller D",
+   "Path": "EDIT SELECT, BANK SELECT UP, VALUE right x6",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "global.pedal-1": {
+   "ID": "S16",
+   "State": "`global.pedal-1`",
+   "You see": "page 8, pedal 1",
+   "Path": "EDIT SELECT, BANK SELECT UP, VALUE right x7",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "global.pedal-2": {
+   "ID": "S17",
+   "State": "`global.pedal-2`",
+   "You see": "page 9, pedal 2",
+   "Path": "EDIT SELECT, BANK SELECT UP, VALUE right x8",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "global.program-select": {
+   "ID": "S18",
+   "State": "`global.program-select`",
+   "You see": "page 10, MIDI Program Select",
+   "Path": "EDIT SELECT, BANK SELECT UP, VALUE right x9",
+   "Set here": "Off, On, a channel",
+   "Tag": "documented"
+  },
+  "global.io-mode": {
+   "ID": "S19",
+   "State": "`global.io-mode`",
+   "You see": "page 11, I/O Mode",
+   "Path": "EDIT SELECT, BANK SELECT UP, VALUE right x10",
+   "Set here": "MIDI, PC 38.4K, PC 31.25K, MAC 1MHz",
+   "Tag": "documented"
+  },
+  "global.midi-out": {
+   "ID": "S20",
+   "State": "`global.midi-out`",
+   "You see": "page 12, MIDI Out",
+   "Path": "EDIT SELECT, BANK SELECT UP, VALUE right x11",
+   "Set here": "Out or Thru",
+   "Tag": "documented"
+  },
+  "global.mix-group": {
+   "ID": "S21",
+   "State": "`global.mix-group`",
+   "You see": "page 13, Mix Group Channel",
+   "Path": "EDIT SELECT, BANK SELECT UP, VALUE right x12",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "global.clock": {
+   "ID": "S22",
+   "State": "`global.clock`",
+   "You see": "page 14, Clock",
+   "Path": "EDIT SELECT, BANK SELECT UP, VALUE right x13",
+   "Set here": "Int48kHz, Int44.1k, Ext48kHz, Ext44.1k",
+   "Tag": "documented"
+  },
+  "store.write": {
+   "ID": "S23",
+   "State": "`store.write`",
+   "You see": "Store page 1: store the edited program or mix",
+   "Path": "STORE",
+   "Set here": "destination",
+   "Tag": "documented"
+  },
+  "store.load-card": {
+   "ID": "S24",
+   "State": "`store.load-card`",
+   "You see": "Store page 9: load a bank from a card",
+   "Path": "STORE, CURSOR left x2",
+   "Set here": "",
+   "Tag": "documented"
+  },
+  "store.save-card": {
+   "ID": "S25",
+   "State": "`store.save-card`",
+   "You see": "Store page 8: save the user bank to a card",
+   "Path": "STORE, CURSOR left x3",
+   "Set here": "card bank",
+   "Tag": "documented"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: no key",
+   "to": "prog",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: CURSOR left+CURSOR right",
+   "to": "prog",
+   "when": "globals and edit buffers reinitialised",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "any"
+   ],
+   "do": "PROG",
+   "to": "prog",
+   "when": "the way out when lost",
+   "remote": "SysEx `0D 00`",
+   "tag": "documented; SysEx reported"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "any"
+   ],
+   "do": "MIX",
+   "to": "mix",
+   "when": "",
+   "remote": "SysEx `0D 01`",
+   "tag": "documented; SysEx reported"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "prog"
+   ],
+   "do": "EDIT SELECT",
+   "to": "prog-edit",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "prog-edit"
+   ],
+   "do": "EDIT SELECT",
+   "to": "fx-edit",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "mix"
+   ],
+   "do": "EDIT SELECT",
+   "to": "mix-edit",
+   "when": "then program edit, then effects edit",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "prog-edit",
+    "fx-edit",
+    "mix-edit"
+   ],
+   "do": "BANK SELECT DOWN",
+   "to": "compare",
+   "when": "if edited",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "prog-edit",
+    "fx-edit",
+    "mix-edit"
+   ],
+   "do": "BANK SELECT UP",
+   "to": "global.master-pitch",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "global.*"
+   ],
+   "do": "VALUE right",
+   "to": "next",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "global.*"
+   ],
+   "do": "VALUE left",
+   "to": "prev",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "prog",
+    "mix"
+   ],
+   "do": "MIX+BANK SELECT UP",
+   "to": "demo",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "demo"
+   ],
+   "do": "MIX",
+   "to": "mix",
+   "when": "stops the demo",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "prog",
+    "mix"
+   ],
+   "do": "CURSOR left+CURSOR right",
+   "to": "version",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "version"
+   ],
+   "do": "wait",
+   "to": "back",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M16",
+   "from": [
+    "prog",
+    "mix",
+    "prog-edit",
+    "fx-edit",
+    "mix-edit"
+   ],
+   "do": "STORE",
+   "to": "store.write",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M17",
+   "from": [
+    "store.write"
+   ],
+   "do": "CURSOR left x2",
+   "to": "store.load-card",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M18",
+   "from": [
+    "store.write"
+   ],
+   "do": "CURSOR left x3",
+   "to": "store.save-card",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M19",
+   "from": [
+    "store.*"
+   ],
+   "do": "STORE",
+   "to": "same",
+   "when": "carries out the page",
+   "remote": "none",
+   "tag": "documented"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "K1",
+   "Where": "M2",
+   "What happens": "resets every Global setting and empties the edit buffers",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K2",
+   "Where": "`store.load-card`",
+   "What happens": "replaces the user bank with the card's",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K3",
+   "Where": "`store.write`",
+   "What happens": "overwrites the user program or mix chosen",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K4",
+   "Where": "`global.io-mode`",
+   "What happens": "in a serial mode the MIDI jacks are off, and a serial port with nothing attached can upset the unit",
+   "Tag": "documented; the second part reported ([peatlabs/project-q](https://github.com/peatlabs/project-q/blob/main/serial/README.md))"
+  }
+ ],
+ "traps": []
+}

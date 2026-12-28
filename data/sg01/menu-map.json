@@ -1,0 +1,249 @@
+{
+ "device": "sg01",
+ "home": [
+  "program"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "SELECT PROGRAM",
+   "What it does": "program choice; held, it shifts the other buttons to Level, FX Level, MIDI channel, Multi, Tune",
+   "Remote": "program change",
+   "Tag": "reported"
+  },
+  {
+   "ID": "C2",
+   "Control": "SHAPE, TONE, SPECIAL",
+   "What it does": "the patch's three macros",
+   "Remote": "CC 16, 17, 18",
+   "Tag": "reported"
+  },
+  {
+   "ID": "C3",
+   "Control": "LEVEL",
+   "What it does": "part level",
+   "Remote": "CC 7",
+   "Tag": "reported"
+  },
+  {
+   "ID": "C4",
+   "Control": "DATA UP, DATA DOWN",
+   "What it does": "values",
+   "Remote": "none",
+   "Tag": "reported"
+  },
+  {
+   "ID": "C5",
+   "Control": "Volume knob, power switch",
+   "What it does": "",
+   "Remote": "none",
+   "Tag": "reported"
+  }
+ ],
+ "states": {
+  "program": {
+   "ID": "S1",
+   "State": "`program`",
+   "You see": "the program number",
+   "Path": "(home)",
+   "Set here": "program",
+   "Tag": "reported"
+  },
+  "shape": {
+   "ID": "S2",
+   "State": "`shape`",
+   "You see": "the Shape value",
+   "Path": "SHAPE",
+   "Set here": "envelope or effect shape",
+   "Tag": "reported"
+  },
+  "tone": {
+   "ID": "S3",
+   "State": "`tone`",
+   "You see": "the Tone value",
+   "Path": "TONE",
+   "Set here": "filter cut-off",
+   "Tag": "reported"
+  },
+  "special": {
+   "ID": "S4",
+   "State": "`special`",
+   "You see": "the Special value",
+   "Path": "SPECIAL",
+   "Set here": "the patch's third macro",
+   "Tag": "reported"
+  },
+  "level": {
+   "ID": "S5",
+   "State": "`level`",
+   "You see": "the level",
+   "Path": "LEVEL",
+   "Set here": "part level",
+   "Tag": "reported"
+  },
+  "shift.fx-level": {
+   "ID": "S6",
+   "State": "`shift.fx-level`",
+   "You see": "FX level",
+   "Path": "SELECT PROGRAM+SHAPE",
+   "Set here": "reverb level",
+   "Tag": "inferred (which button shifts to which is not stated)"
+  },
+  "shift.channel": {
+   "ID": "S7",
+   "State": "`shift.channel`",
+   "You see": "MIDI channel",
+   "Path": "SELECT PROGRAM+TONE",
+   "Set here": "channel",
+   "Tag": "inferred"
+  },
+  "shift.multi": {
+   "ID": "S8",
+   "State": "`shift.multi`",
+   "You see": "Multi mode on or off",
+   "Path": "SELECT PROGRAM+SPECIAL",
+   "Set here": "",
+   "Tag": "inferred"
+  },
+  "shift.tune": {
+   "ID": "S9",
+   "State": "`shift.tune`",
+   "You see": "tuning",
+   "Path": "SELECT PROGRAM+LEVEL",
+   "Set here": "",
+   "Tag": "inferred"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power-on",
+   "to": "program",
+   "when": "",
+   "remote": "none",
+   "tag": "reported"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: DATA UP+DATA DOWN",
+   "to": "program",
+   "when": "factory reset first",
+   "remote": "none",
+   "tag": "reported"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "any"
+   ],
+   "do": "SHAPE",
+   "to": "shape",
+   "when": "",
+   "remote": "CC 16 sets it",
+   "tag": "reported"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "any"
+   ],
+   "do": "TONE",
+   "to": "tone",
+   "when": "",
+   "remote": "CC 17 sets it",
+   "tag": "reported"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "any"
+   ],
+   "do": "SPECIAL",
+   "to": "special",
+   "when": "",
+   "remote": "CC 18 sets it",
+   "tag": "reported"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "any"
+   ],
+   "do": "LEVEL",
+   "to": "level",
+   "when": "",
+   "remote": "CC 7 sets it",
+   "tag": "reported"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "any"
+   ],
+   "do": "SELECT PROGRAM",
+   "to": "program",
+   "when": "",
+   "remote": "program change",
+   "tag": "reported"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "program"
+   ],
+   "do": "SELECT PROGRAM+SHAPE",
+   "to": "shift.fx-level",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "program"
+   ],
+   "do": "SELECT PROGRAM+TONE",
+   "to": "shift.channel",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "program"
+   ],
+   "do": "SELECT PROGRAM+SPECIAL",
+   "to": "shift.multi",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "program"
+   ],
+   "do": "SELECT PROGRAM+LEVEL",
+   "to": "shift.tune",
+   "when": "",
+   "remote": "none",
+   "tag": "inferred"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "K1",
+   "Where": "M2",
+   "What happens": "settings and the edited sound return to factory values",
+   "Tag": "reported ([polynominal](https://www.polynominal.com/akai-sg01v/))"
+  }
+ ],
+ "traps": []
+}
