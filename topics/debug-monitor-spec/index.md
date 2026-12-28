@@ -26,9 +26,12 @@ way to a copy short of reading the chip. Read it whole, before anything else is 
 | B4 | Anything that writes or erases, and what can reach it | the hazards to keep the monitor and the host away from |
 | B5 | Whether the loader region reads back at all | some chips protect it; record that, and never clear a read protection to get past it |
 
-On the E6400 this was the monitor's first job: the whole 64 KB boot ROM read by peek (measured 17 Dec 2026,
-[EOS 4.63 T4](https://wiki.jamtronix.com/e6400/eos-4.63/index.md#T4)), where before there was only a community dump of uncertain origin
-([boot-and-firmware Q1](https://wiki.jamtronix.com/e6400/boot-and-firmware/index.md#Q1)).
+Two of ours:
+
+| ID | Device | What the first monitor build gave |
+|---|---|---|
+| B6 | [SR-18](https://wiki.jamtronix.com/sr18/boot-and-firmware/index.md#the-flash-and-the-boot-loader-read-off-the-unit) | Alesis's update file loads only the application at `0x20000` ([F6](https://wiki.jamtronix.com/sr18/boot-and-firmware/index.md#F6)), so the boot loader below it was out of sight until our own firmware was on the unit. V2.07's peek then read it off the unit (measured 18 Dec 2026): a chain of four DXEs, the flash map, and a hazard no update file could have shown: after a sector erase the loader can skip part of a block and still finish ([U7](https://wiki.jamtronix.com/sr18/boot-and-firmware/index.md#U7), code) |
+| B7 | [E6400](https://wiki.jamtronix.com/e6400/eos-4.63/index.md#T4) | the whole 64 KB boot ROM read by peek (measured 17 Dec 2026), where before there was only a community dump of uncertain origin ([boot-and-firmware Q1](https://wiki.jamtronix.com/e6400/boot-and-firmware/index.md#Q1)) |
 
 What the ten monitors here were then used for, without another flash:
 
