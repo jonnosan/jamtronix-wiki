@@ -2,14 +2,33 @@
 
 ## Firmware images
 
-No image was read for this page. The OS lives in flash ROM and can be replaced (documented: user guide).
+OS 1.45 was read off line for this folder: one image serves both models ([sources.md](https://wiki.jamtronix.com/z4/sources/index.md#firmware-builds-read)).
+The OS lives in flash ROM and can be replaced (documented: user guide). The flash is a 4 MB Fujitsu MBM29DL322TE on the
+CPU board the Z8 shares with the MPC4000; the same board runs either product's OS, whichever is in its flash
+[documented: [MPC4000 service manual](https://www.manualslib.com/manual/773397/Akai-Mpc4000.html)].
 
 | ID | Version | Date | What is known | Tag |
 |---|---|---|---|---|
 | V1 | 1.0 | 2001–2002 | the version the user guide describes | documented |
 | V2 | 1.10 | 2002 | the version reviewed; 1.11 was due with small fixes | reported ([Sound On Sound](https://www.soundonsound.com/reviews/akai-z8)) |
 | V3 | 1.20 | not found | new features; projects saved with it don't load on 1.15 or earlier | documented (Akai's V1.20 addendum, copy at [manualmachine.com](https://manualmachine.com/akai/z4/27595352-120-addendum/), seen in an excerpt) |
-| V4 | 1.45 | not found | reads Roland and E-mu EIV CD-ROMs; the newest version found | documented (Akai's V1.45 notes, copy at [manualmachine.com](https://manualmachine.com/akaï/z48/14938686-information-manual), seen in an excerpt) |
+| V4 | 1.45 | 30 Apr 2003 (the image's internal date) | reads Roland and E-mu EIV CD-ROMs; the newest version found; the build read here | documented (Akai's V1.45 notes, copy at [manualmachine.com](https://manualmachine.com/akaï/z48/14938686-information-manual), seen in an excerpt); code (the date) |
+
+### The OS 1.45 image
+
+| ID | Item | What the image shows | Tag |
+|---|---|---|---|
+| V5 | Format | a raw 32-bit little-endian ARM image, 4,194,304 bytes, loaded at `0x0`: offset 0 holds the eight ARM exception vectors, and the reset vector branches to `0x90`, where the code begins. No 7-bit packing, no XOR layer, no header shift | code |
+| V6 | Header | the text `Z48 Operating System` at `0x20`–`0x33` (`z48` is the platform's internal name); a word at `0x40` (`0x000021D4`) whose meaning (length, version or checksum) was not pinned | code; inferred (the candidates) |
+| V7 | Both models | one image carries `Z4 Sampler`, `Z8 Sampler` and `AKAI Z4/8 Sampler`; that it picks the model at run time is inferred, the mechanism not traced | code (the strings); inferred |
+| V8 | Build | a debug build: its assertion messages (file, line and expression) are compiled in, and one source-file path survives as text | code |
+
+### Flash layout
+
+| ID | Range | Contents | Tag |
+|---|---|---|---|
+| L1 | `0x0`–`0x3E0000` | the OS: the in-image updater ([U5](#U5)) erases and writes only here, every erase and write checked to lie below `0x3E0000` | code |
+| L2 | `0x3E0000`–`0x400000` | the top 128 KB, which the updater never touches: taken to hold the separate boot block and FlashLoader that the OS's messages name ([B6](#B6)) | code (never written); inferred (what is there) |
 
 No third-party OS or patch for the Z4 or Z8 was found.
 
@@ -19,8 +38,24 @@ No third-party OS or patch for the Z4 or Z8 was found.
 |---|---|---|
 | B1 | at power-on the Startup page shows for a few seconds, then the unit is ready | documented |
 | B2 | a Utilities setting decides whether default items are created at start-up | reported ([watzo/aksy](https://github.com/watzo/aksy), `07 07`) |
+| B3 | the SA-1110 starts from static bank 0: the flash, or a ROM card in socket J7 if one is fitted, which the CPU board's logic then puts at 0 instead | documented ([Intel SA-1110 Developer's Manual](https://bitsavers.mirrorservice.org/components/intel/ARM/SA-111x/278240-003_SA-1110_Developers_Manual_200006.pdf); [MPC4000 service manual](https://www.manualslib.com/manual/773397/Akai-Mpc4000.html)) |
+| B4 | the CPU loads the FPGA (IDE, DMA, MIDI) at start-up through its configuration pins | documented ([MPC4000 service manual](https://www.manualslib.com/manual/773397/Akai-Mpc4000.html): the FPGA's configuration lines from the CPU) |
+| B5 | the start-up code near the bottom of the image runs two checks; if they fail it shows `Flash ROM failure: ROM code is invalid!` and `Please reload system via USB OSLoader.`, and if they pass it sets up and enters the OS | code |
+| B6 | the image also carries `Boot block error`, `Boot block exception` and `FlashLoader Invoked`: a separate boot block and FlashLoader check the OS and recover it over USB | code (the messages); inferred (that they are separate from the OS) |
 
-No key held at power-on, test mode or service mode was found in the user guide or any other source read. The user-facing memory test is on the Utilities MEMORY page ([menu map](https://wiki.jamtronix.com/z4/menu-map/index.md#tasks)).
+No key held at power-on was found in the user guide, in any other source read, or in the image's strings and test
+functions; the boot code's key scan was not fully traced [code; inferred]. **A CPU-board test mode exists**: Akai's
+[MPC4000 service manual, test mode](https://www.manualslib.com/manual/773397/Akai-Mpc4000.html?page=9) runs the CPU board's test with the board fitted in a Z4/Z8 and sends the reader to the Z4/Z8 service manual (not
+found) for its steps [documented]. The user-facing memory test is on the Utilities MEMORY page ([menu map](https://wiki.jamtronix.com/z4/menu-map/index.md#tasks)).
+
+### Test surface in the image
+
+| ID | What | How it is reached | Tag |
+|---|---|---|---|
+| T1 | a Memory Test page: a confirm-and-run dialog, then a pass or `Memory test failed` | a page action in the normal menus ([menu map](https://wiki.jamtronix.com/z4/menu-map/index.md#S25)), not a key held at power-on | code |
+| T2 | a developer page, `THIS IS A TEST PAGE`: a scratch page with a message-box button and a few sample widgets | no menu leads to it; only selecting its page number would show it | code; inferred (that it is a leftover of development) |
+| T3 | the CD writer's Mode settings `TEST+WRITE` and `TEST ONLY`, which simulate the burn (`Writing MEMORY to CD (TEST)`) | the CD page ([menu map](https://wiki.jamtronix.com/z4/menu-map/index.md#S27)) | code |
+| T4 | no calibration page (the text `Calib` is in the image but nothing uses it), and no factory or service menu | — | code |
 
 ## Firmware update
 
@@ -28,12 +63,23 @@ No key held at power-on, test mode or service mode was found in the user guide o
 |---|---|---|
 | U1 | the OS is in flash and can be updated | documented |
 | U2 | Akai's ak.Sys, over the rear USB port, works as an OS updater for the Z series and the S5000/S6000 | reported ([Sound On Sound](https://www.soundonsound.com/reviews/akai-z8)) |
+| U3 | Akai's service route is an "OS Loader" program of the **Boot Overwrite** type, run over USB: it installs a Z4/Z8 or MPC4000 OS on the shared CPU board, the boot block included | documented ([MPC4000 service manual, test mode](https://www.manualslib.com/manual/773397/Akai-Mpc4000.html?page=9)); reported ([MPC-Forums thread quoting it](https://www.mpc-forums.com/viewtopic.php?p=1191959)) |
+| U4 | An owner's account says Akai told another owner that rewriting the boot block needs a jig; the service manual names none | reported ([MPC-Forums thread quoting it](https://www.mpc-forums.com/viewtopic.php?p=1191959)) |
+| U5 | **The updater inside the OS**: it validates the OS file (`Validating the OS File`, or `File version error`), asks `Do you want to upgrade the Flash to OS Version %s` (yes or no), then erases and writes the flash in `0x4000`-byte (16 KB) blocks, showing `Writing OS to Flash Memory %lu%%`; every erase and write is checked to lie below `0x3E0000`, so the boot block is left alone ([L1](#L1)) | code |
+
+### Custom builds
+
+| ID | Finding | Tag |
+|---|---|---|
+| C1 | feasible, not attempted: the whole validate-and-write path is in the OS, so an OS file that passes its validation would be written like any update, with the boot block and its USB OSLoader recovery left in place. The validation check (checksum or signature) was not solved | code; inferred |
 
 ## Open questions
 
 | ID | Question |
 |---|---|
-| Q1 | The update file's format, and whether the OS can be loaded from a USB or SCSI disk at power-on |
-| Q2 | Whether a boot loader survives a failed update |
+| Q1 | The update file's validation check, and whether the OS can be loaded from a USB or SCSI disk at power-on |
+| Q2 | What an ordinary OS Loader over USB writes, compared with the Boot Overwrite type |
 | Q3 | The versions between 1.20 and 1.45, and their dates |
-| Q4 | The exact StrongARM part |
+| Q4 | Whether production boards fit socket J7 (the ROM card), and where the SA-1110's JTAG pins go |
+| Q5 | The meaning of the header word at `0x40`, from a second OS version compared with 1.45 |
+| Q6 | Whether the boot code's key scan has a power-on combination into a factory or diagnostic mode |

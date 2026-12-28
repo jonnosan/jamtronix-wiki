@@ -34,3 +34,13 @@ features (Drum programs, 24-bit and 96 kHz samples, a third filter stage) is not
 24-bit sampling).
 
 [git-moss/ConvertWithMoss](https://github.com/git-moss/ConvertWithMoss) reads and writes `.akp` and `.akm` files; its [AKP notes](https://github.com/git-moss/ConvertWithMoss/blob/main/documentation/design/AKAI_AKP_FORMAT.md) describe the program chunks of the S5000/S6000 and Z4/Z8 generations (reported).
+
+### Type tags in the OS image
+
+Read in the OS 1.45 image off line; the layouts behind them were not decoded.
+
+| ID | Text in the image | What it marks | Tag |
+|---|---|---|---|
+| G1 | `Z4_BACKUP`, `Z8_BACKUP` | the whole-unit backup file, one tag for each model; the OS's backup writers put it in | code |
+| G2 | `APRG`, `AMUL` | program and multi data | code |
+| G3 | `WAVEfmt`, `factdata` | WAV file chunk names | code |

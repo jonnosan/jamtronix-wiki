@@ -32,15 +32,20 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#summary">Summary</a></li><li><a href="#messages">Messages</a></li><li><a href="#how-it-was-found">How it was found</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">Z4 and Z8 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/akai/">Akai</a> › <a href="/z4/">Z4 and Z8</a> › Undocumented MIDI · last changed 28 Dec 2026 (9de2c83) · <a id="report" data-title="Z4 and Z8 Undocumented MIDI" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/z4/midi-undocumented.md">GitHub</a> · <a href="/z4/midi-undocumented/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Akai Z4 and Z8: Undocumented MIDI. jamtronix wiki, https://wiki.jamtronix.com/z4/midi-undocumented/ (last changed 28 Dec 2026, 9de2c83). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/z4/" >Overview</a><a href="/z4/midi-documented/" >Documented MIDI</a><a href="/z4/midi-undocumented/" class="on">Undocumented MIDI</a><a href="/z4/hardware/" >Hardware</a><a href="/z4/boot-and-firmware/" >Boot and firmware</a><a href="/z4/file-formats/" >File formats</a><a href="/z4/menu-map/" >Menu map</a><a href="/z4/sources/" >Sources</a><a href="/z4/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="akai-z4-and-z8-undocumented-midi">Akai Z4 and Z8: undocumented MIDI</h1>
-<p>Everything the firmware accepts or sends that no maker's document for this device describes. Nothing here was read in the firmware
-or tried on a unit for this page.</p>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#summary">Summary</a></li><li><a href="#messages">Messages</a></li><ul><li><a href="#the-aksys-usb-protocol-os-145">The ak.Sys USB protocol (OS 1.45)</a></li></ul><li><a href="#how-it-was-found">How it was found</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">Z4 and Z8 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/akai/">Akai</a> › <a href="/z4/">Z4 and Z8</a> › Undocumented MIDI · last changed 28 Dec 2026 (2821ff5) · <a id="report" data-title="Z4 and Z8 Undocumented MIDI" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/z4/midi-undocumented.md">GitHub</a> · <a href="/z4/midi-undocumented/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Akai Z4 and Z8: Undocumented MIDI. jamtronix wiki, https://wiki.jamtronix.com/z4/midi-undocumented/ (last changed 28 Dec 2026, 2821ff5). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/z4/" >Overview</a><a href="/z4/midi-documented/" >Documented MIDI</a><a href="/z4/midi-undocumented/" class="on">Undocumented MIDI</a><a href="/z4/hardware/" >Hardware</a><a href="/z4/boot-and-firmware/" >Boot and firmware</a><a href="/z4/file-formats/" >File formats</a><a href="/z4/menu-map/" >Menu map</a><a href="/z4/sources/" >Sources</a><a href="/z4/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="akai-z4-and-z8-undocumented-midi">Akai Z4 and Z8: undocumented MIDI</h1>
+<p>Everything the firmware accepts or sends that no maker's document for this device describes. The ak.Sys USB rows were
+read in the OS 1.45 image off line (<span class="t t-code">code</span>); nothing here was tried on a unit.</p>
 <h2 id="summary">Summary</h2>
-<p>Little has been published beyond Akai's own SysEx specification. Two projects read <strong>the screen over USB</strong>:
-<a href="https://github.com/watzo/aksy">watzo/aksy</a> asks its USB layer for the panel state (pixels and control data) and draws a 248 × 60 LCD from
-it, and <a href="https://github.com/connectivezone/Aksys-Win11-Shim-S56-Z48-MPC4000">connectivezone/Aksys-Win11-Shim-S56-Z48-MPC4000</a> rebuilds the LCD stream
-that Akai's ak.Sys reads. Whether Akai's specification covers that read was not checked, so it is listed here. With the documented key presses
-(<a href="/z4/midi-documented/#front-panel-section-2c">Documented MIDI</a>) it makes a full remote front panel.</p>
+<p>The rear USB port's ak.Sys mode is a bulk protocol, read in the code: Akai's vendor ID <code>0x09E8</code>, 64-byte packets on
+endpoint 2 with the first byte the command, and 4-byte handles as arguments. Its 15 command handlers (20 command bytes)
+include <strong>MIDI and SysEx injected over USB</strong> (<code>0x10</code>), object selection, <strong>object data written in and read out</strong> in
+16 KB chunks, and a status snapshot. No command decoded returns the screen or presses a panel key, yet two projects
+read <strong>the screen over USB</strong>: <a href="https://github.com/watzo/aksy">watzo/aksy</a> asks its USB layer for the panel state
+(pixels and control data) and draws a 248 × 60 LCD from it, and
+<a href="https://github.com/connectivezone/Aksys-Win11-Shim-S56-Z48-MPC4000">connectivezone/Aksys-Win11-Shim-S56-Z48-MPC4000</a>
+rebuilds the LCD stream that Akai's ak.Sys reads. Not every handler was traced, so the screen read is reported, not
+found in the code. With the documented key presses (<a href="/z4/midi-documented/#front-panel-section-2c">Documented MIDI</a>)
+it makes a full remote front panel.</p>
 <h2 id="messages">Messages</h2>
 <div class="tw"><table>
 <thead>
@@ -56,12 +61,12 @@ that Akai's ak.Sys reads. Whether Akai's specification covers that read was not 
 <td><a class="rid" id="U1" href="#U1">U1</a></td>
 <td>USB device <code>09E8:005F</code></td>
 <td>the rear USB device port (USB 1.1) used by ak.Sys; Akai's Windows driver is <code>akZ48USB.sys</code></td>
-<td><span class="t t-reported">reported</span> (<a href="https://github.com/pishsmiley/Z4xfer">pishsmiley/Z4xfer</a>, <a href="https://github.com/watzo/aksy">watzo/aksy</a>, <a href="https://github.com/connectivezone/Aksys-Win11-Shim-S56-Z48-MPC4000">connectivezone/Aksys-Win11-Shim-S56-Z48-MPC4000</a>)</td>
+<td><span class="t t-reported">reported</span> (<a href="https://github.com/pishsmiley/Z4xfer">pishsmiley/Z4xfer</a>, <a href="https://github.com/watzo/aksy">watzo/aksy</a>, <a href="https://github.com/connectivezone/Aksys-Win11-Shim-S56-Z48-MPC4000">connectivezone/Aksys-Win11-Shim-S56-Z48-MPC4000</a>); <span class="t t-code">code</span> (the vendor ID, <a href="#U5">U5</a>)</td>
 </tr>
 <tr>
 <td><a class="rid" id="U2" href="#U2">U2</a></td>
 <td>panel state over USB</td>
-<td>returns the screen's pixels (248 × 60, one bit a pixel) and control data</td>
+<td>returns the screen's pixels (248 × 60, one bit a pixel) and control data; not found among the commands decoded (<a href="#U10">U10</a>)</td>
 <td><span class="t t-reported">reported</span> (<a href="https://github.com/watzo/aksy">watzo/aksy</a>)</td>
 </tr>
 <tr>
@@ -78,11 +83,179 @@ that Akai's ak.Sys reads. Whether Akai's specification covers that read was not 
 </tr>
 </tbody>
 </table></div>
+<h3 id="the-aksys-usb-protocol-os-145">The ak.Sys USB protocol (OS 1.45)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>What the code does</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="U5" href="#U5">U5</a></td>
+<td>Descriptors</td>
+<td>in its <code>AkSys Mode</code> the OS builds a USB device descriptor with vendor ID <code>0x09E8</code> (Akai), a configuration descriptor, and string descriptors that include the user's <code>akSys Name</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U6" href="#U6">U6</a></td>
+<td>Endpoints</td>
+<td>two bulk pairs, <code>0x01</code> out with <code>0x81</code> in, and <code>0x02</code> out with <code>0x82</code> in</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U7" href="#U7">U7</a></td>
+<td>Packets</td>
+<td>a packet of up to 64 bytes is read from endpoint 2 out; its first byte is the command; replies go back on endpoint 2 in</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U8" href="#U8">U8</a></td>
+<td>63-byte packets</td>
+<td>a packet of exactly 63 bytes (<code>0x3F</code>) goes instead to the standard-request handler (descriptors and the like)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U9" href="#U9">U9</a></td>
+<td>Arguments</td>
+<td>handles and IDs are 4 bytes, most significant first</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="U10" href="#U10">U10</a></td>
+<td>Screen read</td>
+<td>none of the commands decoded returns the screen, and none presses a panel key; the unit is driven by MIDI (<a href="#K6">K6</a>), not by a panel mirror. Not every handler was traced</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span></td>
+</tr>
+</tbody>
+</table></div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Command</th>
+<th>Reply</th>
+<th>What it does</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="K1" href="#K1">K1</a></td>
+<td><code>0x01</code></td>
+<td>18 bytes</td>
+<td>sets two parameters, then replies with a status or identity block</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (the reply's role)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K2" href="#K2">K2</a></td>
+<td><code>0x02</code></td>
+<td>2 bytes</td>
+<td>returns two zero bytes</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K3" href="#K3">K3</a></td>
+<td><code>0x03</code></td>
+<td>—</td>
+<td>sets a value, multiplied by 100 on the way</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K4" href="#K4">K4</a></td>
+<td><code>0x08</code></td>
+<td>1 byte</td>
+<td>reads a one-byte setting</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K5" href="#K5">K5</a></td>
+<td><code>0x09</code></td>
+<td>—</td>
+<td>sets that byte (the pair of <code>0x08</code>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K6" href="#K6">K6</a></td>
+<td><code>0x10</code></td>
+<td>—</td>
+<td><strong>injects MIDI</strong>: the packet's bytes go to the MIDI engine the MIDI sockets use, so notes and controllers can be played over USB; an Akai SysEx frame (<code>F0 47 … F7</code>) in it is parsed as a parameter or command message (<a href="/z4/midi-documented/#X1">Documented MIDI</a>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K7" href="#K7">K7</a></td>
+<td><code>0x20</code></td>
+<td>5 bytes</td>
+<td>selects or creates an object; the reply is a status byte and a 4-byte handle</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (select or create)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K8" href="#K8">K8</a></td>
+<td><code>0x21</code>–<code>0x26</code></td>
+<td>—</td>
+<td>sets the current object of one kind by handle: <code>0x23</code> kind 1, <code>0x22</code> kind 2, <code>0x21</code> kind 3, <code>0x24</code> kind 4, <code>0x26</code> kind 5; <code>0x25</code> does nothing. Which kinds these are (programs, samples, multis, …) was not traced</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K9" href="#K9">K9</a></td>
+<td><code>0x2e</code></td>
+<td>—</td>
+<td>acts on one sub-element of an object (the index limited to the object's count), then signals the change</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (the role)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K10" href="#K10">K10</a></td>
+<td><code>0x2f</code></td>
+<td>—</td>
+<td>sets a byte of an object</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K11" href="#K11">K11</a></td>
+<td><code>0x30</code></td>
+<td>4 bytes, and 128 more</td>
+<td>reads and clears a 24-bit flags word; when a given flag bit was set, a 128-byte status snapshot follows, one byte from each of 128 records</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (that it is a status snapshot)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K12" href="#K12">K12</a></td>
+<td><code>0x40</code></td>
+<td>5 bytes</td>
+<td><strong>writes an object's data into the unit</strong>: length first, then streamed in <code>0x4000</code>-byte (16 KB) chunks to the current object</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K13" href="#K13">K13</a></td>
+<td><code>0x41</code></td>
+<td>a stream</td>
+<td><strong>reads an object's data out of the unit</strong>, in <code>0x4000</code>-byte chunks</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K14" href="#K14">K14</a></td>
+<td><code>0x44</code></td>
+<td>—</td>
+<td>commits or closes the current object</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K15" href="#K15">K15</a></td>
+<td><code>0x50</code></td>
+<td>32 bytes</td>
+<td>echoes 32 bytes of the request</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="how-it-was-found">How it was found</h2>
 <p>By others, from USB traffic and Akai's documents: <a href="https://github.com/watzo/aksy">watzo/aksy</a> (Walco van Loon, 2005–2007, a Python API and the
 Aksui editor), <a href="https://github.com/pishsmiley/Z4xfer">pishsmiley/Z4xfer</a> (written from aksy's description and, by its own account, tried only on a
-simulator), and <a href="https://github.com/marcel-lev/mpc4000-tools">marcel-lev/mpc4000-tools</a>, which notes MPC4000-specific pacing needs. Nothing was
-read in a firmware image or tried on a unit here.</p>
+simulator), and <a href="https://github.com/marcel-lev/mpc4000-tools">marcel-lev/mpc4000-tools</a>, which notes MPC4000-specific pacing needs. For this
+folder, the OS 1.45 image was read off line with Ghidra's ARM module (<a href="/z4/sources/#tools">Sources</a>): the ak.Sys USB descriptors, the command
+dispatcher and its handlers, and the SysEx entry. Nothing was tried on a unit.</p>
 <h2 id="open-questions">Open questions</h2>
 <div class="tw"><table>
 <thead>
@@ -108,9 +281,17 @@ read in a firmware image or tried on a unit here.</p>
 <td><a class="rid" id="Q4" href="#Q4">Q4</a></td>
 <td>Whether the front-panel lock-out survives a power cycle</td>
 </tr>
+<tr>
+<td><a class="rid" id="Q5" href="#Q5">Q5</a></td>
+<td>Which object kinds <code>0x21</code>–<code>0x26</code> select and <code>0x40</code>/<code>0x41</code> transfer, what the <code>0x30</code> snapshot reports, and the layout of <code>0x01</code>'s 18-byte reply</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q6" href="#Q6">Q6</a></td>
+<td>Where the reported USB screen read lives: a SysEx sub-command, the 63-byte path, or a handler not traced</td>
+</tr>
 </tbody>
 </table></div><div data-pagefind-ignore><h2 id="pages">Z4 and Z8 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/z4/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/z4/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><b>Undocumented MIDI</b></td><td>what the firmware accepts or sends beyond the documents</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/z4/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/z4/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/z4/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/z4/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/z4/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/z4/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>28 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 28 Dec 2026 from 84a19b1 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 28 Dec 2026 from 2821ff5 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

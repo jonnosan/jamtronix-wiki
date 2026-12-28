@@ -1,6 +1,6 @@
 # Akai Z4 and Z8: menu map
 
-For OS 1.0, from the Z4/Z8 User Guide version 1.0 ([Internet Archive](https://archive.org/details/manual_Z8_UG_AKAI_EN)); no unit was watched.
+For OS 1.0, from the Z4/Z8 User Guide version 1.0 ([Internet Archive](https://archive.org/details/manual_Z8_UG_AKAI_EN)); the test pages (S25 to S27) are from the OS 1.45 image, read off line; no unit was watched.
 The modes and, for Program, Multi, FX and Utilities, their main pages; the windows and the pages of Sample Edit, Record, Load and Save are
 not mapped one by one.
 
@@ -65,6 +65,9 @@ Every mode key works from every mode.
 | S22 | `utilities.midi` | MIDI page: activity per port and channel | unknown | — | documented |
 | S23 | `utilities.memory` | MEMORY page: memory fitted, free wave and CPU memory, item counts | unknown | CLEAR, TEST, COMPACT | documented |
 | S24 | `qlink` | Q-LINK SETUP page | Q-LINK SETUP | Q-Link assignments | documented |
+| S25 | `utilities.memtest` | the Memory Test dialog: confirm and run, then a pass or `Memory test failed` | unknown | — | documented; code (the page) |
+| S26 | `testpage` | `THIS IS A TEST PAGE`: a developer's scratch page with a message-box button and sample widgets | unknown | — | code; inferred (no menu leads to it) |
+| S27 | `cd` | the CD writer page, whose Mode can be `TEST+WRITE` or `TEST ONLY` | unknown | the burn mode | code |
 
 ## Moves
 
@@ -86,6 +89,7 @@ Every mode key works from every mode.
 | M14 | `utilities.memory` | CLEAR, CLEAR MEMORY, DO IT, YES | same | erases everything in memory | soft keys | documented |
 | M15 | `load`, `save` | UTILITY, DISK FORMAT, DO IT, DO IT | same | formats the disk | soft keys | documented |
 | M16 | `load`, `save` | UTILITY, DELETE, DO IT | same | deletes the file or folder | soft keys | documented |
+| M17 | `utilities.memory` | TEST | `utilities.memtest` | | soft key | documented; code (the page action) |
 
 ## Tasks
 
@@ -96,6 +100,7 @@ Every mode key works from every mode.
 | T3 | Set the sample rate | `utilities.global` | system clock: 44.1, 48 or 96 kHz | documented |
 | T4 | Watch incoming MIDI | `utilities.midi` | a square per port and channel | documented |
 | T5 | Make OUT B a thru | `utilities.global` | MIDI OUT/THRU setting | documented |
+| T6 | Rehearse a CD burn without writing | `cd` | Mode `TEST ONLY` (or `TEST+WRITE` to test, then write) | code; inferred (`TEST+WRITE`) |
 
 ## Take care
 
@@ -128,3 +133,4 @@ The mode keys are the way back from any page.
 | Q1 | The key codes for `2C 01` |
 | Q2 | Which page follows the Startup page |
 | Q3 | Which soft key opens each page not given a path here |
+| Q4 | Where the CD writer page sits in the menus, and whether any route reaches the developer test page |

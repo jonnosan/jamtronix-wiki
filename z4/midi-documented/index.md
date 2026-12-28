@@ -87,3 +87,18 @@ Details in [sources.md](https://wiki.jamtronix.com/z4/sources/index.md).
 |---|---|---|---|
 | W1 | every command is described | some are not implemented by the sampler, such as delete loop (`1C 49`) | reported ([watzo/aksy](https://github.com/watzo/aksy)) |
 | W2 | set the current item by name or handle | an invalid name or handle gives no error, and the current item stays as it was | reported ([watzo/aksy](https://github.com/watzo/aksy)) |
+
+### The `F0 47` frame as OS 1.45 parses it
+
+Read in the image off line (code); not tried on a unit. MIDI IN and ak.Sys USB command `0x10`
+([midi-undocumented.md](https://wiki.jamtronix.com/z4/midi-undocumented/index.md#K6)) share this path.
+
+| ID | Item | What the code does | Tag |
+|---|---|---|---|
+| X1 | Frame | `F0 47 <5E or 5F> <flags> <0 to 3 selector bytes> <sub-command> <data…> F7`; the `47` and `5F` are checked as literal bytes, and bits 5 and 6 of the flags byte give the number of selector bytes | code |
+| X2 | `5F` | goes to the main command handler: the sub-command byte picks one of about 20 operations (seen: `00`, `04`, `06`, `07`, `20`, `2C`, `30`, `32`, `33`, `44`, `45`, `4F`, `52`, `60`–`65`, `68`, `69`, and a default), several of which dispatch again on a parameter type. The data layout of each was not decoded | code |
+| X3 | `5E` | a real-time parameter change, handled at once and applied by the parameter code | code |
+| X4 | Frame check | the message must be long enough and end in `F7`; no additive checksum is tested there (compare [V3](#V3)) | code |
+| X5 | Replies | framed `F0 47 5F … 4F … F7` | code |
+| X6 | Other bytes | bytes that are not an Akai SysEx frame go to the MIDI input queue, as from the MIDI sockets | code |
+| X7 | Family | the same manufacturer byte and frame as the S5000/S6000's SysEx ([S5000 page](https://wiki.jamtronix.com/s5000/midi-documented/index.md)) | inferred |

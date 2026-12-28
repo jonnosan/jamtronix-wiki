@@ -32,9 +32,12 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#boot-sequence">Boot sequence</a></li><li><a href="#firmware-update">Firmware update</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">Z4 and Z8 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/akai/">Akai</a> › <a href="/z4/">Z4 and Z8</a> › Boot and firmware · last changed 28 Dec 2026 (9de2c83) · <a id="report" data-title="Z4 and Z8 Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/z4/boot-and-firmware.md">GitHub</a> · <a href="/z4/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Akai Z4 and Z8: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/z4/boot-and-firmware/ (last changed 28 Dec 2026, 9de2c83). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/z4/" >Overview</a><a href="/z4/midi-documented/" >Documented MIDI</a><a href="/z4/midi-undocumented/" >Undocumented MIDI</a><a href="/z4/hardware/" >Hardware</a><a href="/z4/boot-and-firmware/" class="on">Boot and firmware</a><a href="/z4/file-formats/" >File formats</a><a href="/z4/menu-map/" >Menu map</a><a href="/z4/sources/" >Sources</a><a href="/z4/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="akai-z4-and-z8-boot-and-firmware">Akai Z4 and Z8: boot and firmware</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><ul><li><a href="#the-os-145-image">The OS 1.45 image</a></li><li><a href="#flash-layout">Flash layout</a></li></ul><li><a href="#boot-sequence">Boot sequence</a></li><ul><li><a href="#test-surface-in-the-image">Test surface in the image</a></li></ul><li><a href="#firmware-update">Firmware update</a></li><ul><li><a href="#custom-builds">Custom builds</a></li></ul><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">Z4 and Z8 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/akai/">Akai</a> › <a href="/z4/">Z4 and Z8</a> › Boot and firmware · last changed 28 Dec 2026 (2821ff5) · <a id="report" data-title="Z4 and Z8 Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/z4/boot-and-firmware.md">GitHub</a> · <a href="/z4/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Akai Z4 and Z8: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/z4/boot-and-firmware/ (last changed 28 Dec 2026, 2821ff5). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/z4/" >Overview</a><a href="/z4/midi-documented/" >Documented MIDI</a><a href="/z4/midi-undocumented/" >Undocumented MIDI</a><a href="/z4/hardware/" >Hardware</a><a href="/z4/boot-and-firmware/" class="on">Boot and firmware</a><a href="/z4/file-formats/" >File formats</a><a href="/z4/menu-map/" >Menu map</a><a href="/z4/sources/" >Sources</a><a href="/z4/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="akai-z4-and-z8-boot-and-firmware">Akai Z4 and Z8: boot and firmware</h1>
 <h2 id="firmware-images">Firmware images</h2>
-<p>No image was read for this page. The OS lives in flash ROM and can be replaced (<span class="t t-documented">documented</span>: user guide).</p>
+<p>OS 1.45 was read off line for this folder: one image serves both models (<a href="/z4/sources/#firmware-builds-read">Sources</a>).
+The OS lives in flash ROM and can be replaced (<span class="t t-documented">documented</span>: user guide). The flash is a 4 MB Fujitsu MBM29DL322TE on the
+CPU board the Z8 shares with the MPC4000; the same board runs either product's OS, whichever is in its flash
+[documented: <a href="https://www.manualslib.com/manual/773397/Akai-Mpc4000.html">MPC4000 service manual</a>].</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -70,9 +73,71 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <tr>
 <td><a class="rid" id="V4" href="#V4">V4</a></td>
 <td>1.45</td>
-<td>not found</td>
-<td>reads Roland and E-mu EIV CD-ROMs; the newest version found</td>
-<td><span class="t t-documented">documented</span> (Akai's V1.45 notes, copy at <a href="https://manualmachine.com/akaï/z48/14938686-information-manual">manualmachine.com</a>, seen in an excerpt)</td>
+<td>30 Apr 2003 (the image's internal date)</td>
+<td>reads Roland and E-mu EIV CD-ROMs; the newest version found; the build read here</td>
+<td><span class="t t-documented">documented</span> (Akai's V1.45 notes, copy at <a href="https://manualmachine.com/akaï/z48/14938686-information-manual">manualmachine.com</a>, seen in an excerpt); <span class="t t-code">code</span> (the date)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="the-os-145-image">The OS 1.45 image</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>What the image shows</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="V5" href="#V5">V5</a></td>
+<td>Format</td>
+<td>a raw 32-bit little-endian ARM image, 4,194,304 bytes, loaded at <code>0x0</code>: offset 0 holds the eight ARM exception vectors, and the reset vector branches to <code>0x90</code>, where the code begins. No 7-bit packing, no XOR layer, no header shift</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="V6" href="#V6">V6</a></td>
+<td>Header</td>
+<td>the text <code>Z48 Operating System</code> at <code>0x20</code>–<code>0x33</code> (<code>z48</code> is the platform's internal name); a word at <code>0x40</code> (<code>0x000021D4</code>) whose meaning (length, version or checksum) was not pinned</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (the candidates)</td>
+</tr>
+<tr>
+<td><a class="rid" id="V7" href="#V7">V7</a></td>
+<td>Both models</td>
+<td>one image carries <code>Z4 Sampler</code>, <code>Z8 Sampler</code> and <code>AKAI Z4/8 Sampler</code>; that it picks the model at run time is inferred, the mechanism not traced</td>
+<td><span class="t t-code">code</span> (the strings); <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="V8" href="#V8">V8</a></td>
+<td>Build</td>
+<td>a debug build: its assertion messages (file, line and expression) are compiled in, and one source-file path survives as text</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="flash-layout">Flash layout</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Range</th>
+<th>Contents</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="L1" href="#L1">L1</a></td>
+<td><code>0x0</code>–<code>0x3E0000</code></td>
+<td>the OS: the in-image updater (<a href="#U5">U5</a>) erases and writes only here, every erase and write checked to lie below <code>0x3E0000</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="L2" href="#L2">L2</a></td>
+<td><code>0x3E0000</code>–<code>0x400000</code></td>
+<td>the top 128 KB, which the updater never touches: taken to hold the separate boot block and FlashLoader that the OS's messages name (<a href="#B6">B6</a>)</td>
+<td><span class="t t-code">code</span> (never written); <span class="t t-inferred">inferred</span> (what is there)</td>
 </tr>
 </tbody>
 </table></div>
@@ -97,9 +162,69 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <td>a Utilities setting decides whether default items are created at start-up</td>
 <td><span class="t t-reported">reported</span> (<a href="https://github.com/watzo/aksy">watzo/aksy</a>, <code>07 07</code>)</td>
 </tr>
+<tr>
+<td><a class="rid" id="B3" href="#B3">B3</a></td>
+<td>the SA-1110 starts from static bank 0: the flash, or a ROM card in socket J7 if one is fitted, which the CPU board's logic then puts at 0 instead</td>
+<td><span class="t t-documented">documented</span> (<a href="https://bitsavers.mirrorservice.org/components/intel/ARM/SA-111x/278240-003_SA-1110_Developers_Manual_200006.pdf">Intel SA-1110 Developer's Manual</a>; <a href="https://www.manualslib.com/manual/773397/Akai-Mpc4000.html">MPC4000 service manual</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="B4" href="#B4">B4</a></td>
+<td>the CPU loads the FPGA (IDE, DMA, MIDI) at start-up through its configuration pins</td>
+<td><span class="t t-documented">documented</span> (<a href="https://www.manualslib.com/manual/773397/Akai-Mpc4000.html">MPC4000 service manual</a>: the FPGA's configuration lines from the CPU)</td>
+</tr>
+<tr>
+<td><a class="rid" id="B5" href="#B5">B5</a></td>
+<td>the start-up code near the bottom of the image runs two checks; if they fail it shows <code>Flash ROM failure: ROM code is invalid!</code> and <code>Please reload system via USB OSLoader.</code>, and if they pass it sets up and enters the OS</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B6" href="#B6">B6</a></td>
+<td>the image also carries <code>Boot block error</code>, <code>Boot block exception</code> and <code>FlashLoader Invoked</code>: a separate boot block and FlashLoader check the OS and recover it over USB</td>
+<td><span class="t t-code">code</span> (the messages); <span class="t t-inferred">inferred</span> (that they are separate from the OS)</td>
+</tr>
 </tbody>
 </table></div>
-<p>No key held at power-on, test mode or service mode was found in the user guide or any other source read. The user-facing memory test is on the Utilities MEMORY page (<a href="/z4/menu-map/#tasks">menu map</a>).</p>
+<p>No key held at power-on was found in the user guide, in any other source read, or in the image's strings and test
+functions; the boot code's key scan was not fully traced [<span class="t t-code">code</span>; <span class="t t-inferred">inferred</span>]. <strong>A CPU-board test mode exists</strong>: Akai's
+<a href="https://www.manualslib.com/manual/773397/Akai-Mpc4000.html?page=9">MPC4000 service manual, test mode</a> runs the CPU board's test with the board fitted in a Z4/Z8 and sends the reader to the Z4/Z8 service manual (not
+found) for its steps [<span class="t t-documented">documented</span>]. The user-facing memory test is on the Utilities MEMORY page (<a href="/z4/menu-map/#tasks">menu map</a>).</p>
+<h3 id="test-surface-in-the-image">Test surface in the image</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>What</th>
+<th>How it is reached</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="T1" href="#T1">T1</a></td>
+<td>a Memory Test page: a confirm-and-run dialog, then a pass or <code>Memory test failed</code></td>
+<td>a page action in the normal menus (<a href="/z4/menu-map/#S25">menu map</a>), not a key held at power-on</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T2" href="#T2">T2</a></td>
+<td>a developer page, <code>THIS IS A TEST PAGE</code>: a scratch page with a message-box button and a few sample widgets</td>
+<td>no menu leads to it; only selecting its page number would show it</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (that it is a leftover of development)</td>
+</tr>
+<tr>
+<td><a class="rid" id="T3" href="#T3">T3</a></td>
+<td>the CD writer's Mode settings <code>TEST+WRITE</code> and <code>TEST ONLY</code>, which simulate the burn (<code>Writing MEMORY to CD (TEST)</code>)</td>
+<td>the CD page (<a href="/z4/menu-map/#S27">menu map</a>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="T4" href="#T4">T4</a></td>
+<td>no calibration page (the text <code>Calib</code> is in the image but nothing uses it), and no factory or service menu</td>
+<td>—</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="firmware-update">Firmware update</h2>
 <div class="tw"><table>
 <thead>
@@ -120,6 +245,38 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <td>Akai's ak.Sys, over the rear USB port, works as an OS updater for the Z series and the S5000/S6000</td>
 <td><span class="t t-reported">reported</span> (<a href="https://www.soundonsound.com/reviews/akai-z8">Sound On Sound</a>)</td>
 </tr>
+<tr>
+<td><a class="rid" id="U3" href="#U3">U3</a></td>
+<td>Akai's service route is an "OS Loader" program of the <strong>Boot Overwrite</strong> type, run over USB: it installs a Z4/Z8 or MPC4000 OS on the shared CPU board, the boot block included</td>
+<td><span class="t t-documented">documented</span> (<a href="https://www.manualslib.com/manual/773397/Akai-Mpc4000.html?page=9">MPC4000 service manual, test mode</a>); <span class="t t-reported">reported</span> (<a href="https://www.mpc-forums.com/viewtopic.php?p=1191959">MPC-Forums thread quoting it</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="U4" href="#U4">U4</a></td>
+<td>An owner's account says Akai told another owner that rewriting the boot block needs a jig; the service manual names none</td>
+<td><span class="t t-reported">reported</span> (<a href="https://www.mpc-forums.com/viewtopic.php?p=1191959">MPC-Forums thread quoting it</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="U5" href="#U5">U5</a></td>
+<td><strong>The updater inside the OS</strong>: it validates the OS file (<code>Validating the OS File</code>, or <code>File version error</code>), asks <code>Do you want to upgrade the Flash to OS Version %s</code> (yes or no), then erases and writes the flash in <code>0x4000</code>-byte (16 KB) blocks, showing <code>Writing OS to Flash Memory %lu%%</code>; every erase and write is checked to lie below <code>0x3E0000</code>, so the boot block is left alone (<a href="#L1">L1</a>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="custom-builds">Custom builds</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Finding</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="C1" href="#C1">C1</a></td>
+<td>feasible, not attempted: the whole validate-and-write path is in the OS, so an OS file that passes its validation would be written like any update, with the boot block and its USB OSLoader recovery left in place. The validation check (checksum or signature) was not solved</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span></td>
+</tr>
 </tbody>
 </table></div>
 <h2 id="open-questions">Open questions</h2>
@@ -133,11 +290,11 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <tbody>
 <tr>
 <td><a class="rid" id="Q1" href="#Q1">Q1</a></td>
-<td>The update file's format, and whether the OS can be loaded from a USB or SCSI disk at power-on</td>
+<td>The update file's validation check, and whether the OS can be loaded from a USB or SCSI disk at power-on</td>
 </tr>
 <tr>
 <td><a class="rid" id="Q2" href="#Q2">Q2</a></td>
-<td>Whether a boot loader survives a failed update</td>
+<td>What an ordinary OS Loader over USB writes, compared with the Boot Overwrite type</td>
 </tr>
 <tr>
 <td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
@@ -145,11 +302,19 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 </tr>
 <tr>
 <td><a class="rid" id="Q4" href="#Q4">Q4</a></td>
-<td>The exact StrongARM part</td>
+<td>Whether production boards fit socket J7 (the ROM card), and where the SA-1110's JTAG pins go</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q5" href="#Q5">Q5</a></td>
+<td>The meaning of the header word at <code>0x40</code>, from a second OS version compared with 1.45</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q6" href="#Q6">Q6</a></td>
+<td>Whether the boot code's key scan has a power-on combination into a factory or diagnostic mode</td>
 </tr>
 </tbody>
 </table></div><div data-pagefind-ignore><h2 id="pages">Z4 and Z8 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/z4/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/z4/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/z4/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/z4/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/z4/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/z4/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/z4/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/z4/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>28 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 28 Dec 2026 from 84a19b1 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 28 Dec 2026 from 2821ff5 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
