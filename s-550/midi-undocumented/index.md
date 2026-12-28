@@ -4,7 +4,8 @@ Everything the firmware accepts or sends that no maker's document for this devic
 
 ## Summary
 
-**None found.** No program image was read and no unit tried. The documented SysEx already reaches the whole memory,
+One: the boot ROM's serial debug monitor ([M1](#M1)), very probably reached through the MIDI sockets. The boot ROM was read;
+the system program on the disk, which holds the MIDI receiver, was not, and no unit was tried. The documented SysEx already reaches the whole memory,
 wave data included ([midi-documented.md](https://wiki.jamtronix.com/s-550/midi-documented/index.md)), so most of what a remote tool would want is in
 Roland's own map. No public source reports a message beyond it, and no remote-panel (key press or screen read)
 message is known [reported: none found in [MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_s50.cpp),
@@ -12,11 +13,13 @@ message is known [reported: none found in [MAME](https://github.com/mamedev/mame
 
 ## Messages
 
-None found.
+| ID | Message | Function | Tag |
+|---|---|---|---|
+| M1 | one-letter commands on the CPU's serial port, after MT MONITER starts at power-on ([B10](https://wiki.jamtronix.com/s-550/boot-and-firmware/index.md#B10)) | `R` read, `W` write, `M` move memory, `G` run code, `I` input, `B` boot; `/` is also taken. A memory monitor over the line that carries MIDI: it could read the video chip's screen and write the key buffer, so with the documented SysEx it would very probably make a remote panel | code (the monitor); inferred (over MIDI; the remote-panel use); untried |
 
 ## How it was found
 
-Not studied. Where to look first:
+The boot ROM was read for M1. For the rest, where to look first:
 
 | ID | What | Why | Tag |
 |---|---|---|---|
@@ -29,5 +32,6 @@ Not studied. Where to look first:
 | ID | Question |
 |---|---|
 | Q1 | Does a DT1 to the wave-bank addresses write sample data while the unit plays, and how fast? |
-| Q2 | Is there any message that presses a key, moves the mouse or reads the screen? |
+| Q2 | Is there any message, besides the monitor (M1), that presses a key, moves the mouse or reads the screen? |
+| Q4 | The monitor's serial speed and framing, and whether MIDI's 31,250 baud is what it uses |
 | Q3 | Do the S-550's CD-5 and HD5-IF systems add SysEx the 1.x documents do not show? |

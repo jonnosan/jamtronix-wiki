@@ -100,8 +100,8 @@ None known for the S-550 or S-330. The related W-30 has owner-written programs l
 
 | ID | Item | Value | Tag |
 |---|---|---|---|
-| P1 | CPU | S-550: Intel 8095-90 (MCS-96), 24 MHz crystal ÷ 2; S-330: 8095-90 (an N8097-90 noted on the board) | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_s50.cpp)) |
-| P2 | Program memory | a 16 KB boot ROM, two identical PROMs on the S-550 (one gives even bytes, one odd); the system program comes from disk | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_s50.cpp)); documented (loading from disk) |
+| P1 | CPU | S-550: Intel 8095-90 (MCS-96), 24 MHz crystal ÷ 2; S-330: 8095-90 (an N8097-90 noted on the board) | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_s50.cpp)); code (the boot ROM names an i8096) |
+| P2 | Program memory | a 16 KB boot ROM, two identical PROMs on the S-550, each holding the whole 16 KB; the system program comes from disk | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_s50.cpp), which loads both chips at the same place); code (the image reads as one program from `0x0000`) |
 | P3 | Sound engine | Roland sampler chip: RF5C36 (part 15229840) in the S-550, SA-16 (15229874) in the S-330 | reported ([MAME's roland_sa16.cpp](https://github.com/mamedev/mame/blob/master/src/devices/sound/roland_sa16.cpp)) |
 | P4 | Resolution, rates | 12-bit; 30 kHz and 15 kHz | documented |
 | P5 | Polyphony | 16 voices | documented |
@@ -132,8 +132,8 @@ The CPU's map as [MAME](https://github.com/mamedev/mame/blob/master/src/mame/rol
 | ID | Range | S-550 | S-330 | Tag |
 |---|---|---|---|---|
 | A1 | `0x0000`–`0x1FFF` | boot ROM, or banked RAM | boot ROM, or one of seven 8 KB RAM blocks, chosen at `0xC600` | reported |
-| A2 | `0x2000`–`0x3FFF` | boot ROM | boot ROM | reported |
-| A3 | `0x4000`–`0x7FFF` | common RAM | common RAM | reported |
+| A2 | `0x2000`–`0x3FFF` | boot ROM | boot ROM | reported; code (the vectors at `0x2000` and reset at `0x2080`) |
+| A3 | `0x4000`–`0x7FFF` | common RAM | common RAM | reported; code (the interrupt handlers' place) |
 | A4 | `0x8000`–`0xBFFF` | banked RAM | banked RAM | reported |
 | A5 | `0xC000`–`0xFFFF` | I/O, with the sampler chip on the high byte | I/O and the sampler chip | reported |
 

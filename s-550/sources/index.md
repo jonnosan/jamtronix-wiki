@@ -15,7 +15,9 @@ against the page images.
 
 ## Firmware builds read
 
-None.
+| ID | Build | Size | SHA-256 | Where from |
+|---|---|---|---|---|
+| R1 | S-550 boot ROM 2.0.0 (IC3 and IC6 hold the same bytes) | 16,384 bytes | `bbaac03e0cfffcab32b809ec4295127365fd8af5d6c145276cab611a01fc2a4c` | a public collection of EPROM images on the Internet Archive; its SHA-1 matches [MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_s50.cpp)'s `s550` set |
 
 ## Tools
 

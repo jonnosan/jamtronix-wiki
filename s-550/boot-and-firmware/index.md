@@ -6,7 +6,7 @@ Two layers: a boot ROM on the board, and the system program on a floppy, loaded 
 
 | ID | Item | Value | Tag |
 |---|---|---|---|
-| V1 | S-550 boot ROM | 2.0.0, 16 KB, two identical PROMs | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_s50.cpp)) |
+| V1 | S-550 boot ROM | 2.0.0, 16 KB, two identical PROMs | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_s50.cpp)); code (read, [R1](https://wiki.jamtronix.com/s-550/sources/index.md#R1); the EPROM's own string says MT25 ROM Ver 2.00, 11 Sep 1987) |
 | V2 | S-330 boot ROM | 1.00 and 3.02, 2 × 8 KB EPROMs (even and odd bytes) | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_s50.cpp)) |
 | V3 | S-550 system on disk | the two System Disks and a Utility Disk shipped with the unit, all three able to boot it; System Utility 1.13 for floppy use; the CD-5 system (disk SU-4), the last, with name entry, patch load, DC cut and S-50 conversion | documented ([manual](https://cdn.roland.com/assets/media/pdf/S-550_OM.pdf), [supplemental notes](https://cdn.roland.com/assets/media/pdf/S330_550Basics.pdf)) |
 | V4 | S-550 SCSI systems | HD5-IF Hard Disk Utility and CD-5 CD-ROM Utility, both offered by Roland; owners report the HD5-IF 1.03 and CD-5 1.02 builds as buggy and recommend the CD-5 1.00 utility with SCSI | documented ([Roland's downloads](https://www.roland.com/us/support/general_apps_tools/)); reported ([llamamusic.com](https://llamamusic.com/s50s550/sinfo.html)) |
@@ -29,9 +29,11 @@ and [S-550 HD5-IF Hard Disk Utility](https://www.roland.com/us/support/by_produc
 | B4 | With a controller chosen but not plugged in, the panel keys do not work properly | documented |
 | B5 | With the HD5-IF fitted, the S-550 looks for SCSI drives at start-up and can hang if a drive is not ready or the chain is wrongly terminated | documented ([supplemental notes](https://cdn.roland.com/assets/media/pdf/S330_550Basics.pdf)) |
 | B6 | The boot ROM's version can be shown: hold ten-key 1 at power-on, then follow a disk procedure the owner's page describes; the related W-30 shows its ROM version with F1 held at power-on | reported ([llamamusic.com](https://llamamusic.com/s50s550/DIY_page.html)) |
-| B7 | A hidden test mode is not documented for these units. The S-50's designer reportedly left test modes in its system software (a retrigger test and a note-number display) | reported ([llamamusic.com](https://llamamusic.com/s50s550/s50s550_updates_archive.html)) |
+| B7 | The S-550's boot ROM has a serial debug monitor ([B10](#B10)). A hidden test mode in the system software is not documented. The S-50's designer reportedly left test modes in its system software (a retrigger test and a note-number display) | code (the monitor); reported ([llamamusic.com](https://llamamusic.com/s50s550/s50s550_updates_archive.html)) |
 | B8 | In MAME built from current source (26 Dec 2026), Roland's System Utility 1.13 disk boots the S-550 to the PLAY screen and the panel buttons change pages; sound was not tried, and the 0.289 release stays on the title screen | reported ([ChipLuxury-EWA/roland-s50](https://github.com/ChipLuxury-EWA/roland-s50/tree/main/other-samplers)) |
-| B9 | The related W-30 has a ROM monitor: hold USER at power-on, and it talks serial through the MIDI sockets | reported ([slittorin/roland-w30-midi-serial](https://github.com/slittorin/roland-w30-midi-serial)) |
+| B9 | The related W-30 has a ROM monitor too: hold USER at power-on, and it talks serial through the MIDI sockets | reported ([slittorin/roland-w30-midi-serial](https://github.com/slittorin/roland-w30-midi-serial)) |
+| B10 | **MT MONITER Ver 0.2**: at reset the boot ROM reads a panel input at `0xD80A`; when it reads `0xFE`, a key pattern held at power-on, the boot sets up the CPU's serial port and runs the monitor instead of asking for the disk. The monitor prints its banner and takes the one-letter commands of [M1](https://wiki.jamtronix.com/s-550/midi-undocumented/index.md#M1). Which keys give `0xFE` is not known | code; inferred (that `0xD80A` is the panel keys) |
+| B11 | The rest of the boot: reset at `0x2080` jumps to the start-up at `0x2104`, which sets up the chips, then waits for a disk (Please Insert S-550 Disk) and loads the system into RAM. The interrupt vectors at `0x2000` point into RAM from `0x4008`, filled by the system program, and a table of jumps at `0x0100` gives the system program fixed entry points into the ROM's routines | code |
 
 ## Firmware update
 
@@ -43,10 +45,26 @@ and [S-550 HD5-IF Hard Disk Utility](https://www.roland.com/us/support/by_produc
 | U4 | The boot ROM is never rewritten, so a bad disk cannot stop the unit booting from a good one | inferred |
 | U5 | The S-550's SCSI board, HD5-IF, is no longer made; an owner has built a replacement | documented ([supplemental notes](https://cdn.roland.com/assets/media/pdf/S330_550Basics.pdf)); reported ([llamamusic.com](https://llamamusic.com/s50s550/sinfo.html)) |
 
+## Ghidra quick start
+
+For your own session on your own copy of the boot ROM 2.0.0 ([R1](https://wiki.jamtronix.com/s-550/sources/index.md#R1)). The labels file is
+[ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/s-550/ghidra-labels.csv), a first-pass file naming the anchors below, loaded by
+[import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)).
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | one chip's 16,384 bytes (both chips hold the same bytes); hash in [sources.md](https://wiki.jamtronix.com/s-550/sources/index.md#R1). A flat image, no unpacking | code |
+| J2 | Language | Ghidra's `MCS96:LE:16:default`, raw binary loader | code |
+| J3 | Memory blocks | ROM `0x0000`–`0x3FFF`, the image (its first `0x100` bytes are the CPU's register file, not code); uninitialised RAM from `0x4000` to `0xBFFF`; I/O from `0xC000` ([hardware.md](https://wiki.jamtronix.com/s-550/hardware/index.md#memory-map)) | code |
+| J4 | Entry points | reset `0x2080`, which jumps to `0x2104`; the interrupt vectors at `0x2000`–`0x2011` point into RAM (`0x4008` up), so their handlers are not in this image; the chip configuration byte at `0x2018` | code |
+| J5 | Where to start | the start-up `0x2104`, the monitor `0x2191` with its serial routines `0x22D0` (receive) and `0x22FF` (send), the jump table at `0x0100`, the print routine `0x3159`; I/O: the panel input `0xD80A`, the disk-wait sense `0xC200` | code |
+| J6 | Traps | the system program is not in this image; it loads from disk into RAM, so most calls through the RAM vectors go nowhere here | code |
+
 ## Open questions
 
 | ID | Question |
 |---|---|
 | Q1 | What the S-330's boot ROM 3.02 changed from 1.00 |
 | Q2 | Whether the S-550 and S-330 systems keep the S-50's hidden test modes |
+| Q4 | Which keys held at power-on start the monitor ([B10](#B10)), and whether the S-330's and S-50's boot ROMs have it |
 | Q3 | Which S-550 system versions existed between the shipped disks and 1.13 |
