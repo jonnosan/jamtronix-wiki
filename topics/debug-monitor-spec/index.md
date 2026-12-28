@@ -14,6 +14,22 @@ key, this buffer is free. Without a monitor, each guess costs a new build and a 
 message: peek the RAM while the unit runs, poke a value and watch the panel, call the routine and read its result. So
 put the monitor into the **first patched build**, before any feature, and keep it in every build after.
 
+**Use that first build to read out the original boot loader.** A maker's update file usually carries only the
+application, so the loader that starts it is often published nowhere, and a peek of its address range is the only
+way to a copy short of reading the chip. Read it whole, before anything else is changed, then study it off line:
+
+| ID | Look for | Why |
+|---|---|---|
+| B1 | What it checks before starting the application (a sum, a signature, a flag) | whether a patched application will start at all, and what a failed check does |
+| B2 | What an interrupted or bad update leaves | whether the unit can be left with no way back |
+| B3 | Ways to stay in the loader (keys at power-on, a bad-application fall-back) and what it accepts there (port, format) | the recovery route, and whether it needs only the stock update file |
+| B4 | Anything that writes or erases, and what can reach it | the hazards to keep the monitor and the host away from |
+| B5 | Whether the loader region reads back at all | some chips protect it; record that, and never clear a read protection to get past it |
+
+On the E6400 this was the monitor's first job: the whole 64 KB boot ROM read by peek (measured 17 Dec 2026,
+[EOS 4.63 T4](https://wiki.jamtronix.com/e6400/eos-4.63/index.md#T4)), where before there was only a community dump of uncertain origin
+([boot-and-firmware Q1](https://wiki.jamtronix.com/e6400/boot-and-firmware/index.md#Q1)).
+
 What the ten monitors here were then used for, without another flash:
 
 | ID | Device | Done through the monitor | Tag |

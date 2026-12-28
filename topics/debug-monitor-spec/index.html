@@ -44,6 +44,48 @@ about the ten builds carry their tags (<strong>code</strong>, <strong>measured</
 key, this buffer is free. Without a monitor, each guess costs a new build and a flash. With one, it costs a SysEx
 message: peek the RAM while the unit runs, poke a value and watch the panel, call the routine and read its result. So
 put the monitor into the <strong>first patched build</strong>, before any feature, and keep it in every build after.</p>
+<p><strong>Use that first build to read out the original boot loader.</strong> A maker's update file usually carries only the
+application, so the loader that starts it is often published nowhere, and a peek of its address range is the only
+way to a copy short of reading the chip. Read it whole, before anything else is changed, then study it off line:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Look for</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="B1" href="#B1">B1</a></td>
+<td>What it checks before starting the application (a sum, a signature, a flag)</td>
+<td>whether a patched application will start at all, and what a failed check does</td>
+</tr>
+<tr>
+<td><a class="rid" id="B2" href="#B2">B2</a></td>
+<td>What an interrupted or bad update leaves</td>
+<td>whether the unit can be left with no way back</td>
+</tr>
+<tr>
+<td><a class="rid" id="B3" href="#B3">B3</a></td>
+<td>Ways to stay in the loader (keys at power-on, a bad-application fall-back) and what it accepts there (port, format)</td>
+<td>the recovery route, and whether it needs only the stock update file</td>
+</tr>
+<tr>
+<td><a class="rid" id="B4" href="#B4">B4</a></td>
+<td>Anything that writes or erases, and what can reach it</td>
+<td>the hazards to keep the monitor and the host away from</td>
+</tr>
+<tr>
+<td><a class="rid" id="B5" href="#B5">B5</a></td>
+<td>Whether the loader region reads back at all</td>
+<td>some chips protect it; record that, and never clear a read protection to get past it</td>
+</tr>
+</tbody>
+</table></div>
+<p>On the E6400 this was the monitor's first job: the whole 64 KB boot ROM read by peek (<span class="t t-measured">measured</span> 17 Dec 2026,
+<a href="/e6400/eos-4.63/#T4">EOS 4.63 T4</a>), where before there was only a community dump of uncertain origin
+(<a href="/e6400/boot-and-firmware/#Q1">boot-and-firmware Q1</a>).</p>
 <p>What the ten monitors here were then used for, without another flash:</p>
 <div class="tw"><table>
 <thead>
@@ -1306,7 +1348,7 @@ or receive ring, and a reply has to fit what the unit sends and the host receive
 </tr>
 </tbody>
 </table></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 28 Dec 2026 from 3ac443d · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 28 Dec 2026 from 18306c3 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
