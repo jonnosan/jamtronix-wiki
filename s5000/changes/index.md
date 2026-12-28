@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C5 | 28 Dec 2026 | [midi-documented.md](https://wiki.jamtronix.com/s5000/midi-documented/index.md), [midi-undocumented.md](https://wiki.jamtronix.com/s5000/midi-undocumented/index.md), [boot-and-firmware.md](https://wiki.jamtronix.com/s5000/boot-and-firmware/index.md), [hardware.md](https://wiki.jamtronix.com/s5000/hardware/index.md), [sources.md](https://wiki.jamtronix.com/s5000/sources/index.md), [README.md](https://wiki.jamtronix.com/s5000/index.md) | 17 SysEx handlers mapped; string section placed; ak.Sys mode table found |
 | C4 | 28 Dec 2026 | All files | Firmware read: OS 2.14 x86 code, boot, 5E-only SysEx, tasks |
 | C3 | 28 Dec 2026 | [sources.md](https://wiki.jamtronix.com/s5000/sources/index.md) | More earlier projects credited |
 | C2 | 28 Dec 2026 | [README.md](https://wiki.jamtronix.com/s5000/index.md) | Firmware-starter rows I9 to I13 |

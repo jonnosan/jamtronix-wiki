@@ -20,15 +20,19 @@ Facts are paraphrased from these documents, not quoted.
 
 The image itself is not published or linked here. All addresses in this folder are file offsets in this image, read
 as relative x86-32 structure: functions, `call rel32` targets and jumps within a function resolve consistently when a
-file offset is taken as the address. The run-time load base is not established, and neither is where the data the
-code uses (value tables, strings, descriptors) sits in the file. Where an address is given as the code uses it (an
+file offset is taken as the address. The code base is not 0: at file offsets `0x8940c` and `0x89421`, which the
+SysEx dispatcher uses as table addresses, the image holds code, not tables. One data section is
+placed: the string section loads at virtual = file − `0x97998`, found by assert and string-pointer clustering (under that
+delta 140 immediates in the code land on string starts, against 34 for the next candidate; the `ak.Sys` string at
+file `0xf0f16` is then virtual `0x5957e`). That delta applies to the string section only. The code section's delta,
+where the opcode value table sits, and the run-time load base are not established. Where an address is given as the code uses it (an
 operand pointing at a global or a table), the row says so.
 
 ## Tools
 
 [Capstone](https://github.com/capstone-engine/capstone) in 32-bit x86 mode for the disassembly, with our own scripts
 that place the code and strings in the image, list cross-references and opcode patterns, and extract tables. Ghidra's built-in
-`x86:LE:32` language covers the code but was not used for this read.
+`x86:LE:32` language, used to check the code base.
 
 ## Prior art
 

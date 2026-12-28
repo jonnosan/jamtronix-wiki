@@ -117,8 +117,9 @@ The two third-party operating systems ([MADLABZ OS 2.15](https://github.com/nkry
 
 ## Memory map
 
-Not known: no schematic or service manual was read, and the addresses of RAM and the chips were not mapped. The code
-runs at its offsets in the image, with its data in a separate section ([L7](https://wiki.jamtronix.com/s5000/boot-and-firmware/index.md#L7)). The layout of the
+Not known: no schematic or service manual was read, and the addresses of RAM and the chips were not mapped. Addresses
+are file offsets in the image. The string section loads at virtual = file − `0x97998`; the code section's delta, where the
+opcode value table sits, and the run-time load base are not established ([L7](https://wiki.jamtronix.com/s5000/boot-and-firmware/index.md#L7)). The layout of the
 OS image is in [boot-and-firmware.md](https://wiki.jamtronix.com/s5000/boot-and-firmware/index.md#the-os-v214-image).
 
 ## Interrupts
@@ -128,7 +129,7 @@ OS image is in [boot-and-firmware.md](https://wiki.jamtronix.com/s5000/boot-and-
 | N1 | Table | a 386 interrupt descriptor table at `0x400` in the OS image, about 129 entries or more | code; inferred (the decode of the descriptors) |
 | N2 | Entries | 8 bytes each: code selector `0x0048` and the low half of the handler offset, then a high half of 0 and type `0x8E` (present, privilege level 0, 32-bit interrupt gate) | code; inferred (the decode of the descriptors) |
 | N3 | Handlers | offsets step by about `0x25`: one short stub a vector, each pushing its number and jumping to common code | code; inferred |
-| N4 | Mode | so the OS runs in 32-bit protected mode under code selector `0x48`, not in real-mode DOS. Addresses are file offsets in the image; the run-time load base is not established ([L7](https://wiki.jamtronix.com/s5000/boot-and-firmware/index.md#L7)) | code; inferred |
+| N4 | Mode | so the OS runs in 32-bit protected mode under code selector `0x48`, not in real-mode DOS. Addresses are file offsets in the image; the code base is not 0 and the string section loads at virtual = file − `0x97998`, but the code section's delta and the run-time load base are not established ([L7](https://wiki.jamtronix.com/s5000/boot-and-firmware/index.md#L7)) | code; inferred |
 
 ## Sources
 

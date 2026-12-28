@@ -2,7 +2,7 @@
 
 Everything the firmware accepts or sends that no maker's document for this device describes. Nothing here was tried on a
 unit for this page. The commands below are other people's findings; the OS v2.14 image was read off line for the USB
-surface behind them and for the SysEx dispatcher (tagged code), but the command handlers were not decoded.
+surface behind them and for the SysEx dispatcher (tagged code), but what each command handler does was not decoded.
 
 ## Summary
 
@@ -16,8 +16,8 @@ full remote front panel. The same project found one documented disk command that
 
 The OS v2.14 code has the matching surface: a general USB-device stack with `ak.Sys Mode` as its vendor application,
 file transfers of the sampler's file types, USB tasks, and a PC-host task with debug and key resources
-([K1 to K6](#the-aksys-usb-surface-in-os-214)). The vendor-request dispatcher that would map each command to its handler
-was not located, so none of the commands above is yet tied to code.
+([K1 to K7](#the-aksys-usb-surface-in-os-214)). The code that registers the `ak.Sys` mode name into a mode table is found
+([K7](#K7)), but the vendor-request dispatcher that would map each command to its handler was not located, so none of the commands above is yet tied to code.
 
 The SysEx side has no counterpart to the [Z4 and Z8](https://wiki.jamtronix.com/z4/midi-documented/index.md#X2)'s `5F` request and object protocol:
 the code's SysEx dispatcher handles `F0 47 5E` only, and no `5F` class exists anywhere in the image
@@ -53,15 +53,16 @@ the code's SysEx dispatcher handles `F0 47 5E` only, and no `5F` class exists an
 | K3 | File transfers | ak.Sys transfers of `.AKP`, `.AKM`, `.ASC`, `.MID`, `.WAV`, `.CFG` and `.SET` files, and `S56k Settings` ([file-formats.md](https://wiki.jamtronix.com/s5000/file-formats/index.md#files-moved-over-usb)) | code |
 | K4 | Tasks | `TCB_USB`, `TCB_USB_MIDITX`, `TCB_USBMONITOR` and the resource `RCB_USBTX` ([K6](https://wiki.jamtronix.com/s5000/boot-and-firmware/index.md#K6)) | code |
 | K5 | PC host | `TCB_PCOMMAND` with `RCB_PCDEBUG` and `RCB_PCKEY` ([K7](https://wiki.jamtronix.com/s5000/boot-and-firmware/index.md#K7)); `RCB_PCKEY` is the likely way keys are pressed from a computer, not traced | code; inferred (the role) |
-| K6 | Not located | the ak.Sys vendor-request dispatcher and its command set. Two `cmp` sites with `0xC0` and `0x40` (at `0x2890f` and `0x3deae`) are MIDI status tests in the MIDI song file player ([Y2](https://wiki.jamtronix.com/s5000/midi-documented/index.md#Y2)), not USB request types | code |
+| K6 | Not located | the ak.Sys vendor-request dispatcher and its command set; the code at [K7](#K7) is the mode-table setup, not this dispatcher. Two `cmp` sites with `0xC0` and `0x40` (at `0x2890f` and `0x3deae`) are MIDI status tests in the MIDI song file player ([Y2](https://wiki.jamtronix.com/s5000/midi-documented/index.md#Y2)), not USB request types | code |
+| K7 | Mode table | the `ak.Sys` string (file `0xf0f16`, virtual `0x5957e` in the string section, [L7](https://wiki.jamtronix.com/s5000/boot-and-firmware/index.md#L7)) is referenced from code at `0x911c8` on, which registers mode names into a table at `0x572ce` (as the code addresses it) through a helper at `0x90f0b`: the ak.Sys mode-table setup, a way in to the subsystem | strings; code |
 
 ### The SysEx dispatcher in OS 2.14
 
 | ID | Item | What the code does | Tag |
 |---|---|---|---|
 | J1 | `5E` only | the SysEx processor (`0x8d4dc`) takes `F0 47 5E …` and nothing else; the frame is checked byte by byte at `0x8d5a8` and `0x8d5b1` ([X5](https://wiki.jamtronix.com/s5000/midi-documented/index.md#X5)) | code |
-| J2 | No `5F` | a whole-image scan finds `0x5e` as a command class only in that dispatcher and `0x5f` nowhere. Unlike the [Z4 and Z8](https://wiki.jamtronix.com/z4/midi-documented/index.md#X2), this model has no `5F` request and object protocol over SysEx; bulk transfer of programs, samples and multis goes over USB with ak.Sys ([K1 to K6](#the-aksys-usb-surface-in-os-214)) and over SCSI | code; inferred (the `5E`-only conclusion, from the absence scan) |
-| J3 | Handlers | at least 17 sub-command workers behind a jump table are located, each distinct, with a nested sub-dispatch at `0x8d89b` and a default at `0x8d9d6`; the handlers build 7-bit replies, so `5E` is a query and reply surface, not write-only ([X6](https://wiki.jamtronix.com/s5000/midi-documented/index.md#X6)). The sub-command byte values are not yet keyed to the workers, so whether any goes beyond Akai's specification is open | code |
+| J2 | No `5F` | a whole-image scan finds `0x5e` as a command class only in that dispatcher and `0x5f` nowhere. Unlike the [Z4 and Z8](https://wiki.jamtronix.com/z4/midi-documented/index.md#X2), this model has no `5F` request and object protocol over SysEx; bulk transfer of programs, samples and multis goes over USB with ak.Sys ([K1 to K7](#the-aksys-usb-surface-in-os-214)) and over SCSI | code; inferred (the `5E`-only conclusion, from the absence scan) |
+| J3 | Handlers | 17 sub-command handlers behind a jump table are located, each calling a distinct worker ([G1 to G17](https://wiki.jamtronix.com/s5000/midi-documented/index.md#G1)), with a nested sub-dispatch at `0x8d89b` and a candidate error or default path at `0x8d9d6`; the handlers build 7-bit replies, so `5E` is a query and reply surface, not write-only ([X6](https://wiki.jamtronix.com/s5000/midi-documented/index.md#X6)). The jump table does not hold the 17 handlers' start addresses under any single delta (its entries point past the prologue or into the body), so it cannot be used to key the sub-command bytes to the handlers. The sub-command byte values are not yet keyed to the handlers, so whether any goes beyond Akai's specification is open | code |
 
 ### Behaviour of documented commands
 
