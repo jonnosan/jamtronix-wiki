@@ -4,46 +4,108 @@
 
 | ID | Version | Unit | Where it lives | Tag |
 |---|---|---|---|---|
-| V1 | 2.00 (1989) | Proteus/1 XR | two 27C512 EPROMs, IC38 even and IC37 odd bytes | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu68k.cpp), [gmcnaught/synthcores](https://github.com/gmcnaught/synthcores/blob/main/cores/proteus/docs/hardware-notes.md)) |
-| V2 | 2.30 (1990) | Proteus/1 XR | as V1; E-mu's update to 2.00. Its sample table also covers the ProtoLogic sound expansion | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu68k.cpp), [gmcnaught/synthcores](https://github.com/gmcnaught/synthcores/blob/main/cores/proteus/docs/hardware-notes.md)) |
-| V3 | 2.05 (1992) | Proteus/1 | two 64 KB EPROMs | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu68k.cpp), [gmcnaught/synthcores](https://github.com/gmcnaught/synthcores/blob/main/cores/proteus/docs/hardware-notes.md)) |
-| V4 | not found | Proteus/2, Proteus/3 and their XRs | two program EPROMs, presumably as V1 | inferred |
+| V1 | 2.00 (1989) | Proteus/1 XR | two 27C512 EPROMs, IC38 even and IC37 odd bytes. Read here as a cross-check of V3; the image matches MAME's `proteusxr` set | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu68k.cpp), [gmcnaught/synthcores](https://github.com/gmcnaught/synthcores/blob/main/cores/proteus/docs/hardware-notes.md)); code (the read) |
+| V2 | 2.30 (1990) | Proteus/1 XR | as V1; E-mu's update to 2.00. Its sample table also covers the ProtoLogic sound expansion. Not read here | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu68k.cpp), [gmcnaught/synthcores](https://github.com/gmcnaught/synthcores/blob/main/cores/proteus/docs/hardware-notes.md)) |
+| V3 | 2.05 (1992) | Proteus/1 | two 64 KB EPROMs, the even one holding the high bytes: one 128 KB big-endian program. The main build read here; the image matches MAME's `proteus1` set | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu68k.cpp), [gmcnaught/synthcores](https://github.com/gmcnaught/synthcores/blob/main/cores/proteus/docs/hardware-notes.md)); code (the read) |
+| V4 | 2.20 (1992) | Proteus/2 XR (Orchestral) | two program EPROMs, high and low bytes, as V3. Read here as a cross-check of V3; not one of MAME's sets | code |
+| V5 | not found | Proteus/2, Proteus/3 and the Proteus/3 XR | two program EPROMs, presumably as V1 | inferred |
 
 Each image holds the instrument data of its sound sets beside the program, so a unit's EPROMs must match its sound ROMs
 (documented: a sound set is samples plus instrument data in the program ROMs). E-mu never published an image; the
-dumps others work from are owners' reads.
+dumps others work from are owners' reads. The images read here are listed in [sources.md](https://wiki.jamtronix.com/proteus/sources/index.md#firmware-builds-read).
 
 ## Boot sequence
 
-From others' reading of XR 2.00 ([gmcnaught/synthcores](https://github.com/gmcnaught/synthcores/blob/main/cores/proteus/docs/hardware-notes.md)), reported:
+### Proteus/1 2.05
+
+From the code of 2.05:
 
 | ID | Step | Tag |
 |---|---|---|
-| B1 | reads the MFP's input port; low four bits equal to `0x0C` (two buttons held) jumps to the diagnostics at `0x25DE` | reported |
+| R1 | the reset vectors give the stack `0xFFFFFE` and the start `0x5092`: a plain 68000 C start-up that runs in place from the EPROMs, with no boot stub or loader before it | code |
+| R2 | reads the MFP byte at `0x600112/13` (panel or jumper sense); if its low four bits are `0xC` (keys held), it jumps to the diagnostics executive at `0x2A1A` ([K1](#K1)) | code |
+| R3 | the battery-backed RAM carries a cold-boot magic word, `0x1234` at `0xFFFFC000` | code |
+| R4 | a hardware fault goes to a crash and reset routine at `0x52C6` | code |
+| R5 | the trace exception vector (`0x24`) points at `0x8800`, a bare return: in normal use tracing does nothing | code |
+
+### Proteus/1 XR 2.00
+
+From others' reading of XR 2.00 ([gmcnaught/synthcores](https://github.com/gmcnaught/synthcores/blob/main/cores/proteus/docs/hardware-notes.md)), with what the read here adds:
+
+| ID | Step | Tag |
+|---|---|---|
+| B1 | reads the MFP's input port; low four bits equal to `0xC` (two buttons held) jumps to the diagnostics at `0x25DE` | reported |
 | B2 | otherwise sets the LED latch, starts the LCD, checks the presets' checksum, sets up the sound chip and the MFP | reported |
 | B3 | probes RAM at `0xFF0000`: 384 presets if found (an XR), 192 if not | reported |
 | B4 | the main loop writes `0x0D` to `0x400001` on each pass | reported |
 | B5 | a failed check shows SYSTEM ERROR and lights ENTER until it is pressed | reported |
+| B6 | hardware faults go to a crash routine at `0x4B44`; the trace exception vector (`0x24`) leads to `0x81D6`, then `0x830A`, the serial monitor ([D3](#D3)) | code |
 
 ### Power-on keys
 
 | ID | Keys | What happens | Erases | Tag |
 |---|---|---|---|---|
-| K1 | two front-panel buttons held at power-on (Master and Edit, by [Sweetwater](https://www.sweetwater.com/sweetcare/articles/reinitialize-old-proteus/)) | diagnostics menu: sound ROM test, output channel test, Initialize | Initialize does: every user preset back to factory | reported ([gmcnaught/synthcores](https://github.com/gmcnaught/synthcores/blob/main/cores/proteus/docs/hardware-notes.md), the entry and tests; [Sweetwater](https://www.sweetwater.com/sweetcare/articles/reinitialize-old-proteus/), the keys) |
+| K1 | two front-panel buttons held at power-on (Master and Edit, by [Sweetwater](https://www.sweetwater.com/sweetcare/articles/reinitialize-old-proteus/)) | diagnostics menu. In 2.05 it has 13 items, in this firmware order: 1 Auto Cycle, 2 Auto Test, 3 Panel, 4 LCD, 5 NV RAM, 6 Program ROM, 7 Sound ROM, 8 NV Glitch, 9 MIDI, 10 Freq Response, 11 Channel, 12 Audio Return, 13 Initialize; a CALIBRATE VOLUME page (Min, Max) is reached inside the diagnostics ([menu-map.md](https://wiki.jamtronix.com/proteus/menu-map/index.md#S16)) | Initialize does: every user preset back to factory. 2.05 flags its destructive items: a DESTROYS PRESETS warning with a Yes / No confirm, and INITIALIZE RAM on item 13 | code (2.05: the entry, the MFP's low four bits equal to `0xC`, and the items); reported ([gmcnaught/synthcores](https://github.com/gmcnaught/synthcores/blob/main/cores/proteus/docs/hardware-notes.md), the XR's entry and tests; [Sweetwater](https://www.sweetwater.com/sweetcare/articles/reinitialize-old-proteus/), the keys) |
+
+Which panel buttons make `0xC` at the MFP needs the panel's key matrix or the schematic; the code does not name
+them. No SysEx message opens diagnostics (code, 2.05).
+
+## A serial monitor in the Proteus/1 XR 2.00
+
+XR 2.00 carries a complete E-mu 68000 serial monitor, driven through the 6850 serial port at `0xD00000`, the port
+[MAME's emu68k](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu68k.cpp) calls the factory debug serial
+port.
+
+| ID | Item | Tag |
+|---|---|---|
+| D1 | a 6850 driver (master reset `0x03`, then `0x15`: 9600 baud, 8 data bits, no parity, 1 stop bit), a line editor, and a single-letter command monitor | code |
+| D2 | the letter set is `! g s i x w r c p l d f a t m v q b`, dispatched at `0x830A` through a character table at `0x82DA` and a handler table at `0x828A`; what each letter does is in [monitor commands](#monitor-commands). This is the vocabulary of the [Emulator III](https://wiki.jamtronix.com/emulator-iii/boot-and-firmware/index.md#a-monitor-in-the-boot-rom)'s "EMX" and the [Emax II](https://wiki.jamtronix.com/emax-ii/boot-and-firmware/index.md#a-monitor-in-the-boot-rom)'s "GMX" boot monitors | code |
+| D3 | it is entered only through the CPU's trace exception vector (`0x24` to `0x81D6` to `0x830A`); hardware faults go elsewhere (to `0x4B44`), and the serial port's set-up has one caller, inside the monitor. In normal use nothing reaches it: it is present but dormant | code |
+| D4 | it would be armed by something that sets the 68000's trace bit, such as a factory test fixture | inferred |
+| D5 | the monitor is gone from the 1992 firmware: neither the Proteus/1 2.05 nor the Proteus/2 XR 2.20 has it, and none of the three images has a mailbox monitor of the kind the [ESI](https://wiki.jamtronix.com/esi/midi-undocumented/index.md#a-dormant-68000-debug-monitor) carries | code |
+
+### Monitor commands
+
+As read from the XR 2.00 handler table:
+
+| ID | Letter | Does | Tag |
+|---|---|---|---|
+| L1 | `b` | boot | code |
+| L2 | `q` | resume, quit the monitor | code |
+| L3 | `a` | dump the registers | code |
+| L4 | `d` | display memory | code |
+| L5 | `f` | fill memory | code |
+| L6 | `l` | load, deposit | code |
+| L7 | `p`, `c` | examine and alter memory or a register | code |
+| L8 | `w` | write | code |
+| L9 | `g` | go: run from an address | code |
+| L10 | `s` | single step | code |
+| L11 | `i`, `x`, `r`, `t`, `m`, `v`, `!` | nothing: no-ops in this build | code |
+
+Whether the XR board brings the 6850 out to a connector was not examined.
 
 ## Firmware update
 
 | ID | Route | Tag |
 |---|---|---|
-| U1 | replace the two program EPROMs with a new pair; nothing is written in the unit. E-mu's 2.30 for the XR came this way | inferred (no loader is documented or reported); 2.30 as an update reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu68k.cpp)) |
+| U1 | replace the two program EPROMs with a new pair; nothing is written in the unit. There is no in-system flash, and 2.05 has no firmware-download command over MIDI, so no message can start a write to the program. E-mu's 2.30 for the XR came as a chip pair | code (2.05: no download command); inferred (the chip swap); 2.30 as an update reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu68k.cpp)) |
 | U2 | a custom build would go the same way. [MAME's proteusxr](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu68k.cpp), the [MiSTer core](https://github.com/gmcnaught/emu-proteus-xr-MiSTer) and [Lemus em-digital-p1](https://lemusdev.org/em-digital-p1) run the stock image unmodified, so a patched one can be tried there first | inferred |
 | U3 | back up the user presets over SysEx (Master menu send, or [Edisyn](https://github.com/eclab/edisyn/tree/master/edisyn/synth/emuproteus)) before opening the unit; a new image may run Initialize | inferred |
+
+## Custom firmware: feasibility
+
+| ID | Point | Tag |
+|---|---|---|
+| CF1 | the program is a flat 68000 image at base 0: reset, memory map and the sound chip's registers are all read from the code of 2.05, and it decompiles cleanly | code |
+| CF2 | a changed OS is a new EPROM pair burned on an ordinary programmer, not a MIDI flash | inferred |
+| CF3 | modifying it is feasible | inferred |
+| CF4 | whether the program checks its own EPROMs (a checksum or signature) was not examined; diagnostics has a Program ROM test | code (the test's presence) |
 
 ## Open questions
 
 | ID | Question |
 |---|---|
-| Q1 | The versions of the Proteus/2 and /3, and whether 2.30 runs on any unit other than the /1 XR |
-| Q2 | Which two buttons form `0x0C` at the MFP, and the full diagnostics list |
+| Q1 | The versions of the Proteus/2, /3 and /3 XR, and whether 2.30 runs on any unit other than the /1 XR |
+| Q2 | Which two buttons form `0xC` at the MFP, and the XR's diagnostics list |
 | Q3 | Whether the EPROMs are socketed on every board revision |
 | Q4 | Whether the firmware checksums its own program EPROMs at boot |

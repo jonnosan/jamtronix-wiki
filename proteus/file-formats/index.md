@@ -22,12 +22,14 @@ checked there on two sound sets (reported):
 | ID | Item | Value |
 |---|---|---|
 | R1 | Words | 16-bit signed; word n is in chip pair n mod 4, at chip address n ÷ 4; one chip of a pair holds the high bytes |
-| R2 | Header | `0100 0302 0504 0706` at `0x000`, an ID text (each character four times) from `0x004`, per-chip 16-bit byte sums at `0x020`–`0x027` |
-| R3 | Test signal | a 64-sample sine at `0x150`–`0x1BF`, used by the diagnostics' frequency-response test |
-| R4 | Samples | from `0x1C0`, with zero padding between them |
+| R2 | Header | the bytes `0100 0302 0504 0706` first, then an ID text (each character four times), then per-chip 16-bit byte sums; the offsets are in the notes |
+| R3 | Test signal | a 64-sample sine after the header, used by the diagnostics' frequency-response test |
+| R4 | Samples | after the test signal, with zero padding between them |
 | R5 | Sample table | in the program EPROMs: 16-byte records of start, end, loop start, loop end. XR 2.00 at `0x112EE` (194 records); 2.30 at `0x18A12` (283) |
 
 ### Preset data
 
 A preset travels as one SysEx block of 14-bit words with a checksum ([X2](https://wiki.jamtronix.com/proteus/midi-documented/index.md#X2)); its parameter list is
-in the manual's Preset Parameters table. The byte layout in RAM is not decoded.
+in the manual's Preset Parameters table. In 2.05 the block is 128 words, preset names are 11 characters and
+instrument names 12 ([W7](https://wiki.jamtronix.com/proteus/midi-documented/index.md#W7), [W11](https://wiki.jamtronix.com/proteus/midi-documented/index.md#W11), code). The byte layout in RAM is not
+decoded.
