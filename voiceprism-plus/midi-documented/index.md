@@ -1,6 +1,7 @@
 # TC-Helicon VoicePrism Plus: documented MIDI implementation
 
-What TC-Helicon documents, restated in our own words. Nothing was tried on a unit.
+What TC-Helicon documents, restated in our own words, with what the host OS's strings show of the same features
+([R1](https://wiki.jamtronix.com/voiceprism-plus/sources/index.md#R1)). Nothing was tried on a unit.
 
 ## Sources
 
@@ -65,4 +66,13 @@ Not received: aftertouch, clock, start and stop, song position and select, activ
 ## Where the unit differs from the documents
 
 Nothing was tried on a unit. R1 says all parameters are reachable by SysEx, while R2 covers only some and calls the
-rest not editable by SysEx (documented, both).
+rest not editable by SysEx (documented, both). The host OS 1.05 was read at the level of its strings only (its Philips
+XA code is not yet disassembled), so these rows confirm features, not bytes:
+
+| ID | Feature | In the 1.05 host OS | Tag |
+|---|---|---|---|
+| E1 | SysEx filter (N4) | the Utility MIDI page offers two filter settings, SYSEX and SYSEX+PC: the second very probably also blocks program changes | code (strings); inferred (what SYSEX+PC does) |
+| E2 | Note input (D1, D2) | a MIDI chord recognition setting with NOTES, CHORDS and SCALES, per channel, drives the harmony | code (strings) |
+| E3 | Dumps (S11) | DUMP PRESET and DUMP SONG, with a progress counter; the payload is packed ([X8](https://wiki.jamtronix.com/voiceprism-plus/midi-undocumented/index.md#X8)) | code (strings) |
+| E4 | OS upload | the upgrade page's flow as TC's guide gives it: ENTER CODE, then the current OS erased, START UPLOAD, the SysEx sent, a restart; the update files named for TC's site | code (strings) |
+| E5 | Top menu | MIDI, PREFERENCES, AUDIO, DIGITAL I/O, ROUTING, FOOTSWITCH, GLOBAL, MIDI DUMP, RESTORE/ERASE, VERSION, UPGRADE | code (strings) |

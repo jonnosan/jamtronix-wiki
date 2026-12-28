@@ -2,18 +2,26 @@
 
 From TC's [VoicePrism upgrade guide](https://web.archive.org/web/2024/https://service-tcgroup.tcelectronic.com/files/Tech_Service/VoicePrism/Guides/How-To-Upgrade.pdf),
 from TC's service site, and the [VoicePrism Plus manual supplement](https://web.archive.org/web/20110617100829/http://www.tc-helicon.com:80/download/manuals/voiceprismplus/VoicePrismPlus_11.pdf).
-Nothing was tried on a unit.
+The images themselves were read off line ([R1](https://wiki.jamtronix.com/voiceprism-plus/sources/index.md#R1)–[R4](https://wiki.jamtronix.com/voiceprism-plus/sources/index.md#R4)). Nothing was tried on a unit.
 
 ## Firmware images
 
 | ID | Part | Where it lives | Versions | Tag |
 |---|---|---|---|---|
-| V1 | Host program | the main unit's flash, which the clear-flash file erases | file `VPxxx`, named for the version; no version numbers found in the public sources | documented |
-| V2 | VoiceCraft card software | on the card; where not stated | shown on the Version page beside the host's | documented (manual supplement) |
-| V3 | ADSP-2181 program | not stated | not stated; not updated in TC's procedure | not known |
+| V1 | Host program (Philips XA) | the main unit's flash at U38, which the clear-flash file erases | 1.05 read (512 KB), also a 1.05 build carrying demo content; TC names its files `VPxxx` for the version | documented (flash, file names); code (1.05); reported (U38) |
+| V2 | VoiceCraft card software (DSP56362) | on the card: a loader, the application and the card's flash ([M8](https://wiki.jamtronix.com/voiceprism-plus/hardware/index.md#M8)) | 1.14 read (512 KB); shown on the Version page beside the host's | documented (the Version page); code (1.14) |
+| V3 | Voice engine `vmx306` (ADSP-2181) | its own EPROM; a loader (the DSP's boot DMA or the host) places the code, which never writes its own program memory | `vmx306` read (256 KB); not updated in TC's procedure, and no update path was seen, so very probably a chip swap | code; inferred (the chip swap) |
 | V4 | Demo audio | very probably the audio ROM the self test checks | — | inferred |
 
 The update files are SysEx files named for the version; TC did not publish their format, and none was read here.
+
+### Image formats
+
+| ID | Image | Format | Tag |
+|---|---|---|---|
+| W1 | Host OS | 512 KB as eight 64 KB banks, image offset = bank × `0x10000` ([M1](https://wiki.jamtronix.com/voiceprism-plus/hardware/index.md#M1)–[M6](https://wiki.jamtronix.com/voiceprism-plus/hardware/index.md#M6)); a four-byte word `5D B9 0A 54` at `0x7FFFC`, not resolved; the CMX-RTX kernel and IVL's copyright in the strings | code |
+| W2 | Voice engine | 24-bit ADSP-2181 instructions as three big-endian bytes from file offset `0x2000`: 24,128 instructions, none undecodable; the bulk is IVL's pitch and formant coefficient tables | code |
+| W3 | VoiceCraft card | DSP56362 words in the module's little-endian byte order; the sections sector-aligned with `0xFF` fill between them; the copyright word-aligns and a sweep finds no undecodable words | code |
 
 ## Boot sequence
 
@@ -21,6 +29,8 @@ The update files are SysEx files named for the version; TC did not publish their
 |---|---|---|
 | B1 | The unit comes up with the last settings and preset | documented |
 | B2 | After an interrupted update with the old program still in the flash, it comes up as usual; with the flash erased, nothing happens at power-on until a program is sent | documented (upgrade guide) |
+| B3 | The VoiceCraft card's on-chip boot ROM (P:`0xFF0000`) loads the loader at P:`0x0`, which leads to the application at P:`0x20000`; its init is at P:`0x202ED` when the reset-mode bit (Y:`0xFFFFA1` bit 3) is clear. At boot the card sends the host a burst of about ten words, its answer to the host's software check | code |
+| B4 | The host prints its banner from bank 1 and starts the CMX-RTX kernel | code (strings) |
 
 ### Power-on keys
 
@@ -38,7 +48,23 @@ The update files are SysEx files named for the version; TC did not publish their
 | U4 | Send the version file, with a pause of about 60 ms after each F7 (MIDI-OX's SysEx setting); the unit restarts when it ends; check the Version page | documented |
 | U5 | **Recovery**: after a power cut or an error, switch off and on; if the old program is still there, start again; if nothing comes up, send `ClearFlash` again and carry on from U3. The loader therefore survives an erase | documented; the survival inferred |
 | U6 | The owner's code is a fixed three-letter code, printed in TC's guide; it is the same for every unit there | documented |
-| U7 | The VoiceCraft card's software has its own version; how it is updated is not in the public sources | documented (the version); not known (the route) |
+| U7 | The VoiceCraft card's software has its own version; TC's public sources don't say how it is updated, but the host OS has a VOICECRAFT UPGRADE that takes the card's image over SysEx, checks it before writing the card, and reports a failure; the bytes are not read | documented (the version); code (strings) |
+
+## Ghidra quick start
+
+For your own session on your own copies of the images ([R1](https://wiki.jamtronix.com/voiceprism-plus/sources/index.md#R1)–[R4](https://wiki.jamtronix.com/voiceprism-plus/sources/index.md#R4)). Each image is its own
+Ghidra program. The labels file is [ghidra-labels-voicecraft.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/voiceprism-plus/ghidra-labels-voicecraft.csv) (13 routines and
+registers of the VoiceCraft card, in its P, X and Y spaces), loaded by [import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py)
+([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)); it was not tried with the script. The voice engine and the host OS have no labels file yet.
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Images | host OS 1.05 ([R1](https://wiki.jamtronix.com/voiceprism-plus/sources/index.md#R1), 524,288 bytes); voice engine `vmx306` ([R3](https://wiki.jamtronix.com/voiceprism-plus/sources/index.md#R3), 262,144 bytes); VoiceCraft 1.14 ([R4](https://wiki.jamtronix.com/voiceprism-plus/sources/index.md#R4), 524,288 bytes). Each loads as raw bytes, no container | code |
+| J2 | Language | VoiceCraft: `DSP56300:LE:24:default`. Voice engine: `ADSP218x:BE:16:default`, the [Ghidra-Rare](https://github.com/aleph-void/Ghidra-Rare) module. Host OS: a Philips XA, big-endian with 20-bit addresses, for which Ghidra has no module: use [MAME's XA disassembler](https://github.com/mamedev/mame/tree/master/src/devices/cpu/xa), the [51XA-G3 module IDA Pro lists](https://docs.hex-rays.com/8.4/user-guide/disassembler/supported-processors), or write an XA language | code; reported (IDA's module) |
+| J3 | Memory blocks | **VoiceCraft** (P space): the loader at P:`0x0`, the application at P:`0x20000`, the flash at P:`0xD00000`, the on-chip boot ROM at P:`0xFF0000` (not in the image); the image is the card's byte-wide flash as seen at P:`0xD00000` (file offset N is P:`0xD00000` + N); the loader section, file `0x120`–`0x5af`, is copied to run at P:`0x0`, and the application, file `0x1000`–`0x31e6a`, is copied to run at P:`0x20000`, so map those two file ranges there; in X, the HDI08 registers `0xFFFFC2`–`0xFFFFC7`; in Y, the reset-mode input `0xFFFFA1`. **Voice engine**: program memory as 24-bit words of three big-endian bytes from file offset `0x2000`; the code fits the 16K-word program memory; I/O `0x0`–`0x3` is the mailbox. **Host OS**: eight 64 KB banks, image offset = bank × `0x10000`, onto the XA's segmented 20-bit space | code |
+| J4 | Entry points | **VoiceCraft**: the boot ROM runs the loader at P:`0x0`, then the application at P:`0x20000`, init at P:`0x202ED`. **Voice engine**: placed by a loader (boot DMA or the host); it never writes its own program memory. **Host OS**: the word at `0x7FFFC` looks like a vector or signature and is not resolved | code |
+| J5 | Where to start | **VoiceCraft**: the HDI08 command dispatch P:`0x2006C` and the receive interrupt P:`0x20024`, which hold the whole host protocol ([V1](https://wiki.jamtronix.com/voiceprism-plus/midi-undocumented/index.md#V1)–[V7](https://wiki.jamtronix.com/voiceprism-plus/midi-undocumented/index.md#V7)). **Voice engine**: the mailbox burst on I/O `0x0`–`0x3` and the serial-port handlers. **Host OS**: bank 1 (`0x10000`) for the boot and banner; the top menu's strings at `0x500F9`; the upgrade, VoiceCraft upgrade and MIDI DUMP code in banks 2–5 | code |
+| J6 | Traps | the host is **not** the ADSP-2181: the ADSP-218x module "decodes" the host OS without any coherent flow, and the XA shares the 8051's mnemonics but not its encoding, so the 8051 module is wrong too; the voice engine and the card are separate processors, each with its own image and instruction set; the card's image has `0xFF` fill between sector-aligned sections | code |
 
 ## Open questions
 
@@ -46,7 +72,7 @@ The update files are SysEx files named for the version; TC did not publish their
 |---|---|
 | Q1 | The update file format, and whether it carries a checksum or a signature |
 | Q2 | Where the MIDI loader lives, and whether it can itself be rewritten |
-| Q3 | The host processor, its clock, and the flash parts and sizes |
+| Q3 | The host CPU's exact part and clock, and the flash part and size |
 | Q4 | Whether the ADSP-2181's program can be changed by any update |
 | Q5 | The released versions, and what changed in each |
-| Q6 | How the VoiceCraft card's software is updated, and which DSP it runs on |
+| Q6 | The VoiceCraft upgrade's SysEx format and the host's check on it |

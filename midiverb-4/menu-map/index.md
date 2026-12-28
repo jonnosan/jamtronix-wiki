@@ -1,9 +1,9 @@
 # Alesis MidiVerb 4: menu map
 
 For the software described in the [MidiVerb 4 reference manual](https://www.alesis.com/rscdn/982/documents/midiverb_iv_refmanual.pdf)
-(version 1.03 era). Complete at the level of modes and pages: Program mode, up to four Edit pages per configuration,
-the six Utility pages, Store, Compare and the momentary displays. Every row is from the manual; nothing was watched on a
-unit.
+(version 1.03 era), with the power-on test menu read from the 1.04 code ([R1](https://wiki.jamtronix.com/midiverb-4/sources/index.md#R1)). Complete at the level of
+modes and pages: Program mode, up to four Edit pages per configuration, the six Utility pages, Store, Compare, the
+momentary displays and the test menu. The rows are from the manual unless tagged code; nothing was watched on a unit.
 
 ## Panel
 
@@ -34,6 +34,7 @@ stateDiagram-v2
     compare --> edit: any button
     program --> version: PROG+EDIT
     program --> autoinput: INPUT+OUTPUT
+    off --> test: power-on, two buttons
 ```
 
 ## States
@@ -56,6 +57,8 @@ stateDiagram-v2
 | S14 | `version` | the software version, briefly | PROG+EDIT | — | documented |
 | S15 | `autoinput` | the automatic input level, for about five seconds | INPUT+OUTPUT | — | documented |
 | S16 | `receiving` | `RECEIVING MIDI DATA...` | unknown | — | documented |
+| S17 | `test.menu` | the TEST MENU: seven tests, one at a time | unknown | the test to run, with the encoder | code |
+| S18 | `test.auto` | the automatic test suite running | unknown | — | code |
 
 ## Moves
 
@@ -82,6 +85,9 @@ stateDiagram-v2
 | M19 | any | a MidiVerb 4 SysEx dump at MIDI IN | `receiving` | always | the dump | documented |
 | M20 | `receiving` | wait | `program` | when the dump ends | none | inferred |
 | M21 | `program`, `edit.*`, `util.*` | PROG+UTIL | same | bypass on or off | none | documented |
+| M22 | `off` | power-on: two buttons, not pinned | `test.menu` | | none | code |
+| M23 | `off` | power-on: two buttons, not pinned | `test.auto` | the other choice of the two | none | code |
+| M24 | `test.*` | power off | `off` | | none | inferred |
 
 ## Tasks
 
@@ -100,6 +106,7 @@ stateDiagram-v2
 | K1 | M2 | erases the 128 user programs and resets the Utility settings | documented |
 | K2 | M19 | a received all-programs dump replaces the user bank with no question asked | documented |
 | K3 | M10 | storing overwrites the user slot shown | documented |
+| K4 | `test.menu` | the DSP RAM test writes the effects chip's whole memory; the MIDI test needs an Out-to-In cable | code |
 
 ## Remote navigation
 
@@ -113,4 +120,4 @@ the display.
 |---|---|
 | Q1 | Which Edit page opens first after Utility or Store, and whether Edit remembers its page |
 | Q2 | How long the version and auto-input displays stay, and where they return |
-| Q3 | Whether a test mode exists at power-on |
+| Q3 | Which two buttons open the test menu, which choice gives the automatic suite, and how each is left |

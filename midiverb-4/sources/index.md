@@ -14,11 +14,17 @@ Facts are paraphrased from these documents, not quoted.
 
 ## Firmware builds read
 
-None.
+| ID | Build | Size | SHA-256 | Where from |
+|---|---|---|---|---|
+| R1 | 1.04, the program EPROM (its Identity Reply reports 1.04) | 65,536 bytes | `e991f02627af8351be84fa5ff7453dbe1b0c5d787215c90783d85d6f553fa3ac` | a third-party archive of EPROM images |
+
+A 1.03 image is held in the same archive; it was not read.
 
 ## Tools
 
-None.
+| ID | Tool | Used for |
+|---|---|---|
+| T1 | [Ghidra](https://github.com/NationalSecurityAgency/ghidra) 12.2, built-in 8051 (`8051:BE:16:default`) | disassembling and decompiling 1.04 (166 functions), loaded flat at `0x0000` |
 
 ## Prior art
 

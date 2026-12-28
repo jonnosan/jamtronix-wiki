@@ -73,6 +73,19 @@ found) for its steps [documented]. The user-facing memory test is on the Utiliti
 |---|---|---|
 | C1 | feasible, not attempted: the whole validate-and-write path is in the OS, so an OS file that passes its validation would be written like any update, with the boot block and its USB OSLoader recovery left in place. The validation check (checksum or signature) was not solved | code; inferred |
 
+## Ghidra quick start
+
+For your own session on your own copy of OS 1.45 ([B1](https://wiki.jamtronix.com/z4/sources/index.md#B1)). The labels file is [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/z4/ghidra-labels.csv) (47 routines and tables), loaded by [import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)).
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | the 4,194,304-byte OS 1.45 image, loaded as it is; one image serves the Z4 and the Z8 | code |
+| J2 | Language | Ghidra's built-in `ARM:LE:32:v4` (StrongARM SA-1110), raw binary loader, base `0x0` | code |
+| J3 | Memory blocks | the OS fills flash `0x0`–`0x3E0000`; the top 128 KB, `0x3E0000`–`0x400000`, is the separate boot block and flash loader, which is not in the image. At run time add the SA-1110's fixed map: DRAM from `0xC0000000`, its registers from `0x80000000` | code |
+| J4 | Entry points | the ARM exception vectors at `0x0`; reset branches to `0x90`; boot validation in low ROM at `0x2210` | code |
+| J5 | Where to start | the MIDI and SysEx handler `0x109A1C` (Akai `F0 47`: `5F` goes to `0xC3AA4`, `5E` is handled at `0xC17C0`, replies built at `0xBEF2C`); the ak.Sys USB command dispatcher `0x10C134` with its descriptors at `0x10B740` and control handling at `0x10BEF8`; the OS updater `0x992A8` (erase `0x164EC`, write `0x169E8`); the Memory Test page `0x4C774` | code |
+| J6 | Traps | a debug build, so assertion strings exist but no symbols: every function starts unnamed; the boot block is not in the file; the base is plain 0, with no offset to hunt; ak.Sys command arguments are 4-byte big-endian handles (`0x10CBFC`) | code |
+
 ## Open questions
 
 | ID | Question |

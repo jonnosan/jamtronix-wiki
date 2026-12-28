@@ -1,6 +1,7 @@
 # Alesis MidiVerb 4: documented MIDI implementation
 
-What Alesis documents, restated in our own words. Nothing was tried on a unit.
+What Alesis documents, restated in our own words, with what the 1.04 program's code shows of the same messages
+([R1](https://wiki.jamtronix.com/midiverb-4/sources/index.md#R1)). Nothing was tried on a unit.
 
 ## Sources
 
@@ -57,3 +58,14 @@ documented).
 ## Where the unit differs from the documents
 
 Nothing was tried on a unit. The chart limits program change to 0–99 while the text uses 0–127 (documented, both).
+The 1.04 code takes the documented messages as follows:
+
+| ID | Message | In the code | Tag |
+|---|---|---|---|
+| E1 | Channel messages | the receiver `0xB5D0` drains the receive FIFO, filters by the unit's channel (Omni takes all) and keeps running status; program change goes through `0xB7A4`, note, controller, aftertouch and pitch bend feed the two modulators | code |
+| E2 | Clock (D3) | timed against Timer 0 to give the BPM of the tempo-synced delays (system messages, `0xB89D`) | code |
+| E3 | SysEx header (N1) | `F0 00 00 0E 11`, then the channel, checked against the unit's | code |
+| E4 | Requests (N3) | through the dispatch `0xBBB0`, with handlers `0xBC41` (`40`), `0xBCAB` (`41`) and `0xBCD8` (`42`); `0xBBB0` also takes the single-program request `44`. The `41` handler sends the 128 bytes at SRAM `0x2300`–`0x237F` nibble-split, the program change table of A2 | code |
+| E5 | Dumps and store (`00`–`05`) | through the jump table at `0xBA60` | code |
+| E6 | Identity Request (A7) | answered by `0xBAF8`; the reply's bytes are in [X4](https://wiki.jamtronix.com/midiverb-4/midi-undocumented/index.md#X4) | code |
+| E7 | Errors | a frame the dispatch can't take shows the SysEx data error, as R1 says | code |

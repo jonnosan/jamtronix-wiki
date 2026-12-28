@@ -7584,8 +7584,8 @@
   "capabilities": [
    "rom-only"
   ],
-  "last_changed": "2026-12-28",
-  "commit": "f8b21be",
+  "last_changed": "2026-12-29",
+  "commit": "352cea3",
   "url": "https://wiki.jamtronix.com/s01/",
   "pages": [
    {
@@ -8188,8 +8188,8 @@
    "recoverable",
    "alternative-firmware"
   ],
-  "last_changed": "2026-12-28",
-  "commit": "7860678",
+  "last_changed": "2026-12-29",
+  "commit": "352cea3",
   "url": "https://wiki.jamtronix.com/s5000/",
   "pages": [
    {
@@ -8298,8 +8298,8 @@
    "field-update",
    "recoverable"
   ],
-  "last_changed": "2026-12-28",
-  "commit": "2821ff5",
+  "last_changed": "2026-12-29",
+  "commit": "352cea3",
   "url": "https://wiki.jamtronix.com/z4/",
   "pages": [
    {
@@ -12159,22 +12159,22 @@
   "slug": "voiceprism-plus",
   "name": "VoicePrism Plus",
   "maker": "TC-Helicon",
-  "cpu": "host not named; an ADSP-2181 DSP (named by the self test)",
-  "firmware": "none read: documents only; TC names its update files VPxxx, no version numbers found",
+  "cpu": "Philips XA (XA-G3 class) host; ADSP-2181 IVL voice DSP; DSP56362 on the VoiceCraft card",
+  "firmware": "host OS 1.05, IVL voice engine vmx306 and VoiceCraft 1.14 read: the card and the engine in code, the host at strings level (no Ghidra module for its CPU)",
   "documented": "TC's chart and controller list, and the Plus's parameter-edit SysEx (maker ID 00 01 38)",
-  "undocumented": "none found by reading code; TC's upgrade guide gives a MIDI firmware upload opened by a panel code, a service SysEx file that opens it on every chained unit, and a power-on self test",
-  "memory_map": "the parts the self test checks; no addresses",
-  "boot": "flash, erased and written over MIDI; recovery by resending",
+  "undocumented": "the VoiceCraft card's HDI08 command protocol, with commands that patch, read and run its program memory (host-side, not MIDI); from the host's strings: packed dumps and a VoiceCraft upgrade over SysEx; TC's MIDI firmware upload and a service file that opens it on every chained unit",
+  "memory_map": "the card's P/X/Y map and host port, the voice engine's mailbox, the host OS's eight 64 KB banks",
+  "boot": "flash at U38, erased and written over MIDI; recovery by resending; a power-on self test",
   "study": [
-   "documents",
+   "firmware",
    null,
    null
   ],
   "kind": "fx",
   "form": "rack",
   "year": 2000,
-  "storage": "Flash, erased and rewritten over MIDI (documented); it also holds the user presets and preferences; the VoiceCraft card has software of its own (V1, V2)",
-  "update": "SysEx files over MIDI IN, after an upgrade code is entered on the panel (documented); one file erases the flash, the next writes it (U3, U4); how the card is updated is not published",
+  "storage": "Three images for three processors; the host OS in flash at U38 (reported, TC's upgrade troubleshooting service document), as eight 64 KB banks (code); the voice engine in its own EPROM for the ADSP-2181, the card's program in its own flash (code); the flash also holds the user presets and preferences (documented); see V1–V3",
+  "update": "SysEx files over MIDI IN after an upgrade code is entered on the panel (documented); one file erases the flash, the next writes it (U3, U4); the host's strings show a VoiceCraft upgrade over SysEx too, which the host checks before writing the card (code, U7); no update path for the voice engine was seen",
   "emulator": [],
   "custom_fw": [],
   "aliases": [
@@ -12186,37 +12186,40 @@
    "Voiceprism Plus",
    "TC-Helicon VoicePrism"
   ],
-  "cpu_family": "Not identified",
+  "cpu_family": "Philips XA",
   "processors": {
    "cpu": {
-    "family": "Not identified",
-    "part": "host processor not named in a public source",
+    "family": "Philips XA",
+    "part": "Philips XA, XA-G3 class (opcode match and TC's service document)",
     "rows": [
      "P1",
      "H1"
     ],
-    "chips": []
+    "chips": [
+     "philips-xa"
+    ]
    },
    "dsp": {
     "family": "Analog Devices ADSP-21xx",
-    "part": "ADSP-2181 (named by the self test); the VoiceCraft card's DSP not named",
+    "part": "ADSP-2181 at U28, IVL's voice DSP (runs vmx306); VoiceCraft card: Motorola DSP56362",
     "rows": [
      "P4",
-     "H4"
+     "H4",
+     "H8"
     ],
     "chips": [
-     "adsp2181"
+     "adsp2181",
+     "dsp56362"
     ]
    }
   },
   "capabilities": [
    "service-mode",
    "field-update",
-   "recoverable",
-   "not-yet-studied"
+   "recoverable"
   ],
-  "last_changed": "2026-12-28",
-  "commit": "7f434b7",
+  "last_changed": "2026-12-29",
+  "commit": "f904ed1",
   "url": "https://wiki.jamtronix.com/voiceprism-plus/",
   "pages": [
    {
@@ -12272,22 +12275,22 @@
   "slug": "midiverb-4",
   "name": "MidiVerb 4",
   "maker": "Alesis",
-  "cpu": "an 8051-type part (inferred), 12 MHz from the effects chip",
-  "firmware": "none read: documents only; software 1.03 is the version of Alesis's SysEx document",
+  "cpu": "8031/8032-class (ROMless 8051), 12 MHz from the effects chip",
+  "firmware": "1.04 read (64 KB program EPROM); 1.03 is the version of Alesis's SysEx document",
   "documented": "yes: Alesis's SysEx format 1.03 (model 11): six dumps and requests and a Universal identity reply; program change table, two MIDI modulators, clock for the BPM delay",
-  "undocumented": "none found",
-  "memory_map": "the M4 effects chip (64 microcode instructions per sample, two LFOs, 24 MHz) from dtech.lv; no memory map",
-  "boot": "PROG + D at power-on erases the user bank; no update route documented, so ROM swaps",
+  "undocumented": "from the code: the Identity Reply's bytes, the mode messages; no command beyond the documented ones, no remote panel",
+  "memory_map": "from the 1.04 code: 8 KB SRAM at 0x2000, LCD at 0x8000, the M4 effects chip at 0x9000; the M4 itself from dtech.lv",
+  "boot": "PROG + D at power-on erases the user bank; a power-on test menu of seven tests (keys not pinned); EPROM swap only, a 16-bit additive checksum",
   "study": [
-   "documents",
+   "firmware",
    null,
    null
   ],
   "kind": "fx",
   "form": "rack",
   "year": 1995,
-  "storage": "Very probably an external program ROM beside an 8051-type CPU (inferred); part, size and socket not known; the effects run as microcode the CPU loads into the M4 chip (P2)",
-  "update": "not known: no loader, update message or card is documented, so very probably a chip change (inferred); see U1",
+  "storage": "One 64 KB external program EPROM (27C512 class) read by an 8031/8032-class CPU (code; the part class inferred); a 16-bit additive checksum in its last two bytes, 0xFFFE–0xFFFF, checked by the power-on ROM test (code); see V1",
+  "update": "EPROM swap only (code); the SysEx dispatch has no firmware-write, loader or memory command, and no other MIDI route writes the program; see U1",
   "emulator": [],
   "custom_fw": [],
   "aliases": [
@@ -12301,7 +12304,7 @@
   "processors": {
    "cpu": {
     "family": "Intel 8051 family",
-    "part": "8051-type part (inferred), 12 MHz from the M4",
+    "part": "8031/8032 class (ROMless 8051), 1.04 code read; 12 MHz from the M4",
     "rows": [
      "P1",
      "H1"
@@ -12323,11 +12326,11 @@
    }
   },
   "capabilities": [
-   "rom-only",
-   "not-yet-studied"
+   "service-mode",
+   "rom-only"
   ],
-  "last_changed": "2026-12-28",
-  "commit": "7f434b7",
+  "last_changed": "2026-12-29",
+  "commit": "cdd8bb7",
   "url": "https://wiki.jamtronix.com/midiverb-4/",
   "pages": [
    {
@@ -14648,8 +14651,8 @@
   "capabilities": [
    "not-yet-studied"
   ],
-  "last_changed": "2026-12-28",
-  "commit": "e203e6c",
+  "last_changed": "2026-12-29",
+  "commit": "dbcc46b",
   "url": "https://wiki.jamtronix.com/qx5fd/",
   "pages": [
    {

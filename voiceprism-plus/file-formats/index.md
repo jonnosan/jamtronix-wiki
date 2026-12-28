@@ -17,4 +17,6 @@ footswitch or CC 17/18 (documented). No disk, card or USB storage.
 
 ## Formats
 
-Not decoded. The dump layout is not published, and no dump was examined.
+Not decoded. The dump layout is not published, and no dump was examined. The host OS's strings show the preset and song
+dumps grouped and packed, and songs held internally in the shape of a standard MIDI file (MThd, MTrk)
+([X8](https://wiki.jamtronix.com/voiceprism-plus/midi-undocumented/index.md#X8); code, strings; the packing inferred).

@@ -4,7 +4,7 @@
 |---|---|---|
 | I1 | Maker | Yamaha |
 | I2 | Model(s) covered | the QX5FD digital sequence recorder: eight tracks, 32 macros and a 3.5" disk drive. The QX5 of 1986, the same sequencer with cassette storage and no drive, is noted where its manual fills a gap (reported: [Yamaha Black Boxes: QX5](https://yamahablackboxes.com/collection/yamaha-qx5-sequencer/), August 1986 and cassette save; the QX5FD as a QX5 with a drive: [Yamaha Black Boxes: QX5-FD](https://yamahablackboxes.com/collection/yamaha-qx5-fd-sequencer/)) |
-| I3 | Firmware studied | none read; no version list found. The MIDI implementation chart is dated 1 Mar 1988, version 1.0 |
+| I3 | Firmware studied | none read; a third-party dump of the program, labelled XE724B0, exists in an archive of EPROM images (reported), not read; no version list found. The MIDI implementation chart is dated 1 Mar 1988, version 1.0 |
 | I4 | Units examined | none |
 | I5 | Findings as of | 28 Dec 2026 |
 | I6 | Study level | documents only |
@@ -38,7 +38,7 @@ Rows I9 to I13 are the device's firmware starter.
 | F3 | The header names the NSEQ format, which the V50 and TQ5 also use; the SY synthesizers' KSEQ is derived from it ([bendecaf/kseq2midi](https://github.com/bendecaf/kseq2midi)). The V50 owner's manual describes NSEQ in its MIDI data format chapter, a lead for the event encoding ([Pekos Bill](http://pekos.blogspot.com/2010/01/)) | documented (header); reported (the family) |
 | F4 | The drive is a 3.5" 2DD (720 KB) unit; its controller and mechanism are not known. A Gotek running [FlashFloppy](https://github.com/keirf/flashfloppy/wiki/Host-Platforms#qx1-qx5fd) works in its place | documented (2DD); reported (the Gotek) |
 | F5 | Settings are not kept at power-off, unlike the QX5's: each disk file carries its setup, and Load Setup brings it back ([B2](https://wiki.jamtronix.com/qx5fd/boot-and-firmware/index.md#B2)) | documented |
-| F6 | No CPU, ROM, test mode or update path is published in any source found. A service manual exists, but no free copy was found online | inferred (from the search); reported (the manual exists: [Yamaha Black Boxes](https://yamahablackboxes.com/collection/yamaha-qx5-fd-sequencer/)) |
+| F6 | No CPU, test mode or update path is published in any source found; a third-party dump of the program ROM (labelled XE724B0) is listed in an archive of EPROM images, not read. A service manual exists, but no free copy was found online | inferred (from the search); reported (the manual exists: [Yamaha Black Boxes](https://yamahablackboxes.com/collection/yamaha-qx5-fd-sequencer/)) |
 
 Related: [QY70](https://wiki.jamtronix.com/qy70/index.md), a later Yamaha sequencer; [TX81Z](https://wiki.jamtronix.com/tx81z/index.md), the tone generator its manual's tutorial uses.
 

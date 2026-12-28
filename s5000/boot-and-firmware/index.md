@@ -91,6 +91,19 @@ is intact (inferred). Whether Write Flash OS or the ak.Sys loader ever rewrites 
 | C2 | Toolchain | the code is plain 32-bit x86 (L4); Ghidra's built-in `x86:LE:32` language covers it. The OS was built with Watcom ([P1](https://wiki.jamtronix.com/s5000/hardware/index.md#P1)) | code; reported ([nkrypth/madlabz-os-ak56](https://github.com/nkrypth/madlabz-os-ak56), the compiler) |
 | C3 | Existing builds | MADLABZ OS 2.15 and S56K Expanded Edition already install this way ([V6](#V6), [V7](#V7)) | reported ([nkrypth/madlabz-os-ak56](https://github.com/nkrypth/madlabz-os-ak56), [Tubbritt/S56K-Expanded-Edition](https://github.com/Tubbritt/S56K-Expanded-Edition)) |
 
+## Ghidra quick start
+
+For your own session on your own copy of OS 2.14 ([R1](https://wiki.jamtronix.com/s5000/sources/index.md#R1)). The labels file is [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/s5000/ghidra-labels.csv) (47 routines, tables and globals), loaded by [import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)). Its addresses are **file offsets**: the run-time load base is not pinned yet (J6).
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | the 1,048,576-byte OS image, loaded as it is: the whole file is the self-loading OS that the flash boot block loads from the recovery disk, not a disk volume | code |
+| J2 | Language | Ghidra's built-in `x86:LE:32:default`, raw binary loader, base 0, so Ghidra addresses equal file offsets | code |
+| J3 | Memory blocks | 32-bit protected-mode code, one flat image: a header at `0x0`, a 386 interrupt descriptor table at `0x400` (8-byte gates, selector `0x48`), code and data from about `0x8000` to `0x98000`, read-only data and strings from about `0xa0000` to `0xe8000`. A PC-architecture x86 with no fixed peripheral map to create | code |
+| J4 | Entry points | no clean reset vector to seed from: the gates at `0x400` hold the interrupt handlers; seed analysis from the SysEx receive parser `0x84502` and the `5E` processor `0x8d4dc` | code |
+| J5 | Where to start | the SysEx receive parser `0x84502` (its manufacturer check at `0x845ca`), the `5E` processor `0x8d4dc`, frame decode `0x8d510`, subcommand classify `0x8d557`, the switch at `0x8d6b6` with its value table `0x8940c` and jump table `0x89421`, the reply builder `0x869ec`, the MIDI file player `0x288c0`, and the ak.Sys mode setup `0x911c8` with its table `0x572ce`; the 17 handler routines are in the labels file | code |
+| J6 | Traps | the run-time base is not 0 and not yet known (one candidate offset proved false), and the string section has its own offset, run-time = file − `0x97998`; the `5E` jump table points into the middle of handlers, so the subcommand byte values are still unknown; a linear sweep loses sync on data, so disassemble each handler from its own start | code |
+
 ## Open questions
 
 | ID | Question |

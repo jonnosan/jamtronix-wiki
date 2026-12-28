@@ -1,0 +1,34 @@
+address,name,kind,note
+0x0124,reset_init_mainloop,function,power-on init + main loop
+0x000b,timer0_isr,function,Timer-0 ISR: encoder quadrature + MIDI-clock timing
+0x0023,uart_midi_isr,function,UART ISR - MIDI in/out
+0x02b2,panel_scan,function,"bit-bangs P1/P3, debounces into internal RAM 0x20-0x24"
+0xb5d0,midi_rx_machine,function,"drains RX FIFO (page 0x21), voice-message dispatch"
+0xb89d,midi_system_sysex,function,system messages and SysEx (F0)
+0xbaf8,identity_reply,function,"Universal Identity Reply - Alesis 00 00 0E, model 0x11"
+0xbbb0,sysex_dump_dispatch,function,dump-request dispatch (opcode bit6 set)
+0xbc41,dump_buffer,function,dump current edit buffer (opcode 0x40)
+0xbcab,dump_table,function,dump nibble-split table 0x2300-0x237F (0x41)
+0xbcd8,dump_all,function,dump 128-byte block (0x42)
+0xb7a4,program_change,function,Program Change - select a program
+0xf767,test_auto_suite,function,automatic power-on test suite
+0xf781,test_menu,function,interactive 7-item test menu (encoder-scrolled)
+0xf928,test_rom,function,ROM test - byte-sum vs checksum at 0xFFFE/FFFF
+0xf9ac,test_ram,function,RAM test - complement-restore walk of 0x2000-0x3FFF
+0xfac2,test_switch_encoder,function,switch/encoder test - reports each button
+0xfd8a,test_midi_io,function,MIDI In/Out test - needs an OUT->IN loopback plug
+0xfe0b,test_dsp_ram,function,DSP RAM test via the ASIC window 0x900A-0x900E
+0xac37,lcd_display_driver,function,writes the HD44780 LCD port
+0xba60,sysex_load_jumptable,table,load/store handlers for opcodes 0x00-0x05
+0xdd69,program_name_table,table,program-name strings
+0xa8fa,mod_route_table,table,MIDI modulation routing table
+0xfc11,test_label_strings,table,button names shown by the switch/encoder test
+0xfffe,rom_checksum,data,16-bit additive ROM checksum (CE F4)
+EXTMEM::0x2000,xdata_sram,ram,external SRAM 0x2000-0x3FFF - MIDI FIFOs + program RAM
+EXTMEM::0x8000,lcd_port,io,HD44780 LCD - instruction 0x8000 / data 0x8001
+EXTMEM::0x9000,reverb_asic,io,custom reverb DSP ASIC window 0x9000-0x900E
+EXTMEM::0x900a,asic_addr_lo,io,ASIC indirect address low (0x900a/0x900b)
+EXTMEM::0x900c,asic_data_lo,io,ASIC indirect data low (0x900c/0x900d)
+EXTMEM::0x900e,asic_strobe,io,"ASIC command strobe (0x0e reset, 0x6c then 0x2c write)"
+INTMEM::0x63,running_status_ptr,ram,running-status function pointer (0x63/0x64)
+INTMEM::0x20,panel_debounce,ram,debounced front-panel switch bits (0x20-0x24)

@@ -4,4 +4,5 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C2 | 29 Dec 2026 | [README.md](https://wiki.jamtronix.com/voiceprism-plus/index.md), [midi-documented.md](https://wiki.jamtronix.com/voiceprism-plus/midi-documented/index.md), [midi-undocumented.md](https://wiki.jamtronix.com/voiceprism-plus/midi-undocumented/index.md), [hardware.md](https://wiki.jamtronix.com/voiceprism-plus/hardware/index.md), [boot-and-firmware.md](https://wiki.jamtronix.com/voiceprism-plus/boot-and-firmware/index.md), [file-formats.md](https://wiki.jamtronix.com/voiceprism-plus/file-formats/index.md), [sources.md](https://wiki.jamtronix.com/voiceprism-plus/sources/index.md), [ghidra-labels-voicecraft.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/voiceprism-plus/ghidra-labels-voicecraft.csv) | Firmware read: XA host, VoiceCraft protocol, voice engine, Ghidra kit |
 | C1 | 28 Dec 2026 | All files | First published |

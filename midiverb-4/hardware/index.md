@@ -2,7 +2,7 @@
 
 The connectors and specifications are from the [reference manual](https://www.alesis.com/rscdn/982/documents/midiverb_iv_refmanual.pdf).
 The effects chip is described by [dtech.lv's article on the Alesis M4 and M4C](https://dtech.lv/techarticles_alesis_m4c.html)
-(reported). A MidiVerb IV service manual exists ([ManualsHive copy](https://manualshive.com/manual/alesis/midiverb-iv/2894302));
+(reported). The memory map, the CPU's use of its ports and the chips' addresses are read from the 1.04 program ([R1](https://wiki.jamtronix.com/midiverb-4/sources/index.md#R1), code). A MidiVerb IV service manual exists ([ManualsHive copy](https://manualshive.com/manual/alesis/midiverb-iv/2894302));
 it could not be opened here, and nothing on these pages is taken from it.
 
 ## I/O
@@ -42,8 +42,9 @@ flowchart LR
   ins([Input L, R]):::ext --> inamp["input stages, level"]:::ana --> adc["18-bit sigma-delta ADC"]:::conv
   adc --> m4["M4 effects chip, 24 MHz"]:::dig --> dac["18-bit sigma-delta DAC"]:::conv --> outamp["output stages"]:::ana --> outs([Output L, R]):::ext
   sram["delay SRAM, 8-bit"]:::dig --- m4
-  panel([buttons, knob, MIDI, footswitch]):::ext -.-> cpu["8051-type CPU, 12 MHz from the M4"]:::dig
-  rom["program ROM"]:::dig -.-> cpu
+  panel([buttons, knob, MIDI, footswitch]):::ext -.-> cpu["8031/8032-class CPU, 12 MHz from the M4"]:::dig
+  rom["64 KB program EPROM"]:::dig -.-> cpu
+  ram["8 KB SRAM"]:::dig --- cpu
   cpu -.-> m4
   cpu -.-> lcd["custom LCD"]:::dig
   classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
@@ -90,29 +91,52 @@ None known.
 
 | ID | Item | Value | Tag |
 |---|---|---|---|
-| P1 | CPU | an 8051-type part, for the panel and MIDI; part and position not known; 12 MHz from the M4's clock output | inferred (from the M4's address latch enable and 12 MHz CPU clock, [dtech.lv](https://dtech.lv/techarticles_alesis_m4c.html)); reported (the clock, [dtech.lv](https://dtech.lv/techarticles_alesis_m4c.html)) |
-| P2 | Program memory | very probably an external ROM, as the CPU runs an external bus through the M4's address latch; size and socket not known | inferred |
-| P3 | RAM | the CPU's SRAM, selected by the M4; size not stated; holds the 128 user programs | reported (the select line); inferred (contents) |
+| P1 | CPU | an 8031/8032-class part (a ROMless 8051), for the panel and MIDI; MIDI on its on-chip UART; 12 MHz from the M4's clock output; the exact part and its position not known | code (the ROMless 8051 layout and SFR use; the class inferred from them); reported (the clock, [dtech.lv](https://dtech.lv/techarticles_alesis_m4c.html)) |
+| P2 | Program memory | one 64 KB external EPROM, 27C512 class, the whole code space; socket not known | code (the size); inferred (the type) |
+| P3 | RAM | 8 KB of SRAM at `0x2000`–`0x3FFF` in the CPU's data space, selected by the M4: the MIDI FIFOs, the program and edit RAM, a valid-RAM signature; holds the 128 user programs | code (the map); reported (the select line); inferred (the user programs) |
 | P4 | Effects chip | Alesis M4, p/n 2-27-0031, finished in 1993; later boards may have the M4C, p/n 2-27-0044 (DRAM, 4-bit) | reported |
 | P5 | DSP figures | 3 MIPS; memory 64K × 16 bits | documented (specifications) |
 | P6 | Converters | 18-bit sigma-delta, 48 kHz | documented |
-| P7 | Display | custom LCD; the M4 has its select line | documented; reported |
+| P7 | Display | custom LCD on an HD44780-type controller at `0x8000`/`0x8001`; the M4 has its select line | documented (custom LCD); code (the addresses); inferred (HD44780); reported (the select) |
 
 ## Chips
 
 | ID | Part | Role | Address | Tag |
 |---|---|---|---|---|
-| H1 | 8051-type CPU, part not known | CPU | — | inferred (from [dtech.lv](https://dtech.lv/techarticles_alesis_m4c.html)) |
-| H2 | Program ROM | the CPU's program | program space, size not known | inferred |
-| H3 | Alesis M4 | effects, CPU clock, address latch, chip selects for the CPU's RAM, the LCD and its own control store | decoded from A15 and A12 | reported |
+| H1 | 8031/8032-class CPU, part not known | CPU; panel buttons on ports P1 (P1.3, P1.5–P1.7) and P3 (P3.2–P3.5), the encoder in quadrature on P1 | ports, not memory-mapped | code; the class inferred |
+| H2 | Program EPROM, 64 KB | the CPU's program | code space `0x0000`–`0xFFFF` | code (the size); inferred (27C512 class) |
+| H3 | Alesis M4 | effects, CPU clock, address latch, chip selects for the CPU's RAM, the LCD and its own control store | the CPU's data space `0x9000`–`0x900E` ([M8](#M8)) | reported (the chip and its roles); code (the window); inferred (that the window is the M4) |
 | H4 | SRAM | delay memory on the M4's own bus | — | reported |
 | H5 | ADC, DAC | 18-bit sigma-delta, serial to the M4 (LRCK, SDI, SDO, 3.072 MHz SCK) | — | documented (bits); reported (interface) |
+| H6 | SRAM, 8 KB | the CPU's data RAM | `0x2000`–`0x3FFF` ([M6](#M6)) | code |
+| H7 | LCD controller, HD44780 type | the display | `0x8000` instruction, `0x8001` data (busy readable) ([M7](#M7)) | code; inferred (HD44780) |
 
 ## Memory map
 
-Not known. The M4 decodes the CPU's data space from address lines A15 and A12 into the CPU's SRAM, the LCD and the
-M4's writable control store (reported, [dtech.lv](https://dtech.lv/techarticles_alesis_m4c.html)); the addresses
-themselves are not given.
+From the 1.04 code. The CPU's code space is the program EPROM; its external data space (`MOVX`) holds the SRAM, the
+LCD and the effects chip. This agrees with the M4 decoding the data space from A15 and A12, which
+[dtech.lv](https://dtech.lv/techarticles_alesis_m4c.html) reports (inferred).
+
+| ID | Space | Region | Contents | Tag |
+|---|---|---|---|---|
+| M1 | code | `0x0000` | reset `LJMP 0x0124`, then the interrupt vectors | code |
+| M2 | code | `0x000B` | Timer 0 interrupt: the encoder's quadrature and MIDI clock timing | code |
+| M3 | code | `0x0023` | UART interrupt: MIDI in and out | code |
+| M4 | code | `0x3000`–`0xAB06` | effect and parameter tables: page layouts per algorithm, parameter names, algorithm names, the program-name table from `0xDD69` | code |
+| M5 | code | `0xAB07`–`0xFFFF` | application code (display, MIDI receiver, panel, tests); the checksum at `0xFFFE`–`0xFFFF` | code |
+| M6 | data | `0x2000`–`0x3FFF` | SRAM, 8 KB: the MIDI transmit FIFO in page `0x20`, the receive FIFO in page `0x21`, program and edit RAM in page `0x22`; a valid-RAM signature `FE CA` at `0x23FD` | code |
+| M7 | data | `0x8000`, `0x8001` | the LCD: instruction and data registers, the busy flag readable at `0x8001` | code; inferred (HD44780) |
+| M8 | data | `0x9000`–`0x900E` | the effects chip: control registers `0x9000`–`0x9004`; an indirect window, address `0x900A`/`0x900B`, data `0x900C`/`0x900D`, strobe `0x900E` (`0x0E` resets, `0x6C` then `0x2C` writes) | code |
+| M9 | internal RAM | `0x20`–`0x24` | the debounced panel bits | code |
+| M10 | internal RAM | `0x63`–`0x64` | the MIDI receiver's running-status pointer | code |
+
+### Interrupts
+
+| ID | Vector | Source | Use | Tag |
+|---|---|---|---|---|
+| N1 | `0x0000` | reset | `LJMP 0x0124` | code |
+| N2 | `0x000B` | Timer 0 | encoder quadrature, MIDI clock timing (the BPM delay's tempo) | code |
+| N3 | `0x0023` | UART | MIDI receive and transmit through the SRAM FIFOs | code |
 
 ## Sources
 
