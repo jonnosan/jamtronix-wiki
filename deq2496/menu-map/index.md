@@ -269,7 +269,7 @@ that menu is open, otherwise they choose the page it will open on [code].
 | H13 | Channel mode over MIDI (module 11, offset 1) | copies one side's settings over the other at once, without ACCEPT | code; not tried |
 | H14 | Phantom power on the third I/O page | puts +15 V on the RTA/MIC input | documented; code |
 | H15 | The module lock | a locked module refuses the panel, page and value messages and preset recall (not its bypass by holding its key, nor a write to the edit buffer), and the password is kept through power-off. Without it, erasing the settings (H1) should clear it | code; inferred (the way out) |
-| H16 | SysEx command 34 | **never send it.** It writes flash, and the running unit accepts it as readily as the boot loader does | code |
+| H16 | SysEx command 34 | **never send it.** It writes flash, and the running unit accepts it as readily as the boot loader does, for the boot loader's own blocks too ([U6](https://wiki.jamtronix.com/deq2496/boot-and-firmware/index.md#U6)) | code |
 | H17 | Holding METER in auto-EQ | leaves auto-EQ **without ending it**: the noise stays on as the input, the old GEQ isn't put back and automatic saving stays off. Go back with a menu key first. From the GEQ page it also keeps an unaccepted bandwidth | code |
 | H18 | Setting the module password with A | with nothing locked, A asks for a new password and then **locks all seven modules** in the same stroke; B or LARGE press locks only the selected one. The password is stored at once | code |
 | H19 | A remote page message while a question is open | see N8: A and B then store or recall | code |

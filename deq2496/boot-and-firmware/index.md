@@ -47,9 +47,11 @@ K4 and K5 drive test signals to every output: not something to run with the unit
 | ID | Item | Value | Tag |
 |---|---|---|---|
 | U1 | Path | send the update file with RECEIVE SYSEX on, from the boot loader (hold UTILITY at power-on) or from the running application, which also accepts `34` | reported; code |
-| U2 | Per 4 KB | the application gathers 16 blocks, erases and writes the 4 KB, shows "UPDATING BLOCK n" and answers `35` with the block number and a status (0 ok, 1 missing block, 2 erase failed, 3 write failed) | code; documented (the status values) |
-| U3 | Recovery | updates never touch the boot loader, so a failed update can be redone from it | reported |
-| U4 | Custom firmware | feasible in principle: the format is fully known for V2, and owners already flash their own boot logos | inferred; reported |
+| U2 | Per 4 KB | the application gathers 16 blocks, erases and writes the 4 KB, shows "UPDATING BLOCK n" and answers `35` with the block number and a status (0 ok, 1 missing block, 2 erase failed, 3 write failed). **Status 0 doesn't prove that the 4 KB was written**: see U5 | code; documented (the status values) |
+| U3 | Recovery | Behringer's V2 update files hold no boot-loader block, so a failed update can be redone from the boot loader | code (what the 2.5 file holds); reported (the recovery) |
+| U4 | Custom firmware | feasible in principle: the format is fully known for V2, and owners already flash their own boot logos. Check every block number first: see U6 | inferred; reported |
+| U5 | A false OK | if a message of a 4 KB block goes missing, the running application (2.5) doesn't write that block and the LCD shows "SYSEX SEQUENCE ERROR", **yet the answer is still `35` with status 0** (`0x2EA4A`–`0x2EA9E`). A sender that goes by the status alone can leave old and new code mixed in flash and report success. Watch the LCD, and send the file again **before switching off** if the error appeared | code |
+| U6 | **The boot loader is not protected** | the running application (2.5) accepts `34` for any 4 KB block of the 512 KB, **`0x00000`–`0x03FFF` included**, and erases and writes it (`0x2E96E`, `0xB574`). A file with a block number of 0 to 3 would destroy the boot loader, and with it the UTILITY recovery; no update file holds a copy. Refuse those numbers in any tool that sends `34` | code |
 
 ## Open questions
 
