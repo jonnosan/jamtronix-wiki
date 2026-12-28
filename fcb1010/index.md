@@ -10,6 +10,11 @@
 | I6 | Study level | documents only |
 | I7 | Released | 2001 (reported: [Thomann](https://www.thomann.co.uk/behringer_fcb_1010.htm)) |
 | I8 | Latest official firmware | not found |
+| I9 | Program storage | A one-time PROM in a socket, outside the 8051 (reported); presets and settings in a 24C16 EEPROM ([boot-and-firmware.md](https://wiki.jamtronix.com/fcb1010/boot-and-firmware/index.md#B1), [hardware.md](https://wiki.jamtronix.com/fcb1010/hardware/index.md#H3)); the PROM's part and size are not known ([Q1](https://wiki.jamtronix.com/fcb1010/boot-and-firmware/index.md#Q1)) |
+| I10 | Update path | A new chip, fitted with the unit open (reported); no update over MIDI; Behringer's own versions are not listed, beyond 1.4 named in its manual ([boot-and-firmware.md](https://wiki.jamtronix.com/fcb1010/boot-and-firmware/index.md#U1)) |
+| I11 | Tools to start with | An 8051 disassembler and SDCC, with the board map of [jspyve/FCB1010-lib](https://github.com/jspyve/FCB1010-lib) (reported); no emulator known; no stock image is public ([B3](https://wiki.jamtronix.com/fcb1010/boot-and-firmware/index.md#B3), inferred) |
+| I12 | Hazards | A factory reset (1+6, 1+7 or 1+8) or a received SysEx dump overwrites every preset (documented); pedal calibration by 1+5 also clears the global settings on Behringer firmware ([boot-and-firmware.md](https://wiki.jamtronix.com/fcb1010/boot-and-firmware/index.md#K4), reported); UnO 1.0.3 and later write a dump to EEPROM with no panel action ([midi-documented.md](https://wiki.jamtronix.com/fcb1010/midi-documented/index.md#where-the-unit-differs-from-the-documents), reported) |
+| I13 | How a custom build gets in | A programmed PROM in the socket, as [UnO](https://www.fcb1010.eu/uno.html) and [EurekaPROM](https://sites.google.com/a/eurekasound.com/www/eurekaprom) ship (reported); undone by refitting the stock chip, and presets survive in the EEPROM ([U3](https://wiki.jamtronix.com/fcb1010/boot-and-firmware/index.md#U3), documented); for development, a flash-based 8051 in place of the MCU, as [jspyve/FCB1010-lib](https://github.com/jspyve/FCB1010-lib) did ([B5](https://wiki.jamtronix.com/fcb1010/boot-and-firmware/index.md#B5), reported) |
 
 ## Status
 

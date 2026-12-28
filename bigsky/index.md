@@ -10,6 +10,11 @@
 | I6 | Study level | tried on a unit |
 | I7 | Released | 2013 (reported) |
 | I8 | Latest official firmware | 1.49 (March 2019) (documented: [strymon.net](https://www.strymon.net/faq/bigsky-firmware-download-revision-release-notes/)) |
+| I9 | Program storage | Flash holding two firmware banks (inferred); the boot loader reports, activates and deactivates each bank (code, [boot-and-firmware.md](https://wiki.jamtronix.com/bigsky/boot-and-firmware/index.md#F2)); no chip identified ([hardware.md](https://wiki.jamtronix.com/bigsky/hardware/index.md#chips)) |
+| I10 | Update path | A SysEx update file sent to MIDI IN (documented); Strymon Update or any SysEx sender ([F1](https://wiki.jamtronix.com/bigsky/boot-and-firmware/index.md#F1)); each file replays the boot-loader protocol: private reset, enable recovery, then firmware packets (code, [W1](https://wiki.jamtronix.com/bigsky/boot-and-firmware/index.md#W1)); all six releases are still downloadable ([sources.md](https://wiki.jamtronix.com/bigsky/sources/index.md)) |
+| I11 | Tools to start with | Strymon's own librarian source, [strymon/spl](https://github.com/strymon/spl), for the SysEx set (code); the [roblg/ghidra-sharc](https://github.com/roblg/ghidra-sharc) Ghidra module covers ADSP-214xx SHARCs, but the part is not known and the image not unpacked ([hardware.md](https://wiki.jamtronix.com/bigsky/hardware/index.md#chips), [Q1](https://wiki.jamtronix.com/bigsky/boot-and-firmware/index.md#Q1)); no emulator known |
+| I12 | Hazards | Boot-loader messages activate firmware banks and write firmware packets (code); private commands restart the pedal, overwrite presets and factory presets, and write the serial number, known by name only and untried ([midi-undocumented.md](https://wiki.jamtronix.com/bigsky/midi-undocumented/index.md#U4)); A + C at power-on replaces all 300 presets ([P2](https://wiki.jamtronix.com/bigsky/boot-and-firmware/index.md#P2), documented) |
+| I13 | How a custom build gets in | Firmware packets through the boot loader, as Strymon's files send them (inferred); the packet format, checksum and any encryption are not known ([Q1](https://wiki.jamtronix.com/bigsky/boot-and-firmware/index.md#Q1)); the two banks and the recovery path suggest a failed load can be sent again (code, [F4](https://wiki.jamtronix.com/bigsky/boot-and-firmware/index.md#F4); inferred) |
 
 ## Status
 

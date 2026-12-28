@@ -10,6 +10,11 @@
 | I6 | Study level | firmware read |
 | I7 | Released | 1984 (reported: [Wikipedia](https://en.wikipedia.org/wiki/Linn_9000)) |
 | I8 | Latest official firmware | 5.17 is the last sent out by Linn (reported: [Wikipedia](https://en.wikipedia.org/wiki/Linn_9000)); 6.62 names Forat as its contact (code) |
+| I9 | Program storage | Five 16 KB EPROMs in six sockets, 80 KB (documented, code); mapped at `0xEC000`–`0xFFFFF` ([memory map](https://wiki.jamtronix.com/linn-9000/hardware/index.md#A1)); the program is said to be mostly Forth (reported: [Wikipedia](https://en.wikipedia.org/wiki/Linn_9000)) |
+| I10 | Update path | New program EPROMs, with no loader (documented, code); Linn's last was 5.17 and Forat issued 6.62 ([firmware images](https://wiki.jamtronix.com/linn-9000/boot-and-firmware/index.md#firmware-images), [U1](https://wiki.jamtronix.com/linn-9000/boot-and-firmware/index.md#U1)); nothing found suggests the OS can load from disk ([firmware update](https://wiki.jamtronix.com/linn-9000/boot-and-firmware/index.md#firmware-update)) |
+| I11 | Tools to start with | Ghidra's x86 setting in 16-bit real mode for the 8088 (inferred from the documented CPU); reset at `0xFFFF0` jumps to `0xF0000` ([A3](https://wiki.jamtronix.com/linn-9000/hardware/index.md#A3), code); [linn9000fs](https://sourceforge.net/projects/linn9000fs/) and [linn9000cass](https://sourceforge.net/projects/linn9000cass/) read disks and cassettes (reported); no emulator known |
+| I12 | Hazards | RECORD + ERASE held at power-on clears all memory (documented); [K1](https://wiki.jamtronix.com/linn-9000/boot-and-firmware/index.md#K1); both programs ignore SysEx, so no MIDI message is known to overwrite anything ([midi-undocumented.md](https://wiki.jamtronix.com/linn-9000/midi-undocumented/index.md#U6), code) |
+| I13 | How a custom build gets in | New EPROMs in the program sockets (inferred); Forat's 6.62 replaced Linn's program this way and asks for Forat's SMPTE card and a memory upgrade ([V2](https://wiki.jamtronix.com/linn-9000/boot-and-firmware/index.md#V2), code); refitting the old EPROMs undoes it (inferred) |
 
 ## Status
 

@@ -8,8 +8,13 @@
 | I4 | Units examined | none |
 | I5 | Findings as of | 28 Dec 2026 |
 | I6 | Study level | documents only |
-| I7 | Released | TR-505 1986 (documented: [TR-505 service notes, June 1986](https://www.polynominal.com/roland-tr505/roland-tr505-service-manual.pdf)); TR-626 1987 (documented: [TR-626 service notes, Sep 1987](https://www.polynominal.com/roland-tr626/roland-tr626-service-manual.pdf); reported late 1987 by [Sound On Sound, Nov 1998](https://www.soundonsound.com/reviews/roland-tr626)) |
+| I7 | Released | TR-626 1987 (documented: [TR-626 service notes, Sep 1987](https://www.polynominal.com/roland-tr626/roland-tr626-service-manual.pdf); reported late 1987 by [Sound On Sound, Nov 1998](https://www.soundonsound.com/reviews/roland-tr626)); TR-505 1986 (documented: [TR-505 service notes, June 1986](https://www.polynominal.com/roland-tr505/roland-tr505-service-manual.pdf)) |
 | I8 | Latest official firmware | TR-505: version 1.1, units from serial 690700 (documented: [TR-505 service notes](https://www.polynominal.com/roland-tr505/roland-tr505-service-manual.pdf)). TR-626: the program of CPU part 15179268, also in mask-ROM part 15179271 (serial 823200 on), which adds SysEx (documented: [TR-626 service notes](https://www.polynominal.com/roland-tr626/roland-tr626-service-manual.pdf)); no version number found |
+| I9 | Program storage | Inside the CPU: a one-time PROM on early units, mask ROM later (documented); HD63701Y0 then HD6301Y0 ([boot-and-firmware.md](https://wiki.jamtronix.com/tr-626/boot-and-firmware/index.md#V3)); TR-505: mask ROM ([V1](https://wiki.jamtronix.com/tr-626/boot-and-firmware/index.md#V1)) (documented) |
+| I10 | Update path | A new CPU; there is no loader, and Roland's service part for every TR-626 is the mask-ROM CPU 15179271 ([boot-and-firmware.md](https://wiki.jamtronix.com/tr-626/boot-and-firmware/index.md#U1)) (documented) |
+| I11 | Tools to start with | not known; no dump of either program is known ([boot-and-firmware.md](https://wiki.jamtronix.com/tr-626/boot-and-firmware/index.md#firmware-images)) (reported); [MAME's TR-505 driver](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr505.cpp) is a skeleton without the program (reported) |
+| I12 | Hazards | MODE + PATTERN GROUP A at power-on erases all memory (documented); patterns, tracks and settings ([boot-and-firmware.md](https://wiki.jamtronix.com/tr-626/boot-and-firmware/index.md#K1)); received data sets replace memory bank 1 ([midi-documented.md](https://wiki.jamtronix.com/tr-626/midi-documented/index.md#R6)) (documented); TR-505 test 3 erases RAM ([T3](https://wiki.jamtronix.com/tr-626/boot-and-firmware/index.md#T3)) (documented) |
+| I13 | How a custom build gets in | A CPU programmed with a build of your own [inferred]; the program changes only with the CPU ([boot-and-firmware.md](https://wiki.jamtronix.com/tr-626/boot-and-firmware/index.md#U1)) (documented); untried |
 
 ## Status
 

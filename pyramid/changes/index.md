@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C10 | 28 Dec 2026 | [README.md](https://wiki.jamtronix.com/pyramid/index.md) | Firmware-starter rows I9 to I13 |
 | C9 | 27 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/pyramid/hardware/index.md#card-faults-in-stock-403) | Stock card faults; THRU in diagram |
 | C8 | 27 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/pyramid/boot-and-firmware/index.md#firmware-update) | Updates erase settings and CV calibration |
 | C7 | 27 Dec 2026 | [file-formats.md](https://wiki.jamtronix.com/pyramid/file-formats/index.md) | Output numbers, assignments, definition files |

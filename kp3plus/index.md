@@ -10,6 +10,11 @@
 | I6 | Study level | tried on a unit |
 | I7 | Released | 2013 (reported: [engadget.com](https://www.engadget.com/2013-03-26-korg-kaoss.html)) |
 | I8 | Latest official firmware | System Updater 1.04 (8 July 2016) (documented: [Korg](https://www.korg.com/us/support/download/product/0/124/)) |
+| I9 | Program storage | On-chip flash of the H8S/2215, 256 KB [code]; the DSP's programs are in it too and are sent to the DSP at boot ([boot-and-firmware.md](https://wiki.jamtronix.com/kp3plus/boot-and-firmware/index.md#boot-sequence)) [code] |
+| I10 | Update path | A `.VSB` file over USB, into a loader opened by buttons held at power-on (documented); Korg's updater sends it; in update mode the unit is a vendor USB device, not MIDI ([boot-and-firmware.md](https://wiki.jamtronix.com/kp3plus/boot-and-firmware/index.md#UP1)) [code; measured 26 Dec 2026] |
+| I11 | Tools to start with | Ghidra with the H8 module of [aleph-void/Ghidra-Rare](https://github.com/aleph-void/Ghidra-Rare) [code]; as in [sources.md](https://wiki.jamtronix.com/kp3plus/sources/index.md); the image is not encrypted or compressed ([boot-and-firmware.md](https://wiki.jamtronix.com/kp3plus/boot-and-firmware/index.md#B3)) [code]; the update protocol is mapped ([UP1](https://wiki.jamtronix.com/kp3plus/boot-and-firmware/index.md#UP1) to UP4) [measured 26 Dec 2026] |
+| I12 | Hazards | Power lost late in an update may leave no update mode [inferred]; that is the last step of an update from another version ([boot-and-firmware.md](https://wiki.jamtronix.com/kp3plus/boot-and-firmware/index.md#UF2)) [code; inferred]; lost mid-update, the unit was recovered by a whole update ([UF8](https://wiki.jamtronix.com/kp3plus/boot-and-firmware/index.md#UF8)) [measured 27 Dec 2026]; service SysEx `59`, `70`, `71` and `73` write memory or restart the DSP ([midi-undocumented.md](https://wiki.jamtronix.com/kp3plus/midi-undocumented/index.md#U3)) [code] |
+| I13 | How a custom build gets in | A patched 1.04 image sent with the stock update protocol [measured 27 Dec 2026]; as [kpand0ra](https://wiki.jamtronix.com/kp3plus/boot-and-firmware/index.md#AF1) does; the first 8 KB, with the update mode, stay Korg's, and Korg's 1.04 goes back the same way ([AF6](https://wiki.jamtronix.com/kp3plus/boot-and-firmware/index.md#AF6)) [measured 26 Dec 2026] |
 
 ## Status
 

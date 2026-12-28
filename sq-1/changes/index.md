@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C6 | 28 Dec 2026 | [README.md](https://wiki.jamtronix.com/sq-1/index.md) | Firmware-starter rows I9 to I13 |
 | C5 | 27 Dec 2026 | [midi-documented.md](https://wiki.jamtronix.com/sq-1/midi-documented/index.md#where-the-unit-differs-from-the-documents) | Version 1.03 read from a unit; case opening |
 | C4 | 26 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/sq-1/hardware/index.md#block-diagrams) | Added block diagrams |
 | C3 | 26 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/sq-1/hardware/index.md#io) | Whether USB can power the unit |

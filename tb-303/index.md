@@ -22,6 +22,11 @@ Notes. **No unit is owned and nothing was sent to any device.**
 | I6 | Study level | firmware read |
 | I7 | Released | 1981 (documented: [Roland](https://www.roland.com/global/promos/303day/)) |
 | I8 | Latest official firmware | not found |
+| I9 | Program storage | 2 KB mask ROM inside the µPD650C-133 CPU (reported, code: [H2](https://wiki.jamtronix.com/tb-303/hardware/index.md#H2)); there is no external program memory; patterns sit in battery-backed SRAM (code, inferred: [R5](https://wiki.jamtronix.com/tb-303/boot-and-firmware/index.md#R5)) |
+| I10 | Update path | none: a mask ROM, with no loader for code and no recovery mode (code: [Firmware update](https://wiki.jamtronix.com/tb-303/boot-and-firmware/index.md#firmware-update)); changing the program means replacing the CPU |
+| I11 | Tools to start with | a µCOM-43 disassembler such as [lmiori92/ucom43-tools](https://github.com/lmiori92/ucom43-tools) (reported: [R6](https://wiki.jamtronix.com/tb-303/sources/index.md#R6)); [MAME's TB-303 driver](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tb303.cpp) runs the program, without tempo clock, gate or pattern read-back (reported: [R1](https://wiki.jamtronix.com/tb-303/sources/index.md#R1)); this read ran it in MAME 0.289 ([I4](#I4)) |
+| I12 | Hazards | the service loader at reset overwrites every stored pattern (code: [R4](https://wiki.jamtronix.com/tb-303/boot-and-firmware/index.md#R4)); it needs SYNC pin 2 held high at power-on, which no panel key can do (code, documented: [Power-on keys and hidden modes](https://wiki.jamtronix.com/tb-303/boot-and-firmware/index.md#power-on-keys-and-hidden-modes)) |
+| I13 | How a custom build gets in | a replacement board in the µPD650C socket, as [djphazer/OS-303](https://github.com/djphazer/OS-303) and [RE-CPU](https://github.com/sunflowr/recpu) are (reported: [U1](https://wiki.jamtronix.com/tb-303/boot-and-firmware/index.md#U1), [U2](https://wiki.jamtronix.com/tb-303/boot-and-firmware/index.md#U2)); undone by refitting the original CPU (inferred); the stock mask ROM can't be changed (code) |
 
 Provenance tags are the repo's usual ones ([documented / code / inferred / reported](https://wiki.jamtronix.com/about/index.md#provenance)),
 plus one form used throughout this folder: **emulated (MAME 0.289)** means the stock program was seen running in

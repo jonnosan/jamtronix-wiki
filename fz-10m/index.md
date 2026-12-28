@@ -10,6 +10,11 @@
 | I6 | Study level | documents only |
 | I7 | Released | 1987 (reported: [MAME fz1.cpp](https://github.com/mamedev/mame/blob/master/src/mame/casio/fz1.cpp), [Vintage Synth Explorer](https://www.vintagesynth.com/casio/fz-1)) |
 | I8 | Latest official firmware | ROM version B for the FZ-1 and FZ-10M, C ("hdd") for the FZ-20M, by MAME's dumps (reported: [MAME fz1.cpp](https://github.com/mamedev/mame/blob/master/src/mame/casio/fz1.cpp)); no update list found |
+| I9 | Program storage | Two 32 KB EPROMs, low and high byte, 64 KB (reported); whether they are socketed is not known ([boot-and-firmware.md](https://wiki.jamtronix.com/fz-10m/boot-and-firmware/index.md#V1)) |
+| I10 | Update path | None found: no ROM loader, so new EPROMs [inferred]; Casio's extra software came as program files on floppy ([boot-and-firmware.md](https://wiki.jamtronix.com/fz-10m/boot-and-firmware/index.md#V4)) (documented) |
+| I11 | Tools to start with | A disassembler for the NEC V50, 16-bit x86 (documented); the CPU ([hardware.md](https://wiki.jamtronix.com/fz-10m/hardware/index.md#P1)); [MAME's fz1](https://github.com/mamedev/mame/blob/master/src/mame/casio/fz1.cpp) driver, not yet working (reported); disk tools such as [jacobvosmaer/fz1](https://github.com/jacobvosmaer/fz1) (reported) |
+| I12 | Hazards | A remote-load SysEx replaces memory with what follows (documented); [midi-documented.md](https://wiki.jamtronix.com/fz-10m/midi-documented/index.md#X1); the service manual's floppy check destroys the disk's contents ([boot-and-firmware.md](https://wiki.jamtronix.com/fz-10m/boot-and-firmware/index.md#Q3)) (documented) |
+| I13 | How a custom build gets in | A program file on floppy, loaded at `6000h` and run beside the ROM (documented); nothing is written, so a power cycle without the disk undoes it ([boot-and-firmware.md](https://wiki.jamtronix.com/fz-10m/boot-and-firmware/index.md#V4)) [inferred]; new EPROMs for the ROM program [inferred] |
 
 ## Status
 

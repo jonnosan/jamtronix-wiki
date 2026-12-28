@@ -10,6 +10,11 @@
 | I6 | Study level | documents only |
 | I7 | Released | 1988 (reported: [Wikipedia](https://en.wikipedia.org/wiki/Yamaha_TX16W), [Sound On Sound](https://www.soundonsound.com/reviews/typhoon-os-yamaha-tx16w)); its MIDI chart is dated 24 Oct 1987 (documented) |
 | I8 | Latest official firmware | Yamaha OS 2.06, offered by Yamaha with 1.1 and 2.04 (documented: [Yamaha's TX16W page, archived](https://web.archive.org/web/20070630034936/http://www.yamahasynth.com/products/tx16w/)); third-party: Typhoon 2000, the last Typhoon, free since 1 Jan 2000 (reported: [NuEdge](http://www.nuedge.net/typhoon2000/WhatIsTyphoon.htm)) |
+| I9 | Program storage | OS loaded from floppy at every power-on; only a boot loader is in ROM, a socketed 16 KB 27128 EPROM ([boot-and-firmware.md](https://wiki.jamtronix.com/tx16w/boot-and-firmware/index.md#V1)) (reported) |
+| I10 | Update path | Another system floppy at power-on; nothing inside the unit is written ([boot-and-firmware.md](https://wiki.jamtronix.com/tx16w/boot-and-firmware/index.md#U1)) (documented; inferred); Yamaha offered OS 1.1, 2.04 and 2.06 as disks ([V2](https://wiki.jamtronix.com/tx16w/boot-and-firmware/index.md#V2)) (documented) |
+| I11 | Tools to start with | A 68000 disassembler; the boot file's header and load address are known ([boot-and-firmware.md](https://wiki.jamtronix.com/tx16w/boot-and-firmware/index.md#B3)) (reported); [Cyclone](https://soniccharge.com/download) emulates the whole unit running Typhoon 2000 (reported) |
+| I12 | Hazards | Bulk data with memory protect off replaces voices and other memories (documented); [midi-documented.md](https://wiki.jamtronix.com/tx16w/midi-documented/index.md#E3); extra RAM boards are the usual cause of crashes blamed on a Typhoon disk ([boot-and-firmware.md](https://wiki.jamtronix.com/tx16w/boot-and-firmware/index.md#U5)) (reported) |
+| I13 | How a custom build gets in | A `T8WSYS.SYS` file on a boot floppy; a 92-byte test built this way boots ([boot-and-firmware.md](https://wiki.jamtronix.com/tx16w/boot-and-firmware/index.md#B3)) (reported); another system disk undoes it, as for [Typhoon 2000](http://www.nuedge.net/typhoon2000/DownloadTyphoon2000.htm) ([U1](https://wiki.jamtronix.com/tx16w/boot-and-firmware/index.md#U1)) (documented; inferred) |
 
 ## Status
 

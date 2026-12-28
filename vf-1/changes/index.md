@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C12 | 28 Dec 2026 | [README.md](https://wiki.jamtronix.com/vf-1/index.md) | Firmware-starter rows I9 to I13 |
 | C11 | 27 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/vf-1/hardware/index.md#block-diagrams) | Diagrams redrawn from the program code |
 | C10 | 27 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/vf-1/hardware/index.md#chips) | Chips, flash size and CPU memory map added |
 | C9 | 27 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/vf-1/boot-and-firmware/index.md) | Each update file placed in flash |

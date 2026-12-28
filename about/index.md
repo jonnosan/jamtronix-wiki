@@ -1,9 +1,12 @@
 # About the jamtronix wiki
 
-This site records what music hardware does over MIDI beyond what its makers documented, and how the hardware is put
-together: remote front panels, disk and memory commands, diagnostics, test modes, boot loaders and update paths,
-found by reading a device's firmware and trying the results on a real unit. It is here so that other owners and tool
-writers don't have to repeat the work.
+Starting points for custom firmware on vintage synths, drum machines, samplers and effects. For each device the site
+records its CPU and the tools that read and build code for it, where its program lives, how an update gets in, which
+emulators run it, what can harm it or its data while you work, and what it does over MIDI beyond what its maker
+documented: remote front panels, disk and memory commands, diagnostics, test modes and boot loaders. Most of it was
+found by reading a device's firmware and trying the results on a real unit. It is here so that other owners, tool
+writers and firmware authors don't have to repeat the work; [Starting a firmware project](https://wiki.jamtronix.com/topics/starting-a-firmware-project/)
+is the way in.
 
 ## Where it comes from
 

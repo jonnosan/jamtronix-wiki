@@ -10,6 +10,11 @@
 | I6 | Study level | documents only |
 | I7 | Released | announced October 2001 (reported: [Sonicstate](https://www.sonicstate.com/news/2001/10/04/z-follows-s-for-akais-new-samplers/)); reviewed in July 2002 with OS 1.10 (reported: [Sound On Sound](https://www.soundonsound.com/reviews/akai-z8)) |
 | I8 | Latest official firmware | OS 1.45, which added Roland and E-mu EIV CD-ROM reading; the newest found (documented: Akai's V1.45 update notes, copy at [manualmachine.com](https://manualmachine.com/akaï/z48/14938686-information-manual), seen in an excerpt) |
+| I9 | Program storage | Flash ROM holding the OS (documented); the chip is not identified ([U1](https://wiki.jamtronix.com/z4/boot-and-firmware/index.md#U1), [P2](https://wiki.jamtronix.com/z4/hardware/index.md#P2)) |
+| I10 | Update path | Akai's ak.Sys over the rear USB port works as an OS updater (reported: [Sound On Sound](https://www.soundonsound.com/reviews/akai-z8)); the update file's format is not known ([U2](https://wiki.jamtronix.com/z4/boot-and-firmware/index.md#U2)) |
+| I11 | Tools to start with | Not known: no OS image has been read; [watzo/aksy](https://github.com/watzo/aksy) drives about 500 SysEx functions over USB, screen read included, and [pishsmiley/Z4xfer](https://github.com/pishsmiley/Z4xfer) moves files (reported, [A1, A2](https://wiki.jamtronix.com/z4/sources/index.md#A1)) |
+| I12 | Hazards | SysEx clears memory and deletes samples or files on disk, without asking (reported: [watzo/aksy](https://github.com/watzo/aksy), [D1 to D3](https://wiki.jamtronix.com/z4/midi-documented/index.md#D1)); `06 10 01` locks the panel until unlocked by SysEx ([R1](https://wiki.jamtronix.com/z4/menu-map/index.md#R1)); `20 01` restarts an S5000, untried here ([U4](https://wiki.jamtronix.com/z4/midi-undocumented/index.md#U4)); whether a boot loader survives a failed update is not known |
+| I13 | How a custom build gets in | Not known: the update file's format is open; so is whether a boot loader survives a failed update ([Q1, Q2](https://wiki.jamtronix.com/z4/boot-and-firmware/index.md#open-questions)) |
 
 ## Status
 

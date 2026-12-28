@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C19 | 28 Dec 2026 | [README.md](https://wiki.jamtronix.com/kordbot/index.md) | Firmware-starter rows I9 to I13 |
 | C18 | 27 Dec 2026 | [menu-map.md](https://wiki.jamtronix.com/kordbot/menu-map/index.md#remote-navigation) | Update-mode move; no longer says firmware unread |
 | C17 | 27 Dec 2026 | [midi-documented.md](https://wiki.jamtronix.com/kordbot/midi-documented/index.md) | What has been checked on a unit |
 | C16 | 27 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/kordbot/boot-and-firmware/index.md) | disk0rd and card start-up; the dropped Styles mode |

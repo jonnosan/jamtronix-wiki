@@ -10,6 +10,11 @@
 | I6 | Study level | documents only |
 | I7 | Released | August 1987; reissued by E-mu in 1993 and made until 1998; Rossum's reissue announced in November 2021 (reported: [Wikipedia](https://en.wikipedia.org/wiki/E-mu_SP-1200); [Gearnews, 4 Nov 2021](https://www.gearnews.com/rossum-sp-1200-authentic-reissue-of-the-iconic-sp-1200-sampling-drum-machine)) |
 | I8 | Latest official firmware | E-mu units: not found (the OS is on the floppy). Rossum reissue: main firmware 1.04, files dated 7 May 2024 (documented: [Rossum, SP-1200 documentation](https://www.rossum-electro.com/pages/documentation); the date inferred from the file names) |
+| I9 | Program storage | E-mu units: an 8 KB boot EPROM, the OS loaded from disk into RAM at power-on (documented: [P2](https://wiki.jamtronix.com/sp-1200/hardware/index.md#P2), [V2](https://wiki.jamtronix.com/sp-1200/boot-and-firmware/index.md#V2)); Rossum reissue: firmware on the unit, updated from the memory card ([R1](https://wiki.jamtronix.com/sp-1200/boot-and-firmware/index.md#R1)) |
+| I10 | Update path | E-mu: boot a new software disk, then DISK 9 and Copy Software onto each disk (documented: [U1](https://wiki.jamtronix.com/sp-1200/boot-and-firmware/index.md#U1)); reissue: a firmware file on the memory card, then SETUP, 23, 28 ([U4](https://wiki.jamtronix.com/sp-1200/boot-and-firmware/index.md#U4)) |
+| I11 | Tools to start with | Ghidra Z80 for the Z80A (documented: service manual); no emulator is known; [HxC](https://hxc2001.com/floppy/forum/viewtopic.php?f=14&t=714) floppy emulation for disks (reported) |
+| I12 | Hazards | The boot EPROM's test 12 write/verify erases the floppy in the drive (documented: [K1](https://wiki.jamtronix.com/sp-1200/boot-and-firmware/index.md#K1)); the DISK importer overwrites the target disk's sequences and sounds ([K2](https://wiki.jamtronix.com/sp-1200/boot-and-firmware/index.md#K2)); a Sample Dump replaces a sound ([S2](https://wiki.jamtronix.com/sp-1200/midi-documented/index.md#S2)) |
+| I13 | How a custom build gets in | a modified OS disk on E-mu units, since the OS loads from disk at each start (inferred); nothing is written to a chip, so any good boot disk undoes it ([U3](https://wiki.jamtronix.com/sp-1200/boot-and-firmware/index.md#U3), inferred); for the reissue not known |
 
 ## Status
 

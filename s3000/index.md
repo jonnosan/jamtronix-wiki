@@ -10,6 +10,11 @@
 | I6 | Study level | documents only |
 | I7 | Released | 1993: S2800 and S3000 on sale by February, S3200 and CD3000 due in May and June (reported: [Music Technology, Feb 1993](https://www.muzines.co.uk/articles/akai-3000-series-samplers/2420)) |
 | I8 | Latest official firmware | 2.0 for the S3000 and the CD3000i, the newest in [MAME's s3000 driver](https://github.com/mamedev/mame/blob/master/src/mame/akai/s3000.cpp) (reported); Akai issued a version 2.0 manual update for the S3000 and CD3000 (documented) |
+| I9 | Program storage | Two 128 KB EPROMs, even and odd bytes, 256 KB in all (reported: [MAME's s3000 driver](https://github.com/mamedev/mame/blob/master/src/mame/akai/s3000.cpp)); the ROM sits at `0x0C0000`–`0x0FFFFF` at reset, and RAM can be switched in its place ([A2](https://wiki.jamtronix.com/s3000/hardware/index.md#A2)) |
+| I10 | Update path | Replacing the two OS EPROMs (inferred); nothing else is known to write the OS ([U1](https://wiki.jamtronix.com/s3000/boot-and-firmware/index.md#U1)); whether an OS can load from disk, as on the S1000, is open ([B3](https://wiki.jamtronix.com/s3000/boot-and-firmware/index.md#B3)) |
+| I11 | Tools to start with | [MAME's s3000 driver](https://github.com/mamedev/mame/blob/master/src/mame/akai/s3000.cpp), not yet working (reported); Ghidra's x86 setting for the V53 (inferred from the reported CPU, [P1](https://wiki.jamtronix.com/s3000/hardware/index.md#P1)); [akaiutil](https://sourceforge.net/projects/akaiutil/) for disks and [lentferj/s3ked](https://github.com/lentferj/s3ked) over SysEx (reported) |
+| I12 | Hazards | SysEx deletes programs, keygroups and samples (documented); the S1000 set, `F0 47 cc 12 48 …` ([midi-documented.md](https://wiki.jamtronix.com/s3000/midi-documented/index.md#inherited-from-the-s1000)); byte-offset writes with the recalculation held back can leave the unit undefined until resent ([V3](https://wiki.jamtronix.com/s3000/midi-documented/index.md#V3)) |
+| I13 | How a custom build gets in | New OS EPROMs (inferred); no third-party OS is known ([U3](https://wiki.jamtronix.com/s3000/boot-and-firmware/index.md#U3)); an OS loaded into the RAM that can replace the ROM window is possible but not shown ([B3](https://wiki.jamtronix.com/s3000/boot-and-firmware/index.md#B3), inferred) |
 
 ## Status
 

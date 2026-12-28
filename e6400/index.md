@@ -10,6 +10,11 @@
 | I6 | Study level | tried on a unit |
 | I7 | Released | 1997 (reported: [Sound On Sound](https://www.soundonsound.com/reviews/emu-e4x)) |
 | I8 | Latest official firmware | EOS 4.62 (Classic models) (reported) |
+| I9 | Program storage | A 2 MB flash SIMM at address 0, code run in place [code]; a boot block that no OS update writes, the OS from `0x10000`, user presets and sequences from `0x140000` ([boot-and-firmware.md](https://wiki.jamtronix.com/e6400/boot-and-firmware/index.md#F1)) [code] |
+| I10 | Update path | An OS floppy, read by the boot block at power-on (documented); the boot block's own update ([boot-and-firmware.md](https://wiki.jamtronix.com/e6400/boot-and-firmware/index.md#U1)) [code]; no OS over MIDI on the Classic ([U9](https://wiki.jamtronix.com/e6400/boot-and-firmware/index.md#U9)) [code]; the stock CpySys key writes the installed OS to a floppy ([U8](https://wiki.jamtronix.com/e6400/boot-and-firmware/index.md#U8)) [code; measured 17 Dec 2026] |
+| I11 | Tools to start with | Ghidra for the 68020, and GCC for m68k [inferred]; EOS uses GCC's calling convention ([boot-and-firmware.md](https://wiki.jamtronix.com/e6400/boot-and-firmware/index.md#firmware-images)) [code; inferred]; the image format is uncompressed with a 32-bit sum ([M1](https://wiki.jamtronix.com/e6400/boot-and-firmware/index.md#M1) to M5) [code]; [nkrypth/eosflash](https://github.com/nkrypth/eosflash) unpacks images (reported) |
+| I12 | Hazards | A floppy with bad sectors stopped an update half-way and left no OS [measured 17 Dec 2026]; the update checks no checksum before erasing ([boot-and-firmware.md](https://wiki.jamtronix.com/e6400/boot-and-firmware/index.md#U3)) [code]; any good OS floppy recovers the unit ([U4](https://wiki.jamtronix.com/e6400/boot-and-firmware/index.md#U4)) [code; measured 17 Dec 2026]; remote keys can start diagnostics that destroy hard-disk data ([menu-map.md](https://wiki.jamtronix.com/e6400/menu-map/index.md#H18)) (documented) |
+| I13 | How a custom build gets in | A patched OS floppy through the stock update [measured 17 Dec 2026]; as [EOS 4.63](https://wiki.jamtronix.com/e6400/eos-4.63/index.md#installing) is; the stock 4.62 floppy puts the original back ([eos-4.63.md](https://wiki.jamtronix.com/e6400/eos-4.63/index.md#T8)) [measured 17 Dec 2026] |
 
 ## Status
 

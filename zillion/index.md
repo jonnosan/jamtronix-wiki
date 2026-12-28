@@ -10,6 +10,11 @@
 | I6 | Study level | documents only |
 | I7 | Released | 2014 (documented: [future-retro.com](https://www.future-retro.com/)) |
 | I8 | Latest official firmware | V1.02 (documented) |
+| I9 | Program storage | A socketed, pre-programmed 28-pin ATmega at U2, labelled OS 1.02 (documented, measured 24 Dec 2026); the exact part is not read ([hardware.md](https://wiki.jamtronix.com/zillion/hardware/index.md#H4)); no file is published, so the chip holds the only copy ([B3](https://wiki.jamtronix.com/zillion/boot-and-firmware/index.md#B3), inferred) |
+| I10 | Update path | A new processor at U2, fitted with the unit open (documented); no update over MIDI ([U1](https://wiki.jamtronix.com/zillion/boot-and-firmware/index.md#U1)) |
+| I11 | Tools to start with | AVR tools, as the chip is an ATmega (measured 24 Dec 2026); the exact part, and whether its memory can be read out, are not known ([Q1](https://wiki.jamtronix.com/zillion/boot-and-firmware/index.md#Q1)); no emulator known |
+| I12 | Hazards | Reading or reprogramming U2 risks the only copy of the firmware (inferred); holding − at power-on resets the settings and user scales, kept only by a save ([K2](https://wiki.jamtronix.com/zillion/boot-and-firmware/index.md#K2), documented) |
+| I13 | How a custom build gets in | A new chip at U2, with firmware written from scratch or read out and changed (inferred); undone by refitting the old chip ([U2](https://wiki.jamtronix.com/zillion/boot-and-firmware/index.md#U2), [U3](https://wiki.jamtronix.com/zillion/boot-and-firmware/index.md#U3)) |
 
 ## Status
 

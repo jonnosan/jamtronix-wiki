@@ -10,6 +10,11 @@
 | I6 | Study level | firmware read |
 | I7 | Released | 2018 (reported: [recordingmag.com](https://www.recordingmag.com/arturia-minibrute-2-ecosystem-now-available/)) |
 | I8 | Latest official firmware | 1.0.18.73 (21 Feb 2018) (documented: [arturia.com](https://www.arturia.com/products/hardware-synths/minibrute-2s/resources)) |
+| I9 | Program storage | Internal flash of the STM32F1-class MCU, the application from `0x08004000` (code, inferred: the MCU family); the 16 KB below it, likely a resident bootloader, are not in the update file ([hardware.md](https://wiki.jamtronix.com/minibrute-2s/hardware/index.md#memory-map), inferred); patterns in a serial flash on SPI2 ([C9](https://wiki.jamtronix.com/minibrute-2s/hardware/index.md#C9)) |
+| I10 | Update path | A `.led` file sent over USB by Arturia's MIDI Control Center (documented); 80 checked records and an image checksum ([boot-and-firmware.md](https://wiki.jamtronix.com/minibrute-2s/boot-and-firmware/index.md#firmware-images), code); a SysEx marks the unit for an update, likely for the bootloader (inferred) |
+| I11 | Tools to start with | ARM Cortex-M3 (Thumb) code at `0x08004000`, once the `.led` records are decoded (code); no emulator known; the control ids of [soyersoyer/sysex-controls](https://github.com/soyersoyer/sysex-controls) (reported) |
+| I12 | Hazards | SysEx command `26` erases a program flash page (code); others erase pattern D-01 or a calibration (code); never sweep it with unknown commands ([midi-undocumented.md](https://wiki.jamtronix.com/minibrute-2s/midi-undocumented/index.md#U11)); two power-on key combinations erase without asking ([P1](https://wiki.jamtronix.com/minibrute-2s/boot-and-firmware/index.md#P1), code, untried) |
+| I13 | How a custom build gets in | not known: the bootloader that takes a `.led` file was not read (code); a modified file would need its record and image checksums redone, which is known ([boot-and-firmware.md](https://wiki.jamtronix.com/minibrute-2s/boot-and-firmware/index.md#firmware-images)); no signature check was found in the application |
 
 ## Status
 

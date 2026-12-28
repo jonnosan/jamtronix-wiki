@@ -10,6 +10,11 @@
 | I6 | Study level | tried on a unit |
 | I7 | Released | 2015 (documented: [Korg](https://www.korg.com/jp/news/2015/0122/)) |
 | I8 | Latest official firmware | none issued (documented: [Korg](https://www.korg.com/us/support/download/product/0/436/)) |
+| I9 | Program storage | The FM3 microcontroller's own flash (reported: [Auxren](https://www.auxren.com/2015/08/inside-korg-sq1.html)); the part number, and so the flash size, is not published ([C1](https://wiki.jamtronix.com/sq-1/hardware/index.md#C1), [U3](https://wiki.jamtronix.com/sq-1/boot-and-firmware/index.md#U3)) |
+| I10 | Update path | None issued: the manual names USB, but no update was ever released (documented); how an update would start is not documented ([U1, U2](https://wiki.jamtronix.com/sq-1/boot-and-firmware/index.md#U1)) |
+| I11 | Tools to start with | Not known: no image has been read; getting one needs the case open, over SWD or the FM3's serial boot ROM (inferred, [F7](#F7), [U3](https://wiki.jamtronix.com/sq-1/boot-and-firmware/index.md#U3)) |
+| I12 | Hazards | Flash security, if set, yields only to a chip erase that destroys the firmware (reported: [Infineon developer forum](https://community.infineon.com/t5/Legacy-microcontrollers/Unlocking-flash-after-security-is-enabled/td-p/239518)); no published image exists to restore from (inferred, [U4](https://wiki.jamtronix.com/sq-1/boot-and-firmware/index.md#U4), [U6](https://wiki.jamtronix.com/sq-1/boot-and-firmware/index.md#U6)) |
+| I13 | How a custom build gets in | Over SWD or the FM3's serial boot ROM, case open (inferred); untried; with no published image there is no official way back to stock ([U3](https://wiki.jamtronix.com/sq-1/boot-and-firmware/index.md#U3), [U6](https://wiki.jamtronix.com/sq-1/boot-and-firmware/index.md#U6)) |
 
 ## Status
 

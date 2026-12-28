@@ -10,6 +10,11 @@
 | I6 | Study level | tried on a unit |
 | I7 | Released | 2008 (reported: [Thomann](https://www.thomann.co.uk/alesis_sr18.htm)) |
 | I8 | Latest official firmware | V1.02 (1 Oct 2008) (reported) |
+| I9 | Program storage | A 32 MB banked NOR flash, with the factory samples [code]; boot loader and app in bank 0, samples in the others; user memory is on a separate SPI flash ([boot-and-firmware.md](https://wiki.jamtronix.com/sr18/boot-and-firmware/index.md#D1)) [code; measured 18 Dec 2026] |
+| I10 | Update path | A SysEx update file over MIDI, into the boot loader with REC held (reported); sent that way on a unit [measured 25 Dec 2026]; the loader has no version gate ([boot-and-firmware.md](https://wiki.jamtronix.com/sr18/boot-and-firmware/index.md#D4)) [code]; Alesis issued one update, V1.02, behind a form ([F2](https://wiki.jamtronix.com/sr18/boot-and-firmware/index.md#F2)) (reported) |
+| I11 | Tools to start with | Ghidra with the Blackfin module of [aleph-void/Ghidra-Rare](https://github.com/aleph-void/Ghidra-Rare) [code]; as in [sources.md](https://wiki.jamtronix.com/sr18/sources/index.md#T3); the update file's packing and the BF53x boot stream are decoded ([boot-and-firmware.md](https://wiki.jamtronix.com/sr18/boot-and-firmware/index.md#F4) to F7) [code]; [jonnosan/jtx-remote](https://github.com/jonnosan/jtx-remote) sends and verifies firmware [measured 25 Dec 2026] |
+| I12 | Hazards | Owners report units stuck or dead after the official update (reported); [boot-and-firmware.md](https://wiki.jamtronix.com/sr18/boot-and-firmware/index.md#U4); the loader can skip part of a block and still finish ([U7](https://wiki.jamtronix.com/sr18/boot-and-firmware/index.md#U7)) [code; measured 25 Dec 2026], and drops bytes if not paced ([U8](https://wiki.jamtronix.com/sr18/boot-and-firmware/index.md#U8)) [code]; SAVE/COPY + ERASE at power-on wipes user memory ([B2](https://wiki.jamtronix.com/sr18/boot-and-firmware/index.md#B2)) [code; documented] |
+| I13 | How a custom build gets in | A patched update file through the boot loader [measured 18 Dec 2026]; as [V2.07](https://wiki.jamtronix.com/sr18/firmware-v2.07/index.md#installing) is; the boot loader is never written, so stock V1.02 sent the same way puts it back ([firmware-v2.07.md](https://wiki.jamtronix.com/sr18/firmware-v2.07/index.md#installing)) [measured 25 Dec 2026] |
 
 ## Status
 

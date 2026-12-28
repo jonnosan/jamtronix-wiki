@@ -10,6 +10,11 @@
 | I6 | Study level | tried on a unit |
 | I7 | Released | 2017 (reported) |
 | I8 | Latest official firmware | KordBot+ build of 5 Oct 2026 (documented: [islaelectronics.com](https://islaelectronics.com/support/kordbot-firmware-updater)) |
+| I9 | Program storage | Internal flash of the STM32F405, a 32 KB loader then the application at `0x08008000` (code, measured 25 Dec 2026); not read protected ([B6](https://wiki.jamtronix.com/kordbot/boot-and-firmware/index.md#B6)); ST's DFU loader is in the chip's ROM ([K2](https://wiki.jamtronix.com/kordbot/boot-and-firmware/index.md#K2)) |
+| I10 | Update path | USB DFU from the maker's web updater, or a `.upf` file from the SD card (documented); the pinhole button at plug-in, or the SysEx `F0 7D 42 4F F7`, enters the ROM loader ([K2](https://wiki.jamtronix.com/kordbot/boot-and-firmware/index.md#K2), [K7](https://wiki.jamtronix.com/kordbot/boot-and-firmware/index.md#K7)); the `.upf` scrambling is not identified ([B4](https://wiki.jamtronix.com/kordbot/boot-and-firmware/index.md#B4)) |
+| I11 | Tools to start with | ARM Cortex-M (Thumb) code from `0x08000000` in the raw image (code); [dfu-util](https://dfu-util.sourceforge.net/) or [devanlai/webdfu](https://github.com/devanlai/webdfu) to read and write the flash ([U3](https://wiki.jamtronix.com/kordbot/boot-and-firmware/index.md#U3), measured 25 Dec 2026); no emulator known |
+| I12 | Hazards | Some SD cards hang the boot loader at a black screen (measured 25 Dec 2026); start without the card ([S5](https://wiki.jamtronix.com/kordbot/boot-and-firmware/index.md#S5)); `F0 7D 42 4F F7` on USB drops it into update mode until the power is cycled ([M1](https://wiki.jamtronix.com/kordbot/midi-undocumented/index.md#M1), measured 25 Dec 2026); a bad write is recoverable, as the loader is in ROM ([U3](https://wiki.jamtronix.com/kordbot/boot-and-firmware/index.md#U3)) |
+| I13 | How a custom build gets in | A patched image written over DFU, with no signature or checksum to satisfy (measured 25 Dec 2026); [disk0rd](https://jtx-disk0rd.jamtronix.com) does this in the browser ([U5](https://wiki.jamtronix.com/kordbot/boot-and-firmware/index.md#U5), [U6](https://wiki.jamtronix.com/kordbot/boot-and-firmware/index.md#U6)); writing the maker's file again undoes it (inferred) |
 
 ## Status
 

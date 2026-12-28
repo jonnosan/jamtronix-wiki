@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C5 | 28 Dec 2026 | [README.md](https://wiki.jamtronix.com/emulator-ii/index.md) | Firmware-starter rows I9 to I13 |
 | C4 | 28 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/emulator-ii/boot-and-firmware/index.md#e-mus-debug-rom), [midi-undocumented.md](https://wiki.jamtronix.com/emulator-ii/midi-undocumented/index.md), [README.md](https://wiki.jamtronix.com/emulator-ii/index.md), [sources.md](https://wiki.jamtronix.com/emulator-ii/sources/index.md) | IP341 dispatch and dormant scanner monitor read from image |
 | C3 | 28 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/emulator-ii/hardware/index.md), [boot-and-firmware.md](https://wiki.jamtronix.com/emulator-ii/boot-and-firmware/index.md), [midi-documented.md](https://wiki.jamtronix.com/emulator-ii/midi-documented/index.md), [midi-undocumented.md](https://wiki.jamtronix.com/emulator-ii/midi-undocumented/index.md), [file-formats.md](https://wiki.jamtronix.com/emulator-ii/file-formats/index.md), [menu-map.md](https://wiki.jamtronix.com/emulator-ii/menu-map/index.md), [README.md](https://wiki.jamtronix.com/emulator-ii/index.md), [sources.md](https://wiki.jamtronix.com/emulator-ii/sources/index.md) | Service manual read: chips, debug ROM, test disks, filter pages |
 | C1 | 28 Dec 2026 | All files | First published |

@@ -13,6 +13,11 @@ free service manual, schematic or chip list for it, so this folder records what 
 | I6 | Study level | documents only |
 | I7 | Released | 1983 (documented: the date of the owner's manual) |
 | I8 | Latest official firmware | not found; the program can't be updated |
+| I9 | Program storage | Mask ROM inside the CPU, a NEC µPD7502, 2 KB [measured 24 Dec 2026 for the chip, inferred for where the program is]; every chip is soldered and no separate ROM or EPROM was seen ([F1](https://wiki.jamtronix.com/hd1000/boot-and-firmware/index.md#F1)) |
+| I10 | Update path | None: mask ROM in a soldered chip, and no data connection of any kind [inferred]; see [firmware update](https://wiki.jamtronix.com/hd1000/boot-and-firmware/index.md#firmware-update) |
+| I11 | Tools to start with | not known: no reader for the µPD7500 family and no published dump were found; no read-out mode either (reported: [NEC 1987 data book](https://ftp.mirrorservice.org/sites/www.bitsavers.org/components/nec/_dataBooks/1987_Microcomputer_Products_Vol_1.pdf), [F3](https://wiki.jamtronix.com/hd1000/boot-and-firmware/index.md#F3)) |
+| I12 | Hazards | Reading the program out would destroy the CPU: no read-out mode is known (reported: [NEC 1987 data book](https://ftp.mirrorservice.org/sites/www.bitsavers.org/components/nec/_dataBooks/1987_Microcomputer_Products_Vol_1.pdf), inferred); NEC shows no ROM read-out mode, test pin or external program bus for the part ([F3](https://wiki.jamtronix.com/hd1000/boot-and-firmware/index.md#F3)); there is no MIDI or data port to send anything to [documented] |
+| I13 | How a custom build gets in | None: the program is mask ROM, and NEC lists no EPROM version of the part (reported); see the [NEC 1987 data book](https://ftp.mirrorservice.org/sites/www.bitsavers.org/components/nec/_dataBooks/1987_Microcomputer_Products_Vol_1.pdf) and [F3](https://wiki.jamtronix.com/hd1000/boot-and-firmware/index.md#F3) |
 
 ## Status
 

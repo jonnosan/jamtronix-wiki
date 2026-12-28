@@ -10,6 +10,11 @@
 | I6 | Study level | documents only |
 | I7 | Released | 1990, still in production (documented: [Alesis, company timeline](https://www.alesis.com/company)) |
 | I8 | Latest official firmware | 1.04 is the newest build [MAME](https://github.com/mamedev/mame/blob/master/src/mame/alesis/alesis.cpp) names (reported); that it was the last, and fits only early socketed units, is a seller's claim (unverified); no date found |
+| I9 | Program storage | A 64 KB program ROM, beside two 512 KB sample ROMs (reported: [MAME](https://github.com/mamedev/mame/blob/master/src/mame/alesis/alesis.cpp)); socketed on early units only by a seller's claim, unverified ([V1](https://wiki.jamtronix.com/sr-16/boot-and-firmware/index.md#V1)) |
+| I10 | Update path | A chip change, as no loader is documented (inferred); Alesis never published an image ([boot-and-firmware.md](https://wiki.jamtronix.com/sr-16/boot-and-firmware/index.md#U1)) |
+| I11 | Tools to start with | 8051 disassembly for the 80C31, and [MAME's SR-16 driver](https://github.com/mamedev/mame/blob/master/src/mame/alesis/alesis.cpp) (reported); the driver is not working and has no sound ([sources.md](https://wiki.jamtronix.com/sr-16/sources/index.md#A1)) |
+| I12 | Hazards | Any SR-16 SysEx dump is loaded at once and replaces memory (documented); PLAY + ERASE held at power-on clears memory ([K1](https://wiki.jamtronix.com/sr-16/boot-and-firmware/index.md#K1), documented); back up to tape or SysEx first ([U3](https://wiki.jamtronix.com/sr-16/boot-and-firmware/index.md#U3)) |
+| I13 | How a custom build gets in | A new program ROM in place of the old one, where it is socketed (inferred); undone by refitting the old chip (inferred); see [U1](https://wiki.jamtronix.com/sr-16/boot-and-firmware/index.md#U1) |
 
 ## Status
 

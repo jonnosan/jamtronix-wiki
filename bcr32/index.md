@@ -10,6 +10,11 @@
 | I6 | Study level | documents only |
 | I7 | Released | 2026 (reported) |
 | I8 | Latest official firmware | 1.0.5 (27 Nov 2026) (documented: [behringer.com](https://www.behringer.com/en/products/0715-AAW)) |
+| I9 | Program storage | On-chip flash of the GD32F405, 512 KB, behind a 64 KB boot loader (documented); the application starts at `0x08010000`; a separate 512 KB SPI flash holds data ([hardware.md](https://wiki.jamtronix.com/bcr32/hardware/index.md#H2)) (documented) |
+| I10 | Update path | Over USB, by Behringer's Control Tribe app (documented); an update replaces the application, never the boot loader ([boot-and-firmware.md](https://wiki.jamtronix.com/bcr32/boot-and-firmware/index.md#U2)) (documented) |
+| I11 | Tools to start with | The maker's open-source demo firmware and update tool (documented); [MusicTribeOpenSource/0715-AAW](https://github.com/MusicTribeOpenSource/0715-AAW); the official image has not been read, and the boot loader's receive protocol is not specified ([boot-and-firmware.md](https://wiki.jamtronix.com/bcr32/boot-and-firmware/index.md#Q2)) |
+| I12 | Hazards | Custom firmware put on before official 1.0.5 may leave the unit unusable (documented); with 1.0.5 or later, four encoders held at power-on keep the boot loader for recovery ([boot-and-firmware.md](https://wiki.jamtronix.com/bcr32/boot-and-firmware/index.md#B3)) (documented); going back below 1.0.5 resets the device settings ([U4](https://wiki.jamtronix.com/bcr32/boot-and-firmware/index.md#U4)) (documented) |
+| I13 | How a custom build gets in | A `.bin` update file through the boot loader, with the maker's update tool (documented); from official 1.0.5 on, reinstalling official firmware undoes it ([boot-and-firmware.md](https://wiki.jamtronix.com/bcr32/boot-and-firmware/index.md#B3)) (documented); SWD with the case open is another route ([U8](https://wiki.jamtronix.com/bcr32/boot-and-firmware/index.md#U8)) (documented; inferred) |
 
 ## Status
 

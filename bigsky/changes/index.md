@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C5 | 28 Dec 2026 | [README.md](https://wiki.jamtronix.com/bigsky/index.md) | Firmware-starter rows I9 to I13 |
 | C4 | 27 Dec 2026 | [midi-documented.md](https://wiki.jamtronix.com/bigsky/midi-documented/index.md), [midi-undocumented.md](https://wiki.jamtronix.com/bigsky/midi-undocumented/index.md) | Firmware version of the unit marked inferred |
 | C3 | 26 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/bigsky/hardware/index.md#block-diagrams) | Added block diagrams |
 | C2 | 26 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/bigsky/hardware/index.md#io) | Added a table of physical connections |

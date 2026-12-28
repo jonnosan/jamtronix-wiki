@@ -10,6 +10,11 @@
 | I6 | Study level | firmware read |
 | I7 | Released | 2003 (reported) |
 | I8 | Latest official firmware | 1.2 (reported) |
+| I9 | Program storage | A socketed 512 KB flash, SST 39SF040, DIP-32 (documented); [hardware.md](https://wiki.jamtronix.com/rev2496/hardware/index.md#H3) (documented; reported); the boot loader decrypts the application into SDRAM and runs it there ([boot-and-firmware.md](https://wiki.jamtronix.com/rev2496/boot-and-firmware/index.md#boot-sequence)) [code] |
+| I10 | Update path | A SysEx update file over MIDI, into an update mode with SETUP held at power-on (reported); Behringer sent the 1.2 file to owners who asked ([boot-and-firmware.md](https://wiki.jamtronix.com/rev2496/boot-and-firmware/index.md#F2)) (reported) |
+| I11 | Tools to start with | The update file's layers and keys are decoded [code]; [boot-and-firmware.md](https://wiki.jamtronix.com/rev2496/boot-and-firmware/index.md#F5); an ARM disassembler for the controller's application ([F7](https://wiki.jamtronix.com/rev2496/boot-and-firmware/index.md#F7)) [code]; [joelanders/reflecticon](https://github.com/joelanders/reflecticon) emulates the whole unit from the 1.2 flash image (reported) |
+| I12 | Hazards | SysEx `34` writes flash, meant only for updates (documented); [menu-map.md](https://wiki.jamtronix.com/rev2496/menu-map/index.md#H5); STORE held at power-on overwrites every user memory with the factory presets ([boot-and-firmware.md](https://wiki.jamtronix.com/rev2496/boot-and-firmware/index.md#K1)) (documented) |
+| I13 | How a custom build gets in | A changed application packed like the update file and sent in update mode [inferred]; untried ([boot-and-firmware.md](https://wiki.jamtronix.com/rev2496/boot-and-firmware/index.md#U5)); the boot loader is never written, so the stock 1.2 file could be sent again ([U4](https://wiki.jamtronix.com/rev2496/boot-and-firmware/index.md#U4)) [inferred] |
 
 ## Status
 

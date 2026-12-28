@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C11 | 28 Dec 2026 | [README.md](https://wiki.jamtronix.com/rev2496/index.md) | Firmware-starter rows I9 to I13 |
 | C10 | 27 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/rev2496/hardware/index.md#block-diagrams) | Diagrams redrawn from the firmware; DSP internals added |
 | C9 | 27 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/rev2496/hardware/index.md#memory-map) | Controller and DSP addresses; chip roles |
 | C8 | 27 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/rev2496/boot-and-firmware/index.md) | Two cipher keys; boot sequence from code |

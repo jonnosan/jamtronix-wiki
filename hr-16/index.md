@@ -10,6 +10,11 @@
 | I6 | Study level | documents only |
 | I7 | Released | HR-16 1987 (documented: [Alesis, company timeline](https://www.alesis.com/company); reported: [Vintage Synth Explorer](https://www.vintagesynth.com/alesis/hr-16)); HR-16B 1989 (reported: [MAME](https://github.com/mamedev/mame/blob/master/src/mame/alesis/alesis.cpp)) |
 | I8 | Latest official firmware | 2.03, 10 Mar 1992, for both models (documented: [HR-16/HR-16B service manual](https://www.manualsdir.com/manuals/46570/alesis-hr-16.html?page=27)) |
+| I9 | Program storage | Program in EPROM U11, 32 KB (documented: service manual); whether it is socketed is not stated ([V1](https://wiki.jamtronix.com/hr-16/boot-and-firmware/index.md#V1), [P2](https://wiki.jamtronix.com/hr-16/hardware/index.md#P2)) |
+| I10 | Update path | EPROM swap at U11 only, no loader (inferred: [U1](https://wiki.jamtronix.com/hr-16/boot-and-firmware/index.md#U1)); 2.03 of 10 Mar 1992 is the last |
+| I11 | Tools to start with | Ghidra 8051 for the Intel 8031 (documented: service manual); [MAME alesis](https://github.com/mamedev/mame/blob/master/src/mame/alesis/alesis.cpp) is not working and has no sound (reported); the version sits at offset `0E7` of a dump ([software history](https://wiki.jamtronix.com/hr-16/boot-and-firmware/index.md#software-history), documented) |
+| I12 | Hazards | A received memory dump replaces the whole memory (documented: [S0](https://wiki.jamtronix.com/hr-16/midi-documented/index.md#S0)); the power-on self test clears all user memory ([K1](https://wiki.jamtronix.com/hr-16/boot-and-firmware/index.md#K1)); SysEx erase `0A` clears the current pattern or song ([S10](https://wiki.jamtronix.com/hr-16/midi-documented/index.md#S10)) |
+| I13 | How a custom build gets in | a new EPROM at U11, undone by refitting the old one (inferred); save memory to tape or SysEx first ([U2](https://wiki.jamtronix.com/hr-16/boot-and-firmware/index.md#U2), inferred); no custom program is known |
 
 ## Status
 

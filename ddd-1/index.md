@@ -10,6 +10,11 @@
 | I6 | Study level | documents only |
 | I7 | Released | 1986 (reported: [Wikipedia](https://en.wikipedia.org/wiki/Korg_DDD-1); reviews from Sep 1986, e.g. [Making Music](https://www.muzines.co.uk/articles/korg-ddd-1-drum-machine/6937)); DDD-5 1987 (reported: [Making Music, Aug 1987](https://www.muzines.co.uk/articles/korg-ddd5/13146)) |
 | I8 | Latest official firmware | not found |
+| I9 | Program storage | One 27C256 program EPROM, IC5, 32 KB (documented: service manual); whether it is socketed is not stated ([V1](https://wiki.jamtronix.com/ddd-1/boot-and-firmware/index.md#V1), [P2](https://wiki.jamtronix.com/ddd-1/hardware/index.md#P2)) |
+| I10 | Update path | none from Korg found: a new program EPROM is the only route (inferred: [U1](https://wiki.jamtronix.com/ddd-1/boot-and-firmware/index.md#U1)); no version list or loader |
+| I11 | Tools to start with | the uPD78xx module of [aleph-void/Ghidra-Rare](https://github.com/aleph-void/Ghidra-Rare) for the µPD78C10 (documented: service manual names the CPU); [MAME's upd7810 core](https://github.com/mamedev/mame/tree/master/src/devices/cpu/upd7810) runs the CPU; no emulator of the whole unit is known |
+| I12 | Hazards | Sequence data received in MIDI LOAD replaces patterns, songs and settings (documented: [S1](https://wiki.jamtronix.com/ddd-1/midi-documented/index.md#S1)); +1/YES with −1/NO at power-on resets everything ([K1](https://wiki.jamtronix.com/ddd-1/boot-and-firmware/index.md#K1)); cards must not go in or out with the power on ([B2](https://wiki.jamtronix.com/ddd-1/boot-and-firmware/index.md#B2)) |
+| I13 | How a custom build gets in | a replacement program EPROM, undone by refitting the original (inferred); save memory to a RAM card, tape or SysEx first, though the battery-backed RAM should survive ([U2](https://wiki.jamtronix.com/ddd-1/boot-and-firmware/index.md#U2), inferred) |
 
 ## Status
 

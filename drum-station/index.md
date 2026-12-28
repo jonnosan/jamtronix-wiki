@@ -10,6 +10,11 @@
 | I6 | Study level | tried on a unit |
 | I7 | Released | 1995 (reported: [Wikipedia](https://en.wikipedia.org/wiki/Novation_Digital_Music_Systems)) |
 | I8 | Latest official firmware | 1.3 (documented) |
+| I9 | Program storage | One 32 KB program EPROM, socketed [measured 20 Dec 2026]; on one unit; samples and the DSP's program are in a second, 512 KB ROM, also socketed ([boot-and-firmware.md](https://wiki.jamtronix.com/drum-station/boot-and-firmware/index.md#B1)) (reported; measured 20 Dec 2026) |
+| I10 | Update path | A new program chip from the dealer; no field update (documented); Novation never issued firmware files ([boot-and-firmware.md](https://wiki.jamtronix.com/drum-station/boot-and-firmware/index.md#B4)) (documented) |
+| I11 | Tools to start with | [MAME's MN1880 decoder](https://github.com/mamedev/mame/blob/master/src/devices/cpu/mn1880/mn1880d.cpp) for the program [code]; [MAME's drumsta driver](https://github.com/mamedev/mame/blob/master/src/mame/novation/drumsta.cpp) runs the v1.2 ROMs (reported); an EPROM programmer for 27C512 ([firmware-1.4.md](https://wiki.jamtronix.com/drum-station/firmware-1.4/index.md#T5)) [measured 25 Dec 2026] |
+| I12 | Hazards | Received program dumps overwrite one program or all, with WRITE on Enable (documented); [midi-documented.md](https://wiki.jamtronix.com/drum-station/midi-documented/index.md#P4); the case must be opened to swap the program chip ([firmware-1.4.md](https://wiki.jamtronix.com/drum-station/firmware-1.4/index.md)) [measured 25 Dec 2026] |
+| I13 | How a custom build gets in | A new 32 KB program EPROM in the socket [measured 25 Dec 2026]; the boot has no checksum or signature ([boot-and-firmware.md](https://wiki.jamtronix.com/drum-station/boot-and-firmware/index.md#firmware-update)) [code]; putting the original chip back undoes it, not yet tried ([firmware-1.4.md](https://wiki.jamtronix.com/drum-station/firmware-1.4/index.md#Q2)) [inferred] |
 
 ## Status
 

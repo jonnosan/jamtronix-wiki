@@ -10,6 +10,11 @@
 | I6 | Study level | documents only |
 | I7 | Released | S1000 1988, S1100 1990 (reported: [Wikipedia](https://en.wikipedia.org/wiki/Akai_S1000), [MAME's s1000 driver](https://github.com/mamedev/mame/blob/master/src/mame/akai/s1000.cpp)) |
 | I8 | Latest official firmware | S1000: 4.40; S1100: 4.30, the newest builds in [MAME's s1000 driver](https://github.com/mamedev/mame/blob/master/src/mame/akai/s1000.cpp) (reported) |
+| I9 | Program storage | Two OS EPROMs, or an OS loaded into RAM from floppy or hard disk (documented); a disk OS newer than the ROM's is the one started ([boot-and-firmware.md](https://wiki.jamtronix.com/s1000/boot-and-firmware/index.md#B4)) [inferred] |
+| I10 | Update path | An OS floppy at power-on, or saved to the first volume of a hard disk (documented); chips for the ROM ([boot-and-firmware.md](https://wiki.jamtronix.com/s1000/boot-and-firmware/index.md#U1) to U3) (documented) |
+| I11 | Tools to start with | A disassembler for the NEC V50, 16-bit x86 (documented); the CPU ([hardware.md](https://wiki.jamtronix.com/s1000/hardware/index.md#H1)); [MAME's s1000](https://github.com/mamedev/mame/blob/master/src/mame/akai/s1000.cpp), not yet working (reported); [akaiutil](https://sourceforge.net/projects/akaiutil/) for disks and images (reported) |
+| I12 | Hazards | Saving the OS to disk clears memory (documented); [boot-and-firmware.md](https://wiki.jamtronix.com/s1000/boot-and-firmware/index.md#U1); SysEx deletes programs, keygroups and samples ([midi-documented.md](https://wiki.jamtronix.com/s1000/midi-documented/index.md#E14)) (documented); nothing writes the EPROMs, so removing the disk cures a bad disk OS ([U3](https://wiki.jamtronix.com/s1000/boot-and-firmware/index.md#U3)) (documented; inferred) |
+| I13 | How a custom build gets in | A patched disk OS, booted from a hard-disk image (reported); as [HardwareSecurityModule/akai-s1000-enhanced](https://github.com/HardwareSecurityModule/akai-s1000-enhanced) does; booting without that disk undoes it ([boot-and-firmware.md](https://wiki.jamtronix.com/s1000/boot-and-firmware/index.md#U4)) [inferred] |
 
 ## Status
 

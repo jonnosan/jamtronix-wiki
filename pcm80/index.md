@@ -10,6 +10,11 @@
 | I6 | Study level | tried on a unit |
 | I7 | Released | 1994 (reported: [Sound On Sound](https://www.soundonsound.com/reviews/lexicon-pcm80-1)) |
 | I8 | Latest official firmware | not found |
+| I9 | Program storage | One socketed 256 KB EPROM, a 27C020 at U39 (documented); by the service manual; it also holds the DSP and Z80 code that the V40 sends at boot ([boot-and-firmware.md](https://wiki.jamtronix.com/pcm80/boot-and-firmware/index.md#F1)) [documented: service manual; code] |
+| I10 | Update path | None for the host program: an EPROM swap (documented); by the service manual and the code ([boot-and-firmware.md](https://wiki.jamtronix.com/pcm80/boot-and-firmware/index.md#U1)); PCMCIA cards update only the DSP side and data (documented: service manual) |
+| I11 | Tools to start with | Ghidra as 16-bit real-mode x86 for the NEC V40, ROM at `$C0000` [code]; as in [README.md](https://wiki.jamtronix.com/pcm80/index.md#I3); the embedded DSP and Z80 blocks need their own tools ([boot-and-firmware.md](https://wiki.jamtronix.com/pcm80/boot-and-firmware/index.md#F2)) [code] |
+| I12 | Hazards | SysEx bank and register writes overwrite, memory protect or not [code]; [midi-undocumented.md](https://wiki.jamtronix.com/pcm80/midi-undocumented/index.md#R5); Down + Tap at power-on erases the NVRAM ([boot-and-firmware.md](https://wiki.jamtronix.com/pcm80/boot-and-firmware/index.md#K7)) [documented: service manual; code] |
+| I13 | How a custom build gets in | A replacement EPROM at U39 [inferred]; its 8-bit sum must come out to 0 for the power-on test ([boot-and-firmware.md](https://wiki.jamtronix.com/pcm80/boot-and-firmware/index.md#U3)) [code]; putting the original chip back undoes it [inferred] |
 
 ## Status
 

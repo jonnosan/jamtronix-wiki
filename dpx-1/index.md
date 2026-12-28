@@ -10,6 +10,11 @@
 | I6 | Study level | documents only |
 | I7 | Released | 1987 (reported: reviewed by [Sound On Sound in July 1987](https://www.muzines.co.uk/articles/oberheim-dpx1-sample-player/2478)) |
 | I8 | Latest official firmware | 2.2, released to service centres with ECO 1117, January 1988 (documented: [service manual](https://audiopro.r-massive.com/Oberheim/DPX/Oberheim%20DPX-1%20Service%20Manual.pdf), [2.1/2.2 addendum](https://audiopro.r-massive.com/Oberheim/DPX/Oberheim%20DPX-1%20OS%20Firmware%202.1%20%26%202.2%20Addendum.pdf)) |
+| I9 | Program storage | Two 28-pin EPROMs, H and L, in sockets U413 and U310 (documented); the whole program, with no loader ([hardware.md](https://wiki.jamtronix.com/dpx-1/hardware/index.md#P2)); ROM test tones play with no disk loaded ([B2](https://wiki.jamtronix.com/dpx-1/boot-and-firmware/index.md#B2)) |
+| I10 | Update path | EPROM swap by a service centre, versions 1.0 to 2.2 (documented); going from 1.x to 2.2 also moves a jumper by C409 ([boot-and-firmware.md](https://wiki.jamtronix.com/dpx-1/boot-and-firmware/index.md#U2)) |
+| I11 | Tools to start with | A 68000 disassembler, the H and L EPROMs interleaved as high and low bytes (documented: the CPU, inferred: the byte order); no emulator or disk tool known; no image has been read here ([hardware.md](https://wiki.jamtronix.com/dpx-1/hardware/index.md#P2)) |
+| I12 | Hazards | A sample dump header clears all of memory as the dump starts (documented); no other hazard is known, as no firmware was read ([midi-documented.md](https://wiki.jamtronix.com/dpx-1/midi-documented/index.md#D8)) |
+| I13 | How a custom build gets in | New EPROMs in sockets U413 and U310, the maker's own route (documented); undone by refitting the old pair (inferred); no third-party firmware is known ([boot-and-firmware.md](https://wiki.jamtronix.com/dpx-1/boot-and-firmware/index.md#U4), reported) |
 
 ## Status
 

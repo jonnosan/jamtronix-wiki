@@ -10,6 +10,11 @@
 | I6 | Study level | documents only |
 | I7 | Released | 1983, at US$995 (reported: [Wikipedia](https://en.wikipedia.org/wiki/E-mu_Drumulator)); reviewed in June 1983 ([Electronics & Music Maker](https://www.muzines.co.uk/articles/e-mu-drumulator/6047)) |
 | I8 | Latest official firmware | P3.00, described as the final version (reported: [HKA Design](https://hkadesign.org.uk/d8km.html)); its date not found |
+| I9 | Program storage | One 2764 EPROM (8 KB) in socket 12K (documented: service manual); sounds in four socketed 93128 mask ROMs ([P2](https://wiki.jamtronix.com/drumulator/hardware/index.md#P2), [P5](https://wiki.jamtronix.com/drumulator/hardware/index.md#P5)) |
+| I10 | Update path | EPROM swap in socket 12K, no loader (documented: [U1](https://wiki.jamtronix.com/drumulator/boot-and-firmware/index.md#U1)); E-mu made P2.00 kits for service centres |
+| I11 | Tools to start with | Ghidra Z80 for the Z80 CPU (documented: service manual); E-mu's debug PROMs run 14 hardware tests ([the debug package](https://wiki.jamtronix.com/drumulator/boot-and-firmware/index.md#the-debug-package), documented); no emulator of the whole unit is known |
+| I12 | Hazards | Debug tests T6, T7 and T9 overwrite the battery RAM (documented: [the debug package](https://wiki.jamtronix.com/drumulator/boot-and-firmware/index.md#the-debug-package)); a battery RAM changed while off shows bAd and must be cleared ([B4](https://wiki.jamtronix.com/drumulator/boot-and-firmware/index.md#B4)); ERASE, CASSETTE, ENTER clears everything ([K3](https://wiki.jamtronix.com/drumulator/boot-and-firmware/index.md#K3)) |
+| I13 | How a custom build gets in | a new EPROM in socket 12K, undone by refitting the old one (documented: [U1](https://wiki.jamtronix.com/drumulator/boot-and-firmware/index.md#U1), inferred: [U3](https://wiki.jamtronix.com/drumulator/boot-and-firmware/index.md#U3)); a new kit needs a program matched to its sample layout, as on the [HKA D8KM](https://hkadesign.org.uk/d8km.html) board ([U2](https://wiki.jamtronix.com/drumulator/boot-and-firmware/index.md#U2)) |
 
 ## Status
 

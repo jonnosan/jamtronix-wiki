@@ -10,6 +10,11 @@
 | I6 | Study level | firmware read |
 | I7 | Released | 1985 (reported: [MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/x7000.cpp), [Vintage Synth Explorer](https://vintagesynth.com/akai/s612)); reviewed in May 1985 ([Electronics & Music Maker](https://www.muzines.co.uk/articles/akai-s612/9029)) |
 | I8 | Latest official firmware | 1.1, the newer of the two [MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/x7000.cpp) carries (reported) |
+| I9 | Program storage | One 8 KB EPROM holding the Z80 program (reported: [MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/x7000.cpp)); whether it is socketed is not stated; sample memory is empty at power-on ([P2](https://wiki.jamtronix.com/s612/hardware/index.md#P2), [B2](https://wiki.jamtronix.com/s612/boot-and-firmware/index.md#B2)) |
+| I10 | Update path | EPROM swap, no loader (reported: [MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/x7000.cpp), inferred); detail in [U1](https://wiki.jamtronix.com/s612/boot-and-firmware/index.md#U1) |
+| I11 | Tools to start with | [MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/x7000.cpp)'s s612 driver, not yet working, holds the hardware map (reported); [git-moss/ConvertWithMoss](https://github.com/git-moss/ConvertWithMoss) reads its SysEx sample blocks; the [HxC Quick Disk firmware](https://hxc2001.com/docs/gotek-floppy-emulator-hxc-firmware/pages/quickdisk.html) stands in for the MD280 ([A1](https://wiki.jamtronix.com/s612/sources/index.md#A1), [A5](https://wiki.jamtronix.com/s612/sources/index.md#A5)) |
+| I12 | Hazards | SysEx `@` overwrites the sample RAM, gated only by the MIDI channel (code); no mode, handshake or edit lock stops it ([K3, K4](https://wiki.jamtronix.com/s612/midi-undocumented/index.md#K3)) |
+| I13 | How a custom build gets in | A new 8 KB EPROM, undone by refitting the old one (inferred); untried; there is no loader ([U1](https://wiki.jamtronix.com/s612/boot-and-firmware/index.md#U1)) |
 
 ## Status
 

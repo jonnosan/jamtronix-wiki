@@ -10,6 +10,11 @@
 | I6 | Study level | documents only |
 | I7 | Released | 1980 (reported: [Wikipedia](https://en.wikipedia.org/wiki/Linn_LM-1)) |
 | I8 | Latest official firmware | 3.1, the newest in the maker's parts list (documented) |
+| I9 | Program storage | three 2716 EPROMs, 6 KB in all (documented: [P2](https://wiki.jamtronix.com/lm-1/hardware/index.md#P2)); the program is sold as a part, one version per board revision ([V1](https://wiki.jamtronix.com/lm-1/boot-and-firmware/index.md#V1) to [V3](https://wiki.jamtronix.com/lm-1/boot-and-firmware/index.md#V3), documented); whether the chips are socketed is not known |
+| I10 | Update path | new EPROMs, the only way in (documented: [Firmware update](https://wiki.jamtronix.com/lm-1/boot-and-firmware/index.md#firmware-update)); drum sounds are changed by chip swaps too (documented) |
+| I11 | Tools to start with | a Z80 disassembler for the µPD780C (documented: [H1](https://wiki.jamtronix.com/lm-1/hardware/index.md#H1)); no emulator for the whole unit is listed; [Luma-1](https://github.com/joebritt/luma1), an open hardware rebuild, runs the original program (reported: [A1](https://wiki.jamtronix.com/lm-1/sources/index.md#A1)); v3.1 is identified and hashed in [sources.md](https://wiki.jamtronix.com/lm-1/sources/index.md) (code) |
+| I12 | Hazards | not known: no ungated writes or erasing keys are documented; what the memory test does to stored patterns is not stated (documented: [K1](https://wiki.jamtronix.com/lm-1/boot-and-firmware/index.md#K1)); patterns are kept by NiCd cells (documented: [P3](https://wiki.jamtronix.com/lm-1/hardware/index.md#P3)) |
+| I13 | How a custom build gets in | new EPROMs in place of the three program chips (documented: [Firmware update](https://wiki.jamtronix.com/lm-1/boot-and-firmware/index.md#firmware-update)); undone by refitting the originals (inferred); [Luma-1](https://github.com/joebritt/luma1) runs the original program on new hardware (reported: [A1](https://wiki.jamtronix.com/lm-1/sources/index.md#A1)) |
 
 ## Status
 

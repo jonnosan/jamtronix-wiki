@@ -10,6 +10,11 @@
 | I6 | Study level | tried on a unit |
 | I7 | Released | 2020 (reported: [de.ra.co](https://de.ra.co/news/73933)) |
 | I8 | Latest official firmware | OS 3.1.2 (documented: [systemupdater.korg.app](https://systemupdater.korg.app/ProductVersionInfo.xml)) |
+| I9 | Program storage | eMMC on a Raspberry Pi Compute Module 3: Linux and one synth program (documented, code); three Cortex-M panel MCUs in their own flash, reflashed by the OS ([B1](https://wiki.jamtronix.com/opsix/boot-and-firmware/index.md#B1), [F3, F4](https://wiki.jamtronix.com/opsix/boot-and-firmware/index.md#F3), [U3, U4](https://wiki.jamtronix.com/opsix/boot-and-firmware/index.md#U3)) |
+| I10 | Update path | Update zip over the USB network link, sent by Korg System Updater (documented, code); an overlay with an md5 per file and no signature ([F1 to F3](https://wiki.jamtronix.com/opsix/boot-and-firmware/index.md#F1), [U1, U2](https://wiki.jamtronix.com/opsix/boot-and-firmware/index.md#U1)) |
+| I11 | Tools to start with | Ghidra on `Operator6` (AArch64) and on the three MCU images (Cortex-M) (code); the 216 `.proto` files rebuild from the program; no device emulator is listed; [thesamet/rpcz](https://github.com/thesamet/rpcz) and [zeromq/libzmq](https://github.com/zeromq/libzmq) underlie the network API ([T1, T2](https://wiki.jamtronix.com/opsix/sources/index.md#tools)) |
+| I12 | Hazards | The unauthenticated USB network API writes files, updates and calibration (code); untried ([N5](https://wiki.jamtronix.com/opsix/midi-undocumented/index.md#N5)); REC + DUP. + STEP 1 opens a calibration page that stores new calibration (code, inferred, [K2](https://wiki.jamtronix.com/opsix/boot-and-firmware/index.md#K2)); SHIFT + WRITE factory reset asks first (documented, [K6](https://wiki.jamtronix.com/opsix/boot-and-firmware/index.md#K6)) |
+| I13 | How a custom build gets in | Probably a changed update zip, since updates carry md5s and no signature (inferred); untried; USB Boot Mode gives the CM3's own USB boot for recovery (documented, code, [U2, U3](https://wiki.jamtronix.com/opsix/boot-and-firmware/index.md#U2), [K1](https://wiki.jamtronix.com/opsix/boot-and-firmware/index.md#K1)) |
 
 ## Status
 

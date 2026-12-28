@@ -10,6 +10,11 @@
 | I6 | Study level | documents only |
 | I7 | Released | 1994 (documented: manual dated May 1994; reported: [Sound On Sound](https://www.soundonsound.com/reviews/akai-mpc3000), October 1994) |
 | I8 | Latest official firmware | 3.12, the newest Akai version [MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/mpc3000.cpp) carries (reported); whether Akai issued a later one was not found |
+| I9 | Program storage | Two 27C020 OS EPROMs, low and high bytes, 512 KB (reported: [MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/mpc3000.cpp)); the panel's µPD78C10 has its own 27C256 ([V6](https://wiki.jamtronix.com/mpc3000/boot-and-firmware/index.md#V6)); the OS runs from the EPROMs, with nothing loaded from disk to start it ([B1](https://wiki.jamtronix.com/mpc3000/boot-and-firmware/index.md#B1), inferred) |
+| I10 | Update path | EPROM swap, with no loader in any source read (reported, inferred); see [U1](https://wiki.jamtronix.com/mpc3000/boot-and-firmware/index.md#U1) |
+| I11 | Tools to start with | x86 (V53) disassembly, and [MAME's `mpc3000` driver](https://github.com/mamedev/mame/blob/master/src/mame/akai/mpc3000.cpp) (reported); MAME marks it not working, and [Tuth/MPC3K-VST](https://github.com/Tuth/MPC3K-VST) boots 3.12 in it; [christian-frei/mpc3000-extractor](https://github.com/christian-frei/mpc3000-extractor) for disk images (reported) |
+| I12 | Hazards | not known: no firmware was read, and no test mode or power-on keys are in the manuals (documented); see [boot-and-firmware.md](https://wiki.jamtronix.com/mpc3000/boot-and-firmware/index.md#boot-sequence) |
+| I13 | How a custom build gets in | New EPROMs in place of the OS pair, the way [Vailixi 3.50](https://mpcstuff.com/vailixi-upgraded-3-50-os-eprom-chip-set-akai-mpc3000) ships (reported); undone by refitting Akai's chips (inferred); see [U2](https://wiki.jamtronix.com/mpc3000/boot-and-firmware/index.md#U2) |
 
 ## Status
 

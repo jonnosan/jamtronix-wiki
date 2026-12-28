@@ -10,6 +10,11 @@
 | I6 | Study level | documents only |
 | I7 | Released | 2005 (reported: [Thomann](https://www.thomann.co.uk/behringer_fbq_2496_feedbackdes.htm)) |
 | I8 | Latest official firmware | not found |
+| I9 | Program storage | External boot memory the DSP loads at reset, chip not seen (documented, inferred); presumably under the board, and a small SPI flash is the usual choice for this DSP ([F2, F3](https://wiki.jamtronix.com/fbq2496/boot-and-firmware/index.md#F2), [H4](https://wiki.jamtronix.com/fbq2496/hardware/index.md#H4)) |
+| I10 | Update path | Not known: updates over MIDI are promised, no procedure or file found (documented, inferred); the sibling FBQ1000 updates the DEQ2496's way (reported: [Malvineous/behringerctl](https://github.com/Malvineous/behringerctl), [U1 to U4](https://wiki.jamtronix.com/fbq2496/boot-and-firmware/index.md#firmware-update)) |
+| I11 | Tools to start with | Not known: no image has been read and no device emulator is listed; [Malvineous/behringerctl](https://github.com/Malvineous/behringerctl) handles the FBQ1000's and DEQ2496's updates (reported, [U3](https://wiki.jamtronix.com/fbq2496/boot-and-firmware/index.md#U3)) |
+| I12 | Hazards | Not known: no message that writes or erases is known; a factory-reset key combination reported for siblings may not apply to this panel (reported: [seventrumpet.com](https://seventrumpet.com/resetting-behringer-feedback-destroyer-pro-dsp-1124p/), [B4](https://wiki.jamtronix.com/fbq2496/boot-and-firmware/index.md#B4)) |
+| I13 | How a custom build gets in | Not known: no update path is known (inferred); the leads are a read of the boot memory off the board and the unpopulated pads by the DSP, possibly its JTAG header ([U4, U5](https://wiki.jamtronix.com/fbq2496/boot-and-firmware/index.md#U4), [C7](https://wiki.jamtronix.com/fbq2496/hardware/index.md#C7)) |
 
 ## Status
 

@@ -10,6 +10,11 @@
 | I6 | Study level | firmware read |
 | I7 | Released | 1988 (reported: [MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/s900.cpp), [polynominal.com](https://polynominal.com/akai-s950)) |
 | I8 | Latest official firmware | ROM 1.2b, needed by the SCSI board (reported: [polynominal.com](https://polynominal.com/akai-s950), [MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/s900.cpp)); no dates found |
+| I9 | Program storage | Two 32 KB EPROMs, low and high byte (reported); copied to RAM and run there at each reset ([boot-and-firmware.md](https://wiki.jamtronix.com/s950/boot-and-firmware/index.md#L2)) [code] |
+| I10 | Update path | New EPROMs, 1.2b for the SCSI board (reported); [boot-and-firmware.md](https://wiki.jamtronix.com/s950/boot-and-firmware/index.md#U1); a system disk can take over from the ROM OS ([U2](https://wiki.jamtronix.com/s950/boot-and-firmware/index.md#U2)) (reported) |
+| I11 | Tools to start with | radare2 as 16-bit x86, for the NEC V30 [code]; as in [sources.md](https://wiki.jamtronix.com/s950/sources/index.md#tools); [MAME's s950](https://github.com/mamedev/mame/blob/master/src/mame/akai/s900.cpp), not yet working (reported); [akaiutil](https://sourceforge.net/projects/akaiutil/) for floppies (reported) |
+| I12 | Hazards | SysEx POKE writes anywhere in segment 0, and CALL runs any address [code]; [midi-undocumented.md](https://wiki.jamtronix.com/s950/midi-undocumented/index.md#U10); a panel key held at power-on may start a loader that waits on the MIDI port ([boot-and-firmware.md](https://wiki.jamtronix.com/s950/boot-and-firmware/index.md#L3)) [code; inferred] |
+| I13 | How a custom build gets in | A boot disk; nothing is written to the unit, and starting without it brings the ROM OS back ([boot-and-firmware.md](https://wiki.jamtronix.com/s950/boot-and-firmware/index.md#B3)) (reported); [S950FX](https://s950fx.com) goes this way (reported); the reset loader takes code over MIDI into RAM, untried ([L3](https://wiki.jamtronix.com/s950/boot-and-firmware/index.md#L3)) [code] |
 
 ## Status
 

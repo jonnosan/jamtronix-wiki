@@ -10,6 +10,11 @@
 | I6 | Study level | tried on a unit |
 | I7 | Released | 1998 (reported) |
 | I8 | Latest official firmware | not found |
+| I9 | Program storage | Socketed 32 KB EPROM, its data bits 3 and 4 swapped on the board (code); the socket observed; presets and settings sit in a 1 KB I²C EEPROM ([F1 to F4](https://wiki.jamtronix.com/dsp1000p/boot-and-firmware/index.md#F1), [U2](https://wiki.jamtronix.com/dsp1000p/boot-and-firmware/index.md#U2)) |
+| I10 | Update path | None: no flash, no loader, no update file (code, inferred); a new program means burning a chip ([F2](https://wiki.jamtronix.com/dsp1000p/boot-and-firmware/index.md#F2), [U1](https://wiki.jamtronix.com/dsp1000p/boot-and-firmware/index.md#U1)) |
+| I11 | Tools to start with | Ghidra's 8051 setting once data bits 3 and 4 are swapped back (code); [MAME's TMS57002 core](https://github.com/mamedev/mame/tree/master/src/devices/cpu/tms57002) for the six DSP programs; [SDCC](https://sdcc.sourceforge.net/)'s `sdas8051` to build; [jonnosan/jtx-remote](https://github.com/jonnosan/jtx-remote) holds the patcher and the host side of firmware 2.0's monitor ([T1 to T8](https://wiki.jamtronix.com/dsp1000p/sources/index.md#tools)) |
+| I12 | Hazards | A whole-unit dump in receive mode overwrites every preset and setting (code); it has no checksum; CC 28 with store enable on stores over a preset (documented, [M7](https://wiki.jamtronix.com/dsp1000p/midi-documented/index.md#M7), [TC2](https://wiki.jamtronix.com/dsp1000p/menu-map/index.md#TC2)); EFFECT + STORE at power-on rewrites all 100 presets (documented, [K1](https://wiki.jamtronix.com/dsp1000p/boot-and-firmware/index.md#K1)); on firmware 2.0 the monitor's poke writes the EEPROM directly (code, [A2](https://wiki.jamtronix.com/dsp1000p/firmware-2.0/index.md#A2)) |
+| I13 | How a custom build gets in | A replacement EPROM, re-scrambled, with no checksum to pass (code, measured 19 Dec 2026); done for [firmware 2.0](https://wiki.jamtronix.com/dsp1000p/firmware-2.0/index.md), and the from-scratch [jonnosan/virtualizer-303](https://github.com/jonnosan/virtualizer-303) replaces the whole program; refitting the stock chip undoes it (inferred); native downloaded code is not possible without added hardware (code, [U3](https://wiki.jamtronix.com/dsp1000p/boot-and-firmware/index.md#U3)) |
 
 ## Status
 

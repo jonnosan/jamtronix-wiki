@@ -10,6 +10,11 @@
 | I6 | Study level | documents only |
 | I7 | Released | 1987 (reported: [Vintage Synth Explorer](https://www.vintagesynth.com/korg/dss-1), [Wikipedia](https://en.wikipedia.org/wiki/Korg_DSS-1)) |
 | I8 | Latest official firmware | not found; no Korg version list |
+| I9 | Program storage | internal, probably ROM: the unit starts before any disk is read (documented, inferred: [V1](https://wiki.jamtronix.com/dsm-1/boot-and-firmware/index.md#V1)); which chips and whether socketed is not known; resale listings mention upgrade EPROMs, unchecked ([Q1](https://wiki.jamtronix.com/dsm-1/boot-and-firmware/index.md#Q1)) |
+| I10 | Update path | none found for owners; a change of program would mean changing chips (inferred: [U1](https://wiki.jamtronix.com/dsm-1/boot-and-firmware/index.md#U1)); a third-party board upgrade was offered for a short time (reported: [U2](https://wiki.jamtronix.com/dsm-1/boot-and-firmware/index.md#U2)) |
+| I11 | Tools to start with | a Z80-family disassembler, the CPU reported as an HD64180 or a Z80 (reported: [P1](https://wiki.jamtronix.com/dsm-1/hardware/index.md#P1)); [MAME's `korgdss1`](https://github.com/mamedev/mame/blob/master/src/mame/korg/korgdss1.cpp) is a DSS-1 skeleton without sound, not the DSM-1 (reported: [A4](https://wiki.jamtronix.com/dsm-1/sources/index.md#A4)); [R-Massive's converters](https://zine.r-massive.com/?p=6555) for the CopyQM disk images (reported: [A3](https://wiki.jamtronix.com/dsm-1/sources/index.md#A3)) |
+| I12 | Hazards | PCM data dumps and in-memory edits overwrite sample memory (documented: [X5](https://wiki.jamtronix.com/dsm-1/midi-documented/index.md#X5), [X13](https://wiki.jamtronix.com/dsm-1/midi-documented/index.md#X13)); write requests store the edit buffer over a program or combination (documented: [X9](https://wiki.jamtronix.com/dsm-1/midi-documented/index.md#X9)); nothing is kept over power-off, so a reload restores the unit (documented: [B3](https://wiki.jamtronix.com/dsm-1/boot-and-firmware/index.md#B3)) |
+| I13 | How a custom build gets in | New program chips, as no update route was found (inferred: [U1](https://wiki.jamtronix.com/dsm-1/boot-and-firmware/index.md#U1)); untried |
 
 ## Status
 

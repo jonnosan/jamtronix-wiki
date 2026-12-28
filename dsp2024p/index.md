@@ -9,19 +9,23 @@ DSP2024P's own manual was not in hand. Nothing here was tried on a unit.
 
 ## The device
 
-| ID | Item | Value | Tag |
-|---|---|---|---|
-| I1 | Maker | Behringer | documented |
-| I2 | Model(s) covered | the DSP2024P Virtualizer Pro, a 1U dual-engine multi-effects processor (reverb, delay, modulation, pitch, dynamics, filters, lo-fi, combinations) | reported |
-| I3 | Firmware studied | the program EPROM **version 1.01** (128 KB, two 8051 banks), read off line. Addresses in this folder are for that build | code |
-| I4 | Units examined | none: nothing was sent to a unit | |
-| I5 | Findings as of | 23 December 2026 | |
-| I6 | Study level | firmware read | |
-| I7 | Released | not found | |
-| I8 | Latest official firmware | none issued (inferred) | |
-| I9 | Presets | 100 factory + 100 user, ~71 algorithms (the same count as the FX2000) | reported |
-| I10 | Processor | an 8051-family MCU (8032-class) + a TI TMS57002 audio DSP | code (the MCU); reported (the DSP, from the dump's photo) |
-| I11 | Program memory | a 128 KB EPROM (Holtek HT27C010), socketed, two 64 KB 8051 banks | code; reported |
+| ID | Item | Value |
+|---|---|---|
+| I1 | Maker | Behringer (documented) |
+| I2 | Model(s) covered | the DSP2024P Virtualizer Pro, a 1U dual-engine multi-effects processor (reverb, delay, modulation, pitch, dynamics, filters, lo-fi, combinations) (reported) |
+| I3 | Firmware studied | the program EPROM **version 1.01** (128 KB, two 8051 banks), read off line. Addresses in this folder are for that build (code) |
+| I4 | Units examined | none: nothing was sent to a unit |
+| I5 | Findings as of | 23 December 2026 |
+| I6 | Study level | firmware read |
+| I7 | Released | not found |
+| I8 | Latest official firmware | none issued (inferred) |
+| I9 | Program storage | A socketed 128 KB EPROM (HT27C010) with data lines D3 and D4 crossed (code, reported: the part); two 64 KB 8051 banks, code in bank 0 and data in bank 1 ([hardware.md](https://wiki.jamtronix.com/dsp2024p/hardware/index.md#H3), [the data-line scramble](https://wiki.jamtronix.com/dsp2024p/hardware/index.md#the-data-line-scramble)); presets and settings in a 1 KB I²C EEPROM ([H6](https://wiki.jamtronix.com/dsp2024p/hardware/index.md#H6)) |
+| I10 | Update path | None: no flash, no loader and no update file (code, inferred); Behringer issued no firmware for it, and the SysEx carries presets and settings only ([boot-and-firmware.md](https://wiki.jamtronix.com/dsp2024p/boot-and-firmware/index.md#U2)) |
+| I11 | Tools to start with | An 8051 disassembler, after swapping D3 and D4 back, one 64 KB bank at a time (code); no emulator known; the 28 TMS57002 programs in bank 1 are listed in [hardware.md](https://wiki.jamtronix.com/dsp2024p/hardware/index.md#dsp-programs) (code) |
+| I12 | Hazards | PRESET + STORE at power-on rewrites all 100 user presets and the settings at once (code, inferred: the key names); a whole-unit SysEx dump with dump receive on overwrites them too ([menu-map.md](https://wiki.jamtronix.com/dsp2024p/menu-map/index.md#TC1), documented); a failed DSP memory test stops the unit at `ERR9` ([boot-and-firmware.md](https://wiki.jamtronix.com/dsp2024p/boot-and-firmware/index.md#boot-sequence), code) |
+| I13 | How a custom build gets in | A replacement EPROM, re-scrambled (D3 and D4 swapped) before burning (code, inferred); no checksum gates the image; a larger EPROM can carry the stock and a modified image on a switch, so it can be undone ([boot-and-firmware.md](https://wiki.jamtronix.com/dsp2024p/boot-and-firmware/index.md#U3)) |
+| I14 | Presets | 100 factory + 100 user, ~71 algorithms (the same count as the FX2000) (reported) |
+| I15 | Processor | an 8051-family MCU (8032-class) + a TI TMS57002 audio DSP (code: the MCU; reported: the DSP, from the dump's photo) |
 
 ## Status
 

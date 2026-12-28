@@ -10,6 +10,11 @@
 | I6 | Study level | tried on a unit |
 | I7 | Released | 2019 (reported: [Thomann](https://www.thomann.co.uk/behringer_td_3_sr.htm)) |
 | I8 | Latest official firmware | 1.3.7 (March 2021) (reported) |
+| I9 | Program storage | The GD32F350's on-chip flash: a 10 KB loader, then the application (code); the application sets read protection level 1 at first boot, so a debugger can't read it ([B1, B2](https://wiki.jamtronix.com/td-3/boot-and-firmware/index.md#B1), [H2](https://wiki.jamtronix.com/td-3/hardware/index.md#H2)) |
+| I10 | Update path | A `.syx` update file, after `03 30` puts the unit in its loader (code); Behringer's SynthTribe app fetches and sends it ([W2](https://wiki.jamtronix.com/td-3/boot-and-firmware/index.md#W2), [U1 to U5](https://wiki.jamtronix.com/td-3/boot-and-firmware/index.md#U1)) |
+| I11 | Tools to start with | Ghidra's Arm Cortex setting on the image decoded from the update file (code); no device emulator is listed; [utajum/SynthHUB](https://github.com/utajum/SynthHUB) has a SysEx codec for its settings ([T1, T2](https://wiki.jamtronix.com/td-3/sources/index.md#tools)) |
+| I12 | Hazards | SysEx `58` overwrites all 64 patterns with random ones, without confirmation (code); `7D` resets the settings, and `03 30` enters the loader with any Behringer model bytes, so another product's update file triggers it (code, [T10](https://wiki.jamtronix.com/td-3/midi-undocumented/index.md#T10), [T7](https://wiki.jamtronix.com/td-3/midi-undocumented/index.md#T7), [T17](https://wiki.jamtronix.com/td-3/midi-undocumented/index.md#T17)); calibration mode saves new pitch-CV points ([T15](https://wiki.jamtronix.com/td-3/midi-undocumented/index.md#T15)); test then calibration mode left the sequencer dead until power-off (measured 15 Dec 2026, [H7](https://wiki.jamtronix.com/td-3/menu-map/index.md#H7)) |
+| I13 | How a custom build gets in | A `.syx` update file of your own through the loader (code, inferred); untried; the second header field, probably a checksum, is not identified; owners recover units stuck in the loader by sending 1.2.4 (reported, [U7](https://wiki.jamtronix.com/td-3/boot-and-firmware/index.md#U7), [U6](https://wiki.jamtronix.com/td-3/boot-and-firmware/index.md#U6)) |
 
 ## Status
 

@@ -15,6 +15,11 @@ This page is our own initial off-line read of its firmware update file; **nothin
 | I6 | Study level | firmware read |
 | I7 | Released | 2024, at NAMM (reported: [Sound On Sound, Jan 2024](https://www.soundonsound.com/news/motu-redesign-828-interface), [KVR Audio](https://www.kvraudio.com/news/motu-ships-redesigned-828-audio-interface-59768)) |
 | I8 | Latest official firmware | the build read here is v1.1.8+2458f7dace00, dated 16 Oct 2024, from MOTU's CDN; whether a later one exists was not checked [code] |
+| I9 | Program storage | SPI NOR flash, with the FPGA bitstream, part not identified [inferred]; the SoC's boot ROM loads the image from it ([boot-and-firmware.md](https://wiki.jamtronix.com/motu-828-2024/boot-and-firmware/index.md#B1)) [code; inferred] |
+| I10 | Update path | A `MOTU828` file over USB, sent by MOTU's host software (documented); one plain ARM ELF payload and a 192-byte trailer not yet decoded ([boot-and-firmware.md](https://wiki.jamtronix.com/motu-828-2024/boot-and-firmware/index.md#U2)) [code] |
+| I11 | Tools to start with | An ELF reader and an ARMv7-A disassembler [code]; the payload was built with the Arm GNU Toolchain 13.2 ([hardware.md](https://wiki.jamtronix.com/motu-828-2024/hardware/index.md#H2)) [code]; the container's fields are mapped ([boot-and-firmware.md](https://wiki.jamtronix.com/motu-828-2024/boot-and-firmware/index.md#the-motu828-container)) [code] |
+| I12 | Hazards | A factory/diagnostic shell has a factory reset that erases all settings [code]; how it is reached is not known ([menu-map.md](https://wiki.jamtronix.com/motu-828-2024/menu-map/index.md#TC2)); a Recovery Mode is named, entry not known ([boot-and-firmware.md](https://wiki.jamtronix.com/motu-828-2024/boot-and-firmware/index.md#U4)) [code] |
+| I13 | How a custom build gets in | not known; whether the trailer is a signature that is checked at install or boot is open ([boot-and-firmware.md](https://wiki.jamtronix.com/motu-828-2024/boot-and-firmware/index.md#U3)) [code] |
 
 ## Status
 

@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C6 | 28 Dec 2026 | [README.md](https://wiki.jamtronix.com/studio-bridge/index.md) | Firmware-starter rows I9 to I13 |
 | C5 | 27 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/studio-bridge/hardware/index.md#block-diagrams), [midi-undocumented.md](https://wiki.jamtronix.com/studio-bridge/midi-undocumented/index.md#open-questions) | Click output drawn; DAW mode question narrowed |
 | C4 | 26 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/studio-bridge/hardware/index.md#block-diagrams) | Added block diagrams |
 | C3 | 26 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/studio-bridge/hardware/index.md#io) | Whether USB can power the unit |
