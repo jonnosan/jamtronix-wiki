@@ -1,0 +1,31 @@
+address,name,kind,note
+0x620b,reset_entry,function,RESET vector target; power-on init (writes $5400)
+0x686f,irq_acia_uart,function,IRQ target; 6850 ACIA MIDI RX/TX ring handler
+0x6425,firq_handler,function,FIRQ target; timer/voice-scan (not yet traced)
+0x5606,midi_acia_status,io,MIDI UART status/control register
+0x5607,midi_acia_data,io,MIDI UART data register
+0x5400,panel_latch,io,panel/keyboard latch; inited at reset (inferred)
+0x5800,panel_display,io,most-referenced I/O; panel/display (inferred)
+0x1ef0,midi_tx_ring,ram,MIDI TX ring buffer (RAM) 0x1ef0-0x1f67
+0x1f68,midi_rx_ring,ram,MIDI RX ring buffer (RAM) 0x1f68-0x2115
+0x6000,modmatrix_names,table,mod-matrix source/dest name strings (KEYBD..LAG SPD)
+0x6913,version_string,data,version fields + the 1985 copyright text
+0x63cf,voice_malfunction_str,data,VOICE 0/1 PROCESSOR MALFUNCTION (power-on voice check)
+0x6bea,reset_memory_str,data,MEMORY PROTECTED / RESET MEMORY? prompt
+0x708f,service_menu_str,data,SERVICE: DAC OFFSET/MONO/LEDS/DISP/VMEM/MEM/UNTUNE
+0x7369,test_mode_str,data,TESTING - TO EXIT; RAM/VRAM/VROM self-test text
+0x749f,cassette_menu_str,data,cassette LOAD/SAVE ALL/SINGLE/MULTI/CHAIN/GLOBAL UI
+0x8933,midi_menu_str,data,MIDI CHANNEL/CTRLS/ENABLES/SEND/RESET/MUTE
+0x89a9,midi_chn_str,data,SELECT MIDI BASIC CHANNEL
+0x8a6b,midi_ctl_str,data,assign LEVER1/2 PEDAL1/2 PRESSR BENDER to MIDI
+0x8b7b,midi_enb_str,data,MIDI ENB: SYSTEMX/PATCH/ECHO/CONTROL + velocity curves
+0x8c2e,midi_snd_str,data,SEND CURRENT PATCH TO MIDI (bulk dump UI)
+0x9433,zone_assign_str,data,6-zone CH 1-16/OMNI assignment
+0x9cb6,midi_route_str,data,MIDI IN/OUT/VOICE ROB/KEYBOARD/CONTROLLERS
+0xd67d,calib_menu_str,data,calibration TUNE VCOS/PW/RES/VCF/VCA/ALL
+0x8087,midi_sysmsg_split,function,MIDI system-message classifier (SUBA #$F0 then dispatch)
+0xef84,sysex_header_tx,function,emit SysEx header F0 10 02
+0xefa2,sysex_tx_byte,function,append one byte to the SysEx TX buffer
+0xefc0,sysex_tx_eox,function,emit F7 (end of SysEx)
+0xf0b3,sysex_page_echo_tx,function,TX F0 10 02 0B page subpage (op 0B page-select echo)
+0x1edd,flag_sysex_echo,ram,echo/SYSTEMX-enable flag; gates the 0x0B page echo
