@@ -59,6 +59,21 @@ No other key held at power-on is documented or reported.
 
 No Akai boot disk for the S950 is known.
 
+## Ghidra quick start
+
+For your own session on your own copy of the 1.0a image ([R1](https://wiki.jamtronix.com/s950/sources/index.md#firmware-builds-read)); we publish no image. The labels file is
+[ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/s950/ghidra-labels.csv), a first-pass file naming the anchors below, loaded by
+[import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)).
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | the two 1.0a chips joined: 65,536 bytes, SHA-256 `068205e03a3e2a9919c62c3f61e2ba46ac0e52267a1ff052b3407ad57a51fbe1` ([R1](https://wiki.jamtronix.com/s950/sources/index.md#firmware-builds-read)); the labels are 1.0a's | code |
+| J2 | Language | `x86:LE:16:Real Mode`, Ghidra's own; the V30 runs it as an 8086 | code |
+| J3 | Memory blocks | the whole image at `0000:0000`: at reset the ROM is copied there unchanged and run, so runtime addresses equal image offsets. Before the copy the same ROM answers at `F000:0000`; the shared 6850 serial chip carries MIDI and RS-232 | code |
+| J4 | Entry points | reset reaches the loader at `0xFF80` ([the loader](#reset-a-program-loader-on-the-midi-port)); its normal path copies the ROM to segment 0 and runs `0x0040`. Vectors 0, 1, 3, 4 and 5 go to the monitor at `0x0BA7`; NMI, the serial receive, to `0x0F61` | code |
+| J5 | Where to start | the SysEx poke `0x9306` and call `0x930c` ([U10, U11](https://wiki.jamtronix.com/s950/midi-undocumented/index.md#U10)) and the receive buffer `0x9d7a`; the trap monitor `0x0BA7` ([monitor](#debug-monitor-on-cpu-traps)) and its RAM test `0x10BA`; for a remote panel, the key-code variable `0x9194` and the screen text near `0x7b62` | code; inferred (`0x7b62`) |
+| J6 | Traps | the peek handler (`0e`) is pinned only in the S900's image, so it is not labelled here; `0x7b62` is approximate; `0x12e6`, the sample-dump gate, comes from the shared S900 and S950 reading and was not re-pinned in 1.0a. The monitor runs on a fault or breakpoint only: nothing enters it on purpose | code |
+
 ## Open questions
 
 | ID | Question |

@@ -1,0 +1,13 @@
+address,name,kind,note
+0x0000,interrupt_table,data,image start = CPU vector table (vec 0/1/3/4/5 -> 0xBA7; NMI -> 0xF61)
+0x0040,runtime_entry,function,runtime entry; reset copies 64KB ROM to 0000:0000 and jumps here
+0xFF80,serial_loader,function,"reset: a non-FF key column loads a program over the 6850 to 0, else runs 0x40"
+0x0BA7,debug_monitor,function,trap/breakpoint vector target; saves regs to 0x100; key-driven monitor
+0x0F61,midi_rx_nmi,function,NMI: MIDI/serial RX via shared 6850 ACIA; stores bytes in a ring
+0x10BA,monitor_ram_test,function,monitor RAM test: 2 passes; reports Bad IC (L/H/IC45-51) or RAM OK
+0x9306,sysex_poke,function,SysEx op 0c: arbitrary memory WRITE; 4-byte addr then stream to seg-0
+0x930c,sysex_execute,function,SysEx op 0d: arbitrary EXECUTE; 2-byte addr then jmp ax in seg 0
+0x9d7a,sysex_rx_buffer,ram,SysEx receive buffer (S950 1.0a)
+0x9194,panel_keycode,ram,keycode variable; poke target for remote key inject
+0x7b62,screen_text_buffer,ram,display text buffer (approx); peek for remote screen read
+0x12e6,sds_enable_flag,ram,Universal SDS reception gate (op 06 on / 05 off); =0xFF (on) at power-on

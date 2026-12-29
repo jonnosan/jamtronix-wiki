@@ -50,6 +50,21 @@ No other key held at power-on is documented, reported or found.
 |---|---|---|
 | U1 | replace the EPROM; there is no loader. The keyboard processor's program can't be changed | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/x7000.cpp), [polynominal.com](https://www.polynominal.com/akai-s700)); inferred |
 
+## Ghidra quick start
+
+For your own session on your own copy of X7000 1.2 ([R1](https://wiki.jamtronix.com/x7000/sources/index.md#firmware-builds-read)); we publish no image. The labels file is
+[ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/x7000/ghidra-labels.csv), a first-pass file naming the anchors below, loaded by
+[import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)).
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | X7000 1.2: 16,384 bytes, SHA-256 `4abd5a445769dd368b5bf2a63ddd78f63bc6a77b3d4d0d91e382a670b89f677d` ([R1](https://wiki.jamtronix.com/x7000/sources/index.md#firmware-builds-read)); the labels are 1.2's | code |
+| J2 | Language | `z80:LE:16:default`, Ghidra's own, raw binary, base 0 | code |
+| J3 | Memory blocks | ROM `0x0000`–`0x3FFF`; RAM with the six voice records at `0x6C40` (0x39 bytes each) and the SysEx settings near `0x60xx`; I/O: the key-CPU latch `0x4F00` and the LCD `0x4900` | code |
+| J4 | Entry points | reset at `0x0000`; the RAM test runs from its only caller `0x0C32` to the gate `0x3E41` and on to `0x3E5F` ([the test](#hidden-ram-test)) | code |
+| J5 | Where to start | the gate `0x3E41` with its note table `0x0B9B` (T1); the voice records `0x6C40`; the flag `0x60C0` that SysEx `05` and `06` set, which nothing reads | code |
+| J6 | Traps | the Akai SysEx set is shared with the S700, and its handlers were located in S700 2.1, not in the X7000, so they are not labelled here. The key CPU only sends to the Z80 through `0x4F00`: nothing goes back, so keys can't be injected; the LCD at `0x4900` is never read by a SysEx command | code |
+
 ## Open questions
 
 | ID | Question |

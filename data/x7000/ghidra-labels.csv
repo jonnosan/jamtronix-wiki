@@ -1,0 +1,11 @@
+address,name,kind,note
+0x0000,reset,function,Z80 reset / cold start (image base 0x0000)
+0x3E41,ramtest_gate,function,RAM-test gate: 6 voice recs @0x6C40 (stride 0x39) +1 must match 0x0B9B
+0x3E5F,ramtest_entry,function,shows "RAM test V1.2" then runs the per-bank write/read test
+0x0C32,ramtest_caller,function,the only caller of the RAM-test gate 0x3E41
+0x3EFD,str_ramtest,data,string "RAM test V1.2"
+0x0B9B,note_chord_table,data,6-byte table 25 27 2A 2C 2E 31 = notes 37 39 42 44 46 49 (test chord)
+0x6C40,voice_records,ram,6 voice records (stride 0x39); byte +1 = note each voice plays
+0x60C0,sysex_flag,ram,op 05/06 target (X7000 1.2); write-only/inert (vestigial SDS-gate ancestor)
+0x4F00,keycpu_latch,io,one-way latch from uPD78C11 key CPU (NMI); no key-inject path back
+0x4900,lcd_hd44780,io,HD44780 LCD; no SysEx command reads it (no remote screen read)
