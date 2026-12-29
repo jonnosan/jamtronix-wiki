@@ -1,0 +1,36 @@
+address,name,kind,note
+0x000000,vector_table,data,reset SSP 0x300 / PC 0x0C; then CPU exception + RAM handler table
+0x0000DE,vec_midi_in,ram,"RAM vector for MIDI-in dispatch; ROM default = irq_stub (who fills it: open)"
+0x0000E2,vec_serial_a_rx,ram,RAM vector: DUART channel A receive (2nd serial port)
+0x0000E6,vec_serial_a_tx,ram,RAM vector: DUART channel A transmit (2nd serial port)
+0x00049D,boot_mode_byte,ram,boot-mode/status byte set from the power-on panel read
+0xFC3000,display_latch,io,display/control latch (inferred)
+0xFC4000,panel_scanner,io,front-panel/keyboard scanner (status 0xFC4001 bit4; data 0xFC4003)
+0xFC4800,duart,io,"68681/2681 DUART: ch B = MIDI (31.25k), ch A = 2nd serial"
+0xFC4811,duart_mrb,io,DUART MR1B/MR2B (channel B mode)
+0xFC4813,duart_srb,io,DUART status reg B (bit0 = RxRDY)
+0xFC4815,duart_crb,io,DUART command reg B
+0xFC4817,duart_hrb,io,DUART RHRB/THRB (channel B RX/TX holding)
+0xFC5000,periph_scsi_doc,io,peripheral bank - SCSI or DOC config (inferred)
+0xFC5400,periph_disk_latch,io,peripheral in the disk-block read path (inferred)
+0xFC6000,mc68302_sim,io,"68302 dual-port RAM + SIM regs (GIMR 0xFC6812; CS 0xFC6830-3E)"
+0xFF8000,gate_array,io,"custom gate array: display, key-matrix, timers (inferred)"
+0xFFF82000,rom_vector_template,data,ROM template copied to the low-RAM handler-pointer table
+0xFFF87E5C,task_scheduler,function,resident cooperative task scheduler (links the disk-OS overlay)
+0xFFF88280,fatal_handler,function,exception handler: loads error code then calls debug monitor
+0xFFF882DA,irq_stub,function,generic unexpected-interrupt no-op stub (ROM default for vec 0xDE)
+0xFFF884BE,midi_in_isr,function,"DUART ch B RxRDY ISR (vec 86): movea.l (0xDE).w,A0; jmp (A0)"
+0xFFF89BDE,midi_loop_test,function,service MIDI LOOP: MIDI-OUT to MIDI-IN cable test (polled)
+0xFFF89D46,debug_monitor,function,"serial ASCII memory R/W + register monitor, DUART ch B (MIDI)"
+0xFFF8A166,post,function,"power-on self test: RAM/SIMM banks, supply, ESP RAM"
+0xFFFB8114,overlay_magic_check,function,validates disk-OS overlay magic word == 0x4642 (else error 0x14)
+0xFFFB8CFC,read_boot_key,function,reads the power-on panel state (0xFC4000) into boot-mode byte 0x49D
+0xFFFB8E06,reset_continuation,function,reset path reprograms 68302 chip-selects then runs here
+0xFFFB928C,block_read_retry,function,disk block read with 4x retry
+0xFFFB92CE,storage_bringup,function,floppy + SCSI bring-up (device IDs 3/4)
+0xFFFB93F4,overlay_version_gate,function,ROM-vs-OS version gate (OVERLAY/RAM VERSION MISMATCH)
+0xFFFBADB2,block_read,function,read one 512-byte disk block
+0xFFFBB0B2,scsi_prim_1,function,SCSI-1 CDB primitive (direct-access storage)
+0xFFFBB100,scsi_prim_2,function,SCSI-1 CDB primitive (direct-access storage)
+0xFFFBB25A,scsi_prim_3,function,SCSI-1 CDB primitive (direct-access storage)
+0xFFFBB5C0,scsi_prim_4,function,SCSI-1 CDB primitive (direct-access storage)

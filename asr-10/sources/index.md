@@ -13,13 +13,17 @@ Facts are paraphrased from these documents, not quoted.
 
 | ID | Build | Size | SHA-256 | Where from |
 |---|---|---|---|---|
-| R1 | none | — | — | no image was read |
+| R1 | ASR-10 boot ROM ("ROM BIOS") **1.50B**, two 27C010 EPROMs: lower (odd bytes) CRC32 `8e437843`, upper (even bytes) CRC32 `b37cd3b6`; joined, upper byte first | 2 × 131,072; 262,144 joined | joined: `fe290ea4e52e7c9d229cc6e19529fdc6e5b33e74ddfcd54345660121a19cabbf` | a community EPROM-dump archive, [DBWBP's synth EPROM dumps](https://dbwbp.com/index.php/9-misc/37-synth-eprom-dumps); the CRC32s match MAME's `asr10` set ([esqasr.cpp](https://github.com/mamedev/mame/blob/master/src/mame/ensoniq/esqasr.cpp)) |
+| R2 | ASR OS **3.53**, as the Chicken Systems DiskWriter installer `asr353os.exe` | 295,581 | `3276bf47f578398d608f2b33e8350f5db66f95c4ae62e8f8a13fbda38d44a571` | owners' circulation (reported); the installer's format is in [file-formats.md](https://wiki.jamtronix.com/asr-10/file-formats/index.md#os-installer) |
+| R3 | ASR OS 3.53 disk image `asr353os.eda`, unpacked from R2 | 275,457 | `d6ff7b93f2ad8f3a554597dba692e8627af4b7ecce8748abcf3c03b94380e7fd` | R2, decoded (code) |
 
 ## Tools
 
 | ID | Tool | Used for |
 |---|---|---|
 | T1 | pdftotext | reading the service manual |
+| T2 | [Ghidra](https://ghidra-sre.org/) 12.2, its own `68000:BE:32:default` language | both images (R1, R3); see the [Ghidra quick start](https://wiki.jamtronix.com/asr-10/boot-and-firmware/index.md#ghidra-quick-start) |
+| T3 | a short LZHUF decoder (the classic public-domain algorithm) | unpacking R2's archive (F-rows in [file-formats.md](https://wiki.jamtronix.com/asr-10/file-formats/index.md#os-installer)) |
 
 ## Prior art
 

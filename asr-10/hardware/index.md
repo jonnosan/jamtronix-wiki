@@ -110,7 +110,7 @@ None known.
 | H2 | Ensoniq ES5506 (OTTO) | sample playback | — | documented (service manual names OTTO, U29); reported ([MAME esqasr.cpp](https://github.com/mamedev/mame/blob/master/src/mame/ensoniq/esqasr.cpp)) |
 | H3 | Ensoniq ES5510 (ESP) | effects DSP | — | documented (service manual names ESP); reported ([MAME esqasr.cpp](https://github.com/mamedev/mame/blob/master/src/mame/ensoniq/esqasr.cpp)) |
 | H4 | NEC µPD72069 | floppy controller | chip select 3 | documented (error codes name it); reported ([peroberg/OpenASR](https://github.com/peroberg/OpenASR)) |
-| H5 | Signetics 2681 DUART | MIDI and the panel link | chip select 2 | reported ([peroberg/OpenASR](https://github.com/peroberg/OpenASR), [dudumil/Ensoniq-ASR-10-Emulator](https://github.com/dudumil/Ensoniq-ASR-10-Emulator)) |
+| H5 | Signetics 2681 DUART | MIDI on channel B; a second serial port on channel A | `0xFC4800` (code); chip select 2 | code (address, channel B = MIDI); inferred (what channel A is wired to); reported ([peroberg/OpenASR](https://github.com/peroberg/OpenASR), [dudumil/Ensoniq-ASR-10-Emulator](https://github.com/dudumil/Ensoniq-ASR-10-Emulator)) |
 | H6 | WD33C93A | SCSI (SP-3) | chip select 4 | reported ([peroberg/OpenASR](https://github.com/peroberg/OpenASR)) |
 | H7 | AD1879 | A/D converter | — | reported ([dudumil/Ensoniq-ASR-10-Emulator](https://github.com/dudumil/Ensoniq-ASR-10-Emulator)) |
 
@@ -120,8 +120,17 @@ None known.
 |---|---|---|---|
 | A1 | `0x000000`–`0x03FFFF` | boot ROM | reported ([MAME esqasr.cpp](https://github.com/mamedev/mame/blob/master/src/mame/ensoniq/esqasr.cpp)) |
 | A2 | `0xFB0000`–`0xFCFFFF` | OS RAM | reported ([MAME esqasr.cpp](https://github.com/mamedev/mame/blob/master/src/mame/ensoniq/esqasr.cpp)) |
+| A3 | `0x000000`–`0x0003FF` | after reset: the CPU vectors and a table of handler pointers in RAM, filled from a template in the ROM at `0xFFF82000` | code (ROM 1.50B) |
+| A4 | `0x000400`–`0x007FFF` | the ROM's working variables (`0x49D`: the boot mode) | code |
+| A5 | `0x008000`, `0x400000`, `0x800000`, `0xC00000` | the four RAM banks the start-up test checks (SIMMs) | code |
+| A6 | `0xFFF80000`–`0xFFFBFFFF` | the boot ROM where it runs after reset; its top 32 KB also answer at `0xFF8000`–`0xFFFFFF` for short addressing | code |
+| A7 | `0xFC3000`, `0xFC5000`, `0xFC5400` | a display or control latch; a peripheral bank (SCSI or sound-chip setup); a latch in the disk read path | code (addresses); inferred (roles) |
+| A8 | `0xFC4000` | the panel and keyboard scanner: status `0xFC4001` (bit 4, key ready), data `0xFC4003` | code |
+| A9 | `0xFC4800` | the DUART (H5) | code |
+| A10 | `0xFC6000`–`0xFC6FFF` | the 68302's own RAM and registers (interrupt mask `0xFC6812`, chip selects `0xFC6830`–`0xFC683E`, chip select 0 the ROM) | code |
+| A11 | `0xFF8000`–`0xFF8FFF` | a custom gate array: display, key matrix, timers; the OS sends bytes out through `0xFF8434`–`0xFF8436` | code (addresses); inferred (roles) |
 
-MAME's map is a skeleton; [peroberg/OpenASR](https://github.com/peroberg/OpenASR) models the 68302's chip selects in more detail.
+MAME's map (A1, A2) is a skeleton; [peroberg/OpenASR](https://github.com/peroberg/OpenASR) models the 68302's chip selects in more detail. A3 to A11 are from the boot ROM 1.50B and the OS 3.53 code. MAME's A1 is where the ROM answers at reset only; the code runs it at A6 once the chip selects are set. How the chip selects share the top of the map between the ROM (A6) and the OS overlay, which runs from `0xFFF90000` ([J3](https://wiki.jamtronix.com/asr-10/boot-and-firmware/index.md#J3)), is an open question ([Q4](https://wiki.jamtronix.com/asr-10/boot-and-firmware/index.md#Q4)).
 
 ## Sources
 

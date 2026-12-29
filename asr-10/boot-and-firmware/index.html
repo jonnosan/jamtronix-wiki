@@ -29,11 +29,11 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 .hub dd a{white-space:nowrap}@media(max-width:480px){.hub{grid-template-columns:minmax(0,1fr)}.hub dd{margin-bottom:.4rem}}
 .copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Ensoniq ASR-10 and EPS-16 Plus: Boot and firmware", "url": "https://wiki.jamtronix.com/asr-10/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-28", "description": "Ensoniq ASR-10 and EPS-16 Plus: flash layout, boot, power-on keys, update and recovery"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Ensoniq ASR-10 and EPS-16 Plus: Boot and firmware"><meta property="og:url" content="https://wiki.jamtronix.com/asr-10/boot-and-firmware/"><meta property="og:description" content="Ensoniq ASR-10 and EPS-16 Plus: flash layout, boot, power-on keys, update and recovery"><meta property="og:image" content="https://wiki.jamtronix.com/og/asr-10.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Ensoniq ASR-10 and EPS-16 Plus: Boot and firmware", "url": "https://wiki.jamtronix.com/asr-10/boot-and-firmware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-30", "description": "Ensoniq ASR-10 and EPS-16 Plus: flash layout, boot, power-on keys, update and recovery"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Ensoniq ASR-10 and EPS-16 Plus: Boot and firmware"><meta property="og:url" content="https://wiki.jamtronix.com/asr-10/boot-and-firmware/"><meta property="og:description" content="Ensoniq ASR-10 and EPS-16 Plus: flash layout, boot, power-on keys, update and recovery"><meta property="og:image" content="https://wiki.jamtronix.com/og/asr-10.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
 <header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#boot-sequence">Boot sequence</a></li><ul><li><a href="#error-codes">Error codes</a></li></ul><li><a href="#firmware-update">Firmware update</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">ASR-10 and EPS-16 Plus pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/ensoniq/">Ensoniq</a> › <a href="/asr-10/">ASR-10 and EPS-16 Plus</a> › Boot and firmware · last changed 28 Dec 2026 (b36a193) · <a id="report" data-title="ASR-10 and EPS-16 Plus Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/asr-10/boot-and-firmware.md">GitHub</a> · <a href="/asr-10/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Ensoniq ASR-10 and EPS-16 Plus: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/asr-10/boot-and-firmware/ (last changed 28 Dec 2026, b36a193). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/asr-10/" >Overview</a><a href="/asr-10/midi-documented/" >Documented MIDI</a><a href="/asr-10/midi-undocumented/" >Undocumented MIDI</a><a href="/asr-10/hardware/" >Hardware</a><a href="/asr-10/boot-and-firmware/" class="on">Boot and firmware</a><a href="/asr-10/file-formats/" >File formats</a><a href="/asr-10/menu-map/" >Menu map</a><a href="/asr-10/sources/" >Sources</a><a href="/asr-10/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="ensoniq-asr-10-and-eps-16-plus-boot-and-firmware">Ensoniq ASR-10 and EPS-16 Plus: boot and firmware</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#boot-sequence">Boot sequence</a></li><ul><li><a href="#error-codes">Error codes</a></li></ul><li><a href="#firmware-update">Firmware update</a></li><li><a href="#ghidra-quick-start">Ghidra quick start</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">ASR-10 and EPS-16 Plus pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/ensoniq/">Ensoniq</a> › <a href="/asr-10/">ASR-10 and EPS-16 Plus</a> › Boot and firmware · last changed 30 Dec 2026 (ed7e24b) · <a id="report" data-title="ASR-10 and EPS-16 Plus Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/asr-10/boot-and-firmware.md">GitHub</a> · <a href="/asr-10/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Ensoniq ASR-10 and EPS-16 Plus: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/asr-10/boot-and-firmware/ (last changed 30 Dec 2026, ed7e24b). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/asr-10/" >Overview</a><a href="/asr-10/midi-documented/" >Documented MIDI</a><a href="/asr-10/midi-undocumented/" >Undocumented MIDI</a><a href="/asr-10/hardware/" >Hardware</a><a href="/asr-10/boot-and-firmware/" class="on">Boot and firmware</a><a href="/asr-10/file-formats/" >File formats</a><a href="/asr-10/menu-map/" >Menu map</a><a href="/asr-10/sources/" >Sources</a><a href="/asr-10/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="ensoniq-asr-10-and-eps-16-plus-boot-and-firmware">Ensoniq ASR-10 and EPS-16 Plus: boot and firmware</h1>
 <h2 id="firmware-images">Firmware images</h2>
 <p>Two parts: a boot ROM in EPROMs, which Ensoniq calls the O.S. EPROMs and owners the ROM BIOS, and the operating system, loaded from disk at every start (<span class="t t-documented">documented</span>: service manual).</p>
 <div class="tw"><table>
@@ -84,7 +84,31 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 </tr>
 </tbody>
 </table></div>
-<p>No image is linked: Ensoniq's OS disks were sent to owners, not published by Ensoniq for download.</p>
+<p>Read here: the boot ROM 1.50B and OS 3.53 (<a href="/asr-10/sources/#firmware-builds-read">R1 to R3</a>). No image is linked: Ensoniq's OS disks were sent to owners, not published by Ensoniq for download.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Part</th>
+<th>What the code shows</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="V7" href="#V7">V7</a></td>
+<td>Boot ROM 1.50B</td>
+<td>a resident kernel, not only a loader: reset and 68302 set-up, a start-up test, the disk and SCSI drivers, the MIDI port's interrupt, a task scheduler, the service test pages and a serial monitor (B7 to B11)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="V8" href="#V8">V8</a></td>
+<td>OS 3.53</td>
+<td>a RAM overlay linked into that kernel through a table of handler pointers and the scheduler; it has no reset vectors and no MIDI interrupt of its own, and reaches MIDI and the I/O through calls into the ROM</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="boot-sequence">Boot sequence</h2>
 <div class="tw"><table>
 <thead>
@@ -124,6 +148,31 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <td><a class="rid" id="B6" href="#B6">B6</a></td>
 <td>before B1, at reset: the boot ROM runs from <code>0x000000</code>, copies a short stub into the 68302's internal RAM at <code>0xFC0800</code>, and the stub moves chip select 0 so the ROM sits at <code>0xFFF80000</code> and low memory becomes RAM, then continues at <code>0xFFF80210</code></td>
 <td><span class="t t-reported">reported</span> (<a href="https://www.i-machine.fr/reverse/asr10">I-Machine</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="B7" href="#B7">B7</a></td>
+<td>the code's reset path: stack <code>0x300</code>, start <code>0x0C</code>; it reprograms the 68302's chip selects and continues at <code>0xFFFB8E06</code></td>
+<td><span class="t t-code">code</span> (ROM 1.50B)</td>
+</tr>
+<tr>
+<td><a class="rid" id="B8" href="#B8">B8</a></td>
+<td>at every start the ROM tests the RAM banks and SIMMs (<code>RAM TEST1/2 FAILED</code>, <code>SIMMS PASSED</code>), the supply (<code>LOW VOLTAGE</code>, <code>HIGH VOLTAGE</code>) and the ESP's RAM</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B9" href="#B9">B9</a></td>
+<td>it brings up the floppy and SCSI, reads the OS in 512-byte blocks (four tries each) and accepts it only if a magic word reads <code>0x4642</code> (else error <code>14</code> hex) and the ROM and OS versions agree (<code>OVERLAY/RAM VERSION MISMATCH</code>); no other check of the OS was seen</td>
+<td><span class="t t-code">code</span>; the absence of other checks is <span class="t t-inferred">inferred</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B10" href="#B10">B10</a></td>
+<td>at power-on the ROM reads the panel scanner into a boot-mode byte at <code>0x49D</code>; which keys select what is not traced</td>
+<td><span class="t t-code">code</span> (the read); open (the keys)</td>
+</tr>
+<tr>
+<td><a class="rid" id="B11" href="#B11">B11</a></td>
+<td><strong>a serial monitor in the ROM</strong> (<code>0xFFF89D46</code>): on the MIDI port, it reads ASCII commands and writes ASCII replies, reads and writes memory and shows the registers. It backs the GPR MONITOR and INSTRUCTION MONITOR pages (K2), and every unhandled CPU exception goes to it through the error handler <code>0xFFF88280</code>, so a crashed unit sits in it</td>
+<td><span class="t t-code">code</span></td>
 </tr>
 </tbody>
 </table></div>
@@ -181,13 +230,66 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 </tr>
 <tr>
 <td><a class="rid" id="U3" href="#U3">U3</a></td>
-<td>A bad OS disk leaves the boot ROM untouched: any good OS disk starts the unit again</td>
-<td><span class="t t-inferred">inferred</span></td>
+<td>A bad OS disk leaves the boot ROM untouched: any good OS disk starts the unit again; the ROM refuses an OS whose magic word or version is wrong (B9)</td>
+<td><span class="t t-inferred">inferred</span> (recovery); <span class="t t-code">code</span> (the checks)</td>
 </tr>
 <tr>
 <td><a class="rid" id="U4" href="#U4">U4</a></td>
 <td>Rack units run the same OS disk as keyboards; the ASR-88 has its own EPROMs</td>
 <td><span class="t t-documented">documented</span> (service manual)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="ghidra-quick-start">Ghidra quick start</h2>
+<p>For your own session on your own copies of the two images (<a href="/asr-10/sources/#firmware-builds-read">R1 and R3</a>); we publish
+no image. There are two labels files, one per image, each loaded into its own Ghidra program by
+<a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py">import_labels.py</a> (<a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md">how</a>): <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/asr-10/ghidra-labels-rombios.csv">ghidra-labels-rombios.csv</a>
+for the boot ROM and <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/asr-10/ghidra-labels-diskos.csv">ghidra-labels-diskos.csv</a> for the OS.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Step</th>
+<th>Detail</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="J1" href="#J1">J1</a></td>
+<td>Images</td>
+<td>boot ROM: join the two EPROMs a byte each, the upper (even) chip first, 262,144 bytes, SHA-256 <code>fe290ea4…cabbf</code> (R1). OS: unpack <code>asr353os.exe</code> (<a href="/asr-10/file-formats/#os-installer">N1 to N3</a>) to <code>asr353os.eda</code>, 275,457 bytes, SHA-256 <code>d6ff7b93…e380e7fd</code> (R3)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J2" href="#J2">J2</a></td>
+<td>Language</td>
+<td><code>68000:BE:32:default</code>, Ghidra's own, raw binary, for both. The 68302's on-chip peripherals have no Ghidra definition: add their registers by hand from <a href="/asr-10/hardware/#memory-map">the memory map</a> (A10)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J3" href="#J3">J3</a></td>
+<td>Memory blocks</td>
+<td>boot ROM: the image at <code>0xFFF80000</code>; RAM from <code>0x000000</code> (vectors and variables, A3, A4); I/O at <code>0xFC3000</code>–<code>0xFC6FFF</code> and <code>0xFF8000</code>. OS: two blocks, not one: the image from file offset 0 at <code>0xFFF88000</code>, so that file offset <code>0x8000</code> is the code at <code>0xFFF90000</code> and <code>0xC000</code> the dispatch table at <code>0xFFF94000</code>; and the 53 KB low-RAM segment, which sits in the file at the same offset as its address, as a second block at <code>0x00010000</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J4" href="#J4">J4</a></td>
+<td>Entry points</td>
+<td>boot ROM: reset stack <code>0x300</code>, start <code>0x0C</code>, then <code>0xFFFB8E06</code> (B7); the MIDI-in interrupt is vector 86, <code>0xFFF884BE</code>. OS: <code>0xFFF90000</code>, which leads to the event dispatcher <code>0xFFF9005E</code> (76 cases) and its 87-entry jump table at <code>0xFFF93FE0</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J5" href="#J5">J5</a></td>
+<td>Where to start</td>
+<td>boot ROM: the start-up test <code>0xFFF8A166</code>, the panel read <code>0xFFFB8CFC</code>, the serial monitor <code>0xFFF89D46</code>, the MIDI loop test <code>0xFFF89BDE</code>, the OS checks <code>0xFFFB8114</code> and <code>0xFFFB93F4</code>. OS: the dispatcher, and the SCSI command builder <code>0xFFF9F060</code> behind backup, restore and the Akai and Roland disk translation</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J6" href="#J6">J6</a></td>
+<td>Traps</td>
+<td>with the OS at one base only, the low-RAM segment reads as data. The OS calls the ROM by short absolute addresses (<code>0x88C0</code>, <code>0x88C4</code>, <code>0x8D3E</code>, <code>0xA8FE</code>), which land in the ROM's alias at the top of the map. The MIDI interrupt jumps through RAM pointer <code>0xDE</code>, whose ROM default does nothing, and neither image is seen to set it. Where the documented SysEx commands (<a href="/asr-10/midi-documented/">Documented MIDI</a>) are parsed was not found in either image</td>
+<td><span class="t t-code">code</span></td>
 </tr>
 </tbody>
 </table></div>
@@ -212,9 +314,21 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <td><a class="rid" id="Q3" href="#Q3">Q3</a></td>
 <td>Whether 3.53 differs from 3.52 at all (the knowledge base does not know)</td>
 </tr>
+<tr>
+<td><a class="rid" id="Q4" href="#Q4">Q4</a></td>
+<td>How the chip selects divide the top of the map: the ROM runs from <code>0xFFF80000</code> and the OS's main code from <code>0xFFF90000</code>, inside the ROM's 256 KB span as a flat map (<a href="/asr-10/hardware/#memory-map">memory map</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q5" href="#Q5">Q5</a></td>
+<td>The serial monitor's command syntax (B11): only its characters (<code>0</code>–<code>9</code>, <code>@</code>, <code>#</code> to end) are known</td>
+</tr>
+<tr>
+<td><a class="rid" id="Q6" href="#Q6">Q6</a></td>
+<td>Which key held at power-on (B10) opens the service pages, if any, and what DUART channel A is wired to</td>
+</tr>
 </tbody>
-</table></div><div data-pagefind-ignore><h2 id="pages">ASR-10 and EPS-16 Plus pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/asr-10/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/asr-10/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/asr-10/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/asr-10/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/asr-10/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/asr-10/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/asr-10/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/asr-10/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>29 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 30 Dec 2026 from 8e26650 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+</table></div><div data-pagefind-ignore><h2 id="pages">ASR-10 and EPS-16 Plus pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/asr-10/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/asr-10/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/asr-10/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/asr-10/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/asr-10/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/asr-10/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/asr-10/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/asr-10/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>30 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 30 Dec 2026 from ed7e24b · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

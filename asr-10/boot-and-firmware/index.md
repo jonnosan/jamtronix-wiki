@@ -13,7 +13,12 @@ Two parts: a boot ROM in EPROMs, which Ensoniq calls the O.S. EPROMs and owners 
 | V5 | EPS-16 Plus OS | 1.00, 1.10, 1.17 and 1.19 (unreleased betas with a load-file sequencer event), 1.30 (the last); boot ROM 1.00F in MAME's set | reported ([Ensoniq EPS/ASR knowledge base](https://ensoniqsamplers.com/epsasr/026.html), [MAME esq5505.cpp](https://github.com/mamedev/mame/blob/master/src/mame/ensoniq/esq5505.cpp)) |
 | V6 | Keyboard scanner | keyboard software 2.40, then 2.41 from 16 March 1993 (fixes missed buttons and garbled display) | documented (service manual) |
 
-No image is linked: Ensoniq's OS disks were sent to owners, not published by Ensoniq for download.
+Read here: the boot ROM 1.50B and OS 3.53 ([R1 to R3](https://wiki.jamtronix.com/asr-10/sources/index.md#firmware-builds-read)). No image is linked: Ensoniq's OS disks were sent to owners, not published by Ensoniq for download.
+
+| ID | Part | What the code shows | Tag |
+|---|---|---|---|
+| V7 | Boot ROM 1.50B | a resident kernel, not only a loader: reset and 68302 set-up, a start-up test, the disk and SCSI drivers, the MIDI port's interrupt, a task scheduler, the service test pages and a serial monitor (B7 to B11) | code |
+| V8 | OS 3.53 | a RAM overlay linked into that kernel through a table of handler pointers and the scheduler; it has no reset vectors and no MIDI interrupt of its own, and reaches MIDI and the I/O through calls into the ROM | code |
 
 ## Boot sequence
 
@@ -25,6 +30,11 @@ No image is linked: Ensoniq's OS disks were sent to owners, not published by Ens
 | B4 | keyboard models calibrate the keys: TUNING KBD - HANDS OFF | documented (service manual) |
 | B5 | a load failure of the ESP microcode shows as SYSTEM ERROR or dry outputs | documented (service manual) |
 | B6 | before B1, at reset: the boot ROM runs from `0x000000`, copies a short stub into the 68302's internal RAM at `0xFC0800`, and the stub moves chip select 0 so the ROM sits at `0xFFF80000` and low memory becomes RAM, then continues at `0xFFF80210` | reported ([I-Machine](https://www.i-machine.fr/reverse/asr10)) |
+| B7 | the code's reset path: stack `0x300`, start `0x0C`; it reprograms the 68302's chip selects and continues at `0xFFFB8E06` | code (ROM 1.50B) |
+| B8 | at every start the ROM tests the RAM banks and SIMMs (`RAM TEST1/2 FAILED`, `SIMMS PASSED`), the supply (`LOW VOLTAGE`, `HIGH VOLTAGE`) and the ESP's RAM | code |
+| B9 | it brings up the floppy and SCSI, reads the OS in 512-byte blocks (four tries each) and accepts it only if a magic word reads `0x4642` (else error `14` hex) and the ROM and OS versions agree (`OVERLAY/RAM VERSION MISMATCH`); no other check of the OS was seen | code; the absence of other checks is inferred |
+| B10 | at power-on the ROM reads the panel scanner into a boot-mode byte at `0x49D`; which keys select what is not traced | code (the read); open (the keys) |
+| B11 | **a serial monitor in the ROM** (`0xFFF89D46`): on the MIDI port, it reads ASCII commands and writes ASCII replies, reads and writes memory and shows the registers. It backs the GPR MONITOR and INSTRUCTION MONITOR pages (K2), and every unhandled CPU exception goes to it through the error handler `0xFFF88280`, so a crashed unit sits in it | code |
 
 | ID | Keys | Result | Tag |
 |---|---|---|---|
@@ -42,8 +52,24 @@ The service manual lists system errors (for example 009, no LRCLK to the 68302; 
 |---|---|---|
 | U1 | OS: boot from the new OS disk; COPY OS TO DISK copies the running OS to another disk, with limits: a destination must be empty, or of the same density, depending on the ROM and OS versions involved; COPY DISK has no such limits | documented (service manual) |
 | U2 | Boot ROM: replace the two EPROMs (U19 lower, U22 upper); OS 1.50 and later need ROM 1.50B, which came with the SCSI and DI-10 kits | documented (service manual) |
-| U3 | A bad OS disk leaves the boot ROM untouched: any good OS disk starts the unit again | inferred |
+| U3 | A bad OS disk leaves the boot ROM untouched: any good OS disk starts the unit again; the ROM refuses an OS whose magic word or version is wrong (B9) | inferred (recovery); code (the checks) |
 | U4 | Rack units run the same OS disk as keyboards; the ASR-88 has its own EPROMs | documented (service manual) |
+
+## Ghidra quick start
+
+For your own session on your own copies of the two images ([R1 and R3](https://wiki.jamtronix.com/asr-10/sources/index.md#firmware-builds-read)); we publish
+no image. There are two labels files, one per image, each loaded into its own Ghidra program by
+[import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)): [ghidra-labels-rombios.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/asr-10/ghidra-labels-rombios.csv)
+for the boot ROM and [ghidra-labels-diskos.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/asr-10/ghidra-labels-diskos.csv) for the OS.
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Images | boot ROM: join the two EPROMs a byte each, the upper (even) chip first, 262,144 bytes, SHA-256 `fe290ea4…cabbf` (R1). OS: unpack `asr353os.exe` ([N1 to N3](https://wiki.jamtronix.com/asr-10/file-formats/index.md#os-installer)) to `asr353os.eda`, 275,457 bytes, SHA-256 `d6ff7b93…e380e7fd` (R3) | code |
+| J2 | Language | `68000:BE:32:default`, Ghidra's own, raw binary, for both. The 68302's on-chip peripherals have no Ghidra definition: add their registers by hand from [the memory map](https://wiki.jamtronix.com/asr-10/hardware/index.md#memory-map) (A10) | code |
+| J3 | Memory blocks | boot ROM: the image at `0xFFF80000`; RAM from `0x000000` (vectors and variables, A3, A4); I/O at `0xFC3000`–`0xFC6FFF` and `0xFF8000`. OS: two blocks, not one: the image from file offset 0 at `0xFFF88000`, so that file offset `0x8000` is the code at `0xFFF90000` and `0xC000` the dispatch table at `0xFFF94000`; and the 53 KB low-RAM segment, which sits in the file at the same offset as its address, as a second block at `0x00010000` | code |
+| J4 | Entry points | boot ROM: reset stack `0x300`, start `0x0C`, then `0xFFFB8E06` (B7); the MIDI-in interrupt is vector 86, `0xFFF884BE`. OS: `0xFFF90000`, which leads to the event dispatcher `0xFFF9005E` (76 cases) and its 87-entry jump table at `0xFFF93FE0` | code |
+| J5 | Where to start | boot ROM: the start-up test `0xFFF8A166`, the panel read `0xFFFB8CFC`, the serial monitor `0xFFF89D46`, the MIDI loop test `0xFFF89BDE`, the OS checks `0xFFFB8114` and `0xFFFB93F4`. OS: the dispatcher, and the SCSI command builder `0xFFF9F060` behind backup, restore and the Akai and Roland disk translation | code |
+| J6 | Traps | with the OS at one base only, the low-RAM segment reads as data. The OS calls the ROM by short absolute addresses (`0x88C0`, `0x88C4`, `0x8D3E`, `0xA8FE`), which land in the ROM's alias at the top of the map. The MIDI interrupt jumps through RAM pointer `0xDE`, whose ROM default does nothing, and neither image is seen to set it. Where the documented SysEx commands ([midi-documented.md](https://wiki.jamtronix.com/asr-10/midi-documented/index.md)) are parsed was not found in either image | code |
 
 ## Open questions
 
@@ -52,3 +78,6 @@ The service manual lists system errors (for example 009, no LRCLK to the 68302; 
 | Q1 | Dates and notes for OS 2.01 to 3.53 beyond the service manual's |
 | Q2 | Whether any key held at power-on does anything on the ASR-10 |
 | Q3 | Whether 3.53 differs from 3.52 at all (the knowledge base does not know) |
+| Q4 | How the chip selects divide the top of the map: the ROM runs from `0xFFF80000` and the OS's main code from `0xFFF90000`, inside the ROM's 256 KB span as a flat map ([memory map](https://wiki.jamtronix.com/asr-10/hardware/index.md#memory-map)) |
+| Q5 | The serial monitor's command syntax (B11): only its characters (`0`–`9`, `@`, `#` to end) are known |
+| Q6 | Which key held at power-on (B10) opens the service pages, if any, and what DUART channel A is wired to |

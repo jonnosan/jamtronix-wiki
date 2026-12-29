@@ -63,6 +63,17 @@ The two sources disagree on the order of `17`–`1B`: [Young Monkey](https://www
 | P3 | `.GKH` | an older image with a short header, disk or file, no block alignment | reported ([Ensoniq EPS/ASR knowledge base](https://ensoniqsamplers.com/epsasr/012.html)) |
 | P4 | `.INS` | the same as `.EFE` under another name | reported ([Ensoniq EPS/ASR knowledge base](https://ensoniqsamplers.com/epsasr/012.html)) |
 
+### OS installer
+
+The OS 3.53 file that circulates (R2 in [sources.md](https://wiki.jamtronix.com/asr-10/sources/index.md#firmware-builds-read)) is a Windows installer, not a disk image. What it holds, from the code:
+
+| ID | Layer | What it is | Tag |
+|---|---|---|---|
+| N1 | Wrapper | a 16-bit Windows self-extractor (MZ, then NE at `0x100`), with an archive appended at file offset `0x5F00` (`ARCV`/`BLCK` records) holding eight files | code |
+| N2 | Compression | the OS file in the archive is stored with method `0x21`: LZHUF (adaptive Huffman over LZSS, 4,096-byte window filled with spaces, write cursor `0xDC3`, symbol `256` ends the stream, `257`–`286` are matches of 3 to 32 bytes) | code |
+| N3 | The payload | `asr353os.eda`, 275,457 bytes: an Ensoniq disk image as written by Chicken Systems' tools (banner `ASR-10 Disk`, label `ASR353OID`), not a second container | code |
+| N4 | The OS inside | a RAM overlay for the boot ROM, in two code segments (see the [Ghidra quick start](https://wiki.jamtronix.com/asr-10/boot-and-firmware/index.md#ghidra-quick-start)), plus the effect catalogue of the ESP | code |
+
 ### Tools
 
 | ID | Tool | Reads, writes | Tag |
