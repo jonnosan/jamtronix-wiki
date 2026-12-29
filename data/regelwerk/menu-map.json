@@ -1,0 +1,505 @@
+{
+ "device": "regelwerk",
+ "home": [
+  "fader"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "Dec -1/<, Inc +1/> (menu buttons 1, 2)",
+   "What it does": "step left or right in a page or string; lower or raise a value by one",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C2",
+   "Control": "Menu buttons 3–16",
+   "What it does": "open a menu; pressing again steps through its pages",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C3",
+   "Control": "Alpha dial",
+   "What it does": "change the value shown; also picks a fader in fader mode",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C4",
+   "Control": "24 fader select keys (upper row, with LEDs)",
+   "What it does": "pick the fader to show or edit; in the tool menus, bank and number keys for presets, patterns and snapshots; in sequencer mode, keys 9–24 are gate on/off for steps 1–16",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C5",
+   "Control": "24 key on/off keys (lower row, with LEDs)",
+   "What it does": "each key's on and off events and its fader's mute; in sequencer mode, keys 9–16 select a track and 17–24 switch tracks on",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C6",
+   "Control": "24 faders",
+   "What it does": "send their events; in sequencer mode faders 9–24 set the notes or velocities of steps 1–16, and only faders 1–8 keep fader-mode duty",
+   "Remote": "the fader's stored value can be set by a matching MIDI event (`UpdateFad`)",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C7",
+   "Control": "START, STOP, CONT",
+   "What it does": "run from the start, stop (first press pauses, the second stops and sends all notes off), continue; each sends its real-time message and string",
+   "Remote": "`FA`, `FC`, `FB` at the chosen input, in an external MIDI sync mode",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C8",
+   "Control": "TEMPO",
+   "What it does": "shows and sets the tempo, 50–255 BPM, kept with the pattern",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C9",
+   "Control": "<< (REW), >> (FORW)",
+   "What it does": "send their strings only",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C10",
+   "Control": "SNAPSHOT",
+   "What it does": "sends every fader's event and arms a store to a snapshot slot",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C11",
+   "Control": "ENTER/OK",
+   "What it does": "confirms; its LED blinks when a confirmation is due",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C12",
+   "Control": "2 x 16 LCD",
+   "What it does": "the page, or in fader mode a monitor of the fader's event",
+   "Remote": "none",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "fader": {
+   "ID": "S1",
+   "State": "`fader`",
+   "You see": "fader mode: the fader's name, position and value over its event and data bytes",
+   "Path": "(home)",
+   "Set here": "nothing; moving or selecting a fader sends its event",
+   "Tag": "documented; that it is the start state reported ([Sound On Sound](https://www.soundonsound.com/reviews/doepfer-regelwerk))"
+  },
+  "faderedit": {
+   "ID": "S2",
+   "State": "`faderedit`",
+   "You see": "Fader Edit for the selected fader",
+   "Path": "FADER EDIT",
+   "Set here": "MIDI channel, event (with the meta events), first data byte, second data byte, string editor",
+   "Tag": "documented"
+  },
+  "faderparam": {
+   "ID": "S3",
+   "State": "`faderparam`",
+   "You see": "Fader Param.",
+   "Path": "FADER PARAM.",
+   "Set here": "lower value, upper value, actuation mode, threshold, MIDI input mode, master/slave, learn mode",
+   "Tag": "documented"
+  },
+  "keyonedit": {
+   "ID": "S4",
+   "State": "`keyonedit`",
+   "You see": "Key On Edit",
+   "Path": "KEY ON EDIT",
+   "Set here": "channel, event, two data bytes, string",
+   "Tag": "documented"
+  },
+  "keyoffedit": {
+   "ID": "S5",
+   "State": "`keyoffedit`",
+   "You see": "Key Off Edit",
+   "Path": "KEY OFF EDIT",
+   "Set here": "the same for the key-off event",
+   "Tag": "documented"
+  },
+  "keyparam": {
+   "ID": "S6",
+   "State": "`keyparam`",
+   "You see": "Key Param.",
+   "Path": "KEY PARAM.",
+   "Set here": "mute value, demute value, switch mode",
+   "Tag": "documented"
+  },
+  "special": {
+   "ID": "S7",
+   "State": "`special`",
+   "You see": "Special Function",
+   "Path": "SPECIAL FUNCT.",
+   "Set here": "hook mode, its threshold, overdub, MIDI lock, fader samples per second",
+   "Tag": "documented"
+  },
+  "stringedit": {
+   "ID": "S8",
+   "State": "`stringedit`",
+   "You see": "String Edit",
+   "Path": "STRING EDIT",
+   "Set here": "the fader's name; the strings for preset, START, STOP, CONT, REW, FORW",
+   "Tag": "documented"
+  },
+  "edittools": {
+   "ID": "S9",
+   "State": "`edittools`",
+   "You see": "Edit Tools",
+   "Path": "EDIT TOOLS",
+   "Set here": "copy a fader's or key's event or string to another",
+   "Tag": "documented"
+  },
+  "snaptools": {
+   "ID": "S10",
+   "State": "`snaptools`",
+   "You see": "Snap Tools",
+   "Path": "SNAP TOOLS",
+   "Set here": "get, store and delete snapshots; memory used",
+   "Tag": "documented"
+  },
+  "prestools": {
+   "ID": "S11",
+   "State": "`prestools`",
+   "You see": "Preset/Pattern Tools",
+   "Path": "PRES/PATT TOOLS",
+   "Set here": "get, store, send by SysEx, initialise a preset or pattern",
+   "Tag": "documented"
+  },
+  "sync": {
+   "ID": "S12",
+   "State": "`sync`",
+   "You see": "`SYNC- INTERN / EXT.`",
+   "Path": "SEQU. SYNC",
+   "Set here": "clock source, continue behaviour, real-time outputs",
+   "Tag": "documented"
+  },
+  "seqparam": {
+   "ID": "S13",
+   "State": "`seqparam`",
+   "You see": "Sequencer Parameters for the selected track",
+   "Path": "SEQU. PARAM.",
+   "Set here": "MIDI channel, note number, step time, gate time, end step",
+   "Tag": "documented"
+  },
+  "seqmode": {
+   "ID": "S14",
+   "State": "`seqmode`",
+   "You see": "Sequencer Mode",
+   "Path": "SEQU. MODE",
+   "Set here": "each step's note and velocity (gate keys choose the step)",
+   "Tag": "documented"
+  },
+  "tempo": {
+   "ID": "S15",
+   "State": "`tempo`",
+   "You see": "the tempo, over the current page",
+   "Path": "TEMPO",
+   "Set here": "50–255 BPM",
+   "Tag": "documented"
+  },
+  "init": {
+   "ID": "S16",
+   "State": "`init`",
+   "You see": "`INIT MENUE! <OK>` / `FORMAT PRESET RAM`",
+   "Path": "power-on: START",
+   "Set here": "nothing",
+   "Tag": "documented"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power",
+   "to": "fader",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; the start state reported ([Sound On Sound](https://www.soundonsound.com/reviews/doepfer-regelwerk))"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: START",
+   "to": "init",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "init"
+   ],
+   "do": "OK",
+   "to": "fader",
+   "when": "formats all user memory first",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "any"
+   ],
+   "do": "FADER MODE",
+   "to": "fader",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "any"
+   ],
+   "do": "FADER EDIT",
+   "to": "faderedit",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "any"
+   ],
+   "do": "FADER PARAM.",
+   "to": "faderparam",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "any"
+   ],
+   "do": "KEY ON EDIT",
+   "to": "keyonedit",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "any"
+   ],
+   "do": "KEY OFF EDIT",
+   "to": "keyoffedit",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "any"
+   ],
+   "do": "KEY PARAM.",
+   "to": "keyparam",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "any"
+   ],
+   "do": "SPECIAL FUNCT.",
+   "to": "special",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "any"
+   ],
+   "do": "STRING EDIT",
+   "to": "stringedit",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "any"
+   ],
+   "do": "EDIT TOOLS",
+   "to": "edittools",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "any"
+   ],
+   "do": "SNAP TOOLS",
+   "to": "snaptools",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "any"
+   ],
+   "do": "PRES/PATT TOOLS",
+   "to": "prestools",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "any"
+   ],
+   "do": "SEQU. SYNC",
+   "to": "sync",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M16",
+   "from": [
+    "any"
+   ],
+   "do": "SEQU. PARAM.",
+   "to": "seqparam",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M17",
+   "from": [
+    "any"
+   ],
+   "do": "SEQU. MODE",
+   "to": "seqmode",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M18",
+   "from": [
+    "any"
+   ],
+   "do": "TEMPO",
+   "to": "tempo",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M19",
+   "from": [
+    "faderedit",
+    "faderparam",
+    "keyonedit",
+    "keyoffedit",
+    "keyparam",
+    "special",
+    "stringedit",
+    "edittools",
+    "snaptools",
+    "prestools",
+    "sync",
+    "seqparam",
+    "seqmode"
+   ],
+   "do": "the same menu button again",
+   "to": "same",
+   "when": "the next page of the menu, round and round",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M20",
+   "from": [
+    "prestools"
+   ],
+   "do": "OK",
+   "to": "same",
+   "when": "on Store or Init: overwrites the slot or the edit buffer; on SysEx: sends the dump",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M21",
+   "from": [
+    "edittools"
+   ],
+   "do": "OK",
+   "to": "same",
+   "when": "copies; there is no undo",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M22",
+   "from": [
+    "faderedit"
+   ],
+   "do": "OK",
+   "to": "fader",
+   "when": "on ending a string's length, the unit leaves the menu",
+   "remote": "none",
+   "tag": "documented; where it lands inferred"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "K1",
+   "Where": "M3",
+   "What happens": "every preset, pattern, string and snapshot is erased",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K2",
+   "Where": "M20",
+   "What happens": "Store and Init overwrite without undo",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K3",
+   "Where": "M21",
+   "What happens": "a copy overwrites the destination fader's data without undo",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K4",
+   "Where": "A received dump",
+   "What happens": "replaces the slot named inside it, whatever is selected",
+   "Tag": "documented"
+  }
+ ],
+ "traps": []
+}

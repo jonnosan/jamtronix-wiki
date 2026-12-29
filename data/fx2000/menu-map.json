@@ -1,0 +1,532 @@
+{
+ "device": "fx2000",
+ "home": [
+  "preset"
+ ],
+ "panel": [
+  {
+   "ID": "P1",
+   "Control": "PRESET",
+   "What it does": "then the wheel picks one of the 200 presets (I.001–I.100, U.001–U.100)",
+   "Remote": "Program Change, with CC 0 for the bank",
+   "Tag": "documented; measured 30 Nov 2026 (the numbering)"
+  },
+  {
+   "ID": "P2",
+   "Control": "EFFECT",
+   "What it does": "then the wheel picks one of the 71 algorithms",
+   "Remote": "CC 102",
+   "Tag": "documented"
+  },
+  {
+   "ID": "P3",
+   "Control": "EDIT",
+   "What it does": "switches the four EDIT knobs between their rows: Edit A–D, then Edit E, Edit F, EQ LO, EQ HI; the EDIT LED chain shows which",
+   "Remote": "none (each parameter has its own CC)",
+   "Tag": "documented"
+  },
+  {
+   "ID": "P4",
+   "Control": "EDIT 1 to EDIT 4 (the four EDIT knobs)",
+   "What it does": "edit the row's parameters (CC 103–110); in SETUP, EDIT 1 picks the MIDI pages, EDIT 2 INPUT, EDIT 3 OUTPUT, EDIT 4 CONFIG. Turned a little, a knob shows its parameter's name for about a second",
+   "Remote": "CC 103–110",
+   "Tag": "documented"
+  },
+  {
+   "ID": "P5",
+   "Control": "MIX/BYPASS",
+   "What it does": "turned: the mix, 0–100%; pushed: bypass, on and off",
+   "Remote": "CC 111; CC 113",
+   "Tag": "documented"
+  },
+  {
+   "ID": "P6",
+   "Control": "STORE",
+   "What it does": "its LED blinks once a preset is edited; press twice to store over the current preset, or once, pick a user slot with the wheel, then again",
+   "Remote": "CC 112 with STOR on",
+   "Tag": "documented"
+  },
+  {
+   "ID": "P7",
+   "Control": "COMPARE",
+   "What it does": "while edited, holds the stored version for comparison (`COMP`); again to return",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "P8",
+   "Control": "SETUP",
+   "What it does": "enters and leaves SETUP mode (its red LED under the EDIT knobs)",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "P9",
+   "Control": "WHEEL (the jog wheel)",
+   "What it does": "sets the value of the page or the selection; with nothing chosen, it picks a preset (a dot shows until it loads, about 1 s later)",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "P10",
+   "Control": "POWER",
+   "What it does": "on and off",
+   "Remote": "none",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "preset": {
+   "ID": "S1",
+   "State": "`preset`",
+   "You see": "the preset's number or effect name; PRESET lit",
+   "Path": "(home)",
+   "Set here": "the preset (wheel); parameters (EDIT knobs, mix)",
+   "Tag": "documented"
+  },
+  "effect": {
+   "ID": "S2",
+   "State": "`effect`",
+   "You see": "the algorithm's name; EFFECT lit",
+   "Path": "`EFFECT`",
+   "Set here": "the algorithm, 1–71 (wheel)",
+   "Tag": "documented"
+  },
+  "store": {
+   "ID": "S3",
+   "State": "`store`",
+   "You see": "the slot number, blinking",
+   "Path": "`STORE`",
+   "Set here": "the user slot to store to (wheel)",
+   "Tag": "documented"
+  },
+  "compare": {
+   "ID": "S4",
+   "State": "`compare`",
+   "You see": "`COMP`; COMPARE blinking",
+   "Path": "`COMPARE`",
+   "Set here": "— (no editing)",
+   "Tag": "documented"
+  },
+  "setup": {
+   "ID": "S5",
+   "State": "`setup`",
+   "You see": "SETUP LED lit; the first page shown is not stated",
+   "Path": "`SETUP`",
+   "Set here": "—",
+   "Tag": "documented; inferred (what shows)"
+  },
+  "midi.chan": {
+   "ID": "S6",
+   "State": "`midi.chan`",
+   "You see": "`CHAN` and 01–16 or `OFF`",
+   "Path": "`SETUP, EDIT 1`",
+   "Set here": "the MIDI channel",
+   "Tag": "documented"
+  },
+  "midi.omni": {
+   "ID": "S7",
+   "State": "`midi.omni`",
+   "You see": "`OMNI` and `ON` or `OFF`",
+   "Path": "`SETUP, EDIT 1, EDIT 1`",
+   "Set here": "omni",
+   "Tag": "documented"
+  },
+  "midi.cont": {
+   "ID": "S8",
+   "State": "`midi.cont`",
+   "You see": "`CONT` and `OFF`, `RECV`, `SEND` or `BOTH`",
+   "Path": "`SETUP, EDIT 1 x3`",
+   "Set here": "controller direction",
+   "Tag": "documented"
+  },
+  "midi.prgm": {
+   "ID": "S9",
+   "State": "`midi.prgm`",
+   "You see": "`PRGM` and `OFF`, `RECV`, `SEND` or `BOTH`",
+   "Path": "`SETUP, EDIT 1 x4`",
+   "Set here": "program change direction",
+   "Tag": "documented"
+  },
+  "midi.stor": {
+   "ID": "S10",
+   "State": "`midi.stor`",
+   "You see": "`STOR` and `ON` or `OFF`",
+   "Path": "`SETUP, EDIT 1 x5`",
+   "Set here": "store enable for CC 112",
+   "Tag": "documented"
+  },
+  "midi.dump": {
+   "ID": "S11",
+   "State": "`midi.dump`",
+   "You see": "`DUMP`",
+   "Path": "`SETUP, EDIT 1 x6`",
+   "Set here": "— (the wheel sends the dump)",
+   "Tag": "documented"
+  },
+  "midi.dren": {
+   "ID": "S12",
+   "State": "`midi.dren`",
+   "You see": "`DR.EN`",
+   "Path": "`SETUP, EDIT 1 x7`",
+   "Set here": "— (the wheel arms dump receive)",
+   "Tag": "documented"
+  },
+  "input": {
+   "ID": "S13",
+   "State": "`input`",
+   "You see": "`MONO` or `STER`",
+   "Path": "`SETUP, EDIT 2`",
+   "Set here": "input mode",
+   "Tag": "documented"
+  },
+  "output": {
+   "ID": "S14",
+   "State": "`output`",
+   "You see": "`EXTN` or `INTN`",
+   "Path": "`SETUP, EDIT 3`",
+   "Set here": "output mix: external (100% wet) or internal (the mix knob sets it)",
+   "Tag": "documented"
+  },
+  "config": {
+   "ID": "S15",
+   "State": "`config`",
+   "You see": "`SER1`, `SER2` or `PARA`",
+   "Path": "`SETUP, EDIT 4`",
+   "Set here": "how the combinations 61–71 are joined",
+   "Tag": "documented"
+  },
+  "dump-send": {
+   "ID": "S16",
+   "State": "`dump-send`",
+   "You see": "`GO`",
+   "Path": "`SETUP, EDIT 1 x6, WHEEL`",
+   "Set here": "— (the whole memory goes out)",
+   "Tag": "documented"
+  },
+  "dump-receive": {
+   "ID": "S17",
+   "State": "`dump-receive`",
+   "You see": "`DR.EN` blinking",
+   "Path": "`SETUP, EDIT 1 x7, WHEEL`",
+   "Set here": "— (waits; stores what arrives)",
+   "Tag": "documented"
+  },
+  "factory-restore": {
+   "ID": "S18",
+   "State": "`factory-restore`",
+   "You see": "`INIT`, then `R 1` to `R 100`",
+   "Path": "`power-on: STORE+PRESET`",
+   "Set here": "— (rewrites the user presets)",
+   "Tag": "documented"
+  }
+ },
+ "moves": [
+  {
+   "id": "MV1",
+   "from": [
+    "off"
+   ],
+   "do": "POWER",
+   "to": "preset",
+   "when": "the last preset used comes back",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "MV2",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: STORE+PRESET",
+   "to": "factory-restore",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "MV3",
+   "from": [
+    "factory-restore"
+   ],
+   "do": "wait",
+   "to": "preset",
+   "when": "after `R 100`",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "MV4",
+   "from": [
+    "preset"
+   ],
+   "do": "EFFECT",
+   "to": "effect",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "MV5",
+   "from": [
+    "effect"
+   ],
+   "do": "PRESET",
+   "to": "preset",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "MV6",
+   "from": [
+    "preset",
+    "effect"
+   ],
+   "do": "STORE",
+   "to": "store",
+   "when": "the preset has been edited (STORE blinking)",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "MV7",
+   "from": [
+    "store"
+   ],
+   "do": "STORE",
+   "to": "preset",
+   "when": "stores to the slot shown",
+   "remote": "CC 112 with STOR on",
+   "tag": "documented"
+  },
+  {
+   "id": "MV8",
+   "from": [
+    "store"
+   ],
+   "do": "wait",
+   "to": "preset",
+   "when": "about 5 s with no input; nothing stored",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "MV9",
+   "from": [
+    "preset",
+    "effect"
+   ],
+   "do": "COMPARE",
+   "to": "compare",
+   "when": "the preset has been edited",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "MV10",
+   "from": [
+    "compare"
+   ],
+   "do": "COMPARE",
+   "to": "back",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "MV11",
+   "from": [
+    "preset",
+    "effect"
+   ],
+   "do": "SETUP",
+   "to": "setup",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "MV12",
+   "from": [
+    "setup",
+    "midi.*",
+    "input",
+    "output",
+    "config"
+   ],
+   "do": "SETUP",
+   "to": "preset",
+   "when": "leaves SETUP",
+   "remote": "none",
+   "tag": "documented; inferred (where it returns)"
+  },
+  {
+   "id": "MV13",
+   "from": [
+    "setup",
+    "input",
+    "output",
+    "config"
+   ],
+   "do": "EDIT 1",
+   "to": "midi.chan",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; inferred (that CHAN comes first from here)"
+  },
+  {
+   "id": "MV14",
+   "from": [
+    "midi.*"
+   ],
+   "do": "EDIT 1",
+   "to": "next",
+   "when": "turned clockwise",
+   "remote": "none",
+   "tag": "documented (the page order); inferred (the direction)"
+  },
+  {
+   "id": "MV15",
+   "from": [
+    "midi.*"
+   ],
+   "do": "EDIT 1 back",
+   "to": "prev",
+   "when": "turned anticlockwise",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "MV16",
+   "from": [
+    "setup",
+    "midi.*",
+    "output",
+    "config"
+   ],
+   "do": "EDIT 2",
+   "to": "input",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "MV17",
+   "from": [
+    "setup",
+    "midi.*",
+    "input",
+    "config"
+   ],
+   "do": "EDIT 3",
+   "to": "output",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "MV18",
+   "from": [
+    "setup",
+    "midi.*",
+    "input",
+    "output"
+   ],
+   "do": "EDIT 4",
+   "to": "config",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "MV19",
+   "from": [
+    "midi.dump"
+   ],
+   "do": "WHEEL",
+   "to": "dump-send",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "MV20",
+   "from": [
+    "dump-send"
+   ],
+   "do": "wait",
+   "to": "midi.dump",
+   "when": "the dump has gone out",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "MV21",
+   "from": [
+    "midi.dren"
+   ],
+   "do": "WHEEL",
+   "to": "dump-receive",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "MV22",
+   "from": [
+    "dump-receive"
+   ],
+   "do": "WHEEL",
+   "to": "midi.dren",
+   "when": "`----` shows; receiving stops",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "MV23",
+   "from": [
+    "preset",
+    "effect"
+   ],
+   "do": "MIX/BYPASS push",
+   "to": "same",
+   "when": "bypass on or off; kept across program changes",
+   "remote": "CC 113",
+   "tag": "documented; measured 30 Nov 2026 (kept)"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "TC1",
+   "Where": "`factory-restore`, MV2",
+   "What happens": "every user preset is rewritten with the factory ones",
+   "Tag": "documented"
+  },
+  {
+   "ID": "TC2",
+   "Where": "`dump-receive`",
+   "What happens": "an incoming dump overwrites all presets and settings as it arrives, without asking",
+   "Tag": "documented"
+  },
+  {
+   "ID": "TC3",
+   "Where": "`midi.stor`",
+   "What happens": "with `ON`, any CC 112 that arrives stores the current settings over a user preset, without asking",
+   "Tag": "documented"
+  },
+  {
+   "ID": "TC4",
+   "Where": "`store`, MV7",
+   "What happens": "stores over the user preset shown; STORE twice from an edited preset overwrites the current one",
+   "Tag": "documented"
+  },
+  {
+   "ID": "TC5",
+   "Where": "MV23",
+   "What happens": "with OUTPUT = `EXTN`, bypass gives silence, not the dry signal",
+   "Tag": "measured 28 and 30 Nov 2026"
+  }
+ ],
+ "traps": []
+}

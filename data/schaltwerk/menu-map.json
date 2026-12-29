@@ -1,0 +1,509 @@
+{
+ "device": "schaltwerk",
+ "home": [
+  "pattern"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "Menu buttons 1, 2 (step left / dec, step right / inc)",
+   "What it does": "move between steps or places; lower or raise a value",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C2",
+   "Control": "Menu buttons 3–9, 11–16",
+   "What it does": "open a menu; pressing again steps through its pages; button 10 is unused",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C3",
+   "Control": "Rotary encoder",
+   "What it does": "change the value shown",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C4",
+   "Control": "8 x 16 step keys",
+   "What it does": "switch steps on or off; in the note and velocity pages, choose the step to edit",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C5",
+   "Control": "8 track Select and 8 On keys",
+   "What it does": "choose the tracks being edited; mute or solo (by the Edit/Mute mode)",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C6",
+   "Control": "32 pattern keys, 4 pattern-bank keys",
+   "What it does": "load one of 128 patterns; while running, the change waits for the master track to finish",
+   "Remote": "program change on the pattern channel",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C7",
+   "Control": "8 song keys, 2 song-bank keys",
+   "What it does": "load one of 16 songs and enter song mode; pressing an active one leaves it",
+   "Remote": "program change on the song channel",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C8",
+   "Control": "Link keys 1-2, 1-2-3-4",
+   "What it does": "chain pairs or fours of patterns",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C9",
+   "Control": "START, STOP, CONT",
+   "What it does": "run from the tracks' start, stop (a second press clears the effect stores and sends all notes off), continue",
+   "Remote": "`FA`, `FC`, `FB` at the chosen input in an external MIDI sync mode",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C10",
+   "Control": "TEMPO",
+   "What it does": "shows and sets the tempo, 50–240 BPM; pressing again toggles the master tempo",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C11",
+   "Control": "Clipboard",
+   "What it does": "copies the edit pattern to the clipboard, or back",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C12",
+   "Control": "ENTER/OK",
+   "What it does": "confirms; its LED blinks when a confirmation is due",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C13",
+   "Control": "Two real-time keys",
+   "What it does": "reserved, no function",
+   "Remote": "none",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "pattern": {
+   "ID": "S1",
+   "State": "`pattern`",
+   "You see": "the start screen: `Track >_______m<` over `No Trk. selected`, pattern 1 loaded",
+   "Path": "(home)",
+   "Set here": "nothing; the step, track, pattern and song keys act at once",
+   "Tag": "documented"
+  },
+  "chnevent": {
+   "ID": "S2",
+   "State": "`chnevent`",
+   "You see": "button 3: channel and event",
+   "Path": "CHN EVENT",
+   "Set here": "MIDI channel, event type, program change",
+   "Tag": "documented"
+  },
+  "notes": {
+   "ID": "S3",
+   "State": "`notes`",
+   "You see": "button 4: note",
+   "Path": "NOTE",
+   "Set here": "base note number; each step's note offset (`SNo-`)",
+   "Tag": "documented"
+  },
+  "veloc": {
+   "ID": "S4",
+   "State": "`veloc`",
+   "You see": "button 5: velocity",
+   "Path": "VELOC",
+   "Set here": "base velocity (`MainVel`); each step's velocity (`SVe-`)",
+   "Tag": "documented"
+  },
+  "timing": {
+   "ID": "S5",
+   "State": "`timing`",
+   "You see": "button 6: timing",
+   "Path": "TIMING",
+   "Set here": "step time, gate time, delay time",
+   "Tag": "documented"
+  },
+  "steps": {
+   "ID": "S6",
+   "State": "`steps`",
+   "You see": "button 7: end step, start step, mode",
+   "Path": "STEPS",
+   "Set here": "end step, start step, run mode",
+   "Tag": "documented"
+  },
+  "effect": {
+   "ID": "S7",
+   "State": "`effect`",
+   "You see": "button 8: effects",
+   "Path": "EFFECT",
+   "Set here": "arpeggiator, record-step, overdub record, transpose, gater, chord trigger",
+   "Tag": "documented"
+  },
+  "editmode": {
+   "ID": "S8",
+   "State": "`editmode`",
+   "You see": "button 9: edit and mute modes",
+   "Path": "EDIT/MUTE",
+   "Set here": "edit mode (single, multi), mute mode (multi, single, inverted single)",
+   "Tag": "documented"
+  },
+  "tracktools": {
+   "ID": "S9",
+   "State": "`tracktools`",
+   "You see": "button 11: track tools",
+   "Path": "TRACK TOOLS",
+   "Set here": "copy, exchange, initialise a track",
+   "Tag": "documented"
+  },
+  "pattools": {
+   "ID": "S10",
+   "State": "`pattools`",
+   "You see": "button 12: pattern tools",
+   "Path": "PATTERN TOOLS",
+   "Set here": "store, copy, exchange, SysEx transfer, initialise a pattern",
+   "Tag": "documented"
+  },
+  "songtools": {
+   "ID": "S11",
+   "State": "`songtools`",
+   "You see": "button 13: song tools",
+   "Path": "SONG TOOLS",
+   "Set here": "store, copy, exchange, SysEx transfer, initialise a song",
+   "Tag": "documented"
+  },
+  "songseq": {
+   "ID": "S12",
+   "State": "`songseq`",
+   "You see": "button 14: song sequence",
+   "Path": "SONG SEQ.",
+   "Set here": "each song step's pattern and repeats; running song report; insert and delete steps",
+   "Tag": "documented"
+  },
+  "remote": {
+   "ID": "S13",
+   "State": "`remote`",
+   "You see": "button 15: `Midi-Assign-Menu`",
+   "Path": "REMOTE",
+   "Set here": "pattern and song channels; program change per pattern and per song; arpeggio and chord hold controllers",
+   "Tag": "documented"
+  },
+  "sync": {
+   "ID": "S14",
+   "State": "`sync`",
+   "You see": "button 16: `Sync-Intern/Ext.`",
+   "Path": "SYNC",
+   "Set here": "clock source, continue behaviour, real-time outputs",
+   "Tag": "documented"
+  },
+  "tempo": {
+   "ID": "S15",
+   "State": "`tempo`",
+   "You see": "the tempo, over the current page",
+   "Path": "TEMPO",
+   "Set here": "50–240 BPM; master tempo on a second press",
+   "Tag": "documented"
+  },
+  "init": {
+   "ID": "S16",
+   "State": "`init`",
+   "You see": "`Init Menu! <OK>` / `FormatPresetRAM`",
+   "Path": "power-on: START",
+   "Set here": "nothing",
+   "Tag": "documented"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power",
+   "to": "pattern",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "off"
+   ],
+   "do": "power-on: START",
+   "to": "init",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "init"
+   ],
+   "do": "OK",
+   "to": "pattern",
+   "when": "formats all patterns and songs first",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "any"
+   ],
+   "do": "CHN EVENT",
+   "to": "chnevent",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "any"
+   ],
+   "do": "NOTE",
+   "to": "notes",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "any"
+   ],
+   "do": "VELOC",
+   "to": "veloc",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "any"
+   ],
+   "do": "TIMING",
+   "to": "timing",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "any"
+   ],
+   "do": "STEPS",
+   "to": "steps",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "any"
+   ],
+   "do": "EFFECT",
+   "to": "effect",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "any"
+   ],
+   "do": "EDIT/MUTE",
+   "to": "editmode",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "any"
+   ],
+   "do": "TRACK TOOLS",
+   "to": "tracktools",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "any"
+   ],
+   "do": "PATTERN TOOLS",
+   "to": "pattools",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "any"
+   ],
+   "do": "SONG TOOLS",
+   "to": "songtools",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "any"
+   ],
+   "do": "SONG SEQ.",
+   "to": "songseq",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "any"
+   ],
+   "do": "REMOTE",
+   "to": "remote",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M16",
+   "from": [
+    "any"
+   ],
+   "do": "SYNC",
+   "to": "sync",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M17",
+   "from": [
+    "any"
+   ],
+   "do": "TEMPO",
+   "to": "tempo",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M18",
+   "from": [
+    "chnevent",
+    "notes",
+    "veloc",
+    "timing",
+    "steps",
+    "effect",
+    "editmode",
+    "tracktools",
+    "pattools",
+    "songtools",
+    "songseq",
+    "remote",
+    "sync"
+   ],
+   "do": "the same menu button again",
+   "to": "same",
+   "when": "the next page of the menu",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M19",
+   "from": [
+    "pattools",
+    "songtools",
+    "tracktools"
+   ],
+   "do": "OK",
+   "to": "same",
+   "when": "runs the store, copy, exchange, transfer or initialise shown",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M20",
+   "from": [
+    "any"
+   ],
+   "do": "a pattern key (with a bank key)",
+   "to": "same",
+   "when": "loads that pattern into the edit buffer, overwriting it",
+   "remote": "program change on the pattern channel",
+   "tag": "documented"
+  },
+  {
+   "id": "M21",
+   "from": [
+    "any"
+   ],
+   "do": "a song key (with a bank key)",
+   "to": "same",
+   "when": "loads that song and enters song mode, which overwrites the edit pattern",
+   "remote": "program change on the song channel",
+   "tag": "documented"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "K1",
+   "Where": "M3",
+   "What happens": "every pattern and song is erased",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K2",
+   "Where": "M19",
+   "What happens": "store, copy, exchange and initialise overwrite without undo",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K3",
+   "Where": "M20, M21",
+   "What happens": "the edit pattern (and in song mode the song edit buffer) is overwritten; unsaved edits are lost",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K4",
+   "Where": "A received dump",
+   "What happens": "replaces the slot named inside it; a failed one leaves it half-written",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K5",
+   "Where": "Several tracks selected",
+   "What happens": "opening an edit page sets every selected track to the value shown, even if nothing is changed",
+   "Tag": "documented"
+  }
+ ],
+ "traps": []
+}
