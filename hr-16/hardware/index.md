@@ -128,7 +128,7 @@ From the [MAME driver](https://github.com/mamedev/mame/blob/master/src/mame/ales
 
 | ID | Space, range | Contents | Tag |
 |---|---|---|---|
-| A1 | program `0000`–`7FFF`, mirrored at `8000` | EPROM. [MAME](https://github.com/mamedev/mame/blob/master/src/mame/alesis/alesis.cpp) reverses the order of the low eight address lines when loading the image, so the chip is wired with A0–A7 swapped end for end | reported |
+| A1 | program `0000`–`7FFF`, mirrored at `8000` | EPROM; its low address lines are reversed, confirmed in the 1.07 image (code, [X1](https://wiki.jamtronix.com/hr-16/boot-and-firmware/index.md#X1)). [MAME](https://github.com/mamedev/mame/blob/master/src/mame/alesis/alesis.cpp) reverses the order of the low eight address lines when loading the image, so the chip is wired with A0–A7 swapped end for end | reported |
 | A2 | data `0000` | keypad read | reported |
 | A3 | data `0002` | DM3AG command byte | reported |
 | A4 | data `0004` | LEDs | reported |

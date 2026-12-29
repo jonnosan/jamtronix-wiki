@@ -15,11 +15,16 @@ garbled the row says so.
 
 ## Firmware builds read
 
-None.
+| ID | Build | Size | SHA-256 | Where from |
+|---|---|---|---|---|
+| R1 | 1.07 | 32,768 bytes | raw read `956dff42c1413aaf47b8a90e1d9778acb843536f62d98973f74e28460156db70`; descrambled `6f6e543ba666d0a492a1c2da975c977be618a2db148bbff378dc71dea2731206` | a dump shared by an owner; the raw file's SHA-1 `f1f13533…0e13be` and CRC32 `2582b6a2` match [MAME](https://github.com/mamedev/mame/blob/master/src/mame/alesis/alesis.cpp)'s `hr16` set (version 1.07) |
 
 ## Tools
 
-None.
+| ID | Tool | Used for |
+|---|---|---|
+| T1 | [Ghidra](https://github.com/NationalSecurityAgency/ghidra), 8051 language | the 1.07 read |
+| T2 | a few lines of Python | undoing the address scramble ([X2](https://wiki.jamtronix.com/hr-16/boot-and-firmware/index.md#X2)) |
 
 ## Prior art
 

@@ -7,7 +7,20 @@
 | V1 | Program EPROM U11, 32 KB | main board | see the history below; [MAME](https://github.com/mamedev/mame/blob/master/src/mame/alesis/alesis.cpp) names builds 1.06, 1.07, 1.09 and 2.00 for the HR-16 and 2.00 for the HR-16B | documented ([service manual](https://www.manualsdir.com/manuals/46570/alesis-hr-16.html?page=9)); builds reported |
 | V2 | Sample mask ROMs | main board | one set per model | documented; part numbers in [hardware.md](https://wiki.jamtronix.com/hr-16/hardware/index.md#chips) |
 
+| V3 | Address scramble | the EPROM's low eight address lines are wired in reverse order, so a raw read has each 256-byte page's bytes in bit-reversed order; see [The address scramble](#the-address-scramble) | code (1.07); [MAME](https://github.com/mamedev/mame/blob/master/src/mame/alesis/alesis.cpp) `init_hr16` does the same (reported) |
+
 No image is linked here; Alesis never published one.
+
+### The address scramble
+
+All rows: code (our reading of the 1.07 image), unless a row says otherwise.
+
+| ID | Point | Detail |
+|---|---|---|
+| X1 | What | for a raw file offset `i`, the byte belongs at `(i & 0xFF00) + reverse8(i & 0xFF)`, where `reverse8` reverses the order of the eight bits (bit 0 becomes bit 7, and so on); the mapping is its own inverse |
+| X2 | Undo it | in Python: `out = bytearray(len(raw))`, then for each `i`: `out[(i & 0xFF00) + int(f"{i & 0xFF:08b}"[::-1], 2)] = raw[i]` |
+| X3 | Check it | the raw 1.07 read has no readable text; descrambled, it shows "* ALESIS HR-16 ** VERSION 1.07 *" at `0x1987`, the MIDI/UTIL list and the test screens |
+| X4 | Burning | an image of your own must be scrambled the same way before it goes on the chip (the same mapping); inferred from the wiring |
 
 ### Software history
 
@@ -40,6 +53,7 @@ the number, such as `2.00` (documented: [service manual](https://www.manualsdir.
 |---|---|---|
 | B1 | a reset circuit compares the raw +10 V with the regulated +5 V and holds the 8031 in reset until the supply is steady, and again at power-off so the SRAM is not corrupted | documented ([service manual](https://www.manualsdir.com/manuals/46570/alesis-hr-16.html?page=9)) |
 | B2 | from 2.02 a copyright notice shows at power-on | documented |
+| B3 | 1.07 starts at the reset vector `0x0000` with a long jump to `0x015D` | code |
 
 ### Power-on keys
 
@@ -61,10 +75,23 @@ The self test does not test the address bus; Alesis suggests filling memory by c
 | U2 | Save the memory to tape or SysEx first: an update by chip keeps the battery SRAM, but a reinitialise (K2) or self test (K1) clears it | inferred; K1, K2 documented |
 | U3 | Hardware updates in the service manual: a new SRAM supply circuit (needed with a 58257 SRAM) and metal zener diodes in place of glass ones on revision A and CA boards | documented ([service manual](https://www.manualsdir.com/manuals/46570/alesis-hr-16.html?page=15)) |
 
+## Ghidra quick start
+
+All rows: code (our reading of the 1.07 image), unless a row says otherwise.
+
+| ID | Row | Value |
+|---|---|---|
+| J1 | Image | 1.07, 32,768 bytes, SHA-256 of the raw read in [sources.md](https://wiki.jamtronix.com/hr-16/sources/index.md#R1); **undo the address scramble first** ([X2](#X2)); the descrambled file is what Ghidra loads, and its SHA-256 is in [sources.md](https://wiki.jamtronix.com/hr-16/sources/index.md#R1) too |
+| J2 | Language | `8051:BE:16:default` (built into Ghidra) |
+| J3 | Memory blocks | CODE `0x0000`–`0x7FFF` = the descrambled file (the chip is mirrored at `0x8000`); EXTMEM (MOVX) `0x0000` keypad read, `0x0002` DM3AG, `0x0004` LEDs, `0x0006`–`0x0007` LCD, `0x0008` keypad row, `0x8000`–`0xFFFF` battery RAM (from [MAME](https://github.com/mamedev/mame/blob/master/src/mame/alesis/alesis.cpp), reported) |
+| J4 | Entry points | reset `0x0000` (jumps to `0x015D`); external interrupt 0 `0x0003`, timer 0 `0x000B`, external interrupt 1 `0x0013`, timer 1 `0x001B`, serial `0x0023` (MIDI) |
+| J5 | Where to start | the serial interrupt (MIDI ring), the screen text from `0x1987` (version, menus, the MIDI/UTIL list at `0x1EC7`, tape messages), the test screens at `0x5025`. Labels: [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/hr-16/ghidra-labels.csv) |
+| J6 | Traps | a raw read loads as nonsense: descramble it; the code switches 8051 register banks inside the interrupt; MOVX addresses go in EXTMEM, not CODE |
+
 ## Open questions
 
 | ID | Question |
 |---|---|
 | Q1 | What 2.00 added; the history says only "many" |
-| Q2 | Whether versions before 2.03 show the developers' names anywhere, and how |
-| Q3 | Whether the self test has more steps than the six listed, or a way to skip the memory erase |
+| Q2 | How 1.07 shows its credit screens ("SOFTWARE BY MARCUS RYLE", "HARDWARE BY KEITH BARR", "SAMPLES BY ALLEN WALD", "SOFTWARE BY FASTFORWARD DESIGNS" are in its text, code); 2.03 took the names out (documented, H13) |
+| Q3 | Whether the self test has more steps than the six listed, or a way to skip the memory erase. 1.07's test screens are RAM, EPROM, LED, tape in/out, MIDI in/out and DAC offset (code); the order they run in is not traced |
