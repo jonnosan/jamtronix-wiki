@@ -1,0 +1,23 @@
+address,name,kind,note
+0x002e,reset_init,function,reset: set SP; clear RAM; hardware set-up
+0x0e7b,sysex_rx_fsm,function,SysEx receive state machine: state in XDATA 0x012a; table 0x0e8f
+0x0e8f,sysex_state_table,table,3-byte LJMP table of the receiver's states
+0x0f27,sysex_state0_id,function,state 0: checks bytes 0-2 against the header template (00 00 10)
+0x18c9,bulk_dump_rx,function,bulk dump receive (command 0x46 'F')
+0x3988,dump_tx,function,program/data dump send (command 0x42 'B')
+0x546d,midi_rx_param,function,received notes/CC/PC/song select -> parameters
+0x5c58,midi_tx_sendbyte,function,send one MIDI byte; used by the SysEx sender
+0x5c61,midi_tx_engine,function,MIDI output with running status
+0x6887,midi_rx_isr,function,serial interrupt receive branch: byte to the ring
+0x754f,panel_to_midi,function,panel moves to MIDI (PC/note/CC/song select/start)
+0x78af,sysex_tx_header_init,function,sets the header template XDATA 0x064b-0x064f = 00 00 10 00 24
+0x793d,sysex_tx_emit,function,sends F0 and the header template
+0x7cea,bank_set,function,bank setter: writes the latch XDATA 0x9008 (copy in iRAM 0x17)
+0x7d14,bank_trampoline,function,far-call trampoline: iRAM 0x2f to the bank latch
+0xd67f,str_factory_init,data,factory initialisation prompt (EPROM 0x1567f)
+0xe07c,str_dump_menu,data,dump menu: program/song/utility/all (EPROM 0x1607c)
+0xff13,str_invalid_sysex,data,Invalid Sysex Header (EPROM 0x17f13)
+0xff2b,str_vhm5_not_supported,data,Vocalist II or VHM 5 dumps not supported (EPROM 0x17f2b)
+EXTMEM::0x012a,sysex_state_var,ram,SysEx receiver's current state
+EXTMEM::0x064a,sysex_cfg,ram,device setting; 0x064b-0x064f the header template
+EXTMEM::0x9008,bank_latch,io,bank latch: 4/5/6 select EPROM 0x08000/0x10000/0x18000

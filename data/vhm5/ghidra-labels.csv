@@ -1,0 +1,20 @@
+address,name,kind,note
+0x2421,reset_v102,function,reset vector (v1.02); hw-latch init timers UART then main loop
+0xb1bc,midi_rx_isr,function,serial(MIDI) ISR: SBUF -> 64B ring iRAM 0xC0-0xFF; sets flag 0x49
+0xbb9a,getbyte_consumer,function,get-next-byte from ring (tail 0x69 mask 0x3f|0xc0)
+0xb1f2,parser_loop,function,parser entry: clear 0x49 fill-check get-byte dispatch 0xb202
+0xb202,status_dispatch,function,ACC.7 test; F0/F7/F8 literal compares at 0xb205/0xb210/0xb20b
+0xb8ab,sysex_start,function,SysEx start handler (0xF0)
+0xb8b6,sysex_header_verify,function,verify 00 00 10 (CJNE #0x10 @0xb8dd) dev/model 0x20/cmd
+0xb914,sysex_cmd_dispatch,function,command dispatch 0x00/0x01/0x40/0x41 else abort
+0xbb4a,dump_payload_consumer,function,bulk/program payload phase-chain decoder
+0xd983,sysex_tx_emit_v102,function,emits F0 00 00 10 <dev&0x0F> 20 <cmd> <prog>
+0xd7f8,bulk_dump_tx,function,bulk dump TX builder (cmd 0x40 + 128 program records)
+0xd833,single_dump_tx,function,single-program dump TX builder (cmd 0x41)
+0x8269,program_commit,function,commit a decoded program record keyed by prog# 0x6f
+0x3ec7,timer2_keyscan_isr,function,Timer-2 ISR; front-panel keyscan (P1 + XDATA 0x4000)
+0xd772,midi_state_reset,function,MIDI-state reset (contains CLR 0x49 @0xd778) from reset path
+0xeb50,device_id_cfg,ram,XDATA own device number (low nibble in frame; 0x11=TX off)
+0xecbf,param_write_target,ram,XDATA target of SysEx cmd 0x00/0x01 param/data write
+0x1fd5,harmony_noteon_tx,function,transmit harmony voices as Note On (vel 0x40)
+0x7efe,pgmchange_tx,function,Program Change out on configured channel

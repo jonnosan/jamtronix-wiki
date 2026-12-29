@@ -1,0 +1,474 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eventide Eclipse: Hardware · jamtronix wiki</title><meta name="description" content="Eventide Eclipse: specifications, chips, memory map">
+<link rel="canonical" href="https://wiki.jamtronix.com/eclipse/hardware/"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2215%22%20fill%3D%22%23222%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2212%22%20fill%3D%22none%22%20stroke%3D%22%23ddd%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2223.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2220.9%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2216.0%22%20cy%3D%229.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2211.1%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%229.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3C/svg%3E"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+footer{overflow-wrap:anywhere}header b a{text-decoration:none}nav a{margin-right:.8em;display:inline-block}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:has(:target){background:#ff03}[id]{scroll-margin-top:4.5rem}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{white-space:nowrap;text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em;padding:.1rem .4rem;border:1px solid var(--line);border-radius:.3rem;background:var(--bg);color:var(--fg);cursor:pointer}#filter button.on{outline:2px solid var(--fg)}#filter{position:sticky;top:0;background:var(--bg);padding:.3rem 0;z-index:1}
+.hide{display:none}.tw{overflow-x:auto}
+.tabs{display:flex;flex-wrap:wrap;gap:.2rem;margin:.5rem 0;border-bottom:1px solid var(--line)}
+.tabs a{padding:.2rem .55rem;text-decoration:none;border:1px solid transparent;border-bottom:none;border-radius:.3rem .3rem 0 0}
+.tabs a.on{border-color:var(--line);background:var(--hi);font-weight:600}.tabs a:hover{background:var(--hi)}
+.box{border:1px solid var(--line);border-radius:.4rem;padding:.4rem .8rem;margin:.6rem 0;background:var(--hi)}
+.fs{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.1rem .9rem;margin:.3rem 0}.fs dt{color:var(--mut)}.fs dd{margin:0}
+.hl{opacity:0;text-decoration:none;margin-left:.3em;font-weight:normal}h2:hover .hl,h3:hover .hl,h4:hover .hl{opacity:.6}
+.grid{display:block}@media(min-width:1150px){body.wide{max-width:90rem}.grid{display:grid;grid-template-columns:minmax(0,1fr) 15rem;gap:2rem}
+#toc{position:sticky;top:.5rem;max-height:96vh;overflow:auto;order:2}}#toc{font-size:.88em}#toc ul{padding-left:1em;margin:.2rem 0}
+#toc summary{cursor:pointer;color:var(--mut)}select{font:inherit;max-width:13em}.filters{margin:.4rem 0}.filters label{margin-right:.8em;display:inline-block}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:block;border:1px solid var(--line);margin:.4rem 0;padding:.2rem .4rem}.stack td{display:block;border:0;padding:.05rem 0}.stack td[data-h]:before{content:attr(data-h) ": ";color:var(--mut)}.stack td:empty{display:none}}
+th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}th[aria-sort=ascending] button:after{content:" ▲"}th[aria-sort=descending] button:after{content:" ▼"}
+.grid>main:only-child{grid-column:1/-1}
+.hub dd a{white-space:nowrap}@media(max-width:480px){.hub{grid-template-columns:minmax(0,1fr)}.hub dd{margin-bottom:.4rem}}
+.copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Eventide Eclipse: Hardware", "url": "https://wiki.jamtronix.com/eclipse/hardware/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-29", "description": "Eventide Eclipse: specifications, chips, memory map"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Eventide Eclipse: Hardware"><meta property="og:url" content="https://wiki.jamtronix.com/eclipse/hardware/"><meta property="og:description" content="Eventide Eclipse: specifications, chips, memory map"><meta property="og:image" content="https://wiki.jamtronix.com/og/eclipse.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#io">I/O</a></li><li><a href="#block-diagrams">Block diagrams</a></li><ul><li><a href="#physical-chips-and-sockets">Physical: chips and sockets</a></li><li><a href="#logical-inside-the-dsp-stock-firmware">Logical: inside the DSP, stock firmware</a></li><li><a href="#logical-modified-firmware">Logical: modified firmware</a></li><li><a href="#block-by-block">Block by block</a></li></ul><li><a href="#specifications">Specifications</a></li><li><a href="#chips">Chips</a></li><li><a href="#memory-map">Memory map</a></li><li><a href="#sources">Sources</a></li><li><a href="#pages">Eclipse pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/eventide/">Eventide</a> › <a href="/eclipse/">Eclipse</a> › Hardware · last changed 29 Dec 2026 (f1ba4db) · <a id="report" data-title="Eclipse Hardware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/eclipse/hardware.md">GitHub</a> · <a href="/eclipse/hardware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Eventide Eclipse: Hardware. jamtronix wiki, https://wiki.jamtronix.com/eclipse/hardware/ (last changed 29 Dec 2026, f1ba4db). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/eclipse/" >Overview</a><a href="/eclipse/midi-documented/" >Documented MIDI</a><a href="/eclipse/midi-undocumented/" >Undocumented MIDI</a><a href="/eclipse/hardware/" class="on">Hardware</a><a href="/eclipse/boot-and-firmware/" >Boot and firmware</a><a href="/eclipse/file-formats/" >File formats</a><a href="/eclipse/menu-map/" >Menu map</a><a href="/eclipse/sources/" >Sources</a><a href="/eclipse/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="eventide-eclipse-hardware">Eventide Eclipse: hardware</h1>
+<p>From Eventide's <a href="https://s3.amazonaws.com/com.eventide.downloads/Product+Manuals/EclipseUserManual.pdf">Eclipse user manual</a>
+(<span class="t t-documented">documented</span>) and its release notes. An owner's <a href="https://archive.org/details/eventide-eclipse-full-data">Internet Archive item</a>
+holds the main and front-panel schematics (<code>Eclipse-MainSchematics.pdf</code>, <code>Eclipse-FrontPanelSchematics.pdf</code>) and a
+Motorola DSP56300 family manual; they were not read here, so no chip below the panel is named.</p>
+<h2 id="io">I/O</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Port</th>
+<th>Dir</th>
+<th>Connector</th>
+<th>Signal</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="IO1" href="#IO1">IO1</a></td>
+<td>Analog inputs A, B</td>
+<td>in</td>
+<td>XLR and 1/4" combined</td>
+<td>mono balanced each (jack: balanced or unbalanced)</td>
+<td>full scale +26 dBu, over 20 kΩ; a guitar can go in with gain; documented</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO2" href="#IO2">IO2</a></td>
+<td>Analog outputs A, B</td>
+<td>out</td>
+<td>XLR</td>
+<td>mono balanced each</td>
+<td>full scale +26 dBu, under 50 Ω; a relay links input to output XLRs when bypassed by relay or powered off; documented</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO3" href="#IO3">IO3</a></td>
+<td>Analog outputs A, B</td>
+<td>out</td>
+<td>1/4" TRS</td>
+<td>mono balanced each; 6 dB down unbalanced</td>
+<td>muted in relay bypass; documented</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO4" href="#IO4">IO4</a></td>
+<td>AES/EBU in, out</td>
+<td>in; out</td>
+<td>XLR</td>
+<td>stereo digital</td>
+<td>output always on, professional or consumer status bits; documented</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO5" href="#IO5">IO5</a></td>
+<td>S/PDIF in, out</td>
+<td>in; out</td>
+<td>RCA</td>
+<td>stereo digital</td>
+<td>documented</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO6" href="#IO6">IO6</a></td>
+<td>Optical in, out</td>
+<td>in; out</td>
+<td>Toslink</td>
+<td>stereo S/PDIF or 8-channel ADAT (two channels processed)</td>
+<td>documented</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO7" href="#IO7">IO7</a></td>
+<td>Word clock in, out</td>
+<td>in; out</td>
+<td>BNC</td>
+<td>word clock</td>
+<td>input unterminated as shipped; jumper JP1101 behind the connector adds 75 Ω; documented</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO8" href="#IO8">IO8</a></td>
+<td>Serial port</td>
+<td>in/out</td>
+<td>DE-9</td>
+<td>RS-232, wired as a modem (DCE); pins 2 RXD, 3 TXD, 5 ground are enough</td>
+<td>for transfers and the software update; documented</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO9" href="#IO9">IO9</a></td>
+<td>MIDI In</td>
+<td>in (and out to a pedal board)</td>
+<td>7-pin DIN</td>
+<td>MIDI; pins 6 and 7 carry power from IO10</td>
+<td>a 5-pin cable works as a plain MIDI In; documented</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO10" href="#IO10">IO10</a></td>
+<td>Remote Power In</td>
+<td>in</td>
+<td>not stated</td>
+<td>power for a pedal board, passed to MIDI In pins 6 and 7</td>
+<td>voltage and polarity not stated; documented</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO11" href="#IO11">IO11</a></td>
+<td>MIDI Out, Thru</td>
+<td>out</td>
+<td>5-pin DIN</td>
+<td>MIDI</td>
+<td>documented</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO12" href="#IO12">IO12</a></td>
+<td>Pedal 1, 2</td>
+<td>in</td>
+<td>1/4" TRS</td>
+<td>0–5 V on the tip; +5 V on the ring; sleeve ground</td>
+<td>pedals, switches (tip, ring or both) or control voltages; up to 2 pedals or 6 switches; documented</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO13" href="#IO13">IO13</a></td>
+<td>Memory card</td>
+<td>in/out</td>
+<td>CompactFlash slot</td>
+<td>programs, setups; software update</td>
+<td>FAT; FAT32 from 4.01; documented</td>
+</tr>
+<tr>
+<td><a class="rid" id="IO14" href="#IO14">IO14</a></td>
+<td>Mains</td>
+<td>in</td>
+<td>IEC</td>
+<td>100–125 V or 220–240 V AC, 25 W</td>
+<td>documented</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="block-diagrams">Block diagrams</h2>
+<pre class="mermaid">flowchart TB
+  k1[&quot;digital&quot;]:::dig
+  k2[&quot;analogue&quot;]:::ana
+  k3[&quot;converter&quot;]:::conv
+  k4([socket or control]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<p>Solid arrows carry sound, dotted arrows control.</p>
+<h3 id="physical-chips-and-sockets">Physical: chips and sockets</h3>
+<p>Balanced analogue stages around 24-bit converters at up to 96 kHz; digital receivers and transmitters; an FPGA (its
+version is on the Version page); the DSP and host as one box each, since the schematics were not read (documented
+except where marked).</p>
+<pre class="mermaid">flowchart LR
+  ain([analog in A, B]):::ext --&gt; adc[&quot;24-bit ADC&quot;]:::conv
+  din([AES, S/PDIF, optical, ADAT]):::ext --&gt; dio[&quot;digital receivers&quot;]:::dig
+  adc --&gt; fpga[&quot;FPGA: routing, levels (inferred)&quot;]:::dig
+  dio --&gt; fpga
+  fpga --&gt; dsp[&quot;DSP, likely DSP56300 family (inferred)&quot;]:::dig
+  host[&quot;host CPU, not identified&quot;]:::dig -.-&gt; dsp
+  panel([display, keys, knob, card, serial, MIDI, pedals]):::ext -.-&gt; host
+  dsp --&gt; fpga
+  fpga --&gt; dac[&quot;24-bit DAC&quot;]:::conv
+  dac --&gt; aout([analog out, relay bypass]):::ext
+  fpga --&gt; dout([digital outs]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<h3 id="logical-inside-the-dsp-stock-firmware">Logical: inside the DSP, stock firmware</h3>
+<pre class="mermaid">flowchart LR
+  inp([summed analog and digital input]):::ext --&gt; fxa[&quot;effects block A: one algorithm&quot;]:::dig
+  inp --&gt; fxb[&quot;effects block B: one algorithm&quot;]:::dig
+  fxa --&gt; route[&quot;routing: series, parallel, dual mono, crossfade&quot;]:::dig
+  fxb --&gt; route
+  mod[&quot;modulation block: LFOs, envelopes, ADSRs, external controllers&quot;]:::dig -.-&gt; fxa
+  mod -.-&gt; fxb
+  tempo[&quot;system tempo: tap, MIDI clock, pedal&quot;]:::dig -.-&gt; mod
+  route --&gt; mix[&quot;wet/dry, output levels&quot;]:::dig
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+</pre>
+<h3 id="logical-modified-firmware">Logical: modified firmware</h3>
+<p>None known.</p>
+<h3 id="block-by-block">Block by block</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Block</th>
+<th>How it works</th>
+<th>Made in</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="K1" href="#K1">K1</a></td>
+<td>Input sum</td>
+<td>analog and digital inputs are summed before the DSP</td>
+<td>digital</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K2" href="#K2">K2</a></td>
+<td>Effects blocks</td>
+<td>two, each running one of the core algorithms; a program is one or two blocks with their routing</td>
+<td>DSP</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K3" href="#K3">K3</a></td>
+<td>Pitch shifting</td>
+<td>pitch-shift algorithms including Micro pitch; no formant-corrected shifting</td>
+<td>DSP</td>
+<td><span class="t t-documented">documented</span> (the algorithms); <span class="t t-reported">reported</span> (<a href="https://www.eventideaudio.com/?p=189237">Eventide's forum</a>, no formant correction)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K4" href="#K4">K4</a></td>
+<td>Delay memory</td>
+<td>20 seconds per effects block</td>
+<td>DSP's memory</td>
+<td><span class="t t-documented">documented</span> (<a href="https://www.eventideaudio.com/rackmount/eclipsev4/">Eventide's product page</a>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="K5" href="#K5">K5</a></td>
+<td>Modulation block</td>
+<td>LFOs, envelope followers and ADSRs that can be patched to any parameter, beside the algorithms' own</td>
+<td>DSP or host, not stated</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K6" href="#K6">K6</a></td>
+<td>Bypass</td>
+<td>relay (analog XLRs joined, jacks muted), DSP bypass, or mute</td>
+<td>relay; digital</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="K7" href="#K7">K7</a></td>
+<td>Filter, drive, amplifier</td>
+<td>none as hardware; amp and distortion are algorithms (presets 850–866 in 4.01)</td>
+<td>DSP</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="specifications">Specifications</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="P1" href="#P1">P1</a></td>
+<td>Host CPU</td>
+<td>none: the DSP56307 runs the panel, MIDI and serial as well as the audio</td>
+<td><span class="t t-reported">reported</span> (the schematic, U701); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P2" href="#P2">P2</a></td>
+<td>DSP</td>
+<td>Motorola DSP56307 (DSP56300 family), the only processor</td>
+<td><span class="t t-reported">reported</span> (the schematic, U701); <span class="t t-code">code</span> (the program is DSP56300 <span class="t t-code">code</span>)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P3" href="#P3">P3</a></td>
+<td>FPGA</td>
+<td>Xilinx Spartan-XL XCS10XL-4TQG144, configured serially at start-up from an 11,970-byte bitstream (<code>pratfpga.bin</code>, which fits the part); its version is shown on the Version page</td>
+<td><span class="t t-reported">reported</span> (the schematic); <span class="t t-inferred">inferred</span> (the size); <span class="t t-documented">documented</span> (the page)</td>
+</tr>
+<tr>
+<td><a class="rid" id="P4" href="#P4">P4</a></td>
+<td>Sample rates</td>
+<td>44.1, 48, 88.2, 96 kHz or external; some programs are disabled at the higher rates</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P5" href="#P5">P5</a></td>
+<td>Converters</td>
+<td>24-bit; dynamic range over 100 dB in, over 110 dB out; THD+N under 0.002%</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P6" href="#P6">P6</a></td>
+<td>Programs</td>
+<td>factory 100–499 (more from 800 in 4.01), internal 0–99, card 500–999; about 100 algorithms</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P7" href="#P7">P7</a></td>
+<td>Internal memory</td>
+<td>battery-backed, checksummed at power-on</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P8" href="#P8">P8</a></td>
+<td>Panel</td>
+<td>two-line display with four soft keys; keypad with increment and decrement; knob; PROGRAM, HOT KEYS, LEVELS, SETUP, PARAMETER, TAP, BYPASS keys; meter, overload, rate and source, BUSY and EDITED LEDs</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P9" href="#P9">P9</a></td>
+<td>Size, weight</td>
+<td>1U, 19 × 12.5 in deep; 5.5 kg</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="P10" href="#P10">P10</a></td>
+<td>Converters, card, flash</td>
+<td>an AK4393 codec; a CompactFlash slot; a parallel flash with write-protect and programming lines</td>
+<td><span class="t t-reported">reported</span> (the schematic)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="chips">Chips</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Part</th>
+<th>Role</th>
+<th>Address</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="H1" href="#H1">H1</a></td>
+<td>Motorola DSP56307 (U701)</td>
+<td>the only processor: audio, panel, MIDI, serial</td>
+<td>its peripherals at X:<code>0xFFFF90</code> and up</td>
+<td><span class="t t-reported">reported</span> (the schematic); <span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="H2" href="#H2">H2</a></td>
+<td>Xilinx Spartan-XL XCS10XL-4TQG144</td>
+<td>glue; version reported on screen</td>
+<td>configured from the flash at <code>0x01000</code></td>
+<td><span class="t t-reported">reported</span> (the schematic)</td>
+</tr>
+<tr>
+<td><a class="rid" id="H3" href="#H3">H3</a></td>
+<td>AK4393 codec; parallel flash; battery-backed RAM</td>
+<td>converters; program store; user memory</td>
+<td>flash map in <a href="/eclipse/boot-and-firmware/#U7">U7</a></td>
+<td><span class="t t-reported">reported</span> (the schematic); <span class="t t-documented">documented</span> (the battery memory)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="memory-map">Memory map</h2>
+<p>From the V4.01 code. The DSP's peripheral register names come from the DSP56300 family's standard map (<span class="t t-inferred">inferred</span>).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Range</th>
+<th>Contents</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="A1" href="#A1">A1</a></td>
+<td>P:<code>0x000000</code>–<code>0x0000FF</code></td>
+<td>the interrupt vectors, two words each; unused ones jump to one common handler</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A2" href="#A2">A2</a></td>
+<td>P: the rest, to about <code>0x041FF5</code></td>
+<td>the system program: 279,563 words in all, code nearly throughout</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A3" href="#A3">A3</a></td>
+<td>Y:<code>0x07743A</code></td>
+<td>the received-SysEx command table</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A4" href="#A4">A4</a></td>
+<td>X:<code>0xFFFF90</code>–<code>0xFFFF9F</code></td>
+<td>the SCI: MIDI and the RS-232 port</td>
+<td><span class="t t-code">code</span> (the access); <span class="t t-inferred">inferred</span> (the name)</td>
+</tr>
+<tr>
+<td><a class="rid" id="A5" href="#A5">A5</a></td>
+<td>X:<code>0xFFFFA0</code>–<code>0xFFFFAF</code>, X:<code>0xFFFFB0</code>–<code>0xFFFFBF</code></td>
+<td>ESSI1 and ESSI0: serial audio to the codec and the digital I/O</td>
+<td><span class="t t-inferred">inferred</span> (the family's map)</td>
+</tr>
+<tr>
+<td><a class="rid" id="A6" href="#A6">A6</a></td>
+<td>X:<code>0xFFFFC9</code></td>
+<td>a port of board control lines (FPGA reset, flash write-protect and others)</td>
+<td><span class="t t-code">code</span> (the address); <span class="t t-inferred">inferred</span> (the lines)</td>
+</tr>
+<tr>
+<td><a class="rid" id="A7" href="#A7">A7</a></td>
+<td>X:<code>0xFFFFF6</code>–<code>0xFFFFFF</code></td>
+<td>core and bus configuration</td>
+<td><span class="t t-code">code</span>; <span class="t t-inferred">inferred</span> (the names)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="sources">Sources</h2>
+<p>Eventide's user manual and release notes; the owner's archive item for what exists. Full list in <a href="/eclipse/sources/">Sources</a>.</p><div data-pagefind-ignore><h2 id="pages">Eclipse pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/eclipse/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/eclipse/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/eclipse/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><b>Hardware</b></td><td>specifications, chips, memory map</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/eclipse/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/eclipse/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/eclipse/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/eclipse/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/eclipse/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>29 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 29 Dec 2026 from f1ba4db · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+let shown=0,tagged=0,other=0;document.querySelectorAll('main table').forEach(tb=>{const rs=tb.querySelectorAll('tbody tr');
+if(!tb.querySelector('tbody .t')){other+=rs.length;return;}rs.forEach(r=>{const ok=!t||!!r.querySelector('.t-'+t);
+r.classList.toggle('hide',!ok);tagged++;shown+=ok;});});const n=document.getElementById('fcount');
+n.textContent=t?`showing ${shown} of ${tagged} tagged rows`+(other?` (${other} rows in tables without tags are left as they are)`:''):'';
+if(t){const first=[...document.querySelectorAll('main tbody tr')].find(r=>!r.classList.contains('hide')&&r.querySelector('.t-'+t));
+if(first)first.scrollIntoView({block:'center'});}});}
+document.querySelectorAll('main h2[id],main h3[id],main h4[id]').forEach(h=>{const a=document.createElement('a');
+a.className='hl';a.href='#'+h.id;a.textContent='¶';a.title='Copy a link to this section';h.appendChild(a);});
+document.addEventListener('click',e=>{const a=e.target.closest('a.hl,a.rid,#cite');if(!a)return;e.preventDefault();
+const txt=a.id==='cite'?a.dataset.cite:location.origin+location.pathname+a.getAttribute('href');
+if(a.id!=='cite')history.replaceState(null,'',a.getAttribute('href'));navigator.clipboard.writeText(txt).then(()=>{
+const t=document.createElement('div');t.className='copied';t.textContent=a.id==='cite'?'Citation copied':'Link copied';
+document.body.appendChild(t);setTimeout(()=>t.remove(),1500);});});
+const toc=document.getElementById('toc');if(toc&&matchMedia('(max-width:1149px)').matches)toc.open=false;
+const fl=[...document.querySelectorAll('.filters select,.filters input')];if(fl.length){const run=()=>{let n=0;
+document.querySelectorAll('#devtable tbody tr').forEach(r=>{const ok=fl.every(x=>x.type==='checkbox'?(!x.checked||(!!r.dataset.year&&+r.dataset.year<+x.value))
+:(!x.value||(' '+r.dataset[x.name]+' ').includes(' '+x.value+' ')));r.classList.toggle('hide',!ok);n+=ok;});
+document.getElementById('devcount').textContent=n;};const q=new URLSearchParams(location.search);
+fl.forEach(x=>{if(q.has(x.name)){if(x.type==='checkbox')x.checked=true;else x.value=q.get(x.name);}x.addEventListener('change',run);});
+if(fl.some(x=>q.has(x.name)))run();}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script><script type="module">import m from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";m.initialize({startOnLoad:true,securityLevel:"strict",deterministicIds:true,theme:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"default"});</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "187116da799c4072a3709d70a4f1ec6e"}'></script></body></html>
