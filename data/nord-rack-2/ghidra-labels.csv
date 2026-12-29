@@ -1,0 +1,15 @@
+address,name,kind,note
+0x000000,reset_vectors,data,"68k reset vectors: stack 0x140000, start 0x0000C2"
+0x0000c2,reset_entry,function,"reset code: chip selects, MIDI serial set-up, copies the OS to RAM"
+0x013265,str_rom_id,data,ROM signature nr2 / nL2 (Nord Rack 2X / Lead 2X)
+0x200000,cs0_dsp,io,"chip select 0: DSP host ports (both 0x200000, A 0x200008, B 0x200010)"
+0x202000,cs6_front_panel,io,chip select 6: front-panel button latches and LEDs
+0x202800,cs4_front_panel,io,chip select 4: front-panel knob read-back
+0x203000,cs5_keyboard,io,chip select 5: keyboard through 74HC374 latches
+0x100000,ram,ram,"RAM, 256 KB (chip selects 8-10); the OS runs here from 0x1000C8"
+0x1000c8,os_entry,function,OS entry in RAM (copied from ROM 0x1001; A4 = 0x110832)
+0x10e7c0,dsp_uploader,function,"boots both DSPs through their host ports, A then B"
+0x117c00,command_table,table,68-entry command table in RAM; entry 63 = bootstrap loader
+0x00f841,dsp_coeff_table,data,coefficient table sent to the DSPs after boot
+0x015745,dsp_a_program,data,DSP A voice program (DSP56362 bootstrap format)
+0x016479,dsp_b_program,data,DSP B output and mixer program (881 words)

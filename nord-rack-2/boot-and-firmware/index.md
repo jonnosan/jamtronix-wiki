@@ -54,6 +54,21 @@ Nord Lead 2X OS 1.00; nothing here is known to hold for the Nord Lead 2 or Rack 
 
 The read stopped at feasibility: the loader's on-wire framing and the checksum near `110602` were not reversed, whether a loaded image persists was not examined, and no image was built. Those are the unknowns that gate a custom build.
 
+## Ghidra quick start
+
+For your own session on your own copy of the 2X OS 1.00 ROM ([B1](https://wiki.jamtronix.com/nord-rack-2/sources/index.md#firmware-builds-read)); we publish no image. The labels file is [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/nord-rack-2/ghidra-labels.csv), a
+first-pass file naming the anchors below, loaded by [import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py)
+([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)).
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | the 2X ROM: 524,288 bytes, SHA-256 `5256d2ebe23c39ef01590a78e2f9718ae3d356394f9a82f476ffecc302282f63` ([B1](https://wiki.jamtronix.com/nord-rack-2/sources/index.md#firmware-builds-read)). It is the Nord Lead 2X / Rack 2X; the Nord Lead 2's own OS (1.06) is not covered | code |
+| J2 | Language | `68000:BE:32:default`, Ghidra's own 68000; the MC68331's CPU32 extras (`TBL`, `LPSTOP`) may not decode. The two DSP56362 programs need a DSP56300 language: use the community [Ghidra-Rare DSP56300 module](https://github.com/aleph-void/AV-Ghidra-SLEIGH-Motorola-DSP56300/blob/ghidra-rare/GHIDRA-RARE.md), as the wiki's DSP56k toolchain lists | code |
+| J3 | Memory blocks | ROM `0x000000`–`0x07FFFF`; RAM `0x100000`–`0x13FFFF`, into which the reset code copies 96 KB from ROM `0x1001` (load that slice at `0x100000` too to read the OS at its run address); DSP host ports `0x200000`; front panel `0x202000` and `0x202800`; keyboard `0x203000` ([memory map](https://wiki.jamtronix.com/nord-rack-2/hardware/index.md#memory-map)). The chip-select map is read from the code and matches [Gearmulator](https://github.com/dsp56300/gearmulator)'s | code; reported (Gearmulator) |
+| J4 | Entry points | reset vector: stack `0x140000`, start `0x0000C2` ([B1](#B1)); the OS runs from `0x1000C8` with A4 = `0x110832` ([B3](#B3)) | code |
+| J5 | Where to start | the DSP uploader `0x10E7C0` ([D1](https://wiki.jamtronix.com/nord-rack-2/hardware/index.md#D1)) and the two DSP programs in ROM at `0x015745` and `0x016479`, coefficients at `0x00F841`; the RAM command table `0x117C00`, whose entry 63 leads to the bootstrap loader ([U5](#U5)) | code |
+| J6 | Traps | the OS addresses its data relative to A4, so set A4 = `0x110832` before reading data references; the DSP programs are in the DSP's bootstrap format inside the 68k ROM, not separate files | code |
+
 ## Open questions
 
 | ID | Question |

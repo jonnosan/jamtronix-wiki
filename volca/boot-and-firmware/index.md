@@ -126,6 +126,21 @@ CRCs) are known. A crafted image is therefore plausible in principle, and public
 [a velocity and legato patch](https://github.com/mpasserini/volca-bass-custom-firmware), for the beats
 [BEATROOTS](https://github.com/pauloricca/beatroots). This is a feasibility note, not a method. No image signature was found beyond the CRCs.
 
+## Ghidra quick start
+
+For your own session on your own copy of the bass 1.02 or beats 1.04 update ([FW1, FW2](https://wiki.jamtronix.com/volca/sources/index.md#firmware-builds-read)); we publish no image. The labels files are [ghidra-labels-bass.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/volca/ghidra-labels-bass.csv) and [ghidra-labels-beats.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/volca/ghidra-labels-beats.csv), a
+first-pass file naming the anchors below, loaded by [import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py)
+([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)).
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | decode the update WAV ([B1](#B1)–[B6](#B6)), expanding the fill packets and dropping the footer ([B7, B8](#B7)): bass 1.02 is 65,536 bytes, SHA-256 `c60221ac1f5bf20aa083e3ce7f9ef6dc6605416426c19dbb3c93924d80b8e628`; beats 1.04 is 32,768 bytes, SHA-256 `f4b2a947e2cd4c650dcf19166c91751bd4f977cfce3e2bf5a7bb9bf4ce445c15` | code |
+| J2 | Language | `ARM:LE:32:Cortex` (Cortex-M3, Thumb-2), Ghidra's own, raw binary, base `0x0` ([H1](https://wiki.jamtronix.com/volca/hardware/index.md#H1)) | code |
+| J3 | Memory blocks | the image at `0x0`; SRAM `0x20000000`, 8 KB; the MIDI UART at `0x40020000`; the flash journal (bass from `0x10000`, beats `0x8000`–`0xFFFF`) and the beats' second bank from `0x10000` are not in the update ([memory map](https://wiki.jamtronix.com/volca/hardware/index.md#memory-map)) | code |
+| J4 | Entry points | the vector table at `0x0`: stack `0x20002000`, reset `0x10d` (Thumb, so the code is at `0x10c`) on both | code |
+| J5 | Where to start | the routines table in [hardware.md](https://wiki.jamtronix.com/volca/hardware/index.md#memory-map) (R1–R7): MIDI transmit, the receive parser and the SysEx reply on both; on the bass also the update receiver `0x369c` and the routine at `0x8584` that loads the touch controller's image from `0xE000` | code |
+| J6 | Traps | a decoder that skips the fill packets gives a bass image shorter than 64 KB that is right only below `0xB800`; one that keeps the footer adds 65 or 129 bytes at the end. Use the expanded image so the addresses match | code |
+
 ## Open questions
 
 - The contents of the beats' second flash bank: its factory test and the touch-controller programming routine.

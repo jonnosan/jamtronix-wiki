@@ -39,6 +39,21 @@ What is **added** on top: the ARM platform itself; the ATA hard disk (HD); USB H
 The original **MR-8** (red) is a different platform — Hitachi SuperH — and is documented separately
 ([mr-8/](https://wiki.jamtronix.com/mr-8/index.md)). This page's firmware is that one's code ported to ARM (see Lineage above).
 
+## Ghidra quick start
+
+For your own session on your own copy of v1.05 ([F1, F2](https://wiki.jamtronix.com/mr-8mk2/sources/index.md)); we publish no image. The labels file is [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/mr-8mk2/ghidra-labels.csv), a
+first-pass file naming the anchors below, loaded by [import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py)
+([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)).
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | decode the S-records of `MR8MV105.MOT` ([F1](https://wiki.jamtronix.com/mr-8mk2/sources/index.md)) into the program they load at `0x60000000`: 745,628 bytes, SHA-256 `2ccce0499147f31e07c9ccfb6ff612933949fff00fcbebbd8392195009c1c399` ([F2](https://wiki.jamtronix.com/mr-8mk2/sources/index.md)). One image serves the MR-8mkII and MR-8HD | code |
+| J2 | Language | `ARM:LE:32:v5t`, Ghidra's own; the application is mostly Thumb | code |
+| J3 | Memory blocks | flash `0x60000000` up, the image, run in place; RAM `0x00000000`, 32 MB; peripherals from `0x80000000` ([memory map](https://wiki.jamtronix.com/mr-8mk2/hardware/index.md#memory-map)). The MMU maps every address to itself, so no remapping is needed | code |
+| J4 | Entry points | reset at `0x60000000`: it writes `0xAA55` to `0x80940000` and sets up the MMU and caches ([B1](#B1)); the page table is at `0x60004000` | code |
+| J5 | Where to start | the card config reader `0x60062F22` and the `DEBUGMODE` check `0x6004D1BE` ([B2](#B2)); the main screen routine `0x6002FF96` | code |
+| J6 | Traps | the service and test texts near `0x6002B500` have no reference found, and that address is approximate: it is not a function. This is a different platform from the red [MR-8](https://wiki.jamtronix.com/mr-8/index.md) (SuperH), though the two share text tables | code |
+
 ## Open questions
 
 | ID | Question |
