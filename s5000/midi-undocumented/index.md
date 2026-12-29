@@ -10,7 +10,7 @@ surface behind them and for the SysEx dispatcher (tagged code), but what each co
 IB-S56USB board and found commands that the SysEx specification does not cover: a **screen dump** of the whole LCD with the mode-key
 lights, a **level-meter read**, a keep-alive that reports changes and **voices playing per part**, raw file-transfer commands, and
 ordinary **MIDI notes carried over USB**. With the documented key presses ([midi-documented.md](https://wiki.jamtronix.com/s5000/midi-documented/index.md#front-panel-section-20)) this makes a
-full remote front panel. The same project found one documented disk command that restarts the sampler.
+full remote front panel. In the code the key presses reach the panel's own key queue ([G13](https://wiki.jamtronix.com/s5000/midi-documented/index.md#G13)); no command that reads the screen was found there. The same project found one documented disk command that restarts the sampler.
 
 [watzo/aksy](https://github.com/watzo/aksy), a Python library for these samplers and the Z4/Z8, first documented the transfer framing.
 

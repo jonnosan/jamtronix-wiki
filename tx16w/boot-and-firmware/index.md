@@ -54,8 +54,8 @@ No power-on key combination is documented for either OS, and none was found in t
 ## Ghidra quick start
 
 For your own session on your own copy of the Yamaha OS 2.06 floppy ([R1](https://wiki.jamtronix.com/tx16w/sources/index.md#R1)). The labels file is
-[ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tx16w/ghidra-labels.csv) (13 routines, tables, RAM and I/O addresses of the resident program
-`T8WSYS.SYS`, at their run-time addresses), loaded by [import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py)
+[ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tx16w/ghidra-labels.csv) (15 routines, tables, RAM and I/O addresses of the resident program
+`T8WSYS.SYS`, every one at its run-time address: file offset + `0x400`), loaded by [import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py)
 ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)).
 
 | ID | Step | Detail | Tag |

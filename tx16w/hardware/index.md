@@ -135,8 +135,9 @@ From the 68000's side, as Enoksson and Lidström read the circuit diagram ([TX16
 | A2 | `0x040000`–`0x043FFF` | boot ROM, mirrored up to `0x07FFFF` | reported ([Enoksson and Lidström](https://web.archive.org/web/2025/http://www.dompselaar.org/Yamaha/TX16W/MP/tx/tx16w.tec)) |
 | A3 | `0x080000`–`0x0BFFFF` | tone generator board: filter RAM, GEW registers, filter-controller halt (`0x0A4000`), wave-memory and output switch (`0x0AC000`) | reported ([Enoksson and Lidström](https://web.archive.org/web/2025/http://www.dompselaar.org/Yamaha/TX16W/MP/tx/tx16w.tec)) |
 | A4 | `0x0C0000`–`0x0FFFFF` | sampling A/D (`0x0C0000`), panel keys and LEDs (`0x0D0000`–`0x0D0010`), foot switch and disk-change (`0x0E0000`), output levels, sampling and RS-422 rate (`0x0F0000`–`0x0F0006`) | reported ([Enoksson and Lidström](https://web.archive.org/web/2025/http://www.dompselaar.org/Yamaha/TX16W/MP/tx/tx16w.tec)) |
+| A4a | `0x0D0001` | in OS 2.06 a status register: before the sampling loop the code waits until it reads `0x7F` (at `0x625A`), and other routines test single bits of it; whether this is the panel controller's handshake or a separate one is not settled | code; inferred (its role) |
 | A5 | `0x100000`–`0x17FFFF` | slow bus: LCD, floppy controller, drive select, timer acknowledge (`0x100060`), the two UARTs | reported ([Enoksson and Lidström](https://web.archive.org/web/2025/http://www.dompselaar.org/Yamaha/TX16W/MP/tx/tx16w.tec)) |
-| A6 | `0x800000`–`0xFFFFFF` | wave memory; 12 bits in the top of each 16-bit word, so no byte writes | reported ([Enoksson and Lidström](https://web.archive.org/web/2025/http://www.dompselaar.org/Yamaha/TX16W/MP/tx/tx16w.tec)) |
+| A6 | `0x800000`–`0xFFFFFF` | wave memory (in OS 2.06 its base is loaded at `0x7A4E` and kept in the variable `0x13E92`: code); 12 bits in the top of each 16-bit word, so no byte writes | reported ([Enoksson and Lidström](https://web.archive.org/web/2025/http://www.dompselaar.org/Yamaha/TX16W/MP/tx/tx16w.tec)) |
 
 | ID | Level | Interrupt | Tag |
 |---|---|---|---|

@@ -106,7 +106,7 @@ selects which handler, read from the value table and jump table at their file po
 | G10 | `0x8d76b` | `0x8ba25` | 16: a section | code |
 | G11 | `0x8d77d` | `0x8c0a8` | 10: a section; strings | code |
 | G12 | `0x8d78f` | `0x8cbb6` | 12: a section | code |
-| G13 | `0x8d7a1` | `0x8cea4` | 20: a small worker on its own context object | code |
+| G13 | `0x8d7a1` | `0x8cea4` | 20, the front panel: four sub-forms; a key code `40`–`6E` goes through `0x5bc43` into the 10-entry panel key queue at `0xabcd8`, the queue the key scanner `0x5b995` fills, so it is handled as a press (inferred: the task that drains the queue was not traced); it also takes a key relative to a base held at `0x5a72c` | code; inferred |
 | G14 | `0x8d7b0` | `0x8cf4a` | 2a: runs sections 0a and 0c | code |
 | G15 | `0x8d7c2` | `0x8cfa9` | 2c: runs section 0c | code |
 | G16 | `0x8d7d4` | `0x8d05a` | 2e: runs sections 0e, 08, 0a, 0c and 06 | code |
