@@ -1,0 +1,560 @@
+{
+ "device": "s-220",
+ "home": [
+  "play"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "Structure keys (A, B, C, D, AB, CD, ABCD, A/B, C/D, AB/CD, A/B/C/D)",
+   "What it does": "choose how the four banks are played; select a bank when editing",
+   "Remote": "program change ([C6](midi-documented.md#C6))",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C2",
+   "Control": "MULTI",
+   "What it does": "Multi modes 1 to 5, a different MIDI channel per structure",
+   "Remote": "`00 10 05` ([X18](midi-documented.md#X18))",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C3",
+   "Control": "F1/▶, F2/◀",
+   "What it does": "prefixes that open a key's second and third pages; cursor right and left",
+   "Remote": "parameter select 6, 7 ([X21](midi-documented.md#X21))",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C4",
+   "Control": "TUNE, PERFORMANCE, PARAMETER, MIDI, LEVEL",
+   "What it does": "open the edit pages",
+   "Remote": "edit mode change ([X20](midi-documented.md#X20))",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C5",
+   "Control": "FORWARD, BACKWARD",
+   "What it does": "step to the next or previous parameter; held with F1 or F2 they jump",
+   "Remote": "parameter select 0–5 ([X21](midi-documented.md#X21))",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C6",
+   "Control": "Alpha dial",
+   "What it does": "change the value",
+   "Remote": "alpha-dial edit ([X23](midi-documented.md#X23))",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C7",
+   "Control": "MODE/MINIMUM, STAND-BY/CANCEL, START/MAXIMUM",
+   "What it does": "sampling controls; while editing, minimum, cancel and maximum",
+   "Remote": "value edit 0–2 ([X22](midi-documented.md#X22))",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C8",
+   "Control": "ENTER",
+   "What it does": "confirm and leave a page; sent as the write request",
+   "Remote": "`00 10 00` ([X13](midi-documented.md#X13))",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C9",
+   "Control": "RECORDING, MODIFY, SEPARATE",
+   "What it does": "sampling, wave modification, split a structure across two outputs",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C10",
+   "Control": "LOAD, SAVE",
+   "What it does": "Quick Disk; on a parameter page they also request or send that parameter by SysEx",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C11",
+   "Control": "VOLUME, REC LEVEL, limiter switch",
+   "What it does": "output level, input gain, input limiter",
+   "Remote": "none",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "play": {
+   "ID": "S1",
+   "State": "`play`",
+   "You see": "the sound name and structure",
+   "Path": "(home)",
+   "Set here": "structure, by its keys",
+   "Tag": "documented"
+  },
+  "tune": {
+   "ID": "S2",
+   "State": "`tune`",
+   "You see": "master tune",
+   "Path": "TUNE",
+   "Set here": "the tuning in cents",
+   "Tag": "documented"
+  },
+  "perf.params": {
+   "ID": "S3",
+   "State": "`perf.params`",
+   "You see": "performance parameters",
+   "Path": "PERFORMANCE",
+   "Set here": "vibrato, arpeggio settings, detune, delay, trigger",
+   "Tag": "documented"
+  },
+  "perf.bend": {
+   "ID": "S4",
+   "State": "`perf.bend`",
+   "You see": "bend range",
+   "Path": "F1 then PERFORMANCE",
+   "Set here": "0–12 semitones",
+   "Tag": "documented"
+  },
+  "perf.arpeggio": {
+   "ID": "S5",
+   "State": "`perf.arpeggio`",
+   "You see": "arpeggio on or off",
+   "Path": "F2 then PERFORMANCE",
+   "Set here": "on, off",
+   "Tag": "documented"
+  },
+  "wave.params": {
+   "ID": "S6",
+   "State": "`wave.params`",
+   "You see": "wave parameters, with the bank being edited",
+   "Path": "PARAMETER",
+   "Set here": "loop, tune, scan, start, envelope and the rest",
+   "Tag": "documented"
+  },
+  "wave.split": {
+   "ID": "S7",
+   "State": "`wave.split`",
+   "You see": "split points, the top key of each bank",
+   "Path": "F1 then PARAMETER",
+   "Set here": "split keys",
+   "Tag": "documented"
+  },
+  "midi.functions": {
+   "ID": "S8",
+   "State": "`midi.functions`",
+   "You see": "MIDI functions",
+   "Path": "MIDI",
+   "Set here": "channel, receive switches, SysEx, key range, mode",
+   "Tag": "documented"
+  },
+  "midi.transfer": {
+   "ID": "S9",
+   "State": "`midi.transfer`",
+   "You see": "data transfer pages: one-way or handshake, send or receive",
+   "Path": "F1 then MIDI",
+   "Set here": "which transfer; ENTER starts it",
+   "Tag": "documented"
+  },
+  "midi.progtable": {
+   "ID": "S10",
+   "State": "`midi.progtable`",
+   "You see": "program-change table",
+   "Path": "F2 then MIDI",
+   "Set here": "browse only",
+   "Tag": "documented"
+  },
+  "level": {
+   "ID": "S11",
+   "State": "`level`",
+   "You see": "output levels, balance and their aftertouch control",
+   "Path": "LEVEL",
+   "Set here": "levels",
+   "Tag": "documented"
+  },
+  "multi": {
+   "ID": "S12",
+   "State": "`multi`",
+   "You see": "the Multi mode",
+   "Path": "MULTI",
+   "Set here": "MULTI-1 to 5",
+   "Tag": "documented"
+  },
+  "rec.standby": {
+   "ID": "S13",
+   "State": "`rec.standby`",
+   "You see": "the bank to sample, flashing",
+   "Path": "RECORDING",
+   "Set here": "key, trigger mode, sampling clock",
+   "Tag": "documented"
+  },
+  "modify": {
+   "ID": "S14",
+   "State": "`modify`",
+   "You see": "wave modify factors: level, reverse, auto loop, copy, swap, digital filter, mix, combine",
+   "Path": "MODIFY",
+   "Set here": "the factor",
+   "Tag": "documented"
+  },
+  "load.monitor": {
+   "ID": "S15",
+   "State": "`load.monitor`",
+   "You see": "the disk's sound name and target bank, not yet loaded",
+   "Path": "F1 then LOAD",
+   "Set here": "—",
+   "Tag": "documented"
+  },
+  "save": {
+   "ID": "S16",
+   "State": "`save`",
+   "You see": "the bank to save and its file name",
+   "Path": "SAVE",
+   "Set here": "file name by alpha dial and ▶",
+   "Tag": "documented"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power",
+   "to": "play",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "play"
+   ],
+   "do": "TUNE",
+   "to": "tune",
+   "when": "",
+   "remote": "`F0 41 00 10 12 00 11 00 01 6E F7`",
+   "tag": "documented"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "play"
+   ],
+   "do": "PERFORMANCE",
+   "to": "perf.params",
+   "when": "",
+   "remote": "`F0 41 00 10 12 00 11 00 02 6D F7`",
+   "tag": "documented"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "play"
+   ],
+   "do": "F1 then PERFORMANCE",
+   "to": "perf.bend",
+   "when": "or PERFORMANCE twice",
+   "remote": "`F0 41 00 10 12 00 11 00 08 67 F7`",
+   "tag": "documented"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "play"
+   ],
+   "do": "F2 then PERFORMANCE",
+   "to": "perf.arpeggio",
+   "when": "or PERFORMANCE three times",
+   "remote": "`F0 41 00 10 12 00 11 00 09 66 F7`",
+   "tag": "documented"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "play"
+   ],
+   "do": "PARAMETER",
+   "to": "wave.params",
+   "when": "",
+   "remote": "`F0 41 00 10 12 00 11 00 04 6B F7`",
+   "tag": "documented"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "play"
+   ],
+   "do": "F1 then PARAMETER",
+   "to": "wave.split",
+   "when": "or PARAMETER twice",
+   "remote": "`F0 41 00 10 12 00 11 00 06 69 F7`",
+   "tag": "documented"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "play"
+   ],
+   "do": "MIDI",
+   "to": "midi.functions",
+   "when": "",
+   "remote": "`F0 41 00 10 12 00 11 00 03 6C F7`",
+   "tag": "documented"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "play"
+   ],
+   "do": "F1 then MIDI",
+   "to": "midi.transfer",
+   "when": "",
+   "remote": "`F0 41 00 10 12 00 10 02 00 6E F7`",
+   "tag": "documented (the remote enters bulk-dump mode directly, [X15](midi-documented.md#X15))"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "play"
+   ],
+   "do": "F2 then MIDI",
+   "to": "midi.progtable",
+   "when": "",
+   "remote": "`F0 41 00 10 12 00 11 00 05 6A F7`",
+   "tag": "documented"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "play"
+   ],
+   "do": "LEVEL",
+   "to": "level",
+   "when": "",
+   "remote": "`F0 41 00 10 12 00 11 00 0A 65 F7`",
+   "tag": "documented"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "play"
+   ],
+   "do": "MULTI",
+   "to": "multi",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "play"
+   ],
+   "do": "RECORDING",
+   "to": "rec.standby",
+   "when": "a bank chosen first",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "play"
+   ],
+   "do": "MODIFY",
+   "to": "modify",
+   "when": "a structure chosen first",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "play"
+   ],
+   "do": "F1 then LOAD",
+   "to": "load.monitor",
+   "when": "a disk inserted",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M16",
+   "from": [
+    "play"
+   ],
+   "do": "SAVE",
+   "to": "save",
+   "when": "a bank chosen",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M17",
+   "from": [
+    "tune",
+    "perf.*",
+    "wave.*",
+    "midi.functions",
+    "midi.progtable",
+    "level",
+    "multi"
+   ],
+   "do": "ENTER",
+   "to": "play",
+   "when": "",
+   "remote": "`F0 41 00 10 12 00 11 00 00 6F F7`",
+   "tag": "documented (ENTER ends each page); inferred (the return to play)"
+  },
+  {
+   "id": "M18",
+   "from": [
+    "perf.*",
+    "wave.*",
+    "midi.functions",
+    "level"
+   ],
+   "do": "FORWARD",
+   "to": "same",
+   "when": "next parameter",
+   "remote": "`F0 41 00 10 12 00 11 01 03 6B F7`",
+   "tag": "documented"
+  },
+  {
+   "id": "M19",
+   "from": [
+    "perf.*",
+    "wave.*",
+    "midi.functions",
+    "level"
+   ],
+   "do": "BACKWARD",
+   "to": "same",
+   "when": "previous parameter",
+   "remote": "`F0 41 00 10 12 00 11 01 02 6C F7`",
+   "tag": "documented"
+  },
+  {
+   "id": "M20",
+   "from": [
+    "midi.functions"
+   ],
+   "do": "MIDI+ENTER",
+   "to": "play",
+   "when": "resets the MIDI functions",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M21",
+   "from": [
+    "tune"
+   ],
+   "do": "TUNE+ENTER",
+   "to": "play",
+   "when": "master tune to 0",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M22",
+   "from": [
+    "load.monitor"
+   ],
+   "do": "LOAD",
+   "to": "play",
+   "when": "loads the disk",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M23",
+   "from": [
+    "save"
+   ],
+   "do": "SAVE",
+   "to": "play",
+   "when": "writes the disk",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M24",
+   "from": [
+    "midi.transfer"
+   ],
+   "do": "ENTER",
+   "to": "same",
+   "when": "starts the transfer shown",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M25",
+   "from": [
+    "midi.transfer"
+   ],
+   "do": "A",
+   "to": "play",
+   "when": "any structure key stops a transfer",
+   "remote": "`F0 41 00 10 4F F7`",
+   "tag": "documented"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "K1",
+   "Where": "M20",
+   "What happens": "every MIDI function except the basic channel back to default",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K2",
+   "Where": "M23",
+   "What happens": "overwrites the side of the disk, after asking unless quick saving (F1 before SAVE)",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K3",
+   "Where": "`rec.standby`",
+   "What happens": "sampling replaces the bank",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K4",
+   "Where": "`modify`",
+   "What happens": "rewrites the sample data; Roland asks for a backup disk first",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K5",
+   "Where": "M24",
+   "What happens": "on a receive page, the incoming dump replaces the banks and parameters",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K6",
+   "Where": "M22",
+   "What happens": "loading replaces the bank and, unless F2 is pressed first, the performance parameters",
+   "Tag": "documented"
+  }
+ ],
+ "traps": [
+  {
+   "ID": "X1",
+   "Trap": "`midi.transfer` waiting for data",
+   "Why": "in bulk-dump mode only transfer messages are taken; notes and edits are ignored",
+   "Can a script get in": "yes, with M9's message",
+   "Way out": "send RJC (M25), or finish the transfer",
+   "Tag": "documented"
+  },
+  {
+   "ID": "X2",
+   "Trap": "`modify`",
+   "Why": "no sound is made while it is open, and it has no remote",
+   "Can a script get in": "no",
+   "Way out": "a hand on ENTER or a structure key",
+   "Tag": "documented"
+  }
+ ]
+}

@@ -1,0 +1,816 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roland S-220, MKS-100 and S-10: Documented MIDI · jamtronix wiki</title><meta name="description" content="Roland S-220, MKS-100 and S-10: the maker&#x27;s MIDI documents restated, and where the unit differs">
+<link rel="canonical" href="https://wiki.jamtronix.com/s-220/midi-documented/"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2215%22%20fill%3D%22%23222%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2212%22%20fill%3D%22none%22%20stroke%3D%22%23ddd%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2223.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2220.9%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2216.0%22%20cy%3D%229.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%2211.1%22%20cy%3D%2211.1%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3Ccircle%20cx%3D%229.0%22%20cy%3D%2216.0%22%20r%3D%221.8%22%20fill%3D%22%23ddd%22/%3E%3C/svg%3E"><style>
+:root{color-scheme:light dark;--fg:#111;--bg:#fff;--mut:#666;--line:#ccc;--hi:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
+footer{overflow-wrap:anywhere}header b a{text-decoration:none}nav a{margin-right:.8em;display:inline-block}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
+th{background:var(--hi)}tr:has(:target){background:#ff03}[id]{scroll-margin-top:4.5rem}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+.t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
+.t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
+.rid{white-space:nowrap;text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+#toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em;padding:.1rem .4rem;border:1px solid var(--line);border-radius:.3rem;background:var(--bg);color:var(--fg);cursor:pointer}#filter button.on{outline:2px solid var(--fg)}#filter{position:sticky;top:0;background:var(--bg);padding:.3rem 0;z-index:1}
+.hide{display:none}.tw{overflow-x:auto}
+.tabs{display:flex;flex-wrap:wrap;gap:.2rem;margin:.5rem 0;border-bottom:1px solid var(--line)}
+.tabs a{padding:.2rem .55rem;text-decoration:none;border:1px solid transparent;border-bottom:none;border-radius:.3rem .3rem 0 0}
+.tabs a.on{border-color:var(--line);background:var(--hi);font-weight:600}.tabs a:hover{background:var(--hi)}
+.box{border:1px solid var(--line);border-radius:.4rem;padding:.4rem .8rem;margin:.6rem 0;background:var(--hi)}
+.fs{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.1rem .9rem;margin:.3rem 0}.fs dt{color:var(--mut)}.fs dd{margin:0}
+.hl{opacity:0;text-decoration:none;margin-left:.3em;font-weight:normal}h2:hover .hl,h3:hover .hl,h4:hover .hl{opacity:.6}
+.grid{display:block}@media(min-width:1150px){body.wide{max-width:90rem}.grid{display:grid;grid-template-columns:minmax(0,1fr) 15rem;gap:2rem}
+#toc{position:sticky;top:.5rem;max-height:96vh;overflow:auto;order:2}}#toc{font-size:.88em}#toc ul{padding-left:1em;margin:.2rem 0}
+#toc summary{cursor:pointer;color:var(--mut)}select{font:inherit;max-width:13em}.filters{margin:.4rem 0}.filters label{margin-right:.8em;display:inline-block}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:block;border:1px solid var(--line);margin:.4rem 0;padding:.2rem .4rem}.stack td{display:block;border:0;padding:.05rem 0}.stack td[data-h]:before{content:attr(data-h) ": ";color:var(--mut)}.stack td:empty{display:none}}
+th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}th[aria-sort=ascending] button:after{content:" ▲"}th[aria-sort=descending] button:after{content:" ▼"}
+.grid>main:only-child{grid-column:1/-1}
+.hub dd a{white-space:nowrap}@media(max-width:480px){.hub{grid-template-columns:minmax(0,1fr)}.hub dd{margin-bottom:.4rem}}
+.copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Roland S-220, MKS-100 and S-10: Documented MIDI", "url": "https://wiki.jamtronix.com/s-220/midi-documented/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-29", "description": "Roland S-220, MKS-100 and S-10: the maker's MIDI documents restated, and where the unit differs"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Roland S-220, MKS-100 and S-10: Documented MIDI"><meta property="og:url" content="https://wiki.jamtronix.com/s-220/midi-documented/"><meta property="og:description" content="Roland S-220, MKS-100 and S-10: the maker&#x27;s MIDI documents restated, and where the unit differs"><meta property="og:image" content="https://wiki.jamtronix.com/og/s-220.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#sources">Sources</a></li><li><a href="#conventions">Conventions</a></li><li><a href="#messages">Messages</a></li><ul><li><a href="#channel-messages-s-220">Channel messages (S-220)</a></li><li><a href="#sysex-normal-mode">SysEx: normal mode</a></li><li><a href="#normal-mode-address-map">Normal-mode address map</a></li><li><a href="#wave-parameter-block-00-0b-00">Wave-parameter block (00 0b 00)</a></li><li><a href="#performance-parameters-00-08-00">Performance parameters (00 08 00)</a></li><li><a href="#status-00-09-00">Status (00 09 00)</a></li><li><a href="#commands-00-10-00">Commands (00 10 00)</a></li><li><a href="#edit-control-00-11-00-s-220">Edit control (00 11 00, S-220)</a></li><li><a href="#wave-data-in-normal-mode">Wave data in normal mode</a></li><li><a href="#sysex-bulk-dump-mode">SysEx: bulk-dump mode</a></li><li><a href="#model-differences">Model differences</a></li></ul><li><a href="#where-the-unit-differs-from-the-documents">Where the unit differs from the documents</a></li><li><a href="#pages">S-220, MKS-100 and S-10 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/roland/">Roland</a> › <a href="/s-220/">S-220, MKS-100 and S-10</a> › Documented MIDI · last changed 29 Dec 2026 (5134cd6) · <a id="report" data-title="S-220, MKS-100 and S-10 Documented MIDI" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/s-220/midi-documented.md">GitHub</a> · <a href="/s-220/midi-documented/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Roland S-220, MKS-100 and S-10: Documented MIDI. jamtronix wiki, https://wiki.jamtronix.com/s-220/midi-documented/ (last changed 29 Dec 2026, 5134cd6). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/s-220/" >Overview</a><a href="/s-220/midi-documented/" class="on">Documented MIDI</a><a href="/s-220/midi-undocumented/" >Undocumented MIDI</a><a href="/s-220/hardware/" >Hardware</a><a href="/s-220/boot-and-firmware/" >Boot and firmware</a><a href="/s-220/file-formats/" >File formats</a><a href="/s-220/menu-map/" >Menu map</a><a href="/s-220/sources/" >Sources</a><a href="/s-220/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="roland-s-220-mks-100-and-s-10-documented-midi-implementation">Roland S-220, MKS-100 and S-10: documented MIDI implementation</h1>
+<p>What Roland documents, restated in our own words. The S-220's owner's manual prints a full MIDI implementation
+(version 1.00) with the SysEx address map; the MKS-100 and S-10 manuals print shorter maps for the same model ID.
+Nothing was tried on a unit.</p>
+<h2 id="sources">Sources</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Document</th>
+<th>Date</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="R1" href="#R1">R1</a></td>
+<td>S-220 owner's manual: MIDI chapter, MIDI implementation version 1.00 and chart</td>
+<td>chart 30 Apr 1987; manual © 1987</td>
+<td><a href="https://cdn.roland.com/assets/media/pdf/S-220_OM.pdf">Roland</a></td>
+</tr>
+<tr>
+<td><a class="rid" id="R2" href="#R2">R2</a></td>
+<td>MKS-100 owner's manual: MIDI implementation and chart</td>
+<td>chart 18 Oct 1986; manual © 1986</td>
+<td><a href="https://cdn.roland.com/assets/media/pdf/MKS-100_OM.pdf">Roland</a></td>
+</tr>
+<tr>
+<td><a class="rid" id="R3" href="#R3">R3</a></td>
+<td>S-10 owner's manual: MIDI implementation and chart, version 2.00</td>
+<td>1986</td>
+<td><a href="https://cdn.roland.com/assets/media/pdf/S-10_OM.pdf">Roland</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>All three are scans; the values below were read from them by OCR and checked against the page images where two
+readings disagreed. Details in <a href="/s-220/sources/">Sources</a>.</p>
+<h2 id="conventions">Conventions</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>Value</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="N1" href="#N1">N1</a></td>
+<td>Maker ID</td>
+<td><code>41</code> (Roland)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N2" href="#N2">N2</a></td>
+<td>Model ID</td>
+<td><code>10</code>, shared by the S-10, MKS-100 and S-220</td>
+<td><span class="t t-documented">documented</span> (R1, R2, R3)</td>
+</tr>
+<tr>
+<td><a class="rid" id="N3" href="#N3">N3</a></td>
+<td>Device ID</td>
+<td>the basic MIDI channel minus one, <code>00</code>–<code>0F</code></td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N4" href="#N4">N4</a></td>
+<td>Exclusive switch</td>
+<td>SysEx is sent and received only with the MIDI function System Exclusive on</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N5" href="#N5">N5</a></td>
+<td>Address</td>
+<td>three bytes of 7 bits (the S-550's model <code>1E</code> uses four); a request must name the first address of a parameter or it is ignored</td>
+<td><span class="t t-documented">documented</span> (R1)</td>
+</tr>
+<tr>
+<td><a class="rid" id="N6" href="#N6">N6</a></td>
+<td>Size</td>
+<td>in normal mode the size field is ignored, except for wave data and the LCD buffers, but a sender must still fill it in</td>
+<td><span class="t t-documented">documented</span> (R1)</td>
+</tr>
+<tr>
+<td><a class="rid" id="N7" href="#N7">N7</a></td>
+<td>Data</td>
+<td>normal-mode parameters are one 7-bit byte each; 18-bit wave addresses (start, end, loop length) go as five bytes of four bits, lowest nibble first; one parameter per DT1</td>
+<td><span class="t t-documented">documented</span> (R1)</td>
+</tr>
+<tr>
+<td><a class="rid" id="N8" href="#N8">N8</a></td>
+<td>Checksum</td>
+<td>the bytes after the command ID and before <code>F7</code>, the checksum included, must sum to 0 in their low 7 bits</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="N9" href="#N9">N9</a></td>
+<td>Pacing</td>
+<td>at least 20 ms between one-way messages, and between a parameter-select and a value-edit message; at least 10 ms before the switch to bulk-dump mode</td>
+<td><span class="t t-documented">documented</span> (R1)</td>
+</tr>
+<tr>
+<td><a class="rid" id="N10" href="#N10">N10</a></td>
+<td>Two modes</td>
+<td>normal mode (playing and editing, one-way RQ1/DT1 only) and bulk-dump mode (whole sounds, one-way or handshake); bulk-dump mode uses its own address map, unrelated to the normal one</td>
+<td><span class="t t-documented">documented</span> (R1)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="messages">Messages</h2>
+<h3 id="channel-messages-s-220">Channel messages (S-220)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Message</th>
+<th>Direction</th>
+<th>Function</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="C1" href="#C1">C1</a></td>
+<td>Note on, note off</td>
+<td>in</td>
+<td>notes 24–103, others ignored; note-on velocity used, note-off velocity ignored</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C2" href="#C2">C2</a></td>
+<td>CC 1</td>
+<td>in</td>
+<td>modulation: 0 off, 1–127 on</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C3" href="#C3">C3</a></td>
+<td>CC 7, CC 8</td>
+<td>in, out</td>
+<td>volume and balance; sent when edited on the unit; per-structure volume only in the Multi modes</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C4" href="#C4">C4</a></td>
+<td>CC 64</td>
+<td>in</td>
+<td>hold: 0–63 off, 64–127 on</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C5" href="#C5">C5</a></td>
+<td>RPN 0 and 1 (CC 100, 101, 6, 38)</td>
+<td>in, out</td>
+<td>bend range 0–12 semitones; master fine tune −99 to +99 cents; sent when either is edited</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C6" href="#C6">C6</a></td>
+<td>Program change</td>
+<td>in, out</td>
+<td>0–122 used, 0–127 accepted; each number selects a structure and switches Detune, Delay, Dual, velocity mix or velocity switch; the table is fixed</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C7" href="#C7">C7</a></td>
+<td>Channel pressure</td>
+<td>in</td>
+<td>used for vibrato, detune, volume, balance and per-output level, as set in the performance parameters</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C8" href="#C8">C8</a></td>
+<td>Pitch bend</td>
+<td>in</td>
+<td>9-bit resolution</td>
+<td><span class="t t-documented">documented</span> (chart)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C9" href="#C9">C9</a></td>
+<td><code>7B</code>, <code>7C</code>, <code>7D</code></td>
+<td>in</td>
+<td>all notes off (held notes wait for hold off); omni off and on act as all notes off; in Mono mode they are ignored</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C10" href="#C10">C10</a></td>
+<td><code>7E</code> mono, <code>7F</code> poly</td>
+<td>in</td>
+<td>mono's channel count: 0 or 9 and up means eight, 1–8 that many, kept until power-off; default modes 3 and 4</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="C11" href="#C11">C11</a></td>
+<td>Active sensing</td>
+<td>in</td>
+<td>recognised</td>
+<td><span class="t t-documented">documented</span> (chart)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C12" href="#C12">C12</a></td>
+<td>Clock, song position, song select, tune request, local, reset</td>
+<td>—</td>
+<td>not recognised</td>
+<td><span class="t t-documented">documented</span> (chart)</td>
+</tr>
+<tr>
+<td><a class="rid" id="C13" href="#C13">C13</a></td>
+<td>Receive switches</td>
+<td>—</td>
+<td>pitch bend, hold, modulation, volume, balance, program change, pressure, RPN and SysEx each have their own on/off in the MIDI functions; MIDI OUT does not echo MIDI IN</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>In Mono mode each voice listens on its own channel from the basic channel up; controllers, programs and pressure
+come either on the basic channel or on a global channel one below it, as set (<span class="t t-documented">documented</span>).</p>
+<h3 id="sysex-normal-mode">SysEx: normal mode</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Message</th>
+<th>Function</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="X1" href="#X1">X1</a></td>
+<td><code>F0 41 dd 10 11 aa aa aa ss ss ss cs F7</code></td>
+<td>Request data (RQ1). Accepted during play and editing; answered with DT1 when the address is a parameter's first byte, otherwise nothing. LOAD pressed in normal mode sends an RQ1 for the parameter shown</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X2" href="#X2">X2</a></td>
+<td><code>F0 41 dd 10 12 aa aa aa &lt;data&gt; cs F7</code></td>
+<td>Data set (DT1). Received during play and editing; sent when a parameter is edited, when SAVE is pressed on a parameter page, and in answer to RQ1</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>The parameters that DT1 changes take effect either on the sounding voices or on the next note, as tabled for each
+parameter (<span class="t t-documented">documented</span>, R1).</p>
+<h3 id="normal-mode-address-map">Normal-mode address map</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Address</th>
+<th>Holds</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="A1" href="#A1">A1</a></td>
+<td><code>00 00 00</code>, <code>00 01 00</code>, <code>00 02 00</code>, <code>00 03 00</code></td>
+<td>the four temporary wave-parameter blocks (the edit buffers), 60 bytes each; which blocks are in use depends on the structure and the Multi mode</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A2" href="#A2">A2</a></td>
+<td><code>00 08 00</code></td>
+<td>performance parameters, <code>00</code>–<code>31</code></td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A3" href="#A3">A3</a></td>
+<td><code>00 09 00</code></td>
+<td>status, read-only</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A4" href="#A4">A4</a></td>
+<td><code>00 10 00</code></td>
+<td>commands</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A5" href="#A5">A5</a></td>
+<td><code>00 11 00</code></td>
+<td>edit control and the LCD buffers (S-220)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="A6" href="#A6">A6</a></td>
+<td><code>00 20 00</code></td>
+<td>wave edit control: named in the coarse map, not described</td>
+<td><span class="t t-documented">documented</span> (listed only)</td>
+</tr>
+<tr>
+<td><a class="rid" id="A7" href="#A7">A7</a></td>
+<td><code>02 00 00</code>, <code>06 00 00</code>, <code>0A 00 00</code>, <code>0E 00 00</code></td>
+<td>wave data of banks A, B, C and D, each to <code>xx 7F 7F</code> four segments on; the last byte of bank D is <code>11 7F 7F</code></td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="wave-parameter-block-00-0b-00">Wave-parameter block (<code>00 0b 00</code>)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Offset</th>
+<th>Field</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="W1" href="#W1">W1</a></td>
+<td><code>00</code>–<code>07</code></td>
+<td>tone name, ASCII</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="W2" href="#W2">W2</a></td>
+<td><code>09</code>, <code>0A</code>, <code>0B</code></td>
+<td>recording key (24–103), bank tune and loop tune 1 (each −50 to +50 around 64)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="W3" href="#W3">W3</a></td>
+<td><code>0C</code>, <code>0D</code></td>
+<td>scan mode (forward, alternate, backward); loop type and address group</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="W4" href="#W4">W4</a></td>
+<td><code>0E</code>, <code>13</code>, <code>18</code>, <code>1D</code>, <code>22</code></td>
+<td>start 1, end 1, loop length 1, end 2, loop length 2: five 4-bit bytes each (18 bits), limits set by the structure's bank size</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="W5" href="#W5">W5</a></td>
+<td><code>27</code>, <code>28</code>, <code>29</code></td>
+<td>key follow, pitch bend and vibrato, each on or off</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="W6" href="#W6">W6</a></td>
+<td><code>2A</code>–<code>32</code></td>
+<td>envelope velocity sensitivity, four rates and three levels, dynamic range</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="W7" href="#W7">W7</a></td>
+<td><code>33</code>, <code>34</code></td>
+<td>auto-bend rate and depth</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="W8" href="#W8">W8</a></td>
+<td><code>35</code>, <code>36</code>, <code>37</code></td>
+<td>split keys 1–3</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="W9" href="#W9">W9</a></td>
+<td><code>38</code>, <code>39</code>, <code>3A</code>, <code>3B</code></td>
+<td>sampling clock (30 or 15 kHz), loop tune 2, start 2 (start 1 or the top of the bank), address velocity switch (16 thresholds)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>A structure that uses several blocks is named by its top block (<span class="t t-documented">documented</span>, R1).</p>
+<h3 id="performance-parameters-00-08-00">Performance parameters (<code>00 08 00</code>)</h3>
+<p>Offsets <code>00</code>–<code>31</code>: vibrato (rate, depth, delay), bend mode, arpeggio (sync source, rate, mode, range, repeats,
+decay), velocity mix and switch thresholds, detune and delay settings, key offset, external trigger (gate time,
+four trigger keys), the aftertouch sensitivities, total and per-output level and balance by aftertouch, the common
+and per-output key ranges, the per-output channel offsets, and a four-bit separate switch (<span class="t t-documented">documented</span>, R1). The
+per-output entries apply to the S-220 only; the rest to all three models (<span class="t t-documented">documented</span>, R1).</p>
+<h3 id="status-00-09-00">Status (<code>00 09 00</code>)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Message</th>
+<th>Function</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="X11" href="#X11">X11</a></td>
+<td>RQ1 for <code>00 09 00</code>–<code>0F</code>, <code>10</code>–<code>13</code>, <code>20</code>–<code>23</code></td>
+<td>the structure number of each temporary block, of each bank and of each output (0–6 the seven single and joined structures, 7–0A the split ones, <code>0F</code> not used); answered only, never set</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X12" href="#X12">X12</a></td>
+<td>RQ1 for <code>00 09 30</code>, size 16</td>
+<td><strong>version number</strong>: the model name and version as 16 ASCII characters, in the form of the model name followed by <code>x.xx</code></td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="commands-00-10-00">Commands (<code>00 10 00</code>)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Address</th>
+<th>Function</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="X13" href="#X13">X13</a></td>
+<td><code>00 10 00</code></td>
+<td>write request: any value copies the temporary wave parameters into the bank area. Sent when ENTER is pressed; received, ignored by the table, though the MIDI chapter says a received ENTER message acts as the key (see <a href="/s-220/midi-undocumented/#Q2">Undocumented MIDI</a>)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X14" href="#X14">X14</a></td>
+<td><code>00 10 01</code></td>
+<td>arpeggio on or off</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X15" href="#X15">X15</a></td>
+<td><code>00 10 02</code></td>
+<td>bulk-dump mode switch: any value leaves normal mode for bulk-dump mode</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X16" href="#X16">X16</a></td>
+<td><code>00 10 03</code></td>
+<td>key assign mode in MIDI poly mode, 1 or 2</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X17" href="#X17">X17</a></td>
+<td><code>00 10 04</code></td>
+<td>key assign mode in MIDI mono mode, 1 or 2</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X18" href="#X18">X18</a></td>
+<td><code>00 10 05</code></td>
+<td>Multi mode: 0 off, 1–5 Multi-1 to Multi-5, 6 same-structure Multi; a program change also leaves Multi mode</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X19" href="#X19">X19</a></td>
+<td><code>00 10 06</code></td>
+<td>what the LCD's top line shows in play mode: the structure, block, bank or output status</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="edit-control-00-11-00-s-220">Edit control (<code>00 11 00</code>, S-220)</h3>
+<p>Roland states that these let a sender run almost every parameter without touching the panel (<span class="t t-documented">documented</span>, R1).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Address</th>
+<th>Function</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="X20" href="#X20">X20</a></td>
+<td><code>00 11 00</code></td>
+<td>edit mode change: 0 play, 1 master tune, 2 performance, 3 MIDI, 4 wave parameters, 5 program-change table, 6 (and 7) split points, 8 bend range, 9 arpeggio on/off, 10 level, 11 utility. Can be requested</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X21" href="#X21">X21</a></td>
+<td><code>00 11 01</code></td>
+<td>parameter select, as the keys: 0 top, 1 index back, 2 back (BWD), 3 forward (FWD), 4 index forward, 5 bottom, 6 right (F1), 7 left (F2)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X22" href="#X22">X22</a></td>
+<td><code>00 11 02</code></td>
+<td>value edit: 0 minimum, 1 cancel, 2 maximum; the unit answers with a DT1 of the new value</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X23" href="#X23">X23</a></td>
+<td><code>00 11 03</code></td>
+<td>alpha-dial edit: a sign bit and a 4-bit step code, 1 to 0x5AB in fifteen steps for the wave addresses; the unit answers with a DT1</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X24" href="#X24">X24</a></td>
+<td><code>00 11 04</code></td>
+<td>wave parameter copy, in split, dual or Multi modes: the current parameter, or all fixed parameters, to the other blocks in use</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X25" href="#X25">X25</a></td>
+<td><code>00 11 05</code></td>
+<td>initialise: 0–3 one temporary block, 4 all of them, 5 master tune, 6 performance parameters, 7 MIDI parameters except the basic channel, 8 levels</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X26" href="#X26">X26</a></td>
+<td><code>00 11 06</code></td>
+<td>current-parameter request: an RQ1 here returns the parameter on the screen, as SAVE does</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X27" href="#X27">X27</a></td>
+<td><code>00 11 08</code></td>
+<td>wave addresses shown in decimal or hexadecimal</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X28" href="#X28">X28</a></td>
+<td><code>00 11 09</code></td>
+<td>LCD control: clear buffer 1 or 2, or show buffer 1 or 2 on the top or bottom line; requests ignored</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X29" href="#X29">X29</a></td>
+<td><code>00 11 10</code>–<code>1F</code></td>
+<td>message buffer 1, the top line: 16 ASCII characters, written at any offset; shown only by X28</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X30" href="#X30">X30</a></td>
+<td><code>00 11 20</code>–<code>2F</code></td>
+<td>message buffer 2, the bottom line; both buffers can be requested, so a message shown can be read back or overwritten over MIDI</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="wave-data-in-normal-mode">Wave data in normal mode</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Message</th>
+<th>Function</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="X31" href="#X31">X31</a></td>
+<td>RQ1 or DT1 at a segment's first address (<code>xx xx 00</code>)</td>
+<td>one segment of 64 words, 128 addresses; no wait needed between segments; 2,048 segments in all</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X32" href="#X32">X32</a></td>
+<td>word format</td>
+<td>two bytes: the top 7 bits, then the low 5 bits shifted up by 2; 12-bit two's complement</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="sysex-bulk-dump-mode">SysEx: bulk-dump mode</h3>
+<p>Entered from the panel (F1 then MIDI, then a transfer page) or by X15. Data always goes in the order wave data, wave
+parameters, performance parameters (<span class="t t-documented">documented</span>, R1).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Message</th>
+<th>Function</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="X3" href="#X3">X3</a></td>
+<td><code>F0 41 dd 10 40 aa aa aa ss ss ss cs F7</code></td>
+<td>want to send (WSD): sent by ENTER on the handshake transmit page</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X4" href="#X4">X4</a></td>
+<td><code>F0 41 dd 10 41 aa aa aa ss ss ss cs F7</code></td>
+<td>request data (RQD): sent by ENTER on the handshake receive page</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X5" href="#X5">X5</a></td>
+<td><code>F0 41 dd 10 42 aa aa aa &lt;data&gt; cs F7</code></td>
+<td>data set (DAT)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X6" href="#X6">X6</a></td>
+<td><code>F0 41 dd 10 43 F7</code></td>
+<td>acknowledge (ACK)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X7" href="#X7">X7</a></td>
+<td><code>F0 41 dd 10 45 F7</code></td>
+<td>end of data (EOD)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X8" href="#X8">X8</a></td>
+<td><code>F0 41 dd 10 4E F7</code></td>
+<td>communication error (ERR): on receiving it the unit sends the same packet again</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X9" href="#X9">X9</a></td>
+<td><code>F0 41 dd 10 4F F7</code></td>
+<td>rejection (RJC): sent when a structure key is pressed during a transfer; on receiving it the unit stops</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="X10" href="#X10">X10</a></td>
+<td><code>F0 41 dd 10 12 aa aa aa &lt;data&gt; cs F7</code></td>
+<td>one-way data set (DT1): sent by ENTER on the one-way transmit page, about 20 ms apart; received only in bulk-dump mode</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table></div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Address (bulk-dump map)</th>
+<th>Holds</th>
+<th>Packet</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="B1" href="#B1">B1</a></td>
+<td><code>01 00 00</code>, <code>01 00 49</code>, <code>01 01 12</code>, <code>01 01 5B</code></td>
+<td>wave parameters of blocks 1–4, 73 bytes each, fields in pairs of 4-bit bytes; one field marks whether an S-220 or an MKS-100/S-10 edited it</td>
+<td>73 or 146 bytes</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B2" href="#B2">B2</a></td>
+<td><code>01 08 00</code></td>
+<td>performance parameters, 28 bytes, ending in a word for the Quick Disk type (I to III)</td>
+<td>28 bytes</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="B3" href="#B3">B3</a></td>
+<td><code>02 00 00</code> (bank A) to <code>0E 00 00</code> (bank D)</td>
+<td>wave data, as X32; size <code>04 00 00</code> a bank, <code>10 00 00</code> for all four</td>
+<td>128 bytes (DT1)</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>A handshake bank takes about 25 seconds and a one-way one about 45 (<span class="t t-documented">documented</span>, R1). Illegal messages, a note-on
+among them, are ignored during a transfer (<span class="t t-documented">documented</span>, R1).</p>
+<h3 id="model-differences">Model differences</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item</th>
+<th>S-220</th>
+<th>MKS-100, S-10</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="D1" href="#D1">D1</a></td>
+<td>Voices</td>
+<td>16</td>
+<td>8</td>
+<td><span class="t t-documented">documented</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="D2" href="#D2">D2</a></td>
+<td>Edit control, LCD buffers, version number (<code>00 11 00</code>, <code>00 09 30</code>)</td>
+<td>in the map</td>
+<td>not in their manuals' maps</td>
+<td><span class="t t-documented">documented</span> (R1, R2, R3)</td>
+</tr>
+<tr>
+<td><a class="rid" id="D3" href="#D3">D3</a></td>
+<td>Commands block</td>
+<td>seven commands, <code>00 10 00</code>–<code>06</code></td>
+<td>write switch, arpeggio, sample-dump switch and voice assign mode, <code>00 10 00</code>–<code>03</code></td>
+<td><span class="t t-documented">documented</span> (R1, R2)</td>
+</tr>
+<tr>
+<td><a class="rid" id="D4" href="#D4">D4</a></td>
+<td>Volume, balance, pressure</td>
+<td>CC 7, CC 8 and channel pressure received</td>
+<td>the MKS-100 chart lists none of them</td>
+<td><span class="t t-documented">documented</span> (R1, R2)</td>
+</tr>
+<tr>
+<td><a class="rid" id="D5" href="#D5">D5</a></td>
+<td>Disks and dumps</td>
+<td>all three read each other's Quick Disks and SysEx data</td>
+<td></td>
+<td><span class="t t-documented">documented</span> (R1)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="where-the-unit-differs-from-the-documents">Where the unit differs from the documents</h2>
+<p>Nothing was tried on a unit. The S-220 1.04 code was read for its SysEx receiver (and the MKS-100 1.04 and S-10 2.07 for
+theirs); where the code and the manual part:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Documented</th>
+<th>In the code</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="Z1" href="#Z1">Z1</a></td>
+<td>the LCD buffers at <code>00 11 10</code> and <code>00 11 20</code>, written and requested (<a href="/s-220/#F2">F2</a>)</td>
+<td>S-220 1.04 rejects both RQ1 and DT1 for them: its address table lists <code>00 11 00</code> to <code>03</code> only. The MKS-100 1.04 and S-10 2.07 have no <code>00 11</code> region at all, so the newer program has the smaller surface</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Z2" href="#Z2">Z2</a></td>
+<td>edit-control addresses <code>00 11 04</code> (copy), <code>05</code> (initialise), <code>06</code> (current-parameter request), <code>08</code> (decimal or hex) and <code>09</code> (LCD control): <a href="#X24">X24</a>–<a href="#X28">X28</a></td>
+<td>rejected by S-220 1.04, as W1</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Z3" href="#Z3">Z3</a></td>
+<td><code>00 11 00</code> edit mode (<a href="#X20">X20</a>)</td>
+<td>answered: an RQ1 returns one status byte; a DT1 sets the edit mode and redraws the display, as documented</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Z4" href="#Z4">Z4</a></td>
+<td>the Wave Edit control block at <code>00 20 00</code> (<a href="#A6">A6</a>)</td>
+<td>not among the regions S-220 1.04 accepts</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="Z5" href="#Z5">Z5</a></td>
+<td>the version request <code>00 09 30</code> (<a href="#X12">X12</a>)</td>
+<td>accepted; the model and version come from a table in the ROM</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>The receiver checks Roland's ID <code>41</code>, the model <code>10</code> and the device number's low four bits, and a received message's checksum; replies go out as DT1 with Roland's checksum (<span class="t t-code">code</span>). Whether a received write-request (ENTER) acts is still open (<a href="/s-220/midi-undocumented/#Q2">Q2</a>).</p><div data-pagefind-ignore><h2 id="pages">S-220, MKS-100 and S-10 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/s-220/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><b>Documented MIDI</b></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/s-220/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/s-220/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/s-220/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/s-220/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/s-220/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/s-220/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/s-220/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>29 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 29 Dec 2026 from 5134cd6 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+<script>
+(()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+let shown=0,tagged=0,other=0;document.querySelectorAll('main table').forEach(tb=>{const rs=tb.querySelectorAll('tbody tr');
+if(!tb.querySelector('tbody .t')){other+=rs.length;return;}rs.forEach(r=>{const ok=!t||!!r.querySelector('.t-'+t);
+r.classList.toggle('hide',!ok);tagged++;shown+=ok;});});const n=document.getElementById('fcount');
+n.textContent=t?`showing ${shown} of ${tagged} tagged rows`+(other?` (${other} rows in tables without tags are left as they are)`:''):'';
+if(t){const first=[...document.querySelectorAll('main tbody tr')].find(r=>!r.classList.contains('hide')&&r.querySelector('.t-'+t));
+if(first)first.scrollIntoView({block:'center'});}});}
+document.querySelectorAll('main h2[id],main h3[id],main h4[id]').forEach(h=>{const a=document.createElement('a');
+a.className='hl';a.href='#'+h.id;a.textContent='¶';a.title='Copy a link to this section';h.appendChild(a);});
+document.addEventListener('click',e=>{const a=e.target.closest('a.hl,a.rid,#cite');if(!a)return;e.preventDefault();
+const txt=a.id==='cite'?a.dataset.cite:location.origin+location.pathname+a.getAttribute('href');
+if(a.id!=='cite')history.replaceState(null,'',a.getAttribute('href'));navigator.clipboard.writeText(txt).then(()=>{
+const t=document.createElement('div');t.className='copied';t.textContent=a.id==='cite'?'Citation copied':'Link copied';
+document.body.appendChild(t);setTimeout(()=>t.remove(),1500);});});
+const toc=document.getElementById('toc');if(toc&&matchMedia('(max-width:1149px)').matches)toc.open=false;
+const fl=[...document.querySelectorAll('.filters select,.filters input')];if(fl.length){const run=()=>{let n=0;
+document.querySelectorAll('#devtable tbody tr').forEach(r=>{const ok=fl.every(x=>x.type==='checkbox'?(!x.checked||(!!r.dataset.year&&+r.dataset.year<+x.value))
+:(!x.value||(' '+r.dataset[x.name]+' ').includes(' '+x.value+' ')));r.classList.toggle('hide',!ok);n+=ok;});
+document.getElementById('devcount').textContent=n;};const q=new URLSearchParams(location.search);
+fl.forEach(x=>{if(q.has(x.name)){if(x.type==='checkbox')x.checked=true;else x.value=q.get(x.name);}x.addEventListener('change',run);});
+if(fl.some(x=>q.has(x.name)))run();}
+const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
+const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
+u.searchParams.set('body','Page: '+location.href+'\n\nWhat is wrong, and how you know:\n');rp.href=u.toString();});}})();
+</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "187116da799c4072a3709d70a4f1ec6e"}'></script></body></html>

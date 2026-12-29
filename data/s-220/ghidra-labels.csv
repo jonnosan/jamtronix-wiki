@@ -1,0 +1,28 @@
+address,name,kind,note
+0x0000,reset,function,8051 reset (SJMP 0x41)
+0x0023,serial_isr,function,8051 serial-port interrupt = MIDI UART receive/transmit
+0x0379,midi_f0_check,function,MIDI parser: test byte for F0 (SysEx start)
+0x08b5,sysex_rx_parser,function,"Roland exclusive RX state machine (byte-position, counter 0x0D)"
+0x08b8,sysex_check_roland,function,CJNE A #0x41 - require Roland manufacturer ID
+0x08d0,sysex_check_model,function,CJNE A #0x10 - require model ID 0x10 (S-10/S-220/MKS-100)
+0x08fe,sysex_checksum,function,Roland 7-bit checksum: sum & 0x7F == 0 at F7
+0x7344,sysex_tx_a,function,SysEx TX builder: emit F0 41 .. F7
+0x7411,sysex_tx_b,function,SysEx TX builder: emit F0 41 .. F7
+0x0919,sysex_cmd_dispatch,function,command byte: CJNE #0x11 (RQ1 request) / #0x12 (DT1 data)
+0x83f5,jumptable_dispatch,function,computed-RET dispatcher: R3 indexes a 2-byte LE addr table at DPTR
+0x093e,rq1_handler_table,table,"RQ1 jump table (LE addr/entry); idx 9,11 = 0x0DFF reject"
+0x0a67,dt1_handler_table,table,DT1 jump table (LE addr/entry); idx 5-8 = 0x0DFF reject
+0x0976,rq1_common_handler,function,RQ1 idx0-3: ROM table lookup (MOVC @A+DPTR at 0x777E) - version/model
+0x8642,dt1_reply_header,function,emit F0 41 <dev&0x0F> 10 12 (DT1 reply header)
+0x8660,sysex_tx_trailer,function,emit (-sum)&0x7F then F7 (Roland checksum + EOX)
+0x856e,sysex_tx_byte,function,send one SysEx byte
+0x0e7a,sysex_addr_to_index,function,parse addr aa/bb/cc -> handler index R3 (0xFF = reject)
+0x0eac,bb_to_index_table,table,mid-byte bb (0..0x11) -> RQ1 handler index; 0xFF = reject
+0x0ef8,addr_range_table,table,"4 bytes/index: bb, cc_min, cc_max, dd (accepted address range)"
+0x0a3e,rq1_h_00_11_00,function,RQ 00 11 00: single status byte (NOT an LCD/screen dump)
+0x069d,midi_mono_mode,function,MIDI channel-mode 0x7E = Mono Mode (not universal SysEx)
+0x06cd,midi_poly_mode,function,MIDI channel-mode 0x7F = Poly Mode (not universal SysEx)
+0x0d3a,dt1_edit_control,function,DT1 00 11 00: write edit-ctrl reg (RAM 0x6D) + display refresh
+INTMEM::0x006d,ram_edit_ctrl,ram,edit-control/mode register (written by DT1 00 11 00)
+INTMEM::0x0059,ram_addr_low,ram,received SysEx address low byte (indexes the handler tables)
+INTMEM::0x0031,ram_unit_id,ram,stored device/unit number (low nibble matched on RX)
