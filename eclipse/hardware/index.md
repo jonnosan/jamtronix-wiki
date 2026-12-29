@@ -130,7 +130,7 @@ From the V4.01 code. The DSP's peripheral register names come from the DSP56300 
 |---|---|---|---|
 | A1 | P:`0x000000`–`0x0000FF` | the interrupt vectors, two words each; unused ones jump to one common handler | code |
 | A2 | P: the rest, to about `0x041FF5` | the system program: 279,563 words in all, code nearly throughout | code |
-| A3 | Y:`0x07743A` | the received-SysEx command table | code |
+| A3 | Y:`0x07743A`, Y:`0x077417` | the received-SysEx handler tables (`00`–`1B`, `1C`–`22`), filled at start-up | code |
 | A4 | X:`0xFFFF90`–`0xFFFF9F` | the SCI: MIDI and the RS-232 port | code (the access); inferred (the name) |
 | A5 | X:`0xFFFFA0`–`0xFFFFAF`, X:`0xFFFFB0`–`0xFFFFBF` | ESSI1 and ESSI0: serial audio to the codec and the digital I/O | inferred (the family's map) |
 | A6 | X:`0xFFFFC9` | a port of board control lines (FPGA reset, flash write-protect and others) | code (the address); inferred (the lines) |

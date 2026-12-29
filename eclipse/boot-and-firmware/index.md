@@ -65,7 +65,7 @@ For your own session on your own copy of V4.01 ([B1](https://wiki.jamtronix.com/
 | J2 | Language | `DSP56300:LE:24:default`, raw binary loader, base P:0 | code |
 | J3 | Memory blocks | the program in P from 0; uninitialised X and Y blocks; the DSP's peripherals at X:`0xFFFF90` and up ([hardware.md](https://wiki.jamtronix.com/eclipse/hardware/index.md#memory-map)) | code |
 | J4 | Entry points | the vector table at P:`0x000000`–`0x0000FF`, two words a vector; analysis then finds about 1,800 functions | code |
-| J5 | Where to start | the SysEx sender at P:`0x0269AB`, the command check at P:`0x027FCE` with its table at Y:`0x07743A`, the XML reply's strings at P:`0x03BA9C` | code |
+| J5 | Where to start | the SysEx sender at P:`0x0269AB`, the command check at P:`0x027FCE` with its handler tables at Y:`0x07743A` and Y:`0x077417` (filled at run time: empty in a static load), the XML reply's strings at P:`0x03BA9C` | code |
 | J6 | Traps | strings are packed into 24-bit words; most unused vectors jump to one handler at P:`0x00351A`, which is not code worth following | code |
 
 ## Open questions
