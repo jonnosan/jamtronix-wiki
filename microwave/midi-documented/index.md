@@ -77,7 +77,9 @@ Microwave II/XT/XTk: Waldorf's SysEx specification for software 2.16 and the use
 ## Where the unit differs from the documents
 
 Nothing was tried on a unit. For the Microwave II, OS 2.33's code was read: its SysEx dispatcher matches Waldorf's
-2.16 document, and settles the document's two doubtful numbers.
+2.16 document, and settles the document's two doubtful numbers. For the Microwave I, OS 2.0's code was read: its
+header checks match Waldorf's 2.00 document, but its dispatcher sorts message numbers differently from the
+document's table (DM3), and no handler for the button message was found (DM5); both are untried on a unit.
 
 | ID | Point | What the code does | Tag |
 |---|---|---|---|
@@ -91,3 +93,14 @@ Nothing was tried on a unit. For the Microwave II, OS 2.33's code was read: its 
 | D8 | Universal Device Inquiry | `F0 7E ch 06 01`, the documented universal inquiry, is answered, with family code `00 00` for the Microwave II, `03 00` for the XT, `19 00` for the 30-voice version | documented (the inquiry); code (the family and version bytes) |
 | D9 | Microwave I compatibility | `F0 3E 00 dd 42 …`, with the Microwave I's model byte `00` and command `42`, is the Microwave I's documented sound (BPR) dump ([W3](#W3)), which the II's manual says it converts on arrival ([M9](#M9)). Its handler copies a 256-byte template into the edit buffer and parses the received sound into it | documented, confirmed in code |
 | D10 | Information type `04` | `F0 3E 0E dd 18 04 F7`, with no checksum byte, opens the Frontpanel Test ([X2](https://wiki.jamtronix.com/microwave/midi-undocumented/index.md#X2)); Waldorf does not list it | code |
+
+### Microwave I, OS 2.0
+
+| ID | Point | What the code does | Tag |
+|---|---|---|---|
+| DM1 | Header | the parser at 0x1204 checks `3E` (Waldorf) and model `00`, as N1; under one internal flag the model byte is `02` instead. Device `7F` is taken by any unit; any other must match the stored number at 0x8D385 | documented (N1); code (the checks, the `02` case) |
+| DM2 | Replies | the unit sends back framed messages: `F0 3E 00` (or `02`), its device number or `7F`, the message, the 7-bit data, the checksum of N3, `F7` | documented (N3, N6); code (the framing) |
+| DM3 | Message numbers | the dispatch at 0x1670 treats `40`–`4F` as dumps with a body, which it stores, and `50`–`5F` as requests, which it answers at once from a table of six handlers at 0x2C00 (`50` current sound, `51` current multi, `52` a table block, `53` a wave or user-wave block, `54` all, `55` all sounds). The document has `00`–`3F` as requests and `40`–`7F` as dumps, with `50`–`55` the bank dumps of W4, W10–W12; which reading the unit follows needs a test on a unit | documented (N4, W1–W12); code (the dispatch) |
+| DM4 | Sizes | a sound record is 360 bytes on the wire (W3's 180 data bytes, as nibbles, N5), a multi 452 | documented (W3, N5); code |
+| DM5 | Button message | `76` (W16) falls outside both of DM3's ranges, and no code in OS 2.0 was found that feeds the key matrix from MIDI: the keys are read only from the panel port. So Waldorf documents it, and this read could not find where 2.0 acts on it; untried on a unit | documented (W16); code (no handler found) |
+

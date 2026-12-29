@@ -20,13 +20,16 @@ Facts are paraphrased from these documents, not quoted.
 | B1 | Microwave II/XT/XTk OS 2.33 update file | `mw2_xt_xtk_sys_v233.mid`, the file as issued: a standard MIDI file of SysEx, which arrives inside `System.zip` (SHA-256 `fdd794e51c864b919dc7529b49c4495f3d011c1bcfb221f4138c711457e63138`) | 172,029 bytes | `4960b839027ba96024ca3cd75fe7cddd066b16f277b5a4c72d9716c84a7cc882` | Waldorf's own update file, as Waldorf issues it for its legacy products |
 | B2 | Microwave II/XT/XTk OS 2.33 (banner: compiled 28 January 2000) | the OS overlay for 0x100000, decoded from B1's SysEx ([boot-and-firmware.md](https://wiki.jamtronix.com/microwave/boot-and-firmware/index.md#update-file-format-microwave-ii)) | 128,600 bytes | `e0b6dfe976252d0cf34c002f99733c414aa5ccf41975b551279fb1fb29703ccc` | decoded from B1; the same SHA-256 as the stock overlay [Tallent Edition](https://github.com/brandon-tallent/microwave-xt-tallent-edition) publishes |
 
-The Microwave I's EPROMs were not read.
+| B3 | Microwave I OS 2.0, the EPROM pair as archived | `Waldorf_microWAVE_V2.0.zip`, the two EPROM halves (B4, B5) | 61.2 KB | `ae81794c1ed8c388bb23cbe1c49161c2872ce0291ca12a78d6d5bd5a02200efd` | the [DBWBP synth EPROM collection](https://dbwbp.com/index.php/9-misc/37-synth-eprom-dumps); the same two halves, with checksums, are listed by [Music Technologies Group](http://www.musictechnologiesgroup.com/mtg_eproms.htm) |
+| B4 | Microwave I OS 2.0, high-byte EPROM | `microWave_2.0_H.bin` (27C512) | 65,536 bytes | `89643a0a4c6d81ee7604542cc76b00d0c07bd178c705d625cb6288bfc82400e2` | in B3 |
+| B5 | Microwave I OS 2.0, low-byte EPROM | `microWave_2.0_L.bin` (27C512) | 65,536 bytes | `ca8e3ddcabbebcc46ebcb7a0be74fe32a7881a9a4c652a46b8d5eadea3e0d612` | in B3 |
+| B6 | Microwave I OS 2.0 (banner ` MicroWave V2.0 `) | B4 and B5 interleaved, B4 on the even addresses ([V6](https://wiki.jamtronix.com/microwave/boot-and-firmware/index.md#V6)) | 131,072 bytes | `e3470a7efbd050f47e8df312703988589565c2c565de76e60dab618bad445990` | built from B4 and B5 |
 
 ## Tools
 
 | ID | Tool | Used for |
 |---|---|---|
-| T1 | [Ghidra](https://github.com/NationalSecurityAgency/ghidra) | the 68331 code and the DSP56303 program |
+| T1 | [Ghidra](https://github.com/NationalSecurityAgency/ghidra) | the 68331 code and the DSP56303 program; the Microwave I's 68000 code (its own `68000:BE:32:default`) |
 | T2 | a decoder of our own for the update file, following [Tallent Edition](https://github.com/brandon-tallent/microwave-xt-tallent-edition)'s browser patcher | the 5-to-4 unpacking of the SysEx packets |
 
 ## Prior art

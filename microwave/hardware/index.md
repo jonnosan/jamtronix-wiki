@@ -146,7 +146,7 @@ flowchart LR
 
 ## Memory map
 
-Microwave II, OS 2.33, from the code (the 68331's view). No memory map of the Microwave I was found.
+Microwave II, OS 2.33, from the code (the 68331's view); the Microwave I's, from OS 2.0's code, [below](#microwave-i-os-20).
 
 | ID | Space, range | Contents | Tag |
 |---|---|---|---|
@@ -158,6 +158,16 @@ Microwave II, OS 2.33, from the code (the 68331's view). No memory map of the Mi
 | A6 | 0xFFFFF900 | 68331 ports | code |
 | A7 | 0xFFFFFA00 | 68331 system integration module (SIM) | code |
 | A8 | 0xFFFFFC00 | 68331 queued serial module (QSM): MIDI | code |
+
+### Microwave I, OS 2.0
+
+| ID | Range | Contents | Tag |
+|---|---|---|---|
+| MA1 | 0x00000–0x1FFFF | the two EPROMs, 128 KiB, the program run in place; the 68000 vector table at 0 | code |
+| MA2 | 0x40000–0x4FFFF | work RAM: stack top 0x4FFFE; MIDI receive ring at 0x41DE0 (1 KiB), transmit ring at 0x421E0; wave staging buffer at 0x40DE0 | code |
+| MA3 | 0x80000–0x8FFFF | battery-backed patch RAM: sounds from 0x80000 (64 and the edit buffer), multis from 0x85A00 (64), table blocks 0x8CB00–0x8D300, the global and MIDI settings near 0x8D381 with the SysEx device number at 0x8D385, user waves 0x8D400–0x8FE80, the run-time clock from 0x8FFF5 | code |
+| MA4 | 0x100000 | the wave ASIC's write window: one 16-bit word a sample, the address stepping by itself; the bank and page latch is at 0x1C019A (bit 7 the write strobe), each voice's wave select at 0x1C0080 | code |
+| MA5 | 0x1C0000–0x1C01FF | I/O: the MIDI ACIA (status 0x1C0100, data 0x1C0102); a second ACIA for the System Monitor (0x1C0104, 0x1C0106); panel keys and value wheel 0x1C0090; LCD 0x1C0088 and 0x1C008A, written only; LED strobe 0x1C008C; timer acknowledge 0x1C0192 | code; the chips behind them inferred |
 
 ### DSP56303 (Microwave II)
 

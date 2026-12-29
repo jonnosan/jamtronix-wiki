@@ -11,6 +11,7 @@ Microwave II/XT/XTk rows tagged code are from a read of OS 2.33, decoded from Wa
 | V3 | Microwave II/XT/XTk OS | flash, MX29F400, 512 KB; one OS for all three, the hardware detected. The 256 KB image the unit boots, at 0x100000–0x13FFFF, is two 128 KB halves: the OS bank (0x100000–0x11FFFF) and a factory region of waves and sounds (0x120000–0x13FFFF, flash signature at 0x120010); the update file carries only the OS bank | 2.0x to 2.16 (SysEx document), 2.18 (manual, August 1999), 2.33 the last | documented (one OS, versions); flash part reported ([The Usual Suspects](https://theusualsuspects.io/technical/xenia)); layout code; 2.33 reported ([altstrument](https://altstrument.org/devices/waldorf-microwave-xt/)) |
 | V4 | Waldorf's distribution | the Microwave II update is a MIDI file on Waldorf's legacy page ([waldorfmusic.com](https://waldorfmusic.com/legacy-microwave-ii-xt-xtk-series/)); not linked from here | | documented |
 | V5 | OS 2.33 as read | a 128,600-byte overlay for 0x100000 (to 0x11F658); its banner names Microwave 2 version 2.33, compiled on Friday 28 January 2000; size and SHA-256 in [sources.md](https://wiki.jamtronix.com/microwave/sources/index.md#firmware-builds-read) | 2.33 | code |
+| V6 | Microwave I OS 2.0 as read | 128 KiB: the two 64 KiB EPROMs ([B4](https://wiki.jamtronix.com/microwave/sources/index.md#firmware-builds-read), [B5](https://wiki.jamtronix.com/microwave/sources/index.md#firmware-builds-read)) are the two byte lanes of one 16-bit program, the high-byte chip on the even addresses; that order alone gives sane 68000 vectors (stack 0x0004FFFE, reset 0x00000400). The banner reads ` MicroWave V2.0 `; size and SHA-256 in [sources.md](https://wiki.jamtronix.com/microwave/sources/index.md#firmware-builds-read) | 2.0 | code |
 
 ## Update file format (Microwave II)
 
@@ -35,6 +36,9 @@ The packet layout Waldorf never described, as decoded from the 2.33 file. The de
 | B5 | Microwave II: the DSP's bootstrap takes a 256-word loader at P:`0100`, which takes chunks (P, X, Y, X and Y interleaved, jump) | reported ([The Usual Suspects](https://theusualsuspects.io/technical/xenia)) |
 | B6 | Microwave II: with the voice expansion, all three DSPs get the same program; a test value sent round their ring at boot tells them apart | reported ([The Usual Suspects](https://theusualsuspects.io/technical/xenia)) |
 | B7 | Microwave II: switching off is holding Power through a ten-second countdown | documented |
+| B8 | Microwave I: the 68000 starts at 0x400 with its stack at 0x4FFFE; the program runs in place from the EPROMs at 0x00000–0x1FFFF | code |
+| B9 | Microwave I: early in boot (0x45A) the code reads the panel input at 0x1C0090; with bit 0x40 low it jumps to the service-mode handler at 0x10950 ([K4](#K4)), otherwise it starts normally | code |
+| B10 | Microwave I: two interrupts run the unit: IRQ1 (0x10C8) is the MIDI ACIA, which handles clock, start and stop at once and fills a 1 KiB receive ring; IRQ2 (0xEBC) is a timer tick that keeps the clock and scans the value wheel | code |
 
 ### Power-on keys
 
@@ -43,6 +47,7 @@ The packet layout Waldorf never described, as decoded from the 2.33 file. The de
 | K1 | **Mode** held at power-on (Microwave I), released at the welcome message | service mode, after a warning that it will destroy stored data and OK: software version, run-time hours, memory init and test, key test, LED test, MIDI loop test, voice test, filter tuning | the memory test re-initialises sound RAM; it needs a card in the slot or the OS crashes; back up to a card first | documented (service documentation) |
 | K2 | Microwave II: the key with scan code 0x14 held at boot (which panel button gives that code is not resolved off line: it needs the key-matrix table) | the **Frontpanel Test** (routine at 0x104DC8): button, LED, keyboard, DSP RAM, main and sub output, and analogue input tests. The key dispatcher (near 0x105D5A) reads the scanned key code at RAM 0x7DA | not stated | code |
 | K3 | Microwave II: the key with scan code 0x18 held at boot (button not resolved off line) | a second diagnostic, at 0x11758C | not stated | code |
+| K4 | Microwave I, OS 2.0 as read: the panel bit that B9 tests, low at power-on (the documented Mode key of K1; which key gives the bit is not resolved off line) | the warning of K1, then the OK key (key code 06) goes on and Recall (04) restarts the unit. Of the items, memory init and test rewrites the battery-backed patch RAM at 0x80000; the key, LED, MIDI and voice tests and the filter adjustment only read. No SysEx message opens it | memory init and test, as K1 | code |
 
 The same dispatcher sends scan code 0x0C down another path. The Frontpanel Test also opens on an undocumented SysEx message ([X2](https://wiki.jamtronix.com/microwave/midi-undocumented/index.md#X2)). The order of its test pages, how it is left, and whether any test writes to the flash were not characterised. [Tallent Edition](https://github.com/brandon-tallent/microwave-xt-tallent-edition) reports that the stock OS has a power-up front-panel test, which it removes.
 
@@ -66,16 +71,19 @@ The same dispatcher sends scan code 0x0C down another path. The Frontpanel Test 
 |---|---|---|
 | CF1 | [Tallent Edition](https://github.com/brandon-tallent/microwave-xt-tallent-edition) is a working 68k-assembly patch on stock 2.33 | reported ([Tallent Edition](https://github.com/brandon-tallent/microwave-xt-tallent-edition)) |
 | CF2 | What it relies on was reproduced independently from the 2.33 image: the MC68331, the base 0x100000, the 68331-to-DSP interface, and the update packing ([F1](#F1)–[F4](#F4)) | code |
+| CF4 | Microwave I: a **serial System Monitor** (`MicroWave System Monitor V 2.000`, routine 0x11BF2) on a second ACIA (0x1C0104, data 0x1C0106), started from the main loop when a front-panel key sets a flag (which key is not resolved off line). Its commands, `load`, `go`, `gsub`, `dump`, `dreg`, `sreg`, `fill`, `open`, `exit`, `midi` and `help`, read and write any memory, run code at any address, and take code over the serial line with a transfer loader (length, address and checksum errors reported). It is in no Waldorf document | code |
+| CF5 | Microwave I: the EPROM image is plain 68000 code with no checksum or signature to check | code |
+| CF6 | Microwave I: custom firmware is feasible, and the monitor offers a way to develop it: load a program into RAM and run it over the serial line, with no EPROM burned until it works; the monitor's serial port and the transfer format still need tracing on a unit ([Q7](#Q7)) | inferred (from CF4, CF5) |
 | CF3 | Custom 68331 firmware is feasible. A custom DSP program is feasible too, but first needs the per-segment placement into DSP memory read from the boot loader ([B4](#B4)) | inferred (from CF1, CF2) |
 
-The read stopped at feasibility: whether the OS checks a whole-image checksum or signature beyond each packet's checksum, and how a new image would be built and packed, were not examined.
+For the Microwave I, the read of OS 2.0 stopped at feasibility too. For the II, the read stopped at feasibility: whether the OS checks a whole-image checksum or signature beyond each packet's checksum, and how a new image would be built and packed, were not examined.
 
 ## Ghidra quick start
 
 For your own session on your own copy of the Microwave II/XT/XTk OS 2.33 ([B2](https://wiki.jamtronix.com/microwave/sources/index.md#firmware-builds-read)). The
 labels file is [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/microwave/ghidra-labels.csv) (20 routines, tables, RAM and I/O addresses of the 68331 code),
 loaded by [import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)). It is for the 68331's program
-only: the DSP56303 program has no loadable image yet ([Q4](#Q4)). The Microwave I's EPROMs were not read.
+only: the DSP56303 program has no loadable image yet ([Q4](#Q4)). The Microwave I's OS 2.0 has its own labels file, [ghidra-labels-mw1.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/microwave/ghidra-labels-mw1.csv), and its own rows, JM1–JM6, [below](#microwave-i-os-20).
 
 | ID | Step | Detail | Tag |
 |---|---|---|---|
@@ -86,12 +94,27 @@ only: the DSP56303 program has no loadable image yet ([Q4](#Q4)). The Microwave 
 | J5 | Where to start | the SysEx dispatcher `0x1161A4` and its data-type jump table `0x116232`; the Frontpanel Test's SysEx entry `0x11706A` ([X2](https://wiki.jamtronix.com/microwave/midi-undocumented/index.md#X2)) and the test itself `0x104DC8`; the boot key dispatcher `0x105D5A` (scanned key code at RAM `0x7DA`) and the second diagnostic `0x11758C`; the System-Update handler `0x109B64`; the DSP program decoder `0x11EA80` | code |
 | J6 | Traps | the update file is not the image: decode it first (J1); the image starts with the `c0de` header, not vectors; the encoded DSP stream at `0x11C000`–`0x11E11E` is data, and decoded it is DSP coefficient data rather than 68331 code or DSP program code, so it disassembles to noise in either language; where each DSP segment lands is set by the 68331's host commands, not by the stream ([B4](#B4)), so a DSP program image needs that placement worked out first | code |
 
+
+### Microwave I, OS 2.0
+
+For your own copy of the two EPROMs ([B3](https://wiki.jamtronix.com/microwave/sources/index.md#firmware-builds-read)–[B5](https://wiki.jamtronix.com/microwave/sources/index.md#firmware-builds-read)); we publish no image. Labels: [ghidra-labels-mw1.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/microwave/ghidra-labels-mw1.csv), 31 vectors, routines, RAM and I/O addresses.
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| JM1 | Image | interleave the two 64 KiB halves into 131,072 bytes, high-byte chip first (`out[2i]` from the H chip, `out[2i+1]` from the L chip), and check the SHA-256 of [B6](https://wiki.jamtronix.com/microwave/sources/index.md#firmware-builds-read). The other order gives an odd stack pointer and a reset address inside the vector table ([V6](#V6)) | code |
+| JM2 | Language | Ghidra's built-in `68000:BE:32:default`, raw binary loader, base 0 | code |
+| JM3 | Memory blocks | the image at `0x00000`–`0x1FFFF`; add uninitialised blocks: work RAM `0x40000`–`0x4FFFF`, battery-backed patch RAM `0x80000`–`0x8FFFF`, the wave ASIC window at `0x100000`, and the I/O at `0x1C0000`–`0x1C01FF` ([MA1](https://wiki.jamtronix.com/microwave/hardware/index.md#MA1)–[MA5](https://wiki.jamtronix.com/microwave/hardware/index.md#MA5)) | code |
+| JM4 | Entry points | a real 68000 vector table at 0: stack `0x0004FFFE`, reset `0x400`; IRQ1 `0x10C8` (MIDI), IRQ2 `0xEBC` (timer); most other vectors share catch-alls at `0x852` and `0x894` | code |
+| JM5 | Where to start | the SysEx parser `0x1204` and dispatch `0x1670` with the request table at `0x2C00`; the boot service check `0x45A` and service mode `0x10950`; the System Monitor `0x11BF2`; the wave upload `0x5038` | code |
+| JM6 | Traps | the I/O chips are not identified (no schematic was used), so the ACIA and ASIC names are by behaviour; the monitor and service routines are reached by flags, not calls, so follow the flag addresses (`0x43AB1`, `0x43C19`) | code |
 ## Open questions
 
 | ID | Question |
 |---|---|
 | Q1 | Whether a Microwave II recovers from a failed update: a boot block that survives the write (the part is a top-boot-block type), which code writes the flash, and whether a whole-image checksum is verified |
-| Q2 | The Microwave I's memory map and the ASIC's registers |
+| Q2 | The Microwave I's wave ASIC: which chip it is, and its registers beyond the write window and the bank latch ([MA4](https://wiki.jamtronix.com/microwave/hardware/index.md#MA4)) |
 | Q3 | Which panel buttons give the Microwave II's scan codes 0x14 and 0x18 at boot, and what the second diagnostic does |
 | Q4 | A byte-accurate image of the DSP program memory: the segment placement from the boot loader, or a lift from a running emulator |
 | Q5 | The Frontpanel Test's pages in order, how it is left, and whether any test writes to the flash |
+| Q6 | Which Microwave I front-panel keys give the service gate bit (K4) and the System Monitor's flag (CF4) |
+| Q7 | Where the Microwave I's second ACIA is wired (a connector, or test points only), and the monitor's code-transfer format |

@@ -1,0 +1,32 @@
+address,name,kind,note
+0x000000,reset_ssp,data,vector 0: initial stack pointer 0x0004FFFE (top of work RAM)
+0x000004,reset_pc,data,vector 1: reset PC 0x00000400
+0x000400,reset_entry,function,boot entry (the reset vector's target)
+0x00045a,boot_service_check,function,"at power-on, panel bit 0x40 low at 0x1C0090: jump to service mode"
+0x0006fe,exc_bus_error,function,vector 2: bus error
+0x000742,exc_addr_error,function,vector 3: address error
+0x000786,exc_illegal,function,vector 4: illegal instruction
+0x0007ca,exc_div0,function,vector 5: divide by zero
+0x00080e,exc_spurious,function,vector 24: spurious interrupt
+0x000852,irq_unused,function,"shared by IRQ3-7, vector 15 and uninitialised vectors"
+0x000894,exc_catchall,function,"shared by CHK, TRAPV, privilege, trace, line A/F and all TRAPs"
+0x000ebc,irq2_timer,function,"IRQ2: timer tick (ack 0x1C0192); clock, value-wheel scan"
+0x0010c8,irq1_midi,function,"IRQ1: MIDI ACIA; F8, FA, FC handled inline; fills the RX ring"
+0x001204,sysex_rx_parser,function,SysEx receive parser
+0x001670,sysex_dispatch,function,"SysEx dispatch: 0x40-0x4F with a body, 0x50-0x5F answered"
+0x002c00,sysex_request_table,table,six request handlers (0x50-0x55)
+0x005038,wavetable_push,function,copies 512 words from 0x40DE0 to the wave ASIC window
+0x010950,service_mode,function,"service mode: -OK- (key 06) goes on, -RECALL- (key 04) aborts"
+0x01093d,str_version_banner,data,"text "" MicroWave V2.0 """
+0x0118d6,str_service_prompt,data,service-mode warning and OK prompt text
+0x011906,str_software_version,data,"text ""Software Version"""
+0x011bf2,system_monitor,function,"serial System Monitor: load, go, gsub, dump, fill on ACIA 2"
+0x012a1e,str_system_monitor,data,"text ""MicroWave System Monitor V "" then ""2.000"""
+0x041de0,midi_rx_ring,ram,"MIDI receive ring, 1 KiB (transmit ring at 0x421E0)"
+0x080000,patch_ram,ram,"battery-backed RAM: sounds, multis at 0x85A00, tables, user waves"
+0x08d385,sysex_device_id,ram,stored SysEx device number
+0x100000,wave_asic_window,io,"wave ASIC write window: one 16-bit word a sample, auto-increment"
+0x1c0090,panel_input,io,"panel keys and value wheel; bit 0x40 is the service gate"
+0x1c0100,acia1_midi,io,"MIDI ACIA: status here (bit 0 RX, bit 1 TX), data 0x1C0102"
+0x1c0104,acia2_monitor,io,"System Monitor's serial ACIA: status here, data 0x1C0106"
+0x1c019a,wave_bank_latch,io,wave bank and page latch (bit 7 the write strobe)

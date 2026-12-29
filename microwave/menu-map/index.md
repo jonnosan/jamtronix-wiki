@@ -123,7 +123,7 @@ stateDiagram-v2
 
 The Microwave II's SysEx dispatcher in OS 2.33 has handlers for both, `26` for the panel and `05` / `15` for the display, and it also opens the Frontpanel Test by message (M22), so a script can enter the test mode, press its buttons and read its screens (code; untried).
 
-**Microwave I: keys only.** `F0 3E 00 dd 76 bb dd cs F7` presses the six keys and turns the dial, but nothing reads the display: Waldorf notes that a script can only know the page right after power-up.
+**Microwave I: keys only, by the document.** `F0 3E 00 dd 76 bb dd cs F7` presses the six keys and turns the dial, but nothing reads the display: Waldorf notes that a script can only know the page right after power-up. In OS 2.0's code the display is written only and no handler for this message was found ([DM5](https://wiki.jamtronix.com/microwave/midi-documented/index.md#DM5)), so whether 2.0 acts on it needs a unit.
 
 ### Traps for a script
 
