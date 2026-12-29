@@ -131,7 +131,7 @@ From [MAME](https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymtx81z.
 | A3 | `0x2000`–`0x3FFF` | YM2414, two registers mirrored | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymtx81z.cpp)) |
 | A4 | `0x4000`–`0x5FFF` | LCD, two registers mirrored | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymtx81z.cpp)) |
 | A5 | `0x6000`–`0x7FFF` | battery RAM: user voices from `0x6001`, edit buffers, performances from `0x6E45`, system, program change table, effects, micro tuning, the greeting at `0x7740` | reported ([raybellis/TX81Z](https://github.com/raybellis/TX81Z), [OpenAM-TX81Z](https://github.com/alanmarcero/OpenAM-TX81Z/blob/main/docs/ARCHITECTURE.md)) |
-| A6 | `0x8000`–`0xFFFF` | one 32 KB half of the ROM, chosen by port 6 bit 3 (P63); both halves keep their own vectors and trampolines | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymtx81z.cpp), [raybellis/TX81Z](https://github.com/raybellis/TX81Z)); the trampolines reported ([OpenAM-TX81Z](https://github.com/alanmarcero/OpenAM-TX81Z/blob/main/docs/ARCHITECTURE.md)) |
+| A6 | `0x8000`–`0xFFFF` | one 32 KB half of the ROM, chosen by port 6 bit 3 (P63); both halves keep their own vectors and trampolines | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymtx81z.cpp), [raybellis/TX81Z](https://github.com/raybellis/TX81Z)); the trampolines reported ([OpenAM-TX81Z](https://github.com/alanmarcero/OpenAM-TX81Z/blob/main/docs/ARCHITECTURE.md)); in 1.6 the high half is the program and the low half data, both with the same vectors (code) |
 
 ### Port wiring
 

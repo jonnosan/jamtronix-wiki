@@ -12,12 +12,16 @@ Facts are paraphrased from these documents, not quoted.
 
 ## Firmware builds read
 
-None. [MAME](https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymtx81z.cpp) lists seven 64 KB builds, 1.0 to
+| ID | Build | Size | SHA-256 | Where from |
+|---|---|---|---|---|
+| R1 | 1.6 (XB186J00) | 65,536 bytes | `ecd71519bd6d41a3b57cfdbd466133b3d30fedb933ca1acca93a5bb2d38f38de` | a dump shared by an owner; its SHA-1 `208a72c0dc615825c442240e520a6a3c5fe860ea` and CRC32 `ab9b7347` match [MAME](https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymtx81z.cpp)'s 1.6 |
+
+[MAME](https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymtx81z.cpp) lists seven 64 KB builds, 1.0 to
 1.6, with CRC and SHA-1. Yamaha never published an image.
 
 ## Tools
 
-Text extraction and OCR of the scanned documents; nothing else.
+Text extraction and OCR of the scanned documents; Ghidra 12.2 with the community HC11 module (`HD6301:BE:16`) for the 1.6 image, checked against [raybellis/TX81Z](https://github.com/raybellis/TX81Z)'s disassembly.
 
 ## Prior art
 

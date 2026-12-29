@@ -21,14 +21,19 @@ port 6 bit 3 (reported: [MAME](https://github.com/mamedev/mame/blob/master/src/m
 MAME lists all seven builds, 1.0 to 1.6, each 65,536 bytes (reported:
 [MAME](https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymtx81z.cpp)). Yamaha never published an image.
 
+In the 1.6 image the first 32 KB of the file is the low half and the second the high half. The high half holds the
+program; the low half holds the preset voice and performance banks, the screen strings and the table of value-display
+routines (code). Both halves carry the same vectors (code).
+
 ## Boot sequence
 
 | ID | Step | Tag |
 |---|---|---|
-| B1 | the CPU starts from the reset vector of the bank selected at reset; each half carries its own vectors and bank-switch trampolines | reported ([OpenAM-TX81Z](https://github.com/alanmarcero/OpenAM-TX81Z/blob/main/docs/ARCHITECTURE.md)); the bank at reset not stated |
+| B1 | the reset vector of both halves points to `0x8000`; at that address each half first sets port 6 bit 3, which brings in the high half (the program), so the half selected at reset doesn't matter. Active vectors: serial (MIDI) `0xFFF0` → `0x8023`, timer output compare `0xFFF4` → `0x800D`, IRQ1 (from the YM2414) `0xFFF8` → `0x802E`; every other vector → `0x8000` | code (1.6); that bit 3 set selects the high half inferred (that half holds the code) |
 | B2 | a greeting message is shown; it lives in battery RAM and can be changed | reported ([mgregory22.me](https://mgregory22.me/tx81z/programmer/tx81z_notes.html), [OpenAM-TX81Z](https://github.com/alanmarcero/OpenAM-TX81Z/blob/main/docs/ARCHITECTURE.md)) |
 | B3 | memory protect is set on, and Combine on | documented |
 | B4 | the unit comes up in play mode | documented |
+| B5 | a routine lights the LEDs in turn during start-up (its place in the order not traced) | code (1.6) |
 
 ### Power-on keys
 
@@ -47,11 +52,23 @@ MAME lists all seven builds, 1.0 to 1.6, each 65,536 bytes (reported:
 | U3 | A replacement is a 27C512-type EPROM holding the whole 64 KB, both banks in order | inferred (from the part and [MAME](https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymtx81z.cpp)'s image size); reported ([raybellis/TX81Z](https://github.com/raybellis/TX81Z): the two halves concatenated) |
 | U4 | Back up first: bank I, the performances and setup by bulk dump ([B3](https://wiki.jamtronix.com/tx81z/midi-documented/index.md#B3), [B5](https://wiki.jamtronix.com/tx81z/midi-documented/index.md#B5)) or cassette; the battery RAM keeps them through a ROM change only while the cell holds | documented (the dumps); inferred (the rest) |
 
+## Ghidra quick start
+
+| ID | Row | What it says | Tag |
+|---|---|---|---|
+| J1 | Image | 1.6, 65,536 bytes, SHA-256 `ecd71519bd6d41a3b57cfdbd466133b3d30fedb933ca1acca93a5bb2d38f38de` (SHA-1 `208a72c0dc615825c442240e520a6a3c5fe860ea`, as in [MAME](https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymtx81z.cpp)). Split it in two: the second 32 KB (the high half) is the program; the first is data | code |
+| J2 | Language | `HD6301:BE:16:default` from the community [HC11 module](https://github.com/aleph-void/AV-Ghidra-SLEIGH-Motorola-HC11/blob/ghidra-rare/GHIDRA-RARE.md) (it covers the HD6303X), raw binary loader | code |
+| J3 | Memory blocks | the high half at `0x8000`–`0xFFFF`; the low half as an overlay at `0x8000` for its tables and strings; CPU registers `0x0000`–`0x001F`, internal RAM `0x0040`–`0x00FF`, YM2414 `0x2000`, LCD `0x4000`/`0x4001`, battery RAM `0x6000`–`0x7FFF` ([memory map](https://wiki.jamtronix.com/tx81z/hardware/index.md#memory-map)) | code |
+| J4 | Entry points | reset `0x8000`; serial (MIDI) interrupt `0x8023`; timer output compare `0x800D`; IRQ1 from the YM2414 `0x802E` (vectors `0xFFEE`–`0xFFFF`, big-endian) | code |
+| J5 | Where to start | the serial interrupt `0x8023`, the SysEx dispatcher `0xCB3F` and the message handlers it reaches at `0xD18B`; the running-status byte in RAM `0x00BD`. The labels file is [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tx81z/ghidra-labels.csv) (high half). [raybellis/TX81Z](https://github.com/raybellis/TX81Z) names far more: its source reassembles to this image | code; reported |
+| J6 | Traps | both halves occupy the same addresses, so a pointer into the low half's strings looks like one into code; the display routine reads strings ended by a control byte that indexes a table of value-display routines in the low half, and bytes from `0x80` up stand for other strings | code |
+
 ## Open questions
 
 | ID | Question |
 |---|---|
-| Q1 | Which bank is selected at reset, and whether a build can live in one bank only |
+| Q1 | Whether a build can live in one half only, with the other half left as data |
 | Q2 | The exact key pairs that start the test program at test 1 and at test 5 |
 | Q3 | Whether any version checks the ROM (a checksum) at start-up |
 | Q4 | Whether any pin of IC15 needs rewiring when a 27C512 EPROM replaces the OTP or mask ROM |
+| Q5 | Where the code goes after "Test entry?" (the string is in the low half), and what each test does in the code |
