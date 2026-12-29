@@ -12,12 +12,17 @@ Facts are paraphrased from these documents, not quoted.
 
 ## Firmware builds read
 
-None. MAME names 1.01, 1.06 and 1.10 with their checksums in its
-[driver](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_d10.cpp); Roland never published an image.
+| ID | Build | Size | SHA-256 | Where from |
+|---|---|---|---|---|
+| R1 | 1.06 (version string " D-110  ver1.06   Apr.  5, 1988" at `0x2206`) | 32,768 bytes | `497172915d5464772dab5243f7e8e33c7c419696d1220129b086bd084c744351` | a dump shared by an owner; its SHA-1 `73b155fb0a8adc2362e73cb0803dafba9ccfb508` and CRC32 `3dd5b6e9` match [MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_d10.cpp)'s 1.06 |
+
+MAME also names 1.01 and 1.10 with their checksums; Roland never published an image.
 
 ## Tools
 
-None.
+| ID | Tool | Used for |
+|---|---|---|
+| T1 | [Ghidra](https://ghidra-sre.org/), built-in `MCS96:LE:16` | the 1.06 read: receive path, exclusive parser, test-mode strings |
 
 ## Prior art
 

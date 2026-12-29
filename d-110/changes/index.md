@@ -4,5 +4,6 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C3 | 30 Dec 2026 | All files | 1.06 firmware read, receive path, Ghidra quick start and labels |
 | C2 | 29 Dec 2026 | [sources.md](https://wiki.jamtronix.com/d-110/sources/index.md) | More related projects credited |
 | C1 | 28 Dec 2026 | All files | First published |
