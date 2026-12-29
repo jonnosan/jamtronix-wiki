@@ -28,6 +28,7 @@ page `hold X` is pressing X and keeping it down, and `release X` is letting go; 
 | C11 | STOP | stops and goes back to the start. Pressed again at the start: MIDI panic | none | documented; code |
 | C12 | A, B, FILL | choose the part. While playing, A or B is queued until it comes in (the code blinks a light there, which only the XR20 has); FILL comes in at once (M131) | none | documented; code (the light) |
 | C13 | PRESET/USER | changes between preset and user patterns, or kits on any Drum Set or Effects page. The screen shows `USER` for user | none | documented; code (kits) |
+| C13a | PRESET/USER on an empty user slot | a user pattern slot with no pattern, or with one that has no notes, shows and plays a factory pattern from the sound ROM instead: user 00 gives World 2 (109 BPM), user 01 Regaton2 (105 BPM); only those two were looked at | none | measured 28 Dec 2026 |
 | C14 | ERASE | held: asks what to erase | none | documented |
 | C15 | SAVE/COPY | held: asks where to save | none | documented |
 | C16 | DRUMS, PERC, BASS | choose the layer that the pads play and that the menu pages edit. MUTE+layer mutes it. BASS held: transpose | none | documented |

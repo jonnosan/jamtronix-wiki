@@ -29,11 +29,11 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 .hub dd a{white-space:nowrap}@media(max-width:480px){.hub{grid-template-columns:minmax(0,1fr)}.hub dd{margin-bottom:.4rem}}
 .copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Cyclone Analogic TT-606: Undocumented MIDI", "url": "https://wiki.jamtronix.com/tt606/midi-undocumented/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-23", "description": "Cyclone Analogic TT-606: what the firmware accepts or sends beyond the documents"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Cyclone Analogic TT-606: Undocumented MIDI"><meta property="og:url" content="https://wiki.jamtronix.com/tt606/midi-undocumented/"><meta property="og:description" content="Cyclone Analogic TT-606: what the firmware accepts or sends beyond the documents"><meta property="og:image" content="https://wiki.jamtronix.com/og/tt606.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Cyclone Analogic TT-606: Undocumented MIDI", "url": "https://wiki.jamtronix.com/tt606/midi-undocumented/", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "isPartOf": {"@type": "WebSite", "name": "jamtronix wiki", "url": "https://wiki.jamtronix.com/"}, "dateModified": "2026-12-30", "description": "Cyclone Analogic TT-606: what the firmware accepts or sends beyond the documents"}</script><meta property="og:type" content="article"><meta property="og:site_name" content="jamtronix wiki"><meta property="og:title" content="Cyclone Analogic TT-606: Undocumented MIDI"><meta property="og:url" content="https://wiki.jamtronix.com/tt606/midi-undocumented/"><meta property="og:description" content="Cyclone Analogic TT-606: what the firmware accepts or sends beyond the documents"><meta property="og:image" content="https://wiki.jamtronix.com/og/tt606.png"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/atom+xml" title="jamtronix wiki: what's new" href="/feed.xml"></head><body class="wide">
 <header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#summary">Summary</a></li><li><a href="#messages">Messages</a></li><ul><li><a href="#framing-and-packing">Framing and packing</a></li><li><a href="#commands">Commands</a></li><li><a href="#sequences">Sequences</a></li><li><a href="#backup-contents">Backup contents</a></li></ul><li><a href="#how-it-was-found">How it was found</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">TT-606 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/cyclone-analogic/">Cyclone Analogic</a> › <a href="/tt606/">TT-606</a> › Undocumented MIDI · last changed 23 Dec 2026 (9d6b5d2) · <a id="report" data-title="TT-606 Undocumented MIDI" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tt606/midi-undocumented.md">GitHub</a> · <a href="/tt606/midi-undocumented/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Cyclone Analogic TT-606: Undocumented MIDI. jamtronix wiki, https://wiki.jamtronix.com/tt606/midi-undocumented/ (last changed 23 Dec 2026, 9d6b5d2). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/tt606/" >Overview</a><a href="/tt606/midi-documented/" >Documented MIDI</a><a href="/tt606/midi-undocumented/" class="on">Undocumented MIDI</a><a href="/tt606/hardware/" >Hardware</a><a href="/tt606/boot-and-firmware/" >Boot and firmware</a><a href="/tt606/file-formats/" >File formats</a><a href="/tt606/menu-map/" >Menu map</a><a href="/tt606/sources/" >Sources</a><a href="/tt606/compare-tt606-tr-606/" >TT-606 vs TR-606</a><a href="/tt606/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="tt-606-undocumented-midi-the-backup-and-restore-protocol">TT-606: undocumented MIDI (the backup and restore protocol)</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#summary">Summary</a></li><li><a href="#messages">Messages</a></li><ul><li><a href="#framing-and-packing">Framing and packing</a></li><li><a href="#commands">Commands</a></li><li><a href="#sequences">Sequences</a></li><li><a href="#backup-contents">Backup contents</a></li></ul><li><a href="#how-it-was-found">How it was found</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">TT-606 pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/cyclone-analogic/">Cyclone Analogic</a> › <a href="/tt606/">TT-606</a> › Undocumented MIDI · last changed 30 Dec 2026 (80b8c18) · <a id="report" data-title="TT-606 Undocumented MIDI" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tt606/midi-undocumented.md">GitHub</a> · <a href="/tt606/midi-undocumented/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Cyclone Analogic TT-606: Undocumented MIDI. jamtronix wiki, https://wiki.jamtronix.com/tt606/midi-undocumented/ (last changed 30 Dec 2026, 80b8c18). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/tt606/" >Overview</a><a href="/tt606/midi-documented/" >Documented MIDI</a><a href="/tt606/midi-undocumented/" class="on">Undocumented MIDI</a><a href="/tt606/hardware/" >Hardware</a><a href="/tt606/boot-and-firmware/" >Boot and firmware</a><a href="/tt606/file-formats/" >File formats</a><a href="/tt606/menu-map/" >Menu map</a><a href="/tt606/sources/" >Sources</a><a href="/tt606/compare-tt606-tr-606/" >TT-606 vs TR-606</a><a href="/tt606/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="tt-606-undocumented-midi-the-backup-and-restore-protocol">TT-606: undocumented MIDI (the backup and restore protocol)</h1>
 <p>Cyclone document that SysEx carries backups, restores and updates, but not the format. This is the protocol as
 captured from Cyclone Studio 2.0 talking to a TT-606 through a logging relay, then reimplemented and run against the
 unit. The framing, 6-bit packing and pattern bit map were first decoded by
@@ -125,6 +125,7 @@ or share a backup file. Nothing in this repo contains one.</p>
 <th>Command</th>
 <th>Direction</th>
 <th>Use</th>
+<th>Tag</th>
 </tr>
 </thead>
 <tbody>
@@ -133,36 +134,42 @@ or share a backup file. Nothing in this repo contains one.</p>
 <td><code>13</code> (product <code>00</code>)</td>
 <td>host → unit</td>
 <td>keep-alive, sent every few moments. The app's code calls it "thru bypass" (value <code>41</code>); we call it the discovery ping: <code>F0 00 01 7A 00 13 3F 3F 0F 3F 3F 0F 00 00 00 00 00 00 01 00 01 F7</code></td>
+<td><span class="t t-measured">measured</span> 22 Nov 2026; <span class="t t-code">code</span> (the app's name and value)</td>
 </tr>
 <tr>
 <td><a class="rid" id="K2" href="#K2">K2</a></td>
 <td><code>10</code> (product <code>00</code>)</td>
 <td>host → unit</td>
 <td>connect: <code>F0 00 01 7A 00 10 3F 3F 0F 3F 3F 0F 00 00 00 F7</code>; the unit answers with its device info (its serial, then <code>FF FF FF FF</code>, …)</td>
+<td><span class="t t-measured">measured</span> 22 Nov 2026</td>
 </tr>
 <tr>
 <td><a class="rid" id="K3" href="#K3">K3</a></td>
 <td><code>13</code></td>
 <td>host → unit</td>
 <td><strong>backup request</strong>: payload <code>FF FF FF FF &lt;serial&gt; 01 00 00 00</code></td>
+<td><span class="t t-measured">measured</span> 22 Nov 2026</td>
 </tr>
 <tr>
 <td><a class="rid" id="K4" href="#K4">K4</a></td>
 <td><code>13</code></td>
 <td>host → unit</td>
 <td><strong>button query</strong>: payload <code>&lt;serial&gt; &lt;serial&gt; 40 00</code>. <strong>Don't vary the <code>40</code></strong>: <code>42</code> in the same message is what the app's code calls a reboot request, sent before a firmware update; never tried</td>
+<td><span class="t t-measured">measured</span> 22 Nov 2026 (<code>40</code>); <span class="t t-code">code</span> (<code>42</code>, not sent)</td>
 </tr>
 <tr>
 <td><a class="rid" id="K5" href="#K5">K5</a></td>
 <td><code>11</code></td>
 <td>unit → host</td>
 <td>replies. To a button query: <code>14 B3</code> until TAP is held, then <code>13 40 00 00 40 …</code> (bit <code>0x40</code> = TAP)</td>
+<td><span class="t t-measured">measured</span> 22 Nov 2026</td>
 </tr>
 <tr>
 <td><a class="rid" id="K6" href="#K6">K6</a></td>
 <td><code>14</code></td>
 <td>both</td>
 <td>backup packets (F3): the unit sends them for a backup, the host for a restore; the unit acks each restore packet with <code>14 B3</code></td>
+<td><span class="t t-measured">measured</span> 22 Nov 2026</td>
 </tr>
 </tbody>
 </table></div>
@@ -173,20 +180,24 @@ or share a backup file. Nothing in this repo contains one.</p>
 <tr>
 <th>ID</th>
 <th>Step</th>
+<th>Tag</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><a class="rid" id="B1" href="#B1">B1</a></td>
 <td>MIDI Stop; discovery pings (K1) and connect (K2) until the device info comes back; then a few seconds more of pings</td>
+<td><span class="t t-measured">measured</span> 22 Nov 2026</td>
 </tr>
 <tr>
 <td><a class="rid" id="B2" href="#B2">B2</a></td>
 <td>Send the backup request (K3)</td>
+<td><span class="t t-measured">measured</span> 22 Nov 2026</td>
 </tr>
 <tr>
 <td><a class="rid" id="B3" href="#B3">B3</a></td>
 <td>Collect <code>14</code> packets until one with section 127 (the end)</td>
+<td><span class="t t-measured">measured</span> 22 Nov 2026</td>
 </tr>
 </tbody>
 </table></div>
@@ -197,24 +208,29 @@ or share a backup file. Nothing in this repo contains one.</p>
 <tr>
 <th>ID</th>
 <th>Step</th>
+<th>Tag</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><a class="rid" id="R1" href="#R1">R1</a></td>
 <td>Connect as B1, then <strong>settle: several seconds of discovery pings</strong>. Without them the unit never answers the button query, however long TAP is held</td>
+<td><span class="t t-measured">measured</span> 22 Nov 2026</td>
 </tr>
 <tr>
 <td><a class="rid" id="R2" href="#R2">R2</a></td>
 <td>Check the unit's serial matches the backup's</td>
+<td><span class="t t-measured">measured</span> 22 Nov 2026</td>
 </tr>
 <tr>
 <td><a class="rid" id="R3" href="#R3">R3</a></td>
 <td>Unlock: repeat rounds of (discovery ping, the file's first packet, a button query) until a reply shows the TAP bit. The person at the unit holds TAP throughout. Packets streamed without the unlock are ignored</td>
+<td><span class="t t-measured">measured</span> 22 Nov 2026</td>
 </tr>
 <tr>
 <td><a class="rid" id="R4" href="#R4">R4</a></td>
 <td>Stream every packet from the <strong>first</strong> again (the packet right after the unlock is dropped), each followed by its wire time (31,250 baud, 10 bits a byte) plus 20 ms. Each is acked <code>14 B3</code></td>
+<td><span class="t t-measured">measured</span> 22 Nov 2026</td>
 </tr>
 </tbody>
 </table></div>
@@ -251,8 +267,8 @@ patterns and listening.</p>
 <td>The firmware-update messages</td>
 </tr>
 </tbody>
-</table></div><div data-pagefind-ignore><h2 id="pages">TT-606 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/tt606/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/tt606/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><b>Undocumented MIDI</b></td><td>what the firmware accepts or sends beyond the documents</td><td>23 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/tt606/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/tt606/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/tt606/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/tt606/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/tt606/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/tt606/compare-tt606-tr-606/">TT-606 vs TR-606: the clone and the original</a></td><td>a page of its own</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P10" href="#page-P10">P10</a></td><td><a href="/tt606/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>29 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 30 Dec 2026 from 05fa6e5 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+</table></div><div data-pagefind-ignore><h2 id="pages">TT-606 pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/tt606/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/tt606/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><b>Undocumented MIDI</b></td><td>what the firmware accepts or sends beyond the documents</td><td>30 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/tt606/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><a href="/tt606/boot-and-firmware/">Boot and firmware</a></td><td>flash layout, boot, power-on keys, update and recovery</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/tt606/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/tt606/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/tt606/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/tt606/compare-tt606-tr-606/">TT-606 vs TR-606: the clone and the original</a></td><td>a page of its own</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P10" href="#page-P10">P10</a></td><td><a href="/tt606/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>30 Dec 2026</td></tr></tbody></table></div></div></main></div>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 30 Dec 2026 from 80b8c18 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));

@@ -130,7 +130,7 @@ None known.
 | ID | Part | Role | Designator / address | Tag |
 |---|---|---|---|---|
 | C1 | NEC V40 (µPD70208) | host CPU | U46 | documented: service manual |
-| C2 | LexiChip-2 | reverb/effects DSP ASIC | U19 | documented: service manual |
+| C2 | LexiChip-2 | reverb/effects DSP ASIC | U19 on the DSP board | documented: service manual |
 | C3 | Zilog Z80 | slave processor, loads and changes the LexiChip-2's microcode | U34, with 8 KB SRAM U33 on the `$A0000` bus | documented: service manual |
 | C4 | Motorola DSP56002 | DSP at 40 MHz, reached through its host port; S/PDIF audio and part of the effects | U13, at `$90000` | documented: service manual; code |
 | C5 | Tacochip | Lexicon ASIC: two memory banks swapped every sample, passing sound between the LexiChip-2 and the DSP56002 | U12 on the DSP board | documented: service manual |

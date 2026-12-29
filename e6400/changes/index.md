@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C11 | 30 Dec 2026 | [README.md](https://wiki.jamtronix.com/e6400/index.md), [midi-undocumented.md](https://wiki.jamtronix.com/e6400/midi-undocumented/index.md#X1) | Event forwarding named, not panel lockout |
 | C10 | 29 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/e6400/boot-and-firmware/index.md#ghidra-quick-start), [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/e6400/ghidra-labels.csv) | Ghidra quick start and labels file |
 | C9 | 29 Dec 2026 | [sources.md](https://wiki.jamtronix.com/e6400/sources/index.md) | More related projects credited |
 | C8 | 28 Dec 2026 | [sources.md](https://wiki.jamtronix.com/e6400/sources/index.md), [boot-and-firmware.md](https://wiki.jamtronix.com/e6400/boot-and-firmware/index.md#U12) | Other projects credited; facts they report added |

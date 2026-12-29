@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C10 | 30 Dec 2026 | [midi-documented.md](https://wiki.jamtronix.com/pcm80/midi-documented/index.md#W4), [README.md](https://wiki.jamtronix.com/pcm80/index.md) | Bank-select CCs; newest firmware seen |
 | C9 | 29 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/pcm80/boot-and-firmware/index.md#ghidra-quick-start), [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/pcm80/ghidra-labels.csv) | Ghidra quick start and labels file |
 | C8 | 28 Dec 2026 | [sources.md](https://wiki.jamtronix.com/pcm80/sources/index.md) | Other projects credited |
 | C7 | 28 Dec 2026 | [README.md](https://wiki.jamtronix.com/pcm80/index.md) | Firmware-starter rows I9 to I13 |

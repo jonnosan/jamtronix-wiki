@@ -82,7 +82,7 @@ viewing the menus is harmless, running those two is not.
 | U1 | SD-card route | hold STOP + REW at power-on; the unit reads a firmware file from the card's `UTILITY` folder and shows a `PROGRAM UPDATE` screen | code; documented (the family's update guide) |
 | U2 | USB route | the USB control channel carries firmware-update commands (write-start, data transfer, data check, status), which TASCAM's Update Manager drives. **Never send these** | code |
 | U3 | What the app refuses | the running application logs-and-ignores most of the control channel; the update path is a distinct set of commands | code |
-| U4 | Recovery | no recovery path beyond the two update routes is known | — |
+| U4 | Recovery | no recovery path beyond the two update routes was found in the code | code (none found) |
 
 ## Open questions
 

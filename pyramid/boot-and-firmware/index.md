@@ -9,7 +9,7 @@ Squarp publishes every PyraOS as one file, `PyraOs.bin`, on its
 |---|---|---|
 | F1 | The 4.03 file is the bare program for flash address `0x08010000`: neither packed nor encrypted, with the processor's vector table first | code |
 | F2 | It has no header, and no checksum or signature was found in it | code |
-| F3 | It doesn't hold the boot loader; that is a separate 64 KB at `0x08000000`, **Boot7 V1.32** (a debug build), which holds the SD updater below (its strings `PyraOs.bin`, `PYRAOS FOUND`, `ERASE ERROR`, `FLASH ERROR`, `VERSION ERROR`, `ERROR NO SDCARD`…). It is not in any update file; it was read from the running unit over the monitor in our [PyraOS patch](https://wiki.jamtronix.com/pyramid/pyraos-4.03-m6/index.md) | inferred (that it's separate); measured 17 Dec 2026 (the dump) |
+| F3 | It doesn't hold the boot loader; that is a separate 64 KB at `0x08000000`, **Boot7 V1.32** (a debug build), which holds the SD updater below (its strings `PyraOs.bin`, `UPLOAD.BIN`, `PYRAOS FOUND`, `ERASE ERROR`, `FLASH ERROR`, `SET VERSION`, `VERSION ERROR`, `ERROR NO SDCARD`, `JUMP ERROR`; what `UPLOAD.BIN` is for was not traced). It is not in any update file; it was read from the running unit over the monitor in our [PyraOS patch](https://wiki.jamtronix.com/pyramid/pyraos-4.03-m6/index.md) | inferred (that it's separate); measured 17 Dec 2026 (the dump) |
 | F4 | It is a debug build: checks that fail name their source file, so the program's structure is easy to follow | code |
 
 ## Boot sequence

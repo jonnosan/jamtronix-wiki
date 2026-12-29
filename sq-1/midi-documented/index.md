@@ -55,7 +55,7 @@ On one unit, firmware 1.03:
 | W1 | both identification queries (R6 with the channel as `7F` or 1, and R7) are answered; the version bytes are `03 00 01 00` = 1.03 | measured 24 Dec 2026 |
 | W2 | under Windows the queries are answered only when sent to the second MIDI output port (`MIDIOUT2 (SQ-1)`); its clock arrives on the single input port | measured 24 Dec 2026 |
 
-Two points still to check:
+Two open points:
 
 | ID | Point | Tag |
 |---|---|---|

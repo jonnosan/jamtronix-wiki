@@ -30,7 +30,7 @@ Details and links in [sources.md](https://wiki.jamtronix.com/pcm80/sources/index
 | ID | Message | Function | Source | Tag |
 |---|---|---|---|---|
 | M1 | Program change | with Pgm Change on, program change 0–49 loads effects 0.0–4.9 of the current bank; 50–127 are ignored. A program change loads one effect, one map entry, or one chain depending on the MIDI map mode | D1 | documented |
-| M2 | Bank select | selects the bank a following program change loads: 0–3 = preset banks P0–P3, 4 = the internal register bank, 5–9 reserved, 10–56 = card banks. The document doesn't say which bank-select CC: the code takes **CC 32** and ignores CC 0 | D1 | documented; code |
+| M2 | Bank select | selects the bank a following program change loads: 0–3 = preset banks P0–P3, 4 = the internal register bank, 5–9 reserved, 10–56 = card banks. The User Guide's list of patch sources names both CC 0 and CC 32 as bank select | D1 | documented |
 | M3 | Program-change map | two internal 128-entry maps translate incoming program changes to effect numbers; more maps can live on a RAM card | D1 | documented |
 | M4 | Chains | a program change can load one of 10 chains of up to 10 effects, stepped by the Pgm+ / Pgm− patch sources | D1 | documented |
 
@@ -66,3 +66,4 @@ Details and links in [sources.md](https://wiki.jamtronix.com/pcm80/sources/index
 | W1 | Program-change load gap | loading a new effect **mutes the output for about a second** while it loads, so a program change should fall between songs or in a gap, never under a held tail | measured 30 Nov 2026 |
 | W2 | Identity reply bytes | a unit answered a Universal Identity Request with `F0 7E 00 06 02 06 00 00 07 00 01 00 00 00 F7` (manufacturer `06` = Lexicon, device 0) | measured 13 Dec 2026 |
 | W3 | SysEx bytes | the document with the exact bytes was not available; the frame and commands were read from the code: see [midi-undocumented.md](https://wiki.jamtronix.com/pcm80/midi-undocumented/index.md) | code |
+| W4 | Bank-select CC | the User Guide names both CC 0 and CC 32 as bank select (M2); the code acts on **CC 32** only and ignores CC 0 (untried on a unit) | code |

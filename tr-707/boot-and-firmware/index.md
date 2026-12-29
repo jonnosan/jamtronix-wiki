@@ -63,7 +63,7 @@ the cartridge.
 |---|---|---|---|---|
 | K1 | **PATTERN CLEAR + INST SELECT**, no cartridge | the **test mode** (below) | yes (service notes p.8) | code (`$C089-$C0B3`); documented |
 | K2 | **PATTERN CLEAR + INST SELECT with a cartridge inserted** (P54 low) | **`JMP $3000`: runs code from the cartridge RAM** instead of the test mode. MIDI and the tempo clock are off; the timer tick keeps scanning keys and refreshing the LEDs and LCD for it | **no** | code (`$C0AB-$C0B0`, byte-identical in all three builds) |
-| K3 | **TRACK + GROUP A**, SHIFT not held | demo restore ("factory reset"): clears `$2000-$2EFF`, copies the demo from ROM, writes the validity word `$707A`. **It keeps the MIDI channel, OMNI and the receive note map** (`$2F00-$2F4F`) | the demo restore yes (owner's manual p.8); that the MIDI settings survive, no | code (`$C0B6-$C0F5`); documented |
+| K3 | **TRACK + GROUP A** (the manual's TRACK + track number I), SHIFT not held | demo restore ("factory reset"): clears `$2000-$2EFF`, copies the demo from ROM, writes the validity word `$707A`. **It keeps the MIDI channel, OMNI and the receive note map** (`$2F00-$2F4F`) | the demo restore yes (owner's manual p.8); that the MIDI settings survive, no | code (`$C0B6-$C0F5`); documented |
 
 Published versions of K3 name it "TRACK + PATTERN GROUP A"
 ([HKA Design install manual](https://www.hkadesign.org.uk/tr707expansion/tr707expansion-manual-rev2.pdf)) and

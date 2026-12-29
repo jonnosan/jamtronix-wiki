@@ -20,7 +20,9 @@ Their container format is below.
 | ID | File | Layout | Tag |
 |---|---|---|---|
 | C1 | `.op6All`, `.op6lib`, `.op6favs` | ASCII `Korg`, a little-endian u32 header length, a protobuf header naming the extension, a u32 body length equal to the rest of the file, then a protobuf body | code (the length checks in all three files read) |
-| C2 | the factory sound set | a `SoundListBundle`: product code `x18101`, a sound list, and 500 items of `ObjectInfo` (name, category, author, dates, product version) plus a full `Performance` (every parameter). It decodes with the rebuilt schema, apart from one 2-byte field per program in the arpeggiator settings | code (decoded) |
+| C2 | the factory sound set | a `SoundListBundle`: product code `x18101`, a sound list, and 500 items of `ObjectInfo` (name, category, author, dates, product version) plus a full `Performance` (every parameter). It decodes with the rebuilt schema, apart from the two fields in C5 | code (decoded) |
+| C3 | `.op6lib` | a `SoundListBundle`, the same type as `.op6All`: product type, a sound list and repeated items of `ObjectInfo` plus a performance or a program (opsix programs are stored as `Performance`) | code (sample files decoded, 29 Dec 2026) |
+| C4 | `.op6favs` | a `SoundList`: name, a system flag, a note and repeated items | code (sample files decoded, 29 Dec 2026) |
+| C5 | Fields the schema lacks | two fields are in stored programs but not in the 3.1.2 program's own schema, so they decode as unknown: the arpeggiator's tag 5 and the sequencer's tag 8, each a one-field sub-message at its default (`12 00`) | code |
 
-The `.op6All` body is the whole sound set; the `.op6lib` and `.op6favs` body message types, and the one
-undecoded 2-byte arpeggiator field per program, are open ([boot-and-firmware.md](https://wiki.jamtronix.com/opsix/boot-and-firmware/index.md), Q5).
+The `.op6All` body is the whole sound set.

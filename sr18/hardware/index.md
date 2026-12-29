@@ -1,6 +1,6 @@
 # SR18: hardware
 
-Alesis' service manual is titled "SR-18 (LD32)", P/N 8-31-0183-A [reported]; we haven't seen it. The CPU, storage
+Alesis' service manual is titled "SR-18 (LD32)", P/N 8-31-0183-A [reported]; it was not used for these pages. The CPU, storage
 and memory map below come from the firmware.
 
 ## I/O

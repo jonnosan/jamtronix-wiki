@@ -6,9 +6,9 @@
 | I2 | Model(s) covered | the DSP1000P Virtualizer Pro (dual-engine multi-effects, 1998). Its sibling the DSP2024P shares the data-line scramble, the 8051 + DSP design and part of the firmware ([compared](https://wiki.jamtronix.com/topics/compare-virtualizer-dsp1000p-dsp2024p/index.md)). The DSP1200P Modulizer Pro is reported to be the same hardware with a different EPROM ([Circuitbenders](https://www.circuitbenders.co.uk/newsarchive/behringulizer.html)); it was not examined ([related models](https://wiki.jamtronix.com/dsp1000p/hardware/index.md#related-models)) |
 | I3 | Firmware studied | the program EPROM labelled **REV 1.0a** (the only build seen), read in full. All addresses in this folder are for that build |
 | I4 | Units examined | one unit, over MIDI and audio (19–23 Dec 2026), running our [firmware 2.0](https://wiki.jamtronix.com/dsp1000p/firmware-2.0/index.md), which handles the stock messages unchanged, then test firmware of our own for the panel and the DSP, and our [VP303 3.03](https://wiki.jamtronix.com/dsp1000p/vp303-3.03/index.md) since 21 Dec 2026, which it runs now. Findings tagged **measured** were confirmed on it; the rest are read from the firmware. The program EPROM was dumped off the chip and read off line (18 Dec 2026) |
-| I5 | Findings as of | 23 December 2026 |
+| I5 | Findings as of | 28 December 2026 |
 | I6 | Study level | tried on a unit |
-| I7 | Released | 1998 (reported) |
+| I7 | Released | 1998 (documented: the manual, version 1.0, October 1998) |
 | I8 | Latest official firmware | not found |
 | I9 | Program storage | Socketed 32 KB EPROM, its data bits 3 and 4 swapped on the board (code); the socket observed; presets and settings sit in a 1 KB I²C EEPROM ([F1 to F4](https://wiki.jamtronix.com/dsp1000p/boot-and-firmware/index.md#F1), [U2](https://wiki.jamtronix.com/dsp1000p/boot-and-firmware/index.md#U2)) |
 | I10 | Update path | None: no flash, no loader, no update file (code, inferred); a new program means burning a chip ([F2](https://wiki.jamtronix.com/dsp1000p/boot-and-firmware/index.md#F2), [U1](https://wiki.jamtronix.com/dsp1000p/boot-and-firmware/index.md#U1)) |
@@ -31,7 +31,7 @@
 
 ## Main findings
 
-1. **An undocumented SysEx command set** the manual's chart denies (it marks SysEx ✕ both ways): frame
+1. **An undocumented SysEx command set** the manual's chart denies (it marks SysEx ✕ both ways, though the manual's MIDI setup documents a bulk dump started from the panel): frame
    `F0 00 20 32 dd 07 cc F7`, model byte `07`, and four commands — `40` identify, `44` read the two level
    meters live, `45` read the state flags, `4F` **dump the whole unit on request** [code]. `dd` low nibble is
    the channel − 1, bit 5 = any channel, bit 6 = any model, so `7F` addresses any unit [code; measured 19 Dec 2026 (the four replies)].

@@ -52,9 +52,9 @@ RebuildDatabase, the LicenseManager writers, Quit) are best left alone until the
 
 | ID | Message | Function | Tag |
 |---|---|---|---|
-| X1 | `F0 42 22 <21-bit value in 3 bytes> 06 … F7` | factory test: the 21-bit value must equal a product code the program asks for at run time; handled only while the factory test page is up | code (`0x005ead90`) |
-| X2 | `F0 xx xx xx 03 11 <2 bytes> …` (bytes 1–3 not checked) | factory test, only in start-up mode 2 | code |
-| X3 | `F0 xx xx xx 07 <4 bytes> …` (bytes 1–3 not checked) | factory test, only in start-up mode 2 | code |
+| X1 | `F0 42 22 <21-bit value in 3 bytes> 06 … F7` | factory test: the 21-bit value must equal the opsix's own product code; a valid message runs the factory-test action. Handled only while the factory test page is up | code (`0x005ead90`) |
+| X2 | `… 03 11 <lo> <hi>` inside the X1 frame | **sets or triggers a test target, looked up by id, with a 16-bit value**; accepted only in the KIS Test sub-mode (start-up mode 2). The table of target ids was not listed | code (`0x005eb060`) |
+| X3 | `… 07 <4 bytes>` inside the X1 frame | passes a 32-bit value to a test target down a second path; KIS Test sub-mode only. Neither X2 nor X3 has been sent to a unit | code |
 
 What X1–X3 do inside the test page has not been read.
 
@@ -82,5 +82,5 @@ What X1–X3 do inside the test page has not been read.
 |---|---|
 | Q1 | Does the API answer from a Linux host (`cdc_ncm`), and how does `usb0` get its address (the opsix asks for DHCP)? |
 | Q2 | Whether the opsix's product class keeps the default client-accept hook (N13) |
-| Q3 | What X1–X3 do inside the factory test |
+| Q3 | Which test targets the ids in X2 and X3 reach, and what each does with its value |
 | Q4 | What the 50001 publisher sends, and when |

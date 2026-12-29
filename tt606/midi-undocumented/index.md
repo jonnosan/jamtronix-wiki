@@ -32,35 +32,35 @@ on a unit [measured 22 Nov 2026] unless tagged otherwise.
 
 ### Commands
 
-| ID | Command | Direction | Use |
-|---|---|---|---|
-| K1 | `13` (product `00`) | host → unit | keep-alive, sent every few moments. The app's code calls it "thru bypass" (value `41`); we call it the discovery ping: `F0 00 01 7A 00 13 3F 3F 0F 3F 3F 0F 00 00 00 00 00 00 01 00 01 F7` |
-| K2 | `10` (product `00`) | host → unit | connect: `F0 00 01 7A 00 10 3F 3F 0F 3F 3F 0F 00 00 00 F7`; the unit answers with its device info (its serial, then `FF FF FF FF`, …) |
-| K3 | `13` | host → unit | **backup request**: payload `FF FF FF FF <serial> 01 00 00 00` |
-| K4 | `13` | host → unit | **button query**: payload `<serial> <serial> 40 00`. **Don't vary the `40`**: `42` in the same message is what the app's code calls a reboot request, sent before a firmware update; never tried |
-| K5 | `11` | unit → host | replies. To a button query: `14 B3` until TAP is held, then `13 40 00 00 40 …` (bit `0x40` = TAP) |
-| K6 | `14` | both | backup packets (F3): the unit sends them for a backup, the host for a restore; the unit acks each restore packet with `14 B3` |
+| ID | Command | Direction | Use | Tag |
+|---|---|---|---|---|
+| K1 | `13` (product `00`) | host → unit | keep-alive, sent every few moments. The app's code calls it "thru bypass" (value `41`); we call it the discovery ping: `F0 00 01 7A 00 13 3F 3F 0F 3F 3F 0F 00 00 00 00 00 00 01 00 01 F7` | measured 22 Nov 2026; code (the app's name and value) |
+| K2 | `10` (product `00`) | host → unit | connect: `F0 00 01 7A 00 10 3F 3F 0F 3F 3F 0F 00 00 00 F7`; the unit answers with its device info (its serial, then `FF FF FF FF`, …) | measured 22 Nov 2026 |
+| K3 | `13` | host → unit | **backup request**: payload `FF FF FF FF <serial> 01 00 00 00` | measured 22 Nov 2026 |
+| K4 | `13` | host → unit | **button query**: payload `<serial> <serial> 40 00`. **Don't vary the `40`**: `42` in the same message is what the app's code calls a reboot request, sent before a firmware update; never tried | measured 22 Nov 2026 (`40`); code (`42`, not sent) |
+| K5 | `11` | unit → host | replies. To a button query: `14 B3` until TAP is held, then `13 40 00 00 40 …` (bit `0x40` = TAP) | measured 22 Nov 2026 |
+| K6 | `14` | both | backup packets (F3): the unit sends them for a backup, the host for a restore; the unit acks each restore packet with `14 B3` | measured 22 Nov 2026 |
 
 ### Sequences
 
 **Backup** [measured 22 Nov 2026]:
 
-| ID | Step |
-|---|---|
-| B1 | MIDI Stop; discovery pings (K1) and connect (K2) until the device info comes back; then a few seconds more of pings |
-| B2 | Send the backup request (K3) |
-| B3 | Collect `14` packets until one with section 127 (the end) |
+| ID | Step | Tag |
+|---|---|---|
+| B1 | MIDI Stop; discovery pings (K1) and connect (K2) until the device info comes back; then a few seconds more of pings | measured 22 Nov 2026 |
+| B2 | Send the backup request (K3) | measured 22 Nov 2026 |
+| B3 | Collect `14` packets until one with section 127 (the end) | measured 22 Nov 2026 |
 
 The result is more complete than Cyclone Studio's own backup, which can drop a packet.
 
 **Restore** [measured 22 Nov 2026]:
 
-| ID | Step |
-|---|---|
-| R1 | Connect as B1, then **settle: several seconds of discovery pings**. Without them the unit never answers the button query, however long TAP is held |
-| R2 | Check the unit's serial matches the backup's |
-| R3 | Unlock: repeat rounds of (discovery ping, the file's first packet, a button query) until a reply shows the TAP bit. The person at the unit holds TAP throughout. Packets streamed without the unlock are ignored |
-| R4 | Stream every packet from the **first** again (the packet right after the unlock is dropped), each followed by its wire time (31,250 baud, 10 bits a byte) plus 20 ms. Each is acked `14 B3` |
+| ID | Step | Tag |
+|---|---|---|
+| R1 | Connect as B1, then **settle: several seconds of discovery pings**. Without them the unit never answers the button query, however long TAP is held | measured 22 Nov 2026 |
+| R2 | Check the unit's serial matches the backup's | measured 22 Nov 2026 |
+| R3 | Unlock: repeat rounds of (discovery ping, the file's first packet, a button query) until a reply shows the TAP bit. The person at the unit holds TAP throughout. Packets streamed without the unlock are ignored | measured 22 Nov 2026 |
+| R4 | Stream every packet from the **first** again (the packet right after the unlock is dropped), each followed by its wire time (31,250 baud, 10 bits a byte) plus 20 ms. Each is acked `14 B3` | measured 22 Nov 2026 |
 
 ### Backup contents
 

@@ -53,6 +53,6 @@ its firmware-transfer section does not (see [boot-and-firmware.md](https://wiki.
 | D6 | NRPN: CC 6 = module, CC 38 = offset | **CC 99 = module, CC 98 = offset, CC 6 = value high, CC 38 = value low, and CC 38 commits the write**; CC 6 alone does nothing. NRPN carries no channel mode | code |
 | D7 | GEQ CCs 0–60 | **inverted**: stored value = 60 − CC value, so 0 = −15 dB, 30 = 0 dB, 60 = +15 dB; values above 60 are ignored. In stereo link, CC 1–31 set both sides and **CC 33–63 set the right side alone** | code; measured 15 Dec 2026 |
 | D8 | the screen dump | the reply is the full 80 × 46 groups (3,688-byte message) on 2.5 | code; measured 15 Dec 2026 |
-| D9 | the flash transfer is a boot-loader matter | the running application accepts `34` and writes flash | code |
+| D9 | `34`/`35` transfer flash blocks (boot loader, application, presets, configuration); the document doesn't say whether the running unit takes them | the running application, not only the boot loader, accepts `34` and writes flash | documented; code |
 | D10 | preset requests | an empty preset slot gets no reply at all | code; measured 15 Dec 2026 |
 | D11 | UTIL (module 8) offsets 3–11 set MIDI on/off, channel, send/receive switches and CC mode | over MIDI these writes are ignored; only page, contrast and the message-box switch are taken | code; measured 15 Dec 2026 |

@@ -7,7 +7,7 @@ for EOS 4.62 (Classic). The E-mu manufacturer ID is `18`; `dd` is the unit's dev
 
 | ID | Find | What it gives you | Tag |
 |---|---|---|---|
-| X1 | **Remote front panel** ("PEPtalk"), E-mu product `7F` (`F0 18 7F dd ss cc …`). Session, keys, wheel, screen and LED read were public before this page (see below) | press any button, turn the wheel, read the screen, read/set LEDs, lock out the local panel, show messages: the whole UI from a computer | measured 11–14 Dec 2026 (main commands); code (the rest) |
+| X1 | **Remote front panel** ("PEPtalk"), E-mu product `7F` (`F0 18 7F dd ss cc …`). Session, keys, wheel, screen and LED read were public before this page (see below) | press any button, turn the wheel, read the screen, read/set LEDs, forward the unit's own key and wheel events to the remote, show messages: the whole UI from a computer | measured 11–14 Dec 2026 (main commands); code (the rest) |
 | X2 | **Remote disk** commands `05`, `06`, `07` under product `21` | list drives/folders/banks/items; load a bank, preset, sample or sequence; save the RAM bank; audition from disk | code (also in 4.10a) |
 | X3 | Screen read in the editor command space (`55 00 00 04`) | the LCD as 10 messages, with a settable pause | code |
 | X4 | Open-loop preset dump (`55 0F`) and a fifth dump subcommand (`55 0D 05`) | preset dumps over a one-way cable | code |

@@ -24,7 +24,7 @@ Every SysEx message starts `F0 00 00 0E 02`; the commands `01`–`03` are descri
 | N6 | Program Change (`0xBA99`) | with PROGRAM CHANGE ON, 100–127 load 00–27 | code |
 | N7 | Control Change (`0xBA56`), channel pressure (`0xBAEC`), pitch bend (`0xBB1A`) | reach only the MOD slots | documented; code |
 | N8 | polyphonic aftertouch | ignored and not echoed | code |
-| N9 | MIDI THRU | echoes channel messages except polyphonic aftertouch, Song Position, clock, start, continue and stop. Not SysEx, time code, song select, tune request, active sensing or reset | code |
+| N9 | MIDI THRU | echoes every channel message except polyphonic aftertouch, and also Song Position, clock, start, continue and stop. Not SysEx, time code, song select, tune request, active sensing or reset | code |
 | N10 | SysEx (`0xBC34`) | commands `01`–`04`, only with SYSEX ENABLE ON | reported ([Bob Page, 1989](https://discmaster.textfiles.com/view/5646/audioversion4.94knowledgemediaresourcelibraryoctober1994.iso/unix/midi_doc/qdrvrbsy)); code |
 | N11 | **`F0 00 00 0E 02 01 gg pp F7`** | without a value: **opens page `pp` of section `gg` and changes nothing**. Ignored if the present configuration has no such page. Section and page numbers are in [menu-map.md](https://wiki.jamtronix.com/quadraverb/menu-map/index.md) | code; untried |
 | N12 | two-byte values in command `01` | this software takes and sends the **low byte first**; [Bob Page, 1989](https://discmaster.textfiles.com/view/5646/audioversion4.94knowledgemediaresourcelibraryoctober1994.iso/unix/midi_doc/qdrvrbsy) gives the high byte first | code; reported |

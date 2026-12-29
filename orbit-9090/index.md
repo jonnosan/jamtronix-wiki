@@ -5,11 +5,11 @@
 | I1 | Maker | E-mu Systems (1996) |
 | I2 | Model(s) covered | the Orbit 9090 (V1 firmware, 1996) and Orbit V2 (the 9095 EPROM upgrade, OS 2.00, 1997, same hardware and samples). The Planet Phatt and Carnaval are reported to be the same hardware with other OS and sample ROMs [reported], so the hardware notes should apply to them |
 | I3 | Firmware studied | **OS V2.00** ("1997 E-mu v2.00"). All firmware addresses in this folder are for that build |
-| I4 | Units examined | one Orbit running V2.00 (version reply read over MIDI). Its documented SysEx was used on 5 Dec 2026 and later; the undocumented remote panel was tried on 10 Dec 2026 |
+| I4 | Units examined | one Orbit running V2.00 (version reply read over MIDI). Its documented SysEx was used on 5 Dec 2026 and later; the undocumented remote panel was tried on 10 Dec 2026, and the menus walked by it on 17 and 24 Dec 2026 |
 | I5 | Findings as of | 24 Dec 2026 |
 | I6 | Study level | tried on a unit |
-| I7 | Released | V1 1996, V2 1997 (documented) |
-| I8 | Latest official firmware | V2.00 (1997) (documented) |
+| I7 | Released | V1 1996 (documented: both manuals are dated 1996); V2 1997 (code: the OS string "1997 E-mu v2.00") |
+| I8 | Latest official firmware | V2.00 (documented: the V2 manual); 1997 by its OS string (code) |
 | I9 | Program storage | Two 256 KB EPROMs, U23 even and U24 odd bytes, apparently socketed (reported: board photo); interleaved they make one 512 KB 68000 image at 0 (code); the last ~190 KB are unused ([F3](https://wiki.jamtronix.com/orbit-9090/boot-and-firmware/index.md#F3)); samples on a separate 8 MB card ([hardware.md](https://wiki.jamtronix.com/orbit-9090/hardware/index.md#H4)) |
 | I10 | Update path | EPROM swap only, as E-mu's V2 kit 9095 went in (documented, reported: the kit); no flash and no software update path ([boot-and-firmware.md](https://wiki.jamtronix.com/orbit-9090/boot-and-firmware/index.md#U1)) |
 | I11 | Tools to start with | A 68000 disassembler on the interleaved 512 KB image, base 0, reset PC `0x2980` (code); the image layout is in [F6](https://wiki.jamtronix.com/orbit-9090/boot-and-firmware/index.md#F6); the only emulator known is [MAME's emu68k skeleton driver](https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu68k.cpp), no sound and not working (reported) |

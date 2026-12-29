@@ -151,7 +151,7 @@ The addresses the code uses once booted. Which chip-select drives which device i
 | M5 | 0x210000–0x21FCFF | flash: the **updated OS image**. The image's 32-bit sum is stored right after it, so an image must end by 0x21FBFB (length ≤ 0xFBFC; 143 blocks of 448 = 0xFA40 is the most): longer, and the sum lands on the M8 page, which the next boot rewrites, and the boot after that falls back to the factory OS | code |
 | M6 | 0x21FF00 | flash, one 256-byte page: the **stored globals** | code |
 | M7 | 0x21FE00 | flash, one page: a globals page written at every start from RAM before the stored globals are loaded (so very probably the defaults); "reset globals" (0x4440) copies it over 0x21FF00 | code; inferred (defaults) |
-| M8 | 0x21FC00 | flash, one page, used by the MIDI code (0x1F40); not traced | code |
+| M8 | 0x21FC00 | flash, one page: the **identity of the OS that last ran**, a copy of the image's name and version (image 0x110–0x13F). Every boot checks it (0x4E60): a different name, or a version word 0x0807 or lower, converts every program in flash in place (the display shows `UP`, then `UD`) and stores the new identity | code |
 | M9 | 0x220000 | flash: **factory sound banks**, 100 programs × 128 bytes (0x3200) per bank; 0x43E4 copies a factory bank into a user bank | code |
 | M10 | 0x226400–0x232BFF | flash: the **four user banks** (programs 100–499), 128 bytes per program; bank *n* at 0x226400 + (*n* − 1) × 0x3200 | code; measured 24 Dec 2026 (whole-flash read) |
 | M10b | 0x232C00–0x238FFF | flash: **200 copies of an all-zero program**, read by no code in 1.0.06 or 2.1.02 (filler) | measured 24 Dec 2026 |

@@ -6,7 +6,7 @@
 | I2 | Model(s) covered | the SR18 drum machine. **The Akai XR20 is the same board ("LD32") and very probably the same firmware**: one image carries both identities and picks one from a sensed hardware flag [code] |
 | I3 | Firmware studied | **V1.02** (the only update ever released, 1 Oct 2008; the file is dated 26 July 2008). The decoded image is a **Blackfin boot stream** whose 260 block headers give every block's runtime address, so the whole runtime memory map is known ([hardware.md](https://wiki.jamtronix.com/sr18/hardware/index.md)). Addresses in these pages are either **image offsets** in that build or **runtime** addresses; each table or section says which. For SDRAM code, runtime = image offset − 0x14 below image 0x10016 and − 0x1E above it |
 | I4 | Units examined | one SR18. **The undocumented SysEx has been sent to it and verified** (15 Dec 2026), and its firmware reports **V1.02** in its own backup header, matching the image studied. An **unofficial build with a SysEx monitor was also flashed and run on it** (18 Dec 2026), which is how the flash and boot loader were read ([firmware-v2.07.md](https://wiki.jamtronix.com/sr18/firmware-v2.07/index.md)). With it, songs built from MP3s were written into the unit and played, with nobody at the panel (19–21 Dec 2026; on 21 Dec from stock firmware to a playing song entirely with jtx-remote, from a Windows laptop over a USB MIDI interface). Stock V1.02 and V2.07 have since been sent to it in both directions (25 Dec 2026) |
-| I5 | Findings as of | 25 Dec 2026 |
+| I5 | Findings as of | 28 Dec 2026 |
 | I6 | Study level | tried on a unit |
 | I7 | Released | 2008 (reported: [Thomann](https://www.thomann.co.uk/alesis_sr18.htm)) |
 | I8 | Latest official firmware | V1.02 (1 Oct 2008) (reported) |
@@ -46,7 +46,7 @@
 3. **No remote front panel, and no MIDI path to pattern or song selection.** Keys reach the firmware only from the
    key-matrix scanner, and nothing transmits the display. Received MIDI can play notes, select kits (Program
    Change), run the transport and SPP (with CLOCK IN on), bend the bass, and set properties; Song Select is
-   ignored and only CC 0/32 are read [code]. (On stock: the unofficial build adds both — finding 11.)
+   ignored and only CC 0/32 are read [code]. (The unofficial build adds key presses and a screen read: finding 11.)
 4. **The chart is wrong in both directions**: Start/Stop/Continue are received (with CLOCK IN on) [code; Start
    measured 26 Nov 2026], and so is **Song Position Pointer**, while stopped [code; measured 21 Dec 2026]. And a
    **firmware bug** takes each MTC quarter frame as a program change on channel 2 [code; measured 21 Dec 2026].

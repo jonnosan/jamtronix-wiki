@@ -79,5 +79,5 @@ separate programs with no labels file yet.
 |---|---|
 | Q2 | What the flag set by K7 (SHIFT held alone) does |
 | Q3 | The base system (kernel, device tree, whether an SSH server runs): not in the OS update, only in the USB Boot Utility's image |
-| Q4 | The Pi ↔ panel protocol, and which controller is on which UART or SPI bus |
-| Q5 | The body types of `.op6lib` and `.op6favs`, and the arpeggiator's unknown field |
+| Q4 | The bytes of the Pi ↔ panel SPI transfers and of the key scanner's UART messages |
+| Q5 | What the arpeggiator's tag 5 and the sequencer's tag 8 hold ([file formats](https://wiki.jamtronix.com/opsix/file-formats/index.md), C5) |

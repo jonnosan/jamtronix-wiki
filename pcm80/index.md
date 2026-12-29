@@ -9,7 +9,7 @@
 | I5 | Findings as of | 26 Dec 2026 |
 | I6 | Study level | tried on a unit |
 | I7 | Released | 1994 (reported: [Sound On Sound](https://www.soundonsound.com/reviews/lexicon-pcm80-1)) |
-| I8 | Latest official firmware | not found |
+| I8 | Latest official firmware | V1.10 (build of 10 Aug 1995) is the newest seen ([B1](https://wiki.jamtronix.com/pcm80/sources/index.md)); no official list of versions was found. |
 | I9 | Program storage | One socketed 256 KB EPROM, a 27C020 at U39 (documented); by the service manual; it also holds the DSP and Z80 code that the V40 sends at boot ([boot-and-firmware.md](https://wiki.jamtronix.com/pcm80/boot-and-firmware/index.md#F1)) [documented: service manual; code] |
 | I10 | Update path | None for the host program: an EPROM swap (documented); by the service manual and the code ([boot-and-firmware.md](https://wiki.jamtronix.com/pcm80/boot-and-firmware/index.md#U1)); PCMCIA cards update only the DSP side and data (documented: service manual) |
 | I11 | Tools to start with | Ghidra as 16-bit real-mode x86 for the NEC V40, ROM at `$C0000` [code]; as in [README.md](https://wiki.jamtronix.com/pcm80/index.md#I3); the embedded DSP and Z80 blocks need their own tools ([boot-and-firmware.md](https://wiki.jamtronix.com/pcm80/boot-and-firmware/index.md#F2)) [code] |

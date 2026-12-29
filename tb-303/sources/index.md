@@ -12,9 +12,9 @@ Facts are paraphrased from these documents, not quoted. No unit was examined and
 
 ## Firmware builds read
 
-| ID | Build | Size (bytes) | CRC32 | SHA-1 | Where from |
-|---|---|---|---|---|---|
-| B1 | TB-303 program, NEC µPD650C-**133** mask ROM | 2048 | `268a8d8b` | `7a4236b2bc9a5cd4c80c63ca1a193e03becfcb4c` | the **MAME 0.289 ROM set**, where it is listed as `d650c-133.ic8` for the [TB-303 driver](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tb303.cpp). The copy read here matches those hashes |
+| ID | Build | Size (bytes) | CRC32 | SHA-1 | SHA-256 | Where from |
+|---|---|---|---|---|---|---|
+| B1 | TB-303 program, NEC µPD650C-**133** mask ROM | 2048 | `268a8d8b` | `7a4236b2bc9a5cd4c80c63ca1a193e03becfcb4c` | `13287a395f529c1a722d36e96b1bfa01cadce5f787747066a609e6309bdf6794` | the **MAME 0.289 ROM set**, where it is listed as `d650c-133.ic8` for the [TB-303 driver](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tb303.cpp). The copy read here matches those hashes |
 
 Roland never issued the program as a file. **No firmware image, decoded image or dump is included in this
 repository** — only the size and hashes above, so a copy can be checked. No image download is linked.

@@ -204,6 +204,8 @@ the MASTER, EDIT, Cursor and wheel presses; code: ENTER].
 | N6 | **When lost**: if one menu LED is lit, press that menu's button; if neither is and ENTER is lit, press ENTER. You are then on the main screen. Both lit on two reads means Beats, which needs hands. **No answer to the read** may mean a demo is playing | code |
 | N7 | The Beats screen can't be opened or closed remotely, since a chord can't be sent. Once it is open, Cursor, the wheel and ENTER work on it | code |
 | N8 | After a save or a preset dump, wait until the screen reads again before sending more: messages that arrive during it are thrown away | code (0x58A8) |
+| N9 | **The Edit menu reopens on the page it last showed**, and the wheel stops at its last page, SAVE PRESET, without wrapping. So step back to PRESET NAME first (60 wheel steps down is enough), then count: from there the filter type is page 25, LFO 1 shape 31, key and velocity 35, realtime 36, footswitch 37 | measured 24 Dec 2026 |
+| N10 | EDIT pressed on SAVE PRESET leaves for the main screen without saving; only ENTER saves. A preset rewritten by dump shows its new values the next time the Edit menu opens | measured 24 Dec 2026 |
 
 ### Traps for a script
 

@@ -9,9 +9,9 @@
 | I5 | Findings as of | 15 Dec 2026 |
 | I6 | Study level | tried on a unit |
 | I7 | Released | 2016 (reported: [factmag.com](https://factmag.com/2016/12/01/cyclone-analogic-tt-606-tt-78-drum-machines)) |
-| I8 | Latest official firmware | not found |
+| I8 | Latest official firmware | RezOSDrum v1.0, named in the 2016 manual as the current release; the power-on LEDs show which OS a unit runs (red fade-in with white blinking for v1.0) (documented); nothing newer found |
 | I9 | Program storage | not known: the unit has not been opened and no firmware was read; the CPU is not identified ([hardware.md](https://wiki.jamtronix.com/tt606/hardware/index.md)) |
-| I10 | Update path | A `*.tt606fw` file sent as SysEx by Cyclone's app, with TAP held at power-on (documented, code); the app then sends what its code calls a reboot request ([U2](https://wiki.jamtronix.com/tt606/boot-and-firmware/index.md#U2), [M70](https://wiki.jamtronix.com/tt606/menu-map/index.md#M70)); the file's format is not read ([F3](https://wiki.jamtronix.com/tt606/boot-and-firmware/index.md#F3)) |
+| I10 | Update path | A `*.tt606fw` file sent as SysEx by Cyclone's app, TAP held at power-on (documented; TAP: code); the app then sends what its code calls a reboot request ([U2](https://wiki.jamtronix.com/tt606/boot-and-firmware/index.md#U2), [M70](https://wiki.jamtronix.com/tt606/menu-map/index.md#M70)); the file's format is not read ([F3](https://wiki.jamtronix.com/tt606/boot-and-firmware/index.md#F3)) |
 | I11 | Tools to start with | not known: the CPU is not identified; backups are decoded by [baskooiker/rezosdrum-tools](https://github.com/baskooiker/rezosdrum-tools) (reported) |
 | I12 | Hazards | Restore packets sent while TAP is held overwrite the patterns (measured 22 Nov 2026); a button query with `42` in place of `40` is what the app calls a reboot request, never tried ([K4](https://wiki.jamtronix.com/tt606/midi-undocumented/index.md#K4), code); backups carry the unit's serial number, so never share one |
 | I13 | How a custom build gets in | not known: the update format is not read; the maker's route is SysEx with TAP held ([U2](https://wiki.jamtronix.com/tt606/boot-and-firmware/index.md#U2), code) |
