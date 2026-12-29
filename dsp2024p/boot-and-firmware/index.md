@@ -40,6 +40,21 @@ same reset keys; they are not printed in the ROM [code; inferred].
 | U2 | Over MIDI | the SysEx carries preset/settings data only — there is no boot or flash command (unlike Behringer's later GD32 synths) | code |
 | U3 | Custom firmware | feasible by **replacing the EPROM**: no checksum gates the image, and a patched image need only be re-scrambled (D3/D4 swapped) before burning. The same dual-image trick as the DSP1000P applies — a larger EPROM carrying stock in one half and a modified image in the other, the select line driven by a switch. **Native downloaded code is not possible** without added hardware (the CPU fetches code only from the EPROM; the 256-byte RAM is not executable) | code; inferred |
 
+## Ghidra quick start
+
+For your own session on your own copy of the version 1.01 image ([B1, B2](https://wiki.jamtronix.com/dsp2024p/sources/index.md#firmware-builds-read)); we
+publish no image. The labels file is [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/dsp2024p/ghidra-labels.csv), a first-pass file naming the anchors
+below, loaded by [import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)).
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | the dump with data bits 3 and 4 swapped back (the address lines are not crossed): 131,072 bytes, SHA-256 `d298d3153820e1953ae6b2b42bab5076bada7cd9814622adabce4071f4e43191` ([B2](https://wiki.jamtronix.com/dsp2024p/sources/index.md#firmware-builds-read)); the dump as published is B1 | code |
+| J2 | Language | Ghidra's built-in `8051:BE:16:default`, raw binary | code |
+| J3 | Memory blocks | CODE `0x0000`–`0xFFFF`: bank 0, the first 64 KB of the image, all the 8051 code. Bank 1, the second 64 KB, is data read one byte at a time by `0x032E`: add it as an overlay block named `BANK1`, from file offset `0x10000`, so its labels land there and not on the code ([bank 1](https://wiki.jamtronix.com/dsp2024p/hardware/index.md#bank-1)). `EXTMEM`: the DSP host port `0x20`, the display `0x30`/`0x31`, keys and encoders `0x32`/`0x33` (port P2 holds `0x80` for them); `INTMEM` `0x00`–`0xFF`, the only RAM ([memory map](https://wiki.jamtronix.com/dsp2024p/hardware/index.md#memory-map)) | code |
+| J4 | Entry points | reset `0x0000` goes through `0x0044`, which selects bank 0, to the initialiser `0x179D` and then the main loop `0x0426`; serial interrupt `0x0023` (MIDI), timer 0 `0x0049` (the 1 ms tick). `0x0000`–`0x03FF` is the same in both banks | code |
+| J5 | Where to start | the factory reset `0x105D` and version display `0x1C41` ([B1, B2](#boot-sequence)); the delay-memory test that halts with ERR9 at `0x17C3`; the effect table `0x2CFC` (71 effects, 30 bytes each); in bank 1 the presets `0x0400`, the DSP coefficient images `0x5F4A` and programs `0xB18A`. The SysEx handlers ([midi-undocumented.md](https://wiki.jamtronix.com/dsp2024p/midi-undocumented/index.md)) are the DSP1000P's design; their addresses are not pinned in this build | code |
+| J6 | Traps | swap data bits 3 and 4 back first, or nothing decodes; don't disassemble bank 1 as code; the low `io` and `ram` labels belong to `EXTMEM` and `INTMEM`, not CODE. There is no update route and no checksum | code |
+
 ## Open questions
 
 - Both key combinations are read from the code and not tried on a unit.

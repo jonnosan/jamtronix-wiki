@@ -10,12 +10,11 @@ tried, and no one else's reverse engineering of this unit was found (searches of
 
 | ID | Message | Function | Tag |
 |---|---|---|---|
-| X1 | none found: the receiver takes only the documented dump ([F9](https://wiki.jamtronix.com/regelwerk/index.md#F9)) | | code |
+| X1 | none found: in the receive path traced the only command is the documented dump ([F9](https://wiki.jamtronix.com/regelwerk/index.md#F9)); the manual's remote control of special menus was not located, nor ruled out | | code |
 
 ## How it was found
 
-Not yet looked for: this folder is documents only. A firmware read would start from Doepfer's own V1.70/V1.71 files
-([download page](https://doepfer.de/pub/regelwrk/regelwerkdownload.htm)).
+From Doepfer's documents and a read of Doepfer's own V1.70 file ([download page](https://doepfer.de/pub/regelwrk/regelwerkdownload.htm)) in Ghidra: the receive path from the MIDI input to the dump matcher at `0xBDF7` was traced, not the whole program.
 
 ## Open questions
 

@@ -2,7 +2,7 @@
 
 ## Summary
 
-Read from the FireWire model's v1.06 firmware; nothing here was tried on a unit. **The unit's own processor cannot
+Read from the FireWire model's v1.06 firmware; the debug port's handshake, an FPGA register read and its timer were measured on a unit (28 Dec 2026). **The unit's own processor cannot
 receive MIDI.** The FPGA carries DIN MIDI between the sockets and the computer and gives the control processor a
 transmit register and an activity flag only, so the firmware answers no SysEx, identity request or any other
 message. What the firmware does have is outside MIDI: a text command port on the board's internal USB header, and

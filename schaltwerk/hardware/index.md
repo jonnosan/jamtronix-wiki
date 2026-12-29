@@ -61,7 +61,7 @@ The program has not been read; the boxes are the jobs the manual gives it (infer
 
 ```mermaid
 flowchart LR
-  subgraph P["Schaltwerk program V1.3x (not read)"]
+  subgraph P["Schaltwerk program V1.3x (read in part)"]
     direction LR
     rx["MIDI in: notes, program changes, holds, dumps"]:::dig --> fx["effects: arpeggio, record, transpose, chord, gater"]:::dig
     fx --> seq["8 tracks x 16 steps, master track 8"]:::dig
@@ -111,7 +111,13 @@ None known.
 
 ## Memory map
 
-Not known: no document gives one, and no firmware has been read.
+From V1.30's code, in part.
+
+| ID | Range | Contents | Tag |
+|---|---|---|---|
+| A1 | CODE `0x0000`–`0xE562` | the program: reset `0x0000` jumps to `main` at `0x01A0`; the interrupt vectors at `0x0003`–`0x002B` jump on (serial, the MIDI input, to `0x7CA5`) | code |
+| A2 | external data `0x2000`–`0x5BC0` | the MIDI receive ring buffer, read and written at `0x7F53` | code |
+| A3 | external data, near `0x0928` | the parameters | code |
 
 ## Sources
 

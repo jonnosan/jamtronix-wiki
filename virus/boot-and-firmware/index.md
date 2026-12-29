@@ -18,7 +18,7 @@ updates as MIDI files of SysEx. No image was read for this folder.
 |---|---|---|---|
 | F1 | 0–2 | 8051 OS code and data; bank 0 always mapped at `0000` | reported ([dsp563c/dsp563c-tools](https://github.com/dsp563c/dsp563c-tools), [MAME](https://github.com/mamedev/mame/blob/master/src/mame/access/acvirus.cpp)) |
 | F2 | 3–6 (to 7) | the DSP's boot program and its code and data chunks, from offset `0x18000` | reported ([dsp563c/dsp563c-tools](https://github.com/dsp563c/dsp563c-tools)) |
-| F3 | 7, 15 | flash programming routines (more at the end of bank 6); they show "DO NOT TOUCH ME" while writing | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/access/acvirus.cpp)) |
+| F3 | 7, 15 | flash programming routines (more at the end of bank 6, by MAME; in the C 6.6 image bank 6 is DSP image, code); they show "DO NOT TOUCH ME" while writing | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/access/acvirus.cpp)) |
 | F4 | 8–14 | factory presets: multis from `0x48000`, singles from `0x50000`; bank 15 begins with flash routines ([F3](#F3)) | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/access/acvirus.cpp), [dsp563c/dsp563c-tools](https://github.com/dsp563c/dsp563c-tools), [The Usual Suspects](https://theusualsuspects.io/technical/osirus-c)) |
 | F5 | end of the DSP chunks | a version string such as `(C)ACCESS [date][vc_650b]` | reported ([Gearmulator](https://github.com/dsp56300/gearmulator/blob/main/source/axel/virusLib/romfile.cpp)) |
 

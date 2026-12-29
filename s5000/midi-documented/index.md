@@ -83,34 +83,36 @@ parse, one generation older; the Z4/Z8 pages are the fuller account of that fami
 | X3 | Buffering | accepted bytes collect in a buffer that is handed to the SysEx task | code |
 | X4 | Processing | the SysEx pipeline is named end to end: `TCB_SYSEX` and `TCB_SYSEXMONITOR` feed the queue `QCB_SYSEX`, `RCB_SYSEXPROC` processes and `RCB_SYSEXREPLY` replies ([K4](https://wiki.jamtronix.com/s5000/boot-and-firmware/index.md#K4)) | code |
 | X5 | Dispatcher | the SysEx processor is at `0x8d4dc`, reached from the SysEx task indirectly (no direct call). It handles only `F0 47 5E …`: `cmp cl,0x47` at `0x8d5a8`, then `cmp ch,0x5e` at `0x8d5b1`, and anything else branches to `0x8da32`. There is no device-ID byte. The byte after `5E` is a flags byte (read from `0x8d510` on): bits 5 and 6 give the number of reference bytes minus 1, and bits 0 to 4 a unit number, checked against the configured unit and skipped when either is 0 (broadcast). Akai's documented `20` ([V1](#V1)) is this byte: two reference bytes, unit 0, so the check passes. The frame is `F0 47 5E <flags> <reference bytes> <sub-command> <data…> F7`, the same shape as the [Z4 and Z8](https://wiki.jamtronix.com/z4/midi-documented/index.md#X1). The globals the code reads, as it addresses them, are the configured unit (`0x5720c`), the reference-byte count (`0x5720d`) and `0x5720e`. The parameter bytes are masked to 7 bits | code |
-| X6 | Sub-commands | the sub-command byte is first classified (compares with `0x2a`, `0x2c`, `0x2e`, `0x38`, `0x3a`, `0x3c` and `0x3e` from `0x8d557` on mark the ones that take an extra data byte), then found in a value table by `repne scasb` (the table at `0x8940c` as the code addresses it) and dispatched through a jump table (at `0x89421` as the code addresses it). The code base is not 0: at file offsets `0x8940c` and `0x89421` the image holds code, not tables, so these two values are addresses the code uses, not positions in the file. There are 17 sub-command handlers, each calling one distinct worker ([G1 to G17](#G1)), with a nested sub-dispatch at `0x8d89b`; `0x8d9d6` is a candidate error or default path. The handlers build 7-bit-encoded SysEx replies (the worker at `0x869ec` packs 28-bit values into four 7-bit bytes each, sent through `RCB_SYSEXREPLY`), so `5E` is a query and reply surface, not write-only. The sub-command byte values are not yet keyed to the handlers: the run-time load base is not established, nor where the value table sits in the file. The jump table does not hold the 17 handlers' start addresses under any single delta (its entries point past the prologue or into the body), so it cannot be used to key the sub-command bytes to the handlers. | code |
+| X6 | Sub-commands | the frame is `F0 47 5E <flags> <reference bytes> <sub-command> <sub-function> <value…> F7`. The sub-command byte is first classified (`2a`, `2c`, `2e` and `38` to `3e` take an extra data byte, `0x8d557`), then looked up with `repne scasb` in a 22-byte value table at file `0x8d40c` (`3e 3c 3a 38 32 2e 2c 2a 20 16 14 12 10 0e 0c 0a 08 06 04 02 00 33`) and dispatched through the jump table at file `0x8d421`: a match at position p takes entry 21 − p, no match takes entry 0. Each base worker is a parameter section that sub-dispatches on the next byte and either gets or sets the parameter: worker `00` writes object flags, and the set helpers `0x8688f` (two 7-bit bytes to 14 bits) and `0x86859` (range-checked) sit beside the reply packers `0x869ec` and `0x864a7`. G1 to G17 give each value's worker | code |
 | X7 | `5E` only | a scan of the whole image finds `0x5e` used as a command class only in this dispatcher, and `0x5f` nowhere. So, unlike the [Z4 and Z8](https://wiki.jamtronix.com/z4/midi-documented/index.md#X2), whose code adds a `5F` request and object protocol, this model's SysEx is the `5E` class alone, the one Akai's specification describes ([V1](#V1)); bulk transfer of programs, samples and multis goes over USB with ak.Sys ([midi-undocumented.md](https://wiki.jamtronix.com/s5000/midi-undocumented/index.md#the-aksys-usb-surface-in-os-214)) and over SCSI | code; inferred (the `5E`-only conclusion, from the absence scan) |
 
 ### The `5E` handlers in OS 2.14
 
 The 17 handlers of the `5E` dispatcher ([X6](#X6)), read in a linear pass over the switch body. Each calls one worker,
 then jumps to `0x8d6cb`, which stores the result, and on to the shared epilogue at `0x8d83d`. Which sub-command byte
-selects which handler is not keyed: the jump table does not hold these start addresses under any single delta.
+selects which handler, read from the value table and jump table at their file positions ([X6](#X6)).
 
-| ID | Handler | Worker | Tag |
-|---|---|---|---|
-| G1 | `0x8d6be` | `0x86a9c` | code |
-| G2 | `0x8d6d3` | `0x86bd8` | code |
-| G3 | `0x8d6e2` | `0x86f3c` | code |
-| G4 | `0x8d6f1` | `0x870dc` | code |
-| G5 | `0x8d70d` | `0x878a8` | code |
-| G6 | `0x8d729` | `0x88c10` | code |
-| G7 | `0x8d738` | `0x8a604` | code |
-| G8 | `0x8d747` | `0x8af34` | code |
-| G9 | `0x8d759` | `0x8b6ea` | code |
-| G10 | `0x8d76b` | `0x8ba25` | code |
-| G11 | `0x8d77d` | `0x8c0a8` | code |
-| G12 | `0x8d78f` | `0x8cbb6` | code |
-| G13 | `0x8d7a1` | `0x8cea4` | code |
-| G14 | `0x8d7b0` | `0x8cf4a` | code |
-| G15 | `0x8d7c2` | `0x8cfa9` | code |
-| G16 | `0x8d7d4` | `0x8d05a` | code |
-| G17 | `0x8d7e6` | `0x8d00d` | code |
+| ID | Handler | Worker | Sub-command, what it does | Tag |
+|---|---|---|---|---|
+| G1 | `0x8d6be` | `0x86a9c` | 00: a section; sets object flags | code |
+| G2 | `0x8d6d3` | `0x86bd8` | 02: a section; names and strings | code |
+| G3 | `0x8d6e2` | `0x86f3c` | 04: a section | code |
+| G4 | `0x8d6f1` | `0x870dc` | 06: a section | code |
+| G5 | `0x8d70d` | `0x878a8` | 08: a section, sub-dispatched inline | code |
+| G6 | `0x8d729` | `0x88c10` | 0a: a section; strings | code |
+| G7 | `0x8d738` | `0x8a604` | 0c: a section; a large set of globals | code |
+| G8 | `0x8d747` | `0x8af34` | 0e: a section | code |
+| G9 | `0x8d759` | `0x8b6ea` | 14: a section; strings | code |
+| G10 | `0x8d76b` | `0x8ba25` | 16: a section | code |
+| G11 | `0x8d77d` | `0x8c0a8` | 10: a section; strings | code |
+| G12 | `0x8d78f` | `0x8cbb6` | 12: a section | code |
+| G13 | `0x8d7a1` | `0x8cea4` | 20: a small worker on its own context object | code |
+| G14 | `0x8d7b0` | `0x8cf4a` | 2a: runs sections 0a and 0c | code |
+| G15 | `0x8d7c2` | `0x8cfa9` | 2c: runs section 0c | code |
+| G16 | `0x8d7d4` | `0x8d05a` | 2e: runs sections 0e, 08, 0a, 0c and 06 | code |
+| G17 | `0x8d7e6` | `0x8d00d` | 32: runs sections 12, 0e, 08, 0a, 0c and 06 | code |
+
+`33` and any value not in the table get a plain status reply (result 0); `38`, `3a`, `3c` and `3e` are recognised and answered with an error. Which parameter each sub-function byte picks inside a section is not yet listed [code].
 
 ### Reported from a unit
 

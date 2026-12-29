@@ -38,10 +38,10 @@ Rows I9 to I13 are the device's firmware starter.
 | F3 | Patterns use the Schaltwerk's format, so either unit stores the other's patterns; fields the Regelwerk can't edit are carried | documented |
 | F4 | The program lives in one **socketed EPROM** and Doepfer publishes the binaries (V1.70/V1.71) with a **changelog from V1.10**; V1.3 had filled the 64 KB chip, which is why the second board takes a 27C010 | documented |
 | F5 | Each fader can take incoming MIDI that matches its event and act on it: overdub or multiply velocity, set the fader's stored value from outside (a total recall), or hook on; strings of up to 30 bytes go out on faders, keys, preset recall and the transport keys | documented |
-| F6 | Doepfer's documents give no key-press or display-read message and no dump request, so the menus can't be driven remotely by documented means; V1.70's SysEx receiver matches only the documented dump header and takes command `20` alone | documented (what the documents hold); code (the receiver); inferred (the consequence) |
+| F6 | Doepfer's documents give no key-press or display-read message and no dump request, so the menus can't be driven remotely by documented means; V1.70's SysEx receiver, in the path traced, matches the documented dump header and no other command was found there | documented (what the documents hold); code (the receiver); inferred (the consequence) |
 | F7 | **An 8051 runs it**: each binary starts with an 8051 long jump to `0x01A0`, with the serial (MIDI) and timer interrupts at their standard places; the exact part, very probably an 80C32 with external ROM, is not known | code; inferred (the part) |
 | F8 | **An undocumented test mode**: the code names a `REGELWERK -TEST`, beyond the documented START format; how it is entered and what it offers were not traced | code |
-| F9 | Dumps carry **no checksum**, and the receiver takes **command `20` only**: there is no dump request | code |
+| F9 | Dumps carry **no checksum**; in the receive path traced the only command is `20`, the documented dump, and no dump request is documented or was found | code |
 
 Related: [Schaltwerk](https://wiki.jamtronix.com/schaltwerk/index.md), its larger sibling sharing the SysEx header and pattern format.
 

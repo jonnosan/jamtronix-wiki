@@ -9,7 +9,7 @@
 | I5 | Findings as of | 20 Dec 2026 |
 | I6 | Study level | documents only |
 | I7 | Released | 2001 (reported: [Thomann](https://www.thomann.co.uk/behringer_fcb_1010.htm)) |
-| I8 | Latest official firmware | not found |
+| I8 | Latest official firmware | not found; an online listing for a replacement chip names "2.50.1E", unchecked ([Q1](https://wiki.jamtronix.com/fcb1010/boot-and-firmware/index.md#Q1)) |
 | I9 | Program storage | A one-time PROM in a socket, outside the 8051 (reported); presets and settings in a 24C16 EEPROM ([boot-and-firmware.md](https://wiki.jamtronix.com/fcb1010/boot-and-firmware/index.md#B1), [hardware.md](https://wiki.jamtronix.com/fcb1010/hardware/index.md#H3)); the PROM's part and size are not known ([Q1](https://wiki.jamtronix.com/fcb1010/boot-and-firmware/index.md#Q1)) |
 | I10 | Update path | A new chip, fitted with the unit open (reported); no update over MIDI; Behringer's own versions are not listed, beyond 1.4 named in its manual ([boot-and-firmware.md](https://wiki.jamtronix.com/fcb1010/boot-and-firmware/index.md#U1)) |
 | I11 | Tools to start with | An 8051 disassembler and SDCC, with the board map of [jspyve/FCB1010-lib](https://github.com/jspyve/FCB1010-lib) (reported); no emulator known; no stock image is public ([B3](https://wiki.jamtronix.com/fcb1010/boot-and-firmware/index.md#B3), inferred) |
@@ -37,7 +37,7 @@
 | F4 | The board is an 8051 with external program PROM, a 2 KB I²C EEPROM (24C16), an ADC0832 for the pedals, and six latches in external data space at `0x1FF8`–`0x1FFF` that drive the display, the LEDs, the key-matrix columns and the relays | reported ([jspyve/FCB1010-lib](https://github.com/jspyve/FCB1010-lib)) |
 | F5 | The dump's 2 KB image is the whole 24C16 | inferred (the document's addresses reach `0x7E9`; the EEPROM holds 2 KB) |
 | F6 | **Replacement firmwares from two makers** exist for this board ([UnO, UnO2, UnO4Kemper and FCB-505](https://www.fcb1010.eu/uno.html), and [EurekaPROM](https://sites.google.com/a/eurekasound.com/www/eurekaprom)), besides the unfinished [jspyve/FCB1010-lib](https://github.com/jspyve/FCB1010-lib); UnO2 adds remote footswitch presses over MIDI | reported; documented (UnO2 manual) |
-| F7 | No stock firmware image, schematic or service manual is public that we could find; Behringer's own firmware version numbers are mentioned only in its manual (calibration by 1+5 from version 1.4) | documented (1.4); inferred (searched 20 Dec 2026) |
+| F7 | No stock firmware image, schematic or service manual is public that we could find; Behringer's own firmware version numbers appear in its manual only (calibration by 1+5 from version 1.4), apart from an unchecked "2.50.1E" in a chip listing ([Q1](https://wiki.jamtronix.com/fcb1010/boot-and-firmware/index.md#Q1)) | documented (1.4); inferred (searched 20 Dec 2026) |
 
 ## Sources
 

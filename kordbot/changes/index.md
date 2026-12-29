@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C22 | 30 Dec 2026 | [README.md](https://wiki.jamtronix.com/kordbot/index.md), [boot-and-firmware.md](https://wiki.jamtronix.com/kordbot/boot-and-firmware/index.md#U7) | Half-written unit recovery; restore checked; disk0rd v1.0 |
 | C21 | 29 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/kordbot/boot-and-firmware/index.md#ghidra-quick-start), [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/kordbot/ghidra-labels.csv) | Ghidra quick start and labels file |
 | C20 | 28 Dec 2026 | [sources.md](https://wiki.jamtronix.com/kordbot/sources/index.md) | More related projects credited |
 | C19 | 28 Dec 2026 | [README.md](https://wiki.jamtronix.com/kordbot/index.md) | Firmware-starter rows I9 to I13 |

@@ -2,7 +2,7 @@
 
 ## Summary
 
-None found. The binaries were read only for their start and strings, not for the SysEx receiver; no unit was tried, and no one else's reverse engineering of this unit was found
+None found. V1.30 was read in Ghidra: its SysEx handler is very probably the routine at `0x857A`, which checks the maker byte `20` (inferred), and its commands are not yet traced; no unit was tried, and no one else's reverse engineering of this unit was found
 (searches of GitHub and the web, 29 Dec 2026). The questions below are what Doepfer's documents leave open.
 
 ## Messages
@@ -13,9 +13,7 @@ None found. The binaries were read only for their start and strings, not for the
 
 ## How it was found
 
-Not yet looked for: this folder is documents only. A firmware read would start from Doepfer's own V1.10 to V1.31
-files ([download page](https://doepfer.de/pub/schaltwk/schaltwerkdownload.htm)); comparing V1.10 with V1.30 isolates
-the DIN-sync change, and the [Regelwerk](https://wiki.jamtronix.com/regelwerk/index.md) files share the dump code's header.
+From Doepfer's documents, and a read of Doepfer's own V1.30 file ([download page](https://doepfer.de/pub/schaltwk/schaltwerkdownload.htm)) in Ghidra by function. Comparing V1.10 with V1.30 byte by byte does not work, as 77% of the bytes differ; V1.30's real-time handlers were found by function ([J5](https://wiki.jamtronix.com/schaltwerk/boot-and-firmware/index.md#ghidra-quick-start)). The [Regelwerk](https://wiki.jamtronix.com/regelwerk/index.md) files share the dump code's header.
 
 ## Open questions
 

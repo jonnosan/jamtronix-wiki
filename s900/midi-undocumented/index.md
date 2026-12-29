@@ -68,7 +68,7 @@ key-inject command (inferred).
 
 | ID | Item | Value | Tag |
 |---|---|---|---|
-| G1 | Universal Sample Dump reception gate | a flag at `0x12e6` holds `0xff` at power-on, so the `F0 7E` sample-dump path (parser `0x2108`) is **on**; opcode `06` writes `0xff` to enable it, `05` writes `0` to disable it | code |
+| G1 | `F0 7E` sample-dump reception gate (the pre-standard Prophet dump) | a flag at `0x12e6` holds `0xff` at power-on, so the `F0 7E` sample-dump path (parser `0x2108`) is **on**; opcode `06` writes `0xff` to enable it, `05` writes `0` to disable it | code |
 | G2 | SysEx device match | the device-match byte at `0x7b8b` holds `0x80` (omni) and no instruction in the image ever writes it, so the match is fixed omni — every unit on the line answers whatever the frame's `dev` byte is | code |
 | G3 | Transmit port | the "control by MIDI / RS-232" setting (`0x7b8d`) chooses where replies go; inbound parsing does not read it | code |
 

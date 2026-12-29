@@ -15,7 +15,7 @@ manual counts SysEx with sub-status `1n` among the unit's own messages, but desc
 
 ## How it was found
 
-From Yamaha's QX5FD owner's manual ([polynominal](https://www.polynominal.com/yamaha-qx5fd/assets/files/yamaha-qx5fd-manual.pdf), p. 62 and 64), the QX5 owner's manual and the reviews listed in [sources.md](https://wiki.jamtronix.com/qx5fd/sources/index.md). MAME has no driver for it ([MAME's Yamaha folder](https://github.com/mamedev/mame/tree/master/src/mame/yamaha), 28 Dec 2026), and no firmware read was found.
+From a read of the V1.00 mask ROM (its SysEx receiver checks Yamaha's `43` and dispatches on the format byte: code), Yamaha's QX5FD owner's manual ([polynominal](https://www.polynominal.com/yamaha-qx5fd/assets/files/yamaha-qx5fd-manual.pdf), p. 62 and 64), the QX5 owner's manual and the reviews listed in [sources.md](https://wiki.jamtronix.com/qx5fd/sources/index.md). MAME has no driver for it ([MAME's Yamaha folder](https://github.com/mamedev/mame/tree/master/src/mame/yamaha), 28 Dec 2026), and no firmware read was found.
 
 ## Open questions
 
@@ -23,5 +23,6 @@ From Yamaha's QX5FD owner's manual ([polynominal](https://www.polynominal.com/ya
 |---|---|
 | Q1 | What `F0 43 1n` does: a parameter change for setup items, or nothing |
 | Q2 | What the unit sends in reply to a Universal Identity Request (`F0 7E 7F 06 01 F7`); it predates the request, so probably nothing |
-| Q3 | Whether a dump request with a format byte other than `0A` gets any answer |
+| Q3 | Whether a dump request with a format byte other than `0A` gets any answer: the receiver also compares the format byte with `13`, `15` and `18` (code), meaning not yet known |
 | Q4 | How the checksum is computed, and whether a bad one rejects the block |
+| Q5 | Whether the QX5FD build keeps the sibling QX3's fuller self-test menu (memory, display, serial chip, floppy, MIDI) and its MIDI monitor |

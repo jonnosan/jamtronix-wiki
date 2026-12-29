@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C7 | 30 Dec 2026 | [midi-documented.md](https://wiki.jamtronix.com/s5000/midi-documented/index.md#X6), [boot-and-firmware.md](https://wiki.jamtronix.com/s5000/boot-and-firmware/index.md#L7), [midi-undocumented.md](https://wiki.jamtronix.com/s5000/midi-undocumented/index.md), [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/s5000/ghidra-labels.csv) | Load base pinned; 5E values keyed; get and set |
 | C6 | 29 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/s5000/boot-and-firmware/index.md), [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/s5000/ghidra-labels.csv) | Ghidra quick start and labels file |
 | C5 | 28 Dec 2026 | [midi-documented.md](https://wiki.jamtronix.com/s5000/midi-documented/index.md), [midi-undocumented.md](https://wiki.jamtronix.com/s5000/midi-undocumented/index.md), [boot-and-firmware.md](https://wiki.jamtronix.com/s5000/boot-and-firmware/index.md), [hardware.md](https://wiki.jamtronix.com/s5000/hardware/index.md), [sources.md](https://wiki.jamtronix.com/s5000/sources/index.md), [README.md](https://wiki.jamtronix.com/s5000/index.md) | 17 SysEx handlers mapped; string section placed; ak.Sys mode table found |
 | C4 | 28 Dec 2026 | All files | Firmware read: OS 2.14 x86 code, boot, 5E-only SysEx, tasks |

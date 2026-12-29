@@ -127,7 +127,7 @@ None known.
 | H8 | 2653 (U101) | named by number only on the sheet; a polynomial generator and checker, for disk or serial CRCs | `0xE01080` | documented (schematic 2114, sheets 1 and 3); reported (its job: service manual) |
 | H9 | 1770 (U302) | floppy disk controller for both drives, clocked at 8 MHz; its interrupt goes to the 68901, its data-request line is not connected | `0xE01400` | documented (schematic 2114, sheets 1 and 4: the select line is labelled 1770); inferred (Western Digital WD1770; a WD1772 has the same pins, [Q1](#Q1)) |
 | H10 | 74LS138 × 3 (U308, U507, U407), 74LS139 (U406) | address decoders | — | documented (schematic 2114) |
-| H11 | 12-bit D/A converter (U505) | the one converter, time-shared by the eight voices through sample-and-holds | analogue board | reported (service manual) |
+| H11 | 12-bit D/A converter (U505 on the analogue board; not the digital board's U505, an 8254) | the one converter, time-shared by the eight voices through sample-and-holds | analogue board | reported (service manual; the analogue-board sheets not re-read) |
 | H12 | 4256 DRAMs (256K × 1) | sample memory, 16 bits wide in two banks, about 1 MB | `0x800000` | reported (service manual); code (the address) |
 
 ## Memory map

@@ -82,7 +82,7 @@ the resident code, the SysEx checks and the overlay's parser) and [ghidra-labels
 
 | ID | Question |
 |---|---|
-| Q2 | Which keys held at power-on open the TEST menu: the DSM-1 service manual, or a unit watched for the `ver.13 : TEST` banner, would settle it |
+| Q2 | Which keys held at power-on open the TEST menu: no DSM-1 service manual is public (searched 30 Dec 2026), so a unit watched for the `ver.13 : TEST` banner would settle it |
 | Q3 | Whether Korg's SCSI upgrade was ever delivered |
 | Q4 | Whether any build later than Version 13 shipped |
 | Q5 | Which TEST items write to wave memory or a disk, and what Recover Memory does |

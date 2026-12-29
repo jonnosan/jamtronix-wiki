@@ -84,7 +84,7 @@ flowchart LR
   mix <--> rev["reverb"]:::dig
   in --> toPC["streams to the computer"]:::dig
   c["front panel, computer"]:::dig -.-> mix & route
-  midiin(["MIDI IN"]):::ext -. "thru when standalone" .-> midiout(["MIDI OUT"]):::ext
+  midiin(["MIDI IN"]):::ext -. "thru: FPGA register 0x004 bit 7" .-> midiout(["MIDI OUT"]):::ext
   classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
   classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
   classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
@@ -93,7 +93,7 @@ flowchart LR
 
 ### Logical: modified firmware
 
-None known.
+Our own, unreleased: a monitor for the ARM application (screen read, knob turns and control over DIN MIDI through an FPGA image of ours), and a DSP measuring patch; a public web panel for it is in progress. Nothing of it is published yet.
 
 ### Block by block
 
@@ -162,7 +162,7 @@ Read from code; nothing here was tried on a unit.
 
 | ID | Item | Value | Tag |
 |---|---|---|---|
-| AP1 | Kernel | a small pre-emptive kernel that looks like uC/OS-II. Tasks by priority: 4 FireWire, 5 USB, 6 time code, 8 audio, 11 the main task (panel, menus, mixer parameters, saving) | code; inferred (kernel name) |
+| AP1 | Kernel | a small pre-emptive kernel that looks like uC/OS-II. Tasks by priority: 4 FireWire, 5 USB, 6 time code, 8 audio, 11 the main task (panel, menus, mixer parameters, saving); the timer tick is 1.000 ms (measured 28 Dec 2026: 20,543 ticks in 20.546 s) | code; inferred (kernel name); measured 28 Dec 2026 (tick) |
 | AP2 | Display | 2 × 16 characters, HD44780 commands, on its own SPI chip select with the register-select line on PIOA bit 25: not behind the FPGA. Eight custom characters, loaded in sets for the meters. The firmware keeps no copy of the screen | code |
 | AP3 | LEDs and meters | 18 bytes written in one burst to FPGA registers `0x120`–`0x131`: `0x120`–`0x129` per-channel bars, `0x12A`–`0x12F` the mic and selectable meters, `0x130` and `0x131` flags | code; inferred (which flag is which) |
 | AP4 | Knobs and switches | eight free-running 8-bit counters at FPGA `0x100`–`0x107` and a switch byte at `0x108`, polled by the main task about every 41 ms; there is no event queue | code |
@@ -182,6 +182,7 @@ design; not on a unit. Pin numbers assume the PQ208 package.
 | FP3 | Pins | MISO P87, chip select P112, MOSI P102, SCK P103, reset P110 (active high), register clock P153; MIDI IN P132, MIDI OUT P133 (switched between MIDI IN, for thru, and the transmitter) | code (decoded design); inferred (package) |
 | FP4 | Reads after reset | `0x001` = `A5`; `0x074` and `0x07B`–`0x07E` = `FF` (unmapped); `0x077` reads back what was written. 1,646 of the 2,048 addresses are unmapped | code (simulation of the decoded design) |
 | FP5 | The ARM's other SPI buses | 0 the serial flash, 2 the display, 3 the FPGA; 1 and 4 share chip select 3 | code; inferred (2) |
+| FP6 | Hardware MIDI thru | FPGA register `0x004` bit 7: set, the MIDI OUT pin follows MIDI IN (8 of 8 notes through, none with it clear). While it is on the ARM's own transmissions are cut off, and switching it mid-byte corrupts that byte; receiving is not affected. Reset clears it; MOTU's code keeps it as it finds it. The same bit also switches a second output pad, connector not identified | code; measured 28 Dec 2026 |
 
 ## Serial flash pages (FireWire v1.06)
 
@@ -191,8 +192,9 @@ design; not on a unit. Pin numbers assume the PQ208 package.
 | SF2 | `0x001`–`0x21a` | the boot loader's own FPGA configuration, with the same two-word header as SF3 (see [boot-and-firmware.md](https://wiki.jamtronix.com/motu-828mk3/boot-and-firmware/index.md#inside-the-boot-loader)); the application never refers to it. `0x21b`–`0x226` read erased | measured 28 Dec 2026; code |
 | SF3 | `0x227`–`0x440` | FPGA configuration: length and byte sum (two words), then the bitstream | code |
 | SF4 | `0x44d`–`0x582` | DSP program, compressed, with the same two-word header | code |
-| SF5 | `0x60f`–`0x74e` | 16 presets | code |
-| SF6 | `0x74f`–`0xffa` | saved settings, in rotating slots | code |
+| SF5 | `0x60f`–`0x73e` | 16 presets of 19 pages each | code |
+| SF6 | `0x74f`–`0xf8b` | saved settings, a ring of 111 slots of 19 pages | code |
+| SF7 | `0x21b`–`0x226`, `0x441`–`0x44c`, `0x583`–`0x60e`, `0x73f`–`0x74e`, `0xf8c`–`0xfff` | not used by the application | code |
 
 The chip's two RAM buffers are both in use: one by the settings store, the other by the preset store.
 
@@ -213,12 +215,13 @@ Read from a disassembly made with Ghidra and the C6000 module of
 | DS8 | One frame vector | words 0–15 the 8 stereo mix buses; 16–43 the 28 inputs; 44–73 the 15 output pairs (at 1× with both optical ports set to ADAT; the bases are variables that follow the optical modes) | code; inferred (order within the groups) |
 | DS9 | Mixer | a matrix of 8 mixes × 28 inputs × left and right gains at `0x10017000`, always computed in full | code |
 | DS10 | Link to the FPGA | one McASP through two dMAX transfers; 24-bit samples packed four to three words, one frame per transfer, channel after channel | code |
-| DS11 | Clock | CPU = 5 × the input clock (PLL settings). The input clock is not in the code; 50 MHz, so a 250 MHz CPU, fits the SDRAM refresh value | code; inferred (250 MHz) |
-| DS12 | Load | nothing in the program measures or reports its load, and a frame that takes too long is not detected | code |
-| DS13 | Replies to the ARM | two kinds, both unasked: meters (60 floats: 2 extra, the 28 inputs, the 30 outputs) and one carrying a float and a word. No reply carries status or errors | code |
+| DS11 | Clock | 245.76 MHz: the DSP's timer runs at 122.88 MHz, two cycles a tick (measured 28 Dec 2026 with a measuring patch of our own; the stock code's own constant is 245 MHz). The PLL multiplies the input clock by 5 | measured 28 Dec 2026; code |
+| DS12 | Load | the program limits its own load: on a parameter change it hands out a cycle budget for the frame, 245e6 / (1.05 × the sample rate), less fixed costs for the base, the optical ports and the reverb; strips are served in order, inputs then output pairs, MAIN first, and the first strip that does not fit and every one after it lose EQ, compression and levelling | code |
+| DS13 | Replies to the ARM | two kinds, both unasked: meters (60 floats: 2 extra, the 28 inputs, the 30 outputs) and the load report, a float and a word (DS12). No reply carries status or errors | code |
 | DS14 | Memory and cache | internal RAM is 128 KB (`0x10000000`–`0x1001ffff`); the processor has a 32 KB program cache that also serves external memory, and the program turns it on. The SDRAM control code sits in pieces of 4 KB every 32 KB, so it never displaces the audio code in the cache | documented ([TI datasheet](https://www.ti.com/lit/gpn/tms320c6722b)); code |
 | DS15 | Stored form | in the serial flash: a length and a byte sum, then the boot script packed with a nibble Huffman code (a table of counts, then bits). The application never compares the sum, and while loading checks only the boot ROM's ping reply, not the section data | code |
 | DS16 | A DSP that does not start | a load the boot ROM refuses shows "Bad load DSP / Press PAGE to skip"; PAGE then lets the unit run without a DSP. The application does not check that the program started; with no answer its link stays down, parameter messages are dropped and the meters stay empty | code |
+| DS17 | Load measured | at 44.1 kHz, most timer ticks of a 2,786-tick frame: as found about 31%; with every input routed to every mix, the same; with the reverb 39%; with 7-band EQ on 20 or more inputs 66%; with compressors and levellers 78% at most (measured with a measuring patch of our own) | measured 28 Dec 2026 |
 
 ## Sources
 

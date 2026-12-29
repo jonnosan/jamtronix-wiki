@@ -25,12 +25,16 @@ stateDiagram-v2
 | ID | State | You see | Path | Set here | Tag |
 |---|---|---|---|---|---|
 | S1 | `running` | the front-panel display | (home) | not mapped | inferred |
+| S2 | `loader` | the USB boot loader: the display untouched, the board's USB header shows `828mk3 Bootloader` | POWER, power-on with PAGE held | nothing; the loader takes the flash protocol ([boot](https://wiki.jamtronix.com/motu-828mk3/boot-and-firmware/index.md#usb-boot-loader-and-its-flash-protocol)) | measured 28 Dec 2026; code |
+| S3 | `debug` | a 28-page debug menu, until power-off; some pages erase the saved settings | hold PAGE and release VALUE on Factory Defaults in SETUP | see [the hidden debug menu](https://wiki.jamtronix.com/motu-828mk3/midi-undocumented/index.md#hidden-debug-menu) | code |
 
 ## Moves
 
 | ID | From | Do | To | When | Remote | Tag |
 |---|---|---|---|---|---|---|
 | M1 | `off` | power-on | `running` | | none | inferred |
+| M3 | `off` | power-on with PAGE held | `loader` | also when the application's sum is wrong | none | measured 28 Dec 2026; code |
+| M4 | `running` | hold PAGE and release VALUE on Factory Defaults in SETUP | `debug` | | none | code |
 | M2 | `running` | POWER | `off` | | none | inferred |
 
 ## Tasks

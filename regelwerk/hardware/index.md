@@ -55,7 +55,7 @@ flowchart LR
 
 ### Logical: inside the processor, stock firmware
 
-The program has not been read; the boxes are the jobs the manual gives it (inferred).
+The program is read in part (V1.70, code); the boxes are the jobs the manual gives it (inferred).
 
 ```mermaid
 flowchart LR
@@ -109,7 +109,7 @@ None known.
 
 ## Memory map
 
-Not known: no document gives one, and no firmware has been read.
+The code space holds the 65,388-byte V1.70 image from `0x0000`, as the [Ghidra quick start](https://wiki.jamtronix.com/regelwerk/boot-and-firmware/index.md#ghidra-quick-start) maps it; the external data memory is not yet mapped.
 
 ## Sources
 

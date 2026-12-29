@@ -43,7 +43,8 @@
 | U3 | Recovery: the DFU loader is in the STM32's ROM, so a failed write can be repeated from the pinhole start. The [dfu-util](https://dfu-util.sourceforge.net/) command-line tool works too | measured 25 Dec 2026 (written and read back with both ways in) |
 | U4 | The first-generation firmware used an install script that owners reported did not work on macOS ([elektronauts thread](https://www.elektronauts.com/t/kordbot/17755?page=13)) | reported |
 | U5 | **Changed firmware runs**: with no signature or checksum to satisfy, an image with our own code in the free space behind it was written over DFU and started | measured 25 Dec 2026 |
-| U6 | [disk0rd](https://jtx-disk0rd.jamtronix.com) ([source](https://github.com/jonnosan/jtx-disk0rd)) is such an addition, by the author of these pages. It is applied in the browser to the owner's own copy of the maker's file | measured 25 Dec 2026 |
+| U6 | [disk0rd](https://jtx-disk0rd.jamtronix.com) ([source](https://github.com/jonnosan/jtx-disk0rd)) is such an addition, by the author of these pages; v1.0 is the public release. It is applied in the browser to the owner's own copy of the maker's file | measured 25 and 27 Dec 2026 |
+| U7 | A write broken off part way (the cable pulled at 38%): the unit stays dark and does not appear on USB, as the boot loader finds a plausible application start and jumps into it with no sum check. The pinhole start into the ROM loader brought it back. If the computer doesn't see update mode, unplug the USB adapter and everything else on it, then try again | measured 27 Dec 2026 |
 
 ## Left in the image
 

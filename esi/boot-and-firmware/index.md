@@ -101,4 +101,4 @@ same way; their reset and MagicCode addresses are in [E1–E4](#E1), the rest of
 | Q1 | What E-mu's "ESI 3.02 Installation Guide" and "ESI Diagnostics Manual" say; both were listed on the [Emulator Archive's ESI page](https://web.archive.org/web/2002/http://www.emulatorarchive.com/Manuals/ManualsESI/manualsesi.html) and were not read |
 | Q2 | How the Special menu reaches the hidden Diagnostics record (the key 0 reported); the base of the menu-record table is built at run time, not given as a constant |
 | Q3 | The release dates of each OS version |
-| Q4 | What the OS reads to pick the model (ESI-32, ESI-2000 or ESI-4000): a jumper, an EEPROM byte or a hardware-ID register |
+| Q4 | What the OS reads to pick the model (ESI-32, ESI-2000 or ESI-4000): a jumper, an EEPROM byte or a hardware-ID register; a lead is the code near the 3.02 banner builder (around `0x1d354`) |

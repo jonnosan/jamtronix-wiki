@@ -34,6 +34,7 @@ the code's SysEx dispatcher handles `F0 47 5E` only, and no `5F` class exists an
 | U3 | `03 14`, then `04 03` | sent by ak.Sys at the start of a session | reported ([tbxx/s5000-tools](https://github.com/tbxx/s5000-tools/blob/main/docs/protocol.md)) |
 | U4 | `10 03 00 90 3C 64` | a note on (any channel message) inside the frame plays the sampler as if it came in at MIDI IN; nothing is sent back. Not used by ak.Sys | reported ([tbxx/s5000-tools](https://github.com/tbxx/s5000-tools/blob/main/docs/protocol.md)) |
 | U5 | `41 6B 61 49` ("AkaI") | the sampler's busy reply: read again | reported ([tbxx/s5000-tools](https://github.com/tbxx/s5000-tools/blob/main/docs/protocol.md)) |
+| U6 | USB identity in the code | the descriptors are built at `0x90f7b`: `09E8:005E`, USB 1.1, one vendor-class interface, a bulk IN endpoint `0x81`. Against U1's IN `82`: which of the two a unit reports is open ([Q7](#Q7)). No routine that reads out the screen buffer was found in the code; the panel key path (`TCB_PCOMMAND`, `RCB_PCKEY`) is registered, and is very probably the ak.Sys editor's (inferred), as on the [Z4 and Z8](https://wiki.jamtronix.com/z4/midi-undocumented/index.md) | code; inferred |
 
 ### Raw commands (not SysEx)
 
@@ -62,7 +63,7 @@ the code's SysEx dispatcher handles `F0 47 5E` only, and no `5F` class exists an
 |---|---|---|---|
 | J1 | `5E` only | the SysEx processor (`0x8d4dc`) takes `F0 47 5E …` and nothing else; the frame is checked byte by byte at `0x8d5a8` and `0x8d5b1` ([X5](https://wiki.jamtronix.com/s5000/midi-documented/index.md#X5)) | code |
 | J2 | No `5F` | a whole-image scan finds `0x5e` as a command class only in that dispatcher and `0x5f` nowhere. Unlike the [Z4 and Z8](https://wiki.jamtronix.com/z4/midi-documented/index.md#X2), this model has no `5F` request and object protocol over SysEx; bulk transfer of programs, samples and multis goes over USB with ak.Sys ([K1 to K7](#the-aksys-usb-surface-in-os-214)) and over SCSI | code; inferred (the `5E`-only conclusion, from the absence scan) |
-| J3 | Handlers | 17 sub-command handlers behind a jump table are located, each calling a distinct worker ([G1 to G17](https://wiki.jamtronix.com/s5000/midi-documented/index.md#G1)), with a nested sub-dispatch at `0x8d89b` and a candidate error or default path at `0x8d9d6`; the handlers build 7-bit replies, so `5E` is a query and reply surface, not write-only ([X6](https://wiki.jamtronix.com/s5000/midi-documented/index.md#X6)). The jump table does not hold the 17 handlers' start addresses under any single delta (its entries point past the prologue or into the body), so it cannot be used to key the sub-command bytes to the handlers. The sub-command byte values are not yet keyed to the handlers, so whether any goes beyond Akai's specification is open | code |
+| J3 | Handlers | all 21 sub-command values are keyed to 17 workers through the value and jump tables at their file positions ([X6](https://wiki.jamtronix.com/s5000/midi-documented/index.md#X6), [G1 to G17](https://wiki.jamtronix.com/s5000/midi-documented/index.md#G1)), with a nested sub-dispatch at `0x8d89b`; each worker gets or sets parameters, and the compound values `2a`, `2c`, `2e` and `32` run several sections at once. None of the 21 values is a key press or a screen read, so no `5E` message beyond Akai's specification was found | code |
 
 ### Behaviour of documented commands
 
@@ -97,4 +98,5 @@ nothing was tried on a unit.
 | Q3 | Whether the sampler answers a Universal Identity Request |
 | Q4 | Whether OS versions before 2.14 restart on `10 01` too |
 | Q5 | Where the ak.Sys vendor requests are dispatched in the code, and which handler returns the screen ([X1](#X1)) |
-| Q6 | Which `5E` sub-command byte reaches each located worker of the SysEx dispatcher, and whether any is beyond Akai's specification ([X6](https://wiki.jamtronix.com/s5000/midi-documented/index.md#X6)) |
+| Q6 | Which parameter each `5E` worker's sub-function byte picks ([X6](https://wiki.jamtronix.com/s5000/midi-documented/index.md#X6)) |
+| Q7 | Does a unit's IB-S56USB report bulk IN `0x81` (the code) or `0x82` (U1)? |

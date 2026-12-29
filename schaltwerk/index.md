@@ -4,9 +4,9 @@
 |---|---|---|
 | I1 | Maker | Doepfer Musikelektronik (Gräfelfing, Germany) |
 | I2 | Model(s) covered | Schaltwerk, the 19-inch 8-track MIDI pattern sequencer with 16 CV and 8 gate outputs; the 230 V version with its own supply and the export version with an external one; both main boards (27C512 EPROM, then 27C010 from autumn 1998) and the blue-LED edition |
-| I3 | Firmware studied | V1.10 and V1.30, Doepfer's own files, read in part 29 Dec 2026 ([sources.md](https://wiki.jamtronix.com/schaltwerk/sources/index.md#firmware-builds-read)): their start, strings and the difference between them; the SysEx receiver was not traced. Doepfer publishes V1.10, V1.20, V1.30 and V1.31 on its [download page](https://doepfer.de/pub/schaltwk/schaltwerkdownload.htm) |
+| I3 | Firmware studied | V1.10 and V1.30, Doepfer's own files, read in part 29 Dec 2026 ([sources.md](https://wiki.jamtronix.com/schaltwerk/sources/index.md#firmware-builds-read)): their start, strings and the difference between them, and V1.30 by function: its interrupt vectors, the MIDI receive path with its real-time handlers, and the SysEx handler, very probably at `0x857A` (inferred), whose commands are not yet traced. Doepfer publishes V1.10, V1.20, V1.30 and V1.31 on its [download page](https://doepfer.de/pub/schaltwk/schaltwerkdownload.htm) |
 | I4 | Units examined | none |
-| I5 | Findings as of | 29 Dec 2026 |
+| I5 | Findings as of | 30 Dec 2026 |
 | I6 | Study level | firmware read |
 | I7 | Released | 1997 (documented: [Doepfer's timeline](https://doepfer.de/time.htm)); V1.10 is dated 3 Apr 1997 (documented: [download page](https://doepfer.de/pub/schaltwk/schaltwerkdownload.htm)); the English manual is dated August 1997 |
 | I8 | Latest official firmware | V1.30 (27C512, first board) and V1.31 (27C010, second board), dated summer 2000 (documented: [download page](https://doepfer.de/pub/schaltwk/schaltwerkdownload.htm)) |
@@ -23,7 +23,7 @@ Rows I9 to I13 are the device's firmware starter.
 | ID | Part | Status | File |
 |---|---|---|---|
 | S1 | Documented MIDI | partial: the dump header (shared with the [Regelwerk](https://wiki.jamtronix.com/regelwerk/index.md)), pattern, bank and song dumps, program-change selection of patterns and songs, hold controllers, the effects' note inputs, track event types and sync; no byte layout, no request message | [midi-documented.md](https://wiki.jamtronix.com/schaltwerk/midi-documented/index.md) |
-| S2 | Undocumented MIDI | none found; the receiver not traced; a test mode named in the code | [midi-undocumented.md](https://wiki.jamtronix.com/schaltwerk/midi-undocumented/index.md) |
+| S2 | Undocumented MIDI | none found; the SysEx handler is located in V1.30 (inferred) but its commands not traced; a test mode named in the code | [midi-undocumented.md](https://wiki.jamtronix.com/schaltwerk/midi-undocumented/index.md) |
 | S3 | Hardware and memory map | sockets, panel and specifications from the manual and product page; CPU, chips and memory map not documented | [hardware.md](https://wiki.jamtronix.com/schaltwerk/hardware/index.md) |
 | S4 | Boot and firmware update | V1.0 to V1.31 with what each changed; the EPROM swap; the power-on START format | [boot-and-firmware.md](https://wiki.jamtronix.com/schaltwerk/boot-and-firmware/index.md) |
 | S5 | File and filesystem formats | the fields of a track, a pattern and a song; not decoded to bytes | [file-formats.md](https://wiki.jamtronix.com/schaltwerk/file-formats/index.md) |
@@ -37,9 +37,9 @@ Rows I9 to I13 are the device's firmware starter.
 | F2 | Program changes select patterns and songs, each on its own channel, through a table the user fills in; two controllers (64 and 66 by default) hold the arpeggio and the chord trigger | documented |
 | F3 | Each track can take notes from MIDI IN 1, IN 2 or both to work as an arpeggiator, step recorder, overdub recorder, transposer or chord trigger, or chop events as a gater; track 8 can transpose the others | documented |
 | F4 | The program lives in one socketed EPROM and Doepfer publishes four builds (two code versions, each for two chip sizes) with what changed; V1.30 changed only DIN-sync handling | documented |
-| F5 | Doepfer's documents give no key-press, display-read or dump-request message, so the panel can't be driven remotely by documented means; the receiver was not traced; the same author's [Regelwerk](https://wiki.jamtronix.com/regelwerk/index.md) receiver takes only its documented dump | documented (what the documents hold); code (the Regelwerk); inferred (the consequence) |
+| F5 | Doepfer's documents give no key-press, display-read or dump-request message, so the panel can't be driven remotely by documented means; the V1.30 SysEx handler is located, very probably at `0x857A` (inferred), but its commands are not yet traced; the same author's [Regelwerk](https://wiki.jamtronix.com/regelwerk/index.md) receiver takes only its documented dump | documented (what the documents hold); code (the Regelwerk); inferred (the consequence) |
 | F6 | **An 8051 runs it**, by the Regelwerk's author and in its layout: each binary starts with an 8051 long jump to `0x01A0`; and the code names a `SCHALTWERK-TEST` mode that no document mentions | code |
-| F7 | V1.30 differs from V1.10 in 77% of its bytes: the program was rebuilt, not patched, so the sync change can't be found by comparing bytes | code |
+| F7 | V1.30 differs from V1.10 in 77% of its bytes: the program was rebuilt, not patched, so the sync change can't be found by comparing bytes; V1.30's clock, start, continue and stop handlers were found by function instead ([J5](https://wiki.jamtronix.com/schaltwerk/boot-and-firmware/index.md#ghidra-quick-start)), and V1.10's are not yet | code |
 
 Related: [Regelwerk](https://wiki.jamtronix.com/regelwerk/index.md), the fader box and smaller sequencer that reads and writes the same patterns.
 

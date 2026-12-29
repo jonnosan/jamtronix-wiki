@@ -30,7 +30,7 @@ An owner's dump of each, from a public archive. The hashes match the sets in [MA
 
 | ID | Project | What it covers |
 |---|---|---|
-| A1 | [lemus-dev/lemus, machines/bsrack](https://github.com/lemus-dev/lemus/tree/main/machines/bsrack) | a software Rack that runs the original v1.5 program with a modelled voice; its notes on the firmware, board and circuit are the fullest there are (AGPL-3.0) |
+| A1 | [lemus-dev/lemus, machines/bsrack](https://github.com/lemus-dev/lemus/tree/main/machines/bsrack) | a software Rack that runs the original v1.5 program with a modelled voice; its [firmware.md](https://github.com/lemus-dev/lemus/blob/main/machines/bsrack/docs/firmware.md) holds the address map; its notes on the firmware, board and circuit are the fullest there are (AGPL-3.0) |
 | A2 | [MAME basssta driver](https://github.com/mamedev/mame/blob/master/src/mame/novation/basssta.cpp) | the Rack and Super as a skeleton: memory map, no sound |
 | A3 | [Zen Instruments: Bass Station schematic](https://zeninstruments.blogspot.com/2017/09/novation-bass-station-schematic.html) | the keyboard's analogue board traced by hand (Issue 4, 1995), without part values |
 | A4 | [polynominal.com: Bass Station Rack](https://www.polynominal.com/novation-bass-station-rack/index.html) | photos, description, sounds |

@@ -38,7 +38,7 @@ only conditional at start-up is the copy-protection gate (below).
 
 | ID | Step | What happens | Tag |
 |---|---|---|---|
-| S1 | reset `0x0000` | `XOR A`, then the hardware I/O ports are initialised; `OTIR` tables are shipped to three output ports | code |
+| S1 | reset `0x0000` | `XOR A`, then the hardware I/O ports are initialised; `OTIR` tables are shipped to the output ports `0x63`, `0x53` and `0x52` | code |
 | S2 | interrupts | the interrupt vector register is set and interrupt mode 2 is selected (vector page `0x04xx`); the stack is placed at `0x04E0`; interrupts enabled | code |
 | S3 | copy-protection gate | at `0x0058` the ROM reads a hardware key register and compares it with the unit's own serial byte (see below) before continuing | code |
 | S4 | load OS | past the gate, the boot ROM loads the operating system from floppy; the OS is not in the boot ROM | code |

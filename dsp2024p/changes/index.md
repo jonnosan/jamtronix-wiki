@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C7 | 30 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/dsp2024p/boot-and-firmware/index.md#ghidra-quick-start), [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/dsp2024p/ghidra-labels.csv) | Ghidra quick start and labels file |
 | C6 | 30 Dec 2026 | [README.md](https://wiki.jamtronix.com/dsp2024p/index.md), [hardware.md](https://wiki.jamtronix.com/dsp2024p/hardware/index.md) | FX2000 relation; audio I/O; dump hazard |
 | C5 | 28 Dec 2026 | [README.md](https://wiki.jamtronix.com/dsp2024p/index.md), [sources.md](https://wiki.jamtronix.com/dsp2024p/sources/index.md) | Release year and its sources |
 | C4 | 28 Dec 2026 | [README.md](https://wiki.jamtronix.com/dsp2024p/index.md) | Firmware-starter rows I9 to I13; tags inline; Presets, Processor renumbered |

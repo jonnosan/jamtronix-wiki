@@ -35,7 +35,7 @@
 | F2 | Both programs ignore SysEx, so nothing can be edited or dumped over MIDI | code |
 | F3 | It returns to the LM-1's plan of a converter and clock for every voice, now with computer-controlled pitch and level | documented |
 | F4 | Sampled sounds play from RAM by DMA through the same converter as the built-in sound; no processor touches the audio | documented |
-| F5 | Its hi-hat sound chips hold the [LinnDrum's](https://wiki.jamtronix.com/linndrum/index.md) hi-hat byte for byte | code (dumps compared) |
+| F5 | Its hi-hat and conga sound chips hold the [LinnDrum's](https://wiki.jamtronix.com/linndrum/index.md) byte for byte | code (dumps compared) |
 
 Side by side: [LM-1, LinnDrum and Linn 9000 compared](https://wiki.jamtronix.com/topics/compare-linn-lm1-linndrum-9000/index.md).
 

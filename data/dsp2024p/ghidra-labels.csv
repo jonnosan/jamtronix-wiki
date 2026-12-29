@@ -1,0 +1,22 @@
+address,name,kind,note
+0x0000,reset,function,8051 reset: via 0x0044 (bank-0 select) to the initialiser 0x179D
+0x0023,serial_isr,function,8051 serial interrupt: MIDI receive / transmit
+0x0044,boot_bankselect,function,"selects EPROM bank 0, then jumps to the initialiser 0x179D"
+0x0049,timer0_isr,function,"timer 0 (1 ms tick): display multiplex, keys, encoders"
+0x032e,bank1_byte_read,function,reads EPROM bank 1 (data) one byte at a time
+0x0426,main_loop,function,main loop (entered after the current preset is loaded)
+0x105d,factory_reset,function,"PRESET+STORE at boot: INIT, rewrite 100 presets + settings"
+0x179d,init,function,"init: stack 0xCE, ports, stop+load TMS57002, DSP delay-mem test"
+0x17c3,err9_halt,function,DSP delay-memory test fail: shows ERR9 and stops here
+0x1c41,show_version,function,STORE+COMPARE at boot: shows V 1.0 until the keys release
+0x2cfc,effect_loader_table,table,71 effects x 30 bytes: each effect's loader + param routines
+EXTMEM::0x20,dsp_hostport_cmd,io,TMS57002 host-port command reg (init writes 0x7f)
+EXTMEM::0x30,display_latch,io,4-char display (0x30/0x31); columns on port P1
+EXTMEM::0x32,panel_input,io,6 keys + 6 encoders (0x32/0x33)
+INTMEM::0x45,display_buffer,ram,8-byte display buffer 0x45-0x4C
+INTMEM::0xCE,stack,ram,8051 stack base
+BANK1::0x0000,bank1_vectors_copy,data,copy of bank 0's first 1 KB (vectors/ISRs)
+BANK1::0x0400,preset_tables,data,100 factory presets; the user defaults at 0x07E8
+BANK1::0x5F4A,dsp_coeff_images,data,26 TMS57002 coefficient images
+BANK1::0xB18A,dsp_programs,data,28 DSP programs back-to-back
+BANK1::0xFC00,db_to_gain_table,data,2^(n/256) decibel-to-gain table

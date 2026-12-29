@@ -72,5 +72,5 @@ For your own session on your own copy of the Yamaha OS 2.06 floppy ([R1](https:/
 | ID | Question |
 |---|---|
 | Q1 | What changed between Yamaha OS 1.1, 2.04 and 2.06 |
-| Q2 | Whether the boot ROM has a test mode reached by a key at power-on |
+| Q2 | Whether the boot ROM has a test mode reached by a key at power-on: OS 2.06 itself has no test, service or diagnostic text in its main file or any overlay, so such a mode would be in the boot ROM or the sub-CPU's ROM, neither read |
 | Q3 | Which Yamaha OS version the owner's manual describes |

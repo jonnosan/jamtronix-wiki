@@ -14,7 +14,7 @@ All in the frame `F0 00 20 33 01 dd … F7` ([N1](https://wiki.jamtronix.com/vir
 
 | ID | Message | Function | Tag |
 |---|---|---|---|
-| X1 | `6E`, `6F` | two extended parameter pages beside the documented ones, in the same form: page, part, parameter, value ([W3](https://wiki.jamtronix.com/virus-ti/midi-documented/index.md#W3)) | reported ([Gearmulator](https://github.com/dsp56300/gearmulator)) |
+| X1 | `6E`, `6F` | two extended parameter pages beside the documented ones, in the same form: page, part, parameter, value ([W3](https://wiki.jamtronix.com/virus-ti/midi-documented/index.md#W3)); the classic models' code does not take them ([virus X6](https://wiki.jamtronix.com/virus/midi-undocumented/index.md#X6)) | reported ([Gearmulator](https://github.com/dsp56300/gearmulator)) |
 | X2 | `74`, `75`, `79`, `61` | live-edit message bytes | reported ([redconfetti/access-virus-ti-sysex](https://github.com/redconfetti/access-virus-ti-sysex)) |
 | X3 | control parameters 26–29, 53, 54 | present but unnamed | reported ([Gearmulator](https://github.com/dsp56300/gearmulator)) |
 | X4 | TI-only globals | a block of globals the classic models lack: DSP clock, Logo Groove, the random-patch generator, LED ratios | reported ([Gearmulator](https://github.com/dsp56300/gearmulator)) |
@@ -41,5 +41,5 @@ is not in the package. No unit was tried.
 | ID | Question |
 |---|---|
 | Q1 | What the extended pages `6E` and `6F` and the unnamed control parameters ([X3](#X3)) do, read from the control MCU's own code |
-| Q2 | Whether the control MCU has a factory or test mode ([H1](#H1)), or a message beyond the reimplemented set that reads the display or presses a key; its flash is not in the update package |
+| Q2 | Whether the control MCU has a factory or test mode ([H1](#H1)), or a message beyond the reimplemented set that reads the display or presses a key; its flash is not in the update package. The classic models' 8051 OS has power-on knob and key tests ([virus K3](https://wiki.jamtronix.com/virus/boot-and-firmware/index.md#K3)), a lead for the TI's control MCU (inferred) |
 | Q3 | Whether the TI answers a Universal Identity Request |

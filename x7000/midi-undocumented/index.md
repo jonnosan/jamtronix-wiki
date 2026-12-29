@@ -22,16 +22,16 @@ matching the reads here.
 
 ## Messages
 
-`cc` is the MIDI channel byte; `b5` the header's device/index byte. Read from the parser code in all four images:
+`cc` is the MIDI channel byte; `b5` the header's device/index byte. Read from the parser code in all four images; the handler addresses are those of S700 2.1 and were not pinned again in the X7000 images:
 
 | ID | Message | Header / op | Replies | Notes | Tag |
 |---|---|---|---|---|---|
-| U1 | request global / system parameters | `F0 47 cc 01 41 b5 00` | yes: op `08` + 8 parameter bytes + 4 pad + XOR + `F7` | channel/device match (`0x1389`); handler `0x2611` | code |
-| U2 | set global / system parameters | op `08` | no | overwrites the global-parameter RAM (channel `0x605E`, mode `0x6BE6`, id…); handler `0x2319` | code |
-| U3 | request program / voice data | op `04` (`b5` = program index, against `0x6C22`) | yes: op `0A` + a 32×4-byte block + 27 bytes + XOR | handler `0x27ED` | code; [ConvertWithMoss](https://github.com/git-moss/ConvertWithMoss) also reports it |
-| U4 | set program / voice data | op `0A` | no | writes a 32-record table; handler `0x257C` | code; [ConvertWithMoss](https://github.com/git-moss/ConvertWithMoss) also reports it |
+| U1 | request global / system parameters | `F0 47 cc 01 41 b5 00` | yes: op `08` + 8 parameter bytes + 4 pad + XOR + `F7` | channel/device match (`0x1389`); handler `0x2611` (S700 2.1) | code |
+| U2 | set global / system parameters | op `08` | no | overwrites the global-parameter RAM (channel `0x605E`, mode `0x6BE6`, id…); handler `0x2319` (S700 2.1) | code |
+| U3 | request program / voice data | op `04` (`b5` = program index, against `0x6C22`) | yes: op `0A` + a 32×4-byte block + 27 bytes + XOR | handler `0x27ED` (S700 2.1) | code; [ConvertWithMoss](https://github.com/git-moss/ConvertWithMoss) also reports it |
+| U4 | set program / voice data | op `0A` | no | writes a 32-record table; handler `0x257C` (S700 2.1) | code; [ConvertWithMoss](https://github.com/git-moss/ConvertWithMoss) also reports it |
 | U5 | set the `05`/`06` flag | op `05` (writes `FF`) / `06` (writes `00`) | no | write-only and inert — see below | code; purpose inferred |
-| U6 | Universal Sample Dump Standard | `F0 7E dev sub 00`: sub `01` = receive a dump header, sub `00` = dump request (device sends the sample; ACK `7F`, NAK `7E`, WAIT `7D`) | on request | the realtime `F0 7F` header is not accepted | code; [ConvertWithMoss](https://github.com/git-moss/ConvertWithMoss) also reports the dump |
+| U6 | `F0 7E` sample dump, the pre-standard (Prophet 2000) form shared with the S900 | `F0 7E dev sub 00`: sub `01` = receive a dump header, sub `00` = dump request (device sends the sample; ACK `7F`, NAK `7E`, WAIT `7D`) | on request | the realtime `F0 7F` header is not accepted | code; [ConvertWithMoss](https://github.com/git-moss/ConvertWithMoss) also reports the dump |
 
 ## The `05` / `06` flag is inert
 

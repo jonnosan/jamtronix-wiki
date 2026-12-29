@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C8 | 30 Dec 2026 | [README.md](https://wiki.jamtronix.com/fcb1010/index.md) | Version seen in a chip listing |
 | C7 | 29 Dec 2026 | [sources.md](https://wiki.jamtronix.com/fcb1010/sources/index.md) | More related projects credited |
 | C6 | 28 Dec 2026 | [sources.md](https://wiki.jamtronix.com/fcb1010/sources/index.md) | More related projects credited |
 | C5 | 28 Dec 2026 | [README.md](https://wiki.jamtronix.com/fcb1010/index.md) | Firmware-starter rows I9 to I13 |

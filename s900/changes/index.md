@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C6 | 30 Dec 2026 | [README.md](https://wiki.jamtronix.com/s900/index.md), [midi-undocumented.md](https://wiki.jamtronix.com/s900/midi-undocumented/index.md#G1) | Fixed omni match; RS-232 input open |
 | C5 | 29 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/s900/boot-and-firmware/index.md#ghidra-quick-start), [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/s900/ghidra-labels.csv) | Ghidra quick start and labels file |
 | C4 | 28 Dec 2026 | [sources.md](https://wiki.jamtronix.com/s900/sources/index.md), [boot-and-firmware.md](https://wiki.jamtronix.com/s900/boot-and-firmware/index.md#U5), [README.md](https://wiki.jamtronix.com/s900/index.md) | More related projects credited; MADLABZ OS as a third boot-disk OS |
 | C3 | 28 Dec 2026 | [README.md](https://wiki.jamtronix.com/s900/index.md) | Firmware-starter rows I9 to I13 |

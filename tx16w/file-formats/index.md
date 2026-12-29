@@ -55,6 +55,13 @@ There is no loop point as such: a wave is an attack part played once and a repea
 so a wave holds at most 256 K words. The rate codes in W6 and W7 are `0x06`/`0x52` for 33 kHz, `0x10`/`0x00` for 50 kHz and `0xF6`/`0x52` for 16 kHz
 (reported: [Enoksson and Lidström](https://web.archive.org/web/2025/http://www.dompselaar.org/Yamaha/TX16W/MP/tx/tx16w.tec)); SoX uses them when byte W5 is not one of 1 to 3 (reported: [SoX](https://sourceforge.net/p/sox/code/ci/master/tree/src/tx16w.c)).
 
+### Data files in OS 2.06
+
+| ID | File | What it is | Tag |
+|---|---|---|---|
+| X1 | `FILSYS.SYS` (20,480 bytes) | data, not code: the velocity, key-scale and spread curves, labelled version 01.09 of 21 Nov 1987 inside; loaded by name by the OS and the filter page | code |
+| X2 | the 16 `.T` filter tables | coefficient sets for the LM8953 filter (low, high, band and notch pass, shelves, peak and Q variants), tagged `LM8953` in each header; a new response could be a new table, data only | code; inferred (a new table) |
+
 ### Voices, performances, setups
 
 Not decoded in any public document found. [yu2924/TXWConvert](https://github.com/yu2924/TXWConvert) reads them to turn a whole disk into SFZ, so its

@@ -6,7 +6,7 @@
 | I2 | Model(s) covered | TX16W (rack sampler); Yamaha's OS and the third-party Typhoon OS, both loaded from floppy |
 | I3 | Firmware studied | **Yamaha OS 2.06 read off line**: its resident program `T8WSYS.SYS` from the system floppy, for its load address, entry point, MIDI receive routines and I/O addresses [code] ([Ghidra quick start](https://wiki.jamtronix.com/tx16w/boot-and-firmware/index.md#ghidra-quick-start)); other facts from documents and other people's published findings. Program addresses in this folder are of 2.06 at its run-time address (file offset + `0x400`) |
 | I4 | Units examined | none |
-| I5 | Findings as of | 28 Dec 2026 |
+| I5 | Findings as of | 30 Dec 2026 |
 | I6 | Study level | firmware read |
 | I7 | Released | 1988 (reported: [Wikipedia](https://en.wikipedia.org/wiki/Yamaha_TX16W), [Sound On Sound](https://www.soundonsound.com/reviews/typhoon-os-yamaha-tx16w)); its MIDI chart is dated 24 Oct 1987 (documented) |
 | I8 | Latest official firmware | Yamaha OS 2.06, offered by Yamaha with 1.1 and 2.04 (documented: [Yamaha's TX16W page, archived](https://web.archive.org/web/20070630034936/http://www.yamahasynth.com/products/tx16w/)); third-party: Typhoon 2000, the last Typhoon, free since 1 Jan 2000 (reported: [NuEdge](http://www.nuedge.net/typhoon2000/WhatIsTyphoon.htm)) |
@@ -21,7 +21,7 @@
 | ID | Part | Status | File |
 |---|---|---|---|
 | S1 | Documented MIDI | partial: the chart and the manual's notes; Yamaha never published the SysEx layout to owners | [midi-documented.md](https://wiki.jamtronix.com/tx16w/midi-documented/index.md) |
-| S2 | Undocumented MIDI | none found; the panel-switch SysEx the manual mentions is open | [midi-undocumented.md](https://wiki.jamtronix.com/tx16w/midi-undocumented/index.md) |
+| S2 | Undocumented MIDI | from OS 2.06's code: a Parameter Change receiver that writes five groups of parameters, the bulk dump format (`LM  8062`), and no send-on-request, screen read or key press | [midi-undocumented.md](https://wiki.jamtronix.com/tx16w/midi-undocumented/index.md) |
 | S3 | Hardware and memory map | complete at block level, from a reverse-engineered description by [Oskar Enoksson and Magnus Lidström](https://web.archive.org/web/2025/http://www.dompselaar.org/Yamaha/TX16W/MP/tx/tx16w.tec) | [hardware.md](https://wiki.jamtronix.com/tx16w/hardware/index.md) |
 | S4 | Boot and firmware update | boot ROM, the system file and its format; both OS lines | [boot-and-firmware.md](https://wiki.jamtronix.com/tx16w/boot-and-firmware/index.md) |
 | S5 | File and filesystem formats | disk, wave file and file names, reported by others | [file-formats.md](https://wiki.jamtronix.com/tx16w/file-formats/index.md) |
@@ -35,7 +35,7 @@
 | F2 | **Typhoon**, a complete replacement OS by NuEdge Development (Magnus Lidström and others): 1.0 in December 1993, Typhoon 2000 as freeware from 1 January 2000, the last version. It frees about 500 KB of wave memory and changes voice allocation, modulation, editing and file handling | reported ([NuEdge](http://www.nuedge.net/typhoon2000/WhatIsTyphoon2000.htm), [Typhoon FAQ](http://www.pierregander.com/typhoon/), [Sound On Sound](https://www.soundonsound.com/reviews/typhoon-os-yamaha-tx16w)) |
 | F3 | **Cyclone** ([Sonic Charge downloads](https://soniccharge.com/download)), by Sonic Charge (Magnus Lidström again), emulates the whole machine (68000, Yamaha voice and filter chips, converters, floppy) and runs Typhoon 2000; it cannot run Yamaha's OS | reported ([Cyclone FAQ](https://soniccharge.com/forum/topic/431-cyclone-faq?page=all)) |
 | F4 | The disk is MSX-DOS FAT12 on 720 KB, with two sectors on track 0 side 1 numbered 0; Yamaha's OS refuses a disk without them | reported ([Enoksson and Lidström](https://web.archive.org/web/2025/http://www.dompselaar.org/Yamaha/TX16W/MP/tx/tx16w.tec)) |
-| F5 | The manual says the unit sends and receives SysEx for **front-panel switches**, parameters and bulk data, but leaves the format to Yamaha on request; no copy of that layout was found | documented |
+| F5 | The manual says the unit sends and receives SysEx for front-panel switches, parameters and bulk data, but leaves the format to Yamaha on request. OS 2.06's code takes **Parameter Change messages that write any of five groups of parameters** and the bulk dumps it sends, never answers a request, and has no panel-switch message ([U5 to U8](https://wiki.jamtronix.com/tx16w/midi-undocumented/index.md#U5)) | documented; code |
 | F6 | Typhoon has no SysEx at all besides the Sample Dump Standard | reported ([Typhoon FAQ](http://www.pierregander.com/typhoon/typhoon1.html)) |
 
 Across models: [sampler disk formats and their tools](https://wiki.jamtronix.com/topics/topic-sampler-disk-formats/index.md).

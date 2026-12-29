@@ -19,7 +19,7 @@ the dates and chip types are the Schaltwerk's own (documented).
 | W2 | V1.10 | 3 Apr 1997 | first (27C512) | a program change per track, sent when its pattern is selected; free choice of the arpeggio and chord hold controllers; Store first in Pattern Tools. Owners updating from 1.0 should check every track's program change is off | documented ([manual](https://doepfer.de/pdf/sw_man.pdf), which calls the version 1.1; [download page](https://doepfer.de/pub/schaltwk/schaltwerkdownload.htm)); that the manual's 1.1 is V1.10 inferred |
 | W3 | V1.11 | — | — | named once on the download page beside V1.10, as the base of V1.30; nothing else is said of it | documented (named only) |
 | W4 | V1.20 | 1 Dec 1998 | second (27C010) | identical to V1.10, for the larger chip | documented |
-| W5 | V1.30 / V1.31 | summer 2000 | first / second | the same code on both. External sync: a slave no longer runs at half tempo, and the clock output no longer drops out under MIDI clock sync. Needed only for DIN-sync use; nothing else changed, Doepfer says, though it does not rule out side effects | documented |
+| W5 | V1.30 / V1.31 | summer 2000 | first / second | the same code on both. The V1.30 file carries its own date, 26 Jul 1999 (`DOEPFER(c)260799`), and also holds a `SCHALTWERK V1.22` string (code). External sync: a slave no longer runs at half tempo, and the clock output no longer drops out under MIDI clock sync. Needed only for DIN-sync use; nothing else changed, Doepfer says, though it does not rule out side effects | documented |
 
 The V1.30 text on the download page is the same as the Regelwerk's V1.10 entry (documented: compare the
 [Regelwerk download page](https://doepfer.de/pub/regelwrk/regelwerkdownload.htm)), so the sync code is probably shared (inferred).
@@ -76,5 +76,5 @@ addresses are V1.30's only.
 | Q1 | Which 8051 part runs the program (an 8051 family CPU, laid out as the Regelwerk's: code) |
 | Q2 | How the patterns and songs are kept at power-off |
 | Q3 | Whether V1.11 was a release, and whether V1.0 survives |
-| Q4 | What V1.30 changed in the code: the binaries differ in 77% of their bytes, so it needs both disassembled and compared by function |
+| Q4 | V1.10's matching real-time handlers: V1.30's are found by function ([J5](#ghidra-quick-start)), but the two builds differ in 77% of their bytes |
 | Q5 | How the code's test mode is entered, and what it offers |

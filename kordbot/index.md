@@ -6,15 +6,15 @@
 | I2 | Model(s) covered | KordBot: a chord, arpeggiator and (with KordBot+) 6-track sequencer controller with no sound of its own; 24 keys, a 4 × 8 grid of mod keys, 12 mem pads, 8 encoders, a touch strip, USB, DIN MIDI in/out, Bluetooth MIDI, an SD card |
 | I3 | Firmware studied | KordBot+ of 5 Oct 2026, the whole image, read off line; the maker's web updater's JavaScript |
 | I4 | Units examined | one |
-| I5 | Findings as of | 25 Dec 2026 |
+| I5 | Findings as of | 27 Dec 2026 |
 | I6 | Study level | tried on a unit |
 | I7 | Released | 2017 (reported) |
 | I8 | Latest official firmware | KordBot+ build of 5 Oct 2026 (documented: [islaelectronics.com](https://islaelectronics.com/support/kordbot-firmware-updater)) |
 | I9 | Program storage | Internal flash of the STM32F405, a 32 KB loader then the application at `0x08008000` (code, measured 25 Dec 2026); not read protected ([B6](https://wiki.jamtronix.com/kordbot/boot-and-firmware/index.md#B6)); ST's DFU loader is in the chip's ROM ([K2](https://wiki.jamtronix.com/kordbot/boot-and-firmware/index.md#K2)) |
 | I10 | Update path | USB DFU from the maker's web updater, or a `.upf` file from the SD card (documented); the pinhole button at plug-in, or the SysEx `F0 7D 42 4F F7`, enters the ROM loader ([K2](https://wiki.jamtronix.com/kordbot/boot-and-firmware/index.md#K2), [K7](https://wiki.jamtronix.com/kordbot/boot-and-firmware/index.md#K7)); the `.upf` scrambling is not identified ([B4](https://wiki.jamtronix.com/kordbot/boot-and-firmware/index.md#B4)) |
 | I11 | Tools to start with | ARM Cortex-M (Thumb) code from `0x08000000` in the raw image (code); [dfu-util](https://dfu-util.sourceforge.net/) or [devanlai/webdfu](https://github.com/devanlai/webdfu) to read and write the flash ([U3](https://wiki.jamtronix.com/kordbot/boot-and-firmware/index.md#U3), measured 25 Dec 2026); no emulator known |
-| I12 | Hazards | Some SD cards hang the boot loader at a black screen (measured 25 Dec 2026); start without the card ([S5](https://wiki.jamtronix.com/kordbot/boot-and-firmware/index.md#S5)); `F0 7D 42 4F F7` on USB drops it into update mode until the power is cycled ([M1](https://wiki.jamtronix.com/kordbot/midi-undocumented/index.md#M1), measured 25 Dec 2026); a bad write is recoverable, as the loader is in ROM ([U3](https://wiki.jamtronix.com/kordbot/boot-and-firmware/index.md#U3)) |
-| I13 | How a custom build gets in | A patched image written over DFU, with no signature or checksum to satisfy (measured 25 Dec 2026); [disk0rd](https://jtx-disk0rd.jamtronix.com) does this in the browser ([U5](https://wiki.jamtronix.com/kordbot/boot-and-firmware/index.md#U5), [U6](https://wiki.jamtronix.com/kordbot/boot-and-firmware/index.md#U6)); writing the maker's file again undoes it (inferred) |
+| I12 | Hazards | Some SD cards hang the boot loader at a black screen (measured 25 Dec 2026); start without the card ([S5](https://wiki.jamtronix.com/kordbot/boot-and-firmware/index.md#S5)); `F0 7D 42 4F F7` on USB drops it into update mode until the power is cycled ([M1](https://wiki.jamtronix.com/kordbot/midi-undocumented/index.md#M1), measured 25 Dec 2026); a bad write is recoverable, as the loader is in ROM ([U3](https://wiki.jamtronix.com/kordbot/boot-and-firmware/index.md#U3)); a write broken off part way leaves the unit dark and not on USB, because the boot loader jumps into the half-written application without a check: only the pinhole start gets it back ([U7](https://wiki.jamtronix.com/kordbot/boot-and-firmware/index.md#U7), measured 27 Dec 2026) |
+| I13 | How a custom build gets in | A patched image written over DFU, with no signature or checksum to satisfy (measured 25 Dec 2026); [disk0rd](https://jtx-disk0rd.jamtronix.com) does this in the browser ([U5](https://wiki.jamtronix.com/kordbot/boot-and-firmware/index.md#U5), [U6](https://wiki.jamtronix.com/kordbot/boot-and-firmware/index.md#U6)); writing the maker's file again undoes it (measured 27 Dec 2026: read back byte for byte afterwards) |
 
 ## Status
 
@@ -37,7 +37,7 @@
 | F4 | **A script on the SD card can press its keys, turn its knobs and save its screens** (`/shots/autorun`, `/shots/tour.txt`) | code; measured 25 Dec 2026 |
 | F5 | **Sequence files can be made on a computer**, and make the unit a CC controller with the knobs' names on its screen, on the maker's own firmware | code; measured 25 Dec 2026 |
 | F6 | The updater writes over WebUSB with [devanlai/webdfu](https://github.com/devanlai/webdfu) to ST's DFU loader (VID `0x0483`, PID `0xDF11`) | code (the updater's JavaScript) |
-| F7 | [disk0rd](https://jtx-disk0rd.jamtronix.com), by the author of these pages, is a firmware addition with a browser panel: live screen, keys, knob banks and SysEx files | measured 25 Dec 2026 |
+| F7 | [disk0rd](https://jtx-disk0rd.jamtronix.com), by the author of these pages, is a firmware addition with a browser panel: live screen, keys, knob banks and SysEx files; v1.0 is the public release. A 40,000-byte dump went out and came back over the DIN sockets, every byte | measured 25 and 27 Dec 2026 |
 
 ## Sources
 
