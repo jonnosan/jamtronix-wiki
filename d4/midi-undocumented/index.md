@@ -2,7 +2,7 @@
 
 ## Summary
 
-None found; no firmware was read. Alesis's own document is wide for its time: dumps of everything, a display write
+None found. The D4's 1.04 image was read, but its SysEx dispatch is not traced yet, so the reserved opcodes are still open; nothing in its text or in the code read so far reads the screen back (code). Alesis's own document is wide for its time: dumps of everything, a display write
 (`04`), and NRPNs that move the panel and store. What it leaves open is the reserved opcodes and the DM5's extra banks.
 
 ## Messages
@@ -11,7 +11,7 @@ None.
 
 ## How it was found
 
-From Alesis's service manual and the DM5 reference manual only.
+From Alesis's service manual and the DM5 reference manual, and a first reading of the D4's 1.04 image in Ghidra (its text and start-up code; [Ghidra quick start](https://wiki.jamtronix.com/d4/boot-and-firmware/index.md#ghidra-quick-start)).
 
 ## Open questions
 

@@ -117,8 +117,10 @@ None known.
 | A1 | program space `0000`–`FFFF` | the 27C512 EPROM | inferred (64 KB part on an 8031) |
 | A2 | data space, writes with A15 low (`0000`–`7FFF`) | eight latches chosen by A12–A14 (LCD, ASIC, keypad and trigger select, ROM address bits) | documented |
 | A3 | data space, the rest | the 8 KB SRAM and input buffers; their decoding is not given in the text | inferred |
+| A4 | data space `0x1000`, `0x2000`, `0x3000`, `0x4000`, `0x5000`, `0x6000` (1.04) | written by the D4's code, as A2's rule expects; `0x5000` is the most used; which latch does what is open ([Q5](https://wiki.jamtronix.com/d4/boot-and-firmware/index.md#Q5)) | code |
+| A5 | data space `0x99xx`–`0x9Dxx` (1.04) | the code's variables, reached with P2 set to `0x99`, `0x9C` or `0x9D`: inside the SRAM | code; the SRAM's place inferred |
 
-The rule in A2 is from the service manual's description of the decoder; no addresses were read from code.
+The rule in A2 is from the service manual's description of the decoder; A4 and A5 are from the D4's 1.04 code.
 
 ## Sources
 

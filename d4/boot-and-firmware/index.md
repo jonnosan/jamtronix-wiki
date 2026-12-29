@@ -7,7 +7,7 @@
 | V1 | D4 program | one 27C512 EPROM at U5, in a 28-pin socket | 1.00 (pre-production), 1.01 to 1.04 | documented ([service manual](https://www.manualslib.com/manual/1662669/Alesis-D4.html?page=16)) |
 | V2 | DM5 program | the software EPROM at U15; the parts list has one 28-pin DIP socket, its position not given | 1.01 | documented |
 
-Alesis published no image or update file.
+Alesis published no image or update file. The D4's 1.04 was read here ([R1](https://wiki.jamtronix.com/d4/sources/index.md#R1)): it is not address-scrambled, unlike the [HR-16](https://wiki.jamtronix.com/hr-16/index.md)'s, and its start-up and serial-interrupt vectors are plain 8051 jumps (code). The version digits on the screen are filled in at run time, not stored as text, so the image is named 1.04 from its file, not from a string in it (inferred).
 
 ### Software history
 
@@ -38,6 +38,8 @@ Alesis published no image or update file.
 | K3 | **DRUMSET + GROUP** (DM5) | Individual Test mode: the VALUE dial picks a test, STORE runs it, MIX + OUTPUT leaves | not stated | documented |
 | K4 | **DRUMSET + MIDI** (DM5) | All Test mode: every test in turn | not stated | documented |
 
+In the D4's 1.04 image the self-test screens sit together at `0x5590`: TESTING RAM, TESTING EPROM, LED TEST, MIDI IN/OUT TEST, DAC OFFSET CAL, CHECK LEVELS, TESTING TRIG (one trigger at a time), and TEST MAIN LEFT, MAIN RIGHT, AUX LEFT, AUX RIGHT (code). How K1's keys lead to them in the code is not traced ([Q4](#Q4)).
+
 The DM5's tests, in order: ROM, RAM, each LED, all LCD pixels, switches and encoder (end with both cursors), MIDI
 loop-back, the four outputs (OUTPUT steps), the 12 trigger inputs one at a time with a cable from MAIN LEFT (never all
 at once) (documented). Not at power-on: DRUM SET held with PREVIEW plays the demo, any button stops it (documented).
@@ -50,6 +52,19 @@ at once) (documented). Not at power-on: DRUM SET held with PREVIEW plays the dem
 | U2 | back up first: the System (All) dump (MIDI page 5 on the DM5) or a request for each structure ([X10](https://wiki.jamtronix.com/d4/midi-documented/index.md#X10)) | documented |
 | U3 | after a new EPROM, reinitialise (K2) if the unit misbehaves; this clears memory, so reload the backup | inferred |
 
+## Ghidra quick start
+
+All rows: code (our reading of the D4's 1.04 image), unless a row says otherwise.
+
+| ID | Row | Value |
+|---|---|---|
+| J1 | Image | D4 1.04, 65,536 bytes, SHA-256 in [sources.md](https://wiki.jamtronix.com/d4/sources/index.md#R1); load it as it is (no scramble) |
+| J2 | Language | `8051:BE:16:default` (built into Ghidra) |
+| J3 | Memory blocks | CODE `0x0000`–`0xFFFF` = the image; EXTMEM (MOVX) for the data space: writes below `0x8000` go to the latches chosen by A12–A14 ([A2](https://wiki.jamtronix.com/d4/hardware/index.md#A2)), and the code's variables sit at `0x99xx`–`0x9Dxx` |
+| J4 | Entry points | reset `0x0000` (long jump to `0x0075`); serial interrupt `0x0023` (MIDI) |
+| J5 | Where to start | the serial interrupt; the screen text: copyright and version template at `0x3C62`, SysEx backup messages at `0x3FE3`, self-test screens at `0x5590`, PROGRAM TABLE at `0x0D31`. Labels: [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/d4/ghidra-labels.csv) |
+| J6 | Traps | MOVX addresses go in EXTMEM, not CODE; much of the data space is reached by `MOVX @R0`/`@R1`, whose high byte is whatever P2 holds (often `0x9C`), so an 8-bit address alone says little; no MAME driver to check a map against |
+
 ## Open questions
 
 | ID | Question |
@@ -57,3 +72,5 @@ at once) (documented). Not at power-on: DRUM SET held with PREVIEW plays the dem
 | Q1 | Whether the DM5's EPROM is socketed on every board, and its size |
 | Q2 | DM5 versions after 1.01 |
 | Q3 | Whether a D4 EPROM runs on a DM5 board or the reverse (the D56IFT changes the memory map, so unlikely) |
+| Q4 | Where the 1.04 code checks K1's keys at power-on and enters the test screens |
+| Q5 | Which latch drives what: the code writes most often to `0x5000`, also to `0x1000`–`0x6000`; which one is the LCD, the trigger select and the ROM address bits is not pinned |

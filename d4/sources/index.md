@@ -12,11 +12,15 @@ Facts are paraphrased from these documents, not quoted.
 
 ## Firmware builds read
 
-None.
+| ID | Build | Size | SHA-256 | Where from |
+|---|---|---|---|---|
+| R1 | D4 1.04 | 65,536 bytes | `eacc9b3457f3a19e899d561b0bc56e210ee388b841ed85a9580133a8f4396613` | a dump shared by an owner (SHA-1 `558ea996…`); not in MAME, so there is no second set to check it against; the D4 copyright and screen text confirm it is a D4 program |
 
 ## Tools
 
-None.
+| ID | Tool | Used for |
+|---|---|---|
+| T1 | [Ghidra](https://github.com/NationalSecurityAgency/ghidra), 8051 language | the 1.04 read |
 
 ## Prior art
 
