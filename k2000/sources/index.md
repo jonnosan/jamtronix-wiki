@@ -18,15 +18,20 @@ Facts are paraphrased from these documents, not quoted.
 |---|---|---|---|---|
 | R1 | K2000 OS 2.0J, the two engine EPROMs (ENG HI and LO) interleaved into one big-endian image ([L1](https://wiki.jamtronix.com/k2000/boot-and-firmware/index.md#L1)) | 1,048,576 bytes | `db0ebaf2699970dfb911031de9573898c49b38c718a2f1bd2b96eb93242481ce` | a MAME ROM set (four EPROMs, interleaved here) |
 | R2 | K2000 setup v12ts, the two setup EPROMs (SU HI and LO) interleaved ([L2](https://wiki.jamtronix.com/k2000/boot-and-firmware/index.md#L2)) | 262,144 bytes | `e75f9254a87dc0ac6f1046d851f50f1e8a97e9ce96c03f908df1bf05655a995f` | the same MAME ROM set |
+| R3 | K2500 OS 5.01 (KDFX), `K25V501.KOS` | 1,441,884 bytes | `363cd1dd676e0e62797c434f917ba458176c6845462dd54e27f73bcbaff9c3c6` | Kurzweil's [K25V501.zip](https://kurzweil.com/wp-content/uploads/2019/10/K25V501.zip), from the [K2500R page](https://kurzweil.com/k2500r/) |
+| R4 | K2600 OS 4.11, first file of the set, `K26V411A.KOS` | 1,048,656 bytes | `77f26bd9a3f0c6639f2d8a790eff2b38aaf3cc7df8aea470cb753ad7f84ba8b2` | Kurzweil's [K26V411.zip](https://kurzweil.com/wp-content/uploads/2019/10/K26V411.zip), from the [K2600R page](https://kurzweil.com/k2600r/) |
+| R5 | K2600 OS 4.11, second file of the set, `K26V411B.KOS` | 917,576 bytes | `ed3a34569623117649362f5cb78e7519929b7a92e13282a221c840fae8552236` | the same zip |
+| R6 | K2500 OS 3.02 (no KDFX), `K25V302.KOS` | 1,179,724 bytes | `9e2a897e05920177b65b60f69dd4927e45507990866fe949bd1ffe6a8e185956` | Kurzweil's [K25V302.zip](https://kurzweil.com/wp-content/uploads/2019/10/K25V302.zip), from the [K2500R page](https://kurzweil.com/k2500r/) |
 
-The EPROM dumps match the CRC32 and SHA-1 values in [MAME krz2000.cpp](https://github.com/mamedev/mame/blob/master/src/mame/kurzweil/krz2000.cpp). The K2500 and K2600 OS were not read; Kurzweil's own files for them are linked from [boot-and-firmware.md](https://wiki.jamtronix.com/k2000/boot-and-firmware/index.md#firmware-images).
+The EPROM dumps match the CRC32 and SHA-1 values in [MAME krz2000.cpp](https://github.com/mamedev/mame/blob/master/src/mame/kurzweil/krz2000.cpp). The K2500 and K2600 OS files R3 to R6 were triaged, not disassembled in full: their `.KOS` container, boot stub and memory map ([Ghidra quick start](https://wiki.jamtronix.com/k2000/boot-and-firmware/index.md#ghidra-quick-start)).
 
 ## Tools
 
 | ID | Tool | Used for |
 |---|---|---|
 | T1 | pdftotext | reading the guides |
-| T2 | [Ghidra](https://github.com/NationalSecurityAgency/ghidra) 12.2, built-in 68000 | disassembling the K2000 OS 2.0J at base `0x100000`, big-endian |
+| T2 | [Ghidra](https://github.com/NationalSecurityAgency/ghidra) 12.2, built-in 68000 | disassembling the K2000 OS 2.0J at base `0x100000`, big-endian; the K2500 and K2600 OS as 68020 code |
+| T3 | `objdump` from [GNU binutils](https://www.gnu.org/software/binutils/), `m68k:68020` | the K2500 and K2600 boot code |
 
 ## Prior art
 

@@ -41,7 +41,7 @@ The writer credits [KurzFiler](https://sourceforge.net/projects/kurzfiler/), the
 
 ### OS file (`.KOS`)
 
-The layout as [psobot's KOS packer](https://gist.github.com/psobot/bf50c2090bb0fbe5380aefaafea17eed) reads and writes it; not checked here against an OS file.
+The layout as [psobot's KOS packer](https://gist.github.com/psobot/bf50c2090bb0fbe5380aefaafea17eed) reads and writes it. The K2500 5.01 and 3.02 and K2600 4.11 files ([R3](https://wiki.jamtronix.com/k2000/sources/index.md#R3)–[R6](https://wiki.jamtronix.com/k2000/sources/index.md#R6)) parse this way: `SYS0` followed directly by the blocks, `SYS2` by the three words (code).
 
 | ID | Part | Contents | Tag |
 |---|---|---|---|

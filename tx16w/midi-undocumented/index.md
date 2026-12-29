@@ -2,7 +2,7 @@
 
 ## Summary
 
-No firmware was read for this folder, and no one has published the layout of the TX16W's own SysEx. What is known beyond the manual is
+Yamaha OS 2.06 was read off line for its load address, entry point, MIDI receive routines and I/O addresses ([Ghidra quick start](https://wiki.jamtronix.com/tx16w/boot-and-firmware/index.md#ghidra-quick-start)); the layout of the TX16W's own SysEx is not given in this folder, and no one has published it. What is known beyond the manual is
 what the replacement OS does, and that its MIDI and RS-422 ports are plain 6850-type UARTs that a program on a floppy can drive as it likes.
 
 ## Messages
@@ -18,7 +18,7 @@ Typhoon also uses the RS-422 port to talk to a Macintosh's serial port (reported
 
 ## How it was found
 
-From the documents and pages linked in each row. Nothing was disassembled or sent to a unit.
+From the documents and pages linked in each row. Nothing was sent to a unit; what was read of the 2.06 code is in [boot-and-firmware.md](https://wiki.jamtronix.com/tx16w/boot-and-firmware/index.md#ghidra-quick-start).
 
 ## Open questions
 

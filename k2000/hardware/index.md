@@ -94,7 +94,7 @@ None known.
 | ID | Item | Value | Tag |
 |---|---|---|---|
 | P1 | CPU (K2000) | Toshiba TMP68301 (68000 core with timers, serial ports and decoders); 16 MHz by the driver's notes, 12 MHz by its machine set-up | reported ([MAME krz2000.cpp](https://github.com/mamedev/mame/blob/master/src/mame/kurzweil/krz2000.cpp)) |
-| P2 | CPU (K2500, K2600) | not found | — |
+| P2 | CPU (K2500, K2600) | a 68020-class part: the boot code of both OS uses `MOVEC` and `MOVES`; which part is not settled here | code |
 | P3 | Program memory (K2000) | engine EPROMs HI and LO (TMS27C040, 512 KB each, at U6 and U3 in MAME's set) and setup EPROMs HI and LO (M27C1001, 128 KB each, at U5 and U2); the K2500 and K2600 use flash | reported ([MAME krz2000.cpp](https://github.com/mamedev/mame/blob/master/src/mame/kurzweil/krz2000.cpp)); documented ([Kurzweil K2000 support page](https://kurzweil.com/k2000/)) |
 | P4 | Object RAM | K2000 about 120 KB, 760 KB with PRAM; K2500 256 KB, 1,280 KB with PRAM; K2600 486 KB, 1,506 KB with PRAM | documented ([Kurzweil K2500R page](https://kurzweil.com/k2500r/)); reported ([MAME krz2000.cpp](https://github.com/mamedev/mame/blob/master/src/mame/kurzweil/krz2000.cpp)) |
 | P5 | Sample ROM | K2000 8 MB, more with ROM blocks; K2600 12 MB to 44 MB | reported ([Wikipedia](https://en.wikipedia.org/wiki/Kurzweil_K2000), [Vintage Synth Explorer](https://www.vintagesynth.com/kurzweil/k2600)) |

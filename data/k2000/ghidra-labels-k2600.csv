@@ -1,0 +1,12 @@
+address,name,kind,note
+0x020000,reset_pair,data,"initial stack 0x30000, reset 0x20400; parameter words follow"
+0x020400,entry,function,reset entry: a jump to the boot stub at 0x20406
+0x020406,boot_stub,function,"boot stub: CPU-space base write, then the 0xFF000000 register set-up"
+CPUSPACE::0x03ff00,cpu_space_base,io,MOVES target in CPU space (DFC 7); the boot stub writes 0xFF000001
+0xff000000,io_bank,io,"register bank the boot stub sets up: 0xFF000000-05C, 0xFF000600-650"
+0xff0007aa,panel_scanner,io,"front-panel key matrix, read with 0xFF00078A"
+0xfffff71b,midi_in_rx,io,DUART channel B data: MIDI In receive (control at 0xFFFFF71A)
+0xfffff713,serial_a,io,DUART channel A data: the second serial port (control at 0xFFFFF712)
+0xfe000008,lcd_io,io,"character LCD data; status at 0xFE000009, polled"
+0x0327d8,lcd_shadow_clear,function,fills the 320-byte LCD character shadow (A5+0x1AC) with spaces
+0x032b90,lcd_shadow_flush,function,copies the LCD character shadow to the controller

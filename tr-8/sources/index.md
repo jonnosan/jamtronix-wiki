@@ -15,6 +15,8 @@ Facts are paraphrased from these documents, not quoted.
 | ID | Build | Size (bytes) | SHA-256 | Where from |
 |---|---|---|---|---|
 | B1 | TR-8 system program **v1.61** (`TR8_UPD.BIN`, application built 26 Sep 2018) | 4,194,320 | `0245d365edea047306c86fd3aaafc5a660e6bdaf56c06e687508aaa647231401` | Roland's TR-8 "Updates & Drivers" download page (maker-issued; the file is behind a licence-agreement click). Read off line only |
+| B2 | the main application module of B1, unpacked: flash offset `0x30000`, LZSS-decompressed ([J1](https://wiki.jamtronix.com/tr-8/boot-and-firmware/index.md#ghidra-quick-start)) | 1,247,712 | `3685edab8bbeaef8752df9ef08a73a9fd2a2e69ba8210016132f6d141f6b452e` | derived from B1 |
+| B3 | the second processor's module of B1, unpacked: flash offset `0x280000`, LZSS-decompressed ([J1](https://wiki.jamtronix.com/tr-8/boot-and-firmware/index.md#ghidra-quick-start)) | 1,074,732 | `39fb3f0ced350f223e72047ec15d42eac5b92e2da7acbd35027473a826045871` | derived from B1 |
 
 No firmware image, decoded image, dump or extracted sample is included in this repository.
 

@@ -14,8 +14,13 @@ Facts are paraphrased from these documents, not quoted.
 
 ## Firmware builds read
 
-None. Yamaha's OS disks were issued by Yamaha ([archived page](https://web.archive.org/web/20070630034936/http://www.yamahasynth.com/products/tx16w/)); Typhoon 2000 is
-issued as freeware by NuEdge ([download page](http://www.nuedge.net/typhoon2000/DownloadTyphoon2000.htm)). Neither was downloaded for this page.
+| ID | Build | Size (bytes) | SHA-256 | Where from |
+|---|---|---|---|---|
+| R1 | Yamaha TX16W OS 2.06, the 720 KB system floppy as an image, `TX16W System 2.06.img` | 737,280 | `935e0b6b84defa6f208a8fff55841be8df19b6b9af192cf5ed59daecbdeb62d9` | the factory OS disks in the [Yamaha TX16W Archive, r-massive](https://zine.r-massive.com/yamaha-tx16w-archive/). Read off line only |
+| R2 | `T8WSYS.SYS`, the resident OS file of R1, copied out of its file system | 60,384 | `e4c8b076e485f52a5ca7d8b05c892919f922eec096b9b92da8a6fe8a1cb56181` | derived from R1 |
+
+Yamaha's OS disks were issued by Yamaha ([archived page](https://web.archive.org/web/20070630034936/http://www.yamahasynth.com/products/tx16w/)); Typhoon 2000 is
+issued as freeware by NuEdge ([download page](http://www.nuedge.net/typhoon2000/DownloadTyphoon2000.htm)) and was not read. No firmware image or disk image is included in this repository.
 
 ## Tools
 
@@ -26,6 +31,7 @@ issued as freeware by NuEdge ([download page](http://www.nuedge.net/typhoon2000/
 | L3 | [yu2924/TXWConvert](https://github.com/yu2924/TXWConvert) | converts waves to WAV and whole disks (performances, voices, waves) to SFZ |
 | L4 | [TX16W to WAV Converter](https://zine.r-massive.com/yamaha-tx16w-archive/) | converts HFE and IMG images and Yamaha or Typhoon files to WAV, as listed on that archive page |
 | L5 | [HxC floppy emulator](https://hxc2001.com/floppy/forum/viewtopic.php?p=5938) | images the disks and stands in for the drive |
+| L6 | [Ghidra](https://github.com/NationalSecurityAgency/ghidra) 12.2, built-in 68000 | disassembling OS 2.06's `T8WSYS.SYS` at `0x400` |
 
 ## Prior art
 

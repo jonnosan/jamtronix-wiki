@@ -51,6 +51,22 @@ No power-on key combination is documented for either OS, and none was found in t
 | U4 | Wave memory: three EMM15 modules from Yamaha, or home-built boards with 1 MB DRAMs or 72-pin SIMMs; plans are on the [TX16W Homepage (archived)](https://web.archive.org/web/20250609223653/http://www.dompselaar.org/Yamaha/TX16W/MP/) | documented; reported |
 | U5 | Extra RAM boards are the usual cause of crashes blamed on a Typhoon disk | reported ([Typhoon FAQ, part 2](http://www.pierregander.com/typhoon/typhoon2.html)) |
 
+## Ghidra quick start
+
+For your own session on your own copy of the Yamaha OS 2.06 floppy ([R1](https://wiki.jamtronix.com/tx16w/sources/index.md#R1)). The labels file is
+[ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/tx16w/ghidra-labels.csv) (13 routines, tables, RAM and I/O addresses of the resident program
+`T8WSYS.SYS`, at their run-time addresses), loaded by [import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py)
+([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)).
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | the 737,280-byte 720 KB system floppy, OS 2.06 ([R1](https://wiki.jamtronix.com/tx16w/sources/index.md#R1)). Copy the file `T8WSYS.SYS` out of its FAT12 file system, working on the image file only: 60,384 bytes ([R2](https://wiki.jamtronix.com/tx16w/sources/index.md#R2)). Its header holds the entry point's file offset, `0x2420`, and the file's length ([B3](#B3)); the rest is plain 68000 code, not compressed | code |
+| J2 | Language | Ghidra's built-in `68000:BE:32:default`, raw binary loader | code |
+| J3 | Memory blocks | the whole file at `0x000400`, where the boot ROM loads it ([B2](#B2)), so run-time address = file offset + `0x400`; the rest of system RAM, `0x000000`–`0x0003FF` and from the end of the file to `0x01FFFF`, uninitialised (the OS's variables and the stack are there); the tone generator board `0x080000`–`0x0BFFFF`, the panel and other I/O `0x0C0000`–`0x0FFFFF`, the slow bus with the LCD, floppy controller and both UARTs `0x100000`–`0x17FFFF`, wave memory from `0x800000` ([hardware.md](https://wiki.jamtronix.com/tx16w/hardware/index.md#memory-map)). The overlay files `Mn.SYS` on the same disk (M0 to M19, not every number) are loaded separately, at about `0x14000`; each is its own program | code (the load address); reported, the other blocks ([Enoksson and Lidström](https://web.archive.org/web/2025/http://www.dompselaar.org/Yamaha/TX16W/MP/tx/tx16w.tec)); inferred (the overlays' exact base) |
+| J4 | Entry points | the entry `0x2820` (file offset `0x2420`): it sets the stack to `0x20000`, the top of system RAM, clears the low exception vectors, calls the initialisation and then the main loop. The 68000 vectors at `0x0`–`0x3FF` are in RAM, set by the OS, and not part of the file | code |
+| J5 | Where to start | the MIDI receive byte parser `0x4F92` and its 9-entry data-byte jump table `0x5080` (control change `0x50B6`); the SysEx classifier `0x5672`, which takes only Yamaha (`43`) and Universal Non-Realtime (`7E`) messages; the Parameter Change receiver `0x595E` with its end-of-message dispatch `0x5B08`; the voice parameter setter `0x284C`, which the panel's edit pages and MIDI both call; the Sample Dump Standard receiver `0x60F8`; the MIDI UART `0x100081` | code |
+| J6 | Traps | **the base is `0x400`, not `0`**: at base `0` almost no absolute call lands on a routine start (3 of 422), at `0x400` nearly all do (423 of 425). The header's entry and any disassembly at base `0` give file offsets, while the jump tables hold run-time addresses, so the two differ by `0x400`. Calls into the overlays (about `0x14000` up) have no block in this program. The filter controller's code is not on the floppy | code |
+
 ## Open questions
 
 | ID | Question |

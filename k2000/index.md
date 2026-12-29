@@ -4,7 +4,7 @@
 |---|---|---|
 | I1 | Maker | Kurzweil Music Systems, a product line of Young Chang |
 | I2 | Model(s) covered | the rack models K2000R, K2500R and K2600R and their sampling versions (K2000RS, K2500RS, K2600RS, the K2vxR); the keyboards share their programs. The family is called K2 below. Where a fact is for one generation only, it says so |
-| I3 | Firmware studied | **K2000 OS 2.0J read off line** (with setup v12ts): its SysEx receive envelope, its run-time placement and its diagnostics strings [code]; the K2500 and K2600 OS were not read here. Other facts are from Kurzweil's manuals and support pages, MAME and other people's published work. Program addresses in this folder are of 2.0J at its run-time base |
+| I3 | Firmware studied | **K2000 OS 2.0J read off line** (with setup v12ts): its SysEx receive envelope, its run-time placement and its diagnostics strings [code]; the K2500 OS 5.01 and 3.02 and the K2600 OS 4.11 were triaged, not disassembled in full: their `.KOS` container, boot stub and memory map [code] ([Ghidra quick start](https://wiki.jamtronix.com/k2000/boot-and-firmware/index.md#ghidra-quick-start)). Other facts are from Kurzweil's manuals and support pages, MAME and other people's published work. Program addresses in this folder are of 2.0J at its run-time base, except those for the K2500 and K2600, which are of their own OS at theirs |
 | I4 | Units examined | none |
 | I5 | Findings as of | 29 Dec 2026 |
 | I6 | Study level | firmware read |

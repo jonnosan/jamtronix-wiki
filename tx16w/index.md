@@ -4,10 +4,10 @@
 |---|---|---|
 | I1 | Maker | Yamaha. The replacement OS Typhoon is by NuEdge Development, Sweden |
 | I2 | Model(s) covered | TX16W (rack sampler); Yamaha's OS and the third-party Typhoon OS, both loaded from floppy |
-| I3 | Firmware studied | none read; facts from documents and other people's published findings only |
+| I3 | Firmware studied | **Yamaha OS 2.06 read off line**: its resident program `T8WSYS.SYS` from the system floppy, for its load address, entry point, MIDI receive routines and I/O addresses [code] ([Ghidra quick start](https://wiki.jamtronix.com/tx16w/boot-and-firmware/index.md#ghidra-quick-start)); other facts from documents and other people's published findings. Program addresses in this folder are of 2.06 at its run-time address (file offset + `0x400`) |
 | I4 | Units examined | none |
 | I5 | Findings as of | 28 Dec 2026 |
-| I6 | Study level | documents only |
+| I6 | Study level | firmware read |
 | I7 | Released | 1988 (reported: [Wikipedia](https://en.wikipedia.org/wiki/Yamaha_TX16W), [Sound On Sound](https://www.soundonsound.com/reviews/typhoon-os-yamaha-tx16w)); its MIDI chart is dated 24 Oct 1987 (documented) |
 | I8 | Latest official firmware | Yamaha OS 2.06, offered by Yamaha with 1.1 and 2.04 (documented: [Yamaha's TX16W page, archived](https://web.archive.org/web/20070630034936/http://www.yamahasynth.com/products/tx16w/)); third-party: Typhoon 2000, the last Typhoon, free since 1 Jan 2000 (reported: [NuEdge](http://www.nuedge.net/typhoon2000/WhatIsTyphoon.htm)) |
 | I9 | Program storage | OS loaded from floppy at every power-on; only a boot loader is in ROM, a socketed 16 KB 27128 EPROM ([boot-and-firmware.md](https://wiki.jamtronix.com/tx16w/boot-and-firmware/index.md#V1)) (reported) |
