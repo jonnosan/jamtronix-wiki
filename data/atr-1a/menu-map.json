@@ -1,0 +1,534 @@
+{
+ "device": "atr-1a",
+ "home": [
+  "program"
+ ],
+ "panel": [
+  {
+   "ID": "C1",
+   "Control": "Data knob",
+   "What it does": "changes the field under the cursor: mode, program or song number, every value",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C2",
+   "Control": "CURSOR left, right",
+   "What it does": "move between fields; left on the Make Scale page starts note capture",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C3",
+   "Control": "PROGRAMS (LED)",
+   "What it does": "enters Program Edit from Program mode or Song Edit from Song mode; pressed again, leaves (through the save page if anything changed)",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C4",
+   "Control": "PAGE",
+   "What it does": "next page of the current edit menu",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C5",
+   "Control": "SYSTEM (LED)",
+   "What it does": "enters or leaves System Edit from anywhere; changes save themselves",
+   "Remote": "none",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C6",
+   "Control": "BYPASS (LED)",
+   "What it does": "audio passes uncorrected; the LED also shows bypass set by footswitch, song step or MIDI",
+   "Remote": "`F0 00 01 26 dd 02 F7` on, `… 03 F7` off",
+   "Tag": "documented"
+  },
+  {
+   "ID": "C7",
+   "Control": "Footswitch",
+   "What it does": "bypass, or step to the next program or song step on a main screen",
+   "Remote": "controller 96 (step); SysEx bypass",
+   "Tag": "documented"
+  }
+ ],
+ "states": {
+  "program": {
+   "ID": "S1",
+   "State": "`program`",
+   "You see": "PROGRAM on the top line; number and name of the program below",
+   "Path": "(home)",
+   "Set here": "the program by the knob; Program changes 1–50 and the step footswitch act here",
+   "Tag": "documented"
+  },
+  "song": {
+   "ID": "S2",
+   "State": "`song`",
+   "You see": "Song: number and name; Step: number and the program or step item",
+   "Path": "knob on the mode field",
+   "Set here": "the song and step by the knob; program changes 1–20 and the step footswitch act here",
+   "Tag": "documented"
+  },
+  "pedit.speed": {
+   "ID": "S3",
+   "State": "`pedit.speed`",
+   "You see": "Program number, Speed, (0 is fast)",
+   "Path": "PROGRAMS",
+   "Set here": "speed 0–25",
+   "Tag": "documented"
+  },
+  "pedit.makescale": {
+   "ID": "S4",
+   "State": "`pedit.makescale`",
+   "You see": "Prog number, a prompt to press left to make a scale from MIDI",
+   "Path": "PROGRAMS, PAGE",
+   "Set here": "nothing until CURSOR left",
+   "Tag": "documented"
+  },
+  "pedit.scale": {
+   "ID": "S5",
+   "State": "`pedit.scale`",
+   "You see": "the twelve note names, By: below with a * under bypassed notes",
+   "Path": "PROGRAMS, PAGE x2",
+   "Set here": "each note tune, bypass or blank",
+   "Tag": "documented"
+  },
+  "pedit.vibrato": {
+   "ID": "S6",
+   "State": "`pedit.vibrato`",
+   "You see": "Prog number, Dpth Rt Dly over the wave and three values",
+   "Path": "PROGRAMS, PAGE x3",
+   "Set here": "wave, depth, rate, delay",
+   "Tag": "documented"
+  },
+  "pedit.name": {
+   "ID": "S7",
+   "State": "`pedit.name`",
+   "You see": "Program number, Name:",
+   "Path": "PROGRAMS, PAGE x4",
+   "Set here": "13-character name",
+   "Tag": "documented"
+  },
+  "capture": {
+   "ID": "S8",
+   "State": "`capture`",
+   "You see": "the program number and the notes played so far; Press PAGE when done",
+   "Path": "PROGRAMS, PAGE, CURSOR left",
+   "Set here": "the scale, from the MIDI notes played on the receive channel",
+   "Tag": "documented"
+  },
+  "psave": {
+   "ID": "S9",
+   "State": "`psave`",
+   "You see": "Prog number, Save? YES or NO, To Pgm number",
+   "Path": "PROGRAMS, PROGRAMS",
+   "Set here": "save or not, and to which program",
+   "Tag": "documented"
+  },
+  "sedit.speed": {
+   "ID": "S10",
+   "State": "`sedit.speed`",
+   "You see": "Song number, Speed, (0 is fast)",
+   "Path": "knob on the mode field, PROGRAMS",
+   "Set here": "song speed",
+   "Tag": "documented"
+  },
+  "sedit.items": {
+   "ID": "S11",
+   "State": "`sedit.items`",
+   "You see": "Song number and four of the 15 steps with their items; the cursor scrolls the rest",
+   "Path": "knob on the mode field, PROGRAMS, PAGE",
+   "Set here": "each step: a program, B, loop, E, link or 0",
+   "Tag": "documented"
+  },
+  "sedit.vibrato": {
+   "ID": "S12",
+   "State": "`sedit.vibrato`",
+   "You see": "Song number, Dpth Rt Dly",
+   "Path": "knob on the mode field, PROGRAMS, PAGE x2",
+   "Set here": "song vibrato",
+   "Tag": "documented"
+  },
+  "sedit.name": {
+   "ID": "S13",
+   "State": "`sedit.name`",
+   "You see": "Song number, Name:",
+   "Path": "knob on the mode field, PROGRAMS, PAGE x3",
+   "Set here": "13-character name",
+   "Tag": "documented"
+  },
+  "ssave": {
+   "ID": "S14",
+   "State": "`ssave`",
+   "You see": "Song number, Save? YES or NO, To Sng number",
+   "Path": "knob on the mode field, PROGRAMS, PROGRAMS",
+   "Set here": "save or not, and to which song",
+   "Tag": "documented"
+  },
+  "system.bass": {
+   "ID": "S15",
+   "State": "`system.bass`",
+   "You see": "Bass Mode, OFF or ON",
+   "Path": "SYSTEM",
+   "Set here": "bass mode",
+   "Tag": "documented"
+  },
+  "system.sensitivity": {
+   "ID": "S16",
+   "State": "`system.sensitivity`",
+   "You see": "Sensitivity, LCD",
+   "Path": "SYSTEM, PAGE",
+   "Set here": "sensitivity 0–25, LCD contrast",
+   "Tag": "documented"
+  },
+  "system.footswitch": {
+   "ID": "S17",
+   "State": "`system.footswitch`",
+   "You see": "Foot_Switch, Detune",
+   "Path": "SYSTEM, PAGE x2",
+   "Set here": "BYPASS or STEP; detune −100 to +100 cents",
+   "Tag": "documented"
+  },
+  "system.midi1": {
+   "ID": "S18",
+   "State": "`system.midi1`",
+   "You see": "Channel, Note, Sustain",
+   "Path": "SYSTEM, PAGE x3",
+   "Set here": "channel 1–16 or OMNI, Note mode, sustain",
+   "Tag": "documented"
+  },
+  "system.midi2": {
+   "ID": "S19",
+   "State": "`system.midi2`",
+   "You see": "Pgm_Chg, Bend, Mod_Whl",
+   "Path": "SYSTEM, PAGE x4",
+   "Set here": "program change, bend and mod wheel on or off",
+   "Tag": "documented"
+  },
+  "system.midi3": {
+   "ID": "S20",
+   "State": "`system.midi3`",
+   "You see": "Midi Control, Speed, Step",
+   "Path": "SYSTEM, PAGE x5",
+   "Set here": "speed controller 14–31 or OFF; step by controller 96 or OFF",
+   "Tag": "documented"
+  },
+  "system.midi4": {
+   "ID": "S21",
+   "State": "`system.midi4`",
+   "You see": "Midi Control, Vib Rate, Delay",
+   "Path": "SYSTEM, PAGE x6",
+   "Set here": "the two controllers, 14–31 or OFF",
+   "Tag": "documented"
+  },
+  "system.midi5": {
+   "ID": "S22",
+   "State": "`system.midi5`",
+   "You see": "SysEx Device Number",
+   "Path": "SYSTEM, PAGE x7",
+   "Set here": "0–15",
+   "Tag": "documented"
+  },
+  "system.owner": {
+   "ID": "S23",
+   "State": "`system.owner`",
+   "You see": "Edit Owner Name:",
+   "Path": "SYSTEM, PAGE x8",
+   "Set here": "the 20-character start-up message",
+   "Tag": "documented"
+  }
+ },
+ "moves": [
+  {
+   "id": "M1",
+   "from": [
+    "off"
+   ],
+   "do": "power",
+   "to": "program",
+   "when": "last mode was Program (and from the factory)",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M2",
+   "from": [
+    "off"
+   ],
+   "do": "power",
+   "to": "song",
+   "when": "last mode was Song",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M3",
+   "from": [
+    "program"
+   ],
+   "do": "knob on the mode field",
+   "to": "song",
+   "when": "",
+   "remote": "`F0 00 01 26 dd 01 F7`",
+   "tag": "documented"
+  },
+  {
+   "id": "M4",
+   "from": [
+    "song"
+   ],
+   "do": "knob on the mode field",
+   "to": "program",
+   "when": "",
+   "remote": "`F0 00 01 26 dd 00 F7`",
+   "tag": "documented"
+  },
+  {
+   "id": "M5",
+   "from": [
+    "program"
+   ],
+   "do": "PROGRAMS",
+   "to": "pedit.speed",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M6",
+   "from": [
+    "pedit.*"
+   ],
+   "do": "PAGE",
+   "to": "next, wraps",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; the wrap inferred"
+  },
+  {
+   "id": "M7",
+   "from": [
+    "pedit.makescale"
+   ],
+   "do": "CURSOR left",
+   "to": "capture",
+   "when": "clears the program's scale first",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M8",
+   "from": [
+    "capture"
+   ],
+   "do": "PAGE",
+   "to": "pedit.scale",
+   "when": "ends the capture",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M9",
+   "from": [
+    "pedit.*"
+   ],
+   "do": "PROGRAMS",
+   "to": "psave",
+   "when": "something was changed",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M10",
+   "from": [
+    "pedit.*"
+   ],
+   "do": "PROGRAMS",
+   "to": "program",
+   "when": "nothing was changed",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M11",
+   "from": [
+    "psave"
+   ],
+   "do": "PROGRAMS",
+   "to": "program",
+   "when": "after choosing YES or NO",
+   "remote": "none",
+   "tag": "inferred (the manual does not say which key confirms)"
+  },
+  {
+   "id": "M12",
+   "from": [
+    "song"
+   ],
+   "do": "PROGRAMS",
+   "to": "sedit.speed",
+   "when": "",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M13",
+   "from": [
+    "sedit.*"
+   ],
+   "do": "PAGE",
+   "to": "next, wraps",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; the wrap inferred"
+  },
+  {
+   "id": "M14",
+   "from": [
+    "sedit.*"
+   ],
+   "do": "PROGRAMS",
+   "to": "ssave",
+   "when": "something was changed",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M15",
+   "from": [
+    "sedit.*"
+   ],
+   "do": "PROGRAMS",
+   "to": "song",
+   "when": "nothing was changed",
+   "remote": "none",
+   "tag": "documented"
+  },
+  {
+   "id": "M16",
+   "from": [
+    "ssave"
+   ],
+   "do": "PROGRAMS",
+   "to": "song",
+   "when": "after choosing YES or NO",
+   "remote": "none",
+   "tag": "inferred"
+  },
+  {
+   "id": "M17",
+   "from": [
+    "program",
+    "song",
+    "pedit.*",
+    "sedit.*"
+   ],
+   "do": "SYSTEM",
+   "to": "system.bass",
+   "when": "nothing unsaved; with unsaved edits the save page comes first",
+   "remote": "none",
+   "tag": "documented; the first page inferred"
+  },
+  {
+   "id": "M18",
+   "from": [
+    "system.*"
+   ],
+   "do": "PAGE",
+   "to": "next, wraps",
+   "when": "",
+   "remote": "none",
+   "tag": "documented; the wrap inferred"
+  },
+  {
+   "id": "M19",
+   "from": [
+    "system.*"
+   ],
+   "do": "SYSTEM",
+   "to": "program",
+   "when": "in Program mode",
+   "remote": "none",
+   "tag": "documented (leaves); inferred (to the main screen)"
+  },
+  {
+   "id": "M20",
+   "from": [
+    "system.*"
+   ],
+   "do": "SYSTEM",
+   "to": "song",
+   "when": "in Song mode",
+   "remote": "none",
+   "tag": "documented (leaves); inferred (to the main screen)"
+  },
+  {
+   "id": "M21",
+   "from": [
+    "any"
+   ],
+   "do": "BYPASS",
+   "to": "same",
+   "when": "toggles bypass",
+   "remote": "SysEx `02` on, `03` off",
+   "tag": "documented"
+  },
+  {
+   "id": "M22",
+   "from": [
+    "program"
+   ],
+   "do": "footswitch",
+   "to": "same",
+   "when": "footswitch set to STEP: the next program",
+   "remote": "controller 96, with Step on",
+   "tag": "documented"
+  },
+  {
+   "id": "M23",
+   "from": [
+    "song"
+   ],
+   "do": "footswitch",
+   "to": "same",
+   "when": "footswitch set to STEP: the next non-empty step",
+   "remote": "controller 96, with Step on",
+   "tag": "documented"
+  }
+ ],
+ "take_care": [
+  {
+   "ID": "K1",
+   "Where": "M7",
+   "What happens": "the current program's scale is emptied before capture; ending with no notes played leaves a scale that corrects nothing",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K2",
+   "Where": "`psave`, `ssave`",
+   "What happens": "YES overwrites the program or song number chosen",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K3",
+   "Where": "System pages",
+   "What happens": "every change is saved at once, with no prompt",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K4",
+   "Where": "MIDI page 1, Note",
+   "What happens": "Note mode left on with no MIDI notes coming makes the unit pass audio uncorrected, as if broken",
+   "Tag": "documented"
+  },
+  {
+   "ID": "K5",
+   "Where": "Bass Mode page",
+   "What happens": "bass mode left on may tune notes above A4 a fifth off",
+   "Tag": "documented"
+  }
+ ],
+ "traps": []
+}
