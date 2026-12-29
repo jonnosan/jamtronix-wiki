@@ -33,7 +33,7 @@ None.
 | A4 | [EurekaPROM](https://sites.google.com/a/eurekasound.com/www/eurekaprom) | another replacement firmware, revisions 1.1–3.2 |
 | A5 | [el34world: FCB1010 UnO chip mod](https://el34world.com/Misc/Music/FCB_1.htm) | photos of the PROM swap; the optical pedals |
 | A6 | [Cantabile forum: improved ROM thread](https://community.cantabilesoftware.com/t/behringer-fcb1010-improved-rom/4185) | owners on the replacement firmwares; a "factory mode" by held switches |
-| A7 | [linuxaudio.org wiki: FCB1010](https://wiki.linuxaudio.org/hw/behringer_fcb1010) | editors and links (2013) |
+| A7 | linuxaudio.org wiki: FCB1010 ([archived copy, 20 Jul 2026](https://web.archive.org/web/20260720041059/https://wiki.linuxaudio.org/hw/behringer_fcb1010)) | editors and links (2013) |
 | A8 | [riban-bw/fcb1010](https://github.com/riban-bw/fcb1010) | Python code that reads and writes the SysEx dump (the global channels and the 100 presets) through a CSV file; tested with firmware 2.5 only |
 | A9 | [FCB1010 Editor (fcb1010.online)](https://fcb1010.online/) | a free browser editor for the unit's setup |
 | A10 | [ludij/fcb1010](https://github.com/ludij/fcb1010) | a Web MIDI simulation of the panel; sending its state to a unit as SysEx is not yet done |

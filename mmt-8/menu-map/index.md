@@ -78,7 +78,7 @@ stateDiagram-v2
 | S32 | `tape.load-all` | load all parts and songs | TAPE held, PAGE UP x2 | RECORD starts | documented; the order inferred |
 | S33 | `tape.load-part` | load one part | TAPE held, PAGE UP x3 | keypad picks the part | documented; the order inferred |
 | S34 | `tape.load-song` | load one song | TAPE held, PAGE UP x4 | keypad picks the song | documented; the order inferred |
-| S35 | `diag` | factory self test: RAM, EPROM, LED test, MIDI in/out, tape I/O in turn | power-on: LOOP+QUANT | | reported ([SLOP-8 manual](https://github.com/ewanuno/SLOP-8/blob/main/SLOP-8_2.09_manual.md#if-something-goes-wrong), [audiodestrukt/mmt8](https://github.com/audiodestrukt/mmt8)) |
+| S35 | `diag` | factory self test: RAM, EPROM, LED test, MIDI in/out, tape I/O in turn | power-on: LOOP+QUANT | | reported ([SLOP-8 manual](https://github.com/ewanuno/SLOP-8/blob/7b2d16f5cfdf81c4e2e2f4c073dfe0eaaf56643b/SLOP-8_2.09_manual.md#if-something-goes-wrong), [audiodestrukt/mmt8](https://github.com/audiodestrukt/mmt8)) |
 
 ## Moves
 
@@ -121,7 +121,7 @@ stateDiagram-v2
 | ID | To do this | Go to | Then | Tag |
 |---|---|---|---|---|
 | T1 | Back up to a computer | `tape.midi-dump` | RECORD; the computer records the SysEx | documented |
-| T2 | Restore from a computer | `part` | send the dump; it replaces memory without asking, and after a memory clear send it twice | documented; the second send reported ([SLOP-8 manual](https://github.com/ewanuno/SLOP-8/blob/main/SLOP-8_2.09_manual.md#saving-and-loading-songs)) |
+| T2 | Restore from a computer | `part` | send the dump; it replaces memory without asking, and after a memory clear send it twice | documented; the second send reported ([SLOP-8 manual](https://github.com/ewanuno/SLOP-8/blob/7b2d16f5cfdf81c4e2e2f4c073dfe0eaaf56643b/SLOP-8_2.09_manual.md#saving-and-loading-songs)) |
 | T3 | Follow another sequencer | `clock.source` | 1 (MIDI & INTERNAL) | documented |
 | T4 | Record SysEx or aftertouch | `filter.sysex` or `filter.aftertouch` | `+`; both are off by default | documented |
 | T5 | See free memory | `func.memory` | | documented |
@@ -140,7 +140,7 @@ stateDiagram-v2
 ## Remote navigation
 
 No. The stock software answers no message that presses a key or reads the display; MIDI only runs the transport
-(Start, Stop, Continue, song position) and loads a dump. [SLOP-8](https://github.com/ewanuno/SLOP-8/blob/main/SLOP-8_2.09_manual.md#remote-control-over-midi)
+(Start, Stop, Continue, song position) and loads a dump. [SLOP-8](https://github.com/ewanuno/SLOP-8/blob/7b2d16f5cfdf81c4e2e2f4c073dfe0eaaf56643b/SLOP-8_2.09_manual.md#remote-control-over-midi)
 adds part, track and transport control by notes and program changes on one channel, but still no key presses or
 display read. The [OpenMMT-8](https://github.com/uAdvanced/openmmt-8) emulator can press keys and read the LCD in a
 simulated unit, which is the practical way to script the stock panel (reported).

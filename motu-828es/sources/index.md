@@ -6,7 +6,7 @@
 |---|---|---|---|---|
 | D1 | KVR Audio news, MOTU 828es | 27 Sep 2017 | [kvraudio.com](https://www.kvraudio.com/news/38634) | release year; the AVB networking |
 | D2 | MOTU 828es specifications | — | [motu.com](https://motu.com/products/proaudio/828es/specs.html) | the I/O shape, converters and networking MOTU claims |
-| D3 | MOTU Pro Audio AVB Web API and OSC API | — | [MOTU AVB manuals](https://motu.com/en-us/download-center/) | the device's documented control surface |
+| D3 | MOTU Pro Audio AVB Web API and OSC API | — | [MOTU AVB manuals](https://motu.com/en-us/download/) | the device's documented control surface |
 
 Facts are paraphrased from these documents, not quoted.
 

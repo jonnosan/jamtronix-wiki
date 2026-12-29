@@ -65,6 +65,6 @@ The layout of the block is in [file-formats.md](https://wiki.jamtronix.com/mmt-8
 
 | ID | Behaviour | Tag |
 |---|---|---|
-| W1 | Right after memory is cleared, the first dump sent in is ignored and a second one is needed | reported ([SLOP-8 manual](https://github.com/ewanuno/SLOP-8/blob/main/SLOP-8_2.09_manual.md#saving-and-loading-songs), of the original as well) |
+| W1 | Right after memory is cleared, the first dump sent in is ignored and a second one is needed | reported ([SLOP-8 manual](https://github.com/ewanuno/SLOP-8/blob/7b2d16f5cfdf81c4e2e2f4c073dfe0eaaf56643b/SLOP-8_2.09_manual.md#saving-and-loading-songs), of the original as well) |
 | W2 | In 1.11, too much incoming MIDI at once can stop MIDI In until the unit itself sends something; a one-digit channel then + or − can set an impossible channel | reported ([SLOP-8](https://github.com/ewanuno/SLOP-8), which fixes both) |
 | W3 | The MIDI implementation chart in the scanned owner's manual is too garbled to read row by row; rows above come from the text | documented (scan quality) |

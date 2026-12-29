@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C22 | 30 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/a-station/hardware/index.md) | Dead links replaced |
 | C21 | 30 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/a-station/hardware/index.md), [midi-documented.md](https://wiki.jamtronix.com/a-station/midi-documented/index.md), [midi-undocumented.md](https://wiki.jamtronix.com/a-station/midi-undocumented/index.md) | Tag line on single-source tables |
 | C20 | 30 Dec 2026 | [README.md](https://wiki.jamtronix.com/a-station/index.md), [hardware.md](https://wiki.jamtronix.com/a-station/hardware/index.md#M8) | OS-identity page named; hazard row fixed |
 | C19 | 29 Dec 2026 | [os-3.0.05.md](https://wiki.jamtronix.com/a-station/os-3.0.05/index.md) | Rewritten for OS 3.0.05; renamed from os-3.0.03.md |

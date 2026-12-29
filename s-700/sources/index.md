@@ -13,7 +13,7 @@
 | D7 | S-760 product page | current | [Roland](https://www.roland.com/us/products/s-760/) | memory, OP-760-1, Akai S1000 reading |
 | D8 | System downloads: S-750/S-770 2.25, S-760 2.24, SDISK | undated | [Roland US](https://www.roland.com/us/support/by_product/all/general_apps_tools/fd5600e0-0f34-4b85-acec-f2d7e7aa2abd/), [Roland](https://www.roland.com/global/support/by_product/s-760/updates_drivers/71a5ebcf-820a-446c-ace9-91c98b5b11a1/) | latest OS |
 | D9 | A History of Roland Samplers | undated | [Roland articles](https://articles.roland.com/a-history-of-roland-samplers/) | release years |
-| D10 | Intel MCS-96 (80C196) manuals | various | [bitsavers](https://bitsavers.trailing-edge.com/components/intel/MCS96/) | the CPU's instruction set, registers and vectors |
+| D10 | Intel MCS-96 (80C196) manuals | various | [bitsavers](https://bitsavers.trailing-edge.com/components/intel/80196/) | the CPU's instruction set, registers and vectors |
 
 Facts are paraphrased from these documents, not quoted. The manuals and service notes are scans; values were read
 with OCR.

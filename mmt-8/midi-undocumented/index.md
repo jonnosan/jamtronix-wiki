@@ -20,10 +20,10 @@ below as what a modified unit answers, not as hidden stock behaviour.
 
 | ID | Message | Function | Tag |
 |---|---|---|---|
-| X2 | SLOP-8: program change 0–99 on the control channel (16 by default) | selects that part; while playing, at the end of the current one | reported ([SLOP-8 manual](https://github.com/ewanuno/SLOP-8/blob/main/SLOP-8_2.09_manual.md#remote-control-over-midi)) |
-| X3 | SLOP-8: notes 36–43 | tracks 1–8 on or off | reported ([SLOP-8 manual](https://github.com/ewanuno/SLOP-8/blob/main/SLOP-8_2.09_manual.md#remote-control-over-midi)) |
-| X4 | SLOP-8: notes 44–51 | PLAY, STOP, RECORD, LOOP, ECHO, previous part, next part, continue | reported ([SLOP-8 manual](https://github.com/ewanuno/SLOP-8/blob/main/SLOP-8_2.09_manual.md#remote-control-over-midi)) |
-| X5 | SLOP-8: notes 52–59 | choose record track 1–8 | reported ([SLOP-8 manual](https://github.com/ewanuno/SLOP-8/blob/main/SLOP-8_2.09_manual.md#remote-control-over-midi)) |
+| X2 | SLOP-8: program change 0–99 on the control channel (16 by default) | selects that part; while playing, at the end of the current one | reported ([SLOP-8 manual](https://github.com/ewanuno/SLOP-8/blob/7b2d16f5cfdf81c4e2e2f4c073dfe0eaaf56643b/SLOP-8_2.09_manual.md#remote-control-over-midi)) |
+| X3 | SLOP-8: notes 36–43 | tracks 1–8 on or off | reported ([SLOP-8 manual](https://github.com/ewanuno/SLOP-8/blob/7b2d16f5cfdf81c4e2e2f4c073dfe0eaaf56643b/SLOP-8_2.09_manual.md#remote-control-over-midi)) |
+| X4 | SLOP-8: notes 44–51 | PLAY, STOP, RECORD, LOOP, ECHO, previous part, next part, continue | reported ([SLOP-8 manual](https://github.com/ewanuno/SLOP-8/blob/7b2d16f5cfdf81c4e2e2f4c073dfe0eaaf56643b/SLOP-8_2.09_manual.md#remote-control-over-midi)) |
+| X5 | SLOP-8: notes 52–59 | choose record track 1–8 | reported ([SLOP-8 manual](https://github.com/ewanuno/SLOP-8/blob/7b2d16f5cfdf81c4e2e2f4c073dfe0eaaf56643b/SLOP-8_2.09_manual.md#remote-control-over-midi)) |
 | X6 | OpenMMT-8: `F0 7D 4F 4D 38 01` … | its own memory dump (non-commercial ID `7D`, then "OM8"); a received one is loaded and the program restarts | reported ([OpenMMT-8](https://github.com/uAdvanced/openmmt-8)) |
 
 ## How it was found

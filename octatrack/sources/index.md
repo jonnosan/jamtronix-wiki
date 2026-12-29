@@ -36,6 +36,6 @@ None of our own: this folder gathers other people's work.
 | A14 | [GOONS: Octatrack](https://djgoons.com/firmware/elektron-octatrack), [FW//RADAR: Octatrack MKII](https://fwradar.com/p/elektron-octatrack-mkii/custom-firmware) | two more directories of the mods and tools |
 | A15 | [repeat98/modwerk pull request #2203](https://github.com/repeat98/modwerk/pull/2203) (draft) | the Alesis QuadraVerb's reverb programs as an effect on the Octatrack's DSP, run in an emulator only; see [quadraverb](https://wiki.jamtronix.com/quadraverb/index.md) |
 | A16 | [octabam docs/firmware/CHIP.md](https://github.com/sambanks/octabam/blob/main/docs/firmware/CHIP.md) | Measured chip model: the audio DSP is one Freescale Symphony DSP56721 holding two cores (tracks 1-4 on core 1, 5-8 on core 0, 64 K shared window at Y:0x30000), 4,532 cycles per sample per core at 44.1 kHz |
-| A17 | [Aggregat: Octatrack hardware profile](https://github.com/70b185/Aggregat/blob/main/hardware/devices/octatrack.md) | Cross-source digest (CC0, metadata only, no firmware): CPU read from board photos as MCF54454VR266 / MCF5445AVR266 at 264 MHz, 128 MB SDRAM at 0x40000000 |
+| A17 | [Aggregat: Octatrack hardware profile](https://github.com/70b185/Aggregat/blob/master/hardware/devices/octatrack.md) | Cross-source digest (CC0, metadata only, no firmware): CPU read from board photos as MCF54454VR266 / MCF5445AVR266 at 264 MHz, 128 MB SDRAM at 0x40000000 |
 
 We found no official SysEx specification, service manual or schematic, and no confirmation of the MKI's chips.

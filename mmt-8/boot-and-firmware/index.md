@@ -45,14 +45,14 @@ All rows: documented (the service manual's software history).
 | ID | Keys | What happens | Erases | Tag |
 |---|---|---|---|---|
 | K1 | **ERASE + PAGE UP + PAGE DOWN** held at power-on for about 3 s | clears memory and sets every variable to its starting value | yes: everything | documented ([owner's manual](https://www.manualslib.com/manual/207506/Alesis-Mmt-8.html?page=41)); found in the reset code by [audiodestrukt/mmt8](https://github.com/audiodestrukt/mmt8) (reported) |
-| K2 | **LOOP + QUANT** held at power-on | factory self test: RAM, EPROM, an LED test, MIDI in/out and tape I/O, each shown on the display; it stops at a failure | not stated | reported ([audiodestrukt/mmt8](https://github.com/audiodestrukt/mmt8), from the reset code and its simulator; [SLOP-8 manual](https://github.com/ewanuno/SLOP-8/blob/main/SLOP-8_2.09_manual.md#if-something-goes-wrong), which removes it); the service manual says a self test exists and should follow every repair (documented) |
+| K2 | **LOOP + QUANT** held at power-on | factory self test: RAM, EPROM, an LED test, MIDI in/out and tape I/O, each shown on the display; it stops at a failure | not stated | reported ([audiodestrukt/mmt8](https://github.com/audiodestrukt/mmt8), from the reset code and its simulator; [SLOP-8 manual](https://github.com/ewanuno/SLOP-8/blob/7b2d16f5cfdf81c4e2e2f4c073dfe0eaaf56643b/SLOP-8_2.09_manual.md#if-something-goes-wrong), which removes it); the service manual says a self test exists and should follow every repair (documented) |
 
 ## Firmware update
 
 | ID | Step | Tag |
 |---|---|---|
 | U1 | Change the EPROM at U12 for one with the new version; there is no loader | inferred (program in EPROM; no update procedure in the documents) |
-| U2 | Save the memory to tape or SysEx first. A chip swap keeps the battery SRAM, but a new program may not read it the same way; the [SLOP-8 manual](https://github.com/ewanuno/SLOP-8/blob/main/SLOP-8_2.09_manual.md#installing) warns memory may not survive | inferred; reported |
+| U2 | Save the memory to tape or SysEx first. A chip swap keeps the battery SRAM, but a new program may not read it the same way; the [SLOP-8 manual](https://github.com/ewanuno/SLOP-8/blob/7b2d16f5cfdf81c4e2e2f4c073dfe0eaaf56643b/SLOP-8_2.09_manual.md#installing) warns memory may not survive | inferred; reported |
 | U3 | Hardware updates for older boards (a MIDI Out pull-up on revision A, a MIDI In threshold resistor for false notes, the SRAM supply) are in the service manual's updates section | documented |
 | U4 | Custom programs go in the same way: [OpenMMT-8](https://github.com/uAdvanced/openmmt-8) and [JAM-8](https://altstrument.org/firmware/alesis-mmt-8/jam-8/) are built with SDCC into a 32 KB image; [SLOP-8](https://github.com/ewanuno/SLOP-8) is applied as a BPS patch to the owner's 1.11 image in a browser page or a script. Refitting the original chip undoes each | reported |
 | U5 | [OpenMMT-8](https://github.com/uAdvanced/openmmt-8) and the stock program don't read each other's dumps ([OpenMMT-8](https://github.com/uAdvanced/openmmt-8) uses its own header); [SLOP-8](https://github.com/ewanuno/SLOP-8)'s dumps are read both ways | reported ([OpenMMT-8](https://github.com/uAdvanced/openmmt-8), [SLOP-8](https://github.com/ewanuno/SLOP-8#what-it-adds)) |

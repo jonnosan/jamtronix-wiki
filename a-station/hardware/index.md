@@ -225,7 +225,7 @@ identities confirmed against the DSP56362 user manual (code, 23 Dec 2026):
 | Z1 | OS 2.1.02, decoded, disassembled and decompiled | every address |
 | Z2 | [polynominal.com's A-Station chip photos](https://www.polynominal.com/novation-a-station/index.html) | CPU and DSP parts |
 | Z3 | Novation, A-Station User Guide, specifications | H4–H6 |
-| Z4 | [NXP/Freescale DSP56362 User Manual](https://www.nxp.jp/docs/en/user-guide/DSP56362UM.pdf) (Rev. 3) | the DSP's register identities (G1–G5) |
+| Z4 | NXP/Freescale DSP56362 User Manual ([archived copy, 16 Mar 2026](https://web.archive.org/web/20260316060326/https://www.nxp.com/docs/en/user-guide/DSP56362UM.pdf)) (Rev. 3) | the DSP's register identities (G1–G5) |
 | Z5 | the open [dsp56300](https://github.com/dsp56300/dsp56300) emulator, and programs of ours run on one unit | the DSP's program (G1, G3, G5), the sample rate (H7), the DSP's reset (D4) |
 
 Details in [sources.md](https://wiki.jamtronix.com/a-station/sources/index.md).

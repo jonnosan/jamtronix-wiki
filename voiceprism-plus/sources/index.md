@@ -11,8 +11,8 @@
 | D5 | TC-Helicon, VoicePrism Plus Upgrade Troubleshooting (service document) | undated | TC's service site, which no longer answers; read through a search engine's extract of it (29 Dec 2026); no copy found to link | the block diagram: a Philips XA host CPU, the flash at U38, a Xilinx FPGA |
 | D6 | TC-Helicon, VoiceCraft installation guide | | [ManualMachine](https://manualmachine.com/tchelicon/voicecraft/1803709-installation-guide) | the card's header J12, board and part designations |
 | D7 | TC-Helicon, VoiceCraft service bulletins and installation notes | | [zZounds copy](https://cf3.zzounds.com/media/VC-Ins-man-494bfbc5b73286167a99124537724bad.pdf) | the board designations, U28 |
-| D8 | Philips, 80C51XA data handbook (XA-G3, P51XAG3x) | | [NXP product page](https://www.nxp.com/products/PXAG30KFA) | the XA family's architecture |
-| D9 | CMX Systems, CMX-RTX | | [cmx.com](https://www.cmx.com/) | the real-time kernel the host OS names |
+| D8 | Philips, 80C51XA data handbook (XA-G3, P51XAG3x) | | NXP's product page (no longer online) | the XA family's architecture |
+| D9 | CMX Systems, CMX-RTX | | cmx.com ([archived copy, 2 Dec 2026](https://web.archive.org/web/20261202063555/http://www.cmx.com/)) | the real-time kernel the host OS names |
 | D10 | Wireshark, MIDI SysEx maker-ID table | current | [data-midi-sysex-id.h](https://github.com/wireshark/wireshark/blob/master/epan/dissectors/data-midi-sysex-id.h) | whose IDs `00 00 0B` (IVL Technologies) and `00 01 38` (TC-Helicon) are |
 
 Facts are paraphrased from these documents, not quoted. TC's service host no longer answers, so its files are
