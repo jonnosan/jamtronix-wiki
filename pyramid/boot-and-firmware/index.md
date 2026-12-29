@@ -63,6 +63,21 @@ All from code. The test ends on "PYRAMID FULLY OPERATIONAL" and stays there unti
 | P5 | **Every update from the card erases the saved settings, the CV calibration among them**: the boot loader always erases flash sectors 4 to 11 (`0x080013D8`), and the settings are in sector 11. That includes putting Squarp's own file back | code |
 | P6 | The boot loader works out card addresses in 32 bits, so `PyraOs.bin` must lie wholly below 4 GB on the card ([card faults](https://wiki.jamtronix.com/pyramid/hardware/index.md#card-faults-in-stock-403)) | code |
 
+## Ghidra quick start
+
+For your own session on your own copy of PyraOS 4.03 ([B1](https://wiki.jamtronix.com/pyramid/sources/index.md)); we publish no image. The labels file is
+[ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/pyramid/ghidra-labels.csv), a first-pass file naming the anchors below, loaded by
+[import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)).
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | `PyraOs.bin` 4.03 as Squarp publishes it: 567,504 bytes, SHA-256 `d81eb2e7be582c41dd7ede38075c4cb47e3dcc6e9ad085bba9c0273255266472`, neither packed nor encrypted ([F1](#firmware-images)) | code |
+| J2 | Language | `ARM:LE:32:Cortex` (STM32F4, Cortex-M4), Ghidra's own Arm support, raw binary, base `0x08010000` | code |
+| J3 | Memory blocks | the image at `0x08010000`; the 64 KB boot loader at `0x08000000` is not in the file; the settings sector at `0x080E0000`–`0x080FFFFF`; CCM RAM `0x10000000`, SRAM `0x20000000`, USB at `0x50000000` ([memory map](https://wiki.jamtronix.com/pyramid/hardware/index.md#memory-map)) | code |
+| J4 | Entry points | the vector table is the file's first bytes; its reset entry is `0x080222BD` (Thumb). The DIN MIDI parser is vector 55, the USART3 interrupt, at `0x08070348` | code |
+| J5 | Where to start | DIN MIDI in `0x08070348`; USB MIDI out of the host `0x0806EF58`; the MIDI send queue `0x08022FF0`; the touchpad sent as CCs `0x08068184`; the settings reader `0x0806940C`, defaults at `0x080693A4` | code |
+| J6 | Traps | `0x08020000` looks like a base but is not: the vector table is at `0x08010000`. An update erases sectors 4 to 11, the settings sector included | code |
+
 ## Open questions
 
 | ID | Question |

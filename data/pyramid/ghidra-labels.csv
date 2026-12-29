@@ -1,0 +1,11 @@
+address,name,kind,note
+0x08000000,bootloader,data,64 KB bootloader (not in image); update erases sectors 4-11 incl. settings
+0x08010000,application,data,"application load base (vector table @0; true base, not 0x08020000)"
+0x080222bd,reset_entry,function,application reset handler
+0x08070348,din_midi_parser,function,DIN MIDI parser = vector_55 (USART3); forward-only
+0x0806ef58,usb_midi_out,function,USB OUT callback (in USB interrupt; ignores SysEx)
+0x08022ff0,midi_send,function,add MIDI event to the TX buffer at 0x1000D450
+0x08068184,touchpad_cc,function,drive the touchpad X/Y as CCs over MIDI (0x00F5BB00+x / 0x01F5BB00+y)
+0x0806940c,settings_read,function,read one 32-bit word per setting (defaults 0x080693A4)
+0x080e0000,settings_sector,data,settings sector 11 (0x080E0000-0x080FFFFF; erased by every update)
+0x10000000,ccm_ram,ram,CCM RAM (stack); SRAM 0x20000000; USB-FS 0x50000000

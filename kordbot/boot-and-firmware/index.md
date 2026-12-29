@@ -51,6 +51,21 @@
 |---|---|---|
 | L1 | **Styles**, a genre chord mode of the 2026 beta, was [dropped before release](https://forum.islaelectronics.com/t/kordbot-plus-styles-play-mode-missing-from-f1/12604), but screens and labels for it are still in the image. F1 steps through a table at `0x080AC528` that leaves mode 3 out, and the mode-set function turns 3 into 1 (`0x08020672`). Whether the rest of the mode is complete isn't known | code |
 
+## Ghidra quick start
+
+For your own session on your own copy of the KordBot+ file ([B1](https://wiki.jamtronix.com/kordbot/sources/index.md)); we publish no image. The labels
+file is [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/kordbot/ghidra-labels.csv), a first-pass file naming the anchors below, loaded by
+[import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)).
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | `kordbot-combo.bin` of 5 Oct 2026, the maker's file: 1,023,668 bytes, SHA-256 `9dff440bb087a93b13d405659b2564acf5e8f301f12eac634893b899cedc7600`, raw flash from `0x08000000` ([B2](#firmware-images)) | code |
+| J2 | Language | `ARM:LE:32:Cortex` (STM32, Cortex-M), Ghidra's own Arm support, raw binary, base `0x08000000` | code |
+| J3 | Memory blocks | one flash block from `0x08000000` holding the whole file: the 32 KB boot loader, then the application at `0x08008000` ([memory map](https://wiki.jamtronix.com/kordbot/hardware/index.md#memory-map)) | code |
+| J4 | Entry points | the boot loader's vector table at `0x08000000`; its jump to the application is at `0x080054FA`, and the application's own vector table is at `0x08008000` | code |
+| J5 | Where to start | the boot loader's card wait `0x08003A12`; the `.kmb` bank reader `0x0801F750` (writer `0x080784A8`) and the `.kbs` state reader `0x080747D4` (writer `0x08078638`); the left-over Styles mode table `0x080AC528` | code |
+| J6 | Traps | the boot loader checks only the application's stack pointer and an odd flash address before jumping: no signature or checksum. `0x08003F48` waits for ever on a failed card read, which is the black screen ([why](#a-black-screen-with-an-sd-card-in)) | code |
+
 ## Open questions
 
 | ID | Question |

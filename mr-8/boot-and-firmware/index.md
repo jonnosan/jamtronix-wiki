@@ -51,6 +51,21 @@ Two things bound this. The card-update image may be checksummed or signed — th
 build would have to satisfy it. And anything the MR-8 *receives* (C3) needs the MIDI-input hardware change above,
 since the stock unit has no MIDI IN. Re-enabling the test mode (C2) needs neither.
 
+## Ghidra quick start
+
+For your own session on your own copy of Fostex's v1.21 file ([F1](https://wiki.jamtronix.com/mr-8/sources/index.md)); we publish no image. The labels
+file is [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/mr-8/ghidra-labels.csv), a first-pass file naming the anchors below, loaded by
+[import_labels.py](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py) ([how](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md)).
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| J1 | Image | decode the S3 records of `mr08_mv1.21` ([G1](#firmware-images)) into the program they load at `0x80000000`: 540,672 bytes (0x84000), SHA-256 `cd5907b06dc08c2e51b40dc050427d61ce50608e89b750f66ed688144c260d4b`. The 24 bytes the file also loads at `0xA00FC000` are a separate block | code |
+| J2 | Language | `SuperH4:LE:32:default`, Ghidra's own SuperH support, raw binary | code |
+| J3 | Memory blocks | flash `0x80000000`–`0x80083FFF`, the image; SDRAM at `0x8C400000`, where the program is copied and runs (load the same image there too to read it at its run address); the 24-byte block at `0xA00FC000`; on-chip registers from `0xA4000000` ([memory map](https://wiki.jamtronix.com/mr-8/hardware/index.md#memory-map)) | code |
+| J4 | Entry points | `0x80000000`, the boot stub, which copies the program to SDRAM; there the vector base is `0x8C400000` and `main` is `0x8C4007B8` | code |
+| J5 | Where to start | `main` walks the start-up task table at `0x8C442BE4` (seven entries, ending in zero) and enters the small kernel at `0x8C400F40`; MIDI out is sent at `0x8C4207D2` through the on-chip serial port (`0xA4000156`); transport play `0x8C40D140`; the factory test loop `0x8C482A5C` and `KEY PCB TEST` at `0x8C41FA26` ([B2](#boot-sequence)) | code |
+| J6 | Traps | nothing in v1.21 starts the test loop, so Ghidra finds no caller for it; the program is read at its SDRAM address, not its flash address, so a flash-only import leaves every call unresolved | code |
+
 ## Open questions
 
 | ID | Question |

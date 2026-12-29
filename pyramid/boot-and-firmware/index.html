@@ -33,7 +33,7 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 <header><b><a href="/">jamtronix wiki</a></b> — Starting points for custom firmware on vintage synths, drum machines, samplers and effects
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 <div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script></header>
-<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#boot-sequence">Boot sequence</a></li><ul><li><a href="#the-self-test">The self-test</a></li></ul><li><a href="#firmware-update">Firmware update</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">Pyramid pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/squarp/">Squarp</a> › <a href="/pyramid/">Pyramid</a> › Boot and firmware · last changed 29 Dec 2026 (cb5050e) · <a id="report" data-title="Pyramid Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/pyramid/boot-and-firmware.md">GitHub</a> · <a href="/pyramid/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Squarp Pyramid: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/pyramid/boot-and-firmware/ (last changed 29 Dec 2026, cb5050e). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/pyramid/" >Overview</a><a href="/pyramid/midi-documented/" >Documented MIDI</a><a href="/pyramid/midi-undocumented/" >Undocumented MIDI</a><a href="/pyramid/hardware/" >Hardware</a><a href="/pyramid/boot-and-firmware/" class="on">Boot and firmware</a><a href="/pyramid/file-formats/" >File formats</a><a href="/pyramid/menu-map/" >Menu map</a><a href="/pyramid/sources/" >Sources</a><a href="/pyramid/pyraos-4.03-m6/" >PyraOS 4.03-M6 (pyram0d)</a><a href="/pyramid/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="squarp-pyramid-boot-and-firmware">Squarp Pyramid: boot and firmware</h1>
+<div class="grid"><details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul><li><a href="#firmware-images">Firmware images</a></li><li><a href="#boot-sequence">Boot sequence</a></li><ul><li><a href="#the-self-test">The self-test</a></li></ul><li><a href="#firmware-update">Firmware update</a></li><li><a href="#ghidra-quick-start">Ghidra quick start</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#pages">Pyramid pages</a></li></ul></details><main data-pagefind-body><p class="meta"><a href="/makers/squarp/">Squarp</a> › <a href="/pyramid/">Pyramid</a> › Boot and firmware · last changed 29 Dec 2026 (6ffefd1) · <a id="report" data-title="Pyramid Boot and firmware" href="https://github.com/jonnosan/jtx-undocumented-midi-details/issues/new">Report a problem</a> · <a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/pyramid/boot-and-firmware.md">GitHub</a> · <a href="/pyramid/boot-and-firmware/index.md">Markdown</a> · <a id="cite" href="#" data-cite="Squarp Pyramid: Boot and firmware. jamtronix wiki, https://wiki.jamtronix.com/pyramid/boot-and-firmware/ (last changed 29 Dec 2026, 6ffefd1). CC0.">Cite</a></p><nav class="tabs" data-pagefind-ignore><a href="/pyramid/" >Overview</a><a href="/pyramid/midi-documented/" >Documented MIDI</a><a href="/pyramid/midi-undocumented/" >Undocumented MIDI</a><a href="/pyramid/hardware/" >Hardware</a><a href="/pyramid/boot-and-firmware/" class="on">Boot and firmware</a><a href="/pyramid/file-formats/" >File formats</a><a href="/pyramid/menu-map/" >Menu map</a><a href="/pyramid/sources/" >Sources</a><a href="/pyramid/pyraos-4.03-m6/" >PyraOS 4.03-M6 (pyram0d)</a><a href="/pyramid/changes/" >Changes</a></nav><p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button><button data-tag="documented"><span class="t t-documented">documented</span></button><button data-tag="code"><span class="t t-code">code</span></button><button data-tag="measured"><span class="t t-measured">measured</span></button><button data-tag="reported"><span class="t t-reported">reported</span></button><button data-tag="inferred"><span class="t t-inferred">inferred</span></button> <span id="fcount"></span></p><h1 id="squarp-pyramid-boot-and-firmware">Squarp Pyramid: boot and firmware</h1>
 <h2 id="firmware-images">Firmware images</h2>
 <p>Squarp publishes every PyraOS as one file, <code>PyraOs.bin</code>, on its
 <a href="https://squarp.net/legacy/pyramid/firmware/">firmware page</a>. [<span class="t t-documented">documented</span>]</p>
@@ -235,6 +235,58 @@ the settings. [<span class="t t-code">code</span>]</p>
 </tr>
 </tbody>
 </table></div>
+<h2 id="ghidra-quick-start">Ghidra quick start</h2>
+<p>For your own session on your own copy of PyraOS 4.03 (<a href="/pyramid/sources/">B1</a>); we publish no image. The labels file is
+<a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/pyramid/ghidra-labels.csv">ghidra-labels.csv</a>, a first-pass file naming the anchors below, loaded by
+<a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/import_labels.py">import_labels.py</a> (<a href="https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/ghidra/README.md">how</a>).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Step</th>
+<th>Detail</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rid" id="J1" href="#J1">J1</a></td>
+<td>Image</td>
+<td><code>PyraOs.bin</code> 4.03 as Squarp publishes it: 567,504 bytes, SHA-256 <code>d81eb2e7be582c41dd7ede38075c4cb47e3dcc6e9ad085bba9c0273255266472</code>, neither packed nor encrypted (<a href="#firmware-images">F1</a>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J2" href="#J2">J2</a></td>
+<td>Language</td>
+<td><code>ARM:LE:32:Cortex</code> (STM32F4, Cortex-M4), Ghidra's own Arm support, raw binary, base <code>0x08010000</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J3" href="#J3">J3</a></td>
+<td>Memory blocks</td>
+<td>the image at <code>0x08010000</code>; the 64 KB boot loader at <code>0x08000000</code> is not in the file; the settings sector at <code>0x080E0000</code>–<code>0x080FFFFF</code>; CCM RAM <code>0x10000000</code>, SRAM <code>0x20000000</code>, USB at <code>0x50000000</code> (<a href="/pyramid/hardware/#memory-map">memory map</a>)</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J4" href="#J4">J4</a></td>
+<td>Entry points</td>
+<td>the vector table is the file's first bytes; its reset entry is <code>0x080222BD</code> (Thumb). The DIN MIDI parser is vector 55, the USART3 interrupt, at <code>0x08070348</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J5" href="#J5">J5</a></td>
+<td>Where to start</td>
+<td>DIN MIDI in <code>0x08070348</code>; USB MIDI out of the host <code>0x0806EF58</code>; the MIDI send queue <code>0x08022FF0</code>; the touchpad sent as CCs <code>0x08068184</code>; the settings reader <code>0x0806940C</code>, defaults at <code>0x080693A4</code></td>
+<td><span class="t t-code">code</span></td>
+</tr>
+<tr>
+<td><a class="rid" id="J6" href="#J6">J6</a></td>
+<td>Traps</td>
+<td><code>0x08020000</code> looks like a base but is not: the vector table is at <code>0x08010000</code>. An update erases sectors 4 to 11, the settings sector included</td>
+<td><span class="t t-code">code</span></td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="open-questions">Open questions</h2>
 <div class="tw"><table>
 <thead>
@@ -250,7 +302,7 @@ the settings. [<span class="t t-code">code</span>]</p>
 </tr>
 </tbody>
 </table></div><div data-pagefind-ignore><h2 id="pages">Pyramid pages</h2><div class="tw"><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th><th>Last changed</th></tr></thead><tbody><tr><td><a class="rid" id="page-P1" href="#page-P1">P1</a></td><td><a href="/pyramid/">Overview</a></td><td>what the device is, the firmware studied, the state of each part</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P2" href="#page-P2">P2</a></td><td><a href="/pyramid/midi-documented/">Documented MIDI</a></td><td>the maker&#x27;s MIDI documents restated, and where the unit differs</td><td>22 Dec 2026</td></tr><tr><td><a class="rid" id="page-P3" href="#page-P3">P3</a></td><td><a href="/pyramid/midi-undocumented/">Undocumented MIDI</a></td><td>what the firmware accepts or sends beyond the documents</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P4" href="#page-P4">P4</a></td><td><a href="/pyramid/hardware/">Hardware</a></td><td>specifications, chips, memory map</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P5" href="#page-P5">P5</a></td><td><b>Boot and firmware</b></td><td>flash layout, boot, power-on keys, update and recovery</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P6" href="#page-P6">P6</a></td><td><a href="/pyramid/file-formats/">File formats</a></td><td>files and data the device stores or exchanges</td><td>27 Dec 2026</td></tr><tr><td><a class="rid" id="page-P7" href="#page-P7">P7</a></td><td><a href="/pyramid/menu-map/">Menu map</a></td><td>every panel state and the moves between them</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P8" href="#page-P8">P8</a></td><td><a href="/pyramid/sources/">Sources</a></td><td>documents, firmware builds read, prior art</td><td>28 Dec 2026</td></tr><tr><td><a class="rid" id="page-P9" href="#page-P9">P9</a></td><td><a href="/pyramid/pyraos-4.03-m6/">PyraOS 4.03-M6 (pyram0d): a patched PyraOS with a SysEx monitor, a mended card driver, and SysEx send and receive</a></td><td>a page of its own</td><td>29 Dec 2026</td></tr><tr><td><a class="rid" id="page-P10" href="#page-P10">P10</a></td><td><a href="/pyramid/changes/">Changes</a></td><td>what changed in these pages, by date</td><td>29 Dec 2026</td></tr></tbody></table></div></div></main></div>
-<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 29 Dec 2026 from 49c7fb1 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+<footer>CC0 · source: <a href="https://github.com/jonnosan/jtx-undocumented-midi-details">github.com/jonnosan/jtx-undocumented-midi-details</a> · built 30 Dec 2026 from 6ffefd1 · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
 <script>
 (()=>{const f=document.getElementById('filter');if(f){f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 const t=b.dataset.tag;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
