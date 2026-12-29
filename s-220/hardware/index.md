@@ -8,6 +8,8 @@ a skeleton written from the boards that runs no code yet; none were checked here
 
 S-220 unless a row says otherwise.
 
+All rows: documented (the owner's manuals), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | LINE input | in | jack, front | mono unbalanced (inferred); line level, about −20 dB | sampling input; when both inputs are plugged in, only LINE is used (documented) |

@@ -5,6 +5,8 @@ summary, since this folder's focus is the MIDI surface.
 
 ## I/O
 
+All rows: documented (TR-8 Owner's Manual, D2), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | MIX OUT L/MONO | out | 1/4" jack | mono (balance not stated) | use alone for mono |

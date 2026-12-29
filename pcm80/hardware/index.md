@@ -5,6 +5,8 @@ host ROM contents are read from the image. The PCM 80 is a multi-processor desig
 
 ## I/O
 
+All rows: documented (the User Guide's I/O specifications), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | Analog inputs L, R | in | 2 × XLR / 1/4" TRS combo | mono balanced each | 100 kΩ balanced, 50 kΩ unbalanced |

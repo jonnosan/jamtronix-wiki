@@ -4,6 +4,8 @@
 
 From the operation manual's connection pages ([introduction](https://synth-diy.org/yg-archives2/raw/emax/files/18_Emax-II-manual/16_01-Intro.pdf)); the keyboard and rack have the same rear panel (documented).
 
+All rows: documented (the operation manual's connection pages), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | Main Outs, Right/Mono and Left | out | 1/4" jack | mono unbalanced each | +4 dB into 600 Ω at most (documented) |

@@ -15,6 +15,8 @@ Full details and links in [sources.md](https://wiki.jamtronix.com/orbit-9090/sou
 
 ## Conventions
 
+All rows: documented (Orbit V2 Operation Manual, chapter 7, A1), unless a row says otherwise.
+
 | ID | Item | Value |
 |---|---|---|
 | V1 | Header | `F0 18 0A dd cc … F7`: `18` = E-mu, `0A` = Orbit, `dd` = device ID 0–15 (Master menu, MIDI Mode page), `cc` = command |
@@ -26,6 +28,8 @@ Full details and links in [sources.md](https://wiki.jamtronix.com/orbit-9090/sou
 ## Messages
 
 ### Channel messages (received; nothing is transmitted on channels except V2's Beats MIDI Out)
+
+All rows: documented (Orbit V2 Operation Manual, chapter 7, A1), unless a row says otherwise.
 
 | ID | Message | Function |
 |---|---|---|
@@ -42,6 +46,8 @@ Full details and links in [sources.md](https://wiki.jamtronix.com/orbit-9090/sou
 
 ### System messages
 
+All rows: documented (Orbit V2 Operation Manual, chapter 7, A1), unless a row says otherwise.
+
 | ID | Message | Function |
 |---|---|---|
 | Y1 | F8 clock | received, for Beats (Global Tempo = Ext); see D5 |
@@ -51,6 +57,8 @@ Full details and links in [sources.md](https://wiki.jamtronix.com/orbit-9090/sou
 | Y5 | F2, F6, FE, FF; Local | not received |
 
 ### SysEx received (`F0 18 0A dd cc …`)
+
+All rows: documented (Orbit V2 Operation Manual, chapter 7, A1), unless a row says otherwise.
 
 | ID | `cc` | Message | Function |
 |---|---|---|---|
@@ -70,6 +78,8 @@ Full details and links in [sources.md](https://wiki.jamtronix.com/orbit-9090/sou
 
 ### SysEx sent
 
+All rows: documented (Orbit V2 Operation Manual, chapter 7, A1), unless a row says otherwise.
+
 | ID | Message | Form |
 |---|---|---|
 | T1 | parameter value | `F0 18 0A dd 03 pl pm vl vm F7` |
@@ -80,6 +90,8 @@ Full details and links in [sources.md](https://wiki.jamtronix.com/orbit-9090/sou
 | T6 | preset data, tuning table, program map | as received. From the front panel: Master → Send MIDI Data |
 
 ### Parameter numbers
+
+All rows: documented (Orbit V2 Operation Manual, chapter 7, A1), unless a row says otherwise.
 
 | ID | Numbers | What |
 |---|---|---|

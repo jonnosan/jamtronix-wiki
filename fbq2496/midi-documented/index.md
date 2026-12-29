@@ -51,9 +51,9 @@ Only parametric filters can be set; Single-Shot and automatic filters can be sel
 
 No unit was examined here. Open points in the manual itself, and what owners report:
 
-| ID | Point |
-|---|---|
-| D1 | The table gives 20 Hz for both ends of CC 14 |
-| D2 | What MIDI OUT actually sends (C5) |
-| D3 | Whether the panel and display follow a controller, or only the audio changes |
-| D4 | Filters sent by control change from [REW](https://www.roomeqwizard.com/) are reported to land a few frequency steps from the target, and one owner measured CC 46 bands that differ from the manual's (reported: [AV NIRVANA thread](https://www.avnirvana.com/threads/bug-in-the-fbq2496-midi-loader.3522/)) |
+| ID | Point | Tag |
+|---|---|---|
+| D1 | The table gives 20 Hz for both ends of CC 14 | documented (user manual, CC table) |
+| D2 | What MIDI OUT actually sends (C5) | documented (the manual does not say) |
+| D3 | Whether the panel and display follow a controller, or only the audio changes | documented (the manual does not say) |
+| D4 | Filters sent by control change from [REW](https://www.roomeqwizard.com/) are reported to land a few frequency steps from the target, and one owner measured CC 46 bands that differ from the manual's (reported: [AV NIRVANA thread](https://www.avnirvana.com/threads/bug-in-the-fbq2496-midi-loader.3522/)) | reported |

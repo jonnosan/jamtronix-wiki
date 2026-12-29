@@ -5,6 +5,8 @@ version 2 without the clock rate switch, the record/safe switch, External Clock 
 
 ## I/O
 
+All rows: documented (instruction manual D2), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | Left, Right (Mixer Output HI) | out | jack | mono unbalanced each | the stereo mix |

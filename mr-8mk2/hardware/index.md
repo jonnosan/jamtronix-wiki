@@ -4,6 +4,8 @@ Read from the v1.05 firmware image; no schematic or board was examined. Exact pa
 
 ## I/O
 
+All rows: code (the v1.05 firmware image), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | MIDI OUT | out | not stated | MIDI: clock or MTC sync, transport | from the firmware |

@@ -4,6 +4,8 @@
 
 S-550, from its owner's manual; the S-330 differences follow.
 
+All rows: documented (S-550 owner's manual, D1), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | MIX OUT | out | 1/4" jack | mono unbalanced | all voices |

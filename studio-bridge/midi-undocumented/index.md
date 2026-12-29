@@ -36,6 +36,8 @@ so what each command *does* is now known, not just that it exists.
 
 ### The transport
 
+All rows: measured 14 Dec 2026 (the channel in use, X1).
+
 | ID | Direction | Setup packet | Use |
 |---|---|---|---|
 | U1 | OUT | `bmRequestType 0x40`, `bRequest 0x1D`, value 0, index 0 | send a command message (≤ 64 bytes) |
@@ -52,6 +54,8 @@ the next question before draining the last answer credits the leftovers to the w
 
 Read from the V1.01 image's command task (`async_tsk.c`), which dispatches on each entry's id [code]. The last
 column is what our unit (V1.00) did where it was tried.
+
+All rows: code (the V1.01 command task); the last column as its own tags say, unless a row says otherwise.
 
 | ID | id | What the firmware does | On the unit |
 |---|---|---|---|
@@ -73,6 +77,8 @@ column is what our unit (V1.00) did where it was tried.
 Command `1C` carries a u32 key code, which the firmware maps through a table to one internal key event posted to
 the UI [code]. So a computer can drive the front panel. The map (V1.01 code; the verified subset was tried on a
 V1.00 unit) [code; measured 15 Dec 2026]:
+
+All rows: code (the V1.01 key map); the Proven column measured 15 Dec 2026.
 
 | ID | Key code | Panel key | Proven |
 |---|---|---|---|
@@ -109,6 +115,8 @@ change nothing. **Never send it** — it overwrites the unit's stored serial and
 
 A 24-byte blob, byte *n*−1 = track *n*, following each track's REC button [measured 14 Dec 2026]:
 
+All rows: measured 14 Dec 2026.
+
 | ID | Value | REC button | Meaning |
 |---|---|---|---|
 | A1 | `00` | unlit | not armed |
@@ -123,6 +131,8 @@ so there is no way to set it [code].
 
 One `71` query returns about 160 reads' worth of entries: `61 <block>`, then per channel `62 <channel 1–24>` and
 `72 <value>`, for four blocks [measured 14 Dec 2026]:
+
+All rows: measured 14 Dec 2026, unless a row says otherwise.
 
 | ID | Block | Holds | Evidence |
 |---|---|---|---|

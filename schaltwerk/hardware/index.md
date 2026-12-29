@@ -5,6 +5,8 @@ EPROM type; no schematic or service manual was found.
 
 ## I/O
 
+All rows: documented (Schaltwerk users manual, D1), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | MIDI IN 1, MIDI IN 2 | in | 5-pin DIN | MIDI | sync, notes for the effects, program changes, hold controllers, SysEx; no merge |

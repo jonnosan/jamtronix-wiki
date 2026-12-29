@@ -6,6 +6,8 @@ operator's manual.
 
 ## I/O
 
+All rows: documented (the operator's manual), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | Outputs 1–8 | out | 8 × jack | mono each; balancing not stated | one per voice or keygroup assignment |

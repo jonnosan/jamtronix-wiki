@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C9 | 30 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/orbit-9090/boot-and-firmware/index.md), [file-formats.md](https://wiki.jamtronix.com/orbit-9090/file-formats/index.md), [hardware.md](https://wiki.jamtronix.com/orbit-9090/hardware/index.md), [midi-documented.md](https://wiki.jamtronix.com/orbit-9090/midi-documented/index.md) | Tag line on single-source tables |
 | C8 | 30 Dec 2026 | [menu-map.md](https://wiki.jamtronix.com/orbit-9090/menu-map/index.md#N9), [README.md](https://wiki.jamtronix.com/orbit-9090/index.md) | Edit-menu rules for scripts; release dates tagged |
 | C7 | 29 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/orbit-9090/boot-and-firmware/index.md#ghidra-quick-start), [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/orbit-9090/ghidra-labels.csv) | Ghidra quick start and labels file |
 | C6 | 28 Dec 2026 | [sources.md](https://wiki.jamtronix.com/orbit-9090/sources/index.md), [README.md](https://wiki.jamtronix.com/orbit-9090/index.md) | More related projects credited; MAME driver named |

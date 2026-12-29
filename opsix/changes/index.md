@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C13 | 30 Dec 2026 | [file-formats.md](https://wiki.jamtronix.com/opsix/file-formats/index.md), [hardware.md](https://wiki.jamtronix.com/opsix/hardware/index.md) | Tag line on single-source tables |
 | C12 | 30 Dec 2026 | [midi-undocumented.md](https://wiki.jamtronix.com/opsix/midi-undocumented/index.md#X2), [hardware.md](https://wiki.jamtronix.com/opsix/hardware/index.md), [file-formats.md](https://wiki.jamtronix.com/opsix/file-formats/index.md#C3) | Test SysEx, panel buses, library files decoded |
 | C11 | 29 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/opsix/boot-and-firmware/index.md#ghidra-quick-start), [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/opsix/ghidra-labels.csv) | Ghidra quick start and labels file |
 | C10 | 28 Dec 2026 | [sources.md](https://wiki.jamtronix.com/opsix/sources/index.md), [midi-undocumented.md](https://wiki.jamtronix.com/opsix/midi-undocumented/index.md#network-services) | More related projects credited |

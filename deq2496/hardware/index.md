@@ -4,6 +4,8 @@ V2 hardware unless said otherwise. Addresses are runtime addresses in firmware 2
 
 ## I/O
 
+All rows: documented (DEQ2496 user manual: rear-panel drawing and specifications), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | MAIN IN L, R | in | 2 × XLR | mono balanced each | 22 kΩ, max +12 or +22 dBu |

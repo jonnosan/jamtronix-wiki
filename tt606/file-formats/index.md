@@ -30,6 +30,8 @@ The backup's sections, and the layout of a pattern and a track within it:
 
 **A pattern packet's data** [measured 22 Nov 2026]:
 
+All rows: measured 22 Nov 2026, unless a row says otherwise.
+
 | ID | Bytes | Contents |
 |---|---|---|
 | P1 | 0 | pages << 5 \| sequence |
@@ -39,6 +41,8 @@ The backup's sections, and the layout of a pattern and a track within it:
 
 **A step** is a 32-bit little-endian word. Each voice has two state bits (00 off, 01 hit, 10 flam, 11 roll) and an
 accent bit; the cymbal's accent sits apart because byte 3 is full [measured 22 Nov 2026; reported (map: [rezosdrum-tools](https://github.com/baskooiker/rezosdrum-tools))]:
+
+All rows: measured 22 Nov 2026; the map reported ([rezosdrum-tools](https://github.com/baskooiker/rezosdrum-tools)), unless a row says otherwise.
 
 | ID | Byte | Bits |
 |---|---|---|

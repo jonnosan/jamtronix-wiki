@@ -269,6 +269,8 @@ at the next boot the unit mounts it as if restored. [code; measured 19 Dec 2026]
 interrupt keeps one byte per row at `0x42EF34`). Pressed one at a time from the Pattern Play page of a freshly
 booted unit, reading the screen after each: [measured 19 Dec 2026; names inferred from the screen]
 
+All rows: measured 19 Dec 2026 (each code sent to a booted unit, screen read after); names inferred from the screen, unless a row says otherwise.
+
 | ID | Code | What it did |
 |---|---|---|
 | K1 | 1 | PRESET / USER |

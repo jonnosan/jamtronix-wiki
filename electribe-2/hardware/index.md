@@ -4,6 +4,8 @@ All chip facts here are other people's; we have not opened a unit or read an ima
 
 ## I/O
 
+All rows: documented (electribe Owner's Manual, D2), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | Audio Out L, R | out | 2 × 1/4" TS | analogue audio, mono each; balanced or not: not stated | L alone gives a mono mix |

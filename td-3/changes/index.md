@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C12 | 30 Dec 2026 | [file-formats.md](https://wiki.jamtronix.com/td-3/file-formats/index.md), [hardware.md](https://wiki.jamtronix.com/td-3/hardware/index.md) | Tag line on single-source tables |
 | C11 | 30 Dec 2026 | [compare-td-3-tb-303.md](https://wiki.jamtronix.com/td-3/compare-td-3-tb-303/index.md) | TB-303 loader named line-gated |
 | C10 | 29 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/td-3/boot-and-firmware/index.md#ghidra-quick-start), [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/td-3/ghidra-labels.csv) | Ghidra quick start and labels file |
 | C9 | 28 Dec 2026 | [sources.md](https://wiki.jamtronix.com/td-3/sources/index.md), [README.md](https://wiki.jamtronix.com/td-3/index.md) | More related projects credited |

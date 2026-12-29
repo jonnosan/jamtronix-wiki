@@ -2,17 +2,19 @@
 
 ## I/O
 
+All rows: documented (LinnDrum owner's manual: setup, rear-panel inputs and outputs, power requirements), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
-| IO1 | Left, Right | out | jack | mono unbalanced each | the stereo mix |
-| IO2 | One output per drum, and click (16) | out | jack | mono unbalanced | before the faders |
+| IO1 | Left, Right | out | jack | mono each; balancing not stated | the stereo mix |
+| IO2 | One output per drum, and click (16) | out | jack | mono; balancing not stated | before the faders |
 | IO3 | Trigger in 1–5 | in | jack | pulse | see [midi-documented.md](https://wiki.jamtronix.com/linndrum/midi-documented/index.md#messages) |
 | IO4 | Trigger out | out | jack | 5 V pulse | |
 | IO5 | Sync in, out | in, out | jack | 0–5 V, 48 per quarter note | |
 | IO6 | Cassette in, out | in, out | jack | data | patterns and songs |
 | IO7 | CV in 1–2 | in | jack | 0–5 V | tuning |
 | IO8 | Remote play/stop | in | jack | footswitch | |
-| IO9 | Mains | in | cable | 90–135 V AC; 220 V by switch | |
+| IO9 | Mains | in | cable | 90–135 V AC; internally switchable to 180–270 V AC | |
 
 ## Block diagrams
 

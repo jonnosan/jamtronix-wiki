@@ -2,6 +2,8 @@
 
 ## I/O
 
+All rows: documented (the designer's MidiGAL pages), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | MIDI IN | in | not stated | MIDI, also firmware updates | |

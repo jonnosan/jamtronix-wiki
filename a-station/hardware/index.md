@@ -5,6 +5,8 @@ chip photos published by [polynominal.com](https://www.polynominal.com/novation-
 
 ## I/O
 
+All rows: documented (A-Station User Guide, specifications), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | OUTPUTS LEFT, RIGHT | out | 2 × 1/4" jack | analogue audio, mono each, line level; balanced or not: not stated | stereo pair; either alone for mono |

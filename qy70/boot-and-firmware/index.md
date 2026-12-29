@@ -28,6 +28,8 @@ the key combination.
 The firmware has a full factory **TEST** mode with its own screens (headed `QY70 TEST`, with AUTO / MANUAL / MIDI
 sub-modes). Its menu, read from the strings at `0x0d358c`, offers these items [code]:
 
+All rows: code (the test-menu strings at `0x0d358c`), unless a row says otherwise.
+
 | ID | No. | Item |
 |---|---|---|
 | L1 | 01 | RAM R/W |

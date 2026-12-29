@@ -10,6 +10,8 @@ edges, so the receiver reads edge *timing*, not audio samples. Sizes and hashes 
 
 A near-square full-scale carrier where **one cycle = one bit**:
 
+All rows: code (the maker's WAVs, 16 Dec 2026).
+
 | ID | Symbol | Cycle length @44.1 kHz | Frequency | Bit |
 |---|---|---|---|---|
 | B1 | short | 10 samples | 4410 Hz | 1 (mark / idle) |
@@ -33,6 +35,8 @@ Each packet is an idle gap of ones, a single 0 start bit, then payload bytes LSB
 Header fields after the magic, by the struct in that decoder source: a 4-byte device id (`B2 2F 00 FF` bass,
 `A8 2F 00 FF` beats: its first two bytes are the product word found in every pattern), a block code, a count,
 and the version as two bytes (`01 02`, `01 04`).
+
+All rows: code (the decoded update streams).
 
 | ID | Stream | Data packets | Fill packets | Footer | Image |
 |---|---|---|---|---|---|
@@ -77,6 +81,8 @@ There is no further SYNC data channel in normal operation.
 
 A factory test mode is documented in the service manual and matched in the firmware (a test-function pointer
 table around image `0xaea4`). Entry on the bass: B11; the inspection number shows on the 7-segment display.
+
+All rows: documented (the service manual), matched in the code, unless a row says otherwise.
 
 | ID | No. | Inspection |
 |---|---|---|

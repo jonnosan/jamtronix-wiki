@@ -35,6 +35,8 @@ patch's AFX overlay bank as bank × 8 [measured 17 Dec 2026].
 New here — Novation's documents give the `4E`/`4F` SysEx frame ([midi-documented.md](https://wiki.jamtronix.com/bass-station-2/midi-documented/index.md), S10 and S11) but not the body. Read from the code [code; the per-field
 parameter names are inferred]:
 
+All rows: code (the firmware image; the per-field parameter names inferred), unless a row says otherwise.
+
 | ID | Field | Detail |
 |---|---|---|
 | O1 | Slot size | **81 bytes** (`0x51`): byte[0] = occupied flag (`0x00` written, `0xFF` empty), then 80 bytes of patch-parameter image |

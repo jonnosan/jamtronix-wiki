@@ -5,6 +5,8 @@ line after undoing the reversed address lines of the dumps. The effects chip has
 
 ## I/O
 
+All rows: documented (QuadraVerb owner's manual: back panel and specifications), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | INPUT LEFT | in | 1/4" | mono (balanced/unbalanced not stated) | 1 MΩ stereo |

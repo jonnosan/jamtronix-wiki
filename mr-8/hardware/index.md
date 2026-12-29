@@ -7,6 +7,8 @@ part numbers need photos of the board.
 
 IO1–IO6: sockets and labels measured 22 Dec 2026 on a unit's top panel. IO7–IO10 come from the firmware and published descriptions, and USB card access was used on a unit (24 Dec 2026); the unit's other faces were not examined.
 
+All rows: measured 22 Dec 2026 (IO1–IO6, a unit's top panel); IO7–IO10 code and published descriptions, unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | INPUT A, XLR | in | XLR | mic or line, mono balanced | panel says BAL |

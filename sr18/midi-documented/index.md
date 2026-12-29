@@ -12,6 +12,8 @@ Details in [sources.md](https://wiki.jamtronix.com/sr18/sources/index.md).
 
 ## Conventions
 
+All rows: documented (SR18 Reference Manual, W1), unless a row says otherwise.
+
 | ID | Item | Value |
 |---|---|---|
 | V1 | Ports | MIDI IN; one MIDI OUT. Setup p7 (MIDITHRU) merges what arrives at MIDI IN into MIDI OUT. No USB |
@@ -21,6 +23,8 @@ Details in [sources.md](https://wiki.jamtronix.com/sr18/sources/index.md).
 ## Messages
 
 ### Notes
+
+All rows: documented (SR18 Reference Manual, W1), unless a row says otherwise.
 
 | ID | Item | Detail |
 |---|---|---|
@@ -32,6 +36,8 @@ Details in [sources.md](https://wiki.jamtronix.com/sr18/sources/index.md).
 | N6 | Pitch bend | Bass only |
 
 ### Other messages
+
+All rows: documented (SR18 Reference Manual, W1), unless a row says otherwise.
 
 | ID | Message | Detail |
 |---|---|---|
@@ -70,6 +76,8 @@ to one running-status state machine (`0x3FA0`, `midi\midi.c`): a status byte is 
 16-type transition table at `0x401070` gives the next state, and the 33-entry table at `0x42540C` is the switch on
 that state. Both tables are fixed data, not built at run time. Each action posts a message on the firmware's message
 bus, and the subsystems listening for that message act on it.
+
+All rows: code (the receive state machine and its tables), unless a row says otherwise.
 
 | ID | Received | What the SR18 does | Gate |
 |---|---|---|---|

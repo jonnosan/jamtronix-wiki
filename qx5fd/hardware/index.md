@@ -4,6 +4,8 @@ From Yamaha's QX5FD owner's manual, specifications page ([polynominal](https://w
 
 ## I/O
 
+All rows: documented (QX5FD owner's manual, specifications, p. 80), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | MIDI IN | in | 5-pin DIN | MIDI | recorded; sync and dump requests |

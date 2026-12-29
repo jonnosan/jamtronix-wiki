@@ -10,6 +10,8 @@ works.
 TR-626 (documented: [service notes](https://www.polynominal.com/roland-tr626/roland-tr626-service-manual.pdf); the count of
 jacks reported by [Music Technology, Nov 1987](https://www.muzines.co.uk/articles/roland-tr626/2125)):
 
+All rows: documented (TR-626 service notes; the count of jacks reported by Music Technology, Nov 1987), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | L, R/MONO | out | 1/4" jack | mono unbalanced each | 6.0 V p-p at most; R alone gives the mono mix |
@@ -24,6 +26,8 @@ jacks reported by [Music Technology, Nov 1987](https://www.muzines.co.uk/article
 | IO10 | DC 9V | in | jack | 9 V DC, 50 mA (450 mW), from a BOSS PSA adaptor; polarity not stated | or six AA (UM-3) cells, about 16 hours |
 
 TR-505 (documented: [service notes](https://www.polynominal.com/roland-tr505/roland-tr505-service-manual.pdf)):
+
+All rows: documented (TR-505 service notes), unless a row says otherwise.
 
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|

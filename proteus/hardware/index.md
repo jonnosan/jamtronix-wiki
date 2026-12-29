@@ -8,6 +8,8 @@ The sockets are from the [operation manual](https://www.manualslib.com/manual/89
 
 ## I/O
 
+All rows: documented (operation manual), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | Main L, R | out | 2 × 1/4" jack | mono unbalanced each | +4 dB into 600 Ω at most, 100 Ω out (documented) |

@@ -7,6 +7,8 @@ it was traced or probed.
 
 ## I/O
 
+All rows: documented (QY70 owner's manual: rear panel and connections), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | LINE OUT/PHONES | out | stereo mini jack | analogue audio, stereo; balanced or not: not stated | the only audio output |

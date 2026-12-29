@@ -2,6 +2,8 @@
 
 ## I/O
 
+All rows: documented (FZ-1 owner's manual), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | Line out 1–8 | out | jack | mono; balancing not stated | 1 kΩ, 0.3 V RMS on the FZ-1; one voice each |

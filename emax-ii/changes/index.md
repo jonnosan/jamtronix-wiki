@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C7 | 30 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/emax-ii/hardware/index.md) | Tag line on single-source tables |
 | C6 | 29 Dec 2026 | [sources.md](https://wiki.jamtronix.com/emax-ii/sources/index.md) | More related projects credited |
 | C5 | 28 Dec 2026 | [sources.md](https://wiki.jamtronix.com/emax-ii/sources/index.md) | More related projects credited |
 | C4 | 28 Dec 2026 | [README.md](https://wiki.jamtronix.com/emax-ii/index.md) | Firmware-starter rows I9 to I13 |

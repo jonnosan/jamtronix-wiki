@@ -5,6 +5,8 @@ firmware drives them.
 
 ## I/O
 
+All rows: documented (the DSP1000P user's manual, D1), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | Inputs L, R (XLR) | in | 2 × XLR | mono balanced each | 60 kΩ, max +16 dBu; unbalanced use allowed |
@@ -171,6 +173,8 @@ internal RAM `0x12` (current) / `0x13` (new press). Two keys in one row read as 
 how the combinations arise [code]. The ten single-key codes K1–K10 were each read on a unit as the key was pressed
 [measured 22 Dec 2026]:
 
+All rows: measured 22 Dec 2026 (the single keys K1–K10); the combinations code, unless a row says otherwise.
+
 | ID | Code | Key | ID | Code | Key or combination |
 |---|---|---|---|---|---|
 | K1 | `0x28` | EFFECT | K8 | `0x41` | ENGINE R |
@@ -185,6 +189,8 @@ The keys were named from what each one's handler changes (the effect number, the
 value, the engine side) and from the combinations the manual documents [code].
 
 Where they sit, to the right of the wheel [documented]:
+
+All rows: documented (the user's manual), unless a row says otherwise.
 
 | ID | Row | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|---|
@@ -215,6 +221,8 @@ lighting one bit at a time on a unit:
 The DSP is loaded over the host port: a coefficient table (256 words of 4 bytes, stored sparse as runs of
 `[index, count, data]`, the rest zero) and a program (258 words of 3 bytes). Six effect programs fill the end of
 the EPROM [code]:
+
+All rows: code (REV 1.0a), unless a row says otherwise.
 
 | ID | Program at | Effects |
 |---|---|---|
@@ -278,6 +286,8 @@ peak × a release factor each sample, replaced by any larger sample: a meter wit
 host-read service that hands the CPU any coefficient on request. Routing (series or split L/R) and the choice
 between related effects are never branches in a program: each effect's load routine writes a setup table of
 address/value records, and the panel routines write the rest.
+
+All rows: code (REV 1.0a's DSP programs), unless a row says otherwise.
 
 | ID | Program | Signal flow | Spare steps |
 |---|---|---|---|

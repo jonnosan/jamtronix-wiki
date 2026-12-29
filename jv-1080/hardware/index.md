@@ -9,6 +9,8 @@ the JV-1080's chip roles and ROM sizes are also given by
 
 ## I/O
 
+All rows: documented (the owner's manuals, D1 and D2; the opto-couplers from the service notes), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | JV-880 MAIN OUT L, R | out | 2 × 1/4" jack | mono each, unbalanced (inferred); balancing not stated | |

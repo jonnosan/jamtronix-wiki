@@ -46,6 +46,8 @@ Any other byte[5] value is dropped.
 Alongside the documented commands ([midi-documented.md](https://wiki.jamtronix.com/bass-station-2/midi-documented/index.md)), these are present but undocumented
 [code]:
 
+All rows: code, unless a row says otherwise.
+
 | ID | cmd | behaviour | since |
 |---|---|---|---|
 | D1 | `04 00 <16 bytes>` | overwrites the **globals block** and stores it: MIDI channel, master tune, input gain, two settings not identified, and the **pitch and mod wheel calibration** (bytes 6–15). The length is not checked, so a short message stores leftovers from the receive buffer. The calibration needs bytes above `7F`, which SysEx cannot carry. **Do not send** | ≤pre-AFX |

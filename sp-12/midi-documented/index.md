@@ -29,6 +29,8 @@ Details in [sources.md](https://wiki.jamtronix.com/sp-12/sources/index.md).
 
 ### The note map
 
+All rows: documented (the owner's manual), unless a row says otherwise.
+
 | ID | Note | Sound | Note | Sound |
 |---|---|---|---|---|
 | T1 | C1 | Bass 1 | D#2 | Claps 2 |

@@ -26,6 +26,8 @@ Every CC that isn't special-cased, and NRPN 0–47, goes through one 176-byte ta
 NRPN *n* → entry 128 + *n*; each entry is a byte offset into the sound (program bytes 0–127, at 0xA280) or the
 globals (global byte = offset − 0xA6). It agrees with the manual except [code]:
 
+All rows: code (OS 2.1.02); the last column documented (manual v1.1), unless a row says otherwise.
+
 | ID | Message | Sets | Manual (v1.1) |
 |---|---|---|---|
 | M1 | **CC 90** | program byte 97, **Distortion Level** | not listed: the manual says distortion level has no CC |
@@ -42,6 +44,8 @@ CC 121 do nothing [code].
 
 The packed CCs (65, 67, 70, 71, 78, 79, 89) set several bit-fields at once. NRPN 104–107 set **one field** and leave
 the rest of the byte alone; the value carries the field number and the setting [code]:
+
+All rows: code (OS 2.1.02), unless a row says otherwise.
 
 | ID | NRPN | Field width | Value | Fields |
 |---|---|---|---|---|
@@ -109,6 +113,8 @@ received is passed on [code].
 
 **How an edit becomes a message.** Two tables in the image, 186 entries each, one per edit-buffer offset (program
 bytes 0–127, then 38 bytes of packed-parameter fields kept unpacked for the menus, then the 20 globals) [code]:
+
+All rows: code (OS 2.1.02), unless a row says otherwise.
 
 | ID | Table | Detail |
 |---|---|---|

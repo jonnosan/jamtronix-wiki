@@ -7,6 +7,8 @@ the pitch-CV calibration live in an on-board serial EEPROM. The firmware image a
 
 ## Storage
 
+All rows: code (firmware 1.3.7), unless a row says otherwise.
+
 | ID | Medium | Holds | Reached by |
 |---|---|---|---|
 | M1 | 64 KB on-chip program flash | the firmware (not user data) | the update file (boot-and-firmware.md) |

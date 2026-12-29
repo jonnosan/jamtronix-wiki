@@ -6,6 +6,8 @@ and figures from the S700 manual and reviews.
 
 ## I/O
 
+All rows: documented (S700 operator's manual, D1: front and rear panels), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | Line out | out | jack, front and rear | mono, balancing not stated | the mix |

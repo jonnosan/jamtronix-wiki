@@ -6,17 +6,19 @@ test programs of their own ([archived copy](https://web.archive.org/web/2025/htt
 
 ## I/O
 
+All rows: documented (TX16W owner's manual, D1: front and rear panels, specifications), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | MIXED OUTPUT I, II | out | not stated | mono unbalanced each (not stated; inferred) | the stereo mix; any voice can go to either or both |
 | IO2 | INDIVIDUAL OUTPUT 1–8 | out | not stated | mono unbalanced each (not stated; inferred) | voices 1–8; with them on, one of the two filter chips is bypassed (reported, [Enoksson and Lidström](https://web.archive.org/web/2025/http://www.dompselaar.org/Yamaha/TX16W/MP/tx/tx16w.tec)) |
-| IO3 | PHONES | out | not stated | stereo | |
-| IO4 | SAMPLE, with MIC/LINE switch and GAIN | in | not stated | mono; two passes or stereo at 33 kHz | front panel |
-| IO5 | EXT TRIG | in | not stated | trigger | plays a set note on a set channel |
-| IO6 | FOOT SW | in | not stated | switch | |
+| IO3 | PHONES | out | not stated | stereo | the same signal as the mixed outputs |
+| IO4 | SAMPLE, with MIC/LINE switch and GAIN | in | stereo phone jack | mono at 16.7, 33.3 or 50 kHz, or stereo at 33.3 kHz | front panel; LINE/MIC is a 30 dB pad |
+| IO5 | EXT TRIG | in | not stated | audio or footswitch | plays a set note, or starts sampling |
+| IO6 | FOOT SW | in | not stated | switch | starts sampling |
 | IO7 | MIDI IN, OUT, THRU | in, out, thru | 5-pin DIN | MIDI | |
-| IO8 | EXT. PORT | in, out | not stated | RS-422 | reserved by Yamaha for later software; used by Typhoon |
-| IO9 | Disk drive | in, out | built in | 3.5-inch, 720 KB double density | the controller cannot drive a 1.44 MB disk |
+| IO8 | EXT. PORT | in, out | not stated | RS-422 (reported, Enoksson and Lidström) | reserved by Yamaha for later high-speed transfer; used by Typhoon (reported, [NuEdge](http://www.nuedge.net/typhoon2000/WhatIsTyphoon.htm)) |
+| IO9 | Disk drive | in, out | built in | 3.5-inch, 720 KB double density | the controller cannot drive a 1.44 MB disk (reported, Enoksson and Lidström) |
 | IO10 | Mains | in | not stated | 120 V, or 220/240 V; 25 W | internal supply, so no DC polarity applies |
 
 ## Block diagrams

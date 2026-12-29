@@ -5,6 +5,8 @@ unless a row says otherwise; addresses and ROM sizes from the [MAME driver](http
 
 ## I/O
 
+All rows: documented (HR-16/HR-16B service manual 1.00), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | Output 1, left and right | out | 1/4" jacks | two mono unbalanced jacks making a stereo pair | goes through the volume slider; a voice is panned by sending it to left and right separately (documented) |

@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C15 | 30 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/pyramid/boot-and-firmware/index.md), [file-formats.md](https://wiki.jamtronix.com/pyramid/file-formats/index.md), [hardware.md](https://wiki.jamtronix.com/pyramid/hardware/index.md) | Tag line on single-source tables |
 | C14 | 30 Dec 2026 | [README.md](https://wiki.jamtronix.com/pyramid/index.md), [boot-and-firmware.md](https://wiki.jamtronix.com/pyramid/boot-and-firmware/index.md#F3) | Current build pyram0d (4.03-M6); boot-loader strings |
 | C13 | 29 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/pyramid/boot-and-firmware/index.md#ghidra-quick-start), [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/pyramid/ghidra-labels.csv) | Ghidra quick start and labels file |
 | C12 | 29 Dec 2026 | [pyraos-4.03-m6.md](https://wiki.jamtronix.com/pyramid/pyraos-4.03-m6/index.md) | Rewritten for 4.03-M6; renamed from pyraos-4.03-m3.md |

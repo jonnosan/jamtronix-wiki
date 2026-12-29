@@ -7,6 +7,8 @@ m1macrophage from the service manual and schematics. Nothing was checked on a un
 
 ## I/O
 
+All rows: documented (owner's manuals), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | Mixed outputs: LEFT, RIGHT, MONO | out | jack, rear | mono unbalanced each (not stated; inferred) | the six voices panned by the program into left and right |

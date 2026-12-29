@@ -8,6 +8,8 @@ beats service manual was found.
 
 ### volca bass
 
+All rows: documented (volca bass owner's manual, specifications and panel), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | Headphone | out | 3.5 mm TRS | analogue audio, stereo; balanced or not: not stated | the only audio output; mutes the speaker. Both channels carry the same signal, so a balanced input (tip minus ring) nearly cancels it: use a mono plug there (measured 12 Dec 2026) |
@@ -18,15 +20,19 @@ beats service manual was found.
 
 ### volca beats
 
+All rows: documented (volca beats owner's manual, specifications and panel), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO6 | Headphone | out | 3.5 mm TRS | analogue audio, stereo; balanced or not: not stated | the only audio output; mutes the speaker |
-| IO7 | MIDI IN | in | 5-pin DIN | MIDI | |
+| IO7 | MIDI IN | in | 5-pin DIN | MIDI | connector seen on a unit (measured 26 Dec 2026) |
 | IO8 | SYNC IN | in | 3.5 mm TS | analogue clock pulse | 20 V max |
 | IO9 | SYNC OUT | out | 3.5 mm TS | analogue clock pulse | 5 V, 15 ms |
-| IO10 | DC 9V | in | DC barrel (9 V) | power | centre positive (symbol on the case); optional adaptor |
+| IO10 | DC 9V | in | DC barrel (9 V) | power | centre positive (symbol on the case, measured 26 Dec 2026); optional adaptor |
 
 ### volca fm
+
+All rows: documented (volca fm owner's manual, specifications and panel), unless a row says otherwise.
 
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
@@ -218,6 +224,8 @@ Sources: [REWORKD](https://github.com/labestiaroot/vbassreworkd), [mpasserini/vo
 | M9 | `0x40020000` | MIDI UART | code |
 
 Key routines, for anyone reading the same builds:
+
+All rows: code.
 
 | ID | Routine | bass 1.02 | beats 1.04 |
 |---|---|---|---|

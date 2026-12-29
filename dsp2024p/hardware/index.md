@@ -6,6 +6,8 @@ roles come from how the firmware drives them and from the photos. The DSP2024P s
 
 ## I/O
 
+All rows: reported ([Sound On Sound](https://www.soundonsound.com/reviews/behringer-virtualizer-pro): "MIDI In, Out and Thru", balanced jacks and XLRs), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | Audio inputs | in | balanced 1/4" jacks and XLR | stereo, balanced or unbalanced; a −10 dBV / +4 dBu button for each channel | reported ([Sound On Sound](https://www.soundonsound.com/reviews/behringer-virtualizer-pro)) |

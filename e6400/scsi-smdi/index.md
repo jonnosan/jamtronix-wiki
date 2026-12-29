@@ -6,6 +6,8 @@ What an E-mu E6400 does when its SCSI port is connected to a [SCSI2Pi](https://g
 sampler). Everything marked *measured* was done on one unit on 22 and 23 Dec 2026. Provenance tags are explained in the
 [top-level README](https://wiki.jamtronix.com/about/index.md#provenance).
 
+All rows: measured 22–23 Dec 2026 (the setup used), unless a row says otherwise.
+
 | ID | Item | Value |
 |---|---|---|
 | I1 | Unit | one E6400 Classic running our [EOS 4.63](https://wiki.jamtronix.com/e6400/eos-4.63/index.md) (SCSI behaviour as in 4.62; only the INQUIRY revision text differs) |

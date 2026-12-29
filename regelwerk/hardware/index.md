@@ -5,6 +5,8 @@ processor, RAM or other chip besides the EPROM type; no schematic or service man
 
 ## I/O
 
+All rows: documented (Doepfer's manuals, D1 and D2), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | MIDI IN 1, MIDI IN 2 | in | 5-pin DIN | MIDI | control, sync, remote values and SysEx dumps; little or no merge to the outputs |

@@ -7,6 +7,8 @@ every I/O address below is referenced in the 1.50 master image read here (code).
 
 ## I/O
 
+All rows: documented (Yamaha's owner's manuals, D1 and D2), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | STEREO OUT L/MONO, R | out | jack | mono unbalanced each (not stated; inferred) | main outputs |

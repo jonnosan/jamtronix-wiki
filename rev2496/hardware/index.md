@@ -5,6 +5,8 @@ unit and the 1.2 firmware. No unit examined here.
 
 ## I/O
 
+All rows: documented (the user manual and the specification sheet), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | Analog inputs (XLR) | in | 2 × XLR | mono balanced each | About 22 kΩ, max +16 dBu |

@@ -6,6 +6,8 @@ image unless tagged otherwise.
 
 ## I/O
 
+All rows: documented (Bass Station II User Guide, v5: rear panel, power and the EXT IN gain range), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | LINE OUTPUT (MONO) | out | 1/4" jack | analogue audio, mono unbalanced | |

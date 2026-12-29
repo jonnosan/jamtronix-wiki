@@ -31,6 +31,8 @@ firmware (his updated *SMDIPepTalk*, W14 in [sources.md](https://wiki.jamtronix.
 (P5, [below](#graphics-commands-30)) is from it. Its everyday commands were worked out from traffic before this
 page, mostly on Ultra units:
 
+All rows: reported (the linked projects), unless a row says otherwise.
+
 | ID | Earlier public work | What it covers |
 |---|---|---|
 | E1 | [midimachines, "Talking SysEx with E-MU Ultra" (2016)](https://midimachines.wordpress.com/2016/04/30/arduino-midi-and-sampler-ultra-series/) | the session open (`10`) and its `7F 11 00 08` reply, close, and key press/release messages, captured between an Ultra and a Windows program called E-remote |
@@ -74,6 +76,8 @@ commands those clients don't use.
 
 **What the unit sends while a session is open** [code]:
 
+All rows: code (EOS 4.62), unless a row says otherwise.
+
 | ID | Message | When |
 |---|---|---|
 | Q1 | `F0 18 7F ss dd 40 kL kH p F7` | every key press and release **on the unit's own panel** (the panel mirror) |
@@ -82,6 +86,8 @@ commands those clients don't use.
 
 **Front-panel key codes** (rack model; from the key table at 0xDDB2A and the Panel Test names) [code; the mode keys,
 soft keys, ENTER, EXIT, cursors and Inc/Dec measured 11–14 Dec 2026]:
+
+All rows: code; the mode keys, soft keys, ENTER, EXIT, cursors and Inc/Dec also measured 11–14 Dec 2026, unless a row says otherwise.
 
 | ID | Code | Button | ID | Code | Button |
 |---|---|---|---|---|---|
@@ -173,6 +179,8 @@ and destination `t`. Queued like the editor messages; registered at boot (0xAE38
 
 Replies [code]:
 
+All rows: code (EOS 4.62), unless a row says otherwise.
+
 | ID | Reply | Form |
 |---|---|---|
 | L14 | list | `F0 18 21 dd 12 tt`, then entries `09 L n n n 20 <16-character name>` (L = a type letter, D/F/B/P/S…; nnn = three ASCII digits; samples above 999 use x or y), then `F7` |
@@ -202,6 +210,8 @@ Replies [code]:
 EOS is an SMDI target only: it never starts a SCSI conversation with anything but a disk. A host on the bus sends
 SCSI SEND/RECEIVE carrying an `SMDI` header, a message ID and a 3-byte length (entry 0xB1AA2, table at 0x139FE0)
 [code]. What was tried on a unit is in [scsi-smdi.md](https://wiki.jamtronix.com/e6400/scsi-smdi/index.md).
+
+All rows: code (EOS 4.62), unless a row says otherwise.
 
 | ID | SMDI message | Handler | Function |
 |---|---|---|---|

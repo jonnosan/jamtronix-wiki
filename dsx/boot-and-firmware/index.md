@@ -13,6 +13,8 @@ No image is linked here. [Electrongate's Oberheim page](https://www.electrongate
 
 From the service manual's software history and the ECOs; all documented.
 
+All rows: documented (the service manual's software history and the ECOs), unless a row says otherwise.
+
 | ID | Version | Date | ECO, EPROM labels | Changes |
 |---|---|---|---|---|
 | H1 | 1.00 | 1981 | — | first software, 3,000-note units; shows `DSX 1.00 (C)1981` |
@@ -48,6 +50,8 @@ No power-on key combination is documented. These work on a running unit; all doc
 ### Test program
 
 Loaded from the diagnostic cassette ([B4](#B4)); all documented ([service manual](https://www.electrongate.com/obfiles/DSX/DSXServiceManual.pdf#page=7), [page 8](https://www.electrongate.com/obfiles/DSX/DSXServiceManual.pdf#page=8)).
+
+All rows: documented (service manual pages 7–8), unless a row says otherwise.
 
 | ID | Button | Test |
 |---|---|---|

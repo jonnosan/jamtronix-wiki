@@ -5,6 +5,8 @@ From E-mu's Drumulator service manual, version 1.0 of 11 April 1983 with ECOs to
 
 ## I/O
 
+All rows: documented (Drumulator service manual 1.0), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | Mix out | out | 1/4" jack | mono unbalanced | MIX VOLUME sets it; the channel outputs are not affected |

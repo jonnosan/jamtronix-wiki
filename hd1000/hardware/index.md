@@ -5,6 +5,8 @@ found, so what each part does is from the owner's manual's circuit description, 
 
 ## I/O
 
+All rows: documented (the owner's manual's specifications), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | INPUT | in | 1/4" TS | mono unbalanced | Mic, instrument or line; 500 kΩ line, 5 kΩ mic |

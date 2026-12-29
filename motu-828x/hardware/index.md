@@ -7,6 +7,8 @@ connectors are MOTU's published figures, reported; the host ports and MIDI are a
 
 ## I/O
 
+All rows: reported (MOTU's published figures); the host ports and MIDI also code, unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | MIDI IN | in | 5-pin DIN | MIDI | |

@@ -19,6 +19,8 @@ No card, disk or tape. Everything a user keeps goes out as SysEx.
 From [gmcnaught/synthcores](https://github.com/gmcnaught/synthcores/blob/main/cores/proteus/docs/hardware-notes.md),
 checked there on two sound sets (reported):
 
+All rows: reported ([gmcnaught/synthcores](https://github.com/gmcnaught/synthcores/blob/main/cores/proteus/docs/hardware-notes.md)), unless a row says otherwise.
+
 | ID | Item | Value |
 |---|---|---|
 | R1 | Words | 16-bit signed; word n is in chip pair n mod 4, at chip address n ÷ 4; one chip of a pair holds the high bytes |

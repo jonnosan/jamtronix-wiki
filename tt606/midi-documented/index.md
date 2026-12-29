@@ -13,6 +13,8 @@ Details in [sources.md](https://wiki.jamtronix.com/tt606/sources/index.md).
 
 ## Conventions
 
+All rows: documented (A1), unless a row says otherwise.
+
 | ID | Item | Value |
 |---|---|---|
 | V1 | Ports | DIN MIDI IN; DIN MIDI OUT that becomes THRU with a rear switch; no USB |
@@ -22,6 +24,8 @@ Details in [sources.md](https://wiki.jamtronix.com/tt606/sources/index.md).
 ## Messages
 
 ### Notes
+
+All rows: documented (A1), unless a row says otherwise.
 
 | ID | Voice | Note (manual) |
 |---|---|---|
@@ -36,6 +40,8 @@ Velocity 1–111 is a normal hit, 112–127 an accent; sent as 64 (normal) and 1
 
 ### Control changes (received; the "tone" ones also sent)
 
+All rows: documented (A1), unless a row says otherwise.
+
 | ID | CCs | Function |
 |---|---|---|
 | C1 | 16 / 17 / 18 | auto-fill interval (0/1/2/4/8/16) / flam time / shuffle |
@@ -43,6 +49,8 @@ Velocity 1–111 is a normal hit, 112–127 an accent; sent as 64 (normal) and 1
 | C3 | per voice, after its tone CC | "nuance" shape (0–31), nuance amount, gate/mute; CY, OH, CH also an instrument select |
 
 ### Other messages
+
+All rows: documented (A1), unless a row says otherwise.
 
 | ID | Message | Detail |
 |---|---|---|

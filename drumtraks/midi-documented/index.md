@@ -26,6 +26,8 @@ manual CM400A (November 1983), with its "Using MIDI" and "Hidden functions" sect
 
 Key numbers (documented):
 
+All rows: documented (the operation manual), unless a row says otherwise.
+
 | ID | Keys | Instrument |
 |---|---|---|
 | K1 | 35, 36 | bass |

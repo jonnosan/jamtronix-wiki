@@ -37,6 +37,8 @@ X7 rules out — see [firmware-v2.07.md](https://wiki.jamtronix.com/sr18/firmwar
 
 From the byte-by-byte parser at image 0x139FC, a state machine that resets to idle on any byte out of place [code]:
 
+All rows: code (the parser at image 0x139FC), unless a row says otherwise.
+
 | ID | Header | For |
 |---|---|---|
 | H1 | `F0 00 00 0E 2D <cmd> … F7` | Alesis (`00 00 0E`), product `2D`: the SR18 |
@@ -45,6 +47,8 @@ From the byte-by-byte parser at image 0x139FC, a state machine that resets to id
 ### Commands
 
 The dispatch at image 0x13A70 accepts exactly these; any other value resets the parser [code]:
+
+All rows: code (the dispatch at image 0x13A70), unless a row says otherwise.
 
 | ID | `cmd` | What it does |
 |---|---|---|
@@ -88,6 +92,8 @@ name at 0x08, and its `Id` at 0x0C. **All 63 handler words are function entries*
 `0x01`–`0x0E` and `0x25`–`0x3F` are in L1 data SRAM at runtime 0xFF8079BC–0xFF807F8C (e.g. `PROGRAM_BNK` at
 0xFF807CA4), and those for `0x0F`–`0x24` in SDRAM data at runtime 0x401870–0x401A68 [code]. **63 IDs, a dense
 ascending run:**
+
+All rows: code (the property table), unless a row says otherwise.
 
 | ID | Range | Properties |
 |---|---|---|

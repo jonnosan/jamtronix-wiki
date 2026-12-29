@@ -8,6 +8,8 @@ row says otherwise. Schematic facts are tagged documented; what we read into the
 
 ## I/O
 
+All rows: documented (DSX service manual and schematics), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | Computer interface | both | 37-pin D-sub, cable of 40-way ribbon with a 37-pin plug at each end | the synth's 16 address lines, 8 data lines and its read, write, memory-request, interrupt and bus-request lines (Oberheim's parallel "System" bus) | to an OB-X, OB-SX, OB-Xa or OB-8 ([F1](https://wiki.jamtronix.com/dsx/index.md#F1)); also called the Oberheim parallel buss ([Vintage Synth Explorer](https://vintagesynth.com/oberheim/dsx), reported) |

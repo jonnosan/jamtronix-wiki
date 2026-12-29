@@ -5,6 +5,8 @@ and memory map below come from the firmware.
 
 ## I/O
 
+All rows: documented (SR18 Reference Manual, W1), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | MAIN LEFT | out | 1/4" TS | mono unbalanced | one plug alone gives mono |
@@ -110,6 +112,8 @@ flowchart LR
 
 **The three storage areas** [code]:
 
+All rows: code (the storage drivers), unless a row says otherwise.
+
 | ID | Where | Holds | Driver |
 |---|---|---|---|
 | S1 | Banked parallel flash, banks 1–31 and the directory at 0x80000 | **the samples**, plus factory programs, kits and effect presets: sample descriptors (2 bytes per sample, loop index, rate, channels) and a streaming cache with RAM copies of end and loop regions. Its table header carries the sound ROM's version string, shown on a hidden page at power-on ([boot-and-firmware.md](https://wiki.jamtronix.com/sr18/boot-and-firmware/index.md)) | `drivers\flash.c`, `tables\cache.c` |
@@ -143,6 +147,8 @@ A key code is matrix row × 8 + column + 1; the application and the boot loader'
 the codes used here. The names are the loader's own (name table at runtime `0xFFA097C4`); a held key reads low. Where
 two are given, the product strap (C5) picks: SR18 / XR20 [code].
 
+All rows: code (the boot loader's name table and the key scan), unless a row says otherwise.
+
 | ID | Row (select), codes | Col 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 |---|---|---|---|---|---|---|---|---|---|
 | KR1 | 0 (`0x04`), 1–8 | Preset | PatSng | 1 | 2 | 3 | 4 | 5 | Dec |
@@ -161,6 +167,8 @@ a Blackfin BF53x boot stream**: 260 blocks, each a 10-byte header (u32 runtime a
 image exactly and only the last is flagged final, so every runtime address is given by the file itself [code]. The
 boot loader that reads these headers is below 0x20000 and not in the file.
 
+All rows: code (the image's block headers), unless a row says otherwise.
+
 | ID | Blocks | Runtime | In the image | What |
 |---|---|---|---|---|
 | A0 | 1, ignore | (0xFF800060, 4 bytes) | 0x0000A | not loaded |
@@ -176,6 +184,8 @@ frameless leaf routines such as `memcpy` and the divide helpers), and all 63 pro
 [code].
 
 **Places in RAM** (runtime) [code]:
+
+All rows: code (runtime addresses), unless a row says otherwise.
 
 | ID | Address | What |
 |---|---|---|
@@ -199,6 +209,8 @@ and a 64 Mbit part has one row line fewer]. The low 2 MB holds the app's code, t
 (`0x1E9B8`-`0x1F35B8`, 1,920,000 bytes); only `0x1F35B8`-`0x1FFFFF` (about 48 KB) is used by nothing [code].
 
 What the 320 KB image holds, by content [code]:
+
+All rows: code (the 320 KB image), unless a row says otherwise.
 
 | ID | Image offset | Size | Contents |
 |---|---|---|---|

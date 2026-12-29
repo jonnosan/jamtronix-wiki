@@ -17,6 +17,8 @@ there against factory data (reported).
 
 ### SETUP container
 
+All rows: reported ([yuyoi/Kurzweil-1000-Rosetta](https://github.com/yuyoi/Kurzweil-1000-Rosetta/blob/main/docs/FINDINGS.md)), unless a row says otherwise.
+
 | ID | Field | Value |
 |---|---|---|
 | S1 | Signature | "SROM" at the start |
@@ -28,6 +30,8 @@ there against factory data (reported).
 | S7 | Checksum | each chip's last two bytes: a 16-bit sum of the rest |
 
 ### Wave ROM
+
+All rows: reported ([yuyoi/Kurzweil-1000-Rosetta](https://github.com/yuyoi/Kurzweil-1000-Rosetta/blob/main/docs/FINDINGS.md)), unless a row says otherwise.
 
 | ID | Field | Value |
 |---|---|---|

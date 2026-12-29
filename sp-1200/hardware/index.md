@@ -4,6 +4,8 @@ All from E-mu's SP-1200 service manual (1987, [Internet Archive](https://archive
 
 ## I/O
 
+All rows: documented (SP-1200 service manual, 1987), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | Mix out | out | 1/4" jack | mono unbalanced | the sum of the eight channels |

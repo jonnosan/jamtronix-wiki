@@ -8,6 +8,8 @@ are OCR text of scans: reference designators in particular are uncertain where a
 
 ## I/O
 
+All rows: documented (service notes and owner's manual specifications), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | MIDI IN | in | 5-pin DIN | MIDI, through a PC910 opto-isolator | documented |

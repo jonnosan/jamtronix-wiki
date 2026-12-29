@@ -21,6 +21,8 @@ NV RAM is corrupt; user presets survive it ([boot-and-firmware.md](https://wiki.
 Each stored record is only ever seen as a SysEx dump payload; the full byte tables are in
 [midi-documented.md](https://wiki.jamtronix.com/orbit-9090/midi-documented/index.md).
 
+All rows: documented (Orbit V2 Operation Manual, chapter 7), unless a row says otherwise.
+
 | ID | Record | Layout | Where (midi-documented.md) |
 |---|---|---|---|
 | C1 | a **preset** | 281 bytes: the preset number, then 136 parameters as 14-bit words, then a checksum (the parameter bytes summed mod 128) | S2 message, parameter list P1 |
@@ -37,6 +39,8 @@ How a preset is held in RAM (user presets) and in ROM (from `0x26AA0`), against 
 brackets). Read from the OS's own parameter descriptors, then checked against one unit's 256 user-preset dumps:
 decoding the ROM's factory user bank gives 248 of them exactly; the rest had been overwritten or differed in one
 value [code; measured 5 Dec 2026].
+
+All rows: code (the OS's parameter descriptors); measured 5 Dec 2026 (one unit's 256 user-preset dumps), unless a row says otherwise.
 
 | ID | Offset | Contents |
 |---|---|---|
@@ -70,6 +74,8 @@ bank of 256 (from `0x34960`) [code].
 ## ROM beat patterns
 
 The patterns are ROM only; no SysEx command writes one. 100 records in a linked list from `0x3E100` [code].
+
+All rows: code (V2.00), unless a row says otherwise.
 
 | ID | Item | Layout |
 |---|---|---|

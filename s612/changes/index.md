@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C6 | 30 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/s612/hardware/index.md) | Sources and tags for the remaining rows |
 | C5 | 30 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/s612/boot-and-firmware/index.md#ghidra-quick-start), [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/s612/ghidra-labels.csv) | Ghidra quick start and labels file |
 | C4 | 28 Dec 2026 | [sources.md](https://wiki.jamtronix.com/s612/sources/index.md) | More related projects credited |
 | C3 | 28 Dec 2026 | [README.md](https://wiki.jamtronix.com/s612/index.md) | Firmware-starter rows I9 to I13 |

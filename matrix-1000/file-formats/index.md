@@ -18,6 +18,8 @@ There is no cassette or card: SysEx is the only way off the unit (documented).
 
 From the owner's manual (documented). Each field's panel parameter number is the NRPN and opcode 06 address.
 
+All rows: documented (the owner's manual), unless a row says otherwise.
+
 | ID | Bytes | Contents |
 |---|---|---|
 | P1 | 0–7 | name, each character the low 6 bits of its ASCII code |

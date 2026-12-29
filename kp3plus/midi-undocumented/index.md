@@ -80,6 +80,8 @@ any of the firmware's three MIDI-out enqueue routines (`0x3EEA`, `0x3F42`, `0x3F
 
 **Hazards.** [code; what follows from them is inferred]
 
+All rows: code (what can happen is inferred from it), unless a row says otherwise.
+
 | ID | Message | What can happen |
 |---|---|---|
 | Z1 | `0x59`, `0x71` | no address is checked, so a wrong one overwrites the running DSP program |

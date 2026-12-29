@@ -7,6 +7,8 @@ read from one opened unit and its program ROM.
 
 ## I/O
 
+All rows: documented (D-Station user guide, D1), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | Master Output L, R | out | 2 × jack, size not stated | analogue audio, mono each, line level; unbalanced: inferred (see below) | stereo pair |
@@ -210,6 +212,8 @@ is big-endian too; decoding it little-endian invents targets above the ROM (e.g.
 real `0x50E0`, not `0xE050`). Read correctly, the start-up's absolute calls all land inside `0x0000`–`0x7FFF`.
 
 ### Program-space landmarks (code, 20 Dec 2026)
+
+All rows: code (the program ROM, 20 Dec 2026), unless a row says otherwise.
 
 | ID | Address | What |
 |---|---|---|

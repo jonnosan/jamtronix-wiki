@@ -7,6 +7,8 @@ Addresses are for MAME's dump (see [README.md](https://wiki.jamtronix.com/tr-707
 
 ## I/O
 
+All rows: documented (Service Notes and owner's manual), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | MASTER OUT L | out | jack (size not stated) | mono unbalanced | drawn taking a two-contact plug |

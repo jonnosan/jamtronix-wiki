@@ -14,6 +14,8 @@ number shifted left 8 (`bank << 8`); a byte write of `[0x00, bank]` to `0x201000
 `0x20000000` then reads that bank. This is wrapped, bank-aware and non-destructive (the latch is restored to bank
 0 afterwards), in the SR-18 driver of **[jtx-remote](https://github.com/jonnosan/jtx-remote)**:
 
+All rows: code ([jtx-remote](https://github.com/jonnosan/jtx-remote)'s SR-18 driver), unless a row says otherwise.
+
 | ID | Call | What |
 |---|---|---|
 | R1 | `SR18.select_bank(n)` | make bank `n` (0–31) visible |
@@ -30,6 +32,8 @@ measured 18 Dec 2026 (the byte-write bank switch and a full bank-by-bank read ve
 
 At flash `0x80000` is a directory of named chunks:
 
+All rows: code (the firmware's TOC reader), unless a row says otherwise.
+
 | ID | Field | Detail |
 |---|---|---|
 | C1 | `u32 count` | number of entries (11 on the V1.02 ROM) |
@@ -38,6 +42,8 @@ At flash `0x80000` is a directory of named chunks:
 
 The firmware locates each table by the TOC field's address, not by the name string. The three tables it builds,
 each stored as a `u32 count` followed by `count` 16-byte records, with the item counts read from a dump:
+
+All rows: code; the counts measured 18 Dec 2026 (a ROM dump), unless a row says otherwise.
 
 | ID | Name | Records | Count (max) |
 |---|---|---|---|
@@ -56,6 +62,8 @@ A `SAMP TBL` record is 16 bytes — `u32 offset` · `u32 length` · `char name[8
 to samples by this ID.
 
 At the sample's data is a **12-byte header**, with the 16-bit PCM following inline:
+
+All rows: code (the sample loader), unless a row says otherwise.
 
 | ID | Field | Detail |
 |---|---|---|
@@ -77,6 +85,8 @@ outputs [measured 24 Dec 2026]. Something else marks the factory stereo samples,
 
 ## Multisamples and programs
 
+All rows: code (the table loader), unless a row says otherwise.
+
 | ID | Structure | Detail |
 |---|---|---|
 | X1 | **Multisample** (`MSAMPTBL`) | a 16-byte index record `{offset, length=0x124, name[8]}` → a 292-byte keymap descriptor of up to **16 key/velocity zones**, each 18 bytes: an 8-byte sample-ID key + level/key-range/tune params. The named sounds (`Kick`, `AmbKik`, `CloseKk1`, `DeepKik`, …) are here |
@@ -91,6 +101,8 @@ and which program (kit) and multisample use each sample can be followed by name.
 
 Each of the 16 zones is 18 bytes: the 8-byte sample-ID, then nine parameter bytes. Read from the dump (a
 velocity-layered drum and a key-split, detuned bass sound) and the voice code:
+
+All rows: code (the voice code; values from the ROM dump), unless a row says otherwise.
 
 | ID | Byte | Field |
 |---|---|---|
@@ -107,6 +119,8 @@ record per zone from these and finds the sample by a binary search on its ID [co
 the dump)]. Fine tune is limited to ±3600, cents by its use [inferred].
 
 After the 16 zones (288 bytes) come four bytes for the whole sound [code (values from the dump)]:
+
+All rows: code (values from the ROM dump), unless a row says otherwise.
 
 | ID | Byte | Field |
 |---|---|---|

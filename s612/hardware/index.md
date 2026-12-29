@@ -7,6 +7,8 @@ and was not read.
 
 ## I/O
 
+All rows: documented (S612 owner's manual, D1: panel and connections), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | Output | out | jack | mono, balancing not stated | the mix |

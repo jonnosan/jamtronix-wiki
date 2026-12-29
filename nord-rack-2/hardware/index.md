@@ -16,7 +16,7 @@ For the Nord Lead 2 and Rack 2 only the DSP type is reported, and the sources di
 | IO4 | Sustain pedal | in | 1/4" jack | footswitch | documented |
 | IO5 | Control pedal | in | 1/4" TRS jack | expression pedal with a stereo plug | documented |
 | IO6 | PCMCIA card slot (Nord Lead 2, Rack 2) | — | PC card | 64 KB battery-backed SRAM card, formatted by the unit | documented; the 2X has none |
-| IO7 | Power | in | not stated | | not stated in the text read |
+| IO7 | Power | in | not stated | | documented: not stated in the text read |
 
 ## Block diagrams
 

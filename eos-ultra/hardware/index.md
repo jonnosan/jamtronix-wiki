@@ -9,14 +9,14 @@ For the E4XT Ultra unless stated; the other models differ as in the comparison c
 | IO1 | Main and submix outputs | out | 1/4-inch jack | mono balanced each | 8 (E5000 Ultra: 4), 16 with the 8-output expander (E5000: 12) (documented: comparison chart) |
 | IO2 | Sample inputs | in | 1/4-inch jack | mono balanced each | 20-bit sigma-delta converters (reported: [Sound On Sound](https://www.soundonsound.com/reviews/emu-e5000-ultra)) |
 | IO3 | AES/EBU in and out, word clock | in, out | XLR, BNC | digital audio, word clock | on the D-WAM board: standard on E4XT and E-Synth Ultra, option 6862 on the others (documented) |
-| IO4 | MIDI A In, Out, Thru | in, out, thru | 5-pin DIN | MIDI | all models |
+| IO4 | MIDI A In, Out, Thru | in, out, thru | 5-pin DIN | MIDI | all models (documented) |
 | IO5 | MIDI B In, Out, Thru | in, out, thru | 5-pin DIN | MIDI | on the D-WAM board (documented; reported: [Sound On Sound](https://www.soundonsound.com/reviews/emu-e4xt-ultra)) |
 | IO6 | ASCII keyboard | in | PC-AT keyboard | keyboard | on the D-WAM board (reported: [Sound On Sound](https://www.soundonsound.com/reviews/emu-e5000-ultra)) |
 | IO7 | SCSI | in, out | 50-pin | SCSI | a second port as option 6865 (documented) |
 | IO8 | ADAT | in, out | optical | 8 in, 16 out | option 6861 (documented) |
 | IO9 | Internal drives | — | SCSI (6301) or IDE (6303) | hard disk | 3.2 GB fitted in the E4XT Ultra (documented) |
-| IO10 | Floppy drive | in, out | built in | 3.5-inch HD | |
-| IO11 | Mains | in | IEC | not stated | |
+| IO10 | Floppy drive | in, out | built in | 3.5-inch HD | (documented) |
+| IO11 | Mains | in | IEC | not stated | (documented) |
 
 ## Block diagrams
 

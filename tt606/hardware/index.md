@@ -5,6 +5,8 @@ memory map here yet.
 
 ## I/O
 
+All rows: documented (TT-606 / TT-78 manual), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | OUTPUT | out | jack (size not stated) | mono (balance not stated) | main mix |

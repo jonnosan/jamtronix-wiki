@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C7 | 30 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/bcr32/hardware/index.md), [midi-documented.md](https://wiki.jamtronix.com/bcr32/midi-documented/index.md) | Tag line on single-source tables |
 | C6 | 28 Dec 2026 | [sources.md](https://wiki.jamtronix.com/bcr32/sources/index.md) | Other projects credited |
 | C5 | 28 Dec 2026 | [README.md](https://wiki.jamtronix.com/bcr32/index.md) | Firmware-starter rows I9 to I13 |
 | C4 | 26 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/bcr32/hardware/index.md#block-diagrams) | Added block diagrams |

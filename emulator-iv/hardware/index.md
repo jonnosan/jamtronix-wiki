@@ -4,6 +4,8 @@
 
 From the EIV manual's specifications (documented) unless tagged otherwise.
 
+All rows: documented (the EIV manual's specifications), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | Main outputs L, R | out | XLR and 1/4-inch TRS, the same signal | mono balanced each | +4 dBu; the e64 has the jacks only (reported: [Sound On Sound, July 1995](https://www.soundonsound.com/reviews/emu-systems-e64)) |

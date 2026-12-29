@@ -16,6 +16,8 @@ layout without opening the unit (inferred).
 
 Nothing was read or sent. The leads to try first, in order (inferred):
 
+All rows: inferred (leads to try; nothing was read or sent).
+
 | ID | Lead | Why |
 |---|---|---|
 | L1 | Record each of the four dumps and compare them | one preset against all presets gives the record size; changing one value and dumping again places it |

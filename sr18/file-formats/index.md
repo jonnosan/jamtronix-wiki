@@ -7,6 +7,8 @@ there too. Below is the data once it is off the wire.
 
 ## Storage
 
+All rows: code (the firmware's storage drivers), unless a row says otherwise.
+
 | ID | Medium | Holds | Reached by |
 |---|---|---|---|
 | M1 | serial flash (1 MB on the unit read; [hardware.md](https://wiki.jamtronix.com/sr18/hardware/index.md)) | the filesystem: the setup, user patterns, songs, drum kits and bass programs | the whole-memory MIDI dump / restore (panel-started) |
@@ -39,6 +41,8 @@ header, then up to 60 bytes of one file. The header's fields are as the filesyst
 | F2 | **Every file ends in a checksum byte**: the complement of the sum of the bytes before it, so a whole file sums to 0xFF. Checked on all 16 files, of five types | code; measured 15 Dec 2026 |
 | F3 | **The mount's rules** (block check 0x2050, file check 0x1D22): a block is valid if `Type` < 6, `Id` < 100, `NBytes` ≤ 60, `Sequence` is below the filesystem's block count and bits 29–30 are zero; a file is valid if its blocks run `Sequence` 0, 1, 2… with every block but the last full and its bytes sum to 0xFF. **A block or file that fails is freed, silently** (0x1DD0), and a counter is bumped | code |
 | F4 | **Blocks are allocated, not fixed.** A factory-reset unit kept its setup in blocks 700–702; the same unit before the reset held a pattern there and the setup in 753–755. Find a file by `Type` and `Id`, never by block number | measured 15 Dec 2026 |
+
+All rows: code (the file writers and readers named in each row), unless a row says otherwise.
 
 | ID | Type | File | Written / read by | Size (bytes) |
 |---|---|---|---|---|
@@ -185,6 +189,8 @@ gain ahead of the pad's pan and reverb send: 99 is 0 dB, 93 −3.8 dB, 78 −9.2
 0 is silent [code: the curve read from its table]. Format 1 and 2 files take 99 for both. 8–15, the name. Then the pad records (drums are pads 1–12, perc 13–24) and the file
 checksum. Each field is the byte its `PROGRAM_*` property writes in the pad's voice record
 ([midi-undocumented.md](https://wiki.jamtronix.com/sr18/midi-undocumented/index.md), S3), packed as follows [code]:
+
+All rows: code (the kit writer and the PROGRAM_* properties), unless a row says otherwise.
 
 | ID | Byte | Field (property) | Values |
 |---|---|---|---|

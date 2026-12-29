@@ -2,6 +2,8 @@
 
 ## I/O
 
+All rows: documented (the owner's and service manual, and the schematics), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | Left, Right | out | jack | mono unbalanced each | the stereo mix |

@@ -8,6 +8,8 @@ also seen in the firmware.
 
 ## I/O
 
+All rows: documented (MOTU's specifications page, D3), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | MIDI IN | in | 5-pin DIN | MIDI | |

@@ -2,6 +2,8 @@
 
 ## I/O
 
+All rows: documented (owner's manual and addendum), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | AUDIO OUT (mono) | out | 1/4" jack | mono unbalanced, up to 10 V peak to peak into 10 kΩ | muted at power-off |

@@ -4,6 +4,8 @@
 
 For the S3000XL unless noted, from the reviews.
 
+All rows: reported (the reviews linked in each row), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | Inputs L, R | in | jack | mono balanced each | two quarter-inch inputs (reported: [Wikipedia](https://en.wikipedia.org/wiki/Akai_S3000), [Sound On Sound](https://www.soundonsound.com/reviews/akai-cd3000xl) for the CD3000XL) |

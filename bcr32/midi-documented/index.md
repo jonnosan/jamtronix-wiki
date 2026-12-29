@@ -47,6 +47,8 @@ implementation chart for the BCR32 in these documents.
 
 Each key, encoder turn, encoder push and footswitch is assigned one of these (D1 p.22, p.25–34) (documented):
 
+All rows: documented (D1 p.22, p.25–34), unless a row says otherwise.
+
 | ID | Type | On | Range |
 |---|---|---|---|
 | C1 | Program Change | keys, encoders | channel 1–16, program 0–127, minimum and maximum |

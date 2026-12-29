@@ -6,21 +6,21 @@ address decoding is inside programmed PLDs, so the schematic names each chip sel
 
 ## I/O
 
-| ID | Port | Dir | Connector | Signal | Notes |
-|---|---|---|---|---|---|
-| IO1 | Main L, R | out | 2 × 1/4" TRS | analogue audio, mono balanced each | tip +, ring −; about 1.15 kΩ per leg |
-| IO2 | Sub 1, 2, 3 L, R | out | 6 × 1/4" TRS | analogue audio, mono balanced each | a plug takes that bus off Main and out of the effects |
-| IO3 | Headphones | out | jack, size not stated | analogue audio, stereo, from Main L/R only; balanced or not: not stated | |
-| IO4 | Sample L, R | in | 2 × 1/4" TRS | analogue audio, mono balanced each | |
-| IO5 | MIDI IN | in | 5-pin DIN | MIDI | |
-| IO6 | MIDI OUT | out | 5-pin DIN | MIDI | |
-| IO7 | MIDI THRU | thru | 5-pin DIN | MIDI | hardware copy of IN |
-| IO8 | SCSI | in, out | Centronics 50 | SCSI | |
-| IO9 | Floppy drive | in, out | 3.5" HD slot | floppy disk | |
-| IO10 | Power | in | IEC | mains, 100–250 V | |
-| IO11 | AES/EBU in, out | in, out | XLR | digital audio (AES/EBU) | option: breakaway board |
-| IO12 | ASCII keyboard | in | not stated | PC (AT) keyboard | option: breakaway board |
-| IO13 | Option ports 1–3 | — | not stated | MIDI B (32 channels), 8 more outputs or ADAT | option cards |
+| ID | Port | Dir | Connector | Signal | Notes | Tag |
+|---|---|---|---|---|---|---|
+| IO1 | Main L, R | out | 2 × 1/4" TRS | analogue audio, mono balanced each | tip +, ring −; about 1.15 kΩ per leg | documented (schematic, EOS technical documents) |
+| IO2 | Sub 1, 2, 3 L, R | out | 6 × 1/4" TRS | analogue audio, mono balanced each | a plug takes that bus off Main and out of the effects | documented (EOS 4.0 manual; balancing from the schematic) |
+| IO3 | Headphones | out | jack, size not stated | analogue audio, stereo, from Main L/R only; balanced or not: not stated | | documented (EOS technical documents); fed from Main only: inferred |
+| IO4 | Sample L, R | in | 2 × 1/4" TRS | analogue audio, mono balanced each | | documented (the rear panel's legend) |
+| IO5 | MIDI IN | in | 5-pin DIN | MIDI | | documented (EOS technical documents, schematic) |
+| IO6 | MIDI OUT | out | 5-pin DIN | MIDI | | documented (EOS technical documents, schematic) |
+| IO7 | MIDI THRU | thru | 5-pin DIN | MIDI | hardware copy of IN | documented (EOS technical documents, schematic) |
+| IO8 | SCSI | in, out | Centronics 50 | SCSI | | documented (EOS 4.0 manual; EOS technical documents) |
+| IO9 | Floppy drive | in, out | 3.5" HD slot | floppy disk | | documented (EOS 4.0 manual) |
+| IO10 | Power | in | IEC | mains, 100–250 V | | documented (EOS technical documents, parts list: 100–250 V supply) |
+| IO11 | AES/EBU in, out | in, out | XLR | digital audio (AES/EBU) | option: breakaway board | documented (EOS technical documents: AES/ASCII board) |
+| IO12 | ASCII keyboard | in | not stated | PC (AT) keyboard | option: breakaway board | documented (EOS technical documents: AES/ASCII board) |
+| IO13 | Option ports 1–3 | — | not stated | MIDI B (32 channels), 8 more outputs or ADAT | option cards | documented (EOS technical documents: option cards; EOS 4.0 manual: ADAT) |
 
 IO11–IO13 are absent on a unit without the breakaway board or option cards. Balancing of the outputs is from
 the schematic; of the sample inputs, from the rear panel's legend.
@@ -202,6 +202,8 @@ From a sweep of every absolute address in EOS 4.62, labelled by what the surroun
 
 **CPU RAM at run time** (1 MB unit) [code]:
 
+All rows: code (EOS 4.62, a 1 MB unit), unless a row says otherwise.
+
 | ID | Range | Contents |
 |---|---|---|
 | B1 | 0xF00400–0xF083FF | initialised data (32 KB), copied from flash 0x138000 at reset |
@@ -216,6 +218,8 @@ From a sweep of every absolute address in EOS 4.62, labelled by what the surroun
 ### Interrupts and timing
 
 **MFP vectors** (base 0x40) [code]:
+
+All rows: code (EOS 4.62), unless a row says otherwise.
 
 | ID | Vector | Source | Handler |
 |---|---|---|---|

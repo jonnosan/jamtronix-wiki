@@ -20,6 +20,8 @@ hold it to build an update file); the table is not reproduced here.
 
 The LDR headers give each block's load address, so the runtime map falls straight out [code]:
 
+All rows: code (the LDR block headers).
+
 | ID | Region | Load address | What |
 |---|---|---|---|
 | M1 | L1 instruction SRAM | 0xFFA00000 | fast code: the RTOS and drivers (no USB/MIDI command handling) |
@@ -56,6 +58,8 @@ The key-identity mapping is cross-checked by the update combo matching TASCAM's 
 
 A full production-test suite with its own display task and a 12-item menu (navigate with the transport/dial, ENTER
 to run a test). Read from the firmware and entered on a unit [code; measured 15 Dec 2026]:
+
+All rows: code; measured 15 Dec 2026 (entered on a unit).
 
 | ID | Menu item | Tests |
 |---|---|---|

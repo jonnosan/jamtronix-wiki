@@ -7,13 +7,15 @@ no memory map.
 
 ## I/O
 
+All rows: documented (Morpheus operation manual, FI420 Rev. C: Basic Setup), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | Outputs, three stereo pairs | out | 6 × 1/4" jack | mono each; balancing not stated | four of them double as effect send and return points |
 | IO2 | Headphones (front) | out | jack | stereo | |
 | IO3 | MIDI In, Out, Thru | in, out | 5-pin DIN | MIDI | |
-| IO4 | Memory card (front) | in, out | credit-card slot (PCMCIA SRAM on the UltraProteus) | presets, hyperpresets, midimaps | |
-| IO5 | Mains | in | IEC inlet | AC, 110–240 V auto-switching | |
+| IO4 | Memory card (front) | in, out | credit-card slot (PCMCIA SRAM on the UltraProteus: reported, [polynominal](http://www.polynominal.com/site/studio/gear/synth/emu-ultraproteus/index.html)) | presets, hyperpresets, midimaps | |
+| IO5 | Mains | in | not stated | AC; switches itself between 110 and 220 V | no voltage selector |
 
 ## Block diagrams
 

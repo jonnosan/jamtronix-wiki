@@ -46,6 +46,8 @@ Bit i of plane 0 OR plane 1 fires trigger line i; plane 1 alone selects the seco
 voice-select latch. Line names reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr707.cpp)); the
 rest code.
 
+All rows: code; the line names reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr707.cpp)), unless a row says otherwise.
+
 | ID | Bit | Line | Plane 0 only | Plane 1 only | Both planes |
 |---|---|---|---|---|---|
 | E1 | 0 | BD | BD1 | BD2 | not written by the panel |
@@ -131,6 +133,8 @@ the voice-ROM tool in [ostrich-7765](https://github.com/Helge666/ostrich-not-emu
 | V4 | Rates | the toms at 12.5 kHz, everything else at 25 kHz; the voice board updates each voice every 40 µs | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr707.cpp)); documented (service notes p.7) |
 | V5 | Byte order | the dumps are already in playing order (no swap of two address lines gives a better-ordered stream) | code |
 | V6 | Cymbals | IC19 crash, IC22 ride: one sound each over the whole 32 KB at 25 kHz. The ROMs hold 8-bit data of which the board plays only D7-D2 (a 6-bit DAC); the low bits look like real data, not filler | code; 6-bit DAC reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr707.cpp)); low bits inferred |
+
+All rows: code, unless a row says otherwise.
 
 | ID | Slot | ROM | Sound(s) | Rate | Length played |
 |---|---|---|---|---|---|

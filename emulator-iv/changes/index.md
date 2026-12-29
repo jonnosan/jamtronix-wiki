@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C6 | 30 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/emulator-iv/hardware/index.md) | Tag line on single-source tables |
 | C5 | 29 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/emulator-iv/boot-and-firmware/index.md#ghidra-quick-start), [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/emulator-iv/ghidra-labels.csv) | Ghidra quick start and labels file |
 | C4 | 28 Dec 2026 | All files | Firmware read: EOS 3.00b, its remote panel and differences from 4.62 |
 | C3 | 28 Dec 2026 | [sources.md](https://wiki.jamtronix.com/emulator-iv/sources/index.md) | More earlier work by others credited |

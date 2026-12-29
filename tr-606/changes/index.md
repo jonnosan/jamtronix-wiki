@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C8 | 30 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/tr-606/hardware/index.md) | Tag line on single-source tables |
 | C7 | 30 Dec 2026 | [README.md](https://wiki.jamtronix.com/tr-606/index.md), [hardware.md](https://wiki.jamtronix.com/tr-606/hardware/index.md) | Hazard tag; track 8 capacity |
 | C6 | 28 Dec 2026 | [sources.md](https://wiki.jamtronix.com/tr-606/sources/index.md), [boot-and-firmware.md](https://wiki.jamtronix.com/tr-606/boot-and-firmware/index.md#firmware-update), [README.md](https://wiki.jamtronix.com/tr-606/index.md), [hardware.md](https://wiki.jamtronix.com/tr-606/hardware/index.md) | More related projects credited; SuperOS-606, RE-CPU and TR-6oh6 boards |
 | C5 | 28 Dec 2026 | [README.md](https://wiki.jamtronix.com/tr-606/index.md) | Firmware-starter rows I9 to I13 |

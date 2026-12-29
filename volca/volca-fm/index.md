@@ -4,11 +4,11 @@ The original volca fm (2016): 6-operator, 3-voice FM with a 16-step sequencer, M
 read for this model**: this page collects what is documented and what others have published. The fm2 is a different
 product (MIDI IN and OUT, other firmware) and is not covered.
 
-| ID | Item | Value |
-|---|---|---|
-| I1 | Firmware studied | none read. The maker's latest is **1.07** (10 Sep 2019, [Korg](https://www.korg.com/us/support/download/software/0/558/3012/)); 1.08 and 1.09 exist only as an unofficial build |
-| I2 | Units examined | none |
-| I3 | Findings as of | 20 Dec 2026 |
+| ID | Item | Value | Tag |
+|---|---|---|---|
+| I1 | Firmware studied | none read. The maker's latest is **1.07** (10 Sep 2019, [Korg](https://www.korg.com/us/support/download/software/0/558/3012/)); 1.08 and 1.09 exist only as an unofficial build | documented (Korg's download page); the unofficial build reported |
+| I2 | Units examined | none | — |
+| I3 | Findings as of | 20 Dec 2026 | — |
 
 ## Documented MIDI
 

@@ -25,6 +25,8 @@
 **The diagnostics menu** ("DIAGNOSTICS"), as read from the code; nothing here has been run [code]. Expect to leave it
 by switching off.
 
+All rows: code (V2.00; nothing run), unless a row says otherwise.
+
 | ID | Item | Needs | Safe for user data? |
 |---|---|---|---|
 | G1 | 3 Panel, 4 LCD | someone pressing buttons and looking | yes |
@@ -41,6 +43,8 @@ Back up user presets, Beats data and Master settings over SysEx before running a
 ## Factory values
 
 What the reset in B3a (also run by the diagnostics' Initialize) writes [code, 0x32B6 and 0x50448].
+
+All rows: code (the reset at 0x32B6 and 0x50448), unless a row says otherwise.
 
 | ID | Setting | Factory value |
 |---|---|---|

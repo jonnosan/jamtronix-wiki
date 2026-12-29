@@ -8,6 +8,8 @@ checked against the schematic. Nothing was measured.
 
 ## I/O
 
+All rows: documented (H3000 manual, D1; the opto-isolator from the service manual, D2), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | Audio In L, R | in | 2 × female XLR | mono balanced each (pin 3 positive) | +4 dBm or −10 dBm by internal jumpers |

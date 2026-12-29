@@ -16,6 +16,8 @@ From the service manual's software history ([pages 1](https://www.manualslib.com
 [2](https://www.manualslib.com/manual/1846272/Alesis-Mmt-8.html?page=12), [3](https://www.manualslib.com/manual/1846272/Alesis-Mmt-8.html?page=13));
 all documented. Each version's fixes are listed under its own date line; the rows summarise them.
 
+All rows: documented (the service manual's software history).
+
 | ID | Version | Date | Changes |
 |---|---|---|---|
 | H1 | 1.02 | 1 Nov 1987 | first production |

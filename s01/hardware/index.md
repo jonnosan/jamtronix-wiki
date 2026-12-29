@@ -7,11 +7,11 @@ reviews settle the number of outputs.
 
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
-| IO1 | Input | in | 1/4 inch jack (front) | mono, not stated whether balanced | gain switch: high −52 dBm or low −12 dBm; a REC LEVEL knob. Documented |
+| IO1 | Input | in | 1/4 inch jack (front) | mono, not stated whether balanced | gain switch: high −52 dBm or low −12 dBm; a REC LEVEL knob; documented |
 | IO2 | Output | out | 1/4 inch jack, front and rear | mono, not stated whether balanced | one mixed output, on both panels (reported: [Recording Musician](https://www.muzines.co.uk/articles/steal-of-the-century/3001)) |
 | IO3 | Headphones | out | stereo 1/4 inch jack (front) | the mono mix, presumably on both channels | documented; the signal inferred |
 | IO4 | Foot switch | in | 1/4 inch jack | switch | starts playback or sampling (reported: [Vintage Synth Explorer](https://www.vintagesynth.com/akai/s01)) |
-| IO5 | MIDI IN 1, IN 2, OUT, THRU | in, out | 5-pin DIN | MIDI | one input at a time, chosen by a front-panel switch. Documented; reported ([Music Technology](https://www.muzines.co.uk/articles/akai-s01-sampler/2362)) |
+| IO5 | MIDI IN 1, IN 2, OUT, THRU | in, out | 5-pin DIN | MIDI | one input at a time, chosen by a front-panel switch; documented; reported ([Music Technology](https://www.muzines.co.uk/articles/akai-s01-sampler/2362)) |
 | IO6 | Floppy drive | — | 3.5 inch | 2DD, 2HD | documented |
 | IO7 | Mains | in | IEC | 120 V, 220–230 V or 240 V AC by region, 15 W | documented |
 

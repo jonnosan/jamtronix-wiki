@@ -7,6 +7,8 @@ specifications, unless a row says otherwise.
 
 ## I/O
 
+All rows: documented (the owner's manual's sockets and specifications), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | L/MONO, R | out | 1/4" jack | mono unbalanced each | the stereo mix |

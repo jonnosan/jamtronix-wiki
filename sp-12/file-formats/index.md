@@ -18,6 +18,8 @@ What user data the SP-12 stores and how. The program is in [boot-and-firmware.md
 
 The Cassette/Disk module: 1 for cassette or 2 for disk, then (documented: [owner's manual](https://web.archive.org/web/20061008234008/http://www.emulatorarchive.com/assets/PDF/SP-12%20User%20Manual.pdf)):
 
+All rows: documented (the owner's manual), unless a row says otherwise.
+
 | ID | Key | Operation |
 |---|---|---|
 | D0 | 0 | format (disk only) |

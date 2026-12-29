@@ -17,6 +17,8 @@ What the units store and how. The SysEx dumps are in [midi-documented.md](https:
 From [Helge666/ostrich220](https://github.com/Helge666/ostrich220/blob/main/analysis/U220-HARDWARE.md) and
 [u110-romhex-studio](https://github.com/yuyoi/u110-romhex-studio) (reported):
 
+All rows: reported (the two projects above), unless a row says otherwise.
+
 | ID | Field | Value |
 |---|---|---|
 | C1 | Size | 512 KB |

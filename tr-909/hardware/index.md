@@ -5,6 +5,8 @@ page of the owner's manual (details in [sources.md](https://wiki.jamtronix.com/t
 
 ## I/O
 
+All rows: documented (the owner's manual's specifications), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | MASTER OUT L | out | jack (size not stated) | mono unbalanced | 6 V p-p, 1 kΩ; drawn taking a two-contact plug |
@@ -162,6 +164,8 @@ Every voice write goes through an image in on-chip RAM: once per panel scan one 
 
 The port roles are from SN p.5 [documented]; the last column says what the firmware does with each [code].
 
+All rows: documented (SN p.5) for the roles; code for the last column, unless a row says otherwise.
+
 | ID | Pin | Documented role | What the code does |
 |---|---|---|---|
 | P1 | PA0–PA4, PB0–PB4 | key rows; LED scan | panel scan `012B`; LED/digit phases `01B3`–`02CC` |
@@ -182,6 +186,8 @@ The port roles are from SN p.5 [documented]; the last column says what the firmw
 ### On-chip RAM variables (selected)
 
 All code. The names are ours, or follow [lemus-dev/lemus](https://github.com/lemus-dev/lemus/blob/808eb8c4a17daa7f8b06089e2448f827dd687f2c/machines/tr909/docs/firmware.md) (reported).
+
+All rows: code (the names are ours, or follow Lemus: reported), unless a row says otherwise.
 
 | ID | Address | Use |
 |---|---|---|
@@ -244,6 +250,8 @@ All code. The names are ours, or follow [lemus-dev/lemus](https://github.com/lem
 ### Voice architecture
 
 From the service notes (SN p.4–6, p.11) [documented].
+
+All rows: documented (SN p.4–6, p.11), unless a row says otherwise.
 
 | ID | Voice | How it is made |
 |---|---|---|

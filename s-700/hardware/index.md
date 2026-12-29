@@ -2,6 +2,8 @@
 
 ## I/O
 
+All rows: documented (the owner's manuals), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | Stereo out L/R | out | 1/4" jack | mono unbalanced each | all models |

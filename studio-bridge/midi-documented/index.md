@@ -13,6 +13,8 @@ Details and links in [sources.md](https://wiki.jamtronix.com/studio-bridge/sourc
 
 ## Conventions
 
+All rows: documented (the owner's manual), unless a row says otherwise.
+
 | ID | Item | Value |
 |---|---|---|
 | V1 | Ports | MIDI IN and MIDI OUT (5-pin DIN); USB MIDI to a computer |
@@ -20,6 +22,8 @@ Details and links in [sources.md](https://wiki.jamtronix.com/studio-bridge/sourc
 | V3 | Thru | data from the computer leaves MIDI OUT; MIDI IN goes to the computer. MIDI IN never controls the unit |
 
 ## Messages
+
+All rows: documented (the owner's manual), unless a row says otherwise.
 
 | ID | Message | Sent | Received | Detail |
 |---|---|---|---|---|

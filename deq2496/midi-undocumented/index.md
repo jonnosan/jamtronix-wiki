@@ -58,6 +58,8 @@ channel mode (index 359: 1 = stereo link), the 16-character title (360–375), o
 measured by writing each value and seeing which bytes moved [measured 15 Dec 2026]; the block sizes match the
 firmware's unpacking code (2.5 `0x2DA8C`) [code].
 
+All rows: measured 15 Dec 2026 (each value written and the moved bytes seen); the block sizes code (2.5 `0x2DA8C`).
+
 | ID | Module | Indexes | Layout |
 |---|---|---|---|
 | E1 | 0 GEQ | 10–78 | 10 channel, 11 GEQ mode (1 = true response), 12 selected band; **band k (0–30): left at 13 + 2k, right at 14 + 2k**; gain offset left 75, right 76 |

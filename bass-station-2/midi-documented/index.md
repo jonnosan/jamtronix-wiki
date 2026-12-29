@@ -11,6 +11,8 @@ links in [sources.md](https://wiki.jamtronix.com/bass-station-2/sources/index.md
 
 ## Conventions
 
+All rows: documented (the user guide and Novation's New Features guides), unless a row says otherwise.
+
 | ID | Item | Value |
 |---|---|---|
 | V1 | Manufacturer ID | `00 20 29` (Novation / Focusrite) |
@@ -26,6 +28,8 @@ links in [sources.md](https://wiki.jamtronix.com/bass-station-2/sources/index.md
 ### CC and NRPN (base synth)
 
 Nearly every panel control has a CC or NRPN (full list: user guide pp. 71–74). The most useful:
+
+All rows: documented (user guide pp. 71–74), unless a row says otherwise.
 
 | ID | CC | parameter | ID | CC | parameter |
 |---|---|---|---|---|---|
@@ -48,6 +52,8 @@ retrigger.
 Frame `F0 00 20 29 00 33 00 <cmd> … F7`. "Since" is the firmware the command was first documented/present in
 (see [midi-undocumented.md](https://wiki.jamtronix.com/bass-station-2/midi-undocumented/index.md) for how the version was dated).
 
+All rows: documented (Novation's New Features guides v2.5 and v4.14), unless a row says otherwise.
+
 | ID | cmd | message | since |
 |---|---|---|---|
 | S1 | `40` | request current patch → device replies with the patch dump (`00`) | v1.x |
@@ -67,6 +73,8 @@ not publish the patch dump's byte layout; it is in [file-formats.md](https://wik
 
 ### Tuning (MIDI Tuning Standard)
 
+All rows: documented (the v2.5 New Features guide), unless a row says otherwise.
+
 | ID | message | function | since |
 |---|---|---|---|
 | T1 | `F0 7F <id> 08 02 tt ll [kk xx yy zz] …` | real-time single-note retuning into table tt (0–8), ll notes | v2.5 |
@@ -75,6 +83,8 @@ not publish the patch dump's byte layout; it is in [file-formats.md](https://wik
 9 tuning tables, the last 8 saveable. Scala-style retuning is possible.
 
 ### NRPN additions by version
+
+All rows: documented (the v2.5 and v4.14 New Features guides), unless a row says otherwise.
 
 | ID | NRPN (MSB 0) | parameter | since |
 |---|---|---|---|

@@ -2,6 +2,8 @@
 
 ## I/O
 
+All rows: documented (Pyramid User Guide and online manual, Z3 and Z2), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | MIDI IN | in | 5-pin DIN | MIDI | notes, controllers, clock, transport |

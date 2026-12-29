@@ -36,6 +36,8 @@ navigation".
 **What each button does in each mode** [code; the main uses are documented]. "–" = nothing happens.
 Stopped, unless it says so.
 
+All rows: code; the main uses are also documented, unless a row says otherwise.
+
 | ID | Where | SONG / PATT | MENU | EXIT | REC | PLAY | STOP |
 |---|---|---|---|---|---|---|---|
 | B1 | song or pattern play, stopped | own key: voice; other key: the other mode | menu | – | arms | plays | no change of screen |

@@ -27,6 +27,8 @@ There is no card or disk. Programs leave the unit only as SysEx (documented).
 The program being played, 140 bytes at CPU data `0x0100`. Places are offsets in hex. A knob byte holds 0-127 in bits 0-6 (front
 cut 0-99). Measured on 26 Dec 2026: each CC set to three values on a unit and read back, each level by sound.
 
+All rows: measured 26 Dec 2026 (each CC set to three values on a unit and read back), unless a row says otherwise.
+
 | ID | Drum | Places |
 |---|---|---|
 | E1 | 909 bass drum | level `01`, tune `00` (CC 76), attack `02` (CC 77), decay `03` (CC 78), distortion `05` high half (CC 107), pan `05` low half (CC 106), front cut `04` (CC 105) |

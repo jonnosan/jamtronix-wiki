@@ -206,6 +206,8 @@ The `value-list` pages stand for every list of values. They look alike and diffe
 
 F1 always goes **one step back**. MENU doesn't: the firmware treats it page by page [code].
 
+All rows: code.
+
 | ID | Page | MENU goes to | F1 goes to |
 |---|---|---|---|
 | G1 | most menu pages, at any depth | the MENU list | one step back |

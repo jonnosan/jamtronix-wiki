@@ -16,6 +16,8 @@ otherwise; the "4.62" column says whether a receive handler for it exists in EOS
 
 ## Conventions
 
+All rows: documented (A1–A3), unless a row says otherwise.
+
 | ID | Item | Value |
 |---|---|---|
 | V1 | E-mu header | `F0 18 21 dd`: `18` = E-mu, `21` = EOS product, `dd` = the unit's device ID (Master → MIDI, 0–126, default 0) or `7F` for any unit |

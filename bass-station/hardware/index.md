@@ -7,6 +7,8 @@ No service manual is public. The Rack's board is described from its v1.5 program
 
 The Rack, then the Super where it differs, then the keyboard.
 
+All rows: documented (the Rack, Super and keyboard user guides), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | Rack: CV In, Gate In | in | 2 sockets, type not stated | pitch CV and gate or S-trigger | converted to MIDI notes; six types, [G1–G4](https://wiki.jamtronix.com/bass-station/midi-documented/index.md#cv-and-gate-types-of-the-rack) |

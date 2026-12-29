@@ -5,6 +5,8 @@ Everything here is from the maker's documents: the user manual (D1) and the open
 
 ## I/O
 
+All rows: documented (user manual D1), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | MIDI IN | in | 5-pin DIN | MIDI | |

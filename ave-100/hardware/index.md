@@ -5,6 +5,8 @@ otherwise. Measured rows are from one unit.
 
 ## I/O
 
+All rows: documented (user manual D1), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | MIC/LINE (XLR) | in | XLR / 1/4" combo | mono (balanced/unbalanced not stated) | Mic preamp, 2.14 kΩ, switchable 48 V phantom |

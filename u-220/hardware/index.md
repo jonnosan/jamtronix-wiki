@@ -8,6 +8,8 @@ All reported.
 
 ## I/O
 
+All rows: reported (the sources named above), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | MIX OUT L, R | out | 2 × 1/4" jack | mono unbalanced each, a stereo pair | U-220 |

@@ -9,6 +9,8 @@ closely and nothing was measured.
 
 ## I/O
 
+All rows: documented (TX81Z owner's manual, D1; the opto-coupler from the service manual, D2), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | OUTPUT I/MIX | out | 1/4" jack | mono unbalanced (inferred); balancing not stated | carries both outputs mixed when OUTPUT II is not plugged |

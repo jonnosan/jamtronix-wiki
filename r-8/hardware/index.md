@@ -11,6 +11,8 @@ and specifications from the owner's manuals. The R-8's own 26-page service notes
 
 R-8 (documented: [owner's manual](https://cdn.roland.com/assets/media/pdf/R-8_OM.pdf)):
 
+All rows: documented ([R-8 owner's manual](https://cdn.roland.com/assets/media/pdf/R-8_OM.pdf)), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | OUTPUT L (MONO), R | out | 1/4" jack | mono unbalanced each | the stereo mix, seven pan positions |
@@ -24,6 +26,8 @@ R-8 (documented: [owner's manual](https://cdn.roland.com/assets/media/pdf/R-8_OM
 | IO9 | AC adaptor | in | socket | Roland ACH adaptor made for the R-8; polarity not stated | 7 W |
 
 R-8M (documented: [owner's manual](https://cdn.roland.com/assets/media/pdf/R-8M_OM.pdf)):
+
+All rows: documented ([R-8M owner's manual](https://cdn.roland.com/assets/media/pdf/R-8M_OM.pdf)), unless a row says otherwise.
 
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|

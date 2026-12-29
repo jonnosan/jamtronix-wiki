@@ -42,6 +42,8 @@ is the 14-bit value sent, "Shown" the panel's value. Algorithms: 1 V-Verb, 2 Con
 Plate, 6 Ambience, 7 Gated, 8 Reverse, 9 Delay, 10 XOver Delay, 11 Chorus/Flanger, 12 Phaser, 13 Tremolo, 14
 Compressor. All rows documented (S2).
 
+All rows: documented (S2).
+
 | ID | NRPN | Parameter | Raw | Shown | Algorithms |
 |---|---|---|---|---|---|
 | N1 | 0 | Dry | 0–71 | off, −60 to 0 dB (0.5 dB steps above −10) | 1–10 |

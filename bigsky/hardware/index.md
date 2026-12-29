@@ -5,6 +5,8 @@ maker's specifications.
 
 ## I/O
 
+All rows: documented (BigSky user manual, D1), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | LEFT IN | in | 1/4" | mono (balanced/unbalanced not stated) | Use for mono. 1 MΩ, max +8 dBu |

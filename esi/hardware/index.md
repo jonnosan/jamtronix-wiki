@@ -6,6 +6,8 @@ No service manual, schematic or emulator driver was found. The CPU family, the p
 
 ## I/O
 
+All rows: documented (ESI-32 operation manual, D1), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | Main and sub outputs, four | out | 1/4" jack | mono unbalanced each, polyphonic; −10 dBm nominal, about 6 V peak to peak at most, 1 kΩ | the second pair can be a mono send and return to an effects unit (reported: [Sound On Sound, Jan 1995](https://www.soundonsound.com/reviews/emu-esi32-1)) |

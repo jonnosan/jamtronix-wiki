@@ -143,7 +143,7 @@ Evidence: [../tr-808/file-formats.md](https://wiki.jamtronix.com/tr-808/file-for
 | F1 | Battery RAM | yes, the only store [documented] | yes, two banks [documented] | yes [documented] |
 | F2 | Tape | none [documented + code] | SAVE / VERIFY / LOAD: a 500 µs cell = 1, 125 µs = 0; a 6 s pilot; 6.7-18.9 s of data depending on content; always a RAM bank [code; the durations inferred by computation] | SAVE / LOAD / VERIFY: FSK at the tape-sync frequencies, about 598 bit/s, a 6.85 s pilot, about 71 s in all; always internal RAM [code] |
 | F3 | Cartridge (M-64C, 8 KB) | none | two banks, **played in place**; SAVE verifies all 4,096 bytes, LOAD does not [code] | two banks (2 and 3), **played and edited in place**; no verify, no checksum, the protect switch not sensed [code] |
-| F4 | SysEx | none | the bank dump (E13) | the bank dump (E13) |
+| F4 | SysEx | none [documented] | the bank dump (E13) [code + documented] | the bank dump (E13) [code + documented] |
 | F5 | Cartridges across models | — | the same M-64C fits both [documented]; but a 909 bank (4,096 bytes) and a 707 bank (3,840 bytes) are laid out differently, so **a cartridge written by one model is not usable on the other** [inferred from C7-C9] | as for the 909 |
 
 ## G. Service and test modes
@@ -284,6 +284,8 @@ art: [../tr-808/sources.md](https://wiki.jamtronix.com/tr-808/sources/index.md),
 [sources.md](https://wiki.jamtronix.com/tr-707/sources/index.md); and for the TR-8, [../tr-8/sources.md](https://wiki.jamtronix.com/tr-8/sources/index.md) and
 [yo1frenchtoast/tr8-re](https://github.com/yo1frenchtoast/tr8-re). The TR-606 comparison rests on one more image,
 read here and in no other folder:
+
+All rows: code (the hash, of MAME's ROM-set file), unless a row says otherwise.
 
 | ID | Build | Size | SHA-256 | Where from |
 |---|---|---|---|---|

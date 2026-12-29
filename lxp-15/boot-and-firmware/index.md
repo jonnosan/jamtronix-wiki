@@ -25,6 +25,8 @@ Lexicon published no image.
 
 Listed in the manuals' order (documented). "Factory only" is Lexicon's own note.
 
+All rows: documented (the manuals), unless a row says otherwise.
+
 | ID | Item | ID | Item | ID | Item |
 |---|---|---|---|---|---|
 | G1 | Pre burn in test | G12 | Bank B ROM test | G23 | Audio DRAM test |

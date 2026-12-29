@@ -10,6 +10,8 @@ The FireWire 828mk3's connectors, from MOTU's user guide (a third-party copy: [u
 announced list for the Hybrid, as [CDM](https://cdm.link/28-ins-30-outs-loads-of-features-as-motus-828-meets-firewire-and-usb2/)
 reports it, agrees on the analogue and digital audio [documented; reported].
 
+All rows: documented (the user guide); reported (CDM) for the Hybrid's list, unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | MIDI IN | in | 5-pin DIN | MIDI | |

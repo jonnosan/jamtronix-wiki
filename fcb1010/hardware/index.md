@@ -6,10 +6,12 @@ FCB1010, and from Behringer's manual.
 
 ## I/O
 
+All rows: documented (Behringer's FCB1010 user manual, D1: rear panel and specifications), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | MIDI IN | in | 5-pin DIN | MIDI | can be merged into OUT |
-| IO2 | MIDI OUT | out | 5-pin DIN | MIDI | |
+| IO2 | MIDI OUT/THRU | out | 5-pin DIN | MIDI | soft thru: what arrives at MIDI IN is merged with the unit's own data and sent here |
 | IO3 | SWITCH 1 | out | 1/4" jack | relay contact (footswitch output) | |
 | IO4 | SWITCH 2 | out | 1/4" jack | relay contact (footswitch output) | |
 | IO5 | Mains | in | IEC mains inlet | power | 10 W |

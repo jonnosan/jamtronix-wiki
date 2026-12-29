@@ -8,6 +8,8 @@ Orbit's board is a later design.
 
 ## I/O
 
+All rows: documented (Orbit V2 Operation Manual, W1), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | MAIN L, R | out | 2 × 1/4" jack | analogue audio, mono unbalanced each | +4 dBV max, 1 kΩ; R alone is mono |
@@ -128,6 +130,8 @@ None known.
 From the absolute addresses in V2.00 and what the code around them does [code]. RAM addresses are the 24-bit ones the
 code writes as 0xFFFFxxxx.
 
+All rows: code (V2.00's absolute addresses), unless a row says otherwise.
+
 | ID | Address | Contents | Evidence |
 |---|---|---|---|
 | A1 | 0x000000–0x07FFFF | OS EPROMs; vector table at 0 (reset PC 0x2980) | the vectors |
@@ -163,6 +167,8 @@ code writes as 0xFFFFxxxx.
 | A15 | 0xFFFFFE | initial stack | the vectors |
 
 ### Interrupts
+
+All rows: code (V2.00's vectors), unless a row says otherwise.
 
 | ID | Vector | Handler | Does |
 |---|---|---|---|

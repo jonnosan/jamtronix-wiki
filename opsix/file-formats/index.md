@@ -7,6 +7,8 @@ been tried on a unit**. The OS image format and the update path are in
 
 ## Storage
 
+All rows: code (the OS update), unless a row says otherwise.
+
 | ID | Medium | Holds | Reached by |
 |---|---|---|---|
 | M1 | eMMC partition `mmcblk0p3`, mounted at `/Korg` | the synth program and its data, the waveforms, user sounds, the Updater staging area | the OS; the network API's file and sound-library calls (midi-undocumented.md) |

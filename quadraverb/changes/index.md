@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C14 | 30 Dec 2026 | [sound-chip.md](https://wiki.jamtronix.com/quadraverb/sound-chip/index.md) | Tag lines and sources for every table row |
 | C13 | 30 Dec 2026 | [midi-undocumented.md](https://wiki.jamtronix.com/quadraverb/midi-undocumented/index.md#N9) | THRU row matches the documented-MIDI page |
 | C12 | 29 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/quadraverb/boot-and-firmware/index.md#ghidra-quick-start), [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/quadraverb/ghidra-labels.csv) | Ghidra quick start and labels file |
 | C11 | 29 Dec 2026 | [sources.md](https://wiki.jamtronix.com/quadraverb/sources/index.md) | More related projects credited |

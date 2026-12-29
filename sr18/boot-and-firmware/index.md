@@ -178,6 +178,8 @@ In the Diagnostics menu, `[PLAY]` runs the selected test, `[STOP]` exits it, and
 the next/previous test; exit by power-cycling. The twelve tests — **read independently from the boot-loader image
 (the menu table and each handler) and matching the reported list exactly**:
 
+All rows: code (the boot loader's menu table and handlers), matching the owners' reported list, unless a row says otherwise.
+
 | ID | Test | What it does |
 |---|---|---|
 | T1 | `LCD` | all LCD segments on |

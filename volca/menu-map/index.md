@@ -193,6 +193,8 @@ stateDiagram-v2
 Steps 1–8 in `bass.boot.global` and `beats.boot.global`. The display shows the new value for a moment. (documented;
 code for the display text, which differs from the manual's only in dots and capitals)
 
+All rows: documented (the manual); code for the display text, unless a row says otherwise.
+
 | ID | Step | Setting | Key lit | Key unlit | From the factory |
 |---|---|---|---|---|---|
 | G1 | 1 | auto power-off after 4 hours | on, `AP.on` | off, `AP.oF` | on |
@@ -208,6 +210,8 @@ code for the display text, which differs from the manual's only in dots and capi
 
 The third key picks the list (code; the second row is also the service manual's order). In `bass.test.choose` the key
 is pressed after `tESt` appears. What each number tests is in [boot-and-firmware.md](https://wiki.jamtronix.com/volca/boot-and-firmware/index.md).
+
+All rows: code, unless a row says otherwise.
 
 | ID | Held with PLAY and REC | Pressed in `bass.test.choose` | Inspections |
 |---|---|---|---|

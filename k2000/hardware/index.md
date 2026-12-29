@@ -4,6 +4,8 @@
 
 K2600R unless marked; the K2000R and K2500R are similar.
 
+All rows: documented (Kurzweil's K2600R and K2500R pages, K2600 Reference Guide), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | Mix L, R | out | 1/4-inch jacks | balancing not stated | |

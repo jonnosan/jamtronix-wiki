@@ -6,6 +6,8 @@ says otherwise. [MAME's DMX driver](https://github.com/mamedev/mame/blob/master/
 
 ## I/O
 
+All rows: documented (DMX service manual, March 1982), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | Left, Right | out | 1/4" jack | mono unbalanced each | the stereo mix; each voice has a fixed pan set by two resistors |

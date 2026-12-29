@@ -4,6 +4,8 @@ The chip facts are other people's, from an MKII; we have not opened a unit or re
 
 ## I/O
 
+All rows: documented (the MKI (DPS-1) manual), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | MAIN OUT L/R | out | 2 × 1/4" TRS | mono balanced (impedance balanced), each | +10 dBu |

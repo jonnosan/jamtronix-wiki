@@ -2,6 +2,8 @@
 
 ## I/O
 
+All rows: documented (TD-3 Quick Start Guide, D1), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | OUTPUT | out | 1/4" TRS | analogue audio, mono unbalanced | +8 dBu max; the controls page calls it TS |

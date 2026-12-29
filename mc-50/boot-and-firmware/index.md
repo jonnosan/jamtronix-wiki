@@ -43,6 +43,8 @@ Nine tests, from the service notes ([MC-50, pages 6–8](https://www.manualslib.
 [mkII, pages 4–5](https://www.manualslib.com/manual/4047596/Roland-Mc-50-Mk-Ii.html?page=4)); all documented. ENTER runs each and
 moves to the next; the cursor keys jump to one; SHIFT + STOP goes back to the first; the end shows that the test program is done.
 
+All rows: documented (MC-50 and mkII service notes), unless a row says otherwise.
+
 | ID | Test | What it needs and does |
 |---|---|---|
 | B7 | 1, version | the test program's version (lower left) and the ROM's (lower right) |

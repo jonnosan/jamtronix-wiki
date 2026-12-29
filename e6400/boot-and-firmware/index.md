@@ -4,6 +4,8 @@
 
 **Where it lives.** All CPU code is in the 2 MB flash SIMM at address 0 and runs in place [code]:
 
+All rows: code (EOS 4.62 and boot v2.0a), unless a row says otherwise.
+
 | ID | Flash range | Contents | Written by |
 |---|---|---|---|
 | F1 | 0x000000–0x00FFFF | boot block ("E-mu boot v2.0a" on the unit studied) | never by an OS update; only by E-mu's own tools or a programmer |
@@ -59,6 +61,8 @@ or formats a floppy [code].
 
 **Power-on keys for the debug monitor** [code]:
 
+All rows: code; not tried on a unit, unless a row says otherwise.
+
 | ID | Held | Monitor port speed | Crystal assumed |
 |---|---|---|---|
 | K1 | Previous Page + Next Page | 38.4 kbaud | 16 MHz |
@@ -75,6 +79,8 @@ The screen shows "[debugging @NN.Nkb...]" and, after the keys are released, wait
 **The debug monitor** (unreachable on production units, read from the code): it programs that SCC (×16 clock, 8N1),
 prints the clock and time constant, moves the vector base to 0xFFC000, and runs a command loop:
 
+All rows: code (read from the image; the monitor is unreachable on production units), unless a row says otherwise.
+
 | ID | Command | Function |
 |---|---|---|
 | D1 | `t1` | **GDB remote protocol**: `$…#cs` packets; `?` → `S05`; `g`/`G` registers; `m`/`M` memory; `c`/`s` continue/step; `k` |
@@ -83,6 +89,8 @@ prints the clock and time constant, moves the vector base to 0xFFC000, and runs 
 | D4 | `b addr,len:` + raw bytes | binary download with a 16-bit sum reply. Into 0x10000–0x13FFFF it erases the OS region on the first segment, programs each segment, and rebuilds the image header on the header segment. So E-mu flashed development builds over this port |
 
 **Once EOS is running** [code]:
+
+All rows: code (EOS 4.62), unless a row says otherwise.
 
 | ID | Item | Detail |
 |---|---|---|

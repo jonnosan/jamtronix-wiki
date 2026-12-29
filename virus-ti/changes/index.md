@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C5 | 30 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/virus-ti/hardware/index.md) | Tag line on single-source tables |
 | C4 | 30 Dec 2026 | [midi-undocumented.md](https://wiki.jamtronix.com/virus-ti/midi-undocumented/index.md) | Links to the classic read |
 | C3 | 29 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/virus-ti/hardware/index.md) | Link to the classic engine comparison |
 | C2 | 29 Dec 2026 | [sources.md](https://wiki.jamtronix.com/virus-ti/sources/index.md) | TI Revive and two update-package write-ups |

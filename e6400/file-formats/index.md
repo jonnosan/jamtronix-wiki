@@ -24,6 +24,8 @@ little-endian and whose **PCM data is little-endian on SCSI disks and big-endian
 untested on a unit]. The bank code writes samples straight from sound memory (0xD8990 reads the window at
 `0x40000000 + address`), so the drive's transfer loop sets the byte order:
 
+All rows: code; untested on a unit, unless a row says otherwise.
+
 | ID | Path | Read | Write | Result |
 |---|---|---|---|---|
 | W1 | SCSI disk block transfer (0xA0BF8) | 0x9FA90 builds each word as `b1<<8 \| b0` | 0x9FD34 sends the low byte first | **little-endian** on disk |
@@ -148,6 +150,8 @@ Selecting a preset sends MIDI for its external links: [midi-undocumented.md](htt
 **Voice parameters** between +0x19 and +0xBB (filter, envelopes, LFOs) are reached through the SysEx parameter
 descriptors [code]. Another project's map of them [reported, [sampler_doc](https://github.com/FireNX70/sampler_doc); tested on an E4 with EOS 4.10a]:
 
+All rows: reported ([sampler_doc](https://github.com/FireNX70/sampler_doc), tested on an E4 with EOS 4.10a), unless a row says otherwise.
+
 | ID | Offset | Field |
 |---|---|---|
 | V1 | +0x1A | u16 delay |
@@ -218,6 +222,8 @@ two stereo halves are the same length [code]. For an unlooped sample, loop end =
 in the image, and `EMS0` only as "MultiSetup" in a table of object types used for names and checks [code]. The
 Multisetup is an Ultra feature (EOS 4.6 and later) [documented, W11]. Layout as seen in four Ultra-saved banks, all
 with 1,364-byte bodies [code]:
+
+All rows: code (four Ultra-saved banks), unless a row says otherwise.
 
 | ID | Body offset | Field |
 |---|---|---|
@@ -291,6 +297,8 @@ The rest of the header sector holds stale buffer bytes; the reader copies only t
 prompts once, then fails; a wrong later disk re-prompts until it is right or EXIT is pressed [code].
 
 **Track format** (FORMAT at 0xBF4D0; transfers at 0xBEFE2) [code]:
+
+All rows: code (EOS 4.62), unless a row says otherwise.
 
 | ID | Item | Value |
 |---|---|---|

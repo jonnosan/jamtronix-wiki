@@ -7,6 +7,8 @@ internal photo was found.
 
 ### mio4
 
+All rows: documented (the mio4 owner's manual), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | MIDI DIN 1–4 in | in | 4 × 5-pin DIN | MIDI | pair 1 on the front |
@@ -18,6 +20,8 @@ internal photo was found.
 | IO7 | Power supply | in | DC barrel (9 V, 2 mm plug) | power, 9 V 2 A | polarity not stated; optional |
 
 ### iConnectMIDI4+
+
+All rows: documented (the iConnectMIDI4+ owner's manual), unless a row says otherwise.
 
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|

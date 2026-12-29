@@ -7,6 +7,8 @@ manual and reviews. The voice hardware is the [S900's](https://wiki.jamtronix.co
 
 ## I/O
 
+All rows: documented (operator's manual), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | Outputs 1–8 | out | 8 × jack | mono each; balancing not stated | assignable per keygroup |

@@ -7,6 +7,8 @@ from reviews, owners' sites and [p2000floppy](https://sourceforge.net/projects/p
 
 ## I/O
 
+All rows: reported ([polynominal.com](https://polynominal.com/sequential-circuits-prophet-2002)), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | Stereo out | out | jack (not stated; inferred) | mono unbalanced each (not stated; inferred) | |
@@ -17,7 +19,7 @@ from reviews, owners' sites and [p2000floppy](https://sourceforge.net/projects/p
 | IO6 | Disk drive | in, out | built in | 3.5-inch double density, own format | now often a USB floppy emulator |
 | IO7 | Mains | in | not stated | AC | internal supply, so no DC polarity applies |
 
-All rows: reported ([polynominal.com](https://polynominal.com/sequential-circuits-prophet-2002)). The Prophet 2000 also has a 61-note velocity keyboard
+The Prophet 2000 also has a 61-note velocity keyboard
 (reported: [Wikipedia](https://en.wikipedia.org/wiki/Sequential_Circuits_Prophet_2000)).
 
 ## Block diagrams

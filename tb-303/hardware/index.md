@@ -9,6 +9,8 @@ lines.
 
 ## I/O
 
+All rows: documented (owner's manual and Service Notes), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | OUTPUT | out | 6.3 mm jack | analogue audio, mono; balanced or not: not stated | 10 kΩ; to an amplifier |

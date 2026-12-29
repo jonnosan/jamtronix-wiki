@@ -5,6 +5,8 @@ known comes from the manual, the USB descriptors and the firmware image (disasse
 
 ## I/O
 
+All rows: documented (the owner's manual), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | ANALOG INPUTS 1–8, 9–16, 17–24 | in | 3 × DB-25 | analogue audio, mono balanced, each of 8 channels per connector | TASCAM (AES59-2012) pinout |
@@ -113,6 +115,8 @@ None known.
 
 From the firmware image's LDR load addresses and the disassembly [code]. Full table in
 [boot-and-firmware.md](https://wiki.jamtronix.com/studio-bridge/boot-and-firmware/index.md#memory-map-from-the-ldr-block-targets):
+
+All rows: code (the LDR load addresses).
 
 | ID | Region | Address |
 |---|---|---|

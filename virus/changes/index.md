@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C9 | 30 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/virus/hardware/index.md) | Tag line on single-source tables |
 | C8 | 30 Dec 2026 | [README.md](https://wiki.jamtronix.com/virus/index.md), [boot-and-firmware.md](https://wiki.jamtronix.com/virus/boot-and-firmware/index.md#F3), [sources.md](https://wiki.jamtronix.com/virus/sources/index.md) | Bank map, DSP read, C 5.5, dump source |
 | C7 | 29 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/virus/hardware/index.md) | Classic and TI DSP engines compared |
 | C6 | 29 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/virus/hardware/index.md#the-dsp-program-virus-c-66), [boot-and-firmware.md](https://wiki.jamtronix.com/virus/boot-and-firmware/index.md) | Virus C DSP program read: start, engine, host and audio ports |

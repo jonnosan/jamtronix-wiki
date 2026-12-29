@@ -10,6 +10,8 @@ There is no header, no version string and no checksum. (code)
 
 Roland's service notes list three OS versions and their parts (documented, service notes p.3):
 
+All rows: documented (service notes p.3), unless a row says otherwise.
+
 | ID | Version | Part | Notes |
 |---|---|---|---|
 | R1 | Ver.0 | EPROM HN4827128G-25 | can re-initialise as at power-on when the pattern scale is changed during repeated STOP and START/CONTINUE |

@@ -104,6 +104,8 @@ The 34 data bytes of X7, in order.
 
 The delay that each value of P7 and G6 gives (the panel's Dly field shows the milliseconds).
 
+All rows: documented (the manual's vibrato delay table), unless a row says otherwise.
+
 | ID | Value | Delay, ms | Value | Delay, ms |
 |---|---|---|---|---|
 | V1 | 0 | 0 | 13 | 510 |

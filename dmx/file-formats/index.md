@@ -25,6 +25,8 @@ What user data the DMX stores and how. The MIDI dumps are in [midi-documented.md
 
 In order (documented: [service manual](https://polynominal.com/repair/oberheim-dmx/oberheim-dmx-service-manual.pdf)):
 
+All rows: documented ([service manual](https://polynominal.com/repair/oberheim-dmx/oberheim-dmx-service-manual.pdf)), unless a row says otherwise.
+
 | ID | Part | Contents |
 |---|---|---|
 | R1 | Leader | 6 s of 2,400 Hz |

@@ -14,6 +14,8 @@ Details and links in [sources.md](https://wiki.jamtronix.com/a-station/sources/i
 
 ## Conventions
 
+All rows: documented (A1, A2), unless a row says otherwise.
+
 | ID | Item | Value |
 |---|---|---|
 | V1 | Ports | MIDI IN, OUT, THRU (DIN); no USB |
@@ -26,6 +28,8 @@ Details and links in [sources.md](https://wiki.jamtronix.com/a-station/sources/i
 
 ### Channel messages
 
+All rows: documented (A1, A2), unless a row says otherwise.
+
 | ID | Message | Detail |
 |---|---|---|
 | N1 | Notes | 0–127; note-on velocity received (soft/hard curve); release velocity unused. Notes are sent only by the arpeggiator (D17) |
@@ -37,6 +41,8 @@ Details and links in [sources.md](https://wiki.jamtronix.com/a-station/sources/i
 | N7 | Modes | CC 120, 123–127 all notes off; CC 121 reset controllers; CC 122 local; CC 64 sustain (also momentary arp latch) |
 
 ### SysEx
+
+All rows: documented (A1, A2), unless a row says otherwise.
 
 | ID | Type | Function |
 |---|---|---|
@@ -51,6 +57,8 @@ From the panel (UTILITY mode): keys send a bank, all banks, the current sound or
 factory sounds. A received bank needs memory protect off.
 
 ### Sync
+
+All rows: documented (A1, A2), unless a row says otherwise.
 
 | ID | Message | Detail |
 |---|---|---|

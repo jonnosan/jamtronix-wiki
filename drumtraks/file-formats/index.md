@@ -19,6 +19,8 @@ What user data the Drumtraks stores and how. The messages that carry the dump ar
 All from Sequential's MIDI implementation of 17 December 1983 (documented: [operation manual](https://polynominal.com/site/studio/gear/drum/sci_drumtraks/sequential-drumtraks-manual.pdf)). Each byte travels as two nibbles, low first.
 Pointers are two bytes, low byte first, and hold memory addresses.
 
+All rows: documented (the operation manual's MIDI implementation), unless a row says otherwise.
+
 | ID | Offset | Size | Contents |
 |---|---|---|---|
 | L1 | `0x000` | 100 words | song pointers, songs 00–99; song 00's is always `0x2392` |
@@ -32,6 +34,8 @@ Songs and patterns live at `0x2392`–`0x3FFF`, songs from the bottom and patter
 and the pointers must stay consistent or the unit can crash (documented).
 
 ### Song
+
+All rows: documented (the operation manual's MIDI implementation), unless a row says otherwise.
 
 | ID | Byte | Meaning |
 |---|---|---|
@@ -47,6 +51,8 @@ An empty song is two bytes: its tempo byte and the end (documented).
 ### Pattern
 
 A three-byte prologue, then events (documented):
+
+All rows: documented (the operation manual's MIDI implementation), unless a row says otherwise.
 
 | ID | Byte | Meaning |
 |---|---|---|

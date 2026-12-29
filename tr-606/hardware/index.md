@@ -7,6 +7,8 @@ schematic, and match how the ROM drives each port. See [sources.md](https://wiki
 
 ## I/O
 
+All rows: documented (the owner's manual), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | OUTPUT | out | 1/4" TS | mono unbalanced | summed mix of the voices; 1 kΩ |

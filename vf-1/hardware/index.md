@@ -5,6 +5,8 @@ from them, from owners' reports and from a reading of the 1.13 update's program 
 
 ## I/O
 
+All rows: documented (BOSS's specifications), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | GUITAR (front) | in | 1/4" | mono (balanced/unbalanced not stated) | 1 MΩ, -20 dBm; has priority over INPUT L |

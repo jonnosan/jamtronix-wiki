@@ -4,6 +4,8 @@
 code added in space the stock program leaves empty. Everything stock does, 2.0 does the same way; the additions
 are:
 
+All rows: code (the 2.0 build), unless a row says otherwise.
+
 | ID | Addition | In short |
 |---|---|---|
 | F1 | SysEx monitor | ping, peek, poke, call over the 8051's RAM, the program, the settings EEPROM and the DSP's coefficients; with it, a remote panel (read the display, press keys) |
@@ -92,6 +94,8 @@ The MIDI menu (hold IN/OUT, then STORE) gets a new page **t** between `S` and `d
 With t ≠ 0, **Edit A** on the delay effects is a note value, and the delay follows MIDI clock [measured 19 Dec 2026]. The
 display shows the note in place of the milliseconds [code]:
 
+All rows: code (the 2.0 build), unless a row says otherwise.
+
 | ID | Edit A | Display | Length |
 |---|---|---|---|
 | EA0 | 0 | `16` | a 16th |
@@ -139,6 +143,8 @@ With t ≠ 0, **Variation** ("Mod. Frequency" in the manual) on the ten modulati
 20 Tremolo & Delay, 23 and 26 Flanger & / / Reverb, 24 and 27 Chorus & / / Reverb, 28 Tremolo / Reverb, 31
 Flanger / Echo, 32 Chorus / Echo) picks a cycle length, shown in place of the number [measured 19 Dec 2026 (on 20 and 28), code
 for the rest; the displays code]:
+
+All rows: code (the 2.0 build; cycles measured 19 Dec 2026 on effects 20 and 28), unless a row says otherwise.
 
 | ID | Variation | Display | Cycle | At 120 BPM |
 |---|---|---|---|---|
@@ -221,6 +227,8 @@ enough for a remote panel [measured 19 Dec 2026]:
 
 The added code lives in space the stock program doesn't use, all `0x00` in stock [code]:
 
+All rows: code (the stock image and the 2.0 build), unless a row says otherwise.
+
 | ID | Space | Size | Used |
 |---|---|---|---|
 | G1 | the unused gap `0x6377`–`0x6B1B` | 1,957 bytes | 1,909 |
@@ -234,6 +242,8 @@ stack pointer to `D0`, and the stack, with everything running at once, peaks at 
 Each hook replaces a few stock bytes with a jump or call into the added code, which does the stock work it
 displaced and returns. The patcher checks the stock image by its SHA-256, so every hook site holds exactly these
 bytes [code]:
+
+All rows: code (the stock image and the 2.0 build), unless a row says otherwise.
 
 | ID | Site | Stock bytes | What the hook does |
 |---|---|---|---|

@@ -39,6 +39,8 @@ B4 to B7 are untried.
 Each step waits for its action, with no way to skip it or leave except switching off. Nothing in it writes to the SD card or to
 the settings. [code]
 
+All rows: code (PyraOS 4.03), unless a row says otherwise.
+
 | ID | Step | What it wants | Starts here with |
 |---|---|---|---|
 | V1 | pads | press each of the 8 menu pads, then the 27 large ones | encoder 1 |

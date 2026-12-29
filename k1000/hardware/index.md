@@ -7,6 +7,8 @@ and jumper facts from [K1000.net's upgrade page](https://www.k1000.net/upgrades/
 
 ## I/O
 
+All rows: reported (the sources named above), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | Audio out L, R | out | 2 × 1/4" jack | one stereo pair, two mono jacks; balancing not stated | one stereo output a module (reported: [Sound On Sound](https://www.soundonsound.com/reviews/kurzweil-10001200-series)) |

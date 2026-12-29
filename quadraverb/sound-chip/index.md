@@ -46,6 +46,8 @@ Four bytes. Taken from [Lemus](https://github.com/lemus-dev/lemus/blob/al-fx-qua
 | P3 | With the timer interrupt off, the program is copied to `0x0000`–`0x017F` (`0xA2EC`), the parameters are applied, and both are done once more | code |
 | P4 | Parameters, LFOs and MIDI then change single bytes in place | code |
 
+All rows: code.
+
 | ID | Configuration | Program at |
 |---|---|---|
 | G1 | 1 | `0xA319` |
@@ -57,7 +59,6 @@ Four bytes. Taken from [Lemus](https://github.com/lemus-dev/lemus/blob/al-fx-qua
 | G7 | 7, resonators | `0xAC19` |
 | G8 | 8, sampler | none: the pointer is 0 and the CPU writes the few instructions itself |
 
-All rows: code.
 
 ## The sampler
 

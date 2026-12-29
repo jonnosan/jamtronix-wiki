@@ -68,6 +68,8 @@ E2 to E5 are byte for byte the same in ROM 1.00, `0x30` lower; E1 differs [code]
 
 E4 has six of these in a row, each ten instructions long [code]:
 
+All rows: code.
+
 | ID | Step |
 |---|---|
 | V1 | multiply the voice's delay time, which gives a whole number of samples and a fraction |

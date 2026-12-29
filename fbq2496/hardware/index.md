@@ -5,6 +5,8 @@ the lid off; the underside is never shown. Part details come from the chip maker
 
 ## I/O
 
+All rows: documented (the user manual), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | INPUT L, R (XLR) | in | 2 × XLR | mono balanced each | About 20 kΩ, max +20 dBu |

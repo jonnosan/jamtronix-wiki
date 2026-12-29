@@ -4,6 +4,8 @@ No schematic or service manual was available. Everything here comes from Korg's 
 
 ## I/O
 
+All rows: documented (Korg's two manuals), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | OUTPUT L/MONO, R | out | 2 × 1/4" TRS | analogue audio, mono balanced each (impedance-balanced) | stereo pair |

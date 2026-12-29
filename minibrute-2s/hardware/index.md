@@ -4,6 +4,8 @@ No schematic or service manual was used: the I/O table is from the user manual, 
 
 ## I/O
 
+All rows: documented (the user manual), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | Master (audio out) | out | 1/4" TS | analogue audio, mono unbalanced, line level | 470 Ω |

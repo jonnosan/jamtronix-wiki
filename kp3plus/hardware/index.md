@@ -2,6 +2,8 @@
 
 ## I/O
 
+All rows: documented (KP3+ owner's manual, D1), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | LINE IN | in | 2 × RCA | stereo pair, mono each (balanced/unbalanced not stated) | |

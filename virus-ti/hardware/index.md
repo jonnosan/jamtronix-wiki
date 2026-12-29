@@ -7,6 +7,8 @@ given for the MCU and the DSPs are not confirmed here.
 
 ## I/O
 
+All rows: code (the OS 5.1.7.00 DSP code), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | USB | in and out | not stated | two virtual MIDI cables: MIDI data, and the panel's echo for the editor ([N3](https://wiki.jamtronix.com/virus-ti/midi-documented/index.md#N3)) | reported ([Gearmulator](https://github.com/dsp56300/gearmulator)); whether it powers the unit not stated |

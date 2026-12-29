@@ -12,8 +12,8 @@ the sockets from Access's manuals ([Virus C](https://www.virus.info/download/170
 | IO2 | OUT 2 L, R; OUT 3 L, R | out | 1/4" jacks | further stereo pairs, each part routable | three stereo pairs in all on A, B and C (reported: [The Usual Suspects](https://theusualsuspects.io/technical/osirus-c)) |
 | IO3 | INPUT L, R | in | 1/4" jacks | external audio into the filters, vocoder and effects | two inputs (reported: [The Usual Suspects](https://theusualsuspects.io/technical/osirus-c)); documented |
 | IO4 | MIDI In, Out | in; out | 5-pin DIN | MIDI | a soft thru can echo In to Out (documented); a Thru socket not stated |
-| IO5 | Power | in | adapter jack | from the supplied mains adapter | voltage and polarity not stated |
-| IO6 | Headphones | out | not stated | | not stated |
+| IO5 | Power | in | adapter jack | from the supplied mains adapter | voltage and polarity not stated (documented) |
+| IO6 | Headphones | out | not stated | | not stated (documented) |
 
 ## Block diagrams
 

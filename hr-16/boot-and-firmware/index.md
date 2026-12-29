@@ -13,6 +13,8 @@ No image is linked here; Alesis never published one.
 
 From the service manual's software history ([pages 1](https://www.manualsdir.com/manuals/46570/alesis-hr-16.html?page=26), [2](https://www.manualsdir.com/manuals/46570/alesis-hr-16.html?page=27), [3](https://www.manualsdir.com/manuals/46570/alesis-hr-16.html?page=28)); all documented.
 
+All rows: documented (the service manual's software history), unless a row says otherwise.
+
 | ID | Version | Date | Models | Changes |
 |---|---|---|---|---|
 | H1 | 1.01 | 1 Nov 1987 | HR-16 | first production |

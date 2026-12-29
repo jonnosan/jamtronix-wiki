@@ -25,6 +25,8 @@ Tracks 01–16 are bank A, 17–32 B, 33–48 C and 49–64 D. [documented]
 ASCII text, one `KEY:VALUE` per line, line feeds only. It starts with `PYRAMID CORE FILE` and `VERSION:43`, where `43` is
 PyraOS 4.03 (the save routine writes its own version number, 4 and 3). Then, in this order: [code `0x0807E178`; measured 29 Nov–5 Dec 2026]
 
+All rows: code (the save routine at 0x0807E178); measured 29 Nov–5 Dec 2026 (saved projects), unless a row says otherwise.
+
 | ID | Section | Lines | What |
 |---|---|---|---|
 | C1 | `---- CORE DATA ----` | 81, always | project state, then a copy of the SETTINGS menu |
@@ -152,6 +154,8 @@ Text: `PYRAMID FX FILE`, `TYPE FX_AUTO_02`, then for each pattern `PATTERN:pp` (
 first number is the position is inferred]
 
 ### Older versions
+
+All rows: measured (the files of one owner's card), unless a row says otherwise.
 
 | ID | `VERSION` | Shape |
 |---|---|---|

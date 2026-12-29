@@ -2,6 +2,8 @@
 
 ## I/O
 
+All rows: documented (KordBot+ user manual, D1: Connections and SD Card), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | USB | in, out | USB (type not stated) | power, USB-MIDI, SD card as mass storage | **powers the whole unit: runs on USB alone**; no power switch |
@@ -9,7 +11,7 @@
 | IO3 | MIDI Out | out | 5-pin DIN | MIDI | |
 | IO4 | Footswitch | in | jack (size not stated) | footswitch | sends a CC |
 | IO5 | Expression | in | jack (size not stated) | expression pedal | not working in KordBot+ firmware |
-| IO6 | SD card | in, out | SD card slot | storage and firmware updates | |
+| IO6 | SD card | in, out | SD card slot | storage and firmware updates | the boot loader looks on the card for an update (code: [K5](https://wiki.jamtronix.com/kordbot/boot-and-firmware/index.md#K5)) |
 | IO7 | 9-12V DC | in | DC barrel | power | centre positive and 9 V per [the maker's forum](https://forum.islaelectronics.com/t/kordbot-dc-power-centre-neg-or-pos/3694) (reported); voltage range as printed on the case. Owners report that [too high a voltage kills IC7](https://forum.islaelectronics.com/t/ic7-type-kordbot-broken/3635), a part not identified |
 
 Bluetooth (BLE) MIDI is wireless, with no socket. No audio sockets.

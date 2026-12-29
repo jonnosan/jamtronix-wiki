@@ -34,6 +34,8 @@ not proven identical.
 
 The numbers are read from the unit's own dispatch table and are the same as in the FX2000 manual [code; documented]:
 
+All rows: code (the unit's dispatch table); documented (the FX2000 manual gives the same numbers).
+
 | ID | CC | Sets |
 |---|---|---|
 | CC1 | 0 | the bank for the next program change: 0 factory, 1 user |

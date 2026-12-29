@@ -7,6 +7,8 @@ MOTU's published figures, reported.
 
 ## I/O
 
+All rows: reported ([MOTU's specifications](https://motu.com/products/proaudio/828es/specs.html)), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | MIDI IN | in | 5-pin DIN | MIDI | |

@@ -26,6 +26,8 @@ The Linn 9000 owner's and service manual (details in [sources.md](https://wiki.j
 
 The map is at `0xF033C` in 5.17 and `0xF0374` in 6.62 (code). In both programs, one note for each of the 18 drums (code; that the order is the one [linn9000fs](https://sourceforge.net/projects/linn9000fs/) gives, and that it is the default, is inferred):
 
+All rows: code (the map in 5.17 and 6.62), unless a row says otherwise.
+
 | ID | Drum | Note | Drum | Note |
 |---|---|---|---|---|
 | T1 | Tom 1 | 48 | Ride 1 | 54 |

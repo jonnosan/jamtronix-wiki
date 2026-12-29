@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C9 | 30 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/mr-8/hardware/index.md) | Tag line on single-source tables |
 | C8 | 29 Dec 2026 | [boot-and-firmware.md](https://wiki.jamtronix.com/mr-8/boot-and-firmware/index.md#ghidra-quick-start), [ghidra-labels.csv](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/main/mr-8/ghidra-labels.csv) | Ghidra quick start and labels file |
 | C7 | 28 Dec 2026 | [sources.md](https://wiki.jamtronix.com/mr-8/sources/index.md) | More earlier work by others credited |
 | C6 | 28 Dec 2026 | [README.md](https://wiki.jamtronix.com/mr-8/index.md) | Firmware-starter rows I9 to I13 |

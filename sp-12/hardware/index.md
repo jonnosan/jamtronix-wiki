@@ -4,6 +4,8 @@ From E-mu's SP-12 service manual, version 1.1, 1985 ([Wayback copy](https://web.
 
 ## I/O
 
+All rows: documented (the service manual, version 1.1), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | Mix out | out | 1/4" jack | mono unbalanced | the mix pot sets only this |

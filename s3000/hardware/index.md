@@ -16,7 +16,7 @@ For the S3000 unless noted, from the reviews; the S2800 and CD3000 differences a
 | IO8 | Digital audio | in/out | not stated | AES/EBU | an IB-302D card; standard on the S3200 (reported: [Music Technology](https://www.muzines.co.uk/articles/akai-3000-series-samplers/2420)) |
 | IO9 | SMPTE | in | not stated | time code | an IB-303T card on the S3000; standard on the S3200; none for the S2800 (reported: [Music Technology](https://www.muzines.co.uk/articles/akai-3000-series-samplers/2420)) |
 | IO10 | Floppy, CD-ROM | — | 3.5 inch; CD drive on the CD3000 | DD and HD | reported ([Sound On Sound](https://www.muzines.co.uk/articles/akai-cd3000/10709)) |
-| IO11 | Mains | in | not stated | AC | not stated |
+| IO11 | Mains | in | not stated | AC | not stated (reported: the reviews don't state it) |
 
 ## Block diagrams
 

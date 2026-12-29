@@ -2,6 +2,8 @@
 
 ## I/O
 
+All rows: documented (Korg's documents D1–D4), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | CV A OUT | out | 3.5 mm TS | CV (pitch) | 1, 2 or 5 V (V/oct) or 8 V (Hz/V) |

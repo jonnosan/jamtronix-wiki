@@ -4,6 +4,8 @@
 
 ASR-10 (keyboard and rack) unless marked.
 
+All rows: documented (the service manual's test procedure and option list), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | Main outputs L, R | out | 1/4-inch jacks | mono each; balancing not stated | |
@@ -12,7 +14,7 @@ ASR-10 (keyboard and rack) unless marked.
 | IO4 | MIDI In, Out, Thru | in, out, thru | 5-pin DIN | MIDI | |
 | IO5 | Foot switch, CV pedal | in | jacks | dual switch (SW-5/10), control voltage pedal (CVP-1) | keyboard; rack has a patch select jack |
 | IO6 | Floppy drive | in, out | built in | 3.5-inch DD and HD | |
-| IO7 | SCSI (SP-3 option; standard on the ASR-88) | in, out | not stated | SCSI | WD33C93A controller |
+| IO7 | SCSI (SP-3 option; standard on the ASR-88) | in, out | not stated | SCSI | WD33C93A controller (reported: [OpenASR](https://github.com/peroberg/OpenASR)) |
 | IO8 | Six more outputs (OEX-6sr option) | out | jacks | mono | the EPS-16 Plus's OEX-6 board |
 | IO9 | Digital I/O (DI-10 option) | in, out | not stated | S/PDIF | |
 | IO10 | Mains | in | not stated | AC | |

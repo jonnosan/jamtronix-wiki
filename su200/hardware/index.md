@@ -5,6 +5,8 @@ was read: a service manual exists (listed in [sources.md](https://wiki.jamtronix
 
 ## I/O
 
+All rows: documented (the owner's manual's specifications), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | STEREO OUTPUT L, R | out | 2 × 1/4" jack | analogue audio, mono each, line level; balanced or not: not stated | stereo pair |

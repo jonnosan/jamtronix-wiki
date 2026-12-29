@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C6 | 30 Dec 2026 | [hardware.md](https://wiki.jamtronix.com/motu-828es/hardware/index.md) | Tag line on single-source tables |
 | C5 | 29 Dec 2026 | [sources.md](https://wiki.jamtronix.com/motu-828es/sources/index.md) | More related projects credited |
 | C4 | 29 Dec 2026 | [sources.md](https://wiki.jamtronix.com/motu-828es/sources/index.md) | UltraLite AVB flash write-up |
 | C3 | 28 Dec 2026 | [sources.md](https://wiki.jamtronix.com/motu-828es/sources/index.md), [hardware.md](https://wiki.jamtronix.com/motu-828es/hardware/index.md#io) | More earlier work by others credited |

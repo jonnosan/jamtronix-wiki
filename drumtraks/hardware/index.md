@@ -6,6 +6,8 @@ From Sequential's Model 400 Drumtraks preliminary service data TN400-0, December
 
 ## I/O
 
+All rows: documented (the service data and the operation manual), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | Audio out | out | 1/4" TRS jack | mono, on both tip and ring so stereo headphones work; 1 kΩ, DC-coupled | the mix, after MASTER VOLUME |

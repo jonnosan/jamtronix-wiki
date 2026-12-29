@@ -2,6 +2,8 @@
 
 ## I/O
 
+All rows: documented (owner's manual), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | Individual outs 1–16 | out | 1/4-inch jack | mono; balancing not stated | one per voice or sound |
